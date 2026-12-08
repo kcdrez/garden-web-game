@@ -26,6 +26,24 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 - **D3: dev time speed-up.** A debug control speeds up time (e.g. 60x) for testing. Real pacing
   stays open (#5).
 
+## Decided: onboarding (2026-12-08)
+- **D4: phases.** Early game is designed in bands: first 5 minutes, first hour, first 24 hours,
+  first week. Each band has one job; choice opens up gradually.
+- **D5: guide NPC.** A master gardener NPC is the game's mascot. They appear whenever new
+  information or a new tutorial step comes up, and later become your first neighbor and introduce
+  the neighbor mechanics. Name TBD.
+- **D6: first 5 minutes are a straight path, no choices.**
+  1. Master gardener introduces themself and hands you a starter seed.
+  2. Plant it; it grows in about 10 seconds (eventually with a full growing animation).
+  3. Harvest → sell → buy.
+  4. Master gardener: "Great work, plant this one, it takes 5 minutes. Feel free to come back after
+     a siesta."
+  5. The straight path ends when you harvest the 5-minute crop.
+- **D7: after the straight path,** the next step should be obvious but not forced. Possibly this is
+  where well (water) upgrades open up.
+- **Parked: plants as friends / plant personalities.** May show up only in animation; personality
+  traits are far down the road. Don't raise it again until KC does. (Closes #11 for now.)
+
 ## Open (from the brainstorm)
 1. Which endgame goals to prioritize.
 2. Neighborhood size, and how inactive neighbors get refreshed.
@@ -39,7 +57,7 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 ## Open (added by Claude, 2026-12-08)
 9. ~~First playable slice~~ → decided, see D1.
 10. **Tech stack (server side):** backend, database, hosting. Prototype stack decided, see D2.
-11. **What carries over from the board game** (`kcdrez/garden-game`): plant personalities, weather
+11. ~~What carries over from the board game~~ → parked (see Parked under D4–D7). Originally: **What carries over from the board game** (`kcdrez/garden-game`): plant personalities, weather
     and seasons, "plants as friends"?
 
 ## Placeholders (slice 1, 2026-12-08)
@@ -50,3 +68,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
   [PLACEHOLDER: pacing #5; plant identity first, then numbers, then names].
 - **P4:** no board game carryover in slice 1 [PLACEHOLDER: #11; plant personalities could be a
   slice 2 experiment].
+
+## Open (onboarding, 2026-12-08)
+12. **Starter plant:** its own special plant that can't be bought (leaning this way), or a
+    regular cheap, fast plant? Not committed yet.
+13. **Master gardener name,** and a possible clash with the "Master Gardener" prestige ribbon
+    idea in the brainstorm endgame list.
+14. **What opens after the straight path** (well upgrades? something else?), the first-hour design.
