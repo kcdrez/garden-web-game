@@ -1,0 +1,22 @@
+import { PLANTS, type PlantDef, type PlantId } from '../game/content';
+
+export function formatDuration(ms: number): string {
+  const s = Math.ceil(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return m ? `${h}h ${m}m` : `${h}h`;
+  if (m > 0) return sec ? `${m}m ${String(sec).padStart(2, '0')}s` : `${m}m`;
+  return `${sec}s`;
+}
+
+export const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
+
+/** What an herb does, in a few words (seed info and badges). */
+export function herbText(def: PlantDef): string {
+  const h = def.helps ?? {};
+  if (h.faster) return `nearby plots grow ${h.faster}× faster`;
+  if (h.water) return `planting nearby takes ${h.water === 0.5 ? 'half' : `${h.water}×`} the water`;
+  if (h.honey) return `nearby flowers give ${h.honey}× honey`;
+  return '';
+}
