@@ -247,7 +247,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       for the next purchase): every 30 min ≈ 46k coins earned, every hour ≈ 24k, every 3 h ≈ 26k,
       every 8 h ≈ 25k. The active edge is back, maybe too strong (~2× vs. hourly; target was
       1.3–1.5×). Sim caveat (#19) applies.
-21. **Trickle play at fast refill (step 3 sim, 2026-12-08).** Once the well refills every 45 s, a
+21. **Trickle play** → KC (2026-12-08): no continuous play. Proposal: the well fills in batches
+    (`design/water.md`). Originally: **Trickle play at fast refill (step 3 sim, 2026-12-08).** Once the well refills every 45 s, a
     player can plant a 1-water crop each time a unit arrives, so a session never "runs out" (D9).
     Options: accept it (the well still limits how much you earn); keep the fastest refill slower;
     make the cheapest crops cost more water. Not urgent; real play will tell.
