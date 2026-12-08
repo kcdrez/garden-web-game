@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type PlantKind, type ResearchId } from './game/content';
-import { buildHive, buyAndPlant, buySeed, removePlant, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buyAndPlant, plotStatus, buySeed, removePlant, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type Tab, type UiState } from './ui/render';
@@ -95,8 +95,14 @@ root.addEventListener('pointerdown', (e) => {
     }
     case 'remove': {
       const p = state.plots[Number(plot)];
-      if (!p || !confirm(`Dig up this ${PLANTS[p.plant].name}? The plot will be free, but nothing comes back.`)) return;
-      apply(removePlant(state, Number(plot), now), `Dug up the ${PLANTS[p.plant].name}.`);
+      if (!p) return;
+      const name = PLANTS[p.plant].name;
+      const seedBack = !p.picks && plotStatus(p, now).kind !== 'ready';
+      const ask = seedBack
+        ? `Dig up this ${name}? The seed goes back in your bag; the water stays in the soil.`
+        : `Dig up this ${name}? The plot will be free, but nothing comes back.`;
+      if (!confirm(ask)) return;
+      apply(removePlant(state, Number(plot), now), seedBack ? `Dug up the ${name}; the seed is back in your bag.` : `Dug up the ${name}.`);
       break;
     }
     case 'buy':

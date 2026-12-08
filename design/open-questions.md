@@ -64,8 +64,12 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   come later as a longer-term investment. Details to refine as we learn.
 - **D15: water is the main limiter early on.** The session ends mainly because the well runs dry;
   the refill is slow enough that no crop pays for itself in water during a session.
-- **D16: cancel on nearly everything** (KC, 2026-12-08). Cancelling a planted crop forfeits the
-  seed. Refund rules for other cancels (e.g. a well upgrade in progress) not decided yet. Not built.
+- **D16: cancel on nearly everything** (KC, 2026-12-08). ~~Cancelling a planted crop forfeits the
+  seed.~~ **Updated 2026-12-08 (KC, option B): a ✕ on any growing plant digs it up; the seed goes
+  back in your bag, the water stays in the soil.** Ready crops have no ✕ (harvest instead). A fruit
+  plant that's been picked gives nothing back. Built for plants. Rejected: nothing back (feels
+  like punishment for changing your mind); full refund (free plot-holding and water undo).
+  Refund rules for other cancels (builds, research) not decided yet; wait until it bugs KC.
 - **D18: big starting tank; upgrades keep your water** (KC, 2026-12-08). The first session drains
   one large tank (24, slow refill). A well upgrade keeps your water and refill progress; it no
   longer arrives full. Early seeds are gated by price, not well size; "needs a bigger well" stays

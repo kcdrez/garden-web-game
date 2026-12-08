@@ -53,7 +53,7 @@ const bar = (progress: number, cls = '') =>
 const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 
 const digUp = (index: number) =>
-  `<button class="dig-up" data-action="remove" data-plot="${index}" title="Dig up (frees the plot; nothing back)">✕</button>`;
+  `<button class="dig-up" data-action="remove" data-plot="${index}" title="Dig up">✕</button>`;
 
 function renderPlot(state: GameState, index: number, now: number, ui: UiState, hive: { built: boolean; capacity: number; queue: PlantId[] }): string {
   const status = plotStatus(state.plots[index], now);
@@ -68,7 +68,7 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
       const def = PLANTS[status.plant];
       const fruiting = def.kind === 'fruit';
       const icon = fruiting && state.plots[index]!.picks ? '🌳' : status.progress < 0.5 ? '🌱' : '🌿';
-      return `<div class="plot growing">${fruiting ? digUp(index) : ''}
+      return `<div class="plot growing">${digUp(index)}
         <span class="plot-icon">${icon}</span>
         <span class="plot-label">${def.name}</span>
         ${bar(status.progress)}

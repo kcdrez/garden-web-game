@@ -306,11 +306,27 @@ describe('fruit plants', () => {
   });
 
   it('can be dug up to free the plot, but not if that leaves you stuck', () => {
-    const s = planted();
-    expect(ok(removePlant(s, 0, T0 + 1)).plots[0]).toBeNull();
-    const broke: GameState = { ...s, coins: 0, seeds: { ...s.seeds, radish: 0 } };
-    expect(removePlant(broke, 0, T0 + 1).ok).toBe(false);
-    expect(removePlant(ok(plant(newGame(T0), 0, 'radish', T0)), 0, T0).ok).toBe(false); // only fruit plants
+    const picked = ok(harvest(planted(), 0, T0 + F.growMs));
+    const freed = ok(removePlant(picked, 0, T0 + F.growMs + 1));
+    expect(freed.plots[0]).toBeNull();
+    expect(freed.seeds[F.id]).toBe(picked.seeds[F.id]); // picked already: nothing back
+    const broke: GameState = { ...picked, coins: 0, seeds: { ...picked.seeds, radish: 0 } };
+    expect(removePlant(broke, 0, T0 + F.growMs + 1).ok).toBe(false);
+  });
+});
+
+describe('digging up a growing plant (cancel)', () => {
+  it('gives the seed back but not the water', () => {
+    const s = ok(plant(newGame(T0), 0, 'radish', T0));
+    const after = ok(removePlant(s, 0, T0 + 1));
+    expect(after.plots[0]).toBeNull();
+    expect(after.seeds.radish).toBe(s.seeds.radish + 1);
+    expect(waterAt(after, T0 + 1)).toEqual(waterAt(s, T0 + 1));
+  });
+
+  it("won't dig up a ready crop (harvest it instead)", () => {
+    const s = ok(plant(newGame(T0), 0, 'radish', T0));
+    expect(removePlant(s, 0, T0 + PLANTS.radish.growMs).ok).toBe(false);
   });
 });
 

@@ -404,10 +404,16 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  if (PLANTS[plot.plant].kind !== 'fruit') return { ok: false, error: 'Only fruit plants can be dug up.' };
+  const ready = plotStatus(plot, now).kind === 'ready';
+  const fruit = PLANTS[plot.plant].kind === 'fruit';
+  if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
+  // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
+  // the bag as a seed; the water stays in the soil. A fruit plant that's been picked gives nothing back.
+  const seedBack = !ready && !plot.picks;
   const plots = s.plots.slice();
   plots[plotIndex] = null;
-  const after = { ...s, plots };
+  const seeds = seedBack ? { ...s.seeds, [plot.plant]: s.seeds[plot.plant] + 1 } : s.seeds;
+  const after = { ...s, plots, seeds };
   if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
   return { ok: true, state: after };
 }
