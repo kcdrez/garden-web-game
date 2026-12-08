@@ -13,9 +13,7 @@ import {
   researchStatus,
   startResearch,
   buildHive,
-  feedBees,
   hiveStatus,
-  sellFlowers,
   buySeed,
   harvest,
   newGame,
@@ -65,26 +63,18 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
   if (readyIdx >= 0) {
     const id = s.plots[readyIdx]!.plant;
     const value = PLANTS[id].yield * PLANTS[id].sellPrice;
-    if (PLANTS[id].honey !== undefined) return { label: `harvest ${PLANTS[id].name} → basket`, result: harvest(s, readyIdx, now) };
-    return { label: `harvest ${PLANTS[id].name} (+${value})`, result: harvest(s, readyIdx, now), earned: value };
-  }
-
-  // Flowers in the basket: give to the bees while saving up for the next honey purchase (research
-  // or a faster refill) and the hive has room; otherwise sell.
-  const flower = PLANT_IDS.find((id) => s.basket[id] > 0);
-  if (flower) {
-    const hive = hiveStatus(s, now);
-    const queued = hive.kind === 'built' ? hive.queue.reduce((sum, id) => sum + (PLANTS[id].honey ?? 0), 0) : 0;
-    const wantsHoney = s.honey + queued < honeyGoal(s, now);
-    const room = hive.kind === 'built' && wantsHoney ? hive.capacity - hive.queue.length : 0;
-    if (room > 0) {
-      const qty = Math.min(room, s.basket[flower]);
-      const fed = feedBees(s, flower, qty, now);
-      // The game refuses if giving them away would leave you unable to buy seeds: sell instead.
-      if (fed.ok) return { label: `give ${qty} ${PLANTS[flower].name} to bees`, result: fed };
+    // A flower goes to the bees while saving up for the next honey purchase (research or a faster
+    // refill) and the hive has room; otherwise it's sold.
+    if (PLANTS[id].honey !== undefined) {
+      const hive = hiveStatus(s, now);
+      const queued = hive.kind === 'built' ? hive.queue.reduce((sum, q) => sum + (PLANTS[q].honey ?? 0), 0) : 0;
+      if (s.honey + queued < honeyGoal(s, now)) {
+        const fed = harvest(s, readyIdx, now, 'bees');
+        // Refused when the hive is full, or when it would leave you unable to buy seeds.
+        if (fed.ok) return { label: `harvest ${PLANTS[id].name} → bees`, result: fed };
+      }
     }
-    const qty = s.basket[flower];
-    return { label: `sell ${qty} ${PLANTS[flower].name}`, result: sellFlowers(s, flower, qty, now), earned: qty * PLANTS[flower].sellPrice };
+    return { label: `harvest ${PLANTS[id].name} (+${value})`, result: harvest(s, readyIdx, now), earned: value };
   }
 
   // Research has its own slot: start the first available item whenever there's honey for it.

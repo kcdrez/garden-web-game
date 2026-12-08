@@ -28,7 +28,7 @@ export interface PlantDef {
   sellPrice: number;
   /** How many you collect per harvest. */
   yield: number;
-  /** Flowers go to the basket (sell or give to the bees); this is the honey each one makes. */
+  /** Marks a flower: sell it or give it to the bees at harvest; this is the honey each one makes. */
   honey?: number;
   /** Research needed before the seed is sold. */
   research?: ResearchId;

@@ -2,6 +2,7 @@ import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, REFILL_LEVELS, RESEARCH_COMI
 import {
   harvestValue,
   hasResearched,
+  hiveCapacity,
   hiveMsPerFlower,
   hiveStatus,
   isBuilding,
@@ -40,7 +41,7 @@ const bar = (progress: number, cls = '') =>
 
 const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 
-function renderPlot(state: GameState, index: number, now: number, ui: UiState): string {
+function renderPlot(state: GameState, index: number, now: number, ui: UiState, hive: { built: boolean; capacity: number; queue: PlantId[] }): string {
   const status = plotStatus(state.plots[index], now);
   switch (status.kind) {
     case 'empty': {
@@ -62,12 +63,22 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState): 
     }
     case 'ready': {
       const def = PLANTS[status.plant];
-      // Flowers go to the basket, veggies sell straight away: say which (D17, D20).
-      const label = isFlower(def.id) ? 'Pick → 🧺' : `Harvest · +${harvestValue(def.id)} 🪙`;
-      return `<button class="plot ready" data-action="harvest" data-plot="${index}">
+      // The plot shows what you get. Flowers can go to the bees instead, once there's a hive
+      // (KC, 2026-12-08; replaces the basket).
+      if (!isFlower(def.id) || !hive.built) {
+        return `<button class="plot ready" data-action="harvest" data-plot="${index}">
+          <span class="plot-icon bounce">${def.emoji}</span>
+          <span class="plot-label">+${harvestValue(def.id)} 🪙</span>
+        </button>`;
+      }
+      const room = hive.capacity - hive.queue.length >= def.yield;
+      return `<div class="plot ready">
         <span class="plot-icon bounce">${def.emoji}</span>
-        <span class="plot-label">${label}</span>
-      </button>`;
+        <span class="harvest-choice">
+          <button data-action="harvest" data-plot="${index}">+${harvestValue(def.id)} 🪙</button>
+          <button data-action="harvest" data-use="bees" data-plot="${index}"${room ? '' : ' disabled title="The hive is full"'}>+${def.yield * (def.honey ?? 0)} 🍯</button>
+        </span>
+      </div>`;
     }
   }
 }
@@ -132,36 +143,22 @@ export function render(state: GameState, now: number, ui: UiState): string {
     })
     .join('');
 
-  // ---------- Basket strip: where picked flowers wait (D20) ----------
-  const hiveRoom = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
-  const flowers = PLANT_IDS.filter((id) => s.basket[id] > 0);
-  const basket = flowers.length
-    ? `<div class="basket"><span class="basket-icon">🧺</span>${flowers
-        .map((id) => {
-          const def = PLANTS[id];
-          const n = s.basket[id];
-          const give = Math.min(n, hiveRoom);
-          const feed =
-            hive.kind === 'built'
-              ? `<button data-action="feed" data-plant="${id}" data-qty="${give}"${give ? '' : ' disabled'} title="${give ? `${give * (def.honey ?? 0)} 🍯 when the bees are done` : 'The hive is full'}">🐝 ${give ? `Give ${give}` : 'Full'}</button>`
-              : '';
-          return `<span class="basket-item">${def.emoji}<span class="badge">${n}</span>
-            <button data-action="sell-flowers" data-plant="${id}" data-qty="${n}">Sell · +${n * def.sellPrice} 🪙</button>${feed}</span>`;
-        })
-        .join('')}</div>`
-    : '';
-
   // ---------- Tabs ----------
-  const tabs: { id: Tab; label: string; show: boolean }[] = [
-    { id: 'well', label: '🪣 Well', show: true },
-    { id: 'bees', label: '🐝 Bees', show: hiveOpen },
-    { id: 'research', label: '🔬 Research', show: hiveOpen },
-    { id: 'shop', label: '🛒 Shop', show: true },
+  // Every tab shows from the start so you can see what's coming; locked ones are dimmed.
+  const hiveHint = hive.kind === 'locked' ? `After your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest` : '';
+  const tabs: { id: Tab; label: string; open: boolean }[] = [
+    { id: 'well', label: '🪣 Well', open: true },
+    { id: 'bees', label: '🐝 Bees', open: hiveOpen },
+    { id: 'research', label: '🔬 Research', open: hiveOpen },
+    { id: 'shop', label: '🛒 Shop', open: true },
   ];
-  const tab = tabs.find((t) => t.id === ui.tab && t.show) ? ui.tab : 'well';
+  const tab = tabs.find((t) => t.id === ui.tab && t.open) ? ui.tab : 'well';
   const tabBar = tabs
-    .filter((t) => t.show)
-    .map((t) => `<button class="tab${t.id === tab ? ' selected' : ''}" data-action="tab" data-tab="${t.id}">${t.label}</button>`)
+    .map((t) =>
+      t.open
+        ? `<button class="tab${t.id === tab ? ' selected' : ''}" data-action="tab" data-tab="${t.id}">${t.label}</button>`
+        : `<button class="tab locked" disabled title="${hiveHint}">${t.label}</button>`,
+    )
     .join('');
 
   const upgradeButton = (action: string, cost: string, affordable: boolean) =>
@@ -277,8 +274,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <main>
       <section class="garden">
         <div class="seeds">${seedBar}</div>
-        <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui)).join('')}${lockedPlot}${laterPlots}</div>
-        ${basket}
+        <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue })).join('')}${lockedPlot}${laterPlots}</div>
       </section>
 
       <aside>

@@ -24,7 +24,7 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 8;
+  version: 9;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
@@ -37,8 +37,6 @@ export interface GameState {
   /** When the next plot started building, or null if none is being built. */
   plotBuildStartedAt: number | null;
   seeds: Record<PlantId, number>;
-  /** Harvested flowers waiting to be sold or given to the bees (veggies sell straight away). */
-  basket: Record<PlantId, number>;
   /** How many of each plant you've ever harvested (unlocks, later a collection book). */
   harvested: Record<PlantId, number>;
   /**
@@ -58,14 +56,13 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 8,
+    version: 9,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
     well: { level: 0, upgradeStartedAt: null, refillLevel: 0, refillStartedAt: null },
     plotBuildStartedAt: null,
     seeds: { ...counts(0), ...START.seeds },
-    basket: counts(0),
     harvested: counts(0),
     hive: { built: false, buildStartedAt: null, queue: [], since: now },
     research: { done: [], current: null },
@@ -339,7 +336,13 @@ export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantI
   return plant(bought.state, plotIndex, plantId, now);
 }
 
-export function harvest(state: GameState, plotIndex: number, now: number): Result {
+export type HarvestUse = 'sell' | 'bees';
+
+/**
+ * Harvest a ready plot. Everything can be sold; a flower can go to the bees instead, if the hive
+ * has room (choose on the plot, KC 2026-12-08; replaces the basket).
+ */
+export function harvest(state: GameState, plotIndex: number, now: number, use: HarvestUse = 'sell'): Result {
   const s = settle(state, now);
   const status = plotStatus(s.plots[plotIndex] ?? null, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
@@ -348,25 +351,20 @@ export function harvest(state: GameState, plotIndex: number, now: number): Resul
   const plots = s.plots.slice();
   plots[plotIndex] = null;
   const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + def.yield };
-  if (def.honey !== undefined) {
-    // Flowers go to the basket: sell them or give them to the bees (D20).
-    return { ok: true, state: { ...s, plots, harvested, basket: { ...s.basket, [def.id]: s.basket[def.id] + def.yield } } };
-  }
-  // Veggies sell straight away (D17).
-  return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
-}
+  if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
 
-export function sellFlowers(state: GameState, plantId: PlantId, qty: number, now: number): Result {
-  const s = settle(state, now);
-  if (qty < 1 || s.basket[plantId] < qty) return { ok: false, error: 'Not enough in the basket.' };
-  return {
-    ok: true,
-    state: {
-      ...s,
-      coins: s.coins + qty * PLANTS[plantId].sellPrice,
-      basket: { ...s.basket, [plantId]: s.basket[plantId] - qty },
-    },
+  if (def.honey === undefined) return { ok: false, error: 'Bees only want flowers.' };
+  if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
+  if (hiveCapacity(s) - s.hive.queue.length < def.yield) return { ok: false, error: 'The hive is full.' };
+  const after: GameState = {
+    ...s,
+    plots,
+    harvested,
+    hive: { ...s.hive, queue: [...s.hive.queue, ...Array(def.yield).fill(def.id)], since: s.hive.queue.length ? s.hive.since : now },
   };
+  // Honey can't buy seeds, so don't let the last coins' worth go if that would leave you stuck.
+  if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
+  return { ok: true, state: after };
 }
 
 export type HiveStatus =
@@ -385,28 +383,6 @@ export function hiveStatus(state: GameState, now: number): HiveStatus {
   if (doneAt !== null) return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / HIVE.buildMs };
   if (s.harvested[HIVE.unlockAfterHarvesting] < 1) return { kind: 'locked', unlockAfter: HIVE.unlockAfterHarvesting };
   return { kind: 'available', cost: HIVE.cost, buildMs: HIVE.buildMs };
-}
-
-/** Give flowers from the basket to the bees; they join the hive's queue if there's room. */
-export function feedBees(state: GameState, plantId: PlantId, qty: number, now: number): Result {
-  const s = settle(state, now);
-  if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
-  if (PLANTS[plantId].honey === undefined) return { ok: false, error: 'Bees only want flowers.' };
-  if (qty < 1 || s.basket[plantId] < qty) return { ok: false, error: 'Not enough in the basket.' };
-  const room = hiveCapacity(s) - s.hive.queue.length;
-  if (room < qty) return { ok: false, error: room ? `The hive only has room for ${room}.` : 'The hive is full.' };
-  const after: GameState = {
-      ...s,
-      basket: { ...s.basket, [plantId]: s.basket[plantId] - qty },
-      hive: {
-        ...s.hive,
-        queue: [...s.hive.queue, ...Array(qty).fill(plantId)],
-        since: s.hive.queue.length ? s.hive.since : now,
-      },
-  };
-  // Honey can't buy seeds, so don't let the last sellable flowers go if that would leave you stuck.
-  if (isStuck(after, now)) return { ok: false, error: 'Keep a flower to sell, so you can buy seeds!' };
-  return { ok: true, state: after };
 }
 
 export function buildHive(state: GameState, now: number): Result {
@@ -458,9 +434,8 @@ export function sellSeed(state: GameState, plantId: PlantId, now: number): Resul
 export function isStuck(state: GameState, now: number): boolean {
   const s = settle(state, now);
   if (s.plots.some((p) => p !== null)) return false;
-  // Coins plus what you could get back: returned seeds and sold flowers.
-  const liquid =
-    s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice + s.basket[id] * PLANTS[id].sellPrice, 0);
+  // Coins plus what you could get back by returning seeds.
+  const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);
   const next = WELL_LEVELS[s.well.level + 1];
   const upgrading = s.well.upgradeStartedAt !== null;
   const canPlantWith = (capacity: number, money: number) =>

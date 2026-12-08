@@ -4,7 +4,7 @@
 
 import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
 import {
-  startResearch, buildHive, buySeed, feedBees, harvest, isStuck, newGame, plant, sellFlowers, sellSeed, unlockPlot, upgradeRefill, upgradeWell,
+  startResearch, buildHive, buySeed, harvest, isStuck, newGame, plant, sellSeed, unlockPlot, upgradeRefill, upgradeWell,
   type GameState, type Result,
 } from '../src/game/state';
 
@@ -22,13 +22,14 @@ function moves(s: GameState): Move[] {
   const m: Move[] = [];
   s.plots.forEach((p, i) => {
     if (p === null) for (const id of PLANT_IDS) m.push({ label: `plant ${id} in ${i}`, run: (st, t) => plant(st, i, id, t) });
-    else m.push({ label: `harvest ${i}`, run: (st, t) => harvest(st, i, t) });
+    else {
+      m.push({ label: `harvest ${i}`, run: (st, t) => harvest(st, i, t) });
+      m.push({ label: `harvest ${i} → bees`, run: (st, t) => harvest(st, i, t, 'bees') });
+    }
   });
   for (const id of PLANT_IDS) {
     m.push({ label: `buy ${id}`, run: (st, t) => buySeed(st, id, t) });
     m.push({ label: `return ${id}`, run: (st, t) => sellSeed(st, id, t) });
-    m.push({ label: `sell ${id} flowers`, run: (st, t) => sellFlowers(st, id, st.basket[id], t) });
-    m.push({ label: `feed ${id}`, run: (st, t) => feedBees(st, id, 1, t) });
   }
   m.push({ label: 'upgrade well', run: (st, t) => upgradeWell(st, t) });
   m.push({ label: 'upgrade refill', run: (st, t) => upgradeRefill(st, t) });

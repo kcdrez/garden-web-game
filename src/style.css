@@ -49,7 +49,7 @@ header { margin-bottom: 20px; }
   100% { opacity: 0; transform: translate(-50%, 0); }
 }
 
-main { display: grid; grid-template-columns: 1fr 380px; gap: 20px; align-items: start; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
 
 section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
@@ -66,8 +66,8 @@ button.selected { background: var(--green-soft); border-color: var(--green); fon
 button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .chip { border-radius: 999px; }
 
-.plots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-@media (max-width: 760px) { .plots { grid-template-columns: repeat(3, 1fr); } }
+.plots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .plots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .plot-icon { font-size: 2.2rem; }
 .plot {
   aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--soil-dark);
@@ -124,18 +124,14 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 }
 .price { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
 
-/* ---------- Basket strip ---------- */
-.basket {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
-  padding: 10px 12px; border-radius: 12px; background: #f3ead6; border: 1px dashed var(--soil);
-}
-.basket-icon { font-size: 1.4rem; }
-.basket-item { display: inline-flex; align-items: center; gap: 6px; font-size: 1.2rem; }
-.basket-item button { font-size: 0.9rem; }
+/* ---------- Harvest choice on a ready flower ---------- */
+.harvest-choice { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.harvest-choice button { padding: 3px 7px; font-weight: 600; }
 
 /* ---------- Tabs ---------- */
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: -1px; position: relative; }
 .tab { border-radius: 12px 12px 0 0; border-bottom: none; background: transparent; padding: 5px 9px; }
+.tab.locked { opacity: 0.5; }
 .tab.selected { background: var(--panel); border-color: var(--line); font-weight: 600; }
 aside { gap: 0; }
 .tab-body { border-top-left-radius: 0; min-height: 160px; }

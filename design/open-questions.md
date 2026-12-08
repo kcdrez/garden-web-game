@@ -110,8 +110,14 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   there's real art; A converts to it). The seed bar buys and plants in one click (a seed you own is
   used first). Picked flowers wait in a basket strip under the plots, where you sell them or give
   them to the bees. Show state visually instead of with helper text.
-  - **Revisit:** flowers going to the basket while veggies sell straight away is still confusing
-    (#22). The basket strip is a stopgap.
+  - All tabs show from the start; locked ones are dimmed (with a hint) so new players can see
+    what's coming (KC, 2026-12-08).
+- **D24: choose on the plot, no basket (KC, 2026-12-08; closes #22).** A ready plot shows what you
+  get: a veggie shows `+18 🪙`; a flower shows `+6 🪙` and, once the hive is built, `+1 🍯`. The
+  honey button is dimmed when the hive is full; you can sell or leave the flower in the ground.
+  Rejected: everything to a basket (an extra click with no choice, D17; reconsider for trading);
+  a standing "flowers go to" setting (passive, easy to forget). Parked: bees working flowers
+  while they grow (bigger design change, brainstorm later).
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
   only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
@@ -227,8 +233,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     player can plant a 1-water crop each time a unit arrives, so a session never "runs out" (D9).
     Options: accept it (the well still limits how much you earn); keep the fastest refill slower;
     make the cheapest crops cost more water. Not urgent; real play will tell.
-22. **Basket vs. selling straight away is confusing (KC, 2026-12-08).** Flowers go to the basket,
+22. ~~Basket vs. selling straight away~~ → decided, see D24. Originally: **Basket vs. selling straight away is confusing (KC, 2026-12-08).** Flowers go to the basket,
     veggies sell on harvest; even KC wondered "where'd my coins go?" after harvesting a flower.
     Rethink the harvest UX. Circle back after KC tries step 3.
-23. **UI pass (KC, 2026-12-08).** Not polish, but fix the awkward parts. Circle back after KC tries
+23. ~~UI pass~~ → done 2026-12-08 (D23). Originally: **UI pass (KC, 2026-12-08).** Not polish, but fix the awkward parts. Circle back after KC tries
     step 3.
