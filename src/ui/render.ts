@@ -46,11 +46,8 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
   switch (status.kind) {
     case 'empty': {
       const def = PLANTS[ui.selectedSeed];
-      // Say where the seed comes from: one you own (count) or bought on the spot (price).
-      const owned = state.seeds[def.id];
-      const cost = owned > 0 ? `<span class="plot-time"><span class="badge">${owned}</span> owned</span>` : `<span class="plot-time">${def.seedPrice} 🪙</span>`;
       return `<button class="plot empty" data-action="plant" data-plot="${index}">
-        <span class="plot-label">Plant ${def.emoji}</span>${cost}
+        <span class="plot-label">Plant ${def.emoji}</span>
       </button>`;
     }
     case 'growing': {
@@ -98,7 +95,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
   // ---------- Currency bar ----------
   // A thin bar under the water number shows progress to the next unit (no text, so nothing jumps).
   const waterProgress = water.nextInMs === null ? 1 : 1 - water.nextInMs / refill.msPerWater;
-  const waterTitle = water.nextInMs === null ? 'The well is full' : `+1 💧 in ${formatDuration(water.nextInMs)}`;
+  const waterTip = `Water: each crop needs some. ${water.nextInMs === null ? 'The well is full.' : `+1 in ${formatDuration(water.nextInMs)}`}`;
 
   // ---------- Seed bar: pick a seed, then tap a plot (buys one if you have none) ----------
   const unlocked = (id: PlantId) => !PLANTS[id].research || hasResearched(s, PLANTS[id].research!);
@@ -109,7 +106,8 @@ export function render(state: GameState, now: number, ui: UiState): string {
       const tooBig = def.waterCost > water.capacity;
       const canGet = owned > 0 || (!tooBig && s.coins >= def.seedPrice);
       const cls = ['chip', id === ui.selectedSeed ? 'selected' : '', canGet ? '' : 'dim'].join(' ');
-      const tag = owned > 0 ? `<span class="badge">${owned}</span>` : `<span class="price">${def.seedPrice}🪙</span>`;
+      // The price always shows; seeds you own are a badge on the corner (used before buying more).
+      const tag = `<span class="price">${def.seedPrice}🪙</span>${owned > 0 ? `<span class="badge corner">${owned}</span>` : ''}`;
       const title = `${def.name}: ${def.waterCost} 💧, ${formatDuration(def.growMs)}, sells for ${harvestValue(id)} 🪙${tooBig ? ' (needs a bigger well)' : ''}`;
       return `<button class="${cls}" data-action="select" data-plant="${id}" title="${title}">${def.emoji}${tag}</button>`;
     })
@@ -278,10 +276,10 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <header>
       <h1>🌼 My Garden</h1>
       <div class="resources">
-        <span class="res water" title="${waterTitle}">💧 <span class="num">${water.amount}/${water.capacity}</span>
+        <span class="res water" data-tip="${waterTip}">💧 <span class="num">${water.amount}/${water.capacity}</span>
           <span class="res-bar"><span style="width:${(waterProgress * 100).toFixed(1)}%"></span></span></span>
-        <span class="res" title="Coins">🪙 <span class="num">${s.coins}</span></span>
-        ${hiveOpen || s.honey > 0 ? `<span class="res" title="Honey">🍯 <span class="num">${s.honey}</span></span>` : ''}
+        <span class="res" data-tip="Coins: for seeds, plots and upgrades">🪙 <span class="num">${s.coins}</span></span>
+        ${hiveOpen || s.honey > 0 ? `<span class="res" data-tip="Honey: from the bees, for research and a faster well">🍯 <span class="num">${s.honey}</span></span>` : ''}
       </div>
     </header>
 

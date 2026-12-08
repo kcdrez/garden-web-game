@@ -28,7 +28,15 @@ header { display: flex; justify-content: space-between; align-items: center; fle
 .res {
   position: relative; display: inline-flex; align-items: center; gap: 6px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
-  padding: 6px 14px; font-weight: 600; min-width: 92px; overflow: hidden;
+  padding: 6px 14px; font-weight: 600; min-width: 92px;
+}
+.res .num { margin-left: 4px; }
+/* CSS tooltips: native title tooltips vanish because the page redraws every second. */
+[data-tip] { position: relative; cursor: default; }
+[data-tip]:hover::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 20;
+  white-space: nowrap; padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 500;
+  background: var(--ink); color: #fff; pointer-events: none;
 }
 .res.water { min-width: 128px; }
 .res .num { font-variant-numeric: tabular-nums; }
@@ -116,7 +124,7 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 #app { padding-bottom: 80px; }
 
 /* ---------- Seed bar ---------- */
-.chip { display: inline-flex; align-items: center; gap: 3px; font-size: 1.1rem; padding: 3px 8px; }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 3px; font-size: 1.1rem; padding: 3px 8px; }
 .chip.dim { opacity: 0.45; }
 .badge {
   display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 999px; text-align: center;
@@ -164,3 +172,5 @@ aside { gap: 0; }
 .shop-name { font-weight: 600; white-space: nowrap; }
 .shop-buttons { display: flex; gap: 4px; justify-content: flex-end; }
 .shop-stats { grid-column: 1 / -1; white-space: nowrap; }
+
+.badge.corner { position: absolute; top: -6px; right: -6px; }
