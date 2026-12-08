@@ -142,6 +142,15 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   store); Water lore replaces the well's refill building path. Rejected: static items only (runs out; honey piles up);
   leveled % bonuses only (player math, passive, tends to a solved order).
 
+- **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
+  Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
+  longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
+  hive and later fruit trees are our "mines" (passive production), so play shifts from replanting
+  to checking in. **Short crops are weakened relatively, never directly** (no nerfs: losing value
+  feels like punishment, and the radish is the anti-stuck seed). Main lever: Water lore makes
+  batches bigger and less frequent (e.g., +5/15m early, +40/2h later), so long crops become the
+  best use of water. Others: valuable plots (trees, herbs), Almanac unlocks that favor long things.
+
 ## Open (from the brainstorm)
 1. Which endgame goals to prioritize.
 2. Neighborhood size, and how inactive neighbors get refreshed.
