@@ -117,6 +117,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <footer class="dev">
       <span class="muted">Dev time:</span>
       ${[1, 60, 600].map(speedBtn).join('')}
+      <button data-action="skip" data-ms="${60_000}">+1m</button>
       <button data-action="skip" data-ms="${5 * 60_000}">+5m</button>
       <button data-action="skip" data-ms="${60 * 60_000}">+1h</button>
       <button data-action="reset" class="danger">Reset game</button>
