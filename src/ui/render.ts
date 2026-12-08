@@ -1,5 +1,5 @@
 import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId } from '../game/content';
-import { nextPlotCost, plotStatus, waterAt, wellStatus, type GameState } from '../game/state';
+import { harvestValue, nextPlotCost, plotStatus, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -41,7 +41,7 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState): 
       const def = PLANTS[status.plant];
       return `<button class="plot ready" data-action="harvest" data-plot="${index}">
         <span class="plot-icon bounce">${def.emoji}</span>
-        <span class="plot-label">Harvest!</span>
+        <span class="plot-label">Harvest · +${harvestValue(def.id)} 🪙</span>
       </button>`;
     }
   }
@@ -60,21 +60,6 @@ export function render(state: GameState, now: number, ui: UiState): string {
     </button>`;
   }).join('');
 
-  const basketItems = PLANT_IDS.filter((id) => state.basket[id] > 0);
-  const basket = basketItems.length
-    ? basketItems
-        .map((id) => {
-          const def = PLANTS[id];
-          return `<div class="row">
-            <span>${def.emoji} × ${state.basket[id]}</span>
-            <span class="muted">${def.sellPrice} 🪙 each</span>
-            <button data-action="sell" data-plant="${id}" data-qty="1">Sell 1</button>
-            <button data-action="sell" data-plant="${id}" data-qty="${state.basket[id]}">Sell all</button>
-          </div>`;
-        })
-        .join('')
-    : `<p class="muted">Empty. Harvest something!</p>`;
-
   const shop = PLANT_IDS.map((id) => {
     const def = PLANTS[id];
     const tooBig = def.waterCost > water.capacity;
@@ -82,7 +67,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     const buyLabel = tooBig ? `Needs a bigger well (${def.waterCost} 💧)` : `Buy seed · ${def.seedPrice} 🪙`;
     return `<div class="row">
       <span class="stack">${def.emoji} ${def.name}
-        <span class="muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · yields ${def.yield}</span></span>
+        <span class="muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · sells for ${harvestValue(id)} 🪙</span></span>
       ${state.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">Return · +${def.seedPrice} 🪙</button>` : ''}
       <button data-action="buy" data-plant="${id}"${disabled}>${buyLabel}</button>
     </div>`;
@@ -136,7 +121,6 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
       <aside>
         <section><h2>🪣 Well</h2>${wellBody}</section>
-        <section><h2>🧺 Basket</h2>${basket}</section>
         <section><h2>🛒 Seed shop</h2>${shop}</section>
       </aside>
     </main>

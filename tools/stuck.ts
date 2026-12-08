@@ -4,7 +4,7 @@
 
 import { PLANTS, PLANT_IDS } from '../src/game/content';
 import {
-  buySeed, harvest, isStuck, newGame, plant, sell, sellSeed, unlockPlot, upgradeWell,
+  buySeed, harvest, isStuck, newGame, plant, sellSeed, unlockPlot, upgradeWell,
   type GameState, type Result,
 } from '../src/game/state';
 
@@ -27,7 +27,6 @@ function moves(s: GameState): Move[] {
   for (const id of PLANT_IDS) {
     m.push({ label: `buy ${id}`, run: (st, t) => buySeed(st, id, t) });
     m.push({ label: `return ${id}`, run: (st, t) => sellSeed(st, id, t) });
-    m.push({ label: `sell ${id}`, run: (st, t) => sell(st, id, st.basket[id], t) });
   }
   m.push({ label: 'upgrade well', run: (st, t) => upgradeWell(st, t) });
   m.push({ label: 'unlock plot', run: (st, t) => unlockPlot(st, t) });

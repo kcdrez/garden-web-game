@@ -66,6 +66,8 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   the refill is slow enough that no crop pays for itself in water during a session.
 - **D16: cancel on nearly everything** (KC, 2026-12-08). Cancelling a planted crop forfeits the
   seed. Refund rules for other cancels (e.g. a well upgrade in progress) not decided yet. Not built.
+- **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
+  only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
 - **Parked: plants as friends / plant personalities.** May show up only in animation; personality
   traits are far down the road. Don't raise it again until KC does. (Closes #11 for now.)
@@ -121,3 +123,20 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - Decided 2026-12-08: there is always a seed that costs 1 coin (not free): the radish.
       Rejected: a free seed (risks becoming the money printer).
     - Result: `npm run stuck` finds no dead ends in 50,000 random sessions. Resolved.
+17. **Harvest uses (ideas to consider later, as the game grows; KC 2026-12-08).** Each would
+    bring the basket back, since harvest would hold a choice:
+    - **Flowers feed the beehive** (sell for coins, or give to the bees for honey). KC is
+      leaning towards this one as the first second use; not now, to keep things simple. Gives
+      flowers their own identity (D14).
+    - **Orders / requests** from the master gardener or neighbors (e.g. "3 carrots"), paying more
+      than the market or something special. Short-term goals; later ties to neighbors.
+    - **Seed saving for rare plants** (keep one as seed vs. sell), mainly for hybrids and other
+      seeds you can't buy. For shop seeds it's a near-pointless choice. Already in the brainstorm
+      research list.
+    - **Gifts / helping neighbors** with harvest: friendship or a hybrid chance. Needs neighbors.
+    - **Compost:** extra harvest into fertilizer (faster growth or bigger yield). Brainstorm left
+      compost as optional.
+    - **Collection book:** first harvest of each plant fills a page. A goal, not a choice.
+    - **Cooking / combining** veggies into dishes worth more. Big system; later, if ever.
+    - Rejected for now: **changing market prices** (sell now or wait). Math-heavy; pushes
+      optimizing over cozy.

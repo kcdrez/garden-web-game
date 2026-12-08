@@ -8,7 +8,6 @@ import {
   plant,
   isStuck,
   plotStatus,
-  sell,
   sellSeed,
   unlockPlot,
   upgradeWell,
@@ -67,22 +66,17 @@ describe('planting and growing', () => {
   });
 });
 
-describe('harvest, sell, buy', () => {
-  it('harvests only when ready, into the basket', () => {
+describe('harvest and buy', () => {
+  it('harvests only when ready, selling straight away', () => {
     const s = ok(plant(newGame(T0), 0, 'radish', T0));
     expect(harvest(s, 0, T0 + 1).ok).toBe(false);
     const h = ok(harvest(s, 0, T0 + PLANTS.radish.growMs));
     expect(h.plots[0]).toBeNull();
-    expect(h.basket.radish).toBe(PLANTS.radish.yield);
+    expect(h.coins).toBe(START.coins + PLANTS.radish.yield * PLANTS.radish.sellPrice);
   });
 
-  it('sells from the basket for coins and buys seeds with coins', () => {
-    let s = newGame(T0);
-    s = { ...s, basket: { ...s.basket, carrot: 3 } };
-    s = ok(sell(s, 'carrot', 2, T0));
-    expect(s.coins).toBe(START.coins + 2 * PLANTS.carrot.sellPrice);
-    expect(sell(s, 'carrot', 2, T0).ok).toBe(false);
-    s = ok(buySeed(rich(s), 'sunflower', T0));
+  it('buys seeds with coins', () => {
+    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
     expect(s.seeds.sunflower).toBe(1);
     expect(buySeed({ ...s, coins: 0 }, 'sunflower', T0).ok).toBe(false);
   });

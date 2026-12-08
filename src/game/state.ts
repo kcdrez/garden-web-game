@@ -11,13 +11,12 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 3;
+  version: 4;
   coins: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
   water: { amount: number; updatedAt: number };
   well: { level: number; upgradeStartedAt: number | null };
   seeds: Record<PlantId, number>;
-  basket: Record<PlantId, number>;
   plots: (Plot | null)[];
 }
 
@@ -28,12 +27,11 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 3,
+    version: 4,
     coins: START.coins,
     water: { amount: WELL_LEVELS[0].capacity, updatedAt: now },
     well: { level: 0, upgradeStartedAt: null },
     seeds: { ...counts(0), ...START.seeds },
-    basket: counts(0),
     plots: Array.from({ length: START.plots }, () => null),
   };
 }
@@ -166,21 +164,14 @@ export function harvest(state: GameState, plotIndex: number, now: number): Resul
   plots[plotIndex] = null;
   return {
     ok: true,
-    state: { ...s, plots, basket: { ...s.basket, [def.id]: s.basket[def.id] + def.yield } },
+    // Harvest sells straight away: the basket returns once harvest has a second use (#17).
+    state: { ...s, plots, coins: s.coins + harvestValue(def.id) },
   };
 }
 
-export function sell(state: GameState, plantId: PlantId, qty: number, now: number): Result {
-  const s = settle(state, now);
-  if (qty < 1 || s.basket[plantId] < qty) return { ok: false, error: 'Not enough in the basket.' };
-  return {
-    ok: true,
-    state: {
-      ...s,
-      coins: s.coins + qty * PLANTS[plantId].sellPrice,
-      basket: { ...s.basket, [plantId]: s.basket[plantId] - qty },
-    },
-  };
+/** Coins one harvest of this plant is worth. */
+export function harvestValue(plantId: PlantId): number {
+  return PLANTS[plantId].yield * PLANTS[plantId].sellPrice;
 }
 
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
@@ -209,14 +200,13 @@ export function sellSeed(state: GameState, plantId: PlantId, now: number): Resul
 }
 
 /**
- * True when the player can never plant again: nothing growing, ready or in the basket, and no
+ * True when the player can never plant again: nothing growing or ready, and no
  * seed they own or could afford (counting full-price seed returns) fits in the well, even
  * after an upgrade that's running or affordable. Waiting for water doesn't count as stuck.
  */
 export function isStuck(state: GameState, now: number): boolean {
   const s = settle(state, now);
   if (s.plots.some((p) => p !== null)) return false;
-  if (PLANT_IDS.some((id) => s.basket[id] > 0)) return false;
   const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);
   const next = WELL_LEVELS[s.well.level + 1];
   const upgrading = s.well.upgradeStartedAt !== null;

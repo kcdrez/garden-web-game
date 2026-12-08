@@ -1,6 +1,6 @@
 // First-session simulator (design D8/D9, open question #15). Run: npm run sim
 //
-// Plays an eager new player with the real game rules: each moment they harvest, sell, buy any
+// Plays an eager new player with the real game rules: each moment they harvest, buy any
 // upgrade they can afford, then plant the newest seed they can (buying it if needed). Each click
 // takes THINK_MS. When nothing is possible they wait for the next event (crop ready, water,
 // upgrade done). If the next event is more than IDLE_LIMIT_MS away, the session ends: the
@@ -14,7 +14,6 @@ import {
   nextPlotCost,
   plant,
   plotStatus,
-  sell,
   unlockPlot,
   upgradeWell,
   waterAt,
@@ -37,12 +36,9 @@ type Action = { label: string; result: Result };
 /** The first action the player would take now, or null if there's nothing to do. */
 function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | null {
   const readyIdx = s.plots.findIndex((p) => plotStatus(p, now).kind === 'ready');
-  if (readyIdx >= 0) return { label: `harvest ${PLANTS[s.plots[readyIdx]!.plant].name}`, result: harvest(s, readyIdx, now) };
-
-  const toSell = PLANT_IDS.find((id) => s.basket[id] > 0);
-  if (toSell) {
-    const qty = s.basket[toSell];
-    return { label: `sell ${qty} ${PLANTS[toSell].name} (+${qty * PLANTS[toSell].sellPrice})`, result: sell(s, toSell, qty, now) };
+  if (readyIdx >= 0) {
+    const id = s.plots[readyIdx]!.plant;
+    return { label: `harvest ${PLANTS[id].name} (+${PLANTS[id].yield * PLANTS[id].sellPrice})`, result: harvest(s, readyIdx, now) };
   }
 
   const up = upgradeWell(s, now);

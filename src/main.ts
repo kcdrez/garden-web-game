@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
-import { buySeed, harvest, plant, sell, sellSeed, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buySeed, harvest, harvestValue, plant, sellSeed, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -46,12 +46,9 @@ root.addEventListener('pointerdown', (e) => {
       break;
     case 'harvest': {
       const p = state.plots[Number(plot)];
-      apply(harvest(state, Number(plot), now), p ? `Harvested ${PLANTS[p.plant].emoji} into the basket.` : '');
+      apply(harvest(state, Number(plot), now), p ? `Harvested ${PLANTS[p.plant].emoji}: +${harvestValue(p.plant)} 🪙` : '');
       break;
     }
-    case 'sell':
-      if (isPlant(plantId)) apply(sell(state, plantId, Number(el.dataset.qty), now), 'Sold!');
-      break;
     case 'buy':
       if (isPlant(plantId)) {
         apply(buySeed(state, plantId, now), `Bought a ${PLANTS[plantId].name} seed.`);
