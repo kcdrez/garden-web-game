@@ -186,6 +186,10 @@ export function sell(state: GameState, plantId: PlantId, qty: number, now: numbe
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
+  const capacity = WELL_LEVELS[s.well.level].capacity;
+  if (def.waterCost > capacity) {
+    return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${capacity}.` };
+  }
   if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough coins.' };
   return {
     ok: true,

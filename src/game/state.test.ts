@@ -82,9 +82,9 @@ describe('harvest, sell, buy', () => {
     s = ok(sell(s, 'carrot', 2, T0));
     expect(s.coins).toBe(START.coins + 2 * PLANTS.carrot.sellPrice);
     expect(sell(s, 'carrot', 2, T0).ok).toBe(false);
-    s = ok(buySeed(rich(s), 'carrot', T0));
-    expect(s.seeds.carrot).toBe(1);
-    expect(buySeed({ ...s, coins: 0 }, 'carrot', T0).ok).toBe(false);
+    s = ok(buySeed(rich(s), 'sunflower', T0));
+    expect(s.seeds.sunflower).toBe(1);
+    expect(buySeed({ ...s, coins: 0 }, 'sunflower', T0).ok).toBe(false);
   });
 });
 
@@ -97,11 +97,12 @@ describe('well refill', () => {
   });
 
   it('keeps partial refill progress when water is spent', () => {
-    const s: GameState = { ...newGame(T0), water: { amount: 2, updatedAt: T0 } };
+    // Start below capacity so the refill timer is running.
+    const s: GameState = { ...newGame(T0), water: { amount: L0.capacity - 1, updatedAt: T0 } };
     const now = T0 + L0.msPerWater / 2;
     const after = ok(plant(s, 0, 'radish', now));
-    expect(waterAt(after, now).amount).toBe(1);
-    expect(waterAt(after, now + L0.msPerWater / 2).amount).toBe(2);
+    expect(waterAt(after, now).amount).toBe(L0.capacity - 2);
+    expect(waterAt(after, now + L0.msPerWater / 2).amount).toBe(L0.capacity - 1);
   });
 
   it('starts refilling from the moment a full well is used', () => {
@@ -155,11 +156,11 @@ describe('plots', () => {
 
 describe('seed returns and stuck detection', () => {
   it('returns an unplanted seed at full price', () => {
-    let s = ok(buySeed(rich(newGame(T0)), 'carrot', T0));
-    s = ok(sellSeed(s, 'carrot', T0));
+    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
+    s = ok(sellSeed(s, 'sunflower', T0));
     expect(s.coins).toBe(1000);
-    expect(s.seeds.carrot).toBe(0);
-    expect(sellSeed(s, 'carrot', T0).ok).toBe(false);
+    expect(s.seeds.sunflower).toBe(0);
+    expect(sellSeed(s, 'sunflower', T0).ok).toBe(false);
   });
 
   it('is not stuck at the start, or while anything grows', () => {
@@ -175,6 +176,15 @@ describe('seed returns and stuck detection', () => {
       ...Object.values(PLANTS).filter((p) => p.waterCost <= L0.capacity).map((p) => p.seedPrice),
     );
     expect(isStuck(s, T0)).toBe(PLANTS.carrot.seedPrice < cheapestPlantable && PLANTS.carrot.seedPrice < L1.cost);
+  });
+});
+
+describe('capacity gate at the shop', () => {
+  it("won't sell a seed the well can't hold", () => {
+    const r = buySeed(rich(newGame(T0)), 'carrot', T0);
+    expect(PLANTS.carrot.waterCost).toBeGreaterThan(L0.capacity);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/only holds/);
   });
 });
 

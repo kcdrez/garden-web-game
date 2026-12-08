@@ -1,11 +1,10 @@
-// First-session path simulator (design D8/D9, open question #15).
-// Plays the recommended path with the real game rules and prints a timeline, so we can see
-// whether each step is affordable when reached and whether water, coins and plots run out
-// together. Run: npm run sim
+// First-session simulator (design D8/D9, open question #15). Run: npm run sim
 //
-// Model: each click takes THINK_MS. A step that isn't possible yet waits (1s steps) until it is.
-// After the straight path, a policy fills empty plots until the player has had nothing to do
-// for IDLE_LIMIT_MS: that's where the session ends and the player leaves.
+// Plays an eager new player with the real game rules: each moment they harvest, sell, buy any
+// upgrade they can afford, then plant the newest seed they can (buying it if needed). Each click
+// takes THINK_MS. When nothing is possible they wait for the next event (crop ready, water,
+// upgrade done). If the next event is more than IDLE_LIMIT_MS away, the session ends: the
+// player leaves with timers running. Two policies compare the step-6 choice.
 
 import { PLANTS, PLANT_IDS, type PlantId } from '../src/game/content';
 import {
@@ -24,197 +23,108 @@ import {
   type Result,
 } from '../src/game/state';
 
-const THINK_MS = 3_000;
+const THINK_MS = 2_000;
 const IDLE_LIMIT_MS = 60_000;
-const MAX_WAIT_MS = 30 * 60_000;
-/** Stop open play here; reaching it means the session never ran out (fails D9). */
-const SESSION_CAP_MS = 20 * 60_000;
-
-type Step = { label: string; run: (s: GameState, now: number) => Result };
+const SESSION_CAP_MS = 30 * 60_000;
 
 const fmt = (ms: number) => {
   const s = Math.round(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-class Sim {
-  state: GameState;
-  now = 0;
-  longestWait = { ms: 0, before: '' };
-  constructor() {
-    this.state = newGame(0);
+type Action = { label: string; result: Result };
+
+/** The first action the player would take now, or null if there's nothing to do. */
+function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | null {
+  const readyIdx = s.plots.findIndex((p) => plotStatus(p, now).kind === 'ready');
+  if (readyIdx >= 0) return { label: `harvest ${PLANTS[s.plots[readyIdx]!.plant].name}`, result: harvest(s, readyIdx, now) };
+
+  const toSell = PLANT_IDS.find((id) => s.basket[id] > 0);
+  if (toSell) {
+    const qty = s.basket[toSell];
+    return { label: `sell ${qty} ${PLANTS[toSell].name} (+${qty * PLANTS[toSell].sellPrice})`, result: sell(s, toSell, qty, now) };
   }
 
-  row(label: string, waitedMs: number) {
-    const w = waterAt(this.state, this.now);
-    const free = this.state.plots.filter((p) => p === null).length;
-    const wait = waitedMs >= 1000 ? `waited ${fmt(waitedMs)}` : '';
-    console.log(
-      `${fmt(this.now).padStart(5)}  ${label.padEnd(34)} 🪙${String(this.state.coins).padStart(4)}  💧${w.amount}/${w.capacity}  ` +
-        `plots ${free}/${this.state.plots.length} free  ${wait}`,
-    );
-    if (waitedMs > this.longestWait.ms) this.longestWait = { ms: waitedMs, before: label };
-  }
-
-  /** Try now; if impossible, wait in 1s steps (up to `limit`). Returns false if it never worked. */
-  do(step: Step, limit = MAX_WAIT_MS): boolean {
-    const start = this.now;
-    for (let t = this.now; t <= start + limit; t += 1000) {
-      const r = step.run(this.state, t);
-      if (r.ok) {
-        this.now = t;
-        this.state = r.state;
-        this.row(step.label, t - start);
-        this.now += THINK_MS;
-        return true;
+  const up = upgradeWell(s, now);
+  if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up };
+  const free = s.plots.indexOf(null);
+  if (free >= 0) {
+    // Newest seed first; fall back to cheaper ones.
+    for (const id of [...allowed].reverse()) {
+      if (s.seeds[id] > 0) {
+        const r = plant(s, free, id, now);
+        if (r.ok) return { label: `plant ${PLANTS[id].name}`, result: r };
+      } else {
+        const b = buySeed(s, id, now);
+        if (b.ok && plant(b.state, free, id, now).ok) return { label: `buy ${PLANTS[id].name} seed`, result: b };
       }
     }
-    return false;
   }
+  const unlock = unlockPlot(s, now);
+  if (unlock.ok) return { label: `UNLOCK PLOT ${s.plots.length + 1}`, result: unlock };
+  return null;
 }
 
-// ---------- Step helpers ----------
-
-const plantIn = (id: PlantId): Step => ({
-  label: `plant ${PLANTS[id].name}`,
-  run: (s, now) => {
-    const i = s.plots.indexOf(null);
-    return i < 0 ? { ok: false, error: 'no free plot' } : plant(s, i, id, now);
-  },
-});
-const buy = (id: PlantId): Step => ({ label: `buy ${PLANTS[id].name} seed`, run: (s, now) => buySeed(s, id, now) });
-const harvestAll: Step = {
-  label: 'harvest everything ready, sell all',
-  run: (s, now) => {
-    let cur = s;
-    let any = false;
-    cur.plots.forEach((p, i) => {
-      if (plotStatus(p, now).kind === 'ready') {
-        const r = harvest(cur, i, now);
-        if (r.ok) ((cur = r.state), (any = true));
-      }
-    });
-    if (!any) return { ok: false, error: 'nothing ready' };
-    for (const id of PLANT_IDS) {
-      if (cur.basket[id] > 0) {
-        const r = sell(cur, id, cur.basket[id], now);
-        if (r.ok) cur = r.state;
-      }
-    }
-    return { ok: true, state: cur };
-  },
-};
-const upgrade: Step = { label: 'upgrade well', run: (s, now) => upgradeWell(s, now) };
-const unlock: Step = { label: 'unlock plot', run: (s, now) => unlockPlot(s, now) };
-
-// ---------- The straight path (D8) ----------
-
-function straightPath(sim: Sim) {
-  const steps: Step[] = [
-    plantIn('radish'),
-    harvestAll,
-    buy('sunflower'),
-    plantIn('sunflower'),
-    harvestAll,
-    buy('carrot'),
-    upgrade,
-    plantIn('carrot'),
-    harvestAll,
-    unlock,
-  ];
-  for (const step of steps) {
-    if (!sim.do(step)) {
-      console.log(`  ✗ STUCK: "${step.label}" never became possible.`);
-      return false;
-    }
+/** Time of the next thing that could change what's possible. */
+function nextEvent(s: GameState, now: number): number | null {
+  const times: number[] = [];
+  for (const p of s.plots) {
+    const st = plotStatus(p, now);
+    if (st.kind === 'growing') times.push(now + st.remainingMs);
   }
-  return true;
+  const w = waterAt(s, now);
+  if (w.nextInMs !== null) times.push(now + w.nextInMs);
+  const well = wellStatus(s, now);
+  if (well.kind === 'upgrading') times.push(now + well.remainingMs);
+  return times.length ? Math.min(...times) : null;
 }
 
-// ---------- Step 6 onward: fill plots by a policy until idle ----------
+function run(name: string, allowed: PlantId[]) {
+  console.log(`\n=== ${name} ===`);
+  let s = newGame(0);
+  let now = 0;
+  let lastActionAt = 0;
+  const waits: { ms: number; at: number }[] = [];
+  const firstPlanted: Partial<Record<PlantId, number>> = {};
 
-function openPlay(sim: Sim, preference: PlantId[]) {
   for (;;) {
-    if (sim.now >= SESSION_CAP_MS) {
-      console.log(`  ⚠ Still busy at ${fmt(SESSION_CAP_MS)}: this loop never runs out (fails D9).`);
-      return;
+    if (now >= SESSION_CAP_MS) {
+      console.log(`  ⚠ still busy at ${fmt(SESSION_CAP_MS)}: never runs out (fails D9)`);
+      break;
     }
-    // One "turn": harvest, then fill every empty plot with the first seed that works.
-    const turn: Step = {
-      label: 'turn',
-      run: (s, now) => {
-        let cur = s;
-        let any = false;
-        const h = harvestAll.run(cur, now);
-        if (h.ok) ((cur = h.state), (any = true));
-        for (let i = cur.plots.indexOf(null); i >= 0; i = cur.plots.indexOf(null)) {
-          let planted = false;
-          for (const id of preference) {
-            const withSeed = cur.seeds[id] > 0 ? { ok: true as const, state: cur } : buySeed(cur, id, now);
-            if (!withSeed.ok) continue;
-            const p = plant(withSeed.state, i, id, now);
-            if (p.ok) {
-              cur = p.state;
-              planted = any = true;
-              break;
-            }
-          }
-          if (!planted) break;
-        }
-        return any ? { ok: true, state: cur } : { ok: false, error: 'nothing to do' };
-      },
-    };
-    const before = JSON.stringify(sim.state);
-    if (!sim.do({ ...turn, label: describeTurn(sim, turn) }, IDLE_LIMIT_MS)) break;
-    if (JSON.stringify(sim.state) === before) break;
-  }
-}
-
-function describeTurn(sim: Sim, turn: Step): string {
-  // Peek at what the turn will do once possible, for a readable label.
-  for (let t = sim.now; t <= sim.now + IDLE_LIMIT_MS; t += 1000) {
-    const r = turn.run(sim.state, t);
-    if (r.ok) {
-      const planted = r.state.plots
-        .map((p, i) => (p && sim.state.plots[i] !== p && p.plantedAt === t ? PLANTS[p.plant].name : null))
-        .filter(Boolean);
-      const harvested = sim.state.plots.some((p, i) => p && r.state.plots[i] !== p);
-      return [harvested ? 'harvest+sell' : '', planted.length ? `plant ${planted.join(', ')}` : '']
-        .filter(Boolean)
-        .join(', ');
+    const a = nextAction(s, now, allowed);
+    if (a && a.result.ok) {
+      const waited = now - lastActionAt;
+      if (waited >= 1000) waits.push({ ms: waited, at: now });
+      s = a.result.state;
+      const w = waterAt(s, now);
+      const free = s.plots.filter((p) => p === null).length;
+      console.log(
+        `${fmt(now).padStart(5)}  ${a.label.padEnd(30)} 🪙${String(s.coins).padStart(4)}  💧${w.amount}/${w.capacity}  ` +
+          `plots ${s.plots.length - free}/${s.plots.length} used${waited >= 1000 ? `   (waited ${fmt(waited)})` : ''}`,
+      );
+      for (const id of PLANT_IDS) if (a.label === `plant ${PLANTS[id].name}` && firstPlanted[id] === undefined) firstPlanted[id] = now;
+      now += THINK_MS;
+      lastActionAt = now;
+      continue;
     }
+    const t = nextEvent(s, now);
+    if (t === null || t - now > IDLE_LIMIT_MS) break;
+    now = t;
   }
-  return 'turn';
-}
 
-function summary(sim: Sim) {
-  const s = sim.state;
-  const w = waterAt(s, sim.now);
+  // Summary
+  const w = waterAt(s, now);
   const free = s.plots.filter((p) => p === null).length;
-  const cheapestSeed = Math.min(...PLANT_IDS.map((id) => PLANTS[id].seedPrice));
-  const cheapestWater = Math.min(...PLANT_IDS.map((id) => PLANTS[id].waterCost));
-  const readyIn = s.plots
-    .map((p) => plotStatus(p, sim.now))
-    .map((st) => (st.kind === 'growing' ? st.remainingMs : st.kind === 'ready' ? 0 : Infinity));
-  const well = wellStatus(s, sim.now);
-  console.log(`\n  Session ends at ${fmt(sim.now)}${sim.now >= SESSION_CAP_MS ? ' (cap hit)' : ` (nothing to do for ${IDLE_LIMIT_MS / 1000}s)`}.`);
-  console.log(`  Coins ${s.coins} (cheapest seed ${cheapestSeed}) → ${s.coins < cheapestSeed ? 'OUT' : 'left over'}`);
-  console.log(`  Water ${w.amount}/${w.capacity} (cheapest plant ${cheapestWater}) → ${w.amount < cheapestWater ? 'OUT' : 'left over'}`);
-  console.log(`  Free plots ${free}/${s.plots.length} → ${free === 0 ? 'OUT' : 'left over'}`);
-  console.log(`  Next plot unlock costs ${nextPlotCost(s) ?? '-'}; well: ${well.kind === 'idle' && well.next ? `next upgrade ${well.next.cost}` : well.kind}`);
-  console.log(`  Next harvest in ${fmt(Math.min(...readyIn))}, last in ${fmt(Math.max(...readyIn.filter(Number.isFinite)))}`);
-  console.log(`  Longest wait: ${fmt(sim.longestWait.ms)} before "${sim.longestWait.before}"`);
+  const growing = s.plots.map((p) => plotStatus(p, now)).filter((st) => st.kind === 'growing');
+  const longest = waits.reduce((m, x) => (x.ms > m.ms ? x : m), { ms: 0, at: 0 });
+  const firstLong = waits.find((x) => x.ms >= 30_000);
+  console.log(`\n  Session ends at ${fmt(now)}.`);
+  console.log(`  Left: 🪙${s.coins}, 💧${w.amount}/${w.capacity}, ${free} free plot(s), well level ${s.well.level + 1}, next plot ${nextPlotCost(s) ?? '-'}🪙`);
+  console.log(`  Growing when you leave: ${growing.map((g) => (g.kind === 'growing' ? `${PLANTS[g.plant].name} (${fmt(g.remainingMs)})` : '')).join(', ') || 'nothing'}`);
+  console.log(`  First planted: ${PLANT_IDS.map((id) => `${PLANTS[id].name} ${firstPlanted[id] !== undefined ? fmt(firstPlanted[id]!) : '-'}`).join(', ')}`);
+  console.log(`  First wait ≥30s: ${firstLong ? `${fmt(firstLong.ms)} ending at ${fmt(firstLong.at)}` : 'none'}; longest wait ${fmt(longest.ms)} ending at ${fmt(longest.at)}`);
 }
 
-for (const [name, pref] of [
-  ['FAST (sunflowers)', ['sunflower'] as PlantId[]],
-  ['SLOW (strawberries, sunflowers when short)', ['strawberry', 'sunflower'] as PlantId[]],
-] as const) {
-  console.log(`\n=== Step 6 choice: ${name} ===`);
-  const sim = new Sim();
-  if (straightPath(sim)) {
-    console.log('  --- straight path ends, open play ---');
-    openPlay(sim, pref);
-  }
-  summary(sim);
-}
+run('Eager player, plants the newest seed (incl. the 5-minute one)', PLANT_IDS);
+run('Eager player who skips the 5-minute crop', PLANT_IDS.filter((id) => PLANTS[id].growMs < 5 * 60_000));

@@ -101,7 +101,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Tuning note: the radish should earn the fewest coins per water, so fast ≠ best.
 13. **Master gardener's personal name** (shared title with the prestige rank is fine, D13).
 14. **What opens after the straight path** (well upgrades? something else?), the first-hour design.
-15. **First-session numbers:** initial well capacity, refill rate, plant water costs, prices and
+15. **First-session numbers** (first tuning pass 2026-12-08, see `src/game/content.ts` and
+    `npm run sim`; KC set grow times radish 10s, sunflower 20s, carrot 45s, strawberry 60s, one 5m
+    crop, placeholder pumpkin). Seeds the well can't hold can't be bought (shop shows "Needs a
+    bigger well"). Refill is slow (1 per 3 min) so the tank and upgrade fills are the session's
+    water. Early well upgrades build in 5s, 20s, 45s and arrive full. The pumpkin is cheap in coins
+    and gated by water, so the last upgrade's fill goes into it. Sim (eager player): radish 0:00,
+    sunflower 0:16, carrot 1:10 (first 30s+ wait), strawberry 2:29, pumpkin 4:20, session ends
+    5:19 with the pumpkin growing and water empty. Still to judge in play. Original question: initial well capacity, refill rate, plant water costs, prices and
     grow times, well upgrade and second plot costs, tuned so D8 and D9 hold. Also decides whether
     the upgraded well arrives full.
 16. **Soft-lock safety net (found in play, 2026-12-08):** you can end up with 0 coins, nothing

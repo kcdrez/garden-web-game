@@ -77,12 +77,14 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
   const shop = PLANT_IDS.map((id) => {
     const def = PLANTS[id];
-    const disabled = state.coins < def.seedPrice ? ' disabled' : '';
+    const tooBig = def.waterCost > water.capacity;
+    const disabled = tooBig || state.coins < def.seedPrice ? ' disabled' : '';
+    const buyLabel = tooBig ? `Needs a bigger well (${def.waterCost} 💧)` : `Buy seed · ${def.seedPrice} 🪙`;
     return `<div class="row">
       <span class="stack">${def.emoji} ${def.name}
         <span class="muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · yields ${def.yield}</span></span>
       ${state.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">Return · +${def.seedPrice} 🪙</button>` : ''}
-      <button data-action="buy" data-plant="${id}"${disabled}>Buy seed · ${def.seedPrice} 🪙</button>
+      <button data-action="buy" data-plant="${id}"${disabled}>${buyLabel}</button>
     </div>`;
   }).join('');
 
