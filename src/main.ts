@@ -37,7 +37,13 @@ function draw() {
     state = settled;
     saveGame(state);
   }
+  // The redraw rebuilds the page, so carry over where scrollable rows were scrolled to.
+  const scrolls = [...root.querySelectorAll<HTMLElement>('[data-keep-scroll]')].map((el) => [el.dataset.keepScroll, el.scrollLeft] as const);
   root.innerHTML = render(state, now, ui);
+  for (const [key, left] of scrolls) {
+    const el = root.querySelector<HTMLElement>(`[data-keep-scroll="${key}"]`);
+    if (el) el.scrollLeft = left;
+  }
 }
 
 function apply(result: Result, success: string) {

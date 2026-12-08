@@ -305,7 +305,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
     <main>
       <section class="garden">
-        <div class="seed-row">${kindTabs(ui)}<div class="seeds">${seedBar}</div></div>
+        <div class="seed-row">${kindTabs(ui)}<div class="seeds" data-keep-scroll="seeds">${seedBar}</div></div>
         ${seedInfo}
         <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue })).join('')}${lockedPlot}${laterPlots}</div>
       </section>
