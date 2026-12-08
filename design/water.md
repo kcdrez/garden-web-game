@@ -9,7 +9,7 @@ a unit, there's a 1-water crop to plant, so a player who stays can keep planting
 (D9), and the reason to come back should be something to look forward to.
 
 ## The rule
-- **The well fills in batches:** every **30 minutes**, it adds a batch of water (start: **+10 💧**),
+- **The well fills in batches:** every **15 minutes** (was 30), it adds a batch of water (start: **+5 💧**),
   up to its size. Between batches nothing arrives, so a session ends when the water's planted.
 - The batch rate matches today's start (10 every 30m = 1 every 3m), so the totals are the same;
   only the rhythm changes.
@@ -40,6 +40,15 @@ a unit, there's a 1-water crop to plant, so a player who stays can keep planting
 - **Players who leave for hours:** the same as today (the well banks it up to its size).
 - **Fast crops** still matter: when a batch arrives, how you split it between quick and long
   crops is the choice.
+
+## KC's answers (2026-12-08)
+- **More often:** every 10–15 minutes. Claude suggests **15 minutes, +5 💧** (10 minutes would be
+  +3, which starts to feel like a trickle again).
+- **Your own timer, not the clock.** (Neither can be gamed for more water: batches come at a fixed
+  rate and the well's size caps them; logging in just before a batch only collects two in one
+  visit.)
+- **A small moment when a batch arrives** (splash), if easy.
+- **Upgrades ignored for now:** define the system first.
 
 ## Open questions
 1. 30-minute batches, or hourly (+20)? 30m gives players who stay a reason to look in twice an
