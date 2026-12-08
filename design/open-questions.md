@@ -58,6 +58,12 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 - **D11: first build is the well upgrade; first builds cost coins only.**
 - **D12: master gardener speaks at fixed points only** (for now).
 - **D13: shared "Master Gardener" naming is fine** for now: the mascot is what you aspire to become.
+- **D14: flowers and veggies are both available from day 1** and play differently, with their own
+  trade-offs and value (e.g. flowers feed beehives / honey). The tutorial mixes them. Category
+  progression (flowers → veggies → fruit) is no longer the plan for the early game; fruit can still
+  come later as a longer-term investment. Details to refine as we learn.
+- **D15: water is the main limiter early on.** The session ends mainly because the well runs dry;
+  the refill is slow enough that no crop pays for itself in water during a session.
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
 - **Parked: plants as friends / plant personalities.** May show up only in animation; personality
   traits are far down the road. Don't raise it again until KC does. (Closes #11 for now.)
@@ -95,3 +101,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 15. **First-session numbers:** initial well capacity, refill rate, plant water costs, prices and
     grow times, well upgrade and second plot costs, tuned so D8 and D9 hold. Also decides whether
     the upgraded well arrives full.
+16. **Soft-lock safety net (found in play, 2026-12-08):** you can end up with 0 coins, nothing
+    growing, an empty basket and only seeds you can't plant. Recommended: the master gardener
+    gifts a free radish when you're stuck. Alternatives: sell seeds back; order gates so it
+    can't happen.
