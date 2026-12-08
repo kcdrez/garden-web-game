@@ -52,7 +52,7 @@ export interface GameState {
    * The beehive. `queue` holds flowers in order; the first one has been turning into honey since
    * `since`. Honey made is computed on read (see `settle`).
    */
-  hive: { built: boolean; buildStartedAt: number | null; queue: PlantId[]; since: number };
+  hive: { built: boolean; buildStartedAt: number | null; queue: PlantId[]; since: number; /** Mint's extra honey, per queued flower. */ extra?: number[] };
   /** Research has its own slot, separate from the builder (D20). */
   research: { done: ResearchId[]; current: { id: ResearchId; startedAt: number } | null };
   /** Every tile in the garden grid (GARDEN.size). Locked tiles are always null. */
@@ -141,16 +141,17 @@ function runHive(s: GameState, upTo: number): GameState {
   let { since } = s.hive;
   let done = 0;
   let made = 0;
-  for (const id of s.hive.queue) {
+  for (const [k, id] of s.hive.queue.entries()) {
     const ms = hiveMsFor(s, id);
     if (since + ms > upTo) break;
     since += ms;
-    made += PLANTS[id].honey ?? 0;
+    made += (PLANTS[id].honey ?? 0) + (s.hive.extra?.[k] ?? 0);
     done++;
   }
   if (done === 0) return s;
   const queue = s.hive.queue.slice(done);
-  return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, since: queue.length ? since : upTo } };
+  const extra = s.hive.extra?.slice(done);
+  return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, extra, since: queue.length ? since : upTo } };
 }
 
 export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
@@ -340,6 +341,30 @@ export function plotBoost(s: GameState, tile: number): Boost {
   return best;
 }
 
+/** The help a fully grown herb next to this plot gives right now (`water` or `honey`), or null. */
+export function herbHelp(s: GameState, tile: number, now: number, kind: 'water' | 'honey'): { factor: number; herb: PlantId } | null {
+  for (const corner of tileCorners(tile)) {
+    const herb = s.pots[corner]?.herb;
+    const factor = herb && PLANTS[herb.plant].helps?.[kind];
+    if (herb && factor && now >= herbFullAt(herb)) return { factor, herb: herb.plant };
+  }
+  return null;
+}
+
+/** Water to plant this here now (chives next to it: less). */
+export function waterCostAt(s: GameState, tile: number, plantId: PlantId, now: number): number {
+  const cost = PLANTS[plantId].waterCost;
+  const help = herbHelp(s, tile, now, 'water');
+  return help ? Math.max(1, Math.ceil(cost * help.factor)) : cost;
+}
+
+/** Honey a flower in this plot gives the bees if harvested now (mint next to it: more). */
+export function honeyAt(s: GameState, tile: number, plantId: PlantId, now: number): number {
+  const honey = PLANTS[plantId].honey ?? 0;
+  const help = herbHelp(s, tile, now, 'honey');
+  return help ? Math.ceil(honey * help.factor) : honey;
+}
+
 /** How much growing a plot has done by `t`, counting basil's help (in ms of normal growing). */
 function growthAt(plot: Plot, boost: Boost, t: number): number {
   let g = Math.max(0, t - plot.plantedAt) + (plot.boostMs ?? 0);
@@ -452,10 +477,11 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
   const info = waterFor(s.water, s.well, now);
-  if (def.waterCost > info.capacity) {
-    return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${info.capacity}.` };
+  const water = waterCostAt(s, plotIndex, plantId, now);
+  if (water > info.capacity) {
+    return { ok: false, error: `${def.name} needs ${water} water; your well only holds ${info.capacity}.` };
   }
-  if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost}).` };
+  if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water}).` };
 
   const plots = s.plots.slice();
   plots[plotIndex] = { plant: plantId, plantedAt: now };
@@ -463,7 +489,7 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
     ok: true,
     state: {
       ...s,
-      water: rebaseWater(info, now, info.amount - def.waterCost),
+      water: rebaseWater(info, now, info.amount - water),
       seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 },
       plots,
     },
@@ -508,7 +534,12 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
     ...s,
     plots,
     harvested,
-    hive: { ...s.hive, queue: [...s.hive.queue, def.id], since: s.hive.queue.length ? s.hive.since : now },
+    hive: {
+      ...s.hive,
+      queue: [...s.hive.queue, def.id],
+      extra: [...(s.hive.extra ?? s.hive.queue.map(() => 0)), honeyAt(s, plotIndex, def.id, now) - (def.honey ?? 0)],
+      since: s.hive.queue.length ? s.hive.since : now,
+    },
   };
   // Honey can't buy seeds, so don't let the last coins' worth go if that would leave you stuck.
   if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };

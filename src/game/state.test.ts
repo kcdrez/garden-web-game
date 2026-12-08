@@ -9,6 +9,9 @@ import {
   placePot,
   plantHerb,
   removeHerb,
+  waterCostAt,
+  honeyAt,
+  hiveMsFor,
   tileStatus,
   buySeed,
   harvest,
@@ -534,5 +537,34 @@ describe('herb pots (basil)', () => {
     const dug = ok(removeHerb(s, C, T0 + 1));
     expect(dug.pots[C]).toEqual({ herb: null });
     expect(dug.seeds.basil).toBe(s.seeds.basil + 1);
+  });
+
+  const withHerb = (herb: 'chives' | 'mint') => {
+    const base = { ...herbal(), research: { done: ['lavender', 'hiveRoom', 'biggerGarden', 'herbLore', 'herbLore2', 'herbLore3'] as GameState['research']['done'], current: null } };
+    return ok(plantHerb(ok(placePot(base, C, T0)), C, herb, T0));
+  };
+
+  it('chives: planting next to them, once fully grown, takes half the water', () => {
+    const s = withHerb('chives');
+    const full = T0 + PLANTS.chives.growMs;
+    const d = PLANTS[crop.id];
+    const before = ok(buyAndPlant(s, P, crop.id, full - 1));
+    expect(waterAt(s, full - 1).amount - waterAt(before, full - 1).amount).toBe(d.waterCost); // not grown yet: full price
+    const after = ok(buyAndPlant(s, P, crop.id, full));
+    expect(waterAt(s, full).amount - waterAt(after, full).amount).toBe(Math.ceil(d.waterCost / 2));
+    expect(waterCostAt(s, 9, crop.id, full)).toBe(d.waterCost); // a plot it doesn't touch
+  });
+
+  it('mint: a flower next to it, once fully grown, gives the bees half again as much honey', () => {
+    const flower = PLANT_IDS.map((id) => PLANTS[id]).find((d) => d.kind === 'flower' && d.unlock === 'start')!;
+    const s0 = withHerb('mint');
+    const s: GameState = { ...s0, hive: { built: true, buildStartedAt: null, queue: [], since: T0 } };
+    const full = T0 + PLANTS.mint.growMs;
+    const grown = ok(buyAndPlant(s, P, flower.id, full));
+    const ready = full + flower.growMs;
+    const given = ok(harvest(grown, P, ready, 'bees'));
+    const done = settle(given, ready + hiveMsFor(given, flower.id));
+    expect(done.honey).toBe(s.honey + Math.ceil(flower.honey! * 1.5));
+    expect(honeyAt(s, 9, flower.id, full)).toBe(flower.honey); // a plot it doesn't touch
   });
 });

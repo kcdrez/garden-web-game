@@ -1,6 +1,6 @@
 # Plants: roles, list and baseline stats (sketch, 2026-12-08)
 
-Status: **built 2026-12-08 for veggies, flowers, fruits and basil** (chives and mint not yet). Plants whose
+Status: **built 2026-12-08 for veggies, flowers, fruits and herbs** (basil, chives, mint). Plants whose
 unlock is an Almanac level show as "coming with the Almanac" until research is rebuilt; clover
 comes with Lavender research, corn with Corn research. First session: peas replace strawberry
 (session now ends ~6:44 instead of ~5:00, pumpkin at ~2:55; not retuned). Still a sketch for KC
@@ -166,14 +166,17 @@ the plot it costs). Instead **herbs grow in pots on plot corners**, so they neve
    stays; seed back if it hasn't given anything yet (same as plots).
 4. Different herbs stack on a plot; two of the same herb don't.
 5. When help counts: **basil** (faster) is live: plots it touches grow 1.5× as fast
-   `[PLACEHOLDER]` while it's full, and help already given is kept when you pick it. **Chives**
-   (less water) at planting the neighbor; **mint** (more honey) at harvesting the flower. Not built yet.
-6. Each Herb lore level unlocks one herb; level 1 is basil. Meant to land around the end of the
+   `[PLACEHOLDER]` while it's full, and help already given is kept when you pick it. **Chives** 🌾
+   (half water) when you plant next to them; **mint** 🍃 (1.5× honey) when you give the flower to
+   the bees. All built 2026-12-08; emoji and numbers `[PLACEHOLDER]`.
+6. Each Herb lore level unlocks one herb: 1 basil (40 🍯, 2h), 2 chives (60 🍯, 4h), 3 mint
+   (80 🍯, 8h). Meant to land around the end of the
    first week `[PLACEHOLDER: today it's right after Bigger garden]`.
 
 UI: corners show a ＋ only on the 🌿 Herbs sub-tab. Tap an empty pot to plant the selected herb;
 tap an herb pot to select it: its plots light up and Pick / Dig up show above the garden.
-A plot being helped shows a small 🌿. Rejected: herbs in plots with strong effects (only middle
+A plot being helped shows the helping herb's emoji in its corner (an empty plot next to chives
+also shows its lower water cost; a flower's honey button includes mint). Rejected: herbs in plots with strong effects (only middle
 tiles worth it, solved); herbs sharing a plot with a crop (no placement choice, passive).
 Parked: one research line per herb (research.md).
 

@@ -18,7 +18,7 @@ export type PlantId =
   | 'corn' | 'waterLily' | 'broccoli' | 'eggplant' | 'potato' | 'nightJasmine' | 'garlic'
   | 'sweetPotato' | 'giantPumpkin'
   | 'strawberry' | 'blueberry' | 'grapes' | 'cherry' | 'apple' | 'lemon'
-  | 'basil';
+  | 'basil' | 'chives' | 'mint';
 
 export type PlantKind = 'veggie' | 'flower' | 'fruit' | 'herb';
 
@@ -49,9 +49,11 @@ export interface PlantDef {
   regrowMs?: number;
   /**
    * Herbs only: they grow in pots on plot corners and help every plot the pot touches while
-   * fully grown (KC, 2026-12-08). `faster`: those plots grow this many times as fast.
+   * fully grown (KC, 2026-12-08). `faster`: those plots grow this many times as fast (live).
+   * `water`: planting there costs this share of the water (checked when you plant).
+   * `honey`: a flower from there gives this many times the honey (checked when you harvest it).
    */
-  helps?: { faster?: number };
+  helps?: { faster?: number; water?: number; honey?: number };
   unlock: Unlock;
 }
 
@@ -170,8 +172,10 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   cherry: fruit('cherry', 'Cherry tree', '🍒', 12 * HOUR, 2 * HOUR),
   apple: fruit('apple', 'Apple tree', '🍎', 24 * HOUR, 4 * HOUR),
   lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'almanac', true),
-  // Herbs (pots on corners). [PLACEHOLDER numbers] Chives and mint come next.
+  // Herbs (pots on corners), one per Herb lore level. [PLACEHOLDER numbers and emoji]
   basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbLore'),
+  chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbLore2'),
+  mint: herb('mint', 'Mint', '🍃', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { honey: 1.5 } }, 'herbLore3'),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -261,7 +265,7 @@ export const GARDEN = {
   areaOf: (i: number) => (i % 4 < 2 ? 0 : 1),
 };
 
-export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes' | 'herbLore';
+export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes' | 'herbLore' | 'herbLore2' | 'herbLore3';
 
 export interface ResearchDef {
   id: ResearchId;
@@ -289,6 +293,8 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   corn: research('corn', 'Corn', '🌽', 'A new veggie that grows over 2 hours.', 30, 1 * HOUR, ['biggerGarden']),
   // [PLACEHOLDER: meant to land around the end of the first week of play] Each level unlocks an herb.
   herbLore: research('herbLore', 'Herb lore', '🌿', 'Herb pots on plot corners, and basil: it speeds up every plot its pot touches.', 40, 2 * HOUR, ['biggerGarden']),
+  herbLore2: research('herbLore2', 'Herb lore 2', '🌾', 'Chives: anything planted next to them needs half the water.', 60, 4 * HOUR, ['herbLore']),
+  herbLore3: research('herbLore3', 'Herb lore 3', '🍃', 'Mint: flowers next to it give half again as much honey.', 80, 8 * HOUR, ['herbLore2']),
 };
 
 export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];

@@ -15,6 +15,9 @@ import {
   herbFullAt,
   plotStatus,
   tileStatus,
+  herbHelp,
+  honeyAt,
+  waterCostAt,
   researchStatus,
   settle,
   waterAt,
@@ -64,14 +67,33 @@ const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 const digUp = (index: number) =>
   `<button class="dig-up" data-action="remove" data-plot="${index}" title="Dig up">✕</button>`;
 
+/** What an herb does, in a few words (seed info and badges). */
+export function herbText(def: (typeof PLANTS)[PlantId]): string {
+  const h = def.helps ?? {};
+  if (h.faster) return `nearby plots grow ${h.faster}× faster`;
+  if (h.water) return `planting nearby takes ${h.water === 0.5 ? 'half' : `${h.water}×`} the water`;
+  if (h.honey) return `nearby flowers give ${h.honey}× honey`;
+  return '';
+}
+
+/** A small herb badge in the plot's corner: which fully grown herb is helping it right now. */
+const herbBadge = (herb: PlantId, tip: string) => `<span data-tip="${PLANTS[herb].name} next to it: ${tip}">${PLANTS[herb].emoji}</span>`;
+const badges = (...b: string[]) => (b.some(Boolean) ? `<span class="boost">${b.join('')}</span>` : '');
+
 function renderPlot(state: GameState, index: number, now: number, ui: UiState, hive: { built: boolean; capacity: number; queue: PlantId[] }): string {
   const status = tileStatus(state, index, now);
+  // Mint next to a flower: more honey (shown on the plot and in the honey button).
+  const plant = status.kind === 'empty' ? null : status.plant;
+  const mint = plant && isFlower(plant) ? herbHelp(state, index, now, 'honey') : null;
+  const mintBadge = mint ? herbBadge(mint.herb, 'more honey') : '';
   switch (status.kind) {
     case 'empty': {
       const def = PLANTS[ui.selectedSeed];
-      // Herbs go in pots on the corners, not in plots.
-      return `<button class="plot empty" data-action="plant" data-plot="${index}">
+      // Herbs go in pots on the corners, not in plots. Chives next to it: planting here takes less water.
+      const chives = def.kind === 'herb' ? null : herbHelp(state, index, now, 'water');
+      return `<button class="plot empty" data-action="plant" data-plot="${index}">${chives ? badges(herbBadge(chives.herb, 'less water')) : ''}
         <span class="plot-label">${def.kind === 'herb' ? '' : `Plant ${def.emoji}`}</span>
+        ${chives ? `<span class="plot-time">${waterCostAt(state, index, def.id, now)} 💧</span>` : ''}
       </button>`;
     }
     case 'growing': {
@@ -79,7 +101,8 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
       const fruiting = def.kind === 'fruit';
       const icon = fruiting && state.plots[index]!.picks ? '🌳' : status.progress < 0.5 ? '🌱' : '🌿';
       // A basil next to it is fully grown: it grows faster (shown with a small 🌿).
-      return `<div class="plot growing${status.boosted ? ' boosted' : ''}">${digUp(index)}${status.boosted ? '<span class="boost" data-tip="Basil next to it: growing faster">🌿</span>' : ''}
+      const basil = status.boosted ? herbBadge('basil', 'growing faster') : '';
+      return `<div class="plot growing${status.boosted ? ' boosted' : ''}">${digUp(index)}${badges(basil, mintBadge)}
         <span class="plot-icon">${icon}</span>
         <span class="plot-label">${def.name}</span>
         ${bar(status.progress)}
@@ -104,11 +127,11 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
         </button>`;
       }
       const room = hive.capacity - hive.queue.length >= 1;
-      return `<div class="plot ready">
+      return `<div class="plot ready">${badges(mintBadge)}
         <span class="plot-icon bounce">${def.emoji}</span>
         <span class="harvest-choice">
           <button data-action="harvest" data-plot="${index}">+${harvestValue(def.id)} 🪙</button>
-          <button data-action="harvest" data-use="bees" data-plot="${index}"${room ? '' : ' disabled title="The hive is full"'}>+${def.honey} 🍯</button>
+          <button data-action="harvest" data-use="bees" data-plot="${index}"${room ? '' : ' disabled title="The hive is full"'}>+${honeyAt(state, index, def.id, now)} 🍯</button>
         </span>
       </div>`;
     }
@@ -150,7 +173,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const seedInfo = ui.kind === 'herb'
     ? herbsOpen
       ? `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 · ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} ·
-          nearby plots grow ${sel.helps?.faster ?? 1}× faster · pick ${harvestValue(sel.id)} 🪙 · pot ${POT.cost} 🪙</p>`
+          ${herbText(sel)} · pick ${harvestValue(sel.id)} 🪙 · pot ${POT.cost} 🪙</p>`
       : `<p class="seed-info">🔒 Research ${RESEARCH.herbLore.emoji} ${RESEARCH.herbLore.name} for herb pots: herbs on plot corners that help the plots around them.</p>`
     : `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each ·
     ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} · sells for ${harvestValue(sel.id)} 🪙${isFlower(sel.id) ? ` or ${sel.honey} 🍯` : ''}${sel.regrowMs ? `, then again every ${formatDuration(sel.regrowMs)}` : ''}${
