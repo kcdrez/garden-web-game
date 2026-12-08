@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
-import { buySeed, harvest, plant, sell, type GameState, type Result } from './game/state';
+import { buySeed, harvest, plant, sell, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -8,7 +8,7 @@ import { render, type UiState } from './ui/render';
 const root = document.getElementById('app')!;
 
 let state: GameState = loadGame(gameNow());
-const ui: UiState = { selectedSeed: 'sunflower', message: '', speed: getSpeed() };
+const ui: UiState = { selectedSeed: 'radish', message: '', speed: getSpeed() };
 
 function draw() {
   root.innerHTML = render(state, gameNow(), ui);
@@ -50,10 +50,19 @@ root.addEventListener('pointerdown', (e) => {
       break;
     }
     case 'sell':
-      if (isPlant(plantId)) apply(sell(state, plantId, Number(el.dataset.qty)), 'Sold!');
+      if (isPlant(plantId)) apply(sell(state, plantId, Number(el.dataset.qty), now), 'Sold!');
       break;
     case 'buy':
-      if (isPlant(plantId)) apply(buySeed(state, plantId), `Bought a ${PLANTS[plantId].name} seed.`);
+      if (isPlant(plantId)) {
+        apply(buySeed(state, plantId, now), `Bought a ${PLANTS[plantId].name} seed.`);
+        ui.selectedSeed = plantId;
+      }
+      break;
+    case 'upgrade-well':
+      apply(upgradeWell(state, now), 'The well upgrade has started.');
+      break;
+    case 'unlock-plot':
+      apply(unlockPlot(state, now), 'New plot unlocked!');
       break;
     case 'speed':
       setSpeed(Number(el.dataset.speed));
@@ -70,6 +79,7 @@ root.addEventListener('pointerdown', (e) => {
       resetClock();
       state = loadGame(gameNow());
       ui.speed = getSpeed();
+      ui.selectedSeed = 'radish';
       ui.message = 'Fresh garden!';
       break;
   }

@@ -1,77 +1,151 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS, START, WELL } from './content';
-import { buySeed, harvest, newGame, plant, plotStatus, sell, waterAt, type GameState, type Result } from './state';
+import { PLANTS, PLOT_UNLOCK_COSTS, START, WELL, WELL_LEVELS } from './content';
+import {
+  buySeed,
+  harvest,
+  newGame,
+  nextPlotCost,
+  plant,
+  plotStatus,
+  sell,
+  unlockPlot,
+  upgradeWell,
+  waterAt,
+  wellStatus,
+  type GameState,
+  type Result,
+} from './state';
 
 const T0 = 1_000_000;
+const L0 = WELL_LEVELS[0];
+const L1 = WELL_LEVELS[1];
 const ok = (r: Result): GameState => {
   if (!r.ok) throw new Error(r.error);
   return r.state;
 };
+const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
+
+describe('starting state', () => {
+  it('starts with one plot, a full well and the starter seed', () => {
+    const s = newGame(T0);
+    expect(s.plots).toHaveLength(START.plots);
+    expect(waterAt(s, T0)).toMatchObject({ amount: L0.capacity, nextInMs: null });
+    expect(s.seeds.radish).toBe(1);
+  });
+
+  it('never sells the starter plant', () => {
+    expect(buySeed(rich(newGame(T0)), 'radish', T0).ok).toBe(false);
+  });
+});
 
 describe('planting and growing', () => {
   it('spends a seed and water, then grows over real time', () => {
-    const s = ok(plant(newGame(T0), 0, 'sunflower', T0));
-    expect(s.seeds.sunflower).toBe(START.seeds.sunflower - 1);
-    expect(waterAt(s, T0).amount).toBe(START.water - PLANTS.sunflower.waterCost);
-
-    const half = plotStatus(s.plots[0], T0 + PLANTS.sunflower.growMs / 2);
-    expect(half).toMatchObject({ kind: 'growing', progress: 0.5 });
-    expect(plotStatus(s.plots[0], T0 + PLANTS.sunflower.growMs).kind).toBe('ready');
+    const s = ok(plant(newGame(T0), 0, 'radish', T0));
+    expect(s.seeds.radish).toBe(0);
+    expect(waterAt(s, T0).amount).toBe(L0.capacity - PLANTS.radish.waterCost);
+    expect(plotStatus(s.plots[0], T0 + PLANTS.radish.growMs / 2)).toMatchObject({ kind: 'growing', progress: 0.5 });
+    expect(plotStatus(s.plots[0], T0 + PLANTS.radish.growMs).kind).toBe('ready');
   });
 
   it('refuses occupied plots, missing seeds and missing water', () => {
-    const s = ok(plant(newGame(T0), 0, 'sunflower', T0));
-    expect(plant(s, 0, 'sunflower', T0).ok).toBe(false);
-    expect(plant(s, 1, 'carrot', T0).ok).toBe(false);
-    const dry = { ...s, water: { amount: 0, updatedAt: T0 } };
-    expect(plant(dry, 1, 'sunflower', T0).ok).toBe(false);
+    const s = ok(plant(newGame(T0), 0, 'radish', T0));
+    expect(plant(s, 0, 'radish', T0).ok).toBe(false);
+    const two = { ...s, plots: [null, null], seeds: { ...s.seeds, sunflower: 1 } };
+    expect(plant(two, 1, 'carrot', T0).ok).toBe(false);
+    expect(plant({ ...two, water: { amount: 0, updatedAt: T0 } }, 1, 'sunflower', T0).ok).toBe(false);
+  });
+
+  it('explains when a seed needs more water than the well can hold', () => {
+    const s: GameState = { ...newGame(T0), seeds: { ...newGame(T0).seeds, carrot: 1 } };
+    expect(PLANTS.carrot.waterCost).toBeGreaterThan(L0.capacity);
+    const r = plant(s, 0, 'carrot', T0);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/only holds/);
   });
 });
 
 describe('harvest, sell, buy', () => {
   it('harvests only when ready, into the basket', () => {
-    const s = ok(plant(newGame(T0), 0, 'sunflower', T0));
+    const s = ok(plant(newGame(T0), 0, 'radish', T0));
     expect(harvest(s, 0, T0 + 1).ok).toBe(false);
-    const h = ok(harvest(s, 0, T0 + PLANTS.sunflower.growMs));
+    const h = ok(harvest(s, 0, T0 + PLANTS.radish.growMs));
     expect(h.plots[0]).toBeNull();
-    expect(h.basket.sunflower).toBe(PLANTS.sunflower.yield);
+    expect(h.basket.radish).toBe(PLANTS.radish.yield);
   });
 
   it('sells from the basket for coins and buys seeds with coins', () => {
     let s = newGame(T0);
     s = { ...s, basket: { ...s.basket, carrot: 3 } };
-    s = ok(sell(s, 'carrot', 2));
+    s = ok(sell(s, 'carrot', 2, T0));
     expect(s.coins).toBe(START.coins + 2 * PLANTS.carrot.sellPrice);
-    expect(s.basket.carrot).toBe(1);
-    expect(sell(s, 'carrot', 2).ok).toBe(false);
-
-    s = ok(buySeed(s, 'carrot'));
+    expect(sell(s, 'carrot', 2, T0).ok).toBe(false);
+    s = ok(buySeed(rich(s), 'carrot', T0));
     expect(s.seeds.carrot).toBe(1);
-    expect(buySeed({ ...s, coins: 0 }, 'carrot').ok).toBe(false);
+    expect(buySeed({ ...s, coins: 0 }, 'carrot', T0).ok).toBe(false);
   });
 });
 
-describe('well', () => {
+describe('well refill', () => {
   it('refills one unit per interval up to capacity', () => {
     const s: GameState = { ...newGame(T0), water: { amount: 0, updatedAt: T0 } };
-    expect(waterAt(s, T0 + WELL.msPerWater - 1).amount).toBe(0);
-    expect(waterAt(s, T0 + WELL.msPerWater).amount).toBe(1);
-    expect(waterAt(s, T0 + 100 * WELL.msPerWater)).toMatchObject({ amount: WELL.capacity, nextInMs: null });
+    expect(waterAt(s, T0 + L0.msPerWater - 1).amount).toBe(0);
+    expect(waterAt(s, T0 + L0.msPerWater).amount).toBe(1);
+    expect(waterAt(s, T0 + 100 * L0.msPerWater)).toMatchObject({ amount: L0.capacity, nextInMs: null });
   });
 
   it('keeps partial refill progress when water is spent', () => {
     const s: GameState = { ...newGame(T0), water: { amount: 2, updatedAt: T0 } };
-    const now = T0 + WELL.msPerWater / 2;
-    const after = ok(plant(s, 0, 'sunflower', now));
+    const now = T0 + L0.msPerWater / 2;
+    const after = ok(plant(s, 0, 'radish', now));
     expect(waterAt(after, now).amount).toBe(1);
-    // Half an interval was already banked, so the next unit arrives half an interval later.
-    expect(waterAt(after, now + WELL.msPerWater / 2).amount).toBe(2);
+    expect(waterAt(after, now + L0.msPerWater / 2).amount).toBe(2);
   });
 
   it('starts refilling from the moment a full well is used', () => {
-    const now = T0 + 50 * WELL.msPerWater;
-    const after = ok(plant(newGame(T0), 0, 'sunflower', now));
-    expect(waterAt(after, now + WELL.msPerWater - 1).amount).toBe(WELL.capacity - 1);
-    expect(waterAt(after, now + WELL.msPerWater).amount).toBe(WELL.capacity);
+    const now = T0 + 50 * L0.msPerWater;
+    const after = ok(plant(newGame(T0), 0, 'radish', now));
+    expect(waterAt(after, now + L0.msPerWater - 1).amount).toBe(L0.capacity - 1);
+    expect(waterAt(after, now + L0.msPerWater).amount).toBe(L0.capacity);
+  });
+});
+
+describe('well upgrade', () => {
+  it('costs coins, takes build time, then raises capacity', () => {
+    const s = ok(upgradeWell(rich(newGame(T0)), T0));
+    expect(s.coins).toBe(1000 - L1.cost);
+    expect(wellStatus(s, T0 + L1.buildMs - 1)).toMatchObject({ kind: 'upgrading', level: 0 });
+    expect(waterAt(s, T0 + L1.buildMs - 1).capacity).toBe(L0.capacity);
+    expect(wellStatus(s, T0 + L1.buildMs)).toMatchObject({ kind: 'idle', level: 1 });
+    expect(waterAt(s, T0 + L1.buildMs).capacity).toBe(L1.capacity);
+  });
+
+  it('cannot run two upgrades at once or upgrade without coins', () => {
+    const s = ok(upgradeWell(rich(newGame(T0)), T0));
+    expect(upgradeWell(s, T0 + 1).ok).toBe(false);
+    expect(upgradeWell(newGame(T0), T0).ok).toBe(false);
+  });
+
+  it(`${WELL.fillOnUpgrade ? 'fills' : 'does not fill'} the well when the upgrade finishes`, () => {
+    let s = ok(plant(newGame(T0), 0, 'radish', T0));
+    s = ok(upgradeWell(rich(s), T0));
+    const done = waterAt(s, T0 + L1.buildMs).amount;
+    expect(done).toBe(WELL.fillOnUpgrade ? L1.capacity : L0.capacity);
+  });
+
+  it('lets a seed that needed a bigger well be planted after the upgrade', () => {
+    let s = rich(newGame(T0));
+    s = { ...s, seeds: { ...s.seeds, carrot: 1 }, water: { amount: L1.capacity, updatedAt: T0 } };
+    s = ok(upgradeWell(s, T0));
+    expect(plant(s, 0, 'carrot', T0 + L1.buildMs).ok).toBe(true);
+  });
+});
+
+describe('plots', () => {
+  it('unlocks plots one at a time for coins', () => {
+    const s = ok(unlockPlot(rich(newGame(T0)), T0));
+    expect(s.plots).toHaveLength(START.plots + 1);
+    expect(s.coins).toBe(1000 - PLOT_UNLOCK_COSTS[0]);
+    expect(nextPlotCost(s)).toBe(PLOT_UNLOCK_COSTS[1]);
+    expect(unlockPlot(newGame(T0), T0).ok).toBe(false);
   });
 });

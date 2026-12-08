@@ -1,5 +1,5 @@
-import { PLANTS, PLANT_IDS, type PlantId } from '../game/content';
-import { plotStatus, waterAt, type GameState } from '../game/state';
+import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId } from '../game/content';
+import { nextPlotCost, plotStatus, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -51,7 +51,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const water = waterAt(state, now);
   const waterNext = water.nextInMs === null ? 'full' : `+1 in ${formatDuration(water.nextInMs)}`;
 
-  const seeds = PLANT_IDS.map((id) => {
+  const seeds = PLANT_IDS.filter((id) => PLANTS[id].buyable || state.seeds[id] > 0).map((id) => {
     const def = PLANTS[id];
     const selected = id === ui.selectedSeed ? ' selected' : '';
     return `<button class="chip${selected}" data-action="select" data-plant="${id}"
@@ -75,7 +75,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
         .join('')
     : `<p class="muted">Empty. Harvest something!</p>`;
 
-  const shop = PLANT_IDS.map((id) => {
+  const shop = PLANT_IDS.filter((id) => PLANTS[id].buyable).map((id) => {
     const def = PLANTS[id];
     const disabled = state.coins < def.seedPrice ? ' disabled' : '';
     return `<div class="row">
@@ -84,6 +84,29 @@ export function render(state: GameState, now: number, ui: UiState): string {
       <button data-action="buy" data-plant="${id}"${disabled}>Buy seed · ${def.seedPrice} 🪙</button>
     </div>`;
   }).join('');
+
+  const well = wellStatus(state, now);
+  const wellBody =
+    well.kind === 'upgrading'
+      ? `<p>Level ${well.level + 1} → ${well.level + 2}</p>
+         <div class="bar wide"><div class="bar-fill" style="width:${(well.progress * 100).toFixed(1)}%"></div></div>
+         <p class="muted">Upgrading… ${formatDuration(well.remainingMs)} left</p>`
+      : well.next
+        ? `<div class="row">
+             <span class="stack">Level ${well.level + 1}
+               <span class="muted">Next: holds ${WELL_LEVELS[well.next.level].capacity} 💧 · builds in ${formatDuration(well.next.buildMs)}</span></span>
+             <button data-action="upgrade-well"${state.coins < well.next.cost ? ' disabled' : ''}>Upgrade · ${well.next.cost} 🪙</button>
+           </div>`
+        : `<p>Level ${well.level + 1} (max)</p>`;
+
+  const plotCost = nextPlotCost(state);
+  const lockedPlot =
+    plotCost === null
+      ? ''
+      : `<button class="plot locked" data-action="unlock-plot"${state.coins < plotCost ? ' disabled' : ''}>
+          <span class="plot-icon">🔒</span>
+          <span class="plot-label">Unlock · ${plotCost} 🪙</span>
+        </button>`;
 
   const speedBtn = (s: number) =>
     `<button class="${ui.speed === s ? 'selected' : ''}" data-action="speed" data-speed="${s}">${s}×</button>`;
@@ -105,10 +128,11 @@ export function render(state: GameState, now: number, ui: UiState): string {
           <h2>Garden</h2>
           <div class="seeds"><span class="muted">Planting:</span> ${seeds}</div>
         </div>
-        <div class="plots">${state.plots.map((_, i) => renderPlot(state, i, now, ui)).join('')}</div>
+        <div class="plots">${state.plots.map((_, i) => renderPlot(state, i, now, ui)).join('')}${lockedPlot}</div>
       </section>
 
       <aside>
+        <section><h2>🪣 Well</h2>${wellBody}</section>
         <section><h2>🧺 Basket</h2>${basket}</section>
         <section><h2>🛒 Seed shop</h2>${shop}</section>
       </aside>
