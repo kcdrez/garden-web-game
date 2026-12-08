@@ -107,11 +107,16 @@ export function render(state: GameState, now: number, ui: UiState): string {
       const canGet = owned > 0 || (!tooBig && s.coins >= def.seedPrice);
       const cls = ['chip', id === ui.selectedSeed ? 'selected' : '', canGet ? '' : 'dim'].join(' ');
       // The price always shows; seeds you own are a badge on the corner (used before buying more).
-      const tag = `<span class="price">${def.seedPrice}🪙</span>${owned > 0 ? `<span class="badge corner">${owned}</span>` : ''}`;
-      const title = `${def.name}: ${def.waterCost} 💧, ${formatDuration(def.growMs)}, sells for ${harvestValue(id)} 🪙${tooBig ? ' (needs a bigger well)' : ''}`;
-      return `<button class="${cls}" data-action="select" data-plant="${id}" title="${title}">${def.emoji}${tag}</button>`;
+      const tag = `<span class="price">${def.seedPrice} 🪙</span>${owned > 0 ? `<span class="badge corner">×${owned}</span>` : ''}`;
+      return `<button class="${cls}" data-action="select" data-plant="${id}">${def.emoji}${tag}</button>`;
     })
     .join('');
+  // The selected seed in words: what you have, what it costs, what it needs and makes.
+  const sel = PLANTS[ui.selectedSeed];
+  const seedInfo = `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each ·
+    ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} · sells for ${harvestValue(sel.id)} 🪙${isFlower(sel.id) ? ` or ${sel.honey} 🍯` : ''}${
+      sel.waterCost > water.capacity ? ' · needs a bigger well' : ''
+    }</p>`;
 
   // ---------- Plots ----------
   const plotBuild = plotBuildStatus(s, now);
@@ -286,6 +291,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <main>
       <section class="garden">
         <div class="seeds">${seedBar}</div>
+        ${seedInfo}
         <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue })).join('')}${lockedPlot}${laterPlots}</div>
       </section>
 
