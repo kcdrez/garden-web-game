@@ -43,7 +43,7 @@ export const PLANTS: Record<PlantId, PlantDef> = {
     name: 'Sunflower',
     emoji: '🌻',
     buyable: true,
-    seedPrice: 3,
+    seedPrice: 1, // the 1-coin seed: something is always affordable (KC, 2026-12-08)
     waterCost: 1,
     growMs: 1 * MINUTE,
     sellPrice: 3,

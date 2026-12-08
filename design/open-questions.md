@@ -106,5 +106,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - Decided 2026-12-08: unplanted seeds can be returned to the shop at full price, any time
       ("oops, clicked too many times"). Rejected: master gardener gifts a radish (KC preferred a
       general undo); ordering gates (only fixes the tutorial).
-    - Still open: `npm run stuck` finds dead ends where the last coins go to a plot unlock or well
-      upgrade, which can't be returned.
+    - Decided 2026-12-08: a build (plot unlock, well upgrade) is refused if it would leave you
+      unable to ever plant again ("Keep enough coins for a seed first!").
+    - Decided 2026-12-08: there is always a seed that costs 1 coin (not free). Currently the
+      sunflower. Rejected: a free seed (risks becoming the money printer).
+    - Result: `npm run stuck` finds no dead ends in 50,000 random sessions. Resolved.
+- **D16: cancel on nearly everything** (KC, 2026-12-08). Cancelling a planted crop forfeits the
+  seed. Refund rules for other cancels (e.g. a well upgrade in progress) not decided yet. Not built.

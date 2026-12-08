@@ -231,13 +231,19 @@ export function isStuck(state: GameState, now: number): boolean {
   return true;
 }
 
+/** Builds can't be undone, so refuse one that would leave the player unable to ever plant. */
+function guardBuild(after: GameState, now: number): Result {
+  if (isStuck(after, now)) return { ok: false, error: 'Keep enough coins for a seed first!' };
+  return { ok: true, state: after };
+}
+
 export function upgradeWell(state: GameState, now: number): Result {
   const s = settle(state, now);
   if (s.well.upgradeStartedAt !== null) return { ok: false, error: 'The well is already being upgraded.' };
   const next = WELL_LEVELS[s.well.level + 1];
   if (!next) return { ok: false, error: 'The well is fully upgraded.' };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
-  return { ok: true, state: { ...s, coins: s.coins - next.cost, well: { ...s.well, upgradeStartedAt: now } } };
+  return guardBuild({ ...s, coins: s.coins - next.cost, well: { ...s.well, upgradeStartedAt: now } }, now);
 }
 
 export function unlockPlot(state: GameState, now: number): Result {
@@ -245,5 +251,5 @@ export function unlockPlot(state: GameState, now: number): Result {
   const cost = nextPlotCost(s);
   if (cost === null) return { ok: false, error: 'Every plot is already unlocked.' };
   if (s.coins < cost) return { ok: false, error: 'Not enough coins.' };
-  return { ok: true, state: { ...s, coins: s.coins - cost, plots: [...s.plots, null] } };
+  return guardBuild({ ...s, coins: s.coins - cost, plots: [...s.plots, null] }, now);
 }

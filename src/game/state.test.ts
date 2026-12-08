@@ -177,3 +177,22 @@ describe('seed returns and stuck detection', () => {
     expect(isStuck(s, T0)).toBe(PLANTS.carrot.seedPrice < cheapestPlantable && PLANTS.carrot.seedPrice < L1.cost);
   });
 });
+
+describe('build guard', () => {
+  it('refuses a plot unlock that would spend the coins needed for any seed', () => {
+    const base = newGame(T0);
+    const s: GameState = { ...base, coins: PLOT_UNLOCK_COSTS[0], seeds: { ...base.seeds, radish: 0 } };
+    const r = unlockPlot(s, T0);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/Keep enough coins/);
+  });
+
+  it('allows the same unlock when something is growing', () => {
+    const base = ok(plant(newGame(T0), 0, 'radish', T0));
+    expect(unlockPlot({ ...base, coins: PLOT_UNLOCK_COSTS[0] }, T0).ok).toBe(true);
+  });
+
+  it('always offers a seed that costs 1 coin and fits the starting well', () => {
+    expect(Object.values(PLANTS).some((p) => p.buyable && p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
+  });
+});
