@@ -91,6 +91,9 @@ Things that need research show it where they live, as now (the Shop, plots, the 
 - **Parked, no changes yet:** hive capacity grows **+1 flower per level** instead of 5 → 10, and
   bee speed grows **~10% per level**, so both become ongoing Bee lore steps.
 - **Idea: a ☀️ Sunlight branch** (alongside Bee, Soil, Water).
+- **Parked idea (KC, 2026-12-08): one research per herb.** Herb lore levels unlock herbs; then
+  each herb has its own research line (Basil 1, 2, 3…) that makes that herb stronger. Revisit
+  when research is defined further.
 
 ## Open questions
 1. ~~Roomy hive vs. Busy bees~~ answered in chat: Roomy hive banks more for players who leave
