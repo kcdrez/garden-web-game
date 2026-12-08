@@ -13,6 +13,19 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   honey or friendship. Hybrids come only from social play, but solo play must still work.
 - **W6:** technical: timestamps + compute on read, server-authoritative time, web push.
 
+## Decided (2026-12-08)
+- **D1 (was #9): first playable slice.** One player, one garden with 6 plots. Plant a seed (costs
+  water), it grows in real time, harvest into the basket, sell for coins, buy seeds. A well refills
+  water over time. 3 placeholder plants with different grow times. Deferred to later slices: honey,
+  wood, buildings, research, queues, neighbors. Possible slice 2: one NPC neighbor to water.
+- **D2 (was #10, prototype stage): browser-only prototype.** Vite + TypeScript, no UI framework yet,
+  state in localStorage, Vitest for rule tests. Game rules live in a pure module (`src/game/`) that
+  takes `now` as an argument, so it can move to a server later unchanged. Server stack (likely Node
+  + SQLite) is decided when multiplayer matters. Rejected for now: Node + SQLite from day one
+  (slower to iterate; doesn't matter until there are several players).
+- **D3: dev time speed-up.** A debug control speeds up time (e.g. 60x) for testing. Real pacing
+  stays open (#5).
+
 ## Open (from the brainstorm)
 1. Which endgame goals to prioritize.
 2. Neighborhood size, and how inactive neighbors get refreshed.
@@ -24,8 +37,16 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 8. Build/research queue structure: one shared queue, separate queues, or an unlockable second slot.
 
 ## Open (added by Claude, 2026-12-08)
-9. **First playable slice:** what is the smallest version worth building first? [PLACEHOLDER
-   suggestion: one player, one garden, real-time growth, sell/buy loop, one neighbor interaction.]
-10. **Tech stack:** frontend, backend, database, hosting.
+9. ~~First playable slice~~ → decided, see D1.
+10. **Tech stack (server side):** backend, database, hosting. Prototype stack decided, see D2.
 11. **What carries over from the board game** (`kcdrez/garden-game`): plant personalities, weather
     and seasons, "plants as friends"?
+
+## Placeholders (slice 1, 2026-12-08)
+Numbers and art Claude filled in so the skeleton runs. All live in `src/game/content.ts`.
+- **P1:** art is emoji and plain shapes [PLACEHOLDER: art style is open, #7].
+- **P2:** starting resources, well rate and capacity [PLACEHOLDER: pacing is open, #5].
+- **P3:** the 3 plants, their seed prices, water costs, grow times and sell prices
+  [PLACEHOLDER: pacing #5; plant identity first, then numbers, then names].
+- **P4:** no board game carryover in slice 1 [PLACEHOLDER: #11; plant personalities could be a
+  slice 2 experiment].
