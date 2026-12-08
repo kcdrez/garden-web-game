@@ -194,6 +194,43 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
   };
 }
 
+/** Undo a seed purchase: return an unplanted seed to the shop at full price. */
+export function sellSeed(state: GameState, plantId: PlantId, now: number): Result {
+  const s = settle(state, now);
+  const def = PLANTS[plantId];
+  if (!def.buyable) return { ok: false, error: `${def.name} seeds can't be returned to the shop.` };
+  if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds to return.` };
+  return {
+    ok: true,
+    state: { ...s, coins: s.coins + def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },
+  };
+}
+
+/**
+ * True when the player can never plant again: nothing growing, ready or in the basket, and no
+ * seed they own or could afford (counting full-price seed returns) fits in the well, even
+ * after an upgrade that's running or affordable. Waiting for water doesn't count as stuck.
+ */
+export function isStuck(state: GameState, now: number): boolean {
+  const s = settle(state, now);
+  if (s.plots.some((p) => p !== null)) return false;
+  if (PLANT_IDS.some((id) => s.basket[id] > 0)) return false;
+  const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + (PLANTS[id].buyable ? s.seeds[id] * PLANTS[id].seedPrice : 0), 0);
+  const next = WELL_LEVELS[s.well.level + 1];
+  const upgrading = s.well.upgradeStartedAt !== null;
+  const canPlantWith = (capacity: number, money: number) =>
+    PLANT_IDS.some((id) => {
+      const def = PLANTS[id];
+      const haveSeed = s.seeds[id] > 0 || (def.buyable && money >= def.seedPrice);
+      return haveSeed && def.waterCost <= capacity;
+    });
+  const cap = WELL_LEVELS[s.well.level].capacity;
+  if (canPlantWith(cap, liquid)) return false;
+  if (next && upgrading && canPlantWith(next.capacity, liquid)) return false;
+  if (next && !upgrading && liquid >= next.cost && canPlantWith(next.capacity, liquid - next.cost)) return false;
+  return true;
+}
+
 export function upgradeWell(state: GameState, now: number): Result {
   const s = settle(state, now);
   if (s.well.upgradeStartedAt !== null) return { ok: false, error: 'The well is already being upgraded.' };

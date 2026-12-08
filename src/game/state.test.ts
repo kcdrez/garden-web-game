@@ -6,8 +6,10 @@ import {
   newGame,
   nextPlotCost,
   plant,
+  isStuck,
   plotStatus,
   sell,
+  sellSeed,
   unlockPlot,
   upgradeWell,
   waterAt,
@@ -147,5 +149,31 @@ describe('plots', () => {
     expect(s.coins).toBe(1000 - PLOT_UNLOCK_COSTS[0]);
     expect(nextPlotCost(s)).toBe(PLOT_UNLOCK_COSTS[1]);
     expect(unlockPlot(newGame(T0), T0).ok).toBe(false);
+  });
+});
+
+describe('seed returns and stuck detection', () => {
+  it('returns an unplanted seed at full price, never the starter', () => {
+    let s = ok(buySeed(rich(newGame(T0)), 'carrot', T0));
+    s = ok(sellSeed(s, 'carrot', T0));
+    expect(s.coins).toBe(1000);
+    expect(s.seeds.carrot).toBe(0);
+    expect(sellSeed(s, 'carrot', T0).ok).toBe(false);
+    expect(sellSeed(s, 'radish', T0).ok).toBe(false);
+  });
+
+  it('is not stuck at the start, or while anything grows', () => {
+    expect(isStuck(newGame(T0), T0)).toBe(false);
+    expect(isStuck(ok(plant(newGame(T0), 0, 'radish', T0)), T0)).toBe(false);
+  });
+
+  it('is stuck with no coins, an empty garden and only an unplantable seed', () => {
+    const base = newGame(T0);
+    const s: GameState = { ...base, coins: 0, seeds: { ...base.seeds, radish: 0, carrot: 1 } };
+    // Returning the carrot seed must not be enough for anything plantable for this to be stuck.
+    const cheapestPlantable = Math.min(
+      ...Object.values(PLANTS).filter((p) => p.buyable && p.waterCost <= L0.capacity).map((p) => p.seedPrice),
+    );
+    expect(isStuck(s, T0)).toBe(PLANTS.carrot.seedPrice < cheapestPlantable && PLANTS.carrot.seedPrice < L1.cost);
   });
 });

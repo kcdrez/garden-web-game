@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
-import { buySeed, harvest, plant, sell, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buySeed, harvest, plant, sell, sellSeed, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -57,6 +57,9 @@ root.addEventListener('pointerdown', (e) => {
         apply(buySeed(state, plantId, now), `Bought a ${PLANTS[plantId].name} seed.`);
         ui.selectedSeed = plantId;
       }
+      break;
+    case 'return':
+      if (isPlant(plantId)) apply(sellSeed(state, plantId, now), `Returned a ${PLANTS[plantId].name} seed.`);
       break;
     case 'upgrade-well':
       apply(upgradeWell(state, now), 'The well upgrade has started.');

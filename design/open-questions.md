@@ -102,6 +102,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     grow times, well upgrade and second plot costs, tuned so D8 and D9 hold. Also decides whether
     the upgraded well arrives full.
 16. **Soft-lock safety net (found in play, 2026-12-08):** you can end up with 0 coins, nothing
-    growing, an empty basket and only seeds you can't plant. Recommended: the master gardener
-    gifts a free radish when you're stuck. Alternatives: sell seeds back; order gates so it
-    can't happen.
+    growing, an empty basket and only seeds you can't plant.
+    - Decided 2026-12-08: unplanted seeds can be returned to the shop at full price, any time
+      ("oops, clicked too many times"). Rejected: master gardener gifts a radish (KC preferred a
+      general undo); ordering gates (only fixes the tutorial).
+    - Still open: `npm run stuck` finds dead ends where the last coins go to a plot unlock or well
+      upgrade, which can't be returned.

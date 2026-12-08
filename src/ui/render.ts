@@ -81,6 +81,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     return `<div class="row">
       <span class="stack">${def.emoji} ${def.name}
         <span class="muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · yields ${def.yield}</span></span>
+      ${state.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">Return · +${def.seedPrice} 🪙</button>` : ''}
       <button data-action="buy" data-plant="${id}"${disabled}>Buy seed · ${def.seedPrice} 🪙</button>
     </div>`;
   }).join('');
