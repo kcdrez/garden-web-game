@@ -1,5 +1,5 @@
-import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_COMING_LATER, WELL_LEVELS, type PlantId } from '../game/content';
-import { harvestValue, hasResearched, hiveStatus, isBuilding, researchStatus, plotBuildStatus, plotStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
+import { PLANTS, PLANT_IDS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, WELL_LEVELS, type PlantId } from '../game/content';
+import { harvestValue, hasResearched, hiveStatus, isBuilding, researchStatus, plotBuildStatus, plotStatus, refillStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -80,19 +80,36 @@ export function render(state: GameState, now: number, ui: UiState): string {
   }).join('');
 
   const well = wellStatus(state, now);
-  const busy = isBuilding(settle(state, now));
-  const wellBody =
+  const refill = refillStatus(state, now);
+  const settled = settle(state, now);
+  const busy = isBuilding(settled);
+  const upgradingRow = (title: string, progress: number, remainingMs: number) =>
+    `<div class="stack">${title}
+       <div class="bar wide"><div class="bar-fill" style="width:${(progress * 100).toFixed(1)}%"></div></div>
+       <span class="muted">Upgrading… ${formatDuration(remainingMs)} left</span></div>`;
+  const sizeRow =
     well.kind === 'upgrading'
-      ? `<p>Level ${well.level + 1} → ${well.level + 2}</p>
-         <div class="bar wide"><div class="bar-fill" style="width:${(well.progress * 100).toFixed(1)}%"></div></div>
-         <p class="muted">Upgrading… ${formatDuration(well.remainingMs)} left</p>`
+      ? upgradingRow(`Size: ${WELL_LEVELS[well.level].capacity} → ${WELL_LEVELS[well.level + 1].capacity} 💧`, well.progress, well.remainingMs)
       : well.next
         ? `<div class="row">
-             <span class="stack">Level ${well.level + 1}
-               <span class="muted">Next: holds ${WELL_LEVELS[well.next.level].capacity} 💧 · builds in ${formatDuration(well.next.buildMs)}</span></span>
+             <span class="stack">Size: holds ${WELL_LEVELS[well.level].capacity} 💧
+               <span class="muted">Next: ${WELL_LEVELS[well.next.level].capacity} 💧 · builds in ${formatDuration(well.next.buildMs)}</span></span>
              <button data-action="upgrade-well"${busy || state.coins < well.next.cost ? ' disabled' : ''}>${busy ? 'Builder busy' : `Upgrade · ${well.next.cost} 🪙`}</button>
            </div>`
-        : `<p>Level ${well.level + 1} (max)</p>`;
+        : `<p>Size: holds ${WELL_LEVELS[well.level].capacity} 💧 (max)</p>`;
+  // The refill path costs honey, so it appears once the hive is built (D21).
+  const refillRow = !settled.hive.built
+    ? ''
+    : refill.kind === 'upgrading'
+      ? upgradingRow(`Refill: +1 💧 every ${formatDuration(refill.msPerWater)} → ${formatDuration(REFILL_LEVELS[refill.level + 1].msPerWater)}`, refill.progress, refill.remainingMs)
+      : refill.next
+        ? `<div class="row">
+             <span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)}
+               <span class="muted">Next: every ${formatDuration(refill.next.msPerWater)} · builds in ${formatDuration(refill.next.buildMs)}</span></span>
+             <button data-action="upgrade-refill"${busy || state.coins < refill.next.cost || state.honey < refill.next.honey ? ' disabled' : ''}>${busy ? 'Builder busy' : `Upgrade · ${refill.next.cost} 🪙 ${refill.next.honey} 🍯`}</button>
+           </div>`
+        : `<p>Refill: +1 💧 every ${formatDuration(refill.msPerWater)} (max)</p>`;
+  const wellBody = sizeRow + refillRow;
 
   const plotBuild = plotBuildStatus(state, now);
   const lockedPlot =

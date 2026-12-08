@@ -99,6 +99,9 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   (2) hive more room / faster bees, (3) bigger garden (plots 7–12; up to 6 plots before it),
   (4) a new veggie, (5) build queue (drop if testing shows it isn't needed), (6) fruit bushes shown
   as "coming later". All names and numbers placeholders.
+  - **Step 3 built (2026-12-08):** the well shows two rows, Size (coins) and Refill (coins +
+    honey; appears once the hive is built). They share the one builder. A bigger well no longer
+    refills faster. Refill speeds 3m → 45s over 8 levels [PLACEHOLDER: numbers].
   - **Later: a themed tech tree.** Knowledge branches like "ground knowledge", "bee knowledge",
     "water knowledge", with unlocks needing combinations (e.g. plots 7–12 need ground 1 + water 1).
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
@@ -207,3 +210,12 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     refill rate costing coins + honey) is the first planned sink. Also seen: a player who feeds
     every flower to the bees earns little coin and stops building. That's a real choice (coins vs.
     honey), but the sim's policy overdoes it, so don't read the ratios yet.
+    - Step 3 (2026-12-08): the well's refill path costs coins + honey (D21), so frequent players now
+      have a use for honey. Simulated after a week (the player feeds bees only until it has honey
+      for the next purchase): every 30 min ≈ 46k coins earned, every hour ≈ 24k, every 3 h ≈ 26k,
+      every 8 h ≈ 25k. The active edge is back, maybe too strong (~2× vs. hourly; target was
+      1.3–1.5×). Sim caveat (#19) applies.
+21. **Trickle play at fast refill (step 3 sim, 2026-12-08).** Once the well refills every 45 s, a
+    player can plant a 1-water crop each time a unit arrives, so a session never "runs out" (D9).
+    Options: accept it (the well still limits how much you earn); keep the fastest refill slower;
+    make the cheapest crops cost more water. Not urgent; real play will tell.

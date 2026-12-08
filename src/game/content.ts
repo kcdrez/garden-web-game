@@ -61,8 +61,6 @@ export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
 export interface WellLevel {
   /** Most water the well holds at this level. */
   capacity: number;
-  /** Real time to refill one unit of water at this level. */
-  msPerWater: number;
   /** Coins to upgrade *to* this level (unused for level 0). */
   cost: number;
   /** Build time to upgrade *to* this level (unused for level 0). */
@@ -70,19 +68,45 @@ export interface WellLevel {
 }
 
 export const WELL_LEVELS: WellLevel[] = [
-  { capacity: 160, msPerWater: 3 * MINUTE, cost: 0, buildMs: 0 },
-  { capacity: 200, msPerWater: 167 * SECOND, cost: 60, buildMs: 2 * MINUTE },
-  { capacity: 250, msPerWater: 155 * SECOND, cost: 60, buildMs: 10 * MINUTE },
-  { capacity: 310, msPerWater: 144 * SECOND, cost: 100, buildMs: 30 * MINUTE },
-  { capacity: 390, msPerWater: 134 * SECOND, cost: 160, buildMs: 1 * HOUR },
-  { capacity: 490, msPerWater: 125 * SECOND, cost: 260, buildMs: 2 * HOUR },
-  { capacity: 610, msPerWater: 116 * SECOND, cost: 420, buildMs: 4 * HOUR },
-  { capacity: 760, msPerWater: 108 * SECOND, cost: 670, buildMs: 8 * HOUR },
-  { capacity: 950, msPerWater: 100 * SECOND, cost: 1070, buildMs: 12 * HOUR },
-  { capacity: 1190, msPerWater: 93 * SECOND, cost: 1710, buildMs: 16 * HOUR },
-  { capacity: 1490, msPerWater: 86 * SECOND, cost: 2740, buildMs: 24 * HOUR },
-  { capacity: 1860, msPerWater: 80 * SECOND, cost: 4380, buildMs: 36 * HOUR },
-  { capacity: 2325, msPerWater: 74 * SECOND, cost: 7010, buildMs: 48 * HOUR },
+  { capacity: 160, cost: 0, buildMs: 0 },
+  { capacity: 200, cost: 60, buildMs: 2 * MINUTE },
+  { capacity: 250, cost: 60, buildMs: 10 * MINUTE },
+  { capacity: 310, cost: 100, buildMs: 30 * MINUTE },
+  { capacity: 390, cost: 160, buildMs: 1 * HOUR },
+  { capacity: 490, cost: 260, buildMs: 2 * HOUR },
+  { capacity: 610, cost: 420, buildMs: 4 * HOUR },
+  { capacity: 760, cost: 670, buildMs: 8 * HOUR },
+  { capacity: 950, cost: 1070, buildMs: 12 * HOUR },
+  { capacity: 1190, cost: 1710, buildMs: 16 * HOUR },
+  { capacity: 1490, cost: 2740, buildMs: 24 * HOUR },
+  { capacity: 1860, cost: 4380, buildMs: 36 * HOUR },
+  { capacity: 2325, cost: 7010, buildMs: 48 * HOUR },
+];
+
+export interface RefillLevel {
+  /** Real time to refill one unit of water at this level. */
+  msPerWater: number;
+  /** Coins and honey to upgrade *to* this level (unused for level 0). */
+  cost: number;
+  honey: number;
+  /** Build time to upgrade *to* this level (unused for level 0). */
+  buildMs: number;
+}
+
+/**
+ * The well's second upgrade path (D21): how fast it refills. Costs honey as well as coins, so it
+ * opens up once the beehive is running. [PLACEHOLDER: numbers]
+ */
+export const REFILL_LEVELS: RefillLevel[] = [
+  { msPerWater: 3 * MINUTE, cost: 0, honey: 0, buildMs: 0 },
+  { msPerWater: 150 * SECOND, cost: 80, honey: 5, buildMs: 10 * MINUTE },
+  { msPerWater: 125 * SECOND, cost: 150, honey: 15, buildMs: 30 * MINUTE },
+  { msPerWater: 105 * SECOND, cost: 250, honey: 30, buildMs: 1 * HOUR },
+  { msPerWater: 90 * SECOND, cost: 400, honey: 50, buildMs: 2 * HOUR },
+  { msPerWater: 75 * SECOND, cost: 650, honey: 80, buildMs: 4 * HOUR },
+  { msPerWater: 65 * SECOND, cost: 1000, honey: 120, buildMs: 8 * HOUR },
+  { msPerWater: 55 * SECOND, cost: 1600, honey: 180, buildMs: 12 * HOUR },
+  { msPerWater: 45 * SECOND, cost: 2500, honey: 270, buildMs: 24 * HOUR },
 ];
 
 export interface PlotUnlock {

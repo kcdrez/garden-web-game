@@ -8,7 +8,7 @@
 // upgrade done). If the next event is more than IDLE_LIMIT_MS away, the session ends: the
 // player leaves with timers running. Two policies compare the step-6 choice.
 
-import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from '../src/game/content';
+import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, REFILL_LEVELS, RESEARCH, START, WELL_LEVELS, type PlantId } from '../src/game/content';
 import {
   researchStatus,
   startResearch,
@@ -24,7 +24,9 @@ import {
   plotStatus,
   settle,
   unlockPlot,
+  upgradeRefill,
   upgradeWell,
+  refillStatus,
   waterAt,
   wellStatus,
   type GameState,
@@ -67,11 +69,14 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
     return { label: `harvest ${PLANTS[id].name} (+${value})`, result: harvest(s, readyIdx, now), earned: value };
   }
 
-  // Flowers in the basket: give to the bees if the hive has room, otherwise sell.
+  // Flowers in the basket: give to the bees while saving up for the next honey purchase (research
+  // or a faster refill) and the hive has room; otherwise sell.
   const flower = PLANT_IDS.find((id) => s.basket[id] > 0);
   if (flower) {
     const hive = hiveStatus(s, now);
-    const room = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
+    const queued = hive.kind === 'built' ? hive.queue.reduce((sum, id) => sum + (PLANTS[id].honey ?? 0), 0) : 0;
+    const wantsHoney = s.honey + queued < honeyGoal(s, now);
+    const room = hive.kind === 'built' && wantsHoney ? hive.capacity - hive.queue.length : 0;
     if (room > 0) {
       const qty = Math.min(room, s.basket[flower]);
       const fed = feedBees(s, flower, qty, now);
@@ -95,6 +100,9 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
   const build = (): Action | null => {
     const hive = buildHive(s, now);
     if (hive.ok) return { label: 'BUILD BEEHIVE', result: hive, buildMs: HIVE.buildMs };
+    // Honey has no other use after research, so a faster refill comes before a bigger well.
+    const fast = upgradeRefill(s, now);
+    if (fast.ok) return { label: `UPGRADE REFILL → level ${s.well.refillLevel + 2}`, result: fast, buildMs: REFILL_LEVELS[s.well.refillLevel + 1].buildMs };
     const up = upgradeWell(s, now);
     if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up, buildMs: WELL_LEVELS[s.well.level + 1].buildMs };
     return null;
@@ -149,6 +157,13 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
   return null;
 }
 
+/** Honey for the next thing to buy with it: the cheapest open research, else the next refill. */
+function honeyGoal(s: GameState, now: number): number {
+  const open = researchStatus(s, now).items.filter((i) => i.status === 'available').map((i) => RESEARCH[i.id].cost);
+  if (open.length) return Math.min(...open);
+  return REFILL_LEVELS[s.well.refillLevel + 1]?.honey ?? 0;
+}
+
 /** Time of the next thing that could change what's possible. */
 function nextEvent(s: GameState, now: number): number | null {
   const times: number[] = [];
@@ -160,6 +175,8 @@ function nextEvent(s: GameState, now: number): number | null {
   if (w.nextInMs !== null) times.push(now + w.nextInMs);
   const well = wellStatus(s, now);
   if (well.kind === 'upgrading') times.push(now + well.remainingMs);
+  const refill = refillStatus(s, now);
+  if (refill.kind === 'upgrading') times.push(now + refill.remainingMs);
   const plot = plotBuildStatus(s, now);
   if (plot.kind === 'building') times.push(now + plot.remainingMs);
   return times.length ? Math.min(...times) : null;
@@ -265,9 +282,10 @@ function profile(name: string, everyMin: number, forMin: number) {
     honey: s.honey,
     research: s.research.done.length,
     well: s.well.level + 1,
+    refill: s.well.refillLevel + 1,
     plots: s.plots.length,
     builds: stats.builds,
-    levels: s.well.level + s.plots.length - START.plots,
+    levels: s.well.level + s.well.refillLevel + s.plots.length - START.plots,
     slotUse: `${Math.round(slotUse * 100)}%`,
     endless: stats.endless,
   };

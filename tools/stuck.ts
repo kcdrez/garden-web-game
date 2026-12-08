@@ -4,7 +4,7 @@
 
 import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
 import {
-  startResearch, buildHive, buySeed, feedBees, harvest, isStuck, newGame, plant, sellFlowers, sellSeed, unlockPlot, upgradeWell,
+  startResearch, buildHive, buySeed, feedBees, harvest, isStuck, newGame, plant, sellFlowers, sellSeed, unlockPlot, upgradeRefill, upgradeWell,
   type GameState, type Result,
 } from '../src/game/state';
 
@@ -31,6 +31,7 @@ function moves(s: GameState): Move[] {
     m.push({ label: `feed ${id}`, run: (st, t) => feedBees(st, id, 1, t) });
   }
   m.push({ label: 'upgrade well', run: (st, t) => upgradeWell(st, t) });
+  m.push({ label: 'upgrade refill', run: (st, t) => upgradeRefill(st, t) });
   m.push({ label: 'unlock plot', run: (st, t) => unlockPlot(st, t) });
   m.push({ label: 'build hive', run: (st, t) => buildHive(st, t) });
   for (const id of RESEARCH_IDS) m.push({ label: `research ${id}`, run: (st, t) => startResearch(st, id, t) });

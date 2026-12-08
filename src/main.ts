@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type ResearchId } from './game/content';
-import { buildHive, buySeed, feedBees, harvest, harvestValue, plant, sellFlowers, sellSeed, settle, startResearch, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buySeed, feedBees, harvest, harvestValue, plant, sellFlowers, sellSeed, settle, startResearch, unlockPlot, upgradeRefill, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -84,7 +84,10 @@ root.addEventListener('pointerdown', (e) => {
       apply(buildHive(state, now), 'Building a beehive.');
       break;
     case 'upgrade-well':
-      apply(upgradeWell(state, now), 'The well upgrade has started.');
+      apply(upgradeWell(state, now), 'Making the well bigger.');
+      break;
+    case 'upgrade-refill':
+      apply(upgradeRefill(state, now), 'Making the well refill faster.');
       break;
     case 'unlock-plot':
       apply(unlockPlot(state, now), 'Building a new plot.');

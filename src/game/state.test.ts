@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HIVE, PLANTS, PLOTS_BEFORE_BIGGER_GARDEN, PLOT_UNLOCKS, RESEARCH, START, WELL_LEVELS, type PlantDef } from './content';
+import { HIVE, PLANTS, PLOTS_BEFORE_BIGGER_GARDEN, PLOT_UNLOCKS, REFILL_LEVELS, RESEARCH, START, WELL_LEVELS, type PlantDef } from './content';
 import {
   buildHive,
   buySeed,
@@ -16,7 +16,9 @@ import {
   plotStatus,
   sellSeed,
   unlockPlot,
+  upgradeRefill,
   upgradeWell,
+  refillStatus,
   waterAt,
   wellStatus,
   type GameState,
@@ -26,6 +28,8 @@ import {
 const T0 = 1_000_000;
 const L0 = WELL_LEVELS[0];
 const L1 = WELL_LEVELS[1];
+const R0 = REFILL_LEVELS[0];
+const R1 = REFILL_LEVELS[1];
 const ok = (r: Result): GameState => {
   if (!r.ok) throw new Error(r.error);
   return r.state;
@@ -92,26 +96,26 @@ describe('harvest and buy', () => {
 describe('well refill', () => {
   it('refills one unit per interval up to capacity', () => {
     const s: GameState = { ...newGame(T0), water: { amount: 0, updatedAt: T0 } };
-    expect(waterAt(s, T0 + L0.msPerWater - 1).amount).toBe(0);
-    expect(waterAt(s, T0 + L0.msPerWater).amount).toBe(1);
-    expect(waterAt(s, T0 + (L0.capacity + 1) * L0.msPerWater)).toMatchObject({ amount: L0.capacity, nextInMs: null });
+    expect(waterAt(s, T0 + R0.msPerWater - 1).amount).toBe(0);
+    expect(waterAt(s, T0 + R0.msPerWater).amount).toBe(1);
+    expect(waterAt(s, T0 + (L0.capacity + 1) * R0.msPerWater)).toMatchObject({ amount: L0.capacity, nextInMs: null });
   });
 
   it('keeps partial refill progress when water is spent', () => {
     // Start below capacity so the refill timer is running.
     const s: GameState = { ...newGame(T0), water: { amount: L0.capacity - 1, updatedAt: T0 } };
-    const now = T0 + L0.msPerWater / 2;
+    const now = T0 + R0.msPerWater / 2;
     const after = ok(plant(s, 0, 'radish', now));
     expect(waterAt(after, now).amount).toBe(L0.capacity - 2);
-    expect(waterAt(after, now + L0.msPerWater / 2).amount).toBe(L0.capacity - 1);
+    expect(waterAt(after, now + R0.msPerWater / 2).amount).toBe(L0.capacity - 1);
   });
 
   it('starts refilling from the moment a full well is used', () => {
-    const now = T0 + 50 * L0.msPerWater;
+    const now = T0 + 50 * R0.msPerWater;
     const full: GameState = { ...newGame(T0), water: { amount: L0.capacity, updatedAt: T0 } };
     const after = ok(plant(full, 0, 'radish', now));
-    expect(waterAt(after, now + L0.msPerWater - 1).amount).toBe(L0.capacity - 1);
-    expect(waterAt(after, now + L0.msPerWater).amount).toBe(L0.capacity);
+    expect(waterAt(after, now + R0.msPerWater - 1).amount).toBe(L0.capacity - 1);
+    expect(waterAt(after, now + R0.msPerWater).amount).toBe(L0.capacity);
   });
 });
 
@@ -135,20 +139,55 @@ describe('well upgrade', () => {
     let s: GameState = { ...newGame(T0), water: { amount: 5, updatedAt: T0 } };
     s = ok(upgradeWell(rich(s), T0));
     const done = T0 + L1.buildMs;
-    const before = Math.floor(L1.buildMs / L0.msPerWater) + 5;
+    const before = Math.floor(L1.buildMs / R0.msPerWater) + 5;
     expect(waterAt(s, done).amount).toBe(before);
-    // Progress toward the next unit carries over (at the new level's rate from here on).
-    const progress = L1.buildMs % L0.msPerWater;
-    expect(waterAt(s, done + L1.msPerWater - progress).amount).toBe(before + 1);
+    // Progress toward the next unit carries over; a bigger well doesn't refill faster.
+    const progress = L1.buildMs % R0.msPerWater;
+    expect(waterAt(s, done + R0.msPerWater - progress).amount).toBe(before + 1);
   });
 
   it.skipIf(!tooBig)('lets a seed that needed a bigger well be planted after the upgrade', () => {
     const big = tooBig!;
     const lvl = WELL_LEVELS.findIndex((l) => l.capacity >= big.waterCost);
     let s: GameState = rich(newGame(T0));
-    s = { ...s, well: { level: lvl, upgradeStartedAt: null }, seeds: { ...s.seeds, [big.id]: 1 } };
+    s = { ...s, well: { ...s.well, level: lvl }, seeds: { ...s.seeds, [big.id]: 1 } };
     s = { ...s, water: { amount: big.waterCost, updatedAt: T0 } };
     expect(plant(s, 0, big.id, T0).ok).toBe(true);
+  });
+});
+
+describe('well refill upgrade', () => {
+  const sweet = (s: GameState): GameState => ({ ...s, coins: 1000, honey: 100 });
+
+  it('costs coins and honey, takes build time, then refills faster', () => {
+    const s = ok(upgradeRefill(sweet(newGame(T0)), T0));
+    expect(s.coins).toBe(1000 - R1.cost);
+    expect(s.honey).toBe(100 - R1.honey);
+    expect(refillStatus(s, T0 + R1.buildMs - 1)).toMatchObject({ kind: 'upgrading', level: 0 });
+    expect(refillStatus(s, T0 + R1.buildMs)).toMatchObject({ kind: 'idle', level: 1, msPerWater: R1.msPerWater });
+  });
+
+  it('needs honey, and shares the builder with everything else', () => {
+    expect(upgradeRefill({ ...newGame(T0), coins: 1000 }, T0).ok).toBe(false);
+    const s = ok(upgradeRefill(sweet(newGame(T0)), T0));
+    expect(upgradeWell(s, T0 + 1).ok).toBe(false);
+    expect(unlockPlot(s, T0 + 1).ok).toBe(false);
+    expect(upgradeRefill(s, T0 + 1).ok).toBe(false);
+    expect(upgradeWell(ok(upgradeWell(sweet(newGame(T0)), T0)), T0 + 1).ok).toBe(false);
+    expect(upgradeRefill(ok(upgradeWell(sweet(newGame(T0)), T0)), T0 + 1).ok).toBe(false);
+  });
+
+  it('keeps water made at the old speed, then uses the new speed', () => {
+    let s: GameState = { ...newGame(T0), water: { amount: 0, updatedAt: T0 } };
+    s = ok(upgradeRefill(sweet(s), T0));
+    const done = T0 + R1.buildMs;
+    const before = Math.floor(R1.buildMs / R0.msPerWater);
+    expect(waterAt(s, done).amount).toBe(before);
+    const progress = R1.buildMs % R0.msPerWater;
+    // Leftover progress counts toward the next unit at the new speed.
+    const next = Math.max(0, R1.msPerWater - progress);
+    expect(waterAt(s, done + next).amount).toBe(before + 1);
+    expect(waterAt(s, done + next + R1.msPerWater).amount).toBe(before + 2);
   });
 });
 
