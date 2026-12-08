@@ -77,7 +77,8 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .chip { border-radius: 999px; }
 
 .plots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 760px) { .plots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Always 4 wide so neighbors never change (herbs, D-plants 4b); tiles shrink on phones. */
+@media (max-width: 760px) { .plots { gap: 6px; } .plot { padding: 4px; } .plot-icon { font-size: 1.6rem; } }
 .plot-icon { font-size: 2.2rem; }
 .plot {
   aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--soil-dark);
@@ -176,3 +177,10 @@ aside { gap: 0; }
 .shop-stats { grid-column: 1 / -1; white-space: nowrap; }
 
 .badge.corner { position: absolute; top: -6px; right: -6px; }
+
+/* ---------- Seed kind sub-tabs ---------- */
+.kinds { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: var(--line); margin-right: 4px; }
+.kind { border: none; border-radius: 999px; background: transparent; padding: 3px 9px; font-size: 0.85rem; }
+.kind.selected { background: var(--panel); font-weight: 600; }
+.tab-body > .kinds { margin-bottom: 8px; }
+@media (max-width: 760px) { .tab { padding: 4px 7px; font-size: 0.85rem; } }

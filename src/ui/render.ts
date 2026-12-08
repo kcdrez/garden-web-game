@@ -1,7 +1,7 @@
-import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, START, WELL_LEVELS, type PlantId } from '../game/content';
+import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, START, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
   harvestValue,
-  hasResearched,
+  seedUnlocked,
   hiveCapacity,
   hiveMsFor,
   hiveStatus,
@@ -24,7 +24,16 @@ export interface UiState {
   speed: number;
   devOpen: boolean;
   tab: Tab;
+  /** Which kind of seed the seed bar and shop show (sub-tabs). */
+  kind: PlantKind;
 }
+
+const KINDS: { id: PlantKind; label: string }[] = [
+  { id: 'veggie', label: '🥕 Veggies' },
+  { id: 'flower', label: '🌸 Flowers' },
+];
+const kindTabs = (ui: UiState) =>
+  `<span class="kinds">${KINDS.map((k) => `<button class="kind${ui.kind === k.id ? ' selected' : ''}" data-action="kind" data-kind="${k.id}">${k.label}</button>`).join('')}</span>`;
 
 export function formatDuration(ms: number): string {
   const s = Math.ceil(ms / 1000);
@@ -70,12 +79,12 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
           <span class="plot-label">+${harvestValue(def.id)} 🪙</span>
         </button>`;
       }
-      const room = hive.capacity - hive.queue.length >= def.yield;
+      const room = hive.capacity - hive.queue.length >= 1;
       return `<div class="plot ready">
         <span class="plot-icon bounce">${def.emoji}</span>
         <span class="harvest-choice">
           <button data-action="harvest" data-plot="${index}">+${harvestValue(def.id)} 🪙</button>
-          <button data-action="harvest" data-use="bees" data-plot="${index}"${room ? '' : ' disabled title="The hive is full"'}>+${def.yield * (def.honey ?? 0)} 🍯</button>
+          <button data-action="harvest" data-use="bees" data-plot="${index}"${room ? '' : ' disabled title="The hive is full"'}>+${def.honey} 🍯</button>
         </span>
       </div>`;
     }
@@ -98,8 +107,9 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const waterTip = `Water: each crop needs some. ${water.nextInMs === null ? 'The well is full.' : `+1 in ${formatDuration(water.nextInMs)}`}`;
 
   // ---------- Seed bar: pick a seed, then tap a plot (buys one if you have none) ----------
-  const unlocked = (id: PlantId) => !PLANTS[id].research || hasResearched(s, PLANTS[id].research!);
-  const seedBar = PLANT_IDS.filter((id) => unlocked(id) || s.seeds[id] > 0)
+  const unlocked = (id: PlantId) => seedUnlocked(s, id);
+  const ofKind = (id: PlantId) => PLANTS[id].kind === ui.kind;
+  const seedBar = PLANT_IDS.filter((id) => ofKind(id) && (unlocked(id) || s.seeds[id] > 0))
     .map((id) => {
       const def = PLANTS[id];
       const owned = s.seeds[id];
@@ -249,16 +259,21 @@ export function render(state: GameState, now: number, ui: UiState): string {
     return current + available + locked + later + doneLine;
   };
 
-  // Every seed shows; ones that need research say which.
+  // Every seed shows; locked ones say what unlocks them.
+  const lockHint = (id: PlantId) => {
+    const u = PLANTS[id].unlock;
+    return u === 'almanac' ? '🔒 Coming with the Almanac' : `🔒 Research ${RESEARCH[u as ResearchId].emoji} ${RESEARCH[u as ResearchId].name}`;
+  };
   const shopTab = () =>
-    PLANT_IDS.map((id) => {
+    kindTabs(ui) +
+    PLANT_IDS.filter(ofKind).map((id) => {
         const def = PLANTS[id];
         const tooBig = def.waterCost > water.capacity;
         if (!unlocked(id) && s.seeds[id] === 0) {
           return `<div class="shop-row locked">
             <span class="shop-name">${def.emoji} ${def.name}</span>
             <span class="shop-buttons"></span>
-            <span class="shop-stats muted">🔒 Research ${RESEARCH[def.research!].emoji} ${RESEARCH[def.research!].name}</span>
+            <span class="shop-stats muted">${lockHint(id)}</span>
           </div>`;
         }
         return `<div class="shop-row${tooBig ? ' locked' : ''}">
@@ -290,7 +305,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
     <main>
       <section class="garden">
-        <div class="seeds">${seedBar}</div>
+        <div class="seeds">${kindTabs(ui)}${seedBar}</div>
         ${seedInfo}
         <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue })).join('')}${lockedPlot}${laterPlots}</div>
       </section>

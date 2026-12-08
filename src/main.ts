@@ -1,6 +1,6 @@
 import './style.css';
-import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type ResearchId } from './game/content';
-import { buildHive, buyAndPlant, buySeed, harvest, harvestValue, sellSeed, settle, startResearch, unlockPlot, upgradeRefill, upgradeWell, type GameState, type Result } from './game/state';
+import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type PlantKind, type ResearchId } from './game/content';
+import { buildHive, buyAndPlant, buySeed, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, unlockPlot, upgradeRefill, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type Tab, type UiState } from './ui/render';
@@ -13,6 +13,7 @@ const ui: UiState = {
   speed: getSpeed(),
   devOpen: localStorage.getItem('garden.devOpen') === '1',
   tab: (localStorage.getItem('garden.tab') as Tab | null) ?? 'well',
+  kind: 'veggie',
 };
 
 // Messages pop up near the bottom and fade. The toast lives outside the redrawn area so the
@@ -111,6 +112,13 @@ root.addEventListener('pointerdown', (e) => {
     case 'give':
       state = { ...state, coins: state.coins + Number(el.dataset.coins ?? 0), honey: state.honey + Number(el.dataset.honey ?? 0) };
       saveGame(state);
+      break;
+    case 'kind':
+      ui.kind = el.dataset.kind as PlantKind;
+      // Keep the planting seed in the kind you're looking at.
+      if (PLANTS[ui.selectedSeed].kind !== ui.kind) {
+        ui.selectedSeed = PLANT_IDS.find((id) => PLANTS[id].kind === ui.kind && seedUnlocked(state, id)) ?? ui.selectedSeed;
+      }
       break;
     case 'tab':
       ui.tab = el.dataset.tab as Tab;

@@ -39,6 +39,8 @@ const ok = (r: Result): GameState => {
 const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
 /** A plant too big for the starting well, if the current numbers have one (capacity gate tests). */
 const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity);
+/** Same, but one the shop sells from the start (so the capacity check is what refuses it). */
+const tooBigBuyable = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity && p.unlock === 'start');
 
 describe('starting state', () => {
   it('starts with one plot, the starting water and one radish seed', () => {
@@ -85,7 +87,7 @@ describe('harvest and buy', () => {
     expect(harvest(s, 0, T0 + 1).ok).toBe(false);
     const h = ok(harvest(s, 0, T0 + PLANTS.radish.growMs));
     expect(h.plots[0]).toBeNull();
-    expect(h.coins).toBe(START.coins + PLANTS.radish.yield * PLANTS.radish.sellPrice);
+    expect(h.coins).toBe(START.coins + PLANTS.radish.sellPrice);
   });
 
   it('buys seeds with coins', () => {
@@ -245,8 +247,8 @@ describe('seed returns and stuck detection', () => {
 });
 
 describe('capacity gate at the shop', () => {
-  it.skipIf(!tooBig)("won't sell a seed the well can't hold", () => {
-    const r = buySeed(rich(newGame(T0)), tooBig!.id, T0);
+  it.skipIf(!tooBigBuyable)("won't sell a seed the well can't hold", () => {
+    const r = buySeed(rich(newGame(T0)), tooBigBuyable!.id, T0);
     expect(r.ok).toBe(false);
     expect(!r.ok && r.error).toMatch(/only holds/);
   });
@@ -299,8 +301,8 @@ describe('harvest: sell or give to the bees', () => {
   it('sells anything for coins', () => {
     for (const id of ['sunflower', 'carrot'] as const) {
       const s = ok(harvest(ripe(newGame(T0), T0, id), 0, T0));
-      expect(s.coins).toBe(newGame(T0).coins + PLANTS[id].yield * PLANTS[id].sellPrice);
-      expect(s.harvested[id]).toBe(PLANTS[id].yield);
+      expect(s.coins).toBe(newGame(T0).coins + PLANTS[id].sellPrice);
+      expect(s.harvested[id]).toBe(1);
       expect(s.plots[0]).toBeNull();
     }
   });

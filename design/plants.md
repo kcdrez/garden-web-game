@@ -1,6 +1,10 @@
 # Plants: roles, list and baseline stats (sketch, 2026-12-08)
 
-Status: **sketch for KC to edit.** Identity first, numbers second, names last. Every number here is
+Status: **built 2026-12-08 for veggies and flowers** (fruits and herbs not yet). Plants whose
+unlock is an Almanac level show as "coming with the Almanac" until research is rebuilt; clover
+comes with Lavender research, corn with Corn research. First session: peas replace strawberry
+(session now ends ~6:44 instead of ~5:00, pumpkin at ~2:55; not retuned). Still a sketch for KC
+to edit. Identity first, numbers second, names last. Every number here is
 `[PLACEHOLDER]`; the point is the shape. Nothing here is built yet. Current plants are marked
 **(now)** with today's numbers where they differ.
 

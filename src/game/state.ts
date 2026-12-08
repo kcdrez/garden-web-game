@@ -24,7 +24,7 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 9;
+  version: 10;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
@@ -56,7 +56,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 9,
+    version: 10,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
@@ -138,6 +138,11 @@ function runHive(s: GameState, upTo: number): GameState {
 }
 
 export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
+/** Can this seed be bought yet? */
+export function seedUnlocked(s: GameState, id: PlantId): boolean {
+  const u = PLANTS[id].unlock;
+  return u === 'start' || (u !== 'almanac' && hasResearched(s, u));
+}
 export const hiveCapacity = (s: GameState) => (hasResearched(s, 'hiveRoom') ? HIVE.roomyCapacity : HIVE.capacity);
 /** Time the bees take on one of this flower, after research. */
 export const hiveMsFor = (s: GameState, id: PlantId) =>
@@ -355,17 +360,17 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   const def = PLANTS[status.plant];
   const plots = s.plots.slice();
   plots[plotIndex] = null;
-  const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + def.yield };
+  const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + 1 };
   if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
 
   if (def.honey === undefined) return { ok: false, error: 'Bees only want flowers.' };
   if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
-  if (hiveCapacity(s) - s.hive.queue.length < def.yield) return { ok: false, error: 'The hive is full.' };
+  if (hiveCapacity(s) - s.hive.queue.length < 1) return { ok: false, error: 'The hive is full.' };
   const after: GameState = {
     ...s,
     plots,
     harvested,
-    hive: { ...s.hive, queue: [...s.hive.queue, ...Array(def.yield).fill(def.id)], since: s.hive.queue.length ? s.hive.since : now },
+    hive: { ...s.hive, queue: [...s.hive.queue, def.id], since: s.hive.queue.length ? s.hive.since : now },
   };
   // Honey can't buy seeds, so don't let the last coins' worth go if that would leave you stuck.
   if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
@@ -402,13 +407,15 @@ export function buildHive(state: GameState, now: number): Result {
 
 /** Coins one harvest of this plant is worth. */
 export function harvestValue(plantId: PlantId): number {
-  return PLANTS[plantId].yield * PLANTS[plantId].sellPrice;
+  return PLANTS[plantId].sellPrice;
 }
 
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
-  if (def.research && !hasResearched(s, def.research)) return { ok: false, error: `Research ${RESEARCH[def.research].name} first.` };
+  if (!seedUnlocked(s, plantId)) {
+    return { ok: false, error: def.unlock === 'almanac' ? 'Coming with the Almanac.' : `Research ${RESEARCH[def.unlock as ResearchId].name} first.` };
+  }
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {
     return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${capacity}.` };
@@ -446,7 +453,7 @@ export function isStuck(state: GameState, now: number): boolean {
   const canPlantWith = (capacity: number, money: number) =>
     PLANT_IDS.some((id) => {
       const def = PLANTS[id];
-      const buyable = !def.research || hasResearched(s, def.research);
+      const buyable = seedUnlocked(s, id);
       const haveSeed = s.seeds[id] > 0 || (buyable && money >= def.seedPrice);
       return haveSeed && def.waterCost <= capacity;
     });

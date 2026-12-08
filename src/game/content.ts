@@ -12,50 +12,120 @@ const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 
-export type PlantId = 'radish' | 'sunflower' | 'lavender' | 'carrot' | 'strawberry' | 'pumpkin' | 'melon' | 'corn' | 'potato';
+export type PlantId =
+  | 'radish' | 'lettuce' | 'sunflower' | 'carrot' | 'peas' | 'clover' | 'lavender' | 'pumpkin'
+  | 'beans' | 'marigold' | 'tomato' | 'cucumber' | 'pepper' | 'tulip' | 'onion' | 'melon' | 'rose'
+  | 'corn' | 'waterLily' | 'broccoli' | 'eggplant' | 'potato' | 'nightJasmine' | 'garlic'
+  | 'sweetPotato' | 'giantPumpkin';
+
+export type PlantKind = 'veggie' | 'flower';
+
+/** What unlocks a seed: free from the start, a research item, or the Almanac (not built yet). */
+export type Unlock = 'start' | ResearchId | 'almanac';
 
 export interface PlantDef {
   id: PlantId;
   name: string;
   emoji: string;
+  kind: PlantKind;
   /** Coins to buy one seed. */
   seedPrice: number;
   /** Water spent when planting. */
   waterCost: number;
   /** Real time from planting to ready. */
   growMs: number;
-  /** Coins for selling one harvested plant. */
+  /** Coins for selling one harvest (one number per harvest, no yield: KC 2026-12-08). */
   sellPrice: number;
-  /** How many you collect per harvest. */
-  yield: number;
-  /** Marks a flower: sell it or give it to the bees at harvest; this is the honey each one makes. */
+  /** Flowers only: honey from one harvest given to the bees. */
   honey?: number;
   /** Flowers only: time the bees take to turn one into honey. */
   hiveMs?: number;
-  /** Research needed before the seed is sold. */
-  research?: ResearchId;
+  unlock: Unlock;
 }
 
-const plantDef = (id: PlantId, name: string, emoji: string, d: Omit<PlantDef, 'id' | 'name' | 'emoji'>): PlantDef => ({
-  id,
-  name,
-  emoji,
-  ...d,
-});
+// ---------- The baseline pattern (design/plants.md, section 2) ----------
+// A normal crop's water and sell price by grow time. Longer crops earn more per water and less
+// per minute (active vs. away). Seeds cost about a quarter of the sell price.
+const BASELINE: [growMs: number, water: number, sells: number][] = [
+  [10 * SECOND, 1, 4],
+  [20 * SECOND, 1, 6],
+  [45 * SECOND, 3, 18],
+  [1 * MINUTE, 4, 26],
+  [2 * MINUTE, 5, 40],
+  [5 * MINUTE, 8, 95],
+  [15 * MINUTE, 12, 135],
+  [30 * MINUTE, 16, 190],
+  [1 * HOUR, 20, 240],
+  [2 * HOUR, 30, 380],
+  [4 * HOUR, 45, 600],
+  [8 * HOUR, 80, 1070],
+  [12 * HOUR, 110, 1600],
+  [24 * HOUR, 160, 2550],
+];
 
+/** Light crops use half the water for less money; thirsty ones more water for more money. */
+export type Variant = 'normal' | 'light' | 'thirsty';
+const VARIANT: Record<Variant, { water: number; sells: number }> = {
+  normal: { water: 1, sells: 1 },
+  light: { water: 0.5, sells: 0.7 },
+  thirsty: { water: 1.5, sells: 1.3 },
+};
+
+/** A veggie from the pattern: pick its grow time (one of the BASELINE rows) and variant. */
+function crop(id: PlantId, name: string, emoji: string, growMs: number, variant: Variant, unlock: Unlock = 'start'): PlantDef {
+  const row = BASELINE.find(([ms]) => ms === growMs);
+  if (!row) throw new Error(`No baseline row for ${name}'s grow time`);
+  const v = VARIANT[variant];
+  const sellPrice = Math.round(row[2] * v.sells);
+  return {
+    id, name, emoji, kind: 'veggie', growMs, unlock, sellPrice,
+    waterCost: Math.max(1, Math.round(row[1] * v.water)),
+    seedPrice: Math.max(1, Math.round(sellPrice / 4)),
+  };
+}
+
+/** A flower: sells for less than a veggie, or goes to the bees (each has its own hive time, D25). */
+function flower(
+  id: PlantId, name: string, emoji: string,
+  d: { growMs: number; water: number; sells: number; seed: number; honey: number; hiveMs: number },
+  unlock: Unlock = 'start',
+): PlantDef {
+  return {
+    id, name, emoji, kind: 'flower', unlock,
+    growMs: d.growMs, waterCost: d.water, sellPrice: d.sells, seedPrice: d.seed, honey: d.honey, hiveMs: d.hiveMs,
+  };
+}
+
+// Listed in rough unlock order. All placeholders (design/plants.md).
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
-  radish: plantDef('radish', 'Radish', '🫜', { seedPrice: 1, waterCost: 1, growMs: 10 * SECOND, sellPrice: 4, yield: 1 }),
-  sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1, honey: 1, hiveMs: 1 * MINUTE }),
-  // Slower flower worth more honey per hive slot (research 1).
-  lavender: plantDef('lavender', 'Lavender', '🪻', { seedPrice: 3, waterCost: 2, growMs: 2 * MINUTE, sellPrice: 8, yield: 1, honey: 3, hiveMs: 4 * MINUTE, research: 'lavender' }),
-  carrot: plantDef('carrot', 'Carrot', '🥕', { seedPrice: 5, waterCost: 3, growMs: 45 * SECOND, sellPrice: 6, yield: 3 }),
-  strawberry: plantDef('strawberry', 'Strawberry', '🍓', { seedPrice: 12, waterCost: 4, growMs: 60 * SECOND, sellPrice: 8, yield: 4 }),
-  pumpkin: plantDef('pumpkin', 'Pumpkin', '🎃', { seedPrice: 25, waterCost: 8, growMs: 5 * MINUTE, sellPrice: 95, yield: 1 }),
-  // Long crops for players who are away for hours (placeholders, 2026-12-08).
-  melon: plantDef('melon', 'Melon', '🍉', { seedPrice: 15, waterCost: 20, growMs: 1 * HOUR, sellPrice: 160, yield: 1 }),
-  corn: plantDef('corn', 'Corn', '🌽', { seedPrice: 30, waterCost: 12, growMs: 2 * HOUR, sellPrice: 30, yield: 4, research: 'corn' }),
-  potato: plantDef('potato', 'Potato', '🥔', { seedPrice: 20, waterCost: 80, growMs: 8 * HOUR, sellPrice: 62, yield: 10 }),
+  radish: crop('radish', 'Radish', '🫜', 10 * SECOND, 'normal'),
+  lettuce: crop('lettuce', 'Lettuce', '🥬', 20 * SECOND, 'normal'),
+  sunflower: flower('sunflower', 'Sunflower', '🌻', { growMs: 20 * SECOND, water: 1, sells: 6, seed: 2, honey: 1, hiveMs: 1 * MINUTE }),
+  carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal'),
+  // Peas replace strawberry in the first session (strawberry becomes a fruit later).
+  peas: crop('peas', 'Peas', '🫛', 1 * MINUTE, 'light'),
+  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 45 * SECOND }, 'lavender'),
+  lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'lavender'),
+  pumpkin: crop('pumpkin', 'Pumpkin', '🎃', 5 * MINUTE, 'normal'),
+  beans: crop('beans', 'Beans', '🫘', 2 * MINUTE, 'thirsty', 'almanac'),
+  marigold: flower('marigold', 'Marigold', '🌼', { growMs: 5 * MINUTE, water: 4, sells: 30, seed: 8, honey: 4, hiveMs: 5 * MINUTE }, 'almanac'),
+  tomato: crop('tomato', 'Tomato', '🍅', 15 * MINUTE, 'normal', 'almanac'),
+  cucumber: crop('cucumber', 'Cucumber', '🥒', 15 * MINUTE, 'thirsty', 'almanac'),
+  pepper: crop('pepper', 'Pepper', '🫑', 30 * MINUTE, 'light', 'almanac'),
+  tulip: flower('tulip', 'Tulip', '🌷', { growMs: 30 * MINUTE, water: 8, sells: 90, seed: 22, honey: 6, hiveMs: 8 * MINUTE }, 'almanac'),
+  onion: crop('onion', 'Onion', '🧅', 1 * HOUR, 'light'),
+  melon: crop('melon', 'Melon', '🍈', 1 * HOUR, 'normal'),
+  rose: flower('rose', 'Rose', '🌹', { growMs: 1 * HOUR, water: 10, sells: 150, seed: 38, honey: 8, hiveMs: 12 * MINUTE }, 'almanac'),
+  corn: crop('corn', 'Corn', '🌽', 2 * HOUR, 'normal', 'corn'),
+  waterLily: flower('waterLily', 'Water lily', '🪷', { growMs: 2 * HOUR, water: 30, sells: 200, seed: 50, honey: 12, hiveMs: 20 * MINUTE }, 'almanac'),
+  broccoli: crop('broccoli', 'Broccoli', '🥦', 4 * HOUR, 'normal', 'almanac'),
+  eggplant: crop('eggplant', 'Eggplant', '🍆', 4 * HOUR, 'thirsty', 'almanac'),
+  potato: crop('potato', 'Potato', '🥔', 8 * HOUR, 'normal'),
+  nightJasmine: flower('nightJasmine', 'Night jasmine', '🌙', { growMs: 8 * HOUR, water: 30, sells: 400, seed: 100, honey: 25, hiveMs: 1 * HOUR }, 'almanac'),
+  garlic: crop('garlic', 'Garlic', '🧄', 12 * HOUR, 'light', 'almanac'),
+  sweetPotato: crop('sweetPotato', 'Sweet potato', '🍠', 12 * HOUR, 'thirsty', 'almanac'),
+  giantPumpkin: crop('giantPumpkin', 'Giant pumpkin', '🏆', 24 * HOUR, 'thirsty', 'almanac'),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -171,7 +241,7 @@ const research = (id: ResearchId, name: string, emoji: string, description: stri
 
 /** First research path (D22): a straight line, with a pick-your-order fork at the hive. */
 export const RESEARCH: Record<ResearchId, ResearchDef> = {
-  lavender: research('lavender', 'Lavender', '🪻', 'A slower flower that makes more honey.', 5, 5 * MINUTE, []),
+  lavender: research('lavender', 'Lavender', '🪻', 'Lavender and clover: two new flowers.', 5, 5 * MINUTE, []),
   hiveRoom: research('hiveRoom', 'Roomy hive', '🏠', 'The hive holds 10 flowers instead of 5.', 10, 15 * MINUTE, ['lavender']),
   hiveSpeed: research('hiveSpeed', 'Busy bees', '🐝', 'The bees work every flower a third faster.', 10, 15 * MINUTE, ['lavender']),
   biggerGarden: research('biggerGarden', 'Bigger garden', '🌱', `Unlock plots beyond ${6}.`, 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
@@ -181,7 +251,7 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
 export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
 
 /** Shown at the end of the research list as a teaser (D22). */
-export const RESEARCH_COMING_LATER = ['🫐 Fruit bushes'];
+export const RESEARCH_COMING_LATER = ['🫐 Fruit bushes', '🌿 Herbs'];
 
 export const START = {
   coins: 0,

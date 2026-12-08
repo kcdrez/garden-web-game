@@ -20,6 +20,7 @@ import {
   plotBuildStatus,
   plant,
   plotStatus,
+  seedUnlocked,
   settle,
   unlockPlot,
   upgradeRefill,
@@ -50,7 +51,7 @@ const stats = { earned: 0, buildMs: 0, builds: 0, sessions: 0, activeMs: 0, endl
 const resetStats = () => Object.assign(stats, { earned: 0, buildMs: 0, builds: 0, sessions: 0, activeMs: 0, endless: 0 });
 
 /** Coins per water for one planting (after the seed price). */
-const perWater = (id: PlantId) => (PLANTS[id].yield * PLANTS[id].sellPrice - PLANTS[id].seedPrice) / PLANTS[id].waterCost;
+const perWater = (id: PlantId) => (PLANTS[id].sellPrice - PLANTS[id].seedPrice) / PLANTS[id].waterCost;
 
 /**
  * The first action the player would take now, or null if there's nothing to do.
@@ -62,7 +63,7 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
   const readyIdx = s.plots.findIndex((p) => plotStatus(p, now).kind === 'ready');
   if (readyIdx >= 0) {
     const id = s.plots[readyIdx]!.plant;
-    const value = PLANTS[id].yield * PLANTS[id].sellPrice;
+    const value = PLANTS[id].sellPrice;
     // A flower goes to the bees while saving up for the next honey purchase (research or a faster
     // refill) and the hive has room; otherwise it's sold.
     if (PLANTS[id].honey !== undefined) {
@@ -107,12 +108,22 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
     const w = waterAt(s, now);
     const eligible = allowed
       .filter((id) => PLANTS[id].growMs <= Math.max(horizonMs, PLANTS.radish.growMs) && PLANTS[id].waterCost <= w.capacity)
-      .filter((id) => s.seeds[id] > 0 || s.coins >= PLANTS[id].seedPrice);
+      .filter((id) => s.seeds[id] > 0 || (seedUnlocked(s, id) && s.coins >= PLANTS[id].seedPrice));
+    // Saving up honey with room in the hive: plant the flower that makes the most honey per water.
+    const hive = hiveStatus(s, now);
+    const queued = hive.kind === 'built' ? hive.queue.reduce((sum, q) => sum + (PLANTS[q].honey ?? 0), 0) : 0;
+    const wantsHoney = hive.kind === 'built' && hive.queue.length < hive.capacity && s.honey + queued < honeyGoal(s, now);
+    const flowers = eligible.filter((id) => PLANTS[id].kind === 'flower' && PLANTS[id].waterCost <= w.amount);
+    if (wantsHoney && flowers.length) {
+      const f = flowers.sort((a, b) => (PLANTS[b].honey ?? 0) / PLANTS[b].waterCost - (PLANTS[a].honey ?? 0) / PLANTS[a].waterCost)[0];
+      const r = s.seeds[f] > 0 ? plant(s, free, f, now) : buySeed(s, f, now);
+      if (r.ok) return { label: s.seeds[f] > 0 ? `plant ${PLANTS[f].name}` : `buy ${PLANTS[f].name} seed`, result: r };
+    }
     // Plots or water, whichever is scarcer: with water to spare per free plot, plant the crop that
     // earns the most per planting; otherwise the one that earns the most per water.
     const freePlots = s.plots.filter((p) => p === null).length;
     const waterPerPlot = w.amount / freePlots;
-    const profit = (id: PlantId) => PLANTS[id].yield * PLANTS[id].sellPrice - PLANTS[id].seedPrice;
+    const profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
     const fits = eligible.filter((id) => PLANTS[id].waterCost <= waterPerPlot);
     const best = fits.length
       ? fits.sort((a, b) => profit(b) - profit(a))[0]
@@ -225,7 +236,7 @@ function describe(st: { s: GameState; now: number }, label: string) {
   const well = wellStatus(s, now);
   console.log(`  ${label} ${fmt(now)}: 🪙${s.coins}, 💧${w.amount}/${w.capacity}${w.nextInMs === null ? ' (full)' : ''}, ${s.plots.length} plot(s) (${free} free), well level ${s.well.level + 1}`);
   if (growing.length) console.log(`    growing: ${growing.map((g) => (g.kind === 'growing' ? `${PLANTS[g.plant].name} (${fmt(g.remainingMs)} left)` : '')).join(', ')}`);
-  if (ready.length) console.log(`    ready to harvest: ${ready.map((g) => (g.kind === 'ready' ? `${PLANTS[g.plant].name} (+${PLANTS[g.plant].yield * PLANTS[g.plant].sellPrice})` : '')).join(', ')}`);
+  if (ready.length) console.log(`    ready to harvest: ${ready.map((g) => (g.kind === 'ready' ? `${PLANTS[g.plant].name} (+${PLANTS[g.plant].sellPrice})` : '')).join(', ')}`);
   console.log(`    next: plot ${plot.kind === 'idle' ? (plot.next ? `${plot.next.cost}🪙/${fmt(plot.next.buildMs)}` : 'max') : 'building'}, well ${well.kind === 'idle' ? (well.next ? `${well.next.cost}🪙/${fmt(well.next.buildMs)}` : 'max') : 'upgrading'}`);
 }
 
