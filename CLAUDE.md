@@ -1,0 +1,46 @@
+# Garden Web Game — Project Workspace
+
+A **cozy, real-time garden game for the browser** (possibly an app later), designed by **KC Drez**.
+Things take real time to grow, build and research (OGame-style timers), so players come back
+regularly because they look forward to it. No raids, no punishment. Players live in
+**neighborhoods** where they visit, trade and help each other. KC makes all design decisions;
+Claude helps brainstorm, document, implement and test.
+
+Background: this branched from KC's board game idea in `kcdrez/garden-game` (Dec 2026). The board
+game is paused, not abandoned. The shared heart: **plants that feel like friends, and the joy of
+watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
+
+## Where things are
+- `design/brainstorm.md`: KC's brainstorm summary (vision, daily loop, resources, research,
+  buildings, neighborhoods, endgame, technical notes). Treat it as KC's words; don't rewrite it.
+- `design/open-questions.md`: open questions and decisions (dated; KC decides).
+- Create other folders only when needed.
+
+## KC's preferences (learned on Arena / Chocolatier / Garden)
+- **Find the fun first.** Build a small playable slice and feel the loop before balancing numbers.
+  Use simulation or analytics only to answer a specific question play raises. (Lesson from the
+  garden board game, 2026-11-30: tuning before the fun was found felt like "speeding up
+  disappointment".)
+- **Keep scope small.** Prefer a thin vertical slice over a wide platform. Say when something is
+  big before starting it.
+- **Options with a recommendation;** KC makes the call. Record rejected directions with the reason.
+- **No player math or lookup tables** where avoidable; visible state and simple comparisons.
+- **Choices over passive effects; no "solved" best picks.**
+- **Identity first, numbers second, names last.**
+- **Communication:** keep tasks small, report results as they come, don't stack long runs or side
+  investigations without saying so, don't repeat known caveats in every message.
+
+## Workflow
+- Record decisions and open questions in Markdown with dates. **Placeholders** Claude fills in are
+  marked `[PLACEHOLDER: reason]` and listed in the open questions until KC decides.
+- Commit each logical change separately with a descriptive message; push after committing.
+  Subject prefixes: `design:`, `docs:`, `feat:`, `fix:`, `chore:`, `test:`.
+- Technical direction from the brainstorm: store timestamps (start + duration) and compute state on
+  read (no per-second ticking); the server is the authority on time; web push for "crops ready".
+  Stack not chosen yet.
+
+## Git
+- Private repo on KC's personal GitHub account (`kcdrez`). Repo-local git identity: KC Drez,
+  `46850705+kcdrez@users.noreply.github.com`.
+- If the active `gh` account is the work account (`kcdrez-wh`), **never run `gh auth switch`**.
+  Prefix `gh` commands with `GH_TOKEN=$(gh auth token --user kcdrez)`.
