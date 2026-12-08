@@ -290,8 +290,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <div class="dev${ui.devOpen ? ' open' : ''}">
       ${
         ui.devOpen
-          ? `<div class="dev-row"><button data-action="reset" class="danger">Reset game</button></div>
-             <div class="dev-row"><span class="muted">Speed</span>${[1, 60, 600].map(speedBtn).join('')}</div>
+          ? `<div class="dev-row"><span class="muted">Speed</span>${[1, 60, 600].map(speedBtn).join('')}</div>
              <div class="dev-row"><span class="muted">Skip</span>
                ${[[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h']].map(([ms, l]) => `<button data-action="skip" data-ms="${ms}">+${l}</button>`).join('')}</div>
              <div class="dev-row"><span class="muted">Give</span>
@@ -299,7 +298,10 @@ export function render(state: GameState, now: number, ui: UiState): string {
                <button data-action="give" data-honey="5">+5 🍯</button><button data-action="give" data-honey="50">+50 🍯</button></div>`
           : ''
       }
-      <button class="dev-toggle" data-action="dev-toggle">🛠️ Dev ${ui.devOpen ? '▾' : '▴'}</button>
+      <div class="dev-foot">
+        ${ui.devOpen ? '<button data-action="reset" class="danger">Reset game</button>' : ''}
+        <button class="dev-toggle" data-action="dev-toggle">🛠️ Dev ${ui.devOpen ? '▾' : '▴'}</button>
+      </div>
     </div>
   `;
 }

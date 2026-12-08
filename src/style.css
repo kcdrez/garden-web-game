@@ -100,12 +100,15 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .stack .muted { font-weight: 400; }
 
 .dev {
-  position: fixed; left: 16px; bottom: 16px; z-index: 10; max-width: 360px;
+  position: fixed; right: 16px; bottom: 16px; z-index: 10; max-width: 360px;
   background: var(--panel); border: 1px dashed var(--muted); border-radius: 12px; padding: 6px;
   display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 .dev.open { padding: 10px; }
-.dev-toggle { border: none; background: none; font-weight: 600; text-align: left; }
+.dev-toggle { border: none; background: none; font-weight: 600; }
+/* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
+.dev-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dev-foot .dev-toggle { margin-left: auto; }
 .dev-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .dev-row .muted { width: 40px; }
 .dev-row button { padding: 3px 8px; }
