@@ -46,7 +46,9 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
   switch (status.kind) {
     case 'empty': {
       const def = PLANTS[ui.selectedSeed];
-      const cost = state.seeds[def.id] > 0 ? '' : `<span class="plot-time">${def.seedPrice} 🪙</span>`;
+      // Say where the seed comes from: one you own (count) or bought on the spot (price).
+      const owned = state.seeds[def.id];
+      const cost = owned > 0 ? `<span class="plot-time"><span class="badge">${owned}</span> owned</span>` : `<span class="plot-time">${def.seedPrice} 🪙</span>`;
       return `<button class="plot empty" data-action="plant" data-plot="${index}">
         <span class="plot-label">Plant ${def.emoji}</span>${cost}
       </button>`;
