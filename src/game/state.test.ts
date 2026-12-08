@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HIVE, PLANTS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantDef } from './content';
+import { HIVE, PLANTS, PLOTS_BEFORE_BIGGER_GARDEN, PLOT_UNLOCKS, RESEARCH, START, WELL_LEVELS, type PlantDef } from './content';
 import {
   buildHive,
   buySeed,
@@ -7,6 +7,8 @@ import {
   harvest,
   hiveStatus,
   sellFlowers,
+  startResearch,
+  researchStatus,
   newGame,
   plotBuildStatus,
   plant,
@@ -271,8 +273,82 @@ describe('beehive', () => {
     expect(s.hive.queue).toHaveLength(1);
   });
 
+  it("won't take your last flower if you'd be left unable to plant", () => {
+    const base = built();
+    const broke: GameState = { ...base, coins: 0, seeds: { ...base.seeds, radish: 0 }, basket: { ...base.basket, sunflower: 1 }, plots: [null] };
+    const r = feedBees(broke, 'sunflower', 1, ready);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/Keep a flower/);
+  });
+
   it('only accepts flowers', () => {
     const s = { ...built(), basket: { ...built().basket, radish: 1 } };
     expect(feedBees(s, 'radish', 1, ready).ok).toBe(false);
+  });
+});
+
+describe('research', () => {
+  const honeyed = (s: GameState): GameState => ({ ...s, honey: 1000 });
+  const after = (s: GameState, id: keyof typeof RESEARCH, at: number) => {
+    const r = ok(startResearch(honeyed(s), id, at));
+    return { s: r, at: at + RESEARCH[id].durationMs };
+  };
+
+  it('costs honey, takes time, one at a time, and follows the path', () => {
+    const s0 = honeyed(newGame(T0));
+    expect(startResearch(s0, 'hiveRoom', T0).ok).toBe(false); // locked behind lavender
+    const s1 = ok(startResearch(s0, 'lavender', T0));
+    expect(s1.honey).toBe(1000 - RESEARCH.lavender.cost);
+    expect(startResearch(s1, 'lavender', T0 + 1).ok).toBe(false);
+    const done = T0 + RESEARCH.lavender.durationMs;
+    const st = researchStatus(s1, done).items;
+    expect(st.find((i) => i.id === 'lavender')!.status).toBe('done');
+    expect(st.find((i) => i.id === 'hiveRoom')!.status).toBe('available');
+    expect(st.find((i) => i.id === 'hiveSpeed')!.status).toBe('available');
+    expect(st.find((i) => i.id === 'biggerGarden')!.status).toBe('locked');
+  });
+
+  it('gates seeds: lavender seeds only after Lavender research', () => {
+    const s0 = rich(newGame(T0));
+    expect(buySeed(s0, 'lavender', T0).ok).toBe(false);
+    const { s, at } = after(s0, 'lavender', T0);
+    expect(buySeed(s, 'lavender', at).ok).toBe(true);
+  });
+
+  it('caps plots until Bigger garden', () => {
+    const s0: GameState = { ...rich(newGame(T0)), plots: Array(PLOTS_BEFORE_BIGGER_GARDEN).fill(null) };
+    expect(unlockPlot(s0, T0).ok).toBe(false);
+    const s1: GameState = { ...s0, research: { done: ['lavender', 'hiveRoom', 'biggerGarden'], current: null } };
+    expect(unlockPlot(s1, T0).ok).toBe(true);
+  });
+
+  it('Busy bees speeds up the hive from the moment it finishes', () => {
+    const queue = Array(8).fill('sunflower');
+    const withHive: GameState = {
+      ...honeyed(newGame(T0)),
+      hive: { built: true, buildStartedAt: null, queue, since: T0 },
+      research: { done: ['lavender'], current: null },
+    };
+    const s = ok(startResearch(withHive, 'hiveSpeed', T0));
+    const done = T0 + RESEARCH.hiveSpeed.durationMs;
+    const oldRate = Math.floor(RESEARCH.hiveSpeed.durationMs / HIVE.msPerFlower); // made before it finishes
+    const honeyAt = (t: number) => ok(sellFlowers({ ...s, basket: { ...s.basket, sunflower: 1 } }, 'sunflower', 1, t)).honey;
+    const base = 1000 - RESEARCH.hiveSpeed.cost;
+    expect(honeyAt(done)).toBe(base + oldRate);
+    // The next flower uses the new, faster rate (partial progress from before carries over).
+    const carried = RESEARCH.hiveSpeed.durationMs % HIVE.msPerFlower;
+    expect(honeyAt(done + HIVE.busyMsPerFlower - carried)).toBe(base + oldRate + 1);
+    expect(honeyAt(done + HIVE.busyMsPerFlower - carried - 1)).toBe(base + oldRate);
+  });
+
+  it('Roomy hive raises how many flowers the hive holds', () => {
+    const base: GameState = {
+      ...newGame(T0),
+      basket: { ...newGame(T0).basket, sunflower: 20 },
+      hive: { built: true, buildStartedAt: null, queue: [], since: T0 },
+      research: { done: ['lavender', 'hiveRoom'], current: null },
+    };
+    expect(feedBees(base, 'sunflower', HIVE.roomyCapacity, T0).ok).toBe(true);
+    expect(feedBees(base, 'sunflower', HIVE.roomyCapacity + 1, T0).ok).toBe(false);
   });
 });

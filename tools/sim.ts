@@ -10,6 +10,8 @@
 
 import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from '../src/game/content';
 import {
+  researchStatus,
+  startResearch,
   buildHive,
   feedBees,
   hiveStatus,
@@ -72,10 +74,21 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
     const room = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
     if (room > 0) {
       const qty = Math.min(room, s.basket[flower]);
-      return { label: `give ${qty} ${PLANTS[flower].name} to bees`, result: feedBees(s, flower, qty, now) };
+      const fed = feedBees(s, flower, qty, now);
+      // The game refuses if giving them away would leave you unable to buy seeds: sell instead.
+      if (fed.ok) return { label: `give ${qty} ${PLANTS[flower].name} to bees`, result: fed };
     }
     const qty = s.basket[flower];
     return { label: `sell ${qty} ${PLANTS[flower].name}`, result: sellFlowers(s, flower, qty, now), earned: qty * PLANTS[flower].sellPrice };
+  }
+
+  // Research has its own slot: start the first available item whenever there's honey for it.
+  const rs = researchStatus(s, now);
+  if (!rs.current) {
+    for (const item of rs.items.filter((i) => i.status === 'available')) {
+      const r = startResearch(s, item.id, now);
+      if (r.ok) return { label: `RESEARCH ${item.id}`, result: r };
+    }
   }
 
   // The eager player builds before planting; the smart one plants first (seeds before builds).
@@ -250,6 +263,7 @@ function profile(name: string, everyMin: number, forMin: number) {
     earned: stats.earned,
     coins: s.coins,
     honey: s.honey,
+    research: s.research.done.length,
     well: s.well.level + 1,
     plots: s.plots.length,
     builds: stats.builds,

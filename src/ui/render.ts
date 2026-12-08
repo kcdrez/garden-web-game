@@ -1,5 +1,5 @@
-import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId } from '../game/content';
-import { harvestValue, hiveStatus, isBuilding, plotBuildStatus, plotStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
+import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_COMING_LATER, WELL_LEVELS, type PlantId } from '../game/content';
+import { harvestValue, hasResearched, hiveStatus, isBuilding, researchStatus, plotBuildStatus, plotStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -51,7 +51,8 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const water = waterAt(state, now);
   const waterNext = water.nextInMs === null ? 'full' : `+1 in ${formatDuration(water.nextInMs)}`;
 
-  const seeds = PLANT_IDS.map((id) => {
+  const unlocked = (id: PlantId) => !PLANTS[id].research || hasResearched(settle(state, now), PLANTS[id].research!);
+  const seeds = PLANT_IDS.filter((id) => unlocked(id) || state.seeds[id] > 0).map((id) => {
     const def = PLANTS[id];
     const selected = id === ui.selectedSeed ? ' selected' : '';
     return `<button class="chip${selected}" data-action="select" data-plant="${id}"
@@ -63,8 +64,13 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const shop = PLANT_IDS.map((id) => {
     const def = PLANTS[id];
     const tooBig = def.waterCost > water.capacity;
-    const disabled = tooBig || state.coins < def.seedPrice ? ' disabled' : '';
-    const buyLabel = tooBig ? `Needs a bigger well (${def.waterCost} 💧)` : `Buy seed · ${def.seedPrice} 🪙`;
+    const locked = !unlocked(id);
+    const disabled = locked || tooBig || state.coins < def.seedPrice ? ' disabled' : '';
+    const buyLabel = locked
+      ? `Research ${RESEARCH[def.research!].name} 🔬`
+      : tooBig
+        ? `Needs a bigger well (${def.waterCost} 💧)`
+        : `Buy seed · ${def.seedPrice} 🪙`;
     return `<div class="row">
       <span class="stack">${def.emoji} ${def.name}
         <span class="muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · sells for ${harvestValue(id)} 🪙</span></span>
@@ -98,7 +104,10 @@ export function render(state: GameState, now: number, ui: UiState): string {
           <span class="plot-time">${formatDuration(plotBuild.remainingMs)}</span>
         </div>`
       : plotBuild.next === null
-        ? ''
+        ? plotBuild.needsResearch
+          ? `<div class="plot locked"><span class="plot-icon">🔬</span>
+              <span class="plot-label">Research ${RESEARCH[plotBuild.needsResearch].name}</span></div>`
+          : ''
         : `<button class="plot locked" data-action="unlock-plot"${busy || state.coins < plotBuild.next.cost ? ' disabled' : ''}>
           <span class="plot-icon">🔒</span>
           <span class="plot-label">${busy ? 'Builder busy' : `Unlock · ${plotBuild.next.cost} 🪙`}</span>
@@ -146,6 +155,40 @@ export function render(state: GameState, now: number, ui: UiState): string {
     }
   })();
 
+  // Research (D20, D22): its own slot, paid in honey. Shown once the hive is unlocked.
+  const research = researchStatus(state, now);
+  const researchBody =
+    hive.kind === 'locked'
+      ? ''
+      : `<section><h2>🔬 Research</h2>
+        ${
+          research.current
+            ? `<p>${RESEARCH[research.current.id].emoji} ${RESEARCH[research.current.id].name}</p>
+               <div class="bar wide"><div class="bar-fill" style="width:${(research.current.progress * 100).toFixed(1)}%"></div></div>
+               <p class="muted">${formatDuration(research.current.remainingMs)} left</p>`
+            : ''
+        }
+        ${research.items
+          .filter((i) => i.status !== 'researching')
+          .map(({ id, status }) => {
+            const def = RESEARCH[id];
+            const right =
+              status === 'done'
+                ? '<span class="muted">✓ Done</span>'
+                : status === 'locked'
+                  ? `<span class="muted">🔒 after ${def.after.map((a) => RESEARCH[a].name).join(' or ')}</span>`
+                  : `<button data-action="research" data-research="${id}"${research.current || state.honey < def.cost ? ' disabled' : ''}>
+                      ${research.current ? 'Researching…' : `Start · ${def.cost} 🍯`}</button>`;
+            return `<div class="row${status === 'done' ? ' done' : ''}">
+              <span class="stack">${def.emoji} ${def.name}
+                <span class="muted">${def.description}${status === 'available' ? ` · ${formatDuration(def.durationMs)}` : ''}</span></span>
+              ${right}
+            </div>`;
+          })
+          .join('')}
+        ${RESEARCH_COMING_LATER.map((t) => `<div class="row done"><span class="stack">${t}<span class="muted">Coming later</span></span></div>`).join('')}
+      </section>`;
+
   const speedBtn = (s: number) =>
     `<button class="${ui.speed === s ? 'selected' : ''}" data-action="speed" data-speed="${s}">${s}×</button>`;
 
@@ -174,6 +217,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
         <section><h2>🪣 Well</h2>${wellBody}</section>
         ${basket}
         <section><h2>🐝 Beehive</h2>${hiveBody}</section>
+        ${researchBody}
         <section><h2>🛒 Seed shop</h2>${shop}</section>
       </aside>
     </main>

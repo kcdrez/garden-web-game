@@ -12,7 +12,7 @@ const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 
-export type PlantId = 'radish' | 'sunflower' | 'carrot' | 'strawberry' | 'pumpkin' | 'melon' | 'potato';
+export type PlantId = 'radish' | 'sunflower' | 'lavender' | 'carrot' | 'strawberry' | 'pumpkin' | 'melon' | 'corn' | 'potato';
 
 export interface PlantDef {
   id: PlantId;
@@ -30,6 +30,8 @@ export interface PlantDef {
   yield: number;
   /** Flowers go to the basket (sell or give to the bees); this is the honey each one makes. */
   honey?: number;
+  /** Research needed before the seed is sold. */
+  research?: ResearchId;
 }
 
 const plantDef = (id: PlantId, name: string, emoji: string, d: Omit<PlantDef, 'id' | 'name' | 'emoji'>): PlantDef => ({
@@ -43,11 +45,14 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
   radish: plantDef('radish', 'Radish', '🫜', { seedPrice: 1, waterCost: 1, growMs: 10 * SECOND, sellPrice: 4, yield: 1 }),
   sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1, honey: 1 }),
+  // Slower flower worth more honey per hive slot (research 1).
+  lavender: plantDef('lavender', 'Lavender', '🪻', { seedPrice: 3, waterCost: 2, growMs: 2 * MINUTE, sellPrice: 8, yield: 1, honey: 3, research: 'lavender' }),
   carrot: plantDef('carrot', 'Carrot', '🥕', { seedPrice: 5, waterCost: 3, growMs: 45 * SECOND, sellPrice: 6, yield: 3 }),
   strawberry: plantDef('strawberry', 'Strawberry', '🍓', { seedPrice: 12, waterCost: 4, growMs: 60 * SECOND, sellPrice: 8, yield: 4 }),
   pumpkin: plantDef('pumpkin', 'Pumpkin', '🎃', { seedPrice: 25, waterCost: 8, growMs: 5 * MINUTE, sellPrice: 95, yield: 1 }),
   // Long crops for players who are away for hours (placeholders, 2026-12-08).
   melon: plantDef('melon', 'Melon', '🍉', { seedPrice: 15, waterCost: 20, growMs: 1 * HOUR, sellPrice: 160, yield: 1 }),
+  corn: plantDef('corn', 'Corn', '🌽', { seedPrice: 30, waterCost: 12, growMs: 2 * HOUR, sellPrice: 30, yield: 4, research: 'corn' }),
   potato: plantDef('potato', 'Potato', '🥔', { seedPrice: 20, waterCost: 80, growMs: 8 * HOUR, sellPrice: 62, yield: 10 }),
 };
 
@@ -106,11 +111,48 @@ export const HIVE = {
   unlockAfterHarvesting: 'pumpkin' as PlantId,
   cost: 100,
   buildMs: 10 * MINUTE,
-  /** Flowers the hive holds at once. */
+  /** Flowers the hive holds at once (Roomy hive research: roomyCapacity). */
   capacity: 5,
-  /** Time to turn one flower into honey. */
+  roomyCapacity: 10,
+  /** Time to turn one flower into honey (Busy bees research: busyMsPerFlower). */
   msPerFlower: 3 * MINUTE,
+  busyMsPerFlower: 2 * MINUTE,
 };
+
+/** Plots you can have before researching a bigger garden. */
+export const PLOTS_BEFORE_BIGGER_GARDEN = 6;
+
+export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn';
+
+export interface ResearchDef {
+  id: ResearchId;
+  name: string;
+  emoji: string;
+  description: string;
+  /** Honey to start it. */
+  cost: number;
+  durationMs: number;
+  /** Available once ANY of these is done (empty: available from the start). */
+  after: ResearchId[];
+}
+
+const research = (id: ResearchId, name: string, emoji: string, description: string, cost: number, durationMs: number, after: ResearchId[]): ResearchDef => ({
+  id, name, emoji, description, cost, durationMs, after,
+});
+
+/** First research path (D22): a straight line, with a pick-your-order fork at the hive. */
+export const RESEARCH: Record<ResearchId, ResearchDef> = {
+  lavender: research('lavender', 'Lavender', '🪻', 'A slower flower that makes more honey.', 5, 5 * MINUTE, []),
+  hiveRoom: research('hiveRoom', 'Roomy hive', '🏠', 'The hive holds 10 flowers instead of 5.', 10, 15 * MINUTE, ['lavender']),
+  hiveSpeed: research('hiveSpeed', 'Busy bees', '🐝', 'The bees make honey every 2 minutes instead of 3.', 10, 15 * MINUTE, ['lavender']),
+  biggerGarden: research('biggerGarden', 'Bigger garden', '🌱', `Unlock plots beyond ${6}.`, 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
+  corn: research('corn', 'Corn', '🌽', 'A new veggie that grows over 2 hours.', 30, 1 * HOUR, ['biggerGarden']),
+};
+
+export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
+
+/** Shown at the end of the research list as a teaser (D22). */
+export const RESEARCH_COMING_LATER = ['🫐 Fruit bushes'];
 
 export const START = {
   coins: 0,

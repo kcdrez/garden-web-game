@@ -3,7 +3,19 @@
 // State stores timestamps; everything time-based is computed when read (no ticking).
 // `settle` applies timers that have finished (well upgrade, plot build) as of `now`.
 
-import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from './content';
+import {
+  HIVE,
+  PLANTS,
+  PLANT_IDS,
+  PLOTS_BEFORE_BIGGER_GARDEN,
+  PLOT_UNLOCKS,
+  RESEARCH,
+  RESEARCH_IDS,
+  START,
+  WELL_LEVELS,
+  type PlantId,
+  type ResearchId,
+} from './content';
 
 export interface Plot {
   plant: PlantId;
@@ -11,7 +23,7 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 6;
+  version: 7;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
@@ -29,6 +41,8 @@ export interface GameState {
    * `since`. Honey made is computed on read (see `settle`).
    */
   hive: { built: boolean; buildStartedAt: number | null; queue: PlantId[]; since: number };
+  /** Research has its own slot, separate from the builder (D20). */
+  research: { done: ResearchId[]; current: { id: ResearchId; startedAt: number } | null };
   plots: (Plot | null)[];
 }
 
@@ -39,7 +53,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 6,
+    version: 7,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
@@ -49,6 +63,7 @@ export function newGame(now: number): GameState {
     basket: counts(0),
     harvested: counts(0),
     hive: { built: false, buildStartedAt: null, queue: [], since: now },
+    research: { done: [], current: null },
     plots: Array.from({ length: START.plots }, () => null),
   };
 }
@@ -92,6 +107,69 @@ export function plotBuildDoneAt(state: GameState): number | null {
   return state.plotBuildStartedAt + next.buildMs;
 }
 
+/** The hive turns queued flowers into honey, one at a time, up to `upTo`. */
+function runHive(s: GameState, upTo: number): GameState {
+  if (!s.hive.built || s.hive.queue.length === 0) return s;
+  const ms = hiveMsPerFlower(s);
+  const done = Math.min(s.hive.queue.length, Math.floor((upTo - s.hive.since) / ms));
+  if (done <= 0) return s;
+  const made = s.hive.queue.slice(0, done).reduce((sum, id) => sum + (PLANTS[id].honey ?? 0), 0);
+  const queue = s.hive.queue.slice(done);
+  return {
+    ...s,
+    honey: s.honey + made,
+    hive: { ...s.hive, queue, since: queue.length ? s.hive.since + done * ms : upTo },
+  };
+}
+
+export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
+export const hiveCapacity = (s: GameState) => (hasResearched(s, 'hiveRoom') ? HIVE.roomyCapacity : HIVE.capacity);
+export const hiveMsPerFlower = (s: GameState) => (hasResearched(s, 'hiveSpeed') ? HIVE.busyMsPerFlower : HIVE.msPerFlower);
+export const maxPlots = (s: GameState) =>
+  hasResearched(s, 'biggerGarden') ? START.plots + PLOT_UNLOCKS.length : PLOTS_BEFORE_BIGGER_GARDEN;
+
+export function researchDoneAt(state: GameState): number | null {
+  const c = state.research.current;
+  return c ? c.startedAt + RESEARCH[c.id].durationMs : null;
+}
+
+export type ResearchItemStatus = 'done' | 'researching' | 'available' | 'locked';
+
+export interface ResearchView {
+  current: { id: ResearchId; remainingMs: number; progress: number } | null;
+  items: { id: ResearchId; status: ResearchItemStatus }[];
+}
+
+export function researchStatus(state: GameState, now: number): ResearchView {
+  const s = settle(state, now);
+  const c = s.research.current;
+  const doneAt = researchDoneAt(s);
+  return {
+    current: c && doneAt !== null ? { id: c.id, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / RESEARCH[c.id].durationMs } : null,
+    items: RESEARCH_IDS.map((id) => ({
+      id,
+      status: hasResearched(s, id)
+        ? 'done'
+        : c?.id === id
+          ? 'researching'
+          : RESEARCH[id].after.length === 0 || RESEARCH[id].after.some((a) => hasResearched(s, a))
+            ? 'available'
+            : 'locked',
+    })),
+  };
+}
+
+export function startResearch(state: GameState, id: ResearchId, now: number): Result {
+  const s = settle(state, now);
+  const def = RESEARCH[id];
+  const item = researchStatus(s, now).items.find((i) => i.id === id)!;
+  if (item.status === 'done') return { ok: false, error: 'Already researched.' };
+  if (s.research.current) return { ok: false, error: 'Already researching something.' };
+  if (item.status === 'locked') return { ok: false, error: `Research ${def.after.map((a) => RESEARCH[a].name).join(' or ')} first.` };
+  if (s.honey < def.cost) return { ok: false, error: 'Not enough honey.' };
+  return { ok: true, state: { ...s, honey: s.honey - def.cost, research: { ...s.research, current: { id, startedAt: now } } } };
+}
+
 export function hiveBuildDoneAt(state: GameState): number | null {
   return state.hive.buildStartedAt === null ? null : state.hive.buildStartedAt + HIVE.buildMs;
 }
@@ -110,19 +188,14 @@ export function settle(state: GameState, now: number): GameState {
     s = { ...s, hive: { ...s.hive, built: true, buildStartedAt: null } };
   }
 
-  // The hive turns queued flowers into honey, one every HIVE.msPerFlower.
-  if (s.hive.built && s.hive.queue.length > 0) {
-    const done = Math.min(s.hive.queue.length, Math.floor((now - s.hive.since) / HIVE.msPerFlower));
-    if (done > 0) {
-      const made = s.hive.queue.slice(0, done).reduce((sum, id) => sum + (PLANTS[id].honey ?? 0), 0);
-      const queue = s.hive.queue.slice(done);
-      s = {
-        ...s,
-        honey: s.honey + made,
-        hive: { ...s.hive, queue, since: queue.length ? s.hive.since + done * HIVE.msPerFlower : now },
-      };
-    }
+  // Research can change how fast the hive works, so run the hive up to the moment research
+  // finishes, apply it, then run the hive on to `now`.
+  const researchDone = researchDoneAt(s);
+  if (researchDone !== null && now >= researchDone) {
+    s = runHive(s, researchDone);
+    s = { ...s, research: { done: [...s.research.done, s.research.current!.id], current: null } };
   }
+  s = runHive(s, now);
 
   const wellDone = wellUpgradeDoneAt(s);
   if (wellDone !== null && now >= wellDone) {
@@ -161,7 +234,7 @@ export function wellStatus(state: GameState, now: number): WellStatus {
 }
 
 export type PlotBuildStatus =
-  | { kind: 'idle'; next: { cost: number; buildMs: number } | null }
+  | { kind: 'idle'; next: { cost: number; buildMs: number } | null; needsResearch?: ResearchId }
   | { kind: 'building'; remainingMs: number; progress: number };
 
 /** The next plot: being built, available to buy, or null when every plot is unlocked. */
@@ -172,6 +245,7 @@ export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus 
   if (doneAt !== null && next) {
     return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
   }
+  if (next && s.plots.length >= maxPlots(s)) return { kind: 'idle', next: null, needsResearch: 'biggerGarden' };
   return { kind: 'idle', next };
 }
 
@@ -254,8 +328,8 @@ export type HiveStatus =
 export function hiveStatus(state: GameState, now: number): HiveStatus {
   const s = settle(state, now);
   if (s.hive.built) {
-    const next = s.hive.queue.length ? HIVE.msPerFlower - (now - s.hive.since) : null;
-    return { kind: 'built', queue: s.hive.queue, capacity: HIVE.capacity, nextHoneyInMs: next };
+    const next = s.hive.queue.length ? hiveMsPerFlower(s) - (now - s.hive.since) : null;
+    return { kind: 'built', queue: s.hive.queue, capacity: hiveCapacity(s), nextHoneyInMs: next };
   }
   const doneAt = hiveBuildDoneAt(s);
   if (doneAt !== null) return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / HIVE.buildMs };
@@ -269,11 +343,9 @@ export function feedBees(state: GameState, plantId: PlantId, qty: number, now: n
   if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
   if (PLANTS[plantId].honey === undefined) return { ok: false, error: 'Bees only want flowers.' };
   if (qty < 1 || s.basket[plantId] < qty) return { ok: false, error: 'Not enough in the basket.' };
-  const room = HIVE.capacity - s.hive.queue.length;
+  const room = hiveCapacity(s) - s.hive.queue.length;
   if (room < qty) return { ok: false, error: room ? `The hive only has room for ${room}.` : 'The hive is full.' };
-  return {
-    ok: true,
-    state: {
+  const after: GameState = {
       ...s,
       basket: { ...s.basket, [plantId]: s.basket[plantId] - qty },
       hive: {
@@ -281,8 +353,10 @@ export function feedBees(state: GameState, plantId: PlantId, qty: number, now: n
         queue: [...s.hive.queue, ...Array(qty).fill(plantId)],
         since: s.hive.queue.length ? s.hive.since : now,
       },
-    },
   };
+  // Honey can't buy seeds, so don't let the last sellable flowers go if that would leave you stuck.
+  if (isStuck(after, now)) return { ok: false, error: 'Keep a flower to sell, so you can buy seeds!' };
+  return { ok: true, state: after };
 }
 
 export function buildHive(state: GameState, now: number): Result {
@@ -303,6 +377,7 @@ export function harvestValue(plantId: PlantId): number {
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
+  if (def.research && !hasResearched(s, def.research)) return { ok: false, error: `Research ${RESEARCH[def.research].name} first.` };
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {
     return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${capacity}.` };
@@ -341,7 +416,8 @@ export function isStuck(state: GameState, now: number): boolean {
   const canPlantWith = (capacity: number, money: number) =>
     PLANT_IDS.some((id) => {
       const def = PLANTS[id];
-      const haveSeed = s.seeds[id] > 0 || money >= def.seedPrice;
+      const buyable = !def.research || hasResearched(s, def.research);
+      const haveSeed = s.seeds[id] > 0 || (buyable && money >= def.seedPrice);
       return haveSeed && def.waterCost <= capacity;
     });
   const cap = WELL_LEVELS[s.well.level].capacity;
@@ -378,6 +454,7 @@ export function unlockPlot(state: GameState, now: number): Result {
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   const next = PLOT_UNLOCKS[s.plots.length - START.plots];
   if (!next) return { ok: false, error: 'Every plot is already unlocked.' };
+  if (s.plots.length >= maxPlots(s)) return { ok: false, error: `Research ${RESEARCH.biggerGarden.name} for more plots.` };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
   return guardBuild({ ...s, coins: s.coins - next.cost, plotBuildStartedAt: now }, now);
 }

@@ -2,9 +2,9 @@
 // any state where the player can never plant again (see isStuck in src/game/state.ts).
 // Run: npm run stuck            (default 5000 runs × 150 actions)
 
-import { PLANTS, PLANT_IDS } from '../src/game/content';
+import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
 import {
-  buildHive, buySeed, feedBees, harvest, isStuck, newGame, plant, sellFlowers, sellSeed, unlockPlot, upgradeWell,
+  startResearch, buildHive, buySeed, feedBees, harvest, isStuck, newGame, plant, sellFlowers, sellSeed, unlockPlot, upgradeWell,
   type GameState, type Result,
 } from '../src/game/state';
 
@@ -33,6 +33,7 @@ function moves(s: GameState): Move[] {
   m.push({ label: 'upgrade well', run: (st, t) => upgradeWell(st, t) });
   m.push({ label: 'unlock plot', run: (st, t) => unlockPlot(st, t) });
   m.push({ label: 'build hive', run: (st, t) => buildHive(st, t) });
+  for (const id of RESEARCH_IDS) m.push({ label: `research ${id}`, run: (st, t) => startResearch(st, id, t) });
   return m;
 }
 

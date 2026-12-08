@@ -202,3 +202,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       and get one build per visit.
     - Possible levers if play confirms the gaps: a short build queue (helps absent players),
       the beehive track (B, a lasting edge for active players).
+20. **Honey after research (step 2 sim, 2026-12-08).** Once the five research items are done,
+    honey has nothing to buy; frequent players pile up thousands of it in a week. Step 3 (well
+    refill rate costing coins + honey) is the first planned sink. Also seen: a player who feeds
+    every flower to the bees earns little coin and stops building. That's a real choice (coins vs.
+    honey), but the sim's policy overdoes it, so don't read the ratios yet.

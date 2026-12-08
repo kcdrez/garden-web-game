@@ -1,6 +1,6 @@
 import './style.css';
-import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
-import { buildHive, buySeed, feedBees, harvest, harvestValue, plant, sellFlowers, sellSeed, settle, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type ResearchId } from './game/content';
+import { buildHive, buySeed, feedBees, harvest, harvestValue, plant, sellFlowers, sellSeed, settle, startResearch, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -75,6 +75,11 @@ root.addEventListener('pointerdown', (e) => {
     case 'feed':
       if (isPlant(plantId)) apply(feedBees(state, plantId, Number(el.dataset.qty), now), 'The bees are busy. 🐝');
       break;
+    case 'research': {
+      const id = el.dataset.research as ResearchId;
+      if ((RESEARCH_IDS as string[]).includes(id)) apply(startResearch(state, id, now), `Researching ${RESEARCH[id].name}.`);
+      break;
+    }
     case 'build-hive':
       apply(buildHive(state, now), 'Building a beehive.');
       break;
