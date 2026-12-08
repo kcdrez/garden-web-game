@@ -176,9 +176,14 @@ export function render(state: GameState, now: number, ui: UiState): string {
                <span class="muted">→ ${WELL_LEVELS[well.next.level].capacity} 💧 · ${formatDuration(well.next.buildMs)}</span></span>
                ${upgradeButton('upgrade-well', `${well.next.cost} 🪙`, s.coins >= well.next.cost)}</div>`
           : `<div class="row"><span class="stack">Size: ${WELL_LEVELS[well.level].capacity} 💧 <span class="muted">max</span></span></div>`;
-    // The refill path costs honey, so it appears once the hive is built (D21).
+    // The refill path costs honey (D21): shown from the start, with how to get honey until then.
+    const honeyHint =
+      hive.kind === 'locked'
+        ? `🔒 Needs 🍯: unlocks after your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest`
+        : '🔒 Needs 🍯: build the beehive';
     const speed = !s.hive.built
-      ? ''
+      ? `<div class="row locked"><span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)}
+           <span class="muted">${honeyHint}</span></span></div>`
       : refill.kind === 'upgrading'
         ? `<div class="row"><span class="stack">Refill: every ${formatDuration(refill.msPerWater)} → ${formatDuration(REFILL_LEVELS[refill.level + 1].msPerWater)}
              ${upgrading(refill.progress, refill.remainingMs)}</span></div>`
@@ -239,11 +244,18 @@ export function render(state: GameState, now: number, ui: UiState): string {
     return current + available + locked + later + doneLine;
   };
 
+  // Every seed shows; ones that need research say which.
   const shopTab = () =>
-    PLANT_IDS.filter((id) => unlocked(id) || s.seeds[id] > 0)
-      .map((id) => {
+    PLANT_IDS.map((id) => {
         const def = PLANTS[id];
         const tooBig = def.waterCost > water.capacity;
+        if (!unlocked(id) && s.seeds[id] === 0) {
+          return `<div class="shop-row locked">
+            <span class="shop-name">${def.emoji} ${def.name}</span>
+            <span class="shop-buttons"></span>
+            <span class="shop-stats muted">🔒 Research ${RESEARCH[def.research!].emoji} ${RESEARCH[def.research!].name}</span>
+          </div>`;
+        }
         return `<div class="shop-row${tooBig ? ' locked' : ''}">
           <span class="shop-name">${def.emoji} ${def.name}${s.seeds[id] > 0 ? ` <span class="badge">${s.seeds[id]}</span>` : ''}</span>
           <span class="shop-buttons">
