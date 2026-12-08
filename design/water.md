@@ -1,6 +1,6 @@
 # Water: the well fills in batches (proposal, 2026-12-08)
 
-Status: **proposal for KC to review.** Not built. Numbers are `[PLACEHOLDER]`.
+Status: **defined (KC, 2026-12-08), not built yet.** Numbers are `[PLACEHOLDER]`.
 
 ## Why
 Today the well refills one unit at a time (every 3m, down to 45s with upgrades). Whenever there's
@@ -9,34 +9,35 @@ a unit, there's a 1-water crop to plant, so a player who stays can keep planting
 (D9), and the reason to come back should be something to look forward to.
 
 ## The rule
-- **The well fills in batches:** every **15 minutes** (was 30), it adds a batch of water (start: **+5 💧**),
+- **The well fills in batches:** every **15 minutes**, it adds a batch of water (start: **+5 💧**),
   up to its size. Between batches nothing arrives, so a session ends when the water's planted.
-- The batch rate matches today's start (10 every 30m = 1 every 3m), so the totals are the same;
+- The batch rate matches today's start (5 every 15m = 1 every 3m), so the totals are the same;
   only the rhythm changes.
-- **Batches arrive on the clock**, at :00 and :30. Easy to remember ("the well fills on the half
-  hour"), the same for everyone in a neighborhood later, and a natural moment for a notification.
-  (Alternative: every 30m from when *you* started. Recommend the clock.)
-- **The well's size still matters:** it holds the batches while you're away. 160 💧 at +10 per
-  30m is 8 hours of batches, the same as today.
+- **Your own timer:** batches come every 15 minutes counted from when you started your garden
+  (KC). A batch that arrives while the well is full is lost, as today's trickle stops when full.
+- **The well's size still matters:** it holds the batches while you're away. 160 💧 at +5 per
+  15m is 8 hours of batches, the same as today.
 
 ## What the player sees
 - The water pill's thin bar shows progress to the next batch; its tooltip says
-  "+10 💧 at 3:30 (in 22m)".
-- The Well tab: "Fills +10 💧 every 30 minutes · next at 3:30".
+  "+5 💧 in 12m".
+- The Well tab: "Fills +5 💧 every 15 minutes · next in 12m".
+- When a batch arrives: a small splash on the water pill and "+5 💧".
 
 ## Upgrades (Water lore, which replaces the refill building, D26)
 - Each Water lore level makes **the batch bigger**; the 30-minute rhythm never changes.
-  [PLACEHOLDER] +10 → 15 → 20 → 25 → 30 → 40 → 50 → 60.
+  Not now: KC wants the system defined first. (Until then the current refill upgrade is
+  removed, so the totals stay at +5 per 15m.)
 - Bigger batches need a bigger well to hold a night's worth, which ties Water lore to the well's
   Size upgrades.
 
 ## What changes in play
 - **First session:** unchanged in practice. It runs on the starting tank (24 💧) and ends when
   that's planted (today's trickle adds only ~2 💧 in the first 5 minutes). The first batch arrives
-  at the next :00 or :30.
+  15 minutes in.
 - **Players who stay:** no more trickle. They still earn an edge by harvesting on time,
   replanting quickly, and keeping the builder and the hive busy, but not by watching the water.
-- **Players who check in every 30m–1h:** every visit has a fresh batch.
+- **Players who check in every 15m–1h:** every visit has fresh water.
 - **Players who leave for hours:** the same as today (the well banks it up to its size).
 - **Fast crops** still matter: when a batch arrives, how you split it between quick and long
   crops is the choice.
@@ -51,9 +52,5 @@ a unit, there's a 1-water crop to plant, so a player who stays can keep planting
 - **Upgrades ignored for now:** define the system first.
 
 ## Open questions
-1. 30-minute batches, or hourly (+20)? 30m gives players who stay a reason to look in twice an
-   hour; hourly makes the rhythm calmer.
-2. Clock times (:00 / :30) or your own timer?
-3. Should something happen *at* the batch (a small splash animation, a notification later)?
-4. The current refill building (coins + honey) goes away once Water lore exists. Until the Almanac
-   is built, keep it as the batch-size upgrade?
+1. Batch size and timing are placeholders (+5 every 15m); tune in play.
+2. Upgrades: later (Water lore, bigger batches).
