@@ -11,7 +11,7 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 2;
+  version: 3;
   coins: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
   water: { amount: number; updatedAt: number };
@@ -28,7 +28,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 2,
+    version: 3,
     coins: START.coins,
     water: { amount: WELL_LEVELS[0].capacity, updatedAt: now },
     well: { level: 0, upgradeStartedAt: null },
