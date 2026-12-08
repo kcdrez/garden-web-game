@@ -1,6 +1,7 @@
 # Research: knowledge branches (draft, 2026-12-08)
 
-Status: **draft for KC to edit.** All names and numbers are `[PLACEHOLDER]` until KC decides.
+Status: **on hold (KC, 2026-12-08)** until the plant list and baseline stats are sketched.
+Draft for KC to edit. All names and numbers are `[PLACEHOLDER]` until KC decides.
 Replaces the straight-line research path (D22) once built. Decision log: D26 in
 `open-questions.md`.
 
@@ -73,15 +74,28 @@ Coming:   🏠 Roomy hive (🐝 2) · 🌽 Corn (🌱 2) · 🌱 Plots 7–12 (�
 Things that need research show it where they live, as now (the Shop, plots, the Well tab):
 "🔒 Soil lore 2".
 
+## KC's answers (2026-12-08)
+- **Costs: coins are for physical things** (seeds, plots, buildings); coins are the backbone
+  currency. **Research costs honey plus harvest.** Like flowers and honey, every harvest is a
+  choice: sell it, or put it in the research store. For now every non-flower counts as the same
+  "veggie" currency. (Replaces "Soil lore costs coins" and "Water lore costs water" above; the cost
+  table needs redoing.) Open: how many veggies each crop is worth (by yield would make carrots
+  best; probably a per-crop value, set with the plant list).
+- **Water lore replaces the well's refill building path:** refill levels become research.
+- **Soil 1 needs a different unlock** (keep potato free).
+- **Names:** still open (see below).
+
 ## Open questions
-1. **Roomy hive vs. Busy bees:** today they're an either/or on the way to Bigger garden. In this
+1. ~~Roomy hive vs. Busy bees~~ answered in chat: Roomy hive banks more for players who leave
+   (pairs with lavender); Busy bees makes more honey per minute for players who are around (pairs
+   with sunflowers). Originally: **Roomy hive vs. Busy bees:** today they're an either/or on the way to Bigger garden. In this
    draft they're Bee lore 2 and 3, so the choice is gone. Keep it as a choice some other way, or
    is "which branch next" enough choice?
-2. **Gating potato at Soil 1:** potato is the 8-hour crop for players who leave. Gating it slows
+2. ~~Gating potato~~ → keep potato free; Soil 1 needs another unlock. Originally: **Gating potato at Soil 1:** potato is the 8-hour crop for players who leave. Gating it slows
    them on day 1. Maybe put another unlock at Soil 1 and keep potato free.
-3. **Paying in veggies or flowers:** costs that use harvests would give harvests a second use
+3. ~~Paying in veggies~~ → yes, see KC's answers. Originally: **Paying in veggies or flowers:** costs that use harvests would give harvests a second use
    (#17), but veggies sell on harvest, so they'd need somewhere to wait (basket-like). Left out of
    this draft; coins stand in for them.
-4. **Does the well's refill path stay a building** (coins + honey, built by the builder) with
+4. ~~Refill path~~ → Water lore replaces it. Originally: **Does the well's refill path stay a building** (coins + honey, built by the builder) with
    Water lore only unlocking its levels, as drafted, or does Water lore replace it?
 5. **Names:** "lore" vs. "knowledge" vs. something cozier (KC: names last).

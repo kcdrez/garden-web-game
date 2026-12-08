@@ -137,7 +137,9 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   branches with levels (option C): levels unlock concrete things (no % bonuses), sometimes needing
   two branches; the choice is which branch to raise next. Honey is the research currency: every
   level costs honey plus the branch's own resource. Draft branches, costs and unlock table:
-  `design/research.md` (for KC to edit). Rejected: static items only (runs out; honey piles up);
+  `design/research.md` (for KC to edit). **On hold** until the plant list is sketched. Coins are
+  for physical things; research costs honey + harvest (sell a harvest or put it in the research
+  store); Water lore replaces the well's refill building path. Rejected: static items only (runs out; honey piles up);
   leveled % bonuses only (player math, passive, tends to a solved order).
 
 ## Open (from the brainstorm)
