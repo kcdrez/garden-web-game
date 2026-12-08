@@ -8,7 +8,20 @@ import { render, type UiState } from './ui/render';
 const root = document.getElementById('app')!;
 
 let state: GameState = loadGame(gameNow());
-const ui: UiState = { selectedSeed: 'radish', message: '', speed: getSpeed() };
+const ui: UiState = { selectedSeed: 'radish', speed: getSpeed(), devOpen: localStorage.getItem('garden.devOpen') === '1' };
+
+// Messages pop up near the bottom and fade. The toast lives outside the redrawn area so the
+// once-a-second redraw doesn't restart its animation.
+const toastEl = document.createElement('div');
+toastEl.className = 'toast';
+document.body.appendChild(toastEl);
+function toast(text: string, kind: 'ok' | 'error' = 'ok') {
+  if (!text) return;
+  toastEl.textContent = text;
+  toastEl.className = `toast ${kind}`;
+  void toastEl.offsetWidth; // restart the animation
+  toastEl.classList.add('show');
+}
 
 function draw() {
   const now = gameNow();
@@ -25,9 +38,9 @@ function apply(result: Result, success: string) {
   if (result.ok) {
     state = result.state;
     saveGame(state);
-    ui.message = success;
+    toast(success);
   } else {
-    ui.message = result.error;
+    toast(result.error, 'error');
   }
 }
 
@@ -46,7 +59,6 @@ root.addEventListener('pointerdown', (e) => {
   switch (action) {
     case 'select':
       if (isPlant(plantId)) ui.selectedSeed = plantId;
-      ui.message = '';
       break;
     case 'plant':
       apply(plant(state, Number(plot), ui.selectedSeed, now), `Planted ${PLANTS[ui.selectedSeed].name}.`);
@@ -95,11 +107,17 @@ root.addEventListener('pointerdown', (e) => {
     case 'speed':
       setSpeed(Number(el.dataset.speed));
       ui.speed = getSpeed();
-      ui.message = `Time runs at ${ui.speed}×.`;
       break;
     case 'skip':
       skip(Number(el.dataset.ms));
-      ui.message = 'Skipped ahead.';
+      break;
+    case 'give':
+      state = { ...state, coins: state.coins + Number(el.dataset.coins ?? 0), honey: state.honey + Number(el.dataset.honey ?? 0) };
+      saveGame(state);
+      break;
+    case 'dev-toggle':
+      ui.devOpen = !ui.devOpen;
+      localStorage.setItem('garden.devOpen', ui.devOpen ? '1' : '0');
       break;
     case 'reset':
       if (!confirm('Start a new garden? This erases your save.')) return;
@@ -108,7 +126,7 @@ root.addEventListener('pointerdown', (e) => {
       state = loadGame(gameNow());
       ui.speed = getSpeed();
       ui.selectedSeed = 'radish';
-      ui.message = 'Fresh garden!';
+      toast('Fresh garden!');
       break;
   }
   draw();

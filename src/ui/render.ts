@@ -3,8 +3,8 @@ import { harvestValue, hasResearched, hiveStatus, isBuilding, researchStatus, pl
 
 export interface UiState {
   selectedSeed: PlantId;
-  message: string;
   speed: number;
+  devOpen: boolean;
 }
 
 export function formatDuration(ms: number): string {
@@ -49,7 +49,10 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState): 
 
 export function render(state: GameState, now: number, ui: UiState): string {
   const water = waterAt(state, now);
-  const waterNext = water.nextInMs === null ? 'full' : `+1 in ${formatDuration(water.nextInMs)}`;
+  // A thin bar under the water number shows progress to the next unit (no text, so nothing jumps).
+  const refillMs = refillStatus(state, now).msPerWater;
+  const waterProgress = water.nextInMs === null ? 1 : 1 - water.nextInMs / refillMs;
+  const waterTitle = water.nextInMs === null ? 'The well is full' : `+1 💧 in ${formatDuration(water.nextInMs)}`;
 
   const unlocked = (id: PlantId) => !PLANTS[id].research || hasResearched(settle(state, now), PLANTS[id].research!);
   const seeds = PLANT_IDS.filter((id) => unlocked(id) || state.seeds[id] > 0).map((id) => {
@@ -213,13 +216,12 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <header>
       <h1>🌼 My Garden</h1>
       <div class="resources">
-        <span class="res">🪙 ${state.coins}</span>
-        <span class="res">💧 ${water.amount}/${water.capacity} <small class="muted">${waterNext}</small></span>
-        ${hive.kind !== 'locked' || state.honey > 0 ? `<span class="res">🍯 ${state.honey}</span>` : ''}
+        <span class="res water" title="${waterTitle}">💧 <span class="num">${water.amount}/${water.capacity}</span>
+          <span class="res-bar"><span style="width:${(waterProgress * 100).toFixed(1)}%"></span></span></span>
+        <span class="res" title="Coins">🪙 <span class="num">${state.coins}</span></span>
+        ${hive.kind !== 'locked' || state.honey > 0 ? `<span class="res" title="Honey">🍯 <span class="num">${state.honey}</span></span>` : ''}
       </div>
     </header>
-
-    <p class="message">${ui.message || '&nbsp;'}</p>
 
     <main>
       <section class="garden">
@@ -239,14 +241,19 @@ export function render(state: GameState, now: number, ui: UiState): string {
       </aside>
     </main>
 
-    <footer class="dev">
-      <span class="muted">Dev time:</span>
-      ${[1, 60, 600].map(speedBtn).join('')}
-      <button data-action="skip" data-ms="${10_000}">+10s</button>
-      <button data-action="skip" data-ms="${60_000}">+1m</button>
-      <button data-action="skip" data-ms="${5 * 60_000}">+5m</button>
-      <button data-action="skip" data-ms="${60 * 60_000}">+1h</button>
-      <button data-action="reset" class="danger">Reset game</button>
-    </footer>
+    <div class="dev${ui.devOpen ? ' open' : ''}">
+      <button class="dev-toggle" data-action="dev-toggle">🛠️ Dev ${ui.devOpen ? '▾' : '▴'}</button>
+      ${
+        ui.devOpen
+          ? `<div class="dev-row"><span class="muted">Speed</span>${[1, 60, 600].map(speedBtn).join('')}</div>
+             <div class="dev-row"><span class="muted">Skip</span>
+               ${[[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h']].map(([ms, l]) => `<button data-action="skip" data-ms="${ms}">+${l}</button>`).join('')}</div>
+             <div class="dev-row"><span class="muted">Give</span>
+               <button data-action="give" data-coins="5">+5 🪙</button><button data-action="give" data-coins="50">+50 🪙</button>
+               <button data-action="give" data-honey="5">+5 🍯</button><button data-action="give" data-honey="50">+50 🍯</button></div>
+             <div class="dev-row"><button data-action="reset" class="danger">Reset game</button></div>`
+          : ''
+      }
+    </div>
   `;
 }
