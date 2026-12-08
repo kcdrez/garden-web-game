@@ -66,7 +66,9 @@ button.selected { background: var(--green-soft); border-color: var(--green); fon
 button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .chip { border-radius: 999px; }
 
-.plots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.plots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 760px) { .plots { grid-template-columns: repeat(3, 1fr); } }
+.plot-icon { font-size: 2.2rem; }
 .plot {
   aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--soil-dark);
   background: var(--soil); color: #fff; padding: 10px;
@@ -81,7 +83,7 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .row.done { opacity: 0.55; }
 .hive-slots { font-size: 1.4rem; letter-spacing: 4px; margin: 4px 0; }
 .plot.ready { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(231, 185, 60, 0.4); }
-.plot-icon { font-size: 2.6rem; line-height: 1; }
+.plot-icon { line-height: 1; }
 .plot-label { font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .plot-time { font-size: 0.85em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .bar { width: 80%; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); overflow: hidden; }
@@ -98,7 +100,7 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .stack .muted { font-weight: 400; }
 
 .dev {
-  position: fixed; right: 16px; bottom: 16px; z-index: 10; max-width: 360px;
+  position: fixed; left: 16px; bottom: 16px; z-index: 10; max-width: 360px;
   background: var(--panel); border: 1px dashed var(--muted); border-radius: 12px; padding: 6px;
   display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
@@ -107,7 +109,7 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .dev-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .dev-row .muted { width: 40px; }
 .dev-row button { padding: 3px 8px; }
-.dev-row .danger { margin-left: auto; }
+.plot.locked.later { opacity: 0.55; }
 #app { padding-bottom: 80px; }
 
 /* ---------- Seed bar ---------- */

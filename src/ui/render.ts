@@ -1,10 +1,11 @@
-import { PLANTS, PLANT_IDS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, WELL_LEVELS, type PlantId } from '../game/content';
+import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, START, WELL_LEVELS, type PlantId } from '../game/content';
 import {
   harvestValue,
   hasResearched,
   hiveMsPerFlower,
   hiveStatus,
   isBuilding,
+  maxPlots,
   plotBuildStatus,
   plotStatus,
   refillStatus,
@@ -120,6 +121,16 @@ export function render(state: GameState, now: number, ui: UiState): string {
           <span class="plot-label">${plotBuild.next.cost} 🪙</span>
           <span class="plot-time">${formatDuration(plotBuild.next.buildMs)}</span>
         </button>`;
+  // Every later plot too, so you can see how big the garden can get. Ones past the research
+  // gate show what unlocks them.
+  const laterPlots = PLOT_UNLOCKS.slice(s.plots.length - START.plots + 1)
+    .map((u, k) => {
+      const n = s.plots.length + 1 + k;
+      return `<div class="plot locked later" title="${n >= maxPlots(s) ? `Needs ${RESEARCH.biggerGarden.name}` : 'Unlock the plots before it first'}">
+          <span class="plot-icon">${n >= maxPlots(s) ? '🔬' : '🔒'}</span>
+          <span class="plot-label">${u.cost} 🪙</span></div>`;
+    })
+    .join('');
 
   // ---------- Basket strip: where picked flowers wait (D20) ----------
   const hiveRoom = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
@@ -266,7 +277,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <main>
       <section class="garden">
         <div class="seeds">${seedBar}</div>
-        <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui)).join('')}${lockedPlot}</div>
+        <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui)).join('')}${lockedPlot}${laterPlots}</div>
         ${basket}
       </section>
 
@@ -277,18 +288,18 @@ export function render(state: GameState, now: number, ui: UiState): string {
     </main>
 
     <div class="dev${ui.devOpen ? ' open' : ''}">
-      <button class="dev-toggle" data-action="dev-toggle">🛠️ Dev ${ui.devOpen ? '▾' : '▴'}</button>
       ${
         ui.devOpen
-          ? `<div class="dev-row"><span class="muted">Speed</span>${[1, 60, 600].map(speedBtn).join('')}</div>
+          ? `<div class="dev-row"><button data-action="reset" class="danger">Reset game</button></div>
+             <div class="dev-row"><span class="muted">Speed</span>${[1, 60, 600].map(speedBtn).join('')}</div>
              <div class="dev-row"><span class="muted">Skip</span>
                ${[[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h']].map(([ms, l]) => `<button data-action="skip" data-ms="${ms}">+${l}</button>`).join('')}</div>
              <div class="dev-row"><span class="muted">Give</span>
                <button data-action="give" data-coins="5">+5 🪙</button><button data-action="give" data-coins="50">+50 🪙</button>
-               <button data-action="give" data-honey="5">+5 🍯</button><button data-action="give" data-honey="50">+50 🍯</button></div>
-             <div class="dev-row"><button data-action="reset" class="danger">Reset game</button></div>`
+               <button data-action="give" data-honey="5">+5 🍯</button><button data-action="give" data-honey="50">+50 🍯</button></div>`
           : ''
       }
+      <button class="dev-toggle" data-action="dev-toggle">🛠️ Dev ${ui.devOpen ? '▾' : '▴'}</button>
     </div>
   `;
 }
