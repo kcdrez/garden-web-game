@@ -219,3 +219,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     player can plant a 1-water crop each time a unit arrives, so a session never "runs out" (D9).
     Options: accept it (the well still limits how much you earn); keep the fastest refill slower;
     make the cheapest crops cost more water. Not urgent; real play will tell.
+22. **Basket vs. selling straight away is confusing (KC, 2026-12-08).** Flowers go to the basket,
+    veggies sell on harvest; even KC wondered "where'd my coins go?" after harvesting a flower.
+    Rethink the harvest UX. Circle back after KC tries step 3.
+23. **UI pass (KC, 2026-12-08).** Not polish, but fix the awkward parts. Circle back after KC tries
+    step 3.
