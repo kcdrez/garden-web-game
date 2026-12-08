@@ -92,6 +92,15 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
     (absent) vs. faster (active).
   - **Honey funds research** with its own timer slot. Research unlocks new things, not % boosts.
   - **The hive unlocks on the first return**, not in session 1 (it's the new thing on return).
+- **D21: research and upgrades split (KC, 2026-12-08).** Buildings mostly make numbers go up;
+  research mostly unlocks new things ("somewhat agree"). The well gets **two upgrade paths:
+  capacity and refill rate**; the rate path may cost honey as well as coins.
+- **D22: first research path, a straight line for testing** (KC, 2026-12-08): (1) a new flower,
+  (2) hive more room / faster bees, (3) bigger garden (plots 7–12; up to 6 plots before it),
+  (4) a new veggie, (5) build queue (drop if testing shows it isn't needed), (6) fruit bushes shown
+  as "coming later". All names and numbers placeholders.
+  - **Later: a themed tech tree.** Knowledge branches like "ground knowledge", "bee knowledge",
+    "water knowledge", with unlocks needing combinations (e.g. plots 7–12 need ground 1 + water 1).
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
   only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
