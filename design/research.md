@@ -1,15 +1,62 @@
-# Research: the Almanac (draft v2, 2026-12-08)
+# Research: the Almanac
 
-Status: **built as drafted (KC, 2026-12-08: "fine as written, build it so I can have opinions").**
-Honey and 📖 notes show in the top bar from the start (KC: makes players ask "what's that").
-The research tab is now **📖 Almanac**. It **opens when the beehive finishes building** (KC,
-2026-12-08: every level costs honey; one new thing at a time). Harvests can go to 📖 only from then. All numbers still `[PLACEHOLDER]`.
-Draft v2 was: Plants, fruits and herbs are built, so the
-on-hold reason is gone. v2 updates the first draft (kept below, from "The idea") for what changed:
-the basket is gone, the well's refill path is gone (batches), and Herb lore already has levels.
-All names and numbers are `[PLACEHOLDER]`. Decision log: D26, D27 in `open-questions.md`.
+## v3: levels are knowledge, upgrades are built (draft for KC, 2026-12-08)
 
-## v2 in one screen
+KC's direction (2026-12-08): the Almanac is research levels; **levels unlock the actual upgrades**,
+which are a separate action with their own cost and time (OGame: research is a requirement, the
+ship or building is built separately). Answers so far:
+- **Seeds need no second step:** they appear in the shop once you have the levels.
+- **Upgrades use the shared builder slot** (with the well, plots, hive).
+- **Times and costs: iterate later.** Early upgrades build fast so day 1 doesn't drag.
+- **Levels:** mostly pure knowledge. A level may also scale one thing OGame-style (Energy tech →
+  fusion output), but only as a visible number on that thing, never a hidden %. One candidate below.
+
+### How it reads in the game
+- **📖 Almanac tab:** each chapter shows its level, the next level's cost and time, and **what it
+  opens** ("Bees 2 opens: 🏠 Roomy hive (with 💧 Water 1)").
+- **Each upgrade lives where it applies** and says what it needs until you have it:
+  `🏠 Roomy hive · needs 🐝 Bees 2 + 💧 Water 1` → then `🏠 Roomy hive · 80 🪙 · 30m [Build]`.
+- Cross-chapter needs move from levels to upgrades (that's where "which chapter next" bites).
+  Levels inside a chapter just need the previous one (Herbs 1 still needs 🌱 Soil 2).
+
+### Upgrades (built with the builder) [PLACEHOLDER: needs, costs, times]
+
+| Upgrade | Where | Needs | Build |
+|---|---|---|---|
+| 🏠 Roomy hive (5 → 10 flowers) | 🐝 Bees tab | 🐝 2 + 💧 1 | 80 🪙 · 30m |
+| 🐝 Busy bees (a third faster) | 🐝 Bees tab | 🐝 3 + 🌱 1 | 150 🪙 · 1h |
+| 💧 Bigger batches I (+12 / 30m) | 🪣 Well tab | 💧 1 | 100 🪙 · 30m |
+| 💧 Bigger batches II (+30 / 1h) | 🪣 Well tab | 💧 3 + 🌱 2 | 400 🪙 · 2h |
+| 💧 Bigger batches III (+80 / 2h) | 🪣 Well tab | 💧 5 + 🌱 4 | 1500 🪙 · 8h |
+| 🌱 Clear the field (opens plots 7–12; each plot still bought) | Garden, on the fence | 🌱 2 | 120 🪙 · 30m |
+| 🪴 Herb pots | Garden corners | 🌿 1 | 50 🪙 per pot (as now) |
+
+Bigger batches become your choice of when to switch (KC wanted that).
+
+### Seeds (no build step)
+🪻 Lavender, 🍀 clover: 🐝 1 · 🌹 rose, 🌷 tulip: 🐝 4 · 🌽 corn: 🌱 1 · 🫐 blueberry: 🌱 3 ·
+🍇 grapevine: 🌱 4 + 💧 2 · 🍒 cherry, 🍎 apple: 🌱 5 · 🪷 water lily: 💧 2 · 🍋 lemon: 💧 4 + 🌱 4 ·
+🌿 basil: 🌿 1 · 🌾 chives: 🌿 2 · 🍃 mint: 🌿 3.
+
+### Scaling by level (OGame-style) — candidate, KC to keep or drop
+- **🐝 Bees: the hive holds +1 flower per Bees level** (KC's parked idea), shown on the hive as
+  its slot count. Replaces today's Bees 5 "+1 room". Roomy hive stays the big jump.
+- Not proposed yet: Herbs levels making herbs stronger (parked per-herb research idea).
+
+### Questions for KC
+1. Keep the Bees scaling (+1 hive slot per level), or levels do nothing by themselves?
+2. Is "Clear the field" right for plots 7–12 (a build, then each plot as now), or should Soil 2
+   just open the fence like today?
+3. Some levels now open only an upgrade with another chapter (e.g., 💧 1 alone opens Bigger
+   batches I; with 🐝 2, Roomy hive). OK for a level to open nothing on its own sometimes, as in OGame?
+
+---
+## v2 (built 2026-12-08)
+
+Honey and 📖 notes show from the start (KC). The tab is **📖 Almanac** and opens when the beehive
+is built (KC). Harvests can go to 📖 only from then.
+
+### v2 in one screen
 - **Four chapters** (branches): 🐝 Bees, 🌱 Soil, 💧 Water, 🌿 Herbs. Each has levels.
 - **Every level unlocks something concrete** (a seed, a building upgrade, plots), shown as the
   goal before you start it. Some unlocks need levels in two chapters.
