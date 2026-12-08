@@ -64,6 +64,8 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   come later as a longer-term investment. Details to refine as we learn.
 - **D15: water is the main limiter early on.** The session ends mainly because the well runs dry;
   the refill is slow enough that no crop pays for itself in water during a session.
+- **D16: cancel on nearly everything** (KC, 2026-12-08). Cancelling a planted crop forfeits the
+  seed. Refund rules for other cancels (e.g. a well upgrade in progress) not decided yet. Not built.
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
 - **Parked: plants as friends / plant personalities.** May show up only in animation; personality
   traits are far down the road. Don't raise it again until KC does. (Closes #11 for now.)
@@ -111,5 +113,3 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - Decided 2026-12-08: there is always a seed that costs 1 coin (not free). Currently the
       sunflower. Rejected: a free seed (risks becoming the money printer).
     - Result: `npm run stuck` finds no dead ends in 50,000 random sessions. Resolved.
-- **D16: cancel on nearly everything** (KC, 2026-12-08). Cancelling a planted crop forfeits the
-  seed. Refund rules for other cancels (e.g. a well upgrade in progress) not decided yet. Not built.
