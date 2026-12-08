@@ -149,9 +149,8 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const herbsOpen = hasResearched(s, 'herbLore');
   const seedInfo = ui.kind === 'herb'
     ? herbsOpen
-      ? `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each · ${sel.waterCost} 💧 ·
-          fully grown in ${formatDuration(sel.growMs)}: the plots its pot touches grow ${sel.helps?.faster ?? 1}× as fast · pick for ${harvestValue(sel.id)} 🪙 (it stops helping for ${formatDuration(sel.regrowMs ?? 0)})
-          <br>Pots go on plot corners: ${POT.cost} 🪙 each, tap a ＋. Tap an empty pot to plant.</p>`
+      ? `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 · ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} ·
+          nearby plots grow ${sel.helps?.faster ?? 1}× faster · pick ${harvestValue(sel.id)} 🪙 · pot ${POT.cost} 🪙</p>`
       : `<p class="seed-info">🔒 Research ${RESEARCH.herbLore.emoji} ${RESEARCH.herbLore.name} for herb pots: herbs on plot corners that help the plots around them.</p>`
     : `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each ·
     ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} · sells for ${harvestValue(sel.id)} 🪙${isFlower(sel.id) ? ` or ${sel.honey} 🍯` : ''}${sel.regrowMs ? `, then again every ${formatDuration(sel.regrowMs)}` : ''}${
@@ -358,11 +357,12 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <main>
       <section class="garden">
         <div class="seed-row">${kindTabs(ui)}<div class="seeds" data-keep-scroll="seeds">${seedBar}</div></div>
-        ${seedInfo}${potInfo}
+        ${seedInfo}
         <div class="plots">${s.plots.map((_, i) => {
           const tile = s.owned[i] ? renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue }) : lockedTile(i);
           return touched.includes(i) ? tile.replace('class="plot', 'class="plot touched') : tile;
         }).join('')}${areaOpen(s, 2) ? '' : '<div class="fence" aria-hidden="true"></div>'}${pots}</div>
+        ${potInfo}
       </section>
 
       <aside>

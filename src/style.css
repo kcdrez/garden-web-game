@@ -67,7 +67,7 @@ aside { display: flex; flex-direction: column; gap: 20px; }
 .seed-row .kinds { flex: none; }
 .seeds { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; overflow-x: auto; padding: 8px 6px 4px 2px; min-width: 0; scrollbar-width: thin; }
 .seeds .chip { flex: none; }
-.seed-info { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+.seed-info { line-height: 1.5; min-height: 3em; margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
 .seed-info strong { color: var(--ink); }
 
 button {
@@ -80,7 +80,7 @@ button.selected { background: var(--green-soft); border-color: var(--green); fon
 button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .chip { border-radius: 999px; }
 
-.plots { margin: 20px 12px 16px; --gap: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.plots { margin: 30px 12px 22px; --gap: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 /* Always 4 wide so neighbors never change (herbs, D-plants 4b); tiles shrink on phones. */
 @media (max-width: 760px) { .plots { --gap: 6px; } .plot { padding: 4px; } .plot-icon { font-size: 1.6rem; } }
 .plot-icon { font-size: 2.2rem; }
@@ -218,5 +218,7 @@ aside { gap: 0; }
 .plot.touched { outline: 3px solid var(--gold); outline-offset: 2px; }
 .boost { position: absolute; bottom: 4px; right: 6px; font-size: 0.9rem; }
 .plot.boosted .bar-fill { background: var(--green); }
-.pot-info { margin: 0 0 12px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pot-info { margin: 0; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 760px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: 0.95rem; } }
+/* The seed line can wrap to 3 lines on a phone; keep its height fixed so the garden doesn't jump. */
+@media (max-width: 760px) { .seed-info { min-height: 4.5em; } }
