@@ -28,6 +28,8 @@ export interface PlantDef {
   sellPrice: number;
   /** How many you collect per harvest. */
   yield: number;
+  /** Flowers go to the basket (sell or give to the bees); this is the honey each one makes. */
+  honey?: number;
 }
 
 const plantDef = (id: PlantId, name: string, emoji: string, d: Omit<PlantDef, 'id' | 'name' | 'emoji'>): PlantDef => ({
@@ -40,7 +42,7 @@ const plantDef = (id: PlantId, name: string, emoji: string, d: Omit<PlantDef, 'i
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
   radish: plantDef('radish', 'Radish', '🫜', { seedPrice: 1, waterCost: 1, growMs: 10 * SECOND, sellPrice: 4, yield: 1 }),
-  sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1 }),
+  sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1, honey: 1 }),
   carrot: plantDef('carrot', 'Carrot', '🥕', { seedPrice: 5, waterCost: 3, growMs: 45 * SECOND, sellPrice: 6, yield: 3 }),
   strawberry: plantDef('strawberry', 'Strawberry', '🍓', { seedPrice: 12, waterCost: 4, growMs: 60 * SECOND, sellPrice: 8, yield: 4 }),
   pumpkin: plantDef('pumpkin', 'Pumpkin', '🎃', { seedPrice: 25, waterCost: 8, growMs: 5 * MINUTE, sellPrice: 95, yield: 1 }),
@@ -97,6 +99,18 @@ export const PLOT_UNLOCKS: PlotUnlock[] = [
   { cost: 1200, buildMs: 12 * HOUR },
   { cost: 1800, buildMs: 16 * HOUR },
 ];
+
+/** The beehive (D20): a workshop that turns flowers into honey, one at a time. */
+export const HIVE = {
+  /** The hive can be built once you've harvested this plant (placeholder: "on your first return"). */
+  unlockAfterHarvesting: 'pumpkin' as PlantId,
+  cost: 100,
+  buildMs: 10 * MINUTE,
+  /** Flowers the hive holds at once. */
+  capacity: 5,
+  /** Time to turn one flower into honey. */
+  msPerFlower: 3 * MINUTE,
+};
 
 export const START = {
   coins: 0,

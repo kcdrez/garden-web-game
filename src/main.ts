@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
-import { buySeed, harvest, harvestValue, plant, sellSeed, settle, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buySeed, feedBees, harvest, harvestValue, plant, sellFlowers, sellSeed, settle, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -53,7 +53,11 @@ root.addEventListener('pointerdown', (e) => {
       break;
     case 'harvest': {
       const p = state.plots[Number(plot)];
-      apply(harvest(state, Number(plot), now), p ? `Harvested ${PLANTS[p.plant].emoji}: +${harvestValue(p.plant)} 🪙` : '');
+      const flower = p && PLANTS[p.plant].honey !== undefined;
+      apply(
+        harvest(state, Number(plot), now),
+        p ? (flower ? `Harvested ${PLANTS[p.plant].emoji} into the basket.` : `Harvested ${PLANTS[p.plant].emoji}: +${harvestValue(p.plant)} 🪙`) : '',
+      );
       break;
     }
     case 'buy':
@@ -64,6 +68,15 @@ root.addEventListener('pointerdown', (e) => {
       break;
     case 'return':
       if (isPlant(plantId)) apply(sellSeed(state, plantId, now), `Returned a ${PLANTS[plantId].name} seed.`);
+      break;
+    case 'sell-flowers':
+      if (isPlant(plantId)) apply(sellFlowers(state, plantId, Number(el.dataset.qty), now), 'Sold!');
+      break;
+    case 'feed':
+      if (isPlant(plantId)) apply(feedBees(state, plantId, Number(el.dataset.qty), now), 'The bees are busy. 🐝');
+      break;
+    case 'build-hive':
+      apply(buildHive(state, now), 'Building a beehive.');
       break;
     case 'upgrade-well':
       apply(upgradeWell(state, now), 'The well upgrade has started.');

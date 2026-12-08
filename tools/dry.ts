@@ -5,7 +5,7 @@
 
 import { PLANTS, PLANT_IDS, type PlantId } from '../src/game/content';
 import {
-  buySeed, harvest, newGame, plant, plotBuildStatus, plotStatus, settle, unlockPlot, upgradeWell, waterAt, wellStatus,
+  buySeed, harvest, newGame, plant, sellFlowers, plotBuildStatus, plotStatus, settle, unlockPlot, upgradeWell, waterAt, wellStatus,
   type GameState,
 } from '../src/game/state';
 
@@ -46,6 +46,12 @@ for (let run = 0; run < PLAYERS; run++) {
     if (ready >= 0) {
       const r = harvest(s, ready, now);
       if (r.ok) ((s = r.state), (acted = true), path.push(`${fmt(now)} harvest`));
+    }
+    // Sell any flowers (this finder doesn't model the hive).
+    const flower = PLANT_IDS.find((id) => s.basket[id] > 0);
+    if (!acted && flower) {
+      const r = sellFlowers(s, flower, s.basket[flower], now);
+      if (r.ok) ((s = r.state), (acted = true), path.push(`${fmt(now)} sell flowers`));
     }
     // Sometimes build (random order).
     if (!acted && rand() < 0.5) {

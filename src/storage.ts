@@ -7,7 +7,7 @@ export function loadGame(now: number): GameState {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const state = JSON.parse(raw) as GameState;
-      if (state.version === 5) return state; // older saves start fresh (prototype)
+      if (state.version === 6) return state; // older saves start fresh (prototype)
     }
   } catch {
     // corrupt save: start fresh

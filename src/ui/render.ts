@@ -1,5 +1,5 @@
 import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId } from '../game/content';
-import { harvestValue, isBuilding, plotBuildStatus, plotStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
+import { harvestValue, hiveStatus, isBuilding, plotBuildStatus, plotStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -105,6 +105,47 @@ export function render(state: GameState, now: number, ui: UiState): string {
           <span class="plot-time">builds in ${formatDuration(plotBuild.next.buildMs)}</span>
         </button>`;
 
+  // Flower basket: sell or give to the bees (D20).
+  const hive = hiveStatus(state, now);
+  const hiveRoom = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
+  const flowers = PLANT_IDS.filter((id) => state.basket[id] > 0);
+  const basket = flowers.length
+    ? `<section><h2>🧺 Basket</h2>${flowers
+        .map((id) => {
+          const def = PLANTS[id];
+          const n = state.basket[id];
+          const feed = hive.kind === 'built'
+            ? `<button data-action="feed" data-plant="${id}" data-qty="${Math.min(n, hiveRoom)}"${hiveRoom ? '' : ' disabled'}>
+                 ${hiveRoom ? `Give ${Math.min(n, hiveRoom)} to bees` : 'Hive full'}</button>`
+            : '';
+          return `<div class="row">
+            <span class="stack">${def.emoji} × ${n}<span class="muted">${def.sellPrice} 🪙 or ${def.honey} 🍯 each</span></span>
+            <button data-action="sell-flowers" data-plant="${id}" data-qty="${n}">Sell · +${n * def.sellPrice} 🪙</button>
+            ${feed}
+          </div>`;
+        })
+        .join('')}</section>`
+    : '';
+
+  const hiveBody = (() => {
+    switch (hive.kind) {
+      case 'locked':
+        return `<p class="muted">Unlocks after your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest.</p>`;
+      case 'available':
+        return `<div class="row"><span class="stack">Bees turn flowers into honey
+            <span class="muted">builds in ${formatDuration(hive.buildMs)}</span></span>
+          <button data-action="build-hive"${busy || state.coins < hive.cost ? ' disabled' : ''}>${busy ? 'Builder busy' : `Build · ${hive.cost} 🪙`}</button></div>`;
+      case 'building':
+        return `<p>Building…</p><div class="bar wide"><div class="bar-fill" style="width:${(hive.progress * 100).toFixed(1)}%"></div></div>
+          <p class="muted">${formatDuration(hive.remainingMs)} left</p>`;
+      case 'built': {
+        const slots = Array.from({ length: hive.capacity }, (_, i) => (hive.queue[i] ? PLANTS[hive.queue[i]].emoji : '·')).join(' ');
+        return `<p class="hive-slots">${slots}</p>
+          <p class="muted">${hive.nextHoneyInMs === null ? 'Idle: give the bees some flowers.' : `Next 🍯 in ${formatDuration(hive.nextHoneyInMs)}`}</p>`;
+      }
+    }
+  })();
+
   const speedBtn = (s: number) =>
     `<button class="${ui.speed === s ? 'selected' : ''}" data-action="speed" data-speed="${s}">${s}×</button>`;
 
@@ -114,6 +155,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
       <div class="resources">
         <span class="res">🪙 ${state.coins}</span>
         <span class="res">💧 ${water.amount}/${water.capacity} <small class="muted">${waterNext}</small></span>
+        ${hive.kind !== 'locked' || state.honey > 0 ? `<span class="res">🍯 ${state.honey}</span>` : ''}
       </div>
     </header>
 
@@ -130,6 +172,8 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
       <aside>
         <section><h2>🪣 Well</h2>${wellBody}</section>
+        ${basket}
+        <section><h2>🐝 Beehive</h2>${hiveBody}</section>
         <section><h2>🛒 Seed shop</h2>${shop}</section>
       </aside>
     </main>

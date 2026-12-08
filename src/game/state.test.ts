@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantDef } from './content';
+import { HIVE, PLANTS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantDef } from './content';
 import {
+  buildHive,
   buySeed,
+  feedBees,
   harvest,
+  hiveStatus,
+  sellFlowers,
   newGame,
   plotBuildStatus,
   plant,
@@ -215,5 +219,60 @@ describe('build guard', () => {
 
   it('always offers a seed that costs 1 coin and fits the starting well', () => {
     expect(Object.values(PLANTS).some((p) => p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
+  });
+});
+
+describe('flowers and the basket', () => {
+  it('puts harvested flowers in the basket; veggies sell straight away', () => {
+    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
+    s = ok(plant(s, 0, 'sunflower', T0));
+    s = ok(harvest(s, 0, T0 + PLANTS.sunflower.growMs));
+    expect(s.basket.sunflower).toBe(PLANTS.sunflower.yield);
+    expect(s.harvested.sunflower).toBe(PLANTS.sunflower.yield);
+    const sold = ok(sellFlowers(s, 'sunflower', 1, T0));
+    expect(sold.coins).toBe(s.coins + PLANTS.sunflower.sellPrice);
+    expect(sold.basket.sunflower).toBe(PLANTS.sunflower.yield - 1);
+  });
+});
+
+describe('beehive', () => {
+  const withPumpkin = (s: GameState): GameState => ({ ...s, harvested: { ...s.harvested, pumpkin: 1 } });
+  const built = (): GameState => {
+    const s = ok(buildHive(withPumpkin(rich(newGame(T0))), T0));
+    return { ...s, basket: { ...s.basket, sunflower: 10 } };
+  };
+  const ready = T0 + HIVE.buildMs;
+
+  it('unlocks after the first pumpkin, then builds with the shared builder', () => {
+    expect(hiveStatus(rich(newGame(T0)), T0).kind).toBe('locked');
+    expect(buildHive(rich(newGame(T0)), T0).ok).toBe(false);
+    const s = ok(buildHive(withPumpkin(rich(newGame(T0))), T0));
+    expect(hiveStatus(s, T0 + 1).kind).toBe('building');
+    expect(upgradeWell(s, T0 + 1).ok).toBe(false);
+    expect(hiveStatus(s, ready).kind).toBe('built');
+  });
+
+  it('holds a few flowers and turns them into honey one at a time', () => {
+    let s = ok(feedBees(built(), 'sunflower', HIVE.capacity, ready));
+    expect(feedBees(s, 'sunflower', 1, ready).ok).toBe(false); // full
+    expect(hiveStatus(s, ready + HIVE.msPerFlower - 1)).toMatchObject({ kind: 'built' });
+    s = ok(sellFlowers(s, 'sunflower', 1, ready + 2 * HIVE.msPerFlower)); // settles
+    expect(s.honey).toBe(2 * (PLANTS.sunflower.honey ?? 0));
+    expect(s.hive.queue).toHaveLength(HIVE.capacity - 2);
+    // Room again for two more.
+    expect(feedBees(s, 'sunflower', 2, ready + 2 * HIVE.msPerFlower).ok).toBe(true);
+  });
+
+  it('keeps progress on the current flower when more are added', () => {
+    let s = ok(feedBees(built(), 'sunflower', 1, ready));
+    s = ok(feedBees(s, 'sunflower', 1, ready + HIVE.msPerFlower / 2));
+    s = ok(sellFlowers(s, 'sunflower', 1, ready + HIVE.msPerFlower));
+    expect(s.honey).toBe(PLANTS.sunflower.honey ?? 0);
+    expect(s.hive.queue).toHaveLength(1);
+  });
+
+  it('only accepts flowers', () => {
+    const s = { ...built(), basket: { ...built().basket, radish: 1 } };
+    expect(feedBees(s, 'radish', 1, ready).ok).toBe(false);
   });
 });

@@ -8,8 +8,12 @@
 // upgrade done). If the next event is more than IDLE_LIMIT_MS away, the session ends: the
 // player leaves with timers running. Two policies compare the step-6 choice.
 
-import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from '../src/game/content';
+import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from '../src/game/content';
 import {
+  buildHive,
+  feedBees,
+  hiveStatus,
+  sellFlowers,
   buySeed,
   harvest,
   newGame,
@@ -57,11 +61,27 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
   if (readyIdx >= 0) {
     const id = s.plots[readyIdx]!.plant;
     const value = PLANTS[id].yield * PLANTS[id].sellPrice;
+    if (PLANTS[id].honey !== undefined) return { label: `harvest ${PLANTS[id].name} → basket`, result: harvest(s, readyIdx, now) };
     return { label: `harvest ${PLANTS[id].name} (+${value})`, result: harvest(s, readyIdx, now), earned: value };
+  }
+
+  // Flowers in the basket: give to the bees if the hive has room, otherwise sell.
+  const flower = PLANT_IDS.find((id) => s.basket[id] > 0);
+  if (flower) {
+    const hive = hiveStatus(s, now);
+    const room = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
+    if (room > 0) {
+      const qty = Math.min(room, s.basket[flower]);
+      return { label: `give ${qty} ${PLANTS[flower].name} to bees`, result: feedBees(s, flower, qty, now) };
+    }
+    const qty = s.basket[flower];
+    return { label: `sell ${qty} ${PLANTS[flower].name}`, result: sellFlowers(s, flower, qty, now), earned: qty * PLANTS[flower].sellPrice };
   }
 
   // The eager player builds before planting; the smart one plants first (seeds before builds).
   const build = (): Action | null => {
+    const hive = buildHive(s, now);
+    if (hive.ok) return { label: 'BUILD BEEHIVE', result: hive, buildMs: HIVE.buildMs };
     const up = upgradeWell(s, now);
     if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up, buildMs: WELL_LEVELS[s.well.level + 1].buildMs };
     return null;
@@ -229,6 +249,7 @@ function profile(name: string, everyMin: number, forMin: number) {
     playTime: fmt(stats.activeMs),
     earned: stats.earned,
     coins: s.coins,
+    honey: s.honey,
     well: s.well.level + 1,
     plots: s.plots.length,
     builds: stats.builds,
