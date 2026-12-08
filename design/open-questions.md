@@ -110,8 +110,8 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   there's real art; A converts to it). The seed bar buys and plants in one click (a seed you own is
   used first). Picked flowers wait in a basket strip under the plots, where you sell them or give
   them to the bees. Show state visually instead of with helper text.
-  - All tabs show from the start; locked ones are dimmed (with a hint) so new players can see
-    what's coming (KC, 2026-12-08).
+  - All tabs show from the start, in the order Well, Shop, Bees, Research, so new players can see
+    what's coming. A locked tab is dimmed but opens, and says how to unlock it (KC, 2026-12-08).
 - **D24: choose on the plot, no basket (KC, 2026-12-08; closes #22).** A ready plot shows what you
   get: a veggie shows `+18 🪙`; a flower shows `+6 🪙` and, once the hive is built, `+1 🍯`. The
   honey button is dimmed when the hive is full; you can sell or leave the flower in the ground.

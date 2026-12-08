@@ -144,22 +144,22 @@ export function render(state: GameState, now: number, ui: UiState): string {
     .join('');
 
   // ---------- Tabs ----------
-  // Every tab shows from the start so you can see what's coming; locked ones are dimmed.
-  const hiveHint = hive.kind === 'locked' ? `After your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest` : '';
+  // Every tab shows from the start so you can see what's coming. A locked tab is dimmed, and
+  // opening it says how to unlock it.
   const tabs: { id: Tab; label: string; open: boolean }[] = [
     { id: 'well', label: '🪣 Well', open: true },
+    { id: 'shop', label: '🛒 Shop', open: true },
     { id: 'bees', label: '🐝 Bees', open: hiveOpen },
     { id: 'research', label: '🔬 Research', open: hiveOpen },
-    { id: 'shop', label: '🛒 Shop', open: true },
   ];
-  const tab = tabs.find((t) => t.id === ui.tab && t.open) ? ui.tab : 'well';
+  const tab = ui.tab;
   const tabBar = tabs
-    .map((t) =>
-      t.open
-        ? `<button class="tab${t.id === tab ? ' selected' : ''}" data-action="tab" data-tab="${t.id}">${t.label}</button>`
-        : `<button class="tab locked" disabled title="${hiveHint}">${t.label}</button>`,
-    )
+    .map((t) => `<button class="tab${t.id === tab ? ' selected' : ''}${t.open ? '' : ' locked'}" data-action="tab" data-tab="${t.id}">${t.label}</button>`)
     .join('');
+  const lockedBody =
+    hive.kind === 'locked'
+      ? `<p class="unlock-hint">🔒 Unlocks after your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest.</p>`
+      : '';
 
   const upgradeButton = (action: string, cost: string, affordable: boolean) =>
     `<button data-action="${action}"${busy || !affordable ? ' disabled' : ''}>${busy ? '🔨 Busy' : cost}</button>`;
@@ -255,7 +255,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
       })
       .join('');
 
-  const tabBody = { well: wellTab, bees: beesTab, research: researchTab, shop: shopTab }[tab]();
+  const tabBody = tabs.find((t) => t.id === tab)?.open === false ? lockedBody : { well: wellTab, bees: beesTab, research: researchTab, shop: shopTab }[tab]();
 
   const speedBtn = (x: number) =>
     `<button class="${ui.speed === x ? 'selected' : ''}" data-action="speed" data-speed="${x}">${x}×</button>`;

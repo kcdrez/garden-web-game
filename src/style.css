@@ -132,6 +132,8 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: -1px; position: relative; }
 .tab { border-radius: 12px 12px 0 0; border-bottom: none; background: transparent; padding: 5px 9px; }
 .tab.locked { opacity: 0.5; }
+.tab.locked.selected { opacity: 0.8; }
+.unlock-hint { color: var(--muted); margin: 8px 0; }
 .tab.selected { background: var(--panel); border-color: var(--line); font-weight: 600; }
 aside { gap: 0; }
 .tab-body { border-top-left-radius: 0; min-height: 160px; }
