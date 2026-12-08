@@ -127,9 +127,15 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .dev-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .dev-row .muted { width: 40px; }
 .dev-row button { padding: 3px 8px; }
-.plot.locked.later { opacity: 0.55; }
-/* The fenced area (Bigger garden): dimmer, and a fence line down the middle of the grid. */
-.plot.locked.fenced { opacity: 0.45; border-style: dotted; }
+/* Dim locked tiles by fading their contents, not the tile: a faded tile would trap its tooltip
+   under the tiles after it. */
+.plot.locked.later, .plot.locked.fenced { background: #ece5d6; border-color: #cbbfa6; }
+.plot.locked.later > *:not(:hover) { opacity: 0.55; }
+/* The fenced area (🌱 Soil 2): dimmer, and a fence line down the middle of the grid. */
+.plot.locked.fenced { border-style: dotted; }
+.plot.locked.fenced > * { opacity: 0.5; }
+/* A hovered tooltip sits above neighboring tiles and pots. */
+[data-tip]:hover { z-index: 30; }
 .plot.locked.fenced .plot-label { font-size: 0.75rem; }
 .plots { position: relative; }
 .fence { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 4px; margin-left: -2px;
