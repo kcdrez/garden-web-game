@@ -1,6 +1,9 @@
 # Research: the Almanac (draft v2, 2026-12-08)
 
-Status: **draft v2 for KC to mark up (2026-12-08).** Plants, fruits and herbs are built, so the
+Status: **built as drafted (KC, 2026-12-08: "fine as written, build it so I can have opinions").**
+Honey and 📖 notes show in the top bar from the start (KC: makes players ask "what's that").
+The research tab is now **📖 Almanac**. All numbers still `[PLACEHOLDER]`.
+Draft v2 was: Plants, fruits and herbs are built, so the
 on-hold reason is gone. v2 updates the first draft (kept below, from "The idea") for what changed:
 the basket is gone, the well's refill path is gone (batches), and Herb lore already has levels.
 All names and numbers are `[PLACEHOLDER]`. Decision log: D26, D27 in `open-questions.md`.
@@ -25,7 +28,7 @@ All names and numbers are `[PLACEHOLDER]`. Decision log: D26, D27 in `open-quest
  │ +6 📖   │   +6 📖    (to the Almanac)
  └─────────┘
 ```
-📖 is a counter like honey (a pill at the top once the Almanac opens). Nothing waits in a basket.
+📖 is a counter like honey (a pill at the top from the start, like honey: KC). Nothing waits in a basket.
 
 ### Chapters and levels [PLACEHOLDER: costs double per level, times grow]
 

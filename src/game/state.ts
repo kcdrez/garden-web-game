@@ -13,7 +13,10 @@ import {
   RESEARCH,
   RESEARCH_IDS,
   START,
-  WELL_BATCH,
+  WELL_BATCHES,
+  BATCH_LEVELS,
+  researchName,
+  type WellBatch,
   WELL_LEVELS,
   type PlantId,
   type ResearchId,
@@ -36,9 +39,11 @@ export interface Pot {
 }
 
 export interface GameState {
-  version: 14;
+  version: 15;
   coins: number;
   honey: number;
+  /** 📖 Notes: harvests put into the Almanac (research currency with honey). */
+  notes: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
   water: { amount: number; updatedAt: number };
   /** `level` is the well's size. `batchesFrom`: batches of water arrive every WELL_BATCH.everyMs from here. */
@@ -70,9 +75,10 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 14,
+    version: 15,
     coins: START.coins,
     honey: 0,
+    notes: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
     well: { level: 0, upgradeStartedAt: null, batchesFrom: now },
     plotBuild: null,
@@ -98,14 +104,14 @@ export interface WaterInfo {
 type Well = GameState['well'];
 
 /** How many batch times have passed by `t`. */
-const batchesBy = (well: Well, t: number) => Math.floor((t - well.batchesFrom) / WELL_BATCH.everyMs);
+const batchesBy = (well: Well, batch: WellBatch, t: number) => Math.floor((t - well.batchesFrom) / batch.everyMs);
 
-function waterFor(water: GameState['water'], well: Well, now: number): WaterInfo {
+function waterFor(water: GameState['water'], well: Well, now: number, batch: WellBatch): WaterInfo {
   const capacity = WELL_LEVELS[well.level].capacity;
-  const arrived = Math.max(0, batchesBy(well, now) - batchesBy(well, water.updatedAt));
-  const amount = water.amount >= capacity ? water.amount : Math.min(capacity, water.amount + arrived * WELL_BATCH.amount);
+  const arrived = Math.max(0, batchesBy(well, batch, now) - batchesBy(well, batch, water.updatedAt));
+  const amount = water.amount >= capacity ? water.amount : Math.min(capacity, water.amount + arrived * batch.amount);
   if (amount >= capacity) return { amount, capacity, nextInMs: null };
-  const nextInMs = WELL_BATCH.everyMs - ((now - well.batchesFrom) % WELL_BATCH.everyMs);
+  const nextInMs = batch.everyMs - ((now - well.batchesFrom) % batch.everyMs);
   return { amount, capacity, nextInMs };
 }
 
@@ -160,12 +166,15 @@ export function seedUnlocked(s: GameState, id: PlantId): boolean {
   const u = PLANTS[id].unlock;
   return u === 'start' || (u !== 'almanac' && hasResearched(s, u));
 }
-export const hiveCapacity = (s: GameState) => (hasResearched(s, 'hiveRoom') ? HIVE.roomyCapacity : HIVE.capacity);
+export const hiveCapacity = (s: GameState) =>
+  (hasResearched(s, 'bees2') ? HIVE.roomyCapacity : HIVE.capacity) + (hasResearched(s, 'bees5') ? 1 : 0);
+/** How the well fills now: 💧 Water levels make batches bigger and less frequent. */
+export const wellBatch = (s: GameState): WellBatch => WELL_BATCHES[BATCH_LEVELS.filter((id) => hasResearched(s, id)).length];
 /** Time the bees take on one of this flower, after research. */
 export const hiveMsFor = (s: GameState, id: PlantId) =>
-  Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'hiveSpeed') ? HIVE.busyFactor : 1));
+  Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'bees3') ? HIVE.busyFactor : 1));
 /** Is this tile's fenced area open to you? */
-export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'biggerGarden');
+export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
 /** The first locked tile you could unlock, or -1. */
 const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
 
@@ -193,7 +202,7 @@ export function researchStatus(state: GameState, now: number): ResearchView {
         ? 'done'
         : c?.id === id
           ? 'researching'
-          : RESEARCH[id].after.length === 0 || RESEARCH[id].after.some((a) => hasResearched(s, a))
+          : RESEARCH[id].after.every((a) => hasResearched(s, a))
             ? 'available'
             : 'locked',
     })),
@@ -206,9 +215,12 @@ export function startResearch(state: GameState, id: ResearchId, now: number): Re
   const item = researchStatus(s, now).items.find((i) => i.id === id)!;
   if (item.status === 'done') return { ok: false, error: 'Already researched.' };
   if (s.research.current) return { ok: false, error: 'Already researching something.' };
-  if (item.status === 'locked') return { ok: false, error: `Research ${def.after.map((a) => RESEARCH[a].name).join(' or ')} first.` };
+  if (item.status === 'locked') {
+    return { ok: false, error: `Study ${def.after.filter((a) => !hasResearched(s, a)).map(researchName).join(' and ')} first.` };
+  }
   if (s.honey < def.cost) return { ok: false, error: 'Not enough honey.' };
-  return { ok: true, state: { ...s, honey: s.honey - def.cost, research: { ...s.research, current: { id, startedAt: now } } } };
+  if (s.notes < def.notes) return { ok: false, error: 'Not enough notes.' };
+  return { ok: true, state: { ...s, honey: s.honey - def.cost, notes: s.notes - def.notes, research: { ...s.research, current: { id, startedAt: now } } } };
 }
 
 export function hiveBuildDoneAt(state: GameState): number | null {
@@ -236,14 +248,20 @@ export function settle(state: GameState, now: number): GameState {
   const researchDone = researchDoneAt(s);
   if (researchDone !== null && now >= researchDone) {
     s = runHive(s, researchDone);
-    s = { ...s, research: { done: [...s.research.done, s.research.current!.id], current: null } };
+    const id = s.research.current!.id;
+    // Bigger batches start from the moment it's done: keep the water so far, then count anew.
+    if (BATCH_LEVELS.includes(id)) {
+      const before = waterFor(s.water, s.well, researchDone, wellBatch(s));
+      s = { ...s, water: rebaseWater(before, researchDone), well: { ...s.well, batchesFrom: researchDone } };
+    }
+    s = { ...s, research: { done: [...s.research.done, id], current: null } };
   }
   s = runHive(s, now);
 
   const wellDone = wellUpgradeDoneAt(s);
   if (wellDone !== null && now >= wellDone) {
     // The upgrade keeps the water you have (KC, 2026-12-08).
-    const before = waterFor(s.water, s.well, wellDone);
+    const before = waterFor(s.water, s.well, wellDone, wellBatch(s));
     s = { ...s, water: rebaseWater(before, wellDone), well: { ...s.well, level: s.well.level + 1, upgradeStartedAt: null } };
   }
   return s;
@@ -253,7 +271,7 @@ export function settle(state: GameState, now: number): GameState {
 
 export function waterAt(state: GameState, now: number): WaterInfo {
   const s = settle(state, now);
-  return waterFor(s.water, s.well, now);
+  return waterFor(s.water, s.well, now, wellBatch(s));
 }
 
 export type WellStatus =
@@ -287,7 +305,7 @@ export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus 
   if (doneAt !== null && next) {
     return { kind: 'building', index: s.plotBuild!.index, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
   }
-  if (next && firstUnlockable(s) < 0) return { kind: 'idle', next: null, needsResearch: 'biggerGarden' };
+  if (next && firstUnlockable(s) < 0) return { kind: 'idle', next: null, needsResearch: 'soil2' };
   return { kind: 'idle', next };
 }
 
@@ -409,7 +427,7 @@ function bankBoosts(s: GameState, corner: number, now: number): GameState {
 
 export function placePot(state: GameState, corner: number, now: number): Result {
   const s = settle(state, now);
-  if (!hasResearched(s, 'herbLore')) return { ok: false, error: `Research ${RESEARCH.herbLore.name} first.` };
+  if (!hasResearched(s, 'herbs1')) return { ok: false, error: `Study ${researchName('herbs1')} first.` };
   if (corner < 0 || corner >= CORNERS) return { ok: false, error: 'No such corner.' };
   if (s.pots[corner]) return { ok: false, error: 'There is already a pot there.' };
   if (s.coins < POT.cost) return { ok: false, error: 'Not enough coins.' };
@@ -426,7 +444,7 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots.' };
   if (!pot) return { ok: false, error: 'Place a pot there first.' };
   if (pot.herb) return { ok: false, error: 'That pot already has an herb.' };
-  const info = waterFor(s.water, s.well, now);
+  const info = waterFor(s.water, s.well, now, wellBatch(s));
   if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost}).` };
   if (s.seeds[plantId] < 1) {
     const bought = buySeed(s, plantId, now);
@@ -442,8 +460,8 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   };
 }
 
-/** Pick a fully grown herb: sells cheap, and it stops helping until it grows back. */
-export function pickHerb(state: GameState, corner: number, now: number): Result {
+/** Pick a fully grown herb: sells cheap (or a few notes), and it stops helping until it grows back. */
+export function pickHerb(state: GameState, corner: number, now: number, use: 'sell' | 'notes' = 'sell'): Result {
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
   if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there.' };
@@ -451,6 +469,7 @@ export function pickHerb(state: GameState, corner: number, now: number): Result 
   const pots = s.pots.slice();
   pots[corner] = { herb: { plant: herb.plant, plantedAt: now, picks: (herb.picks ?? 0) + 1 } };
   const harvested = { ...s.harvested, [herb.plant]: s.harvested[herb.plant] + 1 };
+  if (use === 'notes') return { ok: true, state: { ...s, pots, harvested, notes: s.notes + notesValue(herb.plant) } };
   return { ok: true, state: { ...s, pots, harvested, coins: s.coins + harvestValue(herb.plant) } };
 }
 
@@ -476,7 +495,7 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   if (!s.owned[plotIndex]) return { ok: false, error: 'No such plot.' };
   if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
-  const info = waterFor(s.water, s.well, now);
+  const info = waterFor(s.water, s.well, now, wellBatch(s));
   const water = waterCostAt(s, plotIndex, plantId, now);
   if (water > info.capacity) {
     return { ok: false, error: `${def.name} needs ${water} water; your well only holds ${info.capacity}.` };
@@ -509,7 +528,7 @@ export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantI
   return plant(bought.state, plotIndex, plantId, now);
 }
 
-export type HarvestUse = 'sell' | 'bees';
+export type HarvestUse = 'sell' | 'bees' | 'notes';
 
 /**
  * Harvest a ready plot. Everything can be sold; a flower can go to the bees instead, if the hive
@@ -526,6 +545,12 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   plots[plotIndex] = def.kind === 'fruit' ? { plant: def.id, plantedAt: now, picks: (s.plots[plotIndex]!.picks ?? 0) + 1 } : null;
   const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + 1 };
   if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
+  if (use === 'notes') {
+    // To the Almanac: notes worth the water it drank (KC). Coins buy seeds, so not the last ones.
+    const after: GameState = { ...s, plots, harvested, notes: s.notes + notesValue(def.id) };
+    if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
+    return { ok: true, state: after };
+  }
 
   if (def.honey === undefined) return { ok: false, error: 'Bees only want flowers.' };
   if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
@@ -574,6 +599,15 @@ export function buildHive(state: GameState, now: number): Result {
   return guardBuild({ ...s, coins: s.coins - HIVE.cost, hive: { ...s.hive, buildStartedAt: now } }, now);
 }
 
+/**
+ * 📖 Notes one harvest is worth in the Almanac: the water the plant drank (KC, 2026-12-08). Fruit
+ * and herb picks: a third of it, since one planting gives many picks. [PLACEHOLDER]
+ */
+export function notesValue(plantId: PlantId): number {
+  const def = PLANTS[plantId];
+  return def.regrowMs ? Math.max(1, Math.round(def.waterCost / 3)) : def.waterCost;
+}
+
 /** Coins one harvest of this plant is worth. */
 export function harvestValue(plantId: PlantId): number {
   return PLANTS[plantId].sellPrice;
@@ -583,7 +617,7 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
   const s = settle(state, now);
   const def = PLANTS[plantId];
   if (!seedUnlocked(s, plantId)) {
-    return { ok: false, error: def.unlock === 'almanac' ? 'Coming with the Almanac.' : `Research ${RESEARCH[def.unlock as ResearchId].name} first.` };
+    return { ok: false, error: def.unlock === 'almanac' ? 'Coming in a later Almanac chapter.' : `Study ${researchName(def.unlock as ResearchId)} first.` };
   }
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {
@@ -687,7 +721,7 @@ export function unlockPlot(state: GameState, now: number, index = firstUnlockabl
   const next = nextPlot(s);
   if (!next || index < 0) return { ok: false, error: 'Every plot is already unlocked.' };
   if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours.' };
-  if (!areaOpen(s, index)) return { ok: false, error: `Research ${RESEARCH.biggerGarden.name} to open this part of the garden.` };
+  if (!areaOpen(s, index)) return { ok: false, error: `Study ${researchName('soil2')} to open this part of the garden.` };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
   return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
 }

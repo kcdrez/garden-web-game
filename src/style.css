@@ -222,3 +222,14 @@ aside { gap: 0; }
 @media (max-width: 760px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: 0.95rem; } }
 /* The seed line can wrap to 3 lines on a phone; keep its height fixed so the garden doesn't jump. */
 @media (max-width: 760px) { .seed-info { min-height: 4.5em; } }
+/* Phones: four currency pills fit in one row, and a ready plot's 2–3 choices fit in its tile. */
+@media (max-width: 760px) {
+  .resources { gap: 5px; width: 100%; }
+  .res { min-width: 0; flex: 1; justify-content: center; padding: 5px 6px; gap: 3px; font-size: 0.85rem; }
+  .res.water { min-width: 0; flex: 1.4; }
+  .res .num { margin-left: 0; }
+  .plot.ready { gap: 2px; aspect-ratio: auto; min-height: 100%; }
+  .plot.ready .plot-icon { font-size: 1.2rem; }
+  .harvest-choice { gap: 2px; flex-direction: column; align-items: center; }
+  .harvest-choice button { padding: 0 5px; font-size: 0.7rem; line-height: 1.5; white-space: nowrap; }
+}

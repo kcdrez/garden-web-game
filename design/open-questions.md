@@ -145,6 +145,12 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   for physical things; research costs honey + harvest (sell a harvest or put it in the research
   store); Water lore replaces the well's refill building path. Rejected: static items only (runs out; honey piles up);
   leveled % bonuses only (player math, passive, tends to a solved order).
+  **Built 2026-12-08 (draft v2):** four chapters (🐝 Bees honey only; 🌱 Soil, 💧 Water, 🌿 Herbs
+  honey + 📖 notes); each level is one study step. 📖 notes come from a third harvest button
+  (worth the water drank; fruit/herb picks a third). Water 1/3/5 make batches bigger and less
+  frequent. Honey and notes pills show from the start. Old items mapped: Lavender → Bees 1,
+  Roomy hive → Bees 2, Busy bees → Bees 3, Corn → Soil 1, Bigger garden → Soil 2, Fruit bushes →
+  Soil 3, Herb lore 1–3 → Herbs 1–3.
 
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes

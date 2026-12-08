@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_COMING_LATER, WELL_BATCH, WELL_LEVELS, type PlantId, type ResearchId } from '../game/content';
-import { harvestValue, hiveMsFor, hiveStatus, isBuilding, researchStatus, seedUnlocked, waterAt, wellStatus, type GameState } from '../game/state';
+import { CHAPTER_IDS, CHAPTERS, CHAPTERS_WITH_MORE_LATER, PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, researchName, WELL_LEVELS, type PlantId, type ResearchId } from '../game/content';
+import { harvestValue, hasResearched, hiveMsFor, hiveStatus, isBuilding, researchStatus, seedUnlocked, waterAt, wellBatch, wellStatus, type GameState } from '../game/state';
 import type { Actions, UiState } from './App';
 import { formatDuration, isFlower } from './format';
 import { Bar, KindTabs } from './Garden';
@@ -18,7 +18,7 @@ export function Panels({ s, now, ui, actions }: Props) {
     { id: 'well', label: '🪣 Well', open: true },
     { id: 'shop', label: '🛒 Shop', open: true },
     { id: 'bees', label: '🐝 Bees', open: hiveOpen },
-    { id: 'research', label: '🔬 Research', open: hiveOpen },
+    { id: 'research', label: '📖 Almanac', open: hiveOpen },
   ];
   const current = tabs.find((t) => t.id === ui.tab);
   const Body = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab }[ui.tab];
@@ -74,9 +74,9 @@ function WellTab({ s, now, actions }: Props) {
       ) : (
         <Row><span className="stack">Size: {WELL_LEVELS[well.level].capacity} 💧 <span className="muted">max</span></span></Row>
       )}
-      {/* The well fills in batches (design/water.md). */}
+      {/* The well fills in batches (design/water.md); 💧 Water levels make them bigger. */}
       <Row>
-        <span className="stack">Fills +{WELL_BATCH.amount} 💧 every {formatDuration(WELL_BATCH.everyMs)}
+        <span className="stack">Fills +{wellBatch(s).amount} 💧 every {formatDuration(wellBatch(s).everyMs)}
           <span className="muted">{water.nextInMs === null ? 'Full' : `Next in ${formatDuration(water.nextInMs)}`}</span>
         </span>
       </Row>
@@ -119,36 +119,57 @@ function BeesTab({ s, now, actions }: Props) {
   }
 }
 
+/**
+ * The Almanac (research v2): one row per chapter with its level and the next level's unlock, cost
+ * and time. The choice is which chapter to raise next; one at a time.
+ */
 function ResearchTab({ s, now, actions }: Props) {
   const research = researchStatus(s, now);
-  const done = research.items.filter((i) => i.status === 'done');
+  const cur = research.current;
   return (
     <>
-      {research.current && (
+      {cur && (
         <Row>
-          <span className="stack">{RESEARCH[research.current.id].emoji} {RESEARCH[research.current.id].name}
-            <Bar progress={research.current.progress} cls="wide" /><span className="muted">🔬 {formatDuration(research.current.remainingMs)}</span>
+          <span className="stack">Studying {researchName(cur.id)}: {RESEARCH[cur.id].unlocks}
+            <Bar progress={cur.progress} cls="wide" /><span className="muted">📖 {formatDuration(cur.remainingMs)}</span>
           </span>
         </Row>
       )}
-      {research.items.filter((i) => i.status === 'available').map(({ id }) => {
-        const def = RESEARCH[id];
+      {CHAPTER_IDS.map((ch) => {
+        const levels = RESEARCH_IDS.filter((id) => RESEARCH[id].chapter === ch);
+        const level = levels.filter((id) => hasResearched(s, id)).length;
+        const next = levels.find((id) => !hasResearched(s, id));
+        const { name, emoji } = CHAPTERS[ch];
+        const learned = levels.filter((id) => hasResearched(s, id)).map((id) => RESEARCH[id].unlocks).join(' · ');
+        const title = <>{emoji} {name} <span className="muted">Lv {level}</span></>;
+        if (!next) {
+          return (
+            <Row key={ch} tip={learned}>
+              <span className="stack">{title}<span className="muted">{CHAPTERS_WITH_MORE_LATER.includes(ch) ? 'More coming later' : 'All learned'}</span></span>
+            </Row>
+          );
+        }
+        const def = RESEARCH[next];
+        const status = research.items.find((i) => i.id === next)!.status;
+        const cost = `${def.cost} 🍯${def.notes ? ` ${def.notes} 📖` : ''}`;
+        const missing = def.after.filter((a) => !hasResearched(s, a));
         return (
-          <Row key={id}>
-            <span className="stack">{def.emoji} {def.name}
-              <span className="muted">{def.description} · {formatDuration(def.durationMs)}</span>
+          <Row key={ch} cls={status === 'locked' ? 'locked' : ''} tip={learned || undefined}>
+            <span className="stack">{title}
+              <span className="muted">
+                {status === 'locked' ? `🔒 needs ${missing.map(researchName).join(' + ')} · ` : ''}→ {def.level}: {def.unlocks} · {formatDuration(def.durationMs)}
+              </span>
             </span>
-            <button data-action="research" data-research={id} disabled={!!research.current || s.honey < def.cost} onClick={() => actions.research(id)}>{def.cost} 🍯</button>
+            {status === 'researching' ? (
+              <span className="muted">studying…</span>
+            ) : (
+              <button data-action="research" data-research={next} disabled={status !== 'available' || !!cur || s.honey < def.cost || s.notes < def.notes} onClick={() => actions.research(next)}>
+                {cost}
+              </button>
+            )}
           </Row>
         );
       })}
-      {research.items.filter((i) => i.status === 'locked').map(({ id }) => (
-        <Row key={id} cls="locked" tip={`After ${RESEARCH[id].after.map((a) => RESEARCH[a].name).join(' or ')}`}>🔒 {RESEARCH[id].emoji} {RESEARCH[id].name}</Row>
-      ))}
-      {RESEARCH_COMING_LATER.map((t) => <Row key={t} cls="locked">{t} <span className="muted">· later</span></Row>)}
-      {done.length > 0 && (
-        <Row cls="locked" tip={done.map((i) => RESEARCH[i.id].name).join(', ')}>✓ {done.map((i) => RESEARCH[i.id].emoji).join(' ')}</Row>
-      )}
     </>
   );
 }
@@ -156,7 +177,7 @@ function ResearchTab({ s, now, actions }: Props) {
 /** Every seed shows; locked ones say what unlocks them. */
 const lockHint = (id: PlantId) => {
   const u = PLANTS[id].unlock;
-  return u === 'almanac' ? '🔒 Coming with the Almanac' : `🔒 Research ${RESEARCH[u as ResearchId].emoji} ${RESEARCH[u as ResearchId].name}`;
+  return u === 'almanac' ? '🔒 A later Almanac chapter' : `🔒 ${researchName(u as ResearchId)}`;
 };
 
 function ShopTab({ s, now, ui, actions }: Props) {

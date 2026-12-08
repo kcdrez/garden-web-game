@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { PLANTS, PLANT_IDS, RESEARCH, WELL_BATCH, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { PLANTS, PLANT_IDS, researchName, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
-  buildHive, buyAndPlant, buySeed, harvest, harvestValue, hiveStatus, pickHerb, placePot, plantHerb, plotStatus,
+  buildHive, buyAndPlant, buySeed, harvest, harvestValue, notesValue, wellBatch, pickHerb, placePot, plantHerb, plotStatus,
   removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
   type GameState, type Result,
 } from '../game/state';
@@ -16,12 +16,12 @@ export interface Actions {
   selectSeed(id: PlantId): void;
   setKind(kind: PlantKind): void;
   plant(plot: number): void;
-  harvest(plot: number, use: 'sell' | 'bees'): void;
+  harvest(plot: number, use: 'sell' | 'bees' | 'notes'): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
   placePot(corner: number): void;
   tapPot(corner: number): void;
-  pickHerb(): void;
+  pickHerb(use: 'sell' | 'notes'): void;
   removeHerb(): void;
   closePot(): void;
   buy(id: PlantId): void;
@@ -115,7 +115,7 @@ export function App() {
     plant: (plot) => apply((g, t) => buyAndPlant(g, plot, ui.selectedSeed, t), ''),
     harvest: (plot, use) => {
       const p = game.plots[plot];
-      const msg = !p ? '' : use === 'bees' ? `${PLANTS[p.plant].emoji} → 🐝` : `+${harvestValue(p.plant)} 🪙`;
+      const msg = !p ? '' : use === 'bees' ? `${PLANTS[p.plant].emoji} → 🐝` : use === 'notes' ? `+${notesValue(p.plant)} 📖` : `+${harvestValue(p.plant)} 🪙`;
       apply((g, t) => harvest(g, plot, t, use), msg);
     },
     removePlant: (plot) => {
@@ -140,11 +140,11 @@ export function App() {
       if (pot && !pot.herb && PLANTS[ui.selectedSeed].kind === 'herb') apply((g, t) => plantHerb(g, corner, ui.selectedSeed, t), '');
       patchUi({ selectedPot: ui.selectedPot === corner && pot?.herb ? null : corner });
     },
-    pickHerb: () => {
+    pickHerb: (use) => {
       if (ui.selectedPot === null) return;
       const herb = game.pots[ui.selectedPot]?.herb;
       const corner = ui.selectedPot;
-      apply((g, t) => pickHerb(g, corner, t), herb ? `+${harvestValue(herb.plant)} 🪙` : '');
+      apply((g, t) => pickHerb(g, corner, t, use), !herb ? '' : use === 'notes' ? `+${notesValue(herb.plant)} 📖` : `+${harvestValue(herb.plant)} 🪙`);
     },
     removeHerb: () => {
       const corner = ui.selectedPot;
@@ -161,7 +161,7 @@ export function App() {
       patchUi({ selectedSeed: id });
     },
     returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name} seed.`),
-    research: (id) => apply((g, t) => startResearch(g, id, t), `Researching ${RESEARCH[id].name}.`),
+    research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}.`),
     buildHive: () => apply(buildHive, 'Building a beehive.'),
     upgradeWell: () => apply(upgradeWell, 'Making the well bigger.'),
     setTab: (tab) => {
@@ -172,10 +172,10 @@ export function App() {
 
   // ---------- Currency bar ----------
   const w = waterAt(s, now);
-  const hiveOpen = hiveStatus(s, now).kind !== 'locked';
   // A thin bar under the water number shows progress to the next batch (no text, so nothing jumps).
-  const waterProgress = w.nextInMs === null ? 1 : 1 - w.nextInMs / WELL_BATCH.everyMs;
-  const waterTip = `Water: each crop needs some. ${w.nextInMs === null ? 'The well is full.' : `+${WELL_BATCH.amount} in ${formatDuration(w.nextInMs)}`}`;
+  const batch = wellBatch(s);
+  const waterProgress = w.nextInMs === null ? 1 : 1 - w.nextInMs / batch.everyMs;
+  const waterTip = `Water: each crop needs some. ${w.nextInMs === null ? 'The well is full.' : `+${batch.amount} in ${formatDuration(w.nextInMs)}`}`;
 
   // ---------- Dev widget ----------
   const toggleDev = () => {
@@ -210,9 +210,9 @@ export function App() {
             <span className="res-bar"><span style={{ width: `${(waterProgress * 100).toFixed(1)}%` }} /></span>
           </span>
           <span className="res" data-tip="Coins: for seeds, plots and upgrades">🪙 <span className="num">{s.coins}</span></span>
-          {(hiveOpen || s.honey > 0) && (
-            <span className="res" data-tip="Honey: from the bees, for research and a faster well">🍯 <span className="num">{s.honey}</span></span>
-          )}
+          {/* Honey and notes show from the start, so you wonder what they're for (KC, 2026-12-08). */}
+          <span className="res" data-tip="Honey: the bees make it from flowers. For the Almanac (research).">🍯 <span className="num">{s.honey}</span></span>
+          <span className="res" data-tip="Notes: put a harvest in the Almanac instead of selling it. For research.">📖 <span className="num">{s.notes}</span></span>
         </div>
       </header>
 

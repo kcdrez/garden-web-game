@@ -25,6 +25,7 @@ function moves(s: GameState): Move[] {
     else {
       m.push({ label: `harvest ${i}`, run: (st, t) => harvest(st, i, t) });
       m.push({ label: `harvest ${i} → bees`, run: (st, t) => harvest(st, i, t, 'bees') });
+      m.push({ label: `harvest ${i} → notes`, run: (st, t) => harvest(st, i, t, 'notes') });
       m.push({ label: `dig up ${i}`, run: (st, t) => removePlant(st, i, t) });
     }
   });

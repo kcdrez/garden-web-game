@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { GARDEN, PLANTS, PLANT_IDS, POT, RESEARCH, type PlantId, type PlantKind } from '../game/content';
+import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
 import {
   areaOpen, CORNER_COLUMNS, CORNERS, cornerTiles, harvestValue, hasResearched, herbFullAt, herbHelp, hiveCapacity,
-  honeyAt, isBuilding, plotBuildStatus, plotStatus, seedUnlocked, tileStatus, waterAt, waterCostAt,
+  honeyAt, isBuilding, notesValue, plotBuildStatus, plotStatus, seedUnlocked, tileStatus, waterAt, waterCostAt,
   type GameState,
 } from '../game/state';
 import type { Actions, UiState } from './App';
@@ -42,7 +42,7 @@ const Badges = ({ children }: { children: ReactNode[] }) =>
 
 export function Garden({ s, now, ui, actions }: Props) {
   const water = waterAt(s, now);
-  const herbsOpen = hasResearched(s, 'herbLore');
+  const herbsOpen = hasResearched(s, 'herbs1');
 
   // ---------- Seed bar: pick a seed, then tap a plot (buys one if you have none) ----------
   const seeds = PLANT_IDS.filter((id) => PLANTS[id].kind === ui.kind && (seedUnlocked(s, id) || s.seeds[id] > 0));
@@ -52,7 +52,7 @@ export function Garden({ s, now, ui, actions }: Props) {
   const seedInfo = ui.kind === 'herb'
     ? herbsOpen
       ? <p className="seed-info"><strong>{sel.emoji} {sel.name}</strong> · You have {s.seeds[sel.id]} · {sel.seedPrice} 🪙 · {sel.waterCost} 💧 · {formatDuration(sel.growMs)} · {herbText(sel)} · pick {harvestValue(sel.id)} 🪙 · pot {POT.cost} 🪙</p>
-      : <p className="seed-info">🔒 Research {RESEARCH.herbLore.emoji} {RESEARCH.herbLore.name} for herb pots: herbs on plot corners that help the plots around them.</p>
+      : <p className="seed-info">🔒 Study {researchName('herbs1')} in the Almanac for herb pots: herbs on plot corners that help the plots around them.</p>
     : (
       <p className="seed-info">
         <strong>{sel.emoji} {sel.name}</strong> · You have {s.seeds[sel.id]} · {sel.seedPrice} 🪙 each · {sel.waterCost} 💧 · {formatDuration(sel.growMs)} · sells for {harvestValue(sel.id)} 🪙
@@ -136,7 +136,8 @@ function PotInfo({ s, now, ui, actions }: Props) {
     <p className="pot-info">
       <strong>{def.emoji} {def.name} pot</strong> ·{' '}
       {full ? `fully grown, helping ${helping} plot${helping === 1 ? '' : 's'}` : `growing · helps in ${formatDuration(herbFullAt(pot.herb) - now)}`}
-      {full && <button data-action="pick-herb" onClick={actions.pickHerb}>Pick +{harvestValue(def.id)} 🪙</button>}
+      {full && <button data-action="pick-herb" onClick={() => actions.pickHerb('sell')}>Pick +{harvestValue(def.id)} 🪙</button>}
+      {full && <button data-action="pick-herb" data-use="notes" onClick={() => actions.pickHerb('notes')}>+{notesValue(def.id)} 📖</button>}
       <button data-action="remove-herb" onClick={actions.removeHerb}>Dig up</button> {close}
     </p>
   );
@@ -187,36 +188,24 @@ function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t:
     }
     case 'ready': {
       const def = PLANTS[status.plant];
-      if (def.kind === 'fruit') {
-        // A fruit plant stays after picking; the ✕ digs it up to free the plot.
-        return (
-          <div className={`plot ready${t}`}>
-            {digUp}
-            <span className="plot-icon bounce">{def.emoji}</span>
-            <button className="pick" data-action="harvest" data-plot={index} onClick={() => actions.harvest(index, 'sell')}>+{harvestValue(def.id)} 🪙</button>
-          </div>
-        );
-      }
-      // The plot shows what you get. Flowers can go to the bees instead, once there's a hive
-      // (KC, 2026-12-08; replaces the basket).
-      if (!isFlower(def.id) || !s.hive.built) {
-        return (
-          <button className={`plot ready${t}`} data-action="harvest" data-plot={index} onClick={() => actions.harvest(index, 'sell')}>
-            <span className="plot-icon bounce">{def.emoji}</span>
-            <span className="plot-label">+{harvestValue(def.id)} 🪙</span>
-          </button>
-        );
-      }
+      // The plot shows what you get: sell, send flowers to the bees (once there's a hive), or put
+      // it in the Almanac as 📖 notes (KC, 2026-12-08; replaces the basket).
+      const bees = isFlower(def.id) && s.hive.built;
       const room = hiveCapacity(s) - s.hive.queue.length >= 1;
       return (
         <div className={`plot ready${t}`}>
+          {/* A fruit plant stays after picking; the ✕ digs it up to free the plot. */}
+          {def.kind === 'fruit' && digUp}
           <Badges>{[mintBadge]}</Badges>
           <span className="plot-icon bounce">{def.emoji}</span>
           <span className="harvest-choice">
             <button data-action="harvest" data-plot={index} onClick={() => actions.harvest(index, 'sell')}>+{harvestValue(def.id)} 🪙</button>
-            <button data-action="harvest" data-use="bees" data-plot={index} disabled={!room} title={room ? undefined : 'The hive is full'} onClick={() => actions.harvest(index, 'bees')}>
-              +{honeyAt(s, index, def.id, now)} 🍯
-            </button>
+            {bees && (
+              <button data-action="harvest" data-use="bees" data-plot={index} disabled={!room} title={room ? undefined : 'The hive is full'} onClick={() => actions.harvest(index, 'bees')}>
+                +{honeyAt(s, index, def.id, now)} 🍯
+              </button>
+            )}
+            <button data-action="harvest" data-use="notes" data-plot={index} data-tip="To the Almanac: notes for research" onClick={() => actions.harvest(index, 'notes')}>+{notesValue(def.id)} 📖</button>
           </span>
         </div>
       );
@@ -234,8 +223,8 @@ function LockedTile({ s, now, actions, index, t }: Props & { index: number; t: s
   // The fenced area: research opens it (KC, 2026-12-08, option A).
   if (!areaOpen(s, index)) {
     return (
-      <div className={`plot locked fenced${t}`} data-tip={`Research ${RESEARCH.biggerGarden.name} to open this part of the garden`}>
-        <span className="plot-icon">🔬</span><span className="plot-label">{RESEARCH.biggerGarden.name}</span>
+      <div className={`plot locked fenced${t}`} data-tip={`Study ${researchName('soil2')} in the Almanac to open this part of the garden`}>
+        <span className="plot-icon">📖</span><span className="plot-label">{researchName('soil2')}</span>
       </div>
     );
   }
@@ -253,8 +242,8 @@ function LockedTile({ s, now, actions, index, t }: Props & { index: number; t: s
   if (plotBuild.next === null) {
     return (
       <div className={`plot locked later${t}`}>
-        <span className="plot-icon">🔬</span>
-        <span className="plot-label">{plotBuild.needsResearch ? RESEARCH[plotBuild.needsResearch].name : ''}</span>
+        <span className="plot-icon">📖</span>
+        <span className="plot-label">{plotBuild.needsResearch ? researchName(plotBuild.needsResearch) : ''}</span>
       </div>
     );
   }

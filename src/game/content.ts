@@ -22,7 +22,7 @@ export type PlantId =
 
 export type PlantKind = 'veggie' | 'flower' | 'fruit' | 'herb';
 
-/** What unlocks a seed: free from the start, a research item, or the Almanac (not built yet). */
+/** What unlocks a seed: free from the start, an Almanac level, or a later Almanac level ('almanac', not built yet). */
 export type Unlock = 'start' | ResearchId | 'almanac';
 
 export interface PlantDef {
@@ -144,20 +144,20 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal'),
   // Peas replace strawberry in the first session (strawberry becomes a fruit later).
   peas: crop('peas', 'Peas', '🫛', 1 * MINUTE, 'light'),
-  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 45 * SECOND }, 'lavender'),
-  lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'lavender'),
+  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 45 * SECOND }, 'bees1'),
+  lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'bees1'),
   pumpkin: crop('pumpkin', 'Pumpkin', '🎃', 5 * MINUTE, 'normal'),
   beans: crop('beans', 'Beans', '🫘', 2 * MINUTE, 'thirsty', 'almanac'),
   marigold: flower('marigold', 'Marigold', '🌼', { growMs: 5 * MINUTE, water: 4, sells: 30, seed: 8, honey: 4, hiveMs: 5 * MINUTE }, 'almanac'),
   tomato: crop('tomato', 'Tomato', '🍅', 15 * MINUTE, 'normal', 'almanac'),
   cucumber: crop('cucumber', 'Cucumber', '🥒', 15 * MINUTE, 'thirsty', 'almanac'),
   pepper: crop('pepper', 'Pepper', '🫑', 30 * MINUTE, 'light', 'almanac'),
-  tulip: flower('tulip', 'Tulip', '🌷', { growMs: 30 * MINUTE, water: 8, sells: 90, seed: 22, honey: 6, hiveMs: 8 * MINUTE }, 'almanac'),
+  tulip: flower('tulip', 'Tulip', '🌷', { growMs: 30 * MINUTE, water: 8, sells: 90, seed: 22, honey: 6, hiveMs: 8 * MINUTE }, 'bees4'),
   onion: crop('onion', 'Onion', '🧅', 1 * HOUR, 'light'),
   melon: crop('melon', 'Melon', '🍈', 1 * HOUR, 'normal'),
-  rose: flower('rose', 'Rose', '🌹', { growMs: 1 * HOUR, water: 10, sells: 150, seed: 38, honey: 8, hiveMs: 12 * MINUTE }, 'almanac'),
-  corn: crop('corn', 'Corn', '🌽', 2 * HOUR, 'normal', 'corn'),
-  waterLily: flower('waterLily', 'Water lily', '🪷', { growMs: 2 * HOUR, water: 30, sells: 200, seed: 50, honey: 12, hiveMs: 20 * MINUTE }, 'almanac'),
+  rose: flower('rose', 'Rose', '🌹', { growMs: 1 * HOUR, water: 10, sells: 150, seed: 38, honey: 8, hiveMs: 12 * MINUTE }, 'bees4'),
+  corn: crop('corn', 'Corn', '🌽', 2 * HOUR, 'normal', 'soil1'),
+  waterLily: flower('waterLily', 'Water lily', '🪷', { growMs: 2 * HOUR, water: 30, sells: 200, seed: 50, honey: 12, hiveMs: 20 * MINUTE }, 'water2'),
   broccoli: crop('broccoli', 'Broccoli', '🥦', 4 * HOUR, 'normal', 'almanac'),
   eggplant: crop('eggplant', 'Eggplant', '🍆', 4 * HOUR, 'thirsty', 'almanac'),
   potato: crop('potato', 'Potato', '🥔', 8 * HOUR, 'normal'),
@@ -167,15 +167,15 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   giantPumpkin: crop('giantPumpkin', 'Giant pumpkin', '🏆', 24 * HOUR, 'thirsty', 'almanac'),
   // Fruits: plant once, pick again and again.
   strawberry: fruit('strawberry', 'Strawberry', '🍓', 15 * MINUTE, 5 * MINUTE, 'start'),
-  blueberry: fruit('blueberry', 'Blueberry bush', '🫐', 2 * HOUR, 30 * MINUTE, 'fruitBushes'),
-  grapes: fruit('grapes', 'Grapevine', '🍇', 4 * HOUR, 1 * HOUR),
-  cherry: fruit('cherry', 'Cherry tree', '🍒', 12 * HOUR, 2 * HOUR),
-  apple: fruit('apple', 'Apple tree', '🍎', 24 * HOUR, 4 * HOUR),
-  lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'almanac', true),
+  blueberry: fruit('blueberry', 'Blueberry bush', '🫐', 2 * HOUR, 30 * MINUTE, 'soil3'),
+  grapes: fruit('grapes', 'Grapevine', '🍇', 4 * HOUR, 1 * HOUR, 'soil4'),
+  cherry: fruit('cherry', 'Cherry tree', '🍒', 12 * HOUR, 2 * HOUR, 'soil5'),
+  apple: fruit('apple', 'Apple tree', '🍎', 24 * HOUR, 4 * HOUR, 'soil5'),
+  lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'water4', true),
   // Herbs (pots on corners), one per Herb lore level. [PLACEHOLDER numbers and emoji]
-  basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbLore'),
-  chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbLore2'),
-  mint: herb('mint', 'Mint', '🍃', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { honey: 1.5 } }, 'herbLore3'),
+  basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbs1'),
+  chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbs2'),
+  mint: herb('mint', 'Mint', '🍃', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { honey: 1.5 } }, 'herbs3'),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -210,7 +210,15 @@ export const WELL_LEVELS: WellLevel[] = [
  * counted from when the garden started, it adds `amount` water up to its size. Between batches
  * nothing arrives, so a session ends when the water's planted. [PLACEHOLDER: numbers]
  */
-export const WELL_BATCH = { everyMs: 15 * MINUTE, amount: 5 };
+export const WELL_BATCHES = [
+  { everyMs: 15 * MINUTE, amount: 5 },
+  // Water lore makes batches bigger and less frequent (D27): a bit more water per hour each time,
+  // so checking in less often isn't a loss and long crops become the best use of water.
+  { everyMs: 30 * MINUTE, amount: 12 },
+  { everyMs: 1 * HOUR, amount: 30 },
+  { everyMs: 2 * HOUR, amount: 80 },
+];
+export type WellBatch = (typeof WELL_BATCHES)[number];
 
 export interface PlotUnlock {
   cost: number;
@@ -238,7 +246,7 @@ export const HIVE = {
   unlockAfterHarvesting: 'pumpkin' as PlantId,
   cost: 100,
   buildMs: 10 * MINUTE,
-  /** Flowers the hive holds at once (Roomy hive research: roomyCapacity). */
+  /** Flowers the hive holds at once (🐝 Bees 2: roomyCapacity; 🐝 Bees 5: one more). */
   capacity: 5,
   roomyCapacity: 10,
   /**
@@ -253,7 +261,7 @@ export const HIVE = {
 /**
  * The garden is a fixed grid so neighbors never change (herbs help the plots next to them).
  * It's split into fenced areas (KC, 2026-12-08): the left 2×3 is yours from the start, the right
- * 2×3 opens with Bigger garden research. Inside an open area any tile can be unlocked; the price
+ * 2×3 opens with 🌱 Soil 2. Inside an open area any tile can be unlocked; the price
  * depends on how many plots you own, not which one. How big gardens get long term: not decided.
  */
 export const GARDEN = {
@@ -261,46 +269,91 @@ export const GARDEN = {
   size: 12,
   /** Where your first plot is. [PLACEHOLDER: middle row of the left area] */
   startPlot: 5,
-  /** Which area a tile is in: 0 is open from the start, 1 needs Bigger garden. */
+  /** Which area a tile is in: 0 is open from the start, 1 needs 🌱 Soil 2. */
   areaOf: (i: number) => (i % 4 < 2 ? 0 : 1),
 };
 
-export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes' | 'herbLore' | 'herbLore2' | 'herbLore3';
+/**
+ * The Almanac (research v2, KC 2026-12-08; design/research.md): four chapters with levels. Each
+ * level is one research step that unlocks something concrete. Costs honey + 📖 notes (notes come
+ * from harvests). [PLACEHOLDER: all costs and times]
+ */
+export type ChapterId = 'bees' | 'soil' | 'water' | 'herbs';
+export const CHAPTERS: Record<ChapterId, { name: string; emoji: string }> = {
+  bees: { name: 'Bees', emoji: '🐝' },
+  soil: { name: 'Soil', emoji: '🌱' },
+  water: { name: 'Water', emoji: '💧' },
+  herbs: { name: 'Herbs', emoji: '🌿' },
+};
+export const CHAPTER_IDS = Object.keys(CHAPTERS) as ChapterId[];
+/** Chapters that have more levels coming (shown as "more later"). */
+export const CHAPTERS_WITH_MORE_LATER: ChapterId[] = ['herbs'];
+
+export type ResearchId =
+  | 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5'
+  | 'soil1' | 'soil2' | 'soil3' | 'soil4' | 'soil5'
+  | 'water1' | 'water2' | 'water3' | 'water4' | 'water5'
+  | 'herbs1' | 'herbs2' | 'herbs3';
 
 export interface ResearchDef {
   id: ResearchId;
-  name: string;
-  emoji: string;
-  description: string;
+  chapter: ChapterId;
+  level: number;
+  /** What this level unlocks, in a few words (the goal you see before you start it). */
+  unlocks: string;
   /** Honey to start it. */
   cost: number;
+  /** 📖 Notes to start it. */
+  notes: number;
   durationMs: number;
-  /** Available once ANY of these is done (empty: available from the start). */
+  /** Needs ALL of these first (the previous level, sometimes a level in another chapter). */
   after: ResearchId[];
 }
 
-const research = (id: ResearchId, name: string, emoji: string, description: string, cost: number, durationMs: number, after: ResearchId[]): ResearchDef => ({
-  id, name, emoji, description, cost, durationMs, after,
-});
+const TIMES = [5 * MINUTE, 30 * MINUTE, 2 * HOUR, 6 * HOUR, 12 * HOUR];
+const HONEY = [5, 15, 40, 90, 200];
+const NOTES = [0, 20, 60, 150, 400];
+/** One chapter level. Costs follow the level unless given (`at` shifts a chapter that starts late). */
+function level(chapter: ChapterId, n: number, unlocks: string, opts: { also?: ResearchId[]; honey?: number[]; notes?: number[]; at?: number } = {}): ResearchDef {
+  const k = n - 1 + (opts.at ?? 0);
+  const prev = n > 1 ? [`${chapter}${n - 1}` as ResearchId] : [];
+  return {
+    id: `${chapter}${n}` as ResearchId, chapter, level: n, unlocks,
+    cost: (opts.honey ?? HONEY)[k], notes: (opts.notes ?? NOTES)[k], durationMs: TIMES[k],
+    after: [...prev, ...(opts.also ?? [])],
+  };
+}
+// Bees costs honey only (more of it).
+const BEE_HONEY = [5, 30, 80, 180, 400];
+const NONE = [0, 0, 0, 0, 0];
 
-/** First research path (D22): a straight line, with a pick-your-order fork at the hive. */
 export const RESEARCH: Record<ResearchId, ResearchDef> = {
-  lavender: research('lavender', 'Lavender', '🪻', 'Lavender and clover: two new flowers.', 5, 5 * MINUTE, []),
-  hiveRoom: research('hiveRoom', 'Roomy hive', '🏠', 'The hive holds 10 flowers instead of 5.', 10, 15 * MINUTE, ['lavender']),
-  hiveSpeed: research('hiveSpeed', 'Busy bees', '🐝', 'The bees work every flower a third faster.', 10, 15 * MINUTE, ['lavender']),
-  fruitBushes: research('fruitBushes', 'Fruit bushes', '🫐', 'Blueberry bushes: plant once, pick every 30 minutes.', 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
-  biggerGarden: research('biggerGarden', 'Bigger garden', '🌱', `Unlock plots beyond ${6}.`, 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
-  corn: research('corn', 'Corn', '🌽', 'A new veggie that grows over 2 hours.', 30, 1 * HOUR, ['biggerGarden']),
-  // [PLACEHOLDER: meant to land around the end of the first week of play] Each level unlocks an herb.
-  herbLore: research('herbLore', 'Herb lore', '🌿', 'Herb pots on plot corners, and basil: it speeds up every plot its pot touches.', 40, 2 * HOUR, ['biggerGarden']),
-  herbLore2: research('herbLore2', 'Herb lore 2', '🌾', 'Chives: anything planted next to them needs half the water.', 60, 4 * HOUR, ['herbLore']),
-  herbLore3: research('herbLore3', 'Herb lore 3', '🍃', 'Mint: flowers next to it give half again as much honey.', 80, 8 * HOUR, ['herbLore2']),
+  bees1: level('bees', 1, '🪻 Lavender and 🍀 clover', { honey: BEE_HONEY, notes: NONE }),
+  bees2: level('bees', 2, '🏠 Roomy hive: holds 10 flowers', { honey: BEE_HONEY, notes: NONE }),
+  bees3: level('bees', 3, '🐝 Busy bees: a third faster', { honey: BEE_HONEY, notes: NONE }),
+  bees4: level('bees', 4, '🌹 Rose and 🌷 tulip', { honey: BEE_HONEY, notes: NONE }),
+  bees5: level('bees', 5, '🏠 +1 room in the hive', { honey: BEE_HONEY, notes: NONE }),
+  soil1: level('soil', 1, '🌽 Corn'),
+  soil2: level('soil', 2, `🌱 Bigger garden: plots 7–12`),
+  soil3: level('soil', 3, '🫐 Blueberry bushes'),
+  soil4: level('soil', 4, '🍇 Grapevines', { also: ['water2'] }),
+  soil5: level('soil', 5, '🍒 Cherry and 🍎 apple trees'),
+  water1: level('water', 1, '💧 Bigger batches: +12 every 30m'),
+  water2: level('water', 2, '🪷 Water lily'),
+  water3: level('water', 3, '💧 Bigger batches: +30 every 1h'),
+  water4: level('water', 4, '🍋 Lemon trees', { also: ['soil4'] }),
+  water5: level('water', 5, '💧 Bigger batches: +80 every 2h'),
+  // [PLACEHOLDER: meant to land around the end of the first week of play]
+  herbs1: level('herbs', 1, '🪴 Herb pots and 🌿 basil', { also: ['soil2'], at: 2 }),
+  herbs2: level('herbs', 2, '🌾 Chives', { at: 2 }),
+  herbs3: level('herbs', 3, '🍃 Mint', { at: 2 }),
 };
 
 export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
-
-/** Shown at the end of the research list as a teaser (D22). */
-export const RESEARCH_COMING_LATER = ['🌿 More herbs'];
+/** "🌱 Soil 2": how a level is named everywhere. */
+export const researchName = (id: ResearchId) => `${CHAPTERS[RESEARCH[id].chapter].emoji} ${CHAPTERS[RESEARCH[id].chapter].name} ${RESEARCH[id].level}`;
+/** The Water levels that make batches bigger, in order. */
+export const BATCH_LEVELS: ResearchId[] = ['water1', 'water3', 'water5'];
 
 /** Herb pots sit on plot corners (KC, 2026-12-08): research opens them, coins place one. */
 export const POT = {
