@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type PlantKind, type ResearchId } from './game/content';
-import { buildHive, buyAndPlant, plotStatus, buySeed, removePlant, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buyAndPlant, pickHerb, placePot, plantHerb, plotStatus, removeHerb, buySeed, removePlant, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type Tab, type UiState } from './ui/render';
@@ -15,6 +15,7 @@ const ui: UiState = {
   tab: (localStorage.getItem('garden.tab') as Tab | null) ?? 'well',
   kind: 'veggie',
   splash: false,
+  selectedPot: null,
 };
 let lastWater: number | null = null;
 let splashUntil = 0;
@@ -80,6 +81,38 @@ root.addEventListener('pointerdown', (e) => {
   const now = gameNow();
 
   switch (action) {
+    // ---------- Herb pots ----------
+    case 'place-pot':
+      apply(placePot(state, Number(el.dataset.corner), now), 'Placed a pot.');
+      ui.selectedPot = Number(el.dataset.corner);
+      break;
+    case 'pot': {
+      const corner = Number(el.dataset.corner);
+      const pot = state.pots[corner];
+      // An empty pot plants the selected herb; otherwise tapping selects the pot (its buttons show above the garden).
+      if (pot && !pot.herb && PLANTS[ui.selectedSeed].kind === 'herb') {
+        apply(plantHerb(state, corner, ui.selectedSeed, now), '');
+      }
+      ui.selectedPot = ui.selectedPot === corner && pot?.herb ? null : corner;
+      break;
+    }
+    case 'pick-herb':
+      if (ui.selectedPot !== null) {
+        const herb = state.pots[ui.selectedPot]?.herb;
+        apply(pickHerb(state, ui.selectedPot, now), herb ? `+${harvestValue(herb.plant)} 🪙` : '');
+      }
+      break;
+    case 'remove-herb': {
+      const herb = ui.selectedPot === null ? null : state.pots[ui.selectedPot]?.herb;
+      if (!herb) break;
+      const seedBack = !herb.picks && plotStatus(herb, now).kind !== 'ready';
+      if (!confirm(`Dig up this ${PLANTS[herb.plant].name}? ${seedBack ? 'You get the seed back, but not the water.' : 'Nothing comes back.'} The pot stays.`)) return;
+      apply(removeHerb(state, ui.selectedPot!, now), `Dug up the ${PLANTS[herb.plant].name}.`);
+      break;
+    }
+    case 'close-pot':
+      ui.selectedPot = null;
+      break;
     case 'select':
       if (isPlant(plantId)) ui.selectedSeed = plantId;
       break;

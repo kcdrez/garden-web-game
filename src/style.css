@@ -80,9 +80,9 @@ button.selected { background: var(--green-soft); border-color: var(--green); fon
 button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .chip { border-radius: 999px; }
 
-.plots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.plots { margin: 20px 12px 16px; --gap: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 /* Always 4 wide so neighbors never change (herbs, D-plants 4b); tiles shrink on phones. */
-@media (max-width: 760px) { .plots { gap: 6px; } .plot { padding: 4px; } .plot-icon { font-size: 1.6rem; } }
+@media (max-width: 760px) { .plots { --gap: 6px; } .plot { padding: 4px; } .plot-icon { font-size: 1.6rem; } }
 .plot-icon { font-size: 2.2rem; }
 .plot {
   aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--soil-dark);
@@ -200,7 +200,23 @@ aside { gap: 0; }
 /* ---------- Fruit plants ---------- */
 .plot { position: relative; }
 .dig-up {
-  position: absolute; top: 4px; right: 4px; padding: 0 6px; font-size: 0.75rem; line-height: 1.5;
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%); padding: 0 6px; font-size: 0.75rem; line-height: 1.5;
   border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: var(--muted);
 }
 .plot .pick { font-weight: 600; }
+
+/* ---------- Herb pots on plot corners ---------- */
+.pot, .pot-spot {
+  position: absolute; z-index: 2; width: 34px; height: 34px; padding: 0; transform: translate(-50%, -50%);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; line-height: 1;
+}
+.pot { background: #c46f45; border: 2px solid #8a4a2a; box-shadow: 0 2px 0 #8a4a2a; }
+.pot.full { background: var(--green-soft); border-color: var(--green); box-shadow: 0 0 0 3px rgba(107, 155, 75, 0.45); }
+.pot.selected { outline: 3px solid var(--gold); outline-offset: 1px; }
+.pot-spot { background: rgba(255, 255, 255, 0.85); border: 2px dashed var(--green); color: var(--green); font-weight: 700; }
+.pot-spot:disabled { opacity: 0.5; }
+.plot.touched { outline: 3px solid var(--gold); outline-offset: 2px; }
+.boost { position: absolute; bottom: 4px; right: 6px; font-size: 0.9rem; }
+.plot.boosted .bar-fill { background: var(--green); }
+.pot-info { margin: 0 0 12px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 760px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: 0.95rem; } }

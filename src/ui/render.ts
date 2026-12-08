@@ -1,4 +1,4 @@
-import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_COMING_LATER, WELL_BATCH, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { GARDEN, PLANTS, PLANT_IDS, POT, RESEARCH, RESEARCH_COMING_LATER, WELL_BATCH, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
   harvestValue,
   seedUnlocked,
@@ -8,7 +8,13 @@ import {
   isBuilding,
   plotBuildStatus,
   areaOpen,
+  CORNERS,
+  CORNER_COLUMNS,
+  cornerTiles,
+  hasResearched,
+  herbFullAt,
   plotStatus,
+  tileStatus,
   researchStatus,
   settle,
   waterAt,
@@ -27,12 +33,15 @@ export interface UiState {
   kind: PlantKind;
   /** A batch of water just arrived (the pill glows for a moment). */
   splash: boolean;
+  /** The herb pot you tapped (its plots light up and its buttons show above the garden), or null. */
+  selectedPot: number | null;
 }
 
 const KINDS: { id: PlantKind; label: string }[] = [
   { id: 'veggie', label: '🥕 Veggies' },
   { id: 'flower', label: '🌸 Flowers' },
   { id: 'fruit', label: '🍓 Fruits' },
+  { id: 'herb', label: '🌿 Herbs' },
 ];
 const kindTabs = (ui: UiState) =>
   `<span class="kinds">${KINDS.map((k) => `<button class="kind${ui.kind === k.id ? ' selected' : ''}" data-action="kind" data-kind="${k.id}">${k.label}</button>`).join('')}</span>`;
@@ -56,19 +65,21 @@ const digUp = (index: number) =>
   `<button class="dig-up" data-action="remove" data-plot="${index}" title="Dig up">✕</button>`;
 
 function renderPlot(state: GameState, index: number, now: number, ui: UiState, hive: { built: boolean; capacity: number; queue: PlantId[] }): string {
-  const status = plotStatus(state.plots[index], now);
+  const status = tileStatus(state, index, now);
   switch (status.kind) {
     case 'empty': {
       const def = PLANTS[ui.selectedSeed];
+      // Herbs go in pots on the corners, not in plots.
       return `<button class="plot empty" data-action="plant" data-plot="${index}">
-        <span class="plot-label">Plant ${def.emoji}</span>
+        <span class="plot-label">${def.kind === 'herb' ? '' : `Plant ${def.emoji}`}</span>
       </button>`;
     }
     case 'growing': {
       const def = PLANTS[status.plant];
       const fruiting = def.kind === 'fruit';
       const icon = fruiting && state.plots[index]!.picks ? '🌳' : status.progress < 0.5 ? '🌱' : '🌿';
-      return `<div class="plot growing">${digUp(index)}
+      // A basil next to it is fully grown: it grows faster (shown with a small 🌿).
+      return `<div class="plot growing${status.boosted ? ' boosted' : ''}">${digUp(index)}${status.boosted ? '<span class="boost" data-tip="Basil next to it: growing faster">🌿</span>' : ''}
         <span class="plot-icon">${icon}</span>
         <span class="plot-label">${def.name}</span>
         ${bar(status.progress)}
@@ -135,10 +146,52 @@ export function render(state: GameState, now: number, ui: UiState): string {
     .join('');
   // The selected seed in words: what you have, what it costs, what it needs and makes.
   const sel = PLANTS[ui.selectedSeed];
-  const seedInfo = `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each ·
+  const herbsOpen = hasResearched(s, 'herbLore');
+  const seedInfo = ui.kind === 'herb'
+    ? herbsOpen
+      ? `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each · ${sel.waterCost} 💧 ·
+          fully grown in ${formatDuration(sel.growMs)}: the plots its pot touches grow ${sel.helps?.faster ?? 1}× as fast · pick for ${harvestValue(sel.id)} 🪙 (it stops helping for ${formatDuration(sel.regrowMs ?? 0)})
+          <br>Pots go on plot corners: ${POT.cost} 🪙 each, tap a ＋. Tap an empty pot to plant.</p>`
+      : `<p class="seed-info">🔒 Research ${RESEARCH.herbLore.emoji} ${RESEARCH.herbLore.name} for herb pots: herbs on plot corners that help the plots around them.</p>`
+    : `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each ·
     ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} · sells for ${harvestValue(sel.id)} 🪙${isFlower(sel.id) ? ` or ${sel.honey} 🍯` : ''}${sel.regrowMs ? `, then again every ${formatDuration(sel.regrowMs)}` : ''}${
       sel.waterCost > water.capacity ? ' · needs a bigger well' : ''
     }</p>`;
+
+  // ---------- Herb pots on plot corners (KC, 2026-12-08) ----------
+  const rows = GARDEN.size / GARDEN.columns;
+  const potPos = (c: number) =>
+    `left:calc(${c % CORNER_COLUMNS} * (100% + var(--gap)) / ${GARDEN.columns} - var(--gap) / 2);top:calc(${Math.floor(c / CORNER_COLUMNS)} * (100% + var(--gap)) / ${rows} - var(--gap) / 2)`;
+  const pots = Array.from({ length: CORNERS }, (_, c) => {
+    const pot = s.pots[c];
+    if (!pot) {
+      // Empty corners show a ＋ only while you're looking at herbs.
+      if (!herbsOpen || ui.kind !== 'herb') return '';
+      return `<button class="pot-spot" style="${potPos(c)}" data-action="place-pot" data-corner="${c}"${s.coins < POT.cost ? ' disabled' : ''} data-tip="Place a pot: ${POT.cost} 🪙">＋</button>`;
+    }
+    const sel = ui.selectedPot === c ? ' selected' : '';
+    if (!pot.herb) return `<button class="pot empty${sel}" style="${potPos(c)}" data-action="pot" data-corner="${c}" data-tip="Empty pot"></button>`;
+    const st = plotStatus(pot.herb, now);
+    const def = PLANTS[pot.herb.plant];
+    return `<button class="pot ${st.kind === 'ready' ? 'full' : 'growing'}${sel}" style="${potPos(c)}" data-action="pot" data-corner="${c}">${st.kind === 'ready' ? def.emoji : '🌱'}</button>`;
+  }).join('');
+  const touched = ui.selectedPot !== null && s.pots[ui.selectedPot] ? cornerTiles(ui.selectedPot) : [];
+  const potInfo = (() => {
+    if (ui.selectedPot === null) return '';
+    const pot = s.pots[ui.selectedPot];
+    if (!pot) return '';
+    const close = `<button data-action="close-pot" title="Close">✕</button>`;
+    if (!pot.herb) return `<p class="pot-info">Empty pot · choose an herb seed, then tap the pot to plant it. ${close}</p>`;
+    const def = PLANTS[pot.herb.plant];
+    const st = plotStatus(pot.herb, now);
+    const helping = cornerTiles(ui.selectedPot).filter((t) => s.owned[t]).length;
+    const state = st.kind === 'ready'
+      ? `fully grown, helping ${helping} plot${helping === 1 ? '' : 's'}`
+      : `growing · helps in ${formatDuration(herbFullAt(pot.herb) - now)}`;
+    return `<p class="pot-info"><strong>${def.emoji} ${def.name} pot</strong> · ${state}
+      ${st.kind === 'ready' ? `<button data-action="pick-herb">Pick +${harvestValue(def.id)} 🪙</button>` : ''}
+      <button data-action="remove-herb">Dig up</button> ${close}</p>`;
+  })();
 
   // ---------- Plots ----------
   const plotBuild = plotBuildStatus(s, now);
@@ -305,8 +358,11 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <main>
       <section class="garden">
         <div class="seed-row">${kindTabs(ui)}<div class="seeds" data-keep-scroll="seeds">${seedBar}</div></div>
-        ${seedInfo}
-        <div class="plots">${s.plots.map((_, i) => (s.owned[i] ? renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue }) : lockedTile(i))).join('')}${areaOpen(s, 2) ? '' : '<div class="fence" aria-hidden="true"></div>'}</div>
+        ${seedInfo}${potInfo}
+        <div class="plots">${s.plots.map((_, i) => {
+          const tile = s.owned[i] ? renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue }) : lockedTile(i);
+          return touched.includes(i) ? tile.replace('class="plot', 'class="plot touched') : tile;
+        }).join('')}${areaOpen(s, 2) ? '' : '<div class="fence" aria-hidden="true"></div>'}${pots}</div>
       </section>
 
       <aside>

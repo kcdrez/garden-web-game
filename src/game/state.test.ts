@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, HIVE, PLANTS, PLOT_UNLOCKS, RESEARCH, WELL_BATCH, START, WELL_LEVELS, type PlantDef } from './content';
+import { GARDEN, HIVE, PLANTS, PLANT_IDS, POT, PLOT_UNLOCKS, RESEARCH, WELL_BATCH, START, WELL_LEVELS, type PlantDef } from './content';
 import {
   buildHive,
   buyAndPlant,
+  CORNERS,
+  cornerTiles,
+  pickHerb,
+  placePot,
+  plantHerb,
+  removeHerb,
+  tileStatus,
   buySeed,
   harvest,
   hiveStatus,
@@ -457,5 +464,75 @@ describe('research', () => {
     };
     const full = ok(toBees(base, HIVE.roomyCapacity, T0));
     expect(toBees(full, 1, T0).ok).toBe(false);
+  });
+});
+
+describe('herb pots (basil)', () => {
+  // Corner 6 touches plots 0, 1, 4 and 5 (the starting plot).
+  const C = 6;
+  const herbal = (): GameState => ({
+    ...rich(newGame(T0)),
+    water: { amount: 150, updatedAt: T0 },
+    owned: newGame(T0).owned.map((o, i) => o || [0, 1, 4].includes(i)),
+    research: { done: ['lavender', 'hiveRoom', 'biggerGarden', 'herbLore'], current: null },
+  });
+  const B = PLANTS.basil;
+  // A crop that grows within basil's regrow time, so picking the basil pauses help for the rest.
+  const crop = PLANT_IDS.map((id) => PLANTS[id]).find((d) => d.kind === 'veggie' && d.unlock === 'start' && d.growMs >= 20 * 60_000 && d.growMs <= 60 * 60_000)!;
+
+  it('has corners that touch 4, 2 or 1 plots', () => {
+    expect(cornerTiles(C).sort()).toEqual([0, 1, 4, 5]);
+    expect(cornerTiles(0)).toEqual([0]);
+    expect(cornerTiles(1)).toHaveLength(2);
+    expect(Array.from({ length: CORNERS }, (_, c) => cornerTiles(c).length).reduce((a, b) => a + b)).toBe(GARDEN.size * 4);
+  });
+
+  it('needs Herb lore and coins for a pot; herbs only grow in pots', () => {
+    expect(placePot(rich(newGame(T0)), C, T0).ok).toBe(false);
+    expect(placePot({ ...herbal(), coins: 0 }, C, T0).ok).toBe(false);
+    const s = ok(placePot(herbal(), C, T0));
+    expect(s.coins).toBe(1000 - POT.cost);
+    expect(buyAndPlant(s, P, 'basil', T0).ok).toBe(false);
+    const planted = ok(plantHerb(s, C, 'basil', T0));
+    expect(planted.water.amount).toBe(150 - B.waterCost);
+    expect(plantHerb(herbal(), C, 'basil', T0).ok).toBe(false); // no pot
+  });
+
+  it('speeds up the plots it touches once fully grown, and not before', () => {
+    const s = ok(plantHerb(ok(placePot(herbal(), C, T0)), C, 'basil', T0));
+    const full = T0 + B.growMs;
+    // Planted next to a growing basil: normal speed until the basil is full, then faster.
+    const early = ok(buyAndPlant(s, 0, crop.id, T0));
+    const half = Math.min(crop.growMs, B.growMs);
+    expect(tileStatus(early, 0, T0 + 1)).toMatchObject({ kind: 'growing', boosted: false });
+    expect(tileStatus(early, 0, T0 + half - 1).kind).toBe('growing');
+    // Planted next to a full basil: grows faster the whole way.
+    const late = ok(buyAndPlant(s, P, crop.id, full));
+    const fast = Math.ceil(crop.growMs / B.helps!.faster!);
+    expect(tileStatus(late, P, full + fast - 1000)).toMatchObject({ kind: 'growing', boosted: true });
+    expect(tileStatus(late, P, full + fast).kind).toBe('ready');
+    // A plot it doesn't touch grows normally.
+    const far = ok(buyAndPlant({ ...late, owned: late.owned.map((o, i) => o || i === 9) }, 9, crop.id, full));
+    expect(tileStatus(far, 9, full + fast).kind).toBe('growing');
+  });
+
+  it('picking pays a little and pauses the help until it grows back (help so far is kept)', () => {
+    const s = ok(plantHerb(ok(placePot(herbal(), C, T0)), C, 'basil', T0));
+    const full = T0 + B.growMs;
+    const planted = ok(buyAndPlant(s, P, crop.id, full));
+    const x = Math.round(crop.growMs / 6); // grows 1.5 × x by the time we pick
+    const picked = ok(pickHerb(planted, C, full + x));
+    expect(picked.coins).toBe(planted.coins + B.sellPrice);
+    expect(pickHerb(picked, C, full + x + 1).ok).toBe(false); // not grown back yet
+    const readyAt = full + x + (crop.growMs - 1.5 * x);
+    expect(tileStatus(picked, P, readyAt - 1000)).toMatchObject({ kind: 'growing', boosted: false });
+    expect(tileStatus(picked, P, readyAt).kind).toBe('ready');
+  });
+
+  it('dig up: the pot stays; seed back if it has not given anything yet', () => {
+    const s = ok(plantHerb(ok(placePot(herbal(), C, T0)), C, 'basil', T0));
+    const dug = ok(removeHerb(s, C, T0 + 1));
+    expect(dug.pots[C]).toEqual({ herb: null });
+    expect(dug.seeds.basil).toBe(s.seeds.basil + 1);
   });
 });

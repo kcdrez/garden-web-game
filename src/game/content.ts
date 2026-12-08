@@ -17,9 +17,10 @@ export type PlantId =
   | 'beans' | 'marigold' | 'tomato' | 'cucumber' | 'pepper' | 'tulip' | 'onion' | 'melon' | 'rose'
   | 'corn' | 'waterLily' | 'broccoli' | 'eggplant' | 'potato' | 'nightJasmine' | 'garlic'
   | 'sweetPotato' | 'giantPumpkin'
-  | 'strawberry' | 'blueberry' | 'grapes' | 'cherry' | 'apple' | 'lemon';
+  | 'strawberry' | 'blueberry' | 'grapes' | 'cherry' | 'apple' | 'lemon'
+  | 'basil';
 
-export type PlantKind = 'veggie' | 'flower' | 'fruit';
+export type PlantKind = 'veggie' | 'flower' | 'fruit' | 'herb';
 
 /** What unlocks a seed: free from the start, a research item, or the Almanac (not built yet). */
 export type Unlock = 'start' | ResearchId | 'almanac';
@@ -46,6 +47,11 @@ export interface PlantDef {
    * next is ready this much later, with no seed or water (KC, 2026-12-08).
    */
   regrowMs?: number;
+  /**
+   * Herbs only: they grow in pots on plot corners and help every plot the pot touches while
+   * fully grown (KC, 2026-12-08). `faster`: those plots grow this many times as fast.
+   */
+  helps?: { faster?: number };
   unlock: Unlock;
 }
 
@@ -119,6 +125,14 @@ function fruit(id: PlantId, name: string, emoji: string, firstMs: number, regrow
   };
 }
 
+/**
+ * An herb: grows in a pot on a plot corner (not in a plot). Fully grown, it helps the plots the
+ * pot touches; picking it sells cheap and cuts it back until it regrows (KC, 2026-12-08).
+ */
+function herb(id: PlantId, name: string, emoji: string, d: { growMs: number; regrowMs: number; water: number; seed: number; sells: number; helps: PlantDef['helps'] }, unlock: Unlock): PlantDef {
+  return { id, name, emoji, kind: 'herb', unlock, growMs: d.growMs, regrowMs: d.regrowMs, waterCost: d.water, seedPrice: d.seed, sellPrice: d.sells, helps: d.helps };
+}
+
 // Listed in rough unlock order. All placeholders (design/plants.md).
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
@@ -156,6 +170,8 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   cherry: fruit('cherry', 'Cherry tree', '🍒', 12 * HOUR, 2 * HOUR),
   apple: fruit('apple', 'Apple tree', '🍎', 24 * HOUR, 4 * HOUR),
   lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'almanac', true),
+  // Herbs (pots on corners). [PLACEHOLDER numbers] Chives and mint come next.
+  basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbLore'),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -245,7 +261,7 @@ export const GARDEN = {
   areaOf: (i: number) => (i % 4 < 2 ? 0 : 1),
 };
 
-export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes';
+export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes' | 'herbLore';
 
 export interface ResearchDef {
   id: ResearchId;
@@ -271,12 +287,20 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   fruitBushes: research('fruitBushes', 'Fruit bushes', '🫐', 'Blueberry bushes: plant once, pick every 30 minutes.', 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
   biggerGarden: research('biggerGarden', 'Bigger garden', '🌱', `Unlock plots beyond ${6}.`, 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
   corn: research('corn', 'Corn', '🌽', 'A new veggie that grows over 2 hours.', 30, 1 * HOUR, ['biggerGarden']),
+  // [PLACEHOLDER: meant to land around the end of the first week of play] Each level unlocks an herb.
+  herbLore: research('herbLore', 'Herb lore', '🌿', 'Herb pots on plot corners, and basil: it speeds up every plot its pot touches.', 40, 2 * HOUR, ['biggerGarden']),
 };
 
 export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
 
 /** Shown at the end of the research list as a teaser (D22). */
-export const RESEARCH_COMING_LATER = ['🌿 Herbs'];
+export const RESEARCH_COMING_LATER = ['🌿 More herbs'];
+
+/** Herb pots sit on plot corners (KC, 2026-12-08): research opens them, coins place one. */
+export const POT = {
+  /** [PLACEHOLDER] Coins to place a pot. */
+  cost: 50,
+};
 
 export const START = {
   coins: 0,

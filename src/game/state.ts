@@ -8,6 +8,7 @@ import {
   PLANTS,
   PLANT_IDS,
   GARDEN,
+  POT,
   PLOT_UNLOCKS,
   RESEARCH,
   RESEARCH_IDS,
@@ -22,12 +23,20 @@ export interface Plot {
   plant: PlantId;
   /** When it was planted, or for a fruit plant, when it was last picked. */
   plantedAt: number;
-  /** Fruit plants: times picked so far (after the first, the regrow time applies). */
+  /** Fruit plants and herbs: times picked so far (after the first, the regrow time applies). */
   picks?: number;
+  /** Basil's help banked so far: extra growing time, counted up to `boostAt` (see `growthAt`). */
+  boostMs?: number;
+  boostAt?: number;
+}
+
+/** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */
+export interface Pot {
+  herb: Plot | null;
 }
 
 export interface GameState {
-  version: 13;
+  version: 14;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
@@ -50,6 +59,8 @@ export interface GameState {
   plots: (Plot | null)[];
   /** Which tiles you own. */
   owned: boolean[];
+  /** One entry per plot corner (see `cornerTiles`): a pot, or null for none. */
+  pots: (Pot | null)[];
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -59,7 +70,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 13,
+    version: 14,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
@@ -71,6 +82,7 @@ export function newGame(now: number): GameState {
     research: { done: [], current: null },
     plots: Array.from({ length: GARDEN.size }, () => null),
     owned: Array.from({ length: GARDEN.size }, (_, i) => i === GARDEN.startPlot),
+    pots: Array.from({ length: CORNERS }, () => null),
   };
 }
 
@@ -278,18 +290,156 @@ export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus 
   return { kind: 'idle', next };
 }
 
+// ---------- Corners and herb pots ----------
+
+const ROWS = GARDEN.size / GARDEN.columns;
+/** Corners are numbered row by row on a (columns + 1) × (rows + 1) lattice. */
+export const CORNER_COLUMNS = GARDEN.columns + 1;
+export const CORNERS = CORNER_COLUMNS * (ROWS + 1);
+
+/** The plots a corner touches: 4 in the middle, 2 on an edge, 1 at an outer corner. */
+export function cornerTiles(corner: number): number[] {
+  const r = Math.floor(corner / CORNER_COLUMNS);
+  const c = corner % CORNER_COLUMNS;
+  const tiles: number[] = [];
+  for (const [tr, tc] of [[r - 1, c - 1], [r - 1, c], [r, c - 1], [r, c]]) {
+    if (tr >= 0 && tr < ROWS && tc >= 0 && tc < GARDEN.columns) tiles.push(tr * GARDEN.columns + tc);
+  }
+  return tiles;
+}
+
+/** The 4 corners of a plot. */
+export function tileCorners(tile: number): number[] {
+  const r = Math.floor(tile / GARDEN.columns);
+  const c = tile % GARDEN.columns;
+  return [r * CORNER_COLUMNS + c, r * CORNER_COLUMNS + c + 1, (r + 1) * CORNER_COLUMNS + c, (r + 1) * CORNER_COLUMNS + c + 1];
+}
+
+/** How long this plant takes from its last planting or pick. */
+const growTime = (plot: Plot) => {
+  const def = PLANTS[plot.plant];
+  return plot.picks && def.regrowMs ? def.regrowMs : def.growMs;
+};
+
+/** An herb helps from this time on (when it's fully grown), until it's picked or dug up. */
+export const herbFullAt = (herb: Plot) => herb.plantedAt + growTime(herb);
+
+/** Basil's help on a plot: from `from` on, it grows `factor` times as fast. */
+export type Boost = { from: number; factor: number } | null;
+
+/** The faster-growing help a plot gets from the pots on its corners (the same herb doesn't stack). */
+export function plotBoost(s: GameState, tile: number): Boost {
+  let best: Boost = null;
+  for (const corner of tileCorners(tile)) {
+    const herb = s.pots[corner]?.herb;
+    const factor = herb && PLANTS[herb.plant].helps?.faster;
+    if (!herb || !factor) continue;
+    const from = herbFullAt(herb);
+    if (!best || from < best.from || (from === best.from && factor > best.factor)) best = { from, factor };
+  }
+  return best;
+}
+
+/** How much growing a plot has done by `t`, counting basil's help (in ms of normal growing). */
+function growthAt(plot: Plot, boost: Boost, t: number): number {
+  let g = Math.max(0, t - plot.plantedAt) + (plot.boostMs ?? 0);
+  if (boost) g += (boost.factor - 1) * Math.max(0, t - Math.max(plot.boostAt ?? plot.plantedAt, boost.from));
+  return g;
+}
+
 export type PlotStatus =
   | { kind: 'empty' }
-  | { kind: 'growing'; plant: PlantId; progress: number; remainingMs: number }
+  | { kind: 'growing'; plant: PlantId; progress: number; remainingMs: number; boosted: boolean }
   | { kind: 'ready'; plant: PlantId };
 
-export function plotStatus(plot: Plot | null, now: number): PlotStatus {
+/** A plot's (or a pot's) state. Pass the boost from `plotBoost` for a plot next to basil. */
+export function plotStatus(plot: Plot | null, now: number, boost: Boost = null): PlotStatus {
   if (!plot) return { kind: 'empty' };
-  const def = PLANTS[plot.plant];
-  const growMs = plot.picks && def.regrowMs ? def.regrowMs : def.growMs;
-  const elapsed = Math.max(0, now - plot.plantedAt);
-  if (elapsed >= growMs) return { kind: 'ready', plant: plot.plant };
-  return { kind: 'growing', plant: plot.plant, progress: elapsed / growMs, remainingMs: growMs - elapsed };
+  const growMs = growTime(plot);
+  const grown = growthAt(plot, boost, now);
+  if (grown >= growMs) return { kind: 'ready', plant: plot.plant };
+  const left = growMs - grown;
+  let remainingMs = left;
+  if (boost) {
+    const until = Math.max(0, boost.from - now); // normal speed until the basil is fully grown
+    remainingMs = left <= until ? left : until + (left - until) / boost.factor;
+  }
+  return { kind: 'growing', plant: plot.plant, progress: grown / growMs, remainingMs: Math.ceil(remainingMs), boosted: !!boost && now >= boost.from };
+}
+
+/** A plot's state, with any help from herbs around it. */
+export const tileStatus = (s: GameState, tile: number, now: number) => plotStatus(s.plots[tile] ?? null, now, plotBoost(s, tile));
+
+/** Before a pot changes, write down the help its plots got so far, so it isn't lost or changed. */
+function bankBoosts(s: GameState, corner: number, now: number): GameState {
+  const plots = s.plots.slice();
+  for (const tile of cornerTiles(corner)) {
+    const plot = plots[tile];
+    if (!plot) continue;
+    const grown = growthAt(plot, plotBoost(s, tile), now);
+    plots[tile] = { ...plot, boostMs: grown - Math.max(0, now - plot.plantedAt), boostAt: now };
+  }
+  return { ...s, plots };
+}
+
+export function placePot(state: GameState, corner: number, now: number): Result {
+  const s = settle(state, now);
+  if (!hasResearched(s, 'herbLore')) return { ok: false, error: `Research ${RESEARCH.herbLore.name} first.` };
+  if (corner < 0 || corner >= CORNERS) return { ok: false, error: 'No such corner.' };
+  if (s.pots[corner]) return { ok: false, error: 'There is already a pot there.' };
+  if (s.coins < POT.cost) return { ok: false, error: 'Not enough coins.' };
+  const pots = s.pots.slice();
+  pots[corner] = { herb: null };
+  return { ok: true, state: { ...s, coins: s.coins - POT.cost, pots } };
+}
+
+/** Plant an herb in a pot: uses a seed you own, or buys one (like the seed bar on plots). */
+export function plantHerb(state: GameState, corner: number, plantId: PlantId, now: number): Result {
+  let s = settle(state, now);
+  const def = PLANTS[plantId];
+  const pot = s.pots[corner];
+  if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots.' };
+  if (!pot) return { ok: false, error: 'Place a pot there first.' };
+  if (pot.herb) return { ok: false, error: 'That pot already has an herb.' };
+  const info = waterFor(s.water, s.well, now);
+  if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost}).` };
+  if (s.seeds[plantId] < 1) {
+    const bought = buySeed(s, plantId, now);
+    if (!bought.ok) return bought;
+    s = bought.state;
+  }
+  s = bankBoosts(s, corner, now);
+  const pots = s.pots.slice();
+  pots[corner] = { herb: { plant: plantId, plantedAt: now } };
+  return {
+    ok: true,
+    state: { ...s, pots, water: rebaseWater(info, now, info.amount - def.waterCost), seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },
+  };
+}
+
+/** Pick a fully grown herb: sells cheap, and it stops helping until it grows back. */
+export function pickHerb(state: GameState, corner: number, now: number): Result {
+  const s0 = settle(state, now);
+  const herb = s0.pots[corner]?.herb;
+  if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there.' };
+  const s = bankBoosts(s0, corner, now);
+  const pots = s.pots.slice();
+  pots[corner] = { herb: { plant: herb.plant, plantedAt: now, picks: (herb.picks ?? 0) + 1 } };
+  const harvested = { ...s.harvested, [herb.plant]: s.harvested[herb.plant] + 1 };
+  return { ok: true, state: { ...s, pots, harvested, coins: s.coins + harvestValue(herb.plant) } };
+}
+
+/** Dig an herb out of its pot (the pot stays). Same rule as plots: the seed back if it hasn't given anything yet. */
+export function removeHerb(state: GameState, corner: number, now: number): Result {
+  const s0 = settle(state, now);
+  const herb = s0.pots[corner]?.herb;
+  if (!herb) return { ok: false, error: 'That pot is empty.' };
+  const seedBack = !herb.picks && plotStatus(herb, now).kind !== 'ready';
+  const s = bankBoosts(s0, corner, now);
+  const pots = s.pots.slice();
+  pots[corner] = { herb: null };
+  const seeds = seedBack ? { ...s.seeds, [herb.plant]: s.seeds[herb.plant] + 1 } : s.seeds;
+  return { ok: true, state: { ...s, pots, seeds } };
 }
 
 // ---------- Actions ----------
@@ -297,6 +447,7 @@ export function plotStatus(plot: Plot | null, now: number): PlotStatus {
 export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
+  if (def.kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
   if (!s.owned[plotIndex]) return { ok: false, error: 'No such plot.' };
   if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
@@ -325,6 +476,7 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
  */
 export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
+  if (PLANTS[plantId].kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
   if (s.seeds[plantId] > 0) return plant(s, plotIndex, plantId, now);
   const bought = buySeed(s, plantId, now);
   if (!bought.ok) return bought;
@@ -339,7 +491,7 @@ export type HarvestUse = 'sell' | 'bees';
  */
 export function harvest(state: GameState, plotIndex: number, now: number, use: HarvestUse = 'sell'): Result {
   const s = settle(state, now);
-  const status = plotStatus(s.plots[plotIndex] ?? null, now);
+  const status = tileStatus(s, plotIndex, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
 
   const def = PLANTS[status.plant];
@@ -419,7 +571,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  const ready = plotStatus(plot, now).kind === 'ready';
+  const ready = tileStatus(s, plotIndex, now).kind === 'ready';
   const fruit = PLANTS[plot.plant].kind === 'fruit';
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
   // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
@@ -451,6 +603,7 @@ export function sellSeed(state: GameState, plantId: PlantId, now: number): Resul
 export function isStuck(state: GameState, now: number): boolean {
   const s = settle(state, now);
   if (s.plots.some((p) => p !== null)) return false;
+  if (s.pots.some((p) => p?.herb)) return false; // an herb can still be picked for coins
   // Coins plus what you could get back by returning seeds.
   const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);
   const next = WELL_LEVELS[s.well.level + 1];
@@ -458,6 +611,7 @@ export function isStuck(state: GameState, now: number): boolean {
   const canPlantWith = (capacity: number, money: number) =>
     PLANT_IDS.some((id) => {
       const def = PLANTS[id];
+      if (def.kind === 'herb') return false; // herbs only go in pots
       const buyable = seedUnlocked(s, id);
       const haveSeed = s.seeds[id] > 0 || (buyable && money >= def.seedPrice);
       return haveSeed && def.waterCost <= capacity;

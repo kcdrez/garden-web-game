@@ -1,6 +1,6 @@
 # Plants: roles, list and baseline stats (sketch, 2026-12-08)
 
-Status: **built 2026-12-08 for veggies, flowers and fruits** (herbs not yet). Plants whose
+Status: **built 2026-12-08 for veggies, flowers, fruits and basil** (chives and mint not yet). Plants whose
 unlock is an Almanac level show as "coming with the Almanac" until research is rebuilt; clover
 comes with Lavender research, corn with Corn research. First session: peas replace strawberry
 (session now ends ~6:44 instead of ~5:00, pumpkin at ~2:55; not retuned). Still a sketch for KC
@@ -154,8 +154,28 @@ All placeholders; numbers later.
   and the tiles shrink on small screens (about 85px on a phone). The rest of the page can stay
   responsive (tabs move under the garden).
 
-Open: does one plot get help from several herbs (stacking), or one at a time? Can two of the same
-herb stack?
+### Herb pots (KC, 2026-12-08; basil built 2026-12-08)
+Herbs in plots didn't pay off (a 2×3 area has no tile with 4 neighbors, so a buff rarely beats
+the plot it costs). Instead **herbs grow in pots on plot corners**, so they never take a plot:
+1. A pot can go on **any corner** (12 per 2×3 area, 20 in the 4×3 garden): a middle corner
+   touches 4 plots, an edge 2, an outer corner 1. A pot helps every plot it touches (that you own).
+2. **Herb lore** research opens pots; then each pot costs coins to place (`POT.cost`, 50
+   `[PLACEHOLDER]`). A pot stays; any herb can grow in it.
+3. An herb **helps only while fully grown.** Picking it sells cheap and cuts it back: it stops
+   helping until it regrows. (Rules out "plant next to it, then sell the herb".) Dig up: the pot
+   stays; seed back if it hasn't given anything yet (same as plots).
+4. Different herbs stack on a plot; two of the same herb don't.
+5. When help counts: **basil** (faster) is live: plots it touches grow 1.5× as fast
+   `[PLACEHOLDER]` while it's full, and help already given is kept when you pick it. **Chives**
+   (less water) at planting the neighbor; **mint** (more honey) at harvesting the flower. Not built yet.
+6. Each Herb lore level unlocks one herb; level 1 is basil. Meant to land around the end of the
+   first week `[PLACEHOLDER: today it's right after Bigger garden]`.
+
+UI: corners show a ＋ only on the 🌿 Herbs sub-tab. Tap an empty pot to plant the selected herb;
+tap an herb pot to select it: its plots light up and Pick / Dig up show above the garden.
+A plot being helped shows a small 🌿. Rejected: herbs in plots with strong effects (only middle
+tiles worth it, solved); herbs sharing a plot with a crop (no placement choice, passive).
+Parked: one research line per herb (research.md).
 
 ## 4. What changes for the current 9
 - **Strawberry** is a fruit. It's in the first session as a 1-minute crop today. Either keep it as
