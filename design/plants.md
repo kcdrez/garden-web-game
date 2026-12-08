@@ -121,6 +121,13 @@ a plot given to a tree is a plot you can't use for anything else.
 - The first 5 minutes (radish → sunflower → carrot → strawberry → pumpkin) stays as is until we
   revisit onboarding.
 
+## KC's answers (2026-12-08)
+- **Strawberry → fruits; 🫛 Peas takes its place in the first session** (not built yet).
+- **Sunlight:** not a plot property. Undecided what it is; the ☀️ unlocks above are placeholders.
+- **Organizing ~30 plants:** probably sub-tabs per type (flowers / veggies / fruits, later herbs)
+  in the shop and seed bar. UI undecided.
+- **Herbs are next after fruits** (definitely wanted).
+
 ## 5. Open questions
 1. **Research value:** "worth its water" (proposed), or a value per grow time?
 2. **Drop yield** in favor of one value per harvest?
