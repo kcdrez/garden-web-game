@@ -588,7 +588,9 @@ describe('herb pots (basil)', () => {
 
 describe('📖 notes', () => {
   it('a harvest can go to the Almanac: notes worth the water it drank (fruit picks: a third)', () => {
-    const s = ok(plant(rich(newGame(T0)), P, 'radish', T0));
+    const fresh = ok(plant(rich(newGame(T0)), P, 'radish', T0));
+    expect(harvest(fresh, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // Almanac not open yet
+    const s: GameState = { ...fresh, harvested: { ...fresh.harvested, [HIVE.unlockAfterHarvesting]: 1 } };
     const r = ok(harvest(s, P, T0 + PLANTS.radish.growMs, 'notes'));
     expect(r.notes).toBe(PLANTS.radish.waterCost);
     expect(r.coins).toBe(s.coins);
@@ -596,7 +598,8 @@ describe('📖 notes', () => {
   });
 
   it("won't take your last way to buy seeds", () => {
-    const broke: GameState = { ...ok(plant(newGame(T0), P, 'radish', T0)), coins: 0 };
+    const planted = ok(plant(newGame(T0), P, 'radish', T0));
+    const broke: GameState = { ...planted, coins: 0, harvested: { ...planted.harvested, [HIVE.unlockAfterHarvesting]: 1 } };
     expect(harvest(broke, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false);
   });
 });

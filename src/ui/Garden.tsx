@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
 import {
   areaOpen, CORNER_COLUMNS, CORNERS, cornerTiles, harvestValue, hasResearched, herbFullAt, herbHelp, hiveCapacity,
-  honeyAt, isBuilding, notesValue, plotBuildStatus, plotStatus, seedUnlocked, tileStatus, waterAt, waterCostAt,
+  honeyAt, isBuilding, notesValue, almanacOpen, plotBuildStatus, plotStatus, seedUnlocked, tileStatus, waterAt, waterCostAt,
   type GameState,
 } from '../game/state';
 import type { Actions, UiState } from './App';
@@ -137,7 +137,7 @@ function PotInfo({ s, now, ui, actions }: Props) {
       <strong>{def.emoji} {def.name} pot</strong> ·{' '}
       {full ? `fully grown, helping ${helping} plot${helping === 1 ? '' : 's'}` : `growing · helps in ${formatDuration(herbFullAt(pot.herb) - now)}`}
       {full && <button data-action="pick-herb" onClick={() => actions.pickHerb('sell')}>Pick +{harvestValue(def.id)} 🪙</button>}
-      {full && <button data-action="pick-herb" data-use="notes" onClick={() => actions.pickHerb('notes')}>+{notesValue(def.id)} 📖</button>}
+      {full && almanacOpen(s) && <button data-action="pick-herb" data-use="notes" onClick={() => actions.pickHerb('notes')}>+{notesValue(def.id)} 📖</button>}
       <button data-action="remove-herb" onClick={actions.removeHerb}>Dig up</button> {close}
     </p>
   );
@@ -205,7 +205,7 @@ function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t:
                 +{honeyAt(s, index, def.id, now)} 🍯
               </button>
             )}
-            <button data-action="harvest" data-use="notes" data-plot={index} data-tip="To the Almanac: notes for research" onClick={() => actions.harvest(index, 'notes')}>+{notesValue(def.id)} 📖</button>
+            {almanacOpen(s) && <button data-action="harvest" data-use="notes" data-plot={index} data-tip="To the Almanac: notes for research" onClick={() => actions.harvest(index, 'notes')}>+{notesValue(def.id)} 📖</button>}
           </span>
         </div>
       );
