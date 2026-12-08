@@ -83,7 +83,14 @@ Things that need research show it where they live, as now (the Shop, plots, the 
   best; probably a per-crop value, set with the plant list).
 - **Water lore replaces the well's refill building path:** refill levels become research.
 - **Soil 1 needs a different unlock** (keep potato free).
-- **Names:** still open (see below).
+- **Names:** working name **the Almanac** (the Research tab is a book; branches are chapters).
+  Still open: "lessons from the master gardener" (research as the mascot teaching you). KC leans
+  Almanac.
+- **Roomy hive / Busy bees:** fine as two Bee lore levels (Roomy helps players who leave, Busy
+  helps players who are around).
+- **Parked, no changes yet:** hive capacity grows **+1 flower per level** instead of 5 → 10, and
+  bee speed grows **~10% per level**, so both become ongoing Bee lore steps.
+- **Idea: a ☀️ Sunlight branch** (alongside Bee, Soil, Water).
 
 ## Open questions
 1. ~~Roomy hive vs. Busy bees~~ answered in chat: Roomy hive banks more for players who leave
@@ -98,4 +105,4 @@ Things that need research show it where they live, as now (the Shop, plots, the 
    this draft; coins stand in for them.
 4. ~~Refill path~~ → Water lore replaces it. Originally: **Does the well's refill path stay a building** (coins + honey, built by the builder) with
    Water lore only unlocking its levels, as drafted, or does Water lore replace it?
-5. **Names:** "lore" vs. "knowledge" vs. something cozier (KC: names last).
+5. **Names:** working name the Almanac; master gardener lessons still an option (KC: names last).

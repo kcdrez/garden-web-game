@@ -1,0 +1,133 @@
+# Plants: roles, list and baseline stats (sketch, 2026-12-08)
+
+Status: **sketch for KC to edit.** Identity first, numbers second, names last. Every number here is
+`[PLACEHOLDER]`; the point is the shape. Nothing here is built yet. Current plants are marked
+**(now)** with today's numbers where they differ.
+
+## 1. Roles (what a plant is *for*)
+A plant's identity is mostly its role. Each role should have more than one plant, so there's a
+choice inside it.
+
+| Role | What it's for | Who likes it |
+|---|---|---|
+| **Quick filler** | seconds; something to do right now | first session, anyone waiting |
+| **Active crop** | minutes; best coins per minute if you're watching | players who stay |
+| **Check-in crop** | 15m–1h; ready by the next check-in | players who check in hourly |
+| **Overnight crop** | 4h–24h; best coins per water, ready when you're back | players who leave |
+| **Light** (variant) | less water, less money | water is your limit |
+| **Thirsty** (variant) | more water, more money (and research) | plots are your limit |
+| **Quick flower** | little honey, fast through the hive | players who keep the hive fed |
+| **Rich flower** | lots of honey per hive slot, slow | players who leave the hive full |
+| **Prestige** | rare, slow, showy; a goal | long-term players, later neighbors |
+| **Perennial** (fruits) | plant once, harvest again and again | later: a different rhythm |
+
+## 2. Baseline stats: one pattern, not hand-picked numbers
+Each plant gets a **grow time** and a **variant**; the rest follows from the pattern below.
+Nothing here is player math: players see the plant's stats, never the formula.
+
+**Normal crop by grow time** (the backbone):
+
+| Grow | Water | Sells for | Seed | Coins per water* | Coins per plot-minute* |
+|---|---|---|---|---|---|
+| 10s | 1 | 4 | 1 | 3 | 18 |
+| 20s | 1 | 6 | 2 | 4 | 12 |
+| 45s | 3 | 18 | 5 | 4.3 | 17 |
+| 1m | 4 | 26 | 6 | 5 | 20 |
+| 2m | 5 | 40 | 10 | 6 | 15 |
+| 5m | 8 | 95 | 25 | 8.75 | 14 |
+| 15m | 12 | 135 | 35 | 8.5 | 6.7 |
+| 30m | 16 | 190 | 45 | 9 | 4.8 |
+| 1h | 20 | 240 | 60 | 9 | 3 |
+| 2h | 30 | 380 | 95 | 9.5 | 2.4 |
+| 4h | 45 | 600 | 150 | 10 | 1.9 |
+| 8h | 80 | 1070 | 270 | 10 | 1.7 |
+| 12h | 110 | 1600 | 400 | 11 | 1.7 |
+| 24h | 160 | 2550 | 640 | 12 | 1.3 |
+
+\* profit (sells for − seed), for comparing; not shown to players.
+
+- **Longer crops earn more per water, less per minute.** That's the active vs. away split: fast
+  crops for players who stay, long ones for players who leave.
+- **Seed ≈ a quarter of what it sells for.** Short crops are cheap to try; long ones are a
+  commitment (still risk-free: crops never fail).
+- **Variants:** *light* = half the water, ~70% of the money; *thirsty* = 1.5× the water, ~130%
+  of the money. Same grow time, so the choice is purely water vs. plots.
+- **Research value (veggies → the Almanac):** proposal: **a crop is worth as much as the water
+  it drank.** Simple, visible ("3 💧 → 3 🥕"), and it makes thirsty crops the research crops and
+  light ones the coin crops. Alternative: a value per grow time.
+- **One number per harvest:** drop "yield" (carrot ×3) and show one value per harvest; the
+  carrot can still *look* like a bunch.
+
+**Flowers** follow the same grow times but trade coins for honey, and each has its own time in
+the hive (D25): quick flowers make more honey per minute, rich ones more per slot.
+
+## 3. The list
+
+### 🌸 Flowers (sell, or honey)
+| Flower | Grow | Water | Sells | Honey | Hive time | Role | Unlock |
+|---|---|---|---|---|---|---|---|
+| 🍀 Clover | 10s | 1 | 3 | 1 | 45s | quick flower, poor seller | 🐝 1 |
+| 🌻 Sunflower **(now)** | 20s | 1 | 6 | 1 | 1m | quick flower, sells well | start |
+| 🪻 Lavender **(now)** | 2m | 2 | 8 | 3 | 4m | rich flower | 🐝 1 |
+| 🌼 Marigold | 5m | 4 | 30 | 4 | 5m | middle | 🐝 2 |
+| 🌷 Tulip | 30m | 8 | 90 | 6 | 8m | check-in flower | ☀️ 1 |
+| 🌹 Rose | 1h | 10 | 150 | 8 | 12m | prestige-ish, sells high | 🐝 3 |
+| 🪷 Water lily | 2h | 30 | 200 | 12 | 20m | thirsty, rich | 💧 2 |
+| 🌙 Night jasmine | 8h | 30 | 400 | 25 | 1h | overnight honey | 🐝 4 |
+
+### 🥕 Veggies (sell, or research)
+| Veggie | Grow | Variant | Role | Unlock | Notes |
+|---|---|---|---|---|---|
+| 🌱 Radish **(now)** | 10s | normal | quick filler, the 1-coin seed | start | |
+| 🥬 Lettuce | 20s | light | quick filler, water-light | start | |
+| 🥕 Carrot **(now)** | 45s | normal | active | start | now: 6 × 3 |
+| 🫛 Peas | 1m | light | active, water-light | 🌱 1 | the Soil 1 unlock |
+| 🫘 Beans | 2m | thirsty | active, research | 🌱 1 | |
+| 🎃 Pumpkin **(now)** | 5m | normal | active; first-session goal; unlocks the hive | start | |
+| 🥒 Cucumber | 15m | thirsty | check-in | 💧 1 | |
+| 🍅 Tomato | 15m | normal | check-in | ☀️ 1 | sunlight crop |
+| 🫑 Pepper | 30m | light | check-in, water-light | ☀️ 1 | |
+| 🧅 Onion | 1h | light | check-in, water-light | start | |
+| 🍈 Melon **(now)** | 1h | normal | check-in | start | now: 20 💧, 160 🪙 |
+| 🌽 Corn **(now)** | 2h | normal | long | 🌱 2 | now weak: 120 🪙 for 2h; would be 380 |
+| 🥦 Broccoli | 4h | normal | long | 🌱 3 | |
+| 🍆 Eggplant | 4h | thirsty | long, research | ☀️ 2 | |
+| 🥔 Potato **(now)** | 8h | normal | overnight | start | now: 80 💧, 620 🪙 |
+| 🧄 Garlic | 12h | light | overnight, water-light | 🌱 4 | |
+| 🍠 Sweet potato | 12h | thirsty | overnight, research | 💧 3 | |
+| 🎃✨ Giant pumpkin | 24h | thirsty | prestige | 🌱 5 | a show-off for neighbors later |
+
+### 🍓 Fruits (later: perennials)
+Identity: **plant once, harvest again and again.** A bush or tree takes a long time to start,
+then fruits on a timer until you remove it. A different rhythm from replanting, and a choice:
+a plot given to a tree is a plot you can't use for anything else.
+
+| Fruit | Kind | Rhythm (sketch) | Unlock |
+|---|---|---|---|
+| 🍓 Strawberry **(now, as a crop)** | low plant | starts 10m, fruits every 5m | 🌱 2 + ☀️ 1 |
+| 🫐 Blueberry | bush | starts 2h, fruits every 30m | 🌱 3 + 🐝 2 |
+| 🍇 Grapes | vine | starts 4h, fruits every 1h | ☀️ 3 |
+| 🍒 Cherry | tree | starts 12h, fruits every 2h | 🌱 4 + ☀️ 2 |
+| 🍎 Apple | tree | starts 24h, fruits every 4h | 🌱 5 |
+| 🍋 Lemon | tree | starts 24h, fruits every 6h; thirsty | 💧 4 + ☀️ 3 |
+
+## 4. What changes for the current 9
+- **Strawberry** is a fruit. It's in the first session as a 1-minute crop today. Either keep it as
+  a crop for now and move it to fruits later, or swap in 🫛 Peas (1m) for the first session.
+- **Corn** is weak for a research unlock (120 🪙 for 2h vs. melon's 160 for 1h). The pattern
+  would make it 380.
+- **Melon** and **potato** are close to the pattern; potato's seed (20) is far below it (270).
+- **Carrot** keeps its look as a bunch but shows one value per harvest.
+- The first 5 minutes (radish → sunflower → carrot → strawberry → pumpkin) stays as is until we
+  revisit onboarding.
+
+## 5. Open questions
+1. **Research value:** "worth its water" (proposed), or a value per grow time?
+2. **Drop yield** in favor of one value per harvest?
+3. **Strawberry:** keep as a crop for now, or swap to peas in the first session?
+4. **☀️ Sunlight** appears here as an unlock branch (tomato, pepper, tulip, fruits). Is that the
+   identity you want for it, or should sunlight be something else (e.g., a plot property)?
+5. **How many at once:** ~25 plants is a lot of shop. Unlocks spread them out; also consider the
+   seed bar only showing what you've used recently.
+6. **Herbs** (mint, basil) as a later category? Possible identity: they spread to a neighboring
+   empty plot.
