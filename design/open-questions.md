@@ -170,6 +170,11 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 10. **Tech stack (server side):** backend, database, hosting. Prototype stack decided, see D2.
 11. ~~What carries over from the board game~~ → parked (see Parked under D4–D7). Originally: **What carries over from the board game** (`kcdrez/garden-game`): plant personalities, weather
     and seasons, "plants as friends"?
+12. **How big gardens get, and how they grow (long term).** Today: a 4×3 grid in two fenced 2×3
+    areas, the second behind Bigger garden research (see `plants.md` 4b). Questions: more areas
+    after 12 plots? A cap, or endless with rising costs? Areas of other shapes, or buying
+    rows/columns? Does growth come from research, coins, or both? Must keep neighbors fixed (herbs)
+    and fit a phone (4 wide today). Ties into progression pacing (5) and endgame (1).
 
 ## Placeholders (slice 1, 2026-12-08)
 Numbers and art Claude filled in so the skeleton runs. All live in `src/game/content.ts`.
