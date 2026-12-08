@@ -58,7 +58,8 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 }
 .plot.empty { background: repeating-linear-gradient(0deg, var(--soil) 0 14px, var(--soil-dark) 14px 16px); }
 .plot.locked { background: #d9cfba; border-style: dashed; border-color: var(--muted); color: var(--ink); }
-.plot.locked .plot-label { text-shadow: none; }
+.plot.locked .plot-label, .plot.locked .plot-time { text-shadow: none; }
+.plot.locked .bar-fill { background: var(--green); }
 .bar.wide { width: 100%; background: var(--line); }
 .bar.wide .bar-fill { background: var(--green); }
 .plot.ready { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(231, 185, 60, 0.4); }

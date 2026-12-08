@@ -66,6 +66,13 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   the refill is slow enough that no crop pays for itself in water during a session.
 - **D16: cancel on nearly everything** (KC, 2026-12-08). Cancelling a planted crop forfeits the
   seed. Refund rules for other cancels (e.g. a well upgrade in progress) not decided yet. Not built.
+- **D18: big starting tank; upgrades keep your water** (KC, 2026-12-08). The first session drains
+  one large tank (24, slow refill). A well upgrade keeps your water and refill progress; it no
+  longer arrives full. Early seeds are gated by price, not well size; "needs a bigger well" stays
+  for later tiers (narrows D10). Plot unlocks are the quick early builds (5s, 20s, 45s, ...); well
+  upgrades are a between-sessions goal. Rejected: wells arriving full (KC doesn't like it; it was
+  secretly the tutorial's water supply). Found by: KC hit a dry well ~1 min in after buying the
+  plot instead of the well upgrade.
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
   only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
@@ -140,3 +147,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **Cooking / combining** veggies into dishes worth more. Big system; later, if ever.
     - Rejected for now: **changing market prices** (sell now or wait). Math-heavy; pushes
       optimizing over cozy.
+18. **Leaving with nothing growing (found by `npm run dry`, 2026-12-08).** With the big tank no
+    player runs dry in the first 3 minutes, but ~78% of random eager players run dry at minute
+    3–5 after spending water on quick crops, and leave with nothing growing (no reason to come
+    back). The eager "newest seed" player is fine (pumpkin growing when the session ends).
+    Options: accept it (player's choice); a master gardener nudge to save water for a long crop;
+    something else.

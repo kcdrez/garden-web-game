@@ -11,9 +11,10 @@ import {
   buySeed,
   harvest,
   newGame,
-  nextPlotCost,
+  plotBuildStatus,
   plant,
   plotStatus,
+  settle,
   unlockPlot,
   upgradeWell,
   waterAt,
@@ -57,7 +58,7 @@ function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | nul
     }
   }
   const unlock = unlockPlot(s, now);
-  if (unlock.ok) return { label: `UNLOCK PLOT ${s.plots.length + 1}`, result: unlock };
+  if (unlock.ok) return { label: `BUILD PLOT ${s.plots.length + 1}`, result: unlock };
   return null;
 }
 
@@ -72,6 +73,8 @@ function nextEvent(s: GameState, now: number): number | null {
   if (w.nextInMs !== null) times.push(now + w.nextInMs);
   const well = wellStatus(s, now);
   if (well.kind === 'upgrading') times.push(now + well.remainingMs);
+  const plot = plotBuildStatus(s, now);
+  if (plot.kind === 'building') times.push(now + plot.remainingMs);
   return times.length ? Math.min(...times) : null;
 }
 
@@ -88,6 +91,7 @@ function run(name: string, allowed: PlantId[]) {
       console.log(`  ⚠ still busy at ${fmt(SESSION_CAP_MS)}: never runs out (fails D9)`);
       break;
     }
+    s = settle(s, now); // apply finished builds so new plots are visible
     const a = nextAction(s, now, allowed);
     if (a && a.result.ok) {
       const waited = now - lastActionAt;
@@ -110,13 +114,14 @@ function run(name: string, allowed: PlantId[]) {
   }
 
   // Summary
+  s = settle(s, now);
   const w = waterAt(s, now);
   const free = s.plots.filter((p) => p === null).length;
   const growing = s.plots.map((p) => plotStatus(p, now)).filter((st) => st.kind === 'growing');
   const longest = waits.reduce((m, x) => (x.ms > m.ms ? x : m), { ms: 0, at: 0 });
   const firstLong = waits.find((x) => x.ms >= 30_000);
   console.log(`\n  Session ends at ${fmt(now)}.`);
-  console.log(`  Left: 🪙${s.coins}, 💧${w.amount}/${w.capacity}, ${free} free plot(s), well level ${s.well.level + 1}, next plot ${nextPlotCost(s) ?? '-'}🪙`);
+  console.log(`  Left: 🪙${s.coins}, 💧${w.amount}/${w.capacity}, ${free} free plot(s), well level ${s.well.level + 1}, next plot ${(() => { const p = plotBuildStatus(s, now); return p.kind === 'idle' ? (p.next?.cost ?? '-') : 'building'; })()}🪙`);
   console.log(`  Growing when you leave: ${growing.map((g) => (g.kind === 'growing' ? `${PLANTS[g.plant].name} (${fmt(g.remainingMs)})` : '')).join(', ') || 'nothing'}`);
   console.log(`  First planted: ${PLANT_IDS.map((id) => `${PLANTS[id].name} ${firstPlanted[id] !== undefined ? fmt(firstPlanted[id]!) : '-'}`).join(', ')}`);
   console.log(`  First wait ≥30s: ${firstLong ? `${fmt(firstLong.ms)} ending at ${fmt(firstLong.at)}` : 'none'}; longest wait ${fmt(longest.ms)} ending at ${fmt(longest.at)}`);

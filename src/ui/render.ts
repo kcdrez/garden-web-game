@@ -1,5 +1,5 @@
 import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId } from '../game/content';
-import { harvestValue, nextPlotCost, plotStatus, waterAt, wellStatus, type GameState } from '../game/state';
+import { harvestValue, plotBuildStatus, plotStatus, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -87,13 +87,21 @@ export function render(state: GameState, now: number, ui: UiState): string {
            </div>`
         : `<p>Level ${well.level + 1} (max)</p>`;
 
-  const plotCost = nextPlotCost(state);
+  const plotBuild = plotBuildStatus(state, now);
   const lockedPlot =
-    plotCost === null
-      ? ''
-      : `<button class="plot locked" data-action="unlock-plot"${state.coins < plotCost ? ' disabled' : ''}>
+    plotBuild.kind === 'building'
+      ? `<div class="plot locked">
+          <span class="plot-icon">🛠️</span>
+          <span class="plot-label">Building…</span>
+          <div class="bar"><div class="bar-fill" style="width:${(plotBuild.progress * 100).toFixed(1)}%"></div></div>
+          <span class="plot-time">${formatDuration(plotBuild.remainingMs)}</span>
+        </div>`
+      : plotBuild.next === null
+        ? ''
+        : `<button class="plot locked" data-action="unlock-plot"${state.coins < plotBuild.next.cost ? ' disabled' : ''}>
           <span class="plot-icon">🔒</span>
-          <span class="plot-label">Unlock · ${plotCost} 🪙</span>
+          <span class="plot-label">Unlock · ${plotBuild.next.cost} 🪙</span>
+          <span class="plot-time">builds in ${formatDuration(plotBuild.next.buildMs)}</span>
         </button>`;
 
   const speedBtn = (s: number) =>

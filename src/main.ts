@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
-import { buySeed, harvest, harvestValue, plant, sellSeed, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buySeed, harvest, harvestValue, plant, sellSeed, settle, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type UiState } from './ui/render';
@@ -11,7 +11,14 @@ let state: GameState = loadGame(gameNow());
 const ui: UiState = { selectedSeed: 'radish', message: '', speed: getSpeed() };
 
 function draw() {
-  root.innerHTML = render(state, gameNow(), ui);
+  const now = gameNow();
+  // Apply finished timers (plot builds, well upgrades) so the screen shows them.
+  const settled = settle(state, now);
+  if (settled !== state) {
+    state = settled;
+    saveGame(state);
+  }
+  root.innerHTML = render(state, now, ui);
 }
 
 function apply(result: Result, success: string) {
@@ -62,7 +69,7 @@ root.addEventListener('pointerdown', (e) => {
       apply(upgradeWell(state, now), 'The well upgrade has started.');
       break;
     case 'unlock-plot':
-      apply(unlockPlot(state, now), 'New plot unlocked!');
+      apply(unlockPlot(state, now), 'Building a new plot.');
       break;
     case 'speed':
       setSpeed(Number(el.dataset.speed));

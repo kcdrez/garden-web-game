@@ -3,8 +3,10 @@
 //
 // Tuning rules of thumb (2026-12-08):
 // - Plants are listed in unlock order. Faster plants earn fewer coins per water, so fast ≠ best.
-// - Water is the main limiter: a seed you can't fit in the well can't be bought (capacity gate).
-// - Early well upgrades are quick (OGame-style 5s, 20s, ...) and arrive full.
+// - Water is the main limiter: the first session drains one big tank (slow refill).
+// - Early seeds are gated by price; a seed you can't fit in the well can't be bought (later tiers).
+// - Plot unlocks are the quick early builds (OGame-style 5s, 20s, ...). Well upgrades keep your
+//   water and refill progress; they matter between sessions.
 
 const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
@@ -38,9 +40,9 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
   radish: plantDef('radish', 'Radish', '🫜', { seedPrice: 1, waterCost: 1, growMs: 10 * SECOND, sellPrice: 3, yield: 1 }),
   sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1 }),
-  carrot: plantDef('carrot', 'Carrot', '🥕', { seedPrice: 4, waterCost: 4, growMs: 45 * SECOND, sellPrice: 7, yield: 3 }),
-  strawberry: plantDef('strawberry', 'Strawberry', '🍓', { seedPrice: 6, waterCost: 6, growMs: 60 * SECOND, sellPrice: 10, yield: 3 }),
-  pumpkin: plantDef('pumpkin', 'Pumpkin', '🎃', { seedPrice: 3, waterCost: 10, growMs: 5 * MINUTE, sellPrice: 120, yield: 1 }),
+  carrot: plantDef('carrot', 'Carrot', '🥕', { seedPrice: 5, waterCost: 3, growMs: 45 * SECOND, sellPrice: 6, yield: 3 }),
+  strawberry: plantDef('strawberry', 'Strawberry', '🍓', { seedPrice: 12, waterCost: 4, growMs: 60 * SECOND, sellPrice: 8, yield: 4 }),
+  pumpkin: plantDef('pumpkin', 'Pumpkin', '🎃', { seedPrice: 25, waterCost: 8, growMs: 5 * MINUTE, sellPrice: 110, yield: 1 }),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -57,20 +59,25 @@ export interface WellLevel {
 }
 
 export const WELL_LEVELS: WellLevel[] = [
-  { capacity: 3, msPerWater: 3 * MINUTE, cost: 0, buildMs: 0 },
-  { capacity: 5, msPerWater: 3 * MINUTE, cost: 5, buildMs: 5 * SECOND },
-  { capacity: 8, msPerWater: 3 * MINUTE, cost: 15, buildMs: 20 * SECOND },
-  { capacity: 12, msPerWater: 3 * MINUTE, cost: 25, buildMs: 45 * SECOND },
-  { capacity: 16, msPerWater: 150 * SECOND, cost: 150, buildMs: 5 * MINUTE },
+  { capacity: 24, msPerWater: 3 * MINUTE, cost: 0, buildMs: 0 },
+  { capacity: 32, msPerWater: 150 * SECOND, cost: 60, buildMs: 1 * MINUTE },
+  { capacity: 45, msPerWater: 2 * MINUTE, cost: 150, buildMs: 5 * MINUTE },
+  { capacity: 60, msPerWater: 100 * SECOND, cost: 400, buildMs: 20 * MINUTE },
 ];
 
-export const WELL = {
-  /** When an upgrade finishes, the well is filled to its new capacity (open question #15). */
-  fillOnUpgrade: true,
-};
+export interface PlotUnlock {
+  cost: number;
+  buildMs: number;
+}
 
-/** Coin cost of each extra plot, in unlock order. Unlocking is instant. */
-export const PLOT_UNLOCK_COSTS = [10,  60,  150,  300,  500];
+/** Each extra plot, in unlock order. */
+export const PLOT_UNLOCKS: PlotUnlock[] = [
+  { cost: 10, buildMs: 5 * SECOND },
+  { cost: 30, buildMs: 20 * SECOND },
+  { cost: 80, buildMs: 45 * SECOND },
+  { cost: 200, buildMs: 5 * MINUTE },
+  { cost: 400, buildMs: 20 * MINUTE },
+];
 
 export const START = {
   coins: 0,

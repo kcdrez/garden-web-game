@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "sim": "tsx tools/sim.ts",
-    "stuck": "tsx tools/stuck.ts"
+    "stuck": "tsx tools/stuck.ts",
+    "dry": "tsx tools/dry.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15",

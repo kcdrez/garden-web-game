@@ -1,9 +1,9 @@
 // Pure game rules. No browser code, no clocks: every function takes `now` (ms) as an argument,
 // so the same module can run on a server later and tests can control time.
 // State stores timestamps; everything time-based is computed when read (no ticking).
-// `settle` applies timers that have finished (e.g. a well upgrade) as of `now`.
+// `settle` applies timers that have finished (well upgrade, plot build) as of `now`.
 
-import { PLANTS, PLANT_IDS, PLOT_UNLOCK_COSTS, START, WELL, WELL_LEVELS, type PlantId } from './content';
+import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from './content';
 
 export interface Plot {
   plant: PlantId;
@@ -11,11 +11,13 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 4;
+  version: 5;
   coins: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
   water: { amount: number; updatedAt: number };
   well: { level: number; upgradeStartedAt: number | null };
+  /** When the next plot started building, or null if none is being built. */
+  plotBuildStartedAt: number | null;
   seeds: Record<PlantId, number>;
   plots: (Plot | null)[];
 }
@@ -27,10 +29,11 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 4,
+    version: 5,
     coins: START.coins,
     water: { amount: WELL_LEVELS[0].capacity, updatedAt: now },
     well: { level: 0, upgradeStartedAt: null },
+    plotBuildStartedAt: null,
     seeds: { ...counts(0), ...START.seeds },
     plots: Array.from({ length: START.plots }, () => null),
   };
@@ -69,18 +72,29 @@ export function wellUpgradeDoneAt(state: GameState): number | null {
   return upgradeStartedAt + WELL_LEVELS[level + 1].buildMs;
 }
 
+export function plotBuildDoneAt(state: GameState): number | null {
+  const next = PLOT_UNLOCKS[state.plots.length - START.plots];
+  if (state.plotBuildStartedAt === null || !next) return null;
+  return state.plotBuildStartedAt + next.buildMs;
+}
+
 /** Apply every timer that has finished by `now`. Returns the same object if nothing changed. */
 export function settle(state: GameState, now: number): GameState {
-  const doneAt = wellUpgradeDoneAt(state);
-  if (doneAt === null || now < doneAt) return state;
+  let s = state;
 
-  const oldLevel = state.well.level;
-  const newLevel = oldLevel + 1;
-  const before = waterForLevel(state.water, oldLevel, doneAt);
-  const water = WELL.fillOnUpgrade
-    ? { amount: WELL_LEVELS[newLevel].capacity, updatedAt: doneAt }
-    : rebaseWater(before, oldLevel, doneAt);
-  return { ...state, water, well: { level: newLevel, upgradeStartedAt: null } };
+  const plotDone = plotBuildDoneAt(s);
+  if (plotDone !== null && now >= plotDone) {
+    s = { ...s, plots: [...s.plots, null], plotBuildStartedAt: null };
+  }
+
+  const wellDone = wellUpgradeDoneAt(s);
+  if (wellDone !== null && now >= wellDone) {
+    // The upgrade keeps the water you have and your refill progress (KC, 2026-12-08).
+    const oldLevel = s.well.level;
+    const before = waterForLevel(s.water, oldLevel, wellDone);
+    s = { ...s, water: rebaseWater(before, oldLevel, wellDone), well: { level: oldLevel + 1, upgradeStartedAt: null } };
+  }
+  return s;
 }
 
 // ---------- Reading state ----------
@@ -109,9 +123,19 @@ export function wellStatus(state: GameState, now: number): WellStatus {
   };
 }
 
-/** Coin cost of the next plot, or null when every plot is unlocked. */
-export function nextPlotCost(state: GameState): number | null {
-  return PLOT_UNLOCK_COSTS[state.plots.length - START.plots] ?? null;
+export type PlotBuildStatus =
+  | { kind: 'idle'; next: { cost: number; buildMs: number } | null }
+  | { kind: 'building'; remainingMs: number; progress: number };
+
+/** The next plot: being built, available to buy, or null when every plot is unlocked. */
+export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus {
+  const s = settle(state, now);
+  const doneAt = plotBuildDoneAt(s);
+  const next = PLOT_UNLOCKS[s.plots.length - START.plots] ?? null;
+  if (doneAt !== null && next) {
+    return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
+  }
+  return { kind: 'idle', next };
 }
 
 export type PlotStatus =
@@ -240,8 +264,9 @@ export function upgradeWell(state: GameState, now: number): Result {
 
 export function unlockPlot(state: GameState, now: number): Result {
   const s = settle(state, now);
-  const cost = nextPlotCost(s);
-  if (cost === null) return { ok: false, error: 'Every plot is already unlocked.' };
-  if (s.coins < cost) return { ok: false, error: 'Not enough coins.' };
-  return guardBuild({ ...s, coins: s.coins - cost, plots: [...s.plots, null] }, now);
+  if (s.plotBuildStartedAt !== null) return { ok: false, error: 'A plot is already being built.' };
+  const next = PLOT_UNLOCKS[s.plots.length - START.plots];
+  if (!next) return { ok: false, error: 'Every plot is already unlocked.' };
+  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
+  return guardBuild({ ...s, coins: s.coins - next.cost, plotBuildStartedAt: now }, now);
 }
