@@ -82,6 +82,16 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
     for honey (research), a second progress track for active players. Links #17.
   - Soft no for this iteration, may revisit later: **tending** (growing crops ask for care for a
     bonus) and **hauling water by hand** (bucket with a cooldown).
+- **D20: beehive track (B), first design** (KC, 2026-12-08). Keep the tuning numbers as they are
+  and add the track.
+  - **Basket returns, for flowers only:** a harvested flower can be sold or given to the bees
+    (a real choice). Veggies still sell straight away. Rejected: flowers go to the hive
+    automatically (no way to sell them if you want coins).
+  - **Hive as a workshop:** holds a few flowers and turns them into honey one at a time. Active
+    players keep it topped up; absent players fill it before leaving. Upgrades: more room
+    (absent) vs. faster (active).
+  - **Honey funds research** with its own timer slot. Research unlocks new things, not % boosts.
+  - **The hive unlocks on the first return**, not in session 1 (it's the new thing on return).
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
   only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
