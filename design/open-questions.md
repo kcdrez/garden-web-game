@@ -66,7 +66,7 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   the refill is slow enough that no crop pays for itself in water during a session.
 - **D16: cancel on nearly everything** (KC, 2026-12-08). ~~Cancelling a planted crop forfeits the
   seed.~~ **Updated 2026-12-08 (KC, option B): a ✕ on any growing plant digs it up; the seed goes
-  back in your bag, the water stays in the soil.** Ready crops have no ✕ (harvest instead). A fruit
+  back in your bag; the water is used up.** Ready crops have no ✕ (harvest instead). A fruit
   plant that's been picked gives nothing back. Built for plants. Rejected: nothing back (feels
   like punishment for changing your mind); full refund (free plot-holding and water undo).
   Refund rules for other cancels (builds, research) not decided yet; wait until it bugs KC.

@@ -99,7 +99,7 @@ root.addEventListener('pointerdown', (e) => {
       const name = PLANTS[p.plant].name;
       const seedBack = !p.picks && plotStatus(p, now).kind !== 'ready';
       const ask = seedBack
-        ? `Dig up this ${name}? The seed goes back in your bag; the water stays in the soil.`
+        ? `Dig up this ${name}? You get the seed back, but not the water.`
         : `Dig up this ${name}? The plot will be free, but nothing comes back.`;
       if (!confirm(ask)) return;
       apply(removePlant(state, Number(plot), now), seedBack ? `Dug up the ${name}; the seed is back in your bag.` : `Dug up the ${name}.`);

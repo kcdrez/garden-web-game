@@ -408,7 +408,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const fruit = PLANTS[plot.plant].kind === 'fruit';
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
   // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
-  // the bag as a seed; the water stays in the soil. A fruit plant that's been picked gives nothing back.
+  // the bag as a seed; the water is used up. A fruit plant that's been picked gives nothing back.
   const seedBack = !ready && !plot.picks;
   const plots = s.plots.slice();
   plots[plotIndex] = null;
