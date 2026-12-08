@@ -10,6 +10,7 @@
 
 const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
+const HOUR = 60 * MINUTE;
 
 export type PlantId = 'radish' | 'sunflower' | 'carrot' | 'strawberry' | 'pumpkin';
 
@@ -63,6 +64,10 @@ export const WELL_LEVELS: WellLevel[] = [
   { capacity: 32, msPerWater: 150 * SECOND, cost: 60, buildMs: 1 * MINUTE },
   { capacity: 45, msPerWater: 2 * MINUTE, cost: 150, buildMs: 5 * MINUTE },
   { capacity: 60, msPerWater: 100 * SECOND, cost: 400, buildMs: 20 * MINUTE },
+  { capacity: 80, msPerWater: 80 * SECOND, cost: 900, buildMs: 45 * MINUTE },
+  { capacity: 105, msPerWater: 65 * SECOND, cost: 1800, buildMs: 90 * MINUTE },
+  { capacity: 135, msPerWater: 50 * SECOND, cost: 3500, buildMs: 3 * HOUR },
+  { capacity: 170, msPerWater: 40 * SECOND, cost: 6500, buildMs: 6 * HOUR },
 ];
 
 export interface PlotUnlock {
@@ -77,6 +82,9 @@ export const PLOT_UNLOCKS: PlotUnlock[] = [
   { cost: 80, buildMs: 45 * SECOND },
   { cost: 200, buildMs: 5 * MINUTE },
   { cost: 400, buildMs: 20 * MINUTE },
+  { cost: 800, buildMs: 45 * MINUTE },
+  { cost: 1500, buildMs: 90 * MINUTE },
+  { cost: 3000, buildMs: 3 * HOUR },
 ];
 
 export const START = {

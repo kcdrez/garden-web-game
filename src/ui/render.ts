@@ -1,5 +1,5 @@
 import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId } from '../game/content';
-import { harvestValue, plotBuildStatus, plotStatus, waterAt, wellStatus, type GameState } from '../game/state';
+import { harvestValue, isBuilding, plotBuildStatus, plotStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
 
 export interface UiState {
   selectedSeed: PlantId;
@@ -74,6 +74,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
   }).join('');
 
   const well = wellStatus(state, now);
+  const busy = isBuilding(settle(state, now));
   const wellBody =
     well.kind === 'upgrading'
       ? `<p>Level ${well.level + 1} → ${well.level + 2}</p>
@@ -83,7 +84,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
         ? `<div class="row">
              <span class="stack">Level ${well.level + 1}
                <span class="muted">Next: holds ${WELL_LEVELS[well.next.level].capacity} 💧 · builds in ${formatDuration(well.next.buildMs)}</span></span>
-             <button data-action="upgrade-well"${state.coins < well.next.cost ? ' disabled' : ''}>Upgrade · ${well.next.cost} 🪙</button>
+             <button data-action="upgrade-well"${busy || state.coins < well.next.cost ? ' disabled' : ''}>${busy ? 'Builder busy' : `Upgrade · ${well.next.cost} 🪙`}</button>
            </div>`
         : `<p>Level ${well.level + 1} (max)</p>`;
 
@@ -98,9 +99,9 @@ export function render(state: GameState, now: number, ui: UiState): string {
         </div>`
       : plotBuild.next === null
         ? ''
-        : `<button class="plot locked" data-action="unlock-plot"${state.coins < plotBuild.next.cost ? ' disabled' : ''}>
+        : `<button class="plot locked" data-action="unlock-plot"${busy || state.coins < plotBuild.next.cost ? ' disabled' : ''}>
           <span class="plot-icon">🔒</span>
-          <span class="plot-label">Unlock · ${plotBuild.next.cost} 🪙</span>
+          <span class="plot-label">${busy ? 'Builder busy' : `Unlock · ${plotBuild.next.cost} 🪙`}</span>
           <span class="plot-time">builds in ${formatDuration(plotBuild.next.buildMs)}</span>
         </button>`;
 

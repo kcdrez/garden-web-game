@@ -187,6 +187,17 @@ describe('capacity gate at the shop', () => {
   });
 });
 
+describe('shared build slot', () => {
+  it('builds one thing at a time: the well or a plot', () => {
+    const s = ok(unlockPlot(rich(newGame(T0)), T0));
+    expect(upgradeWell(s, T0 + 1).ok).toBe(false);
+    const w = ok(upgradeWell(rich(newGame(T0)), T0));
+    expect(unlockPlot(w, T0 + 1).ok).toBe(false);
+    // Free again once the build finishes.
+    expect(upgradeWell(s, T0 + PLOT_UNLOCKS[0].buildMs).ok).toBe(true);
+  });
+});
+
 describe('build guard', () => {
   it('refuses a plot unlock that would spend the coins needed for any seed', () => {
     const base = newGame(T0);

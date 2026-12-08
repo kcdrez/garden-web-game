@@ -1,5 +1,6 @@
 // Session simulator (design D8/D9, open question #15). Run: npm run sim
 // Return visits: npm run sim -- 30 120   (leave for 30 min, play, leave for 120 min, play)
+// Play styles:   npm run sim -- styles   (check in every 5 min / 30 min / hour / ... compared)
 //
 // Plays an eager new player with the real game rules: each moment they harvest, buy any
 // upgrade they can afford, then plant the newest seed they can (buying it if needed). Each click
@@ -7,7 +8,7 @@
 // upgrade done). If the next event is more than IDLE_LIMIT_MS away, the session ends: the
 // player leaves with timers running. Two policies compare the step-6 choice.
 
-import { PLANTS, PLANT_IDS, type PlantId } from '../src/game/content';
+import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, START, WELL_LEVELS, type PlantId } from '../src/game/content';
 import {
   buySeed,
   harvest,
@@ -36,18 +37,23 @@ const fmt = (ms: number) => {
   return `${h ? `${h}:` : ''}${mm}:${String(s % 60).padStart(2, '0')}`;
 };
 
-type Action = { label: string; result: Result };
+type Action = { label: string; result: Result; earned?: number; buildMs?: number };
+
+/** Running totals across sessions, for comparing play styles. */
+const stats = { earned: 0, buildMs: 0, builds: 0, sessions: 0, activeMs: 0, endless: 0 };
+const resetStats = () => Object.assign(stats, { earned: 0, buildMs: 0, builds: 0, sessions: 0, activeMs: 0, endless: 0 });
 
 /** The first action the player would take now, or null if there's nothing to do. */
 function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | null {
   const readyIdx = s.plots.findIndex((p) => plotStatus(p, now).kind === 'ready');
   if (readyIdx >= 0) {
     const id = s.plots[readyIdx]!.plant;
-    return { label: `harvest ${PLANTS[id].name} (+${PLANTS[id].yield * PLANTS[id].sellPrice})`, result: harvest(s, readyIdx, now) };
+    const value = PLANTS[id].yield * PLANTS[id].sellPrice;
+    return { label: `harvest ${PLANTS[id].name} (+${value})`, result: harvest(s, readyIdx, now), earned: value };
   }
 
   const up = upgradeWell(s, now);
-  if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up };
+  if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up, buildMs: WELL_LEVELS[s.well.level + 1].buildMs };
   const free = s.plots.indexOf(null);
   if (free >= 0) {
     // Newest seed first; fall back to cheaper ones.
@@ -62,7 +68,7 @@ function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | nul
     }
   }
   const unlock = unlockPlot(s, now);
-  if (unlock.ok) return { label: `BUILD PLOT ${s.plots.length + 1}`, result: unlock };
+  if (unlock.ok) return { label: `BUILD PLOT ${s.plots.length + 1}`, result: unlock, buildMs: PLOT_UNLOCKS[s.plots.length - START.plots].buildMs };
   return null;
 }
 
@@ -90,7 +96,8 @@ function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quie
   const firstPlanted: Partial<Record<PlantId, number>> = {};
   for (;;) {
     if (st.now - startAt >= SESSION_CAP_MS) {
-      console.log(`  ⚠ still busy after ${fmt(SESSION_CAP_MS)}: never runs out (fails D9)`);
+      if (!quiet) console.log(`  ⚠ still busy after ${fmt(SESSION_CAP_MS)}: never runs out (fails D9)`);
+      stats.endless++;
       break;
     }
     st.s = settle(st.s, st.now); // apply finished builds so new plots are visible
@@ -99,6 +106,8 @@ function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quie
       const waited = st.now - lastActionAt;
       if (waited >= 1000) waits.push({ ms: waited, at: st.now });
       st.s = a.result.state;
+      stats.earned += a.earned ?? 0;
+      if (a.buildMs !== undefined) ((stats.buildMs += a.buildMs), stats.builds++);
       const w = waterAt(st.s, st.now);
       const free = st.s.plots.filter((p) => p === null).length;
       if (!quiet) {
@@ -116,6 +125,8 @@ function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quie
     if (t === null || t - st.now > IDLE_LIMIT_MS) break;
     st.now = t;
   }
+  stats.sessions++;
+  stats.activeMs += st.now - startAt;
   return { startAt, waits, firstPlanted };
 }
 
@@ -152,6 +163,52 @@ function run(name: string, allowed: PlantId[], awayMinutes: number[] = []) {
     describe(st, `Session ${i + 2} ends at`);
     console.log(`    session length ${fmt(st.now - sess.startAt)}`);
   });
+}
+
+/** A play style: first session, then a check-in every `everyMin` minutes until `forMin`. */
+function profile(name: string, everyMin: number, forMin: number) {
+  resetStats();
+  const st = { s: newGame(0), now: 0 };
+  playSession(st, PLANT_IDS, true);
+  let next = everyMin * 60_000;
+  while (next <= forMin * 60_000) {
+    if (st.now < next) st.now = next;
+    playSession(st, PLANT_IDS, true);
+    next += everyMin * 60_000;
+  }
+  st.now = Math.max(st.now, forMin * 60_000);
+  const s = (st.s = settle(st.s, st.now));
+  const slotUse = Math.min(1, stats.buildMs / (forMin * 60_000));
+  return {
+    name,
+    checkIns: stats.sessions,
+    playTime: fmt(stats.activeMs),
+    earned: stats.earned,
+    coins: s.coins,
+    well: s.well.level + 1,
+    plots: s.plots.length,
+    builds: stats.builds,
+    slotUse: `${Math.round(slotUse * 100)}%`,
+    endless: stats.endless,
+  };
+}
+
+function compare(forMin: number, styles: [string, number][]) {
+  console.log(`\n=== After ${forMin >= 60 ? `${forMin / 60} h` : `${forMin} min`} ===`);
+  console.table(styles.map(([n, every]) => profile(n, every, forMin)));
+}
+
+if (process.argv[2] === 'styles') {
+  const styles: [string, number][] = [
+    ['every 5 min', 5],
+    ['every 30 min', 30],
+    ['every hour', 60],
+    ['every 3 hours', 180],
+  ];
+  compare(120, styles);
+  compare(8 * 60, styles);
+  compare(24 * 60, [...styles, ['every 8 hours', 480]]);
+  process.exit(0);
 }
 
 const awayArgs = process.argv.slice(2).map(Number).filter((n) => n > 0);

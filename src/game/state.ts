@@ -247,6 +247,13 @@ export function isStuck(state: GameState, now: number): boolean {
   return true;
 }
 
+/** One shared build slot (KC, 2026-12-08): the well and plots can't build at the same time. */
+export function isBuilding(state: GameState): boolean {
+  return state.well.upgradeStartedAt !== null || state.plotBuildStartedAt !== null;
+}
+
+const SLOT_BUSY = 'Something is already being built.';
+
 /** Builds can't be undone, so refuse one that would leave the player unable to ever plant. */
 function guardBuild(after: GameState, now: number): Result {
   if (isStuck(after, now)) return { ok: false, error: 'Keep enough coins for a seed first!' };
@@ -255,7 +262,7 @@ function guardBuild(after: GameState, now: number): Result {
 
 export function upgradeWell(state: GameState, now: number): Result {
   const s = settle(state, now);
-  if (s.well.upgradeStartedAt !== null) return { ok: false, error: 'The well is already being upgraded.' };
+  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   const next = WELL_LEVELS[s.well.level + 1];
   if (!next) return { ok: false, error: 'The well is fully upgraded.' };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
@@ -264,7 +271,7 @@ export function upgradeWell(state: GameState, now: number): Result {
 
 export function unlockPlot(state: GameState, now: number): Result {
   const s = settle(state, now);
-  if (s.plotBuildStartedAt !== null) return { ok: false, error: 'A plot is already being built.' };
+  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   const next = PLOT_UNLOCKS[s.plots.length - START.plots];
   if (!next) return { ok: false, error: 'Every plot is already unlocked.' };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
