@@ -22,6 +22,8 @@ import {
   plotStatus,
   seedUnlocked,
   settle,
+  freePlots,
+  ownedPlots,
   unlockPlot,
   upgradeWell,
   waterAt,
@@ -97,7 +99,7 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
     const b = build();
     if (b) return b;
   }
-  const free = s.plots.indexOf(null);
+  const free = (freePlots(s)[0] ?? -1);
   if (free >= 0 && horizonMs !== undefined) {
     // Ready by the next check-in, affordable, and fits the well.
     const w = waterAt(s, now);
@@ -116,7 +118,7 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
     }
     // Plots or water, whichever is scarcer: with water to spare per free plot, plant the crop that
     // earns the most per planting; otherwise the one that earns the most per water.
-    const freePlots = s.plots.filter((p) => p === null).length;
+    const freePlots = freePlots(s).length;
     const waterPerPlot = w.amount / freePlots;
     const profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
     const fits = eligible.filter((id) => PLANTS[id].waterCost <= waterPerPlot);
@@ -149,7 +151,7 @@ function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: n
     if (b) return b;
   }
   const unlock = unlockPlot(s, now);
-  if (unlock.ok) return { label: `BUILD PLOT ${s.plots.length + 1}`, result: unlock, buildMs: PLOT_UNLOCKS[s.plots.length - START.plots].buildMs };
+  if (unlock.ok) return { label: `BUILD PLOT ${ownedPlots(s) + 1}`, result: unlock, buildMs: PLOT_UNLOCKS[ownedPlots(s) - START.plots].buildMs };
   return null;
 }
 
@@ -200,11 +202,11 @@ function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quie
       stats.earned += a.earned ?? 0;
       if (a.buildMs !== undefined) ((stats.buildMs += a.buildMs), stats.builds++);
       const w = waterAt(st.s, st.now);
-      const free = st.s.plots.filter((p) => p === null).length;
+      const free = freePlots(st.s).length;
       if (!quiet) {
         console.log(
           `${fmt(st.now).padStart(7)}  ${a.label.padEnd(30)} 🪙${String(st.s.coins).padStart(4)}  💧${w.amount}/${w.capacity}  ` +
-            `plots ${st.s.plots.length - free}/${st.s.plots.length} used${waited >= 1000 ? `   (waited ${fmt(waited)})` : ''}`,
+            `plots ${ownedPlots(st.s) - free}/${ownedPlots(st.s)} used${waited >= 1000 ? `   (waited ${fmt(waited)})` : ''}`,
         );
       }
       for (const id of PLANT_IDS) if (a.label === `plant ${PLANTS[id].name}` && firstPlanted[id] === undefined) firstPlanted[id] = st.now;
@@ -225,12 +227,12 @@ function describe(st: { s: GameState; now: number }, label: string) {
   const s = (st.s = settle(st.s, st.now));
   const now = st.now;
   const w = waterAt(s, now);
-  const free = s.plots.filter((p) => p === null).length;
+  const free = freePlots(s).length;
   const growing = s.plots.map((p) => plotStatus(p, now)).filter((x) => x.kind === 'growing');
   const ready = s.plots.map((p) => plotStatus(p, now)).filter((x) => x.kind === 'ready');
   const plot = plotBuildStatus(s, now);
   const well = wellStatus(s, now);
-  console.log(`  ${label} ${fmt(now)}: 🪙${s.coins}, 💧${w.amount}/${w.capacity}${w.nextInMs === null ? ' (full)' : ''}, ${s.plots.length} plot(s) (${free} free), well level ${s.well.level + 1}`);
+  console.log(`  ${label} ${fmt(now)}: 🪙${s.coins}, 💧${w.amount}/${w.capacity}${w.nextInMs === null ? ' (full)' : ''}, ${ownedPlots(s)} plot(s) (${free} free), well level ${s.well.level + 1}`);
   if (growing.length) console.log(`    growing: ${growing.map((g) => (g.kind === 'growing' ? `${PLANTS[g.plant].name} (${fmt(g.remainingMs)} left)` : '')).join(', ')}`);
   if (ready.length) console.log(`    ready to harvest: ${ready.map((g) => (g.kind === 'ready' ? `${PLANTS[g.plant].name} (+${PLANTS[g.plant].sellPrice})` : '')).join(', ')}`);
   console.log(`    next: plot ${plot.kind === 'idle' ? (plot.next ? `${plot.next.cost}🪙/${fmt(plot.next.buildMs)}` : 'max') : 'building'}, well ${well.kind === 'idle' ? (well.next ? `${well.next.cost}🪙/${fmt(well.next.buildMs)}` : 'max') : 'upgrading'}`);
@@ -279,9 +281,9 @@ function profile(name: string, everyMin: number, forMin: number) {
     honey: s.honey,
     research: s.research.done.length,
     well: s.well.level + 1,
-    plots: s.plots.length,
+    plots: ownedPlots(s),
     builds: stats.builds,
-    levels: s.well.level + s.plots.length - START.plots,
+    levels: s.well.level + ownedPlots(s) - START.plots,
     slotUse: `${Math.round(slotUse * 100)}%`,
     endless: stats.endless,
   };

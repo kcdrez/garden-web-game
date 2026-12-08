@@ -1,4 +1,4 @@
-import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, RESEARCH_COMING_LATER, START, WELL_BATCH, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_COMING_LATER, WELL_BATCH, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
   harvestValue,
   seedUnlocked,
@@ -6,7 +6,6 @@ import {
   hiveMsFor,
   hiveStatus,
   isBuilding,
-  maxPlots,
   plotBuildStatus,
   plotStatus,
   researchStatus,
@@ -142,33 +141,28 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
   // ---------- Plots ----------
   const plotBuild = plotBuildStatus(s, now);
-  const lockedPlot =
-    plotBuild.kind === 'building'
-      ? `<div class="plot locked">
-          <span class="plot-icon">🛠️</span>
-          ${bar(plotBuild.progress)}
-          <span class="plot-time">${formatDuration(plotBuild.remainingMs)}</span>
-        </div>`
-      : plotBuild.next === null
-        ? plotBuild.needsResearch
-          ? `<div class="plot locked"><span class="plot-icon">🔬</span>
-              <span class="plot-label">${RESEARCH[plotBuild.needsResearch].name}</span></div>`
-          : ''
-        : `<button class="plot locked" data-action="unlock-plot"${busy || s.coins < plotBuild.next.cost ? ' disabled' : ''}>
-          <span class="plot-icon">${busy ? '🔨' : '🔒'}</span>
-          <span class="plot-label">${plotBuild.next.cost} 🪙</span>
-          <span class="plot-time">${formatDuration(plotBuild.next.buildMs)}</span>
-        </button>`;
-  // Every later plot too, so you can see how big the garden can get. Ones past the research
-  // gate show what unlocks them.
-  const laterPlots = PLOT_UNLOCKS.slice(s.plots.length - START.plots + 1)
-    .map((u, k) => {
-      const n = s.plots.length + 1 + k;
-      return `<div class="plot locked later" title="${n >= maxPlots(s) ? `Needs ${RESEARCH.biggerGarden.name}` : 'Unlock the plots before it first'}">
-          <span class="plot-icon">${n >= maxPlots(s) ? '🔬' : '🔒'}</span>
-          <span class="plot-label">${u.cost} 🪙</span></div>`;
-    })
-    .join('');
+  // Any locked tile can be unlocked (for herbs, where a plot is matters). They all show the
+  // same price: the next plot's. Past the research gate they show what unlocks more.
+  const lockedTile = (i: number) => {
+    if (plotBuild.kind === 'building') {
+      return plotBuild.index === i
+        ? `<div class="plot locked">
+            <span class="plot-icon">🛠️</span>
+            ${bar(plotBuild.progress)}
+            <span class="plot-time">${formatDuration(plotBuild.remainingMs)}</span>
+          </div>`
+        : `<div class="plot locked later"><span class="plot-icon">🔒</span></div>`;
+    }
+    if (plotBuild.next === null) {
+      return `<div class="plot locked later"><span class="plot-icon">🔬</span>
+        <span class="plot-label">${plotBuild.needsResearch ? RESEARCH[plotBuild.needsResearch].name : ''}</span></div>`;
+    }
+    return `<button class="plot locked" data-action="unlock-plot" data-plot="${i}"${busy || s.coins < plotBuild.next.cost ? ' disabled' : ''}>
+        <span class="plot-icon">${busy ? '🔨' : '🔒'}</span>
+        <span class="plot-label">${plotBuild.next.cost} 🪙</span>
+        <span class="plot-time">${formatDuration(plotBuild.next.buildMs)}</span>
+      </button>`;
+  };
 
   // ---------- Tabs ----------
   // Every tab shows from the start so you can see what's coming. A locked tab is dimmed, and
@@ -306,7 +300,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
       <section class="garden">
         <div class="seed-row">${kindTabs(ui)}<div class="seeds" data-keep-scroll="seeds">${seedBar}</div></div>
         ${seedInfo}
-        <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue })).join('')}${lockedPlot}${laterPlots}</div>
+        <div class="plots">${s.plots.map((_, i) => (s.owned[i] ? renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue }) : lockedTile(i))).join('')}</div>
       </section>
 
       <aside>

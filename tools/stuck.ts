@@ -4,7 +4,7 @@
 
 import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
 import {
-  startResearch, buildHive, buySeed, harvest, isStuck, newGame, plant, removePlant, sellSeed, unlockPlot, upgradeWell,
+  ownedPlots, startResearch, buildHive, buySeed, harvest, isStuck, newGame, plant, removePlant, sellSeed, unlockPlot, upgradeWell,
   type GameState, type Result,
 } from '../src/game/state';
 
@@ -21,7 +21,7 @@ type Move = { label: string; run: (s: GameState, now: number) => Result };
 function moves(s: GameState): Move[] {
   const m: Move[] = [];
   s.plots.forEach((p, i) => {
-    if (p === null) for (const id of PLANT_IDS) m.push({ label: `plant ${id} in ${i}`, run: (st, t) => plant(st, i, id, t) });
+    if (p === null && s.owned[i]) for (const id of PLANT_IDS) m.push({ label: `plant ${id} in ${i}`, run: (st, t) => plant(st, i, id, t) });
     else {
       m.push({ label: `harvest ${i}`, run: (st, t) => harvest(st, i, t) });
       m.push({ label: `harvest ${i} → bees`, run: (st, t) => harvest(st, i, t, 'bees') });
@@ -54,12 +54,12 @@ for (let run = 0; run < RUNS; run++) {
     if (pick.r.ok) s = pick.r.state;
     path.push(pick.mv.label);
     if (isStuck(s, now)) {
-      const key = `${s.plots.length}|${s.well.level}|${s.coins}|${JSON.stringify(s.seeds)}`;
+      const key = `${ownedPlots(s)}|${s.well.level}|${s.coins}|${JSON.stringify(s.seeds)}`;
       if (!seen.has(key)) {
         seen.add(key);
         found++;
         const seeds = PLANT_IDS.filter((id) => s.seeds[id]).map((id) => `${s.seeds[id]} ${PLANTS[id].name}`).join(', ') || 'none';
-        console.log(`STUCK (run ${run}): coins ${s.coins}, plots ${s.plots.length}, well level ${s.well.level + 1}, seeds: ${seeds}`);
+        console.log(`STUCK (run ${run}): coins ${s.coins}, plots ${ownedPlots(s)}, well level ${s.well.level + 1}, seeds: ${seeds}`);
         console.log(`  last moves: ${path.slice(-8).join(' → ')}`);
       }
       break;

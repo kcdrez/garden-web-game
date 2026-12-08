@@ -232,6 +232,17 @@ export const HIVE = {
 /** Plots you can have before researching a bigger garden. */
 export const PLOTS_BEFORE_BIGGER_GARDEN = 6;
 
+/**
+ * The garden is a fixed grid so neighbors never change (herbs help the plots next to them).
+ * Any locked tile can be unlocked; the price depends on how many you own, not which one.
+ */
+export const GARDEN = {
+  columns: 4,
+  size: 12,
+  /** Where your first plot is. [PLACEHOLDER: second row, second column, so it has room around it] */
+  startPlot: 5,
+};
+
 export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes';
 
 export interface ResearchDef {

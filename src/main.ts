@@ -126,7 +126,7 @@ root.addEventListener('pointerdown', (e) => {
       apply(upgradeWell(state, now), 'Making the well bigger.');
       break;
     case 'unlock-plot':
-      apply(unlockPlot(state, now), 'Building a new plot.');
+      apply(unlockPlot(state, now, Number(plot)), 'Building a new plot.');
       break;
     case 'speed':
       setSpeed(Number(el.dataset.speed));

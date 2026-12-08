@@ -142,6 +142,8 @@ All placeholders; numbers later.
 **What herbs need from plots:**
 - **Unlock any plot, anywhere:** click any locked tile to unlock it. The price depends on how
   many plots you've unlocked, not which one. Research still gates plots beyond 6.
+  **Built 2026-12-08.** The garden is a fixed 4×3 grid; your first plot starts in the second row,
+  second column `[PLACEHOLDER: room around it]`. Every locked tile shows the next plot's price.
 - **A fixed garden grid:** neighbors must never change, so the garden is always 4 columns wide
   and the tiles shrink on small screens (about 85px on a phone). The rest of the page can stay
   responsive (tabs move under the garden).

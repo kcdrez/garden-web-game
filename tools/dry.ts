@@ -5,7 +5,7 @@
 
 import { PLANTS, PLANT_IDS, type PlantId } from '../src/game/content';
 import {
-  buySeed, harvest, newGame, plant, plotBuildStatus, plotStatus, settle, unlockPlot, upgradeWell, waterAt, wellStatus,
+  buySeed, harvest, newGame, plant, plotBuildStatus, plotStatus, settle, freePlots, ownedPlots, unlockPlot, upgradeWell, waterAt, wellStatus,
   type GameState,
 } from '../src/game/state';
 
@@ -61,7 +61,7 @@ for (let run = 0; run < PLAYERS; run++) {
       }
     }
     // Plant a random seed that works.
-    const free = s.plots.indexOf(null);
+    const free = (freePlots(s)[0] ?? -1);
     if (!acted && free >= 0) {
       const options = [...PLANT_IDS].sort(() => rand() - 0.5) as PlantId[];
       for (const id of options) {
@@ -90,7 +90,7 @@ for (let run = 0; run < PLAYERS; run++) {
         const b = BUCKETS.findIndex((t) => now < t);
         counts[b]++;
         if (!examples[b]) {
-          examples[b] = `player ${run} at ${fmt(now)}: 💧${w.amount}/${w.capacity}, 🪙${s.coins}, ${s.plots.length} plot(s), waits ${fmt(wait)}+\n      ${path.slice(-8).join(' → ')}`;
+          examples[b] = `player ${run} at ${fmt(now)}: 💧${w.amount}/${w.capacity}, 🪙${s.coins}, ${ownedPlots(s)} plot(s), waits ${fmt(wait)}+\n      ${path.slice(-8).join(' → ')}`;
         }
         break;
       }

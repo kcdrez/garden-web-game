@@ -7,6 +7,7 @@ import {
   HIVE,
   PLANTS,
   PLANT_IDS,
+  GARDEN,
   PLOTS_BEFORE_BIGGER_GARDEN,
   PLOT_UNLOCKS,
   RESEARCH,
@@ -27,15 +28,15 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 12;
+  version: 13;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
   water: { amount: number; updatedAt: number };
   /** `level` is the well's size. `batchesFrom`: batches of water arrive every WELL_BATCH.everyMs from here. */
   well: { level: number; upgradeStartedAt: number | null; batchesFrom: number };
-  /** When the next plot started building, or null if none is being built. */
-  plotBuildStartedAt: number | null;
+  /** The plot being built (which tile, since when), or null. */
+  plotBuild: { index: number; startedAt: number } | null;
   seeds: Record<PlantId, number>;
   /** How many of each plant you've ever harvested (unlocks, later a collection book). */
   harvested: Record<PlantId, number>;
@@ -46,7 +47,10 @@ export interface GameState {
   hive: { built: boolean; buildStartedAt: number | null; queue: PlantId[]; since: number };
   /** Research has its own slot, separate from the builder (D20). */
   research: { done: ResearchId[]; current: { id: ResearchId; startedAt: number } | null };
+  /** Every tile in the garden grid (GARDEN.size). Locked tiles are always null. */
   plots: (Plot | null)[];
+  /** Which tiles you own. */
+  owned: boolean[];
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -56,17 +60,18 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 12,
+    version: 13,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
     well: { level: 0, upgradeStartedAt: null, batchesFrom: now },
-    plotBuildStartedAt: null,
+    plotBuild: null,
     seeds: { ...counts(0), ...START.seeds },
     harvested: counts(0),
     hive: { built: false, buildStartedAt: null, queue: [], since: now },
     research: { done: [], current: null },
-    plots: Array.from({ length: START.plots }, () => null),
+    plots: Array.from({ length: GARDEN.size }, () => null),
+    owned: Array.from({ length: GARDEN.size }, (_, i) => i === GARDEN.startPlot),
   };
 }
 
@@ -106,10 +111,17 @@ export function wellUpgradeDoneAt(state: GameState): number | null {
   return upgradeStartedAt + WELL_LEVELS[level + 1].buildMs;
 }
 
+/** How many plots you own (or have finished building). */
+export const ownedPlots = (s: GameState) => s.owned.filter(Boolean).length;
+/** The price and build time of your next plot, or undefined when you own them all. */
+const nextPlot = (s: GameState) => PLOT_UNLOCKS[ownedPlots(s) - START.plots];
+/** Tiles you own with nothing planted. */
+export const freePlots = (s: GameState) => s.plots.flatMap((p, i) => (p === null && s.owned[i] ? [i] : []));
+
 export function plotBuildDoneAt(state: GameState): number | null {
-  const next = PLOT_UNLOCKS[state.plots.length - START.plots];
-  if (state.plotBuildStartedAt === null || !next) return null;
-  return state.plotBuildStartedAt + next.buildMs;
+  const next = nextPlot(state);
+  if (state.plotBuild === null || !next) return null;
+  return state.plotBuild.startedAt + next.buildMs;
 }
 
 /** The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. */
@@ -195,7 +207,9 @@ export function settle(state: GameState, now: number): GameState {
 
   const plotDone = plotBuildDoneAt(s);
   if (plotDone !== null && now >= plotDone) {
-    s = { ...s, plots: [...s.plots, null], plotBuildStartedAt: null };
+    const owned = s.owned.slice();
+    owned[s.plotBuild!.index] = true;
+    s = { ...s, owned, plotBuild: null };
   }
 
   const hiveDone = hiveBuildDoneAt(s);
@@ -249,17 +263,17 @@ export function wellStatus(state: GameState, now: number): WellStatus {
 
 export type PlotBuildStatus =
   | { kind: 'idle'; next: { cost: number; buildMs: number } | null; needsResearch?: ResearchId }
-  | { kind: 'building'; remainingMs: number; progress: number };
+  | { kind: 'building'; index: number; remainingMs: number; progress: number };
 
 /** The next plot: being built, available to buy, or null when every plot is unlocked. */
 export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus {
   const s = settle(state, now);
   const doneAt = plotBuildDoneAt(s);
-  const next = PLOT_UNLOCKS[s.plots.length - START.plots] ?? null;
+  const next = nextPlot(s) ?? null;
   if (doneAt !== null && next) {
-    return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
+    return { kind: 'building', index: s.plotBuild!.index, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
   }
-  if (next && s.plots.length >= maxPlots(s)) return { kind: 'idle', next: null, needsResearch: 'biggerGarden' };
+  if (next && ownedPlots(s) >= maxPlots(s)) return { kind: 'idle', next: null, needsResearch: 'biggerGarden' };
   return { kind: 'idle', next };
 }
 
@@ -282,7 +296,7 @@ export function plotStatus(plot: Plot | null, now: number): PlotStatus {
 export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
-  if (plotIndex < 0 || plotIndex >= s.plots.length) return { ok: false, error: 'No such plot.' };
+  if (!s.owned[plotIndex]) return { ok: false, error: 'No such plot.' };
   if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
   const info = waterFor(s.water, s.well, now);
@@ -458,7 +472,7 @@ export function isStuck(state: GameState, now: number): boolean {
 export function isBuilding(state: GameState): boolean {
   return (
     state.well.upgradeStartedAt !== null ||
-    state.plotBuildStartedAt !== null ||
+    state.plotBuild !== null ||
     state.hive.buildStartedAt !== null
   );
 }
@@ -480,12 +494,14 @@ export function upgradeWell(state: GameState, now: number): Result {
   return guardBuild({ ...s, coins: s.coins - next.cost, well: { ...s.well, upgradeStartedAt: now } }, now);
 }
 
-export function unlockPlot(state: GameState, now: number): Result {
+/** Unlock any locked tile (default: the first one). The price depends on how many you own. */
+export function unlockPlot(state: GameState, now: number, index = state.owned.indexOf(false)): Result {
   const s = settle(state, now);
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  const next = PLOT_UNLOCKS[s.plots.length - START.plots];
-  if (!next) return { ok: false, error: 'Every plot is already unlocked.' };
-  if (s.plots.length >= maxPlots(s)) return { ok: false, error: `Research ${RESEARCH.biggerGarden.name} for more plots.` };
+  const next = nextPlot(s);
+  if (!next || index < 0) return { ok: false, error: 'Every plot is already unlocked.' };
+  if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours.' };
+  if (ownedPlots(s) >= maxPlots(s)) return { ok: false, error: `Research ${RESEARCH.biggerGarden.name} for more plots.` };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
-  return guardBuild({ ...s, coins: s.coins - next.cost, plotBuildStartedAt: now }, now);
+  return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
 }
