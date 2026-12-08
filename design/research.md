@@ -1,9 +1,78 @@
-# Research: knowledge branches (draft, 2026-12-08)
+# Research: the Almanac (draft v2, 2026-12-08)
 
-Status: **on hold (KC, 2026-12-08)** until the plant list and baseline stats are sketched.
-Draft for KC to edit. All names and numbers are `[PLACEHOLDER]` until KC decides.
-Replaces the straight-line research path (D22) once built. Decision log: D26 in
-`open-questions.md`.
+Status: **draft v2 for KC to mark up (2026-12-08).** Plants, fruits and herbs are built, so the
+on-hold reason is gone. v2 updates the first draft (kept below, from "The idea") for what changed:
+the basket is gone, the well's refill path is gone (batches), and Herb lore already has levels.
+All names and numbers are `[PLACEHOLDER]`. Decision log: D26, D27 in `open-questions.md`.
+
+## v2 in one screen
+- **Four chapters** (branches): 🐝 Bees, 🌱 Soil, 💧 Water, 🌿 Herbs. Each has levels.
+- **Every level unlocks something concrete** (a seed, a building upgrade, plots), shown as the
+  goal before you start it. Some unlocks need levels in two chapters.
+- **The choice is which chapter to raise next.** One research at a time (the slot stays).
+- **Costs: honey + 📖 notes.** Honey from the bees (as now). **📖 Notes come from harvests:** a
+  ready plot gets a third button next to 🪙 and 🍯: **📖 +N**, where N = the water the plant
+  drank (KC's rule). So every harvest is a choice: coins now, or knowledge. Fruit and herb picks
+  count too (N = their planting water ÷ 3 `[PLACEHOLDER]`, since one planting gives many picks).
+- Coins stay for physical things (seeds, plots, pots, the well, the hive). The well's size
+  upgrade stays a building (coins).
+
+### 📖 Notes on the plot (replaces the basket idea)
+```
+ ┌─────────┐
+ │   🥕    │   +12 🪙   (sell)
+ │ +12 🪙  │   +3 🍯    (flowers, to the bees)
+ │ +6 📖   │   +6 📖    (to the Almanac)
+ └─────────┘
+```
+📖 is a counter like honey (a pill at the top once the Almanac opens). Nothing waits in a basket.
+
+### Chapters and levels [PLACEHOLDER: costs double per level, times grow]
+
+| Lv | 🐝 Bees (🍯 only) | 🌱 Soil (🍯 + 📖) | 💧 Water (🍯 + 📖) | 🌿 Herbs (🍯 + 📖) |
+|---|---|---|---|---|
+| 1 | 🪻 Lavender + 🍀 clover | 🌽 Corn | Bigger batches I | (needs 🌱 2) pots + 🌿 basil |
+| 2 | 🏠 Roomy hive | 🌱 Bigger garden (plots 7–12) | 🪷 Water lily (thirsty flower) | 🌾 Chives |
+| 3 | 🐝 Busy bees | 🫐 Fruit bushes | Bigger batches II | 🍃 Mint |
+| 4 | 🌹 Rose, 🌷 tulip | 🍇 Grapevine (+ 💧 2) | 🍋 Lemon tree (+ 🌱 4) | thyme (once notes exist: more 📖) |
+| 5 | +1 hive room per level from here (parked idea) | 🍒 Cherry, 🍎 apple | Bigger batches III | dill (bees work faster) |
+
+Rough cost per level: 5, 15, 40, 90, 200 🍯 (Bees: double that), plus 0, 20, 60, 150, 400 📖;
+time 5m, 30m, 2h, 6h, 12h. Herbs 1 is meant to land around the end of the first week.
+
+**Bigger batches** (D27's main lever): the well fills in bigger, less frequent batches, a bit
+more water per hour each time, so long crops become the best use of water and checking in less
+often isn't a loss. Example: +5/15m → +12/30m → +30/1h → +80/2h. You choose when to take it
+(it's a level you start), so it never feels taken away.
+
+### Research tab (book)
+```
+📖 The Almanac                                    🍯 42 · 📖 18
+🐝 Bees    Lv 2  → 3: 🐝 Busy bees        40 🍯 · 2h        [Study]
+🌱 Soil    Lv 1  → 2: 🌱 Bigger garden    15 🍯 20 📖 · 30m [Study]
+💧 Water   Lv 0  → 1: 💧 Bigger batches   5 🍯 · 5m         [Study]
+🌿 Herbs   🔒 needs 🌱 Soil 2
+Studying: 🌱 Soil 2 · 12m left
+```
+Elsewhere, locked things say where they come from, as now ("🔒 🌱 Soil 2").
+
+### What moves where (today → v2)
+Lavender → Bees 1; Roomy hive → Bees 2; Busy bees → Bees 3 (the either/or fork is gone: "which
+chapter next" is the choice); Corn → Soil 1 (potato stays free); Bigger garden → Soil 2; Fruit
+bushes → Soil 3; Herb lore 1–3 → Herbs 1–3. Almanac-locked plants get real levels (table).
+
+### Questions for KC
+1. **📖 notes from every harvest** as the second research cost (with a third button), or only
+   from some (e.g., veggies)? And is "water drank" still the right worth?
+2. **Bigger batches as Water lore's job**, chosen by the player? Or should it happen on its own
+   as you level something else?
+3. **Bees chapter costs honey only** (as drafted) or honey + 📖 like the others?
+4. Is the Roomy hive / Busy bees either/or worth keeping as a choice inside a chapter?
+5. Do a 5th chapter later for ☀️ Sunlight, or fold it into the others?
+6. Names: Almanac / chapters / notes / "Study" (names last; fine as placeholders?).
+
+---
+*First draft (2026-12-08), kept for history. Superseded where v2 differs.*
 
 ## The idea (KC, 2026-12-08)
 - **Both:** a few knowledge branches with levels, OGame-style. Levels don't give % bonuses;
