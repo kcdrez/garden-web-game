@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { HIVE, PLANTS, PLOTS_BEFORE_BIGGER_GARDEN, PLOT_UNLOCKS, REFILL_LEVELS, RESEARCH, START, WELL_LEVELS, type PlantDef } from './content';
 import {
   buildHive,
+  buyAndPlant,
   buySeed,
   feedBees,
   harvest,
@@ -153,6 +154,23 @@ describe('well upgrade', () => {
     s = { ...s, well: { ...s.well, level: lvl }, seeds: { ...s.seeds, [big.id]: 1 } };
     s = { ...s, water: { amount: big.waterCost, updatedAt: T0 } };
     expect(plant(s, 0, big.id, T0).ok).toBe(true);
+  });
+});
+
+describe('buy and plant', () => {
+  it('uses a seed you own, else buys one, and buys nothing if it cannot plant', () => {
+    const s0 = newGame(T0);
+    const owned = ok(buyAndPlant(s0, 0, 'radish', T0));
+    expect(owned.seeds.radish).toBe(0);
+    expect(owned.coins).toBe(s0.coins);
+    const rich0 = { ...rich(s0), seeds: { ...s0.seeds, radish: 0 } };
+    const bought = ok(buyAndPlant(rich0, 0, 'carrot', T0));
+    expect(bought.coins).toBe(1000 - PLANTS.carrot.seedPrice);
+    expect(bought.plots[0]?.plant).toBe('carrot');
+    const dry: GameState = { ...rich0, water: { amount: 0, updatedAt: T0 } };
+    const r = buyAndPlant(dry, 0, 'carrot', T0);
+    expect(r.ok).toBe(false);
+    expect(buyAndPlant({ ...s0, coins: 0, seeds: { ...s0.seeds, radish: 0 } }, 0, 'carrot', T0).ok).toBe(false);
   });
 });
 

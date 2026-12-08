@@ -1,10 +1,27 @@
 import { PLANTS, PLANT_IDS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, WELL_LEVELS, type PlantId } from '../game/content';
-import { harvestValue, hasResearched, hiveStatus, isBuilding, researchStatus, plotBuildStatus, plotStatus, refillStatus, settle, waterAt, wellStatus, type GameState } from '../game/state';
+import {
+  harvestValue,
+  hasResearched,
+  hiveMsPerFlower,
+  hiveStatus,
+  isBuilding,
+  plotBuildStatus,
+  plotStatus,
+  refillStatus,
+  researchStatus,
+  settle,
+  waterAt,
+  wellStatus,
+  type GameState,
+} from '../game/state';
+
+export type Tab = 'well' | 'bees' | 'research' | 'shop';
 
 export interface UiState {
   selectedSeed: PlantId;
   speed: number;
   devOpen: boolean;
+  tab: Tab;
 }
 
 export function formatDuration(ms: number): string {
@@ -17,14 +34,19 @@ export function formatDuration(ms: number): string {
   return `${sec}s`;
 }
 
+const bar = (progress: number, cls = '') =>
+  `<div class="bar ${cls}"><div class="bar-fill" style="width:${(progress * 100).toFixed(1)}%"></div></div>`;
+
+const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
+
 function renderPlot(state: GameState, index: number, now: number, ui: UiState): string {
   const status = plotStatus(state.plots[index], now);
   switch (status.kind) {
     case 'empty': {
       const def = PLANTS[ui.selectedSeed];
-      const label = state.seeds[def.id] > 0 ? `Plant ${def.emoji}` : `No ${def.emoji} seeds`;
+      const cost = state.seeds[def.id] > 0 ? '' : `<span class="plot-time">${def.seedPrice} 🪙</span>`;
       return `<button class="plot empty" data-action="plant" data-plot="${index}">
-        <span class="plot-label">${label}</span>
+        <span class="plot-label">Plant ${def.emoji}</span>${cost}
       </button>`;
     }
     case 'growing': {
@@ -33,184 +55,202 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState): 
       return `<div class="plot growing">
         <span class="plot-icon">${icon}</span>
         <span class="plot-label">${def.name}</span>
-        <div class="bar"><div class="bar-fill" style="width:${(status.progress * 100).toFixed(1)}%"></div></div>
+        ${bar(status.progress)}
         <span class="plot-time">${formatDuration(status.remainingMs)}</span>
       </div>`;
     }
     case 'ready': {
       const def = PLANTS[status.plant];
+      // Flowers go to the basket, veggies sell straight away: say which (D17, D20).
+      const label = isFlower(def.id) ? 'Pick → 🧺' : `Harvest · +${harvestValue(def.id)} 🪙`;
       return `<button class="plot ready" data-action="harvest" data-plot="${index}">
         <span class="plot-icon bounce">${def.emoji}</span>
-        <span class="plot-label">Harvest · +${harvestValue(def.id)} 🪙</span>
+        <span class="plot-label">${label}</span>
       </button>`;
     }
   }
 }
 
 export function render(state: GameState, now: number, ui: UiState): string {
-  const water = waterAt(state, now);
+  const s = settle(state, now);
+  const water = waterAt(s, now);
+  const refill = refillStatus(s, now);
+  const well = wellStatus(s, now);
+  const hive = hiveStatus(s, now);
+  const research = researchStatus(s, now);
+  const busy = isBuilding(s);
+  const hiveOpen = hive.kind !== 'locked';
+
+  // ---------- Currency bar ----------
   // A thin bar under the water number shows progress to the next unit (no text, so nothing jumps).
-  const refillMs = refillStatus(state, now).msPerWater;
-  const waterProgress = water.nextInMs === null ? 1 : 1 - water.nextInMs / refillMs;
+  const waterProgress = water.nextInMs === null ? 1 : 1 - water.nextInMs / refill.msPerWater;
   const waterTitle = water.nextInMs === null ? 'The well is full' : `+1 💧 in ${formatDuration(water.nextInMs)}`;
 
-  const unlocked = (id: PlantId) => !PLANTS[id].research || hasResearched(settle(state, now), PLANTS[id].research!);
-  const seeds = PLANT_IDS.filter((id) => unlocked(id) || state.seeds[id] > 0).map((id) => {
-    const def = PLANTS[id];
-    const selected = id === ui.selectedSeed ? ' selected' : '';
-    return `<button class="chip${selected}" data-action="select" data-plant="${id}"
-      title="${def.name}: ${def.waterCost} 💧, grows in ${formatDuration(def.growMs)}">
-      ${def.emoji} × ${state.seeds[id]}
-    </button>`;
-  }).join('');
+  // ---------- Seed bar: pick a seed, then tap a plot (buys one if you have none) ----------
+  const unlocked = (id: PlantId) => !PLANTS[id].research || hasResearched(s, PLANTS[id].research!);
+  const seedBar = PLANT_IDS.filter((id) => unlocked(id) || s.seeds[id] > 0)
+    .map((id) => {
+      const def = PLANTS[id];
+      const owned = s.seeds[id];
+      const tooBig = def.waterCost > water.capacity;
+      const canGet = owned > 0 || (!tooBig && s.coins >= def.seedPrice);
+      const cls = ['chip', id === ui.selectedSeed ? 'selected' : '', canGet ? '' : 'dim'].join(' ');
+      const tag = owned > 0 ? `<span class="badge">${owned}</span>` : `<span class="price">${def.seedPrice}🪙</span>`;
+      const title = `${def.name}: ${def.waterCost} 💧, ${formatDuration(def.growMs)}, sells for ${harvestValue(id)} 🪙${tooBig ? ' (needs a bigger well)' : ''}`;
+      return `<button class="${cls}" data-action="select" data-plant="${id}" title="${title}">${def.emoji}${tag}</button>`;
+    })
+    .join('');
 
-  const shop = PLANT_IDS.map((id) => {
-    const def = PLANTS[id];
-    const tooBig = def.waterCost > water.capacity;
-    const locked = !unlocked(id);
-    const disabled = locked || tooBig || state.coins < def.seedPrice ? ' disabled' : '';
-    const buyLabel = locked
-      ? `Research ${RESEARCH[def.research!].name} 🔬`
-      : tooBig
-        ? `Needs a bigger well (${def.waterCost} 💧)`
-        : `Buy seed · ${def.seedPrice} 🪙`;
-    return `<div class="row">
-      <span class="stack">${def.emoji} ${def.name}
-        <span class="muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · sells for ${harvestValue(id)} 🪙</span></span>
-      ${state.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">Return · +${def.seedPrice} 🪙</button>` : ''}
-      <button data-action="buy" data-plant="${id}"${disabled}>${buyLabel}</button>
-    </div>`;
-  }).join('');
-
-  const well = wellStatus(state, now);
-  const refill = refillStatus(state, now);
-  const settled = settle(state, now);
-  const busy = isBuilding(settled);
-  const upgradingRow = (title: string, progress: number, remainingMs: number) =>
-    `<div class="stack">${title}
-       <div class="bar wide"><div class="bar-fill" style="width:${(progress * 100).toFixed(1)}%"></div></div>
-       <span class="muted">Upgrading… ${formatDuration(remainingMs)} left</span></div>`;
-  const sizeRow =
-    well.kind === 'upgrading'
-      ? upgradingRow(`Size: ${WELL_LEVELS[well.level].capacity} → ${WELL_LEVELS[well.level + 1].capacity} 💧`, well.progress, well.remainingMs)
-      : well.next
-        ? `<div class="row">
-             <span class="stack">Size: holds ${WELL_LEVELS[well.level].capacity} 💧
-               <span class="muted">Next: ${WELL_LEVELS[well.next.level].capacity} 💧 · builds in ${formatDuration(well.next.buildMs)}</span></span>
-             <button data-action="upgrade-well"${busy || state.coins < well.next.cost ? ' disabled' : ''}>${busy ? 'Builder busy' : `Upgrade · ${well.next.cost} 🪙`}</button>
-           </div>`
-        : `<p>Size: holds ${WELL_LEVELS[well.level].capacity} 💧 (max)</p>`;
-  // The refill path costs honey, so it appears once the hive is built (D21).
-  const refillRow = !settled.hive.built
-    ? ''
-    : refill.kind === 'upgrading'
-      ? upgradingRow(`Refill: +1 💧 every ${formatDuration(refill.msPerWater)} → ${formatDuration(REFILL_LEVELS[refill.level + 1].msPerWater)}`, refill.progress, refill.remainingMs)
-      : refill.next
-        ? `<div class="row">
-             <span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)}
-               <span class="muted">Next: every ${formatDuration(refill.next.msPerWater)} · builds in ${formatDuration(refill.next.buildMs)}</span></span>
-             <button data-action="upgrade-refill"${busy || state.coins < refill.next.cost || state.honey < refill.next.honey ? ' disabled' : ''}>${busy ? 'Builder busy' : `Upgrade · ${refill.next.cost} 🪙 ${refill.next.honey} 🍯`}</button>
-           </div>`
-        : `<p>Refill: +1 💧 every ${formatDuration(refill.msPerWater)} (max)</p>`;
-  const wellBody = sizeRow + refillRow;
-
-  const plotBuild = plotBuildStatus(state, now);
+  // ---------- Plots ----------
+  const plotBuild = plotBuildStatus(s, now);
   const lockedPlot =
     plotBuild.kind === 'building'
       ? `<div class="plot locked">
           <span class="plot-icon">🛠️</span>
-          <span class="plot-label">Building…</span>
-          <div class="bar"><div class="bar-fill" style="width:${(plotBuild.progress * 100).toFixed(1)}%"></div></div>
+          ${bar(plotBuild.progress)}
           <span class="plot-time">${formatDuration(plotBuild.remainingMs)}</span>
         </div>`
       : plotBuild.next === null
         ? plotBuild.needsResearch
           ? `<div class="plot locked"><span class="plot-icon">🔬</span>
-              <span class="plot-label">Research ${RESEARCH[plotBuild.needsResearch].name}</span></div>`
+              <span class="plot-label">${RESEARCH[plotBuild.needsResearch].name}</span></div>`
           : ''
-        : `<button class="plot locked" data-action="unlock-plot"${busy || state.coins < plotBuild.next.cost ? ' disabled' : ''}>
-          <span class="plot-icon">🔒</span>
-          <span class="plot-label">${busy ? 'Builder busy' : `Unlock · ${plotBuild.next.cost} 🪙`}</span>
-          <span class="plot-time">builds in ${formatDuration(plotBuild.next.buildMs)}</span>
+        : `<button class="plot locked" data-action="unlock-plot"${busy || s.coins < plotBuild.next.cost ? ' disabled' : ''}>
+          <span class="plot-icon">${busy ? '🔨' : '🔒'}</span>
+          <span class="plot-label">${plotBuild.next.cost} 🪙</span>
+          <span class="plot-time">${formatDuration(plotBuild.next.buildMs)}</span>
         </button>`;
 
-  // Flower basket: sell or give to the bees (D20).
-  const hive = hiveStatus(state, now);
+  // ---------- Basket strip: where picked flowers wait (D20) ----------
   const hiveRoom = hive.kind === 'built' ? hive.capacity - hive.queue.length : 0;
-  const flowers = PLANT_IDS.filter((id) => state.basket[id] > 0);
+  const flowers = PLANT_IDS.filter((id) => s.basket[id] > 0);
   const basket = flowers.length
-    ? `<section><h2>🧺 Basket</h2>${flowers
+    ? `<div class="basket"><span class="basket-icon">🧺</span>${flowers
         .map((id) => {
           const def = PLANTS[id];
-          const n = state.basket[id];
-          const feed = hive.kind === 'built'
-            ? `<button data-action="feed" data-plant="${id}" data-qty="${Math.min(n, hiveRoom)}"${hiveRoom ? '' : ' disabled'}>
-                 ${hiveRoom ? `Give ${Math.min(n, hiveRoom)} to bees` : 'Hive full'}</button>`
-            : '';
-          return `<div class="row">
-            <span class="stack">${def.emoji} × ${n}<span class="muted">${def.sellPrice} 🪙 or ${def.honey} 🍯 each</span></span>
-            <button data-action="sell-flowers" data-plant="${id}" data-qty="${n}">Sell · +${n * def.sellPrice} 🪙</button>
-            ${feed}
-          </div>`;
+          const n = s.basket[id];
+          const give = Math.min(n, hiveRoom);
+          const feed =
+            hive.kind === 'built'
+              ? `<button data-action="feed" data-plant="${id}" data-qty="${give}"${give ? '' : ' disabled'} title="${give ? `${give * (def.honey ?? 0)} 🍯 when the bees are done` : 'The hive is full'}">🐝 ${give ? `Give ${give}` : 'Full'}</button>`
+              : '';
+          return `<span class="basket-item">${def.emoji}<span class="badge">${n}</span>
+            <button data-action="sell-flowers" data-plant="${id}" data-qty="${n}">Sell · +${n * def.sellPrice} 🪙</button>${feed}</span>`;
         })
-        .join('')}</section>`
+        .join('')}</div>`
     : '';
 
-  const hiveBody = (() => {
+  // ---------- Tabs ----------
+  const tabs: { id: Tab; label: string; show: boolean }[] = [
+    { id: 'well', label: '🪣 Well', show: true },
+    { id: 'bees', label: '🐝 Bees', show: hiveOpen },
+    { id: 'research', label: '🔬 Research', show: hiveOpen },
+    { id: 'shop', label: '🛒 Shop', show: true },
+  ];
+  const tab = tabs.find((t) => t.id === ui.tab && t.show) ? ui.tab : 'well';
+  const tabBar = tabs
+    .filter((t) => t.show)
+    .map((t) => `<button class="tab${t.id === tab ? ' selected' : ''}" data-action="tab" data-tab="${t.id}">${t.label}</button>`)
+    .join('');
+
+  const upgradeButton = (action: string, cost: string, affordable: boolean) =>
+    `<button data-action="${action}"${busy || !affordable ? ' disabled' : ''}>${busy ? '🔨 Busy' : cost}</button>`;
+  const upgrading = (progress: number, remainingMs: number) =>
+    `${bar(progress, 'wide')}<span class="muted">🔨 ${formatDuration(remainingMs)}</span>`;
+
+  const wellTab = () => {
+    const size =
+      well.kind === 'upgrading'
+        ? `<div class="row"><span class="stack">Size: ${WELL_LEVELS[well.level].capacity} → ${WELL_LEVELS[well.level + 1].capacity} 💧
+             ${upgrading(well.progress, well.remainingMs)}</span></div>`
+        : well.next
+          ? `<div class="row"><span class="stack">Size: ${WELL_LEVELS[well.level].capacity} 💧
+               <span class="muted">→ ${WELL_LEVELS[well.next.level].capacity} 💧 · ${formatDuration(well.next.buildMs)}</span></span>
+               ${upgradeButton('upgrade-well', `${well.next.cost} 🪙`, s.coins >= well.next.cost)}</div>`
+          : `<div class="row"><span class="stack">Size: ${WELL_LEVELS[well.level].capacity} 💧 <span class="muted">max</span></span></div>`;
+    // The refill path costs honey, so it appears once the hive is built (D21).
+    const speed = !s.hive.built
+      ? ''
+      : refill.kind === 'upgrading'
+        ? `<div class="row"><span class="stack">Refill: every ${formatDuration(refill.msPerWater)} → ${formatDuration(REFILL_LEVELS[refill.level + 1].msPerWater)}
+             ${upgrading(refill.progress, refill.remainingMs)}</span></div>`
+        : refill.next
+          ? `<div class="row"><span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)}
+               <span class="muted">→ every ${formatDuration(refill.next.msPerWater)} · ${formatDuration(refill.next.buildMs)}</span></span>
+               ${upgradeButton('upgrade-refill', `${refill.next.cost} 🪙 ${refill.next.honey} 🍯`, s.coins >= refill.next.cost && s.honey >= refill.next.honey)}</div>`
+          : `<div class="row"><span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)} <span class="muted">max</span></span></div>`;
+    return size + speed;
+  };
+
+  const beesTab = () => {
     switch (hive.kind) {
       case 'locked':
-        return `<p class="muted">Unlocks after your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest.</p>`;
+        return '';
       case 'available':
-        return `<div class="row"><span class="stack">Bees turn flowers into honey
-            <span class="muted">builds in ${formatDuration(hive.buildMs)}</span></span>
-          <button data-action="build-hive"${busy || state.coins < hive.cost ? ' disabled' : ''}>${busy ? 'Builder busy' : `Build · ${hive.cost} 🪙`}</button></div>`;
+        return `<div class="row"><span class="stack">Beehive <span class="muted">Bees turn flowers into 🍯 · ${formatDuration(hive.buildMs)}</span></span>
+          ${upgradeButton('build-hive', `${hive.cost} 🪙`, s.coins >= hive.cost)}</div>`;
       case 'building':
-        return `<p>Building…</p><div class="bar wide"><div class="bar-fill" style="width:${(hive.progress * 100).toFixed(1)}%"></div></div>
-          <p class="muted">${formatDuration(hive.remainingMs)} left</p>`;
+        return `<div class="row"><span class="stack">Beehive ${upgrading(hive.progress, hive.remainingMs)}</span></div>`;
       case 'built': {
-        const slots = Array.from({ length: hive.capacity }, (_, i) => (hive.queue[i] ? PLANTS[hive.queue[i]].emoji : '·')).join(' ');
-        return `<p class="hive-slots">${slots}</p>
-          <p class="muted">${hive.nextHoneyInMs === null ? 'Idle: give the bees some flowers.' : `Next 🍯 in ${formatDuration(hive.nextHoneyInMs)}`}</p>`;
+        // One slot per flower the hive holds; the first is being turned into honey.
+        const slots = Array.from({ length: hive.capacity }, (_, i) => {
+          const id = hive.queue[i];
+          if (!id) return `<span class="slot empty"></span>`;
+          const working = i === 0 && hive.nextHoneyInMs !== null;
+          const progress = working ? 1 - hive.nextHoneyInMs! / hiveMsPerFlower(s) : 0;
+          return `<span class="slot${working ? ' working' : ''}" title="${PLANTS[id].honey} 🍯">${PLANTS[id].emoji}${working ? bar(progress) : ''}</span>`;
+        }).join('');
+        return `<div class="hive${hive.queue.length ? '' : ' idle'}"><span class="hive-icon">🐝</span>${slots}</div>`;
       }
     }
-  })();
+  };
 
-  // Research (D20, D22): its own slot, paid in honey. Shown once the hive is unlocked.
-  const research = researchStatus(state, now);
-  const researchBody =
-    hive.kind === 'locked'
-      ? ''
-      : `<section><h2>🔬 Research</h2>
-        ${
-          research.current
-            ? `<p>${RESEARCH[research.current.id].emoji} ${RESEARCH[research.current.id].name}</p>
-               <div class="bar wide"><div class="bar-fill" style="width:${(research.current.progress * 100).toFixed(1)}%"></div></div>
-               <p class="muted">${formatDuration(research.current.remainingMs)} left</p>`
-            : ''
-        }
-        ${research.items
-          .filter((i) => i.status !== 'researching')
-          .map(({ id, status }) => {
-            const def = RESEARCH[id];
-            const right =
-              status === 'done'
-                ? '<span class="muted">✓ Done</span>'
-                : status === 'locked'
-                  ? `<span class="muted">🔒 after ${def.after.map((a) => RESEARCH[a].name).join(' or ')}</span>`
-                  : `<button data-action="research" data-research="${id}"${research.current || state.honey < def.cost ? ' disabled' : ''}>
-                      ${research.current ? 'Researching…' : `Start · ${def.cost} 🍯`}</button>`;
-            return `<div class="row${status === 'done' ? ' done' : ''}">
-              <span class="stack">${def.emoji} ${def.name}
-                <span class="muted">${def.description}${status === 'available' ? ` · ${formatDuration(def.durationMs)}` : ''}</span></span>
-              ${right}
-            </div>`;
-          })
-          .join('')}
-        ${RESEARCH_COMING_LATER.map((t) => `<div class="row done"><span class="stack">${t}<span class="muted">Coming later</span></span></div>`).join('')}
-      </section>`;
+  const researchTab = () => {
+    const done = research.items.filter((i) => i.status === 'done');
+    const current = research.current
+      ? `<div class="row"><span class="stack">${RESEARCH[research.current.id].emoji} ${RESEARCH[research.current.id].name}
+           ${bar(research.current.progress, 'wide')}<span class="muted">🔬 ${formatDuration(research.current.remainingMs)}</span></span></div>`
+      : '';
+    const available = research.items
+      .filter((i) => i.status === 'available')
+      .map(({ id }) => {
+        const def = RESEARCH[id];
+        return `<div class="row"><span class="stack">${def.emoji} ${def.name}
+            <span class="muted">${def.description} · ${formatDuration(def.durationMs)}</span></span>
+          <button data-action="research" data-research="${id}"${research.current || s.honey < def.cost ? ' disabled' : ''}>${def.cost} 🍯</button></div>`;
+      })
+      .join('');
+    const locked = research.items
+      .filter((i) => i.status === 'locked')
+      .map(({ id }) => `<div class="row locked" title="After ${RESEARCH[id].after.map((a) => RESEARCH[a].name).join(' or ')}">🔒 ${RESEARCH[id].emoji} ${RESEARCH[id].name}</div>`)
+      .join('');
+    const later = RESEARCH_COMING_LATER.map((t) => `<div class="row locked">${t} <span class="muted">· later</span></div>`).join('');
+    const doneLine = done.length
+      ? `<div class="row locked" title="${done.map((i) => RESEARCH[i.id].name).join(', ')}">✓ ${done.map((i) => RESEARCH[i.id].emoji).join(' ')}</div>`
+      : '';
+    return current + available + locked + later + doneLine;
+  };
 
-  const speedBtn = (s: number) =>
-    `<button class="${ui.speed === s ? 'selected' : ''}" data-action="speed" data-speed="${s}">${s}×</button>`;
+  const shopTab = () =>
+    PLANT_IDS.filter((id) => unlocked(id) || s.seeds[id] > 0)
+      .map((id) => {
+        const def = PLANTS[id];
+        const tooBig = def.waterCost > water.capacity;
+        return `<div class="shop-row${tooBig ? ' locked' : ''}">
+          <span class="shop-name">${def.emoji} ${def.name}${s.seeds[id] > 0 ? ` <span class="badge">${s.seeds[id]}</span>` : ''}</span>
+          <span class="shop-buttons">
+            ${s.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">↩ +${def.seedPrice}</button>` : ''}
+            <button data-action="buy" data-plant="${id}"${tooBig || s.coins < def.seedPrice ? ' disabled' : ''}>${def.seedPrice} 🪙</button>
+          </span>
+          <span class="shop-stats muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · ${harvestValue(id)} 🪙${tooBig ? ' · needs a bigger well' : ''}</span>
+        </div>`;
+      })
+      .join('');
+
+  const tabBody = { well: wellTab, bees: beesTab, research: researchTab, shop: shopTab }[tab]();
+
+  const speedBtn = (x: number) =>
+    `<button class="${ui.speed === x ? 'selected' : ''}" data-action="speed" data-speed="${x}">${x}×</button>`;
 
   return `
     <header>
@@ -218,26 +258,21 @@ export function render(state: GameState, now: number, ui: UiState): string {
       <div class="resources">
         <span class="res water" title="${waterTitle}">💧 <span class="num">${water.amount}/${water.capacity}</span>
           <span class="res-bar"><span style="width:${(waterProgress * 100).toFixed(1)}%"></span></span></span>
-        <span class="res" title="Coins">🪙 <span class="num">${state.coins}</span></span>
-        ${hive.kind !== 'locked' || state.honey > 0 ? `<span class="res" title="Honey">🍯 <span class="num">${state.honey}</span></span>` : ''}
+        <span class="res" title="Coins">🪙 <span class="num">${s.coins}</span></span>
+        ${hiveOpen || s.honey > 0 ? `<span class="res" title="Honey">🍯 <span class="num">${s.honey}</span></span>` : ''}
       </div>
     </header>
 
     <main>
       <section class="garden">
-        <div class="section-head">
-          <h2>Garden</h2>
-          <div class="seeds"><span class="muted">Planting:</span> ${seeds}</div>
-        </div>
-        <div class="plots">${state.plots.map((_, i) => renderPlot(state, i, now, ui)).join('')}${lockedPlot}</div>
+        <div class="seeds">${seedBar}</div>
+        <div class="plots">${s.plots.map((_, i) => renderPlot(s, i, now, ui)).join('')}${lockedPlot}</div>
+        ${basket}
       </section>
 
       <aside>
-        <section><h2>🪣 Well</h2>${wellBody}</section>
-        ${basket}
-        <section><h2>🐝 Beehive</h2>${hiveBody}</section>
-        ${researchBody}
-        <section><h2>🛒 Seed shop</h2>${shop}</section>
+        <nav class="tabs">${tabBar}</nav>
+        <section class="tab-body">${tabBody}</section>
       </aside>
     </main>
 

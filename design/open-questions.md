@@ -104,6 +104,14 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
     refills faster. Refill speeds 3m → 45s over 8 levels [PLACEHOLDER: numbers].
   - **Later: a themed tech tree.** Knowledge branches like "ground knowledge", "bee knowledge",
     "water knowledge", with unlocks needing combinations (e.g. plots 7–12 need ground 1 + water 1).
+- **D23: UI layout (KC, 2026-12-08).** (A) The garden is always visible; Well / Bees / Research /
+  Shop sit in tabs beside it (below it on a phone). Rejected: a bottom tab bar with the garden as
+  one tab (hides the garden); the well and hive as objects in the scene with drawers (better once
+  there's real art; A converts to it). The seed bar buys and plants in one click (a seed you own is
+  used first). Picked flowers wait in a basket strip under the plots, where you sell them or give
+  them to the bees. Show state visually instead of with helper text.
+  - **Revisit:** flowers going to the basket while veggies sell straight away is still confusing
+    (#22). The basket strip is a stopgap.
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
   only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.

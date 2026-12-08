@@ -327,6 +327,18 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   };
 }
 
+/**
+ * Plant from the seed bar: use a seed you own, or buy one and plant it in the same click (UI
+ * decision, 2026-12-08). Nothing is bought if it can't be planted.
+ */
+export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantId, now: number): Result {
+  const s = settle(state, now);
+  if (s.seeds[plantId] > 0) return plant(s, plotIndex, plantId, now);
+  const bought = buySeed(s, plantId, now);
+  if (!bought.ok) return bought;
+  return plant(bought.state, plotIndex, plantId, now);
+}
+
 export function harvest(state: GameState, plotIndex: number, now: number): Result {
   const s = settle(state, now);
   const status = plotStatus(s.plots[plotIndex] ?? null, now);

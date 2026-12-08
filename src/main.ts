@@ -1,14 +1,19 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type ResearchId } from './game/content';
-import { buildHive, buySeed, feedBees, harvest, harvestValue, plant, sellFlowers, sellSeed, settle, startResearch, unlockPlot, upgradeRefill, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buyAndPlant, buySeed, feedBees, harvest, harvestValue, sellFlowers, sellSeed, settle, startResearch, unlockPlot, upgradeRefill, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
-import { render, type UiState } from './ui/render';
+import { render, type Tab, type UiState } from './ui/render';
 
 const root = document.getElementById('app')!;
 
 let state: GameState = loadGame(gameNow());
-const ui: UiState = { selectedSeed: 'radish', speed: getSpeed(), devOpen: localStorage.getItem('garden.devOpen') === '1' };
+const ui: UiState = {
+  selectedSeed: 'radish',
+  speed: getSpeed(),
+  devOpen: localStorage.getItem('garden.devOpen') === '1',
+  tab: (localStorage.getItem('garden.tab') as Tab | null) ?? 'well',
+};
 
 // Messages pop up near the bottom and fade. The toast lives outside the redrawn area so the
 // once-a-second redraw doesn't restart its animation.
@@ -61,14 +66,14 @@ root.addEventListener('pointerdown', (e) => {
       if (isPlant(plantId)) ui.selectedSeed = plantId;
       break;
     case 'plant':
-      apply(plant(state, Number(plot), ui.selectedSeed, now), `Planted ${PLANTS[ui.selectedSeed].name}.`);
+      apply(buyAndPlant(state, Number(plot), ui.selectedSeed, now), '');
       break;
     case 'harvest': {
       const p = state.plots[Number(plot)];
       const flower = p && PLANTS[p.plant].honey !== undefined;
       apply(
         harvest(state, Number(plot), now),
-        p ? (flower ? `Harvested ${PLANTS[p.plant].emoji} into the basket.` : `Harvested ${PLANTS[p.plant].emoji}: +${harvestValue(p.plant)} 🪙`) : '',
+        p ? (flower ? `${PLANTS[p.plant].emoji} → 🧺` : `+${harvestValue(p.plant)} 🪙`) : '',
       );
       break;
     }
@@ -114,6 +119,10 @@ root.addEventListener('pointerdown', (e) => {
     case 'give':
       state = { ...state, coins: state.coins + Number(el.dataset.coins ?? 0), honey: state.honey + Number(el.dataset.honey ?? 0) };
       saveGame(state);
+      break;
+    case 'tab':
+      ui.tab = el.dataset.tab as Tab;
+      localStorage.setItem('garden.tab', ui.tab);
       break;
     case 'dev-toggle':
       ui.devOpen = !ui.devOpen;
