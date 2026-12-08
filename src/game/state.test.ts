@@ -29,10 +29,10 @@ const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
 const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity);
 
 describe('starting state', () => {
-  it('starts with one plot, a full well and one radish seed', () => {
+  it('starts with one plot, the starting water and one radish seed', () => {
     const s = newGame(T0);
     expect(s.plots).toHaveLength(START.plots);
-    expect(waterAt(s, T0)).toMatchObject({ amount: L0.capacity, nextInMs: null });
+    expect(waterAt(s, T0).amount).toBe(Math.min(START.water, L0.capacity));
     expect(s.seeds.radish).toBe(1);
   });
 
@@ -46,7 +46,7 @@ describe('planting and growing', () => {
   it('spends a seed and water, then grows over real time', () => {
     const s = ok(plant(newGame(T0), 0, 'radish', T0));
     expect(s.seeds.radish).toBe(0);
-    expect(waterAt(s, T0).amount).toBe(L0.capacity - PLANTS.radish.waterCost);
+    expect(waterAt(s, T0).amount).toBe(waterAt(newGame(T0), T0).amount - PLANTS.radish.waterCost);
     expect(plotStatus(s.plots[0], T0 + PLANTS.radish.growMs / 2)).toMatchObject({ kind: 'growing', progress: 0.5 });
     expect(plotStatus(s.plots[0], T0 + PLANTS.radish.growMs).kind).toBe('ready');
   });
@@ -88,7 +88,7 @@ describe('well refill', () => {
     const s: GameState = { ...newGame(T0), water: { amount: 0, updatedAt: T0 } };
     expect(waterAt(s, T0 + L0.msPerWater - 1).amount).toBe(0);
     expect(waterAt(s, T0 + L0.msPerWater).amount).toBe(1);
-    expect(waterAt(s, T0 + 100 * L0.msPerWater)).toMatchObject({ amount: L0.capacity, nextInMs: null });
+    expect(waterAt(s, T0 + (L0.capacity + 1) * L0.msPerWater)).toMatchObject({ amount: L0.capacity, nextInMs: null });
   });
 
   it('keeps partial refill progress when water is spent', () => {
@@ -102,7 +102,8 @@ describe('well refill', () => {
 
   it('starts refilling from the moment a full well is used', () => {
     const now = T0 + 50 * L0.msPerWater;
-    const after = ok(plant(newGame(T0), 0, 'radish', now));
+    const full: GameState = { ...newGame(T0), water: { amount: L0.capacity, updatedAt: T0 } };
+    const after = ok(plant(full, 0, 'radish', now));
     expect(waterAt(after, now + L0.msPerWater - 1).amount).toBe(L0.capacity - 1);
     expect(waterAt(after, now + L0.msPerWater).amount).toBe(L0.capacity);
   });

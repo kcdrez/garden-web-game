@@ -31,7 +31,7 @@ export function newGame(now: number): GameState {
   return {
     version: 5,
     coins: START.coins,
-    water: { amount: WELL_LEVELS[0].capacity, updatedAt: now },
+    water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
     well: { level: 0, upgradeStartedAt: null },
     plotBuildStartedAt: null,
     seeds: { ...counts(0), ...START.seeds },

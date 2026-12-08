@@ -168,3 +168,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       everyone. Guard: the best crop should depend on how you play (active: fast crops earn more
       per minute; leaving: long crops earn far more per water). Master gardener nudge stays an
       option for later.
+19. **Play-style balance (tuning pass 2026-12-08, `npm run sim -- styles`).** Targets (KC): after a
+    day, vs. checking in hourly: every 5 min ≈ 1.3–1.5×, every 3 h ≈ 0.8×, every 8 h ≈ 0.6×.
+    Changes made: one shared build slot; the well starts with 24 water but holds 160 (~8 h of
+    refill); upgrades mainly add capacity; coins per water roughly flat across crops; two long
+    placeholder crops (melon 1 h, potato 8 h; potato needs a bigger well); cheaper, slower builds;
+    longer level tables. First session unchanged (pumpkin at 2:31, ends 4:55 with it growing).
+    Findings:
+    - Results swing more with the simulated player's strategy than with the numbers, so the
+      ratios can't be pinned down by simulation yet. Real play is the better test now.
+    - Structural: with one build slot, activity only pays while builds are shorter than the time
+      between check-ins (roughly the first day). Later everyone is limited by build time.
+    - Players away for hours are limited by plots, not water: they need big long crops (added)
+      and get one build per visit.
+    - Possible levers if play confirms the gaps: a short build queue (helps absent players),
+      the beehive track (B, a lasting edge for active players).

@@ -43,8 +43,16 @@ type Action = { label: string; result: Result; earned?: number; buildMs?: number
 const stats = { earned: 0, buildMs: 0, builds: 0, sessions: 0, activeMs: 0, endless: 0 };
 const resetStats = () => Object.assign(stats, { earned: 0, buildMs: 0, builds: 0, sessions: 0, activeMs: 0, endless: 0 });
 
-/** The first action the player would take now, or null if there's nothing to do. */
-function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | null {
+/** Coins per water for one planting (after the seed price). */
+const perWater = (id: PlantId) => (PLANTS[id].yield * PLANTS[id].sellPrice - PLANTS[id].seedPrice) / PLANTS[id].waterCost;
+
+/**
+ * The first action the player would take now, or null if there's nothing to do.
+ * Without `horizonMs` the player is eager: plants the newest seed it can.
+ * With `horizonMs` (time until its next check-in) it's smart: plants the crop with the best
+ * coins per water that will be ready by then, and saves water rather than plant a worse crop.
+ */
+function nextAction(s: GameState, now: number, allowed: PlantId[], horizonMs?: number): Action | null {
   const readyIdx = s.plots.findIndex((p) => plotStatus(p, now).kind === 'ready');
   if (readyIdx >= 0) {
     const id = s.plots[readyIdx]!.plant;
@@ -52,10 +60,42 @@ function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | nul
     return { label: `harvest ${PLANTS[id].name} (+${value})`, result: harvest(s, readyIdx, now), earned: value };
   }
 
-  const up = upgradeWell(s, now);
-  if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up, buildMs: WELL_LEVELS[s.well.level + 1].buildMs };
+  // The eager player builds before planting; the smart one plants first (seeds before builds).
+  const build = (): Action | null => {
+    const up = upgradeWell(s, now);
+    if (up.ok) return { label: `UPGRADE WELL → level ${s.well.level + 2}`, result: up, buildMs: WELL_LEVELS[s.well.level + 1].buildMs };
+    return null;
+  };
+  if (horizonMs === undefined) {
+    const b = build();
+    if (b) return b;
+  }
   const free = s.plots.indexOf(null);
-  if (free >= 0) {
+  if (free >= 0 && horizonMs !== undefined) {
+    // Ready by the next check-in, affordable, and fits the well.
+    const w = waterAt(s, now);
+    const eligible = allowed
+      .filter((id) => PLANTS[id].growMs <= Math.max(horizonMs, PLANTS.radish.growMs) && PLANTS[id].waterCost <= w.capacity)
+      .filter((id) => s.seeds[id] > 0 || s.coins >= PLANTS[id].seedPrice);
+    // Plots or water, whichever is scarcer: with water to spare per free plot, plant the crop that
+    // earns the most per planting; otherwise the one that earns the most per water.
+    const freePlots = s.plots.filter((p) => p === null).length;
+    const waterPerPlot = w.amount / freePlots;
+    const profit = (id: PlantId) => PLANTS[id].yield * PLANTS[id].sellPrice - PLANTS[id].seedPrice;
+    const fits = eligible.filter((id) => PLANTS[id].waterCost <= waterPerPlot);
+    const best = fits.length
+      ? fits.sort((a, b) => profit(b) - profit(a))[0]
+      : eligible.sort((a, b) => perWater(b) - perWater(a))[0];
+    if (best) {
+      if (s.seeds[best] > 0) {
+        const r = plant(s, free, best, now);
+        if (r.ok) return { label: `plant ${PLANTS[best].name}`, result: r };
+      } else {
+        const b = buySeed(s, best, now);
+        if (b.ok && plant(b.state, free, best, now).ok) return { label: `buy ${PLANTS[best].name} seed`, result: b };
+      }
+    }
+  } else if (free >= 0) {
     // Newest seed first; fall back to cheaper ones.
     for (const id of [...allowed].reverse()) {
       if (s.seeds[id] > 0) {
@@ -66,6 +106,10 @@ function nextAction(s: GameState, now: number, allowed: PlantId[]): Action | nul
         if (b.ok && plant(b.state, free, id, now).ok) return { label: `buy ${PLANTS[id].name} seed`, result: b };
       }
     }
+  }
+  if (horizonMs !== undefined) {
+    const b = build();
+    if (b) return b;
   }
   const unlock = unlockPlot(s, now);
   if (unlock.ok) return { label: `BUILD PLOT ${s.plots.length + 1}`, result: unlock, buildMs: PLOT_UNLOCKS[s.plots.length - START.plots].buildMs };
@@ -89,7 +133,7 @@ function nextEvent(s: GameState, now: number): number | null {
 }
 
 /** Play one session from `now` until idle. Returns the end time. */
-function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quiet = false) {
+function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quiet = false, horizonMs?: number) {
   const startAt = st.now;
   let lastActionAt = st.now;
   const waits: { ms: number; at: number }[] = [];
@@ -101,7 +145,7 @@ function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quie
       break;
     }
     st.s = settle(st.s, st.now); // apply finished builds so new plots are visible
-    const a = nextAction(st.s, st.now, allowed);
+    const a = nextAction(st.s, st.now, allowed, horizonMs);
     if (a && a.result.ok) {
       const waited = st.now - lastActionAt;
       if (waited >= 1000) waits.push({ ms: waited, at: st.now });
@@ -173,7 +217,7 @@ function profile(name: string, everyMin: number, forMin: number) {
   let next = everyMin * 60_000;
   while (next <= forMin * 60_000) {
     if (st.now < next) st.now = next;
-    playSession(st, PLANT_IDS, true);
+    playSession(st, PLANT_IDS, true, everyMin * 60_000);
     next += everyMin * 60_000;
   }
   st.now = Math.max(st.now, forMin * 60_000);
@@ -188,13 +232,14 @@ function profile(name: string, everyMin: number, forMin: number) {
     well: s.well.level + 1,
     plots: s.plots.length,
     builds: stats.builds,
+    levels: s.well.level + s.plots.length - START.plots,
     slotUse: `${Math.round(slotUse * 100)}%`,
     endless: stats.endless,
   };
 }
 
 function compare(forMin: number, styles: [string, number][]) {
-  console.log(`\n=== After ${forMin >= 60 ? `${forMin / 60} h` : `${forMin} min`} ===`);
+  console.log(`\n=== After ${forMin >= 24 * 60 ? `${forMin / 1440} day(s)` : forMin >= 60 ? `${forMin / 60} h` : `${forMin} min`} ===`);
   console.table(styles.map(([n, every]) => profile(n, every, forMin)));
 }
 
@@ -208,6 +253,7 @@ if (process.argv[2] === 'styles') {
   compare(120, styles);
   compare(8 * 60, styles);
   compare(24 * 60, [...styles, ['every 8 hours', 480]]);
+  compare(7 * 24 * 60, [...styles, ['every 8 hours', 480]]);
   process.exit(0);
 }
 
