@@ -14,6 +14,7 @@ import {
   plant,
   isStuck,
   plotStatus,
+  removePlant,
   sellSeed,
   unlockPlot,
   upgradeWell,
@@ -275,6 +276,41 @@ describe('harvest: sell or give to the bees', () => {
     const hived: GameState = { ...newGame(T0), hive: { built: true, buildStartedAt: null, queue: [], since: T0 } };
     expect(harvest(ripe(hived, T0, 'carrot'), 0, T0, 'bees').ok).toBe(false);
     expect(harvest(ripe(hived, T0), 0, T0, 'bees').ok).toBe(true);
+  });
+});
+
+describe('fruit plants', () => {
+  const F = PLANTS.strawberry;
+  const planted = (): GameState => ok(buyAndPlant({ ...rich(newGame(T0)), water: { amount: 100, updatedAt: T0 } }, 0, 'strawberry', T0));
+
+  it('fruits after its first wait, stays after picking, and fruits again with no seed or water', () => {
+    let s = planted();
+    expect(plotStatus(s.plots[0], T0 + F.growMs - 1).kind).toBe('growing');
+    s = ok(harvest(s, 0, T0 + F.growMs));
+    expect(s.coins).toBe(1000 - F.seedPrice + F.sellPrice);
+    expect(s.plots[0]).toMatchObject({ plant: 'strawberry', picks: 1 });
+    const water = waterAt(s, T0 + F.growMs).amount;
+    const t2 = T0 + F.growMs + F.regrowMs!;
+    expect(plotStatus(s.plots[0], t2 - 1).kind).toBe('growing');
+    s = ok(harvest(s, 0, t2));
+    expect(s.coins).toBe(1000 - F.seedPrice + 2 * F.sellPrice);
+    expect(waterAt(s, t2).amount).toBeGreaterThanOrEqual(water); // picking costs no water
+  });
+
+  it('waits with one fruit ready (no pile-up while you are away)', () => {
+    const s = planted();
+    const late = T0 + F.growMs + 10 * F.regrowMs!;
+    const after = ok(harvest(s, 0, late));
+    expect(after.coins).toBe(1000 - F.seedPrice + F.sellPrice);
+    expect(plotStatus(after.plots[0], late + 1).kind).toBe('growing');
+  });
+
+  it('can be dug up to free the plot, but not if that leaves you stuck', () => {
+    const s = planted();
+    expect(ok(removePlant(s, 0, T0 + 1)).plots[0]).toBeNull();
+    const broke: GameState = { ...s, coins: 0, seeds: { ...s.seeds, radish: 0 } };
+    expect(removePlant(broke, 0, T0 + 1).ok).toBe(false);
+    expect(removePlant(ok(plant(newGame(T0), 0, 'radish', T0)), 0, T0).ok).toBe(false); // only fruit plants
   });
 });
 

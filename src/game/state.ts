@@ -20,11 +20,14 @@ import {
 
 export interface Plot {
   plant: PlantId;
+  /** When it was planted, or for a fruit plant, when it was last picked. */
   plantedAt: number;
+  /** Fruit plants: times picked so far (after the first, the regrow time applies). */
+  picks?: number;
 }
 
 export interface GameState {
-  version: 11;
+  version: 12;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
@@ -53,7 +56,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 11,
+    version: 12,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
@@ -267,7 +270,8 @@ export type PlotStatus =
 
 export function plotStatus(plot: Plot | null, now: number): PlotStatus {
   if (!plot) return { kind: 'empty' };
-  const growMs = PLANTS[plot.plant].growMs;
+  const def = PLANTS[plot.plant];
+  const growMs = plot.picks && def.regrowMs ? def.regrowMs : def.growMs;
   const elapsed = Math.max(0, now - plot.plantedAt);
   if (elapsed >= growMs) return { kind: 'ready', plant: plot.plant };
   return { kind: 'growing', plant: plot.plant, progress: elapsed / growMs, remainingMs: growMs - elapsed };
@@ -325,7 +329,8 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
 
   const def = PLANTS[status.plant];
   const plots = s.plots.slice();
-  plots[plotIndex] = null;
+  // A fruit plant stays and starts its next fruit; anything else leaves the plot empty.
+  plots[plotIndex] = def.kind === 'fruit' ? { plant: def.id, plantedAt: now, picks: (s.plots[plotIndex]!.picks ?? 0) + 1 } : null;
   const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + 1 };
   if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
 
@@ -394,6 +399,19 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
 }
 
 /** Undo a seed purchase: return an unplanted seed to the shop at full price. */
+/** Dig up a fruit plant to free its plot. Nothing comes back (it can't be undone). */
+export function removePlant(state: GameState, plotIndex: number, now: number): Result {
+  const s = settle(state, now);
+  const plot = s.plots[plotIndex];
+  if (!plot) return { ok: false, error: 'Nothing planted there.' };
+  if (PLANTS[plot.plant].kind !== 'fruit') return { ok: false, error: 'Only fruit plants can be dug up.' };
+  const plots = s.plots.slice();
+  plots[plotIndex] = null;
+  const after = { ...s, plots };
+  if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
+  return { ok: true, state: after };
+}
+
 export function sellSeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];

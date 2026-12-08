@@ -16,9 +16,10 @@ export type PlantId =
   | 'radish' | 'lettuce' | 'sunflower' | 'carrot' | 'peas' | 'clover' | 'lavender' | 'pumpkin'
   | 'beans' | 'marigold' | 'tomato' | 'cucumber' | 'pepper' | 'tulip' | 'onion' | 'melon' | 'rose'
   | 'corn' | 'waterLily' | 'broccoli' | 'eggplant' | 'potato' | 'nightJasmine' | 'garlic'
-  | 'sweetPotato' | 'giantPumpkin';
+  | 'sweetPotato' | 'giantPumpkin'
+  | 'strawberry' | 'blueberry' | 'grapes' | 'cherry' | 'apple' | 'lemon';
 
-export type PlantKind = 'veggie' | 'flower';
+export type PlantKind = 'veggie' | 'flower' | 'fruit';
 
 /** What unlocks a seed: free from the start, a research item, or the Almanac (not built yet). */
 export type Unlock = 'start' | ResearchId | 'almanac';
@@ -40,6 +41,11 @@ export interface PlantDef {
   honey?: number;
   /** Flowers only: time the bees take to turn one into honey. */
   hiveMs?: number;
+  /**
+   * Fruits only: they stay planted. `growMs` is the wait for the first fruit; after each pick the
+   * next is ready this much later, with no seed or water (KC, 2026-12-08).
+   */
+  regrowMs?: number;
   unlock: Unlock;
 }
 
@@ -96,6 +102,23 @@ function flower(
   };
 }
 
+/**
+ * A fruit plant: plant once (seed + water, sized like a crop that grows as long as its first fruit
+ * takes), then pick it again every `regrowMs`. Each pick is worth about a third of a normal crop
+ * on the same timer: no seed or water per pick, but the plant holds its plot.
+ */
+function fruit(id: PlantId, name: string, emoji: string, firstMs: number, regrowMs: number, unlock: Unlock = 'almanac', thirsty = false): PlantDef {
+  const first = BASELINE.find(([ms]) => ms === firstMs);
+  const regrow = BASELINE.find(([ms]) => ms === regrowMs);
+  if (!first || !regrow) throw new Error(`No baseline row for ${name}`);
+  return {
+    id, name, emoji, kind: 'fruit', unlock, growMs: firstMs, regrowMs,
+    waterCost: Math.round(first[1] * (thirsty ? 1.5 : 1)),
+    seedPrice: Math.round(first[2] / 2),
+    sellPrice: Math.round(regrow[2] * 0.35),
+  };
+}
+
 // Listed in rough unlock order. All placeholders (design/plants.md).
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
@@ -126,6 +149,13 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   garlic: crop('garlic', 'Garlic', '🧄', 12 * HOUR, 'light', 'almanac'),
   sweetPotato: crop('sweetPotato', 'Sweet potato', '🍠', 12 * HOUR, 'thirsty', 'almanac'),
   giantPumpkin: crop('giantPumpkin', 'Giant pumpkin', '🏆', 24 * HOUR, 'thirsty', 'almanac'),
+  // Fruits: plant once, pick again and again.
+  strawberry: fruit('strawberry', 'Strawberry', '🍓', 15 * MINUTE, 5 * MINUTE, 'start'),
+  blueberry: fruit('blueberry', 'Blueberry bush', '🫐', 2 * HOUR, 30 * MINUTE, 'fruitBushes'),
+  grapes: fruit('grapes', 'Grapevine', '🍇', 4 * HOUR, 1 * HOUR),
+  cherry: fruit('cherry', 'Cherry tree', '🍒', 12 * HOUR, 2 * HOUR),
+  apple: fruit('apple', 'Apple tree', '🍎', 24 * HOUR, 4 * HOUR),
+  lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'almanac', true),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -202,7 +232,7 @@ export const HIVE = {
 /** Plots you can have before researching a bigger garden. */
 export const PLOTS_BEFORE_BIGGER_GARDEN = 6;
 
-export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn';
+export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes';
 
 export interface ResearchDef {
   id: ResearchId;
@@ -225,6 +255,7 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   lavender: research('lavender', 'Lavender', '🪻', 'Lavender and clover: two new flowers.', 5, 5 * MINUTE, []),
   hiveRoom: research('hiveRoom', 'Roomy hive', '🏠', 'The hive holds 10 flowers instead of 5.', 10, 15 * MINUTE, ['lavender']),
   hiveSpeed: research('hiveSpeed', 'Busy bees', '🐝', 'The bees work every flower a third faster.', 10, 15 * MINUTE, ['lavender']),
+  fruitBushes: research('fruitBushes', 'Fruit bushes', '🫐', 'Blueberry bushes: plant once, pick every 30 minutes.', 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
   biggerGarden: research('biggerGarden', 'Bigger garden', '🌱', `Unlock plots beyond ${6}.`, 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
   corn: research('corn', 'Corn', '🌽', 'A new veggie that grows over 2 hours.', 30, 1 * HOUR, ['biggerGarden']),
 };
@@ -232,7 +263,7 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
 export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
 
 /** Shown at the end of the research list as a teaser (D22). */
-export const RESEARCH_COMING_LATER = ['🫐 Fruit bushes', '🌿 Herbs'];
+export const RESEARCH_COMING_LATER = ['🌿 Herbs'];
 
 export const START = {
   coins: 0,

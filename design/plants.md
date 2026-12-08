@@ -1,6 +1,6 @@
 # Plants: roles, list and baseline stats (sketch, 2026-12-08)
 
-Status: **built 2026-12-08 for veggies and flowers** (fruits and herbs not yet). Plants whose
+Status: **built 2026-12-08 for veggies, flowers and fruits** (herbs not yet). Plants whose
 unlock is an Almanac level show as "coming with the Almanac" until research is rebuilt; clover
 comes with Lavender research, corn with Corn research. First session: peas replace strawberry
 (session now ends ~6:44 instead of ~5:00, pumpkin at ~2:55; not retuned). Still a sketch for KC
@@ -101,19 +101,25 @@ the hive (D25): quick flowers make more honey per minute, rich ones more per slo
 | 🍠 Sweet potato | 12h | thirsty | overnight, research | 💧 3 | |
 | 🎃✨ Giant pumpkin | 24h | thirsty | prestige | 🌱 5 | a show-off for neighbors later |
 
-### 🍓 Fruits (later: perennials)
+### 🍓 Fruits (perennials) — built 2026-12-08
 Identity: **plant once, harvest again and again.** A bush or tree takes a long time to start,
 then fruits on a timer until you remove it. A different rhythm from replanting, and a choice:
 a plot given to a tree is a plot you can't use for anything else.
 
-| Fruit | Kind | Rhythm (sketch) | Unlock |
-|---|---|---|---|
-| 🍓 Strawberry **(now, as a crop)** | low plant | starts 10m, fruits every 5m | 🌱 2 + ☀️ 1 |
-| 🫐 Blueberry | bush | starts 2h, fruits every 30m | 🌱 3 + 🐝 2 |
-| 🍇 Grapes | vine | starts 4h, fruits every 1h | ☀️ 3 |
-| 🍒 Cherry | tree | starts 12h, fruits every 2h | 🌱 4 + ☀️ 2 |
-| 🍎 Apple | tree | starts 24h, fruits every 4h | 🌱 5 |
-| 🍋 Lemon | tree | starts 24h, fruits every 6h; thirsty | 💧 4 + ☀️ 3 |
+How it works (built): water is paid once at planting. Each pick pays the sell price and the plant
+stays (🌳 while it regrows). Fruit doesn't pile up: an unpicked plant just waits. A ✕ on the plot
+digs it up (with a confirm); refused if it would leave you stuck. Seed price ≈ half the first
+harvest; each pick ≈ 0.35× a crop of the regrow length (cheap per pick, pays over time).
+`[PLACEHOLDER]` numbers. The sim (`tools/sim.ts`) doesn't plant fruits yet.
+
+| Fruit | Kind | First fruit | Then every | Unlock (built) | Unlock (sketch) |
+|---|---|---|---|---|---|
+| 🍓 Strawberry | low plant | 15m | 5m | start | 🌱 2 + ☀️ 1 |
+| 🫐 Blueberry | bush | 2h | 30m | 🔬 Fruit bushes (20 🍯, 30m) | 🌱 3 + 🐝 2 |
+| 🍇 Grapes | vine | 4h | 1h | Almanac | ☀️ 3 |
+| 🍒 Cherry | tree | 12h | 2h | Almanac | 🌱 4 + ☀️ 2 |
+| 🍎 Apple | tree | 24h | 4h | Almanac | 🌱 5 |
+| 🍋 Lemon | tree | 24h | 8h; thirsty | Almanac | 💧 4 + ☀️ 3 |
 
 ## 4b. 🌿 Herbs: companion plants (KC, 2026-12-08)
 Identity: **an herb helps the plots next to it** (up, down, left, right) while it grows. Where

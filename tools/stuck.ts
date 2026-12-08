@@ -4,7 +4,7 @@
 
 import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
 import {
-  startResearch, buildHive, buySeed, harvest, isStuck, newGame, plant, sellSeed, unlockPlot, upgradeWell,
+  startResearch, buildHive, buySeed, harvest, isStuck, newGame, plant, removePlant, sellSeed, unlockPlot, upgradeWell,
   type GameState, type Result,
 } from '../src/game/state';
 
@@ -25,6 +25,7 @@ function moves(s: GameState): Move[] {
     else {
       m.push({ label: `harvest ${i}`, run: (st, t) => harvest(st, i, t) });
       m.push({ label: `harvest ${i} → bees`, run: (st, t) => harvest(st, i, t, 'bees') });
+      m.push({ label: `dig up ${i}`, run: (st, t) => removePlant(st, i, t) });
     }
   });
   for (const id of PLANT_IDS) {

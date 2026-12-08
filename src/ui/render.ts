@@ -32,6 +32,7 @@ export interface UiState {
 const KINDS: { id: PlantKind; label: string }[] = [
   { id: 'veggie', label: '🥕 Veggies' },
   { id: 'flower', label: '🌸 Flowers' },
+  { id: 'fruit', label: '🍓 Fruits' },
 ];
 const kindTabs = (ui: UiState) =>
   `<span class="kinds">${KINDS.map((k) => `<button class="kind${ui.kind === k.id ? ' selected' : ''}" data-action="kind" data-kind="${k.id}">${k.label}</button>`).join('')}</span>`;
@@ -51,6 +52,9 @@ const bar = (progress: number, cls = '') =>
 
 const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 
+const digUp = (index: number) =>
+  `<button class="dig-up" data-action="remove" data-plot="${index}" title="Dig up (frees the plot; nothing back)">✕</button>`;
+
 function renderPlot(state: GameState, index: number, now: number, ui: UiState, hive: { built: boolean; capacity: number; queue: PlantId[] }): string {
   const status = plotStatus(state.plots[index], now);
   switch (status.kind) {
@@ -62,8 +66,9 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
     }
     case 'growing': {
       const def = PLANTS[status.plant];
-      const icon = status.progress < 0.5 ? '🌱' : '🌿';
-      return `<div class="plot growing">
+      const fruiting = def.kind === 'fruit';
+      const icon = fruiting && state.plots[index]!.picks ? '🌳' : status.progress < 0.5 ? '🌱' : '🌿';
+      return `<div class="plot growing">${fruiting ? digUp(index) : ''}
         <span class="plot-icon">${icon}</span>
         <span class="plot-label">${def.name}</span>
         ${bar(status.progress)}
@@ -72,6 +77,13 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
     }
     case 'ready': {
       const def = PLANTS[status.plant];
+      if (def.kind === 'fruit') {
+        // A fruit plant stays after picking; the ✕ digs it up to free the plot.
+        return `<div class="plot ready">${digUp(index)}
+          <span class="plot-icon bounce">${def.emoji}</span>
+          <button class="pick" data-action="harvest" data-plot="${index}">+${harvestValue(def.id)} 🪙</button>
+        </div>`;
+      }
       // The plot shows what you get. Flowers can go to the bees instead, once there's a hive
       // (KC, 2026-12-08; replaces the basket).
       if (!isFlower(def.id) || !hive.built) {
@@ -124,7 +136,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
   // The selected seed in words: what you have, what it costs, what it needs and makes.
   const sel = PLANTS[ui.selectedSeed];
   const seedInfo = `<p class="seed-info"><strong>${sel.emoji} ${sel.name}</strong> · You have ${s.seeds[sel.id]} · ${sel.seedPrice} 🪙 each ·
-    ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} · sells for ${harvestValue(sel.id)} 🪙${isFlower(sel.id) ? ` or ${sel.honey} 🍯` : ''}${
+    ${sel.waterCost} 💧 · ${formatDuration(sel.growMs)} · sells for ${harvestValue(sel.id)} 🪙${isFlower(sel.id) ? ` or ${sel.honey} 🍯` : ''}${sel.regrowMs ? `, then again every ${formatDuration(sel.regrowMs)}` : ''}${
       sel.waterCost > water.capacity ? ' · needs a bigger well' : ''
     }</p>`;
 
@@ -269,7 +281,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
             ${s.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">↩ +${def.seedPrice}</button>` : ''}
             <button data-action="buy" data-plant="${id}"${tooBig || s.coins < def.seedPrice ? ' disabled' : ''}>${def.seedPrice} 🪙</button>
           </span>
-          <span class="shop-stats muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · ${harvestValue(id)} 🪙${isFlower(id) ? ` or ${def.honey} 🍯 in ${formatDuration(hiveMsFor(s, id))}` : ''}${tooBig ? ' · needs a bigger well' : ''}</span>
+          <span class="shop-stats muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · ${harvestValue(id)} 🪙${isFlower(id) ? ` or ${def.honey} 🍯 in ${formatDuration(hiveMsFor(s, id))}` : ''}${def.regrowMs ? `, then again every ${formatDuration(def.regrowMs)}` : ''}${tooBig ? ' · needs a bigger well' : ''}</span>
         </div>`;
       })
       .join('');

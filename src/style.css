@@ -190,3 +190,11 @@ aside { gap: 0; }
 @media (max-width: 760px) { .tab { padding: 4px 7px; font-size: 0.85rem; } }
 
 .res.water.splash { box-shadow: 0 0 0 3px rgba(111, 168, 214, 0.55); border-color: #6fa8d6; transition: box-shadow 0.3s; }
+
+/* ---------- Fruit plants ---------- */
+.plot { position: relative; }
+.dig-up {
+  position: absolute; top: 4px; right: 4px; padding: 0 6px; font-size: 0.75rem; line-height: 1.5;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: var(--muted);
+}
+.plot .pick { font-weight: 600; }

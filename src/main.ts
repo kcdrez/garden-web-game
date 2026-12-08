@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type PlantKind, type ResearchId } from './game/content';
-import { buildHive, buyAndPlant, buySeed, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buyAndPlant, buySeed, removePlant, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type Tab, type UiState } from './ui/render';
@@ -91,6 +91,12 @@ root.addEventListener('pointerdown', (e) => {
       const bees = el.dataset.use === 'bees';
       const msg = !p ? '' : bees ? `${PLANTS[p.plant].emoji} → 🐝` : `+${harvestValue(p.plant)} 🪙`;
       apply(harvest(state, Number(plot), now, bees ? 'bees' : 'sell'), msg);
+      break;
+    }
+    case 'remove': {
+      const p = state.plots[Number(plot)];
+      if (!p || !confirm(`Dig up this ${PLANTS[p.plant].name}? The plot will be free, but nothing comes back.`)) return;
+      apply(removePlant(state, Number(plot), now), `Dug up the ${PLANTS[p.plant].name}.`);
       break;
     }
     case 'buy':

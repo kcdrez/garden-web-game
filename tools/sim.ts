@@ -160,6 +160,9 @@ function honeyGoal(s: GameState, now: number): number {
   return 0;
 }
 
+/** The simulated players don't plant fruit (they never dig plants up); real play will test fruits. */
+const CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'fruit');
+
 /** Time of the next thing that could change what's possible. */
 function nextEvent(s: GameState, now: number): number | null {
   const times: number[] = [];
@@ -257,11 +260,11 @@ function run(name: string, allowed: PlantId[], awayMinutes: number[] = []) {
 function profile(name: string, everyMin: number, forMin: number) {
   resetStats();
   const st = { s: newGame(0), now: 0 };
-  playSession(st, PLANT_IDS, true);
+  playSession(st, CROPS, true);
   let next = everyMin * 60_000;
   while (next <= forMin * 60_000) {
     if (st.now < next) st.now = next;
-    playSession(st, PLANT_IDS, true, everyMin * 60_000);
+    playSession(st, CROPS, true, everyMin * 60_000);
     next += everyMin * 60_000;
   }
   st.now = Math.max(st.now, forMin * 60_000);
@@ -305,8 +308,8 @@ if (process.argv[2] === 'styles') {
 
 const awayArgs = process.argv.slice(2).map(Number).filter((n) => n > 0);
 if (awayArgs.length) {
-  run(`Eager player, returning after ${awayArgs.join(', ')} min`, PLANT_IDS, awayArgs);
+  run(`Eager player, returning after ${awayArgs.join(', ')} min`, CROPS, awayArgs);
 } else {
-  run('Eager player, plants the newest seed (incl. the 5-minute one)', PLANT_IDS);
-  run('Eager player who skips the 5-minute crop', PLANT_IDS.filter((id) => PLANTS[id].growMs < 5 * 60_000));
+  run('Eager player, plants the newest seed (incl. the 5-minute one)', CROPS);
+  run('Eager player who skips the 5-minute crop', CROPS.filter((id) => PLANTS[id].growMs < 5 * 60_000));
 }
