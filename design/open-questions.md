@@ -153,3 +153,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     back). The eager "newest seed" player is fine (pumpkin growing when the session ends).
     Options: accept it (player's choice); a master gardener nudge to save water for a long crop;
     something else.
+    - Decided 2026-12-08 (KC, after an "only radish" run): accept it for the first session. Running
+      dry is the cost of fast crops; nothing breaks and the well refills. An optimal path is fine
+      (OGame players enjoy working out the math); what to avoid is one path that's best for
+      everyone. Guard: the best crop should depend on how you play (active: fast crops earn more
+      per minute; leaving: long crops earn far more per water). Master gardener nudge stays an
+      option for later.
