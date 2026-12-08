@@ -115,6 +115,10 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 - **D24: choose on the plot, no basket (KC, 2026-12-08; closes #22).** A ready plot shows what you
   get: a veggie shows `+18 🪙`; a flower shows `+6 🪙` and, once the hive is built, `+1 🍯`. The
   honey button is dimmed when the hive is full; you can sell or leave the flower in the ground.
+  - **Watch (KC, 2026-12-08):** with a full hive, a flower meant for honey has to stay in the
+    ground until the bees have room. OK for now (bees are quick, and it nudges toward Roomy hive);
+    revisit if it frustrates players. Option kept: an unlimited waiting line at the hive, with
+    Roomy hive becoming "the bees work two flowers at once".
   Rejected: everything to a basket (an extra click with no choice, D17; reconsider for trading);
   a standing "flowers go to" setting (passive, easy to forget). Parked: bees working flowers
   while they grow (bigger design change, brainstorm later).
