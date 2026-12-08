@@ -133,6 +133,13 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   around; slow rich ones bank more per hive slot for players who leave. Busy bees now makes every
   flower a third faster (time × 0.75). The Shop shows each flower's honey and hive time.
 
+- **D26: research becomes knowledge branches with unlocks (KC, 2026-12-08).** OGame-style
+  branches with levels (option C): levels unlock concrete things (no % bonuses), sometimes needing
+  two branches; the choice is which branch to raise next. Honey is the research currency: every
+  level costs honey plus the branch's own resource. Draft branches, costs and unlock table:
+  `design/research.md` (for KC to edit). Rejected: static items only (runs out; honey piles up);
+  leveled % bonuses only (player math, passive, tends to a solved order).
+
 ## Open (from the brainstorm)
 1. Which endgame goals to prioritize.
 2. Neighborhood size, and how inactive neighbors get refreshed.
