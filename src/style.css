@@ -128,6 +128,12 @@ button.danger:hover { border-color: #c0573f; color: #c0573f; }
 .dev-row .muted { width: 40px; }
 .dev-row button { padding: 3px 8px; }
 .plot.locked.later { opacity: 0.55; }
+/* The fenced area (Bigger garden): dimmer, and a fence line down the middle of the grid. */
+.plot.locked.fenced { opacity: 0.45; border-style: dotted; }
+.plot.locked.fenced .plot-label { font-size: 0.75rem; }
+.plots { position: relative; }
+.fence { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 4px; margin-left: -2px;
+  background: repeating-linear-gradient(to bottom, var(--soil-dark) 0 10px, transparent 10px 16px); border-radius: 2px; pointer-events: none; }
 #app { padding-bottom: 80px; }
 
 /* ---------- Seed bar ---------- */

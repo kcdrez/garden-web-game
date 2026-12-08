@@ -143,7 +143,13 @@ All placeholders; numbers later.
 - **Unlock any plot, anywhere:** click any locked tile to unlock it. The price depends on how
   many plots you've unlocked, not which one. Research still gates plots beyond 6.
   **Built 2026-12-08.** The garden is a fixed 4×3 grid; your first plot starts in the second row,
-  second column `[PLACEHOLDER: room around it]`. Every locked tile shows the next plot's price.
+  second column `[PLACEHOLDER]`. Every locked tile shows the next plot's price.
+- **Fenced areas (KC, 2026-12-08, option A):** the grid is two 2×3 areas. The left one is open
+  from the start (unlock its tiles in any order); the right one shows 🔬 Bigger garden behind a
+  fence line until researched. So you can always see which plots you can get. Rejected: a hidden
+  count limit (you'd save for plot 7 and find it gated); buying whole rows/columns (price jumps, no
+  tile choice); a counter only (tiles still look the same). Grow-outward could layer on later.
+  **Long term (tabled):** how big gardens get (more areas? endless with rising costs?).
 - **A fixed garden grid:** neighbors must never change, so the garden is always 4 columns wide
   and the tiles shrink on small screens (about 85px on a phone). The rest of the page can stay
   responsive (tabs move under the garden).

@@ -8,7 +8,6 @@ import {
   PLANTS,
   PLANT_IDS,
   GARDEN,
-  PLOTS_BEFORE_BIGGER_GARDEN,
   PLOT_UNLOCKS,
   RESEARCH,
   RESEARCH_IDS,
@@ -152,8 +151,10 @@ export const hiveCapacity = (s: GameState) => (hasResearched(s, 'hiveRoom') ? HI
 /** Time the bees take on one of this flower, after research. */
 export const hiveMsFor = (s: GameState, id: PlantId) =>
   Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'hiveSpeed') ? HIVE.busyFactor : 1));
-export const maxPlots = (s: GameState) =>
-  hasResearched(s, 'biggerGarden') ? START.plots + PLOT_UNLOCKS.length : PLOTS_BEFORE_BIGGER_GARDEN;
+/** Is this tile's fenced area open to you? */
+export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'biggerGarden');
+/** The first locked tile you could unlock, or -1. */
+const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
 
 export function researchDoneAt(state: GameState): number | null {
   const c = state.research.current;
@@ -273,7 +274,7 @@ export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus 
   if (doneAt !== null && next) {
     return { kind: 'building', index: s.plotBuild!.index, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
   }
-  if (next && ownedPlots(s) >= maxPlots(s)) return { kind: 'idle', next: null, needsResearch: 'biggerGarden' };
+  if (next && firstUnlockable(s) < 0) return { kind: 'idle', next: null, needsResearch: 'biggerGarden' };
   return { kind: 'idle', next };
 }
 
@@ -495,13 +496,13 @@ export function upgradeWell(state: GameState, now: number): Result {
 }
 
 /** Unlock any locked tile (default: the first one). The price depends on how many you own. */
-export function unlockPlot(state: GameState, now: number, index = state.owned.indexOf(false)): Result {
+export function unlockPlot(state: GameState, now: number, index = firstUnlockable(state)): Result {
   const s = settle(state, now);
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   const next = nextPlot(s);
   if (!next || index < 0) return { ok: false, error: 'Every plot is already unlocked.' };
   if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours.' };
-  if (ownedPlots(s) >= maxPlots(s)) return { ok: false, error: `Research ${RESEARCH.biggerGarden.name} for more plots.` };
+  if (!areaOpen(s, index)) return { ok: false, error: `Research ${RESEARCH.biggerGarden.name} to open this part of the garden.` };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
   return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
 }

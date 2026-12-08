@@ -230,17 +230,19 @@ export const HIVE = {
 };
 
 /** Plots you can have before researching a bigger garden. */
-export const PLOTS_BEFORE_BIGGER_GARDEN = 6;
-
 /**
  * The garden is a fixed grid so neighbors never change (herbs help the plots next to them).
- * Any locked tile can be unlocked; the price depends on how many you own, not which one.
+ * It's split into fenced areas (KC, 2026-12-08): the left 2×3 is yours from the start, the right
+ * 2×3 opens with Bigger garden research. Inside an open area any tile can be unlocked; the price
+ * depends on how many plots you own, not which one. How big gardens get long term: not decided.
  */
 export const GARDEN = {
   columns: 4,
   size: 12,
-  /** Where your first plot is. [PLACEHOLDER: second row, second column, so it has room around it] */
+  /** Where your first plot is. [PLACEHOLDER: middle row of the left area] */
   startPlot: 5,
+  /** Which area a tile is in: 0 is open from the start, 1 needs Bigger garden. */
+  areaOf: (i: number) => (i % 4 < 2 ? 0 : 1),
 };
 
 export type ResearchId = 'lavender' | 'hiveRoom' | 'hiveSpeed' | 'biggerGarden' | 'corn' | 'fruitBushes';

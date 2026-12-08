@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, HIVE, PLANTS, PLOTS_BEFORE_BIGGER_GARDEN, PLOT_UNLOCKS, RESEARCH, WELL_BATCH, START, WELL_LEVELS, type PlantDef } from './content';
+import { GARDEN, HIVE, PLANTS, PLOT_UNLOCKS, RESEARCH, WELL_BATCH, START, WELL_LEVELS, type PlantDef } from './content';
 import {
   buildHive,
   buyAndPlant,
@@ -415,15 +415,16 @@ describe('research', () => {
   });
 
   it('unlocks any tile you pick, at the price for how many you own', () => {
-    const s = ok(unlockPlot(rich(newGame(T0)), T0, 11));
+    const s = ok(unlockPlot(rich(newGame(T0)), T0, 8));
     expect(s.coins).toBe(rich(newGame(T0)).coins - PLOT_UNLOCKS[0].cost);
-    expect(plant(ok(buySeed(s, 'radish', T0)), 11, 'radish', T0 + PLOT_UNLOCKS[0].buildMs).ok).toBe(true);
+    expect(plant(ok(buySeed(s, 'radish', T0)), 8, 'radish', T0 + PLOT_UNLOCKS[0].buildMs).ok).toBe(true);
     expect(unlockPlot(rich(newGame(T0)), T0, P).ok).toBe(false); // already yours
   });
 
   it('caps plots until Bigger garden', () => {
-    const s0: GameState = { ...rich(newGame(T0)), owned: Array.from({ length: GARDEN.size }, (_, i) => i < PLOTS_BEFORE_BIGGER_GARDEN) };
+    const s0: GameState = { ...rich(newGame(T0)), owned: Array.from({ length: GARDEN.size }, (_, i) => GARDEN.areaOf(i) === 0) };
     expect(unlockPlot(s0, T0).ok).toBe(false);
+    expect(unlockPlot(rich(newGame(T0)), T0, 3).ok).toBe(false); // fenced, even with plots left in the open area
     const s1: GameState = { ...s0, research: { done: ['lavender', 'hiveRoom', 'biggerGarden'], current: null } };
     expect(unlockPlot(s1, T0).ok).toBe(true);
   });

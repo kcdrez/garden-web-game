@@ -7,6 +7,7 @@ import {
   hiveStatus,
   isBuilding,
   plotBuildStatus,
+  areaOpen,
   plotStatus,
   researchStatus,
   settle,
@@ -144,6 +145,11 @@ export function render(state: GameState, now: number, ui: UiState): string {
   // Any locked tile can be unlocked (for herbs, where a plot is matters). They all show the
   // same price: the next plot's. Past the research gate they show what unlocks more.
   const lockedTile = (i: number) => {
+    // The fenced area: research opens it (KC, 2026-12-08, option A).
+    if (!areaOpen(s, i)) {
+      return `<div class="plot locked fenced" data-tip="Research ${RESEARCH.biggerGarden.name} to open this part of the garden">
+        <span class="plot-icon">🔬</span><span class="plot-label">${RESEARCH.biggerGarden.name}</span></div>`;
+    }
     if (plotBuild.kind === 'building') {
       return plotBuild.index === i
         ? `<div class="plot locked">
@@ -300,7 +306,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
       <section class="garden">
         <div class="seed-row">${kindTabs(ui)}<div class="seeds" data-keep-scroll="seeds">${seedBar}</div></div>
         ${seedInfo}
-        <div class="plots">${s.plots.map((_, i) => (s.owned[i] ? renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue }) : lockedTile(i))).join('')}</div>
+        <div class="plots">${s.plots.map((_, i) => (s.owned[i] ? renderPlot(s, i, now, ui, { built: s.hive.built, capacity: hiveCapacity(s), queue: s.hive.queue }) : lockedTile(i))).join('')}${areaOpen(s, 2) ? '' : '<div class="fence" aria-hidden="true"></div>'}</div>
       </section>
 
       <aside>
