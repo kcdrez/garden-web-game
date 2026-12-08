@@ -111,6 +111,34 @@ a plot given to a tree is a plot you can't use for anything else.
 | 🍎 Apple | tree | starts 24h, fruits every 4h | 🌱 5 |
 | 🍋 Lemon | tree | starts 24h, fruits every 6h; thirsty | 💧 4 + ☀️ 3 |
 
+## 4b. 🌿 Herbs: companion plants (KC, 2026-12-08)
+Identity: **an herb helps the plots next to it** (up, down, left, right) while it grows. Where
+you plant becomes a choice. The effect shows on the neighboring plots (e.g., a small 🌿 and the
+shorter time), so there's no math.
+
+Herbs are crops too: harvest one to sell it or put it toward research, and its help stops. So
+there's a choice: harvest the herb now, or keep it growing for its neighbors.
+
+| Herb | Helps its neighbors by | Pairs with |
+|---|---|---|
+| 🌿 Basil | growing faster | veggies (tomato, pepper) |
+| 🌱 Mint | making more honey | flowers |
+| 🧅 Chives | needing less water | thirsty crops |
+| 🍃 Thyme | giving more research | veggies headed for research |
+| 🌾 Dill | the bees working their flowers faster | flowers, the hive |
+
+All placeholders; numbers later.
+
+**What herbs need from plots:**
+- **Unlock any plot, anywhere:** click any locked tile to unlock it. The price depends on how
+  many plots you've unlocked, not which one. Research still gates plots beyond 6.
+- **A fixed garden grid:** neighbors must never change, so the garden is always 4 columns wide
+  and the tiles shrink on small screens (about 85px on a phone). The rest of the page can stay
+  responsive (tabs move under the garden).
+
+Open: does one plot get help from several herbs (stacking), or one at a time? Can two of the same
+herb stack?
+
 ## 4. What changes for the current 9
 - **Strawberry** is a fruit. It's in the first session as a 1-minute crop today. Either keep it as
   a crop for now and move it to fruits later, or swap in 🫛 Peas (1m) for the first session.
@@ -126,7 +154,10 @@ a plot given to a tree is a plot you can't use for anything else.
 - **Sunlight:** not a plot property. Undecided what it is; the ☀️ unlocks above are placeholders.
 - **Organizing ~30 plants:** probably sub-tabs per type (flowers / veggies / fruits, later herbs)
   in the shop and seed bar. UI undecided.
-- **Herbs are next after fruits** (definitely wanted).
+- **Herbs are next after fruits** (definitely wanted): companion plants, see section 4b.
+- **Research value = the water a crop drank**, as a starting point; iterate if it causes trouble.
+- **One number per harvest** (no yield). Later idea: unique per-plant abilities, or research
+  like "5% chance of an extra harvest".
 
 ## 5. Open questions
 1. **Research value:** "worth its water" (proposed), or a value per grow time?
