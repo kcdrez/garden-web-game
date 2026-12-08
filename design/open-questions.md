@@ -73,6 +73,15 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   upgrades are a between-sessions goal. Rejected: wells arriving full (KC doesn't like it; it was
   secretly the tutorial's water supply). Found by: KC hit a dry well ~1 min in after buying the
   plot instead of the well upgrade.
+- **D19: reward both the 5-minute and the hourly returner** (KC, 2026-12-08). Water arrives at
+  a fixed rate and the slowest crop is the best use of it, so water can't reward activity.
+  - **A (chosen): keep builds busy, OGame style.** Builds cost coins and take time (5–30 min
+    after the first session); time, not coins, should be the bottleneck. The active player
+    chains builds; the hourly player starts a long build before leaving.
+  - **B (chosen, later): fast crops make something slow crops don't.** Flowers feed the beehive
+    for honey (research), a second progress track for active players. Links #17.
+  - Soft no for this iteration, may revisit later: **tending** (growing crops ask for care for a
+    bonus) and **hauling water by hand** (bucket with a cooldown).
 - **D17: no basket for now; harvesting sells straight away** (KC, 2026-12-08). A step should
   only cost a click if it holds a choice. The basket returns when harvest gets a second use (#17).
 - **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
