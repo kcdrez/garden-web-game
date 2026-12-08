@@ -168,8 +168,11 @@ export function seedUnlocked(s: GameState, id: PlantId): boolean {
 }
 export const hiveCapacity = (s: GameState) =>
   (hasResearched(s, 'bees2') ? HIVE.roomyCapacity : HIVE.capacity) + (hasResearched(s, 'bees5') ? 1 : 0);
-/** The Almanac (and the hive) open after your first pumpkin; until then a harvest can't go to notes. */
-export const almanacOpen = (s: GameState) => s.hive.built || s.hive.buildStartedAt !== null || s.harvested[HIVE.unlockAfterHarvesting] >= 1;
+/**
+ * The Almanac opens when the beehive is built (KC, 2026-12-08): every level costs honey, so it
+ * comes with the bees. Until then a harvest can't go to notes.
+ */
+export const almanacOpen = (s: GameState) => s.hive.built;
 /** How the well fills now: 💧 Water levels make batches bigger and less frequent. */
 export const wellBatch = (s: GameState): WellBatch => WELL_BATCHES[BATCH_LEVELS.filter((id) => hasResearched(s, id)).length];
 /** Time the bees take on one of this flower, after research. */
@@ -215,6 +218,7 @@ export function startResearch(state: GameState, id: ResearchId, now: number): Re
   const s = settle(state, now);
   const def = RESEARCH[id];
   const item = researchStatus(s, now).items.find((i) => i.id === id)!;
+  if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
   if (item.status === 'done') return { ok: false, error: 'Already researched.' };
   if (s.research.current) return { ok: false, error: 'Already researching something.' };
   if (item.status === 'locked') {
@@ -467,7 +471,7 @@ export function pickHerb(state: GameState, corner: number, now: number, use: 'se
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
   if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there.' };
-  if (use === 'notes' && !almanacOpen(s0)) return { ok: false, error: 'The Almanac opens after your first pumpkin.' };
+  if (use === 'notes' && !almanacOpen(s0)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
   const s = bankBoosts(s0, corner, now);
   const pots = s.pots.slice();
   pots[corner] = { herb: { plant: herb.plant, plantedAt: now, picks: (herb.picks ?? 0) + 1 } };
@@ -549,7 +553,7 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + 1 };
   if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
   if (use === 'notes') {
-    if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens after your first pumpkin.' };
+    if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
     // To the Almanac: notes worth the water it drank (KC). Coins buy seeds, so not the last ones.
     const after: GameState = { ...s, plots, harvested, notes: s.notes + notesValue(def.id) };
     if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };

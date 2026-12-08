@@ -398,7 +398,7 @@ describe('beehive', () => {
 });
 
 describe('research', () => {
-  const honeyed = (s: GameState): GameState => ({ ...s, honey: 1000 });
+  const honeyed = (s: GameState): GameState => ({ ...s, honey: 1000, hive: { ...s.hive, built: true } });
   const after = (s: GameState, id: keyof typeof RESEARCH, at: number) => {
     const r = ok(startResearch(honeyed(s), id, at));
     return { s: r, at: at + RESEARCH[id].durationMs };
@@ -406,6 +406,7 @@ describe('research', () => {
 
   it('costs honey (and notes), takes time, one at a time, and goes level by level', () => {
     const s0 = honeyed(newGame(T0));
+    expect(startResearch({ ...s0, hive: newGame(T0).hive }, 'bees1', T0).ok).toBe(false); // no beehive: Almanac closed
     expect(startResearch(s0, 'bees2', T0).ok).toBe(false); // needs Bees 1
     const s1 = ok(startResearch(s0, 'bees1', T0));
     expect(s1.honey).toBe(1000 - RESEARCH.bees1.cost);
@@ -589,8 +590,8 @@ describe('herb pots (basil)', () => {
 describe('📖 notes', () => {
   it('a harvest can go to the Almanac: notes worth the water it drank (fruit picks: a third)', () => {
     const fresh = ok(plant(rich(newGame(T0)), P, 'radish', T0));
-    expect(harvest(fresh, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // Almanac not open yet
-    const s: GameState = { ...fresh, harvested: { ...fresh.harvested, [HIVE.unlockAfterHarvesting]: 1 } };
+    expect(harvest(fresh, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // no beehive yet: Almanac closed
+    const s: GameState = { ...fresh, hive: { ...fresh.hive, built: true } };
     const r = ok(harvest(s, P, T0 + PLANTS.radish.growMs, 'notes'));
     expect(r.notes).toBe(PLANTS.radish.waterCost);
     expect(r.coins).toBe(s.coins);
@@ -599,7 +600,7 @@ describe('📖 notes', () => {
 
   it("won't take your last way to buy seeds", () => {
     const planted = ok(plant(newGame(T0), P, 'radish', T0));
-    const broke: GameState = { ...planted, coins: 0, harvested: { ...planted.harvested, [HIVE.unlockAfterHarvesting]: 1 } };
+    const broke: GameState = { ...planted, coins: 0, hive: { ...planted.hive, built: true } };
     expect(harvest(broke, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false);
   });
 });

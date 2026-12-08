@@ -2,7 +2,8 @@
 
 Status: **built as drafted (KC, 2026-12-08: "fine as written, build it so I can have opinions").**
 Honey and 📖 notes show in the top bar from the start (KC: makes players ask "what's that").
-The research tab is now **📖 Almanac**. All numbers still `[PLACEHOLDER]`.
+The research tab is now **📖 Almanac**. It **opens when the beehive finishes building** (KC,
+2026-12-08: every level costs honey; one new thing at a time). Harvests can go to 📖 only from then. All numbers still `[PLACEHOLDER]`.
 Draft v2 was: Plants, fruits and herbs are built, so the
 on-hold reason is gone. v2 updates the first draft (kept below, from "The idea") for what changed:
 the basket is gone, the well's refill path is gone (batches), and Herb lore already has levels.

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { CHAPTER_IDS, CHAPTERS, CHAPTERS_WITH_MORE_LATER, PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, researchName, WELL_LEVELS, type PlantId, type ResearchId } from '../game/content';
-import { harvestValue, hasResearched, hiveMsFor, hiveStatus, isBuilding, researchStatus, seedUnlocked, waterAt, wellBatch, wellStatus, type GameState } from '../game/state';
+import { almanacOpen, harvestValue, hasResearched, hiveMsFor, hiveStatus, isBuilding, researchStatus, seedUnlocked, waterAt, wellBatch, wellStatus, type GameState } from '../game/state';
 import type { Actions, UiState } from './App';
 import { formatDuration, isFlower } from './format';
 import { Bar, KindTabs } from './Garden';
@@ -18,7 +18,7 @@ export function Panels({ s, now, ui, actions }: Props) {
     { id: 'well', label: '🪣 Well', open: true },
     { id: 'shop', label: '🛒 Shop', open: true },
     { id: 'bees', label: '🐝 Bees', open: hiveOpen },
-    { id: 'research', label: '📖 Almanac', open: hiveOpen },
+    { id: 'research', label: '📖 Almanac', open: almanacOpen(s) },
   ];
   const current = tabs.find((t) => t.id === ui.tab);
   const Body = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab }[ui.tab];
@@ -34,9 +34,9 @@ export function Panels({ s, now, ui, actions }: Props) {
       </nav>
       <section className="tab-body">
         {current?.open === false
-          ? hive.kind === 'locked' && (
-              <p className="unlock-hint">🔒 Unlocks after your first {PLANTS[hive.unlockAfter].emoji} {PLANTS[hive.unlockAfter].name} harvest.</p>
-            )
+          ? hive.kind === 'locked'
+            ? <p className="unlock-hint">🔒 Unlocks after your first {PLANTS[hive.unlockAfter].emoji} {PLANTS[hive.unlockAfter].name} harvest.</p>
+            : <p className="unlock-hint">🔒 Opens when your 🐝 beehive is built: every chapter costs honey.</p>
           : <Body s={s} now={now} ui={ui} actions={actions} />}
       </section>
     </aside>
