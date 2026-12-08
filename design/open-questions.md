@@ -128,6 +128,11 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 - **Parked: plants as friends / plant personalities.** May show up only in animation; personality
   traits are far down the road. Don't raise it again until KC does. (Closes #11 for now.)
 
+- **D25: each flower has its own time in the hive (KC, 2026-12-08).** Sunflower 1 🍯 in 1m, lavender
+  3 🍯 in 4m [PLACEHOLDER: numbers]. Quick flowers make more honey per minute for players who are
+  around; slow rich ones bank more per hive slot for players who leave. Busy bees now makes every
+  flower a third faster (time × 0.75). The Shop shows each flower's honey and hive time.
+
 ## Open (from the brainstorm)
 1. Which endgame goals to prioritize.
 2. Neighborhood size, and how inactive neighbors get refreshed.

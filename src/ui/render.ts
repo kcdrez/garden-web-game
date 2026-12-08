@@ -3,7 +3,7 @@ import {
   harvestValue,
   hasResearched,
   hiveCapacity,
-  hiveMsPerFlower,
+  hiveMsFor,
   hiveStatus,
   isBuilding,
   maxPlots,
@@ -212,8 +212,8 @@ export function render(state: GameState, now: number, ui: UiState): string {
           const id = hive.queue[i];
           if (!id) return `<span class="slot empty"></span>`;
           const working = i === 0 && hive.nextHoneyInMs !== null;
-          const progress = working ? 1 - hive.nextHoneyInMs! / hiveMsPerFlower(s) : 0;
-          return `<span class="slot${working ? ' working' : ''}" title="${PLANTS[id].honey} 🍯">${PLANTS[id].emoji}${working ? bar(progress) : ''}</span>`;
+          const progress = working ? 1 - hive.nextHoneyInMs! / hiveMsFor(s, id) : 0;
+          return `<span class="slot${working ? ' working' : ''}" title="${PLANTS[id].honey} 🍯 · ${formatDuration(hiveMsFor(s, id))}">${PLANTS[id].emoji}${working ? bar(progress) : ''}</span>`;
         }).join('');
         return `<div class="hive${hive.queue.length ? '' : ' idle'}"><span class="hive-icon">🐝</span>${slots}</div>`;
       }
@@ -264,7 +264,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
             ${s.seeds[id] > 0 ? `<button data-action="return" data-plant="${id}" title="Return a seed for a full refund">↩ +${def.seedPrice}</button>` : ''}
             <button data-action="buy" data-plant="${id}"${tooBig || s.coins < def.seedPrice ? ' disabled' : ''}>${def.seedPrice} 🪙</button>
           </span>
-          <span class="shop-stats muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · ${harvestValue(id)} 🪙${tooBig ? ' · needs a bigger well' : ''}</span>
+          <span class="shop-stats muted">${def.waterCost} 💧 · ${formatDuration(def.growMs)} · ${harvestValue(id)} 🪙${isFlower(id) ? ` or ${def.honey} 🍯 in ${formatDuration(hiveMsFor(s, id))}` : ''}${tooBig ? ' · needs a bigger well' : ''}</span>
         </div>`;
       })
       .join('');

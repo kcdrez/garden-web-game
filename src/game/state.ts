@@ -119,24 +119,29 @@ export function plotBuildDoneAt(state: GameState): number | null {
   return state.plotBuildStartedAt + next.buildMs;
 }
 
-/** The hive turns queued flowers into honey, one at a time, up to `upTo`. */
+/** The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. */
 function runHive(s: GameState, upTo: number): GameState {
   if (!s.hive.built || s.hive.queue.length === 0) return s;
-  const ms = hiveMsPerFlower(s);
-  const done = Math.min(s.hive.queue.length, Math.floor((upTo - s.hive.since) / ms));
-  if (done <= 0) return s;
-  const made = s.hive.queue.slice(0, done).reduce((sum, id) => sum + (PLANTS[id].honey ?? 0), 0);
+  let { since } = s.hive;
+  let done = 0;
+  let made = 0;
+  for (const id of s.hive.queue) {
+    const ms = hiveMsFor(s, id);
+    if (since + ms > upTo) break;
+    since += ms;
+    made += PLANTS[id].honey ?? 0;
+    done++;
+  }
+  if (done === 0) return s;
   const queue = s.hive.queue.slice(done);
-  return {
-    ...s,
-    honey: s.honey + made,
-    hive: { ...s.hive, queue, since: queue.length ? s.hive.since + done * ms : upTo },
-  };
+  return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, since: queue.length ? since : upTo } };
 }
 
 export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
 export const hiveCapacity = (s: GameState) => (hasResearched(s, 'hiveRoom') ? HIVE.roomyCapacity : HIVE.capacity);
-export const hiveMsPerFlower = (s: GameState) => (hasResearched(s, 'hiveSpeed') ? HIVE.busyMsPerFlower : HIVE.msPerFlower);
+/** Time the bees take on one of this flower, after research. */
+export const hiveMsFor = (s: GameState, id: PlantId) =>
+  Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'hiveSpeed') ? HIVE.busyFactor : 1));
 export const maxPlots = (s: GameState) =>
   hasResearched(s, 'biggerGarden') ? START.plots + PLOT_UNLOCKS.length : PLOTS_BEFORE_BIGGER_GARDEN;
 
@@ -376,7 +381,7 @@ export type HiveStatus =
 export function hiveStatus(state: GameState, now: number): HiveStatus {
   const s = settle(state, now);
   if (s.hive.built) {
-    const next = s.hive.queue.length ? hiveMsPerFlower(s) - (now - s.hive.since) : null;
+    const next = s.hive.queue.length ? hiveMsFor(s, s.hive.queue[0]) - (now - s.hive.since) : null;
     return { kind: 'built', queue: s.hive.queue, capacity: hiveCapacity(s), nextHoneyInMs: next };
   }
   const doneAt = hiveBuildDoneAt(s);

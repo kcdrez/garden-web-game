@@ -26,6 +26,8 @@ import {
 } from './state';
 
 const T0 = 1_000_000;
+const SUN_MS = PLANTS.sunflower.hiveMs!;
+const LAV_MS = PLANTS.lavender.hiveMs!;
 const L0 = WELL_LEVELS[0];
 const L1 = WELL_LEVELS[1];
 const R0 = REFILL_LEVELS[0];
@@ -287,9 +289,9 @@ const ripe = (s: GameState, at: number, id: keyof typeof PLANTS = 'sunflower'): 
   return { ...s, plots };
 };
 /** Harvest `n` ready flowers into the hive, one after another, at time `at`. */
-const toBees = (s: GameState, n: number, at: number): Result => {
+const toBees = (s: GameState, n: number, at: number, id: keyof typeof PLANTS = 'sunflower'): Result => {
   let r: Result = { ok: true, state: s };
-  for (let i = 0; i < n && r.ok; i++) r = harvest(ripe(r.state, at), 0, at, 'bees');
+  for (let i = 0; i < n && r.ok; i++) r = harvest(ripe(r.state, at, id), 0, at, 'bees');
   return r;
 };
 
@@ -328,19 +330,29 @@ describe('beehive', () => {
   it('holds a few flowers and turns them into honey one at a time', () => {
     let s = ok(toBees(built(), HIVE.capacity, ready));
     expect(toBees(s, 1, ready).ok).toBe(false); // full
-    s = settle(s, ready + 2 * HIVE.msPerFlower);
+    s = settle(s, ready + 2 * SUN_MS);
     expect(s.honey).toBe(2 * (PLANTS.sunflower.honey ?? 0));
     expect(s.hive.queue).toHaveLength(HIVE.capacity - 2);
     // Room again for two more.
-    expect(toBees(s, 2, ready + 2 * HIVE.msPerFlower).ok).toBe(true);
+    expect(toBees(s, 2, ready + 2 * SUN_MS).ok).toBe(true);
   });
 
   it('keeps progress on the current flower when more are added', () => {
     let s = ok(toBees(built(), 1, ready));
-    s = ok(toBees(s, 1, ready + HIVE.msPerFlower / 2));
-    s = settle(s, ready + HIVE.msPerFlower);
+    s = ok(toBees(s, 1, ready + SUN_MS / 2));
+    s = settle(s, ready + SUN_MS);
     expect(s.honey).toBe(PLANTS.sunflower.honey ?? 0);
     expect(s.hive.queue).toHaveLength(1);
+  });
+
+  it('works each flower at its own speed, in order', () => {
+    let s: GameState = { ...built(), research: { done: ['lavender'], current: null } };
+    s = ok(toBees(s, 1, ready, 'lavender'));
+    s = ok(toBees(s, 1, ready, 'sunflower'));
+    expect(settle(s, ready + LAV_MS - 1).honey).toBe(0);
+    expect(settle(s, ready + LAV_MS).honey).toBe(PLANTS.lavender.honey);
+    expect(settle(s, ready + LAV_MS + SUN_MS - 1).honey).toBe(PLANTS.lavender.honey);
+    expect(settle(s, ready + LAV_MS + SUN_MS).honey).toBe(PLANTS.lavender.honey! + PLANTS.sunflower.honey!);
   });
 
   it("won't take your last flower if you'd be left unable to plant", () => {
@@ -389,7 +401,7 @@ describe('research', () => {
   });
 
   it('Busy bees speeds up the hive from the moment it finishes', () => {
-    const queue = Array(8).fill('sunflower');
+    const queue = Array(40).fill('sunflower'); // more than the research takes to finish
     const withHive: GameState = {
       ...honeyed(newGame(T0)),
       hive: { built: true, buildStartedAt: null, queue, since: T0 },
@@ -397,14 +409,15 @@ describe('research', () => {
     };
     const s = ok(startResearch(withHive, 'hiveSpeed', T0));
     const done = T0 + RESEARCH.hiveSpeed.durationMs;
-    const oldRate = Math.floor(RESEARCH.hiveSpeed.durationMs / HIVE.msPerFlower); // made before it finishes
+    const oldRate = Math.floor(RESEARCH.hiveSpeed.durationMs / SUN_MS); // made before it finishes
     const honeyAt = (t: number) => settle(s, t).honey;
     const base = 1000 - RESEARCH.hiveSpeed.cost;
     expect(honeyAt(done)).toBe(base + oldRate);
     // The next flower uses the new, faster rate (partial progress from before carries over).
-    const carried = RESEARCH.hiveSpeed.durationMs % HIVE.msPerFlower;
-    expect(honeyAt(done + HIVE.busyMsPerFlower - carried)).toBe(base + oldRate + 1);
-    expect(honeyAt(done + HIVE.busyMsPerFlower - carried - 1)).toBe(base + oldRate);
+    const carried = RESEARCH.hiveSpeed.durationMs % SUN_MS;
+    const busyMs = Math.round(SUN_MS * HIVE.busyFactor);
+    expect(honeyAt(done + busyMs - carried)).toBe(base + oldRate + 1);
+    expect(honeyAt(done + busyMs - carried - 1)).toBe(base + oldRate);
   });
 
   it('Roomy hive raises how many flowers the hive holds', () => {

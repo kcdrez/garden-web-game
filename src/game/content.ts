@@ -30,6 +30,8 @@ export interface PlantDef {
   yield: number;
   /** Marks a flower: sell it or give it to the bees at harvest; this is the honey each one makes. */
   honey?: number;
+  /** Flowers only: time the bees take to turn one into honey. */
+  hiveMs?: number;
   /** Research needed before the seed is sold. */
   research?: ResearchId;
 }
@@ -44,9 +46,9 @@ const plantDef = (id: PlantId, name: string, emoji: string, d: Omit<PlantDef, 'i
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
   radish: plantDef('radish', 'Radish', '🫜', { seedPrice: 1, waterCost: 1, growMs: 10 * SECOND, sellPrice: 4, yield: 1 }),
-  sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1, honey: 1 }),
+  sunflower: plantDef('sunflower', 'Sunflower', '🌻', { seedPrice: 2, waterCost: 1, growMs: 20 * SECOND, sellPrice: 6, yield: 1, honey: 1, hiveMs: 1 * MINUTE }),
   // Slower flower worth more honey per hive slot (research 1).
-  lavender: plantDef('lavender', 'Lavender', '🪻', { seedPrice: 3, waterCost: 2, growMs: 2 * MINUTE, sellPrice: 8, yield: 1, honey: 3, research: 'lavender' }),
+  lavender: plantDef('lavender', 'Lavender', '🪻', { seedPrice: 3, waterCost: 2, growMs: 2 * MINUTE, sellPrice: 8, yield: 1, honey: 3, hiveMs: 4 * MINUTE, research: 'lavender' }),
   carrot: plantDef('carrot', 'Carrot', '🥕', { seedPrice: 5, waterCost: 3, growMs: 45 * SECOND, sellPrice: 6, yield: 3 }),
   strawberry: plantDef('strawberry', 'Strawberry', '🍓', { seedPrice: 12, waterCost: 4, growMs: 60 * SECOND, sellPrice: 8, yield: 4 }),
   pumpkin: plantDef('pumpkin', 'Pumpkin', '🎃', { seedPrice: 25, waterCost: 8, growMs: 5 * MINUTE, sellPrice: 95, yield: 1 }),
@@ -138,9 +140,12 @@ export const HIVE = {
   /** Flowers the hive holds at once (Roomy hive research: roomyCapacity). */
   capacity: 5,
   roomyCapacity: 10,
-  /** Time to turn one flower into honey (Busy bees research: busyMsPerFlower). */
-  msPerFlower: 3 * MINUTE,
-  busyMsPerFlower: 2 * MINUTE,
+  /**
+   * Each flower has its own time in the hive (PlantDef.hiveMs): quick flowers suit players who
+   * are around, slow rich ones suit players who leave (KC, 2026-12-08). Busy bees research
+   * multiplies every flower's time by this.
+   */
+  busyFactor: 0.75,
 };
 
 /** Plots you can have before researching a bigger garden. */
@@ -168,7 +173,7 @@ const research = (id: ResearchId, name: string, emoji: string, description: stri
 export const RESEARCH: Record<ResearchId, ResearchDef> = {
   lavender: research('lavender', 'Lavender', '🪻', 'A slower flower that makes more honey.', 5, 5 * MINUTE, []),
   hiveRoom: research('hiveRoom', 'Roomy hive', '🏠', 'The hive holds 10 flowers instead of 5.', 10, 15 * MINUTE, ['lavender']),
-  hiveSpeed: research('hiveSpeed', 'Busy bees', '🐝', 'The bees make honey every 2 minutes instead of 3.', 10, 15 * MINUTE, ['lavender']),
+  hiveSpeed: research('hiveSpeed', 'Busy bees', '🐝', 'The bees work every flower a third faster.', 10, 15 * MINUTE, ['lavender']),
   biggerGarden: research('biggerGarden', 'Bigger garden', '🌱', `Unlock plots beyond ${6}.`, 20, 30 * MINUTE, ['hiveRoom', 'hiveSpeed']),
   corn: research('corn', 'Corn', '🌽', 'A new veggie that grows over 2 hours.', 30, 1 * HOUR, ['biggerGarden']),
 };
