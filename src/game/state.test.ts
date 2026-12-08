@@ -28,15 +28,16 @@ const ok = (r: Result): GameState => {
 const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
 
 describe('starting state', () => {
-  it('starts with one plot, a full well and the starter seed', () => {
+  it('starts with one plot, a full well and one radish seed', () => {
     const s = newGame(T0);
     expect(s.plots).toHaveLength(START.plots);
     expect(waterAt(s, T0)).toMatchObject({ amount: L0.capacity, nextInMs: null });
     expect(s.seeds.radish).toBe(1);
   });
 
-  it('never sells the starter plant', () => {
-    expect(buySeed(rich(newGame(T0)), 'radish', T0).ok).toBe(false);
+  it('sells radish seeds for 1 coin', () => {
+    expect(PLANTS.radish.seedPrice).toBe(1);
+    expect(ok(buySeed(rich(newGame(T0)), 'radish', T0)).seeds.radish).toBe(2);
   });
 });
 
@@ -153,13 +154,12 @@ describe('plots', () => {
 });
 
 describe('seed returns and stuck detection', () => {
-  it('returns an unplanted seed at full price, never the starter', () => {
+  it('returns an unplanted seed at full price', () => {
     let s = ok(buySeed(rich(newGame(T0)), 'carrot', T0));
     s = ok(sellSeed(s, 'carrot', T0));
     expect(s.coins).toBe(1000);
     expect(s.seeds.carrot).toBe(0);
     expect(sellSeed(s, 'carrot', T0).ok).toBe(false);
-    expect(sellSeed(s, 'radish', T0).ok).toBe(false);
   });
 
   it('is not stuck at the start, or while anything grows', () => {
@@ -172,7 +172,7 @@ describe('seed returns and stuck detection', () => {
     const s: GameState = { ...base, coins: 0, seeds: { ...base.seeds, radish: 0, carrot: 1 } };
     // Returning the carrot seed must not be enough for anything plantable for this to be stuck.
     const cheapestPlantable = Math.min(
-      ...Object.values(PLANTS).filter((p) => p.buyable && p.waterCost <= L0.capacity).map((p) => p.seedPrice),
+      ...Object.values(PLANTS).filter((p) => p.waterCost <= L0.capacity).map((p) => p.seedPrice),
     );
     expect(isStuck(s, T0)).toBe(PLANTS.carrot.seedPrice < cheapestPlantable && PLANTS.carrot.seedPrice < L1.cost);
   });
@@ -193,6 +193,6 @@ describe('build guard', () => {
   });
 
   it('always offers a seed that costs 1 coin and fits the starting well', () => {
-    expect(Object.values(PLANTS).some((p) => p.buyable && p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
+    expect(Object.values(PLANTS).some((p) => p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
   });
 });

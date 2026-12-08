@@ -10,8 +10,6 @@ export interface PlantDef {
   id: PlantId;
   name: string;
   emoji: string;
-  /** False for the starter plant: it is gifted, never sold in the shop. */
-  buyable: boolean;
   /** Coins to buy one seed. */
   seedPrice: number;
   /** Water spent when planting. */
@@ -24,15 +22,14 @@ export interface PlantDef {
   yield: number;
 }
 
-// Roles in the first session (D8): radish = starter, sunflower = seed A (fast),
+// Roles in the first session (D8): radish = the 1-coin seed you start with, sunflower = seed A,
 // carrot = seed B (needs a bigger well), strawberry = seed C (the longer choice at step 6).
 export const PLANTS: Record<PlantId, PlantDef> = {
   radish: {
     id: 'radish',
     name: 'Radish',
     emoji: '🫜',
-    buyable: false,
-    seedPrice: 0,
+    seedPrice: 1, // the 1-coin seed: something is always affordable (KC, 2026-12-08)
     waterCost: 1,
     growMs: 10 * SECOND,
     sellPrice: 4,
@@ -42,8 +39,7 @@ export const PLANTS: Record<PlantId, PlantDef> = {
     id: 'sunflower',
     name: 'Sunflower',
     emoji: '🌻',
-    buyable: true,
-    seedPrice: 1, // the 1-coin seed: something is always affordable (KC, 2026-12-08)
+    seedPrice: 3,
     waterCost: 1,
     growMs: 1 * MINUTE,
     sellPrice: 3,
@@ -53,7 +49,6 @@ export const PLANTS: Record<PlantId, PlantDef> = {
     id: 'carrot',
     name: 'Carrot',
     emoji: '🥕',
-    buyable: true,
     seedPrice: 2,
     waterCost: 4,
     growMs: 1 * MINUTE,
@@ -64,7 +59,6 @@ export const PLANTS: Record<PlantId, PlantDef> = {
     id: 'strawberry',
     name: 'Strawberry',
     emoji: '🍓',
-    buyable: true,
     seedPrice: 8,
     waterCost: 2,
     growMs: 5 * MINUTE,

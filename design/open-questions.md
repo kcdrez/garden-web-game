@@ -96,8 +96,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
   slice 2 experiment].
 
 ## Open (onboarding, 2026-12-08)
-12. **Starter plant:** its own special plant that can't be bought (leaning this way), or a
-    regular cheap, fast plant? Not committed yet.
+12. ~~Starter plant~~ → decided 2026-12-08: no special starter. The radish is the regular 1-coin
+    seed; you start with one. Rejected: a special unbuyable starter (an extra special case).
+    Tuning note: the radish should earn the fewest coins per water, so fast ≠ best.
 13. **Master gardener's personal name** (shared title with the prestige rank is fine, D13).
 14. **What opens after the straight path** (well upgrades? something else?), the first-hour design.
 15. **First-session numbers:** initial well capacity, refill rate, plant water costs, prices and
@@ -110,6 +111,6 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       general undo); ordering gates (only fixes the tutorial).
     - Decided 2026-12-08: a build (plot unlock, well upgrade) is refused if it would leave you
       unable to ever plant again ("Keep enough coins for a seed first!").
-    - Decided 2026-12-08: there is always a seed that costs 1 coin (not free). Currently the
-      sunflower. Rejected: a free seed (risks becoming the money printer).
+    - Decided 2026-12-08: there is always a seed that costs 1 coin (not free): the radish.
+      Rejected: a free seed (risks becoming the money printer).
     - Result: `npm run stuck` finds no dead ends in 50,000 random sessions. Resolved.

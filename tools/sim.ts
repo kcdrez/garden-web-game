@@ -191,9 +191,8 @@ function summary(sim: Sim) {
   const s = sim.state;
   const w = waterAt(s, sim.now);
   const free = s.plots.filter((p) => p === null).length;
-  const buyable = PLANT_IDS.filter((id) => PLANTS[id].buyable);
-  const cheapestSeed = Math.min(...buyable.map((id) => PLANTS[id].seedPrice));
-  const cheapestWater = Math.min(...buyable.map((id) => PLANTS[id].waterCost));
+  const cheapestSeed = Math.min(...PLANT_IDS.map((id) => PLANTS[id].seedPrice));
+  const cheapestWater = Math.min(...PLANT_IDS.map((id) => PLANTS[id].waterCost));
   const readyIn = s.plots
     .map((p) => plotStatus(p, sim.now))
     .map((st) => (st.kind === 'growing' ? st.remainingMs : st.kind === 'ready' ? 0 : Infinity));

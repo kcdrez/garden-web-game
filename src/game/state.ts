@@ -186,7 +186,6 @@ export function sell(state: GameState, plantId: PlantId, qty: number, now: numbe
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
-  if (!def.buyable) return { ok: false, error: `${def.name} seeds aren't sold in the shop.` };
   if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough coins.' };
   return {
     ok: true,
@@ -198,7 +197,6 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
 export function sellSeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
-  if (!def.buyable) return { ok: false, error: `${def.name} seeds can't be returned to the shop.` };
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds to return.` };
   return {
     ok: true,
@@ -215,13 +213,13 @@ export function isStuck(state: GameState, now: number): boolean {
   const s = settle(state, now);
   if (s.plots.some((p) => p !== null)) return false;
   if (PLANT_IDS.some((id) => s.basket[id] > 0)) return false;
-  const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + (PLANTS[id].buyable ? s.seeds[id] * PLANTS[id].seedPrice : 0), 0);
+  const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);
   const next = WELL_LEVELS[s.well.level + 1];
   const upgrading = s.well.upgradeStartedAt !== null;
   const canPlantWith = (capacity: number, money: number) =>
     PLANT_IDS.some((id) => {
       const def = PLANTS[id];
-      const haveSeed = s.seeds[id] > 0 || (def.buyable && money >= def.seedPrice);
+      const haveSeed = s.seeds[id] > 0 || money >= def.seedPrice;
       return haveSeed && def.waterCost <= capacity;
     });
   const cap = WELL_LEVELS[s.well.level].capacity;

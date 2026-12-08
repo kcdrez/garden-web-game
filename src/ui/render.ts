@@ -51,7 +51,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
   const water = waterAt(state, now);
   const waterNext = water.nextInMs === null ? 'full' : `+1 in ${formatDuration(water.nextInMs)}`;
 
-  const seeds = PLANT_IDS.filter((id) => PLANTS[id].buyable || state.seeds[id] > 0).map((id) => {
+  const seeds = PLANT_IDS.map((id) => {
     const def = PLANTS[id];
     const selected = id === ui.selectedSeed ? ' selected' : '';
     return `<button class="chip${selected}" data-action="select" data-plant="${id}"
@@ -75,7 +75,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
         .join('')
     : `<p class="muted">Empty. Harvest something!</p>`;
 
-  const shop = PLANT_IDS.filter((id) => PLANTS[id].buyable).map((id) => {
+  const shop = PLANT_IDS.map((id) => {
     const def = PLANTS[id];
     const disabled = state.coins < def.seedPrice ? ' disabled' : '';
     return `<div class="row">
