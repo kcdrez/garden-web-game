@@ -1,4 +1,4 @@
-import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, REFILL_LEVELS, RESEARCH_COMING_LATER, START, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, RESEARCH_COMING_LATER, START, WELL_BATCH, WELL_LEVELS, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
   harvestValue,
   seedUnlocked,
@@ -9,7 +9,6 @@ import {
   maxPlots,
   plotBuildStatus,
   plotStatus,
-  refillStatus,
   researchStatus,
   settle,
   waterAt,
@@ -26,6 +25,8 @@ export interface UiState {
   tab: Tab;
   /** Which kind of seed the seed bar and shop show (sub-tabs). */
   kind: PlantKind;
+  /** A batch of water just arrived (the pill glows for a moment). */
+  splash: boolean;
 }
 
 const KINDS: { id: PlantKind; label: string }[] = [
@@ -94,7 +95,6 @@ function renderPlot(state: GameState, index: number, now: number, ui: UiState, h
 export function render(state: GameState, now: number, ui: UiState): string {
   const s = settle(state, now);
   const water = waterAt(s, now);
-  const refill = refillStatus(s, now);
   const well = wellStatus(s, now);
   const hive = hiveStatus(s, now);
   const research = researchStatus(s, now);
@@ -103,8 +103,8 @@ export function render(state: GameState, now: number, ui: UiState): string {
 
   // ---------- Currency bar ----------
   // A thin bar under the water number shows progress to the next unit (no text, so nothing jumps).
-  const waterProgress = water.nextInMs === null ? 1 : 1 - water.nextInMs / refill.msPerWater;
-  const waterTip = `Water: each crop needs some. ${water.nextInMs === null ? 'The well is full.' : `+1 in ${formatDuration(water.nextInMs)}`}`;
+  const waterProgress = water.nextInMs === null ? 1 : 1 - water.nextInMs / WELL_BATCH.everyMs;
+  const waterTip = `Water: each crop needs some. ${water.nextInMs === null ? 'The well is full.' : `+${WELL_BATCH.amount} in ${formatDuration(water.nextInMs)}`}`;
 
   // ---------- Seed bar: pick a seed, then tap a plot (buys one if you have none) ----------
   const unlocked = (id: PlantId) => seedUnlocked(s, id);
@@ -191,22 +191,9 @@ export function render(state: GameState, now: number, ui: UiState): string {
                <span class="muted">→ ${WELL_LEVELS[well.next.level].capacity} 💧 · ${formatDuration(well.next.buildMs)}</span></span>
                ${upgradeButton('upgrade-well', `${well.next.cost} 🪙`, s.coins >= well.next.cost)}</div>`
           : `<div class="row"><span class="stack">Size: ${WELL_LEVELS[well.level].capacity} 💧 <span class="muted">max</span></span></div>`;
-    // The refill path costs honey (D21): shown from the start, with how to get honey until then.
-    const honeyHint =
-      hive.kind === 'locked'
-        ? `🔒 Needs 🍯: unlocks after your first ${PLANTS[hive.unlockAfter].emoji} ${PLANTS[hive.unlockAfter].name} harvest`
-        : '🔒 Needs 🍯: build the beehive';
-    const speed = !s.hive.built
-      ? `<div class="row locked"><span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)}
-           <span class="muted">${honeyHint}</span></span></div>`
-      : refill.kind === 'upgrading'
-        ? `<div class="row"><span class="stack">Refill: every ${formatDuration(refill.msPerWater)} → ${formatDuration(REFILL_LEVELS[refill.level + 1].msPerWater)}
-             ${upgrading(refill.progress, refill.remainingMs)}</span></div>`
-        : refill.next
-          ? `<div class="row"><span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)}
-               <span class="muted">→ every ${formatDuration(refill.next.msPerWater)} · ${formatDuration(refill.next.buildMs)}</span></span>
-               ${upgradeButton('upgrade-refill', `${refill.next.cost} 🪙 ${refill.next.honey} 🍯`, s.coins >= refill.next.cost && s.honey >= refill.next.honey)}</div>`
-          : `<div class="row"><span class="stack">Refill: +1 💧 every ${formatDuration(refill.msPerWater)} <span class="muted">max</span></span></div>`;
+    // The well fills in batches (design/water.md).
+    const speed = `<div class="row"><span class="stack">Fills +${WELL_BATCH.amount} 💧 every ${formatDuration(WELL_BATCH.everyMs)}
+        <span class="muted">${water.nextInMs === null ? 'Full' : `Next in ${formatDuration(water.nextInMs)}`}</span></span></div>`;
     return size + speed;
   };
 
@@ -296,7 +283,7 @@ export function render(state: GameState, now: number, ui: UiState): string {
     <header>
       <h1>🌼 My Garden</h1>
       <div class="resources">
-        <span class="res water" data-tip="${waterTip}">💧 <span class="num">${water.amount}/${water.capacity}</span>
+        <span class="res water${ui.splash ? ' splash' : ''}" data-tip="${waterTip}">💧 <span class="num">${water.amount}/${water.capacity}</span>
           <span class="res-bar"><span style="width:${(waterProgress * 100).toFixed(1)}%"></span></span></span>
         <span class="res" data-tip="Coins: for seeds, plots and upgrades">🪙 <span class="num">${s.coins}</span></span>
         ${hiveOpen || s.honey > 0 ? `<span class="res" data-tip="Honey: from the bees, for research and a faster well">🍯 <span class="num">${s.honey}</span></span>` : ''}

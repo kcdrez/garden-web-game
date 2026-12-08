@@ -1,6 +1,6 @@
 import './style.css';
 import { PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, type PlantId, type PlantKind, type ResearchId } from './game/content';
-import { buildHive, buyAndPlant, buySeed, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, unlockPlot, upgradeRefill, upgradeWell, type GameState, type Result } from './game/state';
+import { buildHive, buyAndPlant, buySeed, seedUnlocked, harvest, harvestValue, sellSeed, settle, startResearch, waterAt, unlockPlot, upgradeWell, type GameState, type Result } from './game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
 import { clearGame, loadGame, saveGame } from './storage';
 import { render, type Tab, type UiState } from './ui/render';
@@ -14,7 +14,10 @@ const ui: UiState = {
   devOpen: localStorage.getItem('garden.devOpen') === '1',
   tab: (localStorage.getItem('garden.tab') as Tab | null) ?? 'well',
   kind: 'veggie',
+  splash: false,
 };
+let lastWater: number | null = null;
+let splashUntil = 0;
 
 // Messages pop up near the bottom and fade. The toast lives outside the redrawn area so the
 // once-a-second redraw doesn't restart its animation.
@@ -37,6 +40,14 @@ function draw() {
     state = settled;
     saveGame(state);
   }
+  // A batch of water arrived since the last redraw: a small splash (KC, 2026-12-08).
+  const water = waterAt(state, now).amount;
+  if (lastWater !== null && water > lastWater) {
+    toast(`💧 +${water - lastWater}: the well filled up`);
+    splashUntil = Date.now() + 1500;
+  }
+  lastWater = water;
+  ui.splash = Date.now() < splashUntil;
   // The redraw rebuilds the page, so carry over where scrollable rows were scrolled to.
   const scrolls = [...root.querySelectorAll<HTMLElement>('[data-keep-scroll]')].map((el) => [el.dataset.keepScroll, el.scrollLeft] as const);
   root.innerHTML = render(state, now, ui);
@@ -102,9 +113,6 @@ root.addEventListener('pointerdown', (e) => {
     case 'upgrade-well':
       apply(upgradeWell(state, now), 'Making the well bigger.');
       break;
-    case 'upgrade-refill':
-      apply(upgradeRefill(state, now), 'Making the well refill faster.');
-      break;
     case 'unlock-plot':
       apply(unlockPlot(state, now), 'Building a new plot.');
       break;
@@ -139,6 +147,7 @@ root.addEventListener('pointerdown', (e) => {
       clearGame();
       resetClock();
       state = loadGame(gameNow());
+      lastWater = null;
       ui.speed = getSpeed();
       ui.selectedSeed = 'radish';
       toast('Fresh garden!');

@@ -188,3 +188,5 @@ aside { gap: 0; }
 .kind.selected { background: var(--panel); font-weight: 600; }
 .tab-body > .kinds { margin-bottom: 8px; }
 @media (max-width: 760px) { .tab { padding: 4px 7px; font-size: 0.85rem; } }
+
+.res.water.splash { box-shadow: 0 0 0 3px rgba(111, 168, 214, 0.55); border-color: #6fa8d6; transition: box-shadow 0.3s; }

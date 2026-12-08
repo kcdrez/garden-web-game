@@ -92,7 +92,7 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
     (absent) vs. faster (active).
   - **Honey funds research** with its own timer slot. Research unlocks new things, not % boosts.
   - **The hive unlocks on the first return**, not in session 1 (it's the new thing on return).
-- **D21: research and upgrades split (KC, 2026-12-08).** Buildings mostly make numbers go up;
+- **D21 (refill path superseded 2026-12-08: the well fills in batches, design/water.md; refill upgrades wait for Water lore):** **D21: research and upgrades split (KC, 2026-12-08).** Buildings mostly make numbers go up;
   research mostly unlocks new things ("somewhat agree"). The well gets **two upgrade paths:
   capacity and refill rate**; the rate path may cost honey as well as coins.
 - **D22: first research path, a straight line for testing** (KC, 2026-12-08): (1) a new flower,

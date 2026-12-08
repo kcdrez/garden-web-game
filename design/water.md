@@ -1,6 +1,6 @@
 # Water: the well fills in batches (proposal, 2026-12-08)
 
-Status: **defined (KC, 2026-12-08), not built yet.** Numbers are `[PLACEHOLDER]`.
+Status: **built (2026-12-08).** The refill upgrade (coins + honey) is removed until Water lore exists. Numbers are `[PLACEHOLDER]`.
 
 ## Why
 Today the well refills one unit at a time (every 3m, down to 45s with upgrades). Whenever there's

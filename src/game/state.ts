@@ -12,7 +12,7 @@ import {
   RESEARCH,
   RESEARCH_IDS,
   START,
-  REFILL_LEVELS,
+  WELL_BATCH,
   WELL_LEVELS,
   type PlantId,
   type ResearchId,
@@ -24,16 +24,13 @@ export interface Plot {
 }
 
 export interface GameState {
-  version: 10;
+  version: 11;
   coins: number;
   honey: number;
   /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
   water: { amount: number; updatedAt: number };
-  /**
-   * Two upgrade paths (D21): `level` is capacity, `refillLevel` is refill speed. They share the
-   * one build slot, so at most one of the two timers runs.
-   */
-  well: { level: number; upgradeStartedAt: number | null; refillLevel: number; refillStartedAt: number | null };
+  /** `level` is the well's size. `batchesFrom`: batches of water arrive every WELL_BATCH.everyMs from here. */
+  well: { level: number; upgradeStartedAt: number | null; batchesFrom: number };
   /** When the next plot started building, or null if none is being built. */
   plotBuildStartedAt: number | null;
   seeds: Record<PlantId, number>;
@@ -56,11 +53,11 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 10,
+    version: 11,
     coins: START.coins,
     honey: 0,
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
-    well: { level: 0, upgradeStartedAt: null, refillLevel: 0, refillStartedAt: null },
+    well: { level: 0, upgradeStartedAt: null, batchesFrom: now },
     plotBuildStartedAt: null,
     seeds: { ...counts(0), ...START.seeds },
     harvested: counts(0),
@@ -80,23 +77,22 @@ export interface WaterInfo {
 }
 
 type Well = GameState['well'];
-const msPerWater = (well: Well) => REFILL_LEVELS[well.refillLevel].msPerWater;
+
+/** How many batch times have passed by `t`. */
+const batchesBy = (well: Well, t: number) => Math.floor((t - well.batchesFrom) / WELL_BATCH.everyMs);
 
 function waterFor(water: GameState['water'], well: Well, now: number): WaterInfo {
   const capacity = WELL_LEVELS[well.level].capacity;
-  const ms = msPerWater(well);
-  const { amount, updatedAt } = water;
+  const arrived = Math.max(0, batchesBy(well, now) - batchesBy(well, water.updatedAt));
+  const amount = water.amount >= capacity ? water.amount : Math.min(capacity, water.amount + arrived * WELL_BATCH.amount);
   if (amount >= capacity) return { amount, capacity, nextInMs: null };
-  const elapsed = Math.max(0, now - updatedAt);
-  const current = Math.min(capacity, amount + Math.floor(elapsed / ms));
-  const nextInMs = current >= capacity ? null : ms - (elapsed % ms);
-  return { amount: current, capacity, nextInMs };
+  const nextInMs = WELL_BATCH.everyMs - ((now - well.batchesFrom) % WELL_BATCH.everyMs);
+  return { amount, capacity, nextInMs };
 }
 
-/** Rebase water to `now`, keeping partial refill progress (a full well restarts from `now`). */
-function rebaseWater(info: WaterInfo, well: Well, now: number, amount = info.amount) {
-  const progress = info.nextInMs === null ? 0 : msPerWater(well) - info.nextInMs;
-  return { amount, updatedAt: now - progress };
+/** Record the water as of `now`. Batches are counted from `batchesFrom`, so nothing to carry over. */
+function rebaseWater(info: WaterInfo, now: number, amount = info.amount) {
+  return { amount, updatedAt: now };
 }
 
 // ---------- Settling finished timers ----------
@@ -105,12 +101,6 @@ export function wellUpgradeDoneAt(state: GameState): number | null {
   const { level, upgradeStartedAt } = state.well;
   if (upgradeStartedAt === null) return null;
   return upgradeStartedAt + WELL_LEVELS[level + 1].buildMs;
-}
-
-export function refillUpgradeDoneAt(state: GameState): number | null {
-  const { refillLevel, refillStartedAt } = state.well;
-  if (refillStartedAt === null) return null;
-  return refillStartedAt + REFILL_LEVELS[refillLevel + 1].buildMs;
 }
 
 export function plotBuildDoneAt(state: GameState): number | null {
@@ -221,17 +211,9 @@ export function settle(state: GameState, now: number): GameState {
 
   const wellDone = wellUpgradeDoneAt(s);
   if (wellDone !== null && now >= wellDone) {
-    // The upgrade keeps the water you have and your refill progress (KC, 2026-12-08).
+    // The upgrade keeps the water you have (KC, 2026-12-08).
     const before = waterFor(s.water, s.well, wellDone);
-    s = { ...s, water: rebaseWater(before, s.well, wellDone), well: { ...s.well, level: s.well.level + 1, upgradeStartedAt: null } };
-  }
-
-  const refillDone = refillUpgradeDoneAt(s);
-  if (refillDone !== null && now >= refillDone) {
-    // Water made at the old speed stays; the new speed applies from the moment it finishes.
-    const before = waterFor(s.water, s.well, refillDone);
-    const well = { ...s.well, refillLevel: s.well.refillLevel + 1, refillStartedAt: null };
-    s = { ...s, water: rebaseWater(before, s.well, refillDone), well };
+    s = { ...s, water: rebaseWater(before, wellDone), well: { ...s.well, level: s.well.level + 1, upgradeStartedAt: null } };
   }
   return s;
 }
@@ -260,22 +242,6 @@ export function wellStatus(state: GameState, now: number): WellStatus {
     level: s.well.level,
     next: nextDef ? { level: s.well.level + 1, cost: nextDef.cost, buildMs: nextDef.buildMs } : null,
   };
-}
-
-export type RefillStatus =
-  | { kind: 'idle'; level: number; msPerWater: number; next: { msPerWater: number; cost: number; honey: number; buildMs: number } | null }
-  | { kind: 'upgrading'; level: number; msPerWater: number; remainingMs: number; progress: number };
-
-export function refillStatus(state: GameState, now: number): RefillStatus {
-  const s = settle(state, now);
-  const level = s.well.refillLevel;
-  const ms = msPerWater(s.well);
-  const doneAt = refillUpgradeDoneAt(s);
-  if (doneAt !== null) {
-    const buildMs = REFILL_LEVELS[level + 1].buildMs;
-    return { kind: 'upgrading', level, msPerWater: ms, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / buildMs };
-  }
-  return { kind: 'idle', level, msPerWater: ms, next: REFILL_LEVELS[level + 1] ?? null };
 }
 
 export type PlotBuildStatus =
@@ -327,7 +293,7 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
     ok: true,
     state: {
       ...s,
-      water: rebaseWater(info, s.well, now, info.amount - def.waterCost),
+      water: rebaseWater(info, now, info.amount - def.waterCost),
       seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 },
       plots,
     },
@@ -468,7 +434,6 @@ export function isStuck(state: GameState, now: number): boolean {
 export function isBuilding(state: GameState): boolean {
   return (
     state.well.upgradeStartedAt !== null ||
-    state.well.refillStartedAt !== null ||
     state.plotBuildStartedAt !== null ||
     state.hive.buildStartedAt !== null
   );
@@ -489,18 +454,6 @@ export function upgradeWell(state: GameState, now: number): Result {
   if (!next) return { ok: false, error: 'The well is fully upgraded.' };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
   return guardBuild({ ...s, coins: s.coins - next.cost, well: { ...s.well, upgradeStartedAt: now } }, now);
-}
-
-/** The well's second path: refill faster. Costs coins and honey (D21). */
-export function upgradeRefill(state: GameState, now: number): Result {
-  const s = settle(state, now);
-  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  const next = REFILL_LEVELS[s.well.refillLevel + 1];
-  if (!next) return { ok: false, error: 'The well already refills as fast as it can.' };
-  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
-  if (s.honey < next.honey) return { ok: false, error: 'Not enough honey.' };
-  const after = { ...s, coins: s.coins - next.cost, honey: s.honey - next.honey, well: { ...s.well, refillStartedAt: now } };
-  return guardBuild(after, now);
 }
 
 export function unlockPlot(state: GameState, now: number): Result {
