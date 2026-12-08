@@ -2,6 +2,10 @@
 
 ## v3: levels are knowledge, upgrades are built (draft for KC, 2026-12-08)
 
+**Status: paused, not built (KC, 2026-12-08).** KC worried the design is turning into an OGame
+reskin ("an inspiration, not a definition"). See `open-questions.md` #24 for the discussion and
+the *field journal* idea to sketch next session. v2 (below) is what's built and playable.
+
 KC's direction (2026-12-08): the Almanac is research levels; **levels unlock the actual upgrades**,
 which are a separate action with their own cost and time (OGame: research is a requirement, the
 ship or building is built separately). Answers so far:

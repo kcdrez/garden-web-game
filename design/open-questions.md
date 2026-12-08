@@ -2,6 +2,24 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
+## ▶ Pick up here (end of session, 2026-12-08)
+
+Everything below is committed and pushed. Where things stand:
+- **Built and playable** (localhost:5173 after `npm install && npm run dev`): veggies, flowers,
+  fruits, herbs (basil, chives, mint in corner pots), the fenced garden (left 2×3 open, right 2×3
+  behind 🌱 Soil 2), batch water, the beehive, and **the Almanac v2** (four chapters, honey +
+  📖 notes; opens when the hive is built). UI is React now (D28). Save version 15.
+- **First thing next time: the Almanac's direction (#24).** KC is concerned the design is becoming
+  an OGame reskin. v2 stays built and playable; **v3 (levels gate separately built upgrades) is
+  paused, not built.** Claude's alternative, **not sketched yet** (KC asked to wait): a *field
+  journal* where growing a plant fills its page and teaches something tied to that plant. Decide
+  whether to sketch it, keep v2, or take another direction.
+- **Waiting on KC's feel from play:** Almanac v2 costs/times; whether three harvest buttons are OK
+  (small on phones); herbs feeling weak early (#26); Herbs reachable too early.
+- **Other open threads:** garden size long term (#12); D16 cancel for builds/research; herbs 4–5
+  (thyme, dill); parked ideas (per-herb research lines, hive +1 slot per Bees level, ☀️ Sunlight);
+  the sim doesn't model fruits, herbs or notes (#25).
+
 ## Decided (from the brainstorm, 2026-12-07)
 - **W1:** cozy, friendly real-time garden game; browser first, maybe an app later.
 - **W2:** OGame-style real-time timers for growing, building and research; no raids or punishment.
@@ -151,6 +169,15 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   frequent. Honey and notes pills show from the start. Old items mapped: Lavender → Bees 1,
   Roomy hive → Bees 2, Busy bees → Bees 3, Corn → Soil 1, Bigger garden → Soil 2, Fruit bushes →
   Soil 3, Herb lore 1–3 → Herbs 1–3.
+  **Later 2026-12-08 (KC):** harvests can go to 📖 only once the Almanac is open; the Almanac opens
+  when the **beehive finishes building** (not at the first pumpkin: every level costs honey; one
+  new thing at a time). **v3 drafted then paused**, see #24.
+
+- **D28: the UI moves to React (KC, 2026-12-08).** The page rebuilt its HTML every second, which
+  needed workarounds (scroll keeping, pointerdown, CSS tooltips, toasts outside the root) and would
+  get worse with each interactive piece. Switched before the Almanac rebuild so it wasn't built
+  twice. A straight port, no visible change (checked step by step against the old version).
+  Rules, saves, clock and CSS unchanged. Rejected for now: Preact (fine, no reason at this size).
 
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
@@ -279,5 +306,33 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 22. ~~Basket vs. selling straight away~~ → decided, see D24. Originally: **Basket vs. selling straight away is confusing (KC, 2026-12-08).** Flowers go to the basket,
     veggies sell on harvest; even KC wondered "where'd my coins go?" after harvesting a flower.
     Rethink the harvest UX. Circle back after KC tries step 3.
+24. **The Almanac's direction: inspired by OGame, not an OGame reskin (KC, 2026-12-08).** After the
+    v3 draft (levels as prerequisites for separately built upgrades, cross-chapter requirements),
+    KC: "are we just building an ogame reskin? … ogame was supposed to be an inspiration, not a
+    definition." Claude's honest read: real-time timers and one builder slot are deliberate
+    inspiration; batches/slowing down (D27) solve our own problem; **the Almanac's structure (v2
+    chapters + levels, v3 prerequisite tree) is copied shape.** Ours: the harvest choice
+    (sell / bees / notes), herb pots and placement, fruit that stays, the fenced garden, no
+    punishment, neighbors ahead, and the heart: *plants that feel like friends.* Nothing in the
+    research expresses that yet.
+    - **Status:** v2 stays built. v3 is paused (kept in `research.md` for reference, not built).
+    - **Idea to sketch next time (KC asked to wait): the field journal.** Each plant has a page;
+      growing and harvesting it fills the page (harvest counts already exist). A filled page teaches
+      a lesson tied to that plant (lavender → the hive holds more; sunflowers → bees work faster;
+      corn → bigger fields/plots 7–12; thirsty plants → bigger water batches). The choice becomes
+      *what to grow next*. Honey and notes might pay to "write up" a lesson. Ties to the master
+      gardener line and a collection book (neighbors can compare later). Risks: chore lists ("grow
+      50 radishes"), changes what notes are for, another rebuild. Could also be a separate
+      collection book alongside research rather than replacing it.
+    - KC's v3 answers, kept in case v3 returns: levels may scale one thing as a visible number
+      (OGame energy → fusion); seeds need no build step; upgrades use the shared builder slot;
+      times/costs iterate later.
+25. **The sim is behind the game (2026-12-08).** `tools/sim.ts` doesn't plant fruits or herbs or
+    use 📖 notes, so it can't study past most level 1s. `tools/stuck.ts` covers notes harvests and
+    dig-ups. Update the sim only when a balance question needs it.
+26. **Herbs feel weak early (2026-12-08).** Chives can't lower a 1 💧 crop and mint turns 1 🍯 into 2;
+    they matter with thirsty crops and richer flowers. Fine if herbs arrive around the end of the
+    first week; today 🌿 Herbs 1 only needs 🌱 Soil 2, which is much earlier. Also: three harvest
+    buttons are small on phones (fallback: tap the plot, choose under the garden like pots).
 23. ~~UI pass~~ → done 2026-12-08 (D23). Originally: **UI pass (KC, 2026-12-08).** Not polish, but fix the awkward parts. Circle back after KC tries
     step 3.
