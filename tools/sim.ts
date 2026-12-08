@@ -1,4 +1,5 @@
-// First-session simulator (design D8/D9, open question #15). Run: npm run sim
+// Session simulator (design D8/D9, open question #15). Run: npm run sim
+// Return visits: npm run sim -- 30 120   (leave for 30 min, play, leave for 120 min, play)
 //
 // Plays an eager new player with the real game rules: each moment they harvest, buy any
 // upgrade they can afford, then plant the newest seed they can (buying it if needed). Each click
@@ -29,7 +30,10 @@ const SESSION_CAP_MS = 30 * 60_000;
 
 const fmt = (ms: number) => {
   const s = Math.round(ms / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const mm = h ? String(m).padStart(2, '0') : String(m);
+  return `${h ? `${h}:` : ''}${mm}:${String(s % 60).padStart(2, '0')}`;
 };
 
 type Action = { label: string; result: Result };
@@ -78,54 +82,82 @@ function nextEvent(s: GameState, now: number): number | null {
   return times.length ? Math.min(...times) : null;
 }
 
-function run(name: string, allowed: PlantId[]) {
-  console.log(`\n=== ${name} ===`);
-  let s = newGame(0);
-  let now = 0;
-  let lastActionAt = 0;
+/** Play one session from `now` until idle. Returns the end time. */
+function playSession(st: { s: GameState; now: number }, allowed: PlantId[], quiet = false) {
+  const startAt = st.now;
+  let lastActionAt = st.now;
   const waits: { ms: number; at: number }[] = [];
   const firstPlanted: Partial<Record<PlantId, number>> = {};
-
   for (;;) {
-    if (now >= SESSION_CAP_MS) {
-      console.log(`  ⚠ still busy at ${fmt(SESSION_CAP_MS)}: never runs out (fails D9)`);
+    if (st.now - startAt >= SESSION_CAP_MS) {
+      console.log(`  ⚠ still busy after ${fmt(SESSION_CAP_MS)}: never runs out (fails D9)`);
       break;
     }
-    s = settle(s, now); // apply finished builds so new plots are visible
-    const a = nextAction(s, now, allowed);
+    st.s = settle(st.s, st.now); // apply finished builds so new plots are visible
+    const a = nextAction(st.s, st.now, allowed);
     if (a && a.result.ok) {
-      const waited = now - lastActionAt;
-      if (waited >= 1000) waits.push({ ms: waited, at: now });
-      s = a.result.state;
-      const w = waterAt(s, now);
-      const free = s.plots.filter((p) => p === null).length;
-      console.log(
-        `${fmt(now).padStart(5)}  ${a.label.padEnd(30)} 🪙${String(s.coins).padStart(4)}  💧${w.amount}/${w.capacity}  ` +
-          `plots ${s.plots.length - free}/${s.plots.length} used${waited >= 1000 ? `   (waited ${fmt(waited)})` : ''}`,
-      );
-      for (const id of PLANT_IDS) if (a.label === `plant ${PLANTS[id].name}` && firstPlanted[id] === undefined) firstPlanted[id] = now;
-      now += THINK_MS;
-      lastActionAt = now;
+      const waited = st.now - lastActionAt;
+      if (waited >= 1000) waits.push({ ms: waited, at: st.now });
+      st.s = a.result.state;
+      const w = waterAt(st.s, st.now);
+      const free = st.s.plots.filter((p) => p === null).length;
+      if (!quiet) {
+        console.log(
+          `${fmt(st.now).padStart(7)}  ${a.label.padEnd(30)} 🪙${String(st.s.coins).padStart(4)}  💧${w.amount}/${w.capacity}  ` +
+            `plots ${st.s.plots.length - free}/${st.s.plots.length} used${waited >= 1000 ? `   (waited ${fmt(waited)})` : ''}`,
+        );
+      }
+      for (const id of PLANT_IDS) if (a.label === `plant ${PLANTS[id].name}` && firstPlanted[id] === undefined) firstPlanted[id] = st.now;
+      st.now += THINK_MS;
+      lastActionAt = st.now;
       continue;
     }
-    const t = nextEvent(s, now);
-    if (t === null || t - now > IDLE_LIMIT_MS) break;
-    now = t;
+    const t = nextEvent(st.s, st.now);
+    if (t === null || t - st.now > IDLE_LIMIT_MS) break;
+    st.now = t;
   }
-
-  // Summary
-  s = settle(s, now);
-  const w = waterAt(s, now);
-  const free = s.plots.filter((p) => p === null).length;
-  const growing = s.plots.map((p) => plotStatus(p, now)).filter((st) => st.kind === 'growing');
-  const longest = waits.reduce((m, x) => (x.ms > m.ms ? x : m), { ms: 0, at: 0 });
-  const firstLong = waits.find((x) => x.ms >= 30_000);
-  console.log(`\n  Session ends at ${fmt(now)}.`);
-  console.log(`  Left: 🪙${s.coins}, 💧${w.amount}/${w.capacity}, ${free} free plot(s), well level ${s.well.level + 1}, next plot ${(() => { const p = plotBuildStatus(s, now); return p.kind === 'idle' ? (p.next?.cost ?? '-') : 'building'; })()}🪙`);
-  console.log(`  Growing when you leave: ${growing.map((g) => (g.kind === 'growing' ? `${PLANTS[g.plant].name} (${fmt(g.remainingMs)})` : '')).join(', ') || 'nothing'}`);
-  console.log(`  First planted: ${PLANT_IDS.map((id) => `${PLANTS[id].name} ${firstPlanted[id] !== undefined ? fmt(firstPlanted[id]!) : '-'}`).join(', ')}`);
-  console.log(`  First wait ≥30s: ${firstLong ? `${fmt(firstLong.ms)} ending at ${fmt(firstLong.at)}` : 'none'}; longest wait ${fmt(longest.ms)} ending at ${fmt(longest.at)}`);
+  return { startAt, waits, firstPlanted };
 }
 
-run('Eager player, plants the newest seed (incl. the 5-minute one)', PLANT_IDS);
-run('Eager player who skips the 5-minute crop', PLANT_IDS.filter((id) => PLANTS[id].growMs < 5 * 60_000));
+function describe(st: { s: GameState; now: number }, label: string) {
+  const s = (st.s = settle(st.s, st.now));
+  const now = st.now;
+  const w = waterAt(s, now);
+  const free = s.plots.filter((p) => p === null).length;
+  const growing = s.plots.map((p) => plotStatus(p, now)).filter((x) => x.kind === 'growing');
+  const ready = s.plots.map((p) => plotStatus(p, now)).filter((x) => x.kind === 'ready');
+  const plot = plotBuildStatus(s, now);
+  const well = wellStatus(s, now);
+  console.log(`  ${label} ${fmt(now)}: 🪙${s.coins}, 💧${w.amount}/${w.capacity}${w.nextInMs === null ? ' (full)' : ''}, ${s.plots.length} plot(s) (${free} free), well level ${s.well.level + 1}`);
+  if (growing.length) console.log(`    growing: ${growing.map((g) => (g.kind === 'growing' ? `${PLANTS[g.plant].name} (${fmt(g.remainingMs)} left)` : '')).join(', ')}`);
+  if (ready.length) console.log(`    ready to harvest: ${ready.map((g) => (g.kind === 'ready' ? `${PLANTS[g.plant].name} (+${PLANTS[g.plant].yield * PLANTS[g.plant].sellPrice})` : '')).join(', ')}`);
+  console.log(`    next: plot ${plot.kind === 'idle' ? (plot.next ? `${plot.next.cost}🪙/${fmt(plot.next.buildMs)}` : 'max') : 'building'}, well ${well.kind === 'idle' ? (well.next ? `${well.next.cost}🪙/${fmt(well.next.buildMs)}` : 'max') : 'upgrading'}`);
+}
+
+function run(name: string, allowed: PlantId[], awayMinutes: number[] = []) {
+  console.log(`\n=== ${name} ===`);
+  const st = { s: newGame(0), now: 0 };
+  const first = playSession(st, allowed);
+  describe(st, 'Session 1 ends at');
+  const firstLong = first.waits.find((x) => x.ms >= 30_000);
+  const longest = first.waits.reduce((m, x) => (x.ms > m.ms ? x : m), { ms: 0, at: 0 });
+  console.log(`    first planted: ${PLANT_IDS.map((id) => `${PLANTS[id].name} ${first.firstPlanted[id] !== undefined ? fmt(first.firstPlanted[id]!) : '-'}`).join(', ')}`);
+  console.log(`    first wait ≥30s: ${firstLong ? `${fmt(firstLong.ms)} ending at ${fmt(firstLong.at)}` : 'none'}; longest wait ${fmt(longest.ms)}`);
+
+  awayMinutes.forEach((away, i) => {
+    st.now += away * 60_000;
+    console.log(`\n  --- away ${away} min ---`);
+    describe(st, `Return ${i + 1} at`);
+    const sess = playSession(st, allowed);
+    describe(st, `Session ${i + 2} ends at`);
+    console.log(`    session length ${fmt(st.now - sess.startAt)}`);
+  });
+}
+
+const awayArgs = process.argv.slice(2).map(Number).filter((n) => n > 0);
+if (awayArgs.length) {
+  run(`Eager player, returning after ${awayArgs.join(', ')} min`, PLANT_IDS, awayArgs);
+} else {
+  run('Eager player, plants the newest seed (incl. the 5-minute one)', PLANT_IDS);
+  run('Eager player who skips the 5-minute crop', PLANT_IDS.filter((id) => PLANTS[id].growMs < 5 * 60_000));
+}
