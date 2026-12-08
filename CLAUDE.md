@@ -14,6 +14,10 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 - `design/brainstorm.md`: KC's brainstorm summary (vision, daily loop, resources, research,
   buildings, neighborhoods, endgame, technical notes). Treat it as KC's words; don't rewrite it.
 - `design/open-questions.md`: open questions and decisions (dated; KC decides).
+- `src/game/`: pure game rules (take `now` as an argument; no browser code) and
+  `content.ts` (all placeholder plants and numbers). `src/ui/`, `src/main.ts`: rendering and input.
+  `src/clock.ts`: game clock with the dev speed-up. `src/storage.ts`: localStorage save.
+- Run: `npm install`, then `npm run dev` (http://localhost:5173). `npm test` runs the rule tests.
 - Create other folders only when needed.
 
 ## KC's preferences (learned on Arena / Chocolatier / Garden)
@@ -37,7 +41,7 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
   Subject prefixes: `design:`, `docs:`, `feat:`, `fix:`, `chore:`, `test:`.
 - Technical direction from the brainstorm: store timestamps (start + duration) and compute state on
   read (no per-second ticking); the server is the authority on time; web push for "crops ready".
-  Stack not chosen yet.
+  Prototype stack: Vite + TypeScript, browser-only, localStorage (decision D2); server later.
 
 ## Git
 - Private repo on KC's personal GitHub account (`kcdrez`). Repo-local git identity: KC Drez,

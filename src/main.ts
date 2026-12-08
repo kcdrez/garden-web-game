@@ -1,0 +1,80 @@
+import './style.css';
+import { PLANTS, PLANT_IDS, type PlantId } from './game/content';
+import { buySeed, harvest, plant, sell, type GameState, type Result } from './game/state';
+import { gameNow, getSpeed, resetClock, setSpeed, skip } from './clock';
+import { clearGame, loadGame, saveGame } from './storage';
+import { render, type UiState } from './ui/render';
+
+const root = document.getElementById('app')!;
+
+let state: GameState = loadGame(gameNow());
+const ui: UiState = { selectedSeed: 'sunflower', message: '', speed: getSpeed() };
+
+function draw() {
+  root.innerHTML = render(state, gameNow(), ui);
+}
+
+function apply(result: Result, success: string) {
+  if (result.ok) {
+    state = result.state;
+    saveGame(state);
+    ui.message = success;
+  } else {
+    ui.message = result.error;
+  }
+}
+
+function isPlant(id: string | undefined): id is PlantId {
+  return !!id && (PLANT_IDS as string[]).includes(id);
+}
+
+// pointerdown instead of click: the page redraws every second, and a redraw between
+// mousedown and mouseup would swallow a click.
+root.addEventListener('pointerdown', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-action]');
+  if (!el || (el as HTMLButtonElement).disabled) return;
+  const { action, plant: plantId, plot } = el.dataset;
+  const now = gameNow();
+
+  switch (action) {
+    case 'select':
+      if (isPlant(plantId)) ui.selectedSeed = plantId;
+      ui.message = '';
+      break;
+    case 'plant':
+      apply(plant(state, Number(plot), ui.selectedSeed, now), `Planted ${PLANTS[ui.selectedSeed].name}.`);
+      break;
+    case 'harvest': {
+      const p = state.plots[Number(plot)];
+      apply(harvest(state, Number(plot), now), p ? `Harvested ${PLANTS[p.plant].emoji} into the basket.` : '');
+      break;
+    }
+    case 'sell':
+      if (isPlant(plantId)) apply(sell(state, plantId, Number(el.dataset.qty)), 'Sold!');
+      break;
+    case 'buy':
+      if (isPlant(plantId)) apply(buySeed(state, plantId), `Bought a ${PLANTS[plantId].name} seed.`);
+      break;
+    case 'speed':
+      setSpeed(Number(el.dataset.speed));
+      ui.speed = getSpeed();
+      ui.message = `Time runs at ${ui.speed}×.`;
+      break;
+    case 'skip':
+      skip(Number(el.dataset.ms));
+      ui.message = 'Skipped ahead.';
+      break;
+    case 'reset':
+      if (!confirm('Start a new garden? This erases your save.')) return;
+      clearGame();
+      resetClock();
+      state = loadGame(gameNow());
+      ui.speed = getSpeed();
+      ui.message = 'Fresh garden!';
+      break;
+  }
+  draw();
+});
+
+draw();
+setInterval(draw, 1000);
