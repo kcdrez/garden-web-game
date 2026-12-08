@@ -41,6 +41,24 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
   5. The straight path ends when you harvest the 5-minute crop.
 - **D7: after the straight path,** the next step should be obvious but not forced. Possibly this is
   where well (water) upgrades open up.
+- **D8: first-session flow (replaces D6 steps 4–5), approximate minute marks, probably faster:**
+  0. Master gardener intro; starter seed planted, grows, harvested, sold.
+  1. Buy the next seed (only one option) and plant it.
+  2. Harvest it; buy the next seed, which needs more water than the well holds.
+  3. Upgrade the well.
+  4. Plant the seed from step 2.
+  5. Harvest and sell.
+  6. First choice: the fast seed from step 1, or a new longer one.
+  A second plot unlocks early, within the first few minutes. You start with 1 plot.
+- **D9: the session ends by running out, OGame style.** On the recommended path, water, coins and
+  free plots should all run out at roughly the same point, so you leave with timers running.
+- **D10: capacity gates.** Content is visible but mechanically out of reach because a container is
+  too small (e.g. a seed needs more water than the well holds). Upgrades enlarge containers.
+  A coin "purse" cap is an example of the idea; parked for now.
+- **D11: first build is the well upgrade; first builds cost coins only.**
+- **D12: master gardener speaks at fixed points only** (for now).
+- **D13: shared "Master Gardener" naming is fine** for now: the mascot is what you aspire to become.
+- **Held: the "siesta" line.** Use it later, probably at the first 5-minute plant.
 - **Parked: plants as friends / plant personalities.** May show up only in animation; personality
   traits are far down the road. Don't raise it again until KC does. (Closes #11 for now.)
 
@@ -72,6 +90,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 ## Open (onboarding, 2026-12-08)
 12. **Starter plant:** its own special plant that can't be bought (leaning this way), or a
     regular cheap, fast plant? Not committed yet.
-13. **Master gardener name,** and a possible clash with the "Master Gardener" prestige ribbon
-    idea in the brainstorm endgame list.
+13. **Master gardener's personal name** (shared title with the prestige rank is fine, D13).
 14. **What opens after the straight path** (well upgrades? something else?), the first-hour design.
+15. **First-session numbers:** initial well capacity, refill rate, plant water costs, prices and
+    grow times, well upgrade and second plot costs, tuned so D8 and D9 hold. Also decides whether
+    the upgraded well arrives full.
