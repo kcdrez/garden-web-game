@@ -1,5 +1,9 @@
 # Sim: does the progression tree pace as intended?
 
+> **Erratum (2026-12-09):** idle time here was credited to the day a wait started (casual week 1
+> read over 100%), and herb pots were never replanted. Both are fixed in
+> [2026-12-09-pacing-rerun.md](2026-12-09-pacing-rerun.md); the herb fix moves results here by ≤1 day.
+
 **Date:** 2026-12-09 · **By:** simulator · **Source:** `design/progression/tech-tree.md` (draft 2026-12-09), transcribed into `tools/progression/data.ts` · **Model:** pre-build economy model (not the built game)
 **Reproduce:** `npm install && npx tsx tools/progression/run.ts` (about 3–4 min; sections: `base | levers | rush | fixes | sens`)
 
