@@ -28,6 +28,10 @@ export function stageText(stage: FriendStage, long: boolean): string {
 export const friendSubline = (friend: Friend, plant: PlantId, stage: FriendStage): string =>
   `${PERSONALITIES[friend.personality].name} ${PLANTS[plant].name.toLowerCase()} · ${stageText(stage, false)}`;
 
+/** More info's last line: `Eager: grows faster · Friend · grows up in 3m`. */
+export const perkAndStageText = (friend: Friend, stage: FriendStage): string =>
+  `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk} · ${stageText(stage, true)}`;
+
 /** Graduate's subline: where she goes, and how many mothers drink there now. */
 export const graduateSubline = (w: WellMothers | null): string =>
   w ? `to the mother garden · ${w.drinking} of ${w.total} drinking` : 'to the mother garden';

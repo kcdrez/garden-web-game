@@ -1,4 +1,3 @@
-import { PERSONALITIES } from '../../game/content';
 import { friendStage } from '../../game/friends';
 import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent } from '../../game/gifts';
 import type { GameState } from '../../game/state';
@@ -10,7 +9,7 @@ import { PlantFace } from '../PlantFace';
 import { GiftDetailsView } from './GiftDetailsView';
 import { NextStep } from './NextStep';
 import { PetalBox } from './PetalBox';
-import { friendSubline, READY_LINE, stageText } from './labels';
+import { friendSubline, perkAndStageText, READY_LINE } from './labels';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
@@ -34,7 +33,7 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
         <PetalBox {...her} friend={friend} />
         <MoreInfo action="friend-details" role="gift-details">
           <GiftDetailsView d={giftDetails(friend)} />
-          <span>{PERSONALITIES[friend.personality].name}: {PERSONALITIES[friend.personality].perk} · {stageText(stage, true)}</span>
+          <span>{perkAndStageText(friend, stage)}</span>
         </MoreInfo>
       </div>
     </>
