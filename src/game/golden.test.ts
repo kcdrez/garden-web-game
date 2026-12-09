@@ -5,8 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, HIVE, PLANTS, PLOT_UNLOCKS, RESEARCH, WELL_LEVELS } from './content';
 import {
-  buyAndPlant, harvest, isStuck, newGame, pickHerb, placePot, plantHerb, plotBuildStatus, removeHerb, removePlant,
-  settle, tileStatus, unlockPlot, type GameState, type Result,
+  buyAndPlant, harvest, newGame, pickHerb, placePot, plantHerb, removeHerb, removePlant, settle, tileStatus,
+  type GameState, type Result,
 } from './state';
 import { collectGift, collectMotherGift, fillPetal, friendStage, giftStatus, graduate, letItStay, motherGiftStatus } from './friends';
 import { motherStatesAt, restMother, wakeMother, wakeNeedsChoice, wellMothers } from './mothers';
@@ -15,6 +15,8 @@ import { upgradeWell, waterAt, wellStatus } from './well';
 import { buySeed, sellSeed } from './seeds';
 import { researchStatus, startResearch } from './research';
 import { buildHive, hiveStatus } from './hive';
+import { isStuck } from './stuck';
+import { plotBuildStatus, unlockPlot } from './plotUnlocks';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;

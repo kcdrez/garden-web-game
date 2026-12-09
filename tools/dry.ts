@@ -4,10 +4,11 @@
 // Run: npm run dry            (default 3000 players)
 
 import { PLANTS, PLANT_IDS, type PlantId } from '../src/game/content';
-import { harvest, newGame, plant, plotBuildStatus, settle, freePlots, ownedPlots, unlockPlot, type GameState } from '../src/game/state';
+import { harvest, newGame, plant, settle, type GameState } from '../src/game/state';
 import { plotStatus } from '../src/game/growth';
 import { upgradeWell, waterAt, wellStatus } from '../src/game/well';
 import { buySeed } from '../src/game/seeds';
+import { plotBuildStatus, freePlots, ownedPlots, unlockPlot } from '../src/game/plotUnlocks';
 
 const PLAYERS = Number(process.argv[2] ?? 3000);
 const FIRST_SESSION_MS = 5 * 60_000;

@@ -3,8 +3,9 @@
 
 import { BATCH_LEVELS, WELL_BATCHES, WELL_LEVELS, type WellBatch } from './content';
 import { plantingBatch } from './drinking';
-import { guardBuild, isBuilding, settle, SLOT_BUSY, type GameState, type Result } from './state';
+import { settle, type GameState, type Result } from './state';
 import { hasResearched } from './research';
+import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 
 export interface WaterInfo {
   amount: number;

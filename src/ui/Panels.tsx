@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { CHAPTER_IDS, CHAPTERS, CHAPTERS_WITH_MORE_LATER, PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, researchName, WELL_LEVELS, type PlantId, type ResearchId } from '../game/content';
-import { harvestValue, isBuilding, type GameState } from '../game/state';
+import { harvestValue, type GameState } from '../game/state';
 import { waterAt, wellBatch, wellStatus } from '../game/well';
 import { almanacOpen, hasResearched, researchStatus } from '../game/research';
 import { seedUnlocked } from '../game/seeds';
 import { hiveMsFor, hiveStatus, isFlower } from '../game/hive';
+import { isBuilding } from '../game/buildSlot';
 import type { Actions, UiState } from './App';
 import { formatDuration } from './format';
 import { Bar, KindTabs } from './Garden';

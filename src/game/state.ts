@@ -12,7 +12,6 @@ import {
   PLANT_IDS,
   GARDEN,
   POT,
-  PLOT_UNLOCKS,
   START,
   BATCH_LEVELS,
   researchName,
@@ -27,9 +26,11 @@ import { syncPauses } from './drinking';
 import { CORNERS, cornerTiles } from './corners';
 import { growthAt, plotStatus, type Plot } from './growth';
 import { honeyAt, plotBoost, waterCostAt } from './herbs';
+import { isStuck } from './stuck';
+import { plotBuildDoneAt } from './plotUnlocks';
 import { hiveBuildDoneAt, hiveCapacity, isFlower, runHive } from './hive';
 import { almanacOpen, hasResearched, researchDoneAt } from './research';
-import { buySeed, seedUnlocked } from './seeds';
+import { buySeed } from './seeds';
 import { rebaseWater, tankBatch, waterFor, wellBatch, wellUpgradeDoneAt } from './well';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
@@ -144,19 +145,6 @@ export function newGame(now: number): GameState {
 
 // ---------- Settling finished timers ----------
 
-/** How many plots you own (or have finished building). */
-export const ownedPlots = (s: GameState) => s.owned.filter(Boolean).length;
-/** The price and build time of your next plot, or undefined when you own them all. */
-const nextPlot = (s: GameState) => PLOT_UNLOCKS[ownedPlots(s) - START.plots];
-/** Tiles you own with nothing planted. */
-export const freePlots = (s: GameState) => s.plots.flatMap((p, i) => (p === null && s.owned[i] ? [i] : []));
-
-export function plotBuildDoneAt(state: GameState): number | null {
-  const next = nextPlot(state);
-  if (state.plotBuild === null || !next) return null;
-  return state.plotBuild.startedAt + next.buildMs;
-}
-
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 function syncMothers(s: GameState, at: number): GameState {
   if (!s.mothers?.length) return s;
@@ -172,11 +160,6 @@ export function changeMothers(s: GameState, now: number, mothers: Mother[]): Gam
   const water = rebaseWater(waterFor(s.water, s.well, now, tankBatch(s)), now);
   return syncMothers({ ...s, water, mothers }, now);
 }
-/** Is this tile's fenced area open to you? */
-export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
-/** The first locked tile you could unlock, or -1. */
-const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
-
 /** Apply every timer that has finished by `now`. Returns the same object if nothing changed. */
 export function settle(state: GameState, now: number): GameState {
   let s = state;
@@ -222,22 +205,6 @@ export function settle(state: GameState, now: number): GameState {
 }
 
 // ---------- Reading state ----------
-
-export type PlotBuildStatus =
-  | { kind: 'idle'; next: { cost: number; buildMs: number } | null; needsResearch?: ResearchId }
-  | { kind: 'building'; index: number; remainingMs: number; progress: number };
-
-/** The next plot: being built, available to buy, or null when every plot is unlocked. */
-export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus {
-  const s = settle(state, now);
-  const doneAt = plotBuildDoneAt(s);
-  const next = nextPlot(s) ?? null;
-  if (doneAt !== null && next) {
-    return { kind: 'building', index: s.plotBuild!.index, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
-  }
-  if (next && firstUnlockable(s) < 0) return { kind: 'idle', next: null, needsResearch: 'soil2' };
-  return { kind: 'idle', next };
-}
 
 /** A plot's state, with any help from herbs around it. */
 export const tileStatus = (s: GameState, tile: number, now: number) => plotStatus(s.plots[tile] ?? null, now, plotBoost(s, tile));
@@ -437,61 +404,4 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const after = { ...s, plots, seeds };
   if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
   return { ok: true, state: after };
-}
-
-/**
- * True when the player can never plant again: nothing growing or ready, and no
- * seed they own or could afford (counting full-price seed returns) fits in the well, even
- * after an upgrade that's running or affordable. Waiting for water doesn't count as stuck.
- */
-export function isStuck(state: GameState, now: number): boolean {
-  const s = settle(state, now);
-  if (s.plots.some((p) => p !== null)) return false;
-  if (s.pots.some((p) => p?.herb)) return false; // an herb can still be picked for coins
-  // Coins plus what you could get back by returning seeds.
-  const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);
-  const next = WELL_LEVELS[s.well.level + 1];
-  const upgrading = s.well.upgradeStartedAt !== null;
-  const canPlantWith = (capacity: number, money: number) =>
-    PLANT_IDS.some((id) => {
-      const def = PLANTS[id];
-      if (def.kind === 'herb') return false; // herbs only go in pots
-      const buyable = seedUnlocked(s, id);
-      const haveSeed = s.seeds[id] > 0 || (buyable && money >= def.seedPrice);
-      return haveSeed && def.waterCost <= capacity;
-    });
-  const cap = WELL_LEVELS[s.well.level].capacity;
-  if (canPlantWith(cap, liquid)) return false;
-  if (next && upgrading && canPlantWith(next.capacity, liquid)) return false;
-  if (next && !upgrading && liquid >= next.cost && canPlantWith(next.capacity, liquid - next.cost)) return false;
-  return true;
-}
-
-/** One shared build slot (KC, 2026-12-08): only one well upgrade, plot or hive builds at a time. */
-export function isBuilding(state: GameState): boolean {
-  return (
-    state.well.upgradeStartedAt !== null ||
-    state.plotBuild !== null ||
-    state.hive.buildStartedAt !== null
-  );
-}
-
-export const SLOT_BUSY = 'Something is already being built.';
-
-/** Builds can't be undone, so refuse one that would leave the player unable to ever plant. */
-export function guardBuild(after: GameState, now: number): Result {
-  if (isStuck(after, now)) return { ok: false, error: 'Keep enough coins for a seed first!' };
-  return { ok: true, state: after };
-}
-
-/** Unlock any locked tile (default: the first one). The price depends on how many you own. */
-export function unlockPlot(state: GameState, now: number, index = firstUnlockable(state)): Result {
-  const s = settle(state, now);
-  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  const next = nextPlot(s);
-  if (!next || index < 0) return { ok: false, error: 'Every plot is already unlocked.' };
-  if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours.' };
-  if (!areaOpen(s, index)) return { ok: false, error: `Study ${researchName('soil2')} to open this part of the garden.` };
-  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
-  return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
 }

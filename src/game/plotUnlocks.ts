@@ -1,0 +1,56 @@
+// Plot unlocks: buying the next plot in an open area, built with the shared builder.
+// Pure rules: `now` comes in as an argument.
+
+import { GARDEN, PLOT_UNLOCKS, START, researchName, type ResearchId } from './content';
+import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
+import { hasResearched } from './research';
+import { settle, type GameState, type Result } from './state';
+
+/** How many plots you own (or have finished building). */
+export const ownedPlots = (s: GameState) => s.owned.filter(Boolean).length;
+
+/** The price and build time of your next plot, or undefined when you own them all. */
+const nextPlot = (s: GameState) => PLOT_UNLOCKS[ownedPlots(s) - START.plots];
+
+/** Tiles you own with nothing planted. */
+export const freePlots = (s: GameState) => s.plots.flatMap((p, i) => (p === null && s.owned[i] ? [i] : []));
+
+/** Is this tile's fenced area open to you? */
+export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
+
+/** The first locked tile you could unlock, or -1. */
+const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
+
+export function plotBuildDoneAt(state: GameState): number | null {
+  const next = nextPlot(state);
+  if (state.plotBuild === null || !next) return null;
+  return state.plotBuild.startedAt + next.buildMs;
+}
+
+export type PlotBuildStatus =
+  | { kind: 'idle'; next: { cost: number; buildMs: number } | null; needsResearch?: ResearchId }
+  | { kind: 'building'; index: number; remainingMs: number; progress: number };
+
+/** The next plot: being built, available to buy, or null when every plot is unlocked. */
+export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus {
+  const s = settle(state, now);
+  const doneAt = plotBuildDoneAt(s);
+  const next = nextPlot(s) ?? null;
+  if (doneAt !== null && next) {
+    return { kind: 'building', index: s.plotBuild!.index, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / next.buildMs };
+  }
+  if (next && firstUnlockable(s) < 0) return { kind: 'idle', next: null, needsResearch: 'soil2' };
+  return { kind: 'idle', next };
+}
+
+/** Unlock any locked tile (default: the first one). The price depends on how many you own. */
+export function unlockPlot(state: GameState, now: number, index = firstUnlockable(state)): Result {
+  const s = settle(state, now);
+  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
+  const next = nextPlot(s);
+  if (!next || index < 0) return { ok: false, error: 'Every plot is already unlocked.' };
+  if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours.' };
+  if (!areaOpen(s, index)) return { ok: false, error: `Study ${researchName('soil2')} to open this part of the garden.` };
+  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
+  return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
+}

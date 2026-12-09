@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
 import { canBefriend } from '../game/friends';
-import { areaOpen, harvestValue, isBuilding, notesValue, plotBuildStatus, tileStatus, type GameState } from '../game/state';
+import { harvestValue, notesValue, tileStatus, type GameState } from '../game/state';
 import { CORNER_COLUMNS, CORNERS, cornerTiles } from '../game/corners';
 import { herbFullAt, herbHelp, honeyAt, waterCostAt } from '../game/herbs';
 import { plotStatus } from '../game/growth';
@@ -9,6 +9,8 @@ import { waterAt } from '../game/well';
 import { hasResearched, almanacOpen } from '../game/research';
 import { seedUnlocked } from '../game/seeds';
 import { hiveCapacity, isFlower } from '../game/hive';
+import { areaOpen, plotBuildStatus } from '../game/plotUnlocks';
+import { isBuilding } from '../game/buildSlot';
 import type { Actions, UiState } from './App';
 import { formatDuration, herbText } from './format';
 import { FriendInfo, FriendTile } from './Friends';

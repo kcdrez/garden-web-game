@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, PLANTS, POT, PLOT_UNLOCKS, START, WELL_LEVELS } from './content';
-import {
-  buyAndPlant, placePot, plantHerb, removeHerb, notesValue, harvest, newGame, plotBuildStatus, plant, isStuck,
-  removePlant, unlockPlot, type GameState,
-} from './state';
+import { GARDEN, PLANTS, POT, START, WELL_LEVELS } from './content';
+import { buyAndPlant, placePot, plantHerb, removeHerb, notesValue, harvest, newGame, plant, removePlant, type GameState } from './state';
 import { P, T0, herbal, ok, rich, ripe, tooBig } from './testing';
 import { plotStatus } from './growth';
-import { upgradeWell, waterAt } from './well';
-import { buySeed } from './seeds';
+import { waterAt } from './well';
 
 const L0 = WELL_LEVELS[0];
 
@@ -73,77 +69,6 @@ describe('buy and plant', () => {
     const r = buyAndPlant(dry, P, 'carrot', T0);
     expect(r.ok).toBe(false);
     expect(buyAndPlant({ ...s0, coins: 0, seeds: { ...s0.seeds, radish: 0 } }, P, 'carrot', T0).ok).toBe(false);
-  });
-});
-
-describe('plots', () => {
-  it('builds plots one at a time for coins, over build time', () => {
-    const P0 = PLOT_UNLOCKS[0];
-    const s = ok(unlockPlot(rich(newGame(T0)), T0));
-    expect(s.coins).toBe(1000 - P0.cost);
-    expect(unlockPlot(s, T0 + 1).ok).toBe(false);
-    expect(plotBuildStatus(s, T0 + P0.buildMs - 1)).toMatchObject({ kind: 'building' });
-    expect(plant(ok(buySeed(s, 'radish', T0)), 0, 'radish', T0 + P0.buildMs - 1).ok).toBe(false);
-    expect(plotBuildStatus(s, T0 + P0.buildMs)).toMatchObject({ kind: 'idle', next: PLOT_UNLOCKS[1] });
-    expect(plant(ok(buySeed(s, 'radish', T0)), 0, 'radish', T0 + P0.buildMs).ok).toBe(true);
-    expect(unlockPlot(newGame(T0), T0).ok).toBe(false);
-  });
-
-  it('unlocks any tile you pick, at the price for how many you own', () => {
-    const s = ok(unlockPlot(rich(newGame(T0)), T0, 8));
-    expect(s.coins).toBe(rich(newGame(T0)).coins - PLOT_UNLOCKS[0].cost);
-    expect(plant(ok(buySeed(s, 'radish', T0)), 8, 'radish', T0 + PLOT_UNLOCKS[0].buildMs).ok).toBe(true);
-    expect(unlockPlot(rich(newGame(T0)), T0, P).ok).toBe(false); // already yours
-  });
-
-  it('fences plots 7–12 until Soil 2', () => {
-    const s0: GameState = { ...rich(newGame(T0)), owned: Array.from({ length: GARDEN.size }, (_, i) => GARDEN.areaOf(i) === 0) };
-    expect(unlockPlot(s0, T0).ok).toBe(false);
-    expect(unlockPlot(rich(newGame(T0)), T0, 3).ok).toBe(false); // fenced, even with plots left in the open area
-    const s1: GameState = { ...s0, research: { done: ['bees1', 'bees2', 'soil2'], current: null } };
-    expect(unlockPlot(s1, T0).ok).toBe(true);
-  });
-});
-
-describe('seed returns and stuck detection', () => {
-  it('is not stuck at the start, or while anything grows', () => {
-    expect(isStuck(newGame(T0), T0)).toBe(false);
-    expect(isStuck(ok(plant(newGame(T0), P, 'radish', T0)), T0)).toBe(false);
-  });
-
-  it('is stuck with no coins, no seeds and an empty garden', () => {
-    const base = newGame(T0);
-    expect(isStuck({ ...base, coins: 0, seeds: { ...base.seeds, radish: 0 } }, T0)).toBe(true);
-  });
-});
-
-describe('shared build slot', () => {
-  it('builds one thing at a time: the well or a plot', () => {
-    const s = ok(unlockPlot(rich(newGame(T0)), T0));
-    expect(upgradeWell(s, T0 + 1).ok).toBe(false);
-    const w = ok(upgradeWell(rich(newGame(T0)), T0));
-    expect(unlockPlot(w, T0 + 1).ok).toBe(false);
-    // Free again once the build finishes.
-    expect(upgradeWell(s, T0 + PLOT_UNLOCKS[0].buildMs).ok).toBe(true);
-  });
-});
-
-describe('build guard', () => {
-  it('refuses a plot unlock that would spend the coins needed for any seed', () => {
-    const base = newGame(T0);
-    const s: GameState = { ...base, coins: PLOT_UNLOCKS[0].cost, seeds: { ...base.seeds, radish: 0 } };
-    const r = unlockPlot(s, T0);
-    expect(r.ok).toBe(false);
-    expect(!r.ok && r.error).toMatch(/Keep enough coins/);
-  });
-
-  it('allows the same unlock when something is growing', () => {
-    const base = ok(plant(newGame(T0), P, 'radish', T0));
-    expect(unlockPlot({ ...base, coins: PLOT_UNLOCKS[0].cost }, T0).ok).toBe(true);
-  });
-
-  it('always offers a seed that costs 1 coin and fits the starting well', () => {
-    expect(Object.values(PLANTS).some((p) => p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
   });
 });
 

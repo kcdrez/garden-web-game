@@ -3,7 +3,8 @@
 
 import { HIVE, PLANTS, type PlantId } from './content';
 import { hasResearched } from './research';
-import { guardBuild, isBuilding, settle, SLOT_BUSY, type GameState, type Result } from './state';
+import { settle, type GameState, type Result } from './state';
+import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 
 /** Flowers can go to the bees; they're the plants that make honey. */
 export const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;

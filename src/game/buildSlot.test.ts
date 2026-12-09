@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { PLANTS, PLOT_UNLOCKS, WELL_LEVELS } from './content';
+import { unlockPlot } from './plotUnlocks';
+import { newGame, plant, type GameState } from './state';
+import { P, T0, ok, rich } from './testing';
+import { upgradeWell } from './well';
+
+const L0 = WELL_LEVELS[0];
+
+describe('shared build slot', () => {
+  it('builds one thing at a time: the well or a plot', () => {
+    const s = ok(unlockPlot(rich(newGame(T0)), T0));
+    expect(upgradeWell(s, T0 + 1).ok).toBe(false);
+    const w = ok(upgradeWell(rich(newGame(T0)), T0));
+    expect(unlockPlot(w, T0 + 1).ok).toBe(false);
+    // Free again once the build finishes.
+    expect(upgradeWell(s, T0 + PLOT_UNLOCKS[0].buildMs).ok).toBe(true);
+  });
+});
+
+describe('build guard', () => {
+  it('refuses a plot unlock that would spend the coins needed for any seed', () => {
+    const base = newGame(T0);
+    const s: GameState = { ...base, coins: PLOT_UNLOCKS[0].cost, seeds: { ...base.seeds, radish: 0 } };
+    const r = unlockPlot(s, T0);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/Keep enough coins/);
+  });
+
+  it('allows the same unlock when something is growing', () => {
+    const base = ok(plant(newGame(T0), P, 'radish', T0));
+    expect(unlockPlot({ ...base, coins: PLOT_UNLOCKS[0].cost }, T0).ok).toBe(true);
+  });
+
+  it('always offers a seed that costs 1 coin and fits the starting well', () => {
+    expect(Object.values(PLANTS).some((p) => p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
+  });
+});
