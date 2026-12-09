@@ -7,6 +7,7 @@
 // (💧 petals) still count. Petals are stored on the gift they were filled for.
 
 import {
+  BPLUS_PACE,
   COINS_PER,
   CURRENCIES,
   FRIENDS,
@@ -18,10 +19,16 @@ import {
   type Currency,
   type PersonalityId,
   type PetalId,
+  type PlantId,
 } from './content';
 import type { Rng } from './colour';
 import { pacedMs } from './pace';
-import { settle, tileStatus, waterAt, type Friend, type GameState, type Gift, type Plot, type Result } from './state';
+import { settle, tileStatus, waterAt, type Friend, type GameState, type Gift, type Mother, type Plot, type Result } from './state';
+
+/** Anyone who gives gifts (a friend in a plot or a mother): her odds come from these. */
+type Giver = Pick<Friend, 'personality' | 'gift'>;
+/** What a gift's size reads: her kind (a plot, or a mother who left hers). */
+type Kind = Pick<Plot, 'plant'>;
 
 /** 💛 Let it stay opens with your first harvest of FRIENDS.unlockAfterHarvesting. */
 export const friendsUnlocked = (s: GameState) => s.harvested[FRIENDS.unlockAfterHarvesting] > 0;
@@ -37,9 +44,9 @@ export function canBefriend(s: GameState, tile: number, now: number): boolean {
 /** A new gift timer from `now`: duration paced and stored now, roll drawn now. */
 const newGift = (now: number, pace: BPlusPace, rng: Rng): Gift => ({ startedAt: now, ms: pacedMs(FRIENDS.giftMs, pace, 'gifts'), roll: rng() });
 
-/** A random name no current friend has (any name once all are taken). */
+/** A random name no current friend or mother has (any name once all are taken). */
 function pickName(s: GameState, rng: Rng): string {
-  const taken = new Set(s.plots.flatMap((p) => (p?.friend ? [p.friend.name] : [])));
+  const taken = new Set([...s.plots.flatMap((p) => (p?.friend ? [p.friend.name] : [])), ...(s.mothers ?? []).map((m) => m.name)]);
   const free = FRIENDS.names.filter((n) => !taken.has(n));
   const pool = free.length ? free : FRIENDS.names;
   return pool[Math.floor(rng() * pool.length)];
@@ -56,10 +63,60 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay.' };
   const name = pickName(s, rng);
   const personality: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
-  const friend: Friend = { name, personality, since: now, gift: newGift(now, pace, rng) };
+  const stages = designStages(plot.plant);
+  const friend: Friend = {
+    name, personality, since: now, gift: newGift(now, pace, rng),
+    stages: { grownMs: pacedMs(stages.grownMs, pace, 'friendStages'), readyMs: pacedMs(stages.readyMs, pace, 'friendStages') },
+  };
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend };
   return { ok: true, state: { ...s, plots } };
+}
+
+// ---------- Stages (step 4): Friend → Grown → "I think I'm ready" → graduate ----------
+
+/** Design-time stage timings for a kind that can stay. */
+const designStages = (plant: PlantId) => FRIENDS.stages[plant] ?? { grownMs: 0, readyMs: 0 };
+
+export type FriendStage =
+  | { kind: 'friend'; grownInMs: number }
+  | { kind: 'grown'; readyInMs: number }
+  | { kind: 'ready' };
+
+/**
+ * Her stage from `since` and her stored (paced) timings. A friend from before step 4 has none
+ * stored, so hers read at the default pace. In test 1 Grown changes only her looks.
+ */
+export function friendStage(plot: Kind, friend: Friend, now: number): FriendStage {
+  const { grownMs, readyMs } = friend.stages ?? {
+    grownMs: pacedMs(designStages(plot.plant).grownMs, BPLUS_PACE, 'friendStages'),
+    readyMs: pacedMs(designStages(plot.plant).readyMs, BPLUS_PACE, 'friendStages'),
+  };
+  const age = now - friend.since;
+  if (age < grownMs) return { kind: 'friend', grownInMs: grownMs - age };
+  if (age < readyMs) return { kind: 'grown', readyInMs: readyMs - age };
+  return { kind: 'ready' };
+}
+
+/**
+ * Graduate a ready friend: her plot frees (empty) and she joins the mother garden with her name,
+ * personality, kind and colour. Her gift on the way carries over (nothing lost, a ripe one stays
+ * ripe); later gifts are plain (mothers have no petals).
+ */
+export function graduate(state: GameState, tile: number, now: number): Result {
+  const s = settle(state, now);
+  const plot = s.plots[tile];
+  const friend = plot?.friend;
+  if (!plot || !friend) return { ok: false, error: 'No friend there.' };
+  if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet.` };
+  const mother: Mother = {
+    name: friend.name, personality: friend.personality, plant: plot.plant,
+    ...(plot.colour ? { colour: plot.colour } : {}),
+    since: friend.since, graduatedAt: now, gift: friend.gift,
+  };
+  const plots = s.plots.slice();
+  plots[tile] = null;
+  return { ok: true, state: { ...s, plots, mothers: [...(s.mothers ?? []), mother] } };
 }
 
 /** Petals filled for her current gift (kept on a ripe gift for its contents; see `petalFilled`). */
@@ -70,7 +127,7 @@ export const petalFilled = (friend: Friend, petal: PetalId, now: number): boolea
   now < friend.gift.startedAt + friend.gift.ms && giftPetals(friend.gift).includes(petal);
 
 /** Her gift odds as weights for 🪙 / 🍯 / 📖: personality weights + each filled petal's weight. */
-export function giftOdds(friend: Friend): Record<Currency, number> {
+export function giftOdds(friend: Giver): Record<Currency, number> {
   const odds = { ...PERSONALITIES[friend.personality].odds };
   for (const p of giftPetals(friend.gift)) odds[PETALS[p].tilts] += PETALS[p].weight;
   return odds;
@@ -101,7 +158,7 @@ export function pickCurrency(odds: Record<Currency, number>, roll: number): Curr
  * Coins one portion is worth: a share of what her plot would earn as crops while this gift
  * ripens (paced gift time ÷ her kind's grow time × its sell price).
  */
-export function portionValue(plot: Plot, gift: Gift): number {
+export function portionValue(plot: Kind, gift: Gift): number {
   const def = PLANTS[plot.plant];
   return FRIENDS.portionShare * (gift.ms / def.growMs) * def.sellPrice;
 }
@@ -112,7 +169,7 @@ export interface GiftContents {
 }
 
 /** What this friend's gift holds: one currency for the whole bundle, at D27 rates, at least 1. */
-export function giftContents(plot: Plot, friend: Friend): GiftContents {
+export function giftContents(plot: Kind, friend: Giver): GiftContents {
   const { gift } = friend;
   const currency = pickCurrency(giftOdds(friend), gift.roll);
   const coins = giftPortions(gift) * portionValue(plot, gift);
@@ -124,7 +181,7 @@ export type GiftStatus =
   | ({ kind: 'ripe' } & GiftContents);
 
 /** One gift is held: once ripe it waits (the timer stops) until collected. */
-export function giftStatus(plot: Plot, friend: Friend, now: number): GiftStatus {
+export function giftStatus(plot: Kind, friend: Giver, now: number): GiftStatus {
   const { gift } = friend;
   const left = gift.startedAt + gift.ms - now;
   if (left > 0) return { kind: 'ripening', remainingMs: left, progress: 1 - left / gift.ms };
@@ -160,7 +217,7 @@ export interface GiftDetails {
 }
 
 /** The "more info" numbers behind her gift: base weights, each petal's shift, odds and portions. */
-export function giftDetails(friend: Friend): GiftDetails {
+export function giftDetails(friend: Giver): GiftDetails {
   return {
     personality: friend.personality,
     base: PERSONALITIES[friend.personality].odds,
@@ -195,16 +252,37 @@ export function fillPetal(state: GameState, tile: number, petal: PetalId, now: n
   return { ok: true, state: { ...s, plots, water } };
 }
 
-/** Collect a ripe gift into your currencies; the next one starts ripening now. */
+/**
+ * Take her ripe gift: the currencies with it added and her next gift (starting now), or why not.
+ * Honey has no storage limit in this build (the hive's capacity is for flowers), so a gift
+ * always fits; if a cap comes, a gift that doesn't fit stays on her (nothing lost).
+ */
+function takeGift(s: GameState, kind: Kind, giver: Giver, now: number, pace: BPlusPace, rng: Rng) {
+  const status = giftStatus(kind, giver, now);
+  if (status.kind !== 'ripe') return { ok: false as const, error: 'Her gift is still ripening.' };
+  return { ok: true as const, wallet: { [status.currency]: s[status.currency] + status.amount }, gift: newGift(now, pace, rng) };
+}
+
+/** Collect a friend's ripe gift into your currencies; the next one starts ripening now. */
 export function collectGift(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
   if (!plot?.friend) return { ok: false, error: 'No friend there.' };
-  const status = giftStatus(plot, plot.friend, now);
-  if (status.kind !== 'ripe') return { ok: false, error: 'Her gift is still ripening.' };
-  // Honey has no storage limit in this build (the hive's capacity is for flowers), so a gift
-  // always fits; if a cap comes, a gift that doesn't fit stays on her (nothing lost).
+  const taken = takeGift(s, plot, plot.friend, now, pace, rng);
+  if (!taken.ok) return taken;
   const plots = s.plots.slice();
-  plots[tile] = { ...plot, friend: { ...plot.friend, gift: newGift(now, pace, rng) } };
-  return { ok: true, state: { ...s, plots, [status.currency]: s[status.currency] + status.amount } };
+  plots[tile] = { ...plot, friend: { ...plot.friend, gift: taken.gift } };
+  return { ok: true, state: { ...s, ...taken.wallet, plots } };
+}
+
+/** Collect a mother's ripe gift (same as a friend's); her next one starts ripening now. */
+export function collectMotherGift(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
+  const s = settle(state, now);
+  const mother = s.mothers?.[index];
+  if (!mother) return { ok: false, error: 'No mother there.' };
+  const taken = takeGift(s, mother, mother, now, pace, rng);
+  if (!taken.ok) return taken;
+  const mothers = s.mothers!.slice();
+  mothers[index] = { ...mother, gift: taken.gift };
+  return { ok: true, state: { ...s, ...taken.wallet, mothers } };
 }

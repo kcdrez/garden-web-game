@@ -475,6 +475,15 @@ export const FRIENDS = {
    * [PLACEHOLDER: her own kind's value, not the player's income (plan Q6, open question #27)]
    */
   portionShare: 0.1,
+  /**
+   * Design time from asking her to stay until she's Grown, and until "I think I'm ready" (step 4).
+   * Paced by BPLUS_PACE.friendStages and stored on her when she stays.
+   * [PLACEHOLDER: radish ~2⅓ d → 7 d, pumpkin 7 d → 21 d (plan §4)]
+   */
+  stages: {
+    radish: { grownMs: 56 * HOUR, readyMs: 7 * 24 * HOUR },
+    pumpkin: { grownMs: 7 * 24 * HOUR, readyMs: 21 * 24 * HOUR },
+  } as Partial<Record<PlantId, { grownMs: number; readyMs: number }>>,
   /** [PLACEHOLDER: friendly names, picked at random; no rename in the test] */
   names: [
     'Pip', 'Juniper', 'Clementine', 'Bramble', 'Poppy', 'Sprout', 'Hazel', 'Tilly', 'Bean', 'Maple',

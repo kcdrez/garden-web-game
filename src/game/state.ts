@@ -48,6 +48,26 @@ export interface Friend {
   since: number;
   /** The gift on its way: start + paced duration (stored at start), and its roll (see friends.ts). */
   gift: Gift;
+  /**
+   * Paced time from `since` until she's Grown and until she's ready to graduate, stored when she
+   * stays. Missing on friends from before step 4: read at the default pace (see `friendStages`).
+   */
+  stages?: { grownMs: number; readyMs: number };
+}
+
+/**
+ * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
+ * gifts. No petals (her odds are her personality's). Water and napping come in step 5.
+ */
+export interface Mother {
+  name: string;
+  personality: PersonalityId;
+  plant: PlantId;
+  colour?: PlantColour;
+  /** When she was asked to stay, and when she graduated. */
+  since: number;
+  graduatedAt: number;
+  gift: Gift;
 }
 
 /** One gift. `roll` in [0, 1) is drawn when the timer starts and read against her odds once ripe. */
@@ -92,6 +112,8 @@ export interface GameState {
   owned: boolean[];
   /** One entry per plot corner (see `cornerTiles`): a pot, or null for none. */
   pots: (Pot | null)[];
+  /** B+: mothers in the mother garden, in graduation order. Missing means none yet. */
+  mothers?: Mother[];
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };

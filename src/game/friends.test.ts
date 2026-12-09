@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, FRIENDS, GARDEN, PLANTS, type PlantId } from './content';
 import type { Rng } from './colour';
 import {
-  canBefriend, collectGift, fillPetal, fillPetalBlock, friendsUnlocked, giftDetails, giftLabel, giftOdds, giftStatus, letItStay,
-  oddsPercent, petalFilled, pickCurrency,
+  canBefriend, collectGift, collectMotherGift, fillPetal, fillPetalBlock, friendsUnlocked, friendStage, giftDetails, giftLabel, giftOdds,
+  giftStatus, graduate, letItStay, oddsPercent, petalFilled, pickCurrency,
 } from './friends';
 import { harvest, newGame, removePlant, type GameState, type Result } from './state';
 
@@ -11,6 +11,9 @@ const P = GARDEN.startPlot;
 const T0 = 1_000_000;
 const PACE = BPLUS_PACE; // gifts ÷720: a 12 h gift ripens in 1 real minute
 const GIFT_MS = 60_000;
+// Stages ÷720: radish Grown at 56 h → 280 s, ready at 7 d → 840 s; pumpkin 7 d → 840 s, 21 d → 2520 s.
+const RADISH_GROWN_MS = 280_000;
+const RADISH_READY_MS = 840_000;
 const ok = (r: Result): GameState => {
   if (!r.ok) throw new Error(r.error);
   return r.state;
@@ -54,6 +57,7 @@ describe('let it stay', () => {
     expect(plot.friend).toEqual({
       name: FRIENDS.names[0], personality: 'eager', since: readyAt,
       gift: { startedAt: readyAt, ms: GIFT_MS, roll: 0.3 },
+      stages: { grownMs: RADISH_GROWN_MS, readyMs: RADISH_READY_MS },
     });
   });
 
@@ -263,5 +267,86 @@ describe('the 💧 petal', () => {
     expect(petalFilled(next, 'water', at + GIFT_MS)).toBe(false);
     expect(giftDetails(next).portions.total).toBe(6);
     expect(fillPetalBlock(collected, P, 'water', at + GIFT_MS)).toBeNull();
+  });
+});
+
+describe('stages', () => {
+  it('a radish is a Friend, then Grown at ~2⅓ design days, then ready at 7 (paced ÷720)', () => {
+    const { s, at } = withFriend();
+    const plot = s.plots[P]!;
+    expect(friendStage(plot, plot.friend!, at)).toEqual({ kind: 'friend', grownInMs: RADISH_GROWN_MS });
+    expect(friendStage(plot, plot.friend!, at + RADISH_GROWN_MS - 1)).toEqual({ kind: 'friend', grownInMs: 1 });
+    expect(friendStage(plot, plot.friend!, at + RADISH_GROWN_MS)).toEqual({ kind: 'grown', readyInMs: RADISH_READY_MS - RADISH_GROWN_MS });
+    expect(friendStage(plot, plot.friend!, at + RADISH_READY_MS)).toEqual({ kind: 'ready' });
+    expect(friendStage(plot, plot.friend!, at + 100 * RADISH_READY_MS)).toEqual({ kind: 'ready' });
+  });
+
+  it('a pumpkin takes 7 and 21 design days', () => {
+    const { s, at } = withFriend('pumpkin');
+    expect(s.plots[P]!.friend!.stages).toEqual({ grownMs: 840_000, readyMs: 2_520_000 });
+    expect(friendStage(s.plots[P]!, s.plots[P]!.friend!, at + 840_000).kind).toBe('grown');
+  });
+
+  it('stores the stage times paced when she stays, so a pace change later moves nothing', () => {
+    const { s, readyAt } = withReady();
+    const slow = ok(letItStay(s, P, readyAt, { ...PACE, friendStages: 60 }, seq(0)));
+    expect(slow.plots[P]!.friend!.stages).toEqual({ grownMs: RADISH_GROWN_MS * 12, readyMs: RADISH_READY_MS * 12 });
+  });
+
+  it('a friend saved before stages existed reads at the default pace', () => {
+    const { s, at } = withFriend();
+    const { stages: _, ...old } = s.plots[P]!.friend!;
+    expect(friendStage(s.plots[P]!, old, at + RADISH_GROWN_MS).kind).toBe('grown');
+  });
+});
+
+describe('graduation and mothers', () => {
+  /** A radish friend (Eager, gift roll 0) who is ready to graduate at `at`. */
+  function ready() {
+    const f = withFriend('radish', 0, 0);
+    return { s: f.s, at: f.at + RADISH_READY_MS, since: f.at };
+  }
+
+  it('only a ready friend can graduate', () => {
+    const { s, since } = ready();
+    expect(graduate(s, P, since + RADISH_READY_MS - 1)).toEqual({ ok: false, error: `${FRIENDS.names[0]} isn't ready yet.` });
+    expect(graduate(s, P + 1, since + RADISH_READY_MS).ok).toBe(false);
+  });
+
+  it('frees her plot and moves her to the mothers with her name, personality, kind and colour', () => {
+    const { s, at, since } = ready();
+    const friend = s.plots[P]!.friend!;
+    const after = ok(graduate(s, P, at));
+    expect(after.plots[P]).toBeNull();
+    expect(after.mothers).toEqual([
+      { name: friend.name, personality: 'eager', plant: 'radish', colour: COLOUR, since, graduatedAt: at, gift: friend.gift },
+    ]);
+  });
+
+  it('keeps her ripe gift through graduation; collecting it pays like a friend and starts the next', () => {
+    const { s, at } = ready();
+    const plot = s.plots[P]!;
+    const expected = giftStatus(plot, plot.friend!, at);
+    expect(expected).toEqual({ kind: 'ripe', currency: 'coins', amount: 14 });
+    const g = ok(graduate(s, P, at));
+    const mother = g.mothers![0];
+    expect(giftStatus(mother, mother, at)).toEqual(expected);
+    const collected = ok(collectMotherGift(g, 0, at, PACE, seq(0.2)));
+    expect(collected.coins).toBe(g.coins + 14);
+    expect(collected.mothers![0].gift).toEqual({ startedAt: at, ms: GIFT_MS, roll: 0.2 });
+    expect(collectMotherGift(collected, 0, at + GIFT_MS - 1, PACE).ok).toBe(false);
+    expect(giftStatus(collected.mothers![0], collected.mothers![0], at + GIFT_MS).kind).toBe('ripe');
+    expect(collectMotherGift(collected, 1, at + GIFT_MS, PACE)).toEqual({ ok: false, error: 'No mother there.' });
+  });
+
+  it('adds later mothers after earlier ones, and new friends avoid mothers\' names', () => {
+    const { s, at } = ready();
+    const g = ok(graduate(s, P, at));
+    const plots = g.plots.slice();
+    plots[P] = { plant: 'radish', plantedAt: at - PLANTS.radish.growMs, colour: COLOUR };
+    const friend2 = ok(letItStay({ ...g, plots }, P, at, PACE, seq(0)));
+    expect(friend2.plots[P]!.friend!.name).toBe(FRIENDS.names[1]);
+    const g2 = ok(graduate(friend2, P, at + RADISH_READY_MS));
+    expect(g2.mothers!.map((m) => m.name)).toEqual([FRIENDS.names[0], FRIENDS.names[1]]);
   });
 });
