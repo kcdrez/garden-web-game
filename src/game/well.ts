@@ -8,6 +8,19 @@ import { hasResearched } from './research';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { settle } from './settle';
 
+/** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
+export interface WaterState {
+  amount: number;
+  updatedAt: number;
+}
+
+/** `level` is the well's size. `batchesFrom`: batches of water arrive every WELL_BATCH.everyMs from here. */
+export interface WellState {
+  level: number;
+  upgradeStartedAt: number | null;
+  batchesFrom: number;
+}
+
 export interface WaterInfo {
   amount: number;
   capacity: number;
@@ -15,12 +28,10 @@ export interface WaterInfo {
   nextInMs: number | null;
 }
 
-type Well = GameState['well'];
-
 /** How many batch times have passed by `t`. */
-const batchesBy = (well: Well, batch: WellBatch, t: number) => Math.floor((t - well.batchesFrom) / batch.everyMs);
+const batchesBy = (well: WellState, batch: WellBatch, t: number) => Math.floor((t - well.batchesFrom) / batch.everyMs);
 
-export function waterFor(water: GameState['water'], well: Well, now: number, batch: WellBatch): WaterInfo {
+export function waterFor(water: WaterState, well: WellState, now: number, batch: WellBatch): WaterInfo {
   const capacity = WELL_LEVELS[well.level].capacity;
   const arrived = Math.max(0, batchesBy(well, batch, now) - batchesBy(well, batch, water.updatedAt));
   const amount = water.amount >= capacity ? water.amount : Math.min(capacity, water.amount + arrived * batch.amount);

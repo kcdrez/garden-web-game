@@ -7,6 +7,12 @@ import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 
+/** The plot being built: which tile, since when. */
+export interface PlotBuild {
+  index: number;
+  startedAt: number;
+}
+
 /** How many plots you own (or have finished building). */
 export const ownedPlots = (s: GameState) => s.owned.filter(Boolean).length;
 

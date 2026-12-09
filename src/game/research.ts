@@ -5,6 +5,12 @@ import { RESEARCH, RESEARCH_IDS, researchName, type ResearchId } from './content
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 
+/** Research has its own slot, separate from the builder (D20). */
+export interface ResearchState {
+  done: ResearchId[];
+  current: { id: ResearchId; startedAt: number } | null;
+}
+
 export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
 
 /**

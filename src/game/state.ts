@@ -2,11 +2,15 @@
 // `now` (ms) as an argument, so the same modules can run on a server later and tests control time.
 // State stores timestamps; everything time-based is computed when read (no ticking; see settle.ts).
 
-import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type PlantId, type ResearchId } from './content';
+import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type PlantId } from './content';
 import { CORNERS } from './corners';
-import type { Mother } from './mothers';
 import type { Plot } from './growth';
+import type { HiveState } from './hive';
+import type { Mother } from './mothers';
+import type { PlotBuild } from './plotUnlocks';
 import type { Pot } from './pots';
+import type { ResearchState } from './research';
+import type { WaterState, WellState } from './well';
 
 export interface GameState {
   version: 16;
@@ -14,22 +18,15 @@ export interface GameState {
   honey: number;
   /** 📖 Notes: harvests put into the Almanac (research currency with honey). */
   notes: number;
-  /** Water as of `updatedAt`; the well adds more over time (see `waterAt`). */
-  water: { amount: number; updatedAt: number };
-  /** `level` is the well's size. `batchesFrom`: batches of water arrive every WELL_BATCH.everyMs from here. */
-  well: { level: number; upgradeStartedAt: number | null; batchesFrom: number };
-  /** The plot being built (which tile, since when), or null. */
-  plotBuild: { index: number; startedAt: number } | null;
+  water: WaterState;
+  well: WellState;
+  /** The plot being built, or null. */
+  plotBuild: PlotBuild | null;
   seeds: Record<PlantId, number>;
   /** How many of each plant you've ever harvested (unlocks, later a collection book). */
   harvested: Record<PlantId, number>;
-  /**
-   * The beehive. `queue` holds flowers in order; the first one has been turning into honey since
-   * `since`. Honey made is computed on read (see `settle`).
-   */
-  hive: { built: boolean; buildStartedAt: number | null; queue: PlantId[]; since: number; /** Mint's extra honey, per queued flower. */ extra?: number[] };
-  /** Research has its own slot, separate from the builder (D20). */
-  research: { done: ResearchId[]; current: { id: ResearchId; startedAt: number } | null };
+  hive: HiveState;
+  research: ResearchState;
   /** Every tile in the garden grid (GARDEN.size). Locked tiles are always null. */
   plots: (Plot | null)[];
   /** Which tiles you own. */
