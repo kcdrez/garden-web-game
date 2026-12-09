@@ -16,17 +16,23 @@ type GiftBoxProps = {
   data: Record<string, string | number>;
 };
 
-/** "Pip's gift" in their details: the chip, when it's ripe, its bar, and Collect once it is. */
+/**
+ * "Pip's gift" in their details: the chip, when it's ripe and its bar; once it's ripe, only Collect
+ * with what's inside (KC #29: the gift shows once, on the button).
+ */
 export function GiftBox({ gift, label, name, pausedBy, onCollect, data }: GiftBoxProps) {
   return (
     <DetailsBox title={`${name}'s gift`} role="gift">
-      <div className="details-row">
-        <GiftChip gift={gift} label={label} paused={!!pausedBy} />
-        <span className="muted num">{giftWhenText(gift, pausedBy)}</span>
-      </div>
-      {gift.kind === 'ripening' && <Bar progress={gift.progress} cls="wide gift" />}
-      {gift.kind === 'ripe' && (
+      {gift.kind === 'ripe' ? (
         <button className="primary wide" {...data} onClick={onCollect}>Collect<small>{collectText(gift)}</small></button>
+      ) : (
+        <>
+          <div className="details-row">
+            <GiftChip gift={gift} label={label} paused={!!pausedBy} />
+            <span className="muted num">{giftWhenText(gift, pausedBy)}</span>
+          </div>
+          <Bar progress={gift.progress} cls="wide gift" />
+        </>
       )}
     </DetailsBox>
   );
