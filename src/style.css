@@ -251,11 +251,11 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
 }
 .petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
 
-/* ---------- Friends on the bed: the rose name ribbon replaces the plain name ---------- */
+/* ---------- Friends on the bed: the rose name pill (a plain rounded pill, KC #30) replaces the plain name ---------- */
 .ribbon {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 10px;
   font-size: var(--text-sm); line-height: 21px; font-weight: 800; color: var(--color-text);
-  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: 6px 6px 10px 10px;
+  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: var(--radius-pill);
 }
 .ribbon::before { content: '💛 '; font-size: var(--text-xs); }
 button.plot.friend { color: var(--color-text-on-soil); }
