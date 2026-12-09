@@ -39,8 +39,10 @@ Everything below is committed and pushed (to `main`). Where things stand:
   no paying for random rolls).
 - **Team note:** project agents (`.claude/agents/`, including the new `simulator`) didn't load in
   part of this session after a directory change; Claude ran general agents following those files.
-- **Waiting on KC:** #28 (UI libraries per D31: layout L1/L3, Undo toast instead of the confirm
-  boxes for Let it stay and Graduate, first UI dependency).
+- **Decided #28 (KC, 2026-12-09):** L3 layout (core before test 1, with Radix Popover), Undo toast
+  instead of confirm boxes after step 6, Radix as first UI dependency (overlays only).
+  **Order now:** basil dig-up fix + toast `role="status"` → L3 core → step 6 (line seeds) → Undo
+  toast → play test 1. Then round 14 personalities (sim running) and hybrids (pending KC).
 - **Older threads still open:** garden size long term (#12); D16 cancel for builds/research;
   herbs weak early (#26); the built-game sim doesn't model fruits, herbs or notes (#25).
 
@@ -427,7 +429,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 27. **Gift size vs crop income (KC, 2026-12-09).** B+ round 12 says gift size tracks the player's
     crop income, but the build keeps no income history. Test 1 sizes gifts from the friend's own
     kind's crop value (~0.6×). Decide the real rule after the test.
-28. **UI libraries and confirm boxes (PM, 2026-12-09), for KC.** (a) L1 or L3? This decides whether
+28. ~~Decided (KC, 2026-12-09): (a) L3 · (b) yes, Undo toast after step 6 · (c) yes, Radix for overlays only. Also: fix the dig-up prompt to count basil's growth help.~~ Was: **UI libraries and confirm boxes (PM, 2026-12-09), for KC.** (a) L1 or L3? This decides whether
     Radix Popover comes in before test 1 (rec: L3). (b) Replace the native "are you sure?" box on 💛
     Let it stay and 🎓 Graduate with acting at once plus an Undo toast, as one small commit in test 1
     after step 6? It sits right on feeling 1 (rec: yes). (c) OK to add the first runtime dependency

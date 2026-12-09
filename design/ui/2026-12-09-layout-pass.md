@@ -210,4 +210,4 @@ Not applied yet; on approval they go into `style-guide.md` and `src/theme.css` t
 _(empty)_
 
 ## Decision
-**Pending.** KC decides; options L1 (inspector), L2 (yard map), L3 (rail + popovers, recommended).
+**L3, place rail + popovers (KC, 2026-12-09).** Its core ("before test 1" list) is built before test 1; the rest after. Rejected: L1 (details still far from the plot), L2 (big; needs real art; drawer hides the yard).
