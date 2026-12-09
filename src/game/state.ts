@@ -13,7 +13,7 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 16;
+  version: 17;
   coins: number;
   honey: number;
   /** 📖 Notes: harvests put into the Almanac (research currency with honey). */
@@ -33,6 +33,8 @@ export interface GameState {
   owned: boolean[];
   /** One entry per plot corner (see `cornerTiles`): a pot, or null for none. */
   pots: (Pot | null)[];
+  /** Seeds you've met (they show in the seed tray; see seedReveal.ts), in the order they appeared. */
+  seedsSeen: PlantId[];
   /** B+: mothers in the mother garden, in graduation order. Missing means none yet. */
   mothers?: Mother[];
 }
@@ -44,7 +46,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 16,
+    version: 17,
     coins: START.coins,
     honey: 0,
     notes: 0,
@@ -58,5 +60,6 @@ export function newGame(now: number): GameState {
     plots: Array.from({ length: GARDEN.size }, () => null),
     owned: Array.from({ length: GARDEN.size }, (_, i) => i === GARDEN.startPlot),
     pots: Array.from({ length: CORNERS }, () => null),
+    seedsSeen: [],
   };
 }

@@ -1,8 +1,9 @@
-import { PLANTS, PLANT_IDS, type PlantId, type PlantKind } from '../../game/content';
+import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
 import { harvest } from '../../game/harvest';
 import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
-import { seedShortfall, seedUnlocked } from '../../game/seeds';
+import { seenSeeds } from '../../game/seedReveal';
+import { seedShortfall } from '../../game/seeds';
 import type { GameState } from '../../game/state';
 import { tankBatch } from '../../game/well';
 import { gameNow } from '../../clock';
@@ -10,10 +11,10 @@ import { dugUpMessage, harvestMessage } from './messages';
 import { shortfallCallout } from './nudges';
 import type { ActionContext, GardenActions } from './types';
 
-/** Keep the planting seed in the kind you're looking at: the first unlocked one, if it isn't already. */
+/** Keep the planting seed in the kind you're looking at: the first one shown, if it isn't already. */
 function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantId {
   if (PLANTS[current].kind === kind) return current;
-  return PLANT_IDS.find((id) => PLANTS[id].kind === kind && seedUnlocked(game, id)) ?? current;
+  return seenSeeds(game, kind)[0] ?? current;
 }
 
 export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext): GardenActions {

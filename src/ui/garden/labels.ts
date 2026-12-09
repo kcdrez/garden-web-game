@@ -1,7 +1,7 @@
 // Words and small derived values for the garden views.
 
 import type { CSSProperties } from 'react';
-import { GARDEN, PLANTS, type PlantDef, type PlantId } from '../../game/content';
+import { GARDEN, PLANTS, type PlantDef, type PlantId, type PlantKind } from '../../game/content';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
 
@@ -41,6 +41,9 @@ export function packetClass(selected: boolean, short: SeedShortfall | null): str
   const state = short?.kind === 'coins' ? ' saving' : short ? ' dim' : '';
   return `packet${selected ? ' selected' : ''}${state}`;
 }
+
+/** The kind the tray shows: the picked tab, or the first kind with seeds if that one has none yet. */
+export const trayKind = (picked: PlantKind, kinds: PlantKind[]): PlantKind => (kinds.includes(picked) ? picked : kinds[0] ?? picked);
 
 /** How far you've saved toward a price, as a CSS width (`60.0%`). */
 export const savedShare = (have: number, price: number): string => `${Math.min(100, (have / price) * 100).toFixed(1)}%`;

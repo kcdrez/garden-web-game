@@ -1,0 +1,33 @@
+// Seeds appear as you reach them (early-game rails 1B, KC 2026-12-09): a seed shows once it's
+// unlocked and you've first had the coins for it (and a well that holds its water), then stays.
+// One "next" seed shows dimmed as a goal. Pure rules: no browser code.
+
+import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId, type PlantKind } from './content';
+import { seedUnlocked } from './seeds';
+import type { GameState } from './state';
+
+/** Could you get this seed right now: you own one, or it's unlocked, affordable and fits the well. */
+function inReach(s: GameState, id: PlantId): boolean {
+  if (s.seeds[id] > 0) return true;
+  const def = PLANTS[id];
+  return seedUnlocked(s, id) && s.coins >= def.seedPrice && def.waterCost <= WELL_LEVELS[s.well.level].capacity;
+}
+
+/** Remember every seed now in reach (they stay shown). The same object if none is new. */
+export function revealSeeds(s: GameState): GameState {
+  const fresh = PLANT_IDS.filter((id) => !s.seedsSeen.includes(id) && inReach(s, id));
+  return fresh.length ? { ...s, seedsSeen: [...s.seedsSeen, ...fresh] } : s;
+}
+
+/** The seeds you've met, in list order (optionally one kind). */
+export const seenSeeds = (s: GameState, kind?: PlantKind): PlantId[] =>
+  PLANT_IDS.filter((id) => s.seedsSeen.includes(id) && (!kind || PLANTS[id].kind === kind));
+
+/** The kinds that have a seed to show, in list order. */
+export const seenKinds = (s: GameState): PlantKind[] => [...new Set(seenSeeds(s).map((id) => PLANTS[id].kind))];
+
+/** The one "next" seed: the cheapest unlocked one you haven't met (ties in list order), or null. */
+export function nextSeed(s: GameState): PlantId | null {
+  const waiting = PLANT_IDS.filter((id) => !s.seedsSeen.includes(id) && seedUnlocked(s, id));
+  return waiting.sort((a, b) => PLANTS[a].seedPrice - PLANTS[b].seedPrice)[0] ?? null;
+}

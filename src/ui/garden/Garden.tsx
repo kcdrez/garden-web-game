@@ -31,7 +31,7 @@ export function Garden(props: ViewProps) {
       <PotInfo {...props} />
       <div className="dock">
         <SeedBar {...props} />
-        <SeedInfo {...props} herbsOpen={herbsOpen} />
+        <SeedInfo {...props} />
       </div>
     </section>
   );

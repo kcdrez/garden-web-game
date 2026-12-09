@@ -1,21 +1,20 @@
 import type { PlantKind } from '../../game/content';
-import type { ViewProps } from '../viewProps';
+import type { Actions } from '../actions/types';
 
-const KINDS: { id: PlantKind; label: string }[] = [
-  { id: 'veggie', label: '🥕 Veggies' },
-  { id: 'flower', label: '🌸 Flowers' },
-  { id: 'fruit', label: '🍓 Fruits' },
-  { id: 'herb', label: '🌿 Herbs' },
-];
+const LABELS: Record<PlantKind, string> = {
+  veggie: '🥕 Veggies',
+  flower: '🌸 Flowers',
+  fruit: '🍓 Fruits',
+  herb: '🌿 Herbs',
+};
 
-/** The seed kinds (sub-tabs of the seed bar and the shop). */
-export function KindTabs({ ui, actions }: Pick<ViewProps, 'ui' | 'actions'>) {
+/** The seed kinds that have seeds to show (tabs above the seed tray). */
+export function KindTabs({ kinds, shown, actions }: { kinds: PlantKind[]; shown: PlantKind; actions: Pick<Actions, 'setKind'> }) {
   return (
     <span className="kinds">
-      {KINDS.map((k) => (
-        <button key={k.id} className={`kind${ui.kind === k.id ? ' selected' : ''}`} data-action="kind" data-kind={k.id}
-          onClick={() => actions.setKind(k.id)}>
-          {k.label}
+      {kinds.map((k) => (
+        <button key={k} className={`kind${shown === k ? ' selected' : ''}`} data-action="kind" data-kind={k} onClick={() => actions.setKind(k)}>
+          {LABELS[k]}
         </button>
       ))}
     </span>
