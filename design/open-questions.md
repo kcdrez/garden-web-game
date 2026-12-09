@@ -13,6 +13,10 @@ Everything below is committed and pushed (to `main`). Where things stand:
   - **D30 UI direction: Option D "Storybook hybrid".** Style guide `design/ui/style-guide.md`;
     mockups `design/ui/mockups/option-d-storybook-hybrid.html`.
   - Harvest is a short-lived mode for 🪙/🍯/📖; seeding stays per plot (under D24).
+- **Overnight (2026-12-09):** the full tree with best-guess numbers is in
+  `design/progression/tech-tree.md`; the first sim report is `design/sim/2026-12-09-progression-pacing.md`
+  (milestones land late, short early levels leave slots idle, coins run away after week 1). KC to
+  pick which number changes the designer should try before building.
 - **First thing next time: build.** Order: (1) UI designer writes `src/theme.css` from the style
   guide; (2) PM scopes the build (UI reskin to D, then the slice) into `design/backlog.md`;
   (3) developer builds; UI designer spot-checks; tester runs one pass; Claude republishes the
