@@ -1,241 +1,282 @@
+/* Today's screens on the Option D tokens (src/theme.css). Layout is unchanged; the D30 layout
+   pass (dock, tab bar, plot sheet, yard) comes later. */
 :root {
-  --bg: #f6f1e3;
-  --panel: #fffdf7;
-  --ink: #3d3a2f;
-  --muted: #8a8372;
-  --green: #6b9b4b;
-  --green-soft: #dcebc9;
-  --soil: #b98d63;
-  --soil-dark: #8f6743;
-  --gold: #e7b93c;
-  --line: #e4dcc8;
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: var(--leading-md);
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg);
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-#app { max-width: 1040px; margin: 0 auto; padding: 20px; }
+#app { max-width: 1040px; margin: 0 auto; padding: var(--space-7); }
 
-h1 { margin: 0; font-size: 1.6rem; }
-h2 { margin: 0 0 10px; font-size: 1.1rem; }
-.muted { color: var(--muted); font-size: 0.85em; }
+h1, h2 { font-family: var(--font-display); font-weight: 800; }
+h1 { margin: 0; font-size: var(--text-2xl); line-height: var(--leading-2xl); }
+h2 { margin: 0 0 var(--space-4); font-size: var(--text-section); line-height: var(--leading-xl); }
+.muted { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
 
-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.resources { display: flex; gap: 10px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-5); }
+.resources { display: flex; gap: var(--space-4); }
 /* Fixed widths and same-width digits, so the pills don't jump when numbers change. */
 .res {
-  position: relative; display: inline-flex; align-items: center; gap: 6px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
-  padding: 6px 14px; font-weight: 600; min-width: 92px;
+  position: relative; display: inline-flex; align-items: center; gap: var(--space-3);
+  background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); border-radius: var(--radius-sticker);
+  padding: var(--space-3) var(--space-5); font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: 800; min-width: 92px;
 }
-.res .num { margin-left: 4px; }
+.res .num { margin-left: var(--space-2); }
 /* CSS tooltips: native title tooltips vanish because the page redraws every second. */
 [data-tip] { position: relative; cursor: default; }
 [data-tip]:hover::after {
-  content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 20;
-  white-space: nowrap; padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 500;
-  background: var(--ink); color: #fff; pointer-events: none;
+  content: attr(data-tip); position: absolute; top: calc(100% + var(--space-3)); right: 0; z-index: 20;
+  white-space: nowrap; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
+  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700;
+  background: var(--color-toast); color: var(--color-text-on-primary); pointer-events: none;
 }
 .res.water { min-width: 128px; }
-.res .num { font-variant-numeric: tabular-nums; }
-.res-bar { position: absolute; left: 14px; right: 14px; bottom: 3px; height: 3px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.res-bar > span { display: block; height: 100%; background: #6fa8d6; }
-header { margin-bottom: 20px; }
+.res .num { font-variant-numeric: var(--font-num); }
+/* The guide's water pill has a 5px fill line along its bottom edge. */
+.res-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--color-border); overflow: hidden; }
+.res-bar > span { display: block; height: 100%; background: var(--color-water-fill); }
+header { margin-bottom: var(--space-7); }
 
 .toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-  padding: 10px 18px; border-radius: 999px; font-weight: 600; pointer-events: none;
-  background: var(--ink); color: #fff; opacity: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  position: fixed; left: 50%; bottom: var(--space-7); transform: translateX(-50%);
+  padding: var(--space-4) var(--space-6); border-radius: var(--radius-pill); font-weight: 800; pointer-events: none;
+  background: var(--color-toast); color: var(--color-text-on-primary); opacity: 0; box-shadow: var(--shadow-toast);
 }
-.toast.error { background: #c0573f; }
-.toast.show { animation: toast 2.6s ease forwards; }
+.toast.error { background: var(--color-error); }
+/* [PLACEHOLDER: 2.6s kept from today; the guide's 4s toast comes with Undo in the D30 pass] */
+.toast.show { animation: toast 2.6s var(--ease-out) forwards; }
 @keyframes toast {
   0% { opacity: 0; transform: translate(-50%, 8px); }
   8%, 75% { opacity: 1; transform: translate(-50%, 0); }
   100% { opacity: 0; transform: translate(-50%, 0); }
 }
 
-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-7); align-items: start; }
 @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } }
 
-section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-aside { display: flex; flex-direction: column; gap: 20px; }
+/* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
+section { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--pad-sheet); }
+aside { display: flex; flex-direction: column; gap: var(--space-7); }
 /* One row that scrolls sideways, so its height never changes (KC, 2026-12-08). */
-.seed-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.seed-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
 .seed-row .kinds { flex: none; }
-.seeds { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; overflow-x: auto; padding: 8px 6px 4px 2px; min-width: 0; scrollbar-width: thin; }
+.seeds { display: flex; gap: var(--space-4); align-items: center; flex-wrap: nowrap; overflow-x: auto; padding: var(--space-4) var(--space-3) var(--space-3) var(--space-1); min-width: 0; scrollbar-width: thin; }
 .seeds .chip { flex: none; }
-.seed-info { line-height: 1.5; min-height: 3em; margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
-.seed-info strong { color: var(--ink); }
+.seed-info { line-height: 1.5; min-height: 3em; margin: 0 0 var(--space-5); font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
+.seed-info strong { color: var(--color-text); font-weight: 800; }
 
+/* Every button is a secondary sticker: ink outline + hard drop; it presses down when tapped. */
 button {
-  font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
-  background: #fff; padding: 5px 10px; color: var(--ink);
+  font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--radius-sticker); border: var(--outline);
+  background: var(--color-surface); padding: var(--space-2) var(--space-4); color: var(--color-text);
+  box-shadow: var(--lift-sm);
+  transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out;
 }
-button:hover:not(:disabled) { border-color: var(--green); }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
-button.selected { background: var(--green-soft); border-color: var(--green); font-weight: 600; }
-button.danger:hover { border-color: #c0573f; color: #c0573f; }
-.chip { border-radius: 999px; }
+button:hover:not(:disabled) { background-color: var(--color-surface-sunken); }
+button:active:not(:disabled) { transform: translateY(var(--space-1)); box-shadow: none; }
+button:disabled {
+  cursor: not-allowed; background: var(--color-disabled-bg); color: var(--color-disabled-text);
+  border: 2px dashed var(--color-border-strong); box-shadow: none;
+}
+button.selected { background: var(--color-primary-soft); font-weight: 800; }
+button.selected:hover:not(:disabled) { background: var(--color-primary-soft); }
+button.danger { color: var(--color-error); border-color: var(--color-error); box-shadow: 0 2px 0 var(--color-error); }
+button.danger:hover:not(:disabled) { background: var(--color-error-soft); }
+.chip { border-radius: var(--radius-pill); }
 
-.plots { margin: 30px 12px 22px; --gap: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.plots { margin: 30px var(--space-5) 22px; --gap: var(--gap-plot); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 /* Always 4 wide so neighbors never change (herbs, D-plants 4b); tiles shrink on phones. */
-@media (max-width: 760px) { .plots { --gap: 6px; } .plot { padding: 4px; } .plot-icon { font-size: 1.6rem; } }
-.plot-icon { font-size: 2.2rem; }
+@media (max-width: 760px) { .plots { --gap: var(--space-3); } .plot { padding: var(--space-2); } .plot-icon { font-size: var(--icon-ui); } }
+.plot-icon { font-size: var(--icon-plot); }
 .plot {
-  aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--soil-dark);
-  background: var(--soil); color: #fff; padding: 10px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  aspect-ratio: 1; border-radius: var(--radius-sticker); border: var(--border-plot); box-shadow: var(--shadow-plot);
+  background: var(--color-soil); color: var(--color-text-on-soil); padding: var(--space-4);
+  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3);
 }
-.plot.empty { background: repeating-linear-gradient(0deg, var(--soil) 0 14px, var(--soil-dark) 14px 16px); }
-.plot.locked { background: #d9cfba; border-style: dashed; border-color: var(--muted); color: var(--ink); }
-.plot.locked .plot-label, .plot.locked .plot-time { text-shadow: none; }
-.plot.locked .bar-fill { background: var(--green); }
-.bar.wide { width: 100%; background: var(--line); }
-.bar.wide .bar-fill { background: var(--green); }
+/* Dashed = "not yet" (empty). */
+.plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 11px, var(--color-soil) 11px 14px); border-style: dashed; }
+.plot.locked { background: var(--color-surface-sunken); border-style: dashed; border-color: var(--color-border-strong); color: var(--color-text); box-shadow: none; }
+.plot.locked .bar-fill { background: var(--color-primary); }
+.bar.wide { width: 100%; background: var(--color-border); }
+.bar.wide .bar-fill { background: var(--color-primary); }
 .row.done { opacity: 0.55; }
-.hive-slots { font-size: 1.4rem; letter-spacing: 4px; margin: 4px 0; }
-.plot.ready { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(231, 185, 60, 0.4); }
+.hive-slots { font-size: var(--icon-ui-glyph); letter-spacing: var(--space-2); margin: var(--space-2) 0; }
+.plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
 .plot-icon { line-height: 1; }
-.plot-label { font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-.plot-time { font-size: 0.85em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-.bar { width: 80%; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); overflow: hidden; }
-.bar-fill { height: 100%; background: var(--green-soft); }
+.plot-label { font-weight: 800; }
+.plot-time { font-size: var(--text-sm); font-variant-numeric: var(--font-num); }
+/* Track on soil from the Option D mockup (no token for it). */
+.bar { width: 80%; height: 6px; border-radius: var(--radius-pill); background: rgba(0, 0, 0, .32); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--color-primary-soft); }
 
-.bounce { animation: bounce 1.2s ease-in-out infinite; }
-@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.bounce { animation: bounce var(--dur-bob) ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-1 * var(--bob-height))); } }
+@media (prefers-reduced-motion: reduce) {
+  .bounce { animation: none; }
+  button { transition: none; }
+}
 
-.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-3) 0; border-bottom: 1.5px dashed var(--color-border); }
 .row:last-child { border-bottom: none; }
-.row > span:first-child { min-width: 110px; font-weight: 600; }
+.row > span:first-child { min-width: 110px; font-weight: 800; }
 .row > .muted { flex: 1; }
 .row > .stack { display: flex; flex-direction: column; flex: 1; }
-.stack .muted { font-weight: 400; }
+.stack .muted { font-weight: 700; }
 
 .dev {
-  position: fixed; right: 16px; bottom: 16px; z-index: 10; max-width: 360px;
-  background: var(--panel); border: 1px dashed var(--muted); border-radius: 12px; padding: 6px;
-  display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 10; max-width: 360px;
+  background: var(--color-surface); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-3);
+  display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--lift-sm);
 }
-.dev.open { padding: 10px; }
-.dev-toggle { border: none; background: none; font-weight: 600; }
+.dev.open { padding: var(--space-4); }
+.dev-toggle { border: none; background: none; box-shadow: none; font-weight: 800; }
 /* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
-.dev-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .dev-foot .dev-toggle { margin-left: auto; }
-.dev-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
 .dev-row .muted { width: 40px; }
-.dev-row button { padding: 3px 8px; }
+.dev-row button { padding: var(--space-1) var(--space-4); }
 /* Dim locked tiles by fading their contents, not the tile: a faded tile would trap its tooltip
    under the tiles after it. */
-.plot.locked.later, .plot.locked.fenced { background: #ece5d6; border-color: #cbbfa6; }
+.plot.locked.later, .plot.locked.fenced { background: var(--color-disabled-bg); border-color: var(--color-border-strong); }
 .plot.locked.later > *:not(:hover) { opacity: 0.55; }
 /* The fenced area (🌱 Soil 2): dimmer, and a fence line down the middle of the grid. */
 .plot.locked.fenced { border-style: dotted; }
 .plot.locked.fenced > * { opacity: 0.5; }
 /* A hovered tooltip sits above neighboring tiles and pots. */
 [data-tip]:hover { z-index: 30; }
-.plot.locked.fenced .plot-label { font-size: 0.75rem; }
+.plot.locked.fenced .plot-label { font-size: var(--text-xs); }
 .plots { position: relative; }
 .fence { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 4px; margin-left: -2px;
-  background: repeating-linear-gradient(to bottom, var(--soil-dark) 0 10px, transparent 10px 16px); border-radius: 2px; pointer-events: none; }
+  background: repeating-linear-gradient(to bottom, var(--color-wood-dark) 0 10px, transparent 10px 16px); border-radius: var(--radius-pill); pointer-events: none; }
 #app { padding-bottom: 80px; }
 
 /* ---------- Seed bar ---------- */
-.chip { position: relative; display: inline-flex; align-items: center; gap: 3px; font-size: 1.1rem; padding: 3px 8px; }
-.chip.dim { opacity: 0.45; }
+/* Seed packet: accent-soft with a wood edge; selected = primary-soft + ink outline + halo. */
+.chip { position: relative; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-lg); padding: var(--space-1) var(--space-4); }
+.seeds .chip { background: var(--color-accent-soft); border: 2px solid var(--color-wood); box-shadow: none; }
+.seeds .chip:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
+.seeds .chip.selected { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary-soft); }
+.chip.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+.seeds .chip.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
+.chip.dim .price { color: var(--color-disabled-text); }
 .badge {
-  display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 999px; text-align: center;
-  background: var(--green); color: #fff; font-size: 0.7rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  display: inline-block; min-width: 1.4em; padding: 0 var(--space-2); border-radius: var(--radius-pill); text-align: center;
+  background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
+  font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800; font-variant-numeric: var(--font-num);
 }
-.price { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; }
 
 /* ---------- Harvest choice on a ready flower ---------- */
-.harvest-choice { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.harvest-choice button { padding: 3px 7px; font-weight: 600; }
+.harvest-choice { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; }
+.harvest-choice button { padding: var(--space-1) var(--space-3); font-weight: 800; }
 
 /* ---------- Tabs ---------- */
-.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: -1px; position: relative; }
-.tab { border-radius: 12px 12px 0 0; border-bottom: none; background: transparent; padding: 5px 9px; }
+.tabs { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: -1.5px; position: relative; }
+.tab { border-radius: var(--radius-md) var(--radius-md) 0 0; border: 2px solid transparent; border-bottom: none; background: transparent; box-shadow: none; padding: var(--space-2) var(--space-4); color: var(--color-text-muted); font-weight: 800; }
+.tab:hover:not(:disabled) { background: var(--color-surface-sunken); }
+.tab:active:not(:disabled) { transform: none; }
 .tab.locked { opacity: 0.5; }
 .tab.locked.selected { opacity: 0.8; }
-.unlock-hint { color: var(--muted); margin: 8px 0; }
-.tab.selected { background: var(--panel); border-color: var(--line); font-weight: 600; }
+.unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
+.tab.selected, .tab.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); border-bottom: none; color: var(--color-primary-pressed); }
 aside { gap: 0; }
 .tab-body { border-top-left-radius: 0; min-height: 160px; }
 
-.row.locked { opacity: 0.5; font-size: 0.9em; }
-.bar.wide { margin: 4px 0; }
+.row.locked { opacity: 0.5; font-size: var(--text-sm); }
+.bar.wide { margin: var(--space-2) 0; height: 8px; }
 
 /* ---------- Hive ---------- */
-.hive { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.hive-icon { font-size: 1.6rem; }
+.hive { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.hive-icon { font-size: var(--icon-ui); }
 .hive.idle .hive-icon { opacity: 0.35; filter: grayscale(1); }
 .slot {
-  width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff8e1;
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.3rem;
+  width: 44px; height: 44px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border-strong); background: var(--color-accent-soft);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph);
 }
 .slot.empty { background: transparent; border-style: dashed; }
-.slot.working { border-color: var(--gold); }
-.slot .bar { width: 80%; height: 4px; background: var(--line); }
-.slot .bar-fill { background: var(--gold); }
+.slot.working { border: 2px solid var(--color-accent-text); }
+.slot .bar { width: 80%; height: 4px; background: var(--color-border); }
+.slot .bar-fill { background: var(--color-accent); }
 
 /* ---------- Shop ---------- */
 .shop-row {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px;
-  padding: 6px 0; border-bottom: 1px dashed var(--line);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-4);
+  padding: var(--space-3) 0; border-bottom: 1.5px dashed var(--color-border);
 }
 .shop-row:last-child { border-bottom: none; }
 .shop-row.locked { opacity: 0.5; }
-.shop-name { font-weight: 600; white-space: nowrap; }
-.shop-buttons { display: flex; gap: 4px; justify-content: flex-end; }
+.shop-name { font-weight: 800; white-space: nowrap; }
+.shop-buttons { display: flex; gap: var(--space-2); justify-content: flex-end; }
 .shop-stats { grid-column: 1 / -1; white-space: nowrap; }
 
 .badge.corner { position: absolute; top: -6px; right: -6px; }
 
 /* ---------- Seed kind sub-tabs ---------- */
-.kinds { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: var(--line); margin-right: 4px; }
-.kind { border: none; border-radius: 999px; background: transparent; padding: 3px 9px; font-size: 0.85rem; }
-.kind.selected { background: var(--panel); font-weight: 600; }
-.tab-body > .kinds { margin-bottom: 8px; }
-@media (max-width: 760px) { .tab { padding: 4px 7px; font-size: 0.85rem; } }
+.kinds { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); margin-right: var(--space-2); }
+.kind { border: 2px solid transparent; border-radius: var(--radius-pill); background: transparent; box-shadow: none; padding: var(--space-1) var(--space-4); font-size: var(--text-sm); font-weight: 800; }
+.kind:hover:not(:disabled) { background: var(--color-surface); }
+.kind:active:not(:disabled) { transform: none; }
+.kind.selected, .kind.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
+.tab-body > .kinds { margin-bottom: var(--space-4); }
+@media (max-width: 760px) { .tab { padding: var(--space-2) var(--space-3); font-size: var(--text-sm); } }
 
-.res.water.splash { box-shadow: 0 0 0 3px rgba(111, 168, 214, 0.55); border-color: #6fa8d6; transition: box-shadow 0.3s; }
+.res.water.splash { box-shadow: var(--lift-sm), 0 0 0 3px var(--color-water-fill); transition: box-shadow var(--dur-slow) var(--ease-out); }
 
 /* ---------- Fruit plants ---------- */
 .plot { position: relative; }
 .dig-up {
-  position: absolute; top: 4px; left: 50%; transform: translateX(-50%); padding: 0 6px; font-size: 0.75rem; line-height: 1.5;
-  border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: var(--muted);
+  position: absolute; top: var(--space-2); left: 50%; transform: translateX(-50%); padding: 0 var(--space-3);
+  font-size: var(--text-xs); line-height: 1.5; font-weight: 800;
+  border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-error);
+  border: 1.5px solid var(--color-error); box-shadow: 0 2px 0 var(--color-error);
 }
-.plot .pick { font-weight: 600; }
+.dig-up:active:not(:disabled) { transform: translate(-50%, var(--space-1)); }
+.plot .pick { font-weight: 800; }
 
 /* ---------- Herb pots on plot corners ---------- */
 .pot, .pot-spot {
   position: absolute; z-index: 2; width: 34px; height: 34px; padding: 0; transform: translate(-50%, -50%);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; line-height: 1;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph); line-height: 1;
 }
-.pot { background: #c46f45; border: 2px solid #8a4a2a; box-shadow: 0 2px 0 #8a4a2a; }
-.pot.full { background: var(--green-soft); border-color: var(--green); box-shadow: 0 0 0 3px rgba(107, 155, 75, 0.45); }
-.pot.selected { outline: 3px solid var(--gold); outline-offset: 1px; }
-.pot-spot { background: rgba(255, 255, 255, 0.85); border: 2px dashed var(--green); color: var(--green); font-weight: 700; }
-.pot-spot:disabled { opacity: 0.5; }
-.plot.touched { outline: 3px solid var(--gold); outline-offset: 2px; }
-.boost { position: absolute; bottom: 4px; right: 6px; font-size: 0.9rem; display: flex; gap: 2px; }
-.plot.boosted .bar-fill { background: var(--green); }
-.pot-info { margin: 0; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-@media (max-width: 760px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: 0.95rem; } }
+.pot { background: var(--color-pot); border: var(--outline); box-shadow: var(--lift-sm); }
+.pot:hover:not(:disabled) { background: var(--color-pot); }
+.pot:active:not(:disabled), .pot-spot:active:not(:disabled) { transform: translate(-50%, calc(-50% + var(--space-1))); }
+.pot.full, .pot.full:hover:not(:disabled) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
+.pot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+.pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
+.pot-spot:disabled { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
+.plot.touched { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.boost { position: absolute; bottom: var(--space-2); right: var(--space-3); font-size: var(--text-md); display: flex; gap: var(--space-1); }
+.plot.boosted .bar-fill { background: var(--color-primary-soft); }
+.pot-info { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+@media (max-width: 760px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
 /* The seed line can wrap to 3 lines on a phone; keep its height fixed so the garden doesn't jump. */
 @media (max-width: 760px) { .seed-info { min-height: 4.5em; } }
 /* Phones: four currency pills fit in one row, and a ready plot's 2–3 choices fit in its tile. */
 @media (max-width: 760px) {
-  .resources { gap: 5px; width: 100%; }
-  .res { min-width: 0; flex: 1; justify-content: center; padding: 5px 6px; gap: 3px; font-size: 0.85rem; }
+  .resources { gap: var(--space-2); width: 100%; }
+  .res { min-width: 0; flex: 1; justify-content: center; padding: var(--space-2) var(--space-3); gap: var(--space-1); font-size: var(--text-md); }
   .res.water { min-width: 0; flex: 1.4; }
   .res .num { margin-left: 0; }
-  .plot.ready { gap: 2px; aspect-ratio: auto; min-height: 100%; }
-  .plot.ready .plot-icon { font-size: 1.2rem; }
-  .harvest-choice { gap: 2px; flex-direction: column; align-items: center; }
-  .harvest-choice button { padding: 0 5px; font-size: 0.7rem; line-height: 1.5; white-space: nowrap; }
+  .plot.ready { gap: var(--space-1); aspect-ratio: auto; min-height: 100%; }
+  .plot.ready .plot-icon { font-size: var(--icon-ui-glyph); }
+  .harvest-choice { gap: var(--space-1); flex-direction: column; align-items: center; }
+  .harvest-choice button { padding: 0 var(--space-2); font-size: var(--text-xs); line-height: 1.5; white-space: nowrap; }
 }
+
+/* Plot tiles that are buttons (empty, buy a plot): the edge lightens on hover, the tile squashes
+   a little when pressed. */
+button.plot:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
+button.plot.locked:hover:not(:disabled) { background-color: var(--color-surface-sunken); border-color: var(--color-outline); }
+button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
+.plot.locked:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
+
+/* Focus ring last, so it wins over every sticker's own drop shadow. */
+#app button:focus-visible { outline: none; box-shadow: var(--focus-ring); }

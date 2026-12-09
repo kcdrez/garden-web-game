@@ -1,0 +1,139 @@
+/* Design tokens for Option D "Storybook hybrid" (D30).
+   One to one with design/ui/style-guide.md: change the guide first, then this file.
+   Names are semantic so a dark palette can swap values later under [data-theme=dark]
+   (style guide, Stretch; not defined yet). */
+
+:root {
+  /* ---------- 1. Color: base ---------- */
+  --color-bg: #FCEFD9;
+  --color-surface: #FFF8EC;
+  --color-surface-sunken: #F3E2C4;
+  --color-text: #2A2320;
+  --color-text-muted: #6B5B4E;
+  --color-outline: #2A2320;
+  --color-border: #E2CBA4;
+  --color-border-strong: #8A7560;
+
+  /* ---------- 1. Color: brand ---------- */
+  --color-primary: #2F6F3E;
+  --color-primary-pressed: #24572F;
+  --color-primary-soft: #D9EBC8;
+  --color-secondary: #B83B26;
+  --color-secondary-soft: #F9DCD3;
+  --color-accent: #F2B632;
+  --color-accent-text: #85570A;
+  --color-accent-soft: #FDE7B0;
+
+  /* ---------- 1. Color: scene ---------- */
+  --color-grass: #9CC27A;
+  --color-grass-dark: #86B064;
+  --color-path: #E9D3A8;
+  --color-path-edge: #D7BC88;
+  --color-wood: #A8713F;
+  --color-wood-dark: #6E4523;
+  --color-soil: #7A4E2E;
+  --color-soil-dark: #4A2E19;
+  --color-soil-empty: #8F5F39;
+  --color-text-on-soil: #FFF4E2;
+  --color-water: #2E6A9E;
+  --color-water-fill: #3A74AA;
+  --color-pot: #C46F45;
+
+  /* ---------- 1. Color: states ---------- */
+  --color-success: #2F6F3E;
+  --color-warning: #8F5800;
+  --color-error: #B3412E;
+  --color-error-soft: #FBEFEA;
+  --color-info: #2E6A9E;
+  --color-focus: #1F5F99;
+  --color-disabled-bg: #EFE3CF;
+  --color-disabled-text: #7F705F;
+  --color-scrim: rgba(42, 35, 32, .40);
+  --color-toast: #2A2320;
+  --color-active-knob: #F3F8EC;
+  /* Missing from the guide's tables; name and value from the Option D mockup. White text on
+     primary, error, toast and count badges (see the guide's contrast table). */
+  --color-text-on-primary: #FFFFFF;
+
+  /* ---------- 2. Typography ---------- */
+  --font-ui: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Nunito', ui-rounded, system-ui, sans-serif;
+  /* Use as font-variant-numeric: var(--font-num) on every number that ticks. */
+  --font-num: tabular-nums;
+
+  /* Size / line height pairs from the guide's type table. */
+  --text-xs: 11px;  --leading-xs: 1.3;
+  --text-sm: 12px;  --leading-sm: 1.35;
+  --text-md: 14px;  --leading-md: 1.4;
+  --text-lg: 15px;  --leading-lg: 1.35;
+  --text-xl: 19px;  --leading-xl: 1.15;
+  --text-section: 16px; /* "section titles 16px" (guide, --text-xl row) */
+  --text-2xl: 24px; --leading-2xl: 1.1;
+
+  /* Art slots: a square box; the emoji (or later an img/SVG) sits centred in it. */
+  --icon-plot: 36px;  --icon-plot-glyph: 30px;
+  --icon-ui: 24px;    --icon-ui-glyph: 20px;
+  --icon-place: 52px;
+  --icon-hero: 56px;
+  --icon-chapter: 96px;
+
+  /* ---------- 3. Spacing ---------- */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --pad-scene: 10px;
+  --pad-sheet: 16px;
+  --pad-desktop: 32px;
+  --gap-plot: 8px;
+  --pad-bed: 10px;
+
+  /* ---------- 3. Radius ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-sticker: 14px;
+  --radius-lg: 16px;
+  --radius-bed: 20px;
+  --radius-xl: 24px;
+  --radius-dock: 22px;
+  --radius-pill: 999px;
+
+  /* ---------- 3. Shadow (hard, no blur: the sticker look) ---------- */
+  --lift: 0 3px 0 var(--color-outline);
+  --lift-sm: 0 2px 0 var(--color-outline);
+  --shadow-plot: inset 0 -4px 0 rgba(0, 0, 0, .18);
+  --shadow-toast: 0 3px 0 rgba(0, 0, 0, .25);
+
+  /* ---------- 3. Border ---------- */
+  --outline: 2px solid var(--color-outline);
+  --border-hair: 1.5px solid var(--color-outline);
+  --border-control: 2px solid var(--color-border-strong);
+  --border-plot: 2px solid var(--color-soil-dark);
+  --border-ready: 3px solid var(--color-accent);   /* + 2px ink outside it */
+  --border-active-knob: 3px solid var(--color-primary);
+
+  /* ---------- 3. Focus ---------- */
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-focus);
+
+  /* ---------- 6. Motion ---------- */
+  --dur-fast: 90ms;
+  --dur-pick: 160ms;
+  --dur-base: 200ms;
+  --dur-slow: 260ms;
+  --dur-pop: 450ms;
+  --dur-bob: 2.4s;
+  --dur-toast: 4s;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
+  --press-depth: 3px;
+  --bob-height: 3px;
+}
+
+/* Desktop: bigger plot sprite slot (guide §2, §7). */
+@media (min-width: 1024px) {
+  :root { --icon-plot: 48px; }
+}
