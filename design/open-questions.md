@@ -2,23 +2,30 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (end of session, 2026-12-08)
+## ▶ Pick up here (end of session, 2026-12-09)
 
-Everything below is committed and pushed. Where things stand:
-- **Built and playable** (localhost:5173 after `npm install && npm run dev`): veggies, flowers,
-  fruits, herbs (basil, chives, mint in corner pots), the fenced garden (left 2×3 open, right 2×3
-  behind 🌱 Soil 2), batch water, the beehive, and **the Almanac v2** (four chapters, honey +
-  📖 notes; opens when the hive is built). UI is React now (D28). Save version 15.
-- **First thing next time: the Almanac's direction (#24).** KC is concerned the design is becoming
-  an OGame reskin. v2 stays built and playable; **v3 (levels gate separately built upgrades) is
-  paused, not built.** Claude's alternative, **not sketched yet** (KC asked to wait): a *field
-  journal* where growing a plant fills its page and teaches something tied to that plant. Decide
-  whether to sketch it, keep v2, or take another direction.
-- **Waiting on KC's feel from play:** Almanac v2 costs/times; whether three harvest buttons are OK
-  (small on phones); herbs feeling weak early (#26); Herbs reachable too early.
-- **Other open threads:** garden size long term (#12); D16 cancel for builds/research; herbs 4–5
-  (thyme, dill); parked ideas (per-herb research lines, hive +1 slot per Bees level, ☀️ Sunlight);
-  the sim doesn't model fruits, herbs or notes (#25).
+Everything below is committed and pushed (to `main`). Where things stand:
+- **Still built and playable:** the 2026-12-08 build (Almanac v2, React UI, save version 15).
+  Preview for phone testing: Claude publishes a private claude.ai page per change.
+- **Decided today, not built yet:**
+  - **D29 progression direction** (tech tree research): seed track + building knobs + research
+    with % boosts. Draft lists: `design/proposals/2026-12-09-tech-tree-research.md` Follow-up 3.
+  - **D30 UI direction: Option D "Storybook hybrid".** Style guide `design/ui/style-guide.md`;
+    mockups `design/ui/mockups/option-d-storybook-hybrid.html`.
+  - Harvest is a short-lived mode for 🪙/🍯/📖; seeding stays per plot (under D24).
+- **First thing next time: build.** Order: (1) UI designer writes `src/theme.css` from the style
+  guide; (2) PM scopes the build (UI reskin to D, then the slice) into `design/backlog.md`;
+  (3) developer builds; UI designer spot-checks; tester runs one pass; Claude republishes the
+  preview.
+- **The slice** (Follow-up 3): well Wide mouth + Deep shaft, garden Field + Compost heap, hive
+  Boxes + Wildflower verge; research Soil chapter only; seed track for sunflower, lavender, corn,
+  cucumber (Relative → Trick, heirloom as a look). One builder slot.
+- **Open:** Yard as illustrated scene vs plain list until real art (Claude recommends the scene;
+  KC to answer); seeding cost (probably no honey, confirm by simulation); D desktop mockup;
+  crosses in solo (likely social only, undecided); #8 second builder slot after play.
+- **Older threads still open:** garden size long term (#12); D16 cancel for builds/research;
+  herbs 4–5 (thyme, dill); herbs weak early (#26); the sim doesn't model fruits, herbs or notes
+  (#25).
 
 ## Decided (from the brainstorm, 2026-12-07)
 - **W1:** cozy, friendly real-time garden game; browser first, maybe an app later.
@@ -203,6 +210,26 @@ Everything below is committed and pushed. Where things stand:
   twice. A straight port, no visible change (checked step by step against the old version).
   Rules, saves, clock and CSS unchanged. Rejected for now: Preact (fine, no reason at this size).
 
+- **D29: progression = seed track + building knobs + research (KC, 2026-12-09).** Answers #24.
+  From the tech tree research (`design/proposals/2026-12-09-tech-tree-research.md`):
+  - **Seed track:** a ready plant can be let go to seed (stays in its plot; the seed head is the
+    timer). Each plant has a linear track, Relative → Trick → Heirloom, sized for ~2 months of
+    regular play; other tracks carry the end game. Forks/varieties may be added later per step.
+  - **Buildings:** each has several knobs raised level by level (coins, one builder slot). No
+    either/or forks, no one-time upgrades.
+  - **Research:** v2-style chapters (honey + 📖 notes, research slot) with per-level % boosts and
+    milestone unlocks; results shown as numbers on the thing. Revises D20/D21.
+  - Rejected: one-time plant lessons as the whole system; plant lessons unlocking infrastructure
+    (thematically odd); either/or building forks; v3 as written.
+  - Open: seeding cost `[PLACEHOLDER: probably no honey, confirm by simulation]`; crosses in solo
+    (likely social only).
+- **D30: UI direction is Option D "Storybook hybrid" (KC, 2026-12-09).** B's storybook look (KC:
+  "the most cozy feeling... feels like an actual garden or farm") on A's phone layout: top bar
+  with slot chips, thumb dock (Harvest to + seed tray), 4-tab bar (Garden · Yard · Almanac ·
+  Shop), 44px targets, AA contrast, Undo instead of confirms, fixed art slots so real art can
+  replace emoji later. See `design/ui/2026-12-09-ui-audit.md` and `design/ui/style-guide.md`.
+  Rejected: A (less cozy), B as mocked (wheel menu and taps on phone), C (panels below the fold).
+  Open: Yard as illustrated scene or plain list until real art.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

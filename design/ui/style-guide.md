@@ -1,9 +1,9 @@
 # Garden style guide
 
-> **DRAFT, pending KC (updated 2026-12-09).** Written for **Option D "Storybook hybrid"**: B's
+> **Approved direction (KC, 2026-12-09, D30).** Written for **Option D "Storybook hybrid"**: B's
 > storybook look with A's phone layout (see [2026-12-09-ui-audit.md](2026-12-09-ui-audit.md),
-> Options → D). Nothing here is a decision until KC approves. After that, `src/theme.css` is
-> created to match this file one to one.
+> Options → D). Next: `src/theme.css` is created to match this file one to one. Numbers and details may
+> still be adjusted while building.
 > Mockups: [phone screens](mockups/option-d-storybook-hybrid.html). Desktop is A's layout
 > ([option-a-desktop.html](mockups/option-a-desktop.html)) in D's skin; a D desktop mockup is still to do.
 

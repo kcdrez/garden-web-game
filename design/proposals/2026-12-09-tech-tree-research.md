@@ -392,4 +392,7 @@ It answers both concerns directly. 🌾 never goes dead, and the Almanac becomes
   isn't built into a UI that's being replaced.
 
 ## Decision
-Pending.
+**KC, 2026-12-09:** seed track (linear, Relative → Trick → Heirloom) + building knobs (incremental,
+no forks) + research with per-level % boosts, as drafted in Follow-up 3. One builder slot.
+Seeding probably costs no honey, to confirm by simulation. Recorded as D29 in
+`design/open-questions.md`. Build the slice after the UI reskin (D30).

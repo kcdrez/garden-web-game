@@ -19,6 +19,9 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
   the 1-second clock and actions; `Garden.tsx`, `Panels.tsx`), `src/main.tsx`: rendering and input.
   `src/clock.ts`: game clock with the dev speed-up. `src/storage.ts`: localStorage save.
 - Run: `npm install`, then `npm run dev` (http://localhost:5173). `npm test` runs the rule tests.
+- **Phone preview:** KC often tests on a phone, where localhost doesn't reach. After a change, build
+  with `npx vite build --base=./ --outDir <scratch dir>` and republish the private claude.ai artifact
+  "Garden (preview)" so KC can refresh the same link.
 - Create other folders only when needed.
 
 ## Agent team (experiment, started 2026-12-09)

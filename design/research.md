@@ -1,5 +1,9 @@
 # Research: the Almanac
 
+> **Superseded direction (2026-12-09):** see D29 in `open-questions.md` and Follow-up 3 in
+> `proposals/2026-12-09-tech-tree-research.md` (seed track + building knobs + research with %
+> boosts). v2 below is still what's built; v3 is not going ahead as written.
+
 ## v3: levels are knowledge, upgrades are built (draft for KC, 2026-12-08)
 
 **Status: paused, not built (KC, 2026-12-08).** KC worried the design is turning into an OGame
