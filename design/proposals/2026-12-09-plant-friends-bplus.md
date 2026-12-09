@@ -4,7 +4,70 @@
 **From:** KC's step 1 (fold everything decided into one B+ write-up), then rounds 6–10 · [original proposal, critique and rounds 2–5](2026-12-09-plant-friends.md) · [currencies](2026-12-09-queue-and-currencies.md) · [caps draft](../progression/caps-draft.md) · [end-game ideas](../progression/endgame-ideas.md) · D2, D24, D27, D29, D30 · [pacing rerun](../sim/2026-12-09-pacing-rerun.md)
 **Brief:** none yet (KC's rounds 2–10 stand in). All numbers and names are `[PLACEHOLDER]`.
 
-**This pass (round 13):** new water options after KC rejected overflow. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+**This pass (round 14):** personality and layout numbers after the [layout sim](../sim/2026-12-09-bplus-layout.md). Round 13 (decided): water by numbers, one shared well. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+
+## Round 14 (2026-12-09): personalities and layout
+**From:** the [layout sim](../sim/2026-12-09-bplus-layout.md) (paper model, design numbers, round-13 water). **KC's direction:** send the sim to the designer; **KISS** (numbers first, tested by the simulator, a rule only after numbers fail). **Goal kept:** the best personality depends on the plant, never a solved pick. Tags: **[number]** = tune or retarget an existing multiplier · **[rule]** = a new mechanic (fallback only). Every option here is **small**.
+
+**What the sim found:** regular planners +10% vs an all-crop garden (target 10–20%, just), actives +2%, casuals −11% at day 60. No solved *layout* (checkerboard loses). But **Generous is a solved *personality*** (+25% on every crop), **Eager does nothing on 5-minute crops** (pumpkin finishes inside the session anyway), **Thrifty is worth 0** (the well spills daily), and mint can't be a neighbour (herbs live in corner pots). Sweet, Curious and Thrifty had no design numbers.
+
+**The root cause is one number relation, not a missing mechanic.** If every personality's bonus is the same size and Generous's works everywhere, Generous wins by flexibility. "Depends on the plant" holds when **the generalist is smaller than the specialists**, and every specialist has crops where it is the best. So the fixes below are sizes and targets of the multipliers we already have.
+
+### 1. Generous is solved
+- **G1. Smaller generalist, bigger specialists** [number]. Generous ×`[1.10]` on every crop (still +1 free seed); Sweet 🍯 ×`[1.30]` on honey crops, Curious 📖 ×`[1.30]` on notes crops.
+  - *Feels:* Generous is the friend who's good beside anything; a specialist beside her own crops is the "ooh, perfect spot" moment.
+  - **+** Keeps Generous's identity ("a bit of everything", same as her 34/33/33 gifts). Generous still wins in mixed beds (4 different neighbours: +40% total vs a specialist's +30% on one), so she's never dead. Fills the missing Sweet/Curious numbers.
+  - **−** A planner who can rearrange crops will cluster one currency round a specialist, so Generous may fade for planners (sim checks). Curious matches 50–70% of plots: watch that she doesn't become the new Generous.
+  - *Resembles:* the generalist-vs-specialist split in most RPG class or card designs. *Different:* the "class" is a named plant, and the specialist's value comes from where *you* plant around her.
+- **G2. Generous on 🪙 only** [number]. ×`[1.25]` on coin crops, ×1.0 on honey and notes crops. Each currency then has one +25% personality.
+  - **+** Clean: three currencies, three personalities. **−** "Bigger harvest" that ignores a lavender's honey reads oddly; clashes with T1 below (two coin personalities); Generous's even gift odds no longer match her job.
+- **G3. Generous only on short crops** [rule] (≤ `[1 h]`, mirror of Eager). **−** A hidden grow-time threshold is a lookup table; only if G1 and G2 both fail.
+- **Recommend G1.** It keeps identity and needs only sizes.
+
+### 2. Eager does nothing on short crops
+- **E1. Keep ×0.8, re-pick the pairs** [number, text]. Eager is the long-crop personality: potato, sweet potato, giant pumpkin. Fix the example "pumpkin wants Eager" → **"giant pumpkin wants Eager"**.
+  - *Feels:* "with Pip beside it, the giant pumpkin is ready before bed instead of after." The plot already shows its ready time, so the player sees the gain without math.
+  - **+** No change to the rule; the gain is visible state. **−** The gain jumps with the visit rhythm (casual giant pumpkin +6% at d30, +37% at d60): at +37% Eager could become the casual's solved pick, at +6% a dud.
+- **E2. Tune the size** [number]: ×`[0.75]` or ×`[0.85]`. Smaller if the sim shows Eager above the specialists' ×1.30 for casuals; bigger if regular and active gains sit under +10%.
+- **E3. Eager reshaped as value on short crops** [number]: e.g. ×`[1.15]` value on crops under `[1 h]`, ×0.8 time on longer ones. **−** Two jobs in one personality and a hidden threshold; I'd skip it unless E1–E2 leave Eager dead for active players, who mostly plant short crops.
+- **Not proposed:** any "ripens when you arrive" rule. It would be a new mechanic for one personality.
+- **Recommend E1, with E2's sizes in the sim** to pick the number that keeps Eager near, not above, the specialists.
+
+### 3. Thrifty is worth 0
+Water spills daily for every profile since round 13, by design. **Any water-saving number is worth 0 while that's true**, so the sim should confirm that once (T0) before we retarget.
+- **T0. Bigger water saving** [number]: ×`[0.5]` water. Expected to stay ≈ 0; this run is the KISS evidence, not a real candidate.
+- **T1. Thrifty gets a good price: 🪙 ×`[1.30]` on coin crops** [number: reuses the value multiplier Generous already has; no new system]. Pairs with G1: Thrifty 🪙, Sweet 🍯, Curious 📖, Generous a little of everything.
+  - *Feels:* the frugal one who always gets top coin. Her gifts are already "mostly coins" (70/20/10), so for the first time her bonus and her gift tilt point the same way, which closes the "two jobs" trade-off noted in [Gifts and petals](#gifts-and-petals) for her.
+  - **+** Every specialist gets a fair share of plots; one simple shape for three personalities. **−** Changes her identity from "less water" to "sells well" (the name may need to change; names last). Not compatible with G2.
+- **T2. Keep Thrifty as water, accept no crop bonus** [no change]. She becomes a gift-only personality like Sunny. **−** Her neighbour badge does nothing; a player who places her carefully gets nothing, which feels like a trap.
+- **Recommend T1** (after T0 confirms the water job is dead).
+
+### 4. Casuals lose from friends in small gardens
+**Pushback on the target:** −11% at day 60 is mostly the designed cost of befriending ("a friend's gifts are smaller than replanting crops"), not a layout failure: 2 friends in 6 plots leave few neighbours. By day 120 (18 plots) casuals reach +6–12%. I'd say the 10–20% target applies from **~12 plots**, and in small gardens the question is "is a friend's cost gentle?", not "does layout pay?".
+- **C1. Accept layout as a mid-to-late-game choice** [target]. Early friends are for love, gifts and line seeds. **+** No change; fits "each stage adds a verb". **−** A casual's first Grown friend gives no visible layout payoff.
+- **C2. A slightly bigger base gift** [number]: base `[6 → 7]` portions, so a friend is 0.7–1.0× a crop (3 petals = exactly 1.0×, at KC's round-12 line, never over). The sim says the friend's own value moves results more than the bonuses. **−** Touches a round-12 decision's edge; actives might befriend more.
+- **C3. Influence without a plot** [rule, fallback]: a Grown friend in a porch or corner pot reaches crops (the sim's idea). **−** A new mechanic that copies herbs; only if C1 and C2 both fail.
+- **Recommend C1, and run C2** as a cheap check.
+
+### 5. Design text to fix (once KC picks)
+The [personality pairs](#breeding-and-personalities) name crops late gardens don't plant and one that can't be a neighbour. Under G1 + E1 + T1: **giant pumpkin wants Eager · eggplant or beans want Curious · night jasmine (lavender for actives) wants Sweet · any coin crop wants Thrifty · a mixed bed wants Generous**; a Curious pumpkin still grows slower but brings notes. Mint drops out (herbs aren't in plots).
+
+### Sim variants to run
+All on the layout sim (`tools/progression/bplus-layout.ts`), same profiles, days 30/60/120, 24 personality draws. **Report for each:** payoff vs all crops (planner, random, matched-random), best friend count per personality, gain per personality on its best crop, **how often each personality is the planner's pick** (solved check: none above `[40%]`, each top on at least one crop family), and payoff averaged over the friend's whole stay, not only while Grown (L9).
+| id | Generous | Sweet 🍯 | Curious 📖 | Thrifty | Eager | base portions |
+|---|---|---|---|---|---|---|
+| V0 (baseline, done) | ×1.25 all | ×1.25 | ×1.25 | water ×0.8 | ×0.8 | 6 |
+| V1 (G1) | ×1.10 all | ×1.30 | ×1.30 | water ×0.8 | ×0.8 | 6 |
+| V1b (G1, softer) | ×1.15 all | ×1.25 | ×1.25 | water ×0.8 | ×0.8 | 6 |
+| V2 (G2) | ×1.25 🪙 only | ×1.25 | ×1.25 | water ×0.8 | ×0.8 | 6 |
+| V3 (T0) | as V1 | ×1.30 | ×1.30 | **water ×0.5** | ×0.8 | 6 |
+| **V4 (recommended set: G1 + T1 + E1)** | ×1.10 all | ×1.30 | ×1.30 | **🪙 ×1.30** | ×0.8 | 6 |
+| V4a / V4b (E2) | as V4 | ×1.30 | ×1.30 | 🪙 ×1.30 | **×0.75 / ×0.85** | 6 |
+| V5 (C2) | as V4 | ×1.30 | ×1.30 | 🪙 ×1.30 | ×0.8 | **7** |
+- **Plus:** V4 with effect sizes ×0.8 / ×1.2 (does the regular +10% still flip?); V3 also reports whether water binds on any day 1–21 for any profile; V4 reports Eager by check-in rhythm (is it above ×1.30 for casuals?).
+- **Pass:** regular planner ≥ `[+10%]` at d60; no personality the planner's pick more than `[40%]` of the time; casual whole-stay cost ≥ `[−10%]` at d60; active ≥ 0%. If V4 fails the solved check, the next numbers to try are the specialist size (×1.25–1.40) before any rule.
+
+**Size:** small (numbers and text only). **Not in the first test** beyond Eager and Generous: V4 changes the build's Generous to ×1.10 if KC picks G1.
 
 ## Round 13 (2026-12-09): water, a better fix
 **KC decided (round 13): numbers only, one shared well** ([water sim](../sim/2026-12-09-bplus-water.md), its combo B). Not the A/B/C rule options below: KC doesn't want a separate supply that works differently, and wants mothers drinking as the late game. The sim showed numbers alone fix both findings without moving D29 milestones, the seed track or weeks 1–3:
@@ -302,7 +365,12 @@ Every feature answers "does this add something the player holds and counts?" Def
 - Gift every 6 h, `3 + 1 per petal` (3 petals = 1.2× a crop) → every 12 h, twice the size, +½ portion per petal (KC, round 12). Gift options *hold 2* and *keeps filling* → not picked. Petal options *2 + 1 per petal* and *petals steer, never grow* → not picked. Layout target "+10–20% vs a random layout" → vs all crops for now; *reach of 2 plots* → skipped (covers nearly everything on a 4-wide grid). Drought floor of 20 → not picked (flattens personalities, still leaves 13%).
 
 ## Questions for KC
-None open from round 13 (water decided). Still open: see Decision.
+Round 14 (personalities and layout), after the sim variants are back:
+1. **Generous:** a smaller generalist everywhere (G1, ×1.10, my pick) or coins only (G2)?
+2. **Thrifty:** retarget her from "less water" to "sells well" (T1, 🪙 ×1.30, my pick), or keep water and accept she has no crop bonus while the well spills (T2)?
+3. **Eager:** OK that her gain depends on your visit rhythm (shown as the plot's ready time), and that she's the long-crop personality (giant pumpkin, not pumpkin)?
+4. **Casual target:** does the 10–20% layout target apply only from ~12 plots (C1, my pick), with small gardens judged on "is a friend's cost gentle?"
+Still open: see Decision.
 
 ## Discussion
 - **KC, round 6:** water is the limiter (tune numbers before a per-kind limit) · breeding nudges per currency: open · hybrids of hybrids: OK (sees the finite-set concern, finds it fun). Asks: choose which mothers go without water; are gifts and petals defined? watch **currency fatigue**; hybrid colours standard → off colours → next level; two Grown friends by one plot: pick or random? *Reply:* folded in; colour tiers reworked in round 7.
@@ -342,4 +410,5 @@ On A/B/C: "i dont like a separate water supply especially if it works mechanical
 **Partial (KC, 2026-12-09):** R6: uncapped mothers, water is the limiter; hybrids of hybrids OK; breeding nudges per currency open. R7: rest any time; tint colour; random gifts tilted by personality (and petals). R8: layered disclosure. R9: one roll per gift. R10: free seeds a bonus on top (rate and amount controllable, tap stays); no year-long colour grind; ripe gifts show contents; exact late-game colour limited only by time; pixel art in the mother garden using rest.
 R12 (KC, 2026-12-09): gifts every `[12 h]`, twice the size · +½ portion per petal (a cared-for friend never outearns a crop) · gift size tracks the player's crop income · rerun layout with personality matching, measured vs an all-crop garden, reach shapes in reserve · accept gift droughts for the first test, gift bag in reserve. **Rejected:** mothers drink only overflow (players would wait for the well to fill; waiting as a mechanic is bad).
 R13 (KC, 2026-12-09): **water by numbers, one shared well:** upkeep `[4/hr]`, guard keeps `[¾]` for planting, well flow levels 11+ `[×2]` (water sim combo B). **Rejected:** a mothers' channel, one drink per gift, mothers not drinking. **Process:** KISS: numbers tested in a sim before new mechanics.
+R14 (personalities and layout): Pending (sim variants V1–V5 first).
 Open: hybrid depth beyond level 2. Pending: free-seed controls, dye unlock and reach, canvas size, picture sharing, everything else.
