@@ -127,10 +127,14 @@ export interface Result {
   starts: StartRec[];
   idle: { build: Record<string, number>[]; research: Record<string, number>[] }; // per day, minutes by reason
   daily: { coins: number; honey: number; notes: number; honeyFlowers: number; honeyVerge: number; earnedCoins: number; earnedNotes: number; flowerPlantings: number; plots: number; water: number; emptyPlotMin: number; plotMin: number;
-    routeCoins: number; routeHoney: number; routeNotes: number; sinkCoins: number; sinkHoney: number; sinkNotes: number }[];
+    routeCoins: number; routeHoney: number; routeNotes: number; sinkCoins: number; sinkHoney: number; sinkNotes: number;
+    /** B+ sim (2026-12-09): plantings, coins spent on shop seeds, well flow per hour at day end, water spilled (well and pond full). */
+    plantings: number; seedCoins: number; wellRate: number; wellCap: number; spilled: number; scoops: number }[];
   checkins: { total: number; nothing: number; slotFreeUnaffordable: number; withNew: number; allThree: number }[]; // per day
   /** When each non-starting plant was unlocked. */
   unlockTimes: number[];
+  /** B+ sim: which plant unlocked when, and when each plant reached Heirloom (free seeds). */
+  unlockLog: { id: string; t: number }[]; heirloomLog: { id: string; t: number }[];
   /** Seed steps learned per plant (end state). */
   steps: Record<string, number>;
   builtLevels: Record<string, number>; researchLevels: Record<string, number>;
@@ -183,7 +187,7 @@ export function run(cfg: Config): Result {
   const res: Result = {
     cfg, ms: 0, stepsAt: {}, seedDone: null, allPlants: null, buildsDone: null, researchDone: null, milestones: {},
     firstReturn: { hive: null, almanac: null, goToSeed: null, firstRelative: null }, starts: [], idle: { build: [], research: [] },
-    daily: [], checkins: [], builtLevels: bl, researchLevels: rl, totalSteps: 0, unlockTimes: [], steps,
+    daily: [], checkins: [], builtLevels: bl, researchLevels: rl, totalSteps: 0, unlockTimes: [], unlockLog: [], heirloomLog: [], steps,
   };
   let lvDone = 0;
   for (const m of MILESTONES) res.milestones[m.id] = null;
@@ -191,7 +195,7 @@ export function run(cfg: Config): Result {
   res.totalSteps = totalSteps;
   let learned = 0;
   const dayRec = (d: number) => {
-    while (res.daily.length <= d) res.daily.push({ coins: 0, honey: 0, notes: 0, honeyFlowers: 0, honeyVerge: 0, earnedCoins: 0, earnedNotes: 0, flowerPlantings: 0, plots: 0, water: 0, emptyPlotMin: 0, plotMin: 0, routeCoins: 0, routeHoney: 0, routeNotes: 0, sinkCoins: 0, sinkHoney: 0, sinkNotes: 0 });
+    while (res.daily.length <= d) res.daily.push({ coins: 0, honey: 0, notes: 0, honeyFlowers: 0, honeyVerge: 0, earnedCoins: 0, earnedNotes: 0, flowerPlantings: 0, plots: 0, water: 0, emptyPlotMin: 0, plotMin: 0, routeCoins: 0, routeHoney: 0, routeNotes: 0, sinkCoins: 0, sinkHoney: 0, sinkNotes: 0, plantings: 0, seedCoins: 0, wellRate: 0, wellCap: 0, spilled: 0, scoops: 0 });
     while (res.idle.build.length <= d) { res.idle.build.push({}); res.idle.research.push({}); res.checkins.push({ total: 0, nothing: 0, slotFreeUnaffordable: 0, withNew: 0, allThree: 0 }); }
     return res.daily[d];
   };
@@ -386,7 +390,8 @@ export function run(cfg: Config): Result {
     const s = seedRow.get(id)!;
     const wasRel = s.relative && steps[id] === 0;
     steps[id]++; learned++; seedingNow.delete(id);
-    if (wasRel) { unlocked.add(s.relative!); res.unlockTimes.push(t); if (res.firstReturn.firstRelative === null) res.firstReturn.firstRelative = t; }
+    if (heirloom(id)) res.heirloomLog.push({ id, t });
+    if (wasRel) { unlocked.add(s.relative!); res.unlockTimes.push(t); res.unlockLog.push({ id: s.relative!, t }); if (res.firstReturn.firstRelative === null) res.firstReturn.firstRelative = t; }
     if (learned === totalSteps && res.seedDone === null) res.seedDone = t;
     if (unlocked.size === PLANTS.length && res.allPlants === null) res.allPlants = t;
   };
@@ -566,7 +571,7 @@ export function run(cfg: Config): Result {
       if (nextBatchAt === ev) {
         const w = well();
         water += w.batch;
-        if (water > w.cap) { pond = Math.min(w.pondCap, pond + water - w.cap); water = w.cap; }
+        if (water > w.cap) { const over = pond + water - w.cap; pond = Math.min(w.pondCap, over); dayRec(Math.max(0, dayOf(ev))).spilled += over - pond; water = w.cap; }
         nextBatchAt += w.interval;
       }
       for (const kind of ['build', 'research'] as const) {
@@ -648,7 +653,7 @@ export function run(cfg: Config): Result {
   });
   /** Plant o: pay, roll herb coverage, maybe compost. */
   const plantIt = (o: Opt, t: number, intent: boolean, useScoop: boolean): Crop => {
-    if (o.plant.id === 'radish' && freeRadish > 0) freeRadish--; else coins -= o.seedCost;
+    { const dd = dayRec(Math.max(0, dayOf(t))); dd.plantings++; if (o.plant.id === 'radish' && freeRadish > 0) freeRadish--; else { coins -= o.seedCost; dd.seedCoins += o.seedCost; } }
     let w = o.water;
     if (R() < herbCoverage('water', t)) w = Math.max(1, Math.round(w * herbStrength('water')));
     spendWater(w);
@@ -692,7 +697,7 @@ export function run(cfg: Config): Result {
     if (sessionEnd.has(t)) { placeQueue(t); buySinks(t); }
     if (res.buildsDone === null && buildMaxed() && !slot.build) res.buildsDone = t;
     if (res.researchDone === null && researchMaxed() && !slot.research) res.researchDone = t;
-    d.coins = coins; d.honey = honey; d.notes = notes; d.plots = plotCount(); d.water = water + pond;
+    d.coins = coins; d.honey = honey; d.notes = notes; d.plots = plotCount(); d.water = water + pond; d.wellRate = well().rate; d.wellCap = well().cap + well().pondCap; d.scoops = bl.compost_heap;
   };
 
   /** ASSUMPTION: players keep a few coins to replant every plot with something cheap (no dead ends). */
