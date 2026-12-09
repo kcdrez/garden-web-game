@@ -4,7 +4,113 @@
 **From:** KC's step 1 (fold everything decided into one B+ write-up), then rounds 6–10 · [original proposal, critique and rounds 2–5](2026-12-09-plant-friends.md) · [currencies](2026-12-09-queue-and-currencies.md) · [caps draft](../progression/caps-draft.md) · [end-game ideas](../progression/endgame-ideas.md) · D2, D24, D27, D29, D30 · [pacing rerun](../sim/2026-12-09-pacing-rerun.md)
 **Brief:** none yet (KC's rounds 2–10 stand in). All numbers and names are `[PLACEHOLDER]`.
 
-**This pass (round 15):** gift size, urgent (KC's L3 feedback #24 and the locked-currency note); see [Round 15](#round-15-2026-12-09-gift-size). **Round 14b:** the [personalities sim](../sim/2026-12-09-bplus-personalities.md) on round 14's variants; final numbers, a restated solved-pick line, the casual target. **Round 14:** personality and layout numbers after the [layout sim](../sim/2026-12-09-bplus-layout.md). Round 13 (decided): water by numbers, one shared well. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+**This pass (round 16):** currency timing, when 🍯 and 📖 become useful and earnable (KC's L3 feedback #26 and #32); see [Round 16](#round-16-2026-12-09-currency-timing). **Round 15 (decided):** gift size, urgent (KC's L3 feedback #24 and the locked-currency note); see [Round 15](#round-15-2026-12-09-gift-size). **Round 14b:** the [personalities sim](../sim/2026-12-09-bplus-personalities.md) on round 14's variants; final numbers, a restated solved-pick line, the casual target. **Round 14:** personality and layout numbers after the [layout sim](../sim/2026-12-09-bplus-layout.md). Round 13 (decided): water by numbers, one shared well. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+
+## Round 16 (2026-12-09): currency timing
+**From:** KC's play after run B ([L3 feedback, batch 3](../ui/2026-12-09-kc-feedback-l3.md), verbatim):
+- **#26:** "not sure if adding as notes should come so soon. you dont need notes until herbs, and you need honey too so you shouldnt be able to add notes until you at least have something to spend it on. specific timing needs analysis."
+- **#32:** "there still seems to be a path that you can take by putting things into the meadow and getting honey gifts without ever learning or using flowers. need some design work on this still i think but at least the numbers arent as crazy."
+
+**Direction:** KISS (numbers and ordering first, sim-tested; a new rule only if numbers fail). Both points are about *when each currency becomes useful and earnable*, so they're answered together. **Brief:** [B+ playable test](../briefs/2026-12-09-bplus-playable-test.md). Builds on D24, D26 ("the Almanac opens when the beehive finishes building … one new thing at a time"), Round 15 (gifts = `[0.8 h]` of well flow, 1 🍯 = 1 📖 = `[12]` 🪙, Let it stay opens with the hive). Tags: **[order]** = move an existing unlock trigger · **[number]** = tune an existing value · **[rule]** = new mechanic (fallback only).
+
+### Today's early-game order (the build, design pace)
+| step | what opens | 🍯 has a use? | 📖 has a use? |
+|---|---|---|---|
+| 1. Start | radish, plots, crops → 🪙 | – | – |
+| 2. First 🎃 pumpkin harvested | the hive can be built (100 🪙, 10 min) | – | – |
+| 3. **Hive built** | **four things at once:** flowers → bees (🍯), the Almanac, Harvest to 📖, 💛 Let it stay (R15 U1) | **yes:** Bees 1 / Soil 1 / Water 1 cost 5 🍯, 0 📖 | **no:** every level 1 costs 0 📖 |
+| 4. First level learned in 🌱 Soil or 💧 Water | the next page shows Soil 2 / Water 2: 15 🍯 + **20 📖** | yes | **first use** |
+| 5. 🌱 Soil 2 learned | 🌿 Herbs 1 visible: 40 🍯 + 60 📖 (2 h) | yes | yes |
+| (any time) | 🐝 Bees costs 🍯 only (5, 30, 80 …): it never uses 📖 | | |
+
+**What this shows:**
+- **KC is right about the gap, with one correction.** 📖 opens at step 3 but has nothing to buy until step 4. A player who tries Harvest to 📖 then turns a pumpkin (95 🪙, needed for plots) into 8 📖 that sit idle. *Correction (kindly):* 📖 is first needed at **Soil 2 / Water 2 (20 📖)**, not at Herbs, so "notes open with Herbs" would deadlock today (Herbs 1 needs Soil 2, which needs 📖) unless those costs move (N2 below).
+- **🍯 timing is fine.** It opens with the hive, and three 5 🍯 levels are in view the moment it opens.
+- **Step 3 breaks D26's "one new thing at a time".** Bees, the Almanac, notes and friends all land in one check-in.
+- **#32 in numbers.** A friend's gift is about 17 💧-eq (0.8 h × the early well's 20/hr, +½ portion for the petal). With the 💧 petal she rolls 🍯 about half the time (Eager 60 of 120, Generous 53 of 120). So she brings about **8 🍯 per 12 h, ~16 🍯 a day**. The R15 sim's casual makes **10–15 🍯 a day from flowers** (the hive holds 5, filled twice a day). So **one friend ≈ a casual's whole hive**, and two friends pay for Bees 2 (30 🍯) in a day without a single flower. The price is plots: each friend takes one of six. It's my arithmetic, not a sim result.
+- **And U1 doesn't make anyone learn flowers.** It waits for the hive to be *built*, not *used*. A player can build the hive, befriend the next pumpkin and never give the bees a flower.
+- **The Meadow part is mostly the test pace** (pushback below). At design pace the first mother is a radish at about **day 7** (pumpkin day 21). The Meadow isn't a week-1 honey source, and the R15 paper model puts gifts at 7–9% of income at day 120. In run B, friend stages and gifts ran at ÷720 while crops and flowers ran on the dev clock. Gift *size* no longer reads the pace (R15), but gift *frequency* still does, so gifts and mothers came hundreds of times more often per flower than at design pace.
+
+### Part A: when Harvest to 📖 opens (#26)
+**N1. 📖 opens on the first page that asks for it** [order]. Harvest to 📖 (and notes gifts, see Part C) opens when the player first learns a level in 🌱 Soil or 💧 Water, i.e. when Soil 2 or Water 2, the first 20 📖 level, becomes the next step. The Almanac still opens with the hive.
+- *Feels:* "I learned my first chapter. The next page wants notes, and now I can write them." Each currency arrives with its reason in view.
+- *Phase:* early (about one check-in after the hive for regulars, one or two for casuals; the sim measures). Replayability: none on its own. It's onboarding.
+- **+** Moves one trigger. It splits step 3's four unlocks into two moments. 📖 is never earnable before it's useful. A Bees-first player meets notes later, which is fine because Bees never needs them.
+- **−** One more beat before notes. A player who wants to stockpile 📖 early can't (I think that's the point). The 📖 pill showing from the start (D26) would then read as an unusable currency: the PM and UI designer should decide whether it appears with the unlock (my suggestion: yes, as a small fatigue win).
+- *Resembles:* feature unlocks in farm games (Hay Day, Township: opened by XP level). *Different:* it opens on the player's own first step down that chapter, not on a level counter, so the "why now" is on the page. **Size:** small.
+
+**N2. Notes start at Herbs: KC's reading, made true by numbers** [number + order]. Soil 2 and Water 2 cost 🍯 only (📖 `[20 → 0]`). The first 📖 cost becomes the third page: Soil 3 / Water 3 (`[60]`) and Herbs 1 (`[60]`). Harvest to 📖 opens when Soil 2 or Water 2 is learned.
+- *Feels:* day 1 is crops and bees only. Notes arrive as a mid-early "new kind of study" with the herb pots.
+- *Phase:* moves 📖 from early to early-mid (around the end of the first days; the sim measures).
+- **+** Fewest currencies on day 1. Puts more of the early Almanac on 🍯, so flowers matter more (helps #32).
+- **−** Soil and Water feel like Bees until level 3 (honey-only chapters). More early 🍯 demand also raises what a no-flower player can buy with friends' honey, so it needs Part B's fix too. It changes D26's costs, so pacing moves (D27). Notes-crop personalities (Curious) have nothing to tilt toward for longer. **Size:** small.
+
+**N3. Keep the trigger, give 📖 a use at once** [number]. Level 1 in Soil and Water costs `[5]` 📖 as well as 5 🍯.
+- **+** Nothing moves. 📖 is useful the moment it opens.
+- **−** It makes step 3 heavier, not lighter: two currencies plus friends on one check-in. It answers "something to spend it on" but not "so soon". **Size:** small. I include it as the numbers-only control.
+
+### Part B: keeping flowers the way to honey (#32)
+**H0. Friends open with notes, after honey from flowers** [order; pairs with N1]. 💛 Let it stay opens on N1's trigger (first Soil or Water level learned), not when the hive is built. Before friends exist, the only 🍯 source is flowers, and that level costs 5 🍯. So **every player has made honey with flowers before their first friend**, with no rule at all. It also settles Part C: both currencies are open before the first gift.
+- *Feels:* crops → bees → the Almanac → "your plants can stay now". The heart arrives once the garden has something for gifts to mean (R15's U1 reasoning, one step further).
+- **+** One trigger for two unlocks. Teaches the loop by order, not by force. **−** Friends come later again. My estimate is +5–15 min for active and regular players (5 sunflowers, then a 5-minute level) and about one check-in (~12 h) for casuals, on top of U1's 10 h. The PM judges that onboarding cost. It doesn't stop a player from dropping flowers *after* friends open. That part is H1/H2's job. **Size:** small.
+- *Variant:* trigger on Bees 1 learned (also needs 5 🍯 from flowers, and gives lavender's 3 🍯 per hive slot). It's a warmer bees story, but then friends can arrive before 📖 opens, so it needs Part C's rule.
+
+**H1. Make flowers pay better for check-in players** [number; my first pick for the long run]. The R15 sim found casual honey is a *hive* problem: 5 slots × 1 🍯 sunflowers, filled twice a day. Lift the loop, not cut the gift: sunflower `[1 → 2]` 🍯, or hive base capacity `[5 → 7]` (Roomy hive `[10 → 14]` so Bees 2 keeps its pop). The sim sweeps both.
+- *Feels:* "my bees are worth tending" rather than "my friend's honey got smaller".
+- **+** A positive change. It fixes R15's open "casual honey share", and the gift stays the sweetener it was sized to be. **−** 🍯-gated research gets faster for everyone (Bees 2, Soil 1–2), so the D27 pacing moves and BEE_HONEY may need a nudge up. It doesn't remove the no-flower path. It only makes that path clearly the slower one (see the pushback). **Size:** small.
+
+**H2. Thinner honey gifts** [number]. Either the 💧 petal tilts 🍯 by `[20 → 10]`, or gifts pay 🍯 at `[0.5]` per 💧 instead of 1 (🪙 and 📖 unchanged).
+- **+** Directly cuts friends' honey by a third to a half. **−** It breaks R15's L1 parity just decided, so a honey gift reads stingy next to a notes gift ("Pip's honey is always small"). The future Sweet personality ("mostly honey") gets weaker. A cut to the gift, which is the feel we least want. Use it only if H1 alone misses the line. **Size:** small.
+
+**H3. Bold: friends never bring honey** [number on paper, a design change in practice]. 🍯 weight is 0 in every personality and petal, so gifts are 🪙 and 📖 (free seeds later). Honey belongs to the bees alone. The 💧 petal tilts 📖, and Sweet (not built) becomes "her line's flowers make more honey" (a crop bonus, like Thrifty's round 14 change).
+- *Feels:* a clean split: bees make honey, friends bring coins and knowledge.
+- **+** #32 is gone by construction, and the gift table gets simpler. **−** It cuts the brief's own success line, "now she drinks from my well and brings me honey". It reopens round 7's odds (KC's Eager 50/40/10). The same question may then move to 📖 (friends instead of notes harvests), though there a friend costs a crop plot, just as a notes harvest costs a crop. *Resembles:* nothing in particular. **Size:** small in code, medium in design text. Fallback only, if H1 + H2 both fail.
+
+### Part C: gifts before a currency is open
+**C1. One trigger, no rule** (H0): if Let it stay opens with 📖, both currencies are open before the first gift. My pick.
+**C2. Gift currencies follow the loops you've used** [rule; R15's U2, re-based]: 🍯 has weight 0 in gifts until the player has made honey in the hive, and 📖 until Harvest to 📖 opens. Friends could then come with the hive (today's U1). **+** Friends as early as now. **−** A rule that reads history. Early friends all read "mostly coins". And "make one sunflower of honey" is a thin gate, because a player still never needs flowers again. Use it only if the PM wants friends at the hive.
+
+### Sim variants (for the simulator, straight on)
+**Base:** the built game's early numbers, **days 0–7**, R15 as built (gift `[0.8 h]` of well flow, 7 portions + ½ per petal, 1 🍯 = 1 📖 = 12 🪙), design pace (not paced). Profiles casual / regular / active as in R15 (G3). Two bots:
+- **Flower bot:** R15's bot.
+- **No-flower bot:** once friends are open, it never gives a flower to the bees again. It befriends every eligible radish or pumpkin up to `[half]` its plots and fills the 💧 petal. Before friends open, it does whatever the trigger needs.
+
+| id | 📖 opens | Let it stay opens | numbers |
+|---|---|---|---|
+| T0 | hive built (today) | hive built (today) | as built |
+| TA1 | N1: first Soil/Water level learned | hive built | as built |
+| **TA2** | N1 | **N1's trigger (H0)** | as built |
+| TA3 | N2: Soil 2 / Water 2 learned | first Soil/Water level learned | Soil 2, Water 2 📖 `[20 → 0]` |
+| TA4 | N1 | Bees 1 learned (H0 variant) | as built (C2's 📖 weight 0 until open) |
+| TA5 | hive built | hive built | N3: Soil 1, Water 1 cost `[5]` 📖 |
+| TA2-H1a / H1b | N1 | N1 | sunflower `[2]` 🍯 / hive `[7]`, Roomy `[14]` |
+| TA2-H2a / H2b | N1 | N1 | 💧 petal 🍯 tilt `[10]` / gift 🍯 `[0.5]` per 💧 |
+| TA2-H1a+H2a | N1 | N1 | both |
+| TA2-H3 | N1 | N1 | 🍯 weight 0 in gifts (bold, last) |
+| T0-KCpace | as T0 | as T0 | friend stages and gifts ÷720, crops at run B's dev speed `[ask the main session]` |
+
+**Report:**
+1. **Timeline**, per profile: real hours to the first pumpkin, hive built, first 🍯 made, first level learned, 📖 open, first 📖 made, first 📖 spent, Let it stay open, first friend, first gift, Soil 2 and Herbs 1 started. *Target:* 📖 is first spent within `[2]` check-ins of opening. No more than `[2]` new things open in one check-in.
+2. **Idle 📖:** 📖 held while no level that costs 📖 is visible, and 🪙 converted to 📖 before it had a use (T0 vs the rest). *Target:* 0 under N1/N2.
+3. **Flowers vs none:** for each bot, 🍯 earned by d3 and d7, and hours to Bees 2, Soil 2 and Herbs 1. *Pass:* the no-flower bot is at least `[1.5×]` slower to each (or makes ≤ `[60%]` of the flower bot's 🍯 by d7) for casual and regular players, and is never stuck. Report actives too.
+4. **R15 lines rechecked** for the flower bot: 🍯 gift share ≤ ⅓ (regular, active), befriend vs plot 0.5–1.0×, first gift's hours vs T0 per profile (the onboarding cost of H0, for the PM).
+5. **H1's pacing cost:** hours to each 🍯-gated level vs T0 for the flower bot. Flag anything more than `[25%]` sooner.
+6. **Pace check (T0-KCpace):** gifts and their 🍯 per real hour of flower play vs design pace, and when the first mother arrives. It shows how much of #32 is the test pace.
+7. **Outside d0–7 (paper, one line):** the no-flower bot's 🍯 at d30 with mothers, under the chosen set.
+*If no number set passes line 3:* the next numbers are H1 larger (sunflower `[3]`), then H2b, then H3. Only then a rule (C2 won't fix it; it only gates the first honey).
+
+### Recommendation
+**N1 + H0 (one trigger: the first Soil or Water level opens both 📖 and friends), then H1, sim-tested** (variant TA2-H1a/b; TA2 alone as the KISS record).
+- **N1** answers #26: notes open on the first page that asks for them, and step 3's four unlocks become two moments (D26's "one new thing at a time").
+- **H0** answers "without ever learning flowers" by order alone: friends need a 5 🍯 level, and before friends only flowers make honey. It also closes Part C without a rule.
+- **H1** answers the rest of #32 by making the bees better, not the friends stingier. It also fixes R15's open casual-honey issue.
+- **H2** only if H1 misses. **H3** (no honey gifts) only if both fail, because it costs the brief's own success line.
+- All small, no new mechanic.
+
+**Pushback on the question:**
+- **Should skipping flowers be impossible, or just slower?** I'd aim for "clearly slower", not "impossible". A player who loves friends and lets them carry the honey is making a choice. KC's rule is "no solved best picks", and a lane that's possible but worse isn't a solved pick. "Never *learning* flowers" is the real bug, and order fixes it. If KC wants "impossible", that's H3.
+- **Judge #32 in the sim, not at ÷720.** At the test pace, friends and the Meadow arrive in minutes and gifts ripen hundreds of times more often per flower than at design pace, so any friend path looks like a shortcut. For the next run, either match the gift pace to the crop speed-up or read the sim's T0-KCpace line next to the play notes.
+- **"Notes until herbs"** isn't today's build (Soil 2 / Water 2 need 20 📖). If KC means it as the goal, that's N2, a cost change with pacing knock-ons, and worth choosing on purpose.
 
 ## Round 15 (2026-12-09): gift size
 **From:** KC's play ([L3 feedback #24](../ui/2026-12-09-kc-feedback-l3.md), verbatim): "numbers on gifts seem huge and/or can be achieved far too quickly if done right. … it seems like once you get a gift you can just unlock everything and there doesnt seem a reason to make any flowers for honey … the path is: make a pumpkin, let it stay, wait it out, get a gift for like 1200/2500 honey or notes, never plant a flower again or convert to notes ever agian … in the first 12+ hours." And later: "furthermore you can get a mother plant and get honey and notes without an almanac unlocked. might be the same issue i stated before or another issue." **Direction:** urgent; KISS (numbers first, sim-tested, a rule only if numbers fail). Open question #27. **Brief:** [B+ playable test](../briefs/2026-12-09-bplus-playable-test.md).
@@ -484,6 +590,12 @@ Every feature answers "does this add something the player holds and counts?" Def
 - Gift every 6 h, `3 + 1 per petal` (3 petals = 1.2× a crop) → every 12 h, twice the size, +½ portion per petal (KC, round 12). Gift options *hold 2* and *keeps filling* → not picked. Petal options *2 + 1 per petal* and *petals steer, never grow* → not picked. Layout target "+10–20% vs a random layout" → vs all crops for now; *reach of 2 plots* → skipped (covers nearly everything on a 4-wide grid). Drought floor of 20 → not picked (flattens personalities, still leaves 13%).
 
 ## Questions for KC
+Round 16 (currency timing; the sim runs TA–TA2-H3 first):
+1. **Notes timing:** Harvest to 📖 opens when you learn your first 🌱 Soil or 💧 Water level, so the next page (Soil 2 / Water 2, 20 📖) is what notes are for (N1)? Or should notes really wait for Herbs, with Soil 2 / Water 2 made 🍯-only (N2)? *My pick: N1.* (Today Soil 2 / Water 2 already cost 📖, so "not until Herbs" would need N2's cost change.)
+2. **Friends after flowers:** 💛 Let it stay opens at that same moment, so every player has made honey with flowers before their first friend (H0)? It costs casuals about one more check-in before their first friend. *My pick: yes.*
+3. **Skipping flowers later:** should it be *clearly slower* (H1: flowers pay better for check-in players, sim-tested) or *impossible* (H3: friends never bring 🍯)? *My pick: clearly slower, via H1.*
+4. **Run B's crop speed:** what dev speed were crops on while gifts ran at ÷720? The sim needs it to show how much of #32 came from the test pace.
+
 Round 15 (gift size, urgent; the sim runs WA–WC first):
 1. **Size:** a gift is worth about `[1.4 h]` of your well's flow, the same for every kind (W3)? Or about 0.7 of her own crop, with a replant counted once per `[4 h]` (W2)? *My pick: W3.*
 2. **Rates:** gifts pay 1 🍯 = 1 📖 = `[12]` 🪙, matching what flowers and notes harvests make from the same water (L1)? *My pick: yes.*
@@ -536,4 +648,5 @@ R13 (KC, 2026-12-09): **water by numbers, one shared well:** upkeep `[4/hr]`, gu
 R14 (KC, 2026-12-09: "yes to all three if the sim confirms"): **decided, the V5b confirm run passed them:** Q2 the solved-pick line is S1 (per crop family) · Q3 casual targets (layout judged while Grown, casuals from ~18 plots; cost ≥ −10% over the whole stay, days 45–75). **Q1 (the numbers set) pending:** V5b passed S1, the casual cost line and no-mandatory-layout, but Generous has no spot within 2 points of the best (−5 to −20; ×1.15–1.20 would fix it, untested on planner picks) and actives miss the layout target (+8 vs +10).
 R14 Q1 (KC, 2026-12-09, after the Generous ×1.15 planner run): **V5b with Generous ×1.15** ("probably yes"); actives at +8–9% on the layout target accepted. The 1-point Generous miss at day 120 is within model noise.
 R15 (KC, 2026-12-09): **gift balance "yes"** to the sim's best compromise **WC0.8-U1:** a gift is worth `[0.8 h]` of well flow for every kind (the sim's `well(0.8)`; erratum: the main session first reported this to KC as "~1.1 h, W3 at 0.8×", a misreading — 1.12 h was only a sensitivity run), gifts pay 1 🍯 = 1 📖 = `[12]` 🪙 (L1), and **Let it stay opens once the hive is built** (U1). Also fix: size gifts from the unpaced design time (dev pace must not change value), and `isStuck` must not count a friend's plot as a growing crop. Open for later: casual honey share (a hive issue), late-game friend value (needs the D29 well).
+R16 (currency timing, #26 and #32): **Pending.**
 Open: hybrid depth beyond level 2. Pending: free-seed controls, dye unlock and reach, canvas size, picture sharing, everything else.
