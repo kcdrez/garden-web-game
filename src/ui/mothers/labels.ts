@@ -18,8 +18,10 @@ export function giftTimeText(state: MotherState, gift: Extract<GiftStatus, { kin
 }
 
 /** Planting's share of the well's flow, and so how many mothers can drink. */
-export const plantingShareText = (w: WellMothers): string =>
-  `Planting always keeps ${w.plantingShare * 100}% of the flow (${w.flow * w.plantingShare} of ${w.flow} 💧/hr), so ${w.seats} can drink.`;
+export function plantingShareText(w: WellMothers): string {
+  const share = `${w.plantingShare * 100}% of the flow (${w.flow * w.plantingShare} of ${w.flow} 💧/hr)`;
+  return `Planting always keeps ${share}, so ${w.seats} can drink.`;
+}
 
 /** Who drinks next: the first napping mother, the free seats, or nobody (a new mother naps). */
 export function nextToDrinkText(w: WellMothers): string {

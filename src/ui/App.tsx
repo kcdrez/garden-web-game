@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { BPlusPace } from '../game/content';
 import { loadPace, loadTab, savePace } from '../storage';
 import { Garden } from './garden/Garden';
-import { Panels } from './Panels';
+import { Panels } from './panels/Panels';
 import type { ActionContext, Actions } from './actions/types';
 import { friendActions } from './actions/friendActions';
 import { gardenActions } from './actions/gardenActions';

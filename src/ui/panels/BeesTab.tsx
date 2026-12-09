@@ -1,0 +1,44 @@
+import { hiveStatus, type HiveStatus } from '../../game/hive';
+import type { GameState } from '../../game/state';
+import { BuildButton } from '../common/BuildButton';
+import { Row } from '../common/Row';
+import { Upgrading } from '../common/Upgrading';
+import { formatDuration } from '../format';
+import type { ViewProps } from '../viewProps';
+import { HiveSlot } from './HiveSlot';
+
+/** The beehive: build it, watch it being built, then its slots. */
+export function BeesTab({ s, now, actions }: ViewProps) {
+  const hive = hiveStatus(s, now);
+  switch (hive.kind) {
+    case 'locked':
+      return null;
+    case 'available': {
+      const note = <span className="muted">Bees turn flowers into 🍯 · {formatDuration(hive.buildMs)}</span>;
+      return (
+        <Row>
+          <span className="stack">Beehive {note}</span>
+          <BuildButton s={s} action="build-hive" cost={`${hive.cost} 🪙`} affordable={s.coins >= hive.cost}
+            onClick={actions.buildHive} />
+        </Row>
+      );
+    }
+    case 'building':
+      return <Row><span className="stack">Beehive <Upgrading progress={hive.progress} remainingMs={hive.remainingMs} /></span></Row>;
+    case 'built':
+      return <Hive s={s} hive={hive} />;
+  }
+}
+
+/** One slot per flower the hive holds; the first is being turned into honey. */
+function Hive({ s, hive }: { s: GameState; hive: Extract<HiveStatus, { kind: 'built' }> }) {
+  return (
+    <div className={`hive${hive.queue.length ? '' : ' idle'}`}>
+      <span className="hive-icon">🐝</span>
+      {Array.from({ length: hive.capacity }, (_, i) => (
+        <HiveSlot key={i} s={s} flower={hive.queue[i]} working={i === 0 && hive.nextHoneyInMs !== null}
+          nextHoneyInMs={hive.nextHoneyInMs} />
+      ))}
+    </div>
+  );
+}
