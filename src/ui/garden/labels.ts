@@ -34,9 +34,6 @@ export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS
 /** What one tap on a ready plot gives, on its tile: `+4 🪙`, `+3 🍯`, `+8 📖`. */
 export const gainText = (amount: number, use: HarvestUse): string => `+${amount} ${USE_EMOJI[use]}`;
 
-/** A plot the picked "Harvest to" can't take: `No 🍯`. */
-export const skippedText = (use: HarvestUse): string => `No ${USE_EMOJI[use]}`;
-
 const USE_EMOJI: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', notes: '📖' };
 
 /** The one guide line when a plot first has a new choice. [PLACEHOLDER: copy, until the UI designer's pass] */

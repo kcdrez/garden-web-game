@@ -3,7 +3,6 @@ import { GARDEN } from '../../game/content';
 import { areaOpen } from '../../game/plotUnlocks';
 import { hasResearched } from '../../game/research';
 import type { ViewProps } from '../viewProps';
-import { HarvestTo } from './HarvestTo';
 import { Meadow } from './Meadow';
 import { PotInfo } from './PotInfo';
 import { PotLayer } from './PotLayer';
@@ -31,7 +30,6 @@ export function Garden(props: ViewProps) {
       </div>
       <PotInfo {...props} />
       <div className="dock">
-        <HarvestTo {...props} />
         <SeedBar {...props} />
         <SeedInfo {...props} />
       </div>

@@ -40,7 +40,6 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
       if (apply(run, p ? harvestMessage(p.plant, use) : '', true)) patchUi({ selected: null });
     },
-    pickHarvestTo: (use) => patchUi({ harvestTo: ui.harvestTo === use ? null : use }),
     removePlant: (plot) => {
       const p = game.plots[plot];
       if (!p) return;

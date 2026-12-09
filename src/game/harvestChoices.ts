@@ -1,5 +1,5 @@
-// Where a ready crop can go, and when a tap just does it (early-game rails 3A; D24 "Harvest to").
-// One choice is one tap; with more, the plot asks, unless a "Harvest to" pick fits the plant.
+// Where a ready crop can go, and when a tap just does it (early-game rails 3A).
+// One choice is one tap; with more (including 💛 Let it stay), the plot asks (D24: no "Harvest to" in test 1).
 // Choices the player hasn't been shown yet are "new" until they act on them.
 // Pure rules: `now` comes in as an argument.
 
@@ -13,8 +13,8 @@ import type { GameState } from './state';
 /** A ready crop's choices: a place to go (sell, bees, notes) or 💛 Let it stay. */
 export type HarvestChoice = HarvestUse | 'stay';
 
-/** Where harvests can go in this garden (the "Harvest to" options, as they unlock). */
-export function harvestUses(s: GameState): HarvestUse[] {
+/** Where harvests can go in this garden, as they unlock. */
+function harvestUses(s: GameState): HarvestUse[] {
   return ['sell', ...(s.hive.built ? (['bees'] as const) : []), ...(almanacOpen(s) ? (['notes'] as const) : [])];
 }
 
@@ -32,17 +32,10 @@ export function canTake(s: GameState, tile: number, use: HarvestUse, now: number
   return use !== 'bees' || hiveHasRoom(s);
 }
 
-/**
- * What one tap on this ready plot does: its only choice, or the picked "Harvest to" if it can go
- * there; null when the plot should ask (open its choices). Never re-routed to another place.
- * A plant that could stay always asks: a "Harvest to" pick never skips 💛 Let it stay (KC #37).
- */
-export function oneTapUse(s: GameState, tile: number, now: number, picked: HarvestUse | null): HarvestUse | null {
-  const choices = harvestChoices(s, tile, now);
-  const [only] = choices;
-  if (choices.length === 1 && only !== 'stay') return only;
-  if (choices.includes('stay')) return null;
-  return picked && canTake(s, tile, picked, now) ? picked : null;
+/** What one tap on this ready plot does: its only place to go, or null when it has more choices (it asks). */
+export function oneTapUse(s: GameState, tile: number, now: number): HarvestUse | null {
+  const [only, ...rest] = harvestChoices(s, tile, now);
+  return only && only !== 'stay' && !rest.length ? only : null;
 }
 
 /** The choices here the player hasn't been shown yet (each gets a "new" mark). */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { harvestChoices, harvestUses, markChoicesSeen, newChoices, oneTapUse } from './harvestChoices';
+import { harvestChoices, markChoicesSeen, newChoices, oneTapUse } from './harvestChoices';
 import { newGame, type GameState } from './state';
 import { P, T0, ripe, withFriend, withReady } from './testing';
 
@@ -10,7 +10,7 @@ describe('harvest choices', () => {
   it('before the hive, a ready crop can only be sold: one tap sells it', () => {
     const s = ripe(newGame(T0), T0, 'sunflower');
     expect(harvestChoices(s, P, T0)).toEqual(['sell']);
-    expect(oneTapUse(s, P, T0, null)).toBe('sell');
+    expect(oneTapUse(s, P, T0)).toBe('sell');
   });
 
   it('with the hive: a flower has bees and notes, a radish notes and Let it stay', () => {
@@ -27,37 +27,22 @@ describe('harvest choices', () => {
     const friend = withFriend();
     expect(harvestChoices(friend.s, P, friend.at)).toEqual([]);
   });
-
-  it('"Harvest to" options appear as they unlock', () => {
-    expect(harvestUses(newGame(T0))).toEqual(['sell']);
-    expect(harvestUses(withHive(newGame(T0)))).toEqual(['sell', 'bees', 'notes']);
-  });
 });
 
 describe('one tap', () => {
-  const flower = withHive(ripe(newGame(T0), T0, 'sunflower'));
-  const carrot = withHive(ripe(newGame(T0), T0, 'carrot'));
-
-  it('asks when there is more than one choice and nothing is picked', () => {
-    expect(oneTapUse(flower, P, T0, null)).toBeNull();
+  it('asks when there is more than one place to go', () => {
+    expect(oneTapUse(withHive(ripe(newGame(T0), T0, 'sunflower')), P, T0)).toBeNull();
+    expect(oneTapUse(withHive(ripe(newGame(T0), T0, 'carrot')), P, T0)).toBeNull();
   });
 
-  it('goes to the picked place when the plant can go there', () => {
-    expect(oneTapUse(flower, P, T0, 'bees')).toBe('bees');
-    expect(oneTapUse(carrot, P, T0, 'notes')).toBe('notes');
-  });
-
-  it("never re-routes: a carrot with Bees picked, or a full hive, asks instead", () => {
-    expect(oneTapUse(carrot, P, T0, 'bees')).toBeNull();
-    const full = { ...flower, hive: { ...flower.hive, queue: Array(5).fill('sunflower') } };
-    expect(oneTapUse(full, P, T0, 'bees')).toBeNull();
-  });
-
-  it('a plant that could stay always asks, even with a pick it can take (KC #37)', () => {
+  it('a plant that could stay always asks (KC #37)', () => {
     const { s, readyAt } = withReady('radish');
-    expect(oneTapUse(s, P, readyAt, 'sell')).toBeNull();
-    expect(oneTapUse(s, P, readyAt, 'notes')).toBeNull();
-    expect(oneTapUse(s, P, readyAt, null)).toBeNull();
+    expect(oneTapUse(s, P, readyAt)).toBeNull();
+  });
+
+  it('nothing to tap on a plot that is not ready', () => {
+    const { s, readyAt } = withReady('radish');
+    expect(oneTapUse(s, P, readyAt - 1)).toBeNull();
   });
 });
 

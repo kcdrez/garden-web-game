@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 import type { PlantId } from '../../game/content';
-import { canTake, oneTapUse } from '../../game/harvestChoices';
+import { oneTapUse } from '../../game/harvestChoices';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { PlantFace } from '../PlantFace';
 import { isSelected } from '../uiState';
@@ -11,27 +11,25 @@ import { ReadyDetails } from './ReadyDetails';
 import { ReadyTag } from './ReadyTag';
 
 /**
- * A ready plot: ✓ Ready, it bobs, and a tag. With one place to go (or a "Harvest to" pick it can
- * take) one tap harvests it and the tag shows the gain; otherwise a tap opens its choices.
- * A plot the pick can't take is "skipped" (never re-routed); a tap opens its choices.
+ * A ready plot: ✓ Ready, it bobs, and a tag. With one place to go, one tap harvests it and the tag
+ * shows the gain; with more choices (or Let it stay), a tap opens them.
  */
 export function ReadyPlot({ s, now, ui, actions, index, t, plant }: ViewProps & { index: number; t: string; plant: PlantId }) {
   const open = isSelected(ui, 'plot', index);
-  const quick = oneTapUse(s, index, now, ui.harvestTo);
-  const skipped = !!ui.harvestTo && !canTake(s, index, ui.harvestTo, now);
+  const quick = oneTapUse(s, index, now);
   const onTap = (e: MouseEvent) => {
     if (!quick) return;
     e.preventDefault(); // keeps the popover shut
     actions.harvest(index, quick);
   };
   const tile = (
-    <button className={`plot ready${skipped ? ' skipped' : ''}${open ? ' selected' : ''}${t}`} data-action="plot-details"
+    <button className={`plot ready${open ? ' selected' : ''}${t}`} data-action="plot-details"
       data-plot={index} data-tap={quick ?? 'ask'} onClick={onTap}>
       <CornerPill kind="ready" />
       <HelperMark>{[mintBadge(s, index, plant, now)]}</HelperMark>
       <span className="plot-icon bounce"><PlantFace plant={plant} colour={s.plots[index]?.colour} stage="grown" /></span>
       <span className="plot-label" />
-      <span className="plot-line"><ReadyTag s={s} now={now} index={index} plant={plant} quick={quick} skippedFor={skipped ? ui.harvestTo : null} /></span>
+      <span className="plot-line"><ReadyTag s={s} now={now} index={index} plant={plant} quick={quick} /></span>
     </button>
   );
   return (

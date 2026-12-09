@@ -34,8 +34,6 @@ export interface GardenActions {
   /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */
   plant(plot: number, at: Element): void;
   harvest(plot: number, use: HarvestUse): void;
-  /** Pick (or, again, unpick) where one tap sends a ready plot this visit ("Harvest to", D24). */
-  pickHarvestTo(use: HarvestUse): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
 }
