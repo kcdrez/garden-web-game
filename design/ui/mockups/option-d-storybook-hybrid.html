@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option D: Storybook Hybrid - phone screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Static mockup. Token names match design/ui/style-guide.md (DRAFT, Option D).
+   Every picture sits in a .sprite slot of a fixed size: today an emoji, later an <img>/SVG of the
+   same box. Swapping art never changes layout. */
+:root {
+  --color-bg: #FCEFD9; --color-surface: #FFF8EC; --color-surface-sunken: #F3E2C4;
+  --color-text: #2A2320; --color-text-muted: #6B5B4E; --color-text-on-primary: #FFFFFF; --color-text-on-soil: #FFF4E2;
+  --color-outline: #2A2320; --color-border: #E2CBA4; --color-border-strong: #8A7560;
+  --color-primary: #2F6F3E; --color-primary-pressed: #24572F; --color-primary-soft: #D9EBC8;
+  --color-secondary: #B83B26; --color-secondary-soft: #F9DCD3;
+  --color-accent: #F2B632; --color-accent-text: #85570A; --color-accent-soft: #FDE7B0;
+  --color-grass: #9CC27A; --color-grass-dark: #86B064; --color-path: #E9D3A8; --color-path-edge: #D7BC88;
+  --color-wood: #A8713F; --color-wood-dark: #6E4523;
+  --color-soil: #7A4E2E; --color-soil-dark: #4A2E19; --color-soil-empty: #8F5F39;
+  --color-water: #2E6A9E; --color-water-fill: #3A74AA;
+  --color-focus: #1F5F99; --color-disabled-bg: #EFE3CF; --color-disabled-text: #7F705F;
+  --color-error: #B3412E; --color-success: #2F6F3E; --color-warning: #8F5800;
+  --font-ui: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  --outline: 2px solid var(--color-outline);
+  --lift: 0 3px 0 var(--color-outline);          /* sticker drop: hard, no blur */
+  --lift-sm: 0 2px 0 var(--color-outline);
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-focus);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9d2c4; font-family: var(--font-ui); color: var(--color-text); }
+.wall { display: flex; flex-wrap: wrap; gap: 32px; padding: 32px; align-items: flex-start; }
+.cap { width: 390px; font-size: 14px; margin: 0 0 8px; font-weight: 700; }
+.phone { width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--color-grass); }
+.ground { position: absolute; inset: 0; background:
+  radial-gradient(circle at 30% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0/26px 26px,
+  radial-gradient(circle at 70% 70%, rgba(40,70,20,.10) 0 2px, transparent 3px) 0 0/32px 32px, var(--color-grass); }
+.paper { background:
+  radial-gradient(circle at 20% 20%, rgba(120,80,40,.04) 0 1px, transparent 2px) 0 0/9px 9px, var(--color-bg); }
+.sprite { display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex: none; }
+.s-plot { width: 36px; height: 36px; font-size: 30px; }
+.s-ui { width: 24px; height: 24px; font-size: 20px; }
+.s-place { width: 52px; height: 52px; font-size: 44px; }
+.s-hero { width: 56px; height: 56px; font-size: 46px; }
+.deco { position: absolute; font-size: 18px; opacity: .9; }
+
+/* ---------- Top bar ---------- */
+.top { position: absolute; top: 0; left: 0; right: 0; padding: 10px 10px 0; display: flex; flex-direction: column; gap: 8px; z-index: 6; }
+.res-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 6px; }
+.res { height: 44px; border-radius: 14px; background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm);
+  display: flex; align-items: center; justify-content: center; gap: 3px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; position: relative; overflow: hidden; }
+.res .fill { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--color-water-fill); }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.slot { min-height: 46px; border-radius: 14px; background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); padding: 4px 10px 6px;
+  display: flex; flex-direction: column; justify-content: center; font-size: 13px; line-height: 1.25; position: relative; overflow: hidden; }
+.slot b { font-weight: 800; }
+.slot .t { color: var(--color-text-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.slot .prog { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--color-primary); }
+.slot.free { border-style: dashed; box-shadow: none; background: var(--color-primary-soft); }
+.slot.free b { color: var(--color-primary-pressed); }
+
+/* ---------- Garden scene ---------- */
+.path { position: absolute; background: var(--color-path); border: 3px solid var(--color-path-edge); border-radius: 40px; }
+.bedwrap { position: absolute; left: 10px; right: 10px; top: 118px; }
+.field { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bed { background: var(--color-wood); border: var(--outline); border-radius: 20px 22px 20px 24px; box-shadow: var(--lift), inset 0 0 0 4px var(--color-wood-dark);
+  padding: 10px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 84px); gap: 8px; position: relative; }
+.plot { border-radius: 14px; background: var(--color-soil); border: 2px solid var(--color-soil-dark); color: var(--color-text-on-soil);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; font-size: 12px; font-weight: 800;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); }
+.plot .bar { width: 74%; height: 6px; border-radius: 99px; background: rgba(0,0,0,.32); overflow: hidden; margin-top: 2px; }
+.plot .bar i { display: block; height: 100%; background: var(--color-primary-soft); }
+.plot .time { font-variant-numeric: tabular-nums; }
+.plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 11px, var(--color-soil) 11px 14px); border-style: dashed; }
+.lbl { background: var(--color-surface); color: var(--color-text); padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 800; border: 1.5px solid var(--color-outline); }
+.plot.ready { border: 3px solid var(--color-accent); box-shadow: 0 0 0 2px var(--color-outline), inset 0 -4px 0 rgba(0,0,0,.18); }
+.plot.ready .sprite { animation: bob 2.4s ease-in-out infinite; }
+.pill-ready { position: absolute; top: -10px; right: 4px; background: var(--color-accent); color: var(--color-text);
+  font-size: 11px; font-weight: 800; padding: 0 7px; border-radius: 99px; white-space: nowrap; border: 1.5px solid var(--color-outline); }
+.gain { background: var(--color-surface); color: var(--color-text); padding: 0 7px; border-radius: 99px; font-size: 13px; font-weight: 800; border: 1.5px solid var(--color-outline); }
+.plot.skip { background: repeating-linear-gradient(135deg, var(--color-soil) 0 6px, var(--color-soil-dark) 6px 12px); border: 2px dashed var(--color-text-on-soil); box-shadow: none; }
+.plot.skip .sprite { filter: grayscale(.6); opacity: .75; animation: none; }
+.plot.picked { box-shadow: var(--focus-ring); }
+.plot.seeding .bar i { background: repeating-linear-gradient(135deg, var(--color-accent) 0 4px, #B9861C 4px 8px); }
+.corner { position: absolute; top: 3px; right: 4px; font-size: 15px; }
+.helper { position: absolute; bottom: 2px; right: 4px; font-size: 13px; }
+.pot { position: absolute; width: 38px; height: 38px; /* drawn 38px; ::before gives a 44px hit area */ border-radius: 50% 50% 46% 46%; background: #C46F45; border: var(--outline); box-shadow: var(--lift-sm);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; transform: translate(-50%, -50%); z-index: 3; }
+.pot::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+.meadow { border-radius: 20px; border: 2px dashed var(--color-wood-dark); position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.18) 0 2px, transparent 3px) 0 0/18px 18px, var(--color-grass-dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fence { position: absolute; left: 0; right: 0; top: 10px; height: 34px;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) 0 12px/100% 5px no-repeat,
+              linear-gradient(var(--color-surface), var(--color-surface)) 0 24px/100% 5px no-repeat,
+              repeating-linear-gradient(90deg, transparent 0 6px, var(--color-surface) 6px 16px, transparent 16px 24px); opacity: .95; }
+.sign { min-height: 44px; cursor: pointer; background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); border-radius: 10px; padding: 8px 10px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.3; width: 140px; position: relative; z-index: 1; }
+.sign .link { display: inline-block; line-height: 28px; color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.post { width: 8px; height: 40px; background: var(--color-wood-dark); border-radius: 0 0 3px 3px; border: 2px solid var(--color-outline); border-top: 0; }
+.hint { position: absolute; left: 16px; right: 16px; text-align: center; font-size: 13px; font-weight: 800; color: var(--color-text); margin: 0; }
+.hint span { background: var(--color-surface); border: 1.5px solid var(--color-outline); border-radius: 99px; padding: 3px 10px; display: inline-block; }
+
+/* ---------- Dock (thumb zone) ---------- */
+.dock { position: absolute; left: 8px; right: 8px; bottom: 80px; background: var(--color-surface); border: var(--outline); box-shadow: var(--lift);
+  border-radius: 22px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 8px; z-index: 5; }
+.dock-head { display: flex; align-items: baseline; gap: 8px; margin: 0 2px; }
+.dock-label { font-family: var(--font-display); font-size: 16px; font-weight: 800; line-height: 1; }
+.dock-hint { font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg button { height: 46px; border: 2px solid var(--color-border-strong); border-radius: 14px; background: var(--color-surface); font: inherit; font-weight: 800; font-size: 15px; color: var(--color-text);
+  display: flex; align-items: center; justify-content: center; gap: 5px; position: relative; }
+.seg button.on { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm); }
+.seg button.on::after { content: '✓'; position: absolute; top: -8px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 12px;
+  display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-outline); }
+.tray { display: flex; gap: 8px; overflow: hidden; align-items: stretch; padding-top: 6px; }
+.kind { flex: none; width: 56px; height: 62px; border-radius: var(--radius-md); border: 2px solid var(--color-border-strong); background: var(--color-surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+.packet { flex: none; width: 60px; height: 62px; border-radius: 10px 10px 14px 14px; background: var(--color-accent-soft); border: 2px solid var(--color-wood);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.packet small { font-size: 12px; font-weight: 800; margin-top: 3px; }
+.packet.on { border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary-soft); background: var(--color-primary-soft); }
+.packet.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
+.packet.dim small { color: var(--color-disabled-text); }
+.count { position: absolute; top: -8px; right: -6px; background: var(--color-primary); color: #fff; font-size: 11px; font-weight: 800; padding: 0 6px; border-radius: 99px; border: 1.5px solid var(--color-outline); }
+.seedline { font-size: 13px; color: var(--color-text-muted); font-weight: 700; margin: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seedline b { color: var(--color-text); }
+
+/* plot choices: replaces the dock's content when nothing is picked and you tap a ready plot */
+.choices-head { display: flex; align-items: center; gap: 8px; }
+.choices-head h3 { font-family: var(--font-display); font-size: 19px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 4px; }
+.x { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: var(--outline); background: var(--color-surface); font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.take { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.take button { height: 58px; border: var(--outline); box-shadow: var(--lift-sm); border-radius: 14px; background: var(--color-surface); font: inherit; font-weight: 800; font-size: 15px; color: var(--color-text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+.take button small { font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+.seedbtn { min-height: 52px; border: 2px dashed var(--color-accent-text); border-radius: 14px; background: var(--color-accent-soft); font: inherit; color: var(--color-text);
+  display: flex; align-items: center; gap: 10px; padding: 4px 12px; text-align: left; }
+.seedbtn b { font-size: 15px; } .seedbtn small { display: block; font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+.textlink { align-self: center; min-height: 44px; line-height: 44px; font-weight: 800; font-size: 14px; color: var(--color-primary-pressed); text-decoration: underline; text-underline-offset: 3px; margin: -6px 0 -8px; }
+
+/* ---------- Tab bar ---------- */
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: var(--color-surface); border-top: var(--outline);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 8px 8px; z-index: 7; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 800; color: var(--color-text-muted); border-radius: 14px; position: relative; border: 2px solid transparent; }
+.tab.on { color: var(--color-primary-pressed); background: var(--color-primary-soft); border: var(--outline); }
+.tab .dot { position: absolute; top: 0; right: 14px; background: var(--color-accent); color: var(--color-text); font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 99px; border: 1.5px solid var(--color-outline); }
+
+/* ---------- Toast ---------- */
+.toast { position: absolute; left: 50%; transform: translateX(-50%); background: var(--color-text); color: #fff; border-radius: var(--radius-pill);
+  padding: 0 4px 0 16px; height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; white-space: nowrap; z-index: 6; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.toast button { height: 44px; border-radius: 99px; border: 0; background: var(--color-accent); color: var(--color-text); font: inherit; font-weight: 800; padding: 0 14px; }
+
+/* ---------- Sheets / panels ---------- */
+.scrim { position: absolute; inset: 0; background: rgba(42,35,32,.40); z-index: 5; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 72px; border-radius: var(--radius-xl) var(--radius-xl) 0 0; z-index: 6; border: var(--outline); border-bottom: 0;
+  padding: 8px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.grab { width: 44px; height: 5px; border-radius: 99px; background: var(--color-border-strong); margin: 0 auto 2px; }
+h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.1; margin: 0; display: flex; align-items: center; gap: 8px; }
+.sub { font-size: 14px; font-weight: 700; color: var(--color-text-muted); margin: -6px 0 0; }
+.status { border-radius: var(--radius-md); background: var(--color-surface-sunken); padding: 9px 12px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.status .row { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+.status .muted { color: var(--color-text-muted); font-weight: 700; font-size: 13px; }
+.wbar { height: 8px; border-radius: 99px; background: var(--color-border); overflow: hidden; }
+.wbar i { display: block; height: 100%; background: var(--color-primary); }
+.wbar.water i { background: var(--color-water-fill); }
+.section { font-family: var(--font-display); font-size: 16px; font-weight: 800; margin: 2px 0 -4px; }
+
+/* Knob card: one component for every building and research knob */
+.knob { border: var(--outline); border-radius: 16px; padding: 8px 10px 8px 12px; display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: center; background: var(--color-surface); box-shadow: var(--lift-sm); }
+.knob .name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.lv { font-size: 12px; font-weight: 800; background: var(--color-surface-sunken); color: var(--color-text); padding: 0 7px; border-radius: 99px; border: 1px solid var(--color-border-strong); }
+.knob .result { grid-column: 1; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.knob .result .from { color: var(--color-text-muted); }
+.knob .result .to { font-weight: 800; color: var(--color-success); }
+.knob .btn { grid-column: 2; grid-row: 1 / 3; }
+.knob.active { border-color: var(--color-primary); border-width: 3px; background: #F3F8EC; }
+.knob.active .wbar { grid-column: 1 / -1; margin-top: 5px; }
+.btn { min-height: 46px; min-width: 92px; padding: 0 12px; border-radius: 14px; border: var(--outline); font: inherit; font-weight: 800; font-size: 14px;
+  background: var(--color-primary); color: var(--color-text-on-primary); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; box-shadow: var(--lift); }
+.btn small { font-weight: 700; font-size: 12px; }
+.btn.secondary { background: var(--color-surface); color: var(--color-text); }
+.btn.danger { background: var(--color-surface); color: var(--color-error); border-color: var(--color-error); box-shadow: 0 3px 0 var(--color-error); }
+.btn.disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); box-shadow: none; border: 2px dashed var(--color-border-strong); }
+.btn.focus { box-shadow: var(--lift), var(--focus-ring); }
+.more { text-align: center; font-size: 13px; color: var(--color-text-muted); font-weight: 700; margin: 0; }
+
+/* Seed track: stepping stones on a dotted path */
+.track { display: flex; align-items: flex-start; }
+.step { flex: 1; text-align: center; font-size: 13px; font-weight: 800; color: var(--color-text-muted); position: relative; }
+.step .d { width: 48px; height: 44px; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 22px;
+  border: 2px dashed var(--color-border-strong); background: var(--color-surface-sunken); position: relative; z-index: 1; }
+.step.done .d { border: var(--outline); background: var(--color-primary-soft); box-shadow: var(--lift-sm); }
+.step.done { color: var(--color-text); }
+.step.done .d::after { content: '✓'; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-outline); }
+.step.next .d { border: var(--outline); background: var(--color-accent-soft); }
+.step.next { color: var(--color-accent-text); }
+.step span { display: block; font-weight: 700; font-size: 12px; color: var(--color-text-muted); }
+.step:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: calc(50% + 26px); right: calc(-50% + 26px); border-top: 3px dotted var(--color-wood-dark); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Yard scene */
+.place { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 3; }
+.place .art { width: 84px; height: 76px; border-radius: 22px 24px 20px 26px; background: var(--color-surface); border: var(--outline); box-shadow: var(--lift);
+  display: flex; align-items: center; justify-content: center; position: relative; }
+.place.on .art { background: var(--color-primary-soft); border-width: 3px; box-shadow: var(--lift), 0 0 0 4px var(--color-surface); }
+.place.on .art::after { content: '✓'; position: absolute; top: -9px; left: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-outline); }
+.place .tag { font-family: var(--font-display); font-weight: 800; font-size: 15px; line-height: 1.3; background: var(--color-surface); border: var(--outline); border-radius: 10px; padding: 0 10px; }
+.place .timer { position: absolute; bottom: -9px; right: -14px; background: var(--color-text); color: #fff; font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 99px; border: 1.5px solid var(--color-surface); white-space: nowrap; }
+.place .badge { position: absolute; top: -9px; right: -10px; background: var(--color-accent); color: var(--color-text); font-size: 12px; font-weight: 800; padding: 0 7px; border-radius: 99px; border: 1.5px solid var(--color-outline); }
+.panel { position: absolute; left: 0; right: 0; bottom: 72px; border-top: var(--outline); border-radius: 24px 24px 0 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; z-index: 4; }
+
+/* Almanac book */
+.ribbons { display: flex; gap: 6px; overflow: hidden; margin: 0 -2px; }
+.ribbon { flex: none; height: 46px; padding: 0 12px 4px; border-radius: 10px 10px 4px 4px; border: var(--outline); background: var(--color-surface); display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 14px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%); }
+.ribbon.on { background: var(--color-primary); color: #fff; }
+.ribbon .lv { background: rgba(255,255,255,.3); border-color: transparent; color: inherit; }
+.page { background: var(--color-surface); border: var(--outline); border-radius: 6px 18px 18px 6px; box-shadow: var(--lift), inset 6px 0 0 var(--color-surface-sunken); padding: 10px 12px 12px 18px; display: flex; flex-direction: column; gap: 9px; }
+.vine { display: flex; align-items: center; gap: 2px; }
+.vine i { flex: 1; height: 22px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; position: relative; }
+.vine i::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px solid var(--color-primary); z-index: 0; }
+.vine i.e::before { border-top: 3px dashed var(--color-border-strong); }
+.vine i b { position: relative; z-index: 1; width: 16px; height: 16px; border-radius: 50% 0; background: var(--color-primary); border: 1.5px solid var(--color-outline); transform: rotate(-45deg); }
+.vine i.e b { background: var(--color-surface); border: 1.5px dashed var(--color-border-strong); }
+.vine .goal { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px dashed var(--color-accent-text); background: var(--color-accent-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-left: 4px; }
+
+.chapter-art { position: absolute; top: 118px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.chapter-art .sprite { border-radius: 50%; background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift); }
+.chapter-title { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--color-text-muted); }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .plot.ready .sprite { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wall">
+
+<!-- ============ D1. Garden check-in: "Sell" picked ============ -->
+<div>
+<p class="cap">D1 · Garden check-in: picked 🪙 Sell, tapped the sunflower (Undo toast)</p>
+<div class="phone" id="d1">
+  <div class="ground"></div>
+  <div class="path" style="left:150px;top:420px;width:90px;height:200px" aria-hidden="true"></div>
+  <span class="deco" style="left:22px;top:440px" aria-hidden="true">🌼</span><span class="deco" style="left:330px;top:462px" aria-hidden="true">🍄</span><span class="deco" style="left:62px;top:478px" aria-hidden="true">🌷</span>
+  <div class="top">
+    <div class="res-row" aria-label="Resources">
+      <span class="res" aria-label="Water 23 of 160"><span class="sprite s-ui" aria-hidden="true">💧</span>23/160<span class="fill" style="width:14%"></span></span>
+      <span class="res" aria-label="Coins 246"><span class="sprite s-ui" aria-hidden="true">🪙</span>246</span>
+      <span class="res" aria-label="Honey 14"><span class="sprite s-ui" aria-hidden="true">🍯</span>14</span>
+      <span class="res" aria-label="Notes 6"><span class="sprite s-ui" aria-hidden="true">📖</span>6</span>
+    </div>
+    <div class="slots">
+      <div class="slot free"><b>🔨 Builder free</b><span class="t">Tap to raise a knob</span></div>
+      <div class="slot"><b>📖 Quick roots 3</b><span class="t">Soil · 26m left</span><span class="prog" style="width:22%"></span></div>
+    </div>
+  </div>
+
+  <div class="bedwrap">
+    <div class="field">
+      <div class="bed">
+        <div class="plot empty"><span class="lbl">Plant 🫜</span></div>
+        <div class="plot"><span class="sprite s-plot" role="img" aria-label="Pumpkin, growing">🌿</span>Pumpkin<span class="bar"><i style="width:55%"></i></span><span class="time">2m 19s</span></div>
+        <div class="plot"><span class="sprite s-plot" role="img" aria-label="Carrot, seedling">🌱</span>Carrot<span class="bar"><i style="width:80%"></i></span><span class="time">4s</span><span class="helper" aria-label="Basil helping">🌿</span></div>
+        <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot" role="img" aria-label="Radish, ready">🫜</span><span class="gain">+4 🪙</span></div>
+        <div class="plot seeding"><span class="corner" aria-label="Going to seed">🌾</span><span class="sprite s-plot" role="img" aria-label="Lavender">🪻</span>Seeding<span class="bar"><i style="width:35%"></i></span><span class="time">1h 10m</span></div>
+        <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot" role="img" aria-label="Lettuce, ready">🥬</span><span class="gain">+3 🪙</span></div>
+        <span class="pot" style="left:50%;top:102px" aria-label="Basil pot, helping">🌿</span>
+      </div>
+      <div class="meadow">
+        <div class="fence" aria-hidden="true"></div>
+        <div class="sign" role="link" tabindex="0">🔒 More beds open with<br><span class="link">🌱 Soil 2</span><br>in the Almanac</div>
+        <div class="post" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" style="bottom:316px">Sold 🌻 +6 🪙 <button>↩ Undo</button></div>
+
+  <div class="dock">
+    <div class="dock-head"><span class="dock-label">Harvest to</span><span class="dock-hint">tap ready plots · tap 🪙 again to stop</span></div>
+    <div class="seg" role="radiogroup" aria-label="Harvest to">
+      <button class="on" role="radio" aria-checked="true">🪙 Sell</button>
+      <button role="radio" aria-checked="false">🍯 Bees</button>
+      <button role="radio" aria-checked="false">📖 Notes</button>
+    </div>
+    <div class="tray" aria-label="Seeds">
+      <div class="kind" aria-label="Veggies, change kind"><span class="sprite s-ui">🥕</span>Veg ▾</div>
+      <div class="packet on" aria-label="Radish, 3 owned, 1 coin"><span class="sprite s-ui">🫜</span><small>1 🪙</small><span class="count">×3</span></div>
+      <div class="packet"><span class="sprite s-ui">🥬</span><small>2 🪙</small></div>
+      <div class="packet"><span class="sprite s-ui">🥕</span><small>5 🪙</small></div>
+      <div class="packet"><span class="sprite s-ui">🫛</span><small>5 🪙</small></div>
+      <div class="packet dim" aria-label="Pumpkin, need 24 coins"><span class="sprite s-ui">🎃</span><small>24 🪙</small></div>
+    </div>
+    <p class="seedline"><b>🫜 Radish</b> · 1 💧 · 10s · sells 4 🪙</p>
+  </div>
+
+  <nav class="tabs">
+    <div class="tab on" aria-current="page"><span class="sprite s-ui">🌱</span>Garden</div>
+    <div class="tab"><span class="sprite s-ui">🏡</span>Yard</div>
+    <div class="tab"><span class="sprite s-ui">📖</span>Almanac</div>
+    <div class="tab"><span class="sprite s-ui">🛒</span>Shop</div>
+  </nav>
+</div>
+</div>
+
+<!-- ============ D2. Nothing picked: tap a ready plot, its own choices (incl. go to seed) ============ -->
+<div>
+<p class="cap">D2 · Arriving: nothing picked. Tap a ready plot, its choices open in the dock (🌾 lives here)</p>
+<div class="phone" id="d2">
+  <div class="ground"></div>
+  <div class="path" style="left:150px;top:420px;width:90px;height:200px" aria-hidden="true"></div>
+  <div class="top">
+    <div class="res-row">
+      <span class="res"><span class="sprite s-ui">💧</span>23/160<span class="fill" style="width:14%"></span></span><span class="res"><span class="sprite s-ui">🪙</span>240</span><span class="res"><span class="sprite s-ui">🍯</span>14</span><span class="res"><span class="sprite s-ui">📖</span>6</span>
+    </div>
+    <div class="slots">
+      <div class="slot free"><b>🔨 Builder free</b><span class="t">Tap to raise a knob</span></div>
+      <div class="slot"><b>📖 Quick roots 3</b><span class="t">Soil · 26m left</span><span class="prog" style="width:22%"></span></div>
+    </div>
+  </div>
+  <div class="bedwrap">
+    <div class="field">
+      <div class="bed">
+        <div class="plot ready picked"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot" role="img" aria-label="Sunflower, ready, selected">🌻</span><span class="lbl">Sunflower</span></div>
+        <div class="plot"><span class="sprite s-plot">🌿</span>Pumpkin<span class="bar"><i style="width:55%"></i></span><span class="time">2m 19s</span></div>
+        <div class="plot"><span class="sprite s-plot">🌱</span>Carrot<span class="bar"><i style="width:80%"></i></span><span class="time">4s</span></div>
+        <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot">🫜</span><span class="lbl">Radish</span></div>
+        <div class="plot seeding"><span class="corner">🌾</span><span class="sprite s-plot">🪻</span>Seeding<span class="bar"><i style="width:35%"></i></span><span class="time">1h 10m</span></div>
+        <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot">🥬</span><span class="lbl">Lettuce</span></div>
+        <span class="pot" style="left:50%;top:102px">🌿</span>
+      </div>
+      <div class="meadow"><div class="fence"></div><div class="sign" role="link" tabindex="0">🔒 More beds open with<br><span class="link">🌱 Soil 2</span><br>in the Almanac</div><div class="post"></div></div>
+    </div>
+  </div>
+
+  <div class="dock" role="dialog" aria-label="Sunflower is ready">
+    <div class="choices-head"><h3><span class="sprite s-ui">🌻</span>Sunflower is ready</h3><span class="x" aria-label="Close">✕</span></div>
+    <div class="take">
+      <button>🪙 Sell<small>+6 coins</small></button>
+      <button>🍯 Bees<small>+1 honey · 1m</small></button>
+      <button>📖 Notes<small>+1 note</small></button>
+    </div>
+    <button class="seedbtn"><span class="sprite s-ui">🌾</span><span><b>Let it go to seed</b><small>Keeps the plot ~45m · next on its track: ✨ Trick</small></span></button>
+    <span class="textlink">Plot details</span>
+  </div>
+  <nav class="tabs">
+    <div class="tab on"><span class="sprite s-ui">🌱</span>Garden</div><div class="tab"><span class="sprite s-ui">🏡</span>Yard</div><div class="tab"><span class="sprite s-ui">📖</span>Almanac</div><div class="tab"><span class="sprite s-ui">🛒</span>Shop</div>
+  </nav>
+</div>
+</div>
+
+<!-- ============ D3. Bees picked: veggies dimmed, never re-routed ============ -->
+<div>
+<p class="cap">D3 · Picked 🍯 Bees: plants bees can't take are hatched and say so (tap = their own choices)</p>
+<div class="phone" id="d3">
+  <div class="ground"></div>
+  <div class="path" style="left:150px;top:420px;width:90px;height:200px" aria-hidden="true"></div>
+  <div class="top">
+    <div class="res-row">
+      <span class="res"><span class="sprite s-ui">💧</span>23/160<span class="fill" style="width:14%"></span></span><span class="res"><span class="sprite s-ui">🪙</span>240</span><span class="res"><span class="sprite s-ui">🍯</span>14</span><span class="res"><span class="sprite s-ui">📖</span>6</span>
+    </div>
+    <div class="slots">
+      <div class="slot free"><b>🔨 Builder free</b><span class="t">Tap to raise a knob</span></div>
+      <div class="slot"><b>📖 Quick roots 3</b><span class="t">Soil · 26m left</span><span class="prog" style="width:22%"></span></div>
+    </div>
+  </div>
+  <div class="bedwrap">
+    <div class="field">
+      <div class="bed">
+        <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot">🌻</span><span class="gain">+1 🍯</span></div>
+        <div class="plot"><span class="sprite s-plot">🌿</span>Pumpkin<span class="bar"><i style="width:55%"></i></span><span class="time">2m 19s</span></div>
+        <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="sprite s-plot">🪻</span><span class="gain">+3 🍯</span></div>
+        <div class="plot ready skip"><span class="sprite s-plot" role="img" aria-label="Radish, ready, bees can't take it">🫜</span><span class="lbl">No 🍯</span></div>
+        <div class="plot"><span class="sprite s-plot">🌱</span>Carrot<span class="bar"><i style="width:80%"></i></span><span class="time">4s</span></div>
+        <div class="plot ready skip"><span class="sprite s-plot">🥬</span><span class="lbl">No 🍯</span></div>
+        <span class="pot" style="left:50%;top:102px">🌿</span>
+      </div>
+      <div class="meadow"><div class="fence"></div><div class="sign" role="link" tabindex="0">🔒 More beds open with<br><span class="link">🌱 Soil 2</span><br>in the Almanac</div><div class="post"></div></div>
+    </div>
+  </div>
+  <p class="hint" style="top:432px"><span>🐝 Hive: 2 of 3 slots free</span></p>
+
+  <div class="dock">
+    <div class="dock-head"><span class="dock-label">Harvest to</span><span class="dock-hint">tap ready plots · tap 🍯 again to stop</span></div>
+    <div class="seg" role="radiogroup" aria-label="Harvest to">
+      <button role="radio" aria-checked="false">🪙 Sell</button>
+      <button class="on" role="radio" aria-checked="true">🍯 Bees</button>
+      <button role="radio" aria-checked="false">📖 Notes</button>
+    </div>
+    <div class="tray">
+      <div class="kind"><span class="sprite s-ui">🌻</span>Flower ▾</div>
+      <div class="packet on"><span class="sprite s-ui">🌻</span><small>3 🪙</small><span class="count">×1</span></div>
+      <div class="packet"><span class="sprite s-ui">🪻</span><small>8 🪙</small></div>
+      <div class="packet dim"><span class="sprite s-ui">🌷</span><small>🔒</small></div>
+    </div>
+    <p class="seedline"><b>🌻 Sunflower</b> · 2 💧 · 40s · 1 🍯 in 1m</p>
+  </div>
+  <nav class="tabs">
+    <div class="tab on"><span class="sprite s-ui">🌱</span>Garden</div><div class="tab"><span class="sprite s-ui">🏡</span>Yard</div><div class="tab"><span class="sprite s-ui">📖</span>Almanac</div><div class="tab"><span class="sprite s-ui">🛒</span>Shop</div>
+  </nav>
+</div>
+</div>
+
+<!-- ============ D4. Plot sheet: seed track ============ -->
+<div>
+<p class="cap">D4 · Tap a growing plot: its page (seed track as stepping stones, go to seed, dig up)</p>
+<div class="phone" id="d4">
+  <div class="ground"></div>
+  <div class="top">
+    <div class="res-row">
+      <span class="res"><span class="sprite s-ui">💧</span>23/160<span class="fill" style="width:14%"></span></span><span class="res"><span class="sprite s-ui">🪙</span>240</span><span class="res"><span class="sprite s-ui">🍯</span>14</span><span class="res"><span class="sprite s-ui">📖</span>6</span>
+    </div>
+  </div>
+  <div class="bedwrap" style="top:66px">
+    <div class="field">
+      <div class="bed">
+        <div class="plot empty"><span class="lbl">Plant 🫜</span></div>
+        <div class="plot"><span class="sprite s-plot">🌿</span>Pumpkin<span class="bar"><i style="width:55%"></i></span><span class="time">2m 19s</span></div>
+        <div class="plot picked"><span class="sprite s-plot">🌱</span>Carrot<span class="bar"><i style="width:80%"></i></span><span class="time">4s</span></div>
+      </div>
+      <div class="meadow"><div class="fence"></div></div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="sheet paper" style="height:580px" role="dialog" aria-label="Carrot">
+    <div class="grab"></div>
+    <h2><span class="sprite s-hero" aria-hidden="true">🥕</span>Carrot <span class="x" aria-label="Close">✕</span></h2>
+    <p class="sub">Growing · ready in 4s · sells for 18 🪙</p>
+    <div class="wbar"><i style="width:80%"></i></div>
+    <div class="status"><div class="row">🌿 Basil pot next door <span class="muted">grows 10% faster</span></div></div>
+    <div class="section">Carrot's seed track</div>
+    <div class="track" role="list">
+      <div class="step done" role="listitem"><div class="d">🫛</div>Relative<span>Peas &amp; beans</span></div>
+      <div class="step next" role="listitem"><div class="d">✨</div>Trick<span>next seeding</span></div>
+      <div class="step" role="listitem"><div class="d">🎀</div>Heirloom<span>later</span></div>
+    </div>
+    <div class="status">
+      <div class="row">🌾 Go to seed <span class="muted">seed head ~45m</span></div>
+      <span class="muted">When it's ready: tap the plot with nothing picked under "Harvest to", then 🌾. It stays in the plot while the seed head grows.</span>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      <button class="btn danger">Dig up<small>seed comes back</small></button>
+      <button class="btn disabled">🌾 Go to seed<small>when it's ready</small></button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <div class="tab on"><span class="sprite s-ui">🌱</span>Garden</div><div class="tab"><span class="sprite s-ui">🏡</span>Yard</div><div class="tab"><span class="sprite s-ui">📖</span>Almanac</div><div class="tab"><span class="sprite s-ui">🛒</span>Shop</div>
+  </nav>
+</div>
+</div>
+
+<!-- ============ D5. Yard: the illustrated scene + knob cards ============ -->
+<div>
+<p class="cap">D5 · Yard tab: the scene is the picker (tap a place), knobs below in thumb reach</p>
+<div class="phone" id="d5">
+  <div class="ground"></div>
+  <div class="path" style="left:-3px;top:236px;width:390px;height:56px" aria-hidden="true"></div>
+  <div class="path" style="left:160px;top:150px;width:70px;height:110px" aria-hidden="true"></div>
+  <span class="deco" style="left:200px;top:112px" aria-hidden="true">🌳</span><span class="deco" style="left:12px;top:300px" aria-hidden="true">🌼</span><span class="deco" style="left:356px;top:304px" aria-hidden="true">🍄</span>
+  <div class="top">
+    <div class="res-row">
+      <span class="res"><span class="sprite s-ui">💧</span>23/160<span class="fill" style="width:14%"></span></span><span class="res"><span class="sprite s-ui">🪙</span>253</span><span class="res"><span class="sprite s-ui">🍯</span>14</span><span class="res"><span class="sprite s-ui">📖</span>6</span>
+    </div>
+  </div>
+  <div role="tablist" aria-label="Yard places">
+    <div class="place on" style="left:18px;top:122px" role="tab" aria-selected="true"><div class="art"><span class="sprite s-place">🪣</span></div><span class="tag">Well</span></div>
+    <div class="place" style="left:153px;top:166px" role="tab" aria-selected="false"><div class="art"><span class="sprite s-place">🌱</span></div><span class="tag">Beds</span></div>
+    <div class="place" style="left:288px;top:122px" role="tab" aria-selected="false"><div class="art"><span class="sprite s-place">🐝</span><span class="timer">🍯 40s</span></div><span class="tag">Hive</span></div>
+  </div>
+
+  <div class="panel paper" style="top:330px">
+    <h2><span class="sprite s-ui">🪣</span>Well <span style="margin-left:auto;font-family:var(--font-ui);font-size:13px;font-weight:800;color:var(--color-primary-pressed)">🔨 Builder free</span></h2>
+    <div class="status">
+      <div class="row">💧 23 / 160 <span class="muted">+5 in 14m</span></div>
+      <div class="wbar water"><i style="width:14%"></i></div>
+    </div>
+    <div class="knob">
+      <span class="name">🪣 Wide mouth <span class="lv">Lv 4</span></span>
+      <span class="result">Holds <span class="from">160 →</span> <span class="to">185 💧</span></span>
+      <button class="btn focus">Raise<small>90 🪙 · 40m</small></button>
+    </div>
+    <div class="knob">
+      <span class="name">⛏️ Deep shaft <span class="lv">Lv 2</span></span>
+      <span class="result"><span class="from">+5 →</span> <span class="to">+6 💧</span> a batch</span>
+      <button class="btn">Raise<small>70 🪙 · 25m</small></button>
+    </div>
+    <div class="knob">
+      <span class="name">🌙 Slow spring <span class="lv">Lv 0</span></span>
+      <span class="result">Fills every <span class="from">15m →</span> <span class="to">30m</span></span>
+      <button class="btn">Raise<small>60 🪙 · 20m</small></button>
+    </div>
+    <div class="knob">
+      <span class="name">🪷 Overflow pond <span class="lv">Lv 0</span></span>
+      <span class="result">Pond holds <span class="from">0 →</span> <span class="to">10 💧</span></span>
+      <button class="btn disabled">Need<small>320 🪙</small></button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <div class="tab"><span class="sprite s-ui">🌱</span>Garden</div><div class="tab on" aria-current="page"><span class="sprite s-ui">🏡</span>Yard</div><div class="tab"><span class="sprite s-ui">📖</span>Almanac</div><div class="tab"><span class="sprite s-ui">🛒</span>Shop</div>
+  </nav>
+</div>
+</div>
+
+<!-- ============ D6. Almanac: a book with chapter ribbons ============ -->
+<div>
+<p class="cap">D6 · Almanac tab: chapter ribbons, a vine to the next milestone, results on your plants</p>
+<div class="phone paper" id="d6">
+  <div class="top">
+    <div class="res-row">
+      <span class="res"><span class="sprite s-ui">💧</span>23/160<span class="fill" style="width:14%"></span></span><span class="res"><span class="sprite s-ui">🪙</span>163</span><span class="res"><span class="sprite s-ui">🍯</span>14</span><span class="res"><span class="sprite s-ui">📖</span>6</span>
+    </div>
+  </div>
+  <div style="position:absolute;top:66px;left:12px;right:12px">
+    <h2><span class="sprite s-ui">📖</span>Almanac <span style="margin-left:auto;font-family:var(--font-ui);font-size:13px;font-weight:800;color:var(--color-text-muted)">One study at a time</span></h2>
+  </div>
+  <div class="chapter-art" aria-hidden="true"><span class="sprite" style="width:96px;height:96px;font-size:80px">🌱</span><span class="chapter-title">Chapter one · Soil</span></div>
+  <div style="position:absolute;bottom:84px;left:12px;right:12px;display:flex;flex-direction:column;gap:10px">
+    <div class="ribbons" role="tablist" aria-label="Chapters">
+      <span class="ribbon on" role="tab" aria-selected="true">🌱 Soil <span class="lv">7</span></span>
+      <span class="ribbon" role="tab">💧 Water <span class="lv">2</span></span>
+      <span class="ribbon" role="tab">🐝 Bees <span class="lv">4</span></span>
+      <span class="ribbon" role="tab">🌾 Seeds</span>
+    </div>
+    <div class="page">
+      <div class="status" style="background:transparent;padding:0">
+        <div class="row">Soil · level 7 <span class="muted">3 more to 🫐 Fruit bushes</span></div>
+        <div class="vine" role="img" aria-label="7 of 10 levels to fruit bushes">
+          <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i class="e"><b></b></i><i class="e"><b></b></i><i class="e"><b></b></i>
+          <span class="goal">🫐</span>
+        </div>
+      </div>
+      <div class="knob active">
+        <span class="name">⏩ Quick roots <span class="lv">Lv 2 → 3</span></span>
+        <span class="result">Your 🥕 grows in <span class="from">45s →</span> <span class="to">43s</span></span>
+        <span class="btn secondary" style="grid-row:1/3">📖 26m<small>studying</small></span>
+        <div class="wbar"><i style="width:22%"></i></div>
+      </div>
+      <div class="knob">
+        <span class="name">🍀 Second picking <span class="lv">Lv 3</span></span>
+        <span class="result">Doubles <span class="from">1 in 16 →</span> <span class="to">1 in 12</span></span>
+        <button class="btn disabled">📖 Busy<small>12 🍯 · 4 📖</small></button>
+      </div>
+      <div class="knob">
+        <span class="name">🔍 Keen eye <span class="lv">Lv 2</span></span>
+        <span class="result">🎃 gives <span class="from">3 →</span> <span class="to">4 📖</span></span>
+        <button class="btn disabled">📖 Busy<small>10 🍯 · 6 📖</small></button>
+      </div>
+      <p class="more">Results always show on a real plant of yours.</p>
+    </div>
+  </div>
+  <nav class="tabs">
+    <div class="tab"><span class="sprite s-ui">🌱</span>Garden</div><div class="tab"><span class="sprite s-ui">🏡</span>Yard</div><div class="tab on" aria-current="page"><span class="sprite s-ui">📖</span>Almanac</div><div class="tab"><span class="sprite s-ui">🛒</span>Shop</div>
+  </nav>
+</div>
+</div>
+
+</div>
+</body>
+</html>
