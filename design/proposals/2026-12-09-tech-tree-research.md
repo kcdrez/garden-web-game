@@ -384,5 +384,12 @@ It answers both concerns directly. 🌾 never goes dead, and the Almanac becomes
 
 **Designer reply, 2026-12-09:** agreed. Option I's forks and Option III are withdrawn. See "Follow-up 3 (2026-12-09): incremental knobs — draft" near the top: 3–4 knobs per building, five research chapters with % knobs, how the tracks fit, and a slice.
 
+**KC, 2026-12-09 (round 4):** the Follow-up 3 draft "feels better"; build it after a UI pass.
+- Seeding costs no honey: **probably, but unsure.** Confirm with a simulation of the numbers
+  before treating it as settled. `[PLACEHOLDER: seeding cost, pending sim]`
+- **One builder slot for now** (#8 revisited after play).
+- Before building, the UI designer audits and does a full pass on the existing UI, so the slice
+  isn't built into a UI that's being replaced.
+
 ## Decision
 Pending.

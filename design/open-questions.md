@@ -128,7 +128,9 @@ Everything below is committed and pushed. Where things stand:
       seed; plant lessons no longer unlock well, plot or hive upgrades (thematically odd).
     - Rejected: one-time plant lessons as the whole research system (caps out with the plant
       count); either/or building forks (feel-bad, solved picks). Draft knob lists are in the
-      proposal's Follow-up 3, not yet approved.
+      proposal's Follow-up 3. **Approved as direction (KC, 2026-12-09)**; one builder slot for
+      now; seeding probably costs no honey `[PLACEHOLDER: confirm by simulation]`. Built after a
+      UI pass.
 - **D22: first research path, a straight line for testing** (KC, 2026-12-08): (1) a new flower,
   (2) hive more room / faster bees, (3) bigger garden (plots 7–12; up to 6 plots before it),
   (4) a new veggie, (5) build queue (drop if testing shows it isn't needed), (6) fruit bushes shown
