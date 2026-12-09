@@ -113,10 +113,22 @@ Everything below is committed and pushed. Where things stand:
     players keep it topped up; absent players fill it before leaving. Upgrades: more room
     (absent) vs. faster (active).
   - **Honey funds research** with its own timer slot. Research unlocks new things, not % boosts.
+    **Revised (KC, 2026-12-09):** research may also give per-level % boosts (e.g. faster growth,
+    bonus-harvest chance), shown as the resulting number on the thing. See D21's revision.
   - **The hive unlocks on the first return**, not in session 1 (it's the new thing on return).
 - **D21 (refill path superseded 2026-12-08: the well fills in batches, design/water.md; refill upgrades wait for Water lore):** **D21: research and upgrades split (KC, 2026-12-08).** Buildings mostly make numbers go up;
   research mostly unlocks new things ("somewhat agree"). The well gets **two upgrade paths:
   capacity and refill rate**; the rate path may cost honey as well as coins.
+  - **Revised (KC, 2026-12-09), tech tree research** (design/proposals/2026-12-09-tech-tree-research.md):
+    - **Buildings get several knobs each, raised level by level** (long, compounding progression).
+      **No either/or forks** ("there's probably an objectively better answer") and no one-time
+      Boolean upgrades.
+    - **Research keeps a v2-style tree and may give % boosts per level**, not only unlocks.
+    - **Plants get a linear seed track** (Relative → Trick → Heirloom) from letting a plant go to
+      seed; plant lessons no longer unlock well, plot or hive upgrades (thematically odd).
+    - Rejected: one-time plant lessons as the whole research system (caps out with the plant
+      count); either/or building forks (feel-bad, solved picks). Draft knob lists are in the
+      proposal's Follow-up 3, not yet approved.
 - **D22: first research path, a straight line for testing** (KC, 2026-12-08): (1) a new flower,
   (2) hive more room / faster bees, (3) bigger garden (plots 7–12; up to 6 plots before it),
   (4) a new veggie, (5) build queue (drop if testing shows it isn't needed), (6) fruit bushes shown

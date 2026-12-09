@@ -7,8 +7,79 @@
 - v2 is the menu kind: OGame's shape with garden names (#24 is right).
 - **Recommendation: Option C, "Let it go to seed."** Research becomes a plant you leave in its plot. Its seed head is the timer, and when it's done it teaches you something about that plant.
 
+**Latest (2026-12-09):** KC set the direction (linear seed track, incremental building knobs with no forks, a v2-style research tree with % boosts). The current draft is Follow-up 3 below. The 3 lines above are the original recommendation, kept for history.
+
 **Question (brief):** what shape should the Almanac take so it feels like our garden and not OGame with flowers? What does the player choose, when, and how is that tied to their plants?
 **KC's direction:** OGame is "an inspiration, not a definition" (#24). Keep the timers, the one builder slot, the no-punishment promise (D27), and research that unlocks things (D21, D26).
+
+---
+## Follow-up 3 (2026-12-09): incremental knobs — draft
+*KC's direction is recorded in Discussion and treated as decided. This is a draft, not options. Every number is `[PLACEHOLDER]`.*
+
+**The split:** buildings = *how much and how many* (capacity, throughput, counts). Research = *how well* (% boosts) plus a few system unlocks. Plants = *what* (new plants and tricks).
+
+**Rules for every knob**
+- One level = one small, visible step. The row shows the result on the thing: "holds 310 → 335 💧", "grows in 10m → 9m 36s". Never a bare "+5%".
+- Each knob's own cost grows per level (about ×1.3–1.5) `[PLACEHOLDER]`. Its value per level stays flat (additive), so it shrinks relative to what you already have. That's what makes the cheapest *useful* next level rotate between knobs.
+- No knob is ever lost or reset (D27).
+
+### Buildings (builder slot, paid in 🪙 coins)
+Coins pay for physical things (KC, D26). Wood can join as a mid-game building cost when the grove exists `[PLACEHOLDER: brainstorm]`.
+
+**🪣 Well**
+- **Wide mouth:** holds more. +~25 💧 a level, ~20 levels (today's 12 Size levels, extended). *Compounds:* the bigger it is, the longer you can stay away.
+- **Deep shaft:** +1 💧 per batch a level, ~25 levels. *Compounds* with Wide mouth: bigger batches only pay if there's room for them.
+- **Slow spring:** today's batch rhythm (15m → 30m → 1h → 2h), 4 levels you choose to take. D27's lever, moved from Water lore to the well where it lives.
+- **Overflow pond:** water past full drips into a small pond you draw from later. +~10 💧 of pond a level, ~10 levels. For players who leave.
+
+**🌱 Garden**
+- **Field:** one more plot a level. ~20 levels (today's 11, then new land, maybe stone `[PLACEHOLDER]`). *Compounds:* every other knob pays per plot.
+- **Pot corners:** one more herb pot a level, up to one per corner (~6 on 12 plots, more as the field grows).
+- **Compost heap:** holds one more scoop a level, ~15 levels. It refills slowly. *You choose* to put a scoop on a plot, and that harvest gives +1. A choice, not a passive effect.
+- **Seed tray:** holds one more seedling a level, ~10 levels. When a plot is harvested, a seedling you set out goes in by itself. Late-game automation (brainstorm), chosen by you.
+
+**🐝 Hive**
+- **Boxes:** holds +1 flower a level, ~15 levels (KC's parked +1 idea, replacing the 5 → 10 jump). For players who leave.
+- **Frames:** the bees work one more flower at a time. 3 levels, big jumps. For players who are around.
+- **Wildflower verge:** the bees bring in +1 🍯 every few hours a level, even with no flowers, up to a small jar. ~10 levels. The hive becomes a "mine" (D27).
+
+*Away-player knobs (Wide mouth, Overflow pond, Boxes, Seed tray) vs around-player knobs (Deep shaft, Frames, Compost)* follow D25's pattern, so no single order suits everyone.
+
+### Research (research slot, paid in 🍯 honey + 📖 notes)
+**The research slot and 📖 notes stay.** Honey stays the research currency (D20). 📖 keeps every harvest a choice (coins or knowledge). Coins stay off research, so builders and research never compete for the same purse.
+Each chapter has 3 % knobs, ~15–20 levels each, plus a **milestone** every ~5 chapter levels that unlocks a system. **KC revision of D21:** research can now give % boosts per level.
+
+- **🌱 Soil:** *Quick roots* (grow time −~4% a level, floor ~50%) · *Second picking* (a small chance a harvest comes double, +~2% a level, shown as "about 1 in 8") · *Keen eye* (+~5% 📖 per harvest). Milestones: fruit bushes, then trees.
+- **💧 Water:** *Thrift* (planting water −~4% a level, shown on the packet: "💧 7") · *Mulch* (crops of 2h or more yield +~5% a level, D27: long crops get better, short ones aren't touched) · *Good neighbor* (helping costs less water, Stretch). Milestone: water lily and thirsty plants.
+- **🐝 Bees (honey only):** *Busy wings* (hive time −~4% a level; replaces Busy bees) · *Rich comb* (+~5% 🍯 per flower) · *Pollinators* (veggies next to a flower grow +~2% faster a level; makes layout matter).
+- **🌿 Herbs:** *Strong scent* (herb help +~5% a level) · *Quick regrow* (herb regrow −~4%) · *Wide reach* (milestone only: at level 5, herbs also help diagonally). Milestone 1: herb pots open (around week 1, #26).
+- **🧺 Market:** *Fair prices* (sell +~3% a level, shown as "+19 🪙") · *Bargain seeds* (seeds −~3%) · *Market day* (milestone: a stall for trading later, Stretch). `[PLACEHOLDER: or KC's ☀️ Sunlight as the 5th]`
+
+**The one real risk of % boosts:** they stack into hidden math. **Fix:** knobs add (they don't multiply), each has a floor or cap, and the result always shows on the thing ("grows in 8m 30s"), never as a percentage you have to apply.
+
+### How the three tracks fit
+| Track | Gives | Pays with | Uses |
+|---|---|---|---|
+| 🌾 Seed track | new plants, tricks, heirlooms | the plot's time + the harvest you give up | a plot |
+| 🏗️ Buildings | capacity, counts | 🪙 coins | builder slot |
+| 📖 Research | % boosts, system milestones | 🍯 honey + 📖 notes | research slot |
+
+- **Change from Follow-up C:** seeding no longer costs honey, so honey has one job (research) and the seed track's cost is the plot itself.
+- **Each harvest feeds one track:** 🪙 → buildings, 📖 → research, 🍯 (flowers) → research, 🌾 → seed track. That's the choice on every plot.
+- **A 5-minute check-in:** harvest and choose per plot → replant → if the builder's free, raise whichever knob you care about → if research is free, start a level. Mid-game, levels outlast a check-in, so most visits touch only one or two of them.
+- **Solved-order risk:** a "best knob first" order (e.g. Field, always) could form. **Light fix:** rising per-knob costs plus flat value make the best next step rotate; away/around knobs split players; nothing gates anything else, so there's no forced chain. If one knob still dominates in play, raise its cost curve; never nerf it.
+
+### Slice for KC to feel it (on top of v2)
+- **Well:** Wide mouth (exists) + Deep shaft.
+- **Garden:** Field (exists) + Compost heap.
+- **Hive:** Boxes (exists as capacity) + Wildflower verge.
+- **Research:** the 🌱 Soil chapter only (Quick roots, Second picking, Keen eye). v2's other chapters stay as they are for now.
+- **Seed track:** 4 plants (sunflower, lavender, corn, cucumber) × Relative → Trick, heirloom as a look only.
+- **What to feel:** after a few days, does going back to level 1 of Deep shaft or Quick roots feel unthinkable?
+
+### Questions for KC
+1. Seeding costs only the plot and the harvest, not honey, so honey stays research-only. OK?
+2. One builder slot for ~11 building knobs: fine for the slice, with #8 (a second slot) revisited after you've played it?
 
 ---
 ## Follow-up 2 (2026-12-09): sizing and non-plant upgrades
@@ -304,6 +375,14 @@ It answers both concerns directly. 🌾 never goes dead, and the Almanac becomes
 - **Sizing:** about 80–100 steps fill two months, and a linear 3-step track across the roster gives about 85–95.
 - **The yard:** three options for rehoming the well, plots and hive.
 - **Recommendation:** a linear track plus plain builds with forks (Option I).
+
+**KC, 2026-12-09, third round (direction, decided):**
+1. **Plant seed track:** linear per plant (Relative → Trick → Heirloom) is OK for now.
+2. **Buildings: no either/or forks.** "Wide vs deep means there's probably an objectively better answer, and if you can't change or do both that's a feel-bad." Also not Boolean ("did you get the deep well? done with the well"). **Each building has several knobs the player upgrades incrementally, level by level.** "In the moment I didn't feel like that upgrade did much, but after level 10 I can't imagine life without it." Long, compounding progression per building, visible over days and weeks.
+3. **KC likes v2's research tree in principle,** because it gives lots of upgrades outside buildings, **including % boosts per level** (e.g. faster growth, extra chance at a bonus harvest, ~5% per research level). **This revises D21/D20's "research unlocks new things, not % boosts"** (the main session updates the log).
+4. "I get what the designer is saying but these solutions just don't quite do it for me yet." Calling levels-in-a-menu itself the OGame problem was too strong. KC wants OGame-like *depth* (many incremental knobs); our job is making the content feel like a garden.
+
+**Designer reply, 2026-12-09:** agreed. Option I's forks and Option III are withdrawn. See "Follow-up 3 (2026-12-09): incremental knobs — draft" near the top: 3–4 knobs per building, five research chapters with % knobs, how the tracks fit, and a slice.
 
 ## Decision
 Pending.
