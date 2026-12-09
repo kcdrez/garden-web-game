@@ -8,7 +8,6 @@
 // functions: never call another rules module's function at module top level.
 
 import {
-  HIVE,
   PLANTS,
   PLANT_IDS,
   GARDEN,
@@ -28,6 +27,7 @@ import { syncPauses } from './drinking';
 import { CORNERS, cornerTiles } from './corners';
 import { growthAt, plotStatus, type Plot } from './growth';
 import { honeyAt, plotBoost, waterCostAt } from './herbs';
+import { hiveBuildDoneAt, hiveCapacity, isFlower, runHive } from './hive';
 import { almanacOpen, hasResearched, researchDoneAt } from './research';
 import { buySeed, seedUnlocked } from './seeds';
 import { rebaseWater, tankBatch, waterFor, wellBatch, wellUpgradeDoneAt } from './well';
@@ -157,27 +157,6 @@ export function plotBuildDoneAt(state: GameState): number | null {
   return state.plotBuild.startedAt + next.buildMs;
 }
 
-/** The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. */
-function runHive(s: GameState, upTo: number): GameState {
-  if (!s.hive.built || s.hive.queue.length === 0) return s;
-  let { since } = s.hive;
-  let done = 0;
-  let made = 0;
-  for (const [k, id] of s.hive.queue.entries()) {
-    const ms = hiveMsFor(s, id);
-    if (since + ms > upTo) break;
-    since += ms;
-    made += (PLANTS[id].honey ?? 0) + (s.hive.extra?.[k] ?? 0);
-    done++;
-  }
-  if (done === 0) return s;
-  const queue = s.hive.queue.slice(done);
-  const extra = s.hive.extra?.slice(done);
-  return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, extra, since: queue.length ? since : upTo } };
-}
-
-export const hiveCapacity = (s: GameState) =>
-  (hasResearched(s, 'bees2') ? HIVE.roomyCapacity : HIVE.capacity) + (hasResearched(s, 'bees5') ? 1 : 0);
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 function syncMothers(s: GameState, at: number): GameState {
   if (!s.mothers?.length) return s;
@@ -193,17 +172,10 @@ export function changeMothers(s: GameState, now: number, mothers: Mother[]): Gam
   const water = rebaseWater(waterFor(s.water, s.well, now, tankBatch(s)), now);
   return syncMothers({ ...s, water, mothers }, now);
 }
-/** Time the bees take on one of this flower, after research. */
-export const hiveMsFor = (s: GameState, id: PlantId) =>
-  Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'bees3') ? HIVE.busyFactor : 1));
 /** Is this tile's fenced area open to you? */
 export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
 /** The first locked tile you could unlock, or -1. */
 const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
-
-export function hiveBuildDoneAt(state: GameState): number | null {
-  return state.hive.buildStartedAt === null ? null : state.hive.buildStartedAt + HIVE.buildMs;
-}
 
 /** Apply every timer that has finished by `now`. Returns the same object if nothing changed. */
 export function settle(state: GameState, now: number): GameState {
@@ -414,7 +386,7 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
     return { ok: true, state: after };
   }
 
-  if (def.honey === undefined) return { ok: false, error: 'Bees only want flowers.' };
+  if (!isFlower(def.id)) return { ok: false, error: 'Bees only want flowers.' };
   if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
   if (hiveCapacity(s) - s.hive.queue.length < 1) return { ok: false, error: 'The hive is full.' };
   const after: GameState = {
@@ -431,34 +403,6 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   // Honey can't buy seeds, so don't let the last coins' worth go if that would leave you stuck.
   if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
   return { ok: true, state: after };
-}
-
-export type HiveStatus =
-  | { kind: 'locked'; unlockAfter: PlantId }
-  | { kind: 'available'; cost: number; buildMs: number }
-  | { kind: 'building'; remainingMs: number; progress: number }
-  | { kind: 'built'; queue: PlantId[]; capacity: number; nextHoneyInMs: number | null };
-
-export function hiveStatus(state: GameState, now: number): HiveStatus {
-  const s = settle(state, now);
-  if (s.hive.built) {
-    const next = s.hive.queue.length ? hiveMsFor(s, s.hive.queue[0]) - (now - s.hive.since) : null;
-    return { kind: 'built', queue: s.hive.queue, capacity: hiveCapacity(s), nextHoneyInMs: next };
-  }
-  const doneAt = hiveBuildDoneAt(s);
-  if (doneAt !== null) return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / HIVE.buildMs };
-  if (s.harvested[HIVE.unlockAfterHarvesting] < 1) return { kind: 'locked', unlockAfter: HIVE.unlockAfterHarvesting };
-  return { kind: 'available', cost: HIVE.cost, buildMs: HIVE.buildMs };
-}
-
-export function buildHive(state: GameState, now: number): Result {
-  const s = settle(state, now);
-  const st = hiveStatus(s, now);
-  if (st.kind === 'locked') return { ok: false, error: `Harvest a ${PLANTS[st.unlockAfter].name} first.` };
-  if (st.kind !== 'available') return { ok: false, error: 'The hive is already built.' };
-  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough coins.' };
-  return guardBuild({ ...s, coins: s.coins - HIVE.cost, hive: { ...s.hive, buildStartedAt: now } }, now);
 }
 
 /**

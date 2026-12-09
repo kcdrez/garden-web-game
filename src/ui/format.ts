@@ -1,4 +1,4 @@
-import { PLANTS, type Currency, type PlantDef, type PlantId } from '../game/content';
+import type { Currency, PlantDef } from '../game/content';
 
 export function formatDuration(ms: number): string {
   const s = Math.ceil(ms / 1000);
@@ -9,8 +9,6 @@ export function formatDuration(ms: number): string {
   if (m > 0) return sec ? `${m}m ${String(sec).padStart(2, '0')}s` : `${m}m`;
   return `${sec}s`;
 }
-
-export const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 
 /** What an herb does, in a few words (seed info and badges). */
 export function herbText(def: PlantDef): string {
