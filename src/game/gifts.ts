@@ -1,0 +1,150 @@
+// B+ gifts (plan 2026-12-09, step 2): what a friend's or a mother's gift holds and when it ripens.
+// Pure rules: `now`, the B+ `pace` and the `rng` come in as arguments.
+//
+// One roll per gift (KC, round 9), kept compute-on-read: the random number is drawn when the
+// gift's timer starts and stored with it; once ripe, it's read against her odds at that moment.
+// So the result is fixed (no re-rolling by reloading), yet odds that change while it ripens
+// (💧 petals) still count. Petals are stored on the gift they were filled for.
+
+import {
+  COINS_PER, CURRENCIES, FRIENDS, PERSONALITIES, PETALS, PLANTS,
+  type BPlusPace, type Currency, type PersonalityId, type PetalId,
+} from './content';
+import type { Rng } from './colour';
+import type { Friend } from './friends';
+import type { Plot } from './growth';
+import { pacedMs } from './pace';
+import type { GameState } from './state';
+
+/** One gift. `roll` in [0, 1) is drawn when the timer starts and read against her odds once ripe. */
+export interface Gift {
+  startedAt: number;
+  ms: number;
+  roll: number;
+  /** Petals filled for this gift (they steer and grow it, and clear when it ripens). */
+  petals?: PetalId[];
+}
+
+/** Anyone who gives gifts (a friend in a plot or a mother): her odds come from these. */
+export type Giver = Pick<Friend, 'personality' | 'gift'>;
+
+/** What a gift's size reads: her kind (a plot, or a mother who left hers). */
+export type Kind = Pick<Plot, 'plant'>;
+
+/** A new gift timer from `now`: duration paced and stored now, roll drawn now. */
+export const newGift = (now: number, pace: BPlusPace, rng: Rng): Gift => ({ startedAt: now, ms: pacedMs(FRIENDS.giftMs, pace, 'gifts'), roll: rng() });
+
+/** Petals filled for her current gift (kept on a ripe gift for its contents; see `petalFilled`). */
+export const giftPetals = (gift: Gift): PetalId[] => gift.petals ?? [];
+
+/** Her gift odds as weights for 🪙 / 🍯 / 📖: personality weights + each filled petal's weight. */
+export function giftOdds(friend: Giver): Record<Currency, number> {
+  const odds = { ...PERSONALITIES[friend.personality].odds };
+  for (const p of giftPetals(friend.gift)) odds[PETALS[p].tilts] += PETALS[p].weight;
+  return odds;
+}
+
+/** Weights as whole percentages, each rounded (the label and the details both read these). */
+export function oddsPercent(odds: Record<Currency, number>): Record<Currency, number> {
+  const total = CURRENCIES.reduce((sum, c) => sum + odds[c], 0);
+  return { coins: Math.round((odds.coins / total) * 100), honey: Math.round((odds.honey / total) * 100), notes: Math.round((odds.notes / total) * 100) };
+}
+
+/** Portions in her current gift: the base, plus each filled petal's. */
+export const giftPortions = (gift: Gift): number =>
+  giftPetals(gift).reduce((n, p) => n + PETALS[p].portions, FRIENDS.giftPortions);
+
+/** The currency a roll in [0, 1) lands on: each currency takes its weight's share of the line. */
+export function pickCurrency(odds: Record<Currency, number>, roll: number): Currency {
+  const total = CURRENCIES.reduce((sum, c) => sum + odds[c], 0);
+  let edge = 0;
+  for (const c of CURRENCIES) {
+    edge += odds[c] / total;
+    if (roll < edge) return c;
+  }
+  return CURRENCIES[CURRENCIES.length - 1];
+}
+
+/**
+ * Coins one portion is worth: a share of what her plot would earn as crops while this gift
+ * ripens (paced gift time ÷ her kind's grow time × its sell price).
+ */
+export function portionValue(plot: Kind, gift: Gift): number {
+  const def = PLANTS[plot.plant];
+  return FRIENDS.portionShare * (gift.ms / def.growMs) * def.sellPrice;
+}
+
+export interface GiftContents {
+  currency: Currency;
+  amount: number;
+}
+
+/** What this friend's gift holds: one currency for the whole bundle, at D27 rates, at least 1. */
+export function giftContents(plot: Kind, friend: Giver): GiftContents {
+  const { gift } = friend;
+  const currency = pickCurrency(giftOdds(friend), gift.roll);
+  const coins = giftPortions(gift) * portionValue(plot, gift);
+  return { currency, amount: Math.max(1, Math.round(coins / COINS_PER[currency])) };
+}
+
+export type GiftStatus =
+  | { kind: 'ripening'; remainingMs: number; progress: number }
+  | ({ kind: 'ripe' } & GiftContents);
+
+/** One gift is held: once ripe it waits (the timer stops) until collected. */
+export function giftStatus(plot: Kind, friend: Giver, now: number): GiftStatus {
+  const { gift } = friend;
+  const left = gift.startedAt + gift.ms - now;
+  if (left > 0) return { kind: 'ripening', remainingMs: left, progress: 1 - left / gift.ms };
+  return { kind: 'ripe', ...giftContents(plot, friend) };
+}
+
+const CURRENCY_WORDS: Record<Currency, string> = { coins: 'coins', honey: 'honey', notes: 'notes' };
+
+/**
+ * A glance label for her odds while a gift ripens (proposal "Layered disclosure"). Takes the
+ * rounded percentages, sorted high to low as A ≥ B ≥ C (ties in the order 🪙, 🍯, 📖); the first
+ * rule that fits wins. [PLACEHOLDER: thresholds 60 / 15 / 15 / 5 from the proposal]
+ */
+export function giftLabel(percent: Record<Currency, number>): string {
+  // CURRENCIES is in tie order and the sort is stable.
+  const [a, b, c] = CURRENCIES.slice().sort((x, y) => percent[y] - percent[x]);
+  const [A, B, C] = [percent[a], percent[b], percent[c]];
+  if (A >= 60) return `mostly ${CURRENCY_WORDS[a]}`;
+  if (C <= 15) return `${CURRENCY_WORDS[a]} and ${CURRENCY_WORDS[b]}`;
+  if (A - C <= 15) return 'a bit of everything';
+  return `a bit of everything, extra ${CURRENCY_WORDS[a]}${A - B <= 5 ? ` and ${CURRENCY_WORDS[b]}` : ''}`;
+}
+
+export interface GiftDetails {
+  personality: PersonalityId;
+  /** Her personality's base weights. */
+  base: Record<Currency, number>;
+  /** Each filled petal's shift: its weight on one currency, and its portions. */
+  petals: { petal: PetalId; currency: Currency; weight: number; portions: number }[];
+  /** The resulting odds, rounded (the same numbers the label reads). */
+  percent: Record<Currency, number>;
+  portions: { base: number; total: number };
+}
+
+/** The "more info" numbers behind her gift: base weights, each petal's shift, odds and portions. */
+export function giftDetails(friend: Giver): GiftDetails {
+  return {
+    personality: friend.personality,
+    base: PERSONALITIES[friend.personality].odds,
+    petals: giftPetals(friend.gift).map((p) => ({ petal: p, currency: PETALS[p].tilts, weight: PETALS[p].weight, portions: PETALS[p].portions })),
+    percent: oddsPercent(giftOdds(friend)),
+    portions: { base: FRIENDS.giftPortions, total: giftPortions(friend.gift) },
+  };
+}
+
+/**
+ * Take her ripe gift: the currencies with it added and her next gift (starting now), or why not.
+ * Honey has no storage limit in this build (the hive's capacity is for flowers), so a gift
+ * always fits; if a cap comes, a gift that doesn't fit stays on her (nothing lost).
+ */
+export function takeGift(s: GameState, kind: Kind, giver: Giver, now: number, pace: BPlusPace, rng: Rng) {
+  const status = giftStatus(kind, giver, now);
+  if (status.kind !== 'ripe') return { ok: false as const, error: 'Her gift is still ripening.' };
+  return { ok: true as const, wallet: { [status.currency]: s[status.currency] + status.amount }, gift: newGift(now, pace, rng) };
+}

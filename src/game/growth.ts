@@ -3,7 +3,7 @@
 
 import { PLANTS, type PlantId } from './content';
 import type { PlantColour } from './colour';
-import type { Friend } from './state';
+import type { Friend } from './friends';
 
 export interface Plot {
   plant: PlantId;

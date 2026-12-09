@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { PERSONALITIES, PLANTS } from '../game/content';
 import type { MotherState } from '../game/drinking';
-import { giftLabel, giftOdds, motherGiftStatus, oddsPercent } from '../game/friends';
+import { motherGiftStatus } from '../game/friends';
 import { motherStatesAt, wakeNeedsChoice, wellMothers } from '../game/mothers';
 import type { GameState, Mother } from '../game/state';
+import { giftLabel, giftOdds, oddsPercent } from '../game/gifts';
 import type { Actions } from './App';
 import { GiftChip } from './Friends';
 import { formatDuration } from './format';

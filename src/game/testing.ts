@@ -1,7 +1,8 @@
 // Test-only helpers shared by the rule tests (*.test.ts). Not imported by the game.
 
-import { GARDEN, PLANTS, WELL_LEVELS, type PlantDef } from './content';
+import { BPLUS_PACE, GARDEN, PLANTS, WELL_LEVELS, type PlantDef, type PlantId } from './content';
 import type { Rng } from './colour';
+import { letItStay } from './friends';
 import { newGame, type GameState, type Result } from './state';
 import { harvest } from './harvest';
 
@@ -48,3 +49,23 @@ export const toBees = (s: GameState, n: number, at: number, id: keyof typeof PLA
   for (let i = 0; i < n && r.ok; i++) r = harvest(ripe(r.state, at, id), P, at, 'bees');
   return r;
 };
+
+// B+ friends
+
+export const PACE = BPLUS_PACE; // gifts ÷720: a 12 h gift ripens in 1 real minute
+export const GIFT_MS = 60_000;
+export const COLOUR = { hue: 350, saturation: 70, brightness: 60 };
+
+/** A game with a pumpkin already harvested and a `plant` on the start plot, ready at `readyAt`. */
+export function withReady(plant: PlantId = 'radish', unlocked = true): { s: GameState; readyAt: number } {
+  const s = newGame(T0);
+  const plots = s.plots.slice();
+  plots[P] = { plant, plantedAt: T0, colour: COLOUR };
+  return { s: { ...s, plots, harvested: { ...s.harvested, pumpkin: unlocked ? 1 : 0 } }, readyAt: T0 + PLANTS[plant].growMs };
+}
+
+/** A friend on the start plot: `personality` 0 → Eager, 0.5+ → Generous; `roll` is her first gift's. */
+export function withFriend(plant: PlantId = 'radish', personality = 0, roll = 0) {
+  const { s, readyAt } = withReady(plant);
+  return { s: ok(letItStay(s, P, readyAt, PACE, seq(0, personality, roll))), at: readyAt };
+}

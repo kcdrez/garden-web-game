@@ -14,34 +14,19 @@ import {
   BATCH_LEVELS,
   WELL_LEVELS,
   type PersonalityId,
-  type PetalId,
   type PlantId,
   type ResearchId,
 } from './content';
 import type { PlantColour } from './colour';
 import { syncPauses } from './drinking';
 import { CORNERS } from './corners';
+import type { Gift } from './gifts';
 import type { Plot } from './growth';
 import type { Pot } from './pots';
 import { plotBuildDoneAt } from './plotUnlocks';
 import { hiveBuildDoneAt, runHive } from './hive';
 import { researchDoneAt } from './research';
 import { rebaseWater, tankBatch, waterFor, wellBatch, wellUpgradeDoneAt } from './well';
-
-/** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
-export interface Friend {
-  name: string;
-  personality: PersonalityId;
-  /** When she was asked to stay. */
-  since: number;
-  /** The gift on its way: start + paced duration (stored at start), and its roll (see friends.ts). */
-  gift: Gift;
-  /**
-   * Paced time from `since` until she's Grown and until she's ready to graduate, stored when she
-   * stays. Missing on friends from before step 4: read at the default pace (see `friendStages`).
-   */
-  stages?: { grownMs: number; readyMs: number };
-}
 
 /**
  * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
@@ -66,15 +51,6 @@ export interface Mother {
   seat?: number;
   /** Set while she isn't drinking (napping or resting): when her gift timer paused. */
   pausedAt?: number;
-}
-
-/** One gift. `roll` in [0, 1) is drawn when the timer starts and read against her odds once ripe. */
-export interface Gift {
-  startedAt: number;
-  ms: number;
-  roll: number;
-  /** Petals filled for this gift (they steer and grow it, and clear when it ripens). */
-  petals?: PetalId[];
 }
 
 export interface GameState {

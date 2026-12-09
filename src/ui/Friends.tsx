@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency } from '../game/content';
-import {
-  fillPetalBlock, friendStage, giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, petalFilled, type FriendStage, type GiftDetails, type GiftStatus,
-} from '../game/friends';
-import type { Friend } from '../game/state';
+import { friendStage, type FriendStage, type Friend } from '../game/friends';
+import { fillPetalBlock, petalFilled } from '../game/petals';
+import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, type GiftDetails, type GiftStatus } from '../game/gifts';
 import type { Props } from './Garden';
 import { CURRENCY_EMOJI, formatDuration } from './format';
 import { hasPlantArt, PlantArt } from './PlantArt';
