@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, HOUR } from './content';
 import { collectMotherGift, changeMothers } from './mothers';
-import { restMother, wakeMother, wakeNeedsChoice } from './restSwitch';
+import { canWake, restMother, wakeMother, wakeNeedsChoice } from './restSwitch';
 import { newGame } from './state';
 import { GIFT_MS, T0, mother, ok, states, withMothers } from './testing';
 
@@ -48,5 +48,25 @@ describe('rest switch and "Who rests instead?"', () => {
     const s = ok(restMother(changeMothers(newGame(T0), T0, [mother(0, { upkeep: 60 })]), 0, T0 + 1));
     expect(wakeNeedsChoice(s, 0, T0 + 2)).toBe(false);
     expect(states(ok(wakeMother(s, 0, T0 + 2)), T0 + 2)).toBe('napping');
+  });
+
+  it('a napping mother can be woken: a drinking mother rests in her place', () => {
+    const s = withMothers(7); // M5 and M6 nap
+    expect(canWake(s, 5, T0 + 1)).toBe(true);
+    expect(canWake(s, 0, T0 + 1)).toBe(false); // drinking
+    expect(wakeNeedsChoice(s, 5, T0 + 1)).toBe(true);
+    expect(wakeMother(s, 5, T0 + 1)).toEqual({ ok: false, error: 'Choose who rests instead.' });
+    expect(wakeMother(s, 5, T0 + 1, 6)).toEqual({ ok: false, error: 'Only a drinking mother can rest instead.' });
+    const w = ok(wakeMother(s, 5, T0 + 1, 2));
+    expect(states(w, T0 + 1)).toBe('drinking drinking resting drinking drinking drinking napping');
+    // Her choice sticks: later the same.
+    expect(states(w, T0 + 10 * HOUR)).toBe('drinking drinking resting drinking drinking drinking napping');
+  });
+
+  it("a napping mother with nobody drinking can't be woken (there's no cup to swap)", () => {
+    const s = changeMothers(newGame(T0), T0, [mother(0, { upkeep: 60 })]);
+    expect(states(s, T0)).toBe('napping');
+    expect(canWake(s, 0, T0 + 1)).toBe(false);
+    expect(wakeMother(s, 0, T0 + 1).ok).toBe(false);
   });
 });

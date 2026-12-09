@@ -1,5 +1,6 @@
 // B+ mothers' 💧/🌙 rest switch (plan 2026-12-09 step 5): rest a mother, or wake one, choosing
-// who rests instead when every seat is taken. Pure rules: `now` comes in as an argument.
+// who rests instead when every seat is taken. A napping mother can be woken too (layout pass L3,
+// KC 2026-12-09: "Wake her now · someone else rests instead"). Pure rules: `now` comes in as an argument.
 
 import { motherStates, drinkingUpkeep, mothersShare, seatOf, upkeepOf } from './drinking';
 import { changeMothers } from './mothers';
@@ -19,28 +20,34 @@ export function restMother(state: GameState, index: number, now: number): Result
 }
 
 /**
- * Does waking her need a choice of who rests instead? Yes when the drinking mothers leave no room
- * for her upkeep (and someone is drinking to swap with).
+ * Does waking her need a choice of who rests instead? Resting: yes when the drinking mothers leave
+ * no room for her upkeep. Napping: always (there was no room), so she can't be woken without one.
+ * Either way only if someone is drinking to swap with.
  */
 export function wakeNeedsChoice(state: GameState, index: number, now: number): boolean {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother?.resting) return false;
+  if (!mother) return false;
   const batch = wellBatch(s);
   const used = drinkingUpkeep(s.mothers!, batch);
+  if (!mother.resting) return used > 0 && motherStates(s.mothers!, batch)[index] === 'napping';
   return used > 0 && used + upkeepOf(mother) > mothersShare(batch) + 1e-9;
 }
 
+/** Can she be woken now: resting, or napping with someone drinking to take her place? */
+export const canWake = (state: GameState, index: number, now: number): boolean =>
+  !!state.mothers?.[index]?.resting || wakeNeedsChoice(state, index, now);
+
 /**
- * 💧 Wake a resting mother. With a free seat she drinks. With every seat taken, `restInstead`
- * (a drinking mother) goes to rest and the woken one takes her place in the seat line, so the
- * choice sticks until you change it.
+ * 💧 Wake a resting (or napping) mother. With a free seat she drinks. With every seat taken,
+ * `restInstead` (a drinking mother) goes to rest and the woken one takes her place in the seat
+ * line, so the choice sticks until you change it.
  */
 export function wakeMother(state: GameState, index: number, now: number, restInstead?: number): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
   if (!mother) return { ok: false, error: 'No mother there.' };
-  if (!mother.resting) return { ok: false, error: `${mother.name} is already awake.` };
+  if (!canWake(s, index, now)) return { ok: false, error: `${mother.name} is already awake.` };
   const mothers = s.mothers!.slice();
   if (!wakeNeedsChoice(s, index, now)) {
     mothers[index] = { ...mother, resting: false };
