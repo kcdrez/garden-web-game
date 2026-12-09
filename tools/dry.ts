@@ -5,9 +5,10 @@
 
 import { PLANTS, PLANT_IDS, type PlantId } from '../src/game/content';
 import {
-  buySeed, harvest, newGame, plant, plotBuildStatus, plotStatus, settle, freePlots, ownedPlots, unlockPlot, upgradeWell, waterAt, wellStatus,
-  type GameState,
+  buySeed, harvest, newGame, plant, plotBuildStatus, settle, freePlots, ownedPlots, unlockPlot, upgradeWell, waterAt,
+  wellStatus, type GameState,
 } from '../src/game/state';
+import { plotStatus } from '../src/game/growth';
 
 const PLAYERS = Number(process.argv[2] ?? 3000);
 const FIRST_SESSION_MS = 5 * 60_000;

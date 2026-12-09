@@ -25,21 +25,9 @@ import {
 } from './content';
 import { rollColour, type PlantColour, type Rng } from './colour';
 import { plantingBatch, syncPauses } from './drinking';
-
-export interface Plot {
-  plant: PlantId;
-  /** When it was planted, or for a fruit plant, when it was last picked. */
-  plantedAt: number;
-  /** Fruit plants and herbs: times picked so far (after the first, the regrow time applies). */
-  picks?: number;
-  /** Basil's help banked so far: extra growing time, counted up to `boostAt` (see `growthAt`). */
-  boostMs?: number;
-  boostAt?: number;
-  /** B+: the colour rolled at planting (radish and pumpkin only for now; see `rollColour`). */
-  colour?: PlantColour;
-  /** B+: set once the plant is asked to stay (see friends.ts). A friend can't be harvested out. */
-  friend?: Friend;
-}
+import { CORNERS, cornerTiles } from './corners';
+import { growthAt, plotStatus, type Plot } from './growth';
+import { honeyAt, plotBoost, waterCostAt } from './herbs';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -393,107 +381,6 @@ export function plotBuildStatus(state: GameState, now: number): PlotBuildStatus 
   }
   if (next && firstUnlockable(s) < 0) return { kind: 'idle', next: null, needsResearch: 'soil2' };
   return { kind: 'idle', next };
-}
-
-// ---------- Corners and herb pots ----------
-
-const ROWS = GARDEN.size / GARDEN.columns;
-/** Corners are numbered row by row on a (columns + 1) × (rows + 1) lattice. */
-export const CORNER_COLUMNS = GARDEN.columns + 1;
-export const CORNERS = CORNER_COLUMNS * (ROWS + 1);
-
-/** The plots a corner touches: 4 in the middle, 2 on an edge, 1 at an outer corner. */
-export function cornerTiles(corner: number): number[] {
-  const r = Math.floor(corner / CORNER_COLUMNS);
-  const c = corner % CORNER_COLUMNS;
-  const tiles: number[] = [];
-  for (const [tr, tc] of [[r - 1, c - 1], [r - 1, c], [r, c - 1], [r, c]]) {
-    if (tr >= 0 && tr < ROWS && tc >= 0 && tc < GARDEN.columns) tiles.push(tr * GARDEN.columns + tc);
-  }
-  return tiles;
-}
-
-/** The 4 corners of a plot. */
-export function tileCorners(tile: number): number[] {
-  const r = Math.floor(tile / GARDEN.columns);
-  const c = tile % GARDEN.columns;
-  return [r * CORNER_COLUMNS + c, r * CORNER_COLUMNS + c + 1, (r + 1) * CORNER_COLUMNS + c, (r + 1) * CORNER_COLUMNS + c + 1];
-}
-
-/** How long this plant takes from its last planting or pick. */
-const growTime = (plot: Plot) => {
-  const def = PLANTS[plot.plant];
-  return plot.picks && def.regrowMs ? def.regrowMs : def.growMs;
-};
-
-/** An herb helps from this time on (when it's fully grown), until it's picked or dug up. */
-export const herbFullAt = (herb: Plot) => herb.plantedAt + growTime(herb);
-
-/** Basil's help on a plot: from `from` on, it grows `factor` times as fast. */
-export type Boost = { from: number; factor: number } | null;
-
-/** The faster-growing help a plot gets from the pots on its corners (the same herb doesn't stack). */
-export function plotBoost(s: GameState, tile: number): Boost {
-  let best: Boost = null;
-  for (const corner of tileCorners(tile)) {
-    const herb = s.pots[corner]?.herb;
-    const factor = herb && PLANTS[herb.plant].helps?.faster;
-    if (!herb || !factor) continue;
-    const from = herbFullAt(herb);
-    if (!best || from < best.from || (from === best.from && factor > best.factor)) best = { from, factor };
-  }
-  return best;
-}
-
-/** The help a fully grown herb next to this plot gives right now (`water` or `honey`), or null. */
-export function herbHelp(s: GameState, tile: number, now: number, kind: 'water' | 'honey'): { factor: number; herb: PlantId } | null {
-  for (const corner of tileCorners(tile)) {
-    const herb = s.pots[corner]?.herb;
-    const factor = herb && PLANTS[herb.plant].helps?.[kind];
-    if (herb && factor && now >= herbFullAt(herb)) return { factor, herb: herb.plant };
-  }
-  return null;
-}
-
-/** Water to plant this here now (chives next to it: less). */
-export function waterCostAt(s: GameState, tile: number, plantId: PlantId, now: number): number {
-  const cost = PLANTS[plantId].waterCost;
-  const help = herbHelp(s, tile, now, 'water');
-  return help ? Math.max(1, Math.ceil(cost * help.factor)) : cost;
-}
-
-/** Honey a flower in this plot gives the bees if harvested now (mint next to it: more). */
-export function honeyAt(s: GameState, tile: number, plantId: PlantId, now: number): number {
-  const honey = PLANTS[plantId].honey ?? 0;
-  const help = herbHelp(s, tile, now, 'honey');
-  return help ? Math.ceil(honey * help.factor) : honey;
-}
-
-/** How much growing a plot has done by `t`, counting basil's help (in ms of normal growing). */
-function growthAt(plot: Plot, boost: Boost, t: number): number {
-  let g = Math.max(0, t - plot.plantedAt) + (plot.boostMs ?? 0);
-  if (boost) g += (boost.factor - 1) * Math.max(0, t - Math.max(plot.boostAt ?? plot.plantedAt, boost.from));
-  return g;
-}
-
-export type PlotStatus =
-  | { kind: 'empty' }
-  | { kind: 'growing'; plant: PlantId; progress: number; remainingMs: number; boosted: boolean }
-  | { kind: 'ready'; plant: PlantId };
-
-/** A plot's (or a pot's) state. Pass the boost from `plotBoost` for a plot next to basil. */
-export function plotStatus(plot: Plot | null, now: number, boost: Boost = null): PlotStatus {
-  if (!plot) return { kind: 'empty' };
-  const growMs = growTime(plot);
-  const grown = growthAt(plot, boost, now);
-  if (grown >= growMs) return { kind: 'ready', plant: plot.plant };
-  const left = growMs - grown;
-  let remainingMs = left;
-  if (boost) {
-    const until = Math.max(0, boost.from - now); // normal speed until the basil is fully grown
-    remainingMs = left <= until ? left : until + (left - until) / boost.factor;
-  }
-  return { kind: 'growing', plant: plot.plant, progress: grown / growMs, remainingMs: Math.ceil(remainingMs), boosted: !!boost && now >= boost.from };
 }
 
 /** A plot's state, with any help from herbs around it. */
