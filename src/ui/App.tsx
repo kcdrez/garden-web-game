@@ -21,8 +21,8 @@ import { useGame } from './useGame';
 import { useToast } from './useToast';
 
 export function App() {
-  const { toast, say } = useToast();
-  const { game, s, now, apply, give, reset, tick } = useGame(say);
+  const { toast, say, sayUndo } = useToast();
+  const { game, s, now, apply, give, reset, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() => startingUi(loadPlace() ?? 'well'));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
@@ -47,7 +47,7 @@ export function App() {
     savePace(p);
   };
   const startOver = () => {
-    if (!reset()) return;
+    reset();
     splash.forget();
     patchUi({ selectedSeed: 'radish', selectedPot: null, selected: null });
     say('Fresh garden!');

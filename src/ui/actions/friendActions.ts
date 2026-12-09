@@ -1,20 +1,18 @@
-import { PLANTS } from '../../game/content';
 import { collectGift, letItStay } from '../../game/friends';
 import { giftStatus } from '../../game/gifts';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
 import { gameNow } from '../../clock';
-import { giftMessage, graduateQuestion, letItStayQuestion, petalMessage } from './messages';
+import { giftMessage, petalMessage } from './messages';
 import type { ActionContext, FriendActions } from './types';
 
 export function friendActions({ game, pace, apply, patchUi }: ActionContext): FriendActions {
   return {
     letItStay: (plot) => {
-      const p = game.plots[plot];
-      if (!p || !confirm(letItStayQuestion(PLANTS[p.plant].name))) return;
+      // Acts at once with Undo (D31/#28), no "are you sure?".
       const r = letItStay(game, plot, gameNow(), pace);
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
-      if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '')) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
+      if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '', true)) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
     },
     collectGift: (plot) => {
       const p = game.plots[plot];
@@ -27,9 +25,9 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
     },
     graduate: (plot) => {
       const name = game.plots[plot]?.friend?.name;
-      if (!name || !confirm(graduateQuestion(name))) return;
-      // She appears in the Mothers place on the rail (it appears with the first graduation).
-      if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) patchUi({ selected: null });
+      if (!name) return;
+      // She appears in the Mothers place on the rail (it appears with the first graduation). Undo instead of asking.
+      if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`, true)) patchUi({ selected: null });
     },
   };
 }

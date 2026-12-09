@@ -1,22 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { settle } from '../game/settle';
 import type { GameState } from '../game/state';
 import { gameNow, resetClock } from '../clock';
 import type { DevGift } from './dev/DevPanel';
 import { clearGame, loadGame, saveGame } from '../storage';
 import type { Apply } from './actions/types';
-import type { Say } from './useToast';
+import type { Say, SayUndo } from './useToast';
 
 /**
  * The game and the time it's drawn at. `s` is the game with finished timers applied (and saved);
  * `apply` runs a rule; `tick` moves the time to now.
  */
-export function useGame(say: Say) {
+export function useGame(say: Say, sayUndo: SayUndo) {
   const [game, setGame] = useState<GameState>(() => loadGame(gameNow()));
   const [now, setNow] = useState(() => gameNow());
+  /** Counts the player's changes, so an Undo only applies while nothing else has changed since. */
+  const changes = useRef(0);
   const keep = (g: GameState) => {
     setGame(g);
     saveGame(g);
+  };
+  const change = (g: GameState) => {
+    changes.current++;
+    keep(g);
+  };
+
+  /** Put the game back as it was before an action, if nothing else changed since. */
+  const undoTo = (before: GameState, at: number) => () => {
+    if (changes.current !== at) return say('Too late to undo: the garden changed since.', 'error');
+    change(before);
+    setNow(gameNow());
   };
 
   // Apply finished timers (plot builds, well upgrades, research) so they're saved.
@@ -25,13 +38,14 @@ export function useGame(say: Say) {
     if (s !== game) keep(s);
   }, [s, game]);
 
-  /** Run a game rule now; on success keep the new state, else show why not. */
-  const apply: Apply = (run, success) => {
+  /** Run a game rule now; on success keep the new state (with Undo if `undoable`), else show why not. */
+  const apply: Apply = (run, success, undoable = false) => {
     const t = gameNow();
     const r = run(game, t);
     if (r.ok) {
-      keep(r.state);
-      say(success);
+      change(r.state);
+      if (undoable) sayUndo(success, undoTo(game, changes.current));
+      else say(success);
     } else {
       say(r.error, 'error');
     }
@@ -41,17 +55,16 @@ export function useGame(say: Say) {
 
   /** Dev: add coins and honey. */
   const give = ({ coins = 0, honey = 0, notes = 0 }: DevGift) =>
-    keep({ ...game, coins: game.coins + coins, honey: game.honey + honey, notes: game.notes + notes });
+    change({ ...game, coins: game.coins + coins, honey: game.honey + honey, notes: game.notes + notes });
 
-  /** Dev: erase the save and start over (after asking). Returns whether it did. */
+  /** Dev: erase the save and start over (the Reset dialog asked first). */
   const reset = () => {
-    if (!confirm('Start a new garden? This erases your save.')) return false;
     clearGame();
     resetClock();
     const t = gameNow();
+    changes.current++;
     setGame(loadGame(t));
     setNow(t);
-    return true;
   };
 
   return { game, s, now, apply, give, reset, tick: () => setNow(gameNow()) };

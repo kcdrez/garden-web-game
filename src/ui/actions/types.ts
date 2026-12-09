@@ -4,8 +4,11 @@ import type { Nudge } from '../callout/useNudge';
 import type { Resource } from '../header/labels';
 import type { Place, Selection, UiState } from '../uiState';
 
-/** Run a game rule now; on success keep (and save) the new state and toast `success`. */
-export type Apply = (run: (g: GameState, t: number) => Result, success: string) => boolean;
+/**
+ * Run a game rule now; on success keep (and save) the new state and toast `success`. `undoable`:
+ * the toast has ↩ Undo, which restores the state from before (instead of asking first, D31/#28).
+ */
+export type Apply = (run: (g: GameState, t: number) => Result, success: string, undoable?: boolean) => boolean;
 
 /** What every action module works with. Rebuilt each render, so it's never stale. */
 export interface ActionContext {

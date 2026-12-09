@@ -1,11 +1,25 @@
+import * as RadixToast from '@radix-ui/react-toast';
 import type { Toast as ToastMessage } from './useToast';
 
+/** How long a toast stays (style guide `--dur-toast`); it pauses while hovered or focused (F8 focuses it). */
+const TOAST_MS = 4000;
+
 /**
- * The message that fades out at the bottom; the key restarts the fade for each new one. The
- * status region is always there (screen readers only announce changes to a region they've seen).
+ * The message at the bottom (Radix Toast: a live region, pause on hover and focus, F8 to reach it
+ * by keyboard). A new message replaces the old one; an undoable action adds ↩ Undo (D31/#28).
  */
 export const Toast = ({ toast }: { toast: ToastMessage | null }) => (
-  <div role="status" className="toast-region">
-    {toast && <div key={toast.id} className={`toast ${toast.kind} show`}>{toast.text}</div>}
-  </div>
+  <RadixToast.Provider duration={TOAST_MS} swipeDirection="down" label="Garden messages">
+    {toast && (
+      <RadixToast.Root key={toast.id} className={`toast ${toast.kind}`} type={toast.kind === 'error' ? 'foreground' : 'background'}>
+        <RadixToast.Description>{toast.text}</RadixToast.Description>
+        {toast.undo && (
+          <RadixToast.Action altText="Undo" asChild>
+            <button className="toast-undo" data-action="undo" onClick={toast.undo}>↩ Undo</button>
+          </RadixToast.Action>
+        )}
+      </RadixToast.Root>
+    )}
+    <RadixToast.Viewport className="toast-viewport" />
+  </RadixToast.Provider>
 );

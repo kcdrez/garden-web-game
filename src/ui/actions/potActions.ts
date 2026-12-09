@@ -2,7 +2,7 @@ import { PLANTS, POT } from '../../game/content';
 import { seedComesBack } from '../../game/growth';
 import { pickHerb, placePot, plantHerb, removeHerb } from '../../game/pots';
 import { gameNow } from '../../clock';
-import { digUpHerbQuestion, harvestMessage } from './messages';
+import { dugUpMessage, harvestMessage } from './messages';
 import { coinsShortCallout } from './nudges';
 import type { ActionContext, PotActions } from './types';
 
@@ -30,8 +30,7 @@ export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): 
       const herb = corner === null ? null : game.pots[corner]?.herb;
       if (corner === null || !herb) return;
       const name = PLANTS[herb.plant].name;
-      if (!confirm(digUpHerbQuestion(name, seedComesBack(herb, gameNow())))) return;
-      apply((g, t) => removeHerb(g, corner, t), `Dug up the ${name}.`);
+      apply((g, t) => removeHerb(g, corner, t), dugUpMessage(name, seedComesBack(herb, gameNow())), true);
     },
     closePot: () => patchUi({ selectedPot: null }),
   };

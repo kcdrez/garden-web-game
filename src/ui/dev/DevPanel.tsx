@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BPLUS_PACE_CHOICES, type BPlusPace, type BPlusTimer } from '../../game/content';
 import { getSpeed, setSpeed, skip } from '../../clock';
 import { loadDevOpen, saveDevOpen } from '../../storage';
+import { ResetDialog } from './ResetDialog';
 
 const SPEEDS = [1, 60, 600];
 const SKIPS = [[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const;
@@ -48,7 +49,7 @@ export function DevPanel({ pace, onPace, onGive, onReset, onClock }: DevProps) {
         </>
       )}
       <div className="dev-foot">
-        {open && <button data-action="reset" className="danger" onClick={reset}>Reset game</button>}
+        {open && <ResetDialog onReset={reset} />}
         <button className="dev-toggle" data-action="dev-toggle" onClick={toggle}>🛠️ Dev {open ? '▾' : '▴'}</button>
       </div>
     </div>

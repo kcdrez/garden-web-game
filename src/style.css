@@ -112,8 +112,6 @@ button:disabled {
   cursor: not-allowed; background: var(--color-disabled-bg); color: var(--color-disabled-text);
   border: 2px dashed var(--color-border-strong); box-shadow: none;
 }
-button.selected { background: var(--color-primary-soft); font-weight: 800; }
-button.selected:hover:not(:disabled) { background: var(--color-primary-soft); }
 button.danger { color: var(--color-error); border-color: var(--color-error); box-shadow: 0 2px 0 var(--color-error); }
 button.danger:hover:not(:disabled) { background: var(--color-error-soft); }
 /* Buttons with a subline (style guide §4: primary, rose, wide). */
@@ -566,20 +564,40 @@ button.req-link:active:not(:disabled) { transform: none; }
 .shop-buttons { display: flex; gap: var(--space-2); justify-content: flex-end; }
 .shop-stats { grid-column: 1 / -1; white-space: nowrap; }
 
-/* ---------- Toast ---------- */
-.toast {
+/* ---------- Toast (Radix Toast): ink pill above the bottom edge; Undo is an accent button ---------- */
+.toast-viewport {
   position: fixed; left: 50%; bottom: var(--space-7); z-index: 50; transform: translateX(-50%);
-  padding: var(--space-4) var(--space-6); border-radius: var(--radius-pill); font-weight: 800; pointer-events: none;
-  background: var(--color-toast); color: var(--color-text-on-primary); opacity: 0; box-shadow: var(--shadow-toast);
+  margin: 0; padding: 0; list-style: none; outline: none; max-width: calc(100vw - 2 * var(--space-4));
 }
+.toast {
+  display: flex; align-items: center; gap: var(--space-5); min-height: 52px; padding: var(--space-1) var(--space-1) var(--space-1) 20px;
+  border-radius: var(--radius-pill); font-weight: 800; background: var(--color-toast); color: var(--color-text-on-primary); box-shadow: var(--shadow-toast);
+}
+.toast:not(:has(.toast-undo)) { padding-right: 20px; }
 .toast.error { background: var(--color-error); }
-/* [PLACEHOLDER: 2.6s kept from today; the guide's 4s toast comes with Undo] */
-.toast.show { animation: toast 2.6s var(--ease-out) forwards; }
-@keyframes toast {
-  0% { opacity: 0; transform: translate(-50%, 8px); }
-  8%, 75% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, 0); }
+.toast[data-state='open'] { animation: toast-in var(--dur-base) var(--ease-out); }
+.toast[data-state='closed'] { animation: fade-out var(--dur-base) ease-in forwards; }
+.toast[data-swipe='move'] { transform: translateY(var(--radix-toast-swipe-move-y)); }
+.toast[data-swipe='end'] { animation: fade-out var(--dur-base) ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(var(--space-4)); } to { opacity: 1; transform: none; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toast[data-state='open'] { animation-name: fade-in; } }
+button.toast-undo { flex: none; min-height: 44px; padding: 0 var(--space-6); border: none; border-radius: var(--radius-pill); box-shadow: none;
+  background: var(--color-accent); color: var(--color-text); font-weight: 800; }
+button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
+
+/* ---------- Dialog (Radix AlertDialog; only Reset): centred paper card over the scrim ---------- */
+.scrim { position: fixed; inset: 0; z-index: 60; background: var(--color-scrim); animation: fade-in var(--dur-base) ease-out; }
+.dialog {
+  position: fixed; left: 50%; top: 50%; z-index: 61; transform: translate(-50%, -50%); width: min(var(--pop-w), calc(100vw - 2 * var(--space-6)));
+  display: flex; flex-direction: column; gap: var(--space-5); padding: 20px;
+  background: var(--color-bg); border: var(--outline); border-radius: var(--radius-bed); box-shadow: var(--shadow-pop);
+  animation: fade-in var(--dur-base) ease-out;
 }
+.dialog-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: var(--leading-xl); font-weight: 800; }
+.dialog-text { margin: 0; }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: var(--space-4); }
+.dialog-buttons button { min-height: var(--control-h); padding: 0 var(--space-6); font-weight: 800; }
 
 /* ---------- Callout (R2): the tap answers right where you tapped ---------- */
 .callout {
@@ -620,6 +638,7 @@ button.callout-go:hover:not(:disabled) { background: var(--color-accent); filter
 .dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
 .dev-row .muted { min-width: 40px; }
 .dev-row button { padding: var(--space-1) var(--space-4); }
+.dev-row button.selected, .dev-row button.selected:hover:not(:disabled) { background: var(--color-primary-soft); font-weight: 800; }
 
 /* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: overlays
    are portalled to <body>. */

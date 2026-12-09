@@ -6,7 +6,7 @@ import { seedShortfall, seedUnlocked } from '../../game/seeds';
 import type { GameState } from '../../game/state';
 import { tankBatch } from '../../game/well';
 import { gameNow } from '../../clock';
-import { digUpQuestion, dugUpMessage, harvestMessage } from './messages';
+import { dugUpMessage, harvestMessage } from './messages';
 import { shortfallCallout } from './nudges';
 import type { ActionContext, GardenActions } from './types';
 
@@ -40,8 +40,7 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       if (!p) return;
       const name = PLANTS[p.plant].name;
       const seedBack = plotSeedComesBack(game, plot, gameNow());
-      if (!confirm(digUpQuestion(name, seedBack))) return;
-      if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack))) patchUi({ selected: null });
+      if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack), true)) patchUi({ selected: null });
     },
     unlockPlot: (plot) => apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot.'),
   };
