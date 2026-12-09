@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { GARDEN, PLANT_COLOURS, START } from './content';
 import { rollColour, wrapHue, type Rng } from './colour';
-import { buyAndPlant, newGame, plant, type GameState } from './state';
+import { newGame, type GameState } from './state';
 import { T0, ok } from './testing';
+import { buyAndPlant, plant } from './plots';
 
 /** Always returns the same number: 0 rolls each range's low end, 0.999… its high end. */
 const fixed = (x: number): Rng => () => x;

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { HIVE, PLANTS } from './content';
 import { buildHive, hiveStatus } from './hive';
-import { harvest, newGame, settle, type GameState } from './state';
+import { newGame, settle, type GameState } from './state';
 import { P, T0, ok, rich, ripe, toBees } from './testing';
 import { upgradeWell } from './well';
+import { harvest } from './harvest';
 
 const SUN_MS = PLANTS.sunflower.hiveMs!;
 const LAV_MS = PLANTS.lavender.hiveMs!;

@@ -2,7 +2,8 @@
 
 import { GARDEN, PLANTS, WELL_LEVELS, type PlantDef } from './content';
 import type { Rng } from './colour';
-import { harvest, newGame, type GameState, type Result } from './state';
+import { newGame, type GameState, type Result } from './state';
+import { harvest } from './harvest';
 
 /** A fixed start time for tests. */
 export const T0 = 1_000_000;

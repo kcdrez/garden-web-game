@@ -9,13 +9,15 @@
 // player leaves with timers running. Two policies compare the step-6 choice.
 
 import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, START, WELL_LEVELS, type PlantId } from '../src/game/content';
-import { harvest, newGame, plant, settle, type GameState, type Result } from '../src/game/state';
+import { newGame, settle, type GameState, type Result } from '../src/game/state';
 import { plotStatus } from '../src/game/growth';
 import { upgradeWell, waterAt, wellStatus } from '../src/game/well';
 import { researchStatus, startResearch } from '../src/game/research';
 import { buySeed, seedUnlocked } from '../src/game/seeds';
 import { buildHive, hiveStatus } from '../src/game/hive';
 import { plotBuildStatus, freePlots, ownedPlots, unlockPlot } from '../src/game/plotUnlocks';
+import { harvest } from '../src/game/harvest';
+import { plant } from '../src/game/plots';
 
 const THINK_MS = 2_000;
 const IDLE_LIMIT_MS = 60_000;

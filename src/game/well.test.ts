@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_BATCHES, WELL_LEVELS } from './content';
-import { newGame, plant, type GameState } from './state';
+import { newGame, type GameState } from './state';
 import { P, T0, ok, rich, tooBig } from './testing';
 import { upgradeWell, waterAt, wellStatus } from './well';
+import { plant } from './plots';
 
 const L0 = WELL_LEVELS[0];
 const L1 = WELL_LEVELS[1];

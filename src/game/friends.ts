@@ -25,9 +25,10 @@ import {
 import type { Rng } from './colour';
 import { pacedMs } from './pace';
 import { giftClock } from './drinking';
-import { changeMothers, settle, tileStatus, type Friend, type GameState, type Gift, type Mother, type Result } from './state';
+import { changeMothers, settle, type Friend, type GameState, type Gift, type Mother, type Result } from './state';
 import type { Plot } from './growth';
 import { waterAt } from './well';
+import { tileStatus } from './plots';
 
 /** Anyone who gives gifts (a friend in a plot or a mother): her odds come from these. */
 type Giver = Pick<Friend, 'personality' | 'gift'>;

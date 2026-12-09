@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { newGame, plant } from './state';
+import { newGame } from './state';
 import { isStuck } from './stuck';
 import { P, T0, ok } from './testing';
+import { plant } from './plots';
 
 describe('stuck detection', () => {
   it('is not stuck at the start, or while anything grows', () => {

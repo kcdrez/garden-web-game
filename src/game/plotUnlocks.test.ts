@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { GARDEN, PLOT_UNLOCKS } from './content';
 import { plotBuildStatus, unlockPlot } from './plotUnlocks';
 import { buySeed } from './seeds';
-import { newGame, plant, type GameState } from './state';
+import { newGame, type GameState } from './state';
 import { P, T0, ok, rich } from './testing';
+import { plant } from './plots';
 
 describe('plots', () => {
   it('builds plots one at a time for coins, over build time', () => {

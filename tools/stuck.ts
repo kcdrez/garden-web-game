@@ -3,13 +3,15 @@
 // Run: npm run stuck            (default 5000 runs × 150 actions)
 
 import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
-import { harvest, newGame, plant, removePlant, type GameState, type Result } from '../src/game/state';
+import { newGame, type GameState, type Result } from '../src/game/state';
 import { upgradeWell } from '../src/game/well';
 import { startResearch } from '../src/game/research';
 import { buySeed, sellSeed } from '../src/game/seeds';
 import { buildHive } from '../src/game/hive';
 import { ownedPlots, unlockPlot } from '../src/game/plotUnlocks';
 import { isStuck } from '../src/game/stuck';
+import { harvest } from '../src/game/harvest';
+import { plant, removePlant } from '../src/game/plots';
 
 const RUNS = Number(process.argv[2] ?? 5000);
 const ACTIONS = 150;

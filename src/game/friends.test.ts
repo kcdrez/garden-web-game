@@ -4,8 +4,10 @@ import {
   canBefriend, collectGift, collectMotherGift, fillPetal, fillPetalBlock, friendsUnlocked, friendStage, giftDetails, giftLabel, giftOdds,
   giftStatus, graduate, letItStay, oddsPercent, petalFilled, pickCurrency,
 } from './friends';
-import { harvest, newGame, removePlant, type GameState } from './state';
+import { newGame, type GameState } from './state';
 import { P, T0, ok, seq } from './testing';
+import { harvest } from './harvest';
+import { removePlant } from './plots';
 
 const PACE = BPLUS_PACE; // gifts ÷720: a 12 h gift ripens in 1 real minute
 const GIFT_MS = 60_000;

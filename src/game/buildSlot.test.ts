@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS, WELL_LEVELS } from './content';
 import { unlockPlot } from './plotUnlocks';
-import { newGame, plant, type GameState } from './state';
+import { newGame, type GameState } from './state';
 import { P, T0, ok, rich } from './testing';
 import { upgradeWell } from './well';
+import { plant } from './plots';
 
 const L0 = WELL_LEVELS[0];
 

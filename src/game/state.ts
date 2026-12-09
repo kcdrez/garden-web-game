@@ -8,29 +8,24 @@
 // functions: never call another rules module's function at module top level.
 
 import {
-  PLANTS,
   PLANT_IDS,
   GARDEN,
-  POT,
   START,
   BATCH_LEVELS,
-  researchName,
   WELL_LEVELS,
   type PersonalityId,
   type PetalId,
   type PlantId,
   type ResearchId,
 } from './content';
-import { rollColour, type PlantColour, type Rng } from './colour';
+import type { PlantColour } from './colour';
 import { syncPauses } from './drinking';
-import { CORNERS, cornerTiles } from './corners';
-import { growthAt, plotStatus, type Plot } from './growth';
-import { honeyAt, plotBoost, waterCostAt } from './herbs';
-import { isStuck } from './stuck';
+import { CORNERS } from './corners';
+import type { Plot } from './growth';
+import type { Pot } from './pots';
 import { plotBuildDoneAt } from './plotUnlocks';
-import { hiveBuildDoneAt, hiveCapacity, isFlower, runHive } from './hive';
-import { almanacOpen, hasResearched, researchDoneAt } from './research';
-import { buySeed } from './seeds';
+import { hiveBuildDoneAt, runHive } from './hive';
+import { researchDoneAt } from './research';
 import { rebaseWater, tankBatch, waterFor, wellBatch, wellUpgradeDoneAt } from './well';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
@@ -80,11 +75,6 @@ export interface Gift {
   roll: number;
   /** Petals filled for this gift (they steer and grow it, and clear when it ripens). */
   petals?: PetalId[];
-}
-
-/** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */
-export interface Pot {
-  herb: Plot | null;
 }
 
 export interface GameState {
@@ -202,206 +192,4 @@ export function settle(state: GameState, now: number): GameState {
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers
   // from before step 5 (they had no pauses): treated as drinking until now.
   return syncMothers(s, now);
-}
-
-// ---------- Reading state ----------
-
-/** A plot's state, with any help from herbs around it. */
-export const tileStatus = (s: GameState, tile: number, now: number) => plotStatus(s.plots[tile] ?? null, now, plotBoost(s, tile));
-
-/** Before a pot changes, write down the help its plots got so far, so it isn't lost or changed. */
-function bankBoosts(s: GameState, corner: number, now: number): GameState {
-  const plots = s.plots.slice();
-  for (const tile of cornerTiles(corner)) {
-    const plot = plots[tile];
-    if (!plot) continue;
-    const grown = growthAt(plot, plotBoost(s, tile), now);
-    plots[tile] = { ...plot, boostMs: grown - Math.max(0, now - plot.plantedAt), boostAt: now };
-  }
-  return { ...s, plots };
-}
-
-export function placePot(state: GameState, corner: number, now: number): Result {
-  const s = settle(state, now);
-  if (!hasResearched(s, 'herbs1')) return { ok: false, error: `Study ${researchName('herbs1')} first.` };
-  if (corner < 0 || corner >= CORNERS) return { ok: false, error: 'No such corner.' };
-  if (s.pots[corner]) return { ok: false, error: 'There is already a pot there.' };
-  if (s.coins < POT.cost) return { ok: false, error: 'Not enough coins.' };
-  const pots = s.pots.slice();
-  pots[corner] = { herb: null };
-  return { ok: true, state: { ...s, coins: s.coins - POT.cost, pots } };
-}
-
-/** Plant an herb in a pot: uses a seed you own, or buys one (like the seed bar on plots). */
-export function plantHerb(state: GameState, corner: number, plantId: PlantId, now: number): Result {
-  let s = settle(state, now);
-  const def = PLANTS[plantId];
-  const pot = s.pots[corner];
-  if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots.' };
-  if (!pot) return { ok: false, error: 'Place a pot there first.' };
-  if (pot.herb) return { ok: false, error: 'That pot already has an herb.' };
-  const info = waterFor(s.water, s.well, now, tankBatch(s));
-  if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost}).` };
-  if (s.seeds[plantId] < 1) {
-    const bought = buySeed(s, plantId, now);
-    if (!bought.ok) return bought;
-    s = bought.state;
-  }
-  s = bankBoosts(s, corner, now);
-  const pots = s.pots.slice();
-  pots[corner] = { herb: { plant: plantId, plantedAt: now } };
-  return {
-    ok: true,
-    state: { ...s, pots, water: rebaseWater(info, now, info.amount - def.waterCost), seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },
-  };
-}
-
-/** Pick a fully grown herb: sells cheap (or a few notes), and it stops helping until it grows back. */
-export function pickHerb(state: GameState, corner: number, now: number, use: 'sell' | 'notes' = 'sell'): Result {
-  const s0 = settle(state, now);
-  const herb = s0.pots[corner]?.herb;
-  if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there.' };
-  if (use === 'notes' && !almanacOpen(s0)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
-  const s = bankBoosts(s0, corner, now);
-  const pots = s.pots.slice();
-  pots[corner] = { herb: { plant: herb.plant, plantedAt: now, picks: (herb.picks ?? 0) + 1 } };
-  const harvested = { ...s.harvested, [herb.plant]: s.harvested[herb.plant] + 1 };
-  if (use === 'notes') return { ok: true, state: { ...s, pots, harvested, notes: s.notes + notesValue(herb.plant) } };
-  return { ok: true, state: { ...s, pots, harvested, coins: s.coins + harvestValue(herb.plant) } };
-}
-
-/** Dig an herb out of its pot (the pot stays). Same rule as plots: the seed back if it hasn't given anything yet. */
-export function removeHerb(state: GameState, corner: number, now: number): Result {
-  const s0 = settle(state, now);
-  const herb = s0.pots[corner]?.herb;
-  if (!herb) return { ok: false, error: 'That pot is empty.' };
-  const seedBack = !herb.picks && plotStatus(herb, now).kind !== 'ready';
-  const s = bankBoosts(s0, corner, now);
-  const pots = s.pots.slice();
-  pots[corner] = { herb: null };
-  const seeds = seedBack ? { ...s.seeds, [herb.plant]: s.seeds[herb.plant] + 1 } : s.seeds;
-  return { ok: true, state: { ...s, pots, seeds } };
-}
-
-// ---------- Actions ----------
-
-/** `rng` rolls the plant's colour (see `rollColour`); tests pass a fixed one. */
-export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
-  const s = settle(state, now);
-  const def = PLANTS[plantId];
-  if (def.kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
-  if (!s.owned[plotIndex]) return { ok: false, error: 'No such plot.' };
-  if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
-  if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
-  const info = waterFor(s.water, s.well, now, tankBatch(s));
-  const water = waterCostAt(s, plotIndex, plantId, now);
-  if (water > info.capacity) {
-    return { ok: false, error: `${def.name} needs ${water} water; your well only holds ${info.capacity}.` };
-  }
-  if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water}).` };
-
-  const plots = s.plots.slice();
-  const colour = rollColour(plantId, rng);
-  plots[plotIndex] = colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now };
-  return {
-    ok: true,
-    state: {
-      ...s,
-      water: rebaseWater(info, now, info.amount - water),
-      seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 },
-      plots,
-    },
-  };
-}
-
-/**
- * Plant from the seed bar: use a seed you own, or buy one and plant it in the same click (UI
- * decision, 2026-12-08). Nothing is bought if it can't be planted.
- */
-export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
-  const s = settle(state, now);
-  if (PLANTS[plantId].kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
-  if (s.seeds[plantId] > 0) return plant(s, plotIndex, plantId, now, rng);
-  const bought = buySeed(s, plantId, now);
-  if (!bought.ok) return bought;
-  return plant(bought.state, plotIndex, plantId, now, rng);
-}
-
-export type HarvestUse = 'sell' | 'bees' | 'notes';
-
-/**
- * Harvest a ready plot. Everything can be sold; a flower can go to the bees instead, if the hive
- * has room (choose on the plot, KC 2026-12-08; replaces the basket).
- */
-export function harvest(state: GameState, plotIndex: number, now: number, use: HarvestUse = 'sell'): Result {
-  const s = settle(state, now);
-  const status = tileStatus(s, plotIndex, now);
-  if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
-  if (s.plots[plotIndex]!.friend) return { ok: false, error: 'She is staying as a friend.' };
-
-  const def = PLANTS[status.plant];
-  const plots = s.plots.slice();
-  // A fruit plant stays and starts its next fruit; anything else leaves the plot empty.
-  plots[plotIndex] = def.kind === 'fruit' ? { plant: def.id, plantedAt: now, picks: (s.plots[plotIndex]!.picks ?? 0) + 1 } : null;
-  const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + 1 };
-  if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
-  if (use === 'notes') {
-    if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
-    // To the Almanac: notes worth the water it drank (KC). Coins buy seeds, so not the last ones.
-    const after: GameState = { ...s, plots, harvested, notes: s.notes + notesValue(def.id) };
-    if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
-    return { ok: true, state: after };
-  }
-
-  if (!isFlower(def.id)) return { ok: false, error: 'Bees only want flowers.' };
-  if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
-  if (hiveCapacity(s) - s.hive.queue.length < 1) return { ok: false, error: 'The hive is full.' };
-  const after: GameState = {
-    ...s,
-    plots,
-    harvested,
-    hive: {
-      ...s.hive,
-      queue: [...s.hive.queue, def.id],
-      extra: [...(s.hive.extra ?? s.hive.queue.map(() => 0)), honeyAt(s, plotIndex, def.id, now) - (def.honey ?? 0)],
-      since: s.hive.queue.length ? s.hive.since : now,
-    },
-  };
-  // Honey can't buy seeds, so don't let the last coins' worth go if that would leave you stuck.
-  if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
-  return { ok: true, state: after };
-}
-
-/**
- * 📖 Notes one harvest is worth in the Almanac: the water the plant drank (KC, 2026-12-08). Fruit
- * and herb picks: a third of it, since one planting gives many picks. [PLACEHOLDER]
- */
-export function notesValue(plantId: PlantId): number {
-  const def = PLANTS[plantId];
-  return def.regrowMs ? Math.max(1, Math.round(def.waterCost / 3)) : def.waterCost;
-}
-
-/** Coins one harvest of this plant is worth. */
-export function harvestValue(plantId: PlantId): number {
-  return PLANTS[plantId].sellPrice;
-}
-
-/** Dig up a fruit plant to free its plot. Nothing comes back (it can't be undone). */
-export function removePlant(state: GameState, plotIndex: number, now: number): Result {
-  const s = settle(state, now);
-  const plot = s.plots[plotIndex];
-  if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  if (plot.friend) return { ok: false, error: 'She is staying as a friend.' };
-  const ready = tileStatus(s, plotIndex, now).kind === 'ready';
-  const fruit = PLANTS[plot.plant].kind === 'fruit';
-  if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
-  // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
-  // the bag as a seed; the water is used up. A fruit plant that's been picked gives nothing back.
-  const seedBack = !ready && !plot.picks;
-  const plots = s.plots.slice();
-  plots[plotIndex] = null;
-  const seeds = seedBack ? { ...s.seeds, [plot.plant]: s.seeds[plot.plant] + 1 } : s.seeds;
-  const after = { ...s, plots, seeds };
-  if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
-  return { ok: true, state: after };
 }

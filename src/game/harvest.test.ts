@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { PLANTS, START } from './content';
+import { plotStatus } from './growth';
+import { harvest, notesValue } from './harvest';
+import { buyAndPlant, plant, removePlant } from './plots';
+import { newGame, type GameState } from './state';
+import { P, T0, ok, rich, ripe } from './testing';
+import { waterAt } from './well';
+
+describe('harvest', () => {
+  it('harvests only when ready, selling straight away', () => {
+    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    expect(harvest(s, P, T0 + 1).ok).toBe(false);
+    const h = ok(harvest(s, P, T0 + PLANTS.radish.growMs));
+    expect(h.plots[P]).toBeNull();
+    expect(h.coins).toBe(START.coins + PLANTS.radish.sellPrice);
+  });
+
+});
+
+describe('harvest: sell or give to the bees', () => {
+  it('sells anything for coins', () => {
+    for (const id of ['sunflower', 'carrot'] as const) {
+      const s = ok(harvest(ripe(newGame(T0), T0, id), P, T0));
+      expect(s.coins).toBe(newGame(T0).coins + PLANTS[id].sellPrice);
+      expect(s.harvested[id]).toBe(1);
+      expect(s.plots[P]).toBeNull();
+    }
+  });
+
+  it('needs a hive, and only flowers go to the bees', () => {
+    expect(harvest(ripe(newGame(T0), T0), P, T0, 'bees').ok).toBe(false);
+    const hived: GameState = { ...newGame(T0), hive: { built: true, buildStartedAt: null, queue: [], since: T0 } };
+    expect(harvest(ripe(hived, T0, 'carrot'), P, T0, 'bees').ok).toBe(false);
+    expect(harvest(ripe(hived, T0), P, T0, 'bees').ok).toBe(true);
+  });
+});
+
+describe('fruit plants', () => {
+  const F = PLANTS.strawberry;
+  const planted = (): GameState => ok(buyAndPlant({ ...rich(newGame(T0)), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
+
+  it('fruits after its first wait, stays after picking, and fruits again with no seed or water', () => {
+    let s = planted();
+    expect(plotStatus(s.plots[P], T0 + F.growMs - 1).kind).toBe('growing');
+    s = ok(harvest(s, P, T0 + F.growMs));
+    expect(s.coins).toBe(1000 - F.seedPrice + F.sellPrice);
+    expect(s.plots[P]).toMatchObject({ plant: 'strawberry', picks: 1 });
+    const water = waterAt(s, T0 + F.growMs).amount;
+    const t2 = T0 + F.growMs + F.regrowMs!;
+    expect(plotStatus(s.plots[P], t2 - 1).kind).toBe('growing');
+    s = ok(harvest(s, P, t2));
+    expect(s.coins).toBe(1000 - F.seedPrice + 2 * F.sellPrice);
+    expect(waterAt(s, t2).amount).toBeGreaterThanOrEqual(water); // picking costs no water
+  });
+
+  it('waits with one fruit ready (no pile-up while you are away)', () => {
+    const s = planted();
+    const late = T0 + F.growMs + 10 * F.regrowMs!;
+    const after = ok(harvest(s, P, late));
+    expect(after.coins).toBe(1000 - F.seedPrice + F.sellPrice);
+    expect(plotStatus(after.plots[P], late + 1).kind).toBe('growing');
+  });
+
+  it('can be dug up to free the plot, but not if that leaves you stuck', () => {
+    const picked = ok(harvest(planted(), P, T0 + F.growMs));
+    const freed = ok(removePlant(picked, P, T0 + F.growMs + 1));
+    expect(freed.plots[P]).toBeNull();
+    expect(freed.seeds[F.id]).toBe(picked.seeds[F.id]); // picked already: nothing back
+    const broke: GameState = { ...picked, coins: 0, seeds: { ...picked.seeds, radish: 0 } };
+    expect(removePlant(broke, P, T0 + F.growMs + 1).ok).toBe(false);
+  });
+});
+
+describe('📖 notes', () => {
+  it('a harvest can go to the Almanac: notes worth the water it drank (fruit picks: a third)', () => {
+    const fresh = ok(plant(rich(newGame(T0)), P, 'radish', T0));
+    expect(harvest(fresh, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // no beehive yet: Almanac closed
+    const s: GameState = { ...fresh, hive: { ...fresh.hive, built: true } };
+    const r = ok(harvest(s, P, T0 + PLANTS.radish.growMs, 'notes'));
+    expect(r.notes).toBe(PLANTS.radish.waterCost);
+    expect(r.coins).toBe(s.coins);
+    expect(notesValue('strawberry')).toBe(Math.max(1, Math.round(PLANTS.strawberry.waterCost / 3)));
+  });
+
+  it("won't take your last way to buy seeds", () => {
+    const planted = ok(plant(newGame(T0), P, 'radish', T0));
+    const broke: GameState = { ...planted, coins: 0, hive: { ...planted.hive, built: true } };
+    expect(harvest(broke, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false);
+  });
+});

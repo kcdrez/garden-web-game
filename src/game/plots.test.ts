@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { PLANTS } from './content';
+import { plotStatus } from './growth';
+import { buyAndPlant, plant, removePlant } from './plots';
+import { newGame, type GameState } from './state';
+import { P, T0, ok, rich, tooBig } from './testing';
+import { waterAt } from './well';
+
+describe('planting and growing', () => {
+  it('spends a seed and water, then grows over real time', () => {
+    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    expect(s.seeds.radish).toBe(0);
+    expect(waterAt(s, T0).amount).toBe(waterAt(newGame(T0), T0).amount - PLANTS.radish.waterCost);
+    expect(plotStatus(s.plots[P], T0 + PLANTS.radish.growMs / 2)).toMatchObject({ kind: 'growing', progress: 0.5 });
+    expect(plotStatus(s.plots[P], T0 + PLANTS.radish.growMs).kind).toBe('ready');
+  });
+
+  it('refuses occupied plots, missing seeds and missing water', () => {
+    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    expect(plant(s, P, 'radish', T0).ok).toBe(false);
+    const two = { ...s, owned: s.owned.map((o, i) => o || i === 0), seeds: { ...s.seeds, sunflower: 1 } };
+    expect(plant(two, 0, 'carrot', T0).ok).toBe(false);
+    expect(plant({ ...two, water: { amount: 0, updatedAt: T0 } }, 0, 'sunflower', T0).ok).toBe(false);
+  });
+
+  it.skipIf(!tooBig)('explains when a seed needs more water than the well can hold', () => {
+    const s: GameState = { ...newGame(T0), seeds: { ...newGame(T0).seeds, [tooBig!.id]: 1 } };
+    const r = plant(s, P, tooBig!.id, T0);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/only holds/);
+  });
+});
+
+describe('buy and plant', () => {
+  it('uses a seed you own, else buys one, and buys nothing if it cannot plant', () => {
+    const s0 = newGame(T0);
+    const owned = ok(buyAndPlant(s0, P, 'radish', T0));
+    expect(owned.seeds.radish).toBe(0);
+    expect(owned.coins).toBe(s0.coins);
+    const rich0 = { ...rich(s0), seeds: { ...s0.seeds, radish: 0 } };
+    const bought = ok(buyAndPlant(rich0, P, 'carrot', T0));
+    expect(bought.coins).toBe(1000 - PLANTS.carrot.seedPrice);
+    expect(bought.plots[P]?.plant).toBe('carrot');
+    const dry: GameState = { ...rich0, water: { amount: 0, updatedAt: T0 } };
+    const r = buyAndPlant(dry, P, 'carrot', T0);
+    expect(r.ok).toBe(false);
+    expect(buyAndPlant({ ...s0, coins: 0, seeds: { ...s0.seeds, radish: 0 } }, P, 'carrot', T0).ok).toBe(false);
+  });
+});
+
+describe('digging up a growing plant (cancel)', () => {
+  it('gives the seed back but not the water', () => {
+    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    const after = ok(removePlant(s, P, T0 + 1));
+    expect(after.plots[P]).toBeNull();
+    expect(after.seeds.radish).toBe(s.seeds.radish + 1);
+    expect(waterAt(after, T0 + 1)).toEqual(waterAt(s, T0 + 1));
+  });
+
+  it("won't dig up a ready crop (harvest it instead)", () => {
+    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    expect(removePlant(s, P, T0 + PLANTS.radish.growMs).ok).toBe(false);
+  });
+});
