@@ -2,40 +2,45 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (end of session, 2026-12-09)
+## ▶ Pick up here (end of long session, 2026-12-09)
 
 Everything below is committed and pushed (to `main`). Where things stand:
 - **Still built and playable:** the 2026-12-08 build (Almanac v2, React UI, save version 15).
-  Preview for phone testing: Claude publishes a private claude.ai page per change.
-- **Decided today, not built yet:**
-  - **D29 progression direction** (tech tree research): seed track + building knobs + research
-    with % boosts. Draft lists: `design/proposals/2026-12-09-tech-tree-research.md` Follow-up 3.
-  - **D30 UI direction: Option D "Storybook hybrid".** Style guide `design/ui/style-guide.md`;
-    mockups `design/ui/mockups/option-d-storybook-hybrid.html`.
-  - Harvest is a short-lived mode for 🪙/🍯/📖; seeding stays per plot (under D24).
-- **Overnight (2026-12-09):** the full tree with best-guess numbers is in
-  `design/progression/tech-tree.md`; the first sim report is `design/sim/2026-12-09-progression-pacing.md`
-  (milestones land late, short early levels leave slots idle, coins run away after week 1). KC to
-  pick which number changes the designer should try before building.
-- **First thing next time: build.** Order: (1) UI designer writes `src/theme.css` from the style
-  guide; (2) PM scopes the build (UI reskin to D, then the slice) into `design/backlog.md`;
-  (3) developer builds; UI designer spot-checks; tester runs one pass; Claude republishes the
-  preview.
-- **The slice** (Follow-up 3): well Wide mouth + Deep shaft, garden Field + Compost heap, hive
-  Boxes + Wildflower verge; research Soil chapter only; seed track for sunflower, lavender, corn,
-  cucumber (Relative → Trick, heirloom as a look). One builder slot.
-- **Open:** Yard as illustrated scene vs plain list until real art (Claude recommends the scene;
-  KC to answer); seeding cost (probably no honey, confirm by simulation); D desktop mockup;
-  crosses in solo (likely social only, undecided); #8 second builder slot after play.
-- **Festival clock (KC, 2026-12-09):** yearly returning festivals are OK, but on the real-world
-  calendar or an in-game clock? Undecided. (Real-world ties to real holidays and seasons; an
-  in-game year could be shorter so festivals come round more often.)
-- **Caps vs uncapped knobs (KC, 2026-12-09): OPEN** until the end game is designed. Draft split
-  (flat knobs uncapped OGame-style, natural limits and % boosts capped): `design/progression/caps-draft.md`.
-- **Queue C "One pin"** chosen (KC, 2026-12-09), pending a sim check.
+  Phone preview: Claude rebuilds and republishes the private claude.ai page "Garden (preview)".
+- **Current direction: B+ "plant friends"** (KC likes it; details being settled):
+  `design/proposals/2026-12-09-plant-friends-bplus.md` is the single up-to-date write-up (its
+  Discussion has every round of KC input, 2–11). In short: crops, shop and harvesting stay; any
+  plant can be asked to stay and become a named friend with a personality, wish petals and gifts
+  that wait; life stages; grown friends shape neighbouring plots; mothers graduate to a mother
+  garden and drink water passively (water is the limiter; player picks who naps); breeding with
+  personality and colour rolls (personalities have mechanical value, best per plant); random
+  one-roll gifts tilted by personality and petals, shown as a label with opt-in exact odds;
+  bonus seed drops; top bar stays 🪙 🍯 📖 💧 (currency-fatigue check).
+  **Priority (KC): mechanics and hooks first; pixel art / exact late dye is a nice-to-have.**
+- **Next steps (KC to choose when back):** (1) a simulator run on B+ core mechanics (water upkeep
+  vs runaway mothers, mother timelines, gift-odds droughts, whether befriending is ever always
+  right or wrong; sim questions are listed in the B+ file); (2) the smallest playable test on the
+  phone (radish + pumpkin friends, "let it stay", petals, random gifts with label/details, a mother
+  stage with the water line, colour at sprout, one hybrid). Simulator can run while the test is
+  built; the test is real code.
+- **On hold until B+ settles:** the UI reskin to D30 (theme.css, then build) and tuning the D29
+  tree from the sim reports. They still stand as direction; B+ may change what they must support.
+- **Earlier today (still valid as background):** D29 progression (seed track + building knobs +
+  research with % boosts; tree in `design/progression/tech-tree.md`); target audit
+  (`design/progression/target-audit.md`); sim reports in `design/sim/` (pacing + rerun); queue C
+  "One pin" chosen; currency roles 🪙 looks / 🍯 makes / 📖 knows
+  (`design/proposals/2026-12-09-queue-and-currencies.md`); D30 UI Option D (style guide approved).
+- **Open:** hybrid depth beyond level 2 (KC considering); mother-garden size cap (end-game
+  feature); exact dye scope (seeds only, probably); caps vs uncapped knobs (`caps-draft.md`, open
+  until the end game); festival clock (real-world vs in-game); Yard scene vs plain list; seeding
+  cost (probably no honey); D desktop mockup; #8 second builder slot.
+- **Ideas parked:** `design/progression/endgame-ideas.md` (terrain zones, hybrids, traits);
+  `design/monetization-ideas.md` (paid ideas logged, not vetoed; full pass later; only firm line:
+  no paying for random rolls).
+- **Team note:** project agents (`.claude/agents/`, including the new `simulator`) didn't load in
+  part of this session after a directory change; Claude ran general agents following those files.
 - **Older threads still open:** garden size long term (#12); D16 cancel for builds/research;
-  herbs 4–5 (thyme, dill); herbs weak early (#26); the sim doesn't model fruits, herbs or notes
-  (#25).
+  herbs weak early (#26); the built-game sim doesn't model fruits, herbs or notes (#25).
 
 ## Decided (from the brainstorm, 2026-12-07)
 - **W1:** cozy, friendly real-time garden game; browser first, maybe an app later.
