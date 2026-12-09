@@ -1,7 +1,7 @@
 // The derived words and checks the place panels show (Almanac chapters, shop rows).
 
 import {
-  CHAPTERS_WITH_MORE_LATER, PLANTS, RESEARCH, RESEARCH_IDS, researchName,
+  CHAPTERS_WITH_MORE_LATER, PLANTS, RESEARCH, RESEARCH_IDS,
   type ChapterId, type PlantId, type ResearchDef, type ResearchId,
 } from '../../game/content';
 import { harvestValue } from '../../game/harvest';
@@ -22,12 +22,11 @@ export function chapterProgress(s: GameState, chapter: ChapterId) {
 export const chapterDoneText = (chapter: ChapterId): string =>
   CHAPTERS_WITH_MORE_LATER.includes(chapter) ? 'More coming later' : 'All learned';
 
-/** The next level: `🔒 needs X + Y · → 2: unlocks · 1h` (the lock only while earlier levels are missing). */
-export function nextLevelText(s: GameState, def: ResearchDef, status: ResearchItemStatus): string {
-  const missing = def.after.filter((a) => !hasResearched(s, a));
-  const lock = status === 'locked' ? `🔒 needs ${missing.map(researchName).join(' + ')} · ` : '';
-  return `${lock}→ ${def.level}: ${def.unlocks} · ${formatDuration(def.durationMs)}`;
-}
+/** The earlier levels this one still waits for (shown as links while it's locked). */
+export const missingLevels = (s: GameState, def: ResearchDef): ResearchId[] => def.after.filter((a) => !hasResearched(s, a));
+
+/** The next level: `→ 2: unlocks · 1h`. */
+export const nextLevelText = (def: ResearchDef): string => `→ ${def.level}: ${def.unlocks} · ${formatDuration(def.durationMs)}`;
 
 /** `20 🍯 5 📖`. */
 export const researchCost = (def: ResearchDef): string => `${def.cost} 🍯${def.notes ? ` ${def.notes} 📖` : ''}`;
@@ -37,10 +36,10 @@ export function canStudy(s: GameState, def: ResearchDef, status: ResearchItemSta
   return status === 'available' && !studying && s.honey >= def.cost && s.notes >= def.notes;
 }
 
-/** Every seed shows; locked ones say what unlocks them. */
-export function lockHint(id: PlantId): string {
+/** The level that unlocks a seed, or null when it comes in a later Almanac chapter (or from the start). */
+export function seedUnlockLevel(id: PlantId): ResearchId | null {
   const u = PLANTS[id].unlock;
-  return u === 'almanac' ? '🔒 A later Almanac chapter' : `🔒 ${researchName(u as ResearchId)}`;
+  return u === 'almanac' || u === 'start' ? null : u;
 }
 
 /** A shop row's numbers: water, time, sale (or honey and its hive time), regrow, too big for the well. */

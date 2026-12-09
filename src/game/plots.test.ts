@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from './content';
 import { plotStatus } from './growth';
-import { buyAndPlant, plant, plotSeedComesBack, removePlant } from './plots';
+import { buyAndPlant, plant, plantShortfall, plotSeedComesBack, removePlant } from './plots';
 import { placePot, plantHerb } from './pots';
 import { newGame, type GameState } from './state';
 import { P, T0, herbal, ok, rich, tooBig } from './testing';
@@ -77,5 +77,28 @@ describe('does digging up give the seed back?', () => {
     expect(plotSeedComesBack(planted, P, at)).toBe(false);
     expect(plotSeedComesBack(planted, P, basilFull + 1)).toBe(true);
     expect(plotSeedComesBack(planted, 0, at)).toBe(false); // nothing planted there
+  });
+});
+
+describe('plant shortfall (what a tap on a plot is missing)', () => {
+  it('is nothing when the seed is yours and the water is there', () => {
+    expect(plantShortfall(newGame(T0), P, 'radish', T0)).toBeNull();
+  });
+
+  it('counts the coins missing to buy the seed', () => {
+    const s: GameState = { ...newGame(T0), coins: 3 };
+    expect(plantShortfall(s, P, 'carrot', T0)).toEqual({ kind: 'coins', missing: PLANTS.carrot.seedPrice - 3 });
+  });
+
+  it('counts the water missing, and when the next batch comes', () => {
+    const s: GameState = { ...rich(newGame(T0)), water: { amount: 0, updatedAt: T0 } };
+    const r = plantShortfall(s, P, 'carrot', T0);
+    expect(r).toMatchObject({ kind: 'water', missing: PLANTS.carrot.waterCost });
+    expect(r?.kind === 'water' && r.nextInMs).toBeGreaterThan(0);
+  });
+
+  it.skipIf(!tooBig)('says when the well is too small for it', () => {
+    const s: GameState = { ...rich(newGame(T0)), seeds: { ...newGame(T0).seeds, [tooBig!.id]: 1 } };
+    expect(plantShortfall(s, P, tooBig!.id, T0)).toMatchObject({ kind: 'well', needs: tooBig!.waterCost });
   });
 });

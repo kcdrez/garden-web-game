@@ -5,7 +5,7 @@ import { PLANTS, type PlantId } from './content';
 import { rollColour, type Rng } from './colour';
 import { plotStatus, seedComesBack } from './growth';
 import { plotBoost, waterCostAt } from './herbs';
-import { buySeed } from './seeds';
+import { buySeed, seedCoinsShort, type SeedShortfall } from './seeds';
 import type { GameState, Result } from './state';
 import { isStuck } from './stuck';
 import { rebaseWater, tankBatch, waterFor } from './well';
@@ -18,6 +18,21 @@ export const tileStatus = (s: GameState, tile: number, now: number) => plotStatu
 export function plotSeedComesBack(s: GameState, plotIndex: number, now: number): boolean {
   const plot = s.plots[plotIndex];
   return !!plot && seedComesBack(plot, now, plotBoost(s, plotIndex));
+}
+
+/** Why planting this seed here can't happen yet, as something to show: coins or water missing, or a well too small. */
+export type PlantShortfall = SeedShortfall | { kind: 'water'; missing: number; nextInMs: number | null };
+
+/** What planting `plantId` on this plot is short of (buying the seed first if needed), or null when it can be planted. */
+export function plantShortfall(state: GameState, plotIndex: number, plantId: PlantId, now: number): PlantShortfall | null {
+  const s = settle(state, now);
+  const coins = seedCoinsShort(s, plantId);
+  if (coins > 0) return { kind: 'coins', missing: coins };
+  const info = waterFor(s.water, s.well, now, tankBatch(s));
+  const water = waterCostAt(s, plotIndex, plantId, now);
+  if (water > info.capacity) return { kind: 'well', needs: water, capacity: info.capacity };
+  if (info.amount < water) return { kind: 'water', missing: Math.ceil(water - info.amount), nextInMs: info.nextInMs };
+  return null;
 }
 
 /** `rng` rolls the plant's colour (see `rollColour`); tests pass a fixed one. */

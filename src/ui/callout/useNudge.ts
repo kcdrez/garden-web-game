@@ -14,7 +14,7 @@ function markNudged(target: Element) {
 
 /**
  * Every tap answers where you tapped (R2 #14/#15): `explain` shows a callout; `nudge` also marks the
- * target and pulses the missing currency.
+ * target and pulses the missing currency; `pulseResource` pulses one alone.
  */
 export function useNudge() {
   const callout = useCallout();
@@ -29,5 +29,5 @@ export function useNudge() {
     callout.show(target, info);
     if (short) pulseResource(short);
   };
-  return { shown: callout.shown, pulse, explain: callout.show, nudge, hide };
+  return { shown: callout.shown, pulse, pulseResource, explain: callout.show, nudge, hide };
 }

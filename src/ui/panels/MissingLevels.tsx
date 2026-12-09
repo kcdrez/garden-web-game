@@ -1,0 +1,11 @@
+import { Fragment } from 'react';
+import type { ResearchId } from '../../game/content';
+import type { Actions } from '../actions/types';
+import { ResearchLink } from '../common/ResearchLink';
+
+/** `🔒 needs 🌱 Soil 2 + 🐝 Bees 1 · `: each level a link that makes its chapter glow (R2 #16). */
+export const MissingLevels = ({ ids, actions }: { ids: ResearchId[]; actions: Actions }) => (
+  <>
+    🔒 needs {ids.map((id, i) => <Fragment key={id}>{i > 0 && ' + '}<ResearchLink id={id} actions={actions} /></Fragment>)} ·{' '}
+  </>
+);

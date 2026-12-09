@@ -1,7 +1,6 @@
 import { PLANTS, PLANT_IDS, type PlantKind } from '../../game/content';
-import { seedUnlocked } from '../../game/seeds';
+import { seedShortfall, seedUnlocked } from '../../game/seeds';
 import type { GameState } from '../../game/state';
-import { waterAt } from '../../game/well';
 import { KindTabs } from '../common/KindTabs';
 import type { ViewProps } from '../viewProps';
 import { SeedChip } from './SeedChip';
@@ -12,13 +11,12 @@ const seedsOf = (s: GameState, kind: PlantKind) =>
 
 /** Pick a seed, then tap a plot (buys one if you have none). */
 export function SeedBar({ s, now, ui, actions }: ViewProps) {
-  const wellCapacity = waterAt(s, now).capacity;
   return (
     <div className="seed-row">
       <KindTabs ui={ui} actions={actions} />
       <div className="seeds">
         {seedsOf(s, ui.kind).map((id) => (
-          <SeedChip key={id} s={s} id={id} selected={id === ui.selectedSeed} wellCapacity={wellCapacity} onSelect={actions.selectSeed} />
+          <SeedChip key={id} s={s} id={id} selected={id === ui.selectedSeed} short={seedShortfall(s, id, now)} onSelect={actions.selectSeed} />
         ))}
       </div>
     </div>

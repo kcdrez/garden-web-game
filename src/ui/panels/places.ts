@@ -27,7 +27,7 @@ function wellLine(s: GameState, now: number): string {
 function hiveLine(hive: HiveStatus): string {
   switch (hive.kind) {
     case 'locked':
-      return '🔒 Locked';
+      return 'Opens soon';
     case 'available':
       return 'Ready to build';
     case 'building':
@@ -39,7 +39,7 @@ function hiveLine(hive: HiveStatus): string {
 
 /** The Almanac: locked, studying (time left), or free to study. */
 function almanacLine(s: GameState, now: number): string {
-  if (!almanacOpen(s)) return '🔒 Locked';
+  if (!almanacOpen(s)) return 'Opens soon';
   const cur = researchStatus(s, now).current;
   return cur ? `Studying · ${formatDuration(cur.remainingMs)}` : 'Study free';
 }

@@ -122,6 +122,7 @@ button.primary {
   background: var(--color-primary); color: var(--color-text-on-primary); box-shadow: var(--lift); font-weight: 800; line-height: 1.15;
 }
 button.primary:hover:not(:disabled) { background: var(--color-primary-pressed); }
+button.primary:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); box-shadow: none; }
 button.primary.friend { background: var(--color-friend); }
 button.primary.friend:hover:not(:disabled) { background: var(--color-friend); filter: brightness(.92); }
 button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
@@ -205,19 +206,24 @@ button.plot:hover:not(:disabled) { background-color: var(--color-soil); border-c
 button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
 button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
 
-/* Locked tiles (until the R2 clear / meadow pass). */
-.plot.locked { background: var(--color-surface-sunken); border-style: dashed; border-color: var(--color-border-strong); color: var(--color-text); box-shadow: none; }
+/* Land you don't own yet (R2): grass-dark meadow, dashed wood-dark edge. A plot to clear shows a
+   🪨 and its price; research-locked land is one fenced meadow with one sign. */
+.plot.locked { grid-template-rows: 1fr auto; background: var(--color-grass-dark); border: 2px dashed var(--color-wood-dark); box-shadow: none; color: var(--color-text); }
+.plot.locked .bar { background: var(--color-surface-sunken); }
 .plot.locked .bar-fill { background: var(--color-primary); }
-.plot.locked.later, .plot.locked.fenced { background: var(--color-disabled-bg); border-color: var(--color-border-strong); }
-/* Dim locked tiles by fading their contents, not the tile: a faded tile would trap its tooltip under the tiles after it. */
-.plot.locked.later > *:not(:hover) { opacity: 0.55; }
-.plot.locked.fenced { border-style: dotted; }
-.plot.locked.fenced > * { opacity: 0.5; }
-.plot.locked.fenced .plot-label { font-size: var(--text-xs); }
-.plot.locked:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
-button.plot.locked:hover:not(:disabled) { background-color: var(--color-surface-sunken); border-color: var(--color-outline); }
-.fence { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 4px; margin-left: -2px;
-  background: repeating-linear-gradient(to bottom, var(--color-wood-dark) 0 10px, transparent 10px 16px); border-radius: var(--radius-pill); pointer-events: none; }
+.plot.locked.later > * { opacity: .55; }
+.plot-icon.rock { font-size: calc(var(--icon-plot-glyph) * .65); }
+button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); border-color: var(--color-outline); }
+.tag.dash { border-style: dashed; }
+.tag.warn { color: var(--color-warning); }
+.meadow {
+  position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);
+  border: 2px dashed var(--color-wood-dark); border-radius: var(--radius-lg); box-shadow: none; color: var(--color-text);
+  background: repeating-linear-gradient(90deg, transparent 0 22px, rgb(110 69 35 / .28) 22px 26px), var(--color-grass-dark);
+}
+.meadow:hover:not(:disabled) { background-color: var(--color-grass-dark); border-color: var(--color-outline); }
+.meadow:active:not(:disabled) { transform: none; }
+.meadow-icon { font-size: calc(var(--icon-plot-glyph) * .6); line-height: 1; }
 
 /* ---------- Corner marks on a tile (layout pass L3) ---------- */
 .corner-pill {
@@ -274,6 +280,7 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
   .corner-pill.graduate { left: var(--space-2); }
   .petal-mark { width: 22px; height: 22px; top: var(--space-2); left: var(--space-2); font-size: var(--text-xs); }
   .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
+  .plot.locked .tag { max-width: none; padding: 1px var(--space-2); }
 }
 
 /* ---------- Herb pots on plot corners (38px, style guide §4) ---------- */
@@ -287,7 +294,7 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 .pot.full, .pot.full:hover:not(:disabled) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
 .pot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
 .pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
-.pot-spot:disabled { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
+.pot-spot[aria-disabled='true'] { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
 .pot-info { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
   padding: var(--space-4) var(--space-5); background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm); }
 @media (max-width: 759px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
@@ -330,11 +337,23 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 }
 .packet:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
 .packet.selected, .packet.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); }
-.packet.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
+.packet.dim, .packet.dim:hover:not(:disabled) { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
 .packet.dim .price { color: var(--color-disabled-text); }
+/* "Saving for" (R2 #14): unlocked but you can't pay yet. Dashed, warning price, a coin line that fills as you save. */
+.packet.saving, .packet.saving:hover:not(:disabled) { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+.packet.saving .price { color: var(--color-warning); }
+.save-line { position: absolute; left: 10px; right: 10px; bottom: 7px; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
 .packet .price { color: var(--color-text); }
+
+/* ---------- The nudge (R2 #14/#15): a "not yet" tap marks what you tapped: ring + a short shake ---------- */
+/* For its moment the ring wins over every state's own edge or drop (hence !important, the only one). */
+[data-nudged] { box-shadow: var(--nudge-ring) !important; z-index: 3; animation: nudge-shake var(--dur-nudge) ease-out; }
+.packet[data-nudged], .pot-spot[data-nudged] { background: var(--color-warning-soft); }
+@keyframes nudge-shake { 0%, 100% { translate: 0; } 20%, 60% { translate: -3px; } 40%, 80% { translate: 3px; } }
+@media (prefers-reduced-motion: reduce) { [data-nudged] { animation: none; } }
 
 /* ---------- Seed kind sub-tabs ---------- */
 .kinds { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); }
@@ -380,6 +399,8 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
   background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
 }
 .details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
+.details-box.warn { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
+.bar.wide.save .bar-fill { background: var(--color-accent-text); }
 .details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text-muted); }
 .details-box.friend h4 { color: var(--color-text); }
 .details-box .muted { font-size: var(--text-sm); }
@@ -471,7 +492,9 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
   display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1;
 }
 .place .place-icon { grid-row: 1 / 3; }
-.place.locked .place-icon { border-style: dashed; filter: grayscale(1); }
+/* Not open yet (R2 "later"): dashed icon, muted name; it still opens to say how to unlock it. */
+.place.later .place-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
+.place.later .place-name { color: var(--color-text-muted); }
 .place-name { align-self: end; font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
 .place-status { align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted); }
 .tint-well { background: var(--color-water-soft); }
@@ -507,6 +530,17 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .row.locked { opacity: 0.5; font-size: var(--text-sm); }
 .row button, .shop-buttons button { min-height: var(--control-h); }
 .unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
+/* A requirement link pointed here (R2 #16): the chapter glows once. */
+.row.glow { animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md); }
+@keyframes glow { 0%, 60% { background: var(--color-accent-soft); box-shadow: 0 0 0 3px var(--color-accent); } 100% { background: transparent; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { @keyframes glow { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: none; } } }
+/* A requirement ("🌿 Herbs 1") is a link to the Almanac (R2 #16): inline in its sentence. */
+button.req-link {
+  display: inline; padding: 0; border: none; border-radius: var(--radius-sm); background: none; box-shadow: none;
+  color: var(--color-primary-pressed); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+}
+button.req-link:hover:not(:disabled) { background: var(--color-primary-soft); }
+button.req-link:active:not(:disabled) { transform: none; }
 
 /* ---------- Hive ---------- */
 .hive { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }

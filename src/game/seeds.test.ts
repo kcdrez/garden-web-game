@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_LEVELS } from './content';
-import { buySeed, canGetSeed, sellSeed } from './seeds';
+import { buySeed, canGetSeed, seedCoinsShort, seedShortfall, sellSeed } from './seeds';
 import { newGame } from './state';
 import { T0, ok, rich } from './testing';
 
@@ -42,5 +42,27 @@ describe('capacity gate at the shop', () => {
     expect(canGetSeed({ ...s, seeds: { ...s.seeds, sunflower: 1 } }, 'sunflower', cap)).toBe(true);
     expect(canGetSeed(rich(s), 'sunflower', cap)).toBe(true);
     expect(canGetSeed(rich(s), 'sunflower', PLANTS.sunflower.waterCost - 1)).toBe(false);
+  });
+});
+
+describe('saving for a seed', () => {
+  it('counts the coins still missing, and nothing for a seed you own', () => {
+    const s = { ...newGame(T0), coins: 3 };
+    expect(seedCoinsShort(s, 'carrot')).toBe(PLANTS.carrot.seedPrice - 3);
+    expect(seedCoinsShort(s, 'radish')).toBe(0);
+    expect(seedCoinsShort(rich(s), 'carrot')).toBe(0);
+  });
+});
+
+describe('seed shortfall (what a tap on a packet is missing)', () => {
+  it('is coins first, nothing for a seed you own', () => {
+    const s = { ...newGame(T0), coins: 3 };
+    expect(seedShortfall(s, 'carrot', T0)).toEqual({ kind: 'coins', missing: PLANTS.carrot.seedPrice - 3 });
+    expect(seedShortfall(s, 'radish', T0)).toBeNull();
+    expect(seedShortfall(rich(s), 'carrot', T0)).toBeNull();
+  });
+
+  it.skipIf(!tooBigBuyable)('says when the well is too small', () => {
+    expect(seedShortfall(rich(newGame(T0)), tooBigBuyable!.id, T0)).toMatchObject({ kind: 'well', needs: tooBigBuyable!.waterCost });
   });
 });

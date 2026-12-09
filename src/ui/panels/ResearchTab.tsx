@@ -5,16 +5,18 @@ import { Row } from '../common/Row';
 import { formatDuration } from '../format';
 import type { ViewProps } from '../viewProps';
 import { ChapterRow } from './ChapterRow';
+import { useGlowScroll } from './useGlowScroll';
 
 /**
  * The Almanac (research v2): one row per chapter with its level and the next level's unlock, cost
  * and time. The choice is which chapter to raise next; one at a time.
  */
-export function ResearchTab({ s, now, actions }: ViewProps) {
+export function ResearchTab({ s, now, ui, actions }: ViewProps) {
   const research = researchStatus(s, now);
   const cur = research.current;
+  const glowAt = useGlowScroll(ui.glow?.n);
   return (
-    <>
+    <div ref={glowAt}>
       {cur && (
         <Row>
           <span className="stack">Studying {researchName(cur.id)}: {RESEARCH[cur.id].unlocks}
@@ -22,7 +24,11 @@ export function ResearchTab({ s, now, actions }: ViewProps) {
           </span>
         </Row>
       )}
-      {CHAPTER_IDS.map((ch) => <ChapterRow key={ch} s={s} chapter={ch} research={research} actions={actions} />)}
-    </>
+      {CHAPTER_IDS.map((ch) => {
+        const glow = ui.glow?.chapter === ch;
+        // A new glow remounts the row, so its one-time animation plays again.
+        return <ChapterRow key={glow ? `${ch}-${ui.glow!.n}` : ch} s={s} chapter={ch} research={research} actions={actions} glow={glow} />;
+      })}
+    </div>
   );
 }

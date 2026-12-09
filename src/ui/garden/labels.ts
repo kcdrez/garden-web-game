@@ -1,11 +1,9 @@
 // Words and small derived values for the garden views.
 
-import { PLANTS, researchName, type PlantDef, type PlantId } from '../../game/content';
+import type { CSSProperties } from 'react';
+import { GARDEN, PLANTS, type PlantDef, type PlantId } from '../../game/content';
+import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
-
-/** The herb seed info before Herb lore. */
-export const HERBS_LOCKED_TEXT =
-  `🔒 Study ${researchName('herbs1')} in the Almanac for herb pots: herbs on plot corners that help the plots around them.`;
 
 /** An empty plot's tag: `Plant 🥕`, with chives' water `· 3 💧` (herbs go in pots, so nothing). */
 export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
@@ -37,3 +35,29 @@ export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing 
 /** Dig up's subline: what comes back (KC, 2026-12-08, option B). */
 export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'the seed comes back, not the water' : DIG_UP_NOTHING_BACK);
 export const DIG_UP_NOTHING_BACK = 'frees the plot · nothing comes back';
+
+/** A packet's classes: selected; "saving for" (coins short) or dim (the well is too small). */
+export function packetClass(selected: boolean, short: SeedShortfall | null): string {
+  const state = short?.kind === 'coins' ? ' saving' : short ? ' dim' : '';
+  return `packet${selected ? ' selected' : ''}${state}`;
+}
+
+/** How far you've saved toward a price, as a CSS width (`60.0%`). */
+export const savedShare = (have: number, price: number): string => `${Math.min(100, (have / price) * 100).toFixed(1)}%`;
+
+/** Where the locked meadow sits on the bed: the columns of the area 🌱 Soil 2 opens, every row. */
+export function meadowArea(): CSSProperties {
+  const cols = Array.from({ length: GARDEN.columns }, (_, c) => c).filter((c) => GARDEN.areaOf(c) !== 0);
+  const rows = GARDEN.size / GARDEN.columns;
+  return { gridColumn: `${cols[0] + 1} / ${cols[cols.length - 1] + 2}`, gridRow: `1 / span ${rows}` };
+}
+
+/** The Clear plot button's subline: why not (`Need 88 more 🪙`, `Builder busy · 12m`), else its cost and time. */
+export function clearButtonSub(short: number, busyMs: number | null, cost: number, buildMs: number): string {
+  if (short > 0) return `Need ${short} more 🪙`;
+  if (busyMs !== null) return `Builder busy · ${formatDuration(busyMs)}`;
+  return `${cost} 🪙 · ${formatDuration(buildMs)}`;
+}
+
+/** A plot to clear's tag: `Clear · 500 🪙`, with 🔨 while the builder is busy. */
+export const clearTagText = (cost: number, busy: boolean): string => `${busy ? '🔨 ' : ''}Clear · ${cost} 🪙`;

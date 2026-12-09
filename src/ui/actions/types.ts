@@ -1,6 +1,7 @@
 import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
 import type { GameState, Result } from '../../game/state';
 import type { Nudge } from '../callout/useNudge';
+import type { Resource } from '../header/labels';
 import type { Place, Selection, UiState } from '../uiState';
 
 /** Run a game rule now; on success keep (and save) the new state and toast `success`. */
@@ -15,22 +16,26 @@ export interface ActionContext {
   patchUi(p: Partial<UiState>): void;
   /** Answer a "not yet" tap right where it was (callout + the missing currency pulses). */
   nudge: Nudge;
+  /** Pulse a currency in the top bar once (you're short of it). */
+  pulse(r: Resource): void;
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
 export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions;
 
 export interface GardenActions {
-  selectSeed(id: PlantId): void;
+  /** Pick a seed; one you can't get yet answers at `at` instead. */
+  selectSeed(id: PlantId, at: Element): void;
   setKind(kind: PlantKind): void;
-  plant(plot: number): void;
+  /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */
+  plant(plot: number, at: Element): void;
   harvest(plot: number, use: 'sell' | 'bees' | 'notes'): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
 }
 
 export interface PotActions {
-  placePot(corner: number): void;
+  placePot(corner: number, at: Element): void;
   tapPot(corner: number): void;
   pickHerb(use: 'sell' | 'notes'): void;
   removeHerb(): void;
@@ -61,9 +66,15 @@ export interface PanelActions {
   buildHive(): void;
   upgradeWell(): void;
   setPlace(place: Place): void;
+  /** Go to the Almanac and make this level's chapter glow (a requirement link, R2 #16). */
+  showResearch(id: ResearchId): void;
+  /** Something research opens was tapped: say which level, with a shortcut to the Almanac. */
+  explainResearch(id: ResearchId, at: Element): void;
 }
 
 export interface DetailsActions {
   /** Open (or close) a tile's details popover. */
   showDetails(at: Selection['at'], index: number, open: boolean): void;
+  /** Open (or close) a plot-to-clear's details; opening one you can't pay for pulses the coins. */
+  showClearDetails(index: number, open: boolean, coinsShort: boolean): void;
 }

@@ -37,7 +37,7 @@ export function App() {
 
   const splash = useWellSplash(s, now, say);
 
-  const ctx: ActionContext = { game, ui, pace, apply, patchUi, nudge: nudge.nudge };
+  const ctx: ActionContext = { game, ui, pace, apply, patchUi, nudge: nudge.nudge, pulse: nudge.pulseResource };
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx),
   };

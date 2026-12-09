@@ -2,7 +2,8 @@ import { PLANTS, type PlantId } from '../../game/content';
 import { seedUnlocked } from '../../game/seeds';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
-import { lockHint, shopStatsText } from './labels';
+import { ResearchLink } from '../common/ResearchLink';
+import { seedUnlockLevel, shopStatsText } from './labels';
 
 /** One seed in the shop: locked (what unlocks it), or buy / return with its numbers. */
 export function ShopRow({ s, id, wellCapacity, actions }: { s: GameState; id: PlantId; wellCapacity: number; actions: Actions }) {
@@ -13,7 +14,7 @@ export function ShopRow({ s, id, wellCapacity, actions }: { s: GameState; id: Pl
       <div className="shop-row locked">
         <span className="shop-name">{def.emoji} {def.name}</span>
         <span className="shop-buttons" />
-        <span className="shop-stats muted">{lockHint(id)}</span>
+        <span className="shop-stats muted"><LockHint id={id} actions={actions} /></span>
       </div>
     );
   }
@@ -34,4 +35,10 @@ export function ShopRow({ s, id, wellCapacity, actions }: { s: GameState; id: Pl
       <span className="shop-stats muted">{shopStatsText(s, id, tooBig)}</span>
     </div>
   );
+}
+
+/** What unlocks a locked seed: its level as a link to the Almanac (R2 #16), or a later chapter. */
+function LockHint({ id, actions }: { id: PlantId; actions: Actions }) {
+  const level = seedUnlockLevel(id);
+  return level ? <>🔒 <ResearchLink id={level} actions={actions} /></> : <>🔒 A later Almanac chapter</>;
 }

@@ -1,10 +1,13 @@
-import type { PlantId, PlantKind } from '../game/content';
+import type { ChapterId, PlantId, PlantKind } from '../game/content';
 
 /** The places on the rail (the panel beside it shows one). */
 export type Place = 'well' | 'mothers' | 'bees' | 'research' | 'shop';
 
 /** What a details popover is open on: a plot, or a mother in the Mothers place. */
 export type Selection = { at: 'plot' | 'mother'; index: number };
+
+/** An Almanac chapter a requirement link pointed at: it glows once (`n` restarts the glow). */
+export type Glow = { chapter: ChapterId; n: number };
 
 /** What the player is looking at (not saved with the game; the place is remembered on its own). */
 export interface UiState {
@@ -16,6 +19,7 @@ export interface UiState {
   /** The tile whose details are open beside it, or null. */
   selected: Selection | null;
   place: Place;
+  glow: Glow | null;
 }
 
 /** The UI on opening the game, at the remembered place. */
@@ -25,6 +29,7 @@ export const startingUi = (place: Place): UiState => ({
   selectedPot: null,
   selected: null,
   place,
+  glow: null,
 });
 
 /** Are this tile's details open? */

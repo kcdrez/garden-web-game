@@ -24,10 +24,10 @@ export function PotLayer({ s, now, ui, actions, herbsOpen }: ViewProps & { herbs
   });
 }
 
-/** An empty corner: place a pot here. */
-const PotSpot = ({ corner, affordable, onPlace }: { corner: number; affordable: boolean; onPlace(c: number): void }) => (
-  <button className="pot-spot" style={potPos(corner)} data-action="place-pot" data-corner={corner} disabled={!affordable}
-    data-tip={`Place a pot: ${POT.cost} 🪙`} onClick={() => onPlace(corner)}>＋</button>
+/** An empty corner: place a pot here (one you can't pay for yet answers with a callout, R2 #14). */
+const PotSpot = ({ corner, affordable, onPlace }: { corner: number; affordable: boolean; onPlace(c: number, at: Element): void }) => (
+  <button className="pot-spot" style={potPos(corner)} data-action="place-pot" data-corner={corner} aria-disabled={affordable ? undefined : true}
+    aria-label={`Place a pot: ${POT.cost} coins`} data-tip={`Place a pot: ${POT.cost} 🪙`} onClick={(e) => onPlace(corner, e.currentTarget)}>＋</button>
 );
 
 /** A pot: empty, growing (🌱) or full (its herb). Tap to plant or select it. */

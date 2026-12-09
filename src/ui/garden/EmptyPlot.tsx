@@ -14,7 +14,7 @@ export function EmptyPlot({ s, now, ui, actions, index, t }: ViewProps & { index
   const chives = def.kind === 'herb' ? null : herbHelp(s, index, now, 'water');
   const tag = emptyTagText(def, chives ? waterCostAt(s, index, def.id, now) : null);
   return (
-    <button className={`plot empty${t}`} data-action="plant" data-plot={index} onClick={() => actions.plant(index)}>
+    <button className={`plot empty${t}`} data-action="plant" data-plot={index} onClick={(e) => actions.plant(index, e.currentTarget)}>
       {chives && <HelperMark>{[<HerbBadge key="chives" herb={chives.herb} tip="less water" />]}</HelperMark>}
       {tag && <span className="plot-icon ghost" aria-hidden="true">{def.emoji}</span>}
       {tag && <span className="tag">{tag}</span>}
