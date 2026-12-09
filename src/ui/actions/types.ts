@@ -1,5 +1,6 @@
 import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
 import type { GameState, Result } from '../../game/state';
+import type { Nudge } from '../callout/useNudge';
 import type { Place, Selection, UiState } from '../uiState';
 
 /** Run a game rule now; on success keep (and save) the new state and toast `success`. */
@@ -12,6 +13,8 @@ export interface ActionContext {
   pace: BPlusPace;
   apply: Apply;
   patchUi(p: Partial<UiState>): void;
+  /** Answer a "not yet" tap right where it was (callout + the missing currency pulses). */
+  nudge: Nudge;
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */

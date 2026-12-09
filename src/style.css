@@ -1,5 +1,5 @@
-/* Today's screens on the Option D tokens (src/theme.css). Layout is unchanged; the D30 layout
-   pass (dock, tab bar, plot sheet, yard) comes later. */
+/* The game's screens on the Option D tokens (src/theme.css), layout pass R2 (2026-12-09):
+   Scale 2 sizes, grass ground, the wooden bed, the place rail and panel. */
 :root {
   font-family: var(--font-ui);
   font-size: var(--text-md);
@@ -11,77 +11,95 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-#app { max-width: 1040px; margin: 0 auto; padding: var(--space-7); }
-/* Desktop uses the width: scene and mother garden side by side (layout pass L3). */
-@media (min-width: 1024px) { #app { max-width: none; padding: var(--space-7) var(--pad-desktop); } }
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 h1, h2 { font-family: var(--font-display); font-weight: 800; }
 h1 { margin: 0; font-size: var(--text-2xl); line-height: var(--leading-2xl); }
 h2 { margin: 0 0 var(--space-4); font-size: var(--text-section); line-height: var(--leading-xl); }
 .muted { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
 
-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-5); }
-.resources { display: flex; gap: var(--space-4); }
-/* Fixed widths and same-width digits, so the pills don't jump when numbers change. */
-.res {
-  position: relative; display: inline-flex; align-items: center; gap: var(--space-3);
-  background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); border-radius: var(--radius-sticker);
-  padding: var(--space-3) var(--space-5); font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: 800; min-width: 92px;
+/* Grass ground (D30 scene tokens): the colour plus two faint dot layers, like the R2 mockups. */
+.grass, body {
+  background:
+    radial-gradient(circle at 30% 30%, rgb(255 255 255 / .22) 0 1.5px, transparent 2.5px) 0 0 / 26px 26px,
+    radial-gradient(circle at 70% 70%, rgb(40 70 20 / .10) 0 2px, transparent 3px) 0 0 / 32px 32px,
+    var(--color-grass);
 }
-.res .num { margin-left: var(--space-2); }
-/* CSS tooltips: native title tooltips vanish because the page redraws every second. */
-[data-tip] { position: relative; cursor: default; }
+
+/* ---------- Top bar (sticky): the game's name and the currencies ---------- */
+header.top {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-4) var(--space-7); flex-wrap: wrap;
+  padding: var(--space-5) var(--space-7); background: var(--color-surface); border-bottom: var(--outline);
+}
+header.top h1 { white-space: nowrap; }
+/* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
+.resources { display: flex; align-items: center; gap: var(--space-2); }
+button.res {
+  position: relative; min-height: var(--control-h-primary); padding: 0 var(--space-5); border: none; border-radius: var(--radius-md);
+  background: none; box-shadow: none; text-align: left; color: var(--color-text);
+  display: grid; grid-template-columns: var(--icon-res) auto; grid-template-rows: auto auto; column-gap: var(--space-4); align-items: center; align-content: center;
+}
+button.res:hover:not(:disabled) { background: var(--color-surface-sunken); }
+button.res:active:not(:disabled) { transform: none; }
+.res-icon { grid-row: 1 / 3; width: var(--icon-res); height: var(--icon-res); font-size: var(--icon-res-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
+.res-num { font-size: var(--text-num); line-height: 1.05; font-weight: 800; font-variant-numeric: var(--font-num); white-space: nowrap; }
+.res-of { font-size: var(--text-md); font-weight: 700; color: var(--color-text-muted); }
+.res-word { font-size: var(--text-xs); line-height: 1.1; font-weight: 700; color: var(--color-text-muted); white-space: nowrap; font-variant-numeric: var(--font-num); }
+/* Water: the 4px fill line toward the next batch sits under the number (no pill for it to escape, #3). */
+.res-line { display: block; height: 4px; margin-top: 3px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.res-line > i { display: block; height: 100%; background: var(--color-water-fill); }
+/* A batch arrived: a water ring for a moment (motion table: well batch arrives). */
+button.res.water.splash { box-shadow: 0 0 0 3px var(--color-water-fill); transition: box-shadow var(--dur-slow) var(--ease-out); }
+/* Not enough (R2): one pulse, warning-soft tint + warning ring + warning number; reduced motion: no scale. */
+button.res.pulse { animation: res-pulse var(--dur-pulse) var(--ease-out); }
+@keyframes res-pulse {
+  0%, 85% { background: var(--color-warning-soft); box-shadow: var(--nudge-ring); color: var(--color-warning); }
+  20% { transform: scale(1.06); }
+  100% { background: none; box-shadow: none; }
+}
+button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; }
+@keyframes res-pulse-num { 0% { color: var(--color-warning); } 100% { color: inherit; } }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes res-pulse { 0%, 99% { background: var(--color-warning-soft); box-shadow: var(--nudge-ring); } 100% { background: none; box-shadow: none; } }
+}
+/* Phones: no words under the numbers (a tap shows them); four items across one row. */
+@media (max-width: 759px) {
+  header.top { padding: var(--space-2) var(--space-3); gap: 0; }
+  header.top h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .resources { width: 100%; justify-content: space-between; gap: 0; }
+  button.res { padding: 0 var(--space-4); column-gap: var(--space-2); min-height: var(--control-h); }
+  .res-num { font-size: var(--text-lg); }
+  .res-of { font-size: var(--text-sm); }
+  .res-word { font-size: 0; }
+  .res-word .res-line { margin-top: var(--space-1); }
+}
+
+/* ---------- Layout (R2): scene on grass · rail · panel. Below 1200px: one column, centred. ---------- */
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6);
+  width: 100%; max-width: 640px; margin: 0 auto; padding: var(--pad-scene) var(--pad-scene) 96px; }
+.scene { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); }
+@media (min-width: 1200px) {
+  main { max-width: none; margin: 0; padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); }
+  /* The page scrolls; the scene stays in view (sticky), and the --plot clamp keeps it shorter than the window. */
+  .scene { position: sticky; top: calc(var(--control-h-primary) + 2 * var(--space-5)); padding: 22px var(--space-7); }
+}
+
+/* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
+section { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--pad-sheet); }
+.num { font-variant-numeric: var(--font-num); }
+
+/* CSS tooltips (hover extras only; every meaning is also in words or a tap). */
+[data-tip] { position: relative; }
+[data-tip]:hover { z-index: 30; }
 [data-tip]:hover::after {
   content: attr(data-tip); position: absolute; top: calc(100% + var(--space-3)); right: 0; z-index: 20;
   white-space: nowrap; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
   font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700;
   background: var(--color-toast); color: var(--color-text-on-primary); pointer-events: none;
 }
-.res.water { min-width: 128px; }
-.res .num { font-variant-numeric: var(--font-num); }
-/* The guide's water pill has a 5px fill line along its bottom edge. The bar fills the pill and
-   clips to its rounded corners, so the line's ends stay inside the ink outline. */
-.res-bar {
-  position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none;
-  background: linear-gradient(var(--color-border), var(--color-border)) bottom / 100% 5px no-repeat;
-}
-.res-bar > span { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--color-water-fill); }
-header { margin-bottom: var(--space-7); }
 
-.toast {
-  position: fixed; left: 50%; bottom: var(--space-7); transform: translateX(-50%);
-  padding: var(--space-4) var(--space-6); border-radius: var(--radius-pill); font-weight: 800; pointer-events: none;
-  background: var(--color-toast); color: var(--color-text-on-primary); opacity: 0; box-shadow: var(--shadow-toast);
-}
-.toast.error { background: var(--color-error); }
-/* [PLACEHOLDER: 2.6s kept from today; the guide's 4s toast comes with Undo in the D30 pass] */
-.toast.show { animation: toast 2.6s var(--ease-out) forwards; }
-@keyframes toast {
-  0% { opacity: 0; transform: translate(-50%, 8px); }
-  8%, 75% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, 0); }
-}
-
-/* One column until the scene, rail and panel fit side by side (layout pass L3). */
-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-@media (min-width: 1200px) {
-  #app { padding-inline: var(--space-6); }
-  main { grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); gap: var(--space-6); }
-  .garden { padding: var(--pad-sheet) var(--space-4); }
-  /* The garden stays in view while a long panel (the shop) scrolls (KC, 2026-12-09). */
-  main > .scene { position: sticky; top: var(--space-7); }
-}
-
-/* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
-section { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--pad-sheet); }
-/* Kind chips and seed packets wrap: no sideways scrolling anywhere (layout pass L3). */
-.seed-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
-.seeds { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-4) var(--space-3) var(--space-3) var(--space-1); min-width: 0; }
-.seeds .chip { flex: none; }
-.seed-info { line-height: 1.5; min-height: 3em; margin: 0 0 var(--space-5); font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
-.seed-info strong { color: var(--color-text); font-weight: 800; }
-
-/* Every button is a secondary sticker: ink outline + hard drop; it presses down when tapped. */
+/* ---------- Buttons: every button is a secondary sticker (ink outline + hard drop); it presses down ---------- */
 button {
   font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--radius-sticker); border: var(--outline);
   background: var(--color-surface); padding: var(--space-2) var(--space-4); color: var(--color-text);
@@ -98,183 +116,9 @@ button.selected { background: var(--color-primary-soft); font-weight: 800; }
 button.selected:hover:not(:disabled) { background: var(--color-primary-soft); }
 button.danger { color: var(--color-error); border-color: var(--color-error); box-shadow: 0 2px 0 var(--color-error); }
 button.danger:hover:not(:disabled) { background: var(--color-error-soft); }
-.chip { border-radius: var(--radius-pill); }
-
-/* Always 4 wide so neighbors never change (herbs, D-plants 4b); tiles shrink on phones. */
-@media (max-width: 760px) { .plots { --gap: var(--space-3); } .plot-icon { font-size: var(--icon-ui); } }
-.plot-icon { font-size: var(--icon-plot); }
-/* Dashed = "not yet" (empty). */
-.plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 11px, var(--color-soil) 11px 14px); border-style: dashed; }
-.plot.locked { background: var(--color-surface-sunken); border-style: dashed; border-color: var(--color-border-strong); color: var(--color-text); box-shadow: none; }
-.plot.locked .bar-fill { background: var(--color-primary); }
-.bar.wide { width: 100%; background: var(--color-border); }
-.bar.wide .bar-fill { background: var(--color-primary); }
-.row.done { opacity: 0.55; }
-.hive-slots { font-size: var(--icon-ui-glyph); letter-spacing: var(--space-2); margin: var(--space-2) 0; }
-.plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
-.plot-icon { line-height: 1; }
-.plot-time { font-size: var(--text-sm); font-variant-numeric: var(--font-num); }
-/* Track on soil from the Option D mockup (no token for it). */
-.bar { width: 80%; height: 6px; border-radius: var(--radius-pill); background: rgba(0, 0, 0, .32); overflow: hidden; }
-.bar-fill { height: 100%; background: var(--color-primary-soft); }
-
-.bounce { animation: bounce var(--dur-bob) ease-in-out infinite; }
-@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-1 * var(--bob-height))); } }
-@media (prefers-reduced-motion: reduce) {
-  .bounce { animation: none; }
-  button { transition: none; }
-}
-
-.row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-3) 0; border-bottom: 1.5px dashed var(--color-border); }
-.row:last-child { border-bottom: none; }
-.row > span:first-child { min-width: 110px; font-weight: 800; }
-.row > .muted { flex: 1; }
-.row > .stack { display: flex; flex-direction: column; flex: 1; }
-.stack .muted { font-weight: 700; }
-
-.dev {
-  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 10; max-width: 360px;
-  background: var(--color-surface); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-3);
-  display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--lift-sm);
-}
-.dev.open { padding: var(--space-4); }
-.dev-toggle { border: none; background: none; box-shadow: none; font-weight: 800; }
-/* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
-.dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.dev-foot .dev-toggle { margin-left: auto; }
-.dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
-.dev-row .muted { min-width: 40px; }
-.dev-row button { padding: var(--space-1) var(--space-4); }
-/* Dim locked tiles by fading their contents, not the tile: a faded tile would trap its tooltip
-   under the tiles after it. */
-.plot.locked.later, .plot.locked.fenced { background: var(--color-disabled-bg); border-color: var(--color-border-strong); }
-.plot.locked.later > *:not(:hover) { opacity: 0.55; }
-/* The fenced area (🌱 Soil 2): dimmer, and a fence line down the middle of the grid. */
-.plot.locked.fenced { border-style: dotted; }
-.plot.locked.fenced > * { opacity: 0.5; }
-/* A hovered tooltip sits above neighboring tiles and pots. */
-[data-tip]:hover { z-index: 30; }
-.plot.locked.fenced .plot-label { font-size: var(--text-xs); }
-.plots { position: relative; }
-.fence { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 4px; margin-left: -2px;
-  background: repeating-linear-gradient(to bottom, var(--color-wood-dark) 0 10px, transparent 10px 16px); border-radius: var(--radius-pill); pointer-events: none; }
-#app { padding-bottom: 80px; }
-
-/* ---------- Seed bar ---------- */
-/* Seed packet: accent-soft with a wood edge; selected = primary-soft + ink outline + halo. */
-.chip { position: relative; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-lg); padding: var(--space-1) var(--space-4); }
-.seeds .chip { background: var(--color-accent-soft); border: 2px solid var(--color-wood); box-shadow: none; }
-.seeds .chip:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
-.seeds .chip.selected { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary-soft); }
-.chip.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); box-shadow: none; }
-.seeds .chip.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
-.chip.dim .price { color: var(--color-disabled-text); }
-.badge {
-  display: inline-block; min-width: 1.4em; padding: 0 var(--space-2); border-radius: var(--radius-pill); text-align: center;
-  background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
-  font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800; font-variant-numeric: var(--font-num);
-}
-.price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; }
-
-
-/* ---------- Locked place hint ---------- */
-.unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
-
-.row.locked { opacity: 0.5; font-size: var(--text-sm); }
-.bar.wide { margin: var(--space-2) 0; height: 8px; }
-
-/* ---------- Hive ---------- */
-.hive { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-.hive-icon { font-size: var(--icon-ui); }
-.hive.idle .hive-icon { opacity: 0.35; filter: grayscale(1); }
-.slot {
-  width: 44px; height: 44px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border-strong); background: var(--color-accent-soft);
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph);
-}
-.slot.empty { background: transparent; border-style: dashed; }
-.slot.working { border: 2px solid var(--color-accent-text); }
-.slot .bar { width: 80%; height: 4px; background: var(--color-border); }
-.slot .bar-fill { background: var(--color-accent); }
-
-/* ---------- Shop ---------- */
-.shop-row {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-4);
-  padding: var(--space-3) 0; border-bottom: 1.5px dashed var(--color-border);
-}
-.shop-row:last-child { border-bottom: none; }
-.shop-row.locked { opacity: 0.5; }
-.shop-name { font-weight: 800; white-space: nowrap; }
-.shop-buttons { display: flex; gap: var(--space-2); justify-content: flex-end; }
-.shop-stats { grid-column: 1 / -1; white-space: nowrap; }
-
-.badge.corner { position: absolute; top: -6px; right: -6px; }
-
-/* ---------- Seed kind sub-tabs ---------- */
-.kinds { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); margin-right: var(--space-2); }
-.kind { border: 2px solid transparent; border-radius: var(--radius-pill); background: transparent; box-shadow: none; padding: var(--space-1) var(--space-4); font-size: var(--text-sm); font-weight: 800; }
-.kind:hover:not(:disabled) { background: var(--color-surface); }
-.kind:active:not(:disabled) { transform: none; }
-.kind.selected, .kind.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
-.place-panel > .kinds { margin-bottom: var(--space-4); }
-
-.res.water.splash { box-shadow: var(--lift-sm), 0 0 0 3px var(--color-water-fill); transition: box-shadow var(--dur-slow) var(--ease-out); }
-
-/* ---------- Fruit plants ---------- */
-.plot { position: relative; }
-
-/* ---------- Herb pots on plot corners ---------- */
-.pot, .pot-spot {
-  position: absolute; z-index: 2; width: 34px; height: 34px; padding: 0; transform: translate(-50%, -50%);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph); line-height: 1;
-}
-.pot { background: var(--color-pot); border: var(--outline); box-shadow: var(--lift-sm); }
-.pot:hover:not(:disabled) { background: var(--color-pot); }
-.pot:active:not(:disabled), .pot-spot:active:not(:disabled) { transform: translate(-50%, calc(-50% + var(--space-1))); }
-.pot.full, .pot.full:hover:not(:disabled) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
-.pot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
-.pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
-.pot-spot:disabled { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
-.plot.touched { outline: 3px solid var(--color-accent); outline-offset: 2px; }
-.plot.boosted .bar-fill { background: var(--color-primary-soft); }
-.pot-info { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-@media (max-width: 760px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
-/* The seed line can wrap to 3 lines on a phone; keep its height fixed so the garden doesn't jump. */
-@media (max-width: 760px) { .seed-info { min-height: 4.5em; } }
-/* Phones: four currency pills fit in one row, and a ready plot's 2–3 choices fit in its tile. */
-@media (max-width: 760px) {
-  .resources { gap: var(--space-2); width: 100%; }
-  .res { min-width: 0; flex: 1; justify-content: center; padding: var(--space-2) var(--space-3); gap: var(--space-1); font-size: var(--text-md); }
-  .res.water { min-width: 0; flex: 1.4; }
-  .res .num { margin-left: 0; }
-}
-
-/* Plot tiles that are buttons (empty, buy a plot): the edge lightens on hover, the tile squashes
-   a little when pressed. */
-button.plot:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
-button.plot.locked:hover:not(:disabled) { background-color: var(--color-surface-sunken); border-color: var(--color-outline); }
-button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
-.plot.locked:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
-
-/* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: the
-   details popover is portalled to <body>. */
-button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-
-/* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
-.plant-art { display: block; width: 1em; height: 1em; }
-.plant-art path, .plant-art ellipse { stroke: var(--color-outline); stroke-width: 1.5; stroke-linejoin: round; }
-.plant-art .art-body { fill: var(--plant-tint); }
-.plant-art .art-leaf path { fill: var(--color-primary); }
-.plant-art .art-stem { fill: var(--color-wood); }
-
-/* ---------- B+ friends: a plant that stayed (plain until the D30 pass) ---------- */
-
-/* ---------- B+ stages ---------- */
-/* A Friend draws a little smaller; Grown is full size (the plot sprite slot). */
-.plot.friend.stage-friend .plot-icon { font-size: var(--icon-plot-glyph); }
-
-/* ---------- Buttons with a subline (style guide §4: primary, rose, wide) ---------- */
+/* Buttons with a subline (style guide §4: primary, rose, wide). */
 button.primary {
-  min-height: 46px; min-width: 92px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: var(--control-h-primary); min-width: 100px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--color-primary); color: var(--color-text-on-primary); box-shadow: var(--lift); font-weight: 800; line-height: 1.15;
 }
 button.primary:hover:not(:disabled) { background: var(--color-primary-pressed); }
@@ -287,40 +131,123 @@ button.text-link {
   color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
 }
 button.text-link:hover:not(:disabled) { background: none; }
+button.sub, button.danger.wide { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
+button.sub { box-shadow: var(--lift); }
+button.sub small, button.danger small { color: var(--color-text-muted); }
+button.icon-row { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; padding: var(--space-3) var(--space-5); }
+button.icon-row > span:last-child { display: flex; flex-direction: column; }
+.badge {
+  display: inline-block; min-width: 1.4em; padding: 0 var(--space-3); border-radius: var(--radius-pill); text-align: center;
+  background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
+  font-size: var(--text-xs); line-height: 19px; font-weight: 800; font-variant-numeric: var(--font-num);
+}
+.badge.corner { position: absolute; top: -9px; right: -7px; }
 
-/* ---------- Corner marks on a tile (layout pass L3) ---------- */
-.corner-pill {
-  position: absolute; top: -11px; right: var(--space-3); z-index: 1; padding: 0 var(--space-3); white-space: nowrap;
-  font-size: var(--text-xs); line-height: 18px; font-weight: 800; border-radius: var(--radius-pill);
-  border: var(--border-hair); background: var(--color-accent); color: var(--color-text);
+/* ---------- Progress bars ---------- */
+/* Track on soil from the Option D mockup (no token for it). */
+.bar { width: 80%; height: 8px; border-radius: var(--radius-pill); background: rgba(0, 0, 0, .32); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--color-primary-soft); }
+.bar.wide { width: 100%; height: 8px; margin: var(--space-2) 0; background: var(--color-border); }
+.bar.wide .bar-fill { background: var(--color-primary); }
+.bar.wide.gift .bar-fill { background: var(--color-friend); }
+.progress-line { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-friend); }
+
+/* ---------- The garden: the wooden bed (wood + wood-dark inset + ink outline + lift) ---------- */
+section.garden { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-6); width: 100%; padding: 0; background: none; border: none; border-radius: 0; }
+/* Desktop: the bed has fixed columns and sets the garden's width; the dock wraps inside it. */
+@media (min-width: 1200px) {
+  section.garden { width: min-content; }
 }
-.corner-pill.graduate { left: var(--space-3); right: auto; background: var(--color-friend); color: var(--color-text-on-primary); }
-.petal-mark {
-  position: absolute; top: var(--space-3); left: var(--space-3); width: var(--icon-ui); height: var(--icon-ui); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
-  border: 1.5px dashed var(--color-text-on-soil); filter: grayscale(1);
+.bed {
+  padding: var(--pad-bed); background: var(--color-wood); border: var(--outline); border-radius: 20px 22px 20px 24px;
+  box-shadow: var(--lift), inset 0 0 0 4px var(--color-wood-dark);
 }
-.petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
-/* The friend's rose name ribbon replaces the plain name. */
-.ribbon {
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 var(--space-4);
-  font-size: var(--text-sm); line-height: 17px; font-weight: 800; color: var(--color-text);
-  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: 6px 6px 10px 10px;
+/* Always 4 wide so neighbors never change (herbs, D-plants 4b); the tile is the only thing that shrinks. */
+.plots {
+  --gap: var(--gap-plot); position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, var(--plot))); grid-auto-rows: var(--plot-h); gap: var(--gap);
 }
-.ribbon::before { content: '💛 '; font-size: var(--text-xs); }
-.plot-line { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); }
-button.plot.friend { color: var(--color-text-on-soil); }
-button.plot.friend:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
-button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
+@media (min-width: 1200px) { .plots { grid-template-columns: repeat(4, var(--plot)); } }
+
+/* ---------- Plot tiles: a fixed box, one status line; they never grow (layout pass L3) ---------- */
+.plot {
+  position: relative; min-width: 0; overflow: visible; padding: 10px var(--space-4);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 22px 32px; justify-items: center; align-items: center;
+  border-radius: var(--radius-lg); border: var(--border-plot); box-shadow: var(--shadow-plot);
+  background: var(--color-soil); color: var(--color-text-on-soil);
+  font-size: var(--text-tile); line-height: var(--leading-sm); font-weight: 800;
+}
+.plot-icon { width: var(--icon-plot); height: var(--icon-plot); font-size: var(--icon-plot-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
+.plot-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 22px; font-weight: 800; }
+.plot-line { width: 100%; height: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); }
+.plot-line .bar { flex: none; }
+.plot-time { font-size: var(--text-sm); line-height: 1; font-variant-numeric: var(--font-num); }
+.helper { position: absolute; bottom: var(--space-2); right: var(--space-3); font-size: var(--text-md); display: flex; gap: var(--space-1); }
+/* A tag on a tile ("Plant 🥕", a ready crop's name): surface sticker label, not a button. */
+.tag {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-1) 10px;
+  border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); color: var(--color-text);
+  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+}
+/* Dashed = "not yet" (empty). */
+.plot.empty { grid-template-rows: 1fr auto; background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 14px, var(--color-soil) 14px 18px); border-style: dashed; }
+.plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+.plot.touched { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.plot.boosted .bar-fill { background: var(--color-primary-soft); }
 /* Selected (details open): ink + paper + ink halo. */
 .plot.selected, .mother.selected {
   box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline), var(--shadow-plot); z-index: 2;
 }
+/* Plot tiles that are buttons: the edge lightens on hover, the tile squashes a little when pressed. */
+button.plot:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
+button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
+button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
+
+/* Locked tiles (until the R2 clear / meadow pass). */
+.plot.locked { background: var(--color-surface-sunken); border-style: dashed; border-color: var(--color-border-strong); color: var(--color-text); box-shadow: none; }
+.plot.locked .bar-fill { background: var(--color-primary); }
+.plot.locked.later, .plot.locked.fenced { background: var(--color-disabled-bg); border-color: var(--color-border-strong); }
+/* Dim locked tiles by fading their contents, not the tile: a faded tile would trap its tooltip under the tiles after it. */
+.plot.locked.later > *:not(:hover) { opacity: 0.55; }
+.plot.locked.fenced { border-style: dotted; }
+.plot.locked.fenced > * { opacity: 0.5; }
+.plot.locked.fenced .plot-label { font-size: var(--text-xs); }
+.plot.locked:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
+button.plot.locked:hover:not(:disabled) { background-color: var(--color-surface-sunken); border-color: var(--color-outline); }
+.fence { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 4px; margin-left: -2px;
+  background: repeating-linear-gradient(to bottom, var(--color-wood-dark) 0 10px, transparent 10px 16px); border-radius: var(--radius-pill); pointer-events: none; }
+
+/* ---------- Corner marks on a tile (layout pass L3) ---------- */
+.corner-pill {
+  position: absolute; top: -13px; right: var(--space-4); z-index: 1; padding: 0 var(--space-4); white-space: nowrap;
+  font-size: var(--text-xs); line-height: 22px; font-weight: 800; border-radius: var(--radius-pill);
+  border: var(--border-hair); background: var(--color-accent); color: var(--color-text);
+}
+.corner-pill.graduate { left: var(--space-4); right: auto; background: var(--color-friend); color: var(--color-text-on-primary); }
+.petal-mark {
+  position: absolute; top: var(--space-4); left: var(--space-4); width: var(--icon-ui); height: var(--icon-ui); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
+  border: 1.5px dashed var(--color-text-on-soil); filter: grayscale(1);
+}
+.petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
+
+/* ---------- Friends on the bed: the rose name ribbon replaces the plain name ---------- */
+.ribbon {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 10px;
+  font-size: var(--text-sm); line-height: 21px; font-weight: 800; color: var(--color-text);
+  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: 6px 6px 10px 10px;
+}
+.ribbon::before { content: '💛 '; font-size: var(--text-xs); }
+button.plot.friend { color: var(--color-text-on-soil); }
+button.plot.friend:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
+button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled) { background-color: var(--color-soil); }
+/* A Friend draws a little smaller; Grown is full size (the plot sprite slot). */
+.plot.friend.stage-friend .plot-icon { font-size: calc(var(--icon-plot-glyph) * .85); }
 
 /* ---------- Gift chip: ripening (dashed + rose line) · ripe (sunflower) · paused (hatched) ---------- */
 .gift-chip {
   position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%;
-  height: var(--icon-ui); padding: 0 var(--space-4); border-radius: var(--radius-pill); white-space: nowrap; text-overflow: ellipsis;
+  height: var(--icon-ui); padding: 0 10px; border-radius: var(--radius-pill); white-space: nowrap; text-overflow: ellipsis;
   font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
   background: var(--color-surface); color: var(--color-text); border: 1.5px dashed var(--color-outline);
 }
@@ -330,12 +257,76 @@ button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
   color: var(--color-text-muted);
   background: repeating-linear-gradient(135deg, var(--color-surface) 0 5px, var(--color-surface-sunken) 5px 10px);
 }
-.progress-line { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-friend); }
+
+/* Phone tiles (R2 phone values): 100px rows, smaller marks. */
+@media (max-width: 759px) {
+  .plot { grid-template-rows: 1fr 18px 24px; padding: var(--space-3) var(--space-1) 5px; border-radius: var(--radius-sticker); }
+  .plot-label { line-height: 18px; }
+  .plot-line { height: 24px; }
+  .plot-time { font-size: var(--text-xs); }
+  .bar { height: 6px; }
+  .plot .gift-chip { height: 22px; padding: 0 var(--space-3); font-size: var(--text-xs); }
+  .ribbon { font-size: var(--text-xs); line-height: 18px; padding: 0 5px; }
+  .ribbon::before { content: ''; }
+  .corner-pill { top: -11px; right: var(--space-2); padding: 0 var(--space-3); line-height: 19px; }
+  .corner-pill.graduate { left: var(--space-2); }
+  .petal-mark { width: 22px; height: 22px; top: var(--space-2); left: var(--space-2); font-size: var(--text-xs); }
+  .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
+}
+
+/* ---------- Herb pots on plot corners (38px, style guide §4) ---------- */
+.pot, .pot-spot {
+  position: absolute; z-index: 2; width: 38px; height: 38px; padding: 0; transform: translate(-50%, -50%);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph); line-height: 1;
+}
+.pot { background: var(--color-pot); border: var(--outline); box-shadow: var(--lift-sm); }
+.pot:hover:not(:disabled) { background: var(--color-pot); }
+.pot:active:not(:disabled), .pot-spot:active:not(:disabled) { transform: translate(-50%, calc(-50% + var(--space-1))); }
+.pot.full, .pot.full:hover:not(:disabled) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
+.pot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+.pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
+.pot-spot:disabled { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
+.pot-info { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-4) var(--space-5); background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm); }
+@media (max-width: 759px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
+
+/* ---------- The dock: seed tray + seed info, a surface sticker under the bed ---------- */
+.dock {
+  display: flex; flex-direction: column; gap: 10px; padding: var(--space-5) 14px;
+  background: var(--color-surface); border: var(--outline); border-radius: var(--radius-dock); box-shadow: var(--lift);
+}
+/* Kind chips and seed packets wrap: no sideways scrolling anywhere (layout pass L3). */
+.seed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.seeds { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
+.seed-info { line-height: 1.5; margin: 0; font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
+.seed-info strong { color: var(--color-text); font-weight: 800; }
+/* Seed packet (R2 size): accent-soft with a wood edge; selected = primary-soft + ink outline + halo. */
+.packet {
+  position: relative; flex: none; width: var(--packet-w); height: var(--packet-h); padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  border-radius: 10px 10px 16px 16px; background: var(--color-accent-soft); border: 2px solid var(--color-wood); box-shadow: none;
+  font-size: var(--text-sm); font-weight: 800;
+}
+.packet:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
+.packet.selected, .packet.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); }
+.packet.dim { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
+.packet.dim .price { color: var(--color-disabled-text); }
+.packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
+.price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
+.packet .price { color: var(--color-text); }
+
+/* ---------- Seed kind sub-tabs ---------- */
+.kinds { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); }
+.kind { min-height: 44px; border: 2px solid transparent; border-radius: var(--radius-pill); background: transparent; box-shadow: none; padding: 0 14px; font-size: var(--text-md); font-weight: 800; }
+.kind:hover:not(:disabled) { background: var(--color-surface); }
+.kind:active:not(:disabled) { transform: none; }
+.kind.selected, .kind.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
+.place-panel > .kinds { margin-bottom: var(--space-4); }
 
 /* ---------- Details popover (layout pass L3; Radix Popover, portalled to <body>) ---------- */
 .details-pop {
   width: var(--pop-w); max-width: calc(100vw - 2 * var(--space-4)); max-height: var(--radix-popover-content-available-height);
-  overflow-y: auto; padding-bottom: var(--space-5); z-index: 40;
+  overflow-y: auto; padding-bottom: 14px; z-index: 40;
   background: var(--color-bg); border: var(--outline); border-radius: var(--radius-bed); box-shadow: var(--shadow-pop);
   font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700;
 }
@@ -353,18 +344,18 @@ button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
   background: var(--color-bg); border-right: var(--outline); border-bottom: var(--outline);
 }
 .details-head {
-  display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-5) 10px var(--space-6);
-  border-radius: 18px 18px 0 0; border-bottom: 1.5px solid var(--color-border);
+  display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-5) 10px 14px;
+  border-radius: 18px 18px 0 0; border-bottom: 1.5px solid var(--color-border); background: var(--color-surface);
 }
 .details-head.friend { background: var(--color-friend-soft); }
 .details-hero { width: var(--icon-hero); height: var(--icon-hero); flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
-.details-title { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.05; font-weight: 800; }
+.details-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; }
 .details-title:focus { outline: none; }
 .details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
-.details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 17px; font-weight: 800; box-shadow: none; }
-.details-body { padding: 10px var(--space-6) 0; display: flex; flex-direction: column; gap: 10px; }
+.details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: var(--text-lg); font-weight: 800; box-shadow: none; }
+.details-body { padding: var(--space-5) 14px 0; display: flex; flex-direction: column; gap: var(--space-5); }
 .details-box {
-  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 10px;
+  display: flex; flex-direction: column; gap: var(--space-3); padding: 10px var(--space-5);
   background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
 }
 .details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
@@ -372,72 +363,18 @@ button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
 .details-box.friend h4 { color: var(--color-text); }
 .details-box .muted { font-size: var(--text-sm); }
 .details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.num { font-variant-numeric: var(--font-num); }
-.bar.wide.gift .bar-fill { background: var(--color-friend); }
-.say {
-  margin: 0; padding: var(--space-3) 10px; font-style: italic; background: var(--color-surface);
-  border: 1.5px solid var(--color-border-strong); border-radius: 12px 12px 12px 2px;
-}
+.details-note { margin: 0; padding: var(--space-4) 10px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); }
+.say { margin: 0; padding: var(--space-3) 10px; font-style: italic; background: var(--color-surface); border: 1.5px solid var(--color-border-strong); border-radius: 12px 12px 12px 2px; }
 .petal-filled { color: var(--color-water); font-weight: 800; }
 .more-info {
   display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: 1.5px dashed var(--color-border);
   font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
 }
 .more-info strong { color: var(--color-text); }
-
-/* ---------- Plot tiles: a fixed box, one status line; they never grow (layout pass L3) ---------- */
-.plots {
-  --gap: var(--gap-plot); position: relative; width: fit-content; margin: 30px auto 22px;
-  display: grid; grid-template-columns: repeat(4, minmax(0, var(--plot-w))); grid-auto-rows: var(--plot-h); gap: var(--gap);
-}
-.plot {
-  position: relative; min-width: 0; overflow: visible; padding: var(--space-4) var(--space-3);
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 18px 28px; justify-items: center; align-items: center;
-  border-radius: var(--radius-sticker); border: var(--border-plot); box-shadow: var(--shadow-plot);
-  background: var(--color-soil); color: var(--color-text-on-soil);
-  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
-}
-.plot.empty { grid-template-rows: 1fr; }
-.plot-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 18px; font-weight: 800; }
-.plot-line { height: 28px; }
-.plot-line .bar { flex: none; }
-.helper { position: absolute; bottom: var(--space-2); right: var(--space-3); font-size: var(--text-md); display: flex; gap: var(--space-1); }
-/* A tag on a tile ("Plant 🥕", a ready crop's name): surface sticker label, not a button. */
-.tag {
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-1) var(--space-4);
-  border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); color: var(--color-text);
-  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
-}
-button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled) { background-color: var(--color-soil); }
-@media (max-width: 760px) {
-  .plot { grid-template-rows: 1fr 16px 22px; padding: var(--space-3) var(--space-1) 5px; }
-  .plot-line { height: 22px; }
-  .plot .gift-chip { height: 20px; padding: 0 var(--space-3); font-size: var(--text-xs); }
-  .ribbon { font-size: var(--text-sm); line-height: 15px; padding: 0 5px; }
-  .ribbon::before { content: ''; }
-  .corner-pill { top: -9px; right: 3px; padding: 0 5px; line-height: 15px; }
-  .corner-pill.graduate { left: 3px; }
-  .petal-mark { width: 20px; height: 20px; top: var(--space-2); left: var(--space-2); font-size: var(--text-xs); }
-  .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
-}
-
-/* ---------- Details: take buttons, rose and danger rows ---------- */
+/* Take buttons (sell / bees / notes). */
 .take-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
-.take-buttons button { min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
+.take-buttons button { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
 .take-buttons button small { color: var(--color-text-muted); }
-button.icon-row { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; padding: var(--space-3) var(--space-5); }
-button.icon-row > span:last-child { display: flex; flex-direction: column; }
-button.danger.wide { min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
-button.danger small { color: var(--color-text-muted); }
-
-/* ---------- The scene: the garden, and the mother garden beside it (layout pass L3) ---------- */
-.scene { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6); }
-.scene > .garden { flex: 0 1 auto; min-width: 0; }
-/* Desktop: the bed has fixed columns and sets the garden's width; the seed bar wraps inside it. */
-@media (min-width: 1024px) {
-  .plots { grid-template-columns: repeat(4, var(--plot-w)); }
-  .scene > .garden { width: min-content; }
-}
 
 /* ---------- Mother garden ---------- */
 section.mother-garden {
@@ -448,15 +385,17 @@ section.mother-garden {
   display: flex; flex-direction: column; gap: var(--space-1); margin: -14px var(--space-3) var(--space-5); padding: var(--space-3) 10px;
   background: var(--color-friend-soft); border: var(--outline); border-radius: var(--radius-sticker); box-shadow: var(--lift-sm);
 }
-.mother-garden-head h3 { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.1; font-weight: 800; }
-.mother-grid { display: grid; grid-template-columns: repeat(2, var(--mother-w)); grid-auto-rows: var(--mother-h); gap: 10px; }
+.mother-garden-head h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
+.mother-grid { display: grid; grid-template-columns: repeat(2, var(--mother-w)); grid-auto-rows: var(--mother-h); gap: var(--space-5); }
 .mother {
-  position: relative; min-width: 0; padding: var(--space-3) 5px; display: grid; grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr 18px 20px 26px; justify-items: center; align-items: center;
-  background: var(--color-surface); border: var(--outline); border-radius: var(--radius-sticker); box-shadow: var(--lift-sm);
-  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+  position: relative; min-width: 0; padding: var(--space-4) var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 20px 20px 30px; justify-items: center; align-items: center;
+  background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm);
+  font-size: var(--text-md); line-height: var(--leading-sm); font-weight: 800;
 }
-.mother .plot-icon { width: 40px; height: 40px; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+.mother .plot-icon { width: var(--icon-face); height: var(--icon-face); font-size: var(--icon-face-glyph); }
+.mother .plot-label { line-height: 20px; }
+.mother .gift-chip { height: 26px; }
 .mother-state { font-size: var(--text-sm); font-weight: 800; }
 .mother.drinking .mother-state { color: var(--color-water); }
 .mother.napping, .mother.napping:hover:not(:disabled) { border-style: dashed; background: var(--color-surface-sunken); box-shadow: none; }
@@ -466,7 +405,7 @@ section.mother-garden {
 .mother.resting .mother-state { color: var(--color-rest); }
 .mother.ripe { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline); }
 .state-badge {
-  position: absolute; top: -8px; left: -6px; width: 26px; height: 26px; border-radius: 50%;
+  position: absolute; top: -9px; left: -7px; width: 30px; height: 30px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font-size: var(--text-md);
   background: var(--color-water-soft); border: var(--border-hair);
 }
@@ -476,55 +415,48 @@ section.mother-garden {
 .mother.selected { box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline); z-index: 2; }
 
 /* ---------- Cups: one per mother; filled = drinking, dashed = not ---------- */
-.cups-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); font-weight: 800; }
+.cups-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--text-md); font-weight: 800; }
 .mother-garden-head .cups-line > span:first-child { width: 100%; }
 .cups { display: inline-flex; flex-wrap: wrap; gap: 5px; padding-left: var(--space-1); }
 .cup {
-  display: inline-block; width: 13px; height: 13px; transform: rotate(-45deg); border-radius: 50% 50% 50% 0;
+  display: inline-block; width: 15px; height: 15px; transform: rotate(-45deg); border-radius: 50% 50% 50% 0;
   background: var(--color-water-fill); border: var(--border-hair);
 }
 .cup.off { background: transparent; border: 1.5px dashed var(--color-border-strong); }
 
-/* ---------- Her details: rest switch, notes, who rests instead ---------- */
+/* ---------- Her details: rest switch, who rests instead ---------- */
 .rest-switch { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 .rest-switch button {
-  position: relative; height: 46px; display: flex; align-items: center; justify-content: center; gap: 5px;
+  position: relative; height: var(--control-h); display: flex; align-items: center; justify-content: center; gap: 5px;
   border: var(--border-control); box-shadow: none; font-weight: 800;
 }
 .rest-switch button.chosen { background: var(--color-water-soft); border: var(--outline); box-shadow: var(--lift-sm); }
 .rest-switch button.chosen.rest { background: var(--color-rest-soft); color: var(--color-rest); }
 .rest-switch button.chosen::after {
-  content: '✓'; position: absolute; top: -8px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+  content: '✓'; position: absolute; top: -9px; right: -7px; width: 22px; height: 22px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
   background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
 }
-.details-note {
-  margin: 0; padding: var(--space-4) 10px; background: var(--color-surface);
-  border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
-}
 .who-rests-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
 .who-rests-grid button {
-  height: 76px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  height: 80px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
   font-size: var(--text-sm); font-weight: 800;
 }
-.who-rests-grid .plot-icon { font-size: var(--icon-ui); }
+.who-rests-grid .plot-icon { width: var(--icon-ui); height: var(--icon-ui); font-size: var(--icon-ui-glyph); }
 .who-rests-grid small { font-size: var(--text-xs); color: var(--color-text-muted); }
-button.sub { min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
-button.sub small { color: var(--color-text-muted); }
 
-/* ---------- Place rail + place panel (layout pass L3: no tabs) ---------- */
-aside.places { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); align-items: start; }
-.rail { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6) 10px var(--space-6) 0; }
+/* ---------- Place rail + place panel (R2: sunken rail, paper panel) ---------- */
+aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .place {
-  position: relative; min-height: 64px; padding: var(--space-3) var(--space-4); text-align: left;
-  display: grid; grid-template-columns: 40px 1fr; gap: 0 var(--space-4); align-items: center;
-  background: none; border: 2px solid transparent; box-shadow: none;
+  position: relative; min-height: 72px; padding: var(--space-4) 10px; text-align: left; border-radius: var(--radius-lg);
+  display: grid; grid-template-columns: 48px 1fr; gap: 0 10px; align-items: center;
+  background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm);
 }
-.place:hover:not(:disabled) { background: var(--color-surface-sunken); }
-.place.current, .place.current:hover:not(:disabled) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+.place.current, .place.current:hover:not(:disabled) { background: var(--color-primary-soft); }
 .place-icon {
-  width: 40px; height: 40px; border-radius: 50%; border: var(--border-hair); flex: none;
-  display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1;
+  width: 48px; height: 48px; border-radius: 50%; border: var(--border-hair); flex: none;
+  display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1;
 }
 .place .place-icon { grid-row: 1 / 3; }
 .place.locked .place-icon { border-style: dashed; filter: grayscale(1); }
@@ -534,11 +466,116 @@ aside.places { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr
 .tint-bees { background: var(--color-accent-soft); }
 .tint-research { background: var(--color-primary-soft); }
 .tint-shop { background: var(--color-secondary-soft); }
-.place-panel { min-height: 160px; }
-.place-panel h2 { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-5); font-size: 26px; line-height: 1.05; }
-.place-panel h2 .place-icon { width: 48px; height: 48px; border: var(--outline); font-size: 28px; }
-/* Phones: the rail is a 2×2 grid above the panel (D's tab bar comes after test 1). */
-@media (max-width: 760px) {
-  aside.places { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+section.place-panel { min-height: 160px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
+.place-panel h2 { display: flex; align-items: center; gap: var(--space-5); margin-bottom: 14px; font-size: var(--text-title); line-height: var(--leading-title); }
+.place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; }
+@media (min-width: 1200px) {
+  aside.places { grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 0; align-items: stretch; }
+  .rail { display: flex; flex-direction: column; gap: var(--space-4); padding: 20px 10px; background: var(--color-surface-sunken); border-left: var(--outline); }
+  .place { background: none; border: 2px solid transparent; box-shadow: none; }
+  .place:hover:not(:disabled) { background: var(--color-bg); }
+  .place.current, .place.current:hover:not(:disabled) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+  section.place-panel { border: none; border-left: 1.5px solid var(--color-border); border-radius: 0; padding: 20px; }
 }
+
+/* ---------- Rows in the place panels ---------- */
+.row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4) 0; border-bottom: 1.5px dashed var(--color-border); }
+.row:last-child { border-bottom: none; }
+.row > span:first-child { min-width: 110px; font-weight: 800; }
+.row > .muted { flex: 1; }
+.row > .stack { display: flex; flex-direction: column; flex: 1; }
+.stack .muted { font-weight: 700; }
+.row.done { opacity: 0.55; }
+.row.locked { opacity: 0.5; font-size: var(--text-sm); }
+.row button, .shop-buttons button { min-height: var(--control-h); }
+.unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
+
+/* ---------- Hive ---------- */
+.hive { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.hive-icon { font-size: var(--icon-ui); }
+.hive.idle .hive-icon { opacity: 0.35; filter: grayscale(1); }
+.slot {
+  width: 48px; height: 48px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border-strong); background: var(--color-accent-soft);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph);
+}
+.slot.empty { background: transparent; border-style: dashed; }
+.slot.working { border: 2px solid var(--color-accent-text); }
+.slot .bar { width: 80%; height: 4px; background: var(--color-border); }
+.slot .bar-fill { background: var(--color-accent); }
+
+/* ---------- Shop ---------- */
+.shop-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-4);
+  padding: var(--space-4) 0; border-bottom: 1.5px dashed var(--color-border);
+}
+.shop-row:last-child { border-bottom: none; }
+.shop-row.locked { opacity: 0.5; }
+.shop-name { font-weight: 800; white-space: nowrap; }
+.shop-buttons { display: flex; gap: var(--space-2); justify-content: flex-end; }
+.shop-stats { grid-column: 1 / -1; white-space: nowrap; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: var(--space-7); z-index: 50; transform: translateX(-50%);
+  padding: var(--space-4) var(--space-6); border-radius: var(--radius-pill); font-weight: 800; pointer-events: none;
+  background: var(--color-toast); color: var(--color-text-on-primary); opacity: 0; box-shadow: var(--shadow-toast);
+}
+.toast.error { background: var(--color-error); }
+/* [PLACEHOLDER: 2.6s kept from today; the guide's 4s toast comes with Undo] */
+.toast.show { animation: toast 2.6s var(--ease-out) forwards; }
+@keyframes toast {
+  0% { opacity: 0; transform: translate(-50%, 8px); }
+  8%, 75% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+
+/* ---------- Callout (R2): the tap answers right where you tapped ---------- */
+.callout {
+  z-index: 45; max-width: min(360px, calc(100vw - 2 * var(--space-4))); display: flex; align-items: center; gap: 10px;
+  padding: 9px var(--space-5) 9px 14px; border-radius: var(--radius-sticker); background: var(--color-toast); color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-toast); font-size: var(--text-md); line-height: 1.3; font-weight: 800;
+  animation: callout-in var(--dur-pick) var(--ease-out);
+}
+.callout-text small { display: block; font-size: var(--text-sm); font-weight: 700; color: var(--color-surface-sunken); }
+.callout-arrow { fill: var(--color-toast); }
+button.callout-go { flex: none; min-height: 44px; padding: 0 var(--space-5); border: none; border-radius: var(--radius-pill); box-shadow: none;
+  background: var(--color-accent); color: var(--color-text); font-size: var(--text-sm); font-weight: 800; }
+button.callout-go:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
+.callout[data-side='bottom'] { --pop-from: translateY(calc(-1 * var(--space-2))); }
+.callout[data-side='top'] { --pop-from: translateY(var(--space-2)); }
+@keyframes callout-in { from { opacity: 0; transform: var(--pop-from, none); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .callout { animation-name: fade-in; } }
+
+/* ---------- Ready bob and reduced motion ---------- */
+.bounce { animation: bounce var(--dur-bob) ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-1 * var(--bob-height))); } }
+@media (prefers-reduced-motion: reduce) {
+  .bounce { animation: none; }
+  button { transition: none; }
+}
+
+/* ---------- Dev panel ---------- */
+.dev {
+  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 35; max-width: 380px;
+  background: var(--color-surface); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-3);
+  display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--lift-sm); font-size: var(--text-sm);
+}
+.dev.open { padding: var(--space-4); }
+.dev-toggle { border: none; background: none; box-shadow: none; font-weight: 800; }
+/* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
+.dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.dev-foot .dev-toggle { margin-left: auto; }
+.dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.dev-row .muted { min-width: 40px; }
+.dev-row button { padding: var(--space-1) var(--space-4); }
+
+/* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: overlays
+   are portalled to <body>. */
+button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
+.plant-art { display: block; width: 1em; height: 1em; }
+.plant-art path, .plant-art ellipse { stroke: var(--color-outline); stroke-width: 1.5; stroke-linejoin: round; }
+.plant-art .art-body { fill: var(--plant-tint); }
+.plant-art .art-leaf path { fill: var(--color-primary); }
+.plant-art .art-stem { fill: var(--color-wood); }

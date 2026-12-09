@@ -50,6 +50,7 @@
   /* ---------- 1. Color: states ---------- */
   --color-success: #2F6F3E;
   --color-warning: #8F5800;
+  --color-warning-soft: #FFF1D6; /* R2: "not yet" boxes in details, a nudged packet / currency */
   --color-error: #B3412E;
   --color-error-soft: #FBEFEA;
   --color-info: #2E6A9E;
@@ -69,18 +70,24 @@
   /* Use as font-variant-numeric: var(--font-num) on every number that ticks. */
   --font-num: tabular-nums;
 
-  /* Size / line height pairs from the guide's type table. */
-  --text-xs: 11px;  --leading-xs: 1.3;
-  --text-sm: 12px;  --leading-sm: 1.35;
-  --text-md: 14px;  --leading-md: 1.4;
-  --text-lg: 15px;  --leading-lg: 1.35;
-  --text-xl: 19px;  --leading-xl: 1.15;
-  --text-section: 16px; /* "section titles 16px" (guide, --text-xl row) */
-  --text-2xl: 24px; --leading-2xl: 1.1;
+  /* Size / line height pairs: Scale 2 (layout pass R2, 2026-12-09). Text never goes below 12px. */
+  --text-xs: 12px;  --leading-xs: 1.3;
+  --text-sm: 14px;  --leading-sm: 1.35;
+  --text-md: 16px;  --leading-md: 1.4;
+  --text-lg: 18px;  --leading-lg: 1.35;
+  --text-xl: 22px;  --leading-xl: 1.15;
+  --text-section: 18px; /* section titles ("Make it better"), as --text-lg in the R2 mockups */
+  --text-2xl: 28px; --leading-2xl: 1.1;
+  --text-title: 32px; --leading-title: 1.05; /* place panel title (R2) */
+  --text-num: 20px;  /* a currency's number in the top bar (R2 mockups) */
+  --text-tile: 13px; /* tile labels on phone; desktop uses --text-md (R2 table) */
 
   /* Art slots: a square box; the emoji (or later an img/SVG) sits centred in it. */
-  --icon-plot: 36px;  --icon-plot-glyph: 30px;
-  --icon-ui: 24px;    --icon-ui-glyph: 20px;
+  --icon-plot: 52px;  --icon-plot-glyph: 46px;   /* phone; desktop follows the tile (below) */
+  --icon-ui: 28px;    --icon-ui-glyph: 24px;
+  --icon-res: 26px;   --icon-res-glyph: 22px;    /* currency icons (phone); 30 / 26 on desktop */
+  --icon-packet: 36px; --icon-packet-glyph: 32px; /* seed packet sprite (phone); 44 / 38 on desktop */
+  --icon-face: 52px;  --icon-face-glyph: 44px;   /* a mother's face on her tile */
   --icon-place: 52px;
   --icon-hero: 56px;
   --icon-chapter: 96px;
@@ -98,14 +105,22 @@
   --pad-sheet: 16px;
   --pad-desktop: 32px;
   --gap-plot: 8px;
-  --plot-w: 80px;      /* plot tile: fixed, never grows (layout pass L3); 132×132 on desktop */
-  --plot-h: 94px;
+  /* Plot tile (R2): fluid columns on phone (~82px at 390 wide), 100px rows; on desktop a square
+     that shrinks to fit the window (below). */
+  --plot: 1fr;
+  --plot-h: 100px;
+  --plot-rows: 3;      /* rows in the bed; the desktop clamp divides by it */
+  --gap-plot: 6px;
   --pad-bed: 10px;
-  --pop-w: 340px;      /* details popover (layout pass L3) */
-  --mother-w: 108px;   /* mother tile (layout pass L3) */
-  --mother-h: 116px;
-  --panel-w: 380px;    /* desktop place panel */
-  --rail-w: 160px;     /* desktop place rail */
+  --pop-w: 360px;      /* details popover (R2 mockups) */
+  --mother-w: 112px;   /* mother tile (R2) */
+  --mother-h: 132px;
+  --packet-w: 66px;    /* seed packet (R2): phone; 84×92 on desktop */
+  --packet-h: 76px;
+  --control-h: 48px;   /* every control (R2) */
+  --control-h-primary: 52px; /* primary buttons, currency items */
+  --panel-w: 400px;    /* desktop place panel */
+  --rail-w: 200px;     /* desktop place rail */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;
@@ -135,6 +150,8 @@
 
   /* ---------- 3. Focus ---------- */
   --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-focus);
+  /* R2: "not yet" nudge (amber-brown, so it never reads as focus). */
+  --nudge-ring: 0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning);
 
   /* ---------- 6. Motion ---------- */
   --dur-fast: 90ms;
@@ -144,13 +161,28 @@
   --dur-pop: 450ms;
   --dur-bob: 2.4s;
   --dur-toast: 4s;
+  --dur-nudge: 360ms;   /* R2: packet shake on a "not yet" tap */
+  --dur-pulse: 1.2s;    /* R2: the missing currency pulses once; a requirement's target glows */
+  --dur-callout: 3s;    /* R2: a callout stays this long (or until the next tap) */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;
   --bob-height: 3px;
 }
 
-/* Desktop: bigger plot sprite slot (guide §2, §7). */
-@media (min-width: 1024px) {
-  :root { --icon-plot: 48px; --plot-w: 132px; --plot-h: 132px; --gap-plot: 10px; }
+/* Desktop (R2, from 1200px): Scale 2 at full size. The tile shrinks to fit a shorter or narrower
+   window instead of the page scrolling; the plant slot follows the tile. */
+@media (min-width: 1200px) {
+  :root {
+    --plot: clamp(112px, min((100dvh - 440px) / var(--plot-rows), (100vw - 712px) / 4), 150px);
+    --plot-h: var(--plot);
+    --gap-plot: 12px;
+    --pad-bed: 14px;
+    --icon-plot: calc(var(--plot) * .53);
+    --icon-plot-glyph: calc(var(--icon-plot) * .85);
+    --icon-res: 30px; --icon-res-glyph: 26px;
+    --icon-packet: 44px; --icon-packet-glyph: 38px;
+    --packet-w: 84px; --packet-h: 92px;
+    --text-tile: var(--text-md);
+  }
 }

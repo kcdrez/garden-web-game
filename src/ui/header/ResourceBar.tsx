@@ -1,19 +1,28 @@
+import { CURRENCIES } from '../../game/content';
 import type { GameState } from '../../game/state';
-import { WaterPill } from './WaterPill';
+import type { CalloutInfo } from '../callout/useCallout';
+import type { Pulse } from '../callout/usePulse';
+import { CurrencyItem } from './CurrencyItem';
+import { currencyCallout, type Resource } from './labels';
+import { WaterItem } from './WaterItem';
 
-/** The currencies at the top: water, coins, honey and notes. */
-export function ResourceBar({ s, now, splashing }: { s: GameState; now: number; splashing: boolean }) {
+type ResourceBarProps = {
+  s: GameState; now: number; splashing: boolean; pulse: Pulse | null;
+  onExplain(target: Element, info: CalloutInfo): void;
+};
+
+/** The pulse id for this item, if it's the one pulsing. */
+const pulseFor = (pulse: Pulse | null, r: Resource) => (pulse?.resource === r ? pulse.id : null);
+
+/** The currencies at the top: water, coins, honey and notes (honey and notes from the start, KC 2026-12-08). */
+export function ResourceBar({ s, now, splashing, pulse, onExplain }: ResourceBarProps) {
   return (
     <div className="resources">
-      <WaterPill s={s} now={now} splashing={splashing} />
-      <span className="res" data-tip="Coins: for seeds, plots and upgrades">🪙 <span className="num">{s.coins}</span></span>
-      {/* Honey and notes show from the start, so you wonder what they're for (KC, 2026-12-08). */}
-      <span className="res" data-tip="Honey: the bees make it from flowers. For the Almanac (research).">
-        🍯 <span className="num">{s.honey}</span>
-      </span>
-      <span className="res" data-tip="Notes: put a harvest in the Almanac instead of selling it. For research.">
-        📖 <span className="num">{s.notes}</span>
-      </span>
+      <WaterItem s={s} now={now} splashing={splashing} pulse={pulseFor(pulse, 'water')} onTap={onExplain} />
+      {CURRENCIES.map((c) => (
+        <CurrencyItem key={c} currency={c} amount={s[c]} pulse={pulseFor(pulse, c)}
+          onTap={(target) => onExplain(target, currencyCallout(c, s[c]))} />
+      ))}
     </div>
   );
 }

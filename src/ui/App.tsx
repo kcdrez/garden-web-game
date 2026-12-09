@@ -14,6 +14,8 @@ import { startingUi, type UiState } from './uiState';
 import { DevPanel } from './dev/DevPanel';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
+import { Callout } from './callout/Callout';
+import { useNudge } from './callout/useNudge';
 import { Toast } from './Toast';
 import { useGame } from './useGame';
 import { useToast } from './useToast';
@@ -21,6 +23,7 @@ import { useToast } from './useToast';
 export function App() {
   const { toast, say } = useToast();
   const { game, s, now, apply, give, reset, tick } = useGame(say);
+  const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() => startingUi(loadPlace() ?? 'well'));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
@@ -34,7 +37,7 @@ export function App() {
 
   const splash = useWellSplash(s, now, say);
 
-  const ctx: ActionContext = { game, ui, pace, apply, patchUi };
+  const ctx: ActionContext = { game, ui, pace, apply, patchUi, nudge: nudge.nudge };
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx),
   };
@@ -52,9 +55,9 @@ export function App() {
 
   return (
     <>
-      <header>
-        <h1>🌼 My Garden</h1>
-        <ResourceBar s={s} now={now} splashing={splash.splashing} />
+      <header className="top">
+        <h1><span aria-hidden="true">🌼</span> My Garden</h1>
+        <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} />
       </header>
 
       <main>
@@ -64,6 +67,7 @@ export function App() {
 
       <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={startOver} onClock={tick} />
       <Toast toast={toast} />
+      <Callout shown={nudge.shown} onClose={nudge.hide} />
     </>
   );
 }
