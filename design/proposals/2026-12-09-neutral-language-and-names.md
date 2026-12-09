@@ -178,4 +178,4 @@ Where: the Almanac's line in the place rail (`src/ui/panels/places.ts`) and the 
 _(KC's pushback and the designer's replies go here.)_
 
 ## Decision
-Pending.
+**KC, 2026-12-09:** "i like the rooted and meadow." The stage is **Rooted** and the mother garden is **the Meadow** (Q1, Q2). Still pending: naming flow (Q3), pronoun choice (Q4), "Pick a chapter" (Q5).
