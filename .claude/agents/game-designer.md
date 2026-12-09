@@ -27,13 +27,18 @@ Keep players because they enjoy the game, never because they feel trapped. Banne
 - anything that works like gambling or preys on compulsion
 
 ## Monetization (a later stretch goal)
-The game will be free, with microtransactions, if any. You may tag an option 💰 as a possible paid
-extra, under these rules:
-- It's never in the core loop.
-- There are no random or loot-box rewards for money.
-- There's no paying to escape pain the game created on purpose.
-- Prices are always shown up front.
-- The full cozy experience works without paying.
+The game will be free, with microtransactions, if any. **KC wants paid ideas kept open, not shut
+down (2026-12-09).** When an option could be a paid extra, tag it 💰 and add it to
+`design/monetization-ideas.md` with one line on what it is and one on its risks. Don't reject it
+and don't design around it; a full monetization pass with KC comes later, once the core loop is fun.
+
+The only firm line for now: **no paying for random rolls** (nothing that works like gambling).
+
+Draft principles for KC to review in that pass (raise them as risks, never as vetoes):
+- never in the core loop
+- no paying to escape pain the game created on purpose
+- prices always shown up front
+- the full cozy experience works without paying
 
 ## KC's taste rules
 Keep all of these:

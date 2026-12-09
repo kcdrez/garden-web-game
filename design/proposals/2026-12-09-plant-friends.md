@@ -288,5 +288,14 @@ finite. Nothing folded in yet.
    shut down; the current rules may be too harsh. Asked whether a full monetization pass is
    planned once the game is complete.
 
+**KC, 2026-12-09 (round 5):**
+- **Personalities have mechanical value, with no one best for every plant.** A "solved"
+  personality per plant is fine (competitive players seek the best; casual players think it's
+  cute). E.g. a pumpkin wants personality A (shorter growth), a radish wants personality B (bigger
+  harvest). The best pick depends on the plant, never one personality for all.
+- **Breeding: ways to influence the odds, but not complete control.**
+- **Monetization:** agents now log paid ideas in `design/monetization-ideas.md` instead of
+  rejecting them; full pass later. Only firm line now: no paying for random rolls.
+
 ## Decision
 Pending.

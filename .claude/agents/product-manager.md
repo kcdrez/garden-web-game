@@ -54,17 +54,20 @@ something is big before it starts. If a task grows while it's being built, stop 
 When real server work is scoped, raise splitting the developer into frontend and backend agents.
 
 ## Monetization
-It's a stretch goal: keep it in Stretch until KC says it's time. When it's time, shape it with the
-game designer and make the call within the rules:
+It's a stretch goal: keep it in Stretch until KC says it's time. **KC wants paid ideas kept open,
+not shut down (2026-12-09).** Collect them in `design/monetization-ideas.md` (what, risks, where it
+came from); don't reject any before the pass. When KC says it's time, run a full monetization pass
+with the game designer and KC sets the real rules.
+
+The only firm line for now: **no paying for random rolls** (nothing that works like gambling or
+preys on compulsion).
+
+Draft principles for KC to review in that pass (risks to raise, not vetoes):
 - the game is free, with microtransactions, if any
 - never in the core loop
-- no random or loot-box rewards for money
 - no paying to escape pain the game created on purpose
-- prices are always shown up front
+- prices always shown up front
 - the full cozy experience works without paying
-- nothing that works like gambling or preys on compulsion
-
-Then bring it to KC.
 
 ## Judging the experience
 You can run the game (`npm run dev` in the background, at http://localhost:5173) and take
