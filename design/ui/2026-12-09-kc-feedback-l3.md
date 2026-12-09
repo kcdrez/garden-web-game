@@ -37,3 +37,26 @@ More feedback is coming. Owners and status are tracked in the table below.
 | 13 | harvest: one choice = just do it; teach the rest later | game designer + UI designer | progressive disclosure |
 | 14 | can't-afford seed: clear state, not only a toast | UI designer | feedback states |
 | 15 | locked/unaffordable plot tap: no feedback | UI designer, then developer | feedback states |
+
+## Batch 2 (2026-12-09, KC still playing; round 2 mockups: "looks much better. no changes yet")
+> - nice to have: things locked are clickable. for example "Herbs 1" is a requirement so thats a link that takes user to the almanac. nice to have: the clicked one glows or highlights briefly
+> - unsure about gendered plants. yes we're calling it mother but "keep her...". maybe rethink the whole mother thing as a label. ideally everything is neutral with they/them
+> - "study free" seems unclear to me. need better label i think
+> - need better pop ups than the browser alert. yuck.
+> - where do names after letting it stay come from? i thought user would make it
+> - "coins and ho..." do we even need that on the plot? maybe just icon and click opens it up and you can see the text there
+> - "grows up in 12m 25s" i think should not be burried in the more info. agree/disagree?
+> - the name for the plant in pink outline feels weird. its like an awkward ellipse. was that pill shape intentional or a bug?
+> - numbers on gifts seem huge and/or can be achieved far too quickly if done right. im skipping time but it seems like once you get a gift you can just unlock everything and there doesnt seem a reason to make any flowers for honey for example. it seems like the path is: make a pumpkin, let it stay, wait it out, get a gift for like 1200/2500 honey or notes, never plant a flower again or convert to notes ever agian. seems like that can be done in the first 12+ hours after waiting for the pumpkin gift.
+
+| # | point | owner | kind |
+|---|---|---|---|
+| 16 | locked requirements are links (e.g. "Herbs 1" → Almanac), target glows briefly | UI designer | nice to have |
+| 17 | gender-neutral plants (they/them); rethink "mother" as a label | game designer (names) + all UI text | language |
+| 18 | "Study free" label unclear | UI designer + game designer (names) | label |
+| 19 | browser confirm boxes → real popups | developer (decided: Undo toast + Radix, #28) | timing |
+| 20 | friend names: player names them? | game designer + PM | flow |
+| 21 | gift label on the tile: icon only, text in the popover | UI designer | layout |
+| 22 | "grows up in …" out of More info | UI designer | layout (main session: agree) |
+| 23 | pink name pill looks like an awkward ellipse: intended? | UI designer | look |
+| 24 | gifts far too big; one pumpkin gift skips the flower/notes loop | game designer + simulator (#27) | balance, urgent |
