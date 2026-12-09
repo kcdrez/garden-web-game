@@ -1,4 +1,5 @@
 import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
+import type { HarvestUse } from '../../game/harvest';
 import type { GameState, Result } from '../../game/state';
 import type { Nudge } from '../callout/useNudge';
 import type { Resource } from '../header/labels';
@@ -32,7 +33,9 @@ export interface GardenActions {
   setKind(kind: PlantKind): void;
   /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */
   plant(plot: number, at: Element): void;
-  harvest(plot: number, use: 'sell' | 'bees' | 'notes'): void;
+  harvest(plot: number, use: HarvestUse): void;
+  /** Pick (or, again, unpick) where one tap sends a ready plot this visit ("Harvest to", D24). */
+  pickHarvestTo(use: HarvestUse): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
 }

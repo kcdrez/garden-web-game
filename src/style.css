@@ -423,6 +423,13 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 .take-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
 .take-buttons button { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
 .take-buttons button small { color: var(--color-text-muted); }
+/* "Harvest to" (D24, R2 dock): a label and segment buttons; the pick is primary-soft with a ✓ badge. */
+.harvest-to { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dock-label { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; }
+.harvest-to button { position: relative; min-height: var(--control-h); min-width: 120px; padding: 0 14px; border: var(--border-control); box-shadow: none; font-weight: 800; }
+.harvest-to button.selected { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm); }
+.harvest-to button.selected::after { content: '✓'; position: absolute; top: -9px; right: -7px; width: 22px; height: 22px; border-radius: var(--radius-pill);
+  display: flex; align-items: center; justify-content: center; background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair); font-size: var(--text-xs); }
 /* "New" (R2): accent pill on a choice or packet that just arrived, until it's used. */
 .take-buttons button, .icon-row { position: relative; }
 .new-mark { position: absolute; top: -11px; left: var(--space-4); z-index: 1; padding: 0 7px; line-height: 19px; border-radius: var(--radius-pill);
