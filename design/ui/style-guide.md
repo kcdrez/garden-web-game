@@ -242,7 +242,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Cups line** | one cup per mother; filled water-fill = drinking, dashed border-strong = not; `💧 5 of 8 drinking`. Past 12 mothers, words only |
 | **Rest switch** | two labelled halves "💧 Drink \| 🌙 Rest", 46px, chosen = outline + lift-sm + ✓ badge (water-soft, or rest-soft with rest text) |
 | **Who rests instead?** | a step inside her details: friend-soft note box, a grid of the drinking mothers' faces (76px buttons: name + gift time), Cancel (secondary, subline) |
-| **Details popover** (≥1024px) | 340px paper card, outline, radius 20, lift + soft shadow, pointer to the tile; friend-soft header with hero sprite, display title, subline, ✕ 44. Opens beside the tile on the side with room. Click another tile = moves in one tap; Esc / ✕ closes and focus returns to the tile. Phone: bottom sheet (after test 1) |
+| **Details popover** (≥1024px) | 340px paper card, outline, radius 20, lift + soft shadow, pointer to the tile; friend-soft header with hero sprite, display title, subline, ✕ 44. Opens beside the tile on the side with room. Click another tile = moves in one tap; Esc / ✕ closes and focus returns to the tile. Phone: bottom sheet (after test 1); until then the same popover opens under the tile |
 | **Place rail entry** | min 64h: 40px tinted icon circle (well water-soft, hive accent-soft, almanac primary-soft, shop secondary-soft, friends friend-soft), name 15/800, live status 12/700 muted; current = surface + outline + lift-sm + `aria-current` |
 | **Place panel** | paper; display title 26 with a 48px tinted icon circle; the place's status and knob cards |
 

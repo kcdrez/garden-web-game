@@ -105,6 +105,7 @@
   --mother-w: 108px;   /* mother tile (layout pass L3) */
   --mother-h: 116px;
   --panel-w: 380px;    /* desktop place panel */
+  --rail-w: 160px;     /* desktop place rail */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;

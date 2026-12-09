@@ -1,6 +1,6 @@
 import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
 import type { GameState, Result } from '../../game/state';
-import type { Selection, Tab, UiState } from '../uiState';
+import type { Place, Selection, UiState } from '../uiState';
 
 /** Run a game rule now; on success keep (and save) the new state and toast `success`. */
 export type Apply = (run: (g: GameState, t: number) => Result, success: string) => boolean;
@@ -57,7 +57,7 @@ export interface PanelActions {
   research(id: ResearchId): void;
   buildHive(): void;
   upgradeWell(): void;
-  setTab(tab: Tab): void;
+  setPlace(place: Place): void;
 }
 
 export interface DetailsActions {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { BPlusPace } from '../game/content';
-import { loadPace, loadTab, savePace } from '../storage';
+import { loadPace, loadPlace, savePace } from '../storage';
 import { Panels } from './panels/Panels';
 import { Scene } from './Scene';
 import type { ActionContext, Actions } from './actions/types';
@@ -21,7 +21,7 @@ import { useToast } from './useToast';
 export function App() {
   const { toast, say } = useToast();
   const { game, s, now, apply, give, reset, tick } = useGame(say);
-  const [ui, setUi] = useState<UiState>(() => startingUi(loadTab() ?? 'well'));
+  const [ui, setUi] = useState<UiState>(() => startingUi(loadPlace() ?? 'well'));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));

@@ -3,7 +3,7 @@ import { buildHive } from '../../game/hive';
 import { startResearch } from '../../game/research';
 import { buySeed, sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
-import { saveTab } from '../../storage';
+import { savePlace } from '../../storage';
 import type { ActionContext, PanelActions } from './types';
 
 export function panelActions({ apply, patchUi }: ActionContext): PanelActions {
@@ -16,9 +16,9 @@ export function panelActions({ apply, patchUi }: ActionContext): PanelActions {
     research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}.`),
     buildHive: () => apply(buildHive, 'Building a beehive.'),
     upgradeWell: () => apply(upgradeWell, 'Making the well bigger.'),
-    setTab: (tab) => {
-      saveTab(tab);
-      patchUi({ tab });
+    setPlace: (place) => {
+      savePlace(place);
+      patchUi({ place });
     },
   };
 }

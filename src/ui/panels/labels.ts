@@ -1,40 +1,14 @@
-// The side panel's tab list and the derived words and checks its tabs show.
+// The derived words and checks the place panels show (Almanac chapters, shop rows).
 
 import {
   CHAPTERS_WITH_MORE_LATER, PLANTS, RESEARCH, RESEARCH_IDS, researchName,
   type ChapterId, type PlantId, type ResearchDef, type ResearchId,
 } from '../../game/content';
 import { harvestValue } from '../../game/harvest';
-import { hiveMsFor, isFlower, type HiveStatus } from '../../game/hive';
-import { almanacOpen, hasResearched, type ResearchItemStatus } from '../../game/research';
+import { hiveMsFor, isFlower } from '../../game/hive';
+import { hasResearched, type ResearchItemStatus } from '../../game/research';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
-import type { Tab } from '../uiState';
-
-export type TabInfo = { id: Tab; label: string; open: boolean };
-
-/**
- * Every tab shows from the start so you can see what's coming; a locked one is dimmed, and opening
- * it says how to unlock it. (The mother garden isn't a tab: it's in the scene.)
- */
-export function panelTabs(s: GameState, hive: HiveStatus): TabInfo[] {
-  return [
-    { id: 'well', label: '🪣 Well', open: true },
-    { id: 'shop', label: '🛒 Shop', open: true },
-    { id: 'bees', label: '🐝 Bees', open: hive.kind !== 'locked' },
-    { id: 'research', label: '📖 Almanac', open: almanacOpen(s) },
-  ];
-}
-
-/** The tab to show: the chosen one, or the well if it isn't there (an old saved 'mothers' tab). */
-export const shownTab = (tabs: TabInfo[], chosen: Tab): Tab => (tabs.some((t) => t.id === chosen) ? chosen : 'well');
-
-/** What a locked tab says: the hive's unlock, or (the Almanac) the hive being built. */
-export function lockedTabHint(hive: HiveStatus): string {
-  if (hive.kind !== 'locked') return '🔒 Opens when your 🐝 beehive is built: every chapter costs honey.';
-  const plant = PLANTS[hive.unlockAfter];
-  return `🔒 Unlocks after your first ${plant.emoji} ${plant.name} harvest.`;
-}
 
 /** A chapter's levels: how many are learned, what they unlocked, and the next one (if any). */
 export function chapterProgress(s: GameState, chapter: ChapterId) {

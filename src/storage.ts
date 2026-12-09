@@ -1,12 +1,12 @@
 import type { BPlusPace } from './game/content';
 import { normalizePace } from './game/pace';
 import { newGame, type GameState } from './game/state';
-import type { Tab } from './ui/uiState';
+import type { Place } from './ui/uiState';
 
 const KEY = 'garden.save';
 /** Dev setting, not part of the save: the B+ timer divisors (see BPLUS_PACE). */
 const PACE_KEY = 'garden.pace';
-/** UI settings, not part of the save: the open tab and whether the dev panel is open. */
+/** UI settings, not part of the save: the open place (key kept from the tabs) and whether the dev panel is open. */
 const TAB_KEY = 'garden.tab';
 const DEV_OPEN_KEY = 'garden.devOpen';
 
@@ -57,19 +57,19 @@ export function savePace(pace: BPlusPace): void {
 }
 
 /** The tab open last time, or null. */
-export function loadTab(): Tab | null {
+export function loadPlace(): Place | null {
   try {
-    return localStorage.getItem(TAB_KEY) as Tab | null;
+    return localStorage.getItem(TAB_KEY) as Place | null;
   } catch {
     return null;
   }
 }
 
-export function saveTab(tab: Tab): void {
+export function savePlace(place: Place): void {
   try {
-    localStorage.setItem(TAB_KEY, tab);
+    localStorage.setItem(TAB_KEY, place);
   } catch {
-    // storage unavailable: the tab lasts until reload
+    // storage unavailable: the place lasts until reload
   }
 }
 

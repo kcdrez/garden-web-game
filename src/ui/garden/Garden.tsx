@@ -8,7 +8,7 @@ import { SeedBar } from './SeedBar';
 import { SeedInfo } from './SeedInfo';
 import { Tile } from './Tile';
 
-/** The garden: the seed bar, the plot grid with its pots, and the selected pot's card. */
+/** The garden: the bed (plots and pots), the selected pot's card, and under it the seed bar (the dock). */
 export function Garden(props: ViewProps) {
   const { s, now, ui } = props;
   const herbsOpen = hasResearched(s, 'herbs1');
@@ -16,14 +16,14 @@ export function Garden(props: ViewProps) {
   const touched = ui.selectedPot !== null && s.pots[ui.selectedPot] ? cornerTiles(ui.selectedPot) : [];
   return (
     <section className="garden">
-      <SeedBar {...props} />
-      <SeedInfo s={s} now={now} ui={ui} herbsOpen={herbsOpen} />
       <div className="plots">
         {s.plots.map((_, i) => <Tile key={i} {...props} index={i} touched={touched.includes(i)} />)}
         {!areaOpen(s, 2) && <div className="fence" aria-hidden="true" />}
         <PotLayer {...props} herbsOpen={herbsOpen} />
       </div>
       <PotInfo {...props} />
+      <SeedBar {...props} />
+      <SeedInfo s={s} now={now} ui={ui} herbsOpen={herbsOpen} />
     </section>
   );
 }
