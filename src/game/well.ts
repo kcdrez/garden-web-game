@@ -1,7 +1,7 @@
 // The well: water fills the tank in batches (computed on read from `batchesFrom`), and the well's
 // size upgrade. Pure rules: `now` comes in as an argument.
 
-import { BATCH_LEVELS, WELL_BATCHES, WELL_LEVELS, type WellBatch } from './content';
+import { BATCH_LEVELS, WELL_BATCHES, WELL_LEVELS, type ResearchId, type WellBatch } from './content';
 import { plantingBatch } from './drinking';
 import type { GameState, Result } from './state';
 import { hasResearched } from './research';
@@ -60,6 +60,25 @@ export function wellUpgradeDoneAt(state: GameState): number | null {
   const { level, upgradeStartedAt } = state.well;
   if (upgradeStartedAt === null) return null;
   return upgradeStartedAt + WELL_LEVELS[level + 1].buildMs;
+}
+
+/** Settle step: the well grows a level once its upgrade is done. It keeps the water you have (KC, 2026-12-08). */
+export function finishWellUpgrade(s: GameState, now: number): GameState {
+  const doneAt = wellUpgradeDoneAt(s);
+  if (doneAt === null || now < doneAt) return s;
+  const before = waterFor(s.water, s.well, doneAt, tankBatch(s));
+  const well = { ...s.well, level: s.well.level + 1, upgradeStartedAt: null };
+  return { ...s, water: rebaseWater(before, doneAt), well };
+}
+
+/**
+ * When a 💧 Water level finishes at `at`, bigger batches start from that moment: keep the water
+ * so far, then count anew. Other research changes nothing here.
+ */
+export function startBatchesFor(s: GameState, id: ResearchId, at: number): GameState {
+  if (!BATCH_LEVELS.includes(id)) return s;
+  const before = waterFor(s.water, s.well, at, tankBatch(s));
+  return { ...s, water: rebaseWater(before, at), well: { ...s.well, batchesFrom: at } };
 }
 
 export type WellStatus =

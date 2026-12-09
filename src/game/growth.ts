@@ -53,5 +53,6 @@ export function plotStatus(plot: Plot | null, now: number, boost: Boost = null):
     const until = Math.max(0, boost.from - now); // normal speed until the basil is fully grown
     remainingMs = left <= until ? left : until + (left - until) / boost.factor;
   }
-  return { kind: 'growing', plant: plot.plant, progress: grown / growMs, remainingMs: Math.ceil(remainingMs), boosted: !!boost && now >= boost.from };
+  const boosted = !!boost && now >= boost.from;
+  return { kind: 'growing', plant: plot.plant, progress: grown / growMs, remainingMs: Math.ceil(remainingMs), boosted };
 }

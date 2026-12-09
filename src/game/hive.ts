@@ -53,6 +53,13 @@ export function hiveBuildDoneAt(state: GameState): number | null {
   return state.hive.buildStartedAt === null ? null : state.hive.buildStartedAt + HIVE.buildMs;
 }
 
+/** Settle step: the hive is built once its build time is up. */
+export function finishHiveBuild(s: GameState, now: number): GameState {
+  const doneAt = hiveBuildDoneAt(s);
+  if (doneAt === null || now < doneAt) return s;
+  return { ...s, hive: { ...s.hive, built: true, buildStartedAt: null } };
+}
+
 export type HiveStatus =
   | { kind: 'locked'; unlockAfter: PlantId }
   | { kind: 'available'; cost: number; buildMs: number }
@@ -79,4 +86,15 @@ export function buildHive(state: GameState, now: number): Result {
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough coins.' };
   return guardBuild({ ...s, coins: s.coins - HIVE.cost, hive: { ...s.hive, buildStartedAt: now } }, now);
+}
+
+/** Give a flower to the bees: it joins the queue with the `honey` it will make, if the hive has room. */
+export function queueFlower(s: GameState, flower: PlantId, honey: number, now: number): Result {
+  if (!isFlower(flower)) return { ok: false, error: 'Bees only want flowers.' };
+  if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
+  if (hiveCapacity(s) - s.hive.queue.length < 1) return { ok: false, error: 'The hive is full.' };
+  // Mint's extra honey is kept per flower, beside the queue.
+  const extra = [...(s.hive.extra ?? s.hive.queue.map(() => 0)), honey - (PLANTS[flower].honey ?? 0)];
+  const since = s.hive.queue.length ? s.hive.since : now;
+  return { ok: true, state: { ...s, hive: { ...s.hive, queue: [...s.hive.queue, flower], extra, since } } };
 }

@@ -60,7 +60,9 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   pots[corner] = { herb: { plant: plantId, plantedAt: now } };
   return {
     ok: true,
-    state: { ...s, pots, water: rebaseWater(info, now, info.amount - def.waterCost), seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },
+    state: {
+      ...s, pots, water: rebaseWater(info, now, info.amount - def.waterCost), seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 },
+    },
   };
 }
 

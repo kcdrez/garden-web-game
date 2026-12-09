@@ -16,7 +16,8 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
   const s = settle(state, now);
   const def = PLANTS[plantId];
   if (!seedUnlocked(s, plantId)) {
-    return { ok: false, error: def.unlock === 'almanac' ? 'Coming in a later Almanac chapter.' : `Study ${researchName(def.unlock as ResearchId)} first.` };
+    const later = def.unlock === 'almanac';
+    return { ok: false, error: later ? 'Coming in a later Almanac chapter.' : `Study ${researchName(def.unlock as ResearchId)} first.` };
   }
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {

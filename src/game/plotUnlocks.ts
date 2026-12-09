@@ -34,6 +34,15 @@ export function plotBuildDoneAt(state: GameState): number | null {
   return state.plotBuild.startedAt + next.buildMs;
 }
 
+/** Settle step: the plot being built becomes yours once its build time is up. */
+export function finishPlotBuild(s: GameState, now: number): GameState {
+  const doneAt = plotBuildDoneAt(s);
+  if (doneAt === null || now < doneAt) return s;
+  const owned = s.owned.slice();
+  owned[s.plotBuild!.index] = true;
+  return { ...s, owned, plotBuild: null };
+}
+
 export type PlotBuildStatus =
   | { kind: 'idle'; next: { cost: number; buildMs: number } | null; needsResearch?: ResearchId }
   | { kind: 'building'; index: number; remainingMs: number; progress: number };

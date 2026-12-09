@@ -3,7 +3,7 @@
 
 import { PLANTS, type PlantId } from './content';
 import { honeyAt } from './herbs';
-import { hiveCapacity, isFlower } from './hive';
+import { queueFlower } from './hive';
 import { tileStatus } from './plots';
 import { almanacOpen } from './research';
 import type { GameState, Result } from './state';
@@ -21,36 +21,37 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   const status = tileStatus(s, plotIndex, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
   if (s.plots[plotIndex]!.friend) return { ok: false, error: 'She is staying as a friend.' };
+  const picked = pickPlot(s, plotIndex, status.plant, now);
+  if (use === 'sell') return { ok: true, state: { ...picked, coins: picked.coins + harvestValue(status.plant) } };
+  if (use === 'notes') return toNotes(picked, status.plant, now);
+  return toBees(picked, plotIndex, status.plant, now);
+}
 
-  const def = PLANTS[status.plant];
+/**
+ * Take the crop off its plot and count it. A fruit plant stays and starts its next fruit;
+ * anything else leaves the plot empty.
+ */
+function pickPlot(s: GameState, plotIndex: number, plant: PlantId, now: number): GameState {
   const plots = s.plots.slice();
-  // A fruit plant stays and starts its next fruit; anything else leaves the plot empty.
-  plots[plotIndex] = def.kind === 'fruit' ? { plant: def.id, plantedAt: now, picks: (s.plots[plotIndex]!.picks ?? 0) + 1 } : null;
-  const harvested = { ...s.harvested, [def.id]: s.harvested[def.id] + 1 };
-  if (use === 'sell') return { ok: true, state: { ...s, plots, harvested, coins: s.coins + harvestValue(def.id) } };
-  if (use === 'notes') {
-    if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
-    // To the Almanac: notes worth the water it drank (KC). Coins buy seeds, so not the last ones.
-    const after: GameState = { ...s, plots, harvested, notes: s.notes + notesValue(def.id) };
-    if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
-    return { ok: true, state: after };
-  }
+  const picks = (s.plots[plotIndex]!.picks ?? 0) + 1;
+  plots[plotIndex] = PLANTS[plant].kind === 'fruit' ? { plant, plantedAt: now, picks } : null;
+  return { ...s, plots, harvested: { ...s.harvested, [plant]: s.harvested[plant] + 1 } };
+}
 
-  if (!isFlower(def.id)) return { ok: false, error: 'Bees only want flowers.' };
-  if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
-  if (hiveCapacity(s) - s.hive.queue.length < 1) return { ok: false, error: 'The hive is full.' };
-  const after: GameState = {
-    ...s,
-    plots,
-    harvested,
-    hive: {
-      ...s.hive,
-      queue: [...s.hive.queue, def.id],
-      extra: [...(s.hive.extra ?? s.hive.queue.map(() => 0)), honeyAt(s, plotIndex, def.id, now) - (def.honey ?? 0)],
-      since: s.hive.queue.length ? s.hive.since : now,
-    },
-  };
-  // Honey can't buy seeds, so don't let the last coins' worth go if that would leave you stuck.
+/** To the Almanac: notes worth the water it drank (KC). Coins buy seeds, so not the last ones. */
+function toNotes(picked: GameState, plant: PlantId, now: number): Result {
+  if (!almanacOpen(picked)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
+  return unlessStuck({ ...picked, notes: picked.notes + notesValue(plant) }, now);
+}
+
+/** To the bees (mint next to the plot: more honey). Honey can't buy seeds, so not the last coins' worth. */
+function toBees(picked: GameState, plotIndex: number, plant: PlantId, now: number): Result {
+  const queued = queueFlower(picked, plant, honeyAt(picked, plotIndex, plant, now), now);
+  return queued.ok ? unlessStuck(queued.state, now) : queued;
+}
+
+/** Refuse a harvest that would leave you unable to ever plant again. */
+function unlessStuck(after: GameState, now: number): Result {
   if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
   return { ok: true, state: after };
 }

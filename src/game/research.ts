@@ -24,6 +24,12 @@ export function researchDoneAt(state: GameState): number | null {
   return c ? c.startedAt + RESEARCH[c.id].durationMs : null;
 }
 
+/** Settle step: the level being studied is done (call it once `researchDoneAt` has passed). */
+export function finishResearch(s: GameState): GameState {
+  const id = s.research.current!.id;
+  return { ...s, research: { done: [...s.research.done, id], current: null } };
+}
+
 export type ResearchItemStatus = 'done' | 'researching' | 'available' | 'locked';
 
 export interface ResearchView {
@@ -31,23 +37,24 @@ export interface ResearchView {
   items: { id: ResearchId; status: ResearchItemStatus }[];
 }
 
-export function researchStatus(state: GameState, now: number): ResearchView {
-  const s = settle(state, now);
+/** Where one level stands: done, being studied, open to start, or waiting on earlier levels. */
+function itemStatus(s: GameState, id: ResearchId): ResearchItemStatus {
+  if (hasResearched(s, id)) return 'done';
+  if (s.research.current?.id === id) return 'researching';
+  return RESEARCH[id].after.every((a) => hasResearched(s, a)) ? 'available' : 'locked';
+}
+
+/** The level being studied (time left and progress), or null. */
+function currentResearch(s: GameState, now: number): ResearchView['current'] {
   const c = s.research.current;
   const doneAt = researchDoneAt(s);
-  return {
-    current: c && doneAt !== null ? { id: c.id, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / RESEARCH[c.id].durationMs } : null,
-    items: RESEARCH_IDS.map((id) => ({
-      id,
-      status: hasResearched(s, id)
-        ? 'done'
-        : c?.id === id
-          ? 'researching'
-          : RESEARCH[id].after.every((a) => hasResearched(s, a))
-            ? 'available'
-            : 'locked',
-    })),
-  };
+  if (!c || doneAt === null) return null;
+  return { id: c.id, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / RESEARCH[c.id].durationMs };
+}
+
+export function researchStatus(state: GameState, now: number): ResearchView {
+  const s = settle(state, now);
+  return { current: currentResearch(s, now), items: RESEARCH_IDS.map((id) => ({ id, status: itemStatus(s, id) })) };
 }
 
 export function startResearch(state: GameState, id: ResearchId, now: number): Result {
@@ -58,9 +65,11 @@ export function startResearch(state: GameState, id: ResearchId, now: number): Re
   if (item.status === 'done') return { ok: false, error: 'Already researched.' };
   if (s.research.current) return { ok: false, error: 'Already researching something.' };
   if (item.status === 'locked') {
-    return { ok: false, error: `Study ${def.after.filter((a) => !hasResearched(s, a)).map(researchName).join(' and ')} first.` };
+    const missing = def.after.filter((a) => !hasResearched(s, a)).map(researchName);
+    return { ok: false, error: `Study ${missing.join(' and ')} first.` };
   }
   if (s.honey < def.cost) return { ok: false, error: 'Not enough honey.' };
   if (s.notes < def.notes) return { ok: false, error: 'Not enough notes.' };
-  return { ok: true, state: { ...s, honey: s.honey - def.cost, notes: s.notes - def.notes, research: { ...s.research, current: { id, startedAt: now } } } };
+  const research = { ...s.research, current: { id, startedAt: now } };
+  return { ok: true, state: { ...s, honey: s.honey - def.cost, notes: s.notes - def.notes, research } };
 }

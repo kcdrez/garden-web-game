@@ -32,7 +32,9 @@ export type Giver = Pick<Friend, 'personality' | 'gift'>;
 export type Kind = Pick<Plot, 'plant'>;
 
 /** A new gift timer from `now`: duration paced and stored now, roll drawn now. */
-export const newGift = (now: number, pace: BPlusPace, rng: Rng): Gift => ({ startedAt: now, ms: pacedMs(FRIENDS.giftMs, pace, 'gifts'), roll: rng() });
+export const newGift = (now: number, pace: BPlusPace, rng: Rng): Gift => ({
+  startedAt: now, ms: pacedMs(FRIENDS.giftMs, pace, 'gifts'), roll: rng(),
+});
 
 /** Petals filled for her current gift (kept on a ripe gift for its contents; see `petalFilled`). */
 export const giftPetals = (gift: Gift): PetalId[] => gift.petals ?? [];
@@ -47,7 +49,8 @@ export function giftOdds(friend: Giver): Record<Currency, number> {
 /** Weights as whole percentages, each rounded (the label and the details both read these). */
 export function oddsPercent(odds: Record<Currency, number>): Record<Currency, number> {
   const total = CURRENCIES.reduce((sum, c) => sum + odds[c], 0);
-  return { coins: Math.round((odds.coins / total) * 100), honey: Math.round((odds.honey / total) * 100), notes: Math.round((odds.notes / total) * 100) };
+  const percent = (c: Currency) => Math.round((odds[c] / total) * 100);
+  return { coins: percent('coins'), honey: percent('honey'), notes: percent('notes') };
 }
 
 /** Portions in her current gift: the base, plus each filled petal's. */
@@ -132,7 +135,9 @@ export function giftDetails(friend: Giver): GiftDetails {
   return {
     personality: friend.personality,
     base: PERSONALITIES[friend.personality].odds,
-    petals: giftPetals(friend.gift).map((p) => ({ petal: p, currency: PETALS[p].tilts, weight: PETALS[p].weight, portions: PETALS[p].portions })),
+    petals: giftPetals(friend.gift).map((p) => ({
+      petal: p, currency: PETALS[p].tilts, weight: PETALS[p].weight, portions: PETALS[p].portions,
+    })),
     percent: oddsPercent(giftOdds(friend)),
     portions: { base: FRIENDS.giftPortions, total: giftPortions(friend.gift) },
   };
