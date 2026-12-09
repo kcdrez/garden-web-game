@@ -40,6 +40,9 @@ Project subagents live in `.claude/agents/`. KC directs; the main session coordi
 - `tester`: owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
   style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
   the PM to triage. Runs only once a feature is complete and signed off
+- `simulator`: owns `tools/` (sims of the built game) and `tools/progression/` (an economy model of
+  the progression design, run before it's built); answers one specific pacing/balance question per
+  run across several player profiles; reports in `design/sim/`; proposes number changes, never decides
 
 Who owns what: game designer = what the player does; UI designer = how it looks and moves;
 PM = how the whole experience feels, and what's in scope. PM calls are logged "KC can override";
