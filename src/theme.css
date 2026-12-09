@@ -98,6 +98,8 @@
   --pad-sheet: 16px;
   --pad-desktop: 32px;
   --gap-plot: 8px;
+  --plot-w: 80px;      /* plot tile: fixed, never grows (layout pass L3); 132×132 on desktop */
+  --plot-h: 94px;
   --pad-bed: 10px;
   --pop-w: 340px;      /* details popover (layout pass L3) */
 
@@ -146,5 +148,5 @@
 
 /* Desktop: bigger plot sprite slot (guide §2, §7). */
 @media (min-width: 1024px) {
-  :root { --icon-plot: 48px; }
+  :root { --icon-plot: 48px; --plot-w: 132px; --plot-h: 132px; --gap-plot: 10px; }
 }

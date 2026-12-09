@@ -11,7 +11,7 @@ export function GiftChip({ gift, label, paused = false }: { gift: GiftStatus; la
   const state = gift.kind === 'ripe' ? 'ripe' : paused ? 'paused' : 'ripening';
   return (
     <span className={`gift-chip ${state}`} data-role="gift-chip" data-state={state}>
-      {giftChipText(gift, label, paused)}
+      <span className="gift-chip-text">{giftChipText(gift, label, paused)}</span>
       {state === 'ripening' && gift.kind === 'ripening' && <ProgressLine progress={gift.progress} />}
     </span>
   );

@@ -2,12 +2,12 @@ import * as Popover from '@radix-ui/react-popover';
 import type { ReactNode } from 'react';
 
 /** The popover's header: her face, name and a subline, and ✕. Rose for friends and mothers. */
-export const DetailsHead = ({ face, title, sub, tone = '' }: { face: ReactNode; title: string; sub: string; tone?: 'friend' | '' }) => (
+export const DetailsHead = ({ face, title, sub, tone = '' }: { face: ReactNode; title: string; sub?: string; tone?: 'friend' | '' }) => (
   <div className={`details-head ${tone}`}>
     <span className="details-hero" aria-hidden="true">{face}</span>
     <div>
       <Popover.Title className="details-title" tabIndex={-1}>{title}</Popover.Title>
-      <p className="details-sub">{sub}</p>
+      {sub && <p className="details-sub">{sub}</p>}
     </div>
     <Popover.Close className="details-close" data-action="close-details" aria-label="Close">✕</Popover.Close>
   </div>

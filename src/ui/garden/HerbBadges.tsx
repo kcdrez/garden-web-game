@@ -4,17 +4,20 @@ import { herbHelp } from '../../game/herbs';
 import { isFlower } from '../../game/hive';
 import type { GameState } from '../../game/state';
 
-/** A small herb badge in the plot's corner: which fully grown herb is helping it right now. */
+/** A herb's mark: which fully grown herb is helping this plot right now (screen readers hear what it does). */
 export const HerbBadge = ({ herb, tip }: { herb: PlantId; tip: string }) => (
-  <span data-tip={`${PLANTS[herb].name} next to it: ${tip}`}>{PLANTS[herb].emoji}</span>
+  <span role="img" aria-label={`${PLANTS[herb].name} helping: ${tip}`}>{PLANTS[herb].emoji}</span>
 );
 
-/** The plot's badge corner; nothing when no herb is helping. */
-export const Badges = ({ children }: { children: ReactNode[] }) =>
-  children.some(Boolean) ? <span className="boost">{children}</span> : null;
+/** The plot's helper corner (bottom-right); nothing when no herb is helping. */
+export const HelperMark = ({ children }: { children: ReactNode[] }) =>
+  children.some(Boolean) ? <span className="helper">{children}</span> : null;
 
 /** Mint next to a flower: more honey (shown on the plot and in the honey button). */
 export function mintBadge(s: GameState, index: number, plant: PlantId, now: number) {
   const mint = isFlower(plant) ? herbHelp(s, index, now, 'honey') : null;
   return mint ? <HerbBadge key="mint" herb={mint.herb} tip="more honey" /> : null;
 }
+
+/** Basil next to a growing plot, once fully grown: it grows faster. */
+export const basilBadge = (boosted: boolean) => (boosted ? <HerbBadge key="basil" herb="basil" tip="grows faster" /> : null);

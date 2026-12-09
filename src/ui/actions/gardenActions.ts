@@ -21,7 +21,7 @@ export function gardenActions({ game, ui, apply, patchUi }: ActionContext): Gard
     plant: (plot) => apply((g, t) => buyAndPlant(g, plot, ui.selectedSeed, t), ''),
     harvest: (plot, use) => {
       const p = game.plots[plot];
-      apply((g, t) => harvest(g, plot, t, use), p ? harvestMessage(p.plant, use) : '');
+      if (apply((g, t) => harvest(g, plot, t, use), p ? harvestMessage(p.plant, use) : '')) patchUi({ selected: null });
     },
     removePlant: (plot) => {
       const p = game.plots[plot];
@@ -29,7 +29,7 @@ export function gardenActions({ game, ui, apply, patchUi }: ActionContext): Gard
       const name = PLANTS[p.plant].name;
       const seedBack = plotSeedComesBack(game, plot, gameNow());
       if (!confirm(digUpQuestion(name, seedBack))) return;
-      apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack));
+      if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack))) patchUi({ selected: null });
     },
     unlockPlot: (plot) => apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot.'),
   };

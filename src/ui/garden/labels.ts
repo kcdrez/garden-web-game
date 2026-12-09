@@ -24,8 +24,11 @@ export function herbSeedText(def: PlantDef, owned: number): string {
 export const HERBS_LOCKED_TEXT =
   `🔒 Study ${researchName('herbs1')} in the Almanac for herb pots: herbs on plot corners that help the plots around them.`;
 
-/** An empty plot's label: `Plant 🥕` (herbs go in pots, so nothing). */
-export const plantLabel = (def: PlantDef): string => (def.kind === 'herb' ? '' : `Plant ${def.emoji}`);
+/** An empty plot's tag: `Plant 🥕`, with chives' water `· 3 💧` (herbs go in pots, so nothing). */
+export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
+  if (def.kind === 'herb') return '';
+  return `Plant ${def.emoji}${chivesWater === null ? '' : ` · ${chivesWater} 💧`}`;
+}
 
 /** A growing plot's icon: a fruit plant regrowing is a 🌳; otherwise 🌱, then 🌿 past halfway. */
 export function growingIcon(def: PlantDef, picks: number | undefined, progress: number): string {
@@ -41,3 +44,13 @@ export function potStateText(full: boolean, helping: number, msToFull: number): 
 
 /** The herb a full pot shows; a growing one is a 🌱. */
 export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS[plant].emoji : '🌱');
+
+/** A ready crop's details title: `Radish is ready`. */
+export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;
+
+/** Under a growing crop's name: `Growing`, or with basil's help. */
+export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 basil next to it helps' : 'Growing');
+
+/** Dig up's subline: what comes back (KC, 2026-12-08, option B). */
+export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'the seed comes back, not the water' : DIG_UP_NOTHING_BACK);
+export const DIG_UP_NOTHING_BACK = 'frees the plot · nothing comes back';
