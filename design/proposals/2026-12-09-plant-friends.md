@@ -12,6 +12,69 @@
 - Recommendation: **B, "One life"**. Crops and friends are the same plants at different points in one life. One game, not two.
 - **Update after KC's follow-up:** C is out. Recommendation is now **B+** (B with C's life stages, a porch, and "let it stay" as a choice). See below.
 
+## Critique of KC's ideas (2026-12-09)
+*KC asked for a ruthless read before anything is folded in. Nothing here changes the design yet. Ideas 1–3 are from round 2, 4–6 from round 3 (see Discussion). Severity: 🔴 breaks the game or a rule · 🟠 serious, needs a design answer · 🟡 watch.*
+
+### 1. Every plant can be a friend and a mother, each on its own timeline
+- **Steelman:** one rule for every plant, and a new player meets a friend in week 1 (the radish), so the whole arc is felt early. That's a real hook, and it fills month 2.
+- 🔴 **"Flat value per day" doesn't survive the timeline.** A radish mother starts giving in week 1; a year plant starts in month 12. At equal value per day, the radish has a 51-week head start that the slow plant never pays back. To be fair, the slow plant must earn far *more* per day, and then it's the best pick for anyone who stays. Either way one end of the timeline wins, and "unique abilities" only balance it if they're worth roughly the same, which brings back the hidden math.
+- 🔴 **It flips D27.** D27 says short crops are the anti-stuck seed and long things pay best. A one-week radish mother makes the radish the best *investment*, not just the safety net.
+- 🟠 **Year-long payoffs are a trap.** Most players won't be here at month 12. Anything that pays should mature within the months people actually play. A year goal works as pride (a look, a journal page), not as power.
+- 🟠 **It undoes B+'s "a handful of friends, many crops".** Every kind now needs stages, traits and a signature verb. That's content times every kind in the shop, and a radish with a full personality arc is hard to write without it feeling thin.
+- 🟡 **Friend dilution.** If every plot can become a friend, being a friend stops feeling special. Twelve named radishes don't feel like twelve friends.
+- **Verdict: change, then test.** Keep "any plant can be befriended" (the week-1 radish friend is great). Narrow the mother timelines to weeks–a few months. Make slow mothers different in *kind* (what they give or unlock), not in amount. Run it through the economy model before building.
+
+### 2. Porch fully pauses; later a paid or end-game upgrade gives ~10%, increasing
+- **Steelman:** the full pause keeps the porch an honest choice ("who's in the garden this season?"), and the upgrade gives the end game something to grow.
+- 🔴 **The paywall version breaks our monetization rule:** "no paying to escape pain the game created on purpose." The pause *is* the designed cost. Selling relief from it is exactly that.
+- 🟠 **Increasing %s are a capped knob in disguise.** The caps draft keeps % boosts capped (at 100% the porch becomes a free plot). And each step erodes the porch choice it was meant to protect.
+- **Verdict: keep the pause. Cut the paid version.** If an upgrade comes later, make it a different verb, not a %: porch friends tell stories, or slowly reveal a trait. That gives porch friends something to do without turning the porch into a second garden.
+
+### 3. Crosses are endless: new kinds (A×B→C, C×A→D, …), a second plant source
+- **Steelman:** the end game never runs out, and discovering a new plant is the purest "surprise and delight" moment we have.
+- 🔴 **"Endless" and "hand-made kinds" can't both be true.** Every kind needs art, a name, a role, traits and verbs. Endless means procedural: generated names and art, and variety you stop noticing after the tenth. Hand-made means finite, and then it's a big tree, not an endless one.
+- 🟠 **Discovery without a wiki.** With dozens of pairs, players either guess blindly (lots of slow failed crosses, which feels like punishment with real-time timers) or look it up (the fun moves off the phone into a spreadsheet). Hints are needed, and hints are content too.
+- 🟠 **Power creep.** If C×A must beat A and C to be worth a cross, every generation outclasses the last and old friends become obsolete. That's the "swap your old friend for an efficient one" problem B+ worked to avoid.
+- 🟠 **It breaks D29's one source per kind** (KC knows; it's deliberate). The cost: "seed it or cross it?" confusion comes back unless crossed kinds can *only* come from crosses.
+- **Verdict: change.** Endless *varieties* (colour + inherited traits, generated) on top of a finite set of hand-made crossed *kinds* (10–20 `[PLACEHOLDER]`), each hinted on a parent's packet ("the rose keeps leaning toward the clover"). Crossed kinds are sideways (new verbs), never strictly better.
+
+### 4. Graduated area: friends grow in plots; harvest out for money or let them mature; mothers move out, freeing the plot
+- **Steelman:** it solves "my garden is full of friends" without a cull, and graduation is a lovely milestone moment.
+- 🔴 **It deletes B+'s core choice.** "Let it stay" cost a plot for months; that was the whole tradeoff. If maturity frees the plot and the mother gives forever, letting it grow is always right. The porch dilemma also goes away, since nobody waits for a plot.
+- 🔴 **With idea 1 it's a factory.** Plant 12 radishes, a week later 12 mothers graduate, repeat. Income grows every week at no ongoing plot cost. The sim already shows coins, honey and notes piling up with nothing to spend them on.
+- 🔴 **"Harvest out for money" turns a named friend into cash.** KC asked earlier "do I kill plants to make room?" and the answer was "never". Selling a friend you named is that cull, with a price tag.
+- 🟠 **Conveyor feel.** Plot → mature → move out → replant is a production line. The plot stops being a friend's home and becomes a nursery bed.
+- **Verdict: change.** "Harvest out" only *before* a plant becomes a friend (the first-harvest choice in B+). After that the exits are the warm ones: porch, cutting, rehome. Graduating must keep a cost: a limited number of homes (see 5), or a mother that gives less than it did in the plot and is kept for its lineage verbs (cuttings, crosses).
+
+### 5. Graduated-area capacity: uncapped with OGame-style exploding costs, or one per variety
+- **OGame check:** roughly right. Mines have no max level and costs grow exponentially, so high levels are simply never worth it. But players settle "is the next level worth it?" with payback calculators, which is player math, and the right answer is solved.
+- 🟠 **Uncapped + exponential cost = an invisible wall.** The player can't see where "worth it" ends, so they hit it by feel, which reads as "the game got stingy". Coins already run away (sim), so the wall moves wherever the income is.
+- 🟠 **One per variety + endless crosses = uncapped anyway.** The two ideas cancel out unless crossed kinds are finite (idea 3).
+- 🟡 **One per variety is good on its own:** a visible collection goal ("a mother of every kind"), no math, and each mother is unique, which fits friends.
+- **Verdict: one per kind beats uncapped.** If more room is wanted, add visible spaces (a new shelf, a new bed), a few at a time, not a cost curve.
+
+### 6. Two gardens (plots + matured area), and later terrain zones
+- **Steelman:** OGame's colonies show that depth can be optional: casuals run one planet, hardcore players run many.
+- 🟠 **The OGame analogy is weaker than it looks.** In OGame more planets is strictly more output, and in a competitive game falling behind *is* the game. Here, if the second garden earns, the "optional" path becomes the expected one once neighbors compare gardens. Optional only holds if extra areas give *different* things, not more of the same.
+- 🟠 **Phone space.** D30 has four tabs and a garden that's always visible. A second garden means a fifth place or a sheet. Zones on top of that make three or more.
+- 🟡 **Two is fine if the second asks for no decisions.** A place you visit, whose gifts land in the same Harvest-to sweep, is one garden with a porch, not two games.
+- **Verdict: keep two only if the graduated area is "look, don't manage". Zones: test first,** and each zone should offer different friends and wishes, not more plots.
+
+### How the ideas interact
+- 🔴 **Runaway loop:** 1 (fast mothers) + 4 (plot freed) + 5 uncapped + 3 endless = income that grows without limit and no choice about whether to keep a friend. Any one of these alone is manageable; together they rebuild the "piles of 🍯/📖" problem the friends were meant to fix.
+- 🔴 **Many or felt, not both.** Friends are either few (each one known and named) or many (an economy you sweep). Every idea here pushes toward many. If one tap collects 40 mothers, they're a counter, not friends. If it's 40 taps, it's a chore.
+- 🟠 **Transaction creep.** Harvest-out for money, a mother output that scales with time, a paid porch: each one makes the friend a yield. The heart of the game is the opposite.
+- 🟡 **Scope.** Ideas 1, 3 and 6 are each big. Together they're the whole end game, before the week-1 friend loop has been felt on a phone.
+
+### What I'd build first
+1. **Economy model (simulator, one run):** 3 plants, mother at 1 week / 1 month / 3 months, flat value per day vs a payback-equalized rate; graduated area capped at 3 vs one per kind vs uncapped. Read cumulative output at day 30/60/120 and whether one plant wins every profile. That answers ideas 1, 4 and 5 before any art.
+2. **Phone slice:** radish + strawberry friends (dev speed-up), mother stage, a 3-spot shelf. Feelings to test: does harvesting a named radish feel bad? Does the shelf feel like friends or a counter? Is a second place one garden or two?
+
+### Questions for KC
+1. Once a friend graduates and frees its plot, should keeping it still cost something? If not, "let it stay" is always yes.
+2. Should "harvest out for money" exist only *before* a plant becomes a friend (named), or after too?
+3. Endless crosses: procedural varieties (truly endless, never hand-written) or hand-made kinds (finite, discoverable)? Endless *and* hand-made isn't possible.
+
 ## Follow-up (2026-12-09): depth, getting plants, making room
 *Answers KC's questions in Discussion. Numbers and names are `[PLACEHOLDER]`.*
 
@@ -193,6 +256,24 @@ Rules this keeps: no decline ever, care only adds, gift size shows as visible bl
 4. **New idea: every plant can become a friend and a mother plant, each on its own lifecycle
    timeline.** E.g. a radish (day-1 crop) can become a mother plant within a week, a pumpkin in a
    month, a golden crop in a year (numbers arbitrary). Gift payout scales with the timeline.
+
+**KC, 2026-12-09 (round 3):** "Before the designer folds this in, I want them to analyze my ideas.
+Give pushback... be a ruthless analyst." New ideas:
+4. **A graduated area for mature mother plants** (replacing or alongside the porch). Growing
+   friends live in plots; at any point you can harvest a friend out for money, or let it grow to
+   motherhood. Once mature it moves to the graduated area and frees the plot.
+5. **Graduated-area capacity:** either uncapped, with upgrades whose cost gets "astronomically
+   high" (like OGame mines: no upper limit, but eventually not worth it), or only one mother plant
+   per variety (one radish, one corn...). KC leans uncapped.
+6. **Two gardens (plots + matured area), and later terrain zones.** Is that too much? OGame has
+   planets: the hardcore player manages many, the casual one or two; min-maxing exists but isn't
+   required. "Can we do that too? Is both too many or okay?"
+
+**Game designer:** critique of ideas 1–6 is in "Critique of KC's ideas (2026-12-09)" near the
+top. Short version: the porch pause and one mother per kind hold up; fast mothers + a freed plot +
+uncapped room make a runaway factory and remove the keep-or-not choice; selling a named friend
+and a paid porch upgrade break earlier rules; endless crosses must be either procedural or
+finite. Nothing folded in yet.
 
 ## Decision
 Pending.
