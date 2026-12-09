@@ -284,6 +284,18 @@ and study are earned in game, never sold.
 
 **Designer reply:** see [Round 6](#round-6-2026-12-09) at the top.
 
+**KC, 2026-12-09 (round 7):**
+- **Colour as a system, not unique art:** sprites have negative space that fills with the
+  plant's colour (same for petals). Needs testing across permutations, but no unique art per
+  colour. Opens the door to near-endless combinations: e.g. someone could build a mother garden of
+  256 colours in rainbow order, a good visual to share (Reddit etc.).
+- **Gifts randomized on reward,** with personalities or other effects influencing the drop rate
+  (e.g. Eager 50/40/10%, Excited 10/10/80%). Petals could influence the odds too.
+- Q1 (rest a mother when water isn't short): **yes.**
+- Q2 (stop hybrids at level 2): **still considering options; not decided.**
+- Q3 (colour-blind): may not be fully solvable when the intent is the whole colour spectrum;
+  might be something we don't try to solve if going heavy on colour.
+
 ## Decision
 **Partial (KC, 2026-12-09, round 6):** uncapped mothers, water is the limiter, tune numbers before
 any per-kind limit; breeding nudges per currency: open to it; hybrids of hybrids: OK.
