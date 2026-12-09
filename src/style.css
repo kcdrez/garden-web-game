@@ -39,9 +39,13 @@ header { display: flex; justify-content: space-between; align-items: center; fle
 }
 .res.water { min-width: 128px; }
 .res .num { font-variant-numeric: var(--font-num); }
-/* The guide's water pill has a 5px fill line along its bottom edge. */
-.res-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--color-border); overflow: hidden; }
-.res-bar > span { display: block; height: 100%; background: var(--color-water-fill); }
+/* The guide's water pill has a 5px fill line along its bottom edge. The bar fills the pill and
+   clips to its rounded corners, so the line's ends stay inside the ink outline. */
+.res-bar {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none;
+  background: linear-gradient(var(--color-border), var(--color-border)) bottom / 100% 5px no-repeat;
+}
+.res-bar > span { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--color-water-fill); }
 header { margin-bottom: var(--space-7); }
 
 .toast {
