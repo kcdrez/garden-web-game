@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass L3 on a phone (390×844)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lp-shared.css">
+<script src="lp-shared.js"></script>
+<style>
+.wall { flex-direction: row; }
+.ptop { position: absolute; top: 0; left: 0; right: 0; padding: 10px 10px 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 6px; z-index: 4; }
+.ptop .res { min-width: 0; height: 44px; font-size: 15px; padding: 0 6px; }
+.phone .bed { position: absolute; left: 10px; top: 66px; --plot-w: 80px; --plot-h: 94px; gap: 6px; padding: 8px; }
+.phone .plot { grid-template-rows: 1fr 16px 22px; padding: 6px 3px 5px; font-size: 12px; }
+.phone .plot .s-plot { width: 32px; height: 32px; font-size: 28px; }
+.phone .plot .line { height: 22px; }
+.phone .chip { height: 20px; padding: 0 6px; font-size: 11px; }
+.phone .ribbon { font-size: 12px; line-height: 15px; padding: 0 5px; }
+.phone .ribbon::before { content: ''; }
+.phone .pill { font-size: 10px; top: -9px; right: 3px; padding: 0 5px; line-height: 15px; }
+.phone .pill.grad { left: 3px; }
+.phone .petal { width: 20px; height: 20px; font-size: 11px; top: 4px; left: 4px; }
+.phone .tag { font-size: 11px; padding: 1px 6px; }
+.phone .gain { font-size: 12px; padding: 0 6px; }
+.strip { position: absolute; left: 10px; right: 10px; top: 422px; min-height: 52px; background: var(--color-friend-soft); border: var(--outline); box-shadow: var(--lift-sm); border-radius: 14px; display: flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: 13px; font-weight: 800; }
+.strip .faces { display: flex; }
+.strip .faces span { width: 26px; height: 26px; border-radius: 50%; background: var(--color-surface); border: 1.5px solid var(--color-outline); display: flex; align-items: center; justify-content: center; font-size: 15px; margin-right: -6px; }
+.strip .go { margin-left: auto; font-size: 18px; }
+.pdock { position: absolute; left: 8px; right: 8px; bottom: 80px; }
+.pdock .packet { width: 56px; height: 58px; }
+.pdock .seg.fill button { height: 44px; font-size: 14px; }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: var(--color-surface); border-top: var(--outline); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 8px 8px; z-index: 7; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 800; color: var(--color-text-muted); border-radius: 14px; border: 2px solid transparent; position: relative; }
+.tab.on { color: var(--color-primary-pressed); background: var(--color-primary-soft); border: var(--outline); }
+.tab .dot { position: absolute; top: 0; right: 14px; background: var(--color-accent); color: var(--color-text); font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 99px; border: 1.5px solid var(--color-outline); }
+.scrim { position: absolute; inset: 0; background: rgba(42,35,32,.40); z-index: 8; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 72px; z-index: 9; background: var(--color-bg); border: var(--outline); border-bottom: 0; border-radius: 24px 24px 0 0; padding-bottom: 12px; }
+.sheet .grab { width: 44px; height: 5px; border-radius: 99px; background: var(--color-border-strong); margin: 8px auto 0; }
+.sheet .pop-head { border-radius: 0; }
+.mgscreen { position: absolute; inset: 0; }
+.mghead { position: absolute; top: 64px; left: 10px; right: 10px; }
+.mghead .mg-head { margin: 0; }
+.phone .mg-grid { position: absolute; left: 10px; top: 160px; --mg-cols: 3; --mom-w: 116px; --mom-h: 112px; gap: 8px; }
+.back { position: absolute; top: 10px; left: 10px; height: 44px; padding: 0 14px; border-radius: 14px; border: var(--outline); background: var(--color-surface); box-shadow: var(--lift-sm); display: flex; align-items: center; font-weight: 800; font-size: 14px; z-index: 5; }
+.who button { height: 70px; }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div><p class="cap" style="width:390px">L3 phone 1 · Garden: fixed tiles, mother garden strip, dock (no sideways scroll). Pip's details as a bottom sheet.</p><div class="phone" id="p1"></div></div>
+  <div><p class="cap" style="width:390px">L3 phone 2 · Garden (no sheet): what a check-in looks like.</p><div class="phone" id="p2"></div></div>
+  <div><p class="cap" style="width:390px">L3 phone 3 · Mother garden (from the strip): "Who rests instead?" in Hazel's sheet.</p><div class="phone" id="p3"></div></div>
+</div>
+<script>
+const ptop = `<div class="ptop"><div class="res water"><span class="sprite s-ui">💧</span>78/160<i class="fill" style="width:49%"></i></div><div class="res"><span class="sprite s-ui">🪙</span>500</div><div class="res"><span class="sprite s-ui">🍯</span>14</div><div class="res"><span class="sprite s-ui">📖</span>6</div></div>`;
+const tabs = `<nav class="tabs"><div class="tab on"><span class="sprite s-ui">🌱</span>Garden</div><div class="tab"><span class="sprite s-ui">🏡</span>Yard<span class="dot">1</span></div><div class="tab"><span class="sprite s-ui">📖</span>Almanac</div><div class="tab"><span class="sprite s-ui">🛒</span>Shop</div></nav>`;
+const strip = `<div class="strip"><span class="faces"><span>🫜</span><span>🫜</span><span>🎃</span></span><span style="margin-left:6px">💛 Mother garden<br><span class="muted" style="font-size:12px">💧 5 of 8 drinking · 1 gift ripe</span></span><span class="go">›</span></div>`;
+const pdock = `<div class="dock pdock">
+  <div class="dock-row"><span class="dock-label">Harvest to</span></div>
+  <div class="seg fill"><button class="on">🪙 Sell</button><button>🍯 Bees</button><button>📖 Notes</button></div>
+  <div class="packets">
+    <div class="packet" style="background:var(--color-surface);border:2px solid var(--color-border-strong)"><span class="sprite s-ui">🥕</span>Veg ▾</div>
+    <div class="packet on"><span class="count">×3</span><span class="sprite s-ui">🫜</span>1 🪙</div>
+    <div class="packet"><span class="sprite s-ui">🎃</span>24 🪙</div>
+    <div class="packet line"><span class="count" style="background:var(--color-friend)">3</span><span class="sprite s-ui">🫜</span>Pip's</div>
+    <div class="packet" style="background:var(--color-surface);border:2px dashed var(--color-border-strong)"><span class="sprite s-ui">＋</span>All</div>
+  </div></div>`;
+const phonePlots = (sel) => LP.defaultPlots(sel)
+  .replaceAll('🎁 coins &amp; honey', '🎁 4h').replaceAll('🎁 bit of all', '🎁 8h').replaceAll('🍯 ×4 · 🌱', '🍯×4 🌱');
+const garden = (sel) => `<div class="grass" style="position:absolute;inset:0"></div>${ptop}${LP.bed(phonePlots(sel))}${strip}${pdock}${tabs}`;
+document.getElementById('p1').innerHTML = garden('pip') + `<div class="scrim"></div><div class="sheet"><div class="grab"></div>${LP.friendHead('pip')}<div class="pop-body">${LP.friendBody('pip').replace(/<div class="details">[\s\S]*?<\/div>/, '')}</div></div>`;
+document.getElementById('p2').innerHTML = garden('') + `<div class="toast" style="top:486px;width:auto">🍯 +4 from Clementine <button>↩ Undo</button></div>`;
+document.getElementById('p3').innerHTML = `<div class="grass" style="position:absolute;inset:0"></div>
+  <div class="back">‹ Garden</div>
+  <div class="mghead"><div class="mg-head"><h3>💛 Mother garden</h3><div class="seats"><span style="width:100%">💧 5 of 8 drinking · the well keeps ¾ for planting</span>${LP.cups(5, 8)}</div></div></div>
+  <div class="mg-grid">${LP.mothers('hazel')}</div>${tabs}
+  <div class="scrim"></div><div class="sheet"><div class="grab"></div>${LP.momHead('Hazel', '😴 Napping')}<div class="pop-body">${LP.momBody('who')}</div></div>`;
+</script>
+</body>
+</html>

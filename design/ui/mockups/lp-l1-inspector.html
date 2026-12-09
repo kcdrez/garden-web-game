@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass L1: Inspector column (desktop first)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lp-shared.css">
+<script src="lp-shared.js"></script>
+<style>
+.l1 { display: grid; grid-template-columns: 900px 160px 380px; height: 824px; }
+.scene { position: relative; overflow: hidden; }
+.scene .bed { position: absolute; left: 20px; top: 30px; }
+.scene .mg { position: absolute; left: 626px; top: 44px; }
+.scene .dock { position: absolute; left: 20px; top: 500px; width: 586px; }
+.insp { padding: 0; gap: 0; }
+.insp .crumb { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1.5px solid var(--color-border); }
+.insp .pop-head { border-radius: 0; }
+.insp .pop-body { padding: 12px 18px; gap: 12px; }
+.link-line { position: absolute; height: 0; border-top: 3px dotted var(--color-outline); z-index: 3; }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div>
+    <p class="cap">L1-1 · Desktop 1440×900 · Click Pip: the right column becomes her page ("inspector"). <span>Nothing covers the garden; "← Well" goes back to the place you had open.</span></p>
+    <div class="desk" id="s1"></div>
+  </div>
+  <div>
+    <p class="cap">L1-2 · Desktop 1440×900 · Click Hazel (napping) → 💧 Wake her now → "Who rests instead?" in the same column. <span>The mother you pick is highlighted in the garden as you hover/focus her face.</span></p>
+    <div class="desk" id="s2"></div>
+  </div>
+</div>
+<script>
+const scene = (sel) => `
+  <div class="scene grass">
+    <span class="deco" style="left:40px;top:770px">🌼</span><span class="deco" style="left:640px;top:740px">🍄</span><span class="deco" style="left:860px;top:14px">🌷</span><span class="deco" style="left:780px;top:780px">🌼</span>
+    ${LP.bed(LP.defaultPlots(sel))}
+    ${LP.mg(2, sel)}
+    ${LP.dock()}
+  </div>`;
+const insp = (head, body) => `<section class="panel paper insp" aria-label="Details">
+  <div class="crumb"><span class="textlink">← Well</span><span class="muted" style="font-size:13px;font-weight:700">you were looking at the Well</span></div>
+  ${head}<div class="pop-body">${body}</div></section>`;
+const s1 = document.getElementById('s1');
+s1.innerHTML = LP.top() + `<div class="l1">${scene('pip')}${LP.rail('')}${insp(LP.friendHead('pip').replace(/<span class="x"[^>]*>✕<\/span>/, ''), LP.friendBody('pip'))}</div>`;
+const s2 = document.getElementById('s2');
+s2.innerHTML = LP.top() + `<div class="l1">${scene('hazel')}${LP.rail('')}${insp(LP.momHead('Hazel', '😴 Napping').replace(/<span class="x"[^>]*>✕<\/span>/, ''), LP.momBody('who'))}</div>`;
+// hovering a face in "who rests" rings that mother in the garden
+s2.querySelectorAll('.mom')[0].classList.add('sel');
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass L3: Place rail + popovers (desktop first)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lp-shared.css">
+<script src="lp-shared.js"></script>
+<style>
+.l3 { display: grid; grid-template-columns: 900px 160px 380px; height: 824px; }
+.scene { position: relative; overflow: hidden; }
+.scene .bed { position: absolute; left: 20px; top: 30px; }
+.scene .mg { position: absolute; left: 626px; top: 44px; }
+.scene .dock { position: absolute; left: 20px; top: 500px; width: 586px; }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div>
+    <p class="cap">L3-1 · Desktop 1440×900 · Pip's details open beside her plot; the Well stays open on the right. <span>Rail = places with live status (no tabs). Tiles never grow: actions live in the popover.</span></p>
+    <div class="desk" id="s1"></div>
+  </div>
+  <div>
+    <p class="cap">L3-2 · Desktop 1440×900 · Waking a napping mother when every cup is taken: "Who rests instead?" opens in her own popover. <span>Hive open on the right; collecting a ripe gift shows an Undo toast.</span></p>
+    <div class="desk" id="s2"></div>
+  </div>
+</div>
+<script>
+const scene = (sel) => `
+  <div class="scene grass">
+    <span class="deco" style="left:40px;top:770px">🌼</span><span class="deco" style="left:640px;top:740px">🍄</span><span class="deco" style="left:860px;top:14px">🌷</span><span class="deco" style="left:780px;top:780px">🌼</span><span class="deco" style="left:300px;top:790px">🌿</span>
+    ${LP.bed(LP.defaultPlots(sel))}
+    ${LP.mg(2, sel)}
+    ${LP.dock()}
+  </div>`;
+const s1 = document.getElementById('s1');
+s1.innerHTML = LP.top() + `<div class="l3">${scene('pip')}${LP.rail('well')}${LP.wellPanel()}</div>
+  <div class="pop" id="p1">${LP.friendHead('pip')}<div class="pop-body">${LP.friendBody('pip')}</div></div>`;
+LP.anchor(document.getElementById('p1'), s1.querySelector('.plot.sel'), 'right', -30);
+
+const s2 = document.getElementById('s2');
+s2.innerHTML = LP.top() + `<div class="l3">${scene('hazel')}${LP.rail('hive')}${LP.hivePanel()}</div>
+  <div class="pop" id="p2">${LP.momHead('Hazel', '😴 Napping')}<div class="pop-body">${LP.momBody('who')}</div></div>
+  <div class="toast" style="top:96px;left:330px">🍯 +3 from Nutmeg <button>↩ Undo</button></div>`;
+s2.querySelector('.mom.ripe')?.classList.remove('ripe');
+LP.anchor(document.getElementById('p2'), s2.querySelector('.mom.sel'), 'left', -150);
+</script>
+</body>
+</html>

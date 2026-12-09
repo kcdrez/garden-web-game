@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass: B+ pieces, every state (shared by L1-L3)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lp-shared.css">
+<script src="lp-shared.js"></script>
+<style>
+#board { width: 1440px; padding: 24px 28px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.grp { display: flex; flex-direction: column; gap: 10px; }
+.grp h3 { font-family: var(--font-display); font-size: 19px; margin: 0; }
+.grp p { margin: 0; font-size: 13px; font-weight: 700; color: var(--color-text-muted); }
+.row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.lab { display: flex; flex-direction: column; gap: 14px; align-items: center; font-size: 12px; font-weight: 800; color: var(--color-text-muted); text-align: center; }
+.soilbg { background: var(--color-wood); border: var(--outline); border-radius: 18px; padding: 16px 12px 10px; box-shadow: inset 0 0 0 4px var(--color-wood-dark); }
+.soilbg .lab { color: var(--color-text-on-soil); }
+.mgbg { background: var(--color-grass-dark); border: var(--outline); border-radius: 18px; padding: 16px 12px 10px; }
+.mgbg .lab { color: var(--color-text); }
+.pop.static { position: relative; }
+.pop.static::before { display: none; }
+.span2 { grid-column: 1 / -1; }
+.plot, .mom { width: 132px; height: 132px; }
+.mom { width: 108px; height: 116px; }
+</style>
+</head>
+<body>
+<div class="wall"><div><p class="cap">Layout pass · B+ pieces in every state (the same in L1, L2 and L3) <span>Desktop sizes. Plot tiles are always 132×132; mother tiles 108×116. Nothing inside a tile is a button.</span></p>
+<div id="board" class="paper"></div></div></div>
+<script>
+const L = (label, html) => `<div class="lab">${html}<span>${label}</span></div>`;
+document.getElementById('board').innerHTML = `
+<div class="grp span2"><h3>Plot tiles (fixed size, one status line)</h3>
+  <p>Tap = the obvious thing: harvest a ready crop / collect a ripe gift (when a "Harvest to" pick is on); otherwise open details. Corner marks: 💧 petal (top-left, dashed = empty), ✓ Ready / ✓ Gift (top-right), 🎓 Ready (rose, top-left).</p>
+  <div class="row soilbg" style="display:grid;grid-template-columns:repeat(8,132px);gap:14px">
+    ${L('Crop growing', LP.grow('🎃', 'Pumpkin', 45, '2m 19s'))}
+    ${L('Crop ready (Sell picked)', LP.ready('🫜', '+4 🪙'))}
+    ${L('Friend · petal empty · gift ripening', LP.friend({ e: '🫜', name: 'Pip', chip: LP.chip('', '🎁 coins &amp; honey', 60) }))}
+    ${L('Friend · 💧 petal filled', LP.friend({ e: '🫜', name: 'Pip', petal: 'on', chip: LP.chip('', '🎁 honey &amp; coins', 20) }))}
+    ${L('Friend · gift ripe (shows contents)', LP.friend({ e: '🎃', name: 'Clementine', ripe: true, chip: LP.chip('ripe', '🍯 ×4 · 🌱') }))}
+    ${L('Grown · ready to graduate', LP.friend({ e: '🫜', name: 'Juniper', grad: true, chip: LP.chip('', '🎁 bit of all', 30) }))}
+    ${L('Selected (details open)', LP.friend({ e: '🫜', name: 'Pip', petal: 'on', sel: true, chip: LP.chip('', '🎁 coins &amp; honey', 60) }))}
+    ${L('Empty · Locked (buy)', '<div style="display:flex;flex-direction:column;gap:8px">' + LP.empty().replace('class="plot empty"', 'class="plot empty" style="height:62px"') + LP.locked().replace('class="plot locked"', 'class="plot locked" style="height:62px;grid-template-rows:1fr"').replace('<span class="sprite s-ui" aria-hidden="true">🔒</span>', '') + '</div>')}
+  </div></div>
+
+<div class="grp"><h3>Gift chip: ripening · ripe · paused</h3>
+  <p>Ripening = dashed edge (not yet) + rose progress line + the glance label. Ripe = solid sunflower + what's inside. Paused = hatched + ⏸ + time left (mothers napping or resting).</p>
+  <div class="row" style="align-items:center">${LP.chip('', '🎁 coins &amp; honey', 60)} ${LP.chip('ripe', '🍯 ×4 · 🌱')} ${LP.chip('paused', '⏸ 40m left')}</div>
+  <h3 style="margin-top:8px">Well line: mothers drinking</h3>
+  <p>One cup per mother who could drink; filled = drinking, dashed = napping or resting. Same line in the Well, the mother garden header and the rail. Over 12 mothers: words only ("11 of 14 drinking").</p>
+  <div class="row" style="align-items:center"><span class="seats" style="font-size:14px">${LP.cups(5, 8)}&nbsp; 5 of 8 drinking · they drink 5 💧/hr · the well keeps ¾ for planting</span></div>
+  <h3 style="margin-top:8px">Rest switch</h3>
+  <p>Two labelled halves, words always on, ✓ on the chosen one; 46px tall. Lives in the mother's details, not on her tile.</p>
+  <div class="row"><div class="switch" style="width:260px"><button class="on">💧 Drink</button><button>🌙 Rest</button></div><div class="switch" style="width:260px"><button>💧 Drink</button><button class="on rest" style="box-shadow:var(--lift-sm),var(--focus-ring)">🌙 Rest</button></div></div>
+  <p>Right: Rest chosen, with keyboard focus ring.</p>
+</div>
+
+<div class="grp"><h3>Mother tiles: drinking · gift ripe · napping · resting</h3>
+  <p>Drinking = solid sticker, 💧 badge, blue word. Napping = dashed, sunken, 😴, face a little faded (the well is short; not her choice). Resting = solid, dusk-lavender card, 🌙 (your choice; she still looks her best for the picture).</p>
+  <div class="row mgbg">
+    ${L('Drinking', LP.mom({ e: '🫜', name: 'Dot', state: 'drinking', chip: LP.chip('', '🎁 1h 10m', 40) }))}
+    ${L('Drinking · gift ripe', LP.mom({ e: '🫜', name: 'Nutmeg', state: 'drinking', ripe: true, chip: LP.chip('ripe', '🍯 ×3') }))}
+    ${L('Napping', LP.mom({ e: '🫜', name: 'Hazel', state: 'napping', chip: LP.chip('paused', '⏸ 54m left') }))}
+    ${L('Resting', LP.mom({ e: '🫜', name: 'Biscuit', state: 'resting', chip: LP.chip('paused', '⏸ 40m left') }))}
+    ${L('Selected', LP.mom({ e: '🎃', name: 'Sprout', state: 'drinking', sel: true, chip: LP.chip('', '🎁 3h', 20) }))}
+  </div>
+</div>
+
+<div class="grp span2"><h3>Details popovers (desktop: beside the tile · phone: bottom sheet)</h3>
+  <div class="row" style="align-items:flex-start">
+    <div class="pop static" style="width:320px"><div class="pop-head"><span class="sprite s-hero">🫜</span><div><h3>Radish is ready</h3><div class="sub">Nothing picked in Harvest to</div></div><span class="x" style="margin-left:auto">✕</span></div><div class="pop-body">${LP.cropBody()}</div></div>
+    <div class="pop static" style="width:320px">${LP.friendHead('juniper')}<div class="pop-body">${LP.friendBody('juniper')}</div></div>
+    <div class="pop static" style="width:320px">${LP.momHead('Hazel', '😴 Napping')}<div class="pop-body">${LP.momBodyNap()}</div></div>
+    <div class="pop static" style="width:340px">${LP.momHead('Hazel', '😴 Napping')}<div class="pop-body">${LP.momBody('who')}</div></div>
+  </div>
+  <p>Left to right: a ready crop with nothing picked (take it, 💛 Let it stay, or 🌾 go to seed) · a Grown friend who's ready (🎓 Graduate) · a napping mother (wake her) · "Who rests instead?" after Wake when every cup is taken.</p>
+</div>`;
+</script>
+</body>
+</html>
