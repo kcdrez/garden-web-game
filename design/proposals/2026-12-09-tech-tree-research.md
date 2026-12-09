@@ -11,6 +11,57 @@
 **KC's direction:** OGame is "an inspiration, not a definition" (#24). Keep the timers, the one builder slot, the no-punishment promise (D27), and research that unlocks things (D21, D26).
 
 ---
+## Follow-up 2026-12-09: repeat value and the Almanac
+*KC's answers and concerns are recorded in Discussion below.*
+
+### Straight answers: KC is right on both counts
+- **Boolean?** Yes. As written, each plant teaches once. After that, seeding it only gives back a few seeds of a plant the shop already sells, which #17 calls "near-pointless". So the system is capped at about one lesson per plant, and then the 🌾 button is dead weight.
+- **Almanac?** Yes. In C it's a family tree you read. v2's Almanac was at least where you chose something; C took that away and gave nothing back.
+- **The bar for dropping 📖 and the slot:** a one-time C doesn't clear it. Once the lessons run out, you'd want notes back. C only earns the drop if 🌾 **stays worth pressing for the whole game.**
+
+### Option 1: Seed lines (deepen in visible steps)
+- **Identity:** each plant's seed gets better each time you save it: wild → saved → heirloom.
+- **How it plays:** every seeding moves that plant one step along. Each step gives a different concrete thing (step 1: the lesson; step 2: a new plot shape or seed; step 3: an heirloom look). The seed packet visibly changes (colour, a ribbon). Seed heads get longer at each step, which is D27's slow-down.
+- **Almanac becomes:** a shelf of packets, each showing its step. You still mostly read it.
+- **Feels:** pride, and loyalty to a favourite plant.
+- **Phase:** early to mid. Weak replay, since everyone eventually climbs every line.
+- **Pros:** simple, visible, no math. Small change to C.
+- **Cons:** it's still a cap (plants × 3), just a higher one. "Seed lavender 3 times" is a counter in disguise (#17's chore warning). It's still a ladder, so a solved order can form.
+- **Resembles:** Stardew crop quality stars. **Difference:** the plant itself is the timer. That's a thin difference.
+- **Size:** small.
+
+### Option 2: Varieties (every seeding is a fork)
+- **Identity:** the first seeding teaches the plant's lesson. After that, each seeding asks *which way to breed it*, and you get one of two new varieties.
+- **How it plays:** when a lavender seed head finishes, pick one: **Early lavender** (quick in the hive, less honey) or **Deep lavender** (slow, rich). Either way, the new variety joins your seed bar as a real plant. Varieties can be seeded too, one level deeper. `[PLACEHOLDER: variety list]`
+- **No solved pick:** the two are sidegrades in D25's fast-vs-rich pattern, and you compare two packets side by side. The other branch is never lost; you get it by seeding again. The best varieties change *how* a plant behaves, not just its numbers: a cucumber that climbs the fence and frees its plot, or a sunflower that shades the herb next to it.
+- **Almanac becomes:** your **seed shelf**. You plant from it, and it shows each plant's two open forks. You act on it every session.
+- **Feels:** "I bred this." Anticipation over which way to go. Gardens end up looking different from player to player.
+- **Phase:** lessons in the early game, forks in the mid game, deep varieties in the end game. Neighbors' varieties are the Stretch hook. Replay: players' shelves split apart quickly.
+- **Pros:** 🌾 stays useful all game, which clears the bar for dropping 📖. Plants are the progress. New content is just new packets, which are the fun part to design.
+- **Cons:** content-heavy. Many varieties risk becoming "faster/less vs slower/more", which gets samey. A big shelf is a reading burden later (group it by plant). Still capped eventually, but each variety can open new forks.
+- **Resembles:** real plant breeding; Stardew's giant crops and seed variants are loosely similar. **Difference:** you choose the line yourself, and the timer is the plant in its plot.
+- **Size:** medium on top of C.
+
+### Option 3 (bold): Side-by-side crosses
+- **Breaks the assumption** that a lesson comes from one plant. Here it comes from **two plants seeding next to each other.**
+- **How it plays:** two plants seeding in neighbouring plots cross and give a *garden cross*: a new plant or a lesson neither would teach alone. Each packet shows the two partners it "leans toward", so there's no wiki and no table. Plot layout becomes the puzzle.
+- **Almanac becomes:** a **breeding board**. You pin a cross you want, and the garden highlights where to plant the pair. Later, crosses reach over the fence to neighbors.
+- **Feels:** surprise and delight; planning together with the garden.
+- **Pros:** lots of room to grow (pairs, then pairs of crosses). The grid finally matters. A natural on-ramp to the neighbor hybrids.
+- **Cons:** **it conflicts with the brainstorm ("hybrids are social-only").** It only works if solo crosses stay a lesser kind and true hybrids stay social, and KC would have to agree. The discovery space can still drift toward lookup tables. Early on, it's hard to have two seeding plots free. Big.
+- **Resembles:** Animal Crossing flower breeding, which is notorious for needing a wiki. **Difference:** the partners are printed on the packet, nothing is random, and the result is a plant or a lesson.
+- **Size:** big.
+
+### Recommendation: Option 2 (Varieties)
+It answers both concerns directly. 🌾 never goes dead, and the Almanac becomes a shelf you plant from instead of a list you read. That is the good reason to drop 📖 and the slot. Save Option 3's crosses for neighbors, where the brainstorm already puts hybrids. Option 1 is a fallback, but it only raises the cap.
+
+**The slice should include repeats**, or KC would be testing exactly the Boolean version he's worried about. Proposal: 4 lessons (sunflower, lavender, corn, cucumber), with 2 of those plants (lavender, cucumber) also offering one fork each. That's 4 lessons + 4 varieties.
+
+### Questions for KC
+1. Option 2, with the 2-fork slice above?
+2. Should solo play ever make crosses (Option 3, later), or do crosses stay social-only as the brainstorm says?
+
+---
 ## Survey: what others do (from memory, no web)
 
 **OGame:** levels bought with resources, prerequisites, costs double.
@@ -153,7 +204,16 @@
 3. Is framing lessons as "your lavender taught you" all right, given that plants-as-friends is parked?
 
 ## Discussion
-*(KC's pushback and replies go here.)*
+**KC, 2026-12-09, answers to the three questions:**
+1. Dropping the research slot and 📖 notes is fine *if we have good reason*.
+2. Yes, try a 4-lesson slice of C on top of v2 first.
+3. Yes, "your lavender taught you" framing is OK.
+
+**KC, 2026-12-09, concerns before moving forward:**
+- **Depth / Boolean problem:** once a plant's lesson is learned, is there any reason to seed it again, or is it a one-time Boolean? If it's Boolean, the system is capped by the number of plants, with little room to grow.
+- **Almanac role:** is the Almanac just a description of what each plant gives (lavender gives x, corn gives y)? If so, it's a read-only list, not a system.
+
+**Designer reply, 2026-12-09:** both concerns are correct as C was written. See "Follow-up 2026-12-09: repeat value and the Almanac" near the top for three options and a recommendation (Option 2, Varieties).
 
 ## Decision
 Pending.
