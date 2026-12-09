@@ -24,6 +24,7 @@ import {
   type ResearchId,
 } from './content';
 import { rollColour, type PlantColour, type Rng } from './colour';
+import { plantingBatch, syncPauses } from './drinking';
 
 export interface Plot {
   plant: PlantId;
@@ -57,7 +58,8 @@ export interface Friend {
 
 /**
  * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
- * gifts. No petals (her odds are her personality's). Water and napping come in step 5.
+ * gifts. No petals (her odds are her personality's). She drinks from the well, naps when there's
+ * no seat, or rests when you switch her to 🌙 (step 5, see drinking.ts).
  */
 export interface Mother {
   name: string;
@@ -67,7 +69,16 @@ export interface Mother {
   /** When she was asked to stay, and when she graduated. */
   since: number;
   graduatedAt: number;
+  /** Her gift ripens on drinking time only: `startedAt` moves on by the time she spent not drinking. */
   gift: Gift;
+  /** Water per real hour while she drinks (paced, stored at graduation). Missing: MOTHERS.upkeepPerHour. */
+  upkeep?: number;
+  /** 🌙 Switched to rest by the player: she doesn't drink or take a seat. */
+  resting?: boolean;
+  /** Her place in the seat line (lower drinks first). Missing: `graduatedAt` (oldest first). */
+  seat?: number;
+  /** Set while she isn't drinking (napping or resting): when her gift timer paused. */
+  pausedAt?: number;
 }
 
 /** One gift. `roll` in [0, 1) is drawn when the timer starts and read against her odds once ripe. */
@@ -223,6 +234,23 @@ export const hiveCapacity = (s: GameState) =>
 export const almanacOpen = (s: GameState) => s.hive.built;
 /** How the well fills now: 💧 Water levels make batches bigger and less frequent. */
 export const wellBatch = (s: GameState): WellBatch => WELL_BATCHES[BATCH_LEVELS.filter((id) => hasResearched(s, id)).length];
+/** What each batch adds to the tank: the well's batch less the drinking mothers' upkeep (drinking.ts). */
+export const tankBatch = (s: GameState): WellBatch => plantingBatch(wellBatch(s), s.mothers);
+/** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
+function syncMothers(s: GameState, at: number): GameState {
+  if (!s.mothers?.length) return s;
+  const mothers = syncPauses(s.mothers, wellBatch(s), at);
+  return mothers === s.mothers ? s : { ...s, mothers };
+}
+
+/**
+ * Change the mothers as of `now` (graduate, rest, wake, collect): water is recorded first, so
+ * batches so far count with the old drinkers; then gifts pause or resume for the new ones.
+ */
+export function changeMothers(s: GameState, now: number, mothers: Mother[]): GameState {
+  const water = rebaseWater(waterFor(s.water, s.well, now, tankBatch(s)), now);
+  return syncMothers({ ...s, water, mothers }, now);
+}
 /** Time the bees take on one of this flower, after research. */
 export const hiveMsFor = (s: GameState, id: PlantId) =>
   Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'bees3') ? HIVE.busyFactor : 1));
@@ -305,27 +333,31 @@ export function settle(state: GameState, now: number): GameState {
     const id = s.research.current!.id;
     // Bigger batches start from the moment it's done: keep the water so far, then count anew.
     if (BATCH_LEVELS.includes(id)) {
-      const before = waterFor(s.water, s.well, researchDone, wellBatch(s));
+      const before = waterFor(s.water, s.well, researchDone, tankBatch(s));
       s = { ...s, water: rebaseWater(before, researchDone), well: { ...s.well, batchesFrom: researchDone } };
     }
     s = { ...s, research: { done: [...s.research.done, id], current: null } };
+    // A bigger flow opens seats: napping mothers wake (and their gifts resume) from that moment.
+    s = syncMothers(s, researchDone);
   }
   s = runHive(s, now);
 
   const wellDone = wellUpgradeDoneAt(s);
   if (wellDone !== null && now >= wellDone) {
     // The upgrade keeps the water you have (KC, 2026-12-08).
-    const before = waterFor(s.water, s.well, wellDone, wellBatch(s));
+    const before = waterFor(s.water, s.well, wellDone, tankBatch(s));
     s = { ...s, water: rebaseWater(before, wellDone), well: { ...s.well, level: s.well.level + 1, upgradeStartedAt: null } };
   }
-  return s;
+  // Every change of drinkers already synced at its moment, so this is a no-op except for mothers
+  // from before step 5 (they had no pauses): treated as drinking until now.
+  return syncMothers(s, now);
 }
 
 // ---------- Reading state ----------
 
 export function waterAt(state: GameState, now: number): WaterInfo {
   const s = settle(state, now);
-  return waterFor(s.water, s.well, now, wellBatch(s));
+  return waterFor(s.water, s.well, now, tankBatch(s));
 }
 
 export type WellStatus =
@@ -498,7 +530,7 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots.' };
   if (!pot) return { ok: false, error: 'Place a pot there first.' };
   if (pot.herb) return { ok: false, error: 'That pot already has an herb.' };
-  const info = waterFor(s.water, s.well, now, wellBatch(s));
+  const info = waterFor(s.water, s.well, now, tankBatch(s));
   if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost}).` };
   if (s.seeds[plantId] < 1) {
     const bought = buySeed(s, plantId, now);
@@ -551,7 +583,7 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   if (!s.owned[plotIndex]) return { ok: false, error: 'No such plot.' };
   if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
-  const info = waterFor(s.water, s.well, now, wellBatch(s));
+  const info = waterFor(s.water, s.well, now, tankBatch(s));
   const water = waterCostAt(s, plotIndex, plantId, now);
   if (water > info.capacity) {
     return { ok: false, error: `${def.name} needs ${water} water; your well only holds ${info.capacity}.` };

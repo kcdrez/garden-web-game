@@ -10,7 +10,7 @@
 
 const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
+export const HOUR = 60 * MINUTE;
 
 export type PlantId =
   | 'radish' | 'lettuce' | 'sunflower' | 'carrot' | 'peas' | 'clover' | 'lavender' | 'pumpkin'
@@ -489,4 +489,19 @@ export const FRIENDS = {
     'Pip', 'Juniper', 'Clementine', 'Bramble', 'Poppy', 'Sprout', 'Hazel', 'Tilly', 'Bean', 'Maple',
     'Rosie', 'Fern', 'Biscuit', 'Wren', 'Dot', 'Nutmeg', 'Olive', 'Pebble', 'Peanut', 'Button',
   ],
+};
+
+/**
+ * B+ mothers drink from the one shared well (proposal round 13; plan 2026-12-09 §4 "Water").
+ * Each drinking mother takes a flat upkeep from the well's flow; the guard keeps a share of the
+ * flow for planting, so seats = floor((1 − plantingShare) × flow per hour ÷ upkeep).
+ */
+export const MOTHERS = {
+  /**
+   * Water per design hour per drinking mother, paced by BPLUS_PACE.motherUpkeep and stored on her
+   * when she graduates. [PLACEHOLDER: 1/hr for the test (KC, plan Q3); the design's is 4/hr]
+   */
+  upkeepPerHour: 1,
+  /** [PLACEHOLDER: ¾ of the flow always goes to planting (round 13)] */
+  plantingShare: 0.75,
 };

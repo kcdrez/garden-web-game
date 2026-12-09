@@ -319,7 +319,7 @@ describe('graduation and mothers', () => {
     const after = ok(graduate(s, P, at));
     expect(after.plots[P]).toBeNull();
     expect(after.mothers).toEqual([
-      { name: friend.name, personality: 'eager', plant: 'radish', colour: COLOUR, since, graduatedAt: at, gift: friend.gift },
+      { name: friend.name, personality: 'eager', plant: 'radish', colour: COLOUR, since, graduatedAt: at, gift: friend.gift, upkeep: 1 },
     ]);
   });
 
