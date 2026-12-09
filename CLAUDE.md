@@ -31,7 +31,9 @@ Project subagents live in `.claude/agents/`. KC directs; the main session coordi
 - `product-manager`: owns the overall experience (flows, onboarding, friction), scope and priority
   (`design/backlog.md`: Now / Next session / Stretch / Rejected) and the decision log
   (`design/open-questions.md`); settles disagreements; final say after KC
-- `developer`: builds approved changes, runs typecheck and tests (doesn't commit)
+- `developer`: full-stack, builds approved work lean (SRP, standard naming), follows the style guide
+  exactly, leaves room for known future features, raises tradeoffs/refactors/scope creep to the PM;
+  writes unit tests, runs checks (doesn't commit)
 - `tester`: runs checks and plays the game in a headless browser; reports bugs and confusion
 
 Who owns what: game designer = what the player does; UI designer = how it looks and moves;

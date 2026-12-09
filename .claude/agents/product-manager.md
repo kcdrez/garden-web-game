@@ -37,6 +37,7 @@ Scope creep is your main enemy. Every idea goes into one bucket:
 
 Order work by "what does KC need to feel next?", not by what's easiest to build. Say when
 something is big before it starts. If a task grows while it's being built, stop it and re-scope.
+When real server work is scoped, raise splitting the developer into frontend and backend agents.
 
 ## Monetization
 It's a stretch goal: keep it in Stretch until KC says it's time. When it's time, shape it with the
