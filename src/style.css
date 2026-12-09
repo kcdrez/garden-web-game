@@ -331,3 +331,17 @@ button.gift-chip.ripe { background: var(--color-accent-soft); font-size: var(--t
 }
 .mother .plot-icon { font-size: var(--icon-plot); }
 .mother .gift-chip { max-width: 100%; white-space: normal; }
+
+/* ---------- B+ mothers at the well (step 5; plain until the D30 pass) ----------
+   [PLACEHOLDER: the style guide has no napping/resting, switch or paused states yet]
+   Not drinking reads as "not yet": a dashed card edge, like other paused things. */
+.mother.napping, .mother.resting { border-style: dashed; border-color: var(--color-border-strong); background: var(--color-surface-sunken); }
+.mother-state { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800; }
+/* 💧 / 🌙: two small buttons side by side; the chosen one is selected. */
+.switch { display: inline-flex; gap: var(--space-1); }
+.switch button { padding: 0 var(--space-3); min-height: 0; }
+.gift-chip.paused { border-style: dashed; color: var(--color-text-muted); background: var(--color-surface); }
+.well-mothers { flex-wrap: wrap; }
+.who-rests { margin-bottom: var(--space-4); }
+.who-rests-pick { display: inline-flex; align-items: center; gap: var(--space-2); }
+.who-rests-pick .plot-icon { font-size: var(--icon-ui-glyph); }

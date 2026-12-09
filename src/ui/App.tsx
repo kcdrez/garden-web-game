@@ -5,7 +5,8 @@ import {
   removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
   type GameState, type Result,
 } from '../game/state';
-import { collectGift, collectMotherGift, fillPetal, giftStatus, graduate, letItStay } from '../game/friends';
+import { collectGift, collectMotherGift, fillPetal, giftStatus, graduate, letItStay, motherGiftStatus } from '../game/friends';
+import { restMother, wakeMother } from '../game/mothers';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
 import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
 import { CURRENCY_EMOJI, formatDuration } from './format';
@@ -34,6 +35,10 @@ export interface Actions {
   graduate(plot: number): void;
   /** Collect a mother's ripe gift (index in the mother garden). */
   collectMotherGift(index: number): void;
+  /** 🌙 Rest a mother (she stops drinking; her gift waits). */
+  restMother(index: number): void;
+  /** 💧 Wake a resting mother; with every seat taken, `restInstead` rests in her place. */
+  wakeMother(index: number, restInstead?: number): void;
   buy(id: PlantId): void;
   returnSeed(id: PlantId): void;
   research(id: ResearchId): void;
@@ -94,7 +99,8 @@ export function App() {
   }, [s, game]);
 
   // A batch of water arrived: a small splash (KC, 2026-12-08).
-  const water = waterAt(s, now).amount;
+  // Water is fractional inside (mothers' upkeep comes off each batch); it shows whole.
+  const water = Math.floor(waterAt(s, now).amount);
   useEffect(() => {
     if (lastWater.current !== null && water > lastWater.current) {
       say(`💧 +${water - lastWater.current}: the well filled up`);
@@ -194,15 +200,24 @@ export function App() {
       const name = game.plots[plot]?.friend?.name;
       if (!name || !confirm(`Graduate ${name}? She leaves this plot for the mother garden and keeps giving gifts there.`)) return;
       // Show her arriving: the mother garden tab appears with the first graduation.
-      if (apply((g, t) => graduate(g, plot, t), `🎓 ${name} moved to the mother garden.`)) {
+      if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) {
         localStorage.setItem('garden.tab', 'mothers');
         patchUi({ selectedFriend: null, tab: 'mothers' });
       }
     },
     collectMotherGift: (index) => {
       const m = game.mothers?.[index];
-      const g = m ? giftStatus(m, m, gameNow()) : null;
+      const g = m ? motherGiftStatus(m, gameNow()) : null;
       apply((st, at) => collectMotherGift(st, index, at, pace), g?.kind === 'ripe' ? `+${g.amount} ${CURRENCY_EMOJI[g.currency]} from ${m!.name}` : '');
+    },
+    restMother: (index) => {
+      const name = game.mothers?.[index]?.name ?? '';
+      apply((g, t) => restMother(g, index, t), `🌙 ${name} is resting.`);
+    },
+    wakeMother: (index, restInstead) => {
+      const name = game.mothers?.[index]?.name ?? '';
+      const other = restInstead === undefined ? null : game.mothers?.[restInstead]?.name;
+      apply((g, t) => wakeMother(g, index, t, restInstead), other ? `💧 ${name} drinks; 🌙 ${other} rests.` : `💧 ${name} is awake.`);
     },
     // ---------- Panels ----------
     buy: (id) => {
@@ -260,7 +275,7 @@ export function App() {
         <h1>🌼 My Garden</h1>
         <div className="resources">
           <span className={`res water${Date.now() < splashUntil ? ' splash' : ''}`} data-tip={waterTip}>
-            💧 <span className="num">{w.amount}/{w.capacity}</span>
+            💧 <span className="num">{water}/{w.capacity}</span>
             <span className="res-bar"><span style={{ width: `${(waterProgress * 100).toFixed(1)}%` }} /></span>
           </span>
           <span className="res" data-tip="Coins: for seeds, plots and upgrades">🪙 <span className="num">{s.coins}</span></span>

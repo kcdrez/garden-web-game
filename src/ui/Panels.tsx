@@ -4,7 +4,7 @@ import { almanacOpen, harvestValue, hasResearched, hiveMsFor, hiveStatus, isBuil
 import type { Actions, UiState } from './App';
 import { formatDuration, isFlower } from './format';
 import { Bar, KindTabs } from './Garden';
-import { MothersTab } from './Mothers';
+import { MothersTab, WellMothersRow } from './Mothers';
 
 export type Tab = 'well' | 'bees' | 'research' | 'shop' | 'mothers';
 
@@ -85,6 +85,7 @@ function WellTab({ s, now, actions }: Props) {
           <span className="muted">{water.nextInMs === null ? 'Full' : `Next in ${formatDuration(water.nextInMs)}`}</span>
         </span>
       </Row>
+      <WellMothersRow s={s} now={now} />
     </>
   );
 }

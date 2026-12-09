@@ -10,9 +10,12 @@ import { hasPlantArt, PlantArt } from './PlantArt';
 
 /**
  * Her gift at a glance (a friend's or a mother's): while ripening, what it tends to be (`label`);
- * once ripe, what it is (tap to collect). `data` tags the button for tests and tools.
+ * once ripe, what it is (tap to collect). `paused`: a mother who isn't drinking (her gift waits).
+ * `data` tags the button for tests and tools.
  */
-export function GiftChip({ gift, label, onCollect, data }: { gift: GiftStatus; label: string; onCollect: () => void; data: Record<string, string | number> }) {
+export function GiftChip({ gift, label, paused = false, onCollect, data }: {
+  gift: GiftStatus; label: string; paused?: boolean; onCollect: () => void; data: Record<string, string | number>;
+}) {
   if (gift.kind === 'ripe') {
     return (
       <button className="gift-chip ripe" {...data} onClick={onCollect}>
@@ -20,7 +23,7 @@ export function GiftChip({ gift, label, onCollect, data }: { gift: GiftStatus; l
       </button>
     );
   }
-  return <span className="gift-chip">🎁 {label}</span>;
+  return <span className={`gift-chip${paused ? ' paused' : ''}`} data-paused={paused || undefined}>🎁 {label}</span>;
 }
 
 /** A friend's gift chip on her tile and card. */
