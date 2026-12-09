@@ -7,6 +7,7 @@ import {
 } from '../game/state';
 import type { Actions, UiState } from './App';
 import { formatDuration, herbText, isFlower } from './format';
+import { hasPlantArt, PlantArt } from './PlantArt';
 
 type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
 
@@ -156,6 +157,9 @@ function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t:
   const plant = status.kind === 'empty' ? null : status.plant;
   const mint = plant && isFlower(plant) ? herbHelp(s, index, now, 'honey') : null;
   const mintBadge = mint ? <HerbBadge key="mint" herb={mint.herb} tip="more honey" /> : null;
+  // B+: radish and pumpkin show tinted art in their own colour instead of the emoji.
+  const colour = s.plots[index]?.colour;
+  const art = (stage: 'sprout' | 'grown') => plant && colour && hasPlantArt(plant) ? <PlantArt plant={plant} colour={colour} stage={stage} /> : null;
 
   switch (status.kind) {
     case 'empty': {
@@ -179,7 +183,7 @@ function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t:
         <div className={`plot growing${status.boosted ? ' boosted' : ''}${t}`}>
           {digUp}
           <Badges>{[basil, mintBadge]}</Badges>
-          <span className="plot-icon">{icon}</span>
+          <span className="plot-icon">{art('sprout') ?? icon}</span>
           <span className="plot-label">{def.name}</span>
           <Bar progress={status.progress} />
           <span className="plot-time">{formatDuration(status.remainingMs)}</span>
@@ -197,7 +201,7 @@ function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t:
           {/* A fruit plant stays after picking; the ✕ digs it up to free the plot. */}
           {def.kind === 'fruit' && digUp}
           <Badges>{[mintBadge]}</Badges>
-          <span className="plot-icon bounce">{def.emoji}</span>
+          <span className="plot-icon bounce">{art('grown') ?? def.emoji}</span>
           <span className="harvest-choice">
             <button data-action="harvest" data-plot={index} onClick={() => actions.harvest(index, 'sell')}>+{harvestValue(def.id)} 🪙</button>
             {bees && (

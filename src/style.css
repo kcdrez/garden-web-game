@@ -280,3 +280,10 @@ button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--sha
 
 /* Focus ring last, so it wins over every sticker's own drop shadow. */
 #app button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
+.plant-art { display: block; width: 1em; height: 1em; }
+.plant-art path, .plant-art ellipse { stroke: var(--color-outline); stroke-width: 1.5; stroke-linejoin: round; }
+.plant-art .art-body { fill: var(--plant-tint); }
+.plant-art .art-leaf path { fill: var(--color-primary); }
+.plant-art .art-stem { fill: var(--color-wood); }
