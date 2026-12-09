@@ -16,3 +16,6 @@ Format: idea · source · risks to weigh in the pass.
 | Mother-garden cosmetics (pots, bed styles, keepsakes, name tags) | game designer, 2026-12-09; `proposals/2026-12-09-plant-friends-bplus.md` | low risk; must stay separate from dye pots, which change colour odds |
 | Rain barrel: extra water only for mothers' upkeep | game designer, 2026-12-09; `proposals/2026-12-09-plant-friends-bplus.md` | pays to skip the designed cost of keeping mothers; more mothers = more lineage power |
 | Extra porch pots | game designer, 2026-12-09; `proposals/2026-12-09-plant-friends-bplus.md` | wears away the "who's in the garden this season?" choice |
+| Picture frames, filters and borders for the 📷 garden picture | game designer, 2026-12-09 (round 10 pixel art); `proposals/2026-12-09-plant-friends-bplus.md` | low risk if the plain PNG export stays free; a watermark on free pictures would feel like a squeeze |
+| Printed prints or posters of your garden picture | game designer, 2026-12-09 (round 10 pixel art); `proposals/2026-12-09-plant-friends-bplus.md` | physical fulfilment; user-made images need moderation before printing |
+| Paid early unlock or discount for the exact dye | game designer, 2026-12-09 (round 10); `proposals/2026-12-09-plant-friends-bplus.md` | not random, but pays to skip the late-game time the dye is meant to follow; the dye is the intended 🪙 sink |
