@@ -10,6 +10,73 @@
 - KC is right about the gap: the sim shows the seed track done ~month 2 and 🍯/📖 piling up. Nothing in the game today *deepens*. Friends would deepen.
 - Pushback on the wording: **stats that drain** and **"every day"** are the tamagotchi parts that break our rules. Keep the friend, drop the meters: care only adds, and gifts wait like ripe crops.
 - Recommendation: **B, "One life"**. Crops and friends are the same plants at different points in one life. One game, not two.
+- **Update after KC's follow-up:** C is out. Recommendation is now **B+** (B with C's life stages, a porch, and "let it stay" as a choice). See below.
+
+## Follow-up (2026-12-09): depth, getting plants, making room
+*Answers KC's questions in Discussion. Numbers and names are `[PLACEHOLDER]`.*
+
+### 1. What "keep planting and harvesting" means
+- **C is out as written.** It removes the shop and the plant-harvest-replant loop, which is exactly what KC wants to keep. A C "with crops" just turns into B.
+- **B stays, made deeper (B+).** It takes C's best parts: life stages, cuttings and the porch idea. Changes to B:
+  - **Friends are chosen, not automatic.** After its first harvest, a long-lived plant asks "harvest me out, or let me stay?" A rose can be this week's crop *or* a friend for a year. That's the invest-or-use choice.
+  - **Wish petals only on friends** (this answers my old Q3). Crops stay quick and clean.
+  - **A handful of friends, many crops.** The shop keeps all its kinds. Depth lives in the *individual* friend, not in the number of kinds.
+
+### 2. A worked life: one rosebush
+| when | personality (what you see) | mechanics (what changes in what you *do*) |
+|---|---|---|
+| **Day 1: newcomer** | Tiny, two leaves, eyes closed. First line: "...oh. Hello." | It's a crop at first: it blooms and you harvest it (🪙/🍯). After that first bloom it asks to stay. **You choose its home**: it will keep this plot, so *where* you plant it matters. |
+| **Week 1: young** | Opens its eyes, leans toward you, and makes small remarks ("the bees tickle"). It gets a name (you name it or keep its suggestion). | It **blooms on a timer**, and the bloom waits like a ripe crop. **Petals appear** (💧🌱😊): spend well water on its drink *or* on one more crop. At bond 1 its **first trait** shows, e.g. *"hums with a flower next door"*: you start planting flowers beside it. |
+| **Month 1: grown** | A full bush with its own colour, and it remembers things ("rain again! lovely"). A second trait appears, sometimes a quirk (*"shy: loves a corner"*). | **Two new verbs.** (a) **Blooms or hips:** pick the bloom now (🪙/🍯) or let it fade to hips (📖, plus a seed head toward its Relative step, the apple). (b) **Take a cutting:** you get a young rose that keeps one trait you choose. That's how you get a *second* rose that's still *this* rose's line. |
+| **Month 3+: old friend** | Climbs a trellis, greets you first, comments on its neighbours ("the new lettuce is nervous"), and has seasonal moods. | **It shelters its neighbours:** plants next to it start with the 😊 petal already filled (visible: a little heart on their plot). You start **building the crop layout around it.** Two old friends side by side can now **cross** (end game). |
+| **Year 1: elder** | A one-of-a-kind look (its colour from crosses, plus a keepsake from each season), and its journal page is full of its story ("bloomed the day you built the hive"). | **Mother plant.** Its cuttings start at *young* with two traits you pick. **Neighbours can ask for a cutting**, so your rose's line spreads round the street with your name on it. |
+
+Rules this keeps: no decline ever, care only adds, gift size shows as visible blooms (no math), and each stage adds a *verb*, not just bigger numbers.
+
+### 3. Depth model (every friend)
+- **What grows:** life stage (look, plus one new verb per stage) · bond (only rises, through gifts taken and petals filled) · traits (3–4 per friend, one revealed per bond step) · gifts (one kind, then a choice of two) · abilities (cutting → shelter → cross → mother plant) · looks (size, colour, seasonal keepsakes).
+- **Each kind has its own verbs:** rose = blooms/hips and company; lemon = slow, big coin gifts and a "zest" that boosts a neighbour's next harvest; mint = 📖 and it spreads into the next plot if you let it. So different kinds are different, not better or worse versions of one another.
+- **Why your rose isn't my rose:**
+  1. **Traits:** each friend gets its own hidden set when it sprouts, revealed over time.
+  2. **Lineage:** cuttings carry traits you chose, and crosses add colour and a parent's trait.
+  3. **Placement:** traits react to neighbours, so every layout brings out different things.
+  4. **History:** its name, and the journal of what happened in *your* garden.
+
+### 4. Getting more plants
+- **Crops: unchanged.** The shop sells every unlocked kind, and the seed track (D29) unlocks new kinds.
+- **Friend kinds: unchanged too.** A kind still comes from exactly one place: a parent's Relative step (D29). Once unlocked, its packet is in the shop like any crop.
+- **Friend *individuals* can come from:** a shop packet (a fresh line) · a cutting (keeps a trait) · a neighbour's cutting (social, later) · a cross (later). These make *individuals and varieties*, not new kinds, so D29's "one source per kind" holds. Exception to decide: if crosses should make new kinds (KC's endless hybrid tree, idea #2), that's a deliberate second source for the end game (Q3).
+- **Pacing:**
+  - **Week 1:** 1–2 friends. Strawberry first (in the shop from the start), then rose, which comes from clover in days.
+  - **Month 1:** 3–5 friends. The first herb friend, the first cutting, and the first tree opens (around week 2).
+  - **Month 3+:** crosses, neighbour cuttings, and zone friends (a pond lily, a desert cactus).
+  - **Year 1:** mother plants and sharing.
+
+### 5. Making room, never killing
+- **The porch** (a shelf of pots by the door): move a friend there to rest. It keeps its bond, traits, look and name, and says hello when you visit. It makes no gifts and its stage **pauses**; nothing drops. Bring it back any time a plot is free.
+- **The choice stays because the porch is small:** 2 pots at first, more with a building knob `[PLACEHOLDER]`. Plots plus porch pots are always fewer than the friends you could have. So the question is "who's in the garden this season?", never "who dies?"
+- **Other exits, all warm:**
+  - **Cutting first:** before a friend rests, take a cutting so its line is never lost.
+  - **Rehome to a neighbour** (later): it keeps growing in their garden, you can visit it, and it sends a postcard now and then.
+  - **The journal page stays forever.**
+- **No pressure to swap old for new:**
+  - Old friends get **better**, not worse: the shelter, cutting, cross and mother-plant verbs only come with age.
+  - A newcomer starts at day 1, so swapping a 3-month rose for a new apple tree costs you its shelter and crosses for months. That's a real tradeoff, not a cull.
+  - Kinds don't sit on one efficiency ladder. An apple out-earns a rose in coins, but a rose isn't a coin plant.
+  - Honest weak spot: a player chasing coins may still porch the rose. That's fine. It's a choice, and the rose waits happily.
+
+### 6. One garden in a 5-minute check-in
+1. **Look:** ready crops glow, and friends with a waiting gift bounce.
+2. **Sweep:** one Harvest-to pass takes crops *and* friends' gifts.
+3. **Replant around your friends:** this is where the friend game lives. Crops are the neighbours that friends' traits ask for ("a flower beside the rose"), and old friends shelter the crops next to them.
+4. **One friend moment:** read a mood line, fill a petal if water allows, and maybe take a cutting.
+5. Start a build or research, then done.
+- **Guard rail (unchanged):** no friend-only screen or resource. Friends are plots that stay, and crops are plots that turn over. **Planting is the shared verb.**
+
+### Questions for KC (follow-up)
+1. **B+ as described** (let it stay as a choice, petals only on friends, life stages, porch)? Or something else?
+2. **Porch:** OK that resting friends pause (no gifts, no stage progress, nothing lost)? Or should they give a small gift, which makes the porch less of a choice?
+3. **Crosses:** make *varieties* of existing kinds (keeps D29's one source), or *new kinds* (your endless hybrid tree, a second source in the end game)?
 
 ## Two rules every option keeps
 1. **Care only adds.** A plant's floor is today's plant. Care fills it *above* that. Skipping never wilts, shrinks or resets anything you earned.
@@ -80,6 +147,13 @@
 - It fills the exact hole the sim found: something that keeps growing after the seed track ends, and a late want for 🍯 and 📖.
 - It's D27's direction made warm: long-lived plants were already going to be our "mines". B gives them faces.
 - Weak spot to watch: petals on 12+ plots could feel like a to-do list. If so, show petals only on settled friends.
+- **Updated 2026-12-09, after KC's follow-up: B+.** Same core as B, plus:
+  - "let it stay" is a choice after the first harvest
+  - petals show only on friends
+  - C's life stages, each adding a verb
+  - the porch for making room
+
+  C is out because KC wants to keep planting and harvesting. Details are in the Follow-up section near the top.
 
 ## Tiny playable test (a few days on a phone)
 - **Slice:** in today's build, make **strawberry plus 2 new long-lived plants** (e.g. a rosebush and a potted lemon `[PLACEHOLDER: names, numbers]`) settled friends. Each gets: a face, 3 wish petals (💧 costs well water; 🌱 and 😊 are one tap each for now `[PLACEHOLDER: real sources]`), a gift that waits, a bond counter that only rises, and **one trait** revealed at bond 3 (e.g. rose "hums when a flower is next door": bigger gift with a flower beside it).
@@ -91,12 +165,24 @@
   4. Does the trait change where I plant things?
 
 ## Questions for KC
+*(First round. Q1 and Q3 are mostly answered by the follow-up, and its three questions replace these. Q2 still stands.)*
 1. Direction: **B** (one life), A (light layer) or C (full shift)?
 2. Is "wishes that only add" OK in place of KC's happiness/soil/water stats that go up *and down*? I think draining stats can't be made cozy.
 3. Should every plant show wish petals (one rule), or only long-lived friends (less busy)?
 
 ## Discussion
 *(KC's pushback and replies go here.)*
+
+**KC (2026-12-09), before picking a direction:**
+- "If the shop goes away and there's only a handful of plants to pick from, we need real depth on each plant, and I don't see that yet. How is an early one-week-old plant different, in both personality and mechanics, from a month- or year-old plant? How and when do I get more plants? Do I kill plants to make room for more efficient ones?"
+- "I still want to keep the garden feel of planting and harvesting if possible with the plant friends."
+
+**Game designer:**
+- Agreed on both. The original options showed the *system* but not a friend's *life*. That's the missing depth.
+- Keeping planting and harvesting rules out C as written, so I've folded its best parts into B (now B+).
+- The shop stays for crops. Friends are a handful of chosen long-lived plants, and each life stage gives them a new verb.
+- Making room uses a small porch where friends rest (paused, never lost). Old friends get better with age, so keeping one is never an efficiency loss.
+- Full answer: the "Follow-up (2026-12-09)" section near the top.
 
 ## Decision
 Pending.
