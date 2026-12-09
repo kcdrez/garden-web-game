@@ -19,8 +19,10 @@ export function MotherCard({ m, index, state, now, actions, onWake }: MotherCard
       <span className="muted">{motherKindText(m)}</span>
       <span className="mother-state">{STATE_TEXT[state]}</span>
       <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} />
-      <GiftChip gift={gift} label={giftLabel(oddsPercent(giftOdds(m)))} paused={state !== 'drinking'}
-        onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }} />
+      <button className="text-link" data-action="collect-mother-gift" data-mother={index} disabled={gift.kind !== 'ripe'}
+        onClick={() => actions.collectMotherGift(index)}>
+        <GiftChip gift={gift} label={giftLabel(oddsPercent(giftOdds(m)))} paused={state !== 'drinking'} />
+      </button>
       {gift.kind === 'ripening' && <span className="muted">{giftTimeText(state, gift)}</span>}
     </div>
   );

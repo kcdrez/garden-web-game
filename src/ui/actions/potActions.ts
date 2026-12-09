@@ -15,7 +15,7 @@ export function potActions({ game, ui, apply, patchUi }: ActionContext): PotActi
       // An empty pot plants the selected herb; otherwise tapping selects the pot (its buttons show under the garden).
       const plantsHere = pot && !pot.herb && PLANTS[ui.selectedSeed].kind === 'herb';
       if (plantsHere) apply((g, t) => plantHerb(g, corner, ui.selectedSeed, t), '');
-      patchUi({ selectedPot: ui.selectedPot === corner && pot?.herb ? null : corner, selectedFriend: null });
+      patchUi({ selectedPot: ui.selectedPot === corner && pot?.herb ? null : corner, selected: null });
     },
     pickHerb: (use) => {
       const corner = ui.selectedPot;

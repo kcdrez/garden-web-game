@@ -8,16 +8,15 @@ import { saveTab } from '../../storage';
 import { giftMessage, graduateQuestion, letItStayQuestion, petalMessage } from './messages';
 import type { ActionContext, FriendActions } from './types';
 
-export function friendActions({ game, ui, pace, apply, patchUi }: ActionContext): FriendActions {
+export function friendActions({ game, pace, apply, patchUi }: ActionContext): FriendActions {
   return {
     letItStay: (plot) => {
       const p = game.plots[plot];
       if (!p || !confirm(letItStayQuestion(PLANTS[p.plant].name))) return;
       const r = letItStay(game, plot, gameNow(), pace);
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
-      if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '')) patchUi({ selectedFriend: plot, selectedPot: null });
+      if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '')) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
     },
-    selectFriend: (plot) => patchUi({ selectedFriend: plot === ui.selectedFriend ? null : plot, selectedPot: null }),
     collectGift: (plot) => {
       const p = game.plots[plot];
       const gift = p?.friend ? giftStatus(p, p.friend, gameNow()) : null;
@@ -33,7 +32,7 @@ export function friendActions({ game, ui, pace, apply, patchUi }: ActionContext)
       // Show her arriving: the mother garden tab appears with the first graduation.
       if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) {
         saveTab('mothers');
-        patchUi({ selectedFriend: null, tab: 'mothers' });
+        patchUi({ selected: null, tab: 'mothers' });
       }
     },
   };

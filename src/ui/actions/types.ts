@@ -1,6 +1,6 @@
 import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
 import type { GameState, Result } from '../../game/state';
-import type { Tab, UiState } from '../uiState';
+import type { Selection, Tab, UiState } from '../uiState';
 
 /** Run a game rule now; on success keep (and save) the new state and toast `success`. */
 export type Apply = (run: (g: GameState, t: number) => Result, success: string) => boolean;
@@ -15,7 +15,7 @@ export interface ActionContext {
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions;
+export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions;
 
 export interface GardenActions {
   selectSeed(id: PlantId): void;
@@ -36,8 +36,6 @@ export interface PotActions {
 
 export interface FriendActions {
   letItStay(plot: number): void;
-  /** Tap a friend: her card shows under the garden (tap again or ✕ to close). */
-  selectFriend(plot: number | null): void;
   collectGift(plot: number): void;
   fillPetal(plot: number, petal: PetalId): void;
   /** A ready friend leaves her plot for the mother garden. */
@@ -60,4 +58,9 @@ export interface PanelActions {
   buildHive(): void;
   upgradeWell(): void;
   setTab(tab: Tab): void;
+}
+
+export interface DetailsActions {
+  /** Open (or close) a tile's details popover. */
+  showDetails(at: Selection['at'], index: number, open: boolean): void;
 }

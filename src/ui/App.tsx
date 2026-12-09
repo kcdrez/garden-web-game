@@ -9,6 +9,7 @@ import { gardenActions } from './actions/gardenActions';
 import { motherActions } from './actions/motherActions';
 import { panelActions } from './actions/panelActions';
 import { potActions } from './actions/potActions';
+import { detailsActions } from './actions/detailsActions';
 import { startingUi, type UiState } from './uiState';
 import { DevPanel } from './dev/DevPanel';
 import { ResourceBar } from './header/ResourceBar';
@@ -35,7 +36,7 @@ export function App() {
 
   const ctx: ActionContext = { game, ui, pace, apply, patchUi };
   const actions: Actions = {
-    ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx),
+    ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {
@@ -45,7 +46,7 @@ export function App() {
   const startOver = () => {
     if (!reset()) return;
     splash.forget();
-    patchUi({ selectedSeed: 'radish', selectedPot: null, selectedFriend: null });
+    patchUi({ selectedSeed: 'radish', selectedPot: null, selected: null });
     say('Fresh garden!');
   };
 

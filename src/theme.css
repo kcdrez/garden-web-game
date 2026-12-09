@@ -99,6 +99,7 @@
   --pad-desktop: 32px;
   --gap-plot: 8px;
   --pad-bed: 10px;
+  --pop-w: 340px;      /* details popover (layout pass L3) */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;
@@ -115,6 +116,8 @@
   --lift-sm: 0 2px 0 var(--color-outline);
   --shadow-plot: inset 0 -4px 0 rgba(0, 0, 0, .18);
   --shadow-toast: 0 3px 0 rgba(0, 0, 0, .25);
+  /* Details popover: the sticker lift plus a soft lift off the garden (layout pass mockups). */
+  --shadow-pop: var(--lift), 0 10px 30px rgba(42, 35, 32, .18);
 
   /* ---------- 3. Border ---------- */
   --outline: 2px solid var(--color-outline);

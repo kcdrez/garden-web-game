@@ -1,29 +1,38 @@
 import { friendStage } from '../../game/friends';
-import { giftStatus } from '../../game/gifts';
+import { giftLabel, giftOdds, giftStatus, oddsPercent } from '../../game/gifts';
+import { petalFilled } from '../../game/petals';
+import { DetailsPopover } from '../details/DetailsPopover';
+import { CornerPill, PetalMark } from '../garden/CornerMarks';
+import { GiftChip } from '../gifts/GiftChip';
 import { PlantFace } from '../PlantFace';
+import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
-import { FriendGift } from './FriendGift';
-import { GraduateButton } from './GraduateButton';
-import { friendTileClass, tileStageText } from './labels';
+import { FriendDetails } from './FriendDetails';
+import { friendTileClass } from './labels';
 
 /**
- * A plant that stayed: her art (smaller as a Friend, full size once Grown), name, personality and
- * stage, and her gift. Tap her for her card (it shows the time left). Ready: 🎓 Graduate.
+ * A plant that stayed: one tap opens her details beside the plot. Her art (smaller as a Friend),
+ * a rose name ribbon, and one status line (her gift chip). Corner marks: 💧 petal or 🎓 Ready
+ * (top-left), ✓ Gift (top-right).
  */
 export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { index: number; t: string }) {
   const plot = s.plots[index]!;
   const friend = plot.friend!;
-  const ripe = giftStatus(plot, friend, now).kind === 'ripe';
+  const gift = giftStatus(plot, friend, now);
   const stage = friendStage(plot, friend, now);
+  const open = isSelected(ui, 'plot', index);
+  const tile = (
+    <button className={friendTileClass(stage, gift.kind === 'ripe', open, t)} data-action="friend" data-plot={index}>
+      {stage.kind === 'ready' ? <CornerPill kind="graduate" /> : <PetalMark filled={petalFilled(friend, 'water', now)} />}
+      {gift.kind === 'ripe' && <CornerPill kind="gift" />}
+      <span className="plot-icon"><PlantFace plant={plot.plant} colour={plot.colour} stage="grown" /></span>
+      <span className="ribbon">{friend.name}</span>
+      <span className="plot-line"><GiftChip gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} /></span>
+    </button>
+  );
   return (
-    <div className={friendTileClass(stage, ripe, ui.selectedFriend === index, t)}>
-      <button className="friend-face" data-action="friend" data-plot={index} onClick={() => actions.selectFriend(index)}>
-        <span className={`plot-icon${ripe ? ' bounce' : ''}`}><PlantFace plant={plot.plant} colour={plot.colour} stage="grown" /></span>
-        <span className="plot-label">{friend.name}</span>
-        <span className="friend-personality">{tileStageText(friend, stage)}</span>
-      </button>
-      {stage.kind === 'ready' && <GraduateButton actions={actions} index={index} />}
-      <FriendGift s={s} now={now} actions={actions} index={index} friend={friend} />
-    </div>
+    <DetailsPopover open={open} onOpenChange={(o) => actions.showDetails('plot', index, o)} trigger={tile}>
+      <FriendDetails s={s} now={now} actions={actions} index={index} />
+    </DetailsPopover>
   );
 }

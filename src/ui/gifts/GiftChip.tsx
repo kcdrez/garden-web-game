@@ -1,20 +1,18 @@
 import type { GiftStatus } from '../../game/gifts';
-import { CURRENCY_EMOJI } from '../format';
+import { ProgressLine } from '../common/ProgressLine';
+import { giftChipText } from './labels';
 
 /**
- * Her gift at a glance (a friend's or a mother's): while ripening, what it tends to be (`label`);
- * once ripe, what it is (tap to collect). `paused`: a mother who isn't drinking (her gift waits).
- * `data` tags the button for tests and tools.
+ * Her gift at a glance (a friend's or a mother's), never a button: ripening = dashed + `🎁 label`
+ * + a rose progress line; ripe = sunflower + what's inside; `paused` (a mother who isn't
+ * drinking) = hatched + `⏸ 40m left`.
  */
-export function GiftChip({ gift, label, paused = false, onCollect, data }: {
-  gift: GiftStatus; label: string; paused?: boolean; onCollect: () => void; data: Record<string, string | number>;
-}) {
-  if (gift.kind === 'ripe') {
-    return (
-      <button className="gift-chip ripe" {...data} onClick={onCollect}>
-        {CURRENCY_EMOJI[gift.currency]} ×{gift.amount}
-      </button>
-    );
-  }
-  return <span className={`gift-chip${paused ? ' paused' : ''}`} data-paused={paused || undefined}>🎁 {label}</span>;
+export function GiftChip({ gift, label, paused = false }: { gift: GiftStatus; label: string; paused?: boolean }) {
+  const state = gift.kind === 'ripe' ? 'ripe' : paused ? 'paused' : 'ripening';
+  return (
+    <span className={`gift-chip ${state}`} data-role="gift-chip" data-state={state}>
+      {giftChipText(gift, label, paused)}
+      {state === 'ripening' && gift.kind === 'ripening' && <ProgressLine progress={gift.progress} />}
+    </span>
+  );
 }

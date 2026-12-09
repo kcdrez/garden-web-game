@@ -184,6 +184,8 @@ Text never goes below 11px; 11px is only for short badges.
 - **Shadow (hard, no blur — the sticker look):** `--lift` `0 3px 0 var(--color-outline)` (buttons, dock,
   bed, places, knob primary) · `--lift-sm` `0 2px 0 var(--color-outline)` (pills, chips, cards) ·
   plots use `inset 0 -4px 0 rgba(0,0,0,.18)` (raised soil). Toast uses `0 3px 0 rgba(0,0,0,.25)`.
+  The details popover (`--shadow-pop`) adds a soft `0 10px 30px` ink shadow (18%) under `--lift`, so it reads as
+  lifted off the garden; it's the only blurred shadow. Popover width `--pop-w` 340px.
 - **Border:** `--outline` `2px solid var(--color-outline)` (every tappable sticker) · `--border-hair` 1.5px
   ink (tags, small chips) · `--border-control` 2px border-strong (unselected segment) · `--border-plot`
   2px soil-dark · ready ring 3px accent + 2px ink · active knob 3px primary.

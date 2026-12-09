@@ -1,7 +1,6 @@
 import { cornerTiles } from '../../game/corners';
 import { areaOpen } from '../../game/plotUnlocks';
 import { hasResearched } from '../../game/research';
-import { FriendInfo } from '../friends/FriendInfo';
 import type { ViewProps } from '../viewProps';
 import { PotInfo } from './PotInfo';
 import { PotLayer } from './PotLayer';
@@ -9,7 +8,7 @@ import { SeedBar } from './SeedBar';
 import { SeedInfo } from './SeedInfo';
 import { Tile } from './Tile';
 
-/** The garden: the seed bar, the plot grid with its pots, and the selected pot's or friend's card. */
+/** The garden: the seed bar, the plot grid with its pots, and the selected pot's card. */
 export function Garden(props: ViewProps) {
   const { s, now, ui } = props;
   const herbsOpen = hasResearched(s, 'herbs1');
@@ -25,7 +24,6 @@ export function Garden(props: ViewProps) {
         <PotLayer {...props} herbsOpen={herbsOpen} />
       </div>
       <PotInfo {...props} />
-      <FriendInfo {...props} />
     </section>
   );
 }

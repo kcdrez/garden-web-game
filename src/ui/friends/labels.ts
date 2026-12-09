@@ -1,11 +1,18 @@
 // Words and class names for the friend views.
 
-import { CURRENCIES, PERSONALITIES, PLANTS, type Currency, type PlantId } from '../../game/content';
+import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency, type PlantId } from '../../game/content';
 import type { Friend, FriendStage } from '../../game/friends';
-import type { GiftStatus } from '../../game/gifts';
-import { formatDuration } from '../format';
+import type { WellMothers } from '../../game/wellMothers';
+import { CURRENCY_EMOJI, formatDuration } from '../format';
 
-/** Her stage in words: the tile's short form, or the card's with the time to the next one. */
+/** What a ready friend says. */
+export const READY_LINE = '“I think I’m ready.”';
+
+/** What graduating means (her Next step box). */
+export const NEXT_STEP_TEXT =
+  'She can move to the mother garden. She keeps giving gifts there while she drinks, and frees this plot.';
+
+/** Her stage in words: the short form, or with the time to the next one (More info). */
 export function stageText(stage: FriendStage, long: boolean): string {
   switch (stage.kind) {
     case 'friend':
@@ -13,25 +20,25 @@ export function stageText(stage: FriendStage, long: boolean): string {
     case 'grown':
       return long ? `Grown · ready to be a mother in ${formatDuration(stage.readyInMs)}` : 'Grown';
     case 'ready':
-      return '“I think I’m ready”';
+      return long ? 'Grown · ready to be a mother' : 'Grown';
   }
 }
 
-/** The tile's line under her name: `Eager · Friend`, or just what she says once ready. */
-export const tileStageText = (friend: Friend, stage: FriendStage): string =>
-  stage.kind === 'ready' ? stageText(stage, false) : `${PERSONALITIES[friend.personality].name} · ${stageText(stage, false)}`;
+/** Under her name in her details: `Eager radish · Friend`. */
+export const friendSubline = (friend: Friend, plant: PlantId, stage: FriendStage): string =>
+  `${PERSONALITIES[friend.personality].name} ${PLANTS[plant].name.toLowerCase()} · ${stageText(stage, false)}`;
 
-/** The card after her name: ` · Eager radish · perk · `. */
-export function cardSummary(friend: Friend, plant: PlantId): string {
-  const personality = PERSONALITIES[friend.personality];
-  return ` · ${personality.name} ${PLANTS[plant].name.toLowerCase()} · ${personality.perk} · `;
+/** Graduate's subline: where she goes, and how many mothers drink there now. */
+export const graduateSubline = (w: WellMothers | null): string =>
+  w ? `to the mother garden · ${w.drinking} of ${w.total} drinking` : 'to the mother garden';
+
+/** What the 💧 petal does, filled or not. */
+export function petalEffectText(filled: boolean): string {
+  const leans = CURRENCY_EMOJI[PETALS.water.tilts];
+  return filled ? `Her next gift leans to ${leans} and is a little bigger.` : `Fill it: her next gift leans to ${leans} and grows a little.`;
 }
 
-/** Before her gift chip on the card. */
-export const giftIntro = (gift: GiftStatus): string =>
-  gift.kind === 'ripe' ? 'a gift for you:' : `next gift in ${formatDuration(gift.remainingMs)}:`;
-
-/** Her tile's classes: stage, a ripe gift (it bounces), selected, touched by the selected pot. */
+/** Her tile's classes: stage, a ripe gift (ready ring), selected, touched by the selected pot. */
 export function friendTileClass(stage: FriendStage, ripe: boolean, selected: boolean, t: string): string {
   return `plot friend stage-${stage.kind}${ripe ? ' ready' : ''}${selected ? ' selected' : ''}${t}`;
 }

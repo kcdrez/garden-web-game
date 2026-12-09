@@ -278,8 +278,9 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-surface-
 button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
 .plot.locked:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
 
-/* Focus ring last, so it wins over every sticker's own drop shadow. */
-#app button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: the
+   details popover is portalled to <body>. */
+button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
 .plant-art { display: block; width: 1em; height: 1em; }
@@ -289,31 +290,8 @@ button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--sha
 .plant-art .art-stem { fill: var(--color-wood); }
 
 /* ---------- B+ friends: a plant that stayed (plain until the D30 pass) ---------- */
-/* Her face is the tap target for her card: no sticker, it reads as part of the plot. */
-.friend-face {
-  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
-  background: none; border: none; box-shadow: none; padding: 0; color: inherit;
-}
-.friend-face:hover:not(:disabled) { background: none; }
-.friend-personality { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 700; }
-.plot.friend.selected { outline: 3px solid var(--color-accent); outline-offset: 2px; }
-/* Ripening: a quiet pill with her label. Ripe: a sticker button with what it holds. */
-.gift-chip {
-  border-radius: var(--radius-pill); padding: 0 var(--space-3); white-space: nowrap;
-  font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800;
-  background: var(--color-surface-sunken); color: var(--color-text); border: var(--border-hair);
-}
-button.gift-chip.ripe { background: var(--color-accent-soft); font-size: var(--text-sm); line-height: var(--leading-sm); padding: var(--space-1) var(--space-4); box-shadow: var(--lift-sm); }
-.friend-info .gift-chip { font-size: var(--text-sm); }
-/* A friend's tile holds more than a crop's: tighter spacing, and a long label wraps inside it. */
+/* A friend's tile holds more than a crop's: tighter spacing. */
 .plot.friend { gap: var(--space-1); }
-.plot.friend .gift-chip { max-width: 100%; white-space: normal; text-align: center; }
-/* The 💧 petal on her card. [PLACEHOLDER: the style guide has no petal states yet] Empty: a
-   plain button (disabled says why). Filled: a primary-soft pill, like a selected control. */
-.petal.filled {
-  border-radius: var(--radius-pill); padding: 0 var(--space-4); font-size: var(--text-sm); line-height: var(--leading-sm);
-  font-weight: 800; background: var(--color-primary-soft); border: var(--border-hair);
-}
 /* "More info": the numbers behind her gift, on their own lines under the card. */
 .friend-details {
   flex-basis: 100%; display: flex; flex-direction: column; gap: var(--space-1);
@@ -340,8 +318,119 @@ button.gift-chip.ripe { background: var(--color-accent-soft); font-size: var(--t
 /* 💧 / 🌙: two small buttons side by side; the chosen one is selected. */
 .switch { display: inline-flex; gap: var(--space-1); }
 .switch button { padding: 0 var(--space-3); min-height: 0; }
-.gift-chip.paused { border-style: dashed; color: var(--color-text-muted); background: var(--color-surface); }
 .well-mothers { flex-wrap: wrap; }
 .who-rests { margin-bottom: var(--space-4); }
 .who-rests-pick { display: inline-flex; align-items: center; gap: var(--space-2); }
 .who-rests-pick .plot-icon { font-size: var(--icon-ui-glyph); }
+
+/* ---------- Buttons with a subline (style guide §4: primary, rose, wide) ---------- */
+button.primary {
+  min-height: 46px; min-width: 92px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--color-primary); color: var(--color-text-on-primary); box-shadow: var(--lift); font-weight: 800; line-height: 1.15;
+}
+button.primary:hover:not(:disabled) { background: var(--color-primary-pressed); }
+button.primary.friend { background: var(--color-friend); }
+button.primary.friend:hover:not(:disabled) { background: var(--color-friend); filter: brightness(.92); }
+button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
+button.wide { width: 100%; }
+button.text-link {
+  min-height: 44px; align-self: flex-start; padding: 0; border: none; background: none; box-shadow: none;
+  color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+}
+button.text-link:hover:not(:disabled) { background: none; }
+
+/* ---------- Corner marks on a tile (layout pass L3) ---------- */
+.corner-pill {
+  position: absolute; top: -11px; right: var(--space-3); z-index: 1; padding: 0 var(--space-3); white-space: nowrap;
+  font-size: var(--text-xs); line-height: 18px; font-weight: 800; border-radius: var(--radius-pill);
+  border: var(--border-hair); background: var(--color-accent); color: var(--color-text);
+}
+.corner-pill.graduate { left: var(--space-3); right: auto; background: var(--color-friend); color: var(--color-text-on-primary); }
+.petal-mark {
+  position: absolute; top: var(--space-3); left: var(--space-3); width: var(--icon-ui); height: var(--icon-ui); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
+  border: 1.5px dashed var(--color-text-on-soil); filter: grayscale(1);
+}
+.petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
+/* The friend's rose name ribbon replaces the plain name. */
+.ribbon {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 var(--space-4);
+  font-size: var(--text-sm); line-height: 17px; font-weight: 800; color: var(--color-text);
+  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: 6px 6px 10px 10px;
+}
+.ribbon::before { content: '💛 '; font-size: var(--text-xs); }
+.plot-line { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); }
+button.plot.friend { color: var(--color-text-on-soil); }
+button.plot.friend:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
+button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
+/* Selected (details open): ink + paper + ink halo. */
+.plot.selected, .mother.selected {
+  box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline), var(--shadow-plot); z-index: 2;
+}
+
+/* ---------- Gift chip: ripening (dashed + rose line) · ripe (sunflower) · paused (hatched) ---------- */
+.gift-chip {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%;
+  height: var(--icon-ui); padding: 0 var(--space-4); border-radius: var(--radius-pill); white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+  background: var(--color-surface); color: var(--color-text); border: 1.5px dashed var(--color-outline);
+}
+.gift-chip.ripe { background: var(--color-accent); border-style: solid; }
+.gift-chip.paused {
+  color: var(--color-text-muted);
+  background: repeating-linear-gradient(135deg, var(--color-surface) 0 5px, var(--color-surface-sunken) 5px 10px);
+}
+.progress-line { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-friend); }
+
+/* ---------- Details popover (layout pass L3; Radix Popover, portalled to <body>) ---------- */
+.details-pop {
+  width: var(--pop-w); max-width: calc(100vw - 2 * var(--space-4)); max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto; padding-bottom: var(--space-5); z-index: 40;
+  background: var(--color-bg); border: var(--outline); border-radius: var(--radius-bed); box-shadow: var(--shadow-pop);
+  font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700;
+}
+.details-pop[data-state='open'] { animation: pop-in var(--dur-pick) var(--ease-out); }
+.details-pop[data-side='right'] { --pop-from: translateX(calc(-1 * var(--space-2))); }
+.details-pop[data-side='left'] { --pop-from: translateX(var(--space-2)); }
+.details-pop[data-side='top'] { --pop-from: translateY(var(--space-2)); }
+.details-pop[data-side='bottom'] { --pop-from: translateY(calc(-1 * var(--space-2))); }
+@keyframes pop-in { from { opacity: 0; transform: var(--pop-from); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .details-pop[data-state='open'] { animation-name: fade-in; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* The pointer: a paper diamond with an ink edge, over the popover's own edge. */
+.details-pointer {
+  display: block; position: relative; top: -9px; width: 18px; height: 18px; transform: rotate(45deg);
+  background: var(--color-bg); border-right: var(--outline); border-bottom: var(--outline);
+}
+.details-head {
+  display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-5) 10px var(--space-6);
+  border-radius: 18px 18px 0 0; border-bottom: 1.5px solid var(--color-border);
+}
+.details-head.friend { background: var(--color-friend-soft); }
+.details-hero { width: var(--icon-hero); height: var(--icon-hero); flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
+.details-title { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.05; font-weight: 800; }
+.details-title:focus { outline: none; }
+.details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+.details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 17px; font-weight: 800; box-shadow: none; }
+.details-body { padding: 10px var(--space-6) 0; display: flex; flex-direction: column; gap: 10px; }
+.details-box {
+  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 10px;
+  background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+}
+.details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
+.details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text-muted); }
+.details-box.friend h4 { color: var(--color-text); }
+.details-box .muted { font-size: var(--text-sm); }
+.details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.num { font-variant-numeric: var(--font-num); }
+.bar.wide.gift .bar-fill { background: var(--color-friend); }
+.say {
+  margin: 0; padding: var(--space-3) 10px; font-style: italic; background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong); border-radius: 12px 12px 12px 2px;
+}
+.petal-filled { color: var(--color-water); font-weight: 800; }
+.more-info {
+  display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: 1.5px dashed var(--color-border);
+  font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
+}
+.more-info strong { color: var(--color-text); }
