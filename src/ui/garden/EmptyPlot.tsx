@@ -4,7 +4,10 @@ import type { ViewProps } from '../viewProps';
 import { HelperMark, HerbBadge } from './HerbBadges';
 import { emptyTagText } from './labels';
 
-/** An empty plot: tap to plant the selected seed. Chives next to it: planting takes less water. */
+/**
+ * An empty plot: tap to plant the selected seed, shown faded on the soil (R2). Chives next to it:
+ * planting takes less water.
+ */
 export function EmptyPlot({ s, now, ui, actions, index, t }: ViewProps & { index: number; t: string }) {
   const def = PLANTS[ui.selectedSeed];
   // Herbs go in pots on the corners, not in plots.
@@ -13,6 +16,7 @@ export function EmptyPlot({ s, now, ui, actions, index, t }: ViewProps & { index
   return (
     <button className={`plot empty${t}`} data-action="plant" data-plot={index} onClick={() => actions.plant(index)}>
       {chives && <HelperMark>{[<HerbBadge key="chives" herb={chives.herb} tip="less water" />]}</HelperMark>}
+      {tag && <span className="plot-icon ghost" aria-hidden="true">{def.emoji}</span>}
       {tag && <span className="tag">{tag}</span>}
     </button>
   );

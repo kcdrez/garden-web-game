@@ -1,24 +1,7 @@
 // Words and small derived values for the garden views.
 
-import { POT, PLANTS, researchName, type PlantDef, type PlantId } from '../../game/content';
-import { harvestValue } from '../../game/harvest';
-import { isFlower } from '../../game/hive';
-import { formatDuration, herbText } from '../format';
-
-/** The selected crop seed after its name: what you have, cost, water, time, what it sells for. */
-export function cropSeedText(def: PlantDef, owned: number, wellCapacity: number): string {
-  const honey = isFlower(def.id) ? ` or ${def.honey} 🍯` : '';
-  const regrow = def.regrowMs ? `, then again every ${formatDuration(def.regrowMs)}` : '';
-  const tooBig = def.waterCost > wellCapacity ? ' · needs a bigger well' : '';
-  const basics = ` · You have ${owned} · ${def.seedPrice} 🪙 each · ${def.waterCost} 💧 · ${formatDuration(def.growMs)}`;
-  return `${basics} · sells for ${harvestValue(def.id)} 🪙${honey}${regrow}${tooBig}`;
-}
-
-/** The selected herb seed after its name: what you have, cost, water, time, its help, pick and pot. */
-export function herbSeedText(def: PlantDef, owned: number): string {
-  const basics = ` · You have ${owned} · ${def.seedPrice} 🪙 · ${def.waterCost} 💧 · ${formatDuration(def.growMs)}`;
-  return `${basics} · ${herbText(def)} · pick ${harvestValue(def.id)} 🪙 · pot ${POT.cost} 🪙`;
-}
+import { PLANTS, researchName, type PlantDef, type PlantId } from '../../game/content';
+import { formatDuration } from '../format';
 
 /** The herb seed info before Herb lore. */
 export const HERBS_LOCKED_TEXT =
