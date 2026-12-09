@@ -95,3 +95,7 @@ More feedback is coming. Owners and status are tracked in the table below.
 | 36 | kind filter tabs jump around with more veggies | developer | bug |
 | 37 | with 4 in the Meadow, a new ready plant skips the popover and sells straight away | developer | investigate |
 | 38 | herb pots can be placed where every nearby plot is locked | developer | rule |
+
+> wake button/flow seems good.
+
+Decided (KC, 2026-12-09): keep the Wake button on napping Meadow friends (wake one; "Who rests instead?" picks who rests).
