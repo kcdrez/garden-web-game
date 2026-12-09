@@ -297,4 +297,6 @@ monetization pass can pick up; nothing to log yet.)
 *(KC's pushback and the designer's replies go here.)*
 
 ## Decision
-Pending.
+**KC, 2026-12-09:** take the recommendations: **1B** seeds appear once affordable and stay, kind tabs appear with their first seed · **2A** remove the Shop place once ↩ Return has a home in the seed's details · **3A** one choice = one tap; the first second choice opens the popover with a "new" mark and one guide line · title stays "My Garden" as a placeholder.
+Answers: (1) **show one dimmed "next" seed** as a goal · (2) buying seeds ahead: probably not missed, KC will feel it out in play · (3) **bring "Harvest to" (D24) forward** to when the Almanac opens · (4) **the header shows the player's own garden name**; the game's name later · (5) no separate brief needed (KC's feedback file is the intent).
+For the PM to record: revisions to D23 (places list, "show what's coming") and D25 (honey per flower moves from the Shop).
