@@ -178,4 +178,4 @@ Where: the Almanac's line in the place rail (`src/ui/panels/places.ts`) and the 
 _(KC's pushback and the designer's replies go here.)_
 
 ## Decision
-**KC, 2026-12-09:** "i like the rooted and meadow." The stage is **Rooted** and the mother garden is **the Meadow** (Q1, Q2). Q4: **they/them for every friend** (KC: "pronous yes"); no per-friend choice for now. Still pending: naming flow (Q3), "Pick a chapter" (Q5).
+**KC, 2026-12-09:** "i like the rooted and meadow." The stage is **Rooted** and the mother garden is **the Meadow** (Q1, Q2). Q4: **they/them for every friend** (KC: "pronous yes"); no per-friend choice for now. Q3 (KC): **not in the toast** ("thatll get missed") **but a default name:** tapping Let it stay asks for a name with a suggested name prefilled, so confirming at once still works (this reopens #28's "act at once" for this one action). Rename any time from the friend's popover. Q5 (KC): **"Pick a chapter" works for now.**
