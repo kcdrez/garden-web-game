@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { BPLUS_PACE_CHOICES, PETALS, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer } from '../game/content';
+import { useEffect, useState } from 'react';
+import { PETALS, PLANTS, PLANT_IDS, researchName, type BPlusPace } from '../game/content';
 import type { GameState, Result } from '../game/state';
 import { collectGift, letItStay } from '../game/friends';
 import { collectMotherGift, graduate, motherGiftStatus } from '../game/mothers';
 import { plotStatus } from '../game/growth';
-import { wellBatch, upgradeWell, waterAt } from '../game/well';
+import { upgradeWell } from '../game/well';
 import { buySeed, seedUnlocked, sellSeed } from '../game/seeds';
 import { startResearch } from '../game/research';
 import { buildHive } from '../game/hive';
@@ -16,31 +16,26 @@ import { fillPetal } from '../game/petals';
 import { giftStatus } from '../game/gifts';
 import { settle } from '../game/settle';
 import { restMother, wakeMother } from '../game/restSwitch';
-import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
-import { clearGame, loadDevOpen, loadGame, loadPace, loadTab, saveDevOpen, saveGame, savePace, saveTab } from '../storage';
-import { CURRENCY_EMOJI, formatDuration } from './format';
+import { gameNow, resetClock } from '../clock';
+import { clearGame, loadGame, loadPace, loadTab, saveGame, savePace, saveTab } from '../storage';
+import { CURRENCY_EMOJI } from './format';
 import { Garden } from './Garden';
 import { Panels } from './Panels';
 import type { Actions } from './actions/types';
 import { startingUi, type UiState } from './uiState';
-
-type Toast = { text: string; kind: 'ok' | 'error'; id: number };
+import { DevPanel } from './dev/DevPanel';
+import { ResourceBar } from './header/ResourceBar';
+import { useWellSplash } from './header/useWellSplash';
+import { Toast } from './Toast';
+import { useToast } from './useToast';
 
 export function App() {
   const [game, setGame] = useState<GameState>(() => loadGame(gameNow()));
   const [now, setNow] = useState(() => gameNow());
   const [ui, setUi] = useState<UiState>(() => startingUi(loadTab() ?? 'well'));
-  const [devOpen, setDevOpen] = useState(loadDevOpen);
-  const [speed, setSpeedUi] = useState(getSpeed);
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
-  const [toast, setToast] = useState<Toast | null>(null);
-  const [splashUntil, setSplashUntil] = useState(0);
-  const lastWater = useRef<number | null>(null);
-
-  const say = (text: string, kind: Toast['kind'] = 'ok') => {
-    if (text) setToast({ text, kind, id: Date.now() + Math.random() });
-  };
+  const { toast, say } = useToast();
   const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));
 
   // The clock: computed state is redrawn once a second (React only touches what changed).
@@ -58,16 +53,7 @@ export function App() {
     }
   }, [s, game]);
 
-  // A batch of water arrived: a small splash (KC, 2026-12-08).
-  // Water is fractional inside (mothers' upkeep comes off each batch); it shows whole.
-  const water = Math.floor(waterAt(s, now).amount);
-  useEffect(() => {
-    if (lastWater.current !== null && water > lastWater.current) {
-      say(`💧 +${water - lastWater.current}: the well filled up`);
-      setSplashUntil(Date.now() + 1500);
-    }
-    lastWater.current = water;
-  }, [water]);
+  const splash = useWellSplash(s, now, say);
 
   /** Run a game rule now; on success keep the new state, else show why not. */
   const apply = (run: (g: GameState, t: number) => Result, success: string) => {
@@ -194,20 +180,8 @@ export function App() {
     },
   };
 
-  // ---------- Currency bar ----------
-  const w = waterAt(s, now);
-  // A thin bar under the water number shows progress to the next batch (no text, so nothing jumps).
-  const batch = wellBatch(s);
-  const waterProgress = w.nextInMs === null ? 1 : 1 - w.nextInMs / batch.everyMs;
-  const waterTip = `Water: each crop needs some. ${w.nextInMs === null ? 'The well is full.' : `+${batch.amount} in ${formatDuration(w.nextInMs)}`}`;
-
   // ---------- Dev widget ----------
-  const toggleDev = () => {
-    saveDevOpen(!devOpen);
-    setDevOpen(!devOpen);
-  };
-  const changePace = (timer: BPlusTimer, divisor: number) => {
-    const p = { ...pace, [timer]: divisor };
+  const changePace = (p: BPlusPace) => {
     setPace(p);
     savePace(p);
   };
@@ -223,8 +197,7 @@ export function App() {
     const t = gameNow();
     setGame(loadGame(t));
     setNow(t);
-    lastWater.current = null;
-    setSpeedUi(getSpeed());
+    splash.forget();
     patchUi({ selectedSeed: 'radish', selectedPot: null, selectedFriend: null });
     say('Fresh garden!');
   };
@@ -233,16 +206,7 @@ export function App() {
     <>
       <header>
         <h1>🌼 My Garden</h1>
-        <div className="resources">
-          <span className={`res water${Date.now() < splashUntil ? ' splash' : ''}`} data-tip={waterTip}>
-            💧 <span className="num">{water}/{w.capacity}</span>
-            <span className="res-bar"><span style={{ width: `${(waterProgress * 100).toFixed(1)}%` }} /></span>
-          </span>
-          <span className="res" data-tip="Coins: for seeds, plots and upgrades">🪙 <span className="num">{s.coins}</span></span>
-          {/* Honey and notes show from the start, so you wonder what they're for (KC, 2026-12-08). */}
-          <span className="res" data-tip="Honey: the bees make it from flowers. For the Almanac (research).">🍯 <span className="num">{s.honey}</span></span>
-          <span className="res" data-tip="Notes: put a harvest in the Almanac instead of selling it. For research.">📖 <span className="num">{s.notes}</span></span>
-        </div>
+        <ResourceBar s={s} now={now} splashing={splash.splashing} />
       </header>
 
       <main>
@@ -250,47 +214,8 @@ export function App() {
         <Panels s={s} now={now} ui={ui} actions={actions} />
       </main>
 
-      <div className={`dev${devOpen ? ' open' : ''}`}>
-        {devOpen && (
-          <>
-            <div className="dev-row">
-              <span className="muted">Speed</span>
-              {[1, 60, 600].map((x) => (
-                <button key={x} className={speed === x ? 'selected' : ''} data-action="speed" data-speed={x} onClick={() => { setSpeed(x); setSpeedUi(getSpeed()); setNow(gameNow()); }}>{x}×</button>
-              ))}
-            </div>
-            <div className="dev-row">
-              <span className="muted">Skip</span>
-              {([[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const).map(([ms, l]) => (
-                <button key={ms} data-action="skip" data-ms={ms} onClick={() => { skip(ms); setNow(gameNow()); }}>+{l}</button>
-              ))}
-            </div>
-            {/* B+ test pace: each kind of B+ timer runs at design time ÷ this. */}
-            {([['friendStages', 'Stages'], ['gifts', 'Gifts'], ['pairing', 'Pairing'], ['motherUpkeep', 'Upkeep']] as const).map(([timer, label]) => (
-              <div key={timer} className="dev-row">
-                <span className="muted">{label}</span>
-                {BPLUS_PACE_CHOICES.map((d) => (
-                  <button key={d} className={pace[timer] === d ? 'selected' : ''} data-action="pace" data-timer={timer} data-divisor={d} onClick={() => changePace(timer, d)}>÷{d}</button>
-                ))}
-              </div>
-            ))}
-            <div className="dev-row">
-              <span className="muted">Give</span>
-              <button data-action="give" data-coins="5" onClick={() => give(5, 0)}>+5 🪙</button>
-              <button data-action="give" data-coins="50" onClick={() => give(50, 0)}>+50 🪙</button>
-              <button data-action="give" data-honey="5" onClick={() => give(0, 5)}>+5 🍯</button>
-              <button data-action="give" data-honey="50" onClick={() => give(0, 50)}>+50 🍯</button>
-            </div>
-          </>
-        )}
-        <div className="dev-foot">
-          {devOpen && <button data-action="reset" className="danger" onClick={reset}>Reset game</button>}
-          <button className="dev-toggle" data-action="dev-toggle" onClick={toggleDev}>🛠️ Dev {devOpen ? '▾' : '▴'}</button>
-        </div>
-      </div>
-
-      {/* key restarts the fade animation for each new message */}
-      {toast && <div key={toast.id} className={`toast ${toast.kind} show`}>{toast.text}</div>}
+      <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={reset} onClock={() => setNow(gameNow())} />
+      <Toast toast={toast} />
     </>
   );
 }

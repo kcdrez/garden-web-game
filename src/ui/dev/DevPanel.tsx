@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import { BPLUS_PACE_CHOICES, type BPlusPace, type BPlusTimer } from '../../game/content';
+import { getSpeed, setSpeed, skip } from '../../clock';
+import { loadDevOpen, saveDevOpen } from '../../storage';
+
+const SPEEDS = [1, 60, 600];
+const SKIPS = [[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const;
+const PACE_TIMERS = [['friendStages', 'Stages'], ['gifts', 'Gifts'], ['pairing', 'Pairing'], ['motherUpkeep', 'Upkeep']] as const;
+
+type DevProps = {
+  pace: BPlusPace;
+  onPace(pace: BPlusPace): void;
+  onGive(coins: number, honey: number): void;
+  onReset(): void;
+  /** The game clock moved (speed or skip): redraw now. */
+  onClock(): void;
+};
+
+/** The dev widget (bottom corner): clock speed and skips, B+ test pace, give, reset. */
+export function DevPanel({ pace, onPace, onGive, onReset, onClock }: DevProps) {
+  const [open, setOpen] = useState(loadDevOpen);
+  const [speed, setSpeedUi] = useState(getSpeed);
+  const toggle = () => {
+    saveDevOpen(!open);
+    setOpen(!open);
+  };
+  const changeSpeed = (x: number) => {
+    setSpeed(x);
+    setSpeedUi(getSpeed());
+    onClock();
+  };
+  // A reset restarts the clock at 1×.
+  const reset = () => {
+    onReset();
+    setSpeedUi(getSpeed());
+  };
+  return (
+    <div className={`dev${open ? ' open' : ''}`}>
+      {open && (
+        <>
+          <SpeedRow speed={speed} onSpeed={changeSpeed} />
+          <SkipRow onClock={onClock} />
+          {PACE_TIMERS.map(([timer, label]) => <PaceRow key={timer} timer={timer} label={label} pace={pace} onPace={onPace} />)}
+          <GiveRow onGive={onGive} />
+        </>
+      )}
+      <div className="dev-foot">
+        {open && <button data-action="reset" className="danger" onClick={reset}>Reset game</button>}
+        <button className="dev-toggle" data-action="dev-toggle" onClick={toggle}>🛠️ Dev {open ? '▾' : '▴'}</button>
+      </div>
+    </div>
+  );
+}
+
+function SpeedRow({ speed, onSpeed }: { speed: number; onSpeed(x: number): void }) {
+  return (
+    <div className="dev-row">
+      <span className="muted">Speed</span>
+      {SPEEDS.map((x) => (
+        <button key={x} className={speed === x ? 'selected' : ''} data-action="speed" data-speed={x} onClick={() => onSpeed(x)}>{x}×</button>
+      ))}
+    </div>
+  );
+}
+
+function SkipRow({ onClock }: Pick<DevProps, 'onClock'>) {
+  const skipBy = (ms: number) => {
+    skip(ms);
+    onClock();
+  };
+  return (
+    <div className="dev-row">
+      <span className="muted">Skip</span>
+      {SKIPS.map(([ms, label]) => <button key={ms} data-action="skip" data-ms={ms} onClick={() => skipBy(ms)}>+{label}</button>)}
+    </div>
+  );
+}
+
+/** B+ test pace: each kind of B+ timer runs at design time ÷ this. */
+function PaceRow({ timer, label, pace, onPace }: { timer: BPlusTimer; label: string } & Pick<DevProps, 'pace' | 'onPace'>) {
+  return (
+    <div className="dev-row">
+      <span className="muted">{label}</span>
+      {BPLUS_PACE_CHOICES.map((d) => (
+        <button key={d} className={pace[timer] === d ? 'selected' : ''} data-action="pace" data-timer={timer} data-divisor={d}
+          onClick={() => onPace({ ...pace, [timer]: d })}>÷{d}</button>
+      ))}
+    </div>
+  );
+}
+
+function GiveRow({ onGive }: Pick<DevProps, 'onGive'>) {
+  return (
+    <div className="dev-row">
+      <span className="muted">Give</span>
+      <button data-action="give" data-coins="5" onClick={() => onGive(5, 0)}>+5 🪙</button>
+      <button data-action="give" data-coins="50" onClick={() => onGive(50, 0)}>+50 🪙</button>
+      <button data-action="give" data-honey="5" onClick={() => onGive(0, 5)}>+5 🍯</button>
+      <button data-action="give" data-honey="50" onClick={() => onGive(0, 50)}>+50 🍯</button>
+    </div>
+  );
+}
