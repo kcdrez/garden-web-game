@@ -7,13 +7,14 @@ import type { GameState } from './state';
 import { settle } from './settle';
 
 /**
- * True when the player can never plant again: nothing growing or ready, and no
+ * True when the player can never plant again: no crop growing or ready (a friend's plot isn't a
+ * crop: she never sells), no
  * seed they own or could afford (counting full-price seed returns) fits in the well, even
  * after an upgrade that's running or affordable. Waiting for water doesn't count as stuck.
  */
 export function isStuck(state: GameState, now: number): boolean {
   const s = settle(state, now);
-  if (s.plots.some((p) => p !== null)) return false;
+  if (s.plots.some((p) => p !== null && !p.friend)) return false;
   if (s.pots.some((p) => p?.herb)) return false; // an herb can still be picked for coins
   // Coins plus what you could get back by returning seeds.
   const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);

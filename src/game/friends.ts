@@ -17,6 +17,7 @@ import type { Plot } from './growth';
 import type { GameState, Result } from './state';
 import { tileStatus } from './plots';
 import { settle } from './settle';
+import { isStuck } from './stuck';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -70,7 +71,9 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   };
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend };
-  return { ok: true, state: { ...s, plots } };
+  const after = { ...s, plots };
+  if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
+  return { ok: true, state: after };
 }
 
 // ---------- Stages (step 4): Friend → Grown → "I think I'm ready" → graduate ----------

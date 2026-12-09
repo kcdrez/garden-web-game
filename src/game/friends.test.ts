@@ -28,6 +28,13 @@ describe('let it stay', () => {
     });
   });
 
+  it("won't take your last crop when you couldn't plant again", () => {
+    const { s, readyAt } = withReady();
+    const broke = { ...s, coins: 0, seeds: { ...s.seeds, radish: 0 } };
+    expect(letItStay(broke, P, readyAt, PACE)).toEqual({ ok: false, error: 'Sell this one, so you can buy seeds!' });
+    expect(letItStay({ ...broke, coins: 1 }, P, readyAt, PACE).ok).toBe(true);
+  });
+
   it('rolls the personality 50/50', () => {
     const { s, readyAt } = withReady();
     expect(ok(letItStay(s, P, readyAt, PACE, seq(0, 0.49, 0))).plots[P]!.friend!.personality).toBe('eager');
