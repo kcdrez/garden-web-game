@@ -275,5 +275,18 @@ uncapped room make a runaway factory and remove the keep-or-not choice; selling 
 and a paid porch upgrade break earlier rules; endless crosses must be either procedural or
 finite. Nothing folded in yet.
 
+**KC, 2026-12-09 (round 4, answers to the critique):**
+1. **Keeping a graduated mother costs persistent water**, drawn passively, so it isn't another
+   plot to manage.
+2. **"Harvest out for money" only before a plant becomes a named friend:** probably yes,
+   negotiable.
+3. **Crosses: finite varieties are OK, but near-endless *combinations*.** E.g. (numbers arbitrary)
+   10 shop plants give 45 unique pair hybrids; each hybrid rolls a random personality and one of 6
+   colours, so the combinations multiply. Like Pokémon egg breeding: casual players get fun random
+   surprises; hardcore players can breed, mix and min-max toward the perfect combination.
+4. **Monetization:** KC keeps raising paid ideas and wants them kept open as possible ideas, not
+   shut down; the current rules may be too harsh. Asked whether a full monetization pass is
+   planned once the game is complete.
+
 ## Decision
 Pending.
