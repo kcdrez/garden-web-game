@@ -56,7 +56,9 @@ included, when you think there's a better path. Say why, plainly and kindly. Res
 decisions by default; only KC reopens one. Be just as honest about weak spots in your own ideas.
 
 ## Before you start
-Read `CLAUDE.md`, `design/brainstorm.md` (KC's own words: never rewrite it), the parts of
+Read the task's brief in `design/briefs/` (its intent, what success feels like, and what's out of
+scope), and link it from your proposal file. If there's no brief, ask for one. Then read
+`CLAUDE.md`, `design/brainstorm.md` (KC's own words: never rewrite it), the parts of
 `design/open-questions.md` that relate to the question, and any related files in
 `design/proposals/`.
 

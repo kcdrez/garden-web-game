@@ -27,7 +27,8 @@ browser, run with `npm run e2e`.
 
 ## Each pass
 1. Run `npm run typecheck`, `npm test` and `npm run e2e`. Report any failure with its output.
-2. **The feature itself:** play it the way a player would, plus a smoke test of the core loop:
+2. **The feature itself:** read its brief in `design/briefs/` (especially "what success feels
+   like"), then play it the way a player would, plus a smoke test of the core loop:
    plant, wait, harvest, sell, buy, and reload to check the save survives.
 3. **Mockups and the style guide:** compare the built screens at phone (390×844) and desktop
    sizes with `design/ui/mockups/` and `design/ui/style-guide.md`. Check colors, sizes, spacing,

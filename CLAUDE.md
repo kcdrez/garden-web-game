@@ -28,7 +28,7 @@ Project subagents live in `.claude/agents/`. KC directs; the main session coordi
 - `ui-designer`: owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
   codes), theme variables (`src/theme.css`), mockups and proposals in `design/ui/`; spot-checks
   built screens
-- `product-manager`: owns the overall experience (flows, onboarding, friction), scope and priority
+- `product-manager`: writes the brief for each intent (`design/briefs/`); owns the overall experience (flows, onboarding, friction), scope and priority
   (`design/backlog.md`: Now / Next session / Stretch / Rejected) and the decision log
   (`design/open-questions.md`); settles disagreements; final say after KC
 - `developer`: full-stack, builds approved work lean (SRP, standard naming), follows the style guide
@@ -42,7 +42,9 @@ Who owns what: game designer = what the player does; UI designer = how it looks 
 PM = how the whole experience feels, and what's in scope. PM calls are logged "KC can override";
 core direction and monetization go to KC.
 
-Typical flow: game-designer / ui-designer propose → PM scopes, KC decides → PM records →
+Typical flow: **0. KC or the PM states an intent** ("a progression system", "players can find a
+glossary") → PM writes a short brief in `design/briefs/` → game-designer / ui-designer propose →
+PM scopes, KC decides → PM records →
 developer builds → UI designer spot-checks → PM signs off → tester runs one full pass → PM triages
 bugs → main session commits. Edit the agent files as we learn.
 

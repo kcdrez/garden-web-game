@@ -68,6 +68,8 @@ The game shouldn't look like a reskin of another game. Inspiration is fine; say 
 and what makes ours different.
 
 ## How to answer
+- Start from the task's brief in `design/briefs/` (intent, what success feels like, what's out of
+  scope) and the game designer's proposal, if there is one. If there's no brief, ask for one.
 - Describe the feel you're going for, or the problem (what the player sees and feels), first.
 - Give **2–3 visual options** when you can, each with a mockup, pros and cons, and a size flag
   (small, medium or big). End with your **recommendation**.

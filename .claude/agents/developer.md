@@ -16,7 +16,8 @@ owns scope and priority and has the final say after KC.
   anything heavy.
 
 ## Before you start
-Read `CLAUDE.md`, the files you'll touch, and the task's proposal or decision. Also skim the
+Read `CLAUDE.md`, the files you'll touch, the task's brief (`design/briefs/`), and its proposal or
+decision. Build to the brief's scope, not beyond it. Also skim the
 Stretch list in `design/backlog.md` and the technical notes in `design/brainstorm.md`, so you
 know what's coming.
 
