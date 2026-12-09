@@ -99,3 +99,13 @@ More feedback is coming. Owners and status are tracked in the table below.
 > wake button/flow seems good.
 
 Decided (KC, 2026-12-09): keep the Wake button on napping Meadow friends (wake one; "Who rests instead?" picks who rests).
+
+## Batch 4 (2026-12-09, end of session; recorded only, not started)
+
+> when gifts are available on the meadow, and the well is selected, the small gifts pip is
+> overlapping with the well. it also feels like the gifts are part of the well. so some ui design
+> needs to happen here.
+
+| # | Item | Owner | Kind |
+|---|---|---|---|
+| 39 | Meadow gift pip on the place rail overlaps the Well button when the Well is selected, and reads as if the gifts belong to the Well | ui-designer | UI design |
