@@ -64,3 +64,34 @@ More feedback is coming. Owners and status are tracked in the table below.
 > furthermore you can get a mother plant and get honey and notes without an almanac unlocked. might be the same issue i stated before or another issue.
 
 | 25 | gifts pay 🍯/📖 before the hive is built / the Almanac is open (gift rolls ignore unlocks) | game designer (Round 15, with #24) | gating |
+
+## Batch 3 (2026-12-09, after run B)
+> - not sure if adding as notes should come so soon. you dont need notes until herbs, and you need honey too so you shouldnt be able to add notes until you at least have something to spend it on. specific timing needs analysis
+> - rename should probably just be a pencil at the top of the popover instead of a dedicated section. similarly, can a rename occur in the meadow? if so needs the pencil there as well
+> - meadow gift button is overlapping the bottom of the tile
+> - meadow pop over gift section has the gift duplicated. on the button and above the button. both needed?
+> - the name pill in the garden is still weirdly shapped. just make it an actual ellipsis. is there a reason its not?
+> - how do i get the wake button to appear?
+> - there still seems to be a path that you can take by putting things into the meadow and getting honey gifts without ever learning or using flowers. need some design work on this still i think but at least the numbers arent as crazy
+> - the hint when clicking a link has bad inner padding
+> - hint appears when navigating to another tab then back. intentional? feels weird
+> - heart in the meadow title feels off center vertically
+> - in the garden, the type filters jumps around when you have more than a few veggies
+> - i got into a state where i had 4 in meadow but  now when i plant another one it doesnt have the pop over just goes straight into coins. bug or intentional?
+> -should disallow herb pots from being placed when all nearby sections are locked
+
+| # | point | owner | kind |
+|---|---|---|---|
+| 26 | Harvest to 📖 notes opens too early (nothing to spend notes on before herbs/honey); timing needs analysis | game designer + simulator | gating |
+| 27 | rename: a ✏️ pencil at the top of the popover, not a section; also in the Meadow | developer | UI |
+| 28 | Meadow gift button overlaps the bottom of the tile | developer | bug |
+| 29 | Meadow popover shows the gift twice (above and on the button) | developer | UI: keep one |
+| 30 | name pill in the garden still oddly shaped: make it a true rounded pill | developer | UI |
+| 31 | how does Wake appear? | main session | answered |
+| 32 | Meadow honey gifts still let a player skip flowers entirely | game designer | design |
+| 33 | link hint: bad inner padding | developer | UI |
+| 34 | hint reappears after switching tabs and back | developer | bug |
+| 35 | Meadow title heart off-centre vertically | developer | UI |
+| 36 | kind filter tabs jump around with more veggies | developer | bug |
+| 37 | with 4 in the Meadow, a new ready plant skips the popover and sells straight away | developer | investigate |
+| 38 | herb pots can be placed where every nearby plot is locked | developer | rule |
