@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option C (small): Tidy Notebook - phone + swatches</title>
+<style>
+/* No web fonts: the system rounded font, as today. */
+:root {
+  --color-bg: #F6F1E3; --color-surface: #FFFDF7; --color-text: #3D3A2F; --color-text-muted: #6F6857; --color-border: #E4DCC8; --color-border-strong: #9C9178;
+  --color-primary: #50783A; --color-primary-soft: #DCEBC9; --color-accent: #E7B93C; --color-soil: #8F6743; --color-soil-dark: #6E4E31; --color-water: #6FA8D6;
+  --font-ui: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9d2c4; font-family: var(--font-ui); color: var(--color-text); }
+.wall { display: flex; gap: 32px; padding: 32px; align-items: flex-start; flex-wrap: wrap; }
+.cap { font-weight: 700; font-size: 14px; margin: 0 0 8px; width: 390px; }
+.phone { width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--color-bg); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.res-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 6px; }
+.res { height: 40px; border-radius: 99px; background: var(--color-surface); border: 1px solid var(--color-border); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 12px; }
+.seeds { display: flex; gap: 6px; overflow: hidden; }
+.chip { flex: none; height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--color-border-strong); background: #fff; display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 14px; }
+.chip.on { background: var(--color-primary-soft); border: 2px solid var(--color-primary); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.plot { aspect-ratio: 1; border-radius: 14px; background: var(--color-soil); border: 2px solid var(--color-soil-dark); color: #FFF6E6; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; gap: 2px; position: relative; }
+.plot .ico { font-size: 26px; line-height: 1; }
+.plot.ready { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent); }
+.plot .sell { background: #fff; color: var(--color-text); border-radius: 8px; padding: 2px 6px; font-size: 12px; font-weight: 800; }
+.plot .more { position: absolute; top: 2px; right: 4px; font-size: 14px; }
+.plot.locked { background: #ECE5D6; border: 2px dashed #CBBFA6; color: var(--color-text-muted); }
+.bar { width: 70%; height: 5px; border-radius: 9px; background: rgba(0,0,0,.25); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--color-primary-soft); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--color-border); border-radius: 12px; padding: 4px; }
+.tab { height: 44px; border-radius: 9px; display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 14px; }
+.tab.on { background: var(--color-surface); }
+.row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border); font-size: 14px; }
+.row b { display: block; font-size: 15px; }
+.row span.m { color: var(--color-text-muted); font-size: 13px; }
+.btn { min-height: 44px; min-width: 80px; border-radius: 12px; background: var(--color-primary); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.btn.off { background: #EDE6DA; color: #857A6B; }
+.sw { width: 390px; background: #fff; padding: 16px; border-radius: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 13px; }
+.sw div { display: flex; align-items: center; gap: 8px; }
+.sw i { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #0002; flex: none; }
+.sw h3 { grid-column: 1/-1; margin: 0 0 4px; }
+.sw p { grid-column: 1/-1; margin: 6px 0 0; color: #6F6857; }
+</style>
+</head>
+<body>
+<div class="wall">
+<div>
+<p class="cap">C1 · Today's layout, cleaned up: garden card, then panel tabs below</p>
+<div class="phone" id="c1">
+  <div class="res-row"><span class="res">💧 23/160</span><span class="res">🪙 240</span><span class="res">🍯 14</span><span class="res">📖 6</span></div>
+  <div class="card">
+    <div class="seeds"><span class="chip">🥕 ▾</span><span class="chip on">🫜 ×3</span><span class="chip">🥬 2🪙</span><span class="chip">🥕 5🪙</span><span class="chip">🫛 5🪙</span></div>
+    <div class="grid">
+      <div class="plot ready"><span class="more">⋯</span><span class="ico">🌻</span><span class="sell">Sell +6</span></div>
+      <div class="plot"><span class="ico">🌿</span>2m 19s<span class="bar"><i style="width:55%"></i></span></div>
+      <div class="plot locked">🔒</div><div class="plot locked">🔒</div>
+      <div class="plot"><span class="ico">🌱</span>4s<span class="bar"><i style="width:80%"></i></span></div>
+      <div class="plot ready"><span class="more">⋯</span><span class="ico">🫜</span><span class="sell">Sell +4</span></div>
+      <div class="plot locked">🔒</div><div class="plot locked">🔒</div>
+      <div class="plot"><span class="ico">🪻</span>🌾 1h<span class="bar"><i style="width:35%"></i></span></div>
+      <div class="plot" style="background:repeating-linear-gradient(180deg,#A9784F 0 10px,#8F6743 10px 12px)">Plant</div>
+      <div class="plot locked">🔒</div><div class="plot locked">🔒</div>
+    </div>
+  </div>
+  <div class="tabs"><span class="tab on">🪣 Well</span><span class="tab">🐝 Hive</span><span class="tab">📖 Book</span><span class="tab">🛒 Shop</span></div>
+  <div class="card">
+    <div class="row"><span><b>🪣 Wide mouth · Lv 4</b><span class="m">Building: 310 → 335 💧 · 12m</span></span><span class="btn off">🔨 12m</span></div>
+    <div class="row"><span><b>⛏️ Deep shaft · Lv 2</b><span class="m">+5 → +6 💧 a batch</span></span><span class="btn off">Busy</span></div>
+    <div class="row" style="border:0"><span><b>🌙 Slow spring · Lv 0</b><span class="m">every 15m → 30m</span></span><span class="btn off">Busy</span></div>
+  </div>
+</div>
+</div>
+<div>
+<p class="cap">C · Palette and type</p>
+<div class="sw" id="csw">
+  <h3>Tidy Notebook</h3>
+  <div><i style="background:#F6F1E3"></i>#F6F1E3 bg (today's)</div>
+  <div><i style="background:#3D3A2F"></i>#3D3A2F text 10.1:1</div>
+  <div><i style="background:#50783A"></i>#50783A primary (darkened from #6B9B4B, which failed with white text at 3.27:1)</div>
+  <div><i style="background:#6F6857"></i>#6F6857 muted (darkened from #8A8372, 3.34:1)</div>
+  <div><i style="background:#E7B93C"></i>#E7B93C ready ring</div>
+  <div><i style="background:#8F6743"></i>#8F6743 soil (darkened so cream text passes)</div>
+  <p>Type: the system rounded font only (no download). Fixes the audit's problems in place: the same structure, bigger targets, a ⋯ for the other harvest choices. Panels stay below the garden, so on a phone you still scroll to reach them.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

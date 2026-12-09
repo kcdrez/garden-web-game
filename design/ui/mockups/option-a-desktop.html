@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A: Potting Shed - desktop (1280 wide)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Static mockup. Token names match design/ui/style-guide.md (DRAFT). */
+:root {
+  --color-bg: #F7F1E6; --color-surface: #FFFCF5; --color-surface-sunken: #EFE6D6;
+  --color-text: #3B3226; --color-text-muted: #6E6253; --color-text-on-primary: #FFFFFF; --color-text-on-soil: #FFF6E6;
+  --color-border: #DDD0BA; --color-border-strong: #8F7D65;
+  --color-primary: #4F7A3A; --color-primary-pressed: #3F6B2E; --color-primary-soft: #DCE8CF;
+  --color-secondary: #A44A31; --color-secondary-soft: #F6DED3;
+  --color-accent: #E8B04B; --color-accent-ring: #F6CF72; --color-accent-text: #8A5A00; --color-accent-soft: #FBEBC4;
+  --color-soil: #8B5E3C; --color-soil-dark: #6B4529; --color-soil-empty: #A9784F;
+  --color-water: #2E6A9E; --color-water-soft: #D6E7F5; --color-water-fill: #3A74AA;
+  --color-focus: #1F5F99; --color-disabled-bg: #EDE6DA; --color-disabled-text: #857A6B;
+  --color-error: #B3412E; --color-success: #3F7A3A;
+  --font-ui: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(59,50,38,.10); --shadow-2: 0 4px 12px rgba(59,50,38,.12); --shadow-3: 0 -6px 24px rgba(59,50,38,.18);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9d2c4; font-family: var(--font-ui); color: var(--color-text); }
+.wall { display: flex; flex-wrap: wrap; gap: 32px; padding: 32px; align-items: flex-start; }
+.cap { width: 390px; font-size: 14px; margin: 0 0 8px; font-weight: 700; color: #3B3226; }
+.phone { width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--color-bg); border-radius: 0; }
+
+/* ---------- Top bar ---------- */
+.top { padding: 10px 12px 6px; display: flex; flex-direction: column; gap: 6px; }
+.res-row { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 6px; }
+.res { height: 40px; border-radius: var(--radius-pill); background: var(--color-surface); border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; position: relative; overflow: hidden; }
+.res .fill { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--color-water-fill); }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.slot { min-height: 44px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); padding: 5px 10px;
+  display: flex; flex-direction: column; justify-content: center; font-size: 13px; line-height: 1.25; position: relative; overflow: hidden; }
+.slot b { font-weight: 800; }
+.slot .t { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.slot .prog { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-primary); }
+.slot.free { border: 1.5px dashed var(--color-border-strong); background: transparent; }
+
+/* ---------- Garden ---------- */
+.garden { padding: 6px 16px 0; position: relative; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 84px); gap: 8px; position: relative; }
+.plot { border-radius: var(--radius-lg); background: var(--color-soil); border: 2px solid var(--color-soil-dark); color: var(--color-text-on-soil);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; font-size: 13px; font-weight: 700; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
+.plot .ico { font-size: 30px; line-height: 1; }
+.plot .bar { width: 72%; height: 6px; border-radius: 99px; background: rgba(0,0,0,.28); overflow: hidden; margin-top: 3px; }
+.plot .bar i { display: block; height: 100%; background: var(--color-primary-soft); }
+.plot .time { font-size: 12px; font-variant-numeric: tabular-nums; }
+.plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 12px, var(--color-soil) 12px 14px); border-style: dashed; }
+.plot.empty .lbl { background: rgba(255,252,245,.92); color: var(--color-text); padding: 2px 8px; border-radius: 99px; font-size: 12px; }
+.plot.ready { border-color: var(--color-accent-ring); box-shadow: 0 0 0 3px var(--color-accent-ring); }
+.plot.ready .ico { animation: bob 2.4s ease-in-out infinite; }
+.pill-ready { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: var(--color-accent); color: var(--color-text);
+  font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 99px; white-space: nowrap; box-shadow: var(--shadow-1); }
+.gain { background: var(--color-surface); color: var(--color-text); padding: 1px 8px; border-radius: 99px; font-size: 13px; font-weight: 800; }
+.plot.seeding .bar i { background: repeating-linear-gradient(135deg, var(--color-accent-ring) 0 4px, #C9922E 4px 8px); }
+.seedhead { position: absolute; top: 4px; right: 5px; font-size: 16px; }
+.helper { position: absolute; bottom: 3px; right: 5px; font-size: 13px; }
+.pot { position: absolute; width: 36px; height: 36px; border-radius: 50%; background: #C46F45; border: 2px solid #8A4A2A; box-shadow: 0 2px 0 #8A4A2A;
+  display: flex; align-items: center; justify-content: center; font-size: 17px; transform: translate(-50%, -50%); z-index: 3; }
+.pot.full { background: var(--color-primary-soft); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(79,122,58,.35); }
+.bed-locked { grid-column: 3 / 5; grid-row: 1 / 4; border-radius: var(--radius-lg); border: 2px dashed var(--color-border-strong);
+  background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(156,139,115,.18) 22px 26px), var(--color-surface-sunken);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; gap: 6px; color: var(--color-text-muted); font-size: 13px; font-weight: 700; }
+.bed-locked .big { font-size: 28px; }
+.bed-locked .link { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.hint { font-size: 13px; color: var(--color-text-muted); text-align: center; margin: 8px 0 0; min-height: 18px; }
+
+/* ---------- Dock (harvest-to + seed tray) ---------- */
+.dock { position: absolute; left: 0; right: 0; bottom: 72px; background: var(--color-surface); border-top: 1px solid var(--color-border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding: 10px 12px 8px; box-shadow: var(--shadow-3); display: flex; flex-direction: column; gap: 8px; }
+.dock-label { font-size: 12px; font-weight: 800; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 2px; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--color-surface-sunken); padding: 4px; border-radius: var(--radius-md); }
+.seg button { height: 44px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-weight: 700; font-size: 14px; color: var(--color-text); display: flex; align-items: center; justify-content: center; gap: 4px; }
+.seg button.on { background: var(--color-surface); box-shadow: var(--shadow-1); outline: 2px solid var(--color-primary); font-weight: 800; }
+.tray { display: flex; gap: 8px; overflow: hidden; align-items: stretch; }
+.kind { flex: none; width: 56px; height: 60px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 22px; line-height: 1; }
+.kind small { font-size: 11px; font-weight: 700; margin-top: 3px; }
+.packet { flex: none; width: 60px; height: 60px; border-radius: var(--radius-md); background: var(--color-accent-soft); border: 1px solid #E3C987;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 24px; line-height: 1; }
+.packet small { font-size: 12px; font-weight: 800; margin-top: 4px; }
+.packet.on { outline: 3px solid var(--color-primary); outline-offset: 1px; background: var(--color-primary-soft); border-color: var(--color-primary); }
+.packet.dim { background: var(--color-disabled-bg); border-color: var(--color-border); }
+.packet.dim small { color: var(--color-disabled-text); }
+.count { position: absolute; top: -6px; right: -6px; background: var(--color-primary); color: #fff; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
+.seedline { font-size: 13px; color: var(--color-text-muted); margin: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seedline b { color: var(--color-text); }
+
+/* ---------- Tab bar ---------- */
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: var(--color-surface); border-top: 1px solid var(--color-border);
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px 10px; z-index: 6; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; color: var(--color-text-muted); border-radius: var(--radius-md); position: relative; }
+.tab .i { font-size: 22px; line-height: 1; }
+.tab.on { color: var(--color-primary-pressed); background: var(--color-primary-soft); }
+.tab .dot { position: absolute; top: 2px; right: 18px; background: var(--color-accent); color: var(--color-text); font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 99px; }
+
+/* ---------- Toast ---------- */
+.toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: 300px; background: var(--color-text); color: #fff; border-radius: var(--radius-pill);
+  padding: 0 6px 0 16px; height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; white-space: nowrap; box-shadow: var(--shadow-2); z-index: 5; }
+.toast button { height: 36px; border-radius: 99px; border: 0; background: rgba(255,255,255,.16); color: #fff; font: inherit; font-weight: 800; padding: 0 12px; }
+
+/* ---------- Sheets ---------- */
+.scrim { position: absolute; inset: 0; background: rgba(59,50,38,.38); z-index: 4; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 72px; background: var(--color-surface); border-radius: var(--radius-xl) var(--radius-xl) 0 0; z-index: 5;
+  box-shadow: var(--shadow-3); padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.grab { width: 40px; height: 5px; border-radius: 99px; background: var(--color-border-strong); margin: 0 auto 2px; }
+.sheet h2 { font-family: var(--font-display); font-weight: 600; font-size: 22px; margin: 0; display: flex; align-items: center; gap: 8px; }
+.sheet h2 .x { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-border); background: var(--color-surface); font-size: 18px; display: flex; align-items: center; justify-content: center; font-family: var(--font-ui); }
+.sub { font-size: 14px; color: var(--color-text-muted); margin: -4px 0 0; }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--color-surface-sunken); padding: 4px; border-radius: var(--radius-md); }
+.seg3 button { height: 44px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-weight: 700; font-size: 15px; color: var(--color-text); }
+.seg3 button.on { background: var(--color-surface); box-shadow: var(--shadow-1); outline: 2px solid var(--color-primary); font-weight: 800; }
+.status { border-radius: var(--radius-md); background: var(--color-surface-sunken); padding: 10px 12px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.status .row { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.status .muted { color: var(--color-text-muted); font-weight: 600; font-size: 13px; }
+.wbar { height: 8px; border-radius: 99px; background: var(--color-border); overflow: hidden; }
+.wbar i { display: block; height: 100%; background: var(--color-primary); }
+.wbar.water i { background: var(--color-water-fill); }
+
+/* Knob card: the one component for every building knob and research knob */
+.knob { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; background: var(--color-surface); }
+.knob .name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.lv { font-size: 12px; font-weight: 800; background: var(--color-surface-sunken); color: var(--color-text); padding: 1px 7px; border-radius: 99px; }
+.knob .result { grid-column: 1; font-size: 14px; font-variant-numeric: tabular-nums; }
+.knob .result .from { color: var(--color-text-muted); }
+.knob .result .to { font-weight: 800; color: var(--color-success); }
+.knob .why { grid-column: 1 / -1; font-size: 12px; color: var(--color-text-muted); }
+.knob .btn { grid-column: 2; grid-row: 1 / 3; }
+.knob.active { border: 2px solid var(--color-primary); background: #F6FAF1; }
+.knob.active .wbar { grid-column: 1 / -1; margin-top: 6px; }
+.btn { min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: var(--radius-md); border: 0; font: inherit; font-weight: 800; font-size: 14px;
+  background: var(--color-primary); color: var(--color-text-on-primary); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; box-shadow: 0 2px 0 var(--color-primary-pressed); }
+.btn small { font-weight: 700; font-size: 11px; opacity: .92; }
+.btn.secondary { background: var(--color-surface); color: var(--color-text); border: 1.5px solid var(--color-border-strong); box-shadow: none; }
+.btn.danger { background: var(--color-surface); color: var(--color-error); border: 1.5px solid var(--color-error); box-shadow: none; }
+.btn:disabled, .btn.disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); box-shadow: none; border: 1px dashed var(--color-border-strong); }
+.btn.focus { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.more { text-align: center; font-size: 13px; color: var(--color-text-muted); font-weight: 700; }
+
+.chips { display: flex; gap: 6px; overflow: hidden; }
+.chip { flex: none; height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--color-border-strong); background: var(--color-surface); display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 14px; }
+.chip.on { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.chip .lv { background: rgba(255,255,255,.25); color: inherit; }
+.milestone { display: flex; gap: 4px; align-items: center; }
+.milestone i { flex: 1; height: 10px; border-radius: 3px; background: var(--color-border); }
+.milestone i.f { background: var(--color-primary); }
+.milestone .goal { flex: none; font-size: 18px; margin-left: 4px; }
+
+.track { display: flex; align-items: flex-start; gap: 0; margin-top: 2px; }
+.step { flex: 1; text-align: center; font-size: 12px; font-weight: 700; color: var(--color-text-muted); position: relative; }
+.step .d { width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 17px;
+  border: 2px dashed var(--color-border-strong); background: var(--color-surface); position: relative; z-index: 1; }
+.step.done .d { border: 2px solid var(--color-primary); background: var(--color-primary-soft); }
+.step.done { color: var(--color-text); }
+.step.next .d { border: 2px solid var(--color-accent-text); background: var(--color-accent-soft); }
+.step:not(:last-child)::after { content: ''; position: absolute; top: 17px; left: calc(50% + 17px); right: calc(-50% + 17px); height: 2px; background: var(--color-border-strong); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hivejar { display: flex; gap: 6px; flex-wrap: wrap; }
+.hslot { width: 44px; height: 44px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-accent-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.hslot.e { background: transparent; border-style: dashed; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .plot.ready .ico { animation: none; } }
+</style>
+<style>
+.desk { width: 1280px; height: 800px; background: var(--color-bg); position: relative; overflow: hidden; }
+.desk .topbar { display: flex; align-items: center; gap: 16px; padding: 14px 32px; border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.desk .topbar h1 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 0 auto 0 0; }
+.desk .res-row { width: 520px; }
+.desk .slots { width: 420px; }
+.desk .cols { display: grid; grid-template-columns: 1fr 440px; gap: 24px; padding: 20px 32px; }
+.desk .garden { padding: 0; }
+.desk .grid { grid-template-columns: repeat(4, 132px); grid-template-rows: repeat(3, 132px); gap: 12px; justify-content: center; }
+.desk .plot .ico { font-size: 40px; }
+.desk .pot { left: 138px !important; top: 138px !important; }
+.desk .dock { position: static; border-radius: var(--radius-lg); margin-top: 16px; box-shadow: var(--shadow-1); border: 1px solid var(--color-border); }
+.desk .side { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.desk .sidetabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--color-surface-sunken); padding: 4px; border-radius: var(--radius-md); }
+.desk .sidetabs .tab { height: 48px; flex-direction: row; gap: 6px; font-size: 14px; }
+.desk .sidetabs .tab .i { font-size: 18px; }
+.desk .sidetabs .tab.on { background: var(--color-surface); box-shadow: var(--shadow-1); }
+</style>
+</head>
+<body><div class="wall"><div><p class="cap" style="width:auto">A5 · Desktop: the same pieces, side by side. The dock sits under the garden; the sheets become a fixed right column with its own tabs (no Garden tab: the garden is always on screen).</p>
+<div class="desk" id="a5">
+<div class="topbar"><h1>🌼 My Garden</h1><div class="res-row" aria-label="Resources">
+      <span class="res" aria-label="Water 23 of 160">💧 23/160<span class="fill" style="width:14%"></span></span>
+      <span class="res" aria-label="Coins 240">🪙 240</span>
+      <span class="res" aria-label="Honey 14">🍯 14</span>
+      <span class="res" aria-label="Notes 6">📖 6</span>
+    </div><div class="slots">
+      <div class="slot"><b>🔨 Wide mouth 5</b><span class="t">Well · 12m left</span><span class="prog" style="width:60%"></span></div>
+      <div class="slot"><b>📖 Quick roots 3</b><span class="t">Soil · 26m left</span><span class="prog" style="width:22%"></span></div>
+    </div>
+  </div>
+<div class="cols"><div><div class="garden">
+    <div class="grid">
+      <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="ico">🌻</span><span class="gain">+6 🪙</span></div>
+      <div class="plot"><span class="ico">🌿</span><span>Pumpkin</span><span class="bar"><i style="width:55%"></i></span><span class="time">2m 19s</span></div>
+      <div class="bed-locked"><span class="big">🔒</span>This bed opens with<br><span class="link">🌱 Soil 2</span><span style="font-weight:600">in the Almanac</span></div>
+      <div class="plot"><span class="ico">🌱</span><span>Carrot</span><span class="bar"><i style="width:80%"></i></span><span class="time">4s</span><span class="helper" aria-label="Basil helping">🌿</span></div>
+      <div class="plot ready"><span class="pill-ready">✓ Ready</span><span class="ico">🫜</span><span class="gain">+4 🪙</span></div>
+      <div class="plot seeding"><span class="seedhead" aria-label="Going to seed">🌾</span><span class="ico">🪻</span><span>Seeding</span><span class="bar"><i style="width:35%"></i></span><span class="time">1h 10m</span></div>
+      <div class="plot empty"><span class="lbl">Plant 🫜</span></div>
+      <span class="pot full" style="left:calc(25% - 1px);top:84px" aria-label="Basil pot, helping">🌿</span>
+    </div>
+    <p class="hint">Tap a ready plot to harvest it · tap empty soil to plant</p>
+  </div><div class="dock">
+    <div class="dock-label">Harvest to</div>
+    <div class="seg" role="radiogroup" aria-label="Harvest to">
+      <button class="on" aria-checked="true">🪙 Sell</button>
+      <button>🍯 Bees</button>
+      <button>📖 Notes</button>
+      <button>🌾 Seed</button>
+    </div>
+    <div class="tray" aria-label="Seeds">
+      <div class="kind" aria-label="Veggies, change kind">🥕<small>Veg ▾</small></div>
+      <div class="packet on" aria-label="Radish, 3 owned, 1 coin">🫜<small>1🪙</small><span class="count">×3</span></div>
+      <div class="packet">🥬<small>2🪙</small></div>
+      <div class="packet">🥕<small>5🪙</small></div>
+      <div class="packet">🫛<small>5🪙</small></div>
+      <div class="packet dim">🎃<small>24🪙</small></div><div class="packet dim">🧅<small>42🪙</small></div><div class="packet dim">🍈<small>60🪙</small></div>
+    </div>
+    <p class="seedline"><b>🫜 Radish</b> · 1 💧 · 10s · sells 4 🪙</p>
+  </div></div>
+<div class="side"><div class="sidetabs"><div class="tab on"><span class="i">🏡</span>Yard</div><div class="tab"><span class="i">📖</span>Almanac</div><div class="tab"><span class="i">🛒</span>Shop</div></div>
+<div class="seg3"><button class="on">🪣 Well</button><button>🌱 Beds</button><button>🐝 Hive</button></div>
+    <div class="status">
+      <div class="row">💧 23 / 160 <span class="muted">+5 in 14m</span></div>
+      <div class="wbar water"><i style="width:14%"></i></div>
+    </div>
+    <div class="knob active">
+      <span class="name">🪣 Wide mouth <span class="lv">Lv 4 → 5</span></span>
+      <span class="result">Building: holds <span class="from">310 →</span> <span class="to">335 💧</span></span>
+      <span class="btn secondary" style="grid-row:1/3">🔨 12m</span>
+      <div class="wbar"><i style="width:60%"></i></div>
+    </div>
+    <div class="knob">
+      <span class="name">⛏️ Deep shaft <span class="lv">Lv 2</span></span>
+      <span class="result"><span class="from">+5 →</span> <span class="to">+6 💧</span> a batch</span>
+      <button class="btn disabled">🔨 Busy<small>90 🪙 · 40m</small></button>
+      <span class="why">Bigger batches pay off once the well has room.</span>
+    </div>
+    <div class="knob">
+      <span class="name">🌙 Slow spring <span class="lv">Lv 0</span></span>
+      <span class="result">Fills every <span class="from">15m →</span> <span class="to">30m</span></span>
+      <button class="btn disabled">🔨 Busy<small>60 🪙 · 20m</small></button>
+      <span class="why">Bigger, rarer batches: for longer days away.</span>
+    </div>
+    <div class="knob">
+      <span class="name">🪷 Overflow pond <span class="lv">Lv 0</span></span>
+      <span class="result">Pond holds <span class="from">0 →</span> <span class="to">10 💧</span></span>
+      <button class="btn disabled">🔨 Busy<small>120 🪙 · 1h</small></button>
+    </div>
+    <p class="more">The builder does one job at a time.</p></div></div></div></div></div></body></html>
