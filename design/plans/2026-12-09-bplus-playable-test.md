@@ -105,3 +105,13 @@ Rejected: reset (the prototype's usual habit) because it throws away the plots t
 4. **Colour art:** a simple tinted SVG sprout and plant for radish and pumpkin (UI designer, small) vs a CSS hue filter on the emoji (free, muddy)? *Recommend SVG*, since feeling 5 is about colour.
 5. **Save:** migrate v15 → v16 (keep your garden) vs reset? *Recommend migrate.*
 6. **Gift size** tracks her own kind's crop value (simple, exact 0.6×) rather than your whole garden's income (needs an income history the build doesn't keep)? *Recommend her kind for the test.*
+
+## Decision (KC, 2026-12-09)
+1. **Two tests.**
+2. **Dev timers per kind of thing**, whatever makes sense to control (e.g. friend stages, gifts, mother upkeep, crops, well), not one global ÷720.
+3. **Keep the proposed numbers** (including test upkeep 1/hr, ¾ guard, no "levels 11+ ×2"); KC will ask for tweaks during the test.
+4. **Simple, very primitive** tinted SVG radish and pumpkin.
+5. **Start fresh:** bump the save version and reset; no 15 → 16 migration.
+6. **Gift size from her own kind's crop value for now.** How gift size should track crop income is logged as open (#27 in `design/open-questions.md`).
+- **Desktop for now;** no phone preview needed.
+- **Before step 0: the D30 theme layer** (KC chose option A): `src/theme.css` from `design/ui/style-guide.md`, and today's stylesheet pointed at it, so B+ UI is built on the theme. The full D30 layout pass waits until after test 1.

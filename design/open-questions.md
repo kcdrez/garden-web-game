@@ -411,3 +411,6 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     buttons are small on phones (fallback: tap the plot, choose under the garden like pots).
 23. ~~UI pass~~ → done 2026-12-08 (D23). Originally: **UI pass (KC, 2026-12-08).** Not polish, but fix the awkward parts. Circle back after KC tries
     step 3.
+27. **Gift size vs crop income (KC, 2026-12-09).** B+ round 12 says gift size tracks the player's
+    crop income, but the build keeps no income history. Test 1 sizes gifts from the friend's own
+    kind's crop value (~0.6×). Decide the real rule after the test.
