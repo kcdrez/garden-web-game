@@ -435,3 +435,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     after step 6? It sits right on feeling 1 (rec: yes). (c) OK to add the first runtime dependency
     besides React, for overlays only (rec: yes). See D31 and the PM review in
     `design/plans/2026-12-09-ui-libraries.md`.
+29. **Pages with their own URLs, like OGame? (KC feedback #10, 2026-12-09), for KC.** Options:
+    (a) no routing; (b) the URL follows the open place (`#/well`, `#/shop`): bookmarkable, back
+    button steps between places, the garden stays on screen; (c) real separate pages (the garden
+    becomes one page among several). PM rec: **(b) with a ~30-line hash hook, no router library,
+    built right after play test 1** (Next session, not before: it isn't on feeling 1 and the test
+    order from #28 is set). (c) would hide the garden and undo L3. Deep links to a single friend
+    wait for neighbours. See `design/plans/2026-12-09-routing.md`.
