@@ -564,8 +564,11 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .row.locked { opacity: 0.5; font-size: var(--text-sm); }
 .row button { min-height: var(--control-h); }
 .unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
-/* A requirement link pointed here (R2 #16): the chapter glows once. */
-.row.glow { animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md); }
+/* A requirement link pointed here (R2 #16): the chapter glows once. Its glow pads out past the row so the text keeps its place (KC #33). */
+.row.glow {
+  animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md);
+  padding-inline: var(--space-5); margin-inline: calc(-1 * var(--space-5));
+}
 @keyframes glow { 0%, 60% { background: var(--color-accent-soft); box-shadow: 0 0 0 3px var(--color-accent); } 100% { background: transparent; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { @keyframes glow { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: none; } } }
 /* A requirement ("🌿 Herbs 1") is a link to the Almanac (R2 #16): inline in its sentence. */
