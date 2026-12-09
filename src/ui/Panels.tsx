@@ -1,16 +1,17 @@
-import type { ReactNode } from 'react';
 import { CHAPTER_IDS, CHAPTERS, CHAPTERS_WITH_MORE_LATER, PLANTS, PLANT_IDS, RESEARCH, RESEARCH_IDS, researchName, WELL_LEVELS, type PlantId, type ResearchId } from '../game/content';
-import type { GameState } from '../game/state';
 import { waterAt, wellBatch, wellStatus } from '../game/well';
 import { almanacOpen, hasResearched, researchStatus } from '../game/research';
 import { seedUnlocked } from '../game/seeds';
 import { hiveMsFor, hiveStatus, isFlower } from '../game/hive';
-import { isBuilding } from '../game/buildSlot';
 import { harvestValue } from '../game/harvest';
 import type { Tab } from './uiState';
 import type { ViewProps } from './viewProps';
 import { formatDuration } from './format';
-import { Bar, KindTabs } from './Garden';
+import { Bar } from './common/Bar';
+import { BuildButton } from './common/BuildButton';
+import { KindTabs } from './common/KindTabs';
+import { Row } from './common/Row';
+import { Upgrading } from './common/Upgrading';
 import { MothersTab, WellMothersRow } from './Mothers';
 
 export function Panels({ s, now, ui, actions }: ViewProps) {
@@ -50,20 +51,6 @@ export function Panels({ s, now, ui, actions }: ViewProps) {
     </aside>
   );
 }
-
-const Row = ({ children, cls = '', tip }: { children: ReactNode; cls?: string; tip?: string }) => (
-  <div className={`row${cls ? ` ${cls}` : ''}`} title={tip}>{children}</div>
-);
-
-/** A builder button: shows 🔨 Busy while the shared build slot is in use. */
-function BuildButton({ s, action, cost, affordable, onClick }: { s: GameState; action: string; cost: string; affordable: boolean; onClick: () => void }) {
-  const busy = isBuilding(s);
-  return <button data-action={action} disabled={busy || !affordable} onClick={onClick}>{busy ? '🔨 Busy' : cost}</button>;
-}
-
-const Upgrading = ({ progress, remainingMs }: { progress: number; remainingMs: number }) => (
-  <><Bar progress={progress} cls="wide" /><span className="muted">🔨 {formatDuration(remainingMs)}</span></>
-);
 
 function WellTab({ s, now, actions }: ViewProps) {
   const well = wellStatus(s, now);

@@ -2,28 +2,11 @@ import { useState } from 'react';
 import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency } from '../game/content';
 import { friendStage, type FriendStage, type Friend } from '../game/friends';
 import { fillPetalBlock, petalFilled } from '../game/petals';
-import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, type GiftDetails, type GiftStatus } from '../game/gifts';
+import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, type GiftDetails } from '../game/gifts';
 import type { ViewProps } from './viewProps';
 import { CURRENCY_EMOJI, formatDuration } from './format';
-import { hasPlantArt, PlantArt } from './PlantArt';
-
-/**
- * Her gift at a glance (a friend's or a mother's): while ripening, what it tends to be (`label`);
- * once ripe, what it is (tap to collect). `paused`: a mother who isn't drinking (her gift waits).
- * `data` tags the button for tests and tools.
- */
-export function GiftChip({ gift, label, paused = false, onCollect, data }: {
-  gift: GiftStatus; label: string; paused?: boolean; onCollect: () => void; data: Record<string, string | number>;
-}) {
-  if (gift.kind === 'ripe') {
-    return (
-      <button className="gift-chip ripe" {...data} onClick={onCollect}>
-        {CURRENCY_EMOJI[gift.currency]} ×{gift.amount}
-      </button>
-    );
-  }
-  return <span className={`gift-chip${paused ? ' paused' : ''}`} data-paused={paused || undefined}>🎁 {label}</span>;
-}
+import { PlantFace } from './PlantFace';
+import { GiftChip } from './gifts/GiftChip';
 
 /** A friend's gift chip on her tile and card. */
 const FriendGift = ({ s, now, actions, index, friend }: ViewProps & { index: number; friend: Friend }) => (
@@ -122,11 +105,10 @@ export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { inde
   const gift = giftStatus(plot, friend, now);
   const stage = friendStage(plot, friend, now);
   const selected = ui.selectedFriend === index ? ' selected' : '';
-  const art = plot.colour && hasPlantArt(plot.plant) ? <PlantArt plant={plot.plant} colour={plot.colour} stage="grown" /> : PLANTS[plot.plant].emoji;
   return (
     <div className={`plot friend stage-${stage.kind}${gift.kind === 'ripe' ? ' ready' : ''}${selected}${t}`}>
       <button className="friend-face" data-action="friend" data-plot={index} onClick={() => actions.selectFriend(index)}>
-        <span className={`plot-icon${gift.kind === 'ripe' ? ' bounce' : ''}`}>{art}</span>
+        <span className={`plot-icon${gift.kind === 'ripe' ? ' bounce' : ''}`}><PlantFace plant={plot.plant} colour={plot.colour} stage="grown" /></span>
         <span className="plot-label">{friend.name}</span>
         <span className="friend-personality">
           {stage.kind === 'ready' ? stageText(stage, false) : `${PERSONALITIES[friend.personality].name} · ${stageText(stage, false)}`}

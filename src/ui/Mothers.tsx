@@ -6,9 +6,9 @@ import { giftLabel, giftOdds, oddsPercent } from '../game/gifts';
 import { motherStatesAt, wellMothers } from '../game/wellMothers';
 import { wakeNeedsChoice } from '../game/restSwitch';
 import type { ViewProps } from './viewProps';
-import { GiftChip } from './Friends';
+import { GiftChip } from './gifts/GiftChip';
 import { formatDuration } from './format';
-import { hasPlantArt, PlantArt } from './PlantArt';
+import { PlantFace } from './PlantFace';
 
 type Props = Pick<ViewProps, 's' | 'now' | 'actions'>;
 
@@ -16,7 +16,7 @@ const STATE_TEXT: Record<MotherState, string> = { drinking: '💧 drinking', nap
 
 /** Her face: her art in her colour, or her kind's emoji. */
 const Face = ({ m }: { m: Mother }) => (
-  <span className="plot-icon">{m.colour && hasPlantArt(m.plant) ? <PlantArt plant={m.plant} colour={m.colour} stage="grown" /> : PLANTS[m.plant].emoji}</span>
+  <span className="plot-icon"><PlantFace plant={m.plant} colour={m.colour} stage="grown" /></span>
 );
 
 /**

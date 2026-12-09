@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
+import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId } from '../game/content';
 import { canBefriend } from '../game/friends';
 import { CORNER_COLUMNS, CORNERS, cornerTiles } from '../game/corners';
 import { herbFullAt, herbHelp, honeyAt, waterCostAt } from '../game/herbs';
@@ -12,35 +12,12 @@ import { areaOpen, plotBuildStatus } from '../game/plotUnlocks';
 import { isBuilding } from '../game/buildSlot';
 import { harvestValue, notesValue } from '../game/harvest';
 import { tileStatus } from '../game/plots';
-import type { Actions } from './actions/types';
-import type { UiState } from './uiState';
 import type { ViewProps } from './viewProps';
 import { formatDuration, herbText } from './format';
 import { FriendInfo, FriendTile } from './Friends';
-import { hasPlantArt, PlantArt } from './PlantArt';
-
-const KINDS: { id: PlantKind; label: string }[] = [
-  { id: 'veggie', label: '🥕 Veggies' },
-  { id: 'flower', label: '🌸 Flowers' },
-  { id: 'fruit', label: '🍓 Fruits' },
-  { id: 'herb', label: '🌿 Herbs' },
-];
-
-export function KindTabs({ ui, actions }: { ui: UiState; actions: Actions }) {
-  return (
-    <span className="kinds">
-      {KINDS.map((k) => (
-        <button key={k.id} className={`kind${ui.kind === k.id ? ' selected' : ''}`} data-action="kind" data-kind={k.id} onClick={() => actions.setKind(k.id)}>
-          {k.label}
-        </button>
-      ))}
-    </span>
-  );
-}
-
-export const Bar = ({ progress, cls = '' }: { progress: number; cls?: string }) => (
-  <div className={`bar ${cls}`}><div className="bar-fill" style={{ width: `${(progress * 100).toFixed(1)}%` }} /></div>
-);
+import { PlantFace } from './PlantFace';
+import { Bar } from './common/Bar';
+import { KindTabs } from './common/KindTabs';
 
 /** A small herb badge in the plot's corner: which fully grown herb is helping it right now. */
 const HerbBadge = ({ herb, tip }: { herb: PlantId; tip: string }) => (
@@ -170,7 +147,6 @@ function PlotTile(props: ViewProps & { index: number; t: string }) {
   const mintBadge = mint ? <HerbBadge key="mint" herb={mint.herb} tip="more honey" /> : null;
   // B+: radish and pumpkin show tinted art in their own colour instead of the emoji.
   const colour = s.plots[index]?.colour;
-  const art = (stage: 'sprout' | 'grown') => plant && colour && hasPlantArt(plant) ? <PlantArt plant={plant} colour={colour} stage={stage} /> : null;
 
   switch (status.kind) {
     case 'empty': {
@@ -194,7 +170,7 @@ function PlotTile(props: ViewProps & { index: number; t: string }) {
         <div className={`plot growing${status.boosted ? ' boosted' : ''}${t}`}>
           {digUp}
           <Badges>{[basil, mintBadge]}</Badges>
-          <span className="plot-icon">{art('sprout') ?? icon}</span>
+          <span className="plot-icon"><PlantFace plant={def.id} colour={colour} stage="sprout" fallback={icon} /></span>
           <span className="plot-label">{def.name}</span>
           <Bar progress={status.progress} />
           <span className="plot-time">{formatDuration(status.remainingMs)}</span>
@@ -212,7 +188,7 @@ function PlotTile(props: ViewProps & { index: number; t: string }) {
           {/* A fruit plant stays after picking; the ✕ digs it up to free the plot. */}
           {def.kind === 'fruit' && digUp}
           <Badges>{[mintBadge]}</Badges>
-          <span className="plot-icon bounce">{art('grown') ?? def.emoji}</span>
+          <span className="plot-icon bounce"><PlantFace plant={def.id} colour={colour} stage="grown" /></span>
           <span className="harvest-choice">
             <button data-action="harvest" data-plot={index} onClick={() => actions.harvest(index, 'sell')}>+{harvestValue(def.id)} 🪙</button>
             {bees && (
