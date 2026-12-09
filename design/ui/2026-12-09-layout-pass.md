@@ -207,7 +207,8 @@ Not applied yet; on approval they go into `style-guide.md` and `src/theme.css` t
   screen on phone, sky band and decoration.
 
 ## Discussion
-_(empty)_
+- 2026-12-09: KC played the L3 core build; his visual feedback is answered in
+  [Round 2](2026-12-09-layout-pass-r2.md) (scale, mothers to the rail, currency, show-don't-tell, can't-yet states).
 
 ## Decision
 **L3, place rail + popovers (KC, 2026-12-09).** Its core ("before test 1" list) is built before test 1; the rest after. Rejected: L1 (details still far from the plot), L2 (big; needs real art; drawer hides the yard).

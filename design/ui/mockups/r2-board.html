@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass Round 2: component board (scale, currency, seed info, can't-yet states, disclosure)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="r2-shared.css">
+<script src="r2-parts.js"></script>
+<style>
+.board { width: 1440px; background: var(--color-bg); padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; }
+.card { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.card h3 { margin: 0; font-family: var(--font-display); font-size: 22px; }
+.card h4 { margin: 4px 0 0; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: var(--color-text-muted); }
+.rowx { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; position: relative; }
+.lbl { font-size: 13px; font-weight: 700; color: var(--color-text-muted); }
+.full { grid-column: 1 / 3; }
+/* "before" = today's build */
+.old .plot { --plot: 132px; }
+.oldplot { width: 132px; height: 132px; border-radius: 14px; background: var(--color-soil); border: 2px solid var(--color-soil-dark); color: var(--color-text-on-soil); display: grid; grid-template-rows: 1fr 18px 28px; justify-items: center; align-items: center; padding: 8px 6px; font-size: 12px; font-weight: 800; }
+.oldres { height: 46px; min-width: 104px; padding: 0 14px; border-radius: 14px; background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 800; font-size: 15px; }
+.mini { transform: scale(1); }
+.scene-mini { background: var(--color-grass); padding: 18px; border-radius: 14px; display: flex; gap: 18px; align-items: center; position: relative; }
+.typ { display: grid; grid-template-columns: 110px 70px 70px 1fr; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.typ b { font-weight: 800; }
+.relpop { position: relative; }
+</style>
+</head>
+<body>
+<div class="board" id="board">
+
+  <div class="card full">
+    <h3>#2 Scale 2: everything one step bigger</h3>
+    <div class="rowx">
+      <div><div class="lbl">Today (132px tile, 48px sprite slot, 12px label)</div>
+        <div class="scene-mini"><div class="oldplot"><span class="sprite" style="width:48px;height:48px;font-size:40px">🫜</span><span>Radish</span><span style="font-size:12px">6s</span></div>
+        <div class="oldres">🪙 500</div></div></div>
+      <div><div class="lbl">Scale 2 (150px tile, 80px sprite slot, 16px label, 14px timer)</div>
+        <div class="scene-mini">${R2.grow('🫜', 'Radish', 40, '6s')}${R2.ready('🌻', '+6 🪙')}${R2.friend({ e: '🫜', name: 'Pip', chip: '<span class="chip">🎁 4h<i class="p" style="width:40%"></i></span>' })}</div></div>
+      <div class="typ" style="align-self:stretch">
+        <b>Token</b><b>Today</b><b>Scale 2</b><b>Used for</b>
+        <span>--text-xs</span><span>11</span><span>12</span><span>badges, pills, counts</span>
+        <span>--text-sm</span><span>12</span><span>14</span><span>timers, sublines, captions</span>
+        <span>--text-md</span><span>14</span><span>16</span><span>body, buttons, plot names</span>
+        <span>--text-lg</span><span>15</span><span>18</span><span>rail names, knob names</span>
+        <span>--text-xl</span><span>19</span><span>22</span><span>popover titles</span>
+        <span>--text-2xl</span><span>24</span><span>28</span><span>logo, sheet titles</span>
+        <span>--text-title</span><span>26</span><span>32</span><span>place panel title</span>
+        <span>--icon-plot</span><span>48</span><span>80</span><span>plant on a plot (phone 52)</span>
+        <span>--icon-ui</span><span>24</span><span>28</span><span>buttons, segments, tabs</span>
+        <span>--control-h</span><span>44–46</span><span>48 / 52</span><span>controls / primary</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <h3>#5 Currency: no pills, each item hugs its number</h3>
+    <div class="rowx"><span class="lbl" style="width:80px">Today</span><span class="oldres" style="min-width:150px">💧 78/160</span><span class="oldres">🪙 500</span><span class="oldres">🍯 14</span><span class="oldres">📖 6</span></div>
+    <div class="rowx"><span class="lbl" style="width:80px">Desktop</span><div class="cur">${R2.water(78, 160, 49, '+5 in 14m') + R2.res('🪙', 'coins', 412) + R2.res('🍯', 'honey', 14) + R2.res('📖', 'notes', 6) + R2.res('🪙', 'coins', '12,480', 'coins (wide number: the item just grows)')}</div></div>
+    <div class="rowx"><span class="lbl" style="width:80px">Not enough</span><div class="cur">${R2.res('🪙', 'coins', 3, 'coins', 'nudge')}</div><span class="lbl">One soft pulse when a tap fails for lack of coins: warning ring + number in warning colour, 1.2s, then back. Reduced motion: no pulse, the ring just shows for 1.2s.</span></div>
+    <div class="rowx"><span class="lbl" style="width:80px">Tap / hover</span><div class="relpop" style="height:120px;width:420px">${R2.res('🍯', 'honey', 14)}<div class="callout down" style="left:0;top:62px;--ax:24px"><span>🍯 Honey · 14<small>Bees make it from flowers. Spend it in the Almanac.</small></span></div></div></div>
+  </div>
+
+  <div class="card">
+    <h3>#8 S1 Recipe strip (recommended)</h3>
+    <h4>You own one</h4>${R2.recipe('🫜', 'Radish', R2.st('<span class="sprite">🫜</span>×1 yours', 'own') + R2.st('<span class="sprite">💧</span>1') + R2.arrow + R2.st('<span class="sprite">⏱️</span>10s') + R2.arrow + R2.st('<span class="sprite">🪙</span>4', 'get'))}
+    <h4>You buy it on planting</h4>${R2.recipe('🎃', 'Pumpkin', R2.st('<span class="sprite">🪙</span>24') + R2.st('<span class="sprite">💧</span>6') + R2.arrow + R2.st('<span class="sprite">⏱️</span>5m') + R2.arrow + R2.st('<span class="sprite">🪙</span>96', 'get'))}
+    <h4>The well is short (dashed + warning)</h4>${R2.recipe('🧅', 'Onion', R2.st('<span class="sprite">🪙</span>42') + R2.st('<span class="sprite">💧</span>12 · have 8', 'short') + R2.arrow + R2.st('<span class="sprite">⏱️</span>20m') + R2.arrow + R2.st('<span class="sprite">🪙</span>168', 'get'))}
+    <h4>A flower (two outcomes)</h4>${R2.recipe('🌻', 'Sunflower', R2.st('<span class="sprite">🪙</span>2') + R2.st('<span class="sprite">💧</span>1') + R2.arrow + R2.st('<span class="sprite">⏱️</span>20s') + R2.arrow + R2.st('<span class="sprite">🪙</span>6', 'get') + R2.st('<span class="sprite">🍯</span>1', 'get'))}
+  </div>
+
+  <div class="card">
+    <h3>#8 S2 Packet + ghost plot (no line at all)</h3>
+    <div class="rowx">
+      <div class="packet on" style="height:104px"><span class="count">×1</span><span class="sprite">🫜</span><span class="price">1 🪙</span><span style="font-size:12px;color:var(--color-text-muted)">⏱ 10s</span></div>
+      <div class="scene-mini" style="padding:12px"><div class="plot empty" style="width:150px;height:150px"><span class="sprite s-plot ghost">🫜</span><span class="tag">10s → +4 🪙</span></div></div>
+    </div>
+    <span class="lbl">The packet carries price and time; the empty plots show a faded preview and what it pays. Water cost has no home here (a 4th line on a packet is clutter), so the well-short case needs the nudge only after you tap. Phone packets get too small for three lines.</span>
+  </div>
+
+  <div class="card full">
+    <h3>#14 / #15 Can't yet: it looks different before you tap, and every tap answers right there</h3>
+    <div class="rowx" style="align-items:flex-start;gap:28px">
+      <div><h4>Seed you can't pay for</h4><div class="rowx" style="margin-top:6px">
+        <div><div class="lbl">at rest</div>${R2.packet({ e: '🥕', price: '5 <span class="c">🪙</span>', cls: 'saving', save: 60 })}</div>
+        <div style="position:relative;height:190px;width:230px"><div class="lbl">tapped</div><div style="position:absolute;top:96px;left:0">${R2.packet({ e: '🥕', price: '5 <span class="c">🪙</span>', cls: 'saving nudged', save: 60 })}</div><div class="callout up" style="left:0;top:22px;--ax:34px"><span>Need 2 more 🪙<small>Harvest your radish to earn them</small></span></div></div>
+      </div></div>
+      <div><h4>Plot you can't clear yet</h4><div class="rowx" style="margin-top:6px">
+        <div class="scene-mini" style="padding:12px">${R2.clear('500 🪙', 'short')}</div>
+        <span class="lbl" style="max-width:170px">Tag in warning colour, dashed. Tap opens its details (popover / sheet) with how close you are and a disabled button that says why. See R2-2 and phone 2.</span>
+      </div></div>
+      <div><h4>Locked by research</h4><div class="rowx" style="margin-top:6px">
+        <div class="scene-mini" style="padding:12px;flex-direction:column;align-items:flex-start;gap:8px">${R2.fenced()}</div>
+        <div style="position:relative;width:330px;height:150px"><div class="callout down" style="left:0;top:14px;--ax:30px;white-space:normal;width:320px"><span>Opens with 📖 Soil 2<small>Study it in the Almanac</small></span><span class="go">Almanac ›</span></div></div>
+      </div></div>
+    </div>
+    <span class="lbl">Rules: never use the HTML disabled attribute on these (a disabled button eats the tap and says nothing on touch); use aria-disabled + the nudge. Hover only adds a preview of the same callout. One callout at a time; it stays until the next tap anywhere or 3s. The missing currency pulses once in the top bar.</span>
+  </div>
+
+  <div class="card full">
+    <h3>#4 / #6 / #13 Show what's yours, plus at most one "soon"</h3>
+    <div class="rowx" style="gap:36px;align-items:flex-start">
+      <div><h4>Seed tray, first minutes</h4><div class="packets" style="margin-top:8px">${R2.packet({ e: '🫜', price: '1 🪙', cls: 'on', count: 1 })}${R2.packet({ e: '🥬', price: '2 🪙' })}${R2.packet({ e: '🥕', price: '5 🪙', cls: 'saving', save: 60 })}${R2.packet({ e: '🎃', price: 'soon', cls: 'teaser' })}</div>
+        <span class="lbl">No kind tabs until a 2nd kind has a seed. "New" tag until first planted.</span></div>
+      <div><h4>Harvest: one choice = no picker</h4><div class="scene-mini" style="padding:12px;margin-top:8px">${R2.ready('🫜', '+4 🪙')}<div class="toast" style="position:static;transform:none"><span>+4 🪙 from Radish</span><button>↩ Undo</button></div></div></div>
+      <div><h4>Second choice arrives</h4><div class="dock-row" style="margin-top:14px"><span class="dock-label">Harvest to</span><div class="seg"><button class="on"><span class="sprite">🪙</span>Sell</button><button><span class="new">New</span><span class="sprite">🍯</span>Bees</button></div></div></div>
+    </div>
+  </div>
+</div>
+<script>
+// Template strings in the HTML above are evaluated here so the board can reuse the R2 builders.
+const b = document.getElementById('board');
+b.innerHTML = new Function('R2', 'return `' + b.innerHTML.replace(/`/g, '\\`') + '`')(R2);
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass Round 2: phone check (390×844)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="r2-shared.css">
+<script src="r2-parts.js"></script>
+<style>
+.wall { flex-direction: row; flex-wrap: wrap; gap: 28px; }
+.wall > div { width: 390px; }
+/* Phone values of Scale 2 */
+.phone { --plot: 82px; --icon-plot: 52px; --icon-plot-glyph: 46px; --packet-w: 66px; --packet-h: 76px; --icon-packet: 36px; --control-h: 48px; }
+.ptop { flex: none; height: 60px; background: var(--color-surface); border-bottom: var(--outline); display: flex; align-items: center; justify-content: space-between; padding: 0 6px; position: relative; z-index: 4; }
+.ptop .res { padding: 0 8px; min-height: 48px; column-gap: 5px; grid-template-columns: 26px auto; }
+.ptop .res .sprite { width: 26px; height: 26px; font-size: 22px; }
+.ptop .res b { font-size: 18px; }
+.ptop .res small { display: none; }
+.ptop .res .wl { grid-column: 2; display: block; height: 4px; border-radius: 99px; background: var(--color-border); overflow: hidden; }
+.ptop .res .wl i { display: block; height: 100%; background: var(--color-water-fill); }
+.pscene { position: relative; flex: 1; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; overflow: hidden; }
+.phone .bed { padding: 10px; gap: 6px; grid-template-columns: repeat(4, var(--plot)); grid-auto-rows: 100px; }
+.phone .plot { grid-template-rows: 1fr 18px 24px; padding: 6px 3px; font-size: 13px; border-radius: 14px; }
+.phone .plot .nm { line-height: 18px; }
+.phone .plot .time { font-size: 12px; }
+.phone .plot .bar { height: 6px; }
+.phone .tag { font-size: 12px; padding: 1px 6px; }
+.phone .gain { font-size: 14px; padding: 1px 7px; }
+.phone .pill { font-size: 11px; line-height: 19px; top: -11px; right: 4px; padding: 0 6px; }
+.phone .ribbon { font-size: 12px; line-height: 18px; padding: 0 5px; }
+.phone .chip { height: 22px; font-size: 12px; padding: 0 6px; }
+.phone .petal { width: 22px; height: 22px; top: 4px; left: 4px; font-size: 12px; }
+.phone .dock { width: 370px; padding: 10px; gap: 8px; border-radius: 20px; }
+.phone .packets { gap: 8px; }
+.phone .packet .sprite { font-size: 32px; }
+.phone .recipe .who { display: none; } .phone .recipe { gap: 5px; flex-wrap: nowrap; }
+.phone .packet.saving { padding-bottom: 8px; }
+.ptop .res { align-content: center; }
+.phone .st { height: 34px; padding: 0 8px; font-size: 15px; gap: 4px; }
+.phone .arrow { font-size: 16px; }
+.phone .seg button { min-width: 0; flex: 1; padding: 0 8px; font-size: 15px; }
+.phone .seg { flex: 1; flex-wrap: nowrap; }
+.phone .dock-label { font-size: 16px; }
+.phone .dock .kindtabs { top: -38px; left: 12px; }
+.phone .dock .kindtabs button { height: 38px; padding: 0 10px; font-size: 14px; }
+.phone .dock.tabbed { margin-top: 38px; }
+.tabs { flex: none; height: 76px; background: var(--color-surface); border-top: var(--outline); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 8px 8px; z-index: 7; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; font-weight: 800; color: var(--color-text-muted); border-radius: 14px; border: 2px solid transparent; position: relative; }
+.tab .sprite { width: 28px; height: 28px; font-size: 24px; }
+.tab.on { color: var(--color-primary-pressed); background: var(--color-primary-soft); border: var(--outline); }
+.tab.later { opacity: .9; } .tab.later .sprite { filter: grayscale(1); opacity: .6; }
+.tab .dot { position: absolute; top: -2px; right: 12px; background: var(--color-accent); color: var(--color-text); font-size: 11px; font-weight: 800; padding: 0 6px; border-radius: 99px; border: 1.5px solid var(--color-outline); }
+.scrim { position: absolute; inset: 0; background: rgba(42,35,32,.40); z-index: 8; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 76px; background: var(--color-bg); border-top: var(--outline); border-radius: 24px 24px 0 0; z-index: 9; padding-bottom: 14px; }
+.sheet .grab { width: 44px; height: 5px; border-radius: 99px; background: var(--color-border-strong); margin: 8px auto 0; }
+.sheet .pop-head { border-radius: 0; background: transparent; }
+.places { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 370px; }
+.places .place { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+.places .place.on { background: var(--color-primary-soft); }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div><p class="cap">R2 phone 1 · First minutes. <span>Bigger plants and type; no Harvest-to (only Sell); 3 seeds + one "soon"; recipe instead of the sentence.</span></p><div class="phone" id="p1"></div></div>
+  <div><p class="cap">R2 phone 2 · Tap a plot you can't clear yet. <span>The sheet says why, how close you are and what to do; the coins in the top bar light up.</span></p><div class="phone" id="p2"></div></div>
+  <div><p class="cap">R2 phone 3 · Mid game, Yard tab with Mothers as a place (M1). <span>Same rule as the desktop rail: Mothers is a place next to the Well and Hive.</span></p><div class="phone" id="p3"></div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const pres = (e, label, num, cls = '') => `<div class="res ${cls}" role="button" aria-label="${label}"><span class="sprite" aria-hidden="true">${e}</span><b>${num}</b></div>`;
+const pwater = (n, cap, pct) => `<div class="res" role="button" aria-label="water ${n} of ${cap}"><span class="sprite" aria-hidden="true">💧</span><b>${n}<span class="of">/${cap}</span></b><span class="wl"><i style="width:${pct}%"></i></span></div>`;
+const tabs = (on, mid = false) => `<nav class="tabs">
+  <div class="tab ${on === 'g' ? 'on' : ''}"><span class="sprite">🌱</span>Garden</div>
+  <div class="tab ${on === 'y' ? 'on' : ''}"><span class="sprite">🏡</span>Yard${mid ? '<span class="dot">🎁 1</span>' : ''}</div>
+  <div class="tab ${mid ? '' : 'later'}"><span class="sprite">📖</span>${mid ? 'Almanac' : 'Soon'}</div>
+  <div class="tab"><span class="sprite">🛒</span>Shop</div></nav>`;
+const earlyBed = (nudged = false) => `<div class="bed">
+  ${R2.ready('🫜', '+4 🪙')}${R2.grow('🫜', 'Radish', 60, '4s')}${R2.fenced()}${R2.fenced()}
+  ${R2.empty('🫜')}${R2.clear('10 🪙', 'short' + (nudged ? ' nudged' : ''))}${R2.fenced()}${R2.fenced()}
+  ${R2.clear('10 🪙', 'short')}${R2.clear('10 🪙', 'short')}${R2.fenced()}${R2.fenced()}</div>`;
+const earlyDock = `<div class="dock">
+  <div class="packets">
+    ${R2.packet({ e: '🫜', price: '1 <span class="c">🪙</span>', cls: 'on', count: 1 })}
+    ${R2.packet({ e: '🥬', price: '2 <span class="c">🪙</span>' })}
+    ${R2.packet({ e: '🥕', price: '5 <span class="c">🪙</span>', cls: 'saving', save: 60 })}
+    ${R2.packet({ e: '🎃', price: 'soon', cls: 'teaser' })}
+  </div>
+  ${R2.recipe('🫜', 'Radish', R2.st('<span class="sprite">🫜</span>×1', 'own') + R2.st('<span class="sprite">💧</span>1') + R2.arrow + R2.st('<span class="sprite">⏱️</span>10s') + R2.arrow + R2.st('<span class="sprite">🪙</span>4', 'get'))}
+</div>`;
+
+$('p1').innerHTML = `<div class="ptop">${pwater(24, 160, 15)}${pres('🪙', 'coins', 3)}${pres('🍯', 'honey', 0)}${pres('📖', 'notes', 0)}</div>
+  <div class="pscene grass">${earlyBed()}<div style="flex:1"></div>${earlyDock}</div>${tabs('g')}`;
+
+$('p2').innerHTML = `<div class="ptop">${pwater(24, 160, 15)}${pres('🪙', 'coins', 3, 'nudge')}${pres('🍯', 'honey', 0)}${pres('📖', 'notes', 0)}</div>
+  <div class="pscene grass">${earlyBed(true)}<div style="flex:1"></div>${earlyDock}</div>
+  <div class="scrim" style="top:60px;bottom:76px"></div>
+  <div class="sheet"><div class="grab"></div>
+    <div class="pop-head"><span class="sprite" style="width:52px;height:52px;font-size:44px">🪨</span><div><h3>Clear this plot</h3><div class="sub">One more plot for the bed</div></div><span class="x" style="margin-left:auto">✕</span></div>
+    <div class="pop-body">
+      <div class="box warn"><div class="row"><span>Costs <b>10 🪙</b></span><span>you have <b>3</b></span></div><div class="wbar"><i style="width:30%;background:var(--color-accent-text)"></i></div><span style="font-size:14px">7 more · harvest your radishes to earn them</span></div>
+      <div class="box"><div class="row"><span>🔨 Builder takes</span><b>5s</b></div></div>
+      <span class="btn disabled wide"><span>Clear plot</span><small>Need 7 more 🪙</small></span>
+    </div></div>${tabs('g')}`;
+
+const gift = (t, p) => `<span class="chip">🎁 ${t}<i class="p" style="width:${p}%"></i></span>`;
+$('p3').innerHTML = `<div class="ptop">${pwater(78, 160, 49)}${pres('🪙', 'coins', 412)}${pres('🍯', 'honey', 14)}${pres('📖', 'notes', 6)}</div>
+  <div class="pscene grass" style="gap:12px">
+    <div class="places">
+      ${R2.place('', ['t-well', '🪣'], 'Well', '78 / 160')}
+      ${R2.place('on', ['t-mom', '💛'], 'Mothers', '5 of 8 drink', '<span class="dot">🎁 1</span>')}
+      ${R2.place('', ['t-hive', '🐝'], 'Hive', 'Honey ready')}
+    </div>
+    <div class="panel paper" style="width:370px;border:var(--outline);border-radius:22px;padding:14px;gap:10px;flex:1">
+      <div class="status" style="padding:10px"><div class="row"><span>💧 5 of 8 drinking</span><span class="cups">${R2.cups(5, 8)}</span></div></div>
+      <div class="mgrid" style="grid-template-columns:repeat(3,1fr);grid-auto-rows:124px;gap:10px">
+        ${R2.mom({ e: '🫜', name: 'Nutmeg', state: 'drinking', chip: '<span class="chip ripe">🍯 ×3</span>', ripe: true })}
+        ${R2.mom({ e: '🫜', name: 'Dot', state: 'drinking', chip: gift('1h 10m', 40) })}
+        ${R2.mom({ e: '🎃', name: 'Sprout', state: 'drinking', chip: gift('3h', 20) })}
+        ${R2.mom({ e: '🫜', name: 'Poppy', state: 'drinking', chip: gift('6h', 10) })}
+        ${R2.mom({ e: '🫜', name: 'Biscuit', state: 'resting', chip: '<span class="chip paused">⏸ 40m</span>' })}
+        ${R2.mom({ e: '🫜', name: 'Hazel', state: 'napping', chip: '<span class="chip paused">⏸ 54m</span>' })}
+      </div>
+    </div>
+  </div>${tabs('y', true)}`;
+</script>
+</body>
+</html>

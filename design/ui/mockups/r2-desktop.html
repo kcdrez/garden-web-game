@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout pass Round 2: desktop (Scale 2, mothers as a place, show-don't-tell)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="r2-shared.css">
+<script src="r2-parts.js"></script>
+<style>
+.porch { width: 704px; background: var(--color-grass-dark); border: var(--outline); border-radius: 20px; box-shadow: var(--lift); padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 6px; flex: none; }
+.porch-head { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.porch-head .t { background: var(--color-friend-soft); border: 1.5px solid var(--color-outline); border-radius: 10px; padding: 1px 10px; font-family: var(--font-display); font-size: var(--text-lg); }
+.porch-row { display: flex; gap: 8px; }
+.face { width: 76px; height: 70px; border-radius: 14px; border: var(--outline); background: var(--color-surface); box-shadow: var(--lift-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 800; }
+.face .sprite { width: 36px; height: 36px; font-size: 32px; }
+.face.napping { border-style: dashed; background: var(--color-surface-sunken); box-shadow: none; }
+.face.resting { background: var(--color-rest-soft); }
+.face.ripe { border: 3px solid var(--color-accent); box-shadow: 0 0 0 2px var(--color-outline); }
+.face .b { position: absolute; top: -8px; left: -6px; font-size: 14px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--color-outline); background: var(--color-water-soft); display: flex; align-items: center; justify-content: center; }
+.face.napping .b { background: var(--color-surface-sunken); border-style: dashed; }
+.face.resting .b { background: var(--color-rest-soft); }
+.m2 { --plot: 140px; --icon-plot: 76px; --icon-plot-glyph: 64px; }
+.m2 .porch { width: 624px; }
+</style>
+</head>
+<body>
+<div class="wall">
+
+  <!-- R2-1 -->
+  <div>
+    <p class="cap">R2-1 · Desktop 1440×900 · First minutes, Scale 2 + grass theme. <span>No empty middle (mothers aren't in the scene). Currency hugs its numbers. Only seeds you can plant show, plus one dashed "soon". Tapping the Carrot you can't afford answers right there and points at your coins.</span></p>
+    <div class="desk" id="r2-1"></div>
+  </div>
+
+  <!-- R2-2 -->
+  <div>
+    <p class="cap">R2-2 · Desktop 1440×900 · Mid game, option M1 (recommended): the mother garden is a place in the rail. <span>Harvest-to appears once there's a second choice (Notes just arrived: "New"). Clicking a plot you can't afford opens its details with the reason and a disabled button that says why.</span></p>
+    <div class="desk" id="r2-2"></div>
+  </div>
+
+  <!-- R2-3 -->
+  <div>
+    <p class="cap">R2-3 · Desktop 1440×900 · Option M2: mothers on a "porch" strip under the bed. <span>Visible at a glance, but the bed must shrink to 140px tiles to fit 900px, and the dock still runs out of room once Harvest-to is there.</span></p>
+    <div class="desk m2" id="r2-3"></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* ---------- R2-1: first minutes ---------- */
+$('r2-1').innerHTML =
+  R2.top(
+    R2.water(24, 160, 15, '+5 in 15m') + R2.res('🪙', 'coins', 3, 'coins', 'nudge') + R2.res('🍯', 'honey', 0) + R2.res('📖', 'notes', 0),
+    '<div class="slot free"><b>🔨 Builder free</b><span class="t">Tap to improve the Well</span></div>') +
+  `<div class="body">
+    <section class="scene grass">
+      <span class="deco" style="left:30px;top:40px">🌼</span><span class="deco" style="left:790px;top:300px">🍄</span><span class="deco" style="left:40px;top:690px">🌿</span><span class="deco" style="left:790px;top:610px">🌻</span>
+      <div class="bed">
+        ${R2.ready('🫜', '+4 🪙')}${R2.grow('🫜', 'Radish', 60, '4s')}${R2.fenced()}${R2.fenced()}
+        ${R2.empty('🫜')}${R2.clear('10 🪙', 'short')}${R2.fenced()}${R2.fenced()}
+        ${R2.clear('10 🪙', 'short')}${R2.clear('10 🪙', 'short')}${R2.fenced()}${R2.fenced()}
+      </div>
+      <div class="dock" style="width:664px">
+        <div class="packets">
+          ${R2.packet({ e: '🫜', price: '1 <span class="c">🪙</span>', cls: 'on', count: 1, label: 'Radish, 1 coin, you have 1, selected' })}
+          ${R2.packet({ e: '🥬', price: '2 <span class="c">🪙</span>', label: 'Lettuce, 2 coins' })}
+          ${R2.packet({ e: '🥕', price: '5 <span class="c">🪙</span>', cls: 'saving nudged', save: 60, label: 'Carrot, 5 coins, you have 3' })}
+          ${R2.packet({ e: '🎃', price: 'soon', cls: 'teaser', label: 'Pumpkin, coming soon' })}
+        </div>
+        ${R2.recipe('🫜', 'Radish', R2.st('<span class="sprite">🫜</span>×1 yours', 'own') + R2.st('<span class="sprite">💧</span>1') + R2.arrow + R2.st('<span class="sprite">⏱️</span>10s') + R2.arrow + R2.st('<span class="sprite">🪙</span>4', 'get'))}
+        <div class="callout up" style="left:150px;top:-74px;--ax:100px"><span>Need 2 more 🪙<small>Harvest your radish to earn them</small></span></div>
+      </div>
+      <span class="ann" style="left:600px;top:560px">No "Harvest to" yet: only Sell exists, so a tap on a ready plot sells it (+ Undo)</span>
+    </section>
+    <nav class="rail">
+      ${R2.place('on', ['t-well', '🪣'], 'Well', '24 / 160')}
+      ${R2.place('', ['t-shop', '🛒'], 'Shop', 'Seeds')}
+      ${R2.place('later', ['t-alm', '📖'], 'Almanac', 'Opens soon')}
+      <div class="foot">${R2.place('', ['', '⚙️'], 'Settings', 'Sound, motion')}</div>
+    </nav>
+    <aside class="panel paper">${R2.wellPanel('24 / 160', 15)}<p class="note">The well fills by itself. Each plant drinks when you plant it.</p></aside>
+  </div>`;
+
+/* ---------- R2-2: mid game, mothers as a place (M1) ---------- */
+const gift = (t, p) => `<span class="chip">🎁 ${t}<i class="p" style="width:${p}%"></i></span>`;
+$('r2-2').innerHTML =
+  R2.top(
+    R2.water(78, 160, 49, '+5 in 14m') + R2.res('🪙', 'coins', 412, '', 'nudge') + R2.res('🍯', 'honey', 14) + R2.res('📖', 'notes', 6),
+    '<div class="slot"><b>🪣 Wide mouth 5</b><span class="t">Well · 12m left</span><span class="prog" style="width:62%"></span></div><div class="slot free"><b>📖 Study free</b><span class="t">Tap to study in the Almanac</span></div>') +
+  `<div class="body">
+    <section class="scene grass">
+      <span class="deco" style="left:24px;top:30px">🌼</span><span class="deco" style="left:800px;top:250px">🍄</span>
+      <div class="bed">
+        ${R2.ready('🫜', '+4 🪙')}${R2.friend({ e: '🫜', name: 'Pip', chip: gift('coins & honey', 55) })}${R2.friend({ e: '🫜', name: 'Juniper', chip: '<span class="chip ripe">🍯 ×4 · 🌱</span>', petal: false, ripe: true })}${R2.grow('🥕', 'Carrot', 35, '1m 12s')}
+        ${R2.grow('🎃', 'Pumpkin', 80, '2m')}${R2.grow('🌻', 'Sunflower', 20, '16s')}${R2.empty('🎃')}${R2.ready('🌻', '+6 🪙')}
+        ${R2.clear('500 🪙', 'short sel')}${R2.clear('500 🪙', 'short')}${R2.clear('500 🪙', 'short')}${R2.clear('500 🪙', 'short')}
+      </div>
+      <div class="dock tabbed" style="width:664px">
+        <div class="kindtabs"><button class="on">🥕 Veg</button><button>🌸 Flowers</button></div>
+        <div class="dock-row"><span class="dock-label">Harvest to</span>
+          <div class="seg"><button class="on"><span class="sprite">🪙</span>Sell</button><button><span class="sprite">🍯</span>Bees</button><button><span class="new">New</span><span class="sprite">📖</span>Notes</button></div>
+        </div>
+        <div class="packets">
+            ${R2.packet({ e: '🫜', price: '1 <span class="c">🪙</span>' })}
+            ${R2.packet({ e: '🥕', price: '5 <span class="c">🪙</span>', count: 2 })}
+            ${R2.packet({ e: '🎃', price: '24 <span class="c">🪙</span>', cls: 'on' })}
+            ${R2.packet({ e: '🧅', price: '42 <span class="c">🪙</span>', isNew: true })}
+            ${R2.packet({ e: '🫜', price: 'Pip’s', cls: 'line', count: 3 })}
+            ${R2.packet({ e: '🥔', price: 'soon', cls: 'teaser' })}
+        </div>
+        ${R2.recipe('🎃', 'Pumpkin', R2.st('<span class="sprite">🪙</span>24') + R2.st('<span class="sprite">💧</span>6') + R2.arrow + R2.st('<span class="sprite">⏱️</span>5m') + R2.arrow + R2.st('<span class="sprite">🪙</span>96', 'get'))}
+      </div>
+      <div class="pop left" style="left:276px;top:226px;--arrow:198px;width:350px">
+        <div class="pop-head"><span class="sprite" style="width:56px;height:56px;font-size:46px">🪨</span><div><h3>Clear this plot</h3><div class="sub">One more plot for the bed</div></div><span class="x">✕</span></div>
+        <div class="pop-body">
+          <div class="box warn"><div class="row"><span>Costs <b>500 🪙</b></span><span>you have <b>412</b></span></div><div class="wbar" style="background:var(--color-border)"><i style="width:82%;background:var(--color-accent-text)"></i></div><span style="font-size:14px">88 more · sell a few harvests</span></div>
+          <div class="box"><div class="row"><span>🔨 Builder takes</span><b>4h</b></div></div>
+          <span class="btn disabled wide"><span>Clear plot</span><small>Need 88 more 🪙</small></span>
+        </div>
+      </div>
+    </section>
+    <nav class="rail">
+      ${R2.place('', ['t-well', '🪣'], 'Well', '78 / 160')}
+      ${R2.place('on', ['t-mom', '💛'], 'Mothers', '5 of 8 drink', '<span class="dot">🎁 1</span>')}
+      ${R2.place('', ['t-hive', '🐝'], 'Hive', 'Honey ready', '<span class="dot">1</span>')}
+      ${R2.place('', ['t-alm', '📖'], 'Almanac', 'Study free')}
+      ${R2.place('', ['t-shop', '🛒'], 'Shop', 'Seeds')}
+      <div class="foot">${R2.place('', ['', '⚙️'], 'Settings', 'Sound, motion')}</div>
+    </nav>
+    <aside class="panel paper">
+      <h2><span class="ic t-mom">💛</span>Mother garden</h2>
+      <div class="status"><div class="row"><span>💧 5 of 8 drinking</span><span class="cups">${R2.cups(5, 8)}</span></div><span class="m">They drink 5 💧/hr. Tap a mother for her gift and to rest her.</span></div>
+      <div class="mgrid">
+        ${R2.mom({ e: '🫜', name: 'Nutmeg', state: 'drinking', chip: '<span class="chip ripe">🍯 ×3</span>', ripe: true })}
+        ${R2.mom({ e: '🫜', name: 'Dot', state: 'drinking', chip: gift('1h 10m', 40) })}
+        ${R2.mom({ e: '🎃', name: 'Sprout', state: 'drinking', chip: gift('3h 05m', 20) })}
+        ${R2.mom({ e: '🫜', name: 'Poppy', state: 'drinking', chip: gift('6h', 10) })}
+        ${R2.mom({ e: '🫜', name: 'Bramble', state: 'drinking', chip: gift('8h', 5) })}
+        ${R2.mom({ e: '🫜', name: 'Biscuit', state: 'resting', chip: '<span class="chip paused">⏸ 40m</span>' })}
+        ${R2.mom({ e: '🫜', name: 'Hazel', state: 'napping', chip: '<span class="chip paused">⏸ 54m</span>' })}
+        ${R2.mom({ e: '🎃', name: 'Tilly', state: 'napping', chip: '<span class="chip paused">⏸ 2h</span>' })}
+      </div>
+    </aside>
+  </div>`;
+
+/* ---------- R2-3: option M2, porch strip ---------- */
+const face = (e, n, s, ripe) => `<div class="face ${s} ${ripe ? 'ripe' : ''}"><span class="b">${{ drinking: '💧', napping: '😴', resting: '🌙' }[s]}</span><span class="sprite">${e}</span>${n}</div>`;
+$('r2-3').innerHTML =
+  R2.top(
+    R2.water(78, 160, 49, '+5 in 14m') + R2.res('🪙', 'coins', 412) + R2.res('🍯', 'honey', 14) + R2.res('📖', 'notes', 6),
+    '<div class="slot"><b>🪣 Wide mouth 5</b><span class="t">Well · 12m left</span><span class="prog" style="width:62%"></span></div>') +
+  `<div class="body">
+    <section class="scene grass">
+      <div class="bed">
+        ${R2.ready('🫜', '+4 🪙')}${R2.friend({ e: '🫜', name: 'Pip', chip: gift('coins & honey', 55) })}${R2.friend({ e: '🫜', name: 'Juniper', chip: '<span class="chip ripe">🍯 ×4</span>', petal: false, ripe: true })}${R2.grow('🥕', 'Carrot', 35, '1m 12s')}
+        ${R2.grow('🎃', 'Pumpkin', 80, '2m')}${R2.grow('🌻', 'Sunflower', 20, '16s')}${R2.empty('🎃')}${R2.ready('🌻', '+6 🪙')}
+        ${R2.clear('500 🪙')}${R2.clear('500 🪙')}${R2.clear('500 🪙')}${R2.clear('500 🪙')}
+      </div>
+      <div class="porch">
+        <div class="porch-head"><span class="t">💛 Mother garden</span><span>💧 5 of 8 drinking</span><span class="cups">${R2.cups(5, 8)}</span></div>
+        <div class="porch-row">${face('🫜', 'Nutmeg', 'drinking', 1)}${face('🫜', 'Dot', 'drinking')}${face('🎃', 'Sprout', 'drinking')}${face('🫜', 'Poppy', 'drinking')}${face('🫜', 'Bramble', 'drinking')}${face('🫜', 'Biscuit', 'resting')}${face('🫜', 'Hazel', 'napping')}${face('🎃', 'Tilly', 'napping')}</div>
+      </div>
+      <div class="dock" style="width:624px">
+        <div class="dock-row"><span class="dock-label">Harvest to</span><div class="seg"><button class="on"><span class="sprite">🪙</span>Sell</button><button><span class="sprite">🍯</span>Bees</button><button><span class="sprite">📖</span>Notes</button></div></div>
+        <div class="packets">${R2.packet({ e: '🫜', price: '1 🪙' })}${R2.packet({ e: '🥕', price: '5 🪙', count: 2 })}${R2.packet({ e: '🎃', price: '24 🪙', cls: 'on' })}${R2.packet({ e: '🧅', price: '42 🪙' })}</div>
+      </div>
+      <span class="ann" style="left:520px;top:780px">The dock is cut off at 900px: the page has to scroll, or the porch folds away</span>
+    </section>
+    <nav class="rail">
+      ${R2.place('on', ['t-well', '🪣'], 'Well', '78 / 160')}
+      ${R2.place('', ['t-hive', '🐝'], 'Hive', 'Honey ready', '<span class="dot">1</span>')}
+      ${R2.place('', ['t-alm', '📖'], 'Almanac', 'Study free')}
+      ${R2.place('', ['t-shop', '🛒'], 'Shop', 'Seeds')}
+    </nav>
+    <aside class="panel paper">${R2.wellPanel()}</aside>
+  </div>`;
+</script>
+</body>
+</html>
