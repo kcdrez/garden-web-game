@@ -543,7 +543,8 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 }
 section.place-panel { min-height: 160px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
 .place-panel h2 { display: flex; align-items: center; gap: var(--space-5); margin-bottom: 14px; font-size: var(--text-title); line-height: var(--leading-title); }
-.place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; }
+/* The UI font, as on the rail: the display font's tall ascent set the emoji ~3px high in its circle (KC #35). */
+.place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; font-family: var(--font-ui); }
 @media (min-width: 1200px) {
   aside.places { grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 0; align-items: stretch; }
   .rail { display: flex; flex-direction: column; gap: var(--space-4); padding: 20px 10px; background: var(--color-surface-sunken); border-left: var(--outline); }
