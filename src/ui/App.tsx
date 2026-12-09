@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { BPLUS_PACE_CHOICES, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { BPLUS_PACE_CHOICES, PETALS, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer, type PetalId, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
   buildHive, buyAndPlant, buySeed, harvest, harvestValue, notesValue, wellBatch, pickHerb, placePot, plantHerb, plotStatus,
   removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
   type GameState, type Result,
 } from '../game/state';
-import { collectGift, giftStatus, letItStay } from '../game/friends';
+import { collectGift, fillPetal, giftStatus, letItStay } from '../game/friends';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
 import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
 import { CURRENCY_EMOJI, formatDuration } from './format';
@@ -29,6 +29,7 @@ export interface Actions {
   /** Tap a friend: her card shows under the garden (tap again or ✕ to close). */
   selectFriend(plot: number | null): void;
   collectGift(plot: number): void;
+  fillPetal(plot: number, petal: PetalId): void;
   buy(id: PlantId): void;
   returnSeed(id: PlantId): void;
   research(id: ResearchId): void;
@@ -180,6 +181,10 @@ export function App() {
       const t = gameNow();
       const g = p?.friend ? giftStatus(p, p.friend, t) : null;
       apply((st, at) => collectGift(st, plot, at, pace), g?.kind === 'ripe' ? `+${g.amount} ${CURRENCY_EMOJI[g.currency]} from ${p!.friend!.name}` : '');
+    },
+    fillPetal: (plot, petal) => {
+      const name = game.plots[plot]?.friend?.name ?? '';
+      apply((g, t) => fillPetal(g, plot, petal, t), `${PETALS[petal].emoji} ${name}'s ${PETALS[petal].name} petal is filled.`);
     },
     // ---------- Panels ----------
     buy: (id) => {

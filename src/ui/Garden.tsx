@@ -1,17 +1,17 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { GARDEN, PERSONALITIES, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
-import { canBefriend, giftLabel, giftOdds, giftStatus } from '../game/friends';
+import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
+import { canBefriend } from '../game/friends';
 import {
   areaOpen, CORNER_COLUMNS, CORNERS, cornerTiles, harvestValue, hasResearched, herbFullAt, herbHelp, hiveCapacity,
   honeyAt, isBuilding, notesValue, almanacOpen, plotBuildStatus, plotStatus, seedUnlocked, tileStatus, waterAt, waterCostAt,
-  type Friend,
   type GameState,
 } from '../game/state';
 import type { Actions, UiState } from './App';
-import { CURRENCY_EMOJI, formatDuration, herbText, isFlower } from './format';
+import { formatDuration, herbText, isFlower } from './format';
+import { FriendInfo, FriendTile } from './Friends';
 import { hasPlantArt, PlantArt } from './PlantArt';
 
-type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
+export type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
 
 const KINDS: { id: PlantKind; label: string }[] = [
   { id: 'veggie', label: '🥕 Veggies' },
@@ -144,57 +144,6 @@ function PotInfo({ s, now, ui, actions }: Props) {
       {full && almanacOpen(s) && <button data-action="pick-herb" data-use="notes" onClick={() => actions.pickHerb('notes')}>+{notesValue(def.id)} 📖</button>}
       <button data-action="remove-herb" onClick={actions.removeHerb}>Dig up</button> {close}
     </p>
-  );
-}
-
-/** Her gift at a glance: while ripening, what it tends to be; once ripe, what it is (tap to collect). */
-function GiftChip({ s, now, actions, index, friend }: Props & { index: number; friend: Friend }) {
-  const gift = giftStatus(s.plots[index]!, friend, now);
-  if (gift.kind === 'ripe') {
-    return (
-      <button className="gift-chip ripe" data-action="collect-gift" data-plot={index} onClick={() => actions.collectGift(index)}>
-        {CURRENCY_EMOJI[gift.currency]} ×{gift.amount}
-      </button>
-    );
-  }
-  return <span className="gift-chip">🎁 {giftLabel(giftOdds(friend))}</span>;
-}
-
-/** The tapped friend's card, under the garden (like the pot's): name, personality, her gift. */
-function FriendInfo({ s, now, ui, actions }: Props) {
-  if (ui.selectedFriend === null) return null;
-  const index = ui.selectedFriend;
-  const plot = s.plots[index];
-  const friend = plot?.friend;
-  if (!plot || !friend) return null;
-  const personality = PERSONALITIES[friend.personality];
-  const gift = giftStatus(plot, friend, now);
-  return (
-    <p className="pot-info friend-info">
-      <strong>💛 {friend.name}</strong> · {personality.name} {PLANTS[plot.plant].name.toLowerCase()} · {personality.perk} ·{' '}
-      {gift.kind === 'ripe' ? 'a gift for you:' : `next gift in ${formatDuration(gift.remainingMs)}:`}
-      <GiftChip s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
-      <button data-action="close-friend" title="Close" onClick={() => actions.selectFriend(null)}>✕</button>
-    </p>
-  );
-}
-
-/** A plant that stayed: her art, name and personality, and her gift. Tap her for her card (it shows the time left). */
-function FriendTile({ s, now, ui, actions, index, t }: Props & { index: number; t: string }) {
-  const plot = s.plots[index]!;
-  const friend = plot.friend!;
-  const gift = giftStatus(plot, friend, now);
-  const selected = ui.selectedFriend === index ? ' selected' : '';
-  const art = plot.colour && hasPlantArt(plot.plant) ? <PlantArt plant={plot.plant} colour={plot.colour} stage="grown" /> : PLANTS[plot.plant].emoji;
-  return (
-    <div className={`plot friend${gift.kind === 'ripe' ? ' ready' : ''}${selected}${t}`}>
-      <button className="friend-face" data-action="friend" data-plot={index} onClick={() => actions.selectFriend(index)}>
-        <span className={`plot-icon${gift.kind === 'ripe' ? ' bounce' : ''}`}>{art}</span>
-        <span className="plot-label">{friend.name}</span>
-        <span className="friend-personality">{PERSONALITIES[friend.personality].name}</span>
-      </button>
-      <GiftChip s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
-    </div>
   );
 }
 

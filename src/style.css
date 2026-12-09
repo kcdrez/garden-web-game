@@ -308,3 +308,14 @@ button.gift-chip.ripe { background: var(--color-accent-soft); font-size: var(--t
 /* A friend's tile holds more than a crop's: tighter spacing, and a long label wraps inside it. */
 .plot.friend { gap: var(--space-1); }
 .plot.friend .gift-chip { max-width: 100%; white-space: normal; text-align: center; }
+/* The 💧 petal on her card. [PLACEHOLDER: the style guide has no petal states yet] Empty: a
+   plain button (disabled says why). Filled: a primary-soft pill, like a selected control. */
+.petal.filled {
+  border-radius: var(--radius-pill); padding: 0 var(--space-4); font-size: var(--text-sm); line-height: var(--leading-sm);
+  font-weight: 800; background: var(--color-primary-soft); border: var(--border-hair);
+}
+/* "More info": the numbers behind her gift, on their own lines under the card. */
+.friend-details {
+  flex-basis: 100%; display: flex; flex-direction: column; gap: var(--space-1);
+  font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
+}
