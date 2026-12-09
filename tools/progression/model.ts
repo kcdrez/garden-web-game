@@ -5,7 +5,7 @@
 
 import {
   CHAPTER_GATES, COMPOST_MULT, COMPOST_REFILL_MIN, EXPLICIT_BUILDS, FIELD_BASE_MAX, FLOORS, FORMULA_BUILDS,
-  MILESTONES, PLANTS, RESEARCH, SEED_TRACK, SLOW_SPRING, START, TRICKS, VERGE_JAR_HOURS,
+  MILESTONES, PLANTS, RESEARCH, SEED_TRACK, SINKS, SLOW_SPRING, START, TRICKS, VERGE_JAR_HOURS,
   type BuildId, type Category, type Chapter, type Gate, type HelpType, type Plant, type ResearchId, type SeedRow, type TrickId,
 } from './data';
 
@@ -26,11 +26,23 @@ export const BUILD_FAVOURITES: BuildId[] = ['field', 'deep_shaft', 'wide_mouth',
 export const RESEARCH_FAVOURITES: ResearchId[] = ['quick_roots', 'keen_eye', 'busy_wings', 'rich_comb', 'thrift', 'mulch',
   'herb_pots', 'fair_prices', 'second_picking', 'pollinators', 'strong_scent', 'quick_regrow', 'bargain_seeds'];
 
-export interface Profile { name: string; perDay: number }
+/** perDay = visits on day 0; taper = [fromDay, visitsPerDay] steps (fractional = alternate days). */
+export interface Profile { name: string; perDay: number; taper?: [number, number][] }
 export const PROFILES: Profile[] = [
   { name: 'casual 1/day', perDay: 1 }, { name: 'regular 3/day', perDay: 3 },
   { name: 'regular 5/day', perDay: 5 }, { name: 'active 12/day', perDay: 12 },
 ];
+/** Tapering visit profiles (target-audit: ~5/day in week 1 -> 2-3/day by month 2). ASSUMPTION: the exact steps. */
+export const TAPER_PROFILES: Profile[] = [
+  { name: 'casual taper 2>1', perDay: 2, taper: [[0, 2], [7, 1]] },
+  { name: 'regular taper 5>2.5', perDay: 5, taper: [[0, 5], [7, 4], [14, 3], [30, 2.5]] },
+  { name: 'active taper 12>8', perDay: 12, taper: [[0, 12], [7, 10], [14, 8]] },
+];
+export const visitsOn = (p: Profile, d: number): number => {
+  if (!p.taper) return p.perDay;
+  let n = p.perDay; for (const [from, v] of p.taper) if (d >= from) n = v;
+  return Math.floor(n * (d + 1)) - Math.floor(n * d);
+};
 
 export interface Config {
   profile: Profile; policy: Policy; days: number; seed: number;
@@ -41,10 +53,31 @@ export interface Config {
   /** What-if: most seed heads growing at once (Infinity = as drafted). */
   maxHeads: number;
   rush?: { kind: 'build' | 'research'; id: string };
+  // ---- rerun levers (2026-12-09 pacing rerun); defaults = as drafted
+  /** Up-next queue: none, A = one per slot, C = one shared pin (proposal 2026-12-09-queue-and-currencies). */
+  queue: 'none' | 'slot' | 'pin';
+  /** Mixed level lengths: a start may be a ~1h / ~4h / overnight variant with proportional value (see chunk ASSUMPTION). */
+  chunks: boolean;
+  /** Seeding opens when the hive is built (audit) instead of at the first honey. */
+  seedAtHive: boolean;
+  /** Herb pots research cost (honey = notes = this); null = as drafted (300/300). */
+  herbPotsCost: number | null;
+  /** Softer racer brakes: head multipliers on Heirloom steps and on tree steps (a step of a tree, or a Relative step that unlocks one). */
+  heirHeadMult: number; treeHeadMult: number;
+  /** Placeholder late currency pulls (decorations / hive crafts / garden journal) as demand only. */
+  pulls: boolean;
+  /** Policy fix (rerun): when a slot sits free for lack of a currency, that currency is wanted first. Without it,
+   *  "route to the biggest relative shortfall" can starve research for good (a 30k build hides a 2-note gap). */
+  idleFirst: boolean;
+  /** What-if: hive build minutes (null = as drafted, 10). */
+  hiveMin: number | null;
+  /** What-if: wildflower verge jar cap in hours per level (as drafted 6). */
+  vergeJarHours: number;
 }
 export const defaultConfig = (profile: Profile, policy: Policy): Config => ({
   profile, policy, days: 90, seed: 1, sessionMin: 5, jitterMin: 20, field17: true, seedHeadMult: 1, seedHoneyCost: 0,
   timeMult: 1, milestoneMult: 1, buildCostMult: 1, maxHeads: Infinity,
+  queue: 'none', chunks: false, seedAtHive: false, herbPotsCost: null, heirHeadMult: 1, treeHeadMult: 1, pulls: false, idleFirst: false, hiveMin: null, vergeJarHours: VERGE_JAR_HOURS,
 });
 
 // ---------------------------------------------------------------- helpers
@@ -63,9 +96,9 @@ const seedRow = new Map(SEED_TRACK.map((s) => [s.plant, s]));
 /** Check-in schedule: n visits spread over 07:00-23:00 (8h night away), jittered. Day 0 opens with a 10-min session 1. */
 function schedule(cfg: Config): { at: number; session: number }[] {
   const r = rng(cfg.seed * 7919 + cfg.profile.perDay);
-  const n = cfg.profile.perDay;
   const out: { at: number; session: number }[] = [{ at: T0, session: 10 }];
   for (let d = 0; d <= cfg.days; d++) {
+    const n = visitsOn(cfg.profile, d);
     for (let i = 0; i < n; i++) {
       const tod = n === 1 ? 19 * 60 : 7 * 60 + (i * 16 * 60) / (n - 1);
       const j = (r() * 2 - 1) * cfg.jitterMin;
@@ -93,8 +126,13 @@ export interface Result {
   milestones: Record<string, number | null>; firstReturn: { hive: number | null; almanac: number | null; goToSeed: number | null; firstRelative: number | null };
   starts: StartRec[];
   idle: { build: Record<string, number>[]; research: Record<string, number>[] }; // per day, minutes by reason
-  daily: { coins: number; honey: number; notes: number; honeyFlowers: number; honeyVerge: number; earnedCoins: number; earnedNotes: number; flowerPlantings: number; plots: number; water: number; emptyPlotMin: number; plotMin: number }[];
-  checkins: { total: number; nothing: number; slotFreeUnaffordable: number }[]; // per day
+  daily: { coins: number; honey: number; notes: number; honeyFlowers: number; honeyVerge: number; earnedCoins: number; earnedNotes: number; flowerPlantings: number; plots: number; water: number; emptyPlotMin: number; plotMin: number;
+    routeCoins: number; routeHoney: number; routeNotes: number; sinkCoins: number; sinkHoney: number; sinkNotes: number }[];
+  checkins: { total: number; nothing: number; slotFreeUnaffordable: number; withNew: number; allThree: number }[]; // per day
+  /** When each non-starting plant was unlocked. */
+  unlockTimes: number[];
+  /** Seed steps learned per plant (end state). */
+  steps: Record<string, number>;
   builtLevels: Record<string, number>; researchLevels: Record<string, number>;
   totalSteps: number;
 }
@@ -106,8 +144,8 @@ export function run(cfg: Config): Result {
   const pol = cfg.policy;
   const sched = schedule(cfg);
   const acts: number[] = [];
-  const sessionStart = new Set<number>();
-  for (const c of sched) { sessionStart.add(c.at); for (let m = 0; m <= c.session; m++) acts.push(c.at + m); }
+  const sessionStart = new Set<number>(), sessionEnd = new Set<number>();
+  for (const c of sched) { sessionStart.add(c.at); sessionEnd.add(c.at + c.session); for (let m = 0; m <= c.session; m++) acts.push(c.at + m); }
   acts.sort((a, b) => a - b);
   const nextAct = (t: number) => { let lo = 0, hi = acts.length; while (lo < hi) { const m = (lo + hi) >> 1; if (acts[m] < t) lo = m + 1; else hi = m; } return lo < acts.length ? acts[lo] : t + DAY; };
   const nextVisit = (t: number) => { for (const c of sched) if (c.at > t + 6) return c.at; return t + DAY; };
@@ -118,9 +156,18 @@ export function run(cfg: Config): Result {
   let freeRadish = START.seeds.radish;
   const bl: Record<string, number> = {}; for (const k of [...FORMULA_BUILDS.map((f) => f.id), ...EXPLICIT_BUILDS.map((e) => e.id)]) bl[k] = 0;
   const rl: Record<string, number> = {}; for (const k of RESEARCH) rl[k.id] = 0;
-  let builder: { id: BuildId; doneAt: number; level: number } | null = null;
-  let research: { id: ResearchId; doneAt: number; level: number } | null = null;
-  let builderFreeReason = 'gate', researchFreeReason = 'gate';
+  // A running slot works on one knob. Without chunks it is one level (levelEnd = chunkEnd).
+  // With chunks it may run on through further (pre-paid) levels of the same knob, or stop mid-level (progress kept).
+  type SlotKind = 'build' | 'research';
+  interface Running { id: string; level: number; levelEnd: number; chunkEnd: number; doneAt: number; last: number }
+  const slot: Record<SlotKind, Running | null> = { build: null, research: null };
+  const freeReason: Record<SlotKind, string> = { build: 'gate', research: 'gate' };
+  const prog: Record<string, number> = {}; // minutes of progress into the next level (chunks only)
+  const paidTo: Record<string, number> = {};
+  const recorded: Record<string, number> = {}; // highest level already paid for (partial chunk levels, queued items)
+  const queued: Record<SlotKind, string | null> = { build: null, research: null }; // queue 'slot' (A)
+  let pin: { kind: SlotKind; id: string } | null = null; // queue 'pin' (C)
+  const sinkN = { coins: 0, honey: 0, notes: 0 };
   let rrBuild = 0, rrResearch = 0;
   const plots: { main: Crop | null; climber: Crop | null }[] = [{ main: null, climber: null }];
   const pots: (Pot | null)[] = [];
@@ -136,21 +183,27 @@ export function run(cfg: Config): Result {
   const res: Result = {
     cfg, ms: 0, stepsAt: {}, seedDone: null, allPlants: null, buildsDone: null, researchDone: null, milestones: {},
     firstReturn: { hive: null, almanac: null, goToSeed: null, firstRelative: null }, starts: [], idle: { build: [], research: [] },
-    daily: [], checkins: [], builtLevels: bl, researchLevels: rl, totalSteps: 0,
+    daily: [], checkins: [], builtLevels: bl, researchLevels: rl, totalSteps: 0, unlockTimes: [], steps,
   };
+  let lvDone = 0;
   for (const m of MILESTONES) res.milestones[m.id] = null;
   const totalSteps = SEED_TRACK.reduce((n, s) => n + (s.relative ? 3 : 2), 0);
   res.totalSteps = totalSteps;
   let learned = 0;
   const dayRec = (d: number) => {
-    while (res.daily.length <= d) res.daily.push({ coins: 0, honey: 0, notes: 0, honeyFlowers: 0, honeyVerge: 0, earnedCoins: 0, earnedNotes: 0, flowerPlantings: 0, plots: 0, water: 0, emptyPlotMin: 0, plotMin: 0 });
-    while (res.idle.build.length <= d) { res.idle.build.push({}); res.idle.research.push({}); res.checkins.push({ total: 0, nothing: 0, slotFreeUnaffordable: 0 }); }
+    while (res.daily.length <= d) res.daily.push({ coins: 0, honey: 0, notes: 0, honeyFlowers: 0, honeyVerge: 0, earnedCoins: 0, earnedNotes: 0, flowerPlantings: 0, plots: 0, water: 0, emptyPlotMin: 0, plotMin: 0, routeCoins: 0, routeHoney: 0, routeNotes: 0, sinkCoins: 0, sinkHoney: 0, sinkNotes: 0 });
+    while (res.idle.build.length <= d) { res.idle.build.push({}); res.idle.research.push({}); res.checkins.push({ total: 0, nothing: 0, slotFreeUnaffordable: 0, withNew: 0, allThree: 0 }); }
     return res.daily[d];
   };
+  // Erratum (2026-12-09 rerun): the first report credited a whole wait to the day it began, so a day could exceed
+  // 24 h (casual week 1 read 100% + 7%). Waits are now split across the days they span.
   const addIdle = (which: 'build' | 'research', from: number, to: number, reason: string) => {
-    if (to <= from) return;
-    const d = Math.max(0, dayOf(from)); dayRec(d);
-    const b = res.idle[which][d]; b[reason] = (b[reason] ?? 0) + (to - from);
+    while (to > from) {
+      const d = Math.max(0, dayOf(from)); dayRec(d);
+      const end = Math.min(to, T0 + (d + 1) * DAY);
+      const b = res.idle[which][d]; b[reason] = (b[reason] ?? 0) + (end - from);
+      from = end;
+    }
   };
 
   // ---------------- derived numbers
@@ -199,14 +252,22 @@ export function run(cfg: Config): Result {
   const nextBuild = (id: BuildId): BuildLevel | null => {
     const f = formulaById.get(id);
     const L = bl[id] + 1;
+    if (!gateOpen(f ? f.opens : explicitById.get(id)!.opens)) return null;
+    return buildSpec(id, L);
+  };
+  const buildSpec = (id: BuildId, L: number): BuildLevel | null => {
+    const f = formulaById.get(id);
+    const paid = (paidTo[id] ?? 0) >= L;
+    const done = bl[id] + 1 === L ? prog[id] ?? 0 : 0;
     if (f) {
-      if (L > f.max || !gateOpen(f.opens)) return null;
-      return { id, level: L, cost: Math.round(f.l1Cost * f.costX ** (L - 1) * cfg.buildCostMult), time: Math.min(f.l1Time * cfg.timeMult * f.timeX ** (L - 1), f.cap) };
+      if (L > f.max) return null;
+      return { id, level: L, cost: paid ? 0 : Math.round(f.l1Cost * f.costX ** (L - 1) * cfg.buildCostMult), time: Math.min(f.l1Time * cfg.timeMult * f.timeX ** (L - 1), f.cap) - done };
     }
     const e = explicitById.get(id)!;
     const max = id === 'field' && !cfg.field17 ? FIELD_BASE_MAX : e.levels.length;
-    if (L > max || !gateOpen(e.opens)) return null;
-    return { id, level: L, cost: Math.round(e.levels[L - 1][0] * cfg.buildCostMult), time: Math.min(e.levels[L - 1][1] * cfg.timeMult, 2160) };
+    if (L > max) return null;
+    const tm = id === 'hive' && cfg.hiveMin !== null ? cfg.hiveMin : Math.min(e.levels[L - 1][1] * cfg.timeMult, 2160);
+    return { id, level: L, cost: paid ? 0 : Math.round(e.levels[L - 1][0] * cfg.buildCostMult), time: tm - done };
   };
   const allBuildIds = Object.keys(bl) as BuildId[];
   const buildMaxed = () => allBuildIds.every((id) => {
@@ -220,8 +281,16 @@ export function run(cfg: Config): Result {
     const k = researchById.get(id)!;
     const L = rl[id] + 1;
     if (L > k.max || !gateOpen(k.opens)) return null;
+    return researchSpec(id, L);
+  };
+  const researchSpec = (id: ResearchId, L: number): ResLevel | null => {
+    const k = researchById.get(id)!;
+    if (L > k.max) return null;
     const m = k.costX ** (L - 1);
-    return { id, level: L, honey: Math.round(k.l1Honey * m), notes: Math.round(k.l1Notes * m), time: Math.min(k.l1Time * cfg.timeMult * k.timeX ** (L - 1), k.cap) };
+    const hp = id === 'herb_pots' && cfg.herbPotsCost !== null ? cfg.herbPotsCost : null;
+    const paid = (paidTo[id] ?? 0) >= L;
+    return { id, level: L, honey: paid ? 0 : hp ?? Math.round(k.l1Honey * m), notes: paid ? 0 : hp ?? Math.round(k.l1Notes * m),
+      time: Math.min(k.l1Time * cfg.timeMult * k.timeX ** (L - 1), k.cap) - (rl[id] + 1 === L ? prog[id] ?? 0 : 0) };
   };
   const researchMaxed = () => RESEARCH.every((k) => rl[k.id] >= k.max);
 
@@ -273,16 +342,27 @@ export function run(cfg: Config): Result {
     return cheapest;
   };
 
+  // ---------------- late currency pulls (placeholders; demand only)
+  const sinksOpen = (t: number) => cfg.pulls && dayOf(t) >= SINKS.coins.opensDay;
+  const sinkPrice = (k: 'coins' | 'honey' | 'notes') => SINKS[k].base * SINKS[k].growth ** sinkN[k];
   // ---------------- needs (what the player is saving for: the next two levels' worth)
   const needs = (t: number, extra = { coins: 0, honey: 0, notes: 0 }) => {
     const b = desiredBuild(); const r = desiredResearch();
-    const tc = b ? 2 * b.cost : 0, th = r ? 2 * r.honey : 0, tn = r ? 2 * r.notes : 0;
+    const sk = sinksOpen(t);
+    const tc = (b ? 2 * b.cost : 0) + (sk ? sinkPrice('coins') : 0), th = (r ? 2 * r.honey : 0) + (sk ? sinkPrice('honey') : 0), tn = (r ? 2 * r.notes : 0) + (sk ? sinkPrice('notes') : 0);
     const pend = hivePending(t).reduce((n, h) => n + h.honey, 0);
-    return {
+    const out = {
       coins: tc ? Math.max(0, tc - coins - extra.coins) / tc : 0,
       honey: th && bl.hive ? Math.max(0, th - honey - pend - extra.honey) / th : 0,
       notes: tn ? Math.max(0, tn - notes - extra.notes) / tn : 0,
     };
+    if (cfg.idleFirst) {
+      // a currency that keeps a slot free comes first; among those, the one closest to unblocking its slot
+      const boost = (have: number, cost: number) => (have < cost ? 2 - Math.min(1, (cost - have) / cost) : 0);
+      if (!slot.research && r) { out.honey += boost(honey + pend + extra.honey, r.honey); out.notes += boost(notes + extra.notes, r.notes); }
+      if (!slot.build && b) out.coins += boost(coins + extra.coins, b.cost + replantReserve());
+    }
+    return out;
   };
 
   // ---------------- seed track
@@ -294,9 +374,11 @@ export function run(cfg: Config): Result {
     const st = order[steps[id]];
     if (!st) return null;
     if (st.kind === 'relative' && !categoryOpen(s.needs)) return null; // locked on the packet
-    return { ...st, head: st.head * cfg.seedHeadMult };
+    const tree = plantById.get(id)!.category === 'tree' || (st.kind === 'relative' && plantById.get(s.relative!)!.category === 'tree');
+    const brake = Math.max(st.kind === 'heirloom' ? cfg.heirHeadMult : 1, tree ? cfg.treeHeadMult : 1);
+    return { ...st, head: st.head * cfg.seedHeadMult * brake };
   };
-  const goToSeedOpen = () => firstHoney;
+  const goToSeedOpen = () => (cfg.seedAtHive ? bl.hive >= 1 : firstHoney);
   const canSeed = (id: string) => goToSeedOpen() && !seedingNow.has(id) && seedingNow.size < cfg.maxHeads && !!nextStep(id) && honey >= cfg.seedHoneyCost;
   const trickOf = (id: string): TrickId | null => { const s = seedRow.get(id); if (!s) return null; const trickIdx = s.relative ? 1 : 0; return steps[id] > trickIdx ? s.trick : null; };
   const heirloom = (id: string) => { const s = seedRow.get(id)!; return steps[id] >= (s.relative ? 3 : 2); };
@@ -304,7 +386,7 @@ export function run(cfg: Config): Result {
     const s = seedRow.get(id)!;
     const wasRel = s.relative && steps[id] === 0;
     steps[id]++; learned++; seedingNow.delete(id);
-    if (wasRel) { unlocked.add(s.relative!); if (res.firstReturn.firstRelative === null) res.firstReturn.firstRelative = t; }
+    if (wasRel) { unlocked.add(s.relative!); res.unlockTimes.push(t); if (res.firstReturn.firstRelative === null) res.firstReturn.firstRelative = t; }
     if (learned === totalSteps && res.seedDone === null) res.seedDone = t;
     if (unlocked.size === PLANTS.length && res.allPlants === null) res.allPlants = t;
   };
@@ -342,18 +424,142 @@ export function run(cfg: Config): Result {
     if (id === 'slow_spring') nextBatchAt = at + well().interval;
   };
 
+  // ---------------- slots: start, chunks (mixed lengths), up-next queue
+  const spec = (kind: SlotKind, id: string, L: number) => {
+    if (kind === 'build') { const b = buildSpec(id as BuildId, L); return b && { time: b.time, coins: b.cost, honey: 0, notes: 0 }; }
+    const r = researchSpec(id as ResearchId, L); return r && { time: r.time, coins: 0, honey: r.honey, notes: r.notes };
+  };
+  const completeLevel = (kind: SlotKind, id: string, level: number, at: number) => {
+    prog[id] = 0; lvDone++;
+    if (kind === 'build') completeBuild(id as BuildId, level, at);
+    else {
+      rl[id] = level;
+      for (const m of MILESTONES) if (res.milestones[m.id] === null && milestoneOpen(m.id)) res.milestones[m.id] = at;
+    }
+  };
+  const buildReserve = () => Math.max(!firstPumpkin && !plots.some((p) => p.main?.plant.id === 'pumpkin') ? 24 : 0, replantReserve()); // D8 path: the pumpkin comes first
+  const affords = (kind: SlotKind, c: { coins: number; honey: number; notes: number }) =>
+    kind === 'build' ? coins - buildReserve() >= c.coins : honey >= c.honey && notes >= c.notes;
+  const pay = (c: { coins: number; honey: number; notes: number }) => { coins -= c.coins; honey -= c.honey; notes -= c.notes; };
+  const desired = (kind: SlotKind) => {
+    if (kind === 'build') { const b = desiredBuild(); return b && { id: b.id as string, level: b.level, time: b.time, coins: b.cost, honey: 0, notes: 0 }; }
+    const r = desiredResearch(); return r && { id: r.id as string, level: r.level, time: r.time, coins: 0, honey: r.honey, notes: r.notes };
+  };
+  const record = (kind: SlotKind, t: number, id: string, level: number, dur: number, c: { coins: number; honey: number; notes: number }) => {
+    if ((recorded[id] ?? 0) < level) res.starts.push({ t, slot: kind, id, level, dur, coins: c.coins, honey: c.honey, notes: c.notes }); // a resumed partial level counts once
+    recorded[id] = Math.max(recorded[id] ?? 0, level);
+    if (kind === 'build' && id === 'hive') res.firstReturn.hive = t + dur;
+    if (kind === 'research' && res.firstReturn.almanac === null) res.firstReturn.almanac = t;
+    if (kind === 'build' && pol.build === 'roundrobin' && id !== 'hive') rrBuild = (BUILD_FAVOURITES.indexOf(id as BuildId) + 1) % BUILD_FAVOURITES.length;
+    if (kind === 'research' && pol.research === 'roundrobin') rrResearch = (RESEARCH_FAVOURITES.indexOf(id as ResearchId) + 1) % RESEARCH_FAVOURITES.length;
+  };
+  const begin = (kind: SlotKind, t: number, id: string, level: number, time: number, chunkEnd: number) => {
+    slot[kind] = { id, level, levelEnd: t + time, chunkEnd, doneAt: Math.min(t + time, chunkEnd), last: t };
+  };
+  /** ASSUMPTION (mixed lengths): every start may instead be a ~1 h, ~4 h or "until tomorrow 07:30" variant. Value is
+   *  proportional to time: the slot works on the chosen knob for that long, finishing as many of its levels as fit
+   *  (all paid up front) or stopping mid-level (progress kept, level already paid). The player picks the plain level if it
+   *  lasts until the next visit; else the shortest variant that does; else the longest one they can afford. */
+  const chunkPlan = (kind: SlotKind, t: number, d: { id: string; level: number; time: number }) => {
+    const gap = nextVisit(t) - t;
+    if (d.time >= gap) return null;
+    const tomorrow = (Math.floor((t - T0) / DAY) + 1) * DAY + T0 + 30;
+    const opts = [60, 240, tomorrow - t].filter((D) => D > d.time).sort((a, b) => a - b);
+    const plans = opts.map((D) => {
+      const c = { coins: 0, honey: 0, notes: 0 }; let L = d.level, cum = 0, end = D;
+      while (true) {
+        const sp = spec(kind, d.id, L); if (!sp) { end = cum; break; }
+        c.coins += sp.coins; c.honey += sp.honey; c.notes += sp.notes;
+        cum += sp.time; if (cum >= D) break; L++;
+      }
+      return { D: Math.min(D, end), lastLevel: cum >= D ? L : L - 1, c };
+    });
+    const ok = plans.filter((p) => affords(kind, p.c));
+    if (!ok.length) return null;
+    return ok.find((p) => p.D >= gap) ?? ok[ok.length - 1];
+  };
+  const startSlot = (kind: SlotKind, t: number) => {
+    const d = desired(kind);
+    if (!d) { freeReason[kind] = kind === 'build' ? (buildMaxed() ? 'done' : 'gate') : researchMaxed() ? 'done' : 'gate'; return; }
+    const plan = cfg.chunks ? chunkPlan(kind, t, d) : null;
+    if (plan && plan.lastLevel > d.level - 1 && plan.D > d.time) {
+      pay(plan.c);
+      let L = d.level, at = t;
+      while (L <= plan.lastLevel) { const sp = spec(kind, d.id, L)!; record(kind, at, d.id, L, sp.time, L === d.level ? plan.c : { coins: 0, honey: 0, notes: 0 }); paidTo[d.id] = L; at += sp.time; L++; }
+      begin(kind, t, d.id, d.level, d.time, t + plan.D);
+      startedThisVisit++;
+      return;
+    }
+    if (affords(kind, d)) {
+      pay(d); record(kind, t, d.id, d.level, d.time, d);
+      if (kind === 'build' && d.time < 1) { completeLevel(kind, d.id, d.level, t); return; } // near-instant early plots
+      begin(kind, t, d.id, d.level, d.time, t + d.time);
+      startedThisVisit++;
+    } else if (kind === 'build') freeReason.build = 'coins';
+    else freeReason.research = honey < d.honey && notes < d.notes ? 'both' : honey < d.honey ? 'honey' : 'notes';
+  };
+  /** Start the up-next item for this slot (already paid when queued). */
+  const startQueued = (kind: SlotKind, t: number): boolean => {
+    let id: string | null = null;
+    if (cfg.queue === 'slot') { id = queued[kind]; queued[kind] = null; }
+    if (cfg.queue === 'pin' && pin?.kind === kind) { id = pin.id; pin = null; }
+    if (!id) return false;
+    const L = (kind === 'build' ? bl[id] : rl[id]) + 1;
+    const sp = spec(kind, id, L);
+    if (!sp) return false;
+    record(kind, t, id, L, sp.time, { coins: 0, honey: 0, notes: 0 });
+    if (sp.time < 1) { completeLevel(kind, id, L, t); return false; }
+    begin(kind, t, id, L, sp.time, t + sp.time);
+    return true;
+  };
+  /** What the player would queue behind a running slot: the policy's pick as if the running knob were done
+   *  (only things startable now; the next level of the running knob counts). Paid when queued. */
+  const queueCandidate = (kind: SlotKind) => {
+    const s = slot[kind]!;
+    const lv = kind === 'build' ? bl : rl;
+    const before = lv[s.id], prog0 = prog[s.id];
+    const finished = s.chunkEnd >= s.levelEnd ? s.level : s.level - 1;
+    lv[s.id] = finished; prog[s.id] = 0;
+    let d = desired(kind);
+    lv[s.id] = before; prog[s.id] = prog0;
+    if (d && d.id !== s.id && !(kind === 'build' ? nextBuild(d.id as BuildId) : nextResearch(d.id as ResearchId))) d = null;
+    if (d && kind === 'build' && d.id === 'hive') d = null;
+    return d && affords(kind, d) ? d : null;
+  };
+  const placeQueue = (t: number) => {
+    if (cfg.queue === 'none' || bl.hive < 1) return; // ASSUMPTION: the queue opens with the hive (~first return)
+    const gapOf = (kind: SlotKind) => nextVisit(t) - (slot[kind]?.chunkEnd ?? Infinity); // > 0: the slot would idle
+    const put = (kind: SlotKind, d: NonNullable<ReturnType<typeof queueCandidate>>) => { startedThisVisit++; pay(d); paidTo[d.id] = d.level; if (cfg.queue === 'slot') queued[kind] = d.id; else pin = { kind, id: d.id }; };
+    if (cfg.queue === 'slot') {
+      for (const kind of ['build', 'research'] as const) if (slot[kind] && !queued[kind] && gapOf(kind) > 0) { const d = queueCandidate(kind); if (d) put(kind, d); }
+      return;
+    }
+    if (pin) return;
+    // C: protect the slot that would sit idle longest before the next visit
+    const kinds = (['build', 'research'] as const).filter((k) => slot[k] && gapOf(k) > 0).sort((a, b) => gapOf(b) - gapOf(a));
+    for (const kind of kinds) { const d = queueCandidate(kind); if (d) { put(kind, d); return; } }
+  };
+  /** Late pulls: buy catalog items with what's left after the next wanted level. */
+  const buySinks = (t: number) => {
+    if (!sinksOpen(t)) return;
+    const b = desiredBuild(), r = desiredResearch(); const d = dayRec(Math.max(0, dayOf(t)));
+    while (coins - (b?.cost ?? 0) - buildReserve() >= sinkPrice('coins')) { coins -= sinkPrice('coins'); sinkN.coins++; d.sinkCoins++; }
+    while (honey - (r?.honey ?? 0) >= sinkPrice('honey')) { honey -= sinkPrice('honey'); sinkN.honey++; d.sinkHoney++; }
+    while (notes - (r?.notes ?? 0) >= sinkPrice('notes')) { notes -= sinkPrice('notes'); sinkN.notes++; d.sinkNotes++; }
+  };
+
   // ---------------- time advance
   const credit = (d: number, k: 'honeyFlowers' | 'honeyVerge', v: number) => { dayRec(Math.max(0, d))[k] += v; };
   const advance = (to: number, from: number) => {
     // slots idle for the whole interval keep the reason set at the last check-in
-    if (!builder) addIdle('build', from, to, builderFreeReason);
-    if (!research) addIdle('research', from, to, researchFreeReason);
+    if (!slot.build) addIdle('build', from, to, freeReason.build);
+    if (!slot.research) addIdle('research', from, to, freeReason.research);
     let t = from;
     while (true) {
-      const ev = Math.min(nextBatchAt, builder?.doneAt ?? Infinity, research?.doneAt ?? Infinity);
+      const ev = Math.min(nextBatchAt, slot.build?.doneAt ?? Infinity, slot.research?.doneAt ?? Infinity);
       const segEnd = Math.min(ev, to);
       const dt = segEnd - t;
-      if (bl.wildflower_verge) { const cap = VERGE_JAR_HOURS * bl.wildflower_verge; verge = Math.min(cap, verge + (bl.wildflower_verge * dt) / 60); }
+      if (bl.wildflower_verge) { const cap = cfg.vergeJarHours * bl.wildflower_verge; verge = Math.min(cap, verge + (bl.wildflower_verge * dt) / 60); }
       if (bl.compost_heap && scoops < bl.compost_heap) { scoopProg += dt / COMPOST_REFILL_MIN; while (scoopProg >= 1 && scoops < bl.compost_heap) { scoops++; scoopProg--; } } else scoopProg = 0;
       t = segEnd;
       if (ev > to) break;
@@ -363,16 +569,19 @@ export function run(cfg: Config): Result {
         if (water > w.cap) { pond = Math.min(w.pondCap, pond + water - w.cap); water = w.cap; }
         nextBatchAt += w.interval;
       }
-      if (builder && builder.doneAt === ev) {
-        completeBuild(builder.id, builder.level, ev);
-        builder = null; builderFreeReason = 'visit';
-        addIdle('build', ev, to, 'visit');
-      }
-      if (research && research.doneAt === ev) {
-        rl[research.id] = research.level;
-        for (const m of MILESTONES) if (res.milestones[m.id] === null && milestoneOpen(m.id)) res.milestones[m.id] = ev;
-        research = null; researchFreeReason = 'visit';
-        addIdle('research', ev, to, 'visit');
+      for (const kind of ['build', 'research'] as const) {
+        const s = slot[kind];
+        if (!s || s.doneAt !== ev) continue;
+        if (s.levelEnd === ev) {
+          completeLevel(kind, s.id, s.level, ev);
+          // a chunk runs on into the next (already paid) level of the same knob
+          const nx = s.chunkEnd > ev ? spec(kind, s.id, s.level + 1) : null;
+          if (nx && (paidTo[s.id] ?? 0) >= s.level + 1) {
+            s.level++; s.last = ev; s.levelEnd = ev + nx.time; s.doneAt = Math.min(s.levelEnd, s.chunkEnd); continue;
+          }
+        } else prog[s.id] = (prog[s.id] ?? 0) + (ev - s.last); // chunk ended mid-level: keep the progress
+        slot[kind] = null;
+        if (!startQueued(kind, ev)) { freeReason[kind] = 'visit'; addIdle(kind, ev, to, 'visit'); }
       }
     }
     // hive honey
@@ -418,6 +627,7 @@ export function run(cfg: Config): Result {
     opts.sort((a, b) => b[1] - a[1]);
     const route = opts[0]?.[0] ?? 'coins';
     const d = dayRec(Math.max(0, dayOf(t)));
+    if (route === 'honey') d.routeHoney++; else if (route === 'notes') d.routeNotes++; else d.routeCoins++;
     if (route === 'honey') giveFlower(t, y.honey, hiveTime(c) * 1);
     else if (route === 'notes') { notes += y.notes; d.earnedNotes += y.notes; }
     else { coins += y.coins; d.earnedCoins += y.coins; }
@@ -476,31 +686,12 @@ export function run(cfg: Config): Result {
       harvest(c, t, pl, key);
     }
     plantAll(t);
-    // builder
-    if (!builder) {
-      const b = desiredBuild();
-      const pumpkinReserve = !firstPumpkin && !plots.some((p) => p.main?.plant.id === 'pumpkin') ? 24 : 0; // D8 path: the pumpkin comes first
-      if (b && coins - Math.max(pumpkinReserve, replantReserve()) >= b.cost) {
-        coins -= b.cost; builder = { id: b.id, level: b.level, doneAt: t + b.time };
-        res.starts.push({ t, slot: 'build', id: b.id, level: b.level, dur: b.time, coins: b.cost, honey: 0, notes: 0 });
-        if (b.id === 'hive') res.firstReturn.hive = t + b.time;
-        if (pol.build === 'roundrobin' && b.id !== 'hive') rrBuild = (BUILD_FAVOURITES.indexOf(b.id) + 1) % BUILD_FAVOURITES.length;
-        startedThisVisit++;
-        if (b.time < 1) { completeBuild(b.id, b.level, t); builder = null; } // near-instant early plots
-      } else builderFreeReason = b ? 'coins' : buildMaxed() ? 'done' : 'gate';
-    }
-    if (!research) {
-      const r = desiredResearch();
-      if (r && honey >= r.honey && notes >= r.notes) {
-        honey -= r.honey; notes -= r.notes; research = { id: r.id, level: r.level, doneAt: t + r.time };
-        res.starts.push({ t, slot: 'research', id: r.id, level: r.level, dur: r.time, coins: 0, honey: r.honey, notes: r.notes });
-        if (res.firstReturn.almanac === null) res.firstReturn.almanac = t;
-        if (pol.research === 'roundrobin') rrResearch = (RESEARCH_FAVOURITES.indexOf(r.id) + 1) % RESEARCH_FAVOURITES.length;
-        startedThisVisit++;
-      } else researchFreeReason = !r ? (researchMaxed() ? 'done' : 'gate') : honey < r.honey && notes < r.notes ? 'both' : honey < r.honey ? 'honey' : 'notes';
-    }
-    if (res.buildsDone === null && buildMaxed() && !builder) res.buildsDone = t;
-    if (res.researchDone === null && researchMaxed() && !research) res.researchDone = t;
+    // builder and research
+    if (!slot.build) startSlot('build', t);
+    if (!slot.research) startSlot('research', t);
+    if (sessionEnd.has(t)) { placeQueue(t); buySinks(t); }
+    if (res.buildsDone === null && buildMaxed() && !slot.build) res.buildsDone = t;
+    if (res.researchDone === null && researchMaxed() && !slot.research) res.researchDone = t;
     d.coins = coins; d.honey = honey; d.notes = notes; d.plots = plotCount(); d.water = water + pond;
   };
 
@@ -527,6 +718,13 @@ export function run(cfg: Config): Result {
     if (!firstPumpkin && !plots.some((p) => p.main?.plant.id === 'pumpkin')) {
       const f = free()[0]; const o = options(plantById.get('pumpkin')!)[0];
       if (f && available(o)) f.main = plantIt(o, t, false, false);
+    }
+    // ASSUMPTION (fix, 2026-12-09 rerun): a herb whose seed step is open but that has no pot replaces a duplicate herb
+    // (or one with nothing left to learn), so late herbs (chives, dill) aren't locked out when every pot is already full.
+    const potless = PLANTS.filter((p) => p.kind === 'herb' && unlocked.has(p.id) && canSeed(p.id) && !pots.some((q) => q?.plant.id === p.id)).length;
+    for (let k = 0; k < potless; k++) {
+      const i = pots.findIndex((q) => q && q.seedDoneAt === null && (pots.filter((x) => x?.plant.id === q.plant.id).length > 1 || !nextStep(q.plant.id)));
+      if (i >= 0) pots[i] = null;
     }
     // herb pots
     for (let i = 0; i < pots.length; i++) if (!pots[i]) {
@@ -609,6 +807,10 @@ export function run(cfg: Config): Result {
   // ---------------- main loop
   let last = acts[0];
   let visitStart = -1;
+  // "every visit finds something done, something new, something to start" (audit). done = a crop harvested or a level
+  // finished since the last visit; new = a seed step learned or a milestone reached since then; start = planted/started.
+  let snapLv = 0, snapLearned = 0, snapMs = 0, visitDone = false, visitNew = false;
+  const msCount = () => Object.values(res.milestones).filter((x) => x !== null).length;
   const endT = T0 + cfg.days * DAY;
   for (const a of acts) {
     if (a > endT) break;
@@ -618,13 +820,17 @@ export function run(cfg: Config): Result {
       if (visitStart >= 0) { // close the previous visit
         const c = res.checkins[Math.max(0, dayOf(visitStart))];
         c.total++; if (!harvestedThisVisit && !startedThisVisit && !plantedThisVisit) c.nothing++;
+        if (visitNew) c.withNew++;
+        if ((visitDone || harvestedThisVisit) && visitNew && (startedThisVisit || plantedThisVisit)) c.allThree++;
       }
+      visitDone = lvDone > snapLv; visitNew = learned > snapLearned || msCount() > snapMs;
+      snapLv = lvDone; snapLearned = learned; snapMs = msCount();
       harvestedThisVisit = 0; startedThisVisit = 0; plantedThisVisit = 0; visitStart = a;
       dayRec(Math.max(0, dayOf(a)));
     }
-    const wasBuilderFree = !builder, wasResFree = !research;
+    const wasBuilderFree = !slot.build, wasResFree = !slot.research;
     act(a);
-    if (sessionStart.has(a) && ((wasBuilderFree && builderFreeReason === 'coins') || (wasResFree && ['honey', 'notes', 'both'].includes(researchFreeReason)))) {
+    if (sessionStart.has(a) && ((wasBuilderFree && freeReason.build === 'coins') || (wasResFree && ['honey', 'notes', 'both'].includes(freeReason.research)))) {
       res.checkins[Math.max(0, dayOf(a))].slotFreeUnaffordable++;
     }
     const day = dayOf(a);

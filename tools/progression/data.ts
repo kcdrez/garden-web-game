@@ -187,3 +187,22 @@ export const MILESTONES = [
 export const PACING = { day1Steps: 6, week1Steps: 25, week2Steps: 45, month1Steps: 75, seedDoneDays: [55, 65], allDoneDays: [70, 85], week1TimerHours: [4, 12] };
 // Section 6 floors.
 export const FLOORS = { grow: 0.40, water: 0.55, hive: 0.40, herbRegrow: 0.50, herbMultFloor: 0.25 };
+
+// ---- 2026-12-09 rerun: revised targets from design/progression/target-audit.md (designer + KC's answers).
+/** Milestone target days (audit): Bushes 3, Water 5, Herb pots 8, Trees 14, Wide reach ~25. */
+export const AUDIT_MILESTONE_DAYS: Record<string, number> = { bushes_vines: 3, water_plants: 5, herb_pots: 8, trees: 14, wide_reach: 25 };
+/** Casual (1/day) targets: all milestones ~30, all 37 plants ~60, seed track ~90-100. Spread band vs regular: active 1.3-1.5x, casual ~0.6x. */
+export const AUDIT_CASUAL = { milestones: 30, allPlants: 60, seedDone: [90, 100] };
+export const AUDIT_SPREAD = { active: [1.3, 1.5], casual: 0.6 };
+/** Seed track: regular ~2 months (55-65), active racers >= ~40 days. */
+export const AUDIT_SEED = { regular: [55, 65], activeRacerMin: 40 };
+
+// Late currency pulls: design/proposals/2026-12-09-queue-and-currencies.md Part 2 names them only.
+// [PLACEHOLDER: every number below is the simulator's, not the designer's] Each is an endless catalog:
+// opens on day `opensDay`, item n costs base * growth^n, bought at a visit when the stock covers it
+// after the next wanted level. Base ~ half a day of that currency's day-14 income (3/day planner run).
+export const SINKS = {
+  coins: { name: 'decorations', base: 5000, growth: 1.15, opensDay: 14 },
+  honey: { name: 'hive crafts', base: 60, growth: 1.15, opensDay: 14 },
+  notes: { name: 'garden journal', base: 60, growth: 1.15, opensDay: 14 },
+};

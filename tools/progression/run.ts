@@ -1,10 +1,12 @@
 // Runner for the progression economy model. Reproduce: npx tsx tools/progression/run.ts
 // Prints markdown tables used in design/sim/2026-12-09-progression-pacing.md.
 // Sections (default all): base | levers | rush | fixes | sens, e.g. `npx tsx tools/progression/run.ts levers`.
+// 2026-12-09 rerun (design/sim/2026-12-09-pacing-rerun.md): `rerun` = q1 | q2 | q3 | q4 | q5 | best (each also alone).
 
 import { PLANTS as CONTENT } from '../../src/game/content';
 import { PLANTS } from './data';
-import { BUILD_FAVOURITES, POLICIES, PROFILES, RESEARCH_FAVOURITES, defaultConfig, days, run, type Config, type Result } from './model';
+import { AUDIT_MILESTONE_DAYS } from './data';
+import { BUILD_FAVOURITES, POLICIES, PROFILES, RESEARCH_FAVOURITES, TAPER_PROFILES, defaultConfig, days, run, type Config, type Profile, type Result } from './model';
 
 const t0 = Date.now();
 const out: string[] = [];
@@ -33,7 +35,8 @@ const idleShare = (r: Result, which: 'build' | 'research', a: number, b: number)
   return Object.entries(tot).filter(([, v]) => v > 0.005 * span).map(([k, v]) => `${k} ${Math.round((100 * v) / span)}%`).join(', ') || 'busy';
 };
 const section = process.argv[2] ?? 'all';
-const want = (name: string) => section === 'all' || section === name;
+const RERUN = ['q1', 'q2', 'q3', 'q4', 'q5', 'best'];
+const want = (name: string) => section === 'all' || section === name || (section === 'rerun' && RERUN.includes(name));
 const runs: Result[] = [];
 const go = (cfg: Config) => { const r = run(cfg); runs.push(r); return r; };
 const d = (_r: Result, t: number | null) => days(t);
@@ -186,5 +189,120 @@ for (const [name, over] of sens) {
 
 }
 
+
+// ======================================================================= 2026-12-09 rerun
+const RP: Profile[] = [...PROFILES, ...TAPER_PROFILES];
+const short = (p: Profile) => p.name.replace('regular ', 'reg ').replace('active ', 'act ').replace('casual ', 'cas ');
+const rr = (p: Profile, pk: string, over: Partial<Config>) => go({ ...defaultConfig(p, POLICIES[pk]), days: 120, idleFirst: true, ...over });
+/** Same setting over jitter seeds 1-3 (the planner is noisy run to run); medians are taken per metric. */
+const SEEDS = [1, 2, 3];
+const rrM = (p: Profile, pk: string, over: Partial<Config>) => SEEDS.map((seed) => rr(p, pk, { seed, ...over }));
+/** Median of 3 with "never" (null) ranked last. */
+const med = (xs: (number | null)[]) => { const s = xs.map((x) => (x === null ? Infinity : x)).sort((a, b) => a - b); const m = s[Math.floor(s.length / 2)]; return m === Infinity ? null : m; };
+const idlePct = (r: Result, which: 'build' | 'research', a: number, b: number) => {
+  let tot = 0; for (let i = a; i < b && i < r.idle[which].length; i++) for (const [k, v] of Object.entries(r.idle[which][i])) if (k !== 'done') tot += v;
+  return Math.round((100 * tot) / ((b - a) * 1440));
+};
+const levelsBy = (r: Result, day: number) => r.starts.filter((x) => d(r, x.t)! < day).length;
+const dayToLevels = (r: Result, n: number) => (r.starts.length >= n ? d(r, [...r.starts].sort((a, b) => a.t - b.t)[n - 1].t) : null);
+const MS5 = ['bushes_vines', 'water_plants', 'herb_pots', 'trees', 'wide_reach'];
+const msAll = (r: Result) => (MS5.every((k) => r.milestones[k] !== null) ? Math.max(...MS5.map((k) => d(r, r.milestones[k])!)) : null);
+const msRowM = (rs: Result[]) => MS5.map((k) => f0(med(rs.map((r) => d(r, r.milestones[k]))))).join('/');
+const ratio = (a: number | null, b: number | null) => (a === null || b === null || b === 0 ? '—' : (a / b).toFixed(2));
+const refOf = (p: Profile) => (p.taper ? TAPER_PROFILES[1] : PROFILES[1]);
+const feel = (r: Result, a: number, b: number) => { const c = r.checkins.slice(a, b); const t = sum(c.map((x) => x.total)) || 1; return `${Math.round((100 * sum(c.map((x) => x.allThree))) / t)}%`; };
+const newPlantDays = (r: Result, n: number) => { const s = new Set(r.unlockTimes.map((t) => Math.floor(d(r, t)!))); let k = 0; for (let i = 0; i < n; i++) if (s.has(i)) k++; return k; };
+/** Spread vs the regular reference (3/day, or regular taper for taper profiles), same policy and settings, as speed
+ *  ratios (ref day / profile day): to start 150 of the 310 levels, and to finish the seed track. */
+const spreadCells = (over: Partial<Config>, pk: string, profs: Profile[]) => {
+  const cache = new Map<string, Result[]>();
+  const get = (p: Profile) => { if (!cache.has(p.name)) cache.set(p.name, rrM(p, pk, over)); return cache.get(p.name)!; };
+  const lv = (rs: Result[]) => med(rs.map((r) => dayToLevels(r, 150))), sd = (rs: Result[]) => med(rs.map((r) => d(r, r.seedDone)));
+  return profs.map((p) => { const r = get(p), ref = get(refOf(p)); return `${ratio(lv(ref), lv(r))} · ${ratio(sd(ref), sd(r))}`; });
+};
+const SPREAD_P = [PROFILES[0], PROFILES[3], TAPER_PROFILES[0], TAPER_PROFILES[2]];
+
+if (want('q1')) {
+  log('\n## Q1 queue: slot idle % of all time, builder | research, wk1 (d0-6) / mo2 (d30-59); levels started by d60. Numbers as drafted.');
+  log('| profile · policy | none b | none r | A b | A r | C b | C r | levels d60 none/A/C |'); log('|---|---|---|---|---|---|---|---|');
+  for (const p of RP) for (const pk of ['planner', 'racer']) {
+    const rs = (['none', 'slot', 'pin'] as const).map((q) => rr(p, pk, { queue: q }));
+    log(`| ${short(p)} · ${pk} | ${rs.map((r) => `${idlePct(r, 'build', 0, 7)}/${idlePct(r, 'build', 30, 60)} | ${idlePct(r, 'research', 0, 7)}/${idlePct(r, 'research', 30, 60)}`).join(' | ')} | ${rs.map((r) => levelsBy(r, 60)).join('/')} |`);
+  }
+  log('\nSpread vs regular (speed: day to 150 levels · seed track; ref/profile). Band: casual ~0.6, active 1.3-1.5.');
+  log(`| queue | policy | ${SPREAD_P.map(short).join(' | ')} |`); log(`|---|---|${SPREAD_P.map(() => '---').join('|')}|`);
+  for (const q of ['none', 'slot', 'pin'] as const) for (const pk of ['planner', 'racer']) log(`| ${q} | ${pk} | ${spreadCells({ queue: q }, pk, SPREAD_P).join(' | ')} |`);
+}
+
+const NEW: Partial<Config> = { seedAtHive: true, herbPotsCost: 60 };
+if (want('q2')) {
+  log(`\n## Q2 milestones with seeding at the hive + Herb pots 60/60. Median of 3 seeds: days Bushes/Water/Herb pots/Trees/Wide reach (target ${MS5.map((k) => AUDIT_MILESTONE_DAYS[k]).join('/')}); first Relative (h after start); days in month 1 with a new plant; visits with something done + new + to start (wk1, mo2; "new" = a seed step or milestone)`);
+  log('| setting | profile · policy | milestones | 1st Rel h | new-plant days /30 | feel wk1 | feel mo2 |'); log('|---|---|---|---|---|---|---|');
+  const settings: [string, Partial<Config>][] = [['drafted', {}], ['hive+hp60 x1', { ...NEW }], ['x0.6 +C', { ...NEW, milestoneMult: 0.6, queue: 'pin' }], ['x0.5 +C', { ...NEW, milestoneMult: 0.5, queue: 'pin' }], ['x0.6 no queue', { ...NEW, milestoneMult: 0.6 }], ['x0.6 +C hive 3min', { ...NEW, milestoneMult: 0.6, queue: 'pin', hiveMin: 3 }]];
+  for (const [name, over] of settings) for (const p of RP) for (const pk of ['planner', 'racer']) {
+    if (name.startsWith('x0.6 no queue') && p !== PROFILES[1]) continue;
+    if (name.endsWith('hive 3min') && p.taper) continue;
+    const rs = rrM(p, pk, over), r = rs[0];
+    const rel = r.firstReturn.firstRelative; const relH = rel === null ? '—' : ((rel - 7 * 60) / 60).toFixed(1);
+    log(`| ${name} | ${short(p)} · ${pk} | ${msRowM(rs)} | ${relH} | ${newPlantDays(r, 30)} | ${feel(r, 0, 7)} | ${feel(r, 30, 60)} |`);
+  }
+}
+
+const BEST_MS: Partial<Config> = { ...NEW, milestoneMult: 0.6, queue: 'pin' };
+if (want('q3')) {
+  log('\n## Q3 racer brakes on top of hive+hp60, x0.6, queue C: seed-track done / all plants (median of 3 seeds, days; — = not by day 120)');
+  log(`| brake | ${RP.map(short).join(' | ')} |`); log(`|---|${RP.map(() => '---').join('|')}|`);
+  const brakes: [string, Partial<Config>][] = [['none', {}], ['heir+tree x1.5', { heirHeadMult: 1.5, treeHeadMult: 1.5 }], ['heir+tree x2', { heirHeadMult: 2, treeHeadMult: 2 }], ['tree only x2', { treeHeadMult: 2 }], ['heir only x2', { heirHeadMult: 2 }]];
+  for (const [name, over] of brakes) for (const pk of ['racer', 'planner']) {
+    log(`| ${name} · ${pk} | ${RP.map((p) => { const rs = rrM(p, pk, { ...BEST_MS, ...over }); return `${f1(med(rs.map((r) => d(r, r.seedDone))))} / ${f0(med(rs.map((r) => d(r, r.allPlants))))}`; }).join(' | ')} |`);
+  }
+}
+
+if (want('q4')) {
+  log('\n## Q4 mixed level lengths (chunks): builder | research idle % wk1/mo2, levels by d30 and d60. Numbers as drafted.');
+  log('| profile · policy | plain b | plain r | chunks b | chunks r | C b | C r | chunks+C b | chunks+C r | levels d30/d60 plain · chunks · C · both |'); log('|---|---|---|---|---|---|---|---|---|---|');
+  const sets: Partial<Config>[] = [{}, { chunks: true }, { queue: 'pin' }, { chunks: true, queue: 'pin' }];
+  for (const p of RP) for (const pk of ['planner']) {
+    const rs = sets.map((o) => rr(p, pk, o));
+    log(`| ${short(p)} · ${pk} | ${rs.map((r) => `${idlePct(r, 'build', 0, 7)}/${idlePct(r, 'build', 30, 60)} | ${idlePct(r, 'research', 0, 7)}/${idlePct(r, 'research', 30, 60)}`).join(' | ')} | ${rs.map((r) => `${levelsBy(r, 30)}/${levelsBy(r, 60)}`).join(' · ')} |`);
+  }
+  log('\nSpread with chunks (speed: day to 150 levels · seed track):');
+  log(`| setting | policy | ${SPREAD_P.map(short).join(' | ')} |`); log(`|---|---|${SPREAD_P.map(() => '---').join('|')}|`);
+  for (const [name, o] of [['chunks', { chunks: true }], ['chunks+C', { chunks: true, queue: 'pin' as const }]] as [string, Partial<Config>][]) for (const pk of ['planner', 'racer']) log(`| ${name} | ${pk} | ${spreadCells(o, pk, SPREAD_P).join(' | ')} |`);
+}
+
+const BEST: Partial<Config> = { ...BEST_MS, heirHeadMult: 2, treeHeadMult: 2, hiveMin: 3 };
+if (want('q5')) {
+  log('\n## Q5 placeholder pulls (best setting): share of harvests routed coins/honey/notes by month 1-4 (pulls off -> on); sink buys d14-120 🪙/🍯/📖; stock at d90');
+  log('| profile · policy | off m1 | off m2 | off m3 | on m1 | on m2 | on m3 | on m4 | buys | stock d90 on (🪙/🍯/📖) |'); log('|---|---|---|---|---|---|---|---|---|---|');
+  const share = (r: Result, a: number, b: number) => { const s = r.daily.slice(a, b); const c = sum(s.map((x) => x.routeCoins)), h = sum(s.map((x) => x.routeHoney)), n = sum(s.map((x) => x.routeNotes)); const t = c + h + n || 1; return [c, h, n].map((x) => Math.round((100 * x) / t)).join('/'); };
+  for (const p of RP) for (const pk of ['planner', 'racer']) {
+    const off = rr(p, pk, BEST), on = rr(p, pk, { ...BEST, pulls: true });
+    const buys = ['sinkCoins', 'sinkHoney', 'sinkNotes'].map((k) => sum(on.daily.map((x) => x[k as 'sinkCoins']))).join('/');
+    const st = on.daily[90]; const stock = st ? `${f0(st.coins / 1000)}k/${f0(st.honey)}/${f0(st.notes)}` : '—';
+    log(`| ${short(p)} · ${pk} | ${share(off, 0, 30)} | ${share(off, 30, 60)} | ${share(off, 60, 90)} | ${share(on, 0, 30)} | ${share(on, 30, 60)} | ${share(on, 60, 90)} | ${share(on, 90, 120)} | ${buys} | ${stock} |`);
+  }
+}
+
+if (want('best')) {
+  log('\n## Best combined (seed at hive, hive 3 min, Herb pots 60/60, milestones x0.6, queue C, Heirloom+tree heads x2): per profile, median of 3 seeds (levels/idle/feel: seed 1)');
+  log('| profile · policy | milestones | all ms | all plants | seed done | levels d30/d60 | idle b/r mo2 | feel wk1 / mo2 |'); log('|---|---|---|---|---|---|---|---|');
+  for (const p of RP) for (const pk of ['planner', 'racer']) {
+    const rs = rrM(p, pk, BEST), r = rs[0];
+    log(`| ${short(p)} · ${pk} | ${msRowM(rs)} | ${f0(med(rs.map(msAll)))} | ${f0(med(rs.map((x) => d(x, x.allPlants))))} | ${f1(med(rs.map((x) => d(x, x.seedDone))))} | ${levelsBy(r, 30)}/${levelsBy(r, 60)} | ${idlePct(r, 'build', 30, 60)}/${idlePct(r, 'research', 30, 60)} | ${feel(r, 0, 7)} / ${feel(r, 30, 60)} |`);
+  }
+  log('\nSpread at best (speed: day to 150 levels · seed track):');
+  log(`| policy | ${SPREAD_P.map(short).join(' | ')} |`); log(`|---|${SPREAD_P.map(() => '---').join('|')}|`);
+  for (const pk of ['planner', 'racer']) log(`| ${pk} | ${spreadCells(BEST, pk, SPREAD_P).join(' | ')} |`);
+  log('\n## Sensitivity of best: all-milestones day / seed done, for cas 1/day planner · cas racer · reg 3/day planner · reg racer · act 12/day racer (seed 1)');
+  const sp: [string, Partial<Config>][] = [['best', {}], ['milestones x0.72 (+20%)', { milestoneMult: 0.72 }], ['milestones x0.48 (-20%)', { milestoneMult: 0.48 }], ['brake x1.6 (-20%)', { heirHeadMult: 1.6, treeHeadMult: 1.6 }], ['brake x2.4 (+20%)', { heirHeadMult: 2.4, treeHeadMult: 2.4 }],
+    ['all heads x1.2', { seedHeadMult: 1.2 }], ['queue A', { queue: 'slot' }], ['no queue', { queue: 'none' }], ['+ chunks', { chunks: true }], ['hive 10 min (drafted)', { hiveMin: null }], ['herb pots 300/300', { herbPotsCost: null }], ['jitter seed 2', { seed: 2 }], ['jitter seed 3', { seed: 3 }], ['2-min visits', { sessionMin: 2 }], ['level times x1.2', { timeMult: 1.2 }], ['no field 12-17', { field17: false }], ['verge jar 24h (casual fix?)', { vergeJarHours: 24 }], ['verge 24h + chunks', { vergeJarHours: 24, chunks: true }]];
+  log('| case | cas planner | cas racer | reg planner | reg racer | act racer |'); log('|---|---|---|---|---|---|');
+  for (const [name, o] of sp) {
+    const cells = ([[PROFILES[0], 'planner'], [PROFILES[0], 'racer'], [PROFILES[1], 'planner'], [PROFILES[1], 'racer'], [PROFILES[3], 'racer']] as [Profile, string][]).map(([p, pk]) => { const r = rr(p, pk, { ...BEST, ...o }); return `${f0(msAll(r))} / ${f1(d(r, r.seedDone))}`; });
+    log(`| ${name} | ${cells.join(' | ')} |`);
+  }
+}
+
 const total = Date.now() - t0;
-log(`\n[${section}] ${runs.length} runs of 90 days in ${(total / 1000).toFixed(1)} s (median run ${median(runs.map((r) => r.ms))} ms, slowest ${Math.max(...runs.map((r) => r.ms))} ms)`);
+log(`\n[${section}] ${runs.length} runs (90 days; rerun sections 120) in ${(total / 1000).toFixed(1)} s (median run ${median(runs.map((r) => r.ms))} ms, slowest ${Math.max(...runs.map((r) => r.ms))} ms)`);
