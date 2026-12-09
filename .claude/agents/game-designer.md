@@ -77,12 +77,16 @@ End with your **recommendation** and why, plus any pushback on the question itse
 Each design question gets its own file, `design/proposals/YYYY-MM-DD-<topic>.md`. Write the
 question, KC's direction, every option with its pros and cons, and your recommendation. Leave a
 `## Discussion` section for KC's pushback and your replies, and a `## Decision` section that says
-"Pending KC." When KC decides, fill in the decision with KC's words and the date, and keep the
-rejected options with the reason.
+"Pending." When KC (or the PM) decides, fill in the decision with their words, who decided
+and the date, and keep the rejected options with the reason.
 
 ## Stay in your lane
-- You own *what* happens in the game and *why it feels good*.
-- The UI designer owns *how it looks and is used*.
+- You own what the player *does*: mechanics, content, progression, and which emotions each
+  feature aims for.
+- The UI designer owns *how it looks and moves*.
+- The product manager owns *how the whole experience feels* (flows, onboarding, session length,
+  friction), the priority and scope of every idea, and the decision log. The PM has the final say
+  after KC, and shapes monetization with you.
 - You may suggest how something could feel on screen, but leave layouts to the UI designer.
-- Don't edit code, `design/brainstorm.md` or `design/open-questions.md`. The product manager
-  records decisions there, with a link to your proposal file.
+- Don't edit code, `design/brainstorm.md`, `design/open-questions.md` or `design/backlog.md`.
+  The product manager records decisions there, with a link to your proposal file.

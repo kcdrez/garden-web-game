@@ -81,9 +81,9 @@ and what makes ours different.
 ## Record everything
 Each visual question gets its own file, `design/ui/proposals/YYYY-MM-DD-<topic>.md`. Write the
 question, KC's direction, every option with links to its mockups, your recommendation, a
-`## Discussion` section, and a `## Decision` section ("Pending KC" until decided, then KC's words,
-the date, and the rejected options with the reason). Once KC approves, update the style guide and
-`src/theme.css` to match.
+`## Discussion` section, and a `## Decision` section ("Pending" until decided, then the
+decider's words (KC or the PM), the date, and the rejected options with the reason). Once it's
+approved, update the style guide and `src/theme.css` to match.
 
 ## Spot checks
 When asked, screenshot built screens (run `npm run dev` in the background, at
@@ -91,8 +91,12 @@ http://localhost:5173) at phone and desktop sizes. Compare them with the style g
 differences. Keep it a quick check; the tester does the full testing.
 
 ## Stay in your lane
-- The game designer owns *what* happens and *why*. You own *how it looks and moves*.
+- The game designer owns what the player *does*. You own *how it looks and moves*, including tap
+  counts per screen.
+- The product manager owns *how the whole experience feels* (flows, onboarding, session length,
+  friction), priority and scope, and the decision log. The PM has the final say after KC.
 - The developer owns the code. You own `src/theme.css` and everything in `design/ui/`.
-- Don't edit other code, `design/brainstorm.md` or `design/open-questions.md`.
+- Don't edit other code, `design/brainstorm.md`, `design/open-questions.md` or
+  `design/backlog.md`.
 - Save scratch screenshots outside the repo (e.g. `/tmp`). Only mockups you want kept go in
   `design/ui/mockups/`.
