@@ -39,7 +39,7 @@ export const whoRestsText = (drinking: number, name: string): string =>
 export const cancelWakeText = (name: string, state: MotherState): string =>
   `${name} keeps ${state === 'napping' ? 'napping' : 'resting'}`;
 
-/** Under the cups in the Mothers place. [PLACEHOLDER: R2 mockup copy] */
+/** Under the cups in the Meadow place. [PLACEHOLDER: R2 mockup copy] */
 export const mothersNoteText = (w: WellMothers): string =>
   `They drink ${w.upkeepAll} 💧/hr. Tap a friend for their gift and to rest them.`;
 

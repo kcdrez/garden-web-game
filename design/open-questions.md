@@ -308,6 +308,30 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 - **P4:** no board game carryover in slice 1 [PLACEHOLDER: #11; plant personalities could be a
   slice 2 experiment].
 
+**UI copy and small choices the developer filled in (2026-12-09, runs A and B; the UI designer's copy pass decides):**
+- **P5 (run A):** callout sublines ("Sell a harvest to earn them", "Wait for it to fill", "Study it
+  in the Almanac"), `src/ui/actions/nudges.ts` [PLACEHOLDER: copy].
+- **P6 (run A):** the note under the Meadow's cups ("They drink 5 💧/hr. Tap a friend for their gift
+  and to rest them."), `src/ui/mothers/labels.ts` [PLACEHOLDER: R2 mockup copy].
+- **P7 (run A):** 🔁 for a fruit plant's regrow time on the recipe strip, `src/ui/garden/recipe.ts`
+  [PLACEHOLDER: icon].
+- **P8 (run A):** herb recipe stickers: an herb's outcome is its pick (🪙) plus its help as a sticker
+  ("nearby plots grow 1.5× faster"), and a 🪴 pot-price sticker on the input side [PLACEHOLDER: stickers].
+- **P9 (run B):** the one guide line when a plot first has a new choice ("New: now you can keep one
+  as a friend.", "New: flowers can go to the bees for 🍯 honey.", "New: any harvest can go into the
+  Almanac as 📖 notes."), `src/ui/garden/labels.ts` [PLACEHOLDER: copy].
+- **P10 (run B):** the "next" seed shows its price (not the mockup's "soon"), so it reads as a goal
+  [PLACEHOLDER: KC's "goal" vs R2's "soon"].
+- **P11 (run B):** the naming step: "💛 What's their name?" + a text field + **💛 Stay**; rename is a
+  "✏️ Rename Pip" link in the friend's details; names up to 24 characters; the text field style is
+  built from control tokens (the style guide has no text field yet) [PLACEHOLDER: copy, look, length].
+- **P12 (run B):** the suggested-name list without names that read as girls' names (Clementine,
+  Rosie, Poppy, Tilly, Hazel, Olive → Acorn, Pickle, Moss, Teacup, Thimble, Puddle) [PLACEHOLDER: list].
+- **P13 (run B):** gift size `[0.8 h]` of well flow, `[12]` 🪙 per 💧, 7 portions + ½ per petal;
+  Generous ×`[1.15]` value and Eager ×`[0.85]` grow time stored but not applied (line seeds aren't
+  built); garden name default "My Garden"; ↩ Return as a small button beside the recipe strip;
+  🌳 for Put down roots and the ready corner pill [PLACEHOLDER: numbers, icon, placement].
+
 ## Open (onboarding, 2026-12-08)
 12. ~~Starter plant~~ → decided 2026-12-08: no special starter. The radish is the regular 1-coin
     seed; you start with one. Rejected: a special unbuyable starter (an extra special case).
