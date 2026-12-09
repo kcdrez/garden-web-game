@@ -83,6 +83,8 @@ export interface NameActions {
   renameGarden(name: string): boolean;
   /** Rename the friend on this plot; false (with the reason shown) if the name was empty. */
   renameFriend(plot: number, name: string): boolean;
+  /** Rename a Rooted friend in the Meadow; false (with the reason shown) if the name was empty. */
+  renameMother(index: number, name: string): boolean;
 }
 
 export interface DetailsActions {

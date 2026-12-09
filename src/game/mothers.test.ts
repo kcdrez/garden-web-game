@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, FRIENDS, HOUR, PLANTS } from './content';
 import { letItStay } from './friends';
 import { giftStatus } from './gifts';
-import { collectMotherGift, graduate } from './mothers';
+import { collectMotherGift, graduate, renameMother } from './mothers';
 import { type GameState } from './state';
 import { COLOUR, GIFT_MS, P, PACE, RADISH_READY_MS, T0, ok, seq, states, withFriend, withMothers } from './testing';
 import { waterAt } from './well';
@@ -85,5 +85,15 @@ describe('graduating into the well', () => {
     expect(g.mothers![0].upkeep).toBe(60);
     expect(states(g, readyAt)).toBe('napping');
     expect(waterAt(g, readyAt + HOUR).amount).toBe(waterAt(s, readyAt + HOUR).amount);
+  });
+});
+
+describe('renaming a Rooted friend (KC #27)', () => {
+  it('can be renamed any time; an empty name or no one there is refused', () => {
+    const s = withMothers(2);
+    const renamed = ok(renameMother(s, 1, ' Juniper '));
+    expect(renamed.mothers!.map((m) => m.name)).toEqual(['M0', 'Juniper']);
+    expect(renameMother(s, 1, ' ')).toEqual({ ok: false, error: 'Your friend needs a name.' });
+    expect(renameMother(s, 2, 'Juniper')).toEqual({ ok: false, error: 'No one there.' });
   });
 });

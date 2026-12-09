@@ -6,7 +6,6 @@ import { MoreInfo } from '../common/MoreInfo';
 import { DetailsHead } from '../details/DetailsHead';
 import { GiftBox } from '../gifts/GiftBox';
 import { PlantFace } from '../PlantFace';
-import { FriendName } from './FriendName';
 import { GiftDetailsView } from './GiftDetailsView';
 import { NextStep } from './NextStep';
 import { PetalBox } from './PetalBox';
@@ -15,7 +14,7 @@ import { NextStage } from './NextStage';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
-/** A friend's details (popover beside her plot): her next stage or step, her gift, her petal, and More info. */
+/** A friend's details (popover beside her plot): ✏️ her name, her next stage or step, her gift, her petal, and More info. */
 export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
   const plot = s.plots[index];
   const friend = plot?.friend;
@@ -26,7 +25,8 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
   return (
     <>
       <DetailsHead tone="friend" title={friend.name} sub={friendSubline(friend, plot.plant, stage)}
-        face={<PlantFace plant={plot.plant} colour={plot.colour} stage="grown" />} />
+        face={<PlantFace plant={plot.plant} colour={plot.colour} stage="grown" />}
+        rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
         {stage.kind === 'ready' && <p className="say" data-role="stage" data-stage="ready">{READY_LINE}</p>}
         {stage.kind === 'ready' && <NextStep {...her} />}
@@ -34,7 +34,6 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
         <GiftBox gift={gift} name={friend.name} label={giftLabel(oddsPercent(giftOdds(friend)))} onCollect={() => actions.collectGift(index)}
           data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
         <PetalBox {...her} friend={friend} />
-        <FriendName name={friend.name} index={index} actions={actions} />
         <MoreInfo action="friend-details" role="gift-details">
           <GiftDetailsView d={giftDetails(friend)} />
           <span>{perkText(friend)}</span>

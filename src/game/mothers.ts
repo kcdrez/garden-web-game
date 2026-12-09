@@ -10,6 +10,7 @@ import { giftStatus, takeGift, type Gift, type GiftStatus } from './gifts';
 import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor, wellBatch } from './well';
 import { settle } from './settle';
+import { cleanName } from './names';
 
 /**
  * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
@@ -92,4 +93,15 @@ export function collectMotherGift(state: GameState, index: number, now: number, 
   const mothers = s.mothers!.slice();
   mothers[index] = { ...rest, gift: { ...taken.gift, startedAt: now } };
   return { ok: true, state: { ...changeMothers(s, now, mothers), ...taken.wallet } };
+}
+
+/** Rename a Rooted friend (any time; it's free, like a friend on a plot, KC #27). */
+export function renameMother(s: GameState, index: number, typed: string): Result {
+  const mother = s.mothers?.[index];
+  if (!mother) return { ok: false, error: 'No one there.' };
+  const name = cleanName(typed);
+  if (!name) return { ok: false, error: 'Your friend needs a name.' };
+  const mothers = s.mothers!.slice();
+  mothers[index] = { ...mother, name };
+  return { ok: true, state: { ...s, mothers } };
 }

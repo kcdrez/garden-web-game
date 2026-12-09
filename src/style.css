@@ -408,6 +408,12 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 .details-hero { width: var(--icon-hero); height: var(--icon-hero); flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
 .details-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; }
 .details-title:focus { outline: none; }
+.details-head-text { min-width: 0; }
+.details-head-text .name-field { margin-bottom: var(--space-2); }
+/* The name and its ✏️ (KC #27). [Not in the style guide yet: the pencil uses the ✕'s 44px hit area, borderless.] */
+.details-title-row { display: flex; align-items: center; gap: var(--space-1); }
+button.details-rename { flex: none; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none; font-size: var(--text-md); }
+button.details-rename:hover:not(:disabled) { background: none; }
 .details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
 .details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: var(--text-lg); font-weight: 800; box-shadow: none; }
 .details-body { padding: var(--space-5) 14px 0; display: flex; flex-direction: column; gap: var(--space-5); }

@@ -25,7 +25,8 @@ export function MotherDetails({ s, now, actions, index }: MotherDetailsProps) {
   };
   return (
     <>
-      <DetailsHead tone="friend" title={m.name} sub={motherSubline(m, states[index])} face={<MotherFace m={m} />} />
+      <DetailsHead tone="friend" title={m.name} sub={motherSubline(m, states[index])} face={<MotherFace m={m} />}
+        rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />
       <div className="details-body">
         {choosing ? (
           <WhoRests s={s} states={states} waking={index} now={now} onPick={pick} onCancel={() => setChoosing(false)} />
