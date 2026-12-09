@@ -433,11 +433,19 @@ export interface PersonalityDef {
   perk: string;
   /** Gift odds: base weights (sum 100) for 🪙 / 🍯 / 📖. */
   odds: Record<Currency, number>;
+  /**
+   * Her perk on her line's crops (plan step 6, not built yet: no rule reads these). `growTime`:
+   * they grow in this share of the time; `value`: they're worth this many times as much.
+   */
+  bonus: { growTime?: number; value?: number };
 }
-/** Rolled 50/50 when a plant is asked to stay. [PLACEHOLDER: odds from the B+ proposal] */
+/**
+ * Rolled 50/50 when a plant is asked to stay. [PLACEHOLDER: odds from the B+ proposal; bonuses
+ * from round 14b V5b with Generous ×1.15 (KC, R14 Q1, 2026-12-09)]
+ */
 export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
-  eager: { name: 'Eager', perk: 'grows faster', odds: { coins: 50, honey: 40, notes: 10 } },
-  generous: { name: 'Generous', perk: 'bigger harvest', odds: { coins: 34, honey: 33, notes: 33 } },
+  eager: { name: 'Eager', perk: 'grows faster', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
+  generous: { name: 'Generous', perk: 'bigger harvest', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 
