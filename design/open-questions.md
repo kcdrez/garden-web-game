@@ -223,6 +223,15 @@ Everything below is committed and pushed (to `main`). Where things stand:
     (thematically odd); either/or building forks; v3 as written.
   - Open: seeding cost `[PLACEHOLDER: probably no honey, confirm by simulation]`; crosses in solo
     (likely social only).
+  - **Where new plants come from (game designer, delegated by KC, 2026-12-09):** every new plant
+    comes from exactly one place: a parent plant's Relative step on the seed track. Research
+    milestones open *categories* (🌱 Soil: bushes & vines, then trees; 💧 Water: water plants;
+    🌿 Herbs: herb pots), never single plants. A Relative whose category is still closed shows
+    locked on the parent's packet until the milestone. Why: one source, so no "research it or seed
+    it?" confusion; plants stay the garden's own progress (plants = what, research = how well +
+    systems); milestones keep the big "a new kind of plant" moments; the lock is visible on the
+    packet, not a lookup. Rejected: plants only from the seed track with no gates (trees on day 1);
+    milestones that also hand out plants (two sources). Full tree: `design/progression/tech-tree.md`.
 - **D30: UI direction is Option D "Storybook hybrid" (KC, 2026-12-09).** B's storybook look (KC:
   "the most cozy feeling... feels like an actual garden or farm") on A's phone layout: top bar
   with slot chips, thumb dock (Harvest to + seed tray), 4-tab bar (Garden · Yard · Almanac ·
