@@ -1,12 +1,14 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
+import { GARDEN, PERSONALITIES, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
+import { canBefriend, giftLabel, giftOdds, giftStatus } from '../game/friends';
 import {
   areaOpen, CORNER_COLUMNS, CORNERS, cornerTiles, harvestValue, hasResearched, herbFullAt, herbHelp, hiveCapacity,
   honeyAt, isBuilding, notesValue, almanacOpen, plotBuildStatus, plotStatus, seedUnlocked, tileStatus, waterAt, waterCostAt,
+  type Friend,
   type GameState,
 } from '../game/state';
 import type { Actions, UiState } from './App';
-import { formatDuration, herbText, isFlower } from './format';
+import { CURRENCY_EMOJI, formatDuration, herbText, isFlower } from './format';
 import { hasPlantArt, PlantArt } from './PlantArt';
 
 type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
@@ -119,6 +121,7 @@ export function Garden({ s, now, ui, actions }: Props) {
         })}
       </div>
       <PotInfo s={s} now={now} ui={ui} actions={actions} />
+      <FriendInfo s={s} now={now} ui={ui} actions={actions} />
     </section>
   );
 }
@@ -144,13 +147,66 @@ function PotInfo({ s, now, ui, actions }: Props) {
   );
 }
 
+/** Her gift at a glance: while ripening, what it tends to be; once ripe, what it is (tap to collect). */
+function GiftChip({ s, now, actions, index, friend }: Props & { index: number; friend: Friend }) {
+  const gift = giftStatus(s.plots[index]!, friend, now);
+  if (gift.kind === 'ripe') {
+    return (
+      <button className="gift-chip ripe" data-action="collect-gift" data-plot={index} onClick={() => actions.collectGift(index)}>
+        {CURRENCY_EMOJI[gift.currency]} ×{gift.amount}
+      </button>
+    );
+  }
+  return <span className="gift-chip">🎁 {giftLabel(giftOdds(friend))}</span>;
+}
+
+/** The tapped friend's card, under the garden (like the pot's): name, personality, her gift. */
+function FriendInfo({ s, now, ui, actions }: Props) {
+  if (ui.selectedFriend === null) return null;
+  const index = ui.selectedFriend;
+  const plot = s.plots[index];
+  const friend = plot?.friend;
+  if (!plot || !friend) return null;
+  const personality = PERSONALITIES[friend.personality];
+  const gift = giftStatus(plot, friend, now);
+  return (
+    <p className="pot-info friend-info">
+      <strong>💛 {friend.name}</strong> · {personality.name} {PLANTS[plot.plant].name.toLowerCase()} · {personality.perk} ·{' '}
+      {gift.kind === 'ripe' ? 'a gift for you:' : `next gift in ${formatDuration(gift.remainingMs)}:`}
+      <GiftChip s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
+      <button data-action="close-friend" title="Close" onClick={() => actions.selectFriend(null)}>✕</button>
+    </p>
+  );
+}
+
+/** A plant that stayed: her art, name and personality, and her gift. Tap her for her card (it shows the time left). */
+function FriendTile({ s, now, ui, actions, index, t }: Props & { index: number; t: string }) {
+  const plot = s.plots[index]!;
+  const friend = plot.friend!;
+  const gift = giftStatus(plot, friend, now);
+  const selected = ui.selectedFriend === index ? ' selected' : '';
+  const art = plot.colour && hasPlantArt(plot.plant) ? <PlantArt plant={plot.plant} colour={plot.colour} stage="grown" /> : PLANTS[plot.plant].emoji;
+  return (
+    <div className={`plot friend${gift.kind === 'ripe' ? ' ready' : ''}${selected}${t}`}>
+      <button className="friend-face" data-action="friend" data-plot={index} onClick={() => actions.selectFriend(index)}>
+        <span className={`plot-icon${gift.kind === 'ripe' ? ' bounce' : ''}`}>{art}</span>
+        <span className="plot-label">{friend.name}</span>
+        <span className="friend-personality">{PERSONALITIES[friend.personality].name}</span>
+      </button>
+      <GiftChip s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
+    </div>
+  );
+}
+
 function Tile(props: Props & { index: number; touched: boolean }) {
   const { s, index, touched } = props;
   const t = touched ? ' touched' : '';
   return s.owned[index] ? <PlotTile {...props} t={t} /> : <LockedTile {...props} t={t} />;
 }
 
-function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t: string }) {
+function PlotTile(props: Props & { index: number; t: string }) {
+  if (props.s.plots[props.index]?.friend) return <FriendTile {...props} />;
+  const { s, now, ui, actions, index, t } = props;
   const status = tileStatus(s, index, now);
   const digUp = <button className="dig-up" data-action="remove" data-plot={index} title="Dig up" onClick={() => actions.removePlant(index)}>✕</button>;
   // Mint next to a flower: more honey (shown on the plot and in the honey button).
@@ -210,6 +266,7 @@ function PlotTile({ s, now, ui, actions, index, t }: Props & { index: number; t:
               </button>
             )}
             {almanacOpen(s) && <button data-action="harvest" data-use="notes" data-plot={index} data-tip="To the Almanac: notes for research" onClick={() => actions.harvest(index, 'notes')}>+{notesValue(def.id)} 📖</button>}
+            {canBefriend(s, index, now) && <button data-action="let-it-stay" data-plot={index} data-tip="Keep her as a friend: a name, a personality, and gifts" onClick={() => actions.letItStay(index)}>💛 Let it stay</button>}
           </span>
         </div>
       );

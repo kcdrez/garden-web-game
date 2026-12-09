@@ -5,9 +5,10 @@ import {
   removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
   type GameState, type Result,
 } from '../game/state';
+import { collectGift, giftStatus, letItStay } from '../game/friends';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
 import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
-import { formatDuration } from './format';
+import { CURRENCY_EMOJI, formatDuration } from './format';
 import { Garden } from './Garden';
 import { Panels, type Tab } from './Panels';
 
@@ -24,6 +25,10 @@ export interface Actions {
   pickHerb(use: 'sell' | 'notes'): void;
   removeHerb(): void;
   closePot(): void;
+  letItStay(plot: number): void;
+  /** Tap a friend: her card shows under the garden (tap again or ✕ to close). */
+  selectFriend(plot: number | null): void;
+  collectGift(plot: number): void;
   buy(id: PlantId): void;
   returnSeed(id: PlantId): void;
   research(id: ResearchId): void;
@@ -38,6 +43,8 @@ export interface UiState {
   kind: PlantKind;
   /** The herb pot you tapped (its plots light up and its buttons show under the garden), or null. */
   selectedPot: number | null;
+  /** The friend plot you tapped (her card shows under the garden), or null. */
+  selectedFriend: number | null;
   tab: Tab;
 }
 
@@ -50,6 +57,7 @@ export function App() {
     selectedSeed: 'radish',
     kind: 'veggie',
     selectedPot: null,
+    selectedFriend: null,
     tab: (localStorage.getItem('garden.tab') as Tab | null) ?? 'well',
   }));
   const [devOpen, setDevOpen] = useState(() => localStorage.getItem('garden.devOpen') === '1');
@@ -140,7 +148,7 @@ export function App() {
       const pot = game.pots[corner];
       // An empty pot plants the selected herb; otherwise tapping selects the pot (its buttons show under the garden).
       if (pot && !pot.herb && PLANTS[ui.selectedSeed].kind === 'herb') apply((g, t) => plantHerb(g, corner, ui.selectedSeed, t), '');
-      patchUi({ selectedPot: ui.selectedPot === corner && pot?.herb ? null : corner });
+      patchUi({ selectedPot: ui.selectedPot === corner && pot?.herb ? null : corner, selectedFriend: null });
     },
     pickHerb: (use) => {
       if (ui.selectedPot === null) return;
@@ -157,6 +165,22 @@ export function App() {
       apply((g, t) => removeHerb(g, corner, t), `Dug up the ${PLANTS[herb.plant].name}.`);
     },
     closePot: () => patchUi({ selectedPot: null }),
+    // ---------- B+ friends ----------
+    letItStay: (plot) => {
+      const p = game.plots[plot];
+      if (!p || !confirm(`Let this ${PLANTS[p.plant].name} stay? She becomes a friend and gives gifts, but can't be harvested any more.`)) return;
+      const t = gameNow();
+      const r = letItStay(game, plot, t, pace);
+      const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
+      if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '')) patchUi({ selectedFriend: plot, selectedPot: null });
+    },
+    selectFriend: (plot) => patchUi({ selectedFriend: plot === ui.selectedFriend ? null : plot, selectedPot: null }),
+    collectGift: (plot) => {
+      const p = game.plots[plot];
+      const t = gameNow();
+      const g = p?.friend ? giftStatus(p, p.friend, t) : null;
+      apply((st, at) => collectGift(st, plot, at, pace), g?.kind === 'ripe' ? `+${g.amount} ${CURRENCY_EMOJI[g.currency]} from ${p!.friend!.name}` : '');
+    },
     // ---------- Panels ----------
     buy: (id) => {
       apply((g, t) => buySeed(g, id, t), `Bought a ${PLANTS[id].name} seed.`);
@@ -203,7 +227,7 @@ export function App() {
     setNow(t);
     lastWater.current = null;
     setSpeedUi(getSpeed());
-    patchUi({ selectedSeed: 'radish', selectedPot: null });
+    patchUi({ selectedSeed: 'radish', selectedPot: null, selectedFriend: null });
     say('Fresh garden!');
   };
 

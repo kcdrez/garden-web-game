@@ -1,4 +1,4 @@
-import { PLANTS, type PlantDef, type PlantId } from '../game/content';
+import { PLANTS, type Currency, type PlantDef, type PlantId } from '../game/content';
 
 export function formatDuration(ms: number): string {
   const s = Math.ceil(ms / 1000);
@@ -20,3 +20,5 @@ export function herbText(def: PlantDef): string {
   if (h.honey) return `nearby flowers give ${h.honey}× honey`;
   return '';
 }
+
+export const CURRENCY_EMOJI: Record<Currency, string> = { coins: '🪙', honey: '🍯', notes: '📖' };

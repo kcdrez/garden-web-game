@@ -287,3 +287,24 @@ button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--sha
 .plant-art .art-body { fill: var(--plant-tint); }
 .plant-art .art-leaf path { fill: var(--color-primary); }
 .plant-art .art-stem { fill: var(--color-wood); }
+
+/* ---------- B+ friends: a plant that stayed (plain until the D30 pass) ---------- */
+/* Her face is the tap target for her card: no sticker, it reads as part of the plot. */
+.friend-face {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  background: none; border: none; box-shadow: none; padding: 0; color: inherit;
+}
+.friend-face:hover:not(:disabled) { background: none; }
+.friend-personality { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 700; }
+.plot.friend.selected { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+/* Ripening: a quiet pill with her label. Ripe: a sticker button with what it holds. */
+.gift-chip {
+  border-radius: var(--radius-pill); padding: 0 var(--space-3); white-space: nowrap;
+  font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800;
+  background: var(--color-surface-sunken); color: var(--color-text); border: var(--border-hair);
+}
+button.gift-chip.ripe { background: var(--color-accent-soft); font-size: var(--text-sm); line-height: var(--leading-sm); padding: var(--space-1) var(--space-4); box-shadow: var(--lift-sm); }
+.friend-info .gift-chip { font-size: var(--text-sm); }
+/* A friend's tile holds more than a crop's: tighter spacing, and a long label wraps inside it. */
+.plot.friend { gap: var(--space-1); }
+.plot.friend .gift-chip { max-width: 100%; white-space: normal; text-align: center; }
