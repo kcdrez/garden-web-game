@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { PLANTS, WELL_LEVELS } from './content';
+import { buySeed, sellSeed } from './seeds';
+import { newGame } from './state';
+import { T0, ok, rich } from './testing';
+
+/** A plant too big for the starting well that the shop sells from the start (so the capacity check is what refuses it). */
+const tooBigBuyable = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity && p.unlock === 'start');
+
+describe('seeds', () => {
+  it('sells radish seeds for 1 coin', () => {
+    expect(PLANTS.radish.seedPrice).toBe(1);
+    expect(ok(buySeed(rich(newGame(T0)), 'radish', T0)).seeds.radish).toBe(2);
+  });
+
+  it('buys seeds with coins', () => {
+    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
+    expect(s.seeds.sunflower).toBe(1);
+    expect(buySeed({ ...s, coins: 0 }, 'sunflower', T0).ok).toBe(false);
+  });
+
+  it('returns an unplanted seed at full price', () => {
+    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
+    s = ok(sellSeed(s, 'sunflower', T0));
+    expect(s.coins).toBe(1000);
+    expect(s.seeds.sunflower).toBe(0);
+    expect(sellSeed(s, 'sunflower', T0).ok).toBe(false);
+  });
+});
+
+describe('capacity gate at the shop', () => {
+  it.skipIf(!tooBigBuyable)("won't sell a seed the well can't hold", () => {
+    const r = buySeed(rich(newGame(T0)), tooBigBuyable!.id, T0);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toMatch(/only holds/);
+  });
+});

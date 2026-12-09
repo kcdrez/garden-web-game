@@ -1,14 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
 import { canBefriend } from '../game/friends';
-import {
-  areaOpen, harvestValue, hasResearched, hiveCapacity, isBuilding, notesValue, almanacOpen, plotBuildStatus,
-  seedUnlocked, tileStatus, type GameState,
-} from '../game/state';
+import { areaOpen, harvestValue, hiveCapacity, isBuilding, notesValue, plotBuildStatus, tileStatus, type GameState } from '../game/state';
 import { CORNER_COLUMNS, CORNERS, cornerTiles } from '../game/corners';
 import { herbFullAt, herbHelp, honeyAt, waterCostAt } from '../game/herbs';
 import { plotStatus } from '../game/growth';
 import { waterAt } from '../game/well';
+import { hasResearched, almanacOpen } from '../game/research';
+import { seedUnlocked } from '../game/seeds';
 import type { Actions, UiState } from './App';
 import { formatDuration, herbText, isFlower } from './format';
 import { FriendInfo, FriendTile } from './Friends';

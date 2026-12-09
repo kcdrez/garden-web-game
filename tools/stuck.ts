@@ -4,10 +4,11 @@
 
 import { PLANTS, PLANT_IDS, RESEARCH_IDS } from '../src/game/content';
 import {
-  ownedPlots, startResearch, buildHive, buySeed, harvest, isStuck, newGame, plant, removePlant, sellSeed, unlockPlot,
-  type GameState, type Result,
+  ownedPlots, buildHive, harvest, isStuck, newGame, plant, removePlant, unlockPlot, type GameState, type Result,
 } from '../src/game/state';
 import { upgradeWell } from '../src/game/well';
+import { startResearch } from '../src/game/research';
+import { buySeed, sellSeed } from '../src/game/seeds';
 
 const RUNS = Number(process.argv[2] ?? 5000);
 const ACTIONS = 150;

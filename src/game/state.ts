@@ -14,8 +14,6 @@ import {
   GARDEN,
   POT,
   PLOT_UNLOCKS,
-  RESEARCH,
-  RESEARCH_IDS,
   START,
   BATCH_LEVELS,
   researchName,
@@ -30,6 +28,8 @@ import { syncPauses } from './drinking';
 import { CORNERS, cornerTiles } from './corners';
 import { growthAt, plotStatus, type Plot } from './growth';
 import { honeyAt, plotBoost, waterCostAt } from './herbs';
+import { almanacOpen, hasResearched, researchDoneAt } from './research';
+import { buySeed, seedUnlocked } from './seeds';
 import { rebaseWater, tankBatch, waterFor, wellBatch, wellUpgradeDoneAt } from './well';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
@@ -176,19 +176,8 @@ function runHive(s: GameState, upTo: number): GameState {
   return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, extra, since: queue.length ? since : upTo } };
 }
 
-export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
-/** Can this seed be bought yet? */
-export function seedUnlocked(s: GameState, id: PlantId): boolean {
-  const u = PLANTS[id].unlock;
-  return u === 'start' || (u !== 'almanac' && hasResearched(s, u));
-}
 export const hiveCapacity = (s: GameState) =>
   (hasResearched(s, 'bees2') ? HIVE.roomyCapacity : HIVE.capacity) + (hasResearched(s, 'bees5') ? 1 : 0);
-/**
- * The Almanac opens when the beehive is built (KC, 2026-12-08): every level costs honey, so it
- * comes with the bees. Until then a harvest can't go to notes.
- */
-export const almanacOpen = (s: GameState) => s.hive.built;
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 function syncMothers(s: GameState, at: number): GameState {
   if (!s.mothers?.length) return s;
@@ -211,52 +200,6 @@ export const hiveMsFor = (s: GameState, id: PlantId) =>
 export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
 /** The first locked tile you could unlock, or -1. */
 const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
-
-export function researchDoneAt(state: GameState): number | null {
-  const c = state.research.current;
-  return c ? c.startedAt + RESEARCH[c.id].durationMs : null;
-}
-
-export type ResearchItemStatus = 'done' | 'researching' | 'available' | 'locked';
-
-export interface ResearchView {
-  current: { id: ResearchId; remainingMs: number; progress: number } | null;
-  items: { id: ResearchId; status: ResearchItemStatus }[];
-}
-
-export function researchStatus(state: GameState, now: number): ResearchView {
-  const s = settle(state, now);
-  const c = s.research.current;
-  const doneAt = researchDoneAt(s);
-  return {
-    current: c && doneAt !== null ? { id: c.id, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / RESEARCH[c.id].durationMs } : null,
-    items: RESEARCH_IDS.map((id) => ({
-      id,
-      status: hasResearched(s, id)
-        ? 'done'
-        : c?.id === id
-          ? 'researching'
-          : RESEARCH[id].after.every((a) => hasResearched(s, a))
-            ? 'available'
-            : 'locked',
-    })),
-  };
-}
-
-export function startResearch(state: GameState, id: ResearchId, now: number): Result {
-  const s = settle(state, now);
-  const def = RESEARCH[id];
-  const item = researchStatus(s, now).items.find((i) => i.id === id)!;
-  if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
-  if (item.status === 'done') return { ok: false, error: 'Already researched.' };
-  if (s.research.current) return { ok: false, error: 'Already researching something.' };
-  if (item.status === 'locked') {
-    return { ok: false, error: `Study ${def.after.filter((a) => !hasResearched(s, a)).map(researchName).join(' and ')} first.` };
-  }
-  if (s.honey < def.cost) return { ok: false, error: 'Not enough honey.' };
-  if (s.notes < def.notes) return { ok: false, error: 'Not enough notes.' };
-  return { ok: true, state: { ...s, honey: s.honey - def.cost, notes: s.notes - def.notes, research: { ...s.research, current: { id, startedAt: now } } } };
-}
 
 export function hiveBuildDoneAt(state: GameState): number | null {
   return state.hive.buildStartedAt === null ? null : state.hive.buildStartedAt + HIVE.buildMs;
@@ -532,24 +475,6 @@ export function harvestValue(plantId: PlantId): number {
   return PLANTS[plantId].sellPrice;
 }
 
-export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
-  const s = settle(state, now);
-  const def = PLANTS[plantId];
-  if (!seedUnlocked(s, plantId)) {
-    return { ok: false, error: def.unlock === 'almanac' ? 'Coming in a later Almanac chapter.' : `Study ${researchName(def.unlock as ResearchId)} first.` };
-  }
-  const capacity = WELL_LEVELS[s.well.level].capacity;
-  if (def.waterCost > capacity) {
-    return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${capacity}.` };
-  }
-  if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough coins.' };
-  return {
-    ok: true,
-    state: { ...s, coins: s.coins - def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] + 1 } },
-  };
-}
-
-/** Undo a seed purchase: return an unplanted seed to the shop at full price. */
 /** Dig up a fruit plant to free its plot. Nothing comes back (it can't be undone). */
 export function removePlant(state: GameState, plotIndex: number, now: number): Result {
   const s = settle(state, now);
@@ -568,16 +493,6 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const after = { ...s, plots, seeds };
   if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
   return { ok: true, state: after };
-}
-
-export function sellSeed(state: GameState, plantId: PlantId, now: number): Result {
-  const s = settle(state, now);
-  const def = PLANTS[plantId];
-  if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds to return.` };
-  return {
-    ok: true,
-    state: { ...s, coins: s.coins + def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },
-  };
 }
 
 /**

@@ -2,7 +2,7 @@
 
 import { GARDEN, PLANTS, WELL_LEVELS, type PlantDef } from './content';
 import type { Rng } from './colour';
-import { newGame, type GameState, type Result } from './state';
+import { harvest, newGame, type GameState, type Result } from './state';
 
 /** A fixed start time for tests. */
 export const T0 = 1_000_000;
@@ -34,3 +34,16 @@ export const herbal = (): GameState => ({
   owned: newGame(T0).owned.map((o, i) => o || [0, 1, 4].includes(i)),
   research: { done: ['bees1', 'bees2', 'soil2', 'herbs1'], current: null },
 });
+
+/** Put a ready flower (or veggie) in plot 0 at time `at`. */
+export const ripe = (s: GameState, at: number, id: keyof typeof PLANTS = 'sunflower'): GameState => {
+  const plots = s.plots.slice();
+  plots[P] = { plant: id, plantedAt: at - PLANTS[id].growMs };
+  return { ...s, plots };
+};
+/** Harvest `n` ready flowers into the hive, one after another, at time `at`. */
+export const toBees = (s: GameState, n: number, at: number, id: keyof typeof PLANTS = 'sunflower'): Result => {
+  let r: Result = { ok: true, state: s };
+  for (let i = 0; i < n && r.ok; i++) r = harvest(ripe(r.state, at, id), P, at, 'bees');
+  return r;
+};
