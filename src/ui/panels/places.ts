@@ -37,11 +37,11 @@ function hiveLine(hive: HiveStatus): string {
   }
 }
 
-/** The Almanac: locked, studying (time left), or free to study. */
+/** The Almanac: locked, studying (time left), or free: pick a chapter (KC, neutral language Q5). */
 function almanacLine(s: GameState, now: number): string {
   if (!almanacOpen(s)) return 'Opens soon';
   const cur = researchStatus(s, now).current;
-  return cur ? `Studying · ${formatDuration(cur.remainingMs)}` : 'Study free';
+  return cur ? `Studying · ${formatDuration(cur.remainingMs)}` : 'Pick a chapter';
 }
 
 /** The Mothers place, from the first graduation (R2 M1): how many drink, and a 🎁 badge for ripe gifts. */
