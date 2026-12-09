@@ -46,6 +46,12 @@ Meet WCAG AA:
 - Respect `prefers-reduced-motion`.
 - Every emoji and icon has a screen-reader label.
 
+## Few clicks, no clutter
+Keep common actions short: a check-in visit (harvest, replant, collect) should take as few taps as
+possible, with no confirmation dialogs for things that are easy to undo. Don't buy fewer taps with
+clutter, though: show what matters now and tuck the rest one tap away. Find the balance, and for
+each option say how many taps the common actions take and what you hid to get there.
+
 ## Mobile first, playable on both
 Design for phones first: short check-in visits, one thumb, small screens. Desktop is the wider
 version of the same layout and must play just as well. It starts as a web app; an app port comes
