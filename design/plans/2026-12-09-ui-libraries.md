@@ -101,3 +101,75 @@ it's an a11y bug now.
 ## Decision
 **Pending (PM).** Recommendation: adopt Radix Primitives for overlays only (Base UI as equal alternative);
 skip styled kits and anything for buttons/inputs/tabs/switches/tooltips.
+
+## PM review (2026-12-09)
+**Verdict: yes to Radix overlays, but only as each overlay arrives, and not as its own piece of
+work.** The research is sound. Two things I agree with most: nothing for buttons, inputs, tabs or
+switches, and no tooltip library ("touch first" means nothing should only work on hover). Styled
+kits are out for good: they fight D30. A library on its own changes nothing KC can feel, so it's
+never worth a commit by itself. It earns its place only inside a feature KC wants to play.
+
+**Timing (PM decision, KC can override; logged as D31):**
+- **Now, whatever else happens:** add `role="status"` to today's toast. It's a one-line a11y bug
+  fix and belongs to the developer. It doesn't need the library.
+- **If KC picks L3:** Radix **Popover only**, inside the layout pass's "before test 1" slice
+  (desktop popover beside the tile). Test 1 runs on desktop, so the phone sheet (Dialog) waits
+  until after test 1, as the layout pass says. Stop rule: if the popover and library setup take
+  more than one commit plus fixes, stop and re-scope. Don't drift into the rest of the migration.
+- **If KC picks L1:** nothing before test 1. A side inspector is a plain panel with no overlay.
+  Dialog arrives with the phone sheet after test 1.
+- **After test 1, with the features that need them:** Dialog as the phone sheet, AlertDialog for
+  Reset, Toast with Undo, and ToggleGroup only if the Drink/Rest switch needs arrow keys.
+- **Base UI vs Radix:** Radix. The APIs are close, so this is a coin flip, and Radix is the one
+  the developer has mapped. Not worth KC's time.
+
+**Conditions:**
+1. Measure the real size with `vite build` on the first adoption, before and after. If it's over
+   ~45 kB gzip for Popover alone, come back to me.
+2. **Portals:** the tokens live on `:root` in `theme.css`, so portalled content gets them. Only the
+   `#app`-scoped rules (focus ring, `style.css:282`) break. Move those to a shared class, or set the
+   portal container to `#app`, in the same commit.
+3. **Tap count must not get worse.** The layout pass promises "click another plot to move it".
+   With Radix's outside-click, that second click must close the first popover *and* open the new
+   one in one tap. Use `modal={false}` and check it with Playwright. If it takes 2 taps, that
+   breaks L3's tap table.
+4. Focus goes back to the tile on Esc or ✕. The popover never steals focus from an Undo toast.
+5. The `data-action` click-through selectors keep working through `asChild`. The tester checks this
+   in the test 1 run.
+
+**What the plan missed: replacing `window.confirm` for Let it stay and Graduate.** This is an
+experience question, not a library question. My view: **neither should ask "are you sure?"**
+- **Let it stay** is the heart of B+ ("plants that feel like friends"). It's also feeling 1 in
+  test 1 ("is it a real choice?"). Right now a grey browser box asks if you're sure at the very
+  moment you make a friend. That's a speed bump, and it signals danger. It's also inconsistent:
+  Sell, Bees and Notes sit next to 💛 in the harvest choice and don't ask.
+- **Graduate** is a milestone, not a loss. She keeps giving, so it fails the style guide's
+  "irreversible *and* costly" test for a Dialog.
+- **Recommendation:** act at once and show an **Undo toast** ("💛 Pip stays · Undo", "🎓 Pip
+  joins the mothers · Undo"). Undo is cheap in our design: state is a value and timers are
+  timestamps, so undo = restore the state from before the action. That fits the no-punishment
+  promise better than a gate does. The game designer may want a warmer "she has a name now" moment
+  later. That's their call, and it's separate from removing the gate.
+- **Accessibility catch:** an Undo button that disappears after 4 s is hard to reach by keyboard
+  and screen reader in time (WCAG 2.2.1, timing). Pause on hover and focus (Radix does this), let
+  the toast stay until the next action, or give action toasts a longer time. UI designer to set
+  this. Let it stay has no other way back, so this matters more there than for harvest.
+- The **dig-up** confirms become the style guide's inline two-step. No library needed. Reset gets
+  the AlertDialog.
+
+**Questions for KC:**
+1. **L1 or L3?** This decides whether any library comes in before test 1. *Rec: L3 (UI designer's
+   rec), so Radix Popover comes with it.*
+2. **Remove the "are you sure?" box from Let it stay and Graduate, replaced by an Undo toast?**
+   *Rec: yes. Build it in test 1 as one small commit after step 6, because the box sits right on
+   feeling 1. It can use our own toast plus the `role="status"` fix. Radix Toast can replace it
+   after test 1.* If you'd rather not grow test 1, keep the native box, and tell us after the play
+   test whether it took the shine off keeping her.
+3. **OK to add a UI dependency at all?** It would be the first runtime dependency besides React.
+   *Rec: yes, overlays only, each with the feature that needs it. Never a styled kit.*
+
+**Logged: PM decision, KC can override (D31):** add the `role="status"` toast fix now. Adopt Radix
+overlay primitives only as the features that need them arrive. With L3, Popover comes before
+test 1 and the rest after. With L1, nothing before test 1. Never a styled kit, a tooltip library,
+or a library for buttons, inputs or tabs. KC's open questions (layout option, the confirm boxes,
+first dependency) are logged as #28.

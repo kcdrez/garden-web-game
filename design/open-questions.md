@@ -39,6 +39,8 @@ Everything below is committed and pushed (to `main`). Where things stand:
   no paying for random rolls).
 - **Team note:** project agents (`.claude/agents/`, including the new `simulator`) didn't load in
   part of this session after a directory change; Claude ran general agents following those files.
+- **Waiting on KC:** #28 (UI libraries per D31: layout L1/L3, Undo toast instead of the confirm
+  boxes for Let it stay and Graduate, first UI dependency).
 - **Older threads still open:** garden size long term (#12); D16 cancel for builds/research;
   herbs weak early (#26); the built-game sim doesn't model fruits, herbs or notes (#25).
 
@@ -254,6 +256,17 @@ Everything below is committed and pushed (to `main`). Where things stand:
   replace emoji later. See `design/ui/2026-12-09-ui-audit.md` and `design/ui/style-guide.md`.
   Rejected: A (less cozy), B as mocked (wheel menu and taps on phone), C (panels below the fold).
   Open: Yard as illustrated scene or plain list until real art.
+- **D31: UI libraries: Radix overlay primitives only, each arriving with its feature (PM decision, KC can override, 2026-12-09).**
+  Answers KC's question about replacing custom components. Add `role="status"` to today's toast now
+  (an a11y bug, one line). Adopt Radix Primitives (Popover, Dialog as phone sheet, AlertDialog for
+  Reset, Toast with Undo, maybe ToggleGroup), but only inside the feature that needs each one. Never
+  as its own task. If KC picks layout L3: Popover comes in with L3's "before test 1" desktop slice;
+  the rest waits until after test 1. If L1: nothing before test 1. Conditions: measure the bundle
+  with `vite build`; move the `#app`-scoped focus-ring rule so portalled overlays get it; clicking
+  another plot must move the popover in one tap. Rejected: styled kits (MUI, Mantine, Chakra,
+  shadcn), which fight the D30 look; a tooltip library (hover-only clashes with touch-first);
+  libraries for buttons, inputs, tabs and switches (native HTML plus our CSS already covers them);
+  Base UI (equal, but Radix is the one mapped). See `design/plans/2026-12-09-ui-libraries.md` (PM review).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -414,3 +427,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 27. **Gift size vs crop income (KC, 2026-12-09).** B+ round 12 says gift size tracks the player's
     crop income, but the build keeps no income history. Test 1 sizes gifts from the friend's own
     kind's crop value (~0.6×). Decide the real rule after the test.
+28. **UI libraries and confirm boxes (PM, 2026-12-09), for KC.** (a) L1 or L3? This decides whether
+    Radix Popover comes in before test 1 (rec: L3). (b) Replace the native "are you sure?" box on 💛
+    Let it stay and 🎓 Graduate with acting at once plus an Undo toast, as one small commit in test 1
+    after step 6? It sits right on feeling 1 (rec: yes). (c) OK to add the first runtime dependency
+    besides React, for overlays only (rec: yes). See D31 and the PM review in
+    `design/plans/2026-12-09-ui-libraries.md`.
