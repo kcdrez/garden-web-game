@@ -69,3 +69,25 @@ P1 Whole stay = Friend stage 1/3 (pumpkin d0–7 of 21; the same share for fast 
 - **Small casual gardens:** "from ~12 plots" → "from ~18 plots, noisy before". Or accept C1 (layout is a late choice).
 
 **Limits:** scripted planners rearrange every crop around each friend, and real players won't; that rearranging is what kills Generous's mixed-bed niche. One D29 run per profile. Casual results swing with the week's crop mix. Nothing here says whether matching feels good.
+
+## Round 14b confirm run: V5b (added 2026-12-09)
+**Question:** does the designer's final set (Round 14b §1: Generous ×1.10 all · Sweet/Curious/Thrifty-🪙 ×1.30 · Eager ×0.85 · base 7) pass S1, the layout target (while Grown) and the casual cost line (whole stay, averaged d45–75)? **Reproduce:** `npm install && npx tsx tools/progression/bplus-v5b.ts` (~3.5 min; add `V5b+7.5 V5b+7.5+short` for the fallbacks).
+**Answer:** S1's core passes everywhere; the casual cost line passes easily (+2% averaged); no layout is mandatory. **Two misses:** Generous has no spot within 2 points of the best in any profile, and actives reach only +8% while Grown (target +10–20%). Fallbacks (7.5 portions, shorter Friend stage) weren't needed, so not run.
+
+| profile | S1 per family (top, ties ≤2 pts) | Generous best spot | Eager best spot | Grown d30/60/120 | whole d45–75 avg (min) |
+|---|---|---|---|---|---|
+| casual | 🪙 Thrifty(=Eager d60) · 🍯 Sweet · 📖 Curious(=Eager d60) | −7 to −20 (honey-heavy bed) | −1 (d60 🪙) · −30 d30 · −5 d120 | +1 / −6 / +11 (6/6/18 plots) | **+2%** (−9) ✓ |
+| regular | 🪙 Thrifty=Eager · 🍯 Sweet · 📖 Curious | −8 (bed 🍯🍯🍯📖) | −2 (🪙, long crop) ✓ | +0 / **+15** / **+14** ✓ | +7% (0) ✓ |
+| active | 🪙 Thrifty · 🍯 Sweet · 📖 Curious | −5 (bed 🪙🍯📖📖) | −22 ✗ | +1 / +8 / +8 ✗ | +6% (0) ✓ |
+- **S1:** every family's top is its specialist at +30% in every profile and checkpoint; **no personality is top on more than one family** (Eager ties Thrifty and Curious within 1–2 points for casuals at d60 and Thrifty for regulars; ties, not crowns). Generous is second on 🍯 everywhere (+10) and on everything for actives, never within 2 points of first. Eager has a spot only where long crops land on the check-in rhythm (regular, casual d60), not for actives.
+- **Casual by size (whole / Grown):** 6 plots +6/+9 · 9 +16/+18 · 12 −3/0 · 15 −4/−1 · 18 (d105) **+12/+16**. Cost line ≥ −10 holds at every size; the d60 one-day reading is −9 (the average is the honest number). Layout target from ~18 plots: d105 +16, d120 +11 ✓.
+- **Mandatory:** max planner whole-stay mean +9%, max Grown mean +15%, best single draw +19% (regular). Nothing above +20.
+- **Mixed bed surprise:** for casuals and regulars the best "mixed bed" friend is **Eager** (+24–27%: long crops exist in every family), not Generous (+10%). So Generous's designed niche is taken.
+
+**±20% on effect sizes:** ×1.2 passes everything (active Grown +10/+11 just). **×0.8 fails S1:** casual d60, Eager (×0.88, same check-in) stays at +29% while specialists drop to +24%, so Eager is top on 🪙 and 📖. Threshold: specialists under about ×1.27 flip it. ×0.8 also puts regular d60 Grown at exactly +10%. Eager's gain is step-shaped (whole check-ins), so her size barely moves it.
+**Assumptions (new):** Q1 a shorter Friend stage keeps the same share for every kind. Q2 "spot" = one touched plot per family, or the best 4-neighbour bed (any mix of families present, each its best crop), value-weighted. Q3 d45–75 average = one context per day, planner whole stay, 24 draws.
+**Options for the designer (KC decides):**
+- **Generous:** ×1.15 puts her within 0–3 points of the best in a honey-heavy or mixed bed for every profile (casual d30 aside); ×1.20 makes her top there by 2–5 and still under the specialists per plot (S1 holds; picks not rerun). Or accept her as the gift-and-seed friend who's "second-best anywhere" and drop her spot requirement.
+- **Active layout target:** accept +8% (actives mostly plant short crops; whole stay +6%), or lower the target for actives to `[+5%]`. Specialists ×1.36 reach +10%.
+- **Eager for actives:** no spot (−22%). Accept (her text is "long crops"), or E3's short-crop shape if KC wants every personality useful at every rhythm.
+- **Keep specialists ≥ ×1.30:** S1 has ~3 points of room against Eager for casuals.

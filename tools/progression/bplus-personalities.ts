@@ -15,8 +15,8 @@ import {
 
 // ---------------------------------------------------------------- variants (round 14 table, exact numbers)
 const V = (o: Partial<Fx>): Fx => ({ ...FX0, ...o });
-const V4: Fx = V({ generous: 1.1, sweet: 1.3, curious: 1.3, thrifty: 1, thriftyCoin: 1.3, eager: 0.8 }); // T1 replaces the water job
-const scale = (f: Fx, k: number): Fx => ({
+export const V4: Fx = V({ generous: 1.1, sweet: 1.3, curious: 1.3, thrifty: 1, thriftyCoin: 1.3, eager: 0.8 }); // T1 replaces the water job
+export const scale = (f: Fx, k: number): Fx => ({
   ...f, eager: 1 - (1 - f.eager) * k, generous: 1 + (f.generous - 1) * k, sweet: 1 + (f.sweet - 1) * k, curious: 1 + (f.curious - 1) * k,
   thriftyCoin: 1 + ((f.thriftyCoin ?? 1) - 1) * k,
 });
@@ -42,7 +42,7 @@ const NONE = (k: number) => Array<Pers>(k).fill('none');
 
 /** P2: the planner's pick. Friends placed one at a time; each time the planner may choose ANY of the six personalities
  * and any free spot (crops re-matched), taking the best garden. Ties split the credit. Returns credit per personality. */
-function picks(c: Ctx, F: number, fx: Fx): Map<string, number> {
+export function picks(c: Ctx, F: number, fx: Fx): Map<string, number> {
   const S: number[] = [], ps: Pers[] = [], credit = new Map<string, number>(PERS.map((q) => [q, 0]));
   for (let k = 0; k < F; k++) {
     const best = new Map<string, { v: number; j: number }>();
@@ -63,18 +63,18 @@ const routeTops = (c: Ctx, fx: Fx) => ([0, 1, 2] as Route[]).filter((r) => c.cou
   return `${['🪙', '🍯', '📖'][r]} ${xs[0].g > 1e-9 ? xs.filter((x) => x.g >= xs[0].g - 1e-9).map((x) => x.q).join('=') : '-'} ${pc(xs[0].g)}`;
 });
 
-function evalCtx(c0: Ctx, fx: Fx) {
+export function evalCtx(c0: Ctx, fx: Fx, gShare = GROWN, withPicks = true) {
   const c = withEager(c0, c0.A, fx.eager), F = quarter(c.n), seed = 1000 + c.n * 10 + F;
   const base = allCrops(c, fx), R0 = rng(seed); const D = Array.from({ length: DRAWS }, () => Array.from({ length: F }, () => PERS[Math.floor(R0() * PERS.length)] as Pers));
   const grown: number[] = [], whole: number[] = [];
   D.forEach((ps, k) => {
     const p = planner(c, ps, fx, seed * 31 + k); const pre = garden(c, p.S, NONE(F), true, fx);
-    grown.push(p.v / base - 1); whole.push((GROWN * p.v + (1 - GROWN) * pre) / base - 1);
+    grown.push(p.v / base - 1); whole.push((gShare * p.v + (1 - gShare) * pre) / base - 1);
   });
   const R = rng(seed + 99);
   const rndM = avg(D.map((ps) => avg(Array.from({ length: 4 }, () => garden(c, shuffle([...Array(c.n).keys()], R).slice(0, F), ps, true, fx))))) / base - 1;
   const eg = Math.max(...([0, 1, 2] as Route[]).filter((r) => c.counts[r] > 0).map((r) => bestOn(c, r, 'Eager', fx).v / bestOn(c, r, 'none', fx).v - 1));
-  return { c, F, grown: avg(grown), gMin: Math.min(...grown), gMax: Math.max(...grown), whole: avg(whole), rndM, pk: picks(c, F, fx), tops: routeTops(c, fx), eg };
+  return { c, F, grown: avg(grown), gMin: Math.min(...grown), gMax: Math.max(...grown), whole: avg(whole), rndM, pk: withPicks ? picks(c, F, fx) : new Map<string, number>(), tops: routeTops(c, fx), eg };
 }
 
 if (process.argv[1]?.endsWith('bplus-personalities.ts')) main();
