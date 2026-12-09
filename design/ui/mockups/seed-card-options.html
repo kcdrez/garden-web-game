@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed card clarity: options (2026-12-09)</title>
+<!-- Static mockup, not game code. Tokens come straight from src/theme.css.
+     Proposal: design/ui/2026-12-09-seed-card-clarity.md -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px 14px 40px; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); }
+h1 { font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 4px; }
+.lede { margin: 0 0 16px; color: var(--color-text-muted); font-weight: 700; font-size: var(--text-sm); }
+.opts { display: grid; gap: 28px; }
+@media (min-width: 760px) { .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } body { padding: 24px; } }
+section > h2 { font-family: var(--font-display); font-size: var(--text-lg); margin: 0 0 2px; }
+section > p { margin: 0 0 10px; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
+.var { font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); margin: 10px 0 4px 4px; text-transform: uppercase; letter-spacing: .04em; }
+
+/* The dock card, as in the game */
+.dock { background: var(--color-surface); border: var(--outline); border-radius: var(--radius-dock); box-shadow: var(--lift); padding: 12px 14px; }
+.who { display: none; }
+@media (min-width: 760px) {
+  .who { display: flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; margin-bottom: 6px; }
+}
+
+/* Shared sticker (current .st) */
+.st { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px; white-space: nowrap; font-weight: 800;
+  border-radius: var(--radius-md); background: var(--color-surface-sunken); border: 1.5px solid var(--color-border-strong); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.st .i { font-size: var(--text-lg); line-height: 1; }
+.st.get { background: var(--color-accent-soft); border-color: var(--color-accent-text); }
+.st.own { background: var(--color-primary-soft); border-color: var(--color-primary); }
+.st.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); color: var(--color-warning); }
+.arrow { font-size: var(--text-md); color: var(--color-text-muted); font-weight: 800; }
+.now { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+
+/* ---------- Option A: captioned stickers ---------- */
+.capstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.cap { display: inline-flex; flex-direction: column; justify-content: center; min-height: 46px; padding: 3px 9px 4px; white-space: nowrap;
+  border-radius: var(--radius-md); background: var(--color-surface-sunken); border: 1.5px solid var(--color-border-strong); }
+.cap small { font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); line-height: 1.15; }
+.cap b { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cap b .i { font-size: var(--text-md); line-height: 1; }
+.cap.get { background: var(--color-accent-soft); border-color: var(--color-accent-text); }
+.cap.own { background: var(--color-primary-soft); border-color: var(--color-primary); }
+.cap.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
+.cap.short b { color: var(--color-warning); }
+
+/* ---------- Option B: two lines, Plant / Get ---------- */
+.ledger { display: grid; grid-template-columns: 52px 1fr; gap: 6px 8px; align-items: center; }
+.lab { font-family: var(--font-display); font-weight: 800; font-size: var(--text-md); line-height: 1; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.word { font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); white-space: nowrap; }
+.helps { font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
+
+/* ---------- Option C: the grow line ---------- */
+.journey { display: grid; grid-template-columns: auto 1fr auto; align-items: start; column-gap: 6px; }
+.node { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 72px; max-width: 124px; }
+.node small { font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); }
+.sprite { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; line-height: 1;
+  background: var(--color-surface-sunken); border: 1.5px solid var(--color-border-strong); }
+.sprite.ready { background: var(--color-accent-soft); border: 2px solid var(--color-outline); box-shadow: 0 0 0 3px var(--color-accent); }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.chips .st { height: 28px; padding: 0 6px; font-size: var(--text-sm); }
+.chips .st .i { font-size: var(--text-md); }
+.track { position: relative; margin-top: 36px; height: 6px; border-radius: 99px; background: var(--color-border); }
+.track::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18%; border-radius: 99px; background: var(--color-primary); }
+.track::after { content: '▶'; position: absolute; right: -4px; top: 50%; transform: translateY(-52%); font-size: 12px; color: var(--color-border-strong); }
+.timepill { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); display: inline-flex; gap: 4px; align-items: center; white-space: nowrap;
+  height: 26px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--color-surface); border: 1.5px solid var(--color-border-strong);
+  font-size: var(--text-sm); font-weight: 800; }
+.again { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); }
+.foot { margin: 8px 0 0; font-size: var(--text-sm); font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Seed card: say what each number is</h1>
+<p class="lede">KC 2026-12-09: "the hints and icons work but are confusing." Same five seeds in every option. Numbers are the game's real ones (strawberry, basil: placeholder content).</p>
+
+<div class="opts">
+
+<!-- ======================= NOW ======================= -->
+<section id="now">
+  <h2>Now (for reference)</h2>
+  <p>Icon + number only. 🪙 means "pay" and "get" in the same row; ⏱️ and the arrows carry the meaning alone.</p>
+  <div class="var">Radish, buy</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="now">
+    <span class="st"><span class="i">🪙</span>1</span><span class="st"><span class="i">💧</span>1</span><span class="arrow">→</span>
+    <span class="st"><span class="i">⏱️</span>10s</span><span class="arrow">→</span><span class="st get"><span class="i">🪙</span>4</span></div></div>
+  <div class="var">Sunflower, water short</div>
+  <div class="dock"><div class="who">🌻 Sunflower</div><div class="now">
+    <span class="st"><span class="i">🪙</span>2</span><span class="st short"><span class="i">💧</span>1 · have 0</span><span class="arrow">→</span>
+    <span class="st"><span class="i">⏱️</span>20s</span><span class="arrow">→</span><span class="st get"><span class="i">🪙</span>6</span><span class="st get"><span class="i">🍯</span>1</span></div></div>
+</section>
+
+<!-- ======================= A ======================= -->
+<section id="a">
+  <h2>A · Captioned stickers (small)</h2>
+  <p>Same one-row strip; each sticker gets a one-word caption on top. Arrows stay.</p>
+  <div class="var">Radish, buy</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="capstrip">
+    <span class="cap"><small>Seed</small><b><span class="i">🪙</span>1</b></span>
+    <span class="cap"><small>Water</small><b><span class="i">💧</span>1</b></span><span class="arrow">→</span>
+    <span class="cap"><small>Grows</small><b><span class="i">⏱️</span>10s</b></span><span class="arrow">→</span>
+    <span class="cap get"><small>Sells</small><b><span class="i">🪙</span>4</b></span></div></div>
+  <div class="var">Radish, a seed you own</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="capstrip">
+    <span class="cap own"><small>Seed</small><b><span class="i">🫜</span>yours ×1</b></span>
+    <span class="cap"><small>Water</small><b><span class="i">💧</span>1</b></span><span class="arrow">→</span>
+    <span class="cap"><small>Grows</small><b><span class="i">⏱️</span>10s</b></span><span class="arrow">→</span>
+    <span class="cap get"><small>Sells</small><b><span class="i">🪙</span>4</b></span></div></div>
+  <div class="var">Sunflower (flower), water short</div>
+  <div class="dock"><div class="who">🌻 Sunflower</div><div class="capstrip">
+    <span class="cap"><small>Seed</small><b><span class="i">🪙</span>2</b></span>
+    <span class="cap short"><small>Water</small><b><span class="i">💧</span>1 · have 0</b></span><span class="arrow">→</span>
+    <span class="cap"><small>Grows</small><b><span class="i">⏱️</span>20s</b></span><span class="arrow">→</span>
+    <span class="cap get"><small>Sells</small><b><span class="i">🪙</span>6</b></span>
+    <span class="cap get"><small>or bees</small><b><span class="i">🍯</span>1</b></span></div></div>
+  <div class="var">Strawberry (fruit, picks again)</div>
+  <div class="dock"><div class="who">🍓 Strawberry</div><div class="capstrip">
+    <span class="cap"><small>Seed</small><b><span class="i">🪙</span>68</b></span>
+    <span class="cap"><small>Water</small><b><span class="i">💧</span>12</b></span><span class="arrow">→</span>
+    <span class="cap"><small>Grows</small><b><span class="i">⏱️</span>15m</b></span>
+    <span class="cap"><small>Again</small><b><span class="i">🔁</span>5m</b></span><span class="arrow">→</span>
+    <span class="cap get"><small>Sells</small><b><span class="i">🪙</span>33</b></span></div></div>
+  <div class="var">Basil (herb, needs a pot)</div>
+  <div class="dock"><div class="who">🌿 Basil</div><div class="capstrip">
+    <span class="cap"><small>Seed</small><b><span class="i">🪙</span>40</b></span>
+    <span class="cap"><small>Water</small><b><span class="i">💧</span>10</b></span>
+    <span class="cap"><small>Pot</small><b><span class="i">🪴</span>50 🪙</b></span><span class="arrow">→</span>
+    <span class="cap"><small>Grows</small><b><span class="i">⏱️</span>1h</b></span>
+    <span class="cap"><small>Again</small><b><span class="i">🔁</span>1h</b></span><span class="arrow">→</span>
+    <span class="cap get"><small>Sells</small><b><span class="i">🪙</span>6</b></span>
+    <span class="cap get"><small>Helps</small><b><span class="i">🌿</span>nearby grow 1.5× faster</b></span></div></div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section id="b">
+  <h2>B · Two lines: Plant / Get (small–medium) ★</h2>
+  <p>What you put in on top, what you get underneath. The two 🪙 numbers stack, so "1 in, 4 out" is a glance. Time is a plain word.</p>
+  <div class="var">Radish, buy</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="ledger">
+    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>1</span><span class="st"><span class="i">💧</span>1</span></span>
+    <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>4</span><span class="word">in 10s</span></span></div></div>
+  <div class="var">Radish, a seed you own</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="ledger">
+    <span class="lab">Plant</span><span class="row"><span class="st own"><span class="i">🫜</span>your seed ×1</span><span class="st"><span class="i">💧</span>1</span></span>
+    <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>4</span><span class="word">in 10s</span></span></div></div>
+  <div class="var">Sunflower (flower), water short</div>
+  <div class="dock"><div class="who">🌻 Sunflower</div><div class="ledger">
+    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>2</span><span class="st short"><span class="i">💧</span>1 · have 0</span></span>
+    <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>6</span><span class="word">or</span><span class="st get"><span class="i">🍯</span>1</span><span class="word">in 20s</span></span></div></div>
+  <div class="var">Strawberry (fruit, picks again)</div>
+  <div class="dock"><div class="who">🍓 Strawberry</div><div class="ledger">
+    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>68</span><span class="st"><span class="i">💧</span>12</span></span>
+    <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>33</span><span class="word">in 15m, then every 5m</span></span></div></div>
+  <div class="var">Basil (herb, needs a pot)</div>
+  <div class="dock"><div class="who">🌿 Basil</div><div class="ledger">
+    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>40</span><span class="st"><span class="i">💧</span>10</span><span class="word">+ pot</span><span class="st"><span class="i">🪴</span>50 🪙</span></span>
+    <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>6</span><span class="word">in 1h, then every 1h</span></span>
+    <span class="lab">Helps</span><span class="row"><span class="helps">🌿 nearby plots grow 1.5× faster</span></span></div></div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section id="c">
+  <h2>C · The grow line (bold, medium)</h2>
+  <p>The card draws the trip: seed on the left, the grown plant (with its ready ring) on the right, the same progress track a plot uses in between.</p>
+  <div class="var">Radish, buy</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="journey">
+    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st"><span class="i">🪙</span>1</span><span class="st"><span class="i">💧</span>1</span></span></div>
+    <div class="track"><span class="timepill">⏱️ 10s</span></div>
+    <div class="node"><small>Ready, sells</small><span class="sprite ready">🫜</span><span class="chips"><span class="st get"><span class="i">🪙</span>4</span></span></div></div></div>
+  <div class="var">Radish, a seed you own</div>
+  <div class="dock"><div class="who">🫜 Radish</div><div class="journey">
+    <div class="node"><small>Your seed ×1</small><span class="sprite" style="background:var(--color-primary-soft);border-color:var(--color-primary)">🌱</span><span class="chips"><span class="st"><span class="i">💧</span>1</span></span></div>
+    <div class="track"><span class="timepill">⏱️ 10s</span></div>
+    <div class="node"><small>Ready, sells</small><span class="sprite ready">🫜</span><span class="chips"><span class="st get"><span class="i">🪙</span>4</span></span></div></div></div>
+  <div class="var">Sunflower (flower), water short</div>
+  <div class="dock"><div class="who">🌻 Sunflower</div><div class="journey">
+    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st"><span class="i">🪙</span>2</span><span class="st short"><span class="i">💧</span>1 · have 0</span></span></div>
+    <div class="track"><span class="timepill">⏱️ 20s</span></div>
+    <div class="node"><small>Ready, sells</small><span class="sprite ready">🌻</span><span class="chips"><span class="st get"><span class="i">🪙</span>6</span><span class="st get"><span class="i">🍯</span>1</span></span></div></div></div>
+  <div class="var">Strawberry (fruit, picks again)</div>
+  <div class="dock"><div class="who">🍓 Strawberry</div><div class="journey">
+    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st"><span class="i">🪙</span>68</span><span class="st"><span class="i">💧</span>12</span></span></div>
+    <div class="track"><span class="timepill">⏱️ 15m</span><span class="again">🔁 then every 5m</span></div>
+    <div class="node"><small>Ready, sells</small><span class="sprite ready">🍓</span><span class="chips"><span class="st get"><span class="i">🪙</span>33</span></span></div></div></div>
+  <div class="var">Basil (herb, needs a pot)</div>
+  <div class="dock"><div class="who">🌿 Basil</div><div class="journey">
+    <div class="node"><small>Plant + pot</small><span class="sprite">🪴</span><span class="chips"><span class="st"><span class="i">🪙</span>40</span><span class="st"><span class="i">💧</span>10</span><span class="st"><span class="i">🪴</span>50🪙</span></span></div>
+    <div class="track"><span class="timepill">⏱️ 1h</span><span class="again">🔁 then every 1h</span></div>
+    <div class="node"><small>Ready, sells</small><span class="sprite ready">🌿</span><span class="chips"><span class="st get"><span class="i">🪙</span>6</span></span></div></div>
+    <p class="foot">🌿 Helps: nearby plots grow 1.5× faster</p></div>
+</section>
+
+</div>
+</body>
+</html>
