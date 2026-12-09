@@ -414,3 +414,48 @@ export const PLANT_COLOURS: Partial<Record<PlantId, ColourRange>> = {
   // [PLACEHOLDER: hue ~28° ± 20°, saturation 60–85, brightness 45–75]
   pumpkin: { hue: 28, hueSpread: 20, saturation: [60, 85], brightness: [45, 75] },
 };
+
+// ---------- B+ plant friends (plan 2026-12-09, step 2) ----------
+
+/** The three things a gift can be. */
+export type Currency = 'coins' | 'honey' | 'notes';
+export const CURRENCIES: Currency[] = ['coins', 'honey', 'notes'];
+/** Coins one of each is worth (D27 rates: 5 🪙 = 1 🍯, 4 🪙 = 1 📖). [PLACEHOLDER] */
+export const COINS_PER: Record<Currency, number> = { coins: 1, honey: 5, notes: 4 };
+
+export type PersonalityId = 'eager' | 'generous';
+export interface PersonalityDef {
+  name: string;
+  /** Her bonus in a few words (it applies to her line's crops, step 6). */
+  perk: string;
+  /** Gift odds: base weights (sum 100) for 🪙 / 🍯 / 📖. */
+  odds: Record<Currency, number>;
+}
+/** Rolled 50/50 when a plant is asked to stay. [PLACEHOLDER: odds from the B+ proposal] */
+export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
+  eager: { name: 'Eager', perk: 'grows faster', odds: { coins: 50, honey: 40, notes: 10 } },
+  generous: { name: 'Generous', perk: 'bigger harvest', odds: { coins: 34, honey: 33, notes: 33 } },
+};
+export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
+
+export const FRIENDS = {
+  /** Kinds that can be asked to stay (test 1). */
+  kinds: ['radish', 'pumpkin'] as PlantId[],
+  /** 💛 Let it stay opens with your first harvest of this (plan §4: with the hive). */
+  unlockAfterHarvesting: 'pumpkin' as PlantId,
+  /** [PLACEHOLDER: 12 h of design time; paced by BPLUS_PACE.gifts] */
+  giftMs: 12 * HOUR,
+  /** [PLACEHOLDER: 6 portions (+1 per 💧 petal comes in step 3)] */
+  giftPortions: 6,
+  /**
+   * A portion is this share of what her plot would earn as crops while the gift ripens:
+   * 0.1 × (gift time ÷ her kind's grow time) × her kind's sell price, so 6 portions ≈ 0.6× crops.
+   * [PLACEHOLDER: her own kind's value, not the player's income (plan Q6, open question #27)]
+   */
+  portionShare: 0.1,
+  /** [PLACEHOLDER: friendly names, picked at random; no rename in the test] */
+  names: [
+    'Pip', 'Juniper', 'Clementine', 'Bramble', 'Poppy', 'Sprout', 'Hazel', 'Tilly', 'Bean', 'Maple',
+    'Rosie', 'Fern', 'Biscuit', 'Wren', 'Dot', 'Nutmeg', 'Olive', 'Pebble', 'Peanut', 'Button',
+  ],
+};

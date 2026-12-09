@@ -18,6 +18,7 @@ import {
   researchName,
   type WellBatch,
   WELL_LEVELS,
+  type PersonalityId,
   type PlantId,
   type ResearchId,
 } from './content';
@@ -34,6 +35,25 @@ export interface Plot {
   boostAt?: number;
   /** B+: the colour rolled at planting (radish and pumpkin only for now; see `rollColour`). */
   colour?: PlantColour;
+  /** B+: set once the plant is asked to stay (see friends.ts). A friend can't be harvested out. */
+  friend?: Friend;
+}
+
+/** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
+export interface Friend {
+  name: string;
+  personality: PersonalityId;
+  /** When she was asked to stay. */
+  since: number;
+  /** The gift on its way: start + paced duration (stored at start), and its roll (see friends.ts). */
+  gift: Gift;
+}
+
+/** One gift. `roll` in [0, 1) is drawn when the timer starts and read against her odds once ripe. */
+export interface Gift {
+  startedAt: number;
+  ms: number;
+  roll: number;
 }
 
 /** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */
@@ -550,6 +570,7 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   const s = settle(state, now);
   const status = tileStatus(s, plotIndex, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
+  if (s.plots[plotIndex]!.friend) return { ok: false, error: 'She is staying as a friend.' };
 
   const def = PLANTS[status.plant];
   const plots = s.plots.slice();
@@ -649,6 +670,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
+  if (plot.friend) return { ok: false, error: 'She is staying as a friend.' };
   const ready = tileStatus(s, plotIndex, now).kind === 'ready';
   const fruit = PLANTS[plot.plant].kind === 'fruit';
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
