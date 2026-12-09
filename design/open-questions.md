@@ -187,6 +187,9 @@ Everything below is committed and pushed (to `main`). Where things stand:
       vs notes is mostly a per-visit intent. Gain chips stay on each plot, so this refines D24
       rather than replacing it.
     - Details: design/ui/2026-12-09-ui-audit.md, Discussion.
+  - **Harvest-to mode dropped for test 1 (KC, 2026-12-09).** It confused more than it saved: a
+    pick hid Let it stay (#37). Back to tapping each plot: one choice harvests in one tap, two or
+    more open the plot's popover. Bring it back if bulk harvesting becomes a chore.
   - **Watch (KC, 2026-12-08):** with a full hive, a flower meant for honey has to stay in the
     ground until the bees have room. OK for now (bees are quick, and it nudges toward Roomy hive);
     revisit if it frustrates players. Option kept: an unlimited waiting line at the hive, with
