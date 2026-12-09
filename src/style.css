@@ -68,6 +68,8 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7)
   #app { padding-inline: var(--space-6); }
   main { grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); gap: var(--space-6); }
   .garden { padding: var(--pad-sheet) var(--space-4); }
+  /* The garden stays in view while a long panel (the shop) scrolls (KC, 2026-12-09). */
+  main > .scene { position: sticky; top: var(--space-7); }
 }
 
 /* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
