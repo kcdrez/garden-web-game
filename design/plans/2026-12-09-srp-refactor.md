@@ -224,3 +224,8 @@ in the same commit, so no temporary re-export barrel is left behind.
    a `content/` folder, one file per feature.
 5. **Order with step 6:** do the whole refactor first (recommended), or only the rules half plus
    UI steps 11, 13, 14 and 16.
+
+## Decision (KC, 2026-12-09)
+Approved as recommended: 1 A (accept the `settle` cycle with a header comment stating the rule) ·
+2 CSS split deferred to the D30 layout pass (skip step 18) · 3 commits as listed · 4 `content.ts`
+stays one file · 5 the whole refactor before B+ step 6.
