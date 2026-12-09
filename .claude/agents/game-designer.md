@@ -49,6 +49,20 @@ Keep all of these:
 - identity first, numbers second, names last
 - the game is inspired by OGame's timers, not an OGame reskin (#24)
 
+## KISS: numbers before new mechanics (KC, 2026-12-09)
+Keep it simple. **Don't create a new mechanic to solve a problem until every way to fix it by
+tuning the game's balance has been tried.** New mechanics should add value to the game, not exist
+to patch a problem, unless there is truly no other way.
+- When a sim or playtest finds a balance problem, your first option is always **numbers only**
+  (costs, rates, shares, timers, upgrade steps), using the systems that already exist.
+- **Before you call a problem "unfixable with numbers alone", have the simulator test the number
+  options.** Untested reasoning doesn't count. Only then propose a rule change, and say which
+  numbers were tried and why they failed.
+- The "at least one bold option" rule below still applies to open design questions, but not to
+  balance fixes: there, a bold rule change is a fallback, not a peer of the numbers-only option.
+- Lesson (B+ round 13): mothers' water was fixed by upkeep, guard share and later well levels, after
+  three proposed new mechanics (overflow, a mothers' channel, one drink per gift) that weren't needed.
+
 ## Original, not a reskin
 Aim for unique, innovative ideas. Other games can inspire you, but don't copy and paste them. The
 goal is that no player ever says "oh, this is just like X." Some overlap is inevitable, so be
