@@ -184,5 +184,15 @@ Rules this keeps: no decline ever, care only adds, gift size shows as visible bl
 - Making room uses a small porch where friends rest (paused, never lost). Old friends get better with age, so keeping one is never an efficiency loss.
 - Full answer: the "Follow-up (2026-12-09)" section near the top.
 
+**KC, 2026-12-09 (round 2):**
+1. **Likes the B+ direction.**
+2. **Porch friends pause completely.** Maybe later an upgrade (paywall or deeper end game) lets
+   them give gifts at ~10%, increasing. `[PLACEHOLDER: later]`
+3. **Crosses: endless is the intention** (new kinds from crosses, KC's hybrid tree), not only
+   varieties. This adds a second plant source in the end game, alongside D29's seed track.
+4. **New idea: every plant can become a friend and a mother plant, each on its own lifecycle
+   timeline.** E.g. a radish (day-1 crop) can become a mother plant within a week, a pumpkin in a
+   month, a golden crop in a year (numbers arbitrary). Gift payout scales with the timeline.
+
 ## Decision
 Pending.
