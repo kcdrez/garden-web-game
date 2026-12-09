@@ -151,6 +151,16 @@ Everything below is committed and pushed. Where things stand:
 - **D24: choose on the plot, no basket (KC, 2026-12-08; closes #22).** A ready plot shows what you
   get: a veggie shows `+18 🪙`; a flower shows `+6 🪙` and, once the hive is built, `+1 🍯`. The
   honey button is dimmed when the hive is full; you can sell or leave the flower in the ground.
+  - **Harvest as a mode, hybrid (game designer, delegated by KC, 2026-12-09):**
+    - "Harvest to" is a 1-tap mode for 🪙 / 🍯 / 📖 only, with Undo. Nothing is picked at the
+      start of each check-in (no standing setting, per D16).
+    - With nothing picked, tapping a ready plot opens its own choices.
+    - 🌾 Go to seed stays a deliberate action on the plot, not part of the mode.
+    - A plant the picked destination can't take is dimmed and never re-routed.
+    - Why: seeding (which plant gives up its plot) is the real per-plot decision. Coins vs honey
+      vs notes is mostly a per-visit intent. Gain chips stay on each plot, so this refines D24
+      rather than replacing it.
+    - Details: design/ui/2026-12-09-ui-audit.md, Discussion.
   - **Watch (KC, 2026-12-08):** with a full hive, a flower meant for honey has to stay in the
     ground until the bees have room. OK for now (bees are quick, and it nudges toward Roomy hive);
     revisit if it frustrates players. Option kept: an unlimited waiting line at the hive, with
