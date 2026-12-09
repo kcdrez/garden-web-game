@@ -5,7 +5,7 @@ import {
   removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
   type GameState, type Result,
 } from '../game/state';
-import { collectGift, fillPetal, giftStatus, letItStay } from '../game/friends';
+import { collectGift, collectMotherGift, fillPetal, giftStatus, graduate, letItStay } from '../game/friends';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
 import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
 import { CURRENCY_EMOJI, formatDuration } from './format';
@@ -30,6 +30,10 @@ export interface Actions {
   selectFriend(plot: number | null): void;
   collectGift(plot: number): void;
   fillPetal(plot: number, petal: PetalId): void;
+  /** A ready friend leaves her plot for the mother garden. */
+  graduate(plot: number): void;
+  /** Collect a mother's ripe gift (index in the mother garden). */
+  collectMotherGift(index: number): void;
   buy(id: PlantId): void;
   returnSeed(id: PlantId): void;
   research(id: ResearchId): void;
@@ -185,6 +189,20 @@ export function App() {
     fillPetal: (plot, petal) => {
       const name = game.plots[plot]?.friend?.name ?? '';
       apply((g, t) => fillPetal(g, plot, petal, t), `${PETALS[petal].emoji} ${name}'s ${PETALS[petal].name} petal is filled.`);
+    },
+    graduate: (plot) => {
+      const name = game.plots[plot]?.friend?.name;
+      if (!name || !confirm(`Graduate ${name}? She leaves this plot for the mother garden and keeps giving gifts there.`)) return;
+      // Show her arriving: the mother garden tab appears with the first graduation.
+      if (apply((g, t) => graduate(g, plot, t), `🎓 ${name} moved to the mother garden.`)) {
+        localStorage.setItem('garden.tab', 'mothers');
+        patchUi({ selectedFriend: null, tab: 'mothers' });
+      }
+    },
+    collectMotherGift: (index) => {
+      const m = game.mothers?.[index];
+      const g = m ? giftStatus(m, m, gameNow()) : null;
+      apply((st, at) => collectMotherGift(st, index, at, pace), g?.kind === 'ripe' ? `+${g.amount} ${CURRENCY_EMOJI[g.currency]} from ${m!.name}` : '');
     },
     // ---------- Panels ----------
     buy: (id) => {

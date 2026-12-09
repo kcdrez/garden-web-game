@@ -1,23 +1,52 @@
 import { useState } from 'react';
 import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency } from '../game/content';
-import { fillPetalBlock, giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, petalFilled, type GiftDetails } from '../game/friends';
+import {
+  fillPetalBlock, friendStage, giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, petalFilled, type FriendStage, type GiftDetails, type GiftStatus,
+} from '../game/friends';
 import type { Friend } from '../game/state';
 import type { Props } from './Garden';
 import { CURRENCY_EMOJI, formatDuration } from './format';
 import { hasPlantArt, PlantArt } from './PlantArt';
 
-/** Her gift at a glance: while ripening, what it tends to be; once ripe, what it is (tap to collect). */
-function GiftChip({ s, now, actions, index, friend }: Props & { index: number; friend: Friend }) {
-  const gift = giftStatus(s.plots[index]!, friend, now);
+/**
+ * Her gift at a glance (a friend's or a mother's): while ripening, what it tends to be (`label`);
+ * once ripe, what it is (tap to collect). `data` tags the button for tests and tools.
+ */
+export function GiftChip({ gift, label, onCollect, data }: { gift: GiftStatus; label: string; onCollect: () => void; data: Record<string, string | number> }) {
   if (gift.kind === 'ripe') {
     return (
-      <button className="gift-chip ripe" data-action="collect-gift" data-plot={index} onClick={() => actions.collectGift(index)}>
+      <button className="gift-chip ripe" {...data} onClick={onCollect}>
         {CURRENCY_EMOJI[gift.currency]} ×{gift.amount}
       </button>
     );
   }
-  return <span className="gift-chip">🎁 {giftLabel(oddsPercent(giftOdds(friend)))}</span>;
+  return <span className="gift-chip">🎁 {label}</span>;
 }
+
+/** A friend's gift chip on her tile and card. */
+const FriendGift = ({ s, now, actions, index, friend }: Props & { index: number; friend: Friend }) => (
+  <GiftChip gift={giftStatus(s.plots[index]!, friend, now)} label={giftLabel(oddsPercent(giftOdds(friend)))}
+    onCollect={() => actions.collectGift(index)} data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
+);
+
+/** Her stage in words: the tile's short form, or the card's with the time to the next one. */
+function stageText(stage: FriendStage, long: boolean): string {
+  switch (stage.kind) {
+    case 'friend':
+      return long ? `Friend · grows up in ${formatDuration(stage.grownInMs)}` : 'Friend';
+    case 'grown':
+      return long ? `Grown · ready to be a mother in ${formatDuration(stage.readyInMs)}` : 'Grown';
+    case 'ready':
+      return '“I think I’m ready”';
+  }
+}
+
+/** 🎓 Graduate: shown once she says she's ready; you pick when. */
+const GraduateButton = ({ actions, index }: Pick<Props, 'actions'> & { index: number }) => (
+  <button data-action="graduate" data-plot={index} data-tip="She leaves this plot for the mother garden and keeps giving gifts there" onClick={() => actions.graduate(index)}>
+    🎓 Graduate
+  </button>
+);
 
 /** 🪙/🍯/📖 numbers in that order, e.g. "50/40/10". */
 const triple = (n: Record<Currency, number>) => CURRENCIES.map((c) => n[c]).join('/');
@@ -63,11 +92,14 @@ export function FriendInfo({ s, now, ui, actions }: Props) {
   if (!plot || !friend) return null;
   const personality = PERSONALITIES[friend.personality];
   const gift = giftStatus(plot, friend, now);
+  const stage = friendStage(plot, friend, now);
   return (
     <div className="pot-info friend-info">
       <strong>💛 {friend.name}</strong> · {personality.name} {PLANTS[plot.plant].name.toLowerCase()} · {personality.perk} ·{' '}
+      <span data-role="stage" data-stage={stage.kind}>{stageText(stage, true)}</span>
+      {stage.kind === 'ready' && <GraduateButton actions={actions} index={index} />} ·{' '}
       {gift.kind === 'ripe' ? 'a gift for you:' : `next gift in ${formatDuration(gift.remainingMs)}:`}
-      <GiftChip s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
+      <FriendGift s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
       <WaterPetal s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
       <button className={detailsOpen ? 'selected' : ''} data-action="friend-details" aria-expanded={detailsOpen} onClick={() => setDetailsOpen(!detailsOpen)}>
         More info {detailsOpen ? '▾' : '▸'}
@@ -78,21 +110,28 @@ export function FriendInfo({ s, now, ui, actions }: Props) {
   );
 }
 
-/** A plant that stayed: her art, name and personality, and her gift. Tap her for her card (it shows the time left). */
+/**
+ * A plant that stayed: her art (smaller as a Friend, full size once Grown), name, personality and
+ * stage, and her gift. Tap her for her card (it shows the time left). Ready: 🎓 Graduate.
+ */
 export function FriendTile({ s, now, ui, actions, index, t }: Props & { index: number; t: string }) {
   const plot = s.plots[index]!;
   const friend = plot.friend!;
   const gift = giftStatus(plot, friend, now);
+  const stage = friendStage(plot, friend, now);
   const selected = ui.selectedFriend === index ? ' selected' : '';
   const art = plot.colour && hasPlantArt(plot.plant) ? <PlantArt plant={plot.plant} colour={plot.colour} stage="grown" /> : PLANTS[plot.plant].emoji;
   return (
-    <div className={`plot friend${gift.kind === 'ripe' ? ' ready' : ''}${selected}${t}`}>
+    <div className={`plot friend stage-${stage.kind}${gift.kind === 'ripe' ? ' ready' : ''}${selected}${t}`}>
       <button className="friend-face" data-action="friend" data-plot={index} onClick={() => actions.selectFriend(index)}>
         <span className={`plot-icon${gift.kind === 'ripe' ? ' bounce' : ''}`}>{art}</span>
         <span className="plot-label">{friend.name}</span>
-        <span className="friend-personality">{PERSONALITIES[friend.personality].name}</span>
+        <span className="friend-personality">
+          {stage.kind === 'ready' ? stageText(stage, false) : `${PERSONALITIES[friend.personality].name} · ${stageText(stage, false)}`}
+        </span>
       </button>
-      <GiftChip s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
+      {stage.kind === 'ready' && <GraduateButton actions={actions} index={index} />}
+      <FriendGift s={s} now={now} ui={ui} actions={actions} index={index} friend={friend} />
     </div>
   );
 }

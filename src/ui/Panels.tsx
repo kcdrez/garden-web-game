@@ -4,8 +4,9 @@ import { almanacOpen, harvestValue, hasResearched, hiveMsFor, hiveStatus, isBuil
 import type { Actions, UiState } from './App';
 import { formatDuration, isFlower } from './format';
 import { Bar, KindTabs } from './Garden';
+import { MothersTab } from './Mothers';
 
-export type Tab = 'well' | 'bees' | 'research' | 'shop';
+export type Tab = 'well' | 'bees' | 'research' | 'shop' | 'mothers';
 
 type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
 
@@ -19,15 +20,19 @@ export function Panels({ s, now, ui, actions }: Props) {
     { id: 'shop', label: '🛒 Shop', open: true },
     { id: 'bees', label: '🐝 Bees', open: hiveOpen },
     { id: 'research', label: '📖 Almanac', open: almanacOpen(s) },
+    // B+: the mother garden appears with the first graduation (plan §4 "Unlocks").
+    ...(s.mothers?.length ? [{ id: 'mothers' as const, label: '💛 Mothers', open: true }] : []),
   ];
-  const current = tabs.find((t) => t.id === ui.tab);
-  const Body = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab }[ui.tab];
+  // A saved tab that isn't there (no mothers after a reset) falls back to the well.
+  const tab = tabs.some((t) => t.id === ui.tab) ? ui.tab : 'well';
+  const current = tabs.find((t) => t.id === tab);
+  const Body = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab, mothers: MothersTab }[tab];
 
   return (
     <aside>
       <nav className="tabs">
         {tabs.map((t) => (
-          <button key={t.id} className={`tab${t.id === ui.tab ? ' selected' : ''}${t.open ? '' : ' locked'}`} data-action="tab" data-tab={t.id} onClick={() => actions.setTab(t.id)}>
+          <button key={t.id} className={`tab${t.id === tab ? ' selected' : ''}${t.open ? '' : ' locked'}`} data-action="tab" data-tab={t.id} onClick={() => actions.setTab(t.id)}>
             {t.label}
           </button>
         ))}
