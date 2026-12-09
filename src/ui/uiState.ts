@@ -2,7 +2,7 @@ import type { ChapterId, PlantId, PlantKind } from '../game/content';
 import type { HarvestUse } from '../game/harvest';
 
 /** The places on the rail (the panel beside it shows one). */
-export type Place = 'well' | 'mothers' | 'bees' | 'research' | 'shop';
+export type Place = 'well' | 'mothers' | 'bees' | 'research';
 
 /** What a details popover is open on: a plot, or a mother in the Mothers place. */
 export type Selection = { at: 'plot' | 'mother'; index: number };
@@ -13,7 +13,7 @@ export type Glow = { chapter: ChapterId; n: number };
 /** What the player is looking at (not saved with the game; the place is remembered on its own). */
 export interface UiState {
   selectedSeed: PlantId;
-  /** Which kind of seed the seed bar and shop show (sub-tabs). */
+  /** Which kind of seed the seed tray shows (its tabs). */
   kind: PlantKind;
   /** The herb pot you tapped (its plots light up and its buttons show under the garden), or null. */
   selectedPot: number | null;

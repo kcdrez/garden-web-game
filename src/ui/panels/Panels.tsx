@@ -5,10 +5,9 @@ import { BeesTab } from './BeesTab';
 import { PlaceRail } from './PlaceRail';
 import { lockedPlaceHint, placeList, shownPlace } from './places';
 import { ResearchTab } from './ResearchTab';
-import { ShopTab } from './ShopTab';
 import { WellTab } from './WellTab';
 
-const BODIES = { well: WellTab, mothers: MothersTab, bees: BeesTab, research: ResearchTab, shop: ShopTab };
+const BODIES = { well: WellTab, mothers: MothersTab, bees: BeesTab, research: ResearchTab };
 
 /** The places: the rail, and the chosen place's panel (or how to unlock it). */
 export function Panels(props: ViewProps) {

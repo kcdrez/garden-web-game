@@ -311,6 +311,7 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 .seeds { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
 .seed-info { line-height: 1.5; margin: 0; font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
 /* Recipe strip (R2 #8, S1): stickers with arrows, in → time → out. Not buttons, so no ink outline. */
+.seed-info-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; }
 .recipe { margin: 0; display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; font-weight: 800; }
 .recipe-who { display: flex; align-items: center; gap: var(--space-3); margin-right: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); }
 .recipe-who > span { font-size: var(--icon-ui-glyph); line-height: 1; }
@@ -517,7 +518,6 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .tint-well { background: var(--color-water-soft); }
 .tint-bees { background: var(--color-accent-soft); }
 .tint-research { background: var(--color-primary-soft); }
-.tint-shop { background: var(--color-secondary-soft); }
 .tint-mothers { background: var(--color-friend-soft); }
 /* Ripe gifts waiting in that place (accent badge, top-right). */
 .place-badge {
@@ -545,7 +545,7 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .stack .muted { font-weight: 700; }
 .row.done { opacity: 0.55; }
 .row.locked { opacity: 0.5; font-size: var(--text-sm); }
-.row button, .shop-buttons button { min-height: var(--control-h); }
+.row button { min-height: var(--control-h); }
 .unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
 /* A requirement link pointed here (R2 #16): the chapter glows once. */
 .row.glow { animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md); }
@@ -571,17 +571,6 @@ button.req-link:active:not(:disabled) { transform: none; }
 .slot.working { border: 2px solid var(--color-accent-text); }
 .slot .bar { width: 80%; height: 4px; background: var(--color-border); }
 .slot .bar-fill { background: var(--color-accent); }
-
-/* ---------- Shop ---------- */
-.shop-row {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-4);
-  padding: var(--space-4) 0; border-bottom: 1.5px dashed var(--color-border);
-}
-.shop-row:last-child { border-bottom: none; }
-.shop-row.locked { opacity: 0.5; }
-.shop-name { font-weight: 800; white-space: nowrap; }
-.shop-buttons { display: flex; gap: var(--space-2); justify-content: flex-end; }
-.shop-stats { grid-column: 1 / -1; white-space: nowrap; }
 
 /* ---------- Toast (Radix Toast): ink pill above the bottom edge; Undo is an accent button ---------- */
 .toast-viewport {

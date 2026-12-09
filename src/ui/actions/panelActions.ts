@@ -1,7 +1,7 @@
 import { PLANTS, RESEARCH, researchName } from '../../game/content';
 import { buildHive } from '../../game/hive';
 import { startResearch } from '../../game/research';
-import { buySeed, sellSeed } from '../../game/seeds';
+import { sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
 import { savePlace } from '../../storage';
 import { researchCallout } from './nudges';
@@ -17,10 +17,6 @@ export function panelActions({ ui, apply, patchUi, nudge }: ActionContext): Pane
     patchUi({ place: 'research', glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });
   };
   return {
-    buy: (id) => {
-      apply((g, t) => buySeed(g, id, t), `Bought a ${PLANTS[id].name} seed.`);
-      patchUi({ selectedSeed: id });
-    },
     returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name} seed.`),
     research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}.`),
     buildHive: () => apply(buildHive, 'Building a beehive.'),

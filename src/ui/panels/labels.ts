@@ -1,11 +1,9 @@
-// The derived words and checks the place panels show (Almanac chapters, shop rows).
+// The derived words and checks the place panels show (Almanac chapters).
 
 import {
-  CHAPTERS_WITH_MORE_LATER, PLANTS, RESEARCH, RESEARCH_IDS,
-  type ChapterId, type PlantId, type ResearchDef, type ResearchId,
+  CHAPTERS_WITH_MORE_LATER, RESEARCH, RESEARCH_IDS,
+  type ChapterId, type ResearchDef, type ResearchId,
 } from '../../game/content';
-import { harvestValue } from '../../game/harvest';
-import { hiveMsFor, isFlower } from '../../game/hive';
 import { hasResearched, type ResearchItemStatus } from '../../game/research';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
@@ -34,19 +32,4 @@ export const researchCost = (def: ResearchDef): string => `${def.cost} 🍯${def
 /** You can start this level: it's open, nothing is `studying`, and you have the honey and notes. */
 export function canStudy(s: GameState, def: ResearchDef, status: ResearchItemStatus, studying: boolean): boolean {
   return status === 'available' && !studying && s.honey >= def.cost && s.notes >= def.notes;
-}
-
-/** The level that unlocks a seed, or null when it comes in a later Almanac chapter (or from the start). */
-export function seedUnlockLevel(id: PlantId): ResearchId | null {
-  const u = PLANTS[id].unlock;
-  return u === 'almanac' || u === 'start' ? null : u;
-}
-
-/** A shop row's numbers: water, time, sale (or honey and its hive time), regrow, too big for the well. */
-export function shopStatsText(s: GameState, id: PlantId, tooBig: boolean): string {
-  const def = PLANTS[id];
-  const honey = isFlower(id) ? ` or ${def.honey} 🍯 in ${formatDuration(hiveMsFor(s, id))}` : '';
-  const regrow = def.regrowMs ? `, then again every ${formatDuration(def.regrowMs)}` : '';
-  const basics = `${def.waterCost} 💧 · ${formatDuration(def.growMs)} · ${harvestValue(id)} 🪙`;
-  return `${basics}${honey}${regrow}${tooBig ? ' · needs a bigger well' : ''}`;
 }

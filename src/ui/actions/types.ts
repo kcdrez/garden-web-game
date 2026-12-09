@@ -66,7 +66,6 @@ export interface MotherActions {
 }
 
 export interface PanelActions {
-  buy(id: PlantId): void;
   returnSeed(id: PlantId): void;
   research(id: ResearchId): void;
   buildHive(): void;

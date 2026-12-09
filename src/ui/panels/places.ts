@@ -60,7 +60,6 @@ export function placeList(s: GameState, now: number): PlaceInfo[] {
     ...mothersPlace(s, now),
     { id: 'bees', name: 'Hive', emoji: '🐝', open: hive.kind !== 'locked', status: hiveLine(hive) },
     { id: 'research', name: 'Almanac', emoji: '📖', open: almanacOpen(s), status: almanacLine(s, now) },
-    { id: 'shop', name: 'Shop', emoji: '🛒', open: true, status: 'Seeds' },
   ];
 }
 
