@@ -2,49 +2,66 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (end of long session, 2026-12-09)
+## ▶ Pick up here (end of session, 2026-12-09 evening)
 
-Everything below is committed and pushed (to `main`). Where things stand:
-- **Still built and playable:** the 2026-12-08 build (Almanac v2, React UI, save version 15).
-  Phone preview: Claude rebuilds and republishes the private claude.ai page "Garden (preview)".
-- **Current direction: B+ "plant friends"** (KC likes it; details being settled):
-  `design/proposals/2026-12-09-plant-friends-bplus.md` is the single up-to-date write-up (its
-  Discussion has every round of KC input, 2–11). In short: crops, shop and harvesting stay; any
-  plant can be asked to stay and become a named friend with a personality, wish petals and gifts
-  that wait; life stages; grown friends shape neighbouring plots; mothers graduate to a mother
-  garden and drink water passively (water is the limiter; player picks who naps); breeding with
-  personality and colour rolls (personalities have mechanical value, best per plant); random
-  one-roll gifts tilted by personality and petals, shown as a label with opt-in exact odds;
-  bonus seed drops; top bar stays 🪙 🍯 📖 💧 (currency-fatigue check).
-  **Priority (KC): mechanics and hooks first; pixel art / exact late dye is a nice-to-have.**
-- **Next steps (KC to choose when back):** (1) a simulator run on B+ core mechanics (water upkeep
-  vs runaway mothers, mother timelines, gift-odds droughts, whether befriending is ever always
-  right or wrong; sim questions are listed in the B+ file); (2) the smallest playable test on the
-  phone (radish + pumpkin friends, "let it stay", petals, random gifts with label/details, a mother
-  stage with the water line, colour at sprout, one hybrid). Simulator can run while the test is
-  built; the test is real code.
-- **On hold until B+ settles:** the UI reskin to D30 (theme.css, then build) and tuning the D29
-  tree from the sim reports. They still stand as direction; B+ may change what they must support.
-- **Earlier today (still valid as background):** D29 progression (seed track + building knobs +
-  research with % boosts; tree in `design/progression/tech-tree.md`); target audit
-  (`design/progression/target-audit.md`); sim reports in `design/sim/` (pacing + rerun); queue C
-  "One pin" chosen; currency roles 🪙 looks / 🍯 makes / 📖 knows
-  (`design/proposals/2026-12-09-queue-and-currencies.md`); D30 UI Option D (style guide approved).
-- **Open:** hybrid depth beyond level 2 (KC considering); mother-garden size cap (end-game
-  feature); exact dye scope (seeds only, probably); caps vs uncapped knobs (`caps-draft.md`, open
-  until the end game); festival clock (real-world vs in-game); Yard scene vs plain list; seeding
-  cost (probably no honey); D desktop mockup; #8 second builder slot.
-- **Ideas parked:** `design/progression/endgame-ideas.md` (terrain zones, hybrids, traits);
-  `design/monetization-ideas.md` (paid ideas logged, not vetoed; full pass later; only firm line:
-  no paying for random rolls).
-- **Team note:** project agents (`.claude/agents/`, including the new `simulator`) didn't load in
-  part of this session after a directory change; Claude ran general agents following those files.
-- **Decided #28 (KC, 2026-12-09):** L3 layout (core before test 1, with Radix Popover), Undo toast
-  instead of confirm boxes after step 6, Radix as first UI dependency (overlays only).
-  **Order now:** basil dig-up fix + toast `role="status"` → L3 core → step 6 (line seeds) → Undo
-  toast → play test 1. Then round 14 personalities (sim running) and hybrids (pending KC).
-- **Older threads still open:** garden size long term (#12); D16 cancel for builds/research;
-  herbs weak early (#26); the built-game sim doesn't model fruits, herbs or notes (#25).
+Everything is committed and pushed to `main` (except where noted below).
+
+**Where things stand**
+- **Building B+ playable test 1** (`design/plans/2026-12-09-bplus-playable-test.md`). Steps 0–5 are
+  built: theme, friends, gifts, Rooted friends in the Meadow, water upkeep. The SRP refactor
+  (`design/plans/2026-12-09-srp-refactor.md`) is done. Radix is used for overlays only (D31).
+  Layout L3 and UI round 2 are built. KC's play feedback batches 1–3 (#1–38,
+  `design/ui/2026-12-09-kc-feedback-l3.md`) are fixed. 162 tests pass. Save version 19 (fresh
+  start). Phone preview: rebuild and republish the private page "Garden (preview)".
+- **Decided this session:**
+  - KISS rule added to the game designer's brief.
+  - R12–R15 balance: gift worth 0.8 h of well flow, and Generous ×1.15.
+  - Neutral language: "Rooted" and "the Meadow".
+  - Early-game rails, and keep the Wake button.
+  - The Harvest-to mode was dropped (D24 note).
+
+**In progress when the session ended (check, then re-run if unfinished)**
+1. **Round 16 currency timing sim** (simulator): when notes open and the honey path through the
+   Meadow.
+   - Report due at `design/sim/2026-12-09-bplus-currency-timing.md`.
+   - Its script `tools/progression/bplus-currency.ts` may be uncommitted or partial.
+   - Then relay the R16 questions to KC: N1 (Harvest-to-notes and Let it stay open at the first Soil
+     or Water level), H0, H1 (flowers pay better), the fallbacks H2/H3, and the designer's Q4.
+   - The PM should judge H0's cost (about 12 h later first friend for casual players).
+2. **Seed card clarity** (UI designer): KC finds the icon line hard to read
+   ("🫜 Radish 🪙1 💧1 → ⏱️10s → 🪙4"; also "costs 1 coins").
+   - 2–3 options due at `design/ui/2026-12-09-seed-card-clarity.md`, for KC to pick.
+
+**Next, in order**
+1. KC picks a seed-card option. KC answers R16.
+2. **Step 6: line seeds.** Tap a Rooted friend for seeds; the pouch holds 5. Crops carry the
+   personality bonus (Generous ×1.15, Eager ×0.85, Sweet/Curious/Thrifty ×1.30 on their family).
+3. Undo toast instead of confirm boxes. Then a tester pass. Then **play test 1**.
+
+**Waiting on KC**
+- #29 routing: a hash URL per place, after test 1.
+- Hybrid questions (`design/proposals/2026-12-09-first-hybrids.md`), before test 2.
+
+**UI designer leftovers**
+- Dock and mockups after the Harvest-to bar was removed. The style guide still describes the bar
+  and calls the name pill a "ribbon".
+- Tokens for raw rgb and px values, and the text-field style.
+- Pencil look, taller Meadow tile, 🌳 icon, and where ↩ Return sits.
+- Hatched-plot look; colour contrast for pumpkins and sprouts.
+- Flowers' hive time is no longer shown anywhere.
+- Garden name is hidden on phone; a "New" tag for newly appeared seeds.
+
+**PM leftovers**
+- Record the D23/D25 revisions.
+- Queue the D27 crop-mix pacing review.
+- Later: late-game friend value (0.1–0.2× a plot) and casual players' honey share. These depend
+  on the D29 well and hive; the built well upgrades capacity, but D29 upgrades flow.
+
+**Older threads still open**
+- Garden size long term (#12).
+- D16 cancel for builds and research.
+- Herbs weak early (#26).
+- The built-game sim doesn't model fruits, herbs or notes (#25).
 
 ## Decided (from the brainstorm, 2026-12-07)
 - **W1:** cozy, friendly real-time garden game; browser first, maybe an app later.
