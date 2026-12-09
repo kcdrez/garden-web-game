@@ -1,7 +1,7 @@
 import { cornerTiles } from '../../game/corners';
 import { areaOpen } from '../../game/plotUnlocks';
 import { hasResearched } from '../../game/research';
-import { FriendInfo } from '../Friends';
+import { FriendInfo } from '../friends/FriendInfo';
 import type { ViewProps } from '../viewProps';
 import { PotInfo } from './PotInfo';
 import { PotLayer } from './PotLayer';

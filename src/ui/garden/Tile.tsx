@@ -1,5 +1,5 @@
 import { tileStatus } from '../../game/plots';
-import { FriendTile } from '../Friends';
+import { FriendTile } from '../friends/FriendTile';
 import type { ViewProps } from '../viewProps';
 import { EmptyPlot } from './EmptyPlot';
 import { GrowingPlot } from './GrowingPlot';

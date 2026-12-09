@@ -12,7 +12,8 @@ import { BuildButton } from './common/BuildButton';
 import { KindTabs } from './common/KindTabs';
 import { Row } from './common/Row';
 import { Upgrading } from './common/Upgrading';
-import { MothersTab, WellMothersRow } from './Mothers';
+import { MothersTab } from './mothers/MothersTab';
+import { WellMothersRow } from './mothers/WellMothersRow';
 
 export function Panels({ s, now, ui, actions }: ViewProps) {
   const hive = hiveStatus(s, now);
