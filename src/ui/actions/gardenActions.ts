@@ -1,7 +1,6 @@
 import { PLANTS, PLANT_IDS, type PlantId, type PlantKind } from '../../game/content';
-import { seedComesBack } from '../../game/growth';
 import { harvest } from '../../game/harvest';
-import { buyAndPlant, removePlant } from '../../game/plots';
+import { buyAndPlant, plotSeedComesBack, removePlant } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { seedUnlocked } from '../../game/seeds';
 import type { GameState } from '../../game/state';
@@ -28,7 +27,7 @@ export function gardenActions({ game, ui, apply, patchUi }: ActionContext): Gard
       const p = game.plots[plot];
       if (!p) return;
       const name = PLANTS[p.plant].name;
-      const seedBack = seedComesBack(p, gameNow());
+      const seedBack = plotSeedComesBack(game, plot, gameNow());
       if (!confirm(digUpQuestion(name, seedBack))) return;
       apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack));
     },

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from './content';
 import { plotStatus } from './growth';
-import { buyAndPlant, plant, removePlant } from './plots';
+import { buyAndPlant, plant, plotSeedComesBack, removePlant } from './plots';
+import { placePot, plantHerb } from './pots';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich, tooBig } from './testing';
+import { P, T0, herbal, ok, rich, tooBig } from './testing';
 import { waterAt } from './well';
 
 describe('planting and growing', () => {
@@ -60,5 +61,21 @@ describe('digging up a growing plant (cancel)', () => {
   it("won't dig up a ready crop (harvest it instead)", () => {
     const s = ok(plant(newGame(T0), P, 'radish', T0));
     expect(removePlant(s, P, T0 + PLANTS.radish.growMs).ok).toBe(false);
+  });
+});
+
+describe('does digging up give the seed back?', () => {
+  it("counts basil's help: a boosted crop that's ready gives nothing back", () => {
+    // Corner 6 touches the starting plot; the basil is full from T0 + its grow time.
+    const basilFull = T0 + PLANTS.basil.growMs;
+    const s = ok(plantHerb(ok(placePot(herbal(), 6, T0)), 6, 'basil', T0));
+    const id = 'carrot';
+    const planted = ok(buyAndPlant(s, P, id, basilFull));
+    // Past its boosted time but before its normal time: ready only because of the basil.
+    const at = basilFull + Math.ceil(PLANTS[id].growMs / PLANTS.basil.helps!.faster!);
+    expect(at).toBeLessThan(basilFull + PLANTS[id].growMs);
+    expect(plotSeedComesBack(planted, P, at)).toBe(false);
+    expect(plotSeedComesBack(planted, P, basilFull + 1)).toBe(true);
+    expect(plotSeedComesBack(planted, 0, at)).toBe(false); // nothing planted there
   });
 });

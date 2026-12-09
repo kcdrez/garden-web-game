@@ -14,6 +14,12 @@ import { settle } from './settle';
 /** A plot's state, with any help from herbs around it. */
 export const tileStatus = (s: GameState, tile: number, now: number) => plotStatus(s.plots[tile] ?? null, now, plotBoost(s, tile));
 
+/** Digging up this plot now gives its seed back (counting basil's help: a boosted crop may already be ready). */
+export function plotSeedComesBack(s: GameState, plotIndex: number, now: number): boolean {
+  const plot = s.plots[plotIndex];
+  return !!plot && seedComesBack(plot, now, plotBoost(s, plotIndex));
+}
+
 /** `rng` rolls the plant's colour (see `rollColour`); tests pass a fixed one. */
 export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
@@ -67,7 +73,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
   // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
   // the bag as a seed; the water is used up. A fruit plant that's been picked gives nothing back.
-  const seedBack = seedComesBack(plot, now, plotBoost(s, plotIndex));
+  const seedBack = plotSeedComesBack(s, plotIndex, now);
   const plots = s.plots.slice();
   plots[plotIndex] = null;
   const seeds = seedBack ? { ...s.seeds, [plot.plant]: s.seeds[plot.plant] + 1 } : s.seeds;
