@@ -4,10 +4,42 @@
 **From:** KC's step 1 (fold everything decided into one B+ write-up), then rounds 6–10 · [original proposal, critique and rounds 2–5](2026-12-09-plant-friends.md) · [currencies](2026-12-09-queue-and-currencies.md) · [caps draft](../progression/caps-draft.md) · [end-game ideas](../progression/endgame-ideas.md) · D2, D24, D27, D29, D30 · [pacing rerun](../sim/2026-12-09-pacing-rerun.md)
 **Brief:** none yet (KC's rounds 2–10 stand in). All numbers and names are `[PLACEHOLDER]`.
 
-**This pass (round 12):** answers to the [B+ mechanics sim](../sim/2026-12-09-bplus-mechanics.md): water, gift timing, petals, layout, droughts. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+**This pass (round 13):** new water options after KC rejected overflow. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+
+## Round 13 (2026-12-09): water, a better fix
+**The problem (sim Q1, Q3):** at 30/hr with the half-flow guard, only 0–2 mothers drink while 8–19 exist. Casual and regular wells spill most of their flow, so upkeep costs them nothing, yet the guard still blocks mothers. Active players lose 26–39% of their planting water.
+**KC rejected overflow:** players would have to wait for the well to fill before mothers drink.
+**Must hold:** no waiting to fill · nothing declines · no per-kind limit · no player math · no solved pick · no new pocket resource · resting stays free.
+**Root cause:** mothers and planting share one pipe, so every rule picks a winner between them, either a hidden line (the guard) or the player's patience (overflow). A gives mothers their own pipe, B lets the player pour each drink, C removes the pipe.
+
+**A. A mothers' channel** [rule] (a well knob `[PLACEHOLDER: name]`). Mothers drink from their own channel, never from the planting flow. The first step comes free with the mother garden; each knob step feeds more `[PLACEHOLDER: 3 → 6 → 10 → 15 mothers; ~8/hr each, shown as drops]`. The half-flow guard goes away. Oldest drink first; extras nap; the rest switch and "Who rests instead?" stay. Glance: `channel: 6 of 9 drinking`.
+- *Feels:* "I dug the channel deeper and three more mothers woke up." Pride you build.
+- **+** Planting never loses water, which fixes active players. Casuals have a drinking mother from their very first one. Nothing to wait for. A real build choice: channel, well or other knobs.
+- **−** Honestly, it's a seat count shown as water: "water is the limiter" becomes "the channel is". Casuals' spill stays wasted. Could be a solved first buy if mothers pay back fast (sim checks).
+- *Resembles:* OGame's energy (a power plant that runs the mines); housing caps. *Different:* it's visible water feeding named mothers, and nothing stops working for lack of it: extra mothers just nap.
+- 💰 A paid channel step is the rain barrel already in `monetization-ideas.md` (same risk: paying to skip a designed cost).
+- **Sim:** drinking mothers d30/60/120 per step · gift share under half by d120 · is the channel always the best buy? · step costs. **Size:** small–medium.
+
+**B. One drink per gift** [rule]. No hourly upkeep, no guard. A mother drinks once per gift, from the well's **stored** water: tap **💧 water mothers** in the mother garden and it shows the price first (`water 6 mothers · 💧 240`, `[PLACEHOLDER: 💧 40 each]`, oldest first). Her `[12 h]` gift starts when she drinks.
+- *Feels:* tending. You bring water to your mothers and they perk up.
+- **+** Uses the water casual and regular players spill anyway, so it's free for them. Active players see the price and choose crops or mothers in the moment; no waiting. One simple comparison: price vs the well.
+- **−** Adds a task to a garden meant to be quiet. With plenty of water it's a tap with no choice (a chore). A forgotten tap leaves mothers idle (not a loss, but a miss). Actives may feel "water mothers first" as a to-do.
+- *Resembles:* watering in Stardew Valley or Animal Crossing. *Different:* nothing wilts; water buys a gift, never survival.
+- **Sim:** a drink price where actives are near break-even (not solved) · share of casual spill used · taps per visit. **Size:** medium.
+
+**C. Bold: mothers don't drink** [rule; reopens KC round 6]. Mothers cost nothing; plot-weeks are the limit (the sim found plots, not water, limit most players). Runaway control moves to the gift: a mother's gift is `[PLACEHOLDER: half a friend's]`. Napping goes away; rest stays for pictures.
+- *Feels:* "every mother gives." Simplest and warmest.
+- **+** No napping, no "who rests", no well line. Small: it removes a system.
+- **−** Reopens KC's call that water is the limiter. Mother income grows with mother count, unchecked: a mother farm becomes a strategy, which strains "nothing counts mothers". The well knobs lose their lasting use (D29).
+- **Sim:** gift share by d120 with no limit, on round-12 numbers · does a "quarter of plots" mother farm beat crops?
+
+*Number-only fallback* (round 12's A): upkeep `[~8/hr]`, guard at a quarter. It still takes up to a quarter of actives' water, and the hidden line stays.
+
+**Recommend A.** It's the only option that fixes both findings without asking anything of the player in the moment and without reopening round 6. B if KC wants mothers tended by hand; C is worth one cheap sim run as a check on whether water needs to limit mothers at all.
 
 ## Round 12 (2026-12-09): the mechanics sim
-**From:** the [B+ mechanics sim](../sim/2026-12-09-bplus-mechanics.md) (a paper model on placeholders, questions 1–6 and 8). KC's round 11 priority applies: mechanics and hooks first. **Nothing here is decided.** Tags: **[number]** = tune a placeholder · **[rule]** = change how it works.
+**From:** the [B+ mechanics sim](../sim/2026-12-09-bplus-mechanics.md) (a paper model on placeholders, questions 1–6 and 8). KC's round 11 priority applies: mechanics and hooks first. Tags: **[number]** = tune a placeholder · **[rule]** = change how it works.
+**KC decided (round 12):** §1 overflow **rejected** (→ [Round 13](#round-13-2026-12-09-water-a-better-fix)) · §2 A, 12 h gifts twice the size · §3 A, ½ portion per petal, and portions keep scaling with your crop value · §4 rerun with matching, measured vs all crops, reach shapes in reserve · §5 A, accept droughts, gift bag in reserve. KC's words: [Discussion](#kc-round-12-2026-12-09).
 
 **Headline:** for most players, plots are the limit, not water. Upkeep costs casual and regular players nothing, yet the half-flow guard still lets only 0–2 mothers drink while 8–19 exist by day 60. Most mothers would nap forever. Fix 1 matters most, and fix 3 depends on it.
 
@@ -23,7 +55,7 @@
 - **C. Keep 30/hr; accept 1–2 drinking** [no change]. Mothers mostly mean line seeds, pairing and pictures; gifts come from friends in plots.
   + Simplest. − Motherhood is the payoff of the whole life cycle, and most mothers would never drink; past the first 1–2, a new mother never earns back her plot-days (sim Q4).
 
-**Recommend B** with `[~8/hr]`, then rerun Q2–Q3 (regular spill of ~40–80/hr feeds ~5–10 mothers; gifts should stay under half of income). A is the fallback if a stream is one idea too many for the first test.
+~~**Recommend B** with `[~8/hr]`~~ **KC rejected B:** players would have to wait for the well to fill before mothers drink. New options: [Round 13](#round-13-2026-12-09-water-a-better-fix).
 
 ### 2. Gift timing: casuals miss half
 **Finding:** with one gift held and a 6 h ripening time, casuals collect 0.44 of what their friends make (regular 0.77, active 0.88).
@@ -66,7 +98,7 @@
 ### 6. Free seeds: no call needed
 1–6% of plantings; shop buying doesn't collapse; Heirloom already makes seeds free. So line seeds are worth personality and colour, not coins, which is their job. Round 10's controls stay as placeholders. Up to 36% of casual drops are blocked by a full pouch at full controls: fine, nothing is lost.
 
-**Standing checks:** no new held resource (the stream is state) · no player math (the stream is visible; bag tokens live only in details) · nothing declines ("waiting for overflow" ≠ loss; gifts scale, never shrink) · glance labels: `🌊 overflow: 6 mothers drinking` / `well filling · mothers waiting` `[PLACEHOLDER: words, UI designer]`.
+**Standing checks:** no new held resource · no player math (bag tokens, if ever used, live only in details) · nothing declines (gifts scale, never shrink).
 
 ## Round 10 (2026-12-09)
 **KC decided:** free seeds are a bonus on top (rate and amount controllable; the tap stays) · no year-long colour grind · ripe gifts show contents · late game, exact colour limited only by time · pixel art in the mother garden, using rest. KC's words: [Discussion](#kc-round-10-2026-12-09).
@@ -101,7 +133,7 @@ You still plant, harvest and sell. But any plant you like can be asked to stay: 
 |---|---|---|
 | **Crop** | day 0, ready in 5 min | Harvest it (🪙/🍯/📖), seed it (🌾), or **let it stay** |
 | **Friend** | days 0–7 | Named ("Pip"), personality shown (*Eager*). Collect gifts; **fill petals** to steer the next gift; read mood lines; quirks appear as bond rises |
-| **Grown** | days 7–21 | Full size, colour fully shows. **Plant around it:** its personality reaches the plots beside it. Layout becomes the game |
+| **Grown** | days 7–21 | Full size, colour fully shows. **Plant around it:** its personality reaches the plots beside it. Layout becomes a choice (round 12: worth it vs all crops) |
 | **Mother** | ~day 21, you pick when | "I think I'm ready." **Graduate** her: plot frees. She drinks water, gives gifts or line seeds, can be **paired**, or rests as part of a picture |
 | **Elder** | 1 year | Keepsakes, full journal page. Pride only, **no power** |
 
@@ -110,7 +142,7 @@ You still plant, harvest and sell. But any plant you like can be asked to stay: 
 ## Friends and mothers
 - **Befriending costs plot-time.** A friend's gifts are smaller than replanting crops there would earn: you're investing weeks of a plot in a line.
 - **Line seeds:** they grow ordinary crops that **carry the parent's personality** and her colour ± a small shift. That's how a mother pays off: through the crops you plant. Two sources, both kept (KC, round 10): **(a) the tap:** instead of taking a drinking mother's gift, tap her for a few seeds (a choice, never a roll; the reliable source); **(b) free drops:** any friend's or mother's gift sometimes holds seeds of that plant's line, **on top of** the currency, so no gift ever misses. **Rate** rises with filled petals and *Seed saving* research; **amount** with the *drying rack* knob and *Generous* (see Round 10 §1). Seeds re-roll colour only, so planting several and keeping the closest shade is a breeding tool. Shown only in the seed picker, under her face ("3 left"); each line's pouch holds `[PLACEHOLDER: 5]`, and when it's full no seed drops (nothing lost).
-- **Water upkeep:** each drinking mother takes a flat amount from the well's flow: `+80/hr · mothers −30/hr`. **Capacity is uncapped** (KC, round 6): water limits *drinking* mothers; tune numbers before any per-kind limit. **Guard rail:** the well always keeps half its flow for planting `[PLACEHOLDER: share]`; mothers past that line nap. *Round 12 proposes replacing the guard with "mothers drink only the overflow" and upkeep `[~8/hr]`: see [Round 12 §1](#1-water-who-drinks).*
+- **Water upkeep:** each drinking mother takes a flat amount from the well's flow: `+80/hr · mothers −30/hr`. **Capacity is uncapped** (KC, round 6): water limits *drinking* mothers; tune numbers before any per-kind limit. **Guard rail:** the well always keeps half its flow for planting `[PLACEHOLDER: share]`; mothers past that line nap. *The sim found this lets only 0–2 mothers drink; KC rejected overflow (round 12). Replacement options: [Round 13](#round-13-2026-12-09-water-a-better-fix).*
 - **Napping and resting:** when water is short, the **newest** mothers nap first (😴, wakes on her own); a pairing in progress never auto-naps. Each mother's card has a 💧 / 🌙 switch: **rest her any time** (KC, round 7). Waking one when the line is full opens "Who rests instead?" with the drinking mothers' faces; your choice sticks. The well shows `mothers 8 of 10 drinking`. Napping and resting cost nothing: no gift, bond or stage lost.
 - **A resting mother only rests** (round 10, closes the rest-then-wake trick): her gift ripens on drinking time only (it pauses, then resumes); she can't pair or be tapped; a slow mother's power (nursery, night jasmine, herb `helps`) works only while she drinks.
 
@@ -121,21 +153,25 @@ A quiet place: no petals, no tasks, no adjacency (flavour only: neighbours chat)
 - **Viewing on a phone:** pinch to zoom; past a zoom level each plant draws as a flat square of her colour, so the picture reads as pixels. A **"whole picture"** button fits the grid to the screen. Looks: UI designer.
 - **📷 Take a picture:** renders the grid to a **PNG download** (browser-only, works under D2). Two styles: *garden* (plant art) and *pixels* (one square per plant). On phones the system share sheet can send the PNG straight to apps, still with no server. A **shareable link** (opens your garden in a browser) needs a server: later, with neighbourhoods.
 - **Exploits and edge cases:**
-  - Rest to dodge upkeep, then wake: gains nothing (resting forfeits gifts and powers, and waking still obeys the half-flow line). Hoarding rested mothers to wake once the well grows is just progress.
+  - Rest to dodge upkeep, then wake: gains nothing (resting forfeits gifts and powers, and waking still obeys the water limit). Hoarding rested mothers to wake once the well grows is just progress.
   - **Nothing counts mothers** (no score, prestige or neighbour rank by total), or art farms become the min-max route.
   - When neighbours can visit, they'll see pictures: user-made images need a report button and moderation (PM, later).
   - Thousands of plants in one save: a build question, flagged for the developer.
 
 ## Gifts and petals
 **A gift** is a ripe bundle on a friend or mother, like a ripe crop: never a currency, never held.
-Its size is a number of **portions** `[PLACEHOLDER: 3 + 1 per filled petal]`, all in **one** currency.
+One ripens every `[PLACEHOLDER: 12 h]` of plot time (friend) or drinking time (mother) (KC, round 12).
+Its size is a number of **portions** `[PLACEHOLDER: 6 + 1 per filled petal]` (half a 6 h portion per
+petal, KC round 12: a friend earns 0.6–0.9× a crop plot, never more), all in **one** currency.
+A portion's value tracks the player's own crop income, so gifts never shrink as the garden grows (KC, round 12).
 When the gift ripens, **one roll** on that plant's **gift odds** picks 🪙, 🍯 or 📖 for the whole
 bundle (KC, round 9). Portions of different currencies are worth the same at D27 rates, so no roll
 loses value. A roll can still miss the currency you needed; crops (Harvest to) cover needs, and
 gifts are a bonus. Sometimes a gift also holds **free seeds** of that plant's line, on top (see Line seeds).
 **Drought** is the cost of one roll: a Curious plant (10% coins) goes 10 gifts without coins about
 35% of the time. Fine while crops cover needs; never a pity timer or streak counter. The sim found
-droughts long but covered by crops: options in [Round 12 §5](#5-gift-droughts).
+droughts long but covered by crops; **KC accepts them for the first test** (round 12), with a
+per-plant gift bag in reserve ([Round 12 §5](#5-gift-droughts)).
 
 **Gift odds = personality weights + petal weights.** Each personality has base weights (sum 100);
 each filled petal adds **+20** `[PLACEHOLDER]` to its own currency. Odds = weight ÷ total. Nothing
@@ -213,7 +249,7 @@ Label and details use the same rounded numbers, so they never disagree.
 | breeding (colour) | a swatch strip of possible shades | midpoint, shift range |
 | personality bonus | "grows faster" on the packet | `5:00 → 4:00`, stacked with Trick multipliers |
 | neighbour influence | plot badge "Eager · from Pip" | which neighbours qualify, effect size |
-| water and napping | `mothers 8 of 10 drinking` | upkeep per mother, half-flow line, who naps next |
+| water and napping | `mothers 8 of 10 drinking` | upkeep per mother, the water limit (Round 13), who naps next |
 | stage timing, bond | "I think I'm ready", mood lines | days to next stage; bond to next quirk |
 | a plant's colour | the plant itself | hue / saturation / brightness, colour name, "dyed" or "bred" |
 
@@ -231,13 +267,14 @@ Every feature answers "does this add something the player holds and counts?" Def
 - **Feelings:** Is "let it stay" a real choice? Do random gifts feel like a nice surprise or noise? Does anyone open the details view, and do casuals ignore it happily? Does a mother garden of 5+ feel like friends or a counter? Is the hatch (and its colour) a delight?
 
 ## What the simulator should check
-1–5 (unchanged): **mother timelines** by kind (day 30/60/120) · **upkeep vs runaway** (crops stay the bigger income share) · **capacity** with vs without the half-flow guard (drinking mothers; fixes are numbers, never a per-kind limit) · **befriend vs crop** (never always right; D19's 0.6×) · **layout payoff** `[PLACEHOLDER: 10–20% better]`, never mandatory.
+1–5: **mother timelines** by kind (day 30/60/120) · **upkeep vs runaway** (crops stay the bigger income share) · **capacity** under the round-13 water option KC picks (drinking mothers; never a per-kind limit; see each option's sim line) · **befriend vs crop** with 12 h gifts and ½ portion per petal (never always right; D19's 0.6×) · **layout payoff** with personality *matching*, measured vs an all-crop garden `[PLACEHOLDER: 10–20% better]`, never mandatory (KC, round 12).
 6. **Gift-odds balance:** does any personality × petal combo dominate? Does each currency stay in its D27 band? Drought length with one roll per gift; does a base-weight floor fix it?
 7. **Art pacing (replaces colour convergence):** real days for a regular and a dedicated player to grow a 16×16 and a 32×32 picture (256 / 1,024 mothers), with dye unlocked; 🪙 needed for the dye vs late-game 🪙 flow. Target: a small picture in weeks, a big one in months, limited by plots, not coins.
 8. **Seed flow:** free seeds per day vs plots free, at low and fully upgraded rate and amount; how often pouches fill; do shop seed purchases collapse? Tune rate before amount, amount before pouch size.
 
 ## Still open / placeholders
-- All numbers: timelines, gift portions and weights, petal +20, upkeep, half-flow share, personality sizes, "could be anything" chance, colour shifts and band, label thresholds, seed rate steps, drying-rack amounts, pouch size, gift interval (round 12: `[12 h]`), dye prices, start grid and technical ceiling.
+- All numbers: timelines, gift portions and weights, petal +20, upkeep, half-flow share, personality sizes, "could be anything" chance, colour shifts and band, label thresholds, seed rate steps, drying-rack amounts, pouch size, gift interval `[12 h]` and size `[6 + 1 per petal]`, dye prices, start grid and technical ceiling.
+- **Water for mothers** (round 13): channel, drink per gift, or no drinking. Reserves: reach shapes (layout), gift bag (droughts).
 - Free-seed controls (petals, research, knob, Generous): proposed. Dye unlock (research milestone vs building knob); dye on grown plants (repaint) and full-range black/white: proposed.
 - **Hybrid depth beyond level 2**, and how level-2 results are chosen (KC considering). The finish ladder works with any answer.
 - Shareable garden links (need a server; with neighbourhoods). Moderation of visible pictures (PM, later).
@@ -253,14 +290,13 @@ Every feature answers "does this add something the player holds and counts?" Def
 - Mother garden "grows a new bed as it fills", flavour only → a free, growing grid you arrange as a picture.
 - Rounds 8–9 questions → answered in rounds 9–10. Round 10 questions (dye reach, free-seed controls, mother-garden size) → answered in round 11; the canvas size cap stays open (see Decision).
 - Drought fix "a floor on base weights `[no weight under 10]`" → dropped in round 12: the sim shows it does nothing (no base weight is under 10).
+- **Mothers drink only the well's overflow** (round 12 §1 B) → **rejected by KC, round 12:** players would have to intentionally wait for their water to fill before mothers drink; waiting as a mechanic is bad. Replaced by the [Round 13](#round-13-2026-12-09-water-a-better-fix) options.
+- Gift every 6 h, `3 + 1 per petal` (3 petals = 1.2× a crop) → every 12 h, twice the size, +½ portion per petal (KC, round 12). Gift options *hold 2* and *keeps filling* → not picked. Petal options *2 + 1 per petal* and *petals steer, never grow* → not picked. Layout target "+10–20% vs a random layout" → vs all crops for now; *reach of 2 plots* → skipped (covers nearly everything on a 4-wide grid). Drought floor of 20 → not picked (flattens personalities, still leaves 13%).
 
 ## Questions for KC
-Round 12 (all placeholders; my pick in brackets):
-1. **Water:** should mothers drink only the well's **overflow** (a rule; replaces the half-flow guard), or only cut upkeep to `[~8/hr]` and keep the guard (a number)? *(overflow + ~8/hr)*
-2. **Gift timing:** one gift every `[12 h]`, twice the size, so casuals stop missing half? *(yes)*
-3. **Petals:** +½ portion per petal, so a cared-for friend never outearns a crop? And keep gift size scaling with your own crop value? *(yes, yes)*
-4. **Layout:** rerun the sim with personality *matching*, and count "better than all crops" as the target for now, with reach shapes in reserve? *(yes)*
-5. **Droughts:** accept them for the first test (crops cover needs), with a per-plant gift bag in reserve if play says they feel bad? *(yes)*
+Round 13 (my pick in brackets):
+1. **Water for mothers:** A) a mothers' channel, its own flow from a well knob; B) one drink per gift from the well's stored water, poured by tap; or C) mothers don't drink at all (reopens your round-6 call; gifts halved instead)? *(A; and let the sim also run C once as a check)*
+2. If A: a **well knob** or its own small **spring** in the mother garden? *(well knob: no new building; looks are the UI designer's)*
 
 ## Discussion
 - **KC, round 6:** water is the limiter (tune numbers before a per-kind limit) · breeding nudges per currency: open · hybrids of hybrids: OK (sees the finite-set concern, finds it fun). Asks: choose which mothers go without water; are gifts and petals defined? watch **currency fatigue**; hybrid colours standard → off colours → next level; two Grown friends by one plot: pick or random? *Reply:* folded in; colour tiers reworked in round 7.
@@ -286,8 +322,14 @@ Round 12 (all placeholders; my pick in brackets):
 4. **Priority (applies to all of B+): mechanics first; pixel art is a nice-to-have, not a primary
    function.** Steer numbers toward strong gameplay and hooks, not gimmicks.
 
+### KC, round 12 (2026-12-09)
+"1. i dont think it should do the overflow. that means players need to intentionally wait for their water to fill before mothers get water. bad. need better solution for water issue. yes on all others."
+
+**Designer reply (round 13):** agreed; overflow rewards holding back, and that's waiting dressed up. The deeper issue is that mothers and planting share one pipe, so any rule picks a winner. [Round 13](#round-13-2026-12-09-water-a-better-fix) gives three ways out: mothers get their own channel (my pick), the player pours one drink per gift, or (bold, reopens round 6) mothers stop drinking. Everything else from round 12 is folded into the main text: 12 h gifts at `[6 + 1 per petal]`, scaling portions, droughts accepted, layout measured vs all crops.
+
 ## Decision
 **Design priority (KC, 2026-12-09):** mechanics and hooks come first; pixel art is a cute nice-to-have and must never drive numbers. Exact dye works on seeds only (repaint probably not, negotiable); the art-scale mother garden is an end-game feature, size cap open.
 
 **Partial (KC, 2026-12-09):** R6: uncapped mothers, water is the limiter; hybrids of hybrids OK; breeding nudges per currency open. R7: rest any time; tint colour; random gifts tilted by personality (and petals). R8: layered disclosure. R9: one roll per gift. R10: free seeds a bonus on top (rate and amount controllable, tap stays); no year-long colour grind; ripe gifts show contents; exact late-game colour limited only by time; pixel art in the mother garden using rest.
-Open: hybrid depth beyond level 2. Pending: free-seed controls, dye unlock and reach, canvas size, picture sharing, everything else.
+R12 (KC, 2026-12-09): gifts every `[12 h]`, twice the size · +½ portion per petal (a cared-for friend never outearns a crop) · gift size tracks the player's crop income · rerun layout with personality matching, measured vs an all-crop garden, reach shapes in reserve · accept gift droughts for the first test, gift bag in reserve. **Rejected:** mothers drink only overflow (players would wait for the well to fill; waiting as a mechanic is bad).
+Open: hybrid depth beyond level 2; **water for mothers (Round 13)**. Pending: free-seed controls, dye unlock and reach, canvas size, picture sharing, everything else.
