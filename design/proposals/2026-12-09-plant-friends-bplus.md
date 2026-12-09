@@ -211,6 +211,17 @@ Every feature answers "does this add something the player holds and counts?" Def
 
 **Designer reply (round 10):** see [Round 10](#round-10-2026-12-09). Exact 🪙 dye as a late research unlock, on seeds and grown plants; it replaces the nudge pot and the colour wheel (I reverse my round-9 rejection: colour carries no gameplay). The mother garden becomes a free, growing grid you arrange, with zoom-to-pixels and a 📷 PNG export (links need a server). Resting closes cleanly once gifts ripen on drinking time only and pairing, tapping and slow-mother powers need a drinking mother. All out of the first test.
 
+**KC, 2026-12-09 (round 11):**
+1. **Dye on grown plants (repaint): probably not.** Negotiable, but pixel art should be a
+   time-investment feat for the late game.
+2. **Free-seed controls as placeholders: yes.**
+3. **Mother garden size: unsure about uncapped.** Make the art-scale garden an **end-game feature**
+   rather than free from the start.
+4. **Priority (applies to all of B+): mechanics first; pixel art is a nice-to-have, not a primary
+   function.** Steer numbers toward strong gameplay and hooks, not gimmicks.
+
 ## Decision
+**Design priority (KC, 2026-12-09):** mechanics and hooks come first; pixel art is a cute nice-to-have and must never drive numbers. Exact dye works on seeds only (repaint probably not, negotiable); the art-scale mother garden is an end-game feature, size cap open.
+
 **Partial (KC, 2026-12-09):** R6: uncapped mothers, water is the limiter; hybrids of hybrids OK; breeding nudges per currency open. R7: rest any time; tint colour; random gifts tilted by personality (and petals). R8: layered disclosure. R9: one roll per gift. R10: free seeds a bonus on top (rate and amount controllable, tap stays); no year-long colour grind; ripe gifts show contents; exact late-game colour limited only by time; pixel art in the mother garden using rest.
 Open: hybrid depth beyond level 2. Pending: free-seed controls, dye unlock and reach, canvas size, picture sharing, everything else.
