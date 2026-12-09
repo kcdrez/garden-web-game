@@ -91,3 +91,21 @@ P1 Whole stay = Friend stage 1/3 (pumpkin d0–7 of 21; the same share for fast 
 - **Active layout target:** accept +8% (actives mostly plant short crops; whole stay +6%), or lower the target for actives to `[+5%]`. Specialists ×1.36 reach +10%.
 - **Eager for actives:** no spot (−22%). Accept (her text is "long crops"), or E3's short-crop shape if KC wants every personality useful at every rhythm.
 - **Keep specialists ≥ ×1.30:** S1 has ~3 points of room against Eager for casuals.
+
+## V5b with Generous ×1.15 (KC 2026-12-09; added same day)
+**Question:** with Generous ×1.15 (rest of V5b unchanged), do the Round 14b lines still pass, now including the planner's picks? **Reproduce:** `npm install && npx tsx tools/progression/bplus-v5b.ts V5b-G115 V5b --picks` (~2.5 min; `'V5b-G115 x0.8' 'V5b-G115 x1.2'` for ±20%, ~2.5 min more).
+**Answer:** everything that passed at ×1.10 still passes. Generous now ties the best in a mixed bed for actives and comes within 2 for casuals at d60, but misses by **1 point** for regulars and for casuals at d120 (−3).
+
+| line | casual | regular | active |
+|---|---|---|---|
+| S1 (specialist tops own family, nobody tops two) | pass d30/60/120 | pass | pass |
+| Generous best spot (≤2 pts) | −15 d30 (4 plots, coin only) · **−2** d60 ✓ · −3 d120 | **−3** (bed 🍯🍯🍯📖) ✗ by 1 | **+0** (bed 🪙🍯📖📖) ✓ |
+| Eager within 2 on 🪙/📖 | yes d60 (🪙 and 📖, −1) | yes 🪙 (−2) every checkpoint | no (−22) |
+| Planner pick share, d30/60/120 pooled [plot share 🪙/🍯/📖] | Curious 56 Thrifty 44 [60/12/28] | Curious 62 Eager 23 Thrifty 15 [23/23/54] | Curious 68 Thrifty 32 [28/18/54] |
+| Layout target while Grown | 18 plots (d105) +17, d120 +11 ✓ | d60 +15, d120 +14 ✓ | +9 / +9 (accepted) |
+| Cost line, whole stay d45–75 avg (min) | **+2%** (−9) ✓ | +7% (0) | +7% (0) |
+| Mandatory (planner whole-stay mean > +20) | max +9 overall: no | | |
+- **Planner's picks don't break S1.** The planner never picks Generous (same as ×1.10); every pick is a specialist on her own family, or Eager on a long coin crop (regulars, 23%, her designed spot). Curious leads because notes plots dominate late gardens (casual d120: 3.5 of 5 picks, notes ~68% of plots then; the pooled plot share weights every checkpoint equally, picks don't).
+- **vs ×1.10:** only Generous moves (+5 points everywhere, gap −8 → −3). Layout and cost lines change by 0–1 point (active Grown +8 → +9). Picks are identical.
+- **±20%:** ×1.2 passes everything (Generous −4 to +1). ×0.8 fails S1 at casual d60, the same Eager-over-specialists flip as V5b ×0.8; Generous isn't involved.
+**Options (KC decides):** Generous ×`[1.16]` would close the regular gap to −2, since the gap moves about 1 point per 0.01 (estimated, not run); or accept −3 as "within reach" for regulars. Nothing else needs to change.

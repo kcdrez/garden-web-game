@@ -2,6 +2,8 @@
 // Question: does V5b pass the restated solved-pick line S1, the layout target (judged while Grown; casuals from ~18 plots),
 // and the casual cost line (>= -10% over the whole stay, averaged over days 45-75)? Is any layout mandatory? +-20% effects.
 // Reproduce: npx tsx tools/progression/bplus-v5b.ts  (~4 min; fallbacks: add 'V5b+7.5' 'V5b+7.5+short')  (report: design/sim/2026-12-09-bplus-personalities.md, "Round 14b")
+// KC 2026-12-09, Generous x1.15 confirm: npx tsx tools/progression/bplus-v5b.ts V5b-G115 'V5b-G115 x0.8' 'V5b-G115 x1.2' V5b --picks
+//   (--picks adds the planner's pick share per profile, pooled d30/60/120, next to each family's plot share; ~+2 min per run)
 // Source: design/proposals/2026-12-09-plant-friends-bplus.md, Round 14b §1 (S1, V5b), §2 (casual targets, fallbacks).
 // Model: ./bplus-personalities.ts on ./bplus-layout.ts (assumptions L1..L11, P1..P6 there). New ones marked Q1.. here.
 // Deterministic (seeded draws).
@@ -18,6 +20,9 @@ const RUNS: [string, Fx, number][] = [
   ['V5b x0.8', scale(V5b, 0.8), GROWN],
   ['V5b x1.2', scale(V5b, 1.2), GROWN],
   ['V5b+7.5', { ...V5b, base: 7.5 }, GROWN],
+  ['V5b-G115', { ...V5b, generous: 1.15 }, GROWN], // KC 2026-12-09: V5b with Generous x1.15 instead of x1.10
+  ['V5b-G115 x0.8', scale({ ...V5b, generous: 1.15 }, 0.8), GROWN],
+  ['V5b-G115 x1.2', scale({ ...V5b, generous: 1.15 }, 1.2), GROWN],
   ['V5b+7.5+short', { ...V5b, base: 7.5 }, SHORT],
 ];
 const TIE = 0.02; // S1: within 2 points = "both good there"
@@ -58,7 +63,7 @@ function s1(c0: Ctx, fx: Fx) {
   return { ok: ok && !multi.length, cells, multi, gen: gapTo.Generous, genAt: where.Generous, eag: gapTo.Eager, eagAt: where.Eager, bed: `${bed[0].q} ${pc(bed[0].g)}, Gen ${pc(bed.find((x) => x.q === 'Generous')!.g)}` };
 }
 
-const t0 = Date.now(), want = process.argv.slice(2);
+const t0 = Date.now(), PICKS = process.argv.includes('--picks'), want = process.argv.slice(2).filter((a) => a !== '--picks');
 const bases = PROFILES.map((_, i) => d29(i));
 const checks = PROFILES.map((_, i) => contexts(i, [30, 60, 120], bases[i]));
 const win = PROFILES.map((_, i) => contexts(i, range(45, 75), bases[i])); // casual cost line window (Q3: every day, one context per day)
@@ -72,10 +77,17 @@ for (const [id, fx, gs] of RUNS) {
   console.log('| ctx | plots | whole / Grown (min..max) | S1 | per family: top (2nd) | Generous gap (where) | Eager gap (where) | mixed bed |');
   console.log('|---|---|---|---|---|---|---|---|');
   let s1all = true; let mand = -1;
-  for (const cs of checks) for (const c of cs) {
-    const e = evalCtx(c, fx, gs, false), s = s1(c, fx); s1all &&= s.ok; mand = Math.max(mand, e.whole);
-    console.log(`| ${c.label} | ${c.n} | ${pc(e.whole)} / ${pc(e.grown)} (${pc(e.gMin)}..${pc(e.gMax)}) | ${s.ok ? 'pass' : 'FAIL' + (s.multi.length ? ' ' + s.multi.join(',') + ' >1 family' : '')} | ${s.cells.join(' · ')} | ${pc(s.gen)} (${s.genAt}) | ${pc(s.eag)} (${s.eagAt}) | ${s.bed} |`);
+  const pooled = PROFILES.map(() => new Map<string, number>(PERS.map((q) => [q, 0]))), share = PROFILES.map(() => [0, 0, 0]);
+  for (const [i, cs] of checks.entries()) for (const c of cs) {
+    const e = evalCtx(c, fx, gs, PICKS), s = s1(c, fx); s1all &&= s.ok; mand = Math.max(mand, e.whole);
+    for (const [q, x] of e.pk) pooled[i].set(q, pooled[i].get(q)! + x);
+    c.counts.forEach((x, r) => (share[i][r] += x / cs.length));
+    console.log(`| ${c.label} | ${c.n} | ${pc(e.whole)} / ${pc(e.grown)} (${pc(e.gMin)}..${pc(e.gMax)}) | ${s.ok ? 'pass' : 'FAIL' + (s.multi.length ? ' ' + s.multi.join(',') + ' >1 family' : '')} | ${s.cells.join(' · ')} | ${pc(s.gen)} (${s.genAt}) | ${pc(s.eag)} (${s.eagAt}) | ${s.bed}${PICKS ? ' · picks ' + [...e.pk].filter(([, x]) => x > 0).sort((a, b) => b[1] - a[1]).map(([q, x]) => `${q} ${+x.toFixed(1)}`).join(' ') : ''} |`);
   }
+  if (PICKS) console.log('planner pick share pooled d30/60/120 [family plot share 🪙/🍯/📖]: ' + pooled.map((m, i) => {
+    const tot = [...m.values()].reduce((a, b) => a + b, 0), xs = [...m].filter(([, x]) => x > 0).sort((a, b) => b[1] - a[1]);
+    return `${short(PROFILES[i].name)} ${xs.map(([q, x]) => `${q} ${Math.round((100 * x) / tot)}`).join(' ')} [${share[i].map((x) => Math.round(100 * x)).join('/')}]`;
+  }).join(' | '));
   console.log(`S1 all profiles/checkpoints: ${s1all ? 'PASS' : 'FAIL'} · max planner whole-stay mean ${pc(mand)}% (mandatory if > +20)`);
   const line = win.map((cs, i) => {
     const xs = cs.map((c) => evalCtx(c, fx, gs, false));
