@@ -42,8 +42,13 @@ Keep all of these:
 - no "solved" best picks
 - cozy, no punishment
 - identity first, numbers second, names last
-- the game is inspired by OGame's timers, not an OGame reskin (#24); say so if an idea copies
-  another game's shape
+- the game is inspired by OGame's timers, not an OGame reskin (#24)
+
+## Original, not a reskin
+Aim for unique, innovative ideas. Other games can inspire you, but don't copy and paste them. The
+goal is that no player ever says "oh, this is just like X." Some overlap is inevitable, so be
+honest about it: for each option, name any game it resembles and what makes ours different. If you
+can't name a real difference, rework the idea or say so.
 
 ## Dialogue, not dictation
 Push back on anything KC says, recorded decisions (D1, D2, … in `design/open-questions.md`)
