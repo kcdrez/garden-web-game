@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, FRIENDS, GARDEN, PLANTS, type PlantId } from './content';
 import type { Rng } from './colour';
-import { canBefriend, collectGift, friendsUnlocked, giftLabel, giftStatus, letItStay, pickCurrency } from './friends';
+import {
+  canBefriend, collectGift, fillPetal, fillPetalBlock, friendsUnlocked, giftDetails, giftLabel, giftOdds, giftStatus, letItStay,
+  oddsPercent, petalFilled, pickCurrency,
+} from './friends';
 import { harvest, newGame, removePlant, type GameState, type Result } from './state';
 
 const P = GARDEN.startPlot;
@@ -162,9 +165,103 @@ describe('gifts', () => {
     expect(collectGift(s, P + 1, at + GIFT_MS, PACE).ok).toBe(false);
   });
 
-  it('show a glance label while ripening', () => {
-    expect(giftLabel({ coins: 50, honey: 40, notes: 10 })).toBe('coins and honey');
-    expect(giftLabel({ coins: 34, honey: 33, notes: 33 })).toBe('a bit of everything');
-    expect(giftLabel({ coins: 10, honey: 60, notes: 30 })).toBe('honey and notes');
+});
+
+describe('gift label', () => {
+  const label = (coins: number, honey: number, notes: number) => giftLabel({ coins, honey, notes });
+
+  it('reads the personalities as the design does', () => {
+    expect(label(50, 40, 10)).toBe('coins and honey'); // Eager
+    expect(label(34, 33, 33)).toBe('a bit of everything'); // Generous
+    expect(label(70, 20, 10)).toBe('mostly coins');
+    expect(label(15, 70, 15)).toBe('mostly honey');
+    expect(label(10, 10, 80)).toBe('mostly notes');
+    expect(label(30, 30, 40)).toBe('a bit of everything');
+  });
+
+  it('takes the first rule that fits, at the thresholds', () => {
+    expect(label(60, 30, 10)).toBe('mostly coins'); // 1. A ≥ 60 beats 2.
+    expect(label(59, 26, 15)).toBe('coins and honey'); // 2. C ≤ 15
+    expect(label(50, 34, 16)).toBe('a bit of everything, extra coins'); // 4.
+    expect(label(40, 31, 29)).toBe('a bit of everything'); // 3. A − C ≤ 15 (11)
+    expect(label(41, 34, 25)).toBe('a bit of everything, extra coins'); // A − C = 16, A − B = 7
+    expect(label(41, 36, 23)).toBe('a bit of everything, extra coins and honey'); // A − B = 5
+    expect(label(20, 44, 36)).toBe('a bit of everything, extra honey'); // A − B = 8
+  });
+
+  it('breaks ties in the order coins, honey, notes', () => {
+    expect(label(45, 45, 10)).toBe('coins and honey');
+    expect(label(10, 45, 45)).toBe('honey and notes');
+    expect(label(42, 16, 42)).toBe('a bit of everything, extra coins and notes');
+  });
+});
+
+describe('the 💧 petal', () => {
+  /** A friend whose well holds `water`, `ms` into her first gift. */
+  function friendWithWater(water: number, personality = 0, roll = 0) {
+    const { s, at } = withFriend('radish', personality, roll);
+    return { s: { ...s, water: { amount: water, updatedAt: at } }, at };
+  }
+
+  it('costs 💧 5 from the well and fills for the gift on its way', () => {
+    const { s, at } = friendWithWater(12);
+    const after = ok(fillPetal(s, P, 'water', at + 1000));
+    expect(after.water).toEqual({ amount: 7, updatedAt: at + 1000 });
+    expect(petalFilled(after.plots[P]!.friend!, 'water', at + 1000)).toBe(true);
+  });
+
+  it("is refused when the well is short, already filled, or there's no friend", () => {
+    const { s, at } = friendWithWater(4);
+    expect(fillPetalBlock(s, P, 'water', at)).toBe('Need 5 💧');
+    expect(fillPetal(s, P, 'water', at).ok).toBe(false);
+    const full = ok(fillPetal({ ...s, water: { amount: 10, updatedAt: at } }, P, 'water', at));
+    expect(fillPetalBlock(full, P, 'water', at)).toBe('Already filled');
+    expect(fillPetal(full, P, 'water', at).ok).toBe(false);
+    expect(fillPetal(s, P + 1, 'water', at).ok).toBe(false);
+  });
+
+  it('tilts Eager to honey: 50/60/10 of 120 → 42/50/8, label flips, +1 portion', () => {
+    const { s, at } = friendWithWater(10);
+    const before = s.plots[P]!.friend!;
+    expect(giftLabel(oddsPercent(giftOdds(before)))).toBe('coins and honey');
+    const friend = ok(fillPetal(s, P, 'water', at)).plots[P]!.friend!;
+    expect(giftOdds(friend)).toEqual({ coins: 50, honey: 60, notes: 10 });
+    expect(oddsPercent(giftOdds(friend))).toEqual({ coins: 42, honey: 50, notes: 8 });
+    expect(giftLabel(oddsPercent(giftOdds(friend)))).toBe('honey and coins');
+    expect(giftDetails(friend)).toEqual({
+      personality: 'eager',
+      base: { coins: 50, honey: 40, notes: 10 },
+      petals: [{ petal: 'water', currency: 'honey', weight: 20, portions: 1 }],
+      percent: { coins: 42, honey: 50, notes: 8 },
+      portions: { base: 6, total: 7 },
+    });
+    expect(giftDetails(before).portions).toEqual({ base: 6, total: 6 });
+    expect(giftDetails(before).percent).toEqual({ coins: 50, honey: 40, notes: 10 });
+  });
+
+  it('steers the roll already drawn and grows the bundle (radish: 7 × 2.4 = 16.8 🪙)', () => {
+    // Roll 0.45: coins on Eager (< 0.5), honey once the petal moves the line to 50/120 ≈ 0.417.
+    const { s, at } = friendWithWater(10, 0, 0.45);
+    const plain = giftStatus(s.plots[P]!, s.plots[P]!.friend!, at + GIFT_MS);
+    expect(plain).toEqual({ kind: 'ripe', currency: 'coins', amount: 14 });
+    const filled = ok(fillPetal(s, P, 'water', at + 1000));
+    expect(giftStatus(filled.plots[P]!, filled.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'honey', amount: 3 }); // 16.8 ÷ 5
+    const coinsRoll = ok(fillPetal(friendWithWater(10, 0, 0.1).s, P, 'water', at));
+    expect(giftStatus(coinsRoll.plots[P]!, coinsRoll.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 17 });
+  });
+
+  it('clears when the gift ripens: the ripe gift keeps it, the next one starts empty', () => {
+    const { s, at } = friendWithWater(20, 0, 0.1);
+    const filled = ok(fillPetal(s, P, 'water', at));
+    const friend = filled.plots[P]!.friend!;
+    expect(petalFilled(friend, 'water', at + GIFT_MS - 1)).toBe(true);
+    expect(petalFilled(friend, 'water', at + GIFT_MS)).toBe(false);
+    expect(fillPetalBlock(filled, P, 'water', at + GIFT_MS)).toBe('Collect her gift first');
+    const collected = ok(collectGift(filled, P, at + GIFT_MS, PACE, seq(0.1)));
+    expect(collected.coins).toBe(filled.coins + 17);
+    const next = collected.plots[P]!.friend!;
+    expect(petalFilled(next, 'water', at + GIFT_MS)).toBe(false);
+    expect(giftDetails(next).portions.total).toBe(6);
+    expect(fillPetalBlock(collected, P, 'water', at + GIFT_MS)).toBeNull();
   });
 });

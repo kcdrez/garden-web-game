@@ -19,6 +19,7 @@ import {
   type WellBatch,
   WELL_LEVELS,
   type PersonalityId,
+  type PetalId,
   type PlantId,
   type ResearchId,
 } from './content';
@@ -54,6 +55,8 @@ export interface Gift {
   startedAt: number;
   ms: number;
   roll: number;
+  /** Petals filled for this gift (they steer and grow it, and clear when it ripens). */
+  petals?: PetalId[];
 }
 
 /** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */

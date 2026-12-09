@@ -438,6 +438,28 @@ export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 
+/**
+ * Petals on a friend (proposal "Gifts and petals"; test 1 has only 💧). A filled petal adds its
+ * weight to one currency's gift odds and its portions to the gift, until that gift ripens.
+ */
+export type PetalId = 'water';
+export interface PetalDef {
+  emoji: string;
+  name: string;
+  /** The currency it tilts toward, and by how much (added to the personality's base weight). */
+  tilts: Currency;
+  weight: number;
+  /** Extra gift portions while filled. */
+  portions: number;
+  /** 💧 from the well to fill it. */
+  waterCost: number;
+}
+export const PETALS: Record<PetalId, PetalDef> = {
+  // [PLACEHOLDER: +20 to 🍯 (proposal), +1 portion and 💧 5 to fill (plan §4)]
+  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 1, waterCost: 5 },
+};
+export const PETAL_IDS = Object.keys(PETALS) as PetalId[];
+
 export const FRIENDS = {
   /** Kinds that can be asked to stay (test 1). */
   kinds: ['radish', 'pumpkin'] as PlantId[],
@@ -445,7 +467,7 @@ export const FRIENDS = {
   unlockAfterHarvesting: 'pumpkin' as PlantId,
   /** [PLACEHOLDER: 12 h of design time; paced by BPLUS_PACE.gifts] */
   giftMs: 12 * HOUR,
-  /** [PLACEHOLDER: 6 portions (+1 per 💧 petal comes in step 3)] */
+  /** [PLACEHOLDER: 6 portions, + PETALS[…].portions per filled petal (plan §4: `6 + 1 per petal`)] */
   giftPortions: 6,
   /**
    * A portion is this share of what her plot would earn as crops while the gift ripens:
