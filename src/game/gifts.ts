@@ -7,14 +7,15 @@
 // (💧 petals) still count. Petals are stored on the gift they were filled for.
 
 import {
-  COINS_PER, CURRENCIES, FRIENDS, PERSONALITIES, PETALS, PLANTS,
+  CURRENCIES, FRIENDS, GIFT_PER_WATER, PERSONALITIES, PETALS,
   type BPlusPace, type Currency, type PersonalityId, type PetalId,
 } from './content';
 import type { Rng } from './colour';
+import { flowPerHour } from './drinking';
 import type { Friend } from './friends';
-import type { Plot } from './growth';
 import { pacedMs } from './pace';
 import type { GameState } from './state';
+import { wellBatch } from './well';
 
 /** One gift. `roll` in [0, 1) is drawn when the timer starts and read against her odds once ripe. */
 export interface Gift {
@@ -27,9 +28,6 @@ export interface Gift {
 
 /** Anyone who gives gifts (a friend in a plot or a mother): her odds come from these. */
 export type Giver = Pick<Friend, 'personality' | 'gift'>;
-
-/** What a gift's size reads: her kind (a plot, or a mother who left hers). */
-export type Kind = Pick<Plot, 'plant'>;
 
 /** A new gift timer from `now`: duration paced and stored now, roll drawn now. */
 export const newGift = (now: number, pace: BPlusPace, rng: Rng): Gift => ({
@@ -69,37 +67,34 @@ export function pickCurrency(odds: Record<Currency, number>, roll: number): Curr
 }
 
 /**
- * Coins one portion is worth: a share of what her plot would earn as crops while this gift
- * ripens (paced gift time ÷ her kind's grow time × its sell price).
+ * 💧 a gift is worth (B+ round 15, W3): `giftPortions` are FRIENDS.giftWellHours of the well's flow
+ * now (before mothers drink), the same for every kind; petals add their share. It never reads the
+ * gift's paced time, so the dev pace can't change it, and it never shrinks (the well only grows).
  */
-export function portionValue(plot: Kind, gift: Gift): number {
-  const def = PLANTS[plot.plant];
-  return FRIENDS.portionShare * (gift.ms / def.growMs) * def.sellPrice;
-}
+export const giftWater = (s: GameState, gift: Gift): number =>
+  (giftPortions(gift) / FRIENDS.giftPortions) * FRIENDS.giftWellHours * flowPerHour(wellBatch(s));
 
 export interface GiftContents {
   currency: Currency;
   amount: number;
 }
 
-/** What this friend's gift holds: one currency for the whole bundle, at D27 rates, at least 1. */
-export function giftContents(plot: Kind, friend: Giver): GiftContents {
-  const { gift } = friend;
-  const currency = pickCurrency(giftOdds(friend), gift.roll);
-  const coins = giftPortions(gift) * portionValue(plot, gift);
-  return { currency, amount: Math.max(1, Math.round(coins / COINS_PER[currency])) };
+/** What this gift holds: one currency for the whole bundle, at GIFT_PER_WATER, at least 1. */
+export function giftContents(s: GameState, giver: Giver): GiftContents {
+  const currency = pickCurrency(giftOdds(giver), giver.gift.roll);
+  return { currency, amount: Math.max(1, Math.round(giftWater(s, giver.gift) * GIFT_PER_WATER[currency])) };
 }
 
 export type GiftStatus =
   | { kind: 'ripening'; remainingMs: number; progress: number }
   | ({ kind: 'ripe' } & GiftContents);
 
-/** One gift is held: once ripe it waits (the timer stops) until collected. */
-export function giftStatus(plot: Kind, friend: Giver, now: number): GiftStatus {
-  const { gift } = friend;
+/** One gift is held: once ripe it waits (the timer stops) until collected. Its size reads the garden `s` (the well). */
+export function giftStatus(s: GameState, giver: Giver, now: number): GiftStatus {
+  const { gift } = giver;
   const left = gift.startedAt + gift.ms - now;
   if (left > 0) return { kind: 'ripening', remainingMs: left, progress: 1 - left / gift.ms };
-  return { kind: 'ripe', ...giftContents(plot, friend) };
+  return { kind: 'ripe', ...giftContents(s, giver) };
 }
 
 const CURRENCY_WORDS: Record<Currency, string> = { coins: 'coins', honey: 'honey', notes: 'notes' };
@@ -148,8 +143,8 @@ export function giftDetails(friend: Giver): GiftDetails {
  * Honey has no storage limit in this build (the hive's capacity is for flowers), so a gift
  * always fits; if a cap comes, a gift that doesn't fit stays on her (nothing lost).
  */
-export function takeGift(s: GameState, kind: Kind, giver: Giver, now: number, pace: BPlusPace, rng: Rng) {
-  const status = giftStatus(kind, giver, now);
+export function takeGift(s: GameState, giver: Giver, now: number, pace: BPlusPace, rng: Rng) {
+  const status = giftStatus(s, giver, now);
   if (status.kind !== 'ripe') return { ok: false as const, error: 'Her gift is still ripening.' };
   return { ok: true as const, wallet: { [status.currency]: s[status.currency] + status.amount }, gift: newGift(now, pace, rng) };
 }

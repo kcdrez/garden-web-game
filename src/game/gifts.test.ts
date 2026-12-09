@@ -7,9 +7,9 @@ describe('gifts', () => {
   it('ripen after the paced gift time, then wait', () => {
     const { s, at } = withFriend();
     const friend = s.plots[P]!.friend!;
-    expect(giftStatus(s.plots[P]!, friend, at + GIFT_MS / 4)).toEqual({ kind: 'ripening', remainingMs: GIFT_MS * 0.75, progress: 0.25 });
-    expect(giftStatus(s.plots[P]!, friend, at + GIFT_MS).kind).toBe('ripe');
-    expect(giftStatus(s.plots[P]!, friend, at + 100 * GIFT_MS)).toEqual(giftStatus(s.plots[P]!, friend, at + GIFT_MS));
+    expect(giftStatus(s, friend, at + GIFT_MS / 4)).toEqual({ kind: 'ripening', remainingMs: GIFT_MS * 0.75, progress: 0.25 });
+    expect(giftStatus(s, friend, at + GIFT_MS).kind).toBe('ripe');
+    expect(giftStatus(s, friend, at + 100 * GIFT_MS)).toEqual(giftStatus(s, friend, at + GIFT_MS));
   });
 
   it('one roll on her odds picks the currency for the whole bundle', () => {
@@ -26,41 +26,48 @@ describe('gifts', () => {
     expect(pickCurrency(generous, 0.67)).toBe('notes');
   });
 
-  it('are 6 portions of 0.1× her plot\'s crop earnings, converted at D27 rates (radish)', () => {
-    // 1 min gift ÷ 10 s radish × 4 🪙 × 0.1 = 2.4 🪙 a portion; × 6 = 14.4.
+  it('are 0.8 h of the well\'s flow, paid at 1 💧 = 1 🍯 = 1 📖 = 12 🪙 (start well: 20/hr → 16 💧)', () => {
     const contents = (personality: number, roll: number) => {
       const { s, at } = withFriend('radish', personality, roll);
-      return giftStatus(s.plots[P]!, s.plots[P]!.friend!, at + GIFT_MS);
+      return giftStatus(s, s.plots[P]!.friend!, at + GIFT_MS);
     };
-    expect(contents(0, 0.1)).toEqual({ kind: 'ripe', currency: 'coins', amount: 14 });
-    expect(contents(0, 0.6)).toEqual({ kind: 'ripe', currency: 'honey', amount: 3 }); // 14.4 ÷ 5
-    expect(contents(0, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 4 }); // 14.4 ÷ 4
-    expect(contents(0.5, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 4 });
+    expect(contents(0, 0.1)).toEqual({ kind: 'ripe', currency: 'coins', amount: 192 });
+    expect(contents(0, 0.6)).toEqual({ kind: 'ripe', currency: 'honey', amount: 16 });
+    expect(contents(0, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 16 });
+    expect(contents(0.5, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 16 });
   });
 
-  it('size by her own kind (pumpkin: 1 min ÷ 5 min × 95 🪙 × 0.1 × 6 = 11.4)', () => {
-    const { s, at } = withFriend('pumpkin', 0, 0.1);
-    expect(giftStatus(s.plots[P]!, s.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 11 });
+  it('are the same size for every kind', () => {
+    const radish = withFriend('radish', 0, 0.6);
+    const pumpkin = withFriend('pumpkin', 0, 0.6);
+    expect(giftStatus(pumpkin.s, pumpkin.s.plots[P]!.friend!, pumpkin.at + GIFT_MS))
+      .toEqual(giftStatus(radish.s, radish.s.plots[P]!.friend!, radish.at + GIFT_MS));
   });
 
-  it('are at least 1', () => {
+  it('grow with the well: 💧 Water 1 (+12 every 30m = 24/hr) → 19 🍯', () => {
+    const { s, at } = withFriend('radish', 0, 0.6);
+    const watered = { ...s, research: { done: ['water1' as const], current: null } };
+    expect(giftStatus(watered, s.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'honey', amount: 19 });
+  });
+
+  it("don't change with the dev pace (the size never reads the gift's time)", () => {
     const { s, readyAt } = withReady();
-    const fast = { ...PACE, gifts: 72_000 }; // a 600 ms gift: 0.144 🪙 of radish
+    const fast = { ...PACE, gifts: 72_000 }; // a 600 ms gift
     const after = ok(letItStay(s, P, readyAt, fast, seq(0, 0, 0.6)));
-    expect(giftStatus(after.plots[P]!, after.plots[P]!.friend!, readyAt + 600)).toEqual({ kind: 'ripe', currency: 'honey', amount: 1 });
+    expect(giftStatus(after, after.plots[P]!.friend!, readyAt + 600)).toEqual({ kind: 'ripe', currency: 'honey', amount: 16 });
   });
 
   it('collect into your currencies and start the next gift', () => {
     const { s, at } = withFriend('radish', 0, 0.6); // honey
     const t = at + 5 * GIFT_MS; // she waited
     const after = ok(collectGift(s, P, t, PACE, seq(0.95)));
-    expect(after.honey).toBe(s.honey + 3);
+    expect(after.honey).toBe(s.honey + 16);
     expect(after.coins).toBe(s.coins);
     expect(after.plots[P]!.friend!.gift).toEqual({ startedAt: t, ms: GIFT_MS, roll: 0.95 });
     expect(after.plots[P]!.friend!.name).toBe(s.plots[P]!.friend!.name);
     // The next one is notes.
     const next = ok(collectGift(after, P, t + GIFT_MS, PACE));
-    expect(next.notes).toBe(after.notes + 4);
+    expect(next.notes).toBe(after.notes + 16);
   });
 
   it("can't be collected while ripening, or where there's no friend", () => {

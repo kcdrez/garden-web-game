@@ -18,7 +18,7 @@ const tileClass = (state: MotherState, ripe: boolean, selected: boolean) =>
  */
 export function MotherTile({ s, now, ui, actions, index, state }: ViewProps & { index: number; state: MotherState }) {
   const m = s.mothers![index];
-  const gift = motherGiftStatus(m, now);
+  const gift = motherGiftStatus(s, m, now);
   const open = isSelected(ui, 'mother', index);
   const tile = (
     <button className={tileClass(state, gift.kind === 'ripe', open)} data-action="mother" data-role="mother" data-mother={index} data-state={state}>

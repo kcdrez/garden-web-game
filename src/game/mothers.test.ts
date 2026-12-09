@@ -34,16 +34,16 @@ describe('graduation and mothers', () => {
   it('keeps her ripe gift through graduation; collecting it pays like a friend and starts the next', () => {
     const { s, at } = ready();
     const plot = s.plots[P]!;
-    const expected = giftStatus(plot, plot.friend!, at);
-    expect(expected).toEqual({ kind: 'ripe', currency: 'coins', amount: 14 });
+    const expected = giftStatus(s, plot.friend!, at);
+    expect(expected).toEqual({ kind: 'ripe', currency: 'coins', amount: 192 });
     const g = ok(graduate(s, P, at));
     const mother = g.mothers![0];
-    expect(giftStatus(mother, mother, at)).toEqual(expected);
+    expect(giftStatus(g, mother, at)).toEqual(expected);
     const collected = ok(collectMotherGift(g, 0, at, PACE, seq(0.2)));
-    expect(collected.coins).toBe(g.coins + 14);
+    expect(collected.coins).toBe(g.coins + 192);
     expect(collected.mothers![0].gift).toEqual({ startedAt: at, ms: GIFT_MS, roll: 0.2 });
     expect(collectMotherGift(collected, 0, at + GIFT_MS - 1, PACE).ok).toBe(false);
-    expect(giftStatus(collected.mothers![0], collected.mothers![0], at + GIFT_MS).kind).toBe('ripe');
+    expect(giftStatus(collected, collected.mothers![0], at + GIFT_MS).kind).toBe('ripe');
     expect(collectMotherGift(collected, 1, at + GIFT_MS, PACE)).toEqual({ ok: false, error: 'No mother there.' });
   });
 
@@ -65,7 +65,7 @@ describe('graduating into the well', () => {
     const plots = s.plots.slice();
     const tile = s.owned.indexOf(true);
     plots[tile] = { plant: 'radish', plantedAt: at - 30_000 };
-    const withFriend = ok(letItStay({ ...s, plots, harvested: { ...s.harvested, pumpkin: 1 } }, tile, at, BPLUS_PACE, () => 0.9));
+    const withFriend = ok(letItStay({ ...s, plots, hive: { ...s.hive, built: true } }, tile, at, BPLUS_PACE, () => 0.9));
     return { s: withFriend, tile, readyAt: at + 840_000 };
   }
 

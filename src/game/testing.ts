@@ -61,12 +61,12 @@ export const RADISH_GROWN_MS = 280_000;
 export const RADISH_READY_MS = 840_000;
 export const COLOUR = { hue: 350, saturation: 70, brightness: 60 };
 
-/** A game with a pumpkin already harvested and a `plant` on the start plot, ready at `readyAt`. */
+/** A game with the beehive built (Let it stay is open) and a `plant` on the start plot, ready at `readyAt`. */
 export function withReady(plant: PlantId = 'radish', unlocked = true): { s: GameState; readyAt: number } {
   const s = newGame(T0);
   const plots = s.plots.slice();
   plots[P] = { plant, plantedAt: T0, colour: COLOUR };
-  return { s: { ...s, plots, harvested: { ...s.harvested, pumpkin: unlocked ? 1 : 0 } }, readyAt: T0 + PLANTS[plant].growMs };
+  return { s: { ...s, plots, hive: { ...s.hive, built: unlocked } }, readyAt: T0 + PLANTS[plant].growMs };
 }
 
 /** A friend on the start plot: `personality` 0 → Eager, 0.5+ → Generous; `roll` is her first gift's. */

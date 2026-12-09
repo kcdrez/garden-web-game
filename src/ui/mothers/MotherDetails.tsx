@@ -28,9 +28,9 @@ export function MotherDetails({ s, now, actions, index }: MotherDetailsProps) {
       <DetailsHead tone="friend" title={m.name} sub={motherSubline(m, states[index])} face={<MotherFace m={m} />} />
       <div className="details-body">
         {choosing ? (
-          <WhoRests mothers={mothers} states={states} waking={index} now={now} onPick={pick} onCancel={() => setChoosing(false)} />
+          <WhoRests s={s} states={states} waking={index} now={now} onPick={pick} onCancel={() => setChoosing(false)} />
         ) : (
-          <MotherBody m={m} index={index} state={states[index]} now={now} actions={actions} canWake={canWake(s, index, now)} onWake={wake} />
+          <MotherBody s={s} m={m} index={index} state={states[index]} now={now} actions={actions} canWake={canWake(s, index, now)} onWake={wake} />
         )}
       </div>
     </>

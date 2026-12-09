@@ -18,7 +18,7 @@ import { friendTileClass } from './labels';
 export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { index: number; t: string }) {
   const plot = s.plots[index]!;
   const friend = plot.friend!;
-  const gift = giftStatus(plot, friend, now);
+  const gift = giftStatus(s, friend, now);
   const stage = friendStage(plot, friend, now);
   const open = isSelected(ui, 'plot', index);
   const tile = (

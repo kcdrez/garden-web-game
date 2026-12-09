@@ -9,7 +9,7 @@ export function motherActions({ game, pace, apply }: ActionContext): MotherActio
   return {
     collectMotherGift: (index) => {
       const m = game.mothers?.[index];
-      const gift = m ? motherGiftStatus(m, gameNow()) : null;
+      const gift = m ? motherGiftStatus(game, m, gameNow()) : null;
       apply((g, t) => collectMotherGift(g, index, t, pace), giftMessage(gift, m?.name ?? ''));
     },
     restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting.`),

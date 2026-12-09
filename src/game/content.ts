@@ -420,8 +420,11 @@ export const PLANT_COLOURS: Partial<Record<PlantId, ColourRange>> = {
 /** The three things a gift can be. */
 export type Currency = 'coins' | 'honey' | 'notes';
 export const CURRENCIES: Currency[] = ['coins', 'honey', 'notes'];
-/** Coins one of each is worth (D27 rates: 5 🪙 = 1 🍯, 4 🪙 = 1 📖). [PLACEHOLDER] */
-export const COINS_PER: Record<Currency, number> = { coins: 1, honey: 5, notes: 4 };
+/**
+ * What one 💧 of gift is paid as (B+ round 15, L1: the loops' own parity, 1 💧 of crop ≈ 1 🍯 ≈
+ * 1 📖 ≈ 12 🪙). [PLACEHOLDER: 12 🪙 per 💧, KC 2026-12-09 (R15)]
+ */
+export const GIFT_PER_WATER: Record<Currency, number> = { coins: 12, honey: 1, notes: 1 };
 
 export type PersonalityId = 'eager' | 'generous';
 export interface PersonalityDef {
@@ -455,26 +458,24 @@ export interface PetalDef {
   waterCost: number;
 }
 export const PETALS: Record<PetalId, PetalDef> = {
-  // [PLACEHOLDER: +20 to 🍯 (proposal), +1 portion and 💧 5 to fill (plan §4)]
-  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 1, waterCost: 5 },
+  // [PLACEHOLDER: +20 to 🍯 (proposal), +½ portion (round 14b, V5b) and 💧 5 to fill (plan §4)]
+  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 0.5, waterCost: 5 },
 };
 export const PETAL_IDS = Object.keys(PETALS) as PetalId[];
 
 export const FRIENDS = {
   /** Kinds that can be asked to stay (test 1). */
   kinds: ['radish', 'pumpkin'] as PlantId[],
-  /** 💛 Let it stay opens with your first harvest of this (plan §4: with the hive). */
-  unlockAfterHarvesting: 'pumpkin' as PlantId,
   /** [PLACEHOLDER: 12 h of design time; paced by BPLUS_PACE.gifts] */
   giftMs: 12 * HOUR,
-  /** [PLACEHOLDER: 6 portions, + PETALS[…].portions per filled petal (plan §4: `6 + 1 per petal`)] */
-  giftPortions: 6,
+  /** [PLACEHOLDER: 7 portions, + PETALS[…].portions per filled petal (round 14b, V5b: `7 + ½ per petal`)] */
+  giftPortions: 7,
   /**
-   * A portion is this share of what her plot would earn as crops while the gift ripens:
-   * 0.1 × (gift time ÷ her kind's grow time) × her kind's sell price, so 6 portions ≈ 0.6× crops.
-   * [PLACEHOLDER: her own kind's value, not the player's income (plan Q6, open question #27)]
+   * A gift of `giftPortions` is worth this many hours of the well's flow (B+ round 15, W3), the
+   * same for every kind, paid at GIFT_PER_WATER. It reads the well, never the gift's (paced) time,
+   * so the dev pace can't change a gift's value. [PLACEHOLDER: 0.8 h, the sim's WC0.8-U1 (KC, R15)]
    */
-  portionShare: 0.1,
+  giftWellHours: 0.8,
   /**
    * Design time from asking her to stay until she's Grown, and until "I think I'm ready" (step 4).
    * Paced by BPLUS_PACE.friendStages and stored on her when she stays.

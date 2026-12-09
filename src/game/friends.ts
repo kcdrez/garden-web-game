@@ -12,7 +12,8 @@ import {
 } from './content';
 import type { Rng } from './colour';
 import { pacedMs } from './pace';
-import { newGift, takeGift, type Gift, type Kind } from './gifts';
+import { newGift, takeGift, type Gift } from './gifts';
+import type { Plot } from './growth';
 import type { GameState, Result } from './state';
 import { tileStatus } from './plots';
 import { settle } from './settle';
@@ -32,8 +33,8 @@ export interface Friend {
   stages?: { grownMs: number; readyMs: number };
 }
 
-/** 💛 Let it stay opens with your first harvest of FRIENDS.unlockAfterHarvesting. */
-export const friendsUnlocked = (s: GameState) => s.harvested[FRIENDS.unlockAfterHarvesting] > 0;
+/** 💛 Let it stay opens once the beehive is built (B+ round 15, U1), so 🍯 and 📖 gifts mean something. */
+export const friendsUnlocked = (s: GameState) => s.hive.built;
 
 /** Can the plant on this tile be asked to stay right now? */
 export function canBefriend(s: GameState, tile: number, now: number): boolean {
@@ -55,7 +56,7 @@ function pickName(s: GameState, rng: Rng): string {
 export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
-  if (!friendsUnlocked(s)) return { ok: false, error: `Harvest a ${PLANTS[FRIENDS.unlockAfterHarvesting].name} first.` };
+  if (!friendsUnlocked(s)) return { ok: false, error: 'Build the beehive first.' };
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
   if (plot.friend) return { ok: false, error: 'She is already staying.' };
   if (!FRIENDS.kinds.includes(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
@@ -86,7 +87,7 @@ export type FriendStage =
  * Her stage from `since` and her stored (paced) timings. A friend from before step 4 has none
  * stored, so hers read at the default pace. In test 1 Grown changes only her looks.
  */
-export function friendStage(plot: Kind, friend: Friend, now: number): FriendStage {
+export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): FriendStage {
   const { grownMs, readyMs } = friend.stages ?? {
     grownMs: pacedMs(designStages(plot.plant).grownMs, BPLUS_PACE, 'friendStages'),
     readyMs: pacedMs(designStages(plot.plant).readyMs, BPLUS_PACE, 'friendStages'),
@@ -102,7 +103,7 @@ export function collectGift(state: GameState, tile: number, now: number, pace: B
   const s = settle(state, now);
   const plot = s.plots[tile];
   if (!plot?.friend) return { ok: false, error: 'No friend there.' };
-  const taken = takeGift(s, plot, plot.friend, now, pace, rng);
+  const taken = takeGift(s, plot.friend, now, pace, rng);
   if (!taken.ok) return taken;
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend: { ...plot.friend, gift: taken.gift } };

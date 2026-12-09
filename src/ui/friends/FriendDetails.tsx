@@ -20,7 +20,7 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
   const friend = plot?.friend;
   if (!plot || !friend) return null;
   const stage = friendStage(plot, friend, now);
-  const gift = giftStatus(plot, friend, now);
+  const gift = giftStatus(s, friend, now);
   const her = { s, now, actions, index };
   return (
     <>

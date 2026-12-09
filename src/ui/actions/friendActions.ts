@@ -16,7 +16,7 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
     },
     collectGift: (plot) => {
       const p = game.plots[plot];
-      const gift = p?.friend ? giftStatus(p, p.friend, gameNow()) : null;
+      const gift = p?.friend ? giftStatus(game, p.friend, gameNow()) : null;
       apply((g, t) => collectGift(g, plot, t, pace), giftMessage(gift, p?.friend?.name ?? ''));
     },
     fillPetal: (plot, petal) => {

@@ -7,7 +7,7 @@ import { removePlant } from './plots';
 
 
 describe('let it stay', () => {
-  it('opens after the first pumpkin harvest', () => {
+  it('opens once the beehive is built (U1)', () => {
     const { s, readyAt } = withReady('radish', false);
     expect(friendsUnlocked(s)).toBe(false);
     expect(canBefriend(s, P, readyAt)).toBe(false);

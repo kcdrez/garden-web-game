@@ -10,6 +10,8 @@ import { settle } from './settle';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
+/** Gift sizes read the well; these tests only check timing, so any garden will do. */
+const GS = newGame(T0);
 const BASE = WELL_BATCHES[0]; // +5 every 15 min = 20/hr → 5 seats at 1/hr
 
 describe('seats and who drinks', () => {
@@ -110,13 +112,13 @@ describe('gifts ripen on drinking time only', () => {
 
   it('a napping mother\'s gift is frozen; it ripens after a full gift of drinking time', () => {
     const s = withMothers(6); // M5 naps from T0
-    expect(motherGiftStatus(s.mothers![5], T0 + 10 * GIFT_MS)).toMatchObject({ kind: 'ripening', remainingMs: GIFT_MS, progress: 0 });
-    expect(motherGiftStatus(s.mothers![0], T0 + GIFT_MS).kind).toBe('ripe');
+    expect(motherGiftStatus(GS, s.mothers![5], T0 + 10 * GIFT_MS)).toMatchObject({ kind: 'ripening', remainingMs: GIFT_MS, progress: 0 });
+    expect(motherGiftStatus(GS, s.mothers![0], T0 + GIFT_MS).kind).toBe('ripe');
     // A seat frees after 5 minutes: she drinks and her gift starts counting.
     const freed = ok(restMother(s, 0, T0 + 5 * MIN));
     const m5 = freed.mothers![5];
-    expect(motherGiftStatus(m5, T0 + 5 * MIN + GIFT_MS - 1).kind).toBe('ripening');
-    expect(motherGiftStatus(m5, T0 + 5 * MIN + GIFT_MS).kind).toBe('ripe');
+    expect(motherGiftStatus(GS, m5, T0 + 5 * MIN + GIFT_MS - 1).kind).toBe('ripening');
+    expect(motherGiftStatus(GS, m5, T0 + 5 * MIN + GIFT_MS).kind).toBe('ripe');
     // And the one who rested pauses part way.
     const m0 = freed.mothers![0];
     expect(giftClock(m0, T0 + HOUR)).toBe(T0 + 5 * MIN);
@@ -125,16 +127,16 @@ describe('gifts ripen on drinking time only', () => {
   it('drinking time banks across naps: rest 20 s in, wake later, ripen after the remaining 40 s', () => {
     let s = withMothers(1);
     s = ok(restMother(s, 0, T0 + 20_000));
-    expect(motherGiftStatus(s.mothers![0], T0 + 10 * MIN)).toMatchObject({ kind: 'ripening', remainingMs: 40_000 });
+    expect(motherGiftStatus(GS, s.mothers![0], T0 + 10 * MIN)).toMatchObject({ kind: 'ripening', remainingMs: 40_000 });
     s = ok(wakeMother(s, 0, T0 + 10 * MIN));
-    expect(motherGiftStatus(s.mothers![0], T0 + 10 * MIN + 40_000 - 1).kind).toBe('ripening');
-    expect(motherGiftStatus(s.mothers![0], T0 + 10 * MIN + 40_000).kind).toBe('ripe');
+    expect(motherGiftStatus(GS, s.mothers![0], T0 + 10 * MIN + 40_000 - 1).kind).toBe('ripening');
+    expect(motherGiftStatus(GS, s.mothers![0], T0 + 10 * MIN + 40_000).kind).toBe('ripe');
   });
 
   it('the pause survives a save and reload', () => {
     const s = ok(restMother(withMothers(1), 0, T0 + 20_000));
     const loaded = JSON.parse(JSON.stringify(s)) as GameState;
-    expect(motherGiftStatus(loaded.mothers![0], T0 + HOUR)).toEqual(motherGiftStatus(s.mothers![0], T0 + HOUR));
+    expect(motherGiftStatus(GS, loaded.mothers![0], T0 + HOUR)).toEqual(motherGiftStatus(GS, s.mothers![0], T0 + HOUR));
     expect(settle(loaded, T0 + HOUR)).toBe(loaded); // reading changes nothing
   });
 
@@ -145,7 +147,7 @@ describe('gifts ripen on drinking time only', () => {
       s = ok(wakeMother(s, 0, T0 + (k + 1) * 20_000));
     }
     // 6 × 5 s drunk by T0 + 120 s (+ the first 0 s): 30 s left of 60 s.
-    expect(motherGiftStatus(s.mothers![0], T0 + 120_000)).toMatchObject({ kind: 'ripening', remainingMs: 30_000 });
+    expect(motherGiftStatus(GS, s.mothers![0], T0 + 120_000)).toMatchObject({ kind: 'ripening', remainingMs: 30_000 });
   });
 
   it('a ripe gift can be collected while she naps; the next one starts paused', () => {
@@ -156,7 +158,7 @@ describe('gifts ripen on drinking time only', () => {
     const m = g.mothers![0];
     expect(m.pausedAt).toBe(T0 + 2 * HOUR);
     expect(m.gift.startedAt).toBe(T0 + 2 * HOUR);
-    expect(motherGiftStatus(m, T0 + 5 * HOUR)).toMatchObject({ kind: 'ripening', remainingMs: GIFT_MS });
+    expect(motherGiftStatus(GS, m, T0 + 5 * HOUR)).toMatchObject({ kind: 'ripening', remainingMs: GIFT_MS });
     expect(collectMotherGift(g, 0, T0 + 5 * HOUR, BPLUS_PACE).ok).toBe(false);
   });
 
@@ -164,7 +166,7 @@ describe('gifts ripen on drinking time only', () => {
     const s = withMothers(1);
     const g = ok(collectMotherGift(s, 0, T0 + GIFT_MS + 10, BPLUS_PACE, () => 0.5));
     expect(g.mothers![0].pausedAt).toBeUndefined();
-    expect(motherGiftStatus(g.mothers![0], T0 + 2 * GIFT_MS + 10).kind).toBe('ripe');
+    expect(motherGiftStatus(GS, g.mothers![0], T0 + 2 * GIFT_MS + 10).kind).toBe('ripe');
   });
 
   it('mothers from before step 5 count as drinking until read; extras pause from then', () => {
@@ -193,7 +195,7 @@ describe('Water lore changes the seats', () => {
     const m5 = after.mothers![5];
     expect(m5.pausedAt).toBeUndefined();
     expect(m5.gift.startedAt).toBe(doneAt);
-    expect(motherGiftStatus(m5, doneAt + GIFT_MS).kind).toBe('ripe');
+    expect(motherGiftStatus(GS, m5, doneAt + GIFT_MS).kind).toBe('ripe');
   });
 
   it('water before it finishes counts at the old rate, after at the new one', () => {

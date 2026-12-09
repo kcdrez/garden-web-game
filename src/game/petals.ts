@@ -17,7 +17,7 @@ export function fillPetalBlock(s: GameState, tile: number, petal: PetalId, now: 
   const friend = s.plots[tile]?.friend;
   if (!friend) return 'No friend there';
   if (petalFilled(friend, petal, now)) return 'Already filled';
-  if (giftStatus(s.plots[tile]!, friend, now).kind === 'ripe') return 'Collect her gift first';
+  if (giftStatus(s, friend, now).kind === 'ripe') return 'Collect her gift first';
   const cost = PETALS[petal].waterCost;
   if (waterAt(s, now).amount < cost) return `Need ${cost} 💧`;
   return null;

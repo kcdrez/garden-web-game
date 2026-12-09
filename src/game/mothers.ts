@@ -76,7 +76,7 @@ export function graduate(state: GameState, tile: number, now: number, pace: BPlu
 }
 
 /** A mother's gift: it ripens on drinking time only, so it reads frozen while she naps or rests. */
-export const motherGiftStatus = (mother: Mother, now: number): GiftStatus => giftStatus(mother, mother, giftClock(mother, now));
+export const motherGiftStatus = (s: GameState, mother: Mother, now: number): GiftStatus => giftStatus(s, mother, giftClock(mother, now));
 
 /**
  * Collect a mother's ripe gift (same as a friend's, and allowed while she naps or rests: nothing
@@ -86,7 +86,7 @@ export function collectMotherGift(state: GameState, index: number, now: number, 
   const s = settle(state, now);
   const mother = s.mothers?.[index];
   if (!mother) return { ok: false, error: 'No mother there.' };
-  const taken = takeGift(s, mother, mother, giftClock(mother, now), pace, rng);
+  const taken = takeGift(s, mother, giftClock(mother, now), pace, rng);
   if (!taken.ok) return taken;
   const { pausedAt: _, ...rest } = mother;
   const mothers = s.mothers!.slice();

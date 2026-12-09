@@ -47,7 +47,7 @@ function almanacLine(s: GameState, now: number): string {
 /** The Mothers place, from the first graduation (R2 M1): how many drink, and a 🎁 badge for ripe gifts. */
 function mothersPlace(s: GameState, now: number): PlaceInfo[] {
   if (!s.mothers?.length) return [];
-  const ripe = s.mothers.filter((m) => motherGiftStatus(m, now).kind === 'ripe').length;
+  const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
   const status = `${wellMothers(s, now).drinking} of ${s.mothers.length} drink`;
   return [{ id: 'mothers', name: 'Mothers', emoji: '💛', open: true, status, badge: ripe ? `🎁 ${ripe}` : undefined }];
 }

@@ -40,7 +40,7 @@ function reads(s: GameState, now: number) {
     stuck: isStuck(s, now),
     wellMothers: wellMothers(s, now),
     motherStates: motherStatesAt(s, now),
-    motherGifts: (s.mothers ?? []).map((m) => motherGiftStatus(m, now)),
+    motherGifts: (s.mothers ?? []).map((m) => motherGiftStatus(s, m, now)),
   };
 }
 
@@ -108,7 +108,7 @@ function play() {
   const friend = s.plots[P]!.friend!;
   const readyIn = friendStage(s.plots[P]!, friend, now);
   wait(readyIn.kind === 'ready' ? 0 : friend.stages!.readyMs);
-  log.push({ step: 'gift before graduating', now, save: JSON.stringify(giftStatus(s.plots[P]!, friend, now)), reads: reads(s, now) });
+  log.push({ step: 'gift before graduating', now, save: JSON.stringify(giftStatus(s, friend, now)), reads: reads(s, now) });
   step('graduate', graduate(s, P, now, PACE));
   wait(MIN);
   step('collect mother gift', collectMotherGift(s, 0, now, PACE, rng()));
