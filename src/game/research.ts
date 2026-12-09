@@ -2,7 +2,8 @@
 // Pure rules: `now` comes in as an argument.
 
 import { RESEARCH, RESEARCH_IDS, researchName, type ResearchId } from './content';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
+import { settle } from './settle';
 
 export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
 

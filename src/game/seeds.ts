@@ -3,7 +3,8 @@
 
 import { PLANTS, WELL_LEVELS, researchName, type PlantId, type ResearchId } from './content';
 import { hasResearched } from './research';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
+import { settle } from './settle';
 
 /** Can this seed be bought yet? */
 export function seedUnlocked(s: GameState, id: PlantId): boolean {

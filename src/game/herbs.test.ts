@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLANT_IDS } from './content';
 import { honeyAt, waterCostAt } from './herbs';
-import { settle, type GameState } from './state';
+import type { GameState } from './state';
 import { P, T0, herbal, ok } from './testing';
 import { waterAt } from './well';
 import { hiveMsFor } from './hive';
 import { buyAndPlant, tileStatus } from './plots';
 import { harvest } from './harvest';
 import { pickHerb, placePot, plantHerb } from './pots';
+import { settle } from './settle';
 
 describe('herb help', () => {
   // Corner 6 touches plots 0, 1, 4 and 5 (the starting plot).

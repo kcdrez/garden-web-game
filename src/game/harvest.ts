@@ -6,8 +6,9 @@ import { honeyAt } from './herbs';
 import { hiveCapacity, isFlower } from './hive';
 import { tileStatus } from './plots';
 import { almanacOpen } from './research';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
 import { isStuck } from './stuck';
+import { settle } from './settle';
 
 export type HarvestUse = 'sell' | 'bees' | 'notes';
 

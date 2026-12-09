@@ -3,7 +3,6 @@
 
 import {
   BPLUS_PACE,
-  MOTHERS,
   FRIENDS,
   PERSONALITY_IDS,
   PLANTS,
@@ -13,10 +12,10 @@ import {
 } from './content';
 import type { Rng } from './colour';
 import { pacedMs } from './pace';
-import { giftClock } from './drinking';
-import { giftStatus, newGift, takeGift, type Gift, type GiftStatus, type Kind } from './gifts';
-import { changeMothers, settle, type GameState, type Mother, type Result } from './state';
+import { newGift, takeGift, type Gift, type Kind } from './gifts';
+import type { GameState, Result } from './state';
 import { tileStatus } from './plots';
+import { settle } from './settle';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -98,29 +97,6 @@ export function friendStage(plot: Kind, friend: Friend, now: number): FriendStag
   return { kind: 'ready' };
 }
 
-/**
- * Graduate a ready friend: her plot frees (empty) and she joins the mother garden with her name,
- * personality, kind and colour. Her gift on the way carries over (nothing lost, a ripe one stays
- * ripe); later gifts are plain (mothers have no petals). She drinks if a seat is free, else naps
- * (her gift pauses from now). Her upkeep is paced and stored now.
- */
-export function graduate(state: GameState, tile: number, now: number, pace: BPlusPace = BPLUS_PACE): Result {
-  const s = settle(state, now);
-  const plot = s.plots[tile];
-  const friend = plot?.friend;
-  if (!plot || !friend) return { ok: false, error: 'No friend there.' };
-  if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet.` };
-  const mother: Mother = {
-    name: friend.name, personality: friend.personality, plant: plot.plant,
-    ...(plot.colour ? { colour: plot.colour } : {}),
-    since: friend.since, graduatedAt: now, gift: friend.gift,
-    upkeep: MOTHERS.upkeepPerHour * pace.motherUpkeep,
-  };
-  const plots = s.plots.slice();
-  plots[tile] = null;
-  return { ok: true, state: changeMothers({ ...s, plots }, now, [...(s.mothers ?? []), mother]) };
-}
-
 /** Collect a friend's ripe gift into your currencies; the next one starts ripening now. */
 export function collectGift(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
@@ -131,23 +107,4 @@ export function collectGift(state: GameState, tile: number, now: number, pace: B
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend: { ...plot.friend, gift: taken.gift } };
   return { ok: true, state: { ...s, ...taken.wallet, plots } };
-}
-
-/** A mother's gift: it ripens on drinking time only, so it reads frozen while she naps or rests. */
-export const motherGiftStatus = (mother: Mother, now: number): GiftStatus => giftStatus(mother, mother, giftClock(mother, now));
-
-/**
- * Collect a mother's ripe gift (same as a friend's, and allowed while she naps or rests: nothing
- * is lost); her next one starts now, paused from now if she isn't drinking.
- */
-export function collectMotherGift(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
-  const s = settle(state, now);
-  const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No mother there.' };
-  const taken = takeGift(s, mother, mother, giftClock(mother, now), pace, rng);
-  if (!taken.ok) return taken;
-  const { pausedAt: _, ...rest } = mother;
-  const mothers = s.mothers!.slice();
-  mothers[index] = { ...rest, gift: { ...taken.gift, startedAt: now } };
-  return { ok: true, state: { ...changeMothers(s, now, mothers), ...taken.wallet } };
 }

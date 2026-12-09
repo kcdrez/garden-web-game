@@ -13,7 +13,7 @@
 // counted with the old drinkers.
 
 import { HOUR, MOTHERS, type WellBatch } from './content';
-import type { Mother } from './state';
+import type { Mother } from './mothers';
 
 export type MotherState = 'drinking' | 'napping' | 'resting';
 

@@ -4,8 +4,9 @@
 import { PETALS, type PetalId } from './content';
 import type { Friend } from './friends';
 import { giftPetals, giftStatus } from './gifts';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
 import { waterAt } from './well';
+import { settle } from './settle';
 
 /** Is this petal filled right now? It clears when the gift it was filled for ripens. */
 export const petalFilled = (friend: Friend, petal: PetalId, now: number): boolean =>

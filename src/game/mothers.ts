@@ -1,103 +1,95 @@
-// B+ mothers at the well (plan 2026-12-09 step 5): the 💧/🌙 rest switch, "Who rests instead?",
-// and what the well shows about them. Pure rules: `now` comes in as an argument.
+// B+ mothers (plan 2026-12-09, steps 4–5): a ready friend graduates into the mother garden; who
+// drinks from the well changes only at events, so gifts pause and resume there. Collecting a
+// mother's gift. Pure rules: `now`, the B+ `pace` and the `rng` come in as arguments.
 
-import { MOTHERS } from './content';
-import { drinkingUpkeep, flowPerHour, motherStates, mothersShare, seatOf, seatsFor, upkeepOf, type MotherState } from './drinking';
-import { changeMothers, settle, type GameState, type Result } from './state';
-import { wellBatch } from './well';
+import { BPLUS_PACE, MOTHERS, type BPlusPace, type PersonalityId, type PlantId } from './content';
+import type { PlantColour, Rng } from './colour';
+import { giftClock, syncPauses } from './drinking';
+import { friendStage } from './friends';
+import { giftStatus, takeGift, type Gift, type GiftStatus } from './gifts';
+import type { GameState, Result } from './state';
+import { rebaseWater, tankBatch, waterFor, wellBatch } from './well';
+import { settle } from './settle';
 
-/** Each mother's state now: drinking, 😴 napping (no seat) or 🌙 resting. */
-export function motherStatesAt(state: GameState, now: number): MotherState[] {
-  const s = settle(state, now);
-  return motherStates(s.mothers ?? [], wellBatch(s));
+/**
+ * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
+ * gifts. No petals (her odds are her personality's). She drinks from the well, naps when there's
+ * no seat, or rests when you switch her to 🌙 (step 5, see drinking.ts).
+ */
+export interface Mother {
+  name: string;
+  personality: PersonalityId;
+  plant: PlantId;
+  colour?: PlantColour;
+  /** When she was asked to stay, and when she graduated. */
+  since: number;
+  graduatedAt: number;
+  /** Her gift ripens on drinking time only: `startedAt` moves on by the time she spent not drinking. */
+  gift: Gift;
+  /** Water per real hour while she drinks (paced, stored at graduation). Missing: MOTHERS.upkeepPerHour. */
+  upkeep?: number;
+  /** 🌙 Switched to rest by the player: she doesn't drink or take a seat. */
+  resting?: boolean;
+  /** Her place in the seat line (lower drinks first). Missing: `graduatedAt` (oldest first). */
+  seat?: number;
+  /** Set while she isn't drinking (napping or resting): when her gift timer paused. */
+  pausedAt?: number;
 }
 
-/** 🌙 Rest her: she stops drinking (her gift pauses); the oldest napping mother takes her seat. */
-export function restMother(state: GameState, index: number, now: number): Result {
-  const s = settle(state, now);
-  const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No mother there.' };
-  if (mother.resting) return { ok: false, error: `${mother.name} is already resting.` };
-  const mothers = s.mothers!.slice();
-  mothers[index] = { ...mother, resting: true };
-  return { ok: true, state: changeMothers(s, now, mothers) };
+/** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
+export function syncMothers(s: GameState, at: number): GameState {
+  if (!s.mothers?.length) return s;
+  const mothers = syncPauses(s.mothers, wellBatch(s), at);
+  return mothers === s.mothers ? s : { ...s, mothers };
 }
 
 /**
- * Does waking her need a choice of who rests instead? Yes when the drinking mothers leave no room
- * for her upkeep (and someone is drinking to swap with).
+ * Change the mothers as of `now` (graduate, rest, wake, collect): water is recorded first, so
+ * batches so far count with the old drinkers; then gifts pause or resume for the new ones.
  */
-export function wakeNeedsChoice(state: GameState, index: number, now: number): boolean {
-  const s = settle(state, now);
-  const mother = s.mothers?.[index];
-  if (!mother?.resting) return false;
-  const batch = wellBatch(s);
-  const used = drinkingUpkeep(s.mothers!, batch);
-  return used > 0 && used + upkeepOf(mother) > mothersShare(batch) + 1e-9;
+export function changeMothers(s: GameState, now: number, mothers: Mother[]): GameState {
+  const water = rebaseWater(waterFor(s.water, s.well, now, tankBatch(s)), now);
+  return syncMothers({ ...s, water, mothers }, now);
 }
 
 /**
- * 💧 Wake a resting mother. With a free seat she drinks. With every seat taken, `restInstead`
- * (a drinking mother) goes to rest and the woken one takes her place in the seat line, so the
- * choice sticks until you change it.
+ * Graduate a ready friend: her plot frees (empty) and she joins the mother garden with her name,
+ * personality, kind and colour. Her gift on the way carries over (nothing lost, a ripe one stays
+ * ripe); later gifts are plain (mothers have no petals). She drinks if a seat is free, else naps
+ * (her gift pauses from now). Her upkeep is paced and stored now.
  */
-export function wakeMother(state: GameState, index: number, now: number, restInstead?: number): Result {
+export function graduate(state: GameState, tile: number, now: number, pace: BPlusPace = BPLUS_PACE): Result {
   const s = settle(state, now);
-  const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No mother there.' };
-  if (!mother.resting) return { ok: false, error: `${mother.name} is already awake.` };
-  const mothers = s.mothers!.slice();
-  if (!wakeNeedsChoice(s, index, now)) {
-    mothers[index] = { ...mother, resting: false };
-    return { ok: true, state: changeMothers(s, now, mothers) };
-  }
-  if (restInstead === undefined) return { ok: false, error: 'Choose who rests instead.' };
-  const other = mothers[restInstead];
-  if (!other || motherStates(mothers, wellBatch(s))[restInstead] !== 'drinking') {
-    return { ok: false, error: 'Only a drinking mother can rest instead.' };
-  }
-  // Swap places in the seat line, so she drinks where the other one did.
-  mothers[index] = { ...mother, resting: false, seat: seatOf(other) };
-  mothers[restInstead] = { ...other, resting: true, seat: seatOf(mother) };
-  return { ok: true, state: changeMothers(s, now, mothers) };
-}
-
-export interface WellMothers {
-  drinking: number;
-  total: number;
-  /** Seats: floor(mothers' share ÷ upkeep). */
-  seats: number;
-  /** Water per hour: one mother's upkeep, all drinking mothers', and the planting share of the flow. */
-  upkeepEach: number;
-  upkeepAll: number;
-  flow: number;
-  plantingShare: number;
-  /** The oldest napping mother (she drinks when a seat frees), or null. */
-  nextToDrink: string | null;
-  /** Free seats: how many more can drink (0: the next mother to graduate naps). */
-  freeSeats: number;
-}
-
-/** What the well shows about the mothers: `mothers N of M drinking`, and its details. */
-export function wellMothers(state: GameState, now: number): WellMothers {
-  const s = settle(state, now);
-  const mothers = s.mothers ?? [];
-  const batch = wellBatch(s);
-  const states = motherStates(mothers, batch);
-  const drinking = states.filter((x) => x === 'drinking').length;
-  const napping = mothers.flatMap((m, i) => (states[i] === 'napping' ? [m] : [])).sort((a, b) => seatOf(a) - seatOf(b));
-  // The newest mother's upkeep (all share one unless the dev pace changed between graduations).
-  const upkeepEach = mothers.length ? upkeepOf(mothers[mothers.length - 1]) : MOTHERS.upkeepPerHour;
-  const seats = seatsFor(batch, upkeepEach);
-  return {
-    drinking,
-    total: mothers.length,
-    seats,
-    upkeepEach,
-    upkeepAll: drinkingUpkeep(mothers, batch),
-    flow: flowPerHour(batch),
-    plantingShare: MOTHERS.plantingShare,
-    nextToDrink: napping[0]?.name ?? null,
-    freeSeats: Math.max(0, seats - drinking),
+  const plot = s.plots[tile];
+  const friend = plot?.friend;
+  if (!plot || !friend) return { ok: false, error: 'No friend there.' };
+  if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet.` };
+  const mother: Mother = {
+    name: friend.name, personality: friend.personality, plant: plot.plant,
+    ...(plot.colour ? { colour: plot.colour } : {}),
+    since: friend.since, graduatedAt: now, gift: friend.gift,
+    upkeep: MOTHERS.upkeepPerHour * pace.motherUpkeep,
   };
+  const plots = s.plots.slice();
+  plots[tile] = null;
+  return { ok: true, state: changeMothers({ ...s, plots }, now, [...(s.mothers ?? []), mother]) };
+}
+
+/** A mother's gift: it ripens on drinking time only, so it reads frozen while she naps or rests. */
+export const motherGiftStatus = (mother: Mother, now: number): GiftStatus => giftStatus(mother, mother, giftClock(mother, now));
+
+/**
+ * Collect a mother's ripe gift (same as a friend's, and allowed while she naps or rests: nothing
+ * is lost); her next one starts now, paused from now if she isn't drinking.
+ */
+export function collectMotherGift(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
+  const s = settle(state, now);
+  const mother = s.mothers?.[index];
+  if (!mother) return { ok: false, error: 'No mother there.' };
+  const taken = takeGift(s, mother, mother, giftClock(mother, now), pace, rng);
+  if (!taken.ok) return taken;
+  const { pausedAt: _, ...rest } = mother;
+  const mothers = s.mothers!.slice();
+  mothers[index] = { ...rest, gift: { ...taken.gift, startedAt: now } };
+  return { ok: true, state: { ...changeMothers(s, now, mothers), ...taken.wallet } };
 }

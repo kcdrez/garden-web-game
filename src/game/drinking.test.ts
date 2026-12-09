@@ -1,29 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, MOTHERS, RESEARCH, WELL_BATCHES, WELL_LEVELS } from './content';
 import { drinkingUpkeep, flowPerHour, giftClock, motherStates, plantingBatch, seatsFor, syncPauses } from './drinking';
-import { collectMotherGift, graduate, letItStay, motherGiftStatus } from './friends';
-import { motherStatesAt, restMother, wakeMother, wakeNeedsChoice, wellMothers } from './mothers';
-import { changeMothers, newGame, settle, type GameState, type Mother } from './state';
-import { T0, ok } from './testing';
+import { collectMotherGift, motherGiftStatus } from './mothers';
+import { newGame, type GameState } from './state';
+import { GIFT_MS, T0, mother, ok, states, withMothers } from './testing';
 import { waterAt, wellBatch } from './well';
+import { restMother, wakeMother } from './restSwitch';
+import { settle } from './settle';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
-const GIFT_MS = MIN; // 12 h ÷ 720
 const BASE = WELL_BATCHES[0]; // +5 every 15 min = 20/hr → 5 seats at 1/hr
-
-/** Mother `i` graduated at T0 + i (so lower i is older); her gift started at T0. */
-const mother = (i: number, extra: Partial<Mother> = {}): Mother => ({
-  name: `M${i}`, personality: 'eager', plant: 'radish', since: 0, graduatedAt: T0 + i,
-  gift: { startedAt: T0, ms: GIFT_MS, roll: 0 }, upkeep: 1, ...extra,
-});
-
-/** A new game at T0 with `n` mothers, pauses synced at T0. Water starts at 24 of 160. */
-function withMothers(n: number, extra: (i: number) => Partial<Mother> = () => ({})): GameState {
-  return changeMothers(newGame(T0), T0, Array.from({ length: n }, (_, i) => mother(i, extra(i))));
-}
-
-const states = (s: GameState, at: number) => motherStatesAt(s, at).join(' ');
 
 describe('seats and who drinks', () => {
   it('seats are a quarter of the flow ÷ upkeep: 20/24/30/40 per hour → 5/6/7/10 at 1/hr', () => {
@@ -189,81 +176,6 @@ describe('gifts ripen on drinking time only', () => {
   });
 });
 
-describe('graduating into the well', () => {
-  /** A ready radish friend on the start plot. */
-  function readyFriend(s: GameState, at: number) {
-    const plots = s.plots.slice();
-    const tile = s.owned.indexOf(true);
-    plots[tile] = { plant: 'radish', plantedAt: at - 30_000 };
-    const withFriend = ok(letItStay({ ...s, plots, harvested: { ...s.harvested, pumpkin: 1 } }, tile, at, BPLUS_PACE, () => 0.9));
-    return { s: withFriend, tile, readyAt: at + 840_000 };
-  }
-
-  it('she drinks if a seat is free, else naps with her gift paused from graduation', () => {
-    const { s, tile, readyAt } = readyFriend(withMothers(4), T0 + 1000);
-    const g = ok(graduate(s, tile, readyAt));
-    expect(states(g, readyAt)).toBe('drinking drinking drinking drinking drinking');
-    const { s: s2, tile: t2, readyAt: r2 } = readyFriend(g, readyAt + 1);
-    const g2 = ok(graduate(s2, t2, r2));
-    expect(motherStatesAt(g2, r2)[5]).toBe('napping');
-    expect(g2.mothers![5].pausedAt).toBe(r2);
-  });
-
-  it('stores her upkeep at the upkeep pace (÷60 → 60/hr: no seat on a 20/hr well)', () => {
-    const { s, tile, readyAt } = readyFriend(withMothers(0), T0 + 1000);
-    const g = ok(graduate(s, tile, readyAt, { ...BPLUS_PACE, motherUpkeep: 60 }));
-    expect(g.mothers![0].upkeep).toBe(60);
-    expect(states(g, readyAt)).toBe('napping');
-    expect(waterAt(g, readyAt + HOUR).amount).toBe(waterAt(s, readyAt + HOUR).amount);
-  });
-});
-
-describe('rest switch and "Who rests instead?"', () => {
-  it('resting a drinker lets the oldest napping mother drink', () => {
-    const s = withMothers(7);
-    expect(states(s, T0)).toBe('drinking drinking drinking drinking drinking napping napping');
-    const r = ok(restMother(s, 2, T0 + 5));
-    expect(states(r, T0 + 5)).toBe('drinking drinking resting drinking drinking drinking napping');
-    expect(restMother(r, 2, T0 + 6)).toEqual({ ok: false, error: 'M2 is already resting.' });
-    expect(restMother(r, 9, T0 + 6).ok).toBe(false);
-  });
-
-  it('waking with a free seat needs no choice', () => {
-    const s = ok(restMother(withMothers(3), 1, T0 + 5));
-    expect(wakeNeedsChoice(s, 1, T0 + 6)).toBe(false);
-    const w = ok(wakeMother(s, 1, T0 + 6));
-    expect(states(w, T0 + 6)).toBe('drinking drinking drinking');
-    expect(wakeMother(w, 1, T0 + 7)).toEqual({ ok: false, error: 'M1 is already awake.' });
-  });
-
-  it('waking with every seat taken needs a drinking mother to rest instead', () => {
-    const s = ok(restMother(withMothers(7), 1, T0 + 5)); // M5 takes the seat; M6 naps
-    expect(wakeNeedsChoice(s, 1, T0 + 6)).toBe(true);
-    expect(wakeNeedsChoice(s, 0, T0 + 6)).toBe(false); // not resting
-    expect(wakeMother(s, 1, T0 + 6)).toEqual({ ok: false, error: 'Choose who rests instead.' });
-    expect(wakeMother(s, 1, T0 + 6, 6)).toEqual({ ok: false, error: 'Only a drinking mother can rest instead.' });
-    expect(wakeMother(s, 1, T0 + 6, 1).ok).toBe(false);
-    const w = ok(wakeMother(s, 1, T0 + 6, 3));
-    expect(states(w, T0 + 6)).toBe('drinking drinking drinking resting drinking drinking napping');
-  });
-
-  it('the choice sticks: she keeps the seat through time, collecting and new graduates', () => {
-    // Wake the newest (M6, resting) in place of the oldest (M0).
-    let s = ok(restMother(withMothers(7), 6, T0 + 5));
-    s = ok(wakeMother(s, 6, T0 + 6, 0));
-    expect(states(s, T0 + 6)).toBe('resting drinking drinking drinking drinking napping drinking');
-    s = ok(collectMotherGift(s, 1, T0 + GIFT_MS, BPLUS_PACE, () => 0));
-    s = changeMothers(s, T0 + GIFT_MS, [...s.mothers!, mother(7, { graduatedAt: T0 + GIFT_MS })]);
-    expect(states(s, T0 + 10 * HOUR)).toBe('resting drinking drinking drinking drinking napping drinking napping');
-  });
-
-  it('with no seats at all, waking just makes her wait awake (napping)', () => {
-    const s = ok(restMother(changeMothers(newGame(T0), T0, [mother(0, { upkeep: 60 })]), 0, T0 + 1));
-    expect(wakeNeedsChoice(s, 0, T0 + 2)).toBe(false);
-    expect(states(ok(wakeMother(s, 0, T0 + 2)), T0 + 2)).toBe('napping');
-  });
-});
-
 describe('Water lore changes the seats', () => {
   /** `n` mothers with 💧 Water 1 finishing at `doneAt`. */
   function researching(n: number) {
@@ -290,16 +202,5 @@ describe('Water lore changes the seats', () => {
     // New: +12 every 30 min counted from then; 6 drink at 1/hr → 12 − 3 = 9 a batch.
     expect(waterAt(s, doneAt + 30 * MIN - 1).amount).toBe(39);
     expect(waterAt(s, doneAt + 30 * MIN).amount).toBe(39 + 9);
-  });
-});
-
-describe('the well line', () => {
-  it('shows N of M drinking, seats, upkeep, the planting share and who drinks next', () => {
-    const s = ok(restMother(withMothers(7), 0, T0 + 1));
-    expect(wellMothers(s, T0 + 1)).toEqual({
-      drinking: 5, total: 7, seats: 5, upkeepEach: 1, upkeepAll: 5, flow: 20, plantingShare: 0.75, nextToDrink: 'M6', freeSeats: 0,
-    });
-    expect(wellMothers(withMothers(2), T0)).toMatchObject({ drinking: 2, total: 2, freeSeats: 3, nextToDrink: null });
-    expect(wellMothers(newGame(T0), T0)).toMatchObject({ drinking: 0, total: 0, seats: 5 });
   });
 });

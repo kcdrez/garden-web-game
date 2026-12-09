@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { HIVE, PLANTS, RESEARCH, WELL_BATCHES } from './content';
 import { researchStatus, startResearch } from './research';
 import { buySeed } from './seeds';
-import { newGame, settle, type GameState } from './state';
+import { newGame, type GameState } from './state';
 import { T0, ok, rich, toBees } from './testing';
 import { waterAt } from './well';
+import { settle } from './settle';
 
 const SUN_MS = PLANTS.sunflower.hiveMs!;
 

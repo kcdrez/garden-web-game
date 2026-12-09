@@ -8,8 +8,9 @@ import { harvestValue, notesValue } from './harvest';
 import { plotBoost } from './herbs';
 import { almanacOpen, hasResearched } from './research';
 import { buySeed } from './seeds';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor } from './well';
+import { settle } from './settle';
 
 /** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */
 export interface Pot {

@@ -3,7 +3,8 @@
 
 import { PLANTS, PLANT_IDS, WELL_LEVELS } from './content';
 import { seedUnlocked } from './seeds';
-import { settle, type GameState } from './state';
+import type { GameState } from './state';
+import { settle } from './settle';
 
 /**
  * True when the player can never plant again: nothing growing or ready, and no

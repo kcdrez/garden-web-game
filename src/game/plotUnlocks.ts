@@ -4,7 +4,8 @@
 import { GARDEN, PLOT_UNLOCKS, START, researchName, type ResearchId } from './content';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { hasResearched } from './research';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
+import { settle } from './settle';
 
 /** How many plots you own (or have finished building). */
 export const ownedPlots = (s: GameState) => s.owned.filter(Boolean).length;

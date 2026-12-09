@@ -6,9 +6,10 @@ import { rollColour, type Rng } from './colour';
 import { plotStatus } from './growth';
 import { plotBoost, waterCostAt } from './herbs';
 import { buySeed } from './seeds';
-import { settle, type GameState, type Result } from './state';
+import type { GameState, Result } from './state';
 import { isStuck } from './stuck';
 import { rebaseWater, tankBatch, waterFor } from './well';
+import { settle } from './settle';
 
 /** A plot's state, with any help from herbs around it. */
 export const tileStatus = (s: GameState, tile: number, now: number) => plotStatus(s.plots[tile] ?? null, now, plotBoost(s, tile));

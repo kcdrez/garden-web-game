@@ -3,6 +3,8 @@
 import { BPLUS_PACE, GARDEN, PLANTS, WELL_LEVELS, type PlantDef, type PlantId } from './content';
 import type { Rng } from './colour';
 import { letItStay } from './friends';
+import { changeMothers, type Mother } from './mothers';
+import { motherStatesAt } from './wellMothers';
 import { newGame, type GameState, type Result } from './state';
 import { harvest } from './harvest';
 
@@ -54,6 +56,9 @@ export const toBees = (s: GameState, n: number, at: number, id: keyof typeof PLA
 
 export const PACE = BPLUS_PACE; // gifts ÷720: a 12 h gift ripens in 1 real minute
 export const GIFT_MS = 60_000;
+// Stages ÷720: radish Grown at 56 h → 280 s, ready at 7 d → 840 s; pumpkin 7 d → 840 s, 21 d → 2520 s.
+export const RADISH_GROWN_MS = 280_000;
+export const RADISH_READY_MS = 840_000;
 export const COLOUR = { hue: 350, saturation: 70, brightness: 60 };
 
 /** A game with a pumpkin already harvested and a `plant` on the start plot, ready at `readyAt`. */
@@ -69,3 +74,19 @@ export function withFriend(plant: PlantId = 'radish', personality = 0, roll = 0)
   const { s, readyAt } = withReady(plant);
   return { s: ok(letItStay(s, P, readyAt, PACE, seq(0, personality, roll))), at: readyAt };
 }
+
+// B+ mothers
+
+/** Mother `i` graduated at T0 + i (so lower i is older); her gift started at T0. */
+export const mother = (i: number, extra: Partial<Mother> = {}): Mother => ({
+  name: `M${i}`, personality: 'eager', plant: 'radish', since: 0, graduatedAt: T0 + i,
+  gift: { startedAt: T0, ms: GIFT_MS, roll: 0 }, upkeep: 1, ...extra,
+});
+
+/** A new game at T0 with `n` mothers, pauses synced at T0. Water starts at 24 of 160. */
+export function withMothers(n: number, extra: (i: number) => Partial<Mother> = () => ({})): GameState {
+  return changeMothers(newGame(T0), T0, Array.from({ length: n }, (_, i) => mother(i, extra(i))));
+}
+
+/** Each mother's state as of `at`, in one string (`drinking napping …`). */
+export const states = (s: GameState, at: number) => motherStatesAt(s, at).join(' ');
