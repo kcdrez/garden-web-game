@@ -8,9 +8,10 @@ import { researchCallout } from './nudges';
 import type { ActionContext, PanelActions } from './types';
 
 export function panelActions({ ui, apply, patchUi, nudge }: ActionContext): PanelActions {
+  /** Going to another place drops a requirement link's glow, so it plays once per tap, not on return (KC #34). */
   const setPlace: PanelActions['setPlace'] = (place) => {
     savePlace(place);
-    patchUi({ place });
+    patchUi({ place, glow: null });
   };
   const showResearch: PanelActions['showResearch'] = (id) => {
     savePlace('research');
