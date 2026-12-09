@@ -3,17 +3,13 @@ import { BPLUS_PACE, MOTHERS, RESEARCH, WELL_BATCHES, WELL_LEVELS } from './cont
 import { drinkingUpkeep, flowPerHour, giftClock, motherStates, plantingBatch, seatsFor, syncPauses } from './drinking';
 import { collectMotherGift, graduate, letItStay, motherGiftStatus } from './friends';
 import { motherStatesAt, restMother, wakeMother, wakeNeedsChoice, wellMothers } from './mothers';
-import { changeMothers, newGame, settle, waterAt, wellBatch, type GameState, type Mother, type Result } from './state';
+import { changeMothers, newGame, settle, waterAt, wellBatch, type GameState, type Mother } from './state';
+import { T0, ok } from './testing';
 
-const T0 = 1_000_000;
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 const GIFT_MS = MIN; // 12 h ÷ 720
 const BASE = WELL_BATCHES[0]; // +5 every 15 min = 20/hr → 5 seats at 1/hr
-const ok = (r: Result): GameState => {
-  if (!r.ok) throw new Error(r.error);
-  return r.state;
-};
 
 /** Mother `i` graduated at T0 + i (so lower i is older); her gift started at T0. */
 const mother = (i: number, extra: Partial<Mother> = {}): Mother => ({

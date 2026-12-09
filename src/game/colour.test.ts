@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { GARDEN, PLANT_COLOURS, START } from './content';
 import { rollColour, wrapHue, type Rng } from './colour';
-import { buyAndPlant, newGame, plant, type GameState, type Result } from './state';
+import { buyAndPlant, newGame, plant, type GameState } from './state';
+import { T0, ok } from './testing';
 
-const T0 = 1_000_000;
-const ok = (r: Result): GameState => {
-  if (!r.ok) throw new Error(r.error);
-  return r.state;
-};
 /** Always returns the same number: 0 rolls each range's low end, 0.999… its high end. */
 const fixed = (x: number): Rng => () => x;
 const LOW = fixed(0);

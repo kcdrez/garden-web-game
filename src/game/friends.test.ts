@@ -1,28 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { BPLUS_PACE, FRIENDS, GARDEN, PLANTS, type PlantId } from './content';
-import type { Rng } from './colour';
+import { BPLUS_PACE, FRIENDS, PLANTS, type PlantId } from './content';
 import {
   canBefriend, collectGift, collectMotherGift, fillPetal, fillPetalBlock, friendsUnlocked, friendStage, giftDetails, giftLabel, giftOdds,
   giftStatus, graduate, letItStay, oddsPercent, petalFilled, pickCurrency,
 } from './friends';
-import { harvest, newGame, removePlant, type GameState, type Result } from './state';
+import { harvest, newGame, removePlant, type GameState } from './state';
+import { P, T0, ok, seq } from './testing';
 
-const P = GARDEN.startPlot;
-const T0 = 1_000_000;
 const PACE = BPLUS_PACE; // gifts ÷720: a 12 h gift ripens in 1 real minute
 const GIFT_MS = 60_000;
 // Stages ÷720: radish Grown at 56 h → 280 s, ready at 7 d → 840 s; pumpkin 7 d → 840 s, 21 d → 2520 s.
 const RADISH_GROWN_MS = 280_000;
 const RADISH_READY_MS = 840_000;
-const ok = (r: Result): GameState => {
-  if (!r.ok) throw new Error(r.error);
-  return r.state;
-};
-/** Returns these numbers in turn (letItStay draws: name, personality, gift roll). */
-const seq = (...xs: number[]): Rng => {
-  let i = 0;
-  return () => xs[i++ % xs.length];
-};
 const COLOUR = { hue: 350, saturation: 70, brightness: 60 };
 
 /** A game with a pumpkin already harvested and a `plant` on the start plot, ready at `readyAt`. */

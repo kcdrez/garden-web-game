@@ -1,0 +1,25 @@
+// Test-only helpers shared by the rule tests (*.test.ts). Not imported by the game.
+
+import { GARDEN } from './content';
+import type { Rng } from './colour';
+import type { GameState, Result } from './state';
+
+/** A fixed start time for tests. */
+export const T0 = 1_000_000;
+/** The starting plot. */
+export const P = GARDEN.startPlot;
+
+/** The new state of a rule that must succeed; throws its error otherwise. */
+export const ok = (r: Result): GameState => {
+  if (!r.ok) throw new Error(r.error);
+  return r.state;
+};
+
+/** Returns these numbers in turn, then repeats (letItStay draws: name, personality, gift roll). */
+export const seq = (...xs: number[]): Rng => {
+  let i = 0;
+  return () => xs[i++ % xs.length];
+};
+
+/** The same state with plenty of coins. */
+export const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });

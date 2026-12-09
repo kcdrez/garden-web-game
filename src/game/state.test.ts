@@ -34,20 +34,13 @@ import {
   type GameState,
   type Result,
 } from './state';
+import { P, T0, ok, rich } from './testing';
 
-/** The starting plot. */
-const P = GARDEN.startPlot;
-const T0 = 1_000_000;
 const SUN_MS = PLANTS.sunflower.hiveMs!;
 const LAV_MS = PLANTS.lavender.hiveMs!;
 const L0 = WELL_LEVELS[0];
 const L1 = WELL_LEVELS[1];
 const B = WELL_BATCHES[0];
-const ok = (r: Result): GameState => {
-  if (!r.ok) throw new Error(r.error);
-  return r.state;
-};
-const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
 /** A plant too big for the starting well, if the current numbers have one (capacity gate tests). */
 const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity);
 /** Same, but one the shop sells from the start (so the capacity check is what refuses it). */

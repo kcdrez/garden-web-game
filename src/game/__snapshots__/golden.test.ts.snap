@@ -1,0 +1,6655 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden play-through > matches the snapshot step by step 1`] = `
+[
+  {
+    "now": 1000000,
+    "reads": {
+      "hive": {
+        "kind": "locked",
+        "unlockAfter": "pumpkin",
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 5000,
+          "cost": 10,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "radish",
+          "progress": 0,
+          "remainingMs": 10000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 23,
+        "capacity": 160,
+        "nextInMs": 900000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":3000,"honey":0,"notes":0,"water":{"amount":23,"updatedAt":1000000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":1000000,"colour":{"hue":334,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,false,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant radish",
+  },
+  {
+    "now": 1000000,
+    "reads": {
+      "hive": {
+        "kind": "locked",
+        "unlockAfter": "pumpkin",
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "index": 4,
+        "kind": "building",
+        "progress": 0,
+        "remainingMs": 5000,
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "radish",
+          "progress": 0,
+          "remainingMs": 10000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 23,
+        "capacity": 160,
+        "nextInMs": 900000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2990,"honey":0,"notes":0,"water":{"amount":23,"updatedAt":1000000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":{"index":4,"startedAt":1000000},"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":1000000,"colour":{"hue":334,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,false,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "unlock plot 1",
+  },
+  {
+    "now": 1010000,
+    "reads": {
+      "hive": {
+        "kind": "locked",
+        "unlockAfter": "pumpkin",
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 23,
+        "capacity": 160,
+        "nextInMs": 890000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2994,"honey":0,"notes":0,"water":{"amount":23,"updatedAt":1000000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "sell radish",
+  },
+  {
+    "now": 1015000,
+    "reads": {
+      "hive": {
+        "kind": "locked",
+        "unlockAfter": "pumpkin",
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "pumpkin",
+          "progress": 0,
+          "remainingMs": 300000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 15,
+        "capacity": 160,
+        "nextInMs": 885000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2970,"honey":0,"notes":0,"water":{"amount":15,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"pumpkin","plantedAt":1015000,"colour":{"hue":12,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant pumpkin",
+  },
+  {
+    "now": 1015000,
+    "reads": {
+      "hive": {
+        "kind": "locked",
+        "unlockAfter": "pumpkin",
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "strawberry",
+          "progress": 0,
+          "remainingMs": 900000,
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "pumpkin",
+          "progress": 0,
+          "remainingMs": 300000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 3,
+        "capacity": 160,
+        "nextInMs": 885000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2902,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1015000},{"plant":"pumpkin","plantedAt":1015000,"colour":{"hue":12,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant strawberry",
+  },
+  {
+    "now": 1315000,
+    "reads": {
+      "hive": {
+        "buildMs": 600000,
+        "cost": 100,
+        "kind": "available",
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "strawberry",
+          "progress": 0.3333333333333333,
+          "remainingMs": 600000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 3,
+        "capacity": 160,
+        "nextInMs": 585000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2997,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1015000},null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "sell pumpkin",
+  },
+  {
+    "now": 1315000,
+    "reads": {
+      "hive": {
+        "kind": "building",
+        "progress": 0,
+        "remainingMs": 600000,
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "strawberry",
+          "progress": 0.3333333333333333,
+          "remainingMs": 600000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 3,
+        "capacity": 160,
+        "nextInMs": 585000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2897,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":false,"buildStartedAt":1315000,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1015000},null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "build hive",
+  },
+  {
+    "now": 1915000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "strawberry",
+          "progress": 0,
+          "remainingMs": 300000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 8,
+        "capacity": 160,
+        "nextInMs": 885000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2930,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1915000,"picks":1},null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "pick strawberry",
+  },
+  {
+    "now": 1915000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 8,
+        "capacity": 160,
+        "nextInMs": 885000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2930,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "dig up strawberry",
+  },
+  {
+    "now": 1915000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "sunflower",
+          "progress": 0,
+          "remainingMs": 20000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 7,
+        "capacity": 160,
+        "nextInMs": 885000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2928,"honey":0,"notes":0,"water":{"amount":7,"updatedAt":1915000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"sunflower","plantedAt":1915000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant sunflower",
+  },
+  {
+    "now": 1935000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": 60000,
+        "queue": [
+          "sunflower",
+        ],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 7,
+        "capacity": 160,
+        "nextInMs": 865000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2928,"honey":0,"notes":0,"water":{"amount":7,"updatedAt":1915000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":["sunflower"],"since":1935000,"extra":[0]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "sunflower to the bees",
+  },
+  {
+    "now": 1935000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": 60000,
+        "queue": [
+          "sunflower",
+        ],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "radish",
+          "progress": 0,
+          "remainingMs": 10000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 6,
+        "capacity": 160,
+        "nextInMs": 865000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":0,"notes":0,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":["sunflower"],"since":1935000,"extra":[0]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":1935000,"colour":{"hue":334,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant radish for notes",
+  },
+  {
+    "now": 1945000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": 50000,
+        "queue": [
+          "sunflower",
+        ],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 6,
+        "capacity": 160,
+        "nextInMs": 855000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":0,"notes":1,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":["sunflower"],"since":1935000,"extra":[0]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "radish to notes",
+  },
+  {
+    "now": 9145000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 46,
+        "capacity": 160,
+        "nextInMs": 855000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":1,"notes":1,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "settle the hive",
+  },
+  {
+    "now": 9145000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "available",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 46,
+        "capacity": 160,
+        "nextInMs": 855000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":501,"notes":501,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "honey and notes for research",
+  },
+  {
+    "now": 9145000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "bees1",
+          "progress": 0,
+          "remainingMs": 300000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "researching",
+          },
+          {
+            "id": "bees2",
+            "status": "locked",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "available",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 46,
+        "capacity": 160,
+        "nextInMs": 855000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":496,"notes":501,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":[],"current":{"id":"bees1","startedAt":9145000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "research bees1",
+  },
+  {
+    "now": 9445000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "soil1",
+          "progress": 0,
+          "remainingMs": 300000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "researching",
+          },
+          {
+            "id": "soil2",
+            "status": "locked",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 46,
+        "capacity": 160,
+        "nextInMs": 555000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":491,"notes":501,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1"],"current":{"id":"soil1","startedAt":9445000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "research soil1",
+  },
+  {
+    "now": 9745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "soil2",
+          "progress": 0,
+          "remainingMs": 1800000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "researching",
+          },
+          {
+            "id": "soil3",
+            "status": "locked",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "locked",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 46,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":476,"notes":481,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1"],"current":{"id":"soil2","startedAt":9745000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "research soil2",
+  },
+  {
+    "now": 11545000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "herbs1",
+          "progress": 0,
+          "remainingMs": 7200000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "researching",
+          },
+          {
+            "id": "herbs2",
+            "status": "locked",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 56,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":436,"notes":421,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2"],"current":{"id":"herbs1","startedAt":11545000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "research herbs1",
+  },
+  {
+    "now": 18745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 96,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2927,"honey":436,"notes":421,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "buy and return a seed",
+  },
+  {
+    "now": 18745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 96,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2877,"honey":436,"notes":421,"water":{"amount":6,"updatedAt":1935000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "place pot",
+  },
+  {
+    "now": 18745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 86,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2837,"honey":436,"notes":421,"water":{"amount":86,"updatedAt":18745000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":18745000}},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant basil",
+  },
+  {
+    "now": 18745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "carrot",
+          "progress": 0,
+          "remainingMs": 45000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 83,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2832,"honey":436,"notes":421,"water":{"amount":83,"updatedAt":18745000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"carrot","plantedAt":18745000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":18745000}},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant carrot by basil",
+  },
+  {
+    "now": 22345000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 103,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2850,"honey":436,"notes":421,"water":{"amount":83,"updatedAt":18745000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":18745000}},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "sell carrot",
+  },
+  {
+    "now": 22345000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 103,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2850,"honey":436,"notes":424,"water":{"amount":83,"updatedAt":18745000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22345000,"picks":1}},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "pick basil",
+  },
+  {
+    "now": 22345000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "radish",
+          "progress": 0,
+          "remainingMs": 10000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 102,
+        "capacity": 160,
+        "nextInMs": 255000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2849,"honey":436,"notes":424,"water":{"amount":102,"updatedAt":22345000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22345000,"colour":{"hue":334,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22345000,"picks":1}},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant radish by basil",
+  },
+  {
+    "now": 22405000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "ready",
+          "plant": "radish",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 102,
+        "capacity": 160,
+        "nextInMs": 195000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 0,
+        "next": {
+          "buildMs": 120000,
+          "cost": 60,
+          "level": 1,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2849,"honey":436,"notes":424,"water":{"amount":102,"updatedAt":22345000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22345000,"colour":{"hue":334,"saturation":78,"brightness":55},"boostMs":0,"boostAt":22405000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "dig up basil",
+  },
+  {
+    "now": 22405000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "available",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "ready",
+          "plant": "radish",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 102,
+        "capacity": 160,
+        "nextInMs": 195000,
+      },
+      "well": {
+        "kind": "upgrading",
+        "level": 0,
+        "progress": 0,
+        "remainingMs": 120000,
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2789,"honey":436,"notes":424,"water":{"amount":102,"updatedAt":22345000},"well":{"level":0,"upgradeStartedAt":22405000,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22345000,"colour":{"hue":334,"saturation":78,"brightness":55},"boostMs":0,"boostAt":22405000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "upgrade well",
+  },
+  {
+    "now": 22405000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "water1",
+          "progress": 0,
+          "remainingMs": 300000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "researching",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 102,
+        "capacity": 160,
+        "nextInMs": 195000,
+      },
+      "well": {
+        "kind": "upgrading",
+        "level": 0,
+        "progress": 0,
+        "remainingMs": 120000,
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2793,"honey":431,"notes":424,"water":{"amount":102,"updatedAt":22345000},"well":{"level":0,"upgradeStartedAt":22405000,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":22405000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "sell radish, research water1",
+  },
+  {
+    "now": 22525000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "water1",
+          "progress": 0.4,
+          "remainingMs": 180000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "researching",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "boosted": false,
+          "kind": "growing",
+          "plant": "radish",
+          "progress": 0,
+          "remainingMs": 10000,
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 75000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2792,"honey":431,"notes":424,"water":{"amount":101,"updatedAt":22525000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":22405000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22525000,"colour":{"hue":334,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "plant radish to keep",
+  },
+  {
+    "now": 22535000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "water1",
+          "progress": 0.43333333333333335,
+          "remainingMs": 170000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "researching",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "ready",
+          "plant": "radish",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 65000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2792,"honey":431,"notes":424,"water":{"amount":101,"updatedAt":22525000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":22405000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22525000,"colour":{"hue":334,"saturation":78,"brightness":55},"friend":{"name":"Clementine","personality":"generous","since":22535000,"gift":{"startedAt":22535000,"ms":60000,"roll":0.35},"stages":{"grownMs":280000,"readyMs":840000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "let it stay",
+  },
+  {
+    "now": 22545000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "water1",
+          "progress": 0.4666666666666667,
+          "remainingMs": 160000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "researching",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "ready",
+          "plant": "radish",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 96,
+        "capacity": 200,
+        "nextInMs": 55000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2792,"honey":431,"notes":424,"water":{"amount":96,"updatedAt":22545000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":22405000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22525000,"colour":{"hue":334,"saturation":78,"brightness":55},"friend":{"name":"Clementine","personality":"generous","since":22535000,"gift":{"startedAt":22535000,"ms":60000,"roll":0.35,"petals":["water"]},"stages":{"grownMs":280000,"readyMs":840000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "fill petal",
+  },
+  {
+    "now": 22605000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": {
+          "id": "water1",
+          "progress": 0.6666666666666667,
+          "remainingMs": 100000,
+        },
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "researching",
+          },
+          {
+            "id": "water2",
+            "status": "locked",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "ready",
+          "plant": "radish",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 895000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 20,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 5,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2792,"honey":434,"notes":424,"water":{"amount":96,"updatedAt":22545000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":22405000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":22525000,"colour":{"hue":334,"saturation":78,"brightness":55},"friend":{"name":"Clementine","personality":"generous","since":22535000,"gift":{"startedAt":22605000,"ms":60000,"roll":0.1},"stages":{"grownMs":280000,"readyMs":840000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "step": "collect gift",
+  },
+  {
+    "now": 23745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [],
+      "motherStates": [],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "ready",
+          "plant": "radish",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 760000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 24,
+        "freeSeats": 6,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 0,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"kind":"ripe","currency":"coins","amount":14}",
+    "step": "gift before graduating",
+  },
+  {
+    "now": 23745000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [
+        {
+          "amount": 14,
+          "currency": "coins",
+          "kind": "ripe",
+        },
+      ],
+      "motherStates": [
+        "drinking",
+      ],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 760000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 1,
+        "flow": 24,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 1,
+        "upkeepAll": 1,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2792,"honey":434,"notes":424,"water":{"amount":101,"updatedAt":23745000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":22705000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"mothers":[{"name":"Clementine","personality":"generous","plant":"radish","colour":{"hue":334,"saturation":78,"brightness":55},"since":22535000,"graduatedAt":23745000,"gift":{"startedAt":22605000,"ms":60000,"roll":0.1},"upkeep":1}]}",
+    "step": "graduate",
+  },
+  {
+    "now": 23805000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [
+        {
+          "kind": "ripening",
+          "progress": 0,
+          "remainingMs": 60000,
+        },
+      ],
+      "motherStates": [
+        "drinking",
+      ],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 700000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 1,
+        "flow": 24,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 1,
+        "upkeepAll": 1,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2806,"honey":434,"notes":424,"water":{"amount":101,"updatedAt":23805000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":22705000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"mothers":[{"name":"Clementine","personality":"generous","plant":"radish","colour":{"hue":334,"saturation":78,"brightness":55},"since":22535000,"graduatedAt":23745000,"gift":{"startedAt":23805000,"ms":60000,"roll":0.1},"upkeep":1}]}",
+    "step": "collect mother gift",
+  },
+  {
+    "now": 23805000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [
+        {
+          "kind": "ripening",
+          "progress": 0,
+          "remainingMs": 60000,
+        },
+      ],
+      "motherStates": [
+        "resting",
+      ],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 700000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 24,
+        "freeSeats": 6,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 1,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2806,"honey":434,"notes":424,"water":{"amount":101,"updatedAt":23805000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":22705000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"mothers":[{"name":"Clementine","personality":"generous","plant":"radish","colour":{"hue":334,"saturation":78,"brightness":55},"since":22535000,"graduatedAt":23745000,"gift":{"startedAt":23805000,"ms":60000,"roll":0.1},"upkeep":1,"resting":true,"pausedAt":23805000}]}",
+    "step": "rest her",
+  },
+  {
+    "now": 24405000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [
+        {
+          "kind": "ripening",
+          "progress": 0,
+          "remainingMs": 60000,
+        },
+      ],
+      "motherStates": [
+        "resting",
+      ],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 100000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 0,
+        "flow": 24,
+        "freeSeats": 6,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 1,
+        "upkeepAll": 0,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "false",
+    "step": "wake needs a choice?",
+  },
+  {
+    "now": 24405000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [
+        {
+          "kind": "ripening",
+          "progress": 0,
+          "remainingMs": 60000,
+        },
+      ],
+      "motherStates": [
+        "drinking",
+      ],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 101,
+        "capacity": 200,
+        "nextInMs": 100000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 1,
+        "flow": 24,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 1,
+        "upkeepAll": 1,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2806,"honey":434,"notes":424,"water":{"amount":101,"updatedAt":24405000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":22705000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"mothers":[{"name":"Clementine","personality":"generous","plant":"radish","colour":{"hue":334,"saturation":78,"brightness":55},"since":22535000,"graduatedAt":23745000,"gift":{"startedAt":24405000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "step": "wake her",
+  },
+  {
+    "now": 35205000,
+    "reads": {
+      "hive": {
+        "capacity": 5,
+        "kind": "built",
+        "nextHoneyInMs": null,
+        "queue": [],
+      },
+      "motherGifts": [
+        {
+          "amount": 14,
+          "currency": "coins",
+          "kind": "ripe",
+        },
+      ],
+      "motherStates": [
+        "drinking",
+      ],
+      "plotBuild": {
+        "kind": "idle",
+        "next": {
+          "buildMs": 20000,
+          "cost": 30,
+        },
+      },
+      "research": {
+        "current": null,
+        "items": [
+          {
+            "id": "bees1",
+            "status": "done",
+          },
+          {
+            "id": "bees2",
+            "status": "available",
+          },
+          {
+            "id": "bees3",
+            "status": "locked",
+          },
+          {
+            "id": "bees4",
+            "status": "locked",
+          },
+          {
+            "id": "bees5",
+            "status": "locked",
+          },
+          {
+            "id": "soil1",
+            "status": "done",
+          },
+          {
+            "id": "soil2",
+            "status": "done",
+          },
+          {
+            "id": "soil3",
+            "status": "available",
+          },
+          {
+            "id": "soil4",
+            "status": "locked",
+          },
+          {
+            "id": "soil5",
+            "status": "locked",
+          },
+          {
+            "id": "water1",
+            "status": "done",
+          },
+          {
+            "id": "water2",
+            "status": "available",
+          },
+          {
+            "id": "water3",
+            "status": "locked",
+          },
+          {
+            "id": "water4",
+            "status": "locked",
+          },
+          {
+            "id": "water5",
+            "status": "locked",
+          },
+          {
+            "id": "herbs1",
+            "status": "done",
+          },
+          {
+            "id": "herbs2",
+            "status": "available",
+          },
+          {
+            "id": "herbs3",
+            "status": "locked",
+          },
+        ],
+      },
+      "stuck": false,
+      "tiles": [
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+        {
+          "kind": "empty",
+        },
+      ],
+      "water": {
+        "amount": 170,
+        "capacity": 200,
+        "nextInMs": 100000,
+      },
+      "well": {
+        "kind": "idle",
+        "level": 1,
+        "next": {
+          "buildMs": 600000,
+          "cost": 60,
+          "level": 2,
+        },
+      },
+      "wellMothers": {
+        "drinking": 1,
+        "flow": 24,
+        "freeSeats": 5,
+        "nextToDrink": null,
+        "plantingShare": 0.75,
+        "seats": 6,
+        "total": 1,
+        "upkeepAll": 1,
+        "upkeepEach": 1,
+      },
+    },
+    "save": "{"version":16,"coins":2806,"honey":434,"notes":424,"water":{"amount":101,"updatedAt":24405000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":22705000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"built":true,"buildStartedAt":null,"queue":[],"since":9145000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"mothers":[{"name":"Clementine","personality":"generous","plant":"radish","colour":{"hue":334,"saturation":78,"brightness":55},"since":22535000,"graduatedAt":23745000,"gift":{"startedAt":24405000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "step": "final settle",
+  },
+]
+`;

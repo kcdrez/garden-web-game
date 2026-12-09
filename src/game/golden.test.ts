@@ -1,0 +1,118 @@
+// Golden play-through (SRP refactor plan 2026-12-09, step 0): one scripted game across every
+// feature, with a fixed rng and pace. The snapshot is the save JSON and the key reads after each
+// step; a refactor that moves code must leave it byte for byte the same.
+
+import { describe, expect, it } from 'vitest';
+import { BPLUS_PACE, HIVE, PLANTS, PLOT_UNLOCKS, RESEARCH, WELL_LEVELS } from './content';
+import {
+  buildHive, buyAndPlant, buySeed, harvest, hiveStatus, isStuck, newGame, pickHerb, placePot, plantHerb, plotBuildStatus,
+  removeHerb, removePlant, researchStatus, sellSeed, settle, startResearch, tileStatus, unlockPlot, upgradeWell, waterAt,
+  wellStatus, type GameState, type Result,
+} from './state';
+import { collectGift, collectMotherGift, fillPetal, friendStage, giftStatus, graduate, letItStay, motherGiftStatus } from './friends';
+import { motherStatesAt, restMother, wakeMother, wakeNeedsChoice, wellMothers } from './mothers';
+import { P, T0, ok, seq } from './testing';
+
+const MIN = 60_000;
+const HOUR = 60 * MIN;
+const PACE = BPLUS_PACE;
+const rng = () => seq(0.1, 0.7, 0.35, 0.9, 0.5);
+
+/** The reads the UI shows, as of `now`. */
+function reads(s: GameState, now: number) {
+  return {
+    water: waterAt(s, now),
+    well: wellStatus(s, now),
+    hive: hiveStatus(s, now),
+    research: researchStatus(s, now),
+    plotBuild: plotBuildStatus(s, now),
+    tiles: s.plots.map((_, i) => tileStatus(s, i, now)),
+    stuck: isStuck(s, now),
+    wellMothers: wellMothers(s, now),
+    motherStates: motherStatesAt(s, now),
+    motherGifts: (s.mothers ?? []).map((m) => motherGiftStatus(m, now)),
+  };
+}
+
+function play() {
+  const log: { step: string; now: number; save: string; reads: ReturnType<typeof reads> }[] = [];
+  let s: GameState = { ...newGame(T0), coins: 3000 };
+  let now = T0;
+  const step = (name: string, r: Result | GameState) => {
+    s = 'ok' in r ? ok(r) : r;
+    log.push({ step: name, now, save: JSON.stringify(s), reads: reads(s, now) });
+  };
+  const wait = (ms: number) => (now += ms);
+
+  step('plant radish', buyAndPlant(s, P, 'radish', now, rng()));
+  step('unlock plot 1', unlockPlot(s, now, P - 1));
+  wait(PLANTS.radish.growMs);
+  step('sell radish', harvest(s, P, now));
+  wait(PLOT_UNLOCKS[0].buildMs);
+  step('plant pumpkin', buyAndPlant(s, P, 'pumpkin', now, rng()));
+  step('plant strawberry', buyAndPlant(s, P - 1, 'strawberry', now, rng()));
+  wait(PLANTS.pumpkin.growMs);
+  step('sell pumpkin', harvest(s, P, now));
+  step('build hive', buildHive(s, now));
+  wait(HIVE.buildMs);
+  step('pick strawberry', harvest(s, P - 1, now));
+  step('dig up strawberry', removePlant(s, P - 1, now));
+  step('plant sunflower', buyAndPlant(s, P, 'sunflower', now, rng()));
+  wait(PLANTS.sunflower.growMs);
+  step('sunflower to the bees', harvest(s, P, now, 'bees'));
+  step('plant radish for notes', buyAndPlant(s, P, 'radish', now, rng()));
+  wait(PLANTS.radish.growMs);
+  step('radish to notes', harvest(s, P, now, 'notes'));
+  wait(2 * HOUR);
+  step('settle the hive', settle(s, now));
+  step('honey and notes for research', { ...s, honey: s.honey + 500, notes: s.notes + 500 });
+  step('research bees1', startResearch(s, 'bees1', now));
+  wait(RESEARCH.bees1.durationMs);
+  step('research soil1', startResearch(s, 'soil1', now));
+  wait(RESEARCH.soil1.durationMs);
+  step('research soil2', startResearch(s, 'soil2', now));
+  wait(RESEARCH.soil2.durationMs);
+  step('research herbs1', startResearch(s, 'herbs1', now));
+  wait(RESEARCH.herbs1.durationMs);
+  step('buy and return a seed', sellSeed(ok(buySeed(s, 'lavender', now)), 'lavender', now));
+  step('place pot', placePot(s, 6, now));
+  step('plant basil', plantHerb(s, 6, 'basil', now));
+  step('plant carrot by basil', buyAndPlant(s, P, 'carrot', now, rng()));
+  wait(PLANTS.basil.growMs);
+  step('sell carrot', harvest(s, P, now));
+  step('pick basil', pickHerb(s, 6, now, 'notes'));
+  step('plant radish by basil', buyAndPlant(s, P, 'radish', now, rng()));
+  wait(MIN);
+  step('dig up basil', removeHerb(s, 6, now));
+  step('upgrade well', upgradeWell(s, now));
+  step('sell radish, research water1', startResearch(ok(harvest(s, P, now)), 'water1', now));
+  wait(WELL_LEVELS[1].buildMs);
+  step('plant radish to keep', buyAndPlant(s, P, 'radish', now, rng()));
+  wait(PLANTS.radish.growMs);
+  step('let it stay', letItStay(s, P, now, PACE, rng()));
+  wait(10_000);
+  step('fill petal', fillPetal(s, P, 'water', now));
+  wait(MIN);
+  step('collect gift', collectGift(s, P, now, PACE, rng()));
+  wait(RESEARCH.water1.durationMs);
+  const friend = s.plots[P]!.friend!;
+  const readyIn = friendStage(s.plots[P]!, friend, now);
+  wait(readyIn.kind === 'ready' ? 0 : friend.stages!.readyMs);
+  log.push({ step: 'gift before graduating', now, save: JSON.stringify(giftStatus(s.plots[P]!, friend, now)), reads: reads(s, now) });
+  step('graduate', graduate(s, P, now, PACE));
+  wait(MIN);
+  step('collect mother gift', collectMotherGift(s, 0, now, PACE, rng()));
+  step('rest her', restMother(s, 0, now));
+  wait(10 * MIN);
+  log.push({ step: 'wake needs a choice?', now, save: String(wakeNeedsChoice(s, 0, now)), reads: reads(s, now) });
+  step('wake her', wakeMother(s, 0, now));
+  wait(3 * HOUR);
+  step('final settle', settle(s, now));
+  return log;
+}
+
+describe('golden play-through', () => {
+  it('matches the snapshot step by step', () => {
+    expect(play()).toMatchSnapshot();
+  });
+});
