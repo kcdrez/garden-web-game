@@ -2,6 +2,8 @@
 
 import type { CSSProperties } from 'react';
 import { GARDEN, PLANTS, type PlantDef, type PlantId, type PlantKind } from '../../game/content';
+import type { HarvestUse } from '../../game/harvest';
+import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
 
@@ -25,6 +27,22 @@ export function potStateText(full: boolean, helping: number, msToFull: number): 
 
 /** The herb a full pot shows; a growing one is a 🌱. */
 export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS[plant].emoji : '🌱');
+
+/** What one tap on a ready plot gives, on its tile: `+4 🪙`, `+3 🍯`, `+8 📖`. */
+export const gainText = (amount: number, use: HarvestUse): string => `+${amount} ${USE_EMOJI[use]}`;
+
+/** A plot the picked "Harvest to" can't take: `No 🍯`. */
+export const skippedText = (use: HarvestUse): string => `No ${USE_EMOJI[use]}`;
+
+const USE_EMOJI: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', notes: '📖' };
+
+/** The one guide line when a plot first has a new choice. [PLACEHOLDER: copy, until the UI designer's pass] */
+export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
+  sell: '',
+  bees: 'New: flowers can go to the bees for 🍯 honey.',
+  notes: 'New: any harvest can go into the Almanac as 📖 notes.',
+  stay: 'New: now you can keep one as a friend.',
+};
 
 /** A ready crop's details title: `Radish is ready`. */
 export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;

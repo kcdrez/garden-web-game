@@ -1,10 +1,11 @@
 import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
 import { harvest } from '../../game/harvest';
+import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { seenSeeds } from '../../game/seedReveal';
 import { seedShortfall } from '../../game/seeds';
-import type { GameState } from '../../game/state';
+import { afterOk, type GameState } from '../../game/state';
 import { tankBatch } from '../../game/well';
 import { gameNow } from '../../clock';
 import { dugUpMessage, harvestMessage } from './messages';
@@ -34,7 +35,10 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
     },
     harvest: (plot, use) => {
       const p = game.plots[plot];
-      if (apply((g, t) => harvest(g, plot, t, use), p ? harvestMessage(p.plant, use) : '')) patchUi({ selected: null });
+      // The choices it showed are no longer new; Undo instead of asking (one tap can harvest).
+      const shown = harvestChoices(game, plot, gameNow());
+      const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
+      if (apply(run, p ? harvestMessage(p.plant, use) : '', true)) patchUi({ selected: null });
     },
     removePlant: (plot) => {
       const p = game.plots[plot];

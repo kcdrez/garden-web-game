@@ -1,5 +1,7 @@
 import { collectGift, letItStay } from '../../game/friends';
 import { giftStatus } from '../../game/gifts';
+import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
+import { afterOk } from '../../game/state';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
 import { gameNow } from '../../clock';
@@ -10,7 +12,8 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
   return {
     letItStay: (plot) => {
       // Acts at once with Undo (D31/#28), no "are you sure?".
-      const r = letItStay(game, plot, gameNow(), pace);
+      const now = gameNow();
+      const r = afterOk(letItStay(game, plot, now, pace), (st) => markChoicesSeen(st, harvestChoices(game, plot, now)));
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
       if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '', true)) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
     },

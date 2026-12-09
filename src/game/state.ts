@@ -5,6 +5,7 @@
 import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type PlantId } from './content';
 import { CORNERS } from './corners';
 import type { Plot } from './growth';
+import type { HarvestChoice } from './harvestChoices';
 import type { HiveState } from './hive';
 import type { Mother } from './mothers';
 import type { PlotBuild } from './plotUnlocks';
@@ -13,7 +14,7 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 17;
+  version: 18;
   coins: number;
   honey: number;
   /** 📖 Notes: harvests put into the Almanac (research currency with honey). */
@@ -35,18 +36,23 @@ export interface GameState {
   pots: (Pot | null)[];
   /** Seeds you've met (they show in the seed tray; see seedReveal.ts), in the order they appeared. */
   seedsSeen: PlantId[];
+  /** Harvest choices the player has been shown (others get a "new" mark; see harvestChoices.ts). */
+  choicesSeen: HarvestChoice[];
   /** B+: mothers in the mother garden, in graduation order. Missing means none yet. */
   mothers?: Mother[];
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
 
+/** A result with `then` applied to its state when it worked (a refusal passes through). */
+export const afterOk = (r: Result, then: (s: GameState) => GameState): Result => (r.ok ? { ok: true, state: then(r.state) } : r);
+
 const counts = (n: number) =>
   Object.fromEntries(PLANT_IDS.map((id) => [id, n])) as Record<PlantId, number>;
 
 export function newGame(now: number): GameState {
   return {
-    version: 17,
+    version: 18,
     coins: START.coins,
     honey: 0,
     notes: 0,
@@ -61,5 +67,6 @@ export function newGame(now: number): GameState {
     owned: Array.from({ length: GARDEN.size }, (_, i) => i === GARDEN.startPlot),
     pots: Array.from({ length: CORNERS }, () => null),
     seedsSeen: [],
+    choicesSeen: ['sell'],
   };
 }

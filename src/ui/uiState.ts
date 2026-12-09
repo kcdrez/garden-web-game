@@ -1,4 +1,5 @@
 import type { ChapterId, PlantId, PlantKind } from '../game/content';
+import type { HarvestUse } from '../game/harvest';
 
 /** The places on the rail (the panel beside it shows one). */
 export type Place = 'well' | 'mothers' | 'bees' | 'research' | 'shop';
@@ -20,6 +21,8 @@ export interface UiState {
   selected: Selection | null;
   place: Place;
   glow: Glow | null;
+  /** "Harvest to" (D24): where one tap on a ready plot sends it this visit, or null (each plot asks). Never saved. */
+  harvestTo: HarvestUse | null;
 }
 
 /** The UI on opening the game, at the remembered place. */
@@ -30,6 +33,7 @@ export const startingUi = (place: Place): UiState => ({
   selected: null,
   place,
   glow: null,
+  harvestTo: null,
 });
 
 /** Are this tile's details open? */
