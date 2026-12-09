@@ -1,14 +1,15 @@
 import { PLANTS, POT } from '../../game/content';
 import { seedComesBack } from '../../game/growth';
-import { pickHerb, placePot, plantHerb, removeHerb } from '../../game/pots';
+import { cornerHasOpenPlot, pickHerb, placePot, plantHerb, removeHerb } from '../../game/pots';
 import { gameNow } from '../../clock';
 import { dugUpMessage, harvestMessage } from './messages';
-import { coinsShortCallout } from './nudges';
+import { coinsShortCallout, potNeedsPlotCallout } from './nudges';
 import type { ActionContext, PotActions } from './types';
 
 export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): PotActions {
   return {
     placePot: (corner, at) => {
+      if (!cornerHasOpenPlot(game, corner)) return nudge(at, potNeedsPlotCallout);
       if (game.coins < POT.cost) return nudge(at, coinsShortCallout(POT.cost - game.coins, `A pot costs ${POT.cost} 🪙`), 'coins');
       if (apply((g, t) => placePot(g, corner, t), 'Placed a pot.')) patchUi({ selectedPot: corner });
     },

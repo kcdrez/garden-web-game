@@ -29,11 +29,15 @@ function bankBoosts(s: GameState, corner: number, now: number): GameState {
   return { ...s, plots };
 }
 
+/** A pot needs an open (owned) plot beside it to help: one whose plots are all locked can't take one (KC #38). */
+export const cornerHasOpenPlot = (s: GameState, corner: number) => cornerTiles(corner).some((tile) => s.owned[tile]);
+
 export function placePot(state: GameState, corner: number, now: number): Result {
   const s = settle(state, now);
   if (!hasResearched(s, 'herbs1')) return { ok: false, error: `Study ${researchName('herbs1')} first.` };
   if (corner < 0 || corner >= CORNERS) return { ok: false, error: 'No such corner.' };
   if (s.pots[corner]) return { ok: false, error: 'There is already a pot there.' };
+  if (!cornerHasOpenPlot(s, corner)) return { ok: false, error: 'A pot needs an open plot beside it.' };
   if (s.coins < POT.cost) return { ok: false, error: 'Not enough coins.' };
   const pots = s.pots.slice();
   pots[corner] = { herb: null };

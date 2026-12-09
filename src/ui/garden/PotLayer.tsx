@@ -2,9 +2,9 @@ import type { CSSProperties } from 'react';
 import { GARDEN, POT } from '../../game/content';
 import { CORNER_COLUMNS, CORNERS } from '../../game/corners';
 import { plotStatus } from '../../game/growth';
-import type { Pot } from '../../game/pots';
+import { cornerHasOpenPlot, type Pot } from '../../game/pots';
 import type { ViewProps } from '../viewProps';
-import { potIcon } from './labels';
+import { potIcon, potSpotTip } from './labels';
 
 const ROWS = GARDEN.size / GARDEN.columns;
 
@@ -20,15 +20,23 @@ export function PotLayer({ s, now, ui, actions, herbsOpen }: ViewProps & { herbs
     const pot = s.pots[c];
     if (pot) return <PotButton key={c} corner={c} pot={pot} now={now} selected={ui.selectedPot === c} onTap={actions.tapPot} />;
     if (!herbsOpen || ui.kind !== 'herb') return null;
-    return <PotSpot key={c} corner={c} affordable={s.coins >= POT.cost} onPlace={actions.placePot} />;
+    return <PotSpot key={c} corner={c} hasOpenPlot={cornerHasOpenPlot(s, c)} affordable={s.coins >= POT.cost} onPlace={actions.placePot} />;
   });
 }
 
-/** An empty corner: place a pot here (one you can't pay for yet answers with a callout, R2 #14). */
-const PotSpot = ({ corner, affordable, onPlace }: { corner: number; affordable: boolean; onPlace(c: number, at: Element): void }) => (
-  <button className="pot-spot" style={potPos(corner)} data-action="place-pot" data-corner={corner} aria-disabled={affordable ? undefined : true}
-    aria-label={`Place a pot: ${POT.cost} coins`} data-tip={`Place a pot: ${POT.cost} 🪙`} onClick={(e) => onPlace(corner, e.currentTarget)}>＋</button>
-);
+/**
+ * An empty corner: place a pot here. One you can't place yet (no coins, or every plot beside it
+ * locked, KC #38) is dimmed and answers with a callout (R2 #14).
+ */
+function PotSpot({ corner, hasOpenPlot, affordable, onPlace }: {
+  corner: number; hasOpenPlot: boolean; affordable: boolean; onPlace(c: number, at: Element): void;
+}) {
+  const tip = potSpotTip(hasOpenPlot);
+  return (
+    <button className="pot-spot" style={potPos(corner)} data-action="place-pot" data-corner={corner}
+      aria-disabled={hasOpenPlot && affordable ? undefined : true} aria-label={tip} data-tip={tip} onClick={(e) => onPlace(corner, e.currentTarget)}>＋</button>
+  );
+}
 
 /** A pot: empty, growing (🌱) or full (its herb). Tap to plant or select it. */
 function PotButton({ corner, pot, now, selected, onTap }: {

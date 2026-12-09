@@ -1,7 +1,7 @@
 // Words and small derived values for the garden views.
 
 import type { CSSProperties } from 'react';
-import { GARDEN, PLANTS, type PlantDef, type PlantId, type PlantKind } from '../../game/content';
+import { GARDEN, PLANTS, POT, type PlantDef, type PlantId, type PlantKind } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
@@ -24,6 +24,9 @@ export function potStateText(full: boolean, helping: number, msToFull: number): 
   if (!full) return `growing · helps in ${formatDuration(msToFull)}`;
   return `fully grown, helping ${helping} plot${helping === 1 ? '' : 's'}`;
 }
+
+/** An empty corner's tip: its price, or why a pot can't go there (every plot beside it locked, KC #38). */
+export const potSpotTip = (hasOpenPlot: boolean): string => (hasOpenPlot ? `Place a pot: ${POT.cost} 🪙` : 'No open plot beside it');
 
 /** The herb a full pot shows; a growing one is a 🌱. */
 export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS[plant].emoji : '🌱');
