@@ -35,10 +35,13 @@ export function canTake(s: GameState, tile: number, use: HarvestUse, now: number
 /**
  * What one tap on this ready plot does: its only choice, or the picked "Harvest to" if it can go
  * there; null when the plot should ask (open its choices). Never re-routed to another place.
+ * A plant that could stay always asks: a "Harvest to" pick never skips 💛 Let it stay (KC #37).
  */
 export function oneTapUse(s: GameState, tile: number, now: number, picked: HarvestUse | null): HarvestUse | null {
   const choices = harvestChoices(s, tile, now);
-  if (choices.length === 1 && choices[0] !== 'stay') return choices[0];
+  const [only] = choices;
+  if (choices.length === 1 && only !== 'stay') return only;
+  if (choices.includes('stay')) return null;
   return picked && canTake(s, tile, picked, now) ? picked : null;
 }
 

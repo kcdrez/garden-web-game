@@ -52,6 +52,13 @@ describe('one tap', () => {
     const full = { ...flower, hive: { ...flower.hive, queue: Array(5).fill('sunflower') } };
     expect(oneTapUse(full, P, T0, 'bees')).toBeNull();
   });
+
+  it('a plant that could stay always asks, even with a pick it can take (KC #37)', () => {
+    const { s, readyAt } = withReady('radish');
+    expect(oneTapUse(s, P, readyAt, 'sell')).toBeNull();
+    expect(oneTapUse(s, P, readyAt, 'notes')).toBeNull();
+    expect(oneTapUse(s, P, readyAt, null)).toBeNull();
+  });
 });
 
 describe('new choices', () => {
