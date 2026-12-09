@@ -3,7 +3,7 @@ import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency } from '../gam
 import { friendStage, type FriendStage, type Friend } from '../game/friends';
 import { fillPetalBlock, petalFilled } from '../game/petals';
 import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent, type GiftDetails, type GiftStatus } from '../game/gifts';
-import type { Props } from './Garden';
+import type { ViewProps } from './viewProps';
 import { CURRENCY_EMOJI, formatDuration } from './format';
 import { hasPlantArt, PlantArt } from './PlantArt';
 
@@ -26,7 +26,7 @@ export function GiftChip({ gift, label, paused = false, onCollect, data }: {
 }
 
 /** A friend's gift chip on her tile and card. */
-const FriendGift = ({ s, now, actions, index, friend }: Props & { index: number; friend: Friend }) => (
+const FriendGift = ({ s, now, actions, index, friend }: ViewProps & { index: number; friend: Friend }) => (
   <GiftChip gift={giftStatus(s.plots[index]!, friend, now)} label={giftLabel(oddsPercent(giftOdds(friend)))}
     onCollect={() => actions.collectGift(index)} data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
 );
@@ -44,7 +44,7 @@ function stageText(stage: FriendStage, long: boolean): string {
 }
 
 /** 🎓 Graduate: shown once she says she's ready; you pick when. */
-const GraduateButton = ({ actions, index }: Pick<Props, 'actions'> & { index: number }) => (
+const GraduateButton = ({ actions, index }: Pick<ViewProps, 'actions'> & { index: number }) => (
   <button data-action="graduate" data-plot={index} data-tip="She leaves this plot for the mother garden and keeps giving gifts there" onClick={() => actions.graduate(index)}>
     🎓 Graduate
   </button>
@@ -69,7 +69,7 @@ function GiftDetailsView({ d }: { d: GiftDetails }) {
 }
 
 /** The 💧 petal: filled (until her gift ripens) or a fill button; disabled with the reason. */
-function WaterPetal({ s, now, actions, index, friend }: Props & { index: number; friend: Friend }) {
+function WaterPetal({ s, now, actions, index, friend }: ViewProps & { index: number; friend: Friend }) {
   const petal = PETALS.water;
   if (petalFilled(friend, 'water', now)) {
     return <span className="petal filled" data-role="petal" data-petal="water">{petal.emoji} {petal.name} petal filled</span>;
@@ -85,7 +85,7 @@ function WaterPetal({ s, now, actions, index, friend }: Props & { index: number;
 }
 
 /** The tapped friend's card, under the garden (like the pot's): name, personality, her gift, petal, more info. */
-export function FriendInfo({ s, now, ui, actions }: Props) {
+export function FriendInfo({ s, now, ui, actions }: ViewProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   if (ui.selectedFriend === null) return null;
   const index = ui.selectedFriend;
@@ -116,7 +116,7 @@ export function FriendInfo({ s, now, ui, actions }: Props) {
  * A plant that stayed: her art (smaller as a Friend, full size once Grown), name, personality and
  * stage, and her gift. Tap her for her card (it shows the time left). Ready: 🎓 Graduate.
  */
-export function FriendTile({ s, now, ui, actions, index, t }: Props & { index: number; t: string }) {
+export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { index: number; t: string }) {
   const plot = s.plots[index]!;
   const friend = plot.friend!;
   const gift = giftStatus(plot, friend, now);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BPLUS_PACE_CHOICES, PETALS, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer, type PetalId, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { BPLUS_PACE_CHOICES, PETALS, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer } from '../game/content';
 import type { GameState, Result } from '../game/state';
 import { collectGift, letItStay } from '../game/friends';
 import { collectMotherGift, graduate, motherGiftStatus } from '../game/mothers';
@@ -17,69 +17,20 @@ import { giftStatus } from '../game/gifts';
 import { settle } from '../game/settle';
 import { restMother, wakeMother } from '../game/restSwitch';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
-import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
+import { clearGame, loadDevOpen, loadGame, loadPace, loadTab, saveDevOpen, saveGame, savePace, saveTab } from '../storage';
 import { CURRENCY_EMOJI, formatDuration } from './format';
 import { Garden } from './Garden';
-import { Panels, type Tab } from './Panels';
-
-/** Everything a tap can do. Components call these; App applies them to the game. */
-export interface Actions {
-  selectSeed(id: PlantId): void;
-  setKind(kind: PlantKind): void;
-  plant(plot: number): void;
-  harvest(plot: number, use: 'sell' | 'bees' | 'notes'): void;
-  removePlant(plot: number): void;
-  unlockPlot(plot: number): void;
-  placePot(corner: number): void;
-  tapPot(corner: number): void;
-  pickHerb(use: 'sell' | 'notes'): void;
-  removeHerb(): void;
-  closePot(): void;
-  letItStay(plot: number): void;
-  /** Tap a friend: her card shows under the garden (tap again or ✕ to close). */
-  selectFriend(plot: number | null): void;
-  collectGift(plot: number): void;
-  fillPetal(plot: number, petal: PetalId): void;
-  /** A ready friend leaves her plot for the mother garden. */
-  graduate(plot: number): void;
-  /** Collect a mother's ripe gift (index in the mother garden). */
-  collectMotherGift(index: number): void;
-  /** 🌙 Rest a mother (she stops drinking; her gift waits). */
-  restMother(index: number): void;
-  /** 💧 Wake a resting mother; with every seat taken, `restInstead` rests in her place. */
-  wakeMother(index: number, restInstead?: number): void;
-  buy(id: PlantId): void;
-  returnSeed(id: PlantId): void;
-  research(id: ResearchId): void;
-  buildHive(): void;
-  upgradeWell(): void;
-  setTab(tab: Tab): void;
-}
-
-export interface UiState {
-  selectedSeed: PlantId;
-  /** Which kind of seed the seed bar and shop show (sub-tabs). */
-  kind: PlantKind;
-  /** The herb pot you tapped (its plots light up and its buttons show under the garden), or null. */
-  selectedPot: number | null;
-  /** The friend plot you tapped (her card shows under the garden), or null. */
-  selectedFriend: number | null;
-  tab: Tab;
-}
+import { Panels } from './Panels';
+import type { Actions } from './actions/types';
+import { startingUi, type UiState } from './uiState';
 
 type Toast = { text: string; kind: 'ok' | 'error'; id: number };
 
 export function App() {
   const [game, setGame] = useState<GameState>(() => loadGame(gameNow()));
   const [now, setNow] = useState(() => gameNow());
-  const [ui, setUi] = useState<UiState>(() => ({
-    selectedSeed: 'radish',
-    kind: 'veggie',
-    selectedPot: null,
-    selectedFriend: null,
-    tab: (localStorage.getItem('garden.tab') as Tab | null) ?? 'well',
-  }));
-  const [devOpen, setDevOpen] = useState(() => localStorage.getItem('garden.devOpen') === '1');
+  const [ui, setUi] = useState<UiState>(() => startingUi(loadTab() ?? 'well'));
+  const [devOpen, setDevOpen] = useState(loadDevOpen);
   const [speed, setSpeedUi] = useState(getSpeed);
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
@@ -210,7 +161,7 @@ export function App() {
       if (!name || !confirm(`Graduate ${name}? She leaves this plot for the mother garden and keeps giving gifts there.`)) return;
       // Show her arriving: the mother garden tab appears with the first graduation.
       if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) {
-        localStorage.setItem('garden.tab', 'mothers');
+        saveTab('mothers');
         patchUi({ selectedFriend: null, tab: 'mothers' });
       }
     },
@@ -238,7 +189,7 @@ export function App() {
     buildHive: () => apply(buildHive, 'Building a beehive.'),
     upgradeWell: () => apply(upgradeWell, 'Making the well bigger.'),
     setTab: (tab) => {
-      localStorage.setItem('garden.tab', tab);
+      saveTab(tab);
       patchUi({ tab });
     },
   };
@@ -252,7 +203,7 @@ export function App() {
 
   // ---------- Dev widget ----------
   const toggleDev = () => {
-    localStorage.setItem('garden.devOpen', devOpen ? '0' : '1');
+    saveDevOpen(!devOpen);
     setDevOpen(!devOpen);
   };
   const changePace = (timer: BPlusTimer, divisor: number) => {

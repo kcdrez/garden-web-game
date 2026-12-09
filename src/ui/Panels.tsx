@@ -7,16 +7,13 @@ import { seedUnlocked } from '../game/seeds';
 import { hiveMsFor, hiveStatus, isFlower } from '../game/hive';
 import { isBuilding } from '../game/buildSlot';
 import { harvestValue } from '../game/harvest';
-import type { Actions, UiState } from './App';
+import type { Tab } from './uiState';
+import type { ViewProps } from './viewProps';
 import { formatDuration } from './format';
 import { Bar, KindTabs } from './Garden';
 import { MothersTab, WellMothersRow } from './Mothers';
 
-export type Tab = 'well' | 'bees' | 'research' | 'shop' | 'mothers';
-
-type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
-
-export function Panels({ s, now, ui, actions }: Props) {
+export function Panels({ s, now, ui, actions }: ViewProps) {
   const hive = hiveStatus(s, now);
   const hiveOpen = hive.kind !== 'locked';
   // Every tab shows from the start so you can see what's coming. A locked tab is dimmed, and
@@ -68,7 +65,7 @@ const Upgrading = ({ progress, remainingMs }: { progress: number; remainingMs: n
   <><Bar progress={progress} cls="wide" /><span className="muted">🔨 {formatDuration(remainingMs)}</span></>
 );
 
-function WellTab({ s, now, actions }: Props) {
+function WellTab({ s, now, actions }: ViewProps) {
   const well = wellStatus(s, now);
   const water = waterAt(s, now);
   return (
@@ -96,7 +93,7 @@ function WellTab({ s, now, actions }: Props) {
   );
 }
 
-function BeesTab({ s, now, actions }: Props) {
+function BeesTab({ s, now, actions }: ViewProps) {
   const hive = hiveStatus(s, now);
   switch (hive.kind) {
     case 'locked':
@@ -135,7 +132,7 @@ function BeesTab({ s, now, actions }: Props) {
  * The Almanac (research v2): one row per chapter with its level and the next level's unlock, cost
  * and time. The choice is which chapter to raise next; one at a time.
  */
-function ResearchTab({ s, now, actions }: Props) {
+function ResearchTab({ s, now, actions }: ViewProps) {
   const research = researchStatus(s, now);
   const cur = research.current;
   return (
@@ -192,7 +189,7 @@ const lockHint = (id: PlantId) => {
   return u === 'almanac' ? '🔒 A later Almanac chapter' : `🔒 ${researchName(u as ResearchId)}`;
 };
 
-function ShopTab({ s, now, ui, actions }: Props) {
+function ShopTab({ s, now, ui, actions }: ViewProps) {
   const water = waterAt(s, now);
   return (
     <>

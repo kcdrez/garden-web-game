@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { GARDEN, PLANTS, PLANT_IDS, POT, researchName, type PlantId, type PlantKind } from '../game/content';
 import { canBefriend } from '../game/friends';
-import type { GameState } from '../game/state';
 import { CORNER_COLUMNS, CORNERS, cornerTiles } from '../game/corners';
 import { herbFullAt, herbHelp, honeyAt, waterCostAt } from '../game/herbs';
 import { plotStatus } from '../game/growth';
@@ -13,12 +12,12 @@ import { areaOpen, plotBuildStatus } from '../game/plotUnlocks';
 import { isBuilding } from '../game/buildSlot';
 import { harvestValue, notesValue } from '../game/harvest';
 import { tileStatus } from '../game/plots';
-import type { Actions, UiState } from './App';
+import type { Actions } from './actions/types';
+import type { UiState } from './uiState';
+import type { ViewProps } from './viewProps';
 import { formatDuration, herbText } from './format';
 import { FriendInfo, FriendTile } from './Friends';
 import { hasPlantArt, PlantArt } from './PlantArt';
-
-export type Props = { s: GameState; now: number; ui: UiState; actions: Actions };
 
 const KINDS: { id: PlantKind; label: string }[] = [
   { id: 'veggie', label: '🥕 Veggies' },
@@ -50,7 +49,7 @@ const HerbBadge = ({ herb, tip }: { herb: PlantId; tip: string }) => (
 const Badges = ({ children }: { children: ReactNode[] }) =>
   children.some(Boolean) ? <span className="boost">{children}</span> : null;
 
-export function Garden({ s, now, ui, actions }: Props) {
+export function Garden({ s, now, ui, actions }: ViewProps) {
   const water = waterAt(s, now);
   const herbsOpen = hasResearched(s, 'herbs1');
 
@@ -134,7 +133,7 @@ export function Garden({ s, now, ui, actions }: Props) {
 }
 
 /** The selected pot's state and buttons, under the garden (so nothing above it moves). */
-function PotInfo({ s, now, ui, actions }: Props) {
+function PotInfo({ s, now, ui, actions }: ViewProps) {
   if (ui.selectedPot === null) return null;
   const pot = s.pots[ui.selectedPot];
   if (!pot) return null;
@@ -154,13 +153,13 @@ function PotInfo({ s, now, ui, actions }: Props) {
   );
 }
 
-function Tile(props: Props & { index: number; touched: boolean }) {
+function Tile(props: ViewProps & { index: number; touched: boolean }) {
   const { s, index, touched } = props;
   const t = touched ? ' touched' : '';
   return s.owned[index] ? <PlotTile {...props} t={t} /> : <LockedTile {...props} t={t} />;
 }
 
-function PlotTile(props: Props & { index: number; t: string }) {
+function PlotTile(props: ViewProps & { index: number; t: string }) {
   if (props.s.plots[props.index]?.friend) return <FriendTile {...props} />;
   const { s, now, ui, actions, index, t } = props;
   const status = tileStatus(s, index, now);
@@ -234,7 +233,7 @@ function PlotTile(props: Props & { index: number; t: string }) {
  * Any locked tile can be unlocked (for herbs, where a plot is matters). They all show the same
  * price: the next plot's. The fenced area says what opens it.
  */
-function LockedTile({ s, now, actions, index, t }: Props & { index: number; t: string }) {
+function LockedTile({ s, now, actions, index, t }: ViewProps & { index: number; t: string }) {
   const plotBuild = plotBuildStatus(s, now);
   const busy = isBuilding(s);
   // The fenced area: research opens it (KC, 2026-12-08, option A).

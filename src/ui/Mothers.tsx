@@ -2,16 +2,15 @@ import { useState } from 'react';
 import { PERSONALITIES, PLANTS } from '../game/content';
 import type { MotherState } from '../game/drinking';
 import { motherGiftStatus, type Mother } from '../game/mothers';
-import type { GameState } from '../game/state';
 import { giftLabel, giftOdds, oddsPercent } from '../game/gifts';
 import { motherStatesAt, wellMothers } from '../game/wellMothers';
 import { wakeNeedsChoice } from '../game/restSwitch';
-import type { Actions } from './App';
+import type { ViewProps } from './viewProps';
 import { GiftChip } from './Friends';
 import { formatDuration } from './format';
 import { hasPlantArt, PlantArt } from './PlantArt';
 
-type Props = { s: GameState; now: number; actions: Actions };
+type Props = Pick<ViewProps, 's' | 'now' | 'actions'>;
 
 const STATE_TEXT: Record<MotherState, string> = { drinking: '💧 drinking', napping: '😴 napping', resting: '🌙 resting' };
 
