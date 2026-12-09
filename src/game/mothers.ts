@@ -3,7 +3,8 @@
 
 import { MOTHERS } from './content';
 import { drinkingUpkeep, flowPerHour, motherStates, mothersShare, seatOf, seatsFor, upkeepOf, type MotherState } from './drinking';
-import { changeMothers, settle, wellBatch, type GameState, type Result } from './state';
+import { changeMothers, settle, type GameState, type Result } from './state';
+import { wellBatch } from './well';
 
 /** Each mother's state now: drinking, 😴 napping (no seat) or 🌙 resting. */
 export function motherStatesAt(state: GameState, now: number): MotherState[] {

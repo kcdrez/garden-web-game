@@ -1,6 +1,6 @@
 // Test-only helpers shared by the rule tests (*.test.ts). Not imported by the game.
 
-import { GARDEN } from './content';
+import { GARDEN, PLANTS, WELL_LEVELS, type PlantDef } from './content';
 import type { Rng } from './colour';
 import { newGame, type GameState, type Result } from './state';
 
@@ -23,6 +23,9 @@ export const seq = (...xs: number[]): Rng => {
 
 /** The same state with plenty of coins. */
 export const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
+
+/** A plant too big for the starting well, if the current numbers have one (capacity gate tests). */
+export const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity);
 
 /** Rich, with water, plots 0, 1 and 4 owned and Herb lore done: corner 6 can take a basil pot. */
 export const herbal = (): GameState => ({

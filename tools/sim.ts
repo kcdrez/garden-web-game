@@ -11,10 +11,10 @@
 import { HIVE, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, START, WELL_LEVELS, type PlantId } from '../src/game/content';
 import {
   researchStatus, startResearch, buildHive, hiveStatus, buySeed, harvest, newGame, plotBuildStatus, plant,
-  seedUnlocked, settle, freePlots, ownedPlots, unlockPlot, upgradeWell, waterAt, wellStatus, type GameState,
-  type Result,
+  seedUnlocked, settle, freePlots, ownedPlots, unlockPlot, type GameState, type Result,
 } from '../src/game/state';
 import { plotStatus } from '../src/game/growth';
+import { upgradeWell, waterAt, wellStatus } from '../src/game/well';
 
 const THINK_MS = 2_000;
 const IDLE_LIMIT_MS = 60_000;

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { BPLUS_PACE_CHOICES, PETALS, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer, type PetalId, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
-  buildHive, buyAndPlant, buySeed, harvest, harvestValue, notesValue, wellBatch, pickHerb, placePot, plantHerb,
-  removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
-  type GameState, type Result,
+  buildHive, buyAndPlant, buySeed, harvest, harvestValue, notesValue, pickHerb, placePot, plantHerb, removeHerb,
+  removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, type GameState, type Result,
 } from '../game/state';
 import { collectGift, collectMotherGift, fillPetal, giftStatus, graduate, letItStay, motherGiftStatus } from '../game/friends';
 import { restMother, wakeMother } from '../game/mothers';
 import { plotStatus } from '../game/growth';
+import { wellBatch, upgradeWell, waterAt } from '../game/well';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
 import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
 import { CURRENCY_EMOJI, formatDuration } from './format';

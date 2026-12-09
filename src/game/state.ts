@@ -2,6 +2,10 @@
 // so the same module can run on a server later and tests can control time.
 // State stores timestamps; everything time-based is computed when read (no ticking).
 // `settle` applies timers that have finished (builds, research, the hive) as of `now`.
+//
+// Import cycle (SRP refactor plan, decision 1 A): feature files (well.ts, …) import `settle` from
+// here, and `settle` uses their timers. That's safe because every import is used only inside
+// functions: never call another rules module's function at module top level.
 
 import {
   HIVE,
@@ -13,10 +17,8 @@ import {
   RESEARCH,
   RESEARCH_IDS,
   START,
-  WELL_BATCHES,
   BATCH_LEVELS,
   researchName,
-  type WellBatch,
   WELL_LEVELS,
   type PersonalityId,
   type PetalId,
@@ -24,10 +26,11 @@ import {
   type ResearchId,
 } from './content';
 import { rollColour, type PlantColour, type Rng } from './colour';
-import { plantingBatch, syncPauses } from './drinking';
+import { syncPauses } from './drinking';
 import { CORNERS, cornerTiles } from './corners';
 import { growthAt, plotStatus, type Plot } from './growth';
 import { honeyAt, plotBoost, waterCostAt } from './herbs';
+import { rebaseWater, tankBatch, waterFor, wellBatch, wellUpgradeDoneAt } from './well';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -139,41 +142,7 @@ export function newGame(now: number): GameState {
   };
 }
 
-// ---------- Water (for a given, fixed well) ----------
-
-export interface WaterInfo {
-  amount: number;
-  capacity: number;
-  /** Time until the next unit, or null when the well is full. */
-  nextInMs: number | null;
-}
-
-type Well = GameState['well'];
-
-/** How many batch times have passed by `t`. */
-const batchesBy = (well: Well, batch: WellBatch, t: number) => Math.floor((t - well.batchesFrom) / batch.everyMs);
-
-function waterFor(water: GameState['water'], well: Well, now: number, batch: WellBatch): WaterInfo {
-  const capacity = WELL_LEVELS[well.level].capacity;
-  const arrived = Math.max(0, batchesBy(well, batch, now) - batchesBy(well, batch, water.updatedAt));
-  const amount = water.amount >= capacity ? water.amount : Math.min(capacity, water.amount + arrived * batch.amount);
-  if (amount >= capacity) return { amount, capacity, nextInMs: null };
-  const nextInMs = batch.everyMs - ((now - well.batchesFrom) % batch.everyMs);
-  return { amount, capacity, nextInMs };
-}
-
-/** Record the water as of `now`. Batches are counted from `batchesFrom`, so nothing to carry over. */
-function rebaseWater(info: WaterInfo, now: number, amount = info.amount) {
-  return { amount, updatedAt: now };
-}
-
 // ---------- Settling finished timers ----------
-
-export function wellUpgradeDoneAt(state: GameState): number | null {
-  const { level, upgradeStartedAt } = state.well;
-  if (upgradeStartedAt === null) return null;
-  return upgradeStartedAt + WELL_LEVELS[level + 1].buildMs;
-}
 
 /** How many plots you own (or have finished building). */
 export const ownedPlots = (s: GameState) => s.owned.filter(Boolean).length;
@@ -220,10 +189,6 @@ export const hiveCapacity = (s: GameState) =>
  * comes with the bees. Until then a harvest can't go to notes.
  */
 export const almanacOpen = (s: GameState) => s.hive.built;
-/** How the well fills now: 💧 Water levels make batches bigger and less frequent. */
-export const wellBatch = (s: GameState): WellBatch => WELL_BATCHES[BATCH_LEVELS.filter((id) => hasResearched(s, id)).length];
-/** What each batch adds to the tank: the well's batch less the drinking mothers' upkeep (drinking.ts). */
-export const tankBatch = (s: GameState): WellBatch => plantingBatch(wellBatch(s), s.mothers);
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 function syncMothers(s: GameState, at: number): GameState {
   if (!s.mothers?.length) return s;
@@ -342,30 +307,6 @@ export function settle(state: GameState, now: number): GameState {
 }
 
 // ---------- Reading state ----------
-
-export function waterAt(state: GameState, now: number): WaterInfo {
-  const s = settle(state, now);
-  return waterFor(s.water, s.well, now, tankBatch(s));
-}
-
-export type WellStatus =
-  | { kind: 'idle'; level: number; next: { level: number; cost: number; buildMs: number } | null }
-  | { kind: 'upgrading'; level: number; remainingMs: number; progress: number };
-
-export function wellStatus(state: GameState, now: number): WellStatus {
-  const s = settle(state, now);
-  const doneAt = wellUpgradeDoneAt(s);
-  if (doneAt !== null) {
-    const buildMs = WELL_LEVELS[s.well.level + 1].buildMs;
-    return { kind: 'upgrading', level: s.well.level, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / buildMs };
-  }
-  const nextDef = WELL_LEVELS[s.well.level + 1];
-  return {
-    kind: 'idle',
-    level: s.well.level,
-    next: nextDef ? { level: s.well.level + 1, cost: nextDef.cost, buildMs: nextDef.buildMs } : null,
-  };
-}
 
 export type PlotBuildStatus =
   | { kind: 'idle'; next: { cost: number; buildMs: number } | null; needsResearch?: ResearchId }
@@ -676,21 +617,12 @@ export function isBuilding(state: GameState): boolean {
   );
 }
 
-const SLOT_BUSY = 'Something is already being built.';
+export const SLOT_BUSY = 'Something is already being built.';
 
 /** Builds can't be undone, so refuse one that would leave the player unable to ever plant. */
-function guardBuild(after: GameState, now: number): Result {
+export function guardBuild(after: GameState, now: number): Result {
   if (isStuck(after, now)) return { ok: false, error: 'Keep enough coins for a seed first!' };
   return { ok: true, state: after };
-}
-
-export function upgradeWell(state: GameState, now: number): Result {
-  const s = settle(state, now);
-  if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  const next = WELL_LEVELS[s.well.level + 1];
-  if (!next) return { ok: false, error: 'The well is fully upgraded.' };
-  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };
-  return guardBuild({ ...s, coins: s.coins - next.cost, well: { ...s.well, upgradeStartedAt: now } }, now);
 }
 
 /** Unlock any locked tile (default: the first one). The price depends on how many you own. */

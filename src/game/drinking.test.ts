@@ -3,8 +3,9 @@ import { BPLUS_PACE, MOTHERS, RESEARCH, WELL_BATCHES, WELL_LEVELS } from './cont
 import { drinkingUpkeep, flowPerHour, giftClock, motherStates, plantingBatch, seatsFor, syncPauses } from './drinking';
 import { collectMotherGift, graduate, letItStay, motherGiftStatus } from './friends';
 import { motherStatesAt, restMother, wakeMother, wakeNeedsChoice, wellMothers } from './mothers';
-import { changeMothers, newGame, settle, waterAt, wellBatch, type GameState, type Mother } from './state';
+import { changeMothers, newGame, settle, type GameState, type Mother } from './state';
 import { T0, ok } from './testing';
+import { waterAt, wellBatch } from './well';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
