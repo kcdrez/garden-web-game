@@ -28,9 +28,9 @@ Everything is committed and pushed to `main` (except where noted below).
    - Then relay the R16 questions to KC: N1 (Harvest-to-notes and Let it stay open at the first Soil
      or Water level), H0, H1 (flowers pay better), the fallbacks H2/H3, and the designer's Q4.
    - The PM should judge H0's cost (about 12 h later first friend for casual players).
-2. **Seed card clarity** (UI designer): KC finds the icon line hard to read
-   ("🫜 Radish 🪙1 💧1 → ⏱️10s → 🪙4"; also "costs 1 coins").
-   - 2–3 options due at `design/ui/2026-12-09-seed-card-clarity.md`, for KC to pick.
+2. **Seed card clarity** (UI designer): done. Proposal in
+   `design/ui/2026-12-09-seed-card-clarity.md` (mockups in `design/ui/mockups/seed-card-*`).
+   Three options; the UI designer recommends B, "Plant / Get" on two lines. KC to pick.
 
 **Next, in order**
 1. KC picks a seed-card option. KC answers R16.
