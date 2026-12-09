@@ -1,0 +1,35 @@
+import type { MotherState } from '../../game/drinking';
+import { giftDetails, giftLabel, giftOdds, oddsPercent } from '../../game/gifts';
+import { motherGiftStatus, type Mother } from '../../game/mothers';
+import type { Actions } from '../actions/types';
+import { MoreInfo } from '../common/MoreInfo';
+import { GiftDetailsView } from '../friends/GiftDetailsView';
+import { GiftBox } from '../gifts/GiftBox';
+import { RestSwitch } from './RestSwitch';
+import { STATE_EMOJI, STATE_NOTE } from './labels';
+
+type MotherBodyProps = {
+  m: Mother; index: number; state: MotherState; now: number; actions: Actions;
+  /** Waking her is possible (a napping mother shows 💧 Wake her now). */
+  canWake: boolean;
+  onWake(): void;
+};
+
+/** A mother's details: her Drink | Rest switch, what napping or resting means, her gift, Wake, More info. */
+export function MotherBody({ m, index, state, now, actions, canWake, onWake }: MotherBodyProps) {
+  const pausedBy = state === 'drinking' ? undefined : state;
+  return (
+    <>
+      <RestSwitch m={m} index={index} onDrink={onWake} onRest={actions.restMother} />
+      {pausedBy && <p className="details-note" data-role="mother-state">{STATE_EMOJI[pausedBy]} {STATE_NOTE[pausedBy]}</p>}
+      <GiftBox gift={motherGiftStatus(m, now)} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
+        onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }} />
+      {state === 'napping' && canWake && (
+        <button className="primary wide" data-action="wake-now" data-mother={index} onClick={onWake}>
+          💧 Wake her now<small>someone else rests instead</small>
+        </button>
+      )}
+      <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(m)} /></MoreInfo>
+    </>
+  );
+}

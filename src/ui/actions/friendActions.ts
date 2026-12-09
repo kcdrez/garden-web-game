@@ -4,7 +4,6 @@ import { giftStatus } from '../../game/gifts';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
 import { gameNow } from '../../clock';
-import { saveTab } from '../../storage';
 import { giftMessage, graduateQuestion, letItStayQuestion, petalMessage } from './messages';
 import type { ActionContext, FriendActions } from './types';
 
@@ -29,11 +28,8 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
     graduate: (plot) => {
       const name = game.plots[plot]?.friend?.name;
       if (!name || !confirm(graduateQuestion(name))) return;
-      // Show her arriving: the mother garden tab appears with the first graduation.
-      if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) {
-        saveTab('mothers');
-        patchUi({ selected: null, tab: 'mothers' });
-      }
+      // She appears in the mother garden beside the bed (it appears with the first graduation).
+      if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) patchUi({ selected: null });
     },
   };
 }

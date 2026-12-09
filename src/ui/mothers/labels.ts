@@ -7,15 +7,40 @@ import type { Mother } from '../../game/mothers';
 import type { WellMothers } from '../../game/wellMothers';
 import { formatDuration } from '../format';
 
+/** Each state's emoji and word (a shape, an emoji and a word each; colour never alone). */
+export const STATE_EMOJI: Record<MotherState, string> = { drinking: '💧', napping: '😴', resting: '🌙' };
 export const STATE_TEXT: Record<MotherState, string> = { drinking: '💧 drinking', napping: '😴 napping', resting: '🌙 resting' };
+const STATE_WORD: Record<MotherState, string> = { drinking: 'Drinking', napping: 'Napping', resting: 'Resting' };
+
+/** What her state means, in her details (not shown while she drinks). */
+export const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, string> = {
+  napping: 'Napping: the well is short, so the newest mothers nap. She wakes on her own when a cup frees. Nothing is lost.',
+  resting: 'Resting: no water, no gift. Her gift waits where it was. Nothing is lost.',
+};
 
 /** `Eager radish`. */
 export const motherKindText = (m: Mother): string => `${PERSONALITIES[m.personality].name} ${PLANTS[m.plant].name.toLowerCase()}`;
 
-/** Her ripening gift's time: counting down while she drinks, paused otherwise. */
-export function giftTimeText(state: MotherState, gift: Extract<GiftStatus, { kind: 'ripening' }>): string {
-  return state === 'drinking' ? `in ${formatDuration(gift.remainingMs)}` : `paused · ${formatDuration(gift.remainingMs)} left`;
-}
+/** Under her name in her details: `Eager radish · Mother · 😴 Napping`. */
+export const motherSubline = (m: Mother, state: MotherState): string =>
+  `${motherKindText(m)} · Mother · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;
+
+/** Her tile's gift label while it ripens: the time left (`1h 10m`). */
+export const motherChipLabel = (gift: GiftStatus): string => (gift.kind === 'ripening' ? formatDuration(gift.remainingMs) : '');
+
+/** Under a face in "Who rests instead?": her gift's time, or `gift ripe`. */
+export const whoRestsGiftText = (gift: GiftStatus): string => (gift.kind === 'ripe' ? 'gift ripe' : formatDuration(gift.remainingMs));
+
+/** "Who rests instead?": why, for `name`. */
+export const whoRestsText = (drinking: number, name: string): string =>
+  `All ${drinking} cups are taken. Pick one to rest so ${name} can drink. Your pick sticks.`;
+
+/** Cancel's subline: she stays as she is. */
+export const cancelWakeText = (name: string, state: MotherState): string =>
+  `${name} keeps ${state === 'napping' ? 'napping' : 'resting'}`;
+
+/** `💧 5 of 8 drinking`. */
+export const cupsText = (w: WellMothers): string => `💧 ${w.drinking} of ${w.total} drinking`;
 
 /** Planting's share of the well's flow, and so how many mothers can drink. */
 export function plantingShareText(w: WellMothers): string {

@@ -1,6 +1,6 @@
 import type { PlantId, PlantKind } from '../game/content';
 
-export type Tab = 'well' | 'bees' | 'research' | 'shop' | 'mothers';
+export type Tab = 'well' | 'bees' | 'research' | 'shop';
 
 /** What a details popover is open on: a plot, or a mother in the mother garden. */
 export type Selection = { at: 'plot' | 'mother'; index: number };

@@ -1,6 +1,5 @@
 import { hiveStatus } from '../../game/hive';
 import type { ViewProps } from '../viewProps';
-import { MothersTab } from '../mothers/MothersTab';
 import { BeesTab } from './BeesTab';
 import { lockedTabHint, panelTabs, shownTab } from './labels';
 import { ResearchTab } from './ResearchTab';
@@ -8,7 +7,7 @@ import { ShopTab } from './ShopTab';
 import { TabNav } from './TabNav';
 import { WellTab } from './WellTab';
 
-const BODIES = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab, mothers: MothersTab };
+const BODIES = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab };
 
 /** The side panel: its tabs and the open tab's body (or how to unlock it). */
 export function Panels(props: ViewProps) {

@@ -12,6 +12,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 #app { max-width: 1040px; margin: 0 auto; padding: var(--space-7); }
+/* Desktop uses the width: scene and mother garden side by side (layout pass L3). */
+@media (min-width: 1024px) { #app { max-width: none; padding: var(--space-7) var(--pad-desktop); } }
 
 h1, h2 { font-family: var(--font-display); font-weight: 800; }
 h1 { margin: 0; font-size: var(--text-2xl); line-height: var(--leading-2xl); }
@@ -56,16 +58,15 @@ header { margin-bottom: var(--space-7); }
   100% { opacity: 0; transform: translate(-50%, 0); }
 }
 
-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-7); align-items: start; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); gap: var(--space-7); align-items: start; }
 @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } }
 
 /* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
 section { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--pad-sheet); }
 aside { display: flex; flex-direction: column; gap: var(--space-7); }
-/* One row that scrolls sideways, so its height never changes (KC, 2026-12-08). */
-.seed-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
-.seed-row .kinds { flex: none; }
-.seeds { display: flex; gap: var(--space-4); align-items: center; flex-wrap: nowrap; overflow-x: auto; padding: var(--space-4) var(--space-3) var(--space-3) var(--space-1); min-width: 0; scrollbar-width: thin; }
+/* Kind chips and seed packets wrap: no sideways scrolling anywhere (layout pass L3). */
+.seed-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.seeds { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-4) var(--space-3) var(--space-3) var(--space-1); min-width: 0; }
 .seeds .chip { flex: none; }
 .seed-info { line-height: 1.5; min-height: 3em; margin: 0 0 var(--space-5); font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
 .seed-info strong { color: var(--color-text); font-weight: 800; }
@@ -208,7 +209,7 @@ aside { gap: 0; }
 .badge.corner { position: absolute; top: -6px; right: -6px; }
 
 /* ---------- Seed kind sub-tabs ---------- */
-.kinds { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); margin-right: var(--space-2); }
+.kinds { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); margin-right: var(--space-2); }
 .kind { border: 2px solid transparent; border-radius: var(--radius-pill); background: transparent; box-shadow: none; padding: var(--space-1) var(--space-4); font-size: var(--text-sm); font-weight: 800; }
 .kind:hover:not(:disabled) { background: var(--color-surface); }
 .kind:active:not(:disabled) { transform: none; }
@@ -266,36 +267,10 @@ button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .plant-art .art-stem { fill: var(--color-wood); }
 
 /* ---------- B+ friends: a plant that stayed (plain until the D30 pass) ---------- */
-/* "More info": the numbers behind her gift, on their own lines under the card. */
-.friend-details {
-  flex-basis: 100%; display: flex; flex-direction: column; gap: var(--space-1);
-  font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
-}
 
-/* ---------- B+ stages and the mother garden (step 4; plain until the D30 pass) ---------- */
+/* ---------- B+ stages ---------- */
 /* A Friend draws a little smaller; Grown is full size (the plot sprite slot). */
 .plot.friend.stage-friend .plot-icon { font-size: var(--icon-plot-glyph); }
-/* The mother garden: a simple grid of cards. [PLACEHOLDER: layout until the UI designer's strip] */
-.mother-garden { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--icon-chapter), 1fr)); gap: var(--space-4); }
-.mother {
-  display: flex; flex-direction: column; align-items: center; gap: var(--space-1); text-align: center;
-  padding: var(--space-3); border: var(--border-hair); border-radius: var(--radius-md); background: var(--color-surface);
-}
-.mother .plot-icon { font-size: var(--icon-plot); }
-.mother .gift-chip { max-width: 100%; white-space: normal; }
-
-/* ---------- B+ mothers at the well (step 5; plain until the D30 pass) ----------
-   [PLACEHOLDER: the style guide has no napping/resting, switch or paused states yet]
-   Not drinking reads as "not yet": a dashed card edge, like other paused things. */
-.mother.napping, .mother.resting { border-style: dashed; border-color: var(--color-border-strong); background: var(--color-surface-sunken); }
-.mother-state { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800; }
-/* 💧 / 🌙: two small buttons side by side; the chosen one is selected. */
-.switch { display: inline-flex; gap: var(--space-1); }
-.switch button { padding: 0 var(--space-3); min-height: 0; }
-.well-mothers { flex-wrap: wrap; }
-.who-rests { margin-bottom: var(--space-4); }
-.who-rests-pick { display: inline-flex; align-items: center; gap: var(--space-2); }
-.who-rests-pick .plot-icon { font-size: var(--icon-ui-glyph); }
 
 /* ---------- Buttons with a subline (style guide §4: primary, rose, wide) ---------- */
 button.primary {
@@ -454,3 +429,84 @@ button.icon-row { flex-direction: row; justify-content: flex-start; gap: 10px; t
 button.icon-row > span:last-child { display: flex; flex-direction: column; }
 button.danger.wide { min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
 button.danger small { color: var(--color-text-muted); }
+
+/* ---------- The scene: the garden, and the mother garden beside it (layout pass L3) ---------- */
+.scene { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-7); }
+.scene > .garden { flex: 0 1 auto; min-width: 0; }
+/* Desktop: the bed has fixed columns and sets the garden's width; the seed bar wraps inside it. */
+@media (min-width: 1024px) {
+  .plots { grid-template-columns: repeat(4, var(--plot-w)); }
+  .scene > .garden { width: min-content; }
+}
+
+/* ---------- Mother garden ---------- */
+section.mother-garden {
+  margin-top: 14px; padding: 0 var(--space-5) var(--space-5); background: var(--color-grass-dark);
+  border: var(--outline); border-radius: 22px 20px 24px 20px; box-shadow: var(--lift);
+}
+.mother-garden-head {
+  display: flex; flex-direction: column; gap: var(--space-1); margin: -14px var(--space-3) var(--space-5); padding: var(--space-3) 10px;
+  background: var(--color-friend-soft); border: var(--outline); border-radius: var(--radius-sticker); box-shadow: var(--lift-sm);
+}
+.mother-garden-head h3 { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.1; font-weight: 800; }
+.mother-grid { display: grid; grid-template-columns: repeat(2, var(--mother-w)); grid-auto-rows: var(--mother-h); gap: 10px; }
+.mother {
+  position: relative; min-width: 0; padding: var(--space-3) 5px; display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 18px 20px 26px; justify-items: center; align-items: center;
+  background: var(--color-surface); border: var(--outline); border-radius: var(--radius-sticker); box-shadow: var(--lift-sm);
+  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+}
+.mother .plot-icon { width: 40px; height: 40px; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+.mother-state { font-size: var(--text-sm); font-weight: 800; }
+.mother.drinking .mother-state { color: var(--color-water); }
+.mother.napping, .mother.napping:hover:not(:disabled) { border-style: dashed; background: var(--color-surface-sunken); box-shadow: none; }
+.mother.napping .plot-icon { filter: grayscale(.35); opacity: .85; }
+.mother.napping .mother-state { color: var(--color-text-muted); }
+.mother.resting, .mother.resting:hover:not(:disabled) { background: var(--color-rest-soft); }
+.mother.resting .mother-state { color: var(--color-rest); }
+.mother.ripe { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline); }
+.state-badge {
+  position: absolute; top: -8px; left: -6px; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--text-md);
+  background: var(--color-water-soft); border: var(--border-hair);
+}
+.mother.napping .state-badge { background: var(--color-surface-sunken); border-style: dashed; }
+.mother.resting .state-badge { background: var(--color-rest-soft); }
+/* Selected wins over every state's own edge. */
+.mother.selected { box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline); z-index: 2; }
+
+/* ---------- Cups: one per mother; filled = drinking, dashed = not ---------- */
+.cups-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); font-weight: 800; }
+.cups { display: inline-flex; flex-wrap: wrap; gap: 5px; padding-left: var(--space-1); }
+.cup {
+  display: inline-block; width: 13px; height: 13px; transform: rotate(-45deg); border-radius: 50% 50% 50% 0;
+  background: var(--color-water-fill); border: var(--border-hair);
+}
+.cup.off { background: transparent; border: 1.5px dashed var(--color-border-strong); }
+
+/* ---------- Her details: rest switch, notes, who rests instead ---------- */
+.rest-switch { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.rest-switch button {
+  position: relative; height: 46px; display: flex; align-items: center; justify-content: center; gap: 5px;
+  border: var(--border-control); box-shadow: none; font-weight: 800;
+}
+.rest-switch button.chosen { background: var(--color-water-soft); border: var(--outline); box-shadow: var(--lift-sm); }
+.rest-switch button.chosen.rest { background: var(--color-rest-soft); color: var(--color-rest); }
+.rest-switch button.chosen::after {
+  content: '✓'; position: absolute; top: -8px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
+  background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
+}
+.details-note {
+  margin: 0; padding: var(--space-4) 10px; background: var(--color-surface);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+}
+.who-rests-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.who-rests-grid button {
+  height: 76px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  font-size: var(--text-sm); font-weight: 800;
+}
+.who-rests-grid .plot-icon { font-size: var(--icon-ui); }
+.who-rests-grid small { font-size: var(--text-xs); color: var(--color-text-muted); }
+button.sub { min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
+button.sub small { color: var(--color-text-muted); }

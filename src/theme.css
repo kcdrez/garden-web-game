@@ -102,6 +102,9 @@
   --plot-h: 94px;
   --pad-bed: 10px;
   --pop-w: 340px;      /* details popover (layout pass L3) */
+  --mother-w: 108px;   /* mother tile (layout pass L3) */
+  --mother-h: 116px;
+  --panel-w: 380px;    /* desktop place panel */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;

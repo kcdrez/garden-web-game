@@ -15,7 +15,7 @@ export type TabInfo = { id: Tab; label: string; open: boolean };
 
 /**
  * Every tab shows from the start so you can see what's coming; a locked one is dimmed, and opening
- * it says how to unlock it. B+: the mother garden appears with the first graduation (plan §4 "Unlocks").
+ * it says how to unlock it. (The mother garden isn't a tab: it's in the scene.)
  */
 export function panelTabs(s: GameState, hive: HiveStatus): TabInfo[] {
   return [
@@ -23,11 +23,10 @@ export function panelTabs(s: GameState, hive: HiveStatus): TabInfo[] {
     { id: 'shop', label: '🛒 Shop', open: true },
     { id: 'bees', label: '🐝 Bees', open: hive.kind !== 'locked' },
     { id: 'research', label: '📖 Almanac', open: almanacOpen(s) },
-    ...(s.mothers?.length ? [{ id: 'mothers' as const, label: '💛 Mothers', open: true }] : []),
   ];
 }
 
-/** The tab to show: the chosen one, or the well if it isn't there (no mothers after a reset). */
+/** The tab to show: the chosen one, or the well if it isn't there (an old saved 'mothers' tab). */
 export const shownTab = (tabs: TabInfo[], chosen: Tab): Tab => (tabs.some((t) => t.id === chosen) ? chosen : 'well');
 
 /** What a locked tab says: the hive's unlock, or (the Almanac) the hive being built. */

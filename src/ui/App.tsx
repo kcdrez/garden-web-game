@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { BPlusPace } from '../game/content';
 import { loadPace, loadTab, savePace } from '../storage';
-import { Garden } from './garden/Garden';
 import { Panels } from './panels/Panels';
+import { Scene } from './Scene';
 import type { ActionContext, Actions } from './actions/types';
 import { friendActions } from './actions/friendActions';
 import { gardenActions } from './actions/gardenActions';
@@ -58,7 +58,7 @@ export function App() {
       </header>
 
       <main>
-        <Garden s={s} now={now} ui={ui} actions={actions} />
+        <Scene s={s} now={now} ui={ui} actions={actions} />
         <Panels s={s} now={now} ui={ui} actions={actions} />
       </main>
 
