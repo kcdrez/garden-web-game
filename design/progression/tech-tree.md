@@ -9,6 +9,9 @@
 
 ## 0. Pacing intent (what the sim should test against)
 
+> **Under audit (2026-12-09):** see [target-audit.md](target-audit.md). Most targets below are designer
+> guesses, and "4–12h" is not from D27. Don't tune toward them until KC answers the audit's questions.
+
 **Regular player:** 3–5 check-ins a day across ~16 waking hours, one ~8h night. One builder slot, one
 research slot. Each check-in: harvest and route (🪙 / 🍯 / 📖 / 🌾 seed), replant, start a build if the
 builder is free, start a research level if the slot is free.
