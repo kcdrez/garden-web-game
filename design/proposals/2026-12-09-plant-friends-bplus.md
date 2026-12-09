@@ -4,7 +4,80 @@
 **From:** KC's step 1 (fold everything decided into one B+ write-up), then rounds 6–10 · [original proposal, critique and rounds 2–5](2026-12-09-plant-friends.md) · [currencies](2026-12-09-queue-and-currencies.md) · [caps draft](../progression/caps-draft.md) · [end-game ideas](../progression/endgame-ideas.md) · D2, D24, D27, D29, D30 · [pacing rerun](../sim/2026-12-09-pacing-rerun.md)
 **Brief:** none yet (KC's rounds 2–10 stand in). All numbers and names are `[PLACEHOLDER]`.
 
-**This pass (round 14b):** the [personalities sim](../sim/2026-12-09-bplus-personalities.md) on round 14's variants; final numbers, a restated solved-pick line, the casual target. **Round 14:** personality and layout numbers after the [layout sim](../sim/2026-12-09-bplus-layout.md). Round 13 (decided): water by numbers, one shared well. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+**This pass (round 15):** gift size, urgent (KC's L3 feedback #24 and the locked-currency note); see [Round 15](#round-15-2026-12-09-gift-size). **Round 14b:** the [personalities sim](../sim/2026-12-09-bplus-personalities.md) on round 14's variants; final numbers, a restated solved-pick line, the casual target. **Round 14:** personality and layout numbers after the [layout sim](../sim/2026-12-09-bplus-layout.md). Round 13 (decided): water by numbers, one shared well. Round 12 (decided): 12 h gifts · ½ portion per petal · layout rerun with matching · droughts accepted. Rounds 9–10: one roll per gift · free seeds on top · ripe gifts show contents · colour random early, exact late · mother garden as a canvas. Old text: [Superseded](#superseded).
+
+## Round 15 (2026-12-09): gift size
+**From:** KC's play ([L3 feedback #24](../ui/2026-12-09-kc-feedback-l3.md), verbatim): "numbers on gifts seem huge and/or can be achieved far too quickly if done right. … it seems like once you get a gift you can just unlock everything and there doesnt seem a reason to make any flowers for honey … the path is: make a pumpkin, let it stay, wait it out, get a gift for like 1200/2500 honey or notes, never plant a flower again or convert to notes ever agian … in the first 12+ hours." And later: "furthermore you can get a mother plant and get honey and notes without an almanac unlocked. might be the same issue i stated before or another issue." **Direction:** urgent; KISS (numbers first, sim-tested, a rule only if numbers fail). Open question #27. **Brief:** [B+ playable test](../briefs/2026-12-09-bplus-playable-test.md).
+
+**What's wrong, in numbers.** The build sizes a portion as `0.1 × (gift time ÷ her grow time) × her sell price`. For a 12 h pumpkin gift that's 144 pumpkins of plot time, so 7 portions ≈ **9,600 🪙 ≈ 1,900 🍯 or 2,400 📖**. Three separate faults stack:
+1. **Plot time isn't income.** Nobody replants a 5-minute crop 144 times in 12 h. Water allows about **240 💧 per 12 h for the whole garden** early (the well's 20/hr), about 30 pumpkins. A regular player's check-ins allow about 3–4 per plot. So one pumpkin friend gives about **3× what the whole garden can earn** in that time, and 30–50× what her plot really earns. Short kinds are the worst (a radish friend gives more than a pumpkin friend). That also breaks this write-up's own line "gifts are the same size for every kind".
+2. **The exchange rates don't match the game's own loops.** Gifts convert at 5 🪙 = 1 🍯 and 4 🪙 = 1 📖 `[PLACEHOLDER]`. But in the build, **1 💧 of crop ≈ 1 🍯 ≈ 1 📖**: Harvest to 📖 gives notes equal to the crop's water (a pumpkin: 95 🪙 or 8 📖), and flowers give about 0.8–1.5 🍯 per 💧. For mid crops that's about **12 🪙 per 🍯 or 📖**. So a honey or notes gift pays 2.5–3× more per coin than a flower bed or a notes harvest. Even a right-sized gift would beat the loops.
+3. **The size reads the paced gift time** (a bug for the developer, not design): at the test pace ÷720 the same gift is worth 1/720 as much, at ÷1 it's huge. Whatever we pick, size it from the design time (`FRIENDS.giftMs`), never the paced one.
+
+**Target (what "right" feels like):** your first pumpkin friend's first gift is **noticeable but not a shortcut**: about a mid-level research step's worth (20–40 🍯 or 📖 early), roughly **10–25% of what the garden could make in those 12 h**. Gifts stay **under about ⅓ of a player's 🍯 and of their 📖** at every checkpoint, so flowers and notes harvests stay the main source. Befriending stays D19: a friend gives **0.6–1.0× of a crop**, never more. Gifts grow as the garden grows (round 12) and never shrink.
+
+### Part 1: what a gift is worth
+**W1. Turn the share down** [number only; the KISS baseline]. Keep the formula, use design time, change `portionShare` 0.1 → `[0.01]` or `[0.005]`.
+- *Numbers:* at 0.01, pumpkin 958 🪙 (≈190 🍯 / 240 📖 at today's rates), potato 112 🪙. At 0.005, pumpkin 479 🪙, potato 56 🪙, radish 605 🪙.
+- *Let it stay:* **solved.** One share can't fit both a 10-second and an 8-hour kind. Short-kind friends stay huge (always befriend a radish or pumpkin) and long-kind friends get tiny (never befriend a potato). The order flips the wrong way: the cheapest plots give the biggest gifts.
+- **+** One number, no new input. **−** I expect it to fail on the spread between kinds. That's reasoning, not proof, so the sim runs it first as the KISS evidence.
+- *Resembles:* nothing in particular; it's a tuning knob. **Size:** small.
+
+**W2. Plot time, capped by a check-in** [numbers: one new number]. Count her plot's crops as if you replant once per check-in: `crops = gift time ÷ the longer of (her grow time, [4 h])`. The share stays at 7 portions × 0.1, so a friend is about 0.7× her kind's real yield.
+- *Numbers (G = 4 h):* pumpkin about 2 pumpkins' worth (200 🪙), potato about 1 potato (1,124 🪙), radish 8 🪙.
+- *Feels:* "Pip's gift is about two of her pumpkins." It's the most literal "a friend gives a bit less than her crop" design.
+- *Let it stay:* a real choice for regular players on every kind (about 0.7×). **But** for casuals on short kinds it beats her own crop (about 2×), while for actives it's far below (about 0.2×). And a radish friend gives almost nothing, which is sad for the very first friend a player can make.
+- **+** Keeps "her kind's value" (#27 as built), fixes long crops exactly. **−** The assumed check-in gap is a hidden rhythm guess. Gifts vary about 100× between kinds, which contradicts "the same size for every kind" (head starts would matter again). **Size:** small.
+
+**W3. A gift is an hour and a half of your well** [numbers: the formula reads a number the build already shows]. Size every gift from the well's flow, not her kind. **7 portions × `[0.2 h]` of flow ≈ `[1.4 h]` of well water**, +½ portion per petal (+0.1 h), paid at the loops' rates (Part 2, L1).
+- *Numbers:* early well (+20/hr): **28 🍯 or 28 📖 or ~340 🪙**. Water 5 (+40/hr): 56. The B+ late well (levels 11+ ×2) grows it further. Mothers use the same formula on drinking time.
+- *Feels:* "my well is bigger, so my friends bring more." The well is already the thing players upgrade with pride; now the friends share in it. Simple comparison at a glance: the well shows `+20/hr`, and a gift reads like an hour or so of it.
+- *Let it stay:* the size is the same for every kind, so the choice is **which plot to give up**, not which kind pays best. Giving up a radish plot is cheap and a potato plot is dear, and that's the real decision in the player's hands. Regular players: about 0.5–0.8× a plot early. Watch two edges: (a) casuals, whose wells spill, gain more from a friend than from a crop (catch-up, fine within the ⅓ line); (b) water-bound actives lose almost nothing by giving up a plot (true under every option; the sim measures it).
+- **+** Kind-free (matches this write-up's design text), pace-free, needs no income history (answers #27 with state the build already has), never shrinks (the well never gets smaller), one number to tune. **−** Gifts grow with friend count: each friend adds about 12% of the garden's water income, so mothers' gifts need checking against round 13's 30–41% income share. Well upgrades get a second payoff, so the well could become a solved first buy (the sim checks).
+- *Resembles:* idle games' "offline earnings = X hours of production" (AdVenture Capitalist and many others). *Different:* it isn't a catch-up payout for being away. It's a named friend's rolled gift, it ripens on her own timer, and the size is just the scale. 💰 risk to flag: "hours of well" must never be sold as a pack (logged).
+- **Size:** small.
+
+**W4. Bold (fallback, a rule): gifts boost the loops instead of paying their currency.** A 🍯 gift is "your next `[5]` flowers give double honey". A 📖 gift is "your next `[5]` harvests to 📖 give double notes". 🪙 gifts stay coins. The boost waits on the friend's card until used (nothing expires). It reuses the idea behind herbs' `helps`.
+- *Feels:* "Pip makes my flowers sweeter." The friend helps you garden instead of doing it for you.
+- *Let it stay:* the gift's worth follows what you actually grow, so it can never replace the loops by construction.
+- **+** Kills "never plant a flower again" outright, and sizes itself to your real income (#27). **−** Reopens rounds 7 and 9 (rolled currency gifts). It adds a held thing to track (currency fatigue). A honey boost is a dud for someone with no flowers yet. It's a new mechanic patching a number problem, against KISS. Only if W2 and W3 both fail.
+- *Resembles:* boost items in mobile farm games. *Different:* it comes from a friend and is never sold. 💰 boosts are a classic paid item (logged, with risks). **Size:** medium.
+
+### Part 2: keeping flowers → hive and notes harvests alive
+**L1. Gifts pay at the loops' own rates** [number only]. Convert at **1 🍯 = 1 📖 = `[12]` 🪙** (the build's water parity), instead of 5 and 4. Better still with W3, which counts in water directly: 1 💧 of gift = 1 🍯 = 1 📖 = `[12]` 🪙.
+- **+** A honey gift is then worth exactly what a flower bed would make from that water, so the loops stay the main source and gifts are a bonus. **−** On today's sizes it only cuts gifts by 2.5–3×, which isn't enough alone. It must pair with a Part 1 fix. A coin gift now looks bigger next to a honey gift (fine: 🪙 is for looks).
+**L2. Lean gift odds toward 🪙** [number only]: e.g. Eager 50/40/10 → `[65/25/10]`.
+- **+** Research currency comes mostly from loops. **−** Changes personality identities KC picked (round 7), and Curious is "mostly notes" by design. I'd skip it unless L1 + W3 still pass ⅓.
+**L3. A share line as a sim target, not a mechanic:** gifts ≤ `[⅓]` of 🍯 income and ≤ `[⅓]` of 📖 income, measured separately at d1/d3/d7/d30/d60/d120.
+
+### Part 3: gifts roll currencies you haven't opened (KC's second note)
+**It's a separate problem from size.** 💛 Let it stay opens at your first pumpkin harvest. The hive is only built later, the Almanac opens with the hive, and notes harvests open with the Almanac. Meanwhile a friend can roll 🍯 or 📖 that you can't use yet. Even at the right size, that teaches currencies before they mean anything and hands out stock before its loop exists. Fixing the size makes it smaller; it doesn't fix it.
+- **U1. Let it stay opens with the hive built** [number: move the unlock trigger]. `unlockAfterHarvesting` → "hive built" `[PLACEHOLDER]`, so 🍯 and 📖 are both open before the first friend.
+  - **+** No new rule. The order reads well: crops, then bees and the Almanac, then friends. **−** The heart of the game arrives a little later (the PM judges the onboarding cost).
+- **U2. A locked currency has weight 0 in her odds** [a small rule reading unlock state]. The label and details show only open currencies (`mostly coins`). A petal toward a locked currency still adds its portion but no tilt. When the loop opens, her odds fill in on the next gift.
+  - **+** Friends can come as early as they do now. **−** A rule. Early friends all read "mostly coins", which flattens personalities just when the player first meets them.
+- **Recommend U1.** It's a numbers-only move, and friends are better met once there's something for their gifts to mean. Use U2 if the PM wants friends before the hive.
+
+### Sim variants (for the simulator, straight on)
+Profiles casual / regular / active. Checkpoints d1, d3, d7, d30, d60, d120. Kinds: radish and pumpkin (test 1) plus the round-14 crop set. Round 14b numbers (7 portions, +½ per petal). Design gift time, not paced.
+| id | size | rates 🍯 / 📖 in 🪙 | unlock |
+|---|---|---|---|
+| V0 | as built (share 0.1, plot time) | 5 / 4 | first pumpkin |
+| WA1 / WA2 | W1: share 0.01 / 0.005 | 5 / 4 | first pumpkin |
+| WB1 / WB2 / WB3 | W2: cap at 2 h / 4 h / 6 h, share 0.1 | 12 / 12 | first pumpkin |
+| WC1 / **WC2** / WC3 | W3: 1.0 h / **1.4 h** / 2.0 h of well flow | 12 / 12 | first pumpkin |
+| WC2-old | W3 1.4 h | 5 / 4 | first pumpkin (isolates L1) |
+| **WC2-U1** | W3 1.4 h | 12 / 12 | hive built |
+**Report:** (1) **KC's path:** real hours from start to every Almanac level's 🍯 and 📖 cost, with and without befriending the first pumpkin. *Pass:* befriending saves no more than `[20%]`. (2) Gift share of 🍯 and of 📖 income separately. *Pass:* ≤ `[⅓]` at every checkpoint. (3) Befriend vs crop per profile and kind, over the whole stay. *Pass:* between `[0.5]` and `[1.0]` for regulars; casual ≥ round 14b's −10% line, ≤ 1.0×; actives reported. (4) First gift as a share of the garden's 12 h income. *Target:* `[10–25%]`. (5) Mothers: gifts as a share of income at d120 (round 13 had 30–41%). (6) Is a well upgrade always the first buy under W3? (7) Consecutive gifts never shrink. If nothing passes, the next numbers are the W3 hours and the 🪙 rate, then W4.
+
+**Recommendation: W3 + L1 + U1** (sim variant WC2-U1), with WA run first as the KISS record.
+- **W3 + L1** answer all three faults: size from what the garden can actually make (water), currency at the loops' own rates, and design time.
+- **U1** answers KC's second note with a trigger move.
+- All small, no new mechanic. W3 is the only option that keeps "the same size for every kind", needs no hidden rhythm guess and can't shrink. W2 is the fallback if KC wants gifts to feel like "her crop". W4 only if numbers fail.
+
+**Pushback on the question:**
+- Half of KC's finding is the exchange rate, not the size. The 5 / 4 rates `[PLACEHOLDER]` don't match the build's own loops, and they'd leak anywhere else we convert currencies. Worth a PM note on D27.
+- Dev time skips flatter gifts: a skipped 12 h with nothing planted makes any gift look free. Judge the fix in the sim, not by skipping.
 
 ## Round 14b (2026-12-09): the sim's answers, final numbers
 **From:** the [personalities sim](../sim/2026-12-09-bplus-personalities.md) (V0–V5 plus a specialist sweep). **KC's direction:** send it back to the designer; KISS (numbers first, sim-tested). **Main session's read (KC agreed to send on this basis):** the 40% line measures crop mix, not personality power; restate it, e.g. "no personality is best on more than one crop family".
@@ -411,6 +484,11 @@ Every feature answers "does this add something the player holds and counts?" Def
 - Gift every 6 h, `3 + 1 per petal` (3 petals = 1.2× a crop) → every 12 h, twice the size, +½ portion per petal (KC, round 12). Gift options *hold 2* and *keeps filling* → not picked. Petal options *2 + 1 per petal* and *petals steer, never grow* → not picked. Layout target "+10–20% vs a random layout" → vs all crops for now; *reach of 2 plots* → skipped (covers nearly everything on a 4-wide grid). Drought floor of 20 → not picked (flattens personalities, still leaves 13%).
 
 ## Questions for KC
+Round 15 (gift size, urgent; the sim runs WA–WC first):
+1. **Size:** a gift is worth about `[1.4 h]` of your well's flow, the same for every kind (W3)? Or about 0.7 of her own crop, with a replant counted once per `[4 h]` (W2)? *My pick: W3.*
+2. **Rates:** gifts pay 1 🍯 = 1 📖 = `[12]` 🪙, matching what flowers and notes harvests make from the same water (L1)? *My pick: yes.*
+3. **Locked currencies:** 💛 Let it stay opens once the hive is built, so 🍯 and 📖 are open before the first friend (U1)? Or friends stay early and roll only currencies you've opened (U2)? *My pick: U1, if the PM is fine with friends arriving a little later.*
+
 Round 14b (final set; one sim run, V5b, to confirm):
 1. **The numbers:** Generous ×1.10 everywhere · Sweet, Curious ×1.30 on their crops · Thrifty becomes "sells well" (🪙 ×1.30, water saving dropped) · Eager ×0.85, the long-crop friend · base gift 7 portions. *My pick: yes, all of it* (the only identity change is Thrifty's).
 2. **Solved-pick line:** replace "no personality picked over 40%" with "each crop family's best personality is its specialist, and no personality is best on more than one family" (S1)? *My pick: S1.*
