@@ -23,9 +23,11 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 
 ## Agent team (experiment, started 2026-12-09)
 Project subagents live in `.claude/agents/`. KC directs; the main session coordinates and commits.
-- `game-designer`: design options with a recommendation (proposes, never decides)
+- `game-designer`: 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
+  records each question in `design/proposals/` (proposes, never decides)
 - `ui-designer`: screen and interaction critiques and proposals (no code)
-- `product-manager`: records decisions and questions in `design/open-questions.md`, plans slices
+- `product-manager`: records decisions and questions in `design/open-questions.md` (linking the
+  proposal file), plans slices
 - `developer`: builds approved changes, runs typecheck and tests (doesn't commit)
 - `tester`: runs checks and plays the game in a headless browser; reports bugs and confusion
 
