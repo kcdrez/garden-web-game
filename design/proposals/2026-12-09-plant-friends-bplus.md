@@ -4,6 +4,114 @@
 **From:** KC's step 1 (2026-12-09): fold everything decided so far into one B+ write-up · [original proposal, critique and rounds 2–5](2026-12-09-plant-friends.md) · [currencies](2026-12-09-queue-and-currencies.md) · [caps draft](../progression/caps-draft.md) · [end-game ideas](../progression/endgame-ideas.md) · D24, D27, D29, D30 · [pacing rerun](../sim/2026-12-09-pacing-rerun.md)
 **Brief:** none yet (KC's rounds 2–5 stand in). All numbers and names are `[PLACEHOLDER]`.
 
+## Round 6 (2026-12-09)
+KC's input is in [Discussion](#discussion). **Decided (recorded, not re-argued):** water is the
+only mother limiter (tune numbers before any per-kind limit) · currency breeding nudges: open ·
+hybrids of hybrids: yes.
+
+### A. Choosing who naps
+- **Default (casuals never touch it):** when water is short, the **newest** mothers nap first.
+  A pairing in progress never auto-naps (it would stall a seed you're waiting for).
+- **The control: one tap on a mother.** Her card has a 💧 / 😴 switch. Waking a mother when the
+  water line is full opens one sheet: "Who rests instead?" with the drinking mothers' faces. Tap
+  one. Done. No priority list to sort, no re-doing it every day: **your choice sticks.**
+- **On the well:** `mothers 8 of 10 drinking`. Tap → the mother strip, nappers shown asleep.
+- **Two looks, one rule** `[PLACEHOLDER: icons]`: 😴 *napping* (water short; wakes on her own
+  when the well grows) and 🌙 *resting* (you chose it; stays until you wake her).
+- Napping still costs nothing: no gift lost, no bond lost, stage keeps.
+- Rejected: drag-to-sort priority list (a chore, min-max busywork); random napping (feels unfair).
+
+### B. Gifts, petals, and currency fatigue
+**What a gift is:** not a currency. It's a ripe bundle sitting on a friend or mother, like a ripe
+crop. The sweep turns it into 🪙/🍯/📖 (your choice, as with Harvest to). A mother's gift can
+instead be taken as a few line seeds. **Undefined:** gift size, and how it compares to a crop.
+
+**What petals do** (friends in plots only, never mothers):
+| petal | filled by | effect |
+|---|---|---|
+| 💧 drink | well water (a tap) | next gift visibly bigger |
+| 🌱 soil | a compost scoop (from the heap) | next gift visibly bigger |
+| 😊 company | a neighbour it likes, or a Sunny neighbour (free; it's placement) | next gift visibly bigger |
+- Petals belong to the current gift; they don't reset by day. Filling them also raises bond.
+- **Honest gaps:** how much bigger; what "a neighbour it likes" is per kind; whether all three
+  doing the same thing is boring (likely yes; flavour lines must carry it, or 😊 should do
+  something else). Bond's exact role (it reveals quirks) is thin.
+
+**Everything the player would hold under B+, as written:**
+| thing | today | B+ as written | fix |
+|---|---|---|---|
+| 🪙 coins, 🍯 honey, 📖 notes | held | held | keep |
+| 💧 water | held (well) | held | keep |
+| 🌱 compost scoops | heap stock (tech tree) | also fills petals | stays on the heap, never the top bar |
+| gifts | - | felt like a 5th thing | a **state** on the plant, swept into 🪙/🍯/📖 |
+| petals | - | felt like tokens | a **state** on the plant |
+| line seeds | - | a held stack | shown only in that plot's seed picker, under her face ("3 left") |
+| paired seed | - | an item | waits on the pair like a gift; tap pair → tap plot |
+| honey treat, dye pot, study | - | sounded like items | **actions** on the pairing card, paid in 🍯 / 🪙 / 📖 |
+| bond, personality, colour, stage | - | info | states, shown on the plant |
+
+**Result: the top bar stays 🪙 🍯 📖 💧, the same four as today.** Everything else is something
+you *see* on a plant or building, never something you count in a pocket.
+- If testers still treat scoops as a 5th currency: fold 🌱 into 💧 (two petals: drink, company).
+
+**Standing check, "currency fatigue"** (added to this write-up; suggest the PM adopt it project-wide):
+every feature must answer "does this add something the player holds and counts?" Default answer:
+**no**. Pay in 🪙🍯📖💧 or show it as visible state. A 5th pocket resource needs KC's sign-off.
+
+### C. Colour tiers for hybrids (KC's idea): honest take
+**Pros:** "that's a hybrid" readable at a glance, no text; pride (a magenta in a neighbour's
+garden makes you ask *how?*); a natural ladder: plain → off → deeper; cheap if colour is a tint.
+**Cons and pitfalls:**
+- **Colour-blind readability:** maroon vs red, navy vs blue, magenta vs pink are near-identical
+  for many players (~1 in 12 men). Tier can't live in hue alone → add a **shape cue** (a leaf
+  edge or sparkle: none / one / two) `[PLACEHOLDER: UI designer]`.
+- **Clash with the colour roll:** B+ rolls a colour (6) per seed. Fix: **each tier has its own
+  palette**; seeds roll within their tier's palette, and the dye pot picks within it too.
+- **Palette size and art:** ~6 + 6 + 6 = 18 colours. Fine as tints; costly if each kind × colour
+  is hand-painted. Tints first.
+- **Power:** keep colour **cosmetic**. If colour carried power, the dye pot becomes mandatory and
+  colour-blind players are at a disadvantage.
+- **Finiteness:** colour doesn't bound the set; the pairing rule does. Open-ended hybrid-of-hybrid
+  with unique results: 45 level-1 → up to ~1,000 level-2 pairs, then more. That's a wiki, and
+  art we can't make.
+**Recommendation:** yes to colour tiers, with:
+1. **Depth stops at level 2.** Three palettes = three tiers; "the deepest colours" is the top.
+2. **Level 2 comes only from specific recipe pairs** (~10–15 hand-made `[PLACEHOLDER]`). Other
+   hybrid × hybrid pairs make one parent's kind, new roll (never a failed pairing).
+3. **The journal is the wiki:** a silhouette grid per tier ("4 of 12 deep-colour plants
+   found"); 📖 study reveals a recipe. Set size: 10 + 45 + ~12, all in-game and findable.
+
+### D. Neighbour influence
+**Plainly:** in B+, it's **Grown friends in plots** whose personality reaches the plots beside
+them. Mothers live in the mother garden, away from plots; their personality reaches crops only
+through **line seeds**. That gives min-maxers a real choice: graduate her now (water upkeep,
+pairing, line seeds) or keep her in the plot a while longer to shape her neighbours.
+**Mothers by adjacency in the mother garden?** My pick: **no.** It's the quiet place with no
+tasks; adjacency there turns it into a second layout puzzle (two gardens again). Pairing stays
+tap-tap with any two mothers. Flavour only: mothers side by side chat.
+
+**A plot touching two Grown friends:**
+| option | skill | phone | verdict |
+|---|---|---|---|
+| **Player picks** | layout + pick | 1–2 faces in the seed picker | ✅ |
+| Strongest wins | needs a strength number | math | ✗ |
+| Both stack | solved checkerboard layout, power creep | busy | ✗ |
+| Random | none; reads like a roll | fine | ✗ |
+**Recommendation: player picks, and the pick sticks.** The planting sheet shows the neighbours'
+faces (plus the seed's own personality if it's a line seed), the last choice preselected. The
+plot wears a small badge ("Eager · from Pip"). **A crop has exactly one personality**, never two.
+If both neighbours agree, there's nothing to pick. Skill lives in the layout, not the tap.
+
+### Sim updates (in the sim list below)
+Q3 is now uncapped only; flag same-kind stacks and fix with numbers. New Q5: layout payoff
+(a good layout should be noticeably better than a random one, never mandatory).
+
+### Questions for KC (round 6)
+1. **Resting by choice:** can players rest a mother even when water isn't short, to free water
+   for planting (my pick: yes, same switch)? Or only choose who naps when short?
+2. **Hybrid depth:** stop at level 2, with ~10–15 hand-made recipe pairs for level 2?
+3. **Colour tiers:** cosmetic only, tier palettes, plus a shape cue for colour-blind players. OK?
+
 ## Pitch
 You still plant, harvest and sell. But any plant you like can be asked to stay. It gets a name and
 a personality, keeps its plot for a while, gives gifts that wait for you, and grows up through
@@ -46,10 +154,10 @@ three currencies.
 - **The mother garden** is a quiet place: no petals, no tasks. Mothers' gifts join the same sweep. It grows a new bed as it fills (space, never a cost). Layout: UI designer's call (a strip at the garden's edge, not a 5th tab, would fit D30).
 - **Each gift: currency or line seeds.** Sweep it to 🪙/🍯/📖, or tap her for a few seeds of her line. Line seeds grow ordinary crops that **carry her personality** (Generous radish seeds → bigger radish harvests). That's how a mother pays off: through the crops you plant.
 - **Water upkeep:** each mother drinks a flat amount from the well's hourly flow, shown on the well: `+80/hr · mothers −30/hr`. Passive, nothing to manage.
-- **Running short:** mothers that can't drink **nap** (gift paused, nothing lost). The newest naps first; swap who naps with a tap.
+- **Running short:** mothers that can't drink **nap** (gift paused, nothing lost). The newest naps first; the player chooses who naps with one tap (see Round 6, A).
 - **Guard rail:** the well always keeps **half its flow for planting** `[PLACEHOLDER: share]`. Mothers past that line nap. The crop game can never be drunk dry.
 
-### Capacity: recommendation
+### Capacity: recommendation (KC agreed in round 6: water is the limiter; tune numbers before any per-kind limit)
 **Uncapped, flat upkeep per mother, half-flow guard. No rising cost per mother, no one-per-kind rule.**
 - KC leaned uncapped, and water does the capping: mothers ≈ (half your flow) ÷ upkeep. The limit is a visible line on the well, not an invisible cost curve (critique #5).
 - deep_shaft is uncapped (caps draft) and needed "a use for surplus water". Mothers are that use; the exponential cost lives on the well, where it's an ordinary build.
@@ -60,7 +168,7 @@ three currencies.
 ## Breeding and personalities
 - **Pair two mothers** (tap, tap). Both skip gifts while they pollinate (the cost). A seed waits like a gift.
 - **The seed is planted in a plot like any crop.** When it sprouts you see what you got: the egg hatch moment, inside the planting loop.
-- **What a pair makes:** same kind → that kind, new roll. Two of the **10 start kinds** → one of **45 hand-made hybrids** `[PLACEHOLDER: names, art; start with ~6]`. Hybrids pair only with their own kind (no hybrid-of-hybrid, so the set stays finite). Other seed-track kinds: same-kind pairing only `[PLACEHOLDER]`.
+- **What a pair makes:** same kind → that kind, new roll. Two of the **10 start kinds** → one of **45 hand-made hybrids** `[PLACEHOLDER: names, art; start with ~6]`. ~~Hybrids pair only with their own kind (no hybrid-of-hybrid).~~ KC, round 6: hybrids of hybrids are OK; proposed shape in Round 6, C (level 2 from recipe pairs only, colour tiers). Other seed-track kinds: same-kind pairing only `[PLACEHOLDER]`.
 - **Every seed rolls** a personality (6) and a colour (6). Kinds × personalities × colours = hundreds of combinations from a finite set.
 - **Hybrids are sideways:** each takes one feature from each parent (radish × pumpkin: pumpkin-sized, ready in minutes, needs more water). Never strictly better than both parents.
 - **Hybrids come only from pairing** (and hybrid mothers' line seeds). Never the shop, never the seed track, so "seed it or breed it?" can't arise (D29).
@@ -140,16 +248,43 @@ and study are earned in game, never sold.
 ## What the simulator should check
 1. **Mother timelines:** radish / pumpkin / apple at 1 wk / 3 wk / 10 wk, flat gifts. Cumulative output at day 30/60/120 per profile: does one kind always win, or one always lose?
 2. **Upkeep vs runaway:** mothers + uncapped deep_shaft. Share of income from crops vs mothers by month (crops should stay the bigger share for regulars), stock pile-up, and whether planting stays worth doing.
-3. **Capacity:** uncapped + half-flow guard vs one per kind vs uncapped with no guard. Mothers owned at day 30/60/120 per profile; flag counts over ~20 `[PLACEHOLDER]`.
+3. **Capacity (uncapped only, KC round 6):** uncapped + half-flow guard vs uncapped with no guard. Mothers owned at day 30/60/120 per profile; flag counts over ~20 `[PLACEHOLDER]` and same-kind stacks (e.g. 15 radish mothers). Fixes are number changes (upkeep, half-flow share), never a per-kind limit.
 4. **Befriend vs crop:** is befriending ever always right or always wrong? Does it help casuals reach D19's 0.6×?
+5. **Layout payoff:** with "one personality per crop, player picks between neighbours", how much does a good layout beat a random one? Target: noticeable, never mandatory `[PLACEHOLDER: ~10–20%]`.
+
+## Standing checks
+- **Currency fatigue** (KC, round 6): the top bar stays 🪙 🍯 📖 💧. Every feature must say whether it adds something the player holds and counts; the default is no (pay in existing currencies, or show it as visible state on a plant or building). A 5th pocket resource needs KC's sign-off.
 
 ## Questions for KC
+*Round 1 questions below were answered in round 6; open ones are in Round 6 at the top.*
 1. **Capacity:** uncapped with flat water upkeep and "the well keeps half for planting" (my pick), or one mother per kind?
 2. **Breeding nudges by currency** (🍯 personality, 🪙 colour, 📖 hints): OK as the late want for all three?
 3. **Hybrids:** only from the 10 start kinds (45), no hybrid-of-hybrid, only from pairing: OK?
 
 ## Discussion
-*(KC's pushback and replies go here.)*
+### KC, round 6 (2026-12-09)
+**Decisions:**
+1. **Capacity:** water is the limiter. Multiple mothers of one kind are fine until proven broken.
+   Adjust numbers before ever adding a per-kind limit.
+2. **Breeding nudges as each currency's late-game want** (🍯 personality treat, 🪙 dye pot,
+   📖 hints): open to the idea.
+3. **Hybrids of hybrids are OK.** KC gets the finite-set concern but finds it fun.
+
+**Asks:**
+- A. "Can players choose which mothers don't get water if the max is reached? They should be
+  able to."
+- B. Are gifts and petals defined? What do they actually do? Worried about **currency type
+  fatigue** (coins, honey, notes, water, petals, gifts, line seeds, treats, dye, compost…).
+  Flagged as a concern to watch for.
+- C. Hybrid colours: standard kinds get standard colours; hybrids (level 1) get off colours
+  (maroon, navy blue, magenta, macaroni orange…); hybrid-of-hybrid (level 2) gets the next level
+  of off colours, "or something like that". Wants feedback.
+- D. Likes "mothers influence the plot next to them" as the control min-maxers use. "If two are
+  next to one plot, do you pick one or random between the two?"
+
+**Designer reply:** see [Round 6](#round-6-2026-12-09) at the top.
 
 ## Decision
-Pending.
+**Partial (KC, 2026-12-09, round 6):** uncapped mothers, water is the limiter, tune numbers before
+any per-kind limit; breeding nudges per currency: open to it; hybrids of hybrids: OK.
+Everything else: pending.
