@@ -41,6 +41,10 @@ export type PlotStatus =
   | { kind: 'growing'; plant: PlantId; progress: number; remainingMs: number; boosted: boolean }
   | { kind: 'ready'; plant: PlantId };
 
+/** Digging up gives the seed back only before the first pick and before it's ready (KC, 2026-12-08, option B). */
+export const seedComesBack = (plot: Plot, now: number, boost: Boost = null): boolean =>
+  !plot.picks && plotStatus(plot, now, boost).kind !== 'ready';
+
 /** A plot's (or a pot's) state. Pass the boost from `plotBoost` for a plot next to basil. */
 export function plotStatus(plot: Plot | null, now: number, boost: Boost = null): PlotStatus {
   if (!plot) return { kind: 'empty' };

@@ -12,6 +12,10 @@ export function seedUnlocked(s: GameState, id: PlantId): boolean {
   return u === 'start' || (u !== 'almanac' && hasResearched(s, u));
 }
 
+/** You can plant it: you own one, or can buy one and the well is big enough. */
+export const canGetSeed = (s: GameState, id: PlantId, wellCapacity: number) =>
+  s.seeds[id] > 0 || (PLANTS[id].waterCost <= wellCapacity && s.coins >= PLANTS[id].seedPrice);
+
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];

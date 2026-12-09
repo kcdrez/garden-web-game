@@ -3,7 +3,7 @@
 
 import { PLANTS, type PlantId } from './content';
 import { rollColour, type Rng } from './colour';
-import { plotStatus } from './growth';
+import { plotStatus, seedComesBack } from './growth';
 import { plotBoost, waterCostAt } from './herbs';
 import { buySeed } from './seeds';
 import type { GameState, Result } from './state';
@@ -67,7 +67,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
   // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
   // the bag as a seed; the water is used up. A fruit plant that's been picked gives nothing back.
-  const seedBack = !ready && !plot.picks;
+  const seedBack = seedComesBack(plot, now, plotBoost(s, plotIndex));
   const plots = s.plots.slice();
   plots[plotIndex] = null;
   const seeds = seedBack ? { ...s.seeds, [plot.plant]: s.seeds[plot.plant] + 1 } : s.seeds;

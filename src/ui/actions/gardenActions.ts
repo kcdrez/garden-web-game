@@ -1,5 +1,5 @@
 import { PLANTS, PLANT_IDS, type PlantId, type PlantKind } from '../../game/content';
-import { plotStatus, type Plot } from '../../game/growth';
+import { seedComesBack } from '../../game/growth';
 import { harvest } from '../../game/harvest';
 import { buyAndPlant, removePlant } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
@@ -8,9 +8,6 @@ import type { GameState } from '../../game/state';
 import { gameNow } from '../../clock';
 import { digUpQuestion, dugUpMessage, harvestMessage } from './messages';
 import type { ActionContext, GardenActions } from './types';
-
-/** Digging up gives the seed back only before the first pick and before it's ready. */
-export const seedComesBack = (p: Plot, now: number): boolean => !p.picks && plotStatus(p, now).kind !== 'ready';
 
 /** Keep the planting seed in the kind you're looking at: the first unlocked one, if it isn't already. */
 function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantId {

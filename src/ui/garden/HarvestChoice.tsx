@@ -2,7 +2,7 @@ import type { PlantId } from '../../game/content';
 import { canBefriend } from '../../game/friends';
 import { harvestValue, notesValue } from '../../game/harvest';
 import { honeyAt } from '../../game/herbs';
-import { hiveCapacity, isFlower } from '../../game/hive';
+import { hiveHasRoom, isFlower } from '../../game/hive';
 import { almanacOpen } from '../../game/research';
 import type { ViewProps } from '../viewProps';
 
@@ -12,7 +12,7 @@ import type { ViewProps } from '../viewProps';
  */
 export function HarvestChoice({ s, now, actions, index, plant }: Omit<ViewProps, 'ui'> & { index: number; plant: PlantId }) {
   const bees = isFlower(plant) && s.hive.built;
-  const room = hiveCapacity(s) - s.hive.queue.length >= 1;
+  const room = hiveHasRoom(s);
   return (
     <span className="harvest-choice">
       <button data-action="harvest" data-plot={index} onClick={() => actions.harvest(index, 'sell')}>+{harvestValue(plant)} 🪙</button>

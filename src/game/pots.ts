@@ -3,7 +3,7 @@
 
 import { PLANTS, POT, researchName, type PlantId } from './content';
 import { CORNERS, cornerTiles } from './corners';
-import { growthAt, plotStatus, type Plot } from './growth';
+import { growthAt, plotStatus, seedComesBack, type Plot } from './growth';
 import { harvestValue, notesValue } from './harvest';
 import { plotBoost } from './herbs';
 import { almanacOpen, hasResearched } from './research';
@@ -85,7 +85,7 @@ export function removeHerb(state: GameState, corner: number, now: number): Resul
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
   if (!herb) return { ok: false, error: 'That pot is empty.' };
-  const seedBack = !herb.picks && plotStatus(herb, now).kind !== 'ready';
+  const seedBack = seedComesBack(herb, now);
   const s = bankBoosts(s0, corner, now);
   const pots = s.pots.slice();
   pots[corner] = { herb: null };

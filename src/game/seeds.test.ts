@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_LEVELS } from './content';
-import { buySeed, sellSeed } from './seeds';
+import { buySeed, canGetSeed, sellSeed } from './seeds';
 import { newGame } from './state';
 import { T0, ok, rich } from './testing';
 
@@ -33,5 +33,14 @@ describe('capacity gate at the shop', () => {
     const r = buySeed(rich(newGame(T0)), tooBigBuyable!.id, T0);
     expect(r.ok).toBe(false);
     expect(!r.ok && r.error).toMatch(/only holds/);
+  });
+
+  it('can get a seed you own, or one you can afford that fits the well', () => {
+    const s = { ...newGame(T0), coins: 0, seeds: { ...newGame(T0).seeds, sunflower: 0 } };
+    const cap = WELL_LEVELS[0].capacity;
+    expect(canGetSeed(s, 'sunflower', cap)).toBe(false);
+    expect(canGetSeed({ ...s, seeds: { ...s.seeds, sunflower: 1 } }, 'sunflower', cap)).toBe(true);
+    expect(canGetSeed(rich(s), 'sunflower', cap)).toBe(true);
+    expect(canGetSeed(rich(s), 'sunflower', PLANTS.sunflower.waterCost - 1)).toBe(false);
   });
 });

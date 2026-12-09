@@ -1,7 +1,7 @@
 import { PLANTS } from '../../game/content';
+import { seedComesBack } from '../../game/growth';
 import { pickHerb, placePot, plantHerb, removeHerb } from '../../game/pots';
 import { gameNow } from '../../clock';
-import { seedComesBack } from './gardenActions';
 import { digUpHerbQuestion, harvestMessage } from './messages';
 import type { ActionContext, PotActions } from './types';
 

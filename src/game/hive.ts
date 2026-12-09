@@ -31,6 +31,9 @@ export const hiveCapacity = (s: GameState) =>
   (hasResearched(s, 'bees2') ? HIVE.roomyCapacity : HIVE.capacity) + (hasResearched(s, 'bees5') ? 1 : 0);
 
 /** The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. */
+/** Is there a free place in the hive's queue for one more flower? */
+export const hiveHasRoom = (s: GameState) => hiveCapacity(s) - s.hive.queue.length >= 1;
+
 export function runHive(s: GameState, upTo: number): GameState {
   if (!s.hive.built || s.hive.queue.length === 0) return s;
   let { since } = s.hive;
@@ -92,7 +95,7 @@ export function buildHive(state: GameState, now: number): Result {
 export function queueFlower(s: GameState, flower: PlantId, honey: number, now: number): Result {
   if (!isFlower(flower)) return { ok: false, error: 'Bees only want flowers.' };
   if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
-  if (hiveCapacity(s) - s.hive.queue.length < 1) return { ok: false, error: 'The hive is full.' };
+  if (!hiveHasRoom(s)) return { ok: false, error: 'The hive is full.' };
   // Mint's extra honey is kept per flower, beside the queue.
   const extra = [...(s.hive.extra ?? s.hive.queue.map(() => 0)), honey - (PLANTS[flower].honey ?? 0)];
   const since = s.hive.queue.length ? s.hive.since : now;

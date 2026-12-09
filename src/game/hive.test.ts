@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HIVE, PLANTS } from './content';
-import { buildHive, hiveStatus } from './hive';
+import { buildHive, hiveHasRoom, hiveStatus } from './hive';
 import { newGame, type GameState } from './state';
 import { P, T0, ok, rich, ripe, toBees } from './testing';
 import { upgradeWell } from './well';
@@ -26,10 +26,12 @@ describe('beehive', () => {
 
   it('holds a few flowers and turns them into honey one at a time', () => {
     let s = ok(toBees(built(), HIVE.capacity, ready));
+    expect(hiveHasRoom(s)).toBe(false);
     expect(toBees(s, 1, ready).ok).toBe(false); // full
     s = settle(s, ready + 2 * SUN_MS);
     expect(s.honey).toBe(2 * (PLANTS.sunflower.honey ?? 0));
     expect(s.hive.queue).toHaveLength(HIVE.capacity - 2);
+    expect(hiveHasRoom(s)).toBe(true);
     // Room again for two more.
     expect(toBees(s, 2, ready + 2 * SUN_MS).ok).toBe(true);
   });
