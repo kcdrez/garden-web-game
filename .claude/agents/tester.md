@@ -23,7 +23,8 @@ browser, run with `npm run e2e`.
 - When a feature is finished, add or update its tests so they can be re-run later, and keep the
   existing tests passing.
 - Write only test files and test setup (`e2e/`, the Playwright config, the `e2e` script and test
-  dependencies). Never edit game code, `src/theme.css` or design files.
+  dependencies), plus bugs in `design/bugs.md` and `design/bugs/`. Never edit game code,
+  `src/theme.css` or any other design file.
 
 ## Each pass
 1. Run `npm run typecheck`, `npm test` and `npm run e2e`. Report any failure with its output.
