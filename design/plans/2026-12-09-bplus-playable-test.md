@@ -115,3 +115,8 @@ Rejected: reset (the prototype's usual habit) because it throws away the plots t
 6. **Gift size from her own kind's crop value for now.** How gift size should track crop income is logged as open (#27 in `design/open-questions.md`).
 - **Desktop for now;** no phone preview needed.
 - **Before step 0: the D30 theme layer** (KC chose option A): `src/theme.css` from `design/ui/style-guide.md`, and today's stylesheet pointed at it, so B+ UI is built on the theme. The full D30 layout pass waits until after test 1.
+
+## To fix later (KC, 2026-12-09)
+- Step 1 colour: pumpkins look muddy on brown soil and the darkest shades near the soil colour
+  (raise the brightness floor or lighten the soil); sprouts barely show their colour (tiny bulb).
+  Feeling 5 needs colour visible at sprout. KC: carry on, fix contrast later.
