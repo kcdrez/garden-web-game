@@ -57,7 +57,9 @@ function SpeedRow({ speed, onSpeed }: { speed: number; onSpeed(x: number): void 
     <div className="dev-row">
       <span className="muted">Speed</span>
       {SPEEDS.map((x) => (
-        <button key={x} className={speed === x ? 'selected' : ''} data-action="speed" data-speed={x} onClick={() => onSpeed(x)}>{x}×</button>
+        <button key={x} className={speed === x ? 'selected' : ''} data-action="speed" data-speed={x} onClick={() => onSpeed(x)}>
+          {x}×
+        </button>
       ))}
     </div>
   );
