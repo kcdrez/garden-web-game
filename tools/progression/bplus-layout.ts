@@ -13,8 +13,13 @@ import { BP12, PROFILES, baseline, simulate, type Base } from './bplus';
 import { days } from './model';
 
 // ---------------------------------------------------------------- personality effects
-export interface Fx { eager: number; generous: number; thrifty: number; sweet: number; curious: number }
-const FX0: Fx = {
+export interface Fx {
+  eager: number; generous: number; thrifty: number; sweet: number; curious: number;
+  genCoinsOnly?: boolean; // round 14 G2: Generous on coin crops only
+  thriftyCoin?: number; // round 14 T1: Thrifty sells coin crops for xN (default 1)
+  base?: number; // portions in a no-petal gift (round 12: 6; round 14 C2: 7)
+}
+export const FX0: Fx = {
   eager: 0.8, // plan: grows in x0.8 the time
   generous: 1.25, // plan: sells for x1.25 (L1: applied to every currency, "bigger harvest")
   thrifty: 0.8, // L2: water x0.8 (no number in the design; mirrors Eager's size)
@@ -22,18 +27,18 @@ const FX0: Fx = {
   curious: 1.25, // L3: notes x1.25
 };
 const scaleFx = (k: number): Fx => ({ eager: 1 - 0.2 * k, generous: 1 + 0.25 * k, thrifty: 1 - 0.2 * k, sweet: 1 + 0.25 * k, curious: 1 + 0.25 * k });
-const PERS = ['Eager', 'Generous', 'Thrifty', 'Sweet', 'Curious', 'Sunny'] as const; // L4: Sunny has no crop bonus
-type Pers = (typeof PERS)[number] | 'none';
-type Route = 0 | 1 | 2; // coins, honey, notes
+export const PERS = ['Eager', 'Generous', 'Thrifty', 'Sweet', 'Curious', 'Sunny'] as const; // L4: Sunny has no crop bonus
+export type Pers = (typeof PERS)[number] | 'none';
+export type Route = 0 | 1 | 2; // coins, honey, notes
 const WE = [1 / 4, 1.25, 1]; // A4 (D27): 4 coins = 0.8 honey = 1 note = one water's harvest
 const RN = ['coins', 'honey', 'notes'];
 
 // ---------------------------------------------------------------- check-ins (same pattern as model.ts schedule)
-function rng(seed: number) {
+export function rng(seed: number) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-function acts(perDay: number, taper: [number, number][] | undefined, from: number, to: number, seed = 1): number[] {
+export function acts(perDay: number, taper: [number, number][] | undefined, from: number, to: number, seed = 1): number[] {
   const r = rng(seed * 7919 + perDay); const out: number[] = [];
   for (let d = 0; d < to; d++) {
     let n = perDay; if (taper) { for (const [f, v] of taper) if (d >= f) n = v; n = Math.floor(n * (d + 1)) - Math.floor(n * d); }
@@ -46,7 +51,7 @@ function acts(perDay: number, taper: [number, number][] | undefined, from: numbe
   return out.sort((a, b) => a - b);
 }
 /** Harvests per day for one plot replanted at every chance (fruit: planted once, picked on regrow). */
-function harvestsPerDay(A: number[], p: Plant, growMul: number): number {
+export function harvestsPerDay(A: number[], p: Plant, growMul: number): number {
   const next = (t: number) => { let lo = 0, hi = A.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A[m] < t) lo = m + 1; else hi = m; } return lo < A.length ? A[lo] : Infinity; };
   const end = A[A.length - 1]; let t = A[0], n = 0;
   let ready = t + (p.grow_s / 60) * growMul;
@@ -58,20 +63,20 @@ function harvestsPerDay(A: number[], p: Plant, growMul: number): number {
 }
 
 // ---------------------------------------------------------------- per-plot values for one profile and day
-interface Ctx { kinds: Plant[]; h: Map<string, [number, number]>; shadow: number; counts: number[]; label: string; n: number }
+export interface Ctx { kinds: Plant[]; h: Map<string, [number, number]>; shadow: number; counts: number[]; label: string; n: number; A: number[]; day: number }
 const yieldOf = (p: Plant, r: Route) => (r === 0 ? p.sell * WE[0] : r === 1 ? (p.kind === 'flower' ? (p.honey ?? 0) * WE[1] : 0) : p.notes * WE[2]);
 /** Value per day (water-equivalents) of kind p on route r with personality q. L5: seeds free (Heirloom), no Tricks/research. */
-function val(c: Ctx, p: Plant, r: Route, q: Pers, fx: Fx): number {
+export function val(c: Ctx, p: Plant, r: Route, q: Pers, fx: Fx): number {
   const [h, he] = c.h.get(p.id)!;
   const y = yieldOf(p, r); if (y <= 0) return 0;
   if (q === 'Eager') return he * y;
-  if (q === 'Generous') return h * y * fx.generous;
+  if (q === 'Generous') return h * y * (fx.genCoinsOnly && r !== 0 ? 1 : fx.generous);
   if (q === 'Sweet' && r === 1) return h * y * fx.sweet;
   if (q === 'Curious' && r === 2) return h * y * fx.curious;
-  if (q === 'Thrifty') return h * (y + p.water * (1 - fx.thrifty) * c.shadow); // L6: water saved x shadow price (1 we/water when short)
+  if (q === 'Thrifty') return h * (y * (r === 0 ? fx.thriftyCoin ?? 1 : 1) + p.water * (1 - fx.thrifty) * c.shadow); // L6: water saved x shadow price (1 we/water when short)
   return h * y;
 }
-const bestOn = (c: Ctx, r: Route, q: Pers, fx: Fx) => {
+export const bestOn = (c: Ctx, r: Route, q: Pers, fx: Fx) => {
   let b = 0, k = ''; for (const p of c.kinds) { const v = val(c, p, r, q, fx); if (v > b) { b = v; k = p.id; } } return { v: b, k };
 };
 
@@ -79,7 +84,7 @@ const bestOn = (c: Ctx, r: Route, q: Pers, fx: Fx) => {
 const nb = (i: number, n: number) => [i - 4, i + 4, i % 4 ? i - 1 : -1, i % 4 < 3 ? i + 1 : -1].filter((j) => j >= 0 && j < n);
 const FRIEND = 0.6 / 6; // round 12: 6 + 1 per petal portions, 6 = 0.6x a crop plot (portions track own crop income)
 /** Value of a garden: friends at S with personalities ps; crop plots get routes (fixed counts) and crops. */
-function garden(c: Ctx, S: number[], ps: Pers[], match: boolean, fx: Fx, R?: () => number) {
+export function garden(c: Ctx, S: number[], ps: Pers[], match: boolean, fx: Fx, R?: () => number) {
   const n = c.n, at = new Map(S.map((s, i) => [s, ps[i]]));
   const crops = [...Array(n).keys()].filter((i) => !at.has(i));
   const cnt = routeCounts(c, crops.length);
@@ -108,7 +113,7 @@ function garden(c: Ctx, S: number[], ps: Pers[], match: boolean, fx: Fx, R?: () 
     cropV = dp.get(`${cnt[1]},${cnt[2]}`) ?? 0;
   }
   const plotV = allCrops(c, fx) / n;
-  const friendV = S.reduce((s, i) => s + FRIEND * (7 + (nb(i, n).some((j) => at.has(j)) ? 1 : 0)) * plotV, 0); // 💧 always, 😊 if touching a friend
+  const friendV = S.reduce((s, i) => s + FRIEND * ((fx.base ?? 6) + 1 + (nb(i, n).some((j) => at.has(j)) ? 1 : 0)) * plotV, 0); // 💧 always, 😊 if touching a friend
   return cropV + friendV;
 }
 /** Plots per route: the D29 income mix at this day, converted to plots by each route's best value per plot. */
@@ -118,13 +123,13 @@ function routeCounts(c: Ctx, m: number): number[] {
   for (let k = 0; out.reduce((a, b) => a + b, 0) < m; k++) out[order[k % 3][1]]++;
   return out;
 }
-function allCrops(c: Ctx, fx: Fx) {
+export function allCrops(c: Ctx, fx: Fx) {
   const cnt = routeCounts(c, c.n); return ([0, 1, 2] as Route[]).reduce<number>((s, r) => s + cnt[r] * bestOn(c, r, 'none', fx).v, 0);
 }
 function choose(n: number, F: number, f: (S: number[]) => void, S: number[] = [], s = 0) { if (S.length === F) return f(S); for (let i = s; i < n; i++) choose(n, F, f, [...S, i], i + 1); }
 const binom = (n: number, k: number) => { let x = 1; for (let i = 0; i < k; i++) x = (x * (n - i)) / (i + 1); return x; };
 /** Planner: best positions (brute force if small, else hill-climb from 6 seeded starts) with crops matched. */
-function planner(c: Ctx, ps: Pers[], fx: Fx, seed: number) {
+export function planner(c: Ctx, ps: Pers[], fx: Fx, seed: number) {
   const F = ps.length; let best = -1, bestS: number[] = [];
   if (binom(c.n, F) <= 4000) { choose(c.n, F, (S) => { const v = garden(c, S, ps, true, fx); if (v > best) { best = v; bestS = S; } }); return { v: best, S: bestS }; }
   const R = rng(seed);
@@ -140,24 +145,28 @@ function planner(c: Ctx, ps: Pers[], fx: Fx, seed: number) {
   }
   return { v: best, S: bestS };
 }
-function shuffle<T>(a: T[], R: () => number) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(R() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+export function shuffle<T>(a: T[], R: () => number) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(R() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 
 // ---------------------------------------------------------------- D29 context (round-13 water)
-const LATE2 = { from: 10, shaft: 2, store: 1 };
-function contexts(i: number) {
+export const LATE2 = { from: 10, shaft: 2, store: 1 };
+/** The D29 planner run with round-13 water and drinking mothers (quarter befriending). */
+export function d29(i: number): Base {
   const prof = PROFILES[i];
   const b0 = baseline(prof, 'planner', { wellBoost: LATE2 });
   const mbd = simulate(b0, prof, 'quarter', BP12, 1).mothersByDay;
-  const b: Base = baseline(prof, 'planner', { wellBoost: LATE2, mothers: { count: (d) => mbd[Math.min(d, mbd.length - 1)] ?? 0, upkeep: 4, guard: 0.75 } });
+  return baseline(prof, 'planner', { wellBoost: LATE2, mothers: { count: (d) => mbd[Math.min(d, mbd.length - 1)] ?? 0, upkeep: 4, guard: 0.75 } });
+}
+export function contexts(i: number, dayList = [30, 60, 120], b: Base = d29(i)) {
+  const prof = PROFILES[i];
   const unlock = new Map<string, number>(PLANTS.filter((p) => p.from === 'start').map((p) => [p.id, 0]));
   for (const u of b.r.unlockLog) if (!unlock.has(u.id)) unlock.set(u.id, days(u.t)!);
   const trees = b.r.milestones['trees'] ? days(b.r.milestones['trees'])! : 1e9, bush = b.r.milestones['bushes_vines'] ? days(b.r.milestones['bushes_vines'])! : 1e9;
-  return [30, 60, 120].map((d): Ctx => {
+  return dayList.map((d): Ctx => {
     const win = b.r.daily.slice(Math.max(0, d - 7), Math.min(d, 120) + 1);
     const A = acts(prof.perDay, prof.taper, Math.min(d, 113), Math.min(d, 113) + 7);
     const kinds = PLANTS.filter((p) => p.kind !== 'herb' && (unlock.get(p.id) ?? 1e9) <= d && (p.category !== 'tree' || trees <= d) && (p.category !== 'bush_vine' || bush <= d)); // L7: herbs live in corner pots, not plots
     const h = new Map(kinds.map((p) => [p.id, [harvestsPerDay(A, p, 1), harvestsPerDay(A, p, FX0.eager)] as [number, number]]));
-    const ctx: Ctx = { kinds, h, shadow: 0, counts: [1, 0, 0], label: `${prof.name.split(' ')[0]} d${d}`, n: b.plots[Math.min(d, 120)] };
+    const ctx: Ctx = { kinds, h, shadow: 0, counts: [1, 0, 0], label: `${prof.name.split(' ')[0]} d${d}`, n: b.plots[Math.min(d, 120)], A, day: d };
     // shadow price of water: share of days in the window when the well didn't spill (L6)
     ctx.shadow = win.filter((x) => x.spilled < 0.05 * x.wellRate * 24).length / win.length;
     // income mix (value shares) -> plot shares, using each route's best plot value (L8)
@@ -169,7 +178,7 @@ function contexts(i: number) {
   });
 }
 /** Eager depends on the grow multiplier, so rebuild h for a sensitivity run. */
-function withEager(c: Ctx, A: number[], e: number): Ctx { return { ...c, h: new Map(c.kinds.map((p) => [p.id, [c.h.get(p.id)![0], harvestsPerDay(A, p, e)] as [number, number]])) }; }
+export function withEager(c: Ctx, A: number[], e: number): Ctx { return { ...c, h: new Map(c.kinds.map((p) => [p.id, [c.h.get(p.id)![0], harvestsPerDay(A, p, e)] as [number, number]])) }; }
 
 // ---------------------------------------------------------------- run
 if (process.argv[1]?.endsWith('bplus-layout.ts')) main();
