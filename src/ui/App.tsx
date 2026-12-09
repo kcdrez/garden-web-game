@@ -10,8 +10,10 @@ import { motherActions } from './actions/motherActions';
 import { panelActions } from './actions/panelActions';
 import { potActions } from './actions/potActions';
 import { detailsActions } from './actions/detailsActions';
+import { nameActions } from './actions/nameActions';
 import { startingUi, type UiState } from './uiState';
 import { DevPanel } from './dev/DevPanel';
+import { GardenName } from './header/GardenName';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
 import { Callout } from './callout/Callout';
@@ -39,7 +41,7 @@ export function App() {
 
   const ctx: ActionContext = { game, ui, pace, apply, patchUi, nudge: nudge.nudge, pulse: nudge.pulseResource };
   const actions: Actions = {
-    ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx),
+    ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {
@@ -56,7 +58,7 @@ export function App() {
   return (
     <>
       <header className="top">
-        <h1><span aria-hidden="true">🌼</span> My Garden</h1>
+        <GardenName name={s.gardenName} actions={actions} />
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} />
       </header>
 

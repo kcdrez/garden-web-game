@@ -14,7 +14,9 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 18;
+  version: 19;
+  /** The player's name for their garden (the header; neighbors later). */
+  gardenName: string;
   coins: number;
   honey: number;
   /** 📖 Notes: harvests put into the Almanac (research currency with honey). */
@@ -52,7 +54,8 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 18,
+    version: 19,
+    gardenName: GARDEN.defaultName,
     coins: START.coins,
     honey: 0,
     notes: 0,

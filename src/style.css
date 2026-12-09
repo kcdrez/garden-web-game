@@ -33,6 +33,16 @@ header.top {
   padding: var(--space-5) var(--space-7); background: var(--color-surface); border-bottom: var(--outline);
 }
 header.top h1 { white-space: nowrap; }
+/* The garden's name: tap to rename (it reads as the title, not a button, until hovered). */
+button.garden-name { font: inherit; border: none; background: none; box-shadow: none; padding: 0 var(--space-3); min-height: 44px; }
+/* A name you type (garden, friend). [Not in the style guide yet: a text field, built from the control tokens.] */
+.name-field { display: flex; align-items: center; gap: var(--space-4); }
+.name-field input {
+  min-height: var(--control-h); min-width: 0; flex: 1; padding: 0 var(--space-5); font: inherit; font-weight: 800; color: var(--color-text);
+  background: var(--color-surface); border: var(--border-control); border-radius: var(--radius-sticker);
+}
+.name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.name-field button.primary { min-height: var(--control-h); }
 /* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
 .resources { display: flex; align-items: center; gap: var(--space-2); }
 button.res {

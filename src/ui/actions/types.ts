@@ -25,7 +25,7 @@ export interface ActionContext {
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions;
+export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions;
 
 export interface GardenActions {
   /** Pick a seed; one you can't get yet answers at `at` instead. */
@@ -75,6 +75,11 @@ export interface PanelActions {
   showResearch(id: ResearchId): void;
   /** Something research opens was tapped: say which level, with a shortcut to the Almanac. */
   explainResearch(id: ResearchId, at: Element): void;
+}
+
+export interface NameActions {
+  /** Name your garden; false (with the reason shown) if the name was empty. */
+  renameGarden(name: string): boolean;
 }
 
 export interface DetailsActions {

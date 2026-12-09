@@ -265,6 +265,8 @@ export const HIVE = {
  * depends on how many plots you own, not which one. How big gardens get long term: not decided.
  */
 export const GARDEN = {
+  /** The header shows the player's own garden name (KC, rails Q4); this until they change it. [PLACEHOLDER] */
+  defaultName: 'My Garden',
   columns: 4,
   size: 12,
   /** Where your first plot is. [PLACEHOLDER: middle row of the left area] */
@@ -354,6 +356,9 @@ export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
 export const researchName = (id: ResearchId) => `${CHAPTERS[RESEARCH[id].chapter].emoji} ${CHAPTERS[RESEARCH[id].chapter].name} ${RESEARCH[id].level}`;
 /** The Water levels that make batches bigger, in order. */
 export const BATCH_LEVELS: ResearchId[] = ['water1', 'water3', 'water5'];
+
+/** Names the player types (their garden, their friends). [PLACEHOLDER: 24 characters] */
+export const NAMES = { maxLength: 24 };
 
 /** Herb pots sit on plot corners (KC, 2026-12-08): research opens them, coins place one. */
 export const POT = {
