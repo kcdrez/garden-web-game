@@ -60,3 +60,7 @@ More feedback is coming. Owners and status are tracked in the table below.
 | 22 | "grows up in …" out of More info | UI designer | layout (main session: agree) |
 | 23 | pink name pill looks like an awkward ellipse: intended? | UI designer | look |
 | 24 | gifts far too big; one pumpkin gift skips the flower/notes loop | game designer + simulator (#27) | balance, urgent |
+
+> furthermore you can get a mother plant and get honey and notes without an almanac unlocked. might be the same issue i stated before or another issue.
+
+| 25 | gifts pay 🍯/📖 before the hive is built / the Almanac is open (gift rolls ignore unlocks) | game designer (Round 15, with #24) | gating |
