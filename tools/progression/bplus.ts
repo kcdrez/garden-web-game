@@ -19,11 +19,14 @@ export interface BP {
   petal: number; // +20 weight per filled petal
   seedBase: number; seedPerPetal: number; rack: number; pouch: number; // free seed drops (round 10)
   floor: number; // base-weight floor (0 = none)
+  basePortions: number; // portions in a no-petal gift (6 h gifts: 3; round 12: 12 h gifts at 6, +1 per petal = half a 6 h portion)
 }
 export const BP0: BP = {
   upkeep: 30, guard: 0.5, giftEveryH: 6, friendRatio: 0.6, portionScaled: true,
-  timeline: { fast: 7, medium: 21, slow: 60 }, petal: 20, seedBase: 1 / 8, seedPerPetal: 1 / 20, rack: 1, pouch: 5, floor: 0,
+  timeline: { fast: 7, medium: 21, slow: 60 }, petal: 20, seedBase: 1 / 8, seedPerPetal: 1 / 20, rack: 1, pouch: 5, floor: 0, basePortions: 3,
 };
+/** KC round 12 (proposal, Gifts and petals): a gift every 12 h, 6 + 1 per filled petal; portions keep scaling with crop value. */
+export const BP12: BP = { ...BP0, giftEveryH: 12, basePortions: 6 };
 export const SEED_FULL = { seedBase: 1 / 4, rack: 3 }; // A7: 3 Seed saving steps take 1/8 -> 1/6 -> 1/5 -> 1/4; rack at 3
 
 type Cur = 0 | 1 | 2; // coins, honey, notes
@@ -63,8 +66,8 @@ export interface Base { r: Result; cropWe: number[]; spill: number[]; plant: num
 const smooth = (xs: number[], w = 7) => xs.map((_, i) => { const s = xs.slice(Math.max(0, i - w + 1), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; });
 /** A4 (D27 rates): 1 water's harvest = 4 coins = 1 note = 0.8 honey (sell/notes/honey per water in data.ts). "we" = water-equivalent. */
 export const WE = [1 / 4, 1 / 0.8, 1];
-export function baseline(p: Profile, policy = 'planner'): Base {
-  const r = run({ ...defaultConfig(p, POLICIES[policy]), ...BEST });
+export function baseline(p: Profile, policy = 'planner', extra: Partial<Config> = {}): Base {
+  const r = run({ ...defaultConfig(p, POLICIES[policy]), ...BEST, ...extra });
   const D = r.daily.slice(0, 121);
   return {
     r, cropWe: smooth(D.map((x) => x.earnedCoins * WE[0] + x.earnedNotes * WE[2] + (x.honeyFlowers + x.honeyVerge) * WE[1])),
@@ -107,10 +110,12 @@ export interface Out {
   droughtDays: [number, number, number]; // longest garden-wide run (days 14-120) without a gift of each currency
   seeds: { dropped: number; blocked: number; added: number; used: number; fullShare: number; coinsSaved: number; seedSpend: number; perDay: number; plantPerDay: number };
   friendPlotDays: number; incomeVsNever: number;
-  friendGiftWe: number; motherGiftWe: number; displacedWe: number; // realised friend ratio = friendGiftWe / displacedWe // total value (crops + gifts) vs the never-befriend baseline
+  friendGiftWe: number; motherGiftWe: number; displacedWe: number;
+  mothersByDay: number[]; // mothers that exist at the end of each day (water-independent: graduation is by time) // realised friend ratio = friendGiftWe / displacedWe // total value (crops + gifts) vs the never-befriend baseline
 }
 
-export function simulate(b: Base, prof: Profile, pol: Befriend, bp: BP = BP0, seed = 1, seedCtl: Partial<BP> = {}): Out {
+/** drinkByDay: drinking mothers per day from a D29 run that already charged upkeep to the well (bplus-water); then no A9 loss is charged here. */
+export function simulate(b: Base, prof: Profile, pol: Befriend, bp: BP = BP0, seed = 1, seedCtl: Partial<BP> = {}, drinkByDay?: number[]): Out {
   const q = { ...bp, ...seedCtl };
   const R = rng(seed * 104729 + prof.perDay * 31 + pol.length);
   const days = 120, H = days * 24;
@@ -123,13 +128,13 @@ export function simulate(b: Base, prof: Profile, pol: Befriend, bp: BP = BP0, se
   // portion value (we): 0.6 x crop value per plot-hour x gift interval / 3 portions
   const cpph = (d: number) => b.cropWe[d] / 24 / b.plots[d];
   const ref = (() => { let s = 0; for (let d = 7; d <= 21; d++) s += cpph(d); return s / 15; })(); // regular-independent: own profile; fixed uses REF_FIXED
-  const portion = (d: number) => (q.portionScaled ? cpph(d) : REF_FIXED ?? ref) * q.friendRatio * q.giftEveryH / 3;
+  const portion = (d: number) => (q.portionScaled ? cpph(d) : REF_FIXED ?? ref) * q.friendRatio * q.giftEveryH / q.basePortions;
   const plants: Plantf[] = []; let nid = 0; const befriended = new Set<string>();
   const o: Out = { motherDay: [null, null, null], mothersAt: {}, giftShare: {}, cropLossUpkeep: {}, shortDays: [0, 0], portions: [0, 0, 0], gifts: 0, giftsByCur: [0, 0, 0],
-    droughtDays: [0, 0, 0], seeds: { dropped: 0, blocked: 0, added: 0, used: 0, fullShare: 0, coinsSaved: 0, seedSpend: 0, perDay: 0, plantPerDay: 0 }, friendPlotDays: 0, incomeVsNever: 0, friendGiftWe: 0, motherGiftWe: 0, displacedWe: 0 };
+    droughtDays: [0, 0, 0], seeds: { dropped: 0, blocked: 0, added: 0, used: 0, fullShare: 0, coinsSaved: 0, seedSpend: 0, perDay: 0, plantPerDay: 0 }, friendPlotDays: 0, incomeVsNever: 0, friendGiftWe: 0, motherGiftWe: 0, displacedWe: 0, mothersByDay: [] };
   const cropDay = new Array(days).fill(0), giftDay = new Array(days).fill(0), lossDay = new Array(days).fill(0), baseDay = new Array(days).fill(0);
   const lastCur = [0, 0, 0]; let pouchFullH = 0, pouchH = 0, mothersN = 0;
-  const drinkCap = (d: number, guard: number) => Math.floor((b.rate[d] * (1 - guard)) / q.upkeep);
+  const drinkCap = (d: number, guard: number) => (drinkByDay ? drinkByDay[d] : Math.floor((b.rate[d] * (1 - guard)) / q.upkeep));
   for (let h = 0; h < H; h++) {
     const d = Math.floor(h / 24);
     const friends = plants.filter((x) => !x.mother), mothers = plants.filter((x) => x.mother);
@@ -155,7 +160,8 @@ export function simulate(b: Base, prof: Profile, pol: Befriend, bp: BP = BP0, se
       const used = b.rate[d] * 24 - b.spill[d];
       const wePerWater = used > 0 ? b.cropWe[d] / used : 0;
       const drinkW = drinking.length * q.upkeep * 24;
-      lossDay[d] = Math.max(0, drinkW - b.spill[d]) * wePerWater;
+      lossDay[d] = drinkByDay ? 0 : Math.max(0, drinkW - b.spill[d]) * wePerWater;
+      o.mothersByDay[d] = mothers.length;
       if (d >= 30) {
         if (drinkW > b.spill[d]) o.shortDays[0]++;
         if (Math.min(mothers.length, drinkCap(d, 0)) * q.upkeep * 24 > b.spill[d]) o.shortDays[1]++;
@@ -169,7 +175,7 @@ export function simulate(b: Base, prof: Profile, pol: Befriend, bp: BP = BP0, se
         const pet = x.mother ? 0 : x.petals;
         const od = odds(x.pers, pet, q);
         const u = R(); const c: Cur = u < od[0] ? 0 : u < od[0] + od[1] ? 1 : 2;
-        const portions = 3 + nPetals(pet);
+        const portions = q.basePortions + nPetals(pet);
         o.gifts++; o.giftsByCur[c]++; o.portions[c] += portions; giftDay[d] += portions * portion(d); if (x.mother) o.motherGiftWe += portions * portion(d); else o.friendGiftWe += portions * portion(d);
         if (d >= 14) { o.droughtDays[c] = Math.max(o.droughtDays[c], h / 24 - lastCur[c]); }
         lastCur[c] = h / 24;
@@ -261,6 +267,8 @@ export function drought(p: number, gifts: number, trials: number, seed: number) 
 export { PNAMES, nPetals };
 
 // ================================================================ runner
+if (process.argv[1]?.endsWith('bplus.ts')) main();
+function main() {
 const t0 = Date.now();
 const f0 = (x: number | null) => (x === null ? '—' : Math.round(x).toString());
 const f1 = (x: number | null) => (x === null ? '—' : x.toFixed(1));
@@ -364,3 +372,4 @@ const sens: [string, BP][] = [['as drafted', BP0], ['upkeep 24', { ...BP0, upkee
 console.log('| setting | mothers d60 (drinking) | gift share d60 | income vs never | pouch full |'); console.log('|---|---|---|---|---|');
 for (const [n, bp] of sens) { const o = simulate(bases[1], PROFILES[1], 'quarter', bp, 1); console.log(`| ${n} | ${o.mothersAt[60][0]} (${o.mothersAt[60][1]}) | ${pc(o.giftShare[60])} | ${o.incomeVsNever.toFixed(2)} | ${pc(o.seeds.fullShare)} |`); }
 console.log(`\nRuntime ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}

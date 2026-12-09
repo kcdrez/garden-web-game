@@ -73,6 +73,12 @@ export interface Config {
   hiveMin: number | null;
   /** What-if: wildflower verge jar cap in hours per level (as drafted 6). */
   vergeJarHours: number;
+  /** B+ water (2026-12-09, design/sim/2026-12-09-bplus-water.md): mothers drink a flat upkeep from the well's flow before
+   *  it reaches storage; the newest nap when the rule's allowance is short. guard = share of flow kept for planting, or
+   *  'yesterday' = mothers may use only the flow planting didn't use yesterday. count(day) = mothers that exist. */
+  mothers?: { count: (day: number) => number; upkeep: number; guard: number | 'yesterday' };
+  /** What-if: well knob levels above `from` give `shaft` x the drafted rate step (deep shaft) and `store` x the storage step (wide mouth). */
+  wellBoost?: { from: number; shaft: number; store: number };
 }
 export const defaultConfig = (profile: Profile, policy: Policy): Config => ({
   profile, policy, days: 90, seed: 1, sessionMin: 5, jitterMin: 20, field17: true, seedHeadMult: 1, seedHoneyCost: 0,
@@ -129,7 +135,9 @@ export interface Result {
   daily: { coins: number; honey: number; notes: number; honeyFlowers: number; honeyVerge: number; earnedCoins: number; earnedNotes: number; flowerPlantings: number; plots: number; water: number; emptyPlotMin: number; plotMin: number;
     routeCoins: number; routeHoney: number; routeNotes: number; sinkCoins: number; sinkHoney: number; sinkNotes: number;
     /** B+ sim (2026-12-09): plantings, coins spent on shop seeds, well flow per hour at day end, water spilled (well and pond full). */
-    plantings: number; seedCoins: number; wellRate: number; wellCap: number; spilled: number; scoops: number }[];
+    plantings: number; seedCoins: number; wellRate: number; wellCap: number; spilled: number; scoops: number;
+    /** B+ water: water spent on planting, drunk by mothers, drinking mothers at day end, check-ins that left a plot empty for lack of water. */
+    plantWater: number; drunk: number; drinking: number; waterShortVisits: number }[];
   checkins: { total: number; nothing: number; slotFreeUnaffordable: number; withNew: number; allThree: number }[]; // per day
   /** When each non-starting plant was unlocked. */
   unlockTimes: number[];
@@ -182,6 +190,7 @@ export function run(cfg: Config): Result {
   const steps: Record<string, number> = {}; for (const s of SEED_TRACK) steps[s.plant] = 0;
   const seedingNow = new Set<string>();
   let firstPumpkin = false, firstHoney = false;
+  let nowT = T0;
 
   // records
   const res: Result = {
@@ -195,7 +204,7 @@ export function run(cfg: Config): Result {
   res.totalSteps = totalSteps;
   let learned = 0;
   const dayRec = (d: number) => {
-    while (res.daily.length <= d) res.daily.push({ coins: 0, honey: 0, notes: 0, honeyFlowers: 0, honeyVerge: 0, earnedCoins: 0, earnedNotes: 0, flowerPlantings: 0, plots: 0, water: 0, emptyPlotMin: 0, plotMin: 0, routeCoins: 0, routeHoney: 0, routeNotes: 0, sinkCoins: 0, sinkHoney: 0, sinkNotes: 0, plantings: 0, seedCoins: 0, wellRate: 0, wellCap: 0, spilled: 0, scoops: 0 });
+    while (res.daily.length <= d) res.daily.push({ coins: 0, honey: 0, notes: 0, honeyFlowers: 0, honeyVerge: 0, earnedCoins: 0, earnedNotes: 0, flowerPlantings: 0, plots: 0, water: 0, emptyPlotMin: 0, plotMin: 0, routeCoins: 0, routeHoney: 0, routeNotes: 0, sinkCoins: 0, sinkHoney: 0, sinkNotes: 0, plantings: 0, seedCoins: 0, wellRate: 0, wellCap: 0, spilled: 0, scoops: 0, plantWater: 0, drunk: 0, drinking: 0, waterShortVisits: 0 });
     while (res.idle.build.length <= d) { res.idle.build.push({}); res.idle.research.push({}); res.checkins.push({ total: 0, nothing: 0, slotFreeUnaffordable: 0, withNew: 0, allThree: 0 }); }
     return res.daily[d];
   };
@@ -219,8 +228,9 @@ export function run(cfg: Config): Result {
   const categoryOpen = (c: Category | null) => !c || MILESTONES.every((m) => m.opens !== c || milestoneOpen(m.id));
   const well = () => {
     const ss = SLOW_SPRING[bl.slow_spring];
-    const rate = ss[1] + 3 * bl.deep_shaft;
-    return { cap: 160 + 40 * bl.wide_mouth, pondCap: 20 * bl.overflow_pond, interval: ss[0], rate, batch: Math.round((rate * ss[0]) / 60) };
+    const wb = cfg.wellBoost, step = (L: number, per: number, x: number) => (wb ? per * Math.min(L, wb.from) + per * x * Math.max(0, L - wb.from) : per * L);
+    const rate = ss[1] + step(bl.deep_shaft, 3, wb?.shaft ?? 1);
+    return { cap: 160 + step(bl.wide_mouth, 40, wb?.store ?? 1), pondCap: 20 * bl.overflow_pond, interval: ss[0], rate, batch: Math.round((rate * ss[0]) / 60) };
   };
   const workers = () => bl.frames + 1;
   const boxes = () => 5 + bl.boxes;
@@ -570,7 +580,15 @@ export function run(cfg: Config): Result {
       if (ev > to) break;
       if (nextBatchAt === ev) {
         const w = well();
-        water += w.batch;
+        let batch = w.batch;
+        if (cfg.mothers) {
+          const m = cfg.mothers, dd = Math.max(0, dayOf(ev)), rec = dayRec(dd);
+          const allow = m.guard === 'yesterday' ? Math.max(0, w.rate - (dd > 0 ? dayRec(dd - 1).plantWater / 24 : w.rate)) : w.rate * (1 - m.guard);
+          const drinking = Math.min(m.count(dd), Math.floor(allow / m.upkeep + 1e-9));
+          const take = Math.min(batch, (drinking * m.upkeep * w.interval) / 60);
+          batch -= take; rec.drunk += take; rec.drinking = drinking;
+        }
+        water += batch;
         if (water > w.cap) { const over = pond + water - w.cap; pond = Math.min(w.pondCap, over); dayRec(Math.max(0, dayOf(ev))).spilled += over - pond; water = w.cap; }
         nextBatchAt += w.interval;
       }
@@ -645,7 +663,7 @@ export function run(cfg: Config): Result {
     }
     slot[key] = null;
   };
-  const spendWater = (w: number) => { const a = Math.min(water, w); water -= a; pond -= w - a; };
+  const spendWater = (w: number) => { const a = Math.min(water, w); water -= a; pond -= w - a; dayRec(Math.max(0, dayOf(nowT))).plantWater += w; };
   const makeCrop = (o: Opt, t: number, intent: boolean, growMult: number, yieldMult: number, hiveMult = 1): Crop => ({
     plant: o.plant, trick: o.trick, readyAt: t + (o.plant.kind === 'fruit' ? (o.plant.grow_s / 60) * Math.max(FLOORS.grow, 1 + lvlPct('quick_roots')) : o.grow * growMult),
     growMin: o.grow * growMult, coins: o.coins * yieldMult, honey: o.honey * yieldMult, notes: o.notes * yieldMult, hiveMult,
@@ -676,6 +694,7 @@ export function run(cfg: Config): Result {
   };
 
   const act = (t: number) => {
+    nowT = t;
     const d = dayRec(Math.max(0, dayOf(t)));
     if (verge > 0) { honey += verge; credit(dayOf(t), 'honeyVerge', verge); verge = 0; }
     // herb pots: go to seed when a step is open (costs nothing but the help pauses? ASSUMPTION: help continues)
@@ -691,6 +710,10 @@ export function run(cfg: Config): Result {
       harvest(c, t, pl, key);
     }
     plantAll(t);
+    if (sessionStart.has(t) && plots.some((p) => !p.main)) { // a plot left empty: is it for lack of water? (cheapest-water option affordable on coins)
+      const opts = [...unlocked].map((id) => plantById.get(id)!).filter((p) => p.kind !== 'herb' && p.kind !== 'fruit').flatMap(options);
+      if (opts.some((o) => coins >= o.seedCost) && !opts.some((o) => coins >= o.seedCost && water + pond >= o.water)) d.waterShortVisits++;
+    }
     // builder and research
     if (!slot.build) startSlot('build', t);
     if (!slot.research) startSlot('research', t);
