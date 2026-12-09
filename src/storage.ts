@@ -16,9 +16,17 @@ export function loadGame(now: number): GameState {
 }
 
 export function saveGame(state: GameState): void {
-  localStorage.setItem(KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    // storage unavailable (private mode, sandboxed preview): play on without saving
+  }
 }
 
 export function clearGame(): void {
-  localStorage.removeItem(KEY);
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // storage unavailable: nothing to clear
+  }
 }
