@@ -1,19 +1,40 @@
-import type { PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
-import type { Tab } from '../uiState';
+import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
+import type { GameState, Result } from '../../game/state';
+import type { Tab, UiState } from '../uiState';
+
+/** Run a game rule now; on success keep (and save) the new state and toast `success`. */
+export type Apply = (run: (g: GameState, t: number) => Result, success: string) => boolean;
+
+/** What every action module works with. Rebuilt each render, so it's never stale. */
+export interface ActionContext {
+  game: GameState;
+  ui: UiState;
+  pace: BPlusPace;
+  apply: Apply;
+  patchUi(p: Partial<UiState>): void;
+}
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export interface Actions {
+export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions;
+
+export interface GardenActions {
   selectSeed(id: PlantId): void;
   setKind(kind: PlantKind): void;
   plant(plot: number): void;
   harvest(plot: number, use: 'sell' | 'bees' | 'notes'): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
+}
+
+export interface PotActions {
   placePot(corner: number): void;
   tapPot(corner: number): void;
   pickHerb(use: 'sell' | 'notes'): void;
   removeHerb(): void;
   closePot(): void;
+}
+
+export interface FriendActions {
   letItStay(plot: number): void;
   /** Tap a friend: her card shows under the garden (tap again or ✕ to close). */
   selectFriend(plot: number | null): void;
@@ -21,12 +42,18 @@ export interface Actions {
   fillPetal(plot: number, petal: PetalId): void;
   /** A ready friend leaves her plot for the mother garden. */
   graduate(plot: number): void;
+}
+
+export interface MotherActions {
   /** Collect a mother's ripe gift (index in the mother garden). */
   collectMotherGift(index: number): void;
   /** 🌙 Rest a mother (she stops drinking; her gift waits). */
   restMother(index: number): void;
   /** 💧 Wake a resting mother; with every seat taken, `restInstead` rests in her place. */
   wakeMother(index: number, restInstead?: number): void;
+}
+
+export interface PanelActions {
   buy(id: PlantId): void;
   returnSeed(id: PlantId): void;
   research(id: ResearchId): void;

@@ -1,0 +1,21 @@
+import { collectMotherGift, motherGiftStatus } from '../../game/mothers';
+import { restMother, wakeMother } from '../../game/restSwitch';
+import { gameNow } from '../../clock';
+import { giftMessage, wakeMessage } from './messages';
+import type { ActionContext, MotherActions } from './types';
+
+export function motherActions({ game, pace, apply }: ActionContext): MotherActions {
+  const nameOf = (index: number | undefined) => (index === undefined ? undefined : game.mothers?.[index]?.name);
+  return {
+    collectMotherGift: (index) => {
+      const m = game.mothers?.[index];
+      const gift = m ? motherGiftStatus(m, gameNow()) : null;
+      apply((g, t) => collectMotherGift(g, index, t, pace), giftMessage(gift, m?.name ?? ''));
+    },
+    restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting.`),
+    wakeMother: (index, restInstead) => {
+      const message = wakeMessage(nameOf(index) ?? '', nameOf(restInstead));
+      apply((g, t) => wakeMother(g, index, t, restInstead), message);
+    },
+  };
+}

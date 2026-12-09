@@ -1,0 +1,36 @@
+import { PLANTS } from '../../game/content';
+import { pickHerb, placePot, plantHerb, removeHerb } from '../../game/pots';
+import { gameNow } from '../../clock';
+import { seedComesBack } from './gardenActions';
+import { digUpHerbQuestion, harvestMessage } from './messages';
+import type { ActionContext, PotActions } from './types';
+
+export function potActions({ game, ui, apply, patchUi }: ActionContext): PotActions {
+  return {
+    placePot: (corner) => {
+      if (apply((g, t) => placePot(g, corner, t), 'Placed a pot.')) patchUi({ selectedPot: corner });
+    },
+    tapPot: (corner) => {
+      const pot = game.pots[corner];
+      // An empty pot plants the selected herb; otherwise tapping selects the pot (its buttons show under the garden).
+      const plantsHere = pot && !pot.herb && PLANTS[ui.selectedSeed].kind === 'herb';
+      if (plantsHere) apply((g, t) => plantHerb(g, corner, ui.selectedSeed, t), '');
+      patchUi({ selectedPot: ui.selectedPot === corner && pot?.herb ? null : corner, selectedFriend: null });
+    },
+    pickHerb: (use) => {
+      const corner = ui.selectedPot;
+      if (corner === null) return;
+      const herb = game.pots[corner]?.herb;
+      apply((g, t) => pickHerb(g, corner, t, use), herb ? harvestMessage(herb.plant, use) : '');
+    },
+    removeHerb: () => {
+      const corner = ui.selectedPot;
+      const herb = corner === null ? null : game.pots[corner]?.herb;
+      if (corner === null || !herb) return;
+      const name = PLANTS[herb.plant].name;
+      if (!confirm(digUpHerbQuestion(name, seedComesBack(herb, gameNow())))) return;
+      apply((g, t) => removeHerb(g, corner, t), `Dug up the ${name}.`);
+    },
+    closePot: () => patchUi({ selectedPot: null }),
+  };
+}
