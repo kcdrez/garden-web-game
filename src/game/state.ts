@@ -39,7 +39,7 @@ export interface Pot {
 }
 
 export interface GameState {
-  version: 15;
+  version: 16;
   coins: number;
   honey: number;
   /** 📖 Notes: harvests put into the Almanac (research currency with honey). */
@@ -75,7 +75,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 15,
+    version: 16,
     coins: START.coins,
     honey: 0,
     notes: 0,

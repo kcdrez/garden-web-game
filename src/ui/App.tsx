@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { PLANTS, PLANT_IDS, researchName, type PlantId, type PlantKind, type ResearchId } from '../game/content';
+import { BPLUS_PACE_CHOICES, PLANTS, PLANT_IDS, researchName, type BPlusPace, type BPlusTimer, type PlantId, type PlantKind, type ResearchId } from '../game/content';
 import {
   buildHive, buyAndPlant, buySeed, harvest, harvestValue, notesValue, wellBatch, pickHerb, placePot, plantHerb, plotStatus,
   removeHerb, removePlant, seedUnlocked, sellSeed, settle, startResearch, unlockPlot, upgradeWell, waterAt,
   type GameState, type Result,
 } from '../game/state';
 import { gameNow, getSpeed, resetClock, setSpeed, skip } from '../clock';
-import { clearGame, loadGame, saveGame } from '../storage';
+import { clearGame, loadGame, loadPace, saveGame, savePace } from '../storage';
 import { formatDuration } from './format';
 import { Garden } from './Garden';
 import { Panels, type Tab } from './Panels';
@@ -54,6 +54,8 @@ export function App() {
   }));
   const [devOpen, setDevOpen] = useState(() => localStorage.getItem('garden.devOpen') === '1');
   const [speed, setSpeedUi] = useState(getSpeed);
+  // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
+  const [pace, setPace] = useState<BPlusPace>(loadPace);
   const [toast, setToast] = useState<Toast | null>(null);
   const [splashUntil, setSplashUntil] = useState(0);
   const lastWater = useRef<number | null>(null);
@@ -182,6 +184,11 @@ export function App() {
     localStorage.setItem('garden.devOpen', devOpen ? '0' : '1');
     setDevOpen(!devOpen);
   };
+  const changePace = (timer: BPlusTimer, divisor: number) => {
+    const p = { ...pace, [timer]: divisor };
+    setPace(p);
+    savePace(p);
+  };
   const give = (coins: number, honey: number) => {
     const g = { ...game, coins: game.coins + coins, honey: game.honey + honey };
     setGame(g);
@@ -232,10 +239,19 @@ export function App() {
             </div>
             <div className="dev-row">
               <span className="muted">Skip</span>
-              {([[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h']] as const).map(([ms, l]) => (
+              {([[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const).map(([ms, l]) => (
                 <button key={ms} data-action="skip" data-ms={ms} onClick={() => { skip(ms); setNow(gameNow()); }}>+{l}</button>
               ))}
             </div>
+            {/* B+ test pace: each kind of B+ timer runs at design time ÷ this. */}
+            {([['friendStages', 'Stages'], ['gifts', 'Gifts'], ['pairing', 'Pairing'], ['motherUpkeep', 'Upkeep']] as const).map(([timer, label]) => (
+              <div key={timer} className="dev-row">
+                <span className="muted">{label}</span>
+                {BPLUS_PACE_CHOICES.map((d) => (
+                  <button key={d} className={pace[timer] === d ? 'selected' : ''} data-action="pace" data-timer={timer} data-divisor={d} onClick={() => changePace(timer, d)}>÷{d}</button>
+                ))}
+              </div>
+            ))}
             <div className="dev-row">
               <span className="muted">Give</span>
               <button data-action="give" data-coins="5" onClick={() => give(5, 0)}>+5 🪙</button>
