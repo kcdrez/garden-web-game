@@ -71,3 +71,12 @@ Only then change the tree's numbers.
 
 ## Decision
 Pending.
+
+## KC's answers (2026-12-09)
+1. **Spread (D19 for the whole game):** seems right, but negotiable; no strong preference. Use it
+   as the sim's target band for now.
+2. **One-deep "up next" queue:** on the table, but it's powerful (OGame puts it behind a paywall;
+   we don't have to). It must be **very precise and intentional** before it's adopted.
+3. **Currencies:** all three (🪙 coins, 🍯 honey, 📖 notes) should stay relevant for the whole game.
+   Tapering now is fine, but they must matter in the end game too. Placeholder mechanics may be
+   needed soon to answer this.
