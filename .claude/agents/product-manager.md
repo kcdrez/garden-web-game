@@ -74,6 +74,14 @@ judge fun.
 2. **The backlog: `design/backlog.md`.** Four lists: **Now**, **Next session**, **Stretch** and
    **Rejected** (with the reason). Each item gets one line and a link to its proposal or decision.
    Create the file the first time you need it.
+3. **The bug list: `design/bugs.md`.** The tester adds bugs under **New**, with impact and
+   frequency. You triage them: set the priority (Now / Next session / Stretch / Won't fix, with the
+   reason), say which agent fixes each one (developer, UI designer or game designer), and move
+   it to **Fixed** once it's verified. Create the file if the tester hasn't yet.
+
+## When the tester runs
+The tester runs once per **finished** feature, not during iteration. Call it when the developer is
+done, the UI designer has spot-checked the screens, and you're satisfied the feature is complete.
 
 ## Stay in your lane
 Don't edit code, `src/theme.css`, `design/brainstorm.md` (KC's own words) or the proposal files

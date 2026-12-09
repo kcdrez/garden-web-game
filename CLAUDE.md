@@ -34,14 +34,17 @@ Project subagents live in `.claude/agents/`. KC directs; the main session coordi
 - `developer`: full-stack, builds approved work lean (SRP, standard naming), follows the style guide
   exactly, leaves room for known future features, raises tradeoffs/refactors/scope creep to the PM;
   writes unit tests, runs checks (doesn't commit)
-- `tester`: runs checks and plays the game in a headless browser; reports bugs and confusion
+- `tester`: owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
+  style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
+  the PM to triage. Runs only once a feature is complete and signed off
 
 Who owns what: game designer = what the player does; UI designer = how it looks and moves;
 PM = how the whole experience feels, and what's in scope. PM calls are logged "KC can override";
 core direction and monetization go to KC.
 
 Typical flow: game-designer / ui-designer propose → PM scopes, KC decides → PM records →
-developer builds → tester checks → main session commits. Edit the agent files as we learn.
+developer builds → UI designer spot-checks → PM signs off → tester runs one full pass → PM triages
+bugs → main session commits. Edit the agent files as we learn.
 
 ## KC's preferences (learned on Arena / Chocolatier / Garden)
 - **Find the fun first.** Build a small playable slice and feel the loop before balancing numbers.
