@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { settle } from '../game/settle';
 import type { GameState } from '../game/state';
 import { gameNow, resetClock } from '../clock';
+import type { DevGift } from './dev/DevPanel';
 import { clearGame, loadGame, saveGame } from '../storage';
 import type { Apply } from './actions/types';
 import type { Say } from './useToast';
@@ -39,7 +40,8 @@ export function useGame(say: Say) {
   };
 
   /** Dev: add coins and honey. */
-  const give = (coins: number, honey: number) => keep({ ...game, coins: game.coins + coins, honey: game.honey + honey });
+  const give = ({ coins = 0, honey = 0, notes = 0 }: DevGift) =>
+    keep({ ...game, coins: game.coins + coins, honey: game.honey + honey, notes: game.notes + notes });
 
   /** Dev: erase the save and start over (after asking). Returns whether it did. */
   const reset = () => {

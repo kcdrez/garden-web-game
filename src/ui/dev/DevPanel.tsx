@@ -7,10 +7,13 @@ const SPEEDS = [1, 60, 600];
 const SKIPS = [[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const;
 const PACE_TIMERS = [['friendStages', 'Stages'], ['gifts', 'Gifts'], ['pairing', 'Pairing'], ['motherUpkeep', 'Upkeep']] as const;
 
+/** What the dev Give row adds; missing currencies add nothing. */
+export type DevGift = Partial<Record<'coins' | 'honey' | 'notes', number>>;
+
 type DevProps = {
   pace: BPlusPace;
   onPace(pace: BPlusPace): void;
-  onGive(coins: number, honey: number): void;
+  onGive(gift: DevGift): void;
   onReset(): void;
   /** The game clock moved (speed or skip): redraw now. */
   onClock(): void;
@@ -95,10 +98,12 @@ function GiveRow({ onGive }: Pick<DevProps, 'onGive'>) {
   return (
     <div className="dev-row">
       <span className="muted">Give</span>
-      <button data-action="give" data-coins="5" onClick={() => onGive(5, 0)}>+5 🪙</button>
-      <button data-action="give" data-coins="50" onClick={() => onGive(50, 0)}>+50 🪙</button>
-      <button data-action="give" data-honey="5" onClick={() => onGive(0, 5)}>+5 🍯</button>
-      <button data-action="give" data-honey="50" onClick={() => onGive(0, 50)}>+50 🍯</button>
+      <button data-action="give" data-coins="5" onClick={() => onGive({ coins: 5 })}>+5 🪙</button>
+      <button data-action="give" data-coins="50" onClick={() => onGive({ coins: 50 })}>+50 🪙</button>
+      <button data-action="give" data-honey="5" onClick={() => onGive({ honey: 5 })}>+5 🍯</button>
+      <button data-action="give" data-honey="50" onClick={() => onGive({ honey: 50 })}>+50 🍯</button>
+      <button data-action="give" data-notes="5" onClick={() => onGive({ notes: 5 })}>+5 📖</button>
+      <button data-action="give" data-notes="50" onClick={() => onGive({ notes: 50 })}>+50 📖</button>
     </div>
   );
 }
