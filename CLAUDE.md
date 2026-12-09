@@ -21,6 +21,17 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 - Run: `npm install`, then `npm run dev` (http://localhost:5173). `npm test` runs the rule tests.
 - Create other folders only when needed.
 
+## Agent team (experiment, started 2026-12-09)
+Project subagents live in `.claude/agents/`. KC directs; the main session coordinates and commits.
+- `game-designer`: design options with a recommendation (proposes, never decides)
+- `ui-designer`: screen and interaction critiques and proposals (no code)
+- `product-manager`: records decisions and questions in `design/open-questions.md`, plans slices
+- `developer`: builds approved changes, runs typecheck and tests (doesn't commit)
+- `tester`: runs checks and plays the game in a headless browser; reports bugs and confusion
+
+Typical flow: game-designer / ui-designer propose → KC decides → product-manager records →
+developer builds → tester checks → main session commits. Edit the agent files as we learn.
+
 ## KC's preferences (learned on Arena / Chocolatier / Garden)
 - **Find the fun first.** Build a small playable slice and feel the loop before balancing numbers.
   Use simulation or analytics only to answer a specific question play raises. (Lesson from the
