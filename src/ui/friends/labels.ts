@@ -3,7 +3,7 @@
 import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency, type PlantId } from '../../game/content';
 import type { Friend, FriendStage } from '../../game/friends';
 import type { WellMothers } from '../../game/wellMothers';
-import { CURRENCY_EMOJI, formatDuration } from '../format';
+import { CURRENCY_EMOJI } from '../format';
 
 /** What a ready friend says. */
 export const READY_LINE = '“I think I’m ready.”';
@@ -12,25 +12,22 @@ export const READY_LINE = '“I think I’m ready.”';
 export const NEXT_STEP_TEXT =
   'She can move to the mother garden. She keeps giving gifts there while she drinks, and frees this plot.';
 
-/** Her stage in words: the short form, or with the time to the next one (More info). */
-export function stageText(stage: FriendStage, long: boolean): string {
-  switch (stage.kind) {
-    case 'friend':
-      return long ? `Friend · grows up in ${formatDuration(stage.grownInMs)}` : 'Friend';
-    case 'grown':
-      return long ? `Grown · ready to be a mother in ${formatDuration(stage.readyInMs)}` : 'Grown';
-    case 'ready':
-      return long ? 'Grown · ready to be a mother' : 'Grown';
-  }
-}
+/** Her stage in a word. */
+export const stageText = (stage: FriendStage): string => (stage.kind === 'friend' ? 'Friend' : 'Grown');
 
 /** Under her name in her details: `Eager radish · Friend`. */
 export const friendSubline = (friend: Friend, plant: PlantId, stage: FriendStage): string =>
-  `${PERSONALITIES[friend.personality].name} ${PLANTS[plant].name.toLowerCase()} · ${stageText(stage, false)}`;
+  `${PERSONALITIES[friend.personality].name} ${PLANTS[plant].name.toLowerCase()} · ${stageText(stage)}`;
 
-/** More info's last line: `Eager: grows faster · Friend · grows up in 3m`. */
-export const perkAndStageText = (friend: Friend, stage: FriendStage): string =>
-  `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk} · ${stageText(stage, true)}`;
+/** More info's last line: `Eager: grows faster`. */
+export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk}`;
+
+/** Her next stage on the front of her details (KC #22): `Grows up in` / `12m 25s`, or null once she's ready. */
+export function nextStageRow(stage: FriendStage): { label: string; ms: number } | null {
+  if (stage.kind === 'friend') return { label: 'Grows up in', ms: stage.grownInMs };
+  if (stage.kind === 'grown') return { label: 'Ready to be a mother in', ms: stage.readyInMs };
+  return null;
+}
 
 /** Graduate's subline: where she goes, and how many mothers drink there now. */
 export const graduateSubline = (w: WellMothers | null): string =>

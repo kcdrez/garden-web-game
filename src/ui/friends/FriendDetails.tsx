@@ -9,11 +9,12 @@ import { PlantFace } from '../PlantFace';
 import { GiftDetailsView } from './GiftDetailsView';
 import { NextStep } from './NextStep';
 import { PetalBox } from './PetalBox';
-import { friendSubline, perkAndStageText, READY_LINE } from './labels';
+import { friendSubline, perkText, READY_LINE } from './labels';
+import { NextStage } from './NextStage';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
-/** A friend's details (popover beside her plot): her gift, her petal, her next step once ready, and More info. */
+/** A friend's details (popover beside her plot): her next stage or step, her gift, her petal, and More info. */
 export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
   const plot = s.plots[index];
   const friend = plot?.friend;
@@ -28,12 +29,13 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
       <div className="details-body">
         {stage.kind === 'ready' && <p className="say" data-role="stage" data-stage="ready">{READY_LINE}</p>}
         {stage.kind === 'ready' && <NextStep {...her} />}
+        <NextStage stage={stage} />
         <GiftBox gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} onCollect={() => actions.collectGift(index)}
           data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
         <PetalBox {...her} friend={friend} />
         <MoreInfo action="friend-details" role="gift-details">
           <GiftDetailsView d={giftDetails(friend)} />
-          <span>{perkAndStageText(friend, stage)}</span>
+          <span>{perkText(friend)}</span>
         </MoreInfo>
       </div>
     </>
