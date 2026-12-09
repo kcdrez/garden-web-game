@@ -11,6 +11,84 @@
 **KC's direction:** OGame is "an inspiration, not a definition" (#24). Keep the timers, the one builder slot, the no-punishment promise (D27), and research that unlocks things (D21, D26).
 
 ---
+## Follow-up 2 (2026-12-09): sizing and non-plant upgrades
+*KC's input is recorded in Discussion. Every number here is a rough estimate, not tuning.*
+
+### 1. Sizing: how many seedings fill a couple of months?
+- **What I assumed about play:** a regular player checks in 3–5 times a day. A seeding decision feels meaningful about every 2nd–3rd check-in (see the earlier pushback), so about **1.5–2 per day**.
+- **Over ~60 days, that's ~90–120 seedings.** D27 slows things down, so the pace drops: ~3 a day in week 1, ~1.5 in weeks 2–4, ~1 in month 2.
+- **How much track that needs:** about **80–100 steps** across the whole roster.
+- **What a linear track gives:** the roster is ~37 plants (8 flowers, 18 veggies, 6 fruits, 5 herbs). If ~25 of them get 3 steps and the rest get 1–2, that's **~85–95 steps. It fits without forks.**
+  - Week 1: ~10 quick plants, ~25 steps.
+  - Weeks 2–4: ~12 check-in and long plants, ~35 steps.
+  - Month 2: overnight plants, fruits and prestige plants, ~30 steps.
+- **The real risk is quick plants, not the step count.** A 20s sunflower could climb its whole track on day 1. Fix: seed heads get longer at each step for *every* plant, and the last step is always at least an overnight head. Long plants stretch the track on their own.
+- **Honest point:** forks don't add length. They add *divergence* between gardens. A linear track is cheaper to write (no sidegrade pairs to balance), and the "which plant gets a plot" choice still exists. Forks can be added later at single steps without a rebuild.
+
+**Option 1, made linear: Relative → Trick → Heirloom**
+- **Step 1, Relative:** a new plant (carrot → peas and beans; sunflower → clover).
+- **Step 2, Trick:** a new way to plant or use *this* plant, picked when you plant it, not a passive effect. For example, a cucumber planted on the fence climbs it and leaves its plot free. `[PLACEHOLDER: trick list]`
+- **Step 3, Heirloom:** a ribbon on the packet and a showy look, plus seed saving. This is pride, not power. A weak spot to say out loud: some players will skip it. That's fine, because nothing is gated behind it.
+
+**Keeping "seed it N times" from becoming a counter chore**
+- One seeding = one step. No step ever needs repeat seedings.
+- The packet shows only *what the next seeding gives*, never "2/3" or a progress bar.
+- Each step is a different *kind* of thing, so it reads as "next time: peas", not "1 more to go".
+- Nothing in the core loop waits on a track. Skipping a plant costs nothing.
+
+### 2. Rehoming the well, plots and hive
+**A reframe that helps:** under D21, plots 7–12, bigger batches and a roomier hive were always "numbers go up". So they belong to *buildings*. Putting them in plant lessons broke D21 as much as it broke the theme. **KC's instinct is right.**
+
+**Option I: The yard builds itself (plain builds, with forks)**
+- **How it plays:** each structure has its own row in the shared builder slot.
+  - Its next upgrade appears when the previous one finishes, shown on the thing itself.
+  - A few rows **fork**:
+    - Well: *Wide* (holds more, for players who leave) or *Deep* (bigger, rarer batches, D27's lever).
+    - Hive: *Roomy* or *Busy*, as before.
+  - Plots 7–12: a "Clear the field" build on the fence.
+- **Costs:** coins pay for everything. Honey also pays for hive and Deep-well builds, so honey keeps two jobs: seeding and the bees' own home.
+- **📖 notes and the research slot:** both stay gone.
+- **Feels:** "I built my yard." Clear, and you can see it on the thing.
+- **Pros:** small, clean D21 split, nothing to read, the forks fit D25's fast-vs-rich pattern.
+- **Cons:** building rows *are* OGame's shape. KC accepted the builder and timers as deliberate inspiration, but this is the least original option. One builder now carries everything, so open question #8 (a second slot) gets more pressing.
+- **Resembles:** OGame buildings. **Difference:** the forks, and the row lives on the object, not in a menu. That's a modest difference.
+- **Size:** small.
+
+**Option II: The gardener's handbook (📖 notes return, for the yard only)**
+- **How it plays:** the master gardener teaches yard know-how: digging, fencing, beekeeping, about 3 lessons each.
+  - You study a lesson in the research slot, paid with honey + 📖. It unlocks a *new kind* of building (batches, the field gate, a second hive box). Then the builder raises its numbers.
+- **Feels:** being taught by the mascot (D5). Literal D21.
+- **Pros:** the third harvest button gets a purpose again. Unlocks feel earned.
+- **Cons:** it brings back a menu ladder (#24's worry) and runs two progress systems side by side. The 📖 button returns, which is small on phones (#26).
+- **Size:** medium.
+
+**Option III (bold): Pieces, not levels**
+- **Breaks the assumption** that the well, plots and hive are three buildings that level up.
+- **How it plays:**
+  - Infrastructure becomes **pieces you place** on the garden's edges and paths: rain barrels, extra hive boxes, a pond, a trellis, a cold frame.
+  - Capacity grows by adding pieces, and each piece helps its spot. For example, a barrel next to two plots waters thirsty crops there.
+  - Pieces are built with **wood** (the brainstorm already says wood is for buildings). Each finished piece shows the 1–2 pieces it opens next.
+- **Feels:** "my garden looks like mine." Gardens diverge in layout, not just in numbers.
+- **Pros:** the most original option. Placement matters, as it does with herb pots. It's a natural place for cosmetics later.
+- **Cons:** it crowds the phone grid and the pot corners (a reading burden). The "opens next" chain is a small tree, to be honest. Wood isn't built yet.
+- **Resembles:** Stardew sprinklers and machines. **Difference:** pieces work on their neighbours, as herbs do, and nothing has levels.
+- **Size:** big.
+
+**What plants teach instead, in every option:** relatives (new seeds), tricks (plant behaviours) and heirlooms. Herb *pots* become a build, and herbs arrive as relatives.
+
+### 3. Slice and recommendation
+- **Slice:** 4 plants × 2 steps (relative + trick), with heirlooms as a look only. For the yard, Option I's three builds: the Wide/Deep well fork, the Roomy/Busy hive fork, and Clear the field. `[PLACEHOLDER: which 4 plants]`
+- **Recommendation:** a linear Relative → Trick → Heirloom track, plus **Option I** for the yard.
+  - It fills the two-month target, fixes the theme, and returns D21 to a clean split.
+  - It's the smallest rebuild.
+  - Keep Option III in mind as a later evolution if building rows start to feel like OGame.
+- **Crosses:** leave them undecided. Nothing here blocks them.
+
+**Questions for KC**
+1. Is a linear per-plant track (Relative → Trick → Heirloom) OK, with forks only added later where a step wants one?
+2. Do the well, plots and hive go to plain builds with forks (Option I), with no research slot and no 📖? Or the handbook (II), or pieces (III)?
+
+---
 ## Follow-up 2026-12-09: repeat value and the Almanac
 *KC's answers and concerns are recorded in Discussion below.*
 
@@ -214,6 +292,18 @@ It answers both concerns directly. 🌾 never goes dead, and the Almanac becomes
 - **Almanac role:** is the Almanac just a description of what each plant gives (lavender gives x, corn gives y)? If so, it's a read-only list, not a system.
 
 **Designer reply, 2026-12-09:** both concerns are correct as C was written. See "Follow-up 2026-12-09: repeat value and the Almanac" near the top for three options and a recommendation (Option 2, Varieties).
+
+**KC, 2026-12-09, second round:**
+- Yes to Option 2 (varieties) with the 2-fork slice. KC then questioned it: varieties are still a finite, hand-written tree per plant, so they aren't fundamentally better than Option 1. Claude agreed (growth comes from authoring, not from the system) and asked how much the track needs to grow.
+- **Target:** the plant research track should last about a couple of months of regular play. Other progression tracks will carry the end game after that.
+- Crosses in solo: maybe, but likely reserved for social. Undecided.
+- KC is open to a simple version: Option 1 as a **linear track per plant**, as long as it fills the couple-of-months target.
+- **New concern:** with C, plants are the only thing that progresses. The well, plots and hive upgrades got tied to plant lessons (lavender → hive, corn → plots, cucumber → well batches), which KC finds thematically weird.
+
+**Designer reply, 2026-12-09:** see "Follow-up 2 (2026-12-09): sizing and non-plant upgrades" near the top.
+- **Sizing:** about 80–100 steps fill two months, and a linear 3-step track across the roster gives about 85–95.
+- **The yard:** three options for rehoming the well, plots and hive.
+- **Recommendation:** a linear track plus plain builds with forks (Option I).
 
 ## Decision
 Pending.
