@@ -20,9 +20,7 @@ export function NameField({ initial, label, confirm, onSave, onCancel, role }: N
     onSave(name);
   };
   const escape = (e: KeyboardEvent) => {
-    if (e.key !== 'Escape') return;
-    e.stopPropagation(); // Esc closes the field, not the popover around it
-    onCancel();
+    if (e.key === 'Escape') onCancel();
   };
   return (
     <form className="name-field" data-role={role} onSubmit={submit} onKeyDown={escape}>

@@ -498,10 +498,14 @@ export const FRIENDS = {
     radish: { grownMs: 56 * HOUR, readyMs: 7 * 24 * HOUR },
     pumpkin: { grownMs: 7 * 24 * HOUR, readyMs: 21 * 24 * HOUR },
   } as Partial<Record<PlantId, { grownMs: number; readyMs: number }>>,
-  /** [PLACEHOLDER: friendly names, picked at random; no rename in the test] */
+  /**
+   * Suggested names (the player names each friend; one of these is prefilled). Object, food and
+   * nature words, none that reads as a girl's or boy's name (KC, neutral language).
+   * [PLACEHOLDER: list, names last]
+   */
   names: [
-    'Pip', 'Juniper', 'Clementine', 'Bramble', 'Poppy', 'Sprout', 'Hazel', 'Tilly', 'Bean', 'Maple',
-    'Rosie', 'Fern', 'Biscuit', 'Wren', 'Dot', 'Nutmeg', 'Olive', 'Pebble', 'Peanut', 'Button',
+    'Pip', 'Juniper', 'Acorn', 'Bramble', 'Pickle', 'Sprout', 'Moss', 'Teacup', 'Bean', 'Maple',
+    'Thimble', 'Fern', 'Biscuit', 'Wren', 'Dot', 'Nutmeg', 'Puddle', 'Pebble', 'Peanut', 'Button',
   ],
 };
 

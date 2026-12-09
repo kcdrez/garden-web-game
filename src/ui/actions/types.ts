@@ -49,7 +49,8 @@ export interface PotActions {
 }
 
 export interface FriendActions {
-  letItStay(plot: number): void;
+  /** Keep this ready plant as a friend named `name`. */
+  letItStay(plot: number, name: string): void;
   collectGift(plot: number): void;
   fillPetal(plot: number, petal: PetalId): void;
   /** A ready friend leaves her plot for the mother garden. */
@@ -80,6 +81,8 @@ export interface PanelActions {
 export interface NameActions {
   /** Name your garden; false (with the reason shown) if the name was empty. */
   renameGarden(name: string): boolean;
+  /** Rename the friend on this plot; false (with the reason shown) if the name was empty. */
+  renameFriend(plot: number, name: string): boolean;
 }
 
 export interface DetailsActions {

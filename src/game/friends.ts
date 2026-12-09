@@ -18,6 +18,7 @@ import type { GameState, Result } from './state';
 import { tileStatus } from './plots';
 import { settle } from './settle';
 import { isStuck } from './stuck';
+import { cleanName } from './names';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -45,16 +46,19 @@ export function canBefriend(s: GameState, tile: number, now: number): boolean {
   );
 }
 
-/** A random name no current friend or mother has (any name once all are taken). */
-function pickName(s: GameState, rng: Rng): string {
+/** A suggested name: a random one no current friend or mother has (any name once all are taken). */
+export function suggestName(s: GameState, rng: Rng): string {
   const taken = new Set([...s.plots.flatMap((p) => (p?.friend ? [p.friend.name] : [])), ...(s.mothers ?? []).map((m) => m.name)]);
   const free = FRIENDS.names.filter((n) => !taken.has(n));
   const pool = free.length ? free : FRIENDS.names;
   return pool[Math.floor(rng() * pool.length)];
 }
 
-/** Keep a ready plant as a friend: a name, a personality (50/50) and her first gift starts. */
-export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
+/**
+ * Keep a ready plant as a friend: the name the player typed (or, without one, a suggested name),
+ * a personality (50/50), and their first gift starts.
+ */
+export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random, typed?: string): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
   if (!friendsUnlocked(s)) return { ok: false, error: 'Build the beehive first.' };
@@ -62,7 +66,8 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   if (plot.friend) return { ok: false, error: 'She is already staying.' };
   if (!FRIENDS.kinds.includes(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay.' };
-  const name = pickName(s, rng);
+  const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);
+  if (!name) return { ok: false, error: 'Your friend needs a name.' };
   const personality: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
   const stages = designStages(plot.plant);
   const friend: Friend = {
@@ -99,6 +104,17 @@ export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: numb
   if (age < grownMs) return { kind: 'friend', grownInMs: grownMs - age };
   if (age < readyMs) return { kind: 'grown', readyInMs: readyMs - age };
   return { kind: 'ready' };
+}
+
+/** Rename the friend on this tile (any time; it's free). */
+export function renameFriend(s: GameState, tile: number, typed: string): Result {
+  const plot = s.plots[tile];
+  if (!plot?.friend) return { ok: false, error: 'No friend there.' };
+  const name = cleanName(typed);
+  if (!name) return { ok: false, error: 'Your friend needs a name.' };
+  const plots = s.plots.slice();
+  plots[tile] = { ...plot, friend: { ...plot.friend, name } };
+  return { ok: true, state: { ...s, plots } };
 }
 
 /** Collect a friend's ripe gift into your currencies; the next one starts ripening now. */

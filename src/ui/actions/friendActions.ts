@@ -10,10 +10,10 @@ import type { ActionContext, FriendActions } from './types';
 
 export function friendActions({ game, pace, apply, patchUi }: ActionContext): FriendActions {
   return {
-    letItStay: (plot) => {
+    letItStay: (plot, name) => {
       // Acts at once with Undo (D31/#28), no "are you sure?".
       const now = gameNow();
-      const r = afterOk(letItStay(game, plot, now, pace), (st) => markChoicesSeen(st, harvestChoices(game, plot, now)));
+      const r = afterOk(letItStay(game, plot, now, pace, Math.random, name), (st) => markChoicesSeen(st, harvestChoices(game, plot, now)));
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
       if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '', true)) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
     },

@@ -6,6 +6,7 @@ import { MoreInfo } from '../common/MoreInfo';
 import { DetailsHead } from '../details/DetailsHead';
 import { GiftBox } from '../gifts/GiftBox';
 import { PlantFace } from '../PlantFace';
+import { FriendName } from './FriendName';
 import { GiftDetailsView } from './GiftDetailsView';
 import { NextStep } from './NextStep';
 import { PetalBox } from './PetalBox';
@@ -33,6 +34,7 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
         <GiftBox gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} onCollect={() => actions.collectGift(index)}
           data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
         <PetalBox {...her} friend={friend} />
+        <FriendName name={friend.name} index={index} actions={actions} />
         <MoreInfo action="friend-details" role="gift-details">
           <GiftDetailsView d={giftDetails(friend)} />
           <span>{perkText(friend)}</span>

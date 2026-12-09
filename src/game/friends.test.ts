@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FRIENDS } from './content';
-import { canBefriend, friendsUnlocked, friendStage, letItStay } from './friends';
+import { canBefriend, friendsUnlocked, friendStage, letItStay, renameFriend, suggestName } from './friends';
 import { COLOUR, GIFT_MS, P, PACE, RADISH_GROWN_MS, RADISH_READY_MS, T0, ok, seq, withFriend, withReady } from './testing';
 import { harvest } from './harvest';
 import { removePlant } from './plots';
@@ -33,6 +33,26 @@ describe('let it stay', () => {
     const broke = { ...s, coins: 0, seeds: { ...s.seeds, radish: 0 } };
     expect(letItStay(broke, P, readyAt, PACE)).toEqual({ ok: false, error: 'Sell this one, so you can buy seeds!' });
     expect(letItStay({ ...broke, coins: 1 }, P, readyAt, PACE).ok).toBe(true);
+  });
+
+  it('takes the name the player typed (tidied), and refuses an empty one', () => {
+    const { s, readyAt } = withReady();
+    const after = ok(letItStay(s, P, readyAt, PACE, seq(0, 0, 0.3), '  Sir  Crunch '));
+    expect(after.plots[P]!.friend!.name).toBe('Sir Crunch');
+    expect(after.plots[P]!.friend!.personality).toBe('eager');
+    expect(letItStay(s, P, readyAt, PACE, seq(0), '   ')).toEqual({ ok: false, error: 'Your friend needs a name.' });
+  });
+
+  it('suggests a name no friend has yet', () => {
+    const { s } = withFriend(); // named FRIENDS.names[0]
+    expect(suggestName(s, () => 0)).toBe(FRIENDS.names[1]);
+  });
+
+  it('can be renamed any time', () => {
+    const { s } = withFriend();
+    expect(ok(renameFriend(s, P, 'Radi')).plots[P]!.friend!.name).toBe('Radi');
+    expect(renameFriend(s, P, ' ')).toEqual({ ok: false, error: 'Your friend needs a name.' });
+    expect(renameFriend(s, P + 1, 'Radi')).toEqual({ ok: false, error: 'No friend there.' });
   });
 
   it('rolls the personality 50/50', () => {
