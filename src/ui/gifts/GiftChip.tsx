@@ -5,7 +5,7 @@ import { giftChipText } from './labels';
 /**
  * Her gift at a glance (a friend's or a mother's), never a button: ripening = dashed + `🎁 label`
  * + a rose progress line; ripe = sunflower + what's inside; `paused` (a mother who isn't
- * drinking) = hatched + `⏸ 40m left`.
+ * drinking) = hatched + `⏸ 40m`.
  */
 export function GiftChip({ gift, label, paused = false }: { gift: GiftStatus; label: string; paused?: boolean }) {
   const state = gift.kind === 'ripe' ? 'ripe' : paused ? 'paused' : 'ripening';

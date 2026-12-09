@@ -376,17 +376,9 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 .take-buttons button { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
 .take-buttons button small { color: var(--color-text-muted); }
 
-/* ---------- Mother garden ---------- */
-section.mother-garden {
-  width: min-content; margin-top: 14px; padding: 0 var(--space-5) var(--space-5); background: var(--color-grass-dark);
-  border: var(--outline); border-radius: 22px 20px 24px 20px; box-shadow: var(--lift);
-}
-.mother-garden-head {
-  display: flex; flex-direction: column; gap: var(--space-1); margin: -14px var(--space-3) var(--space-5); padding: var(--space-3) 10px;
-  background: var(--color-friend-soft); border: var(--outline); border-radius: var(--radius-sticker); box-shadow: var(--lift-sm);
-}
-.mother-garden-head h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
-.mother-grid { display: grid; grid-template-columns: repeat(2, var(--mother-w)); grid-auto-rows: var(--mother-h); gap: var(--space-5); }
+/* ---------- The Mothers place (R2 M1): cups status, then a 3-column grid of mother tiles ---------- */
+.mothers-status { margin-bottom: 14px; }
+.mother-grid { display: grid; grid-template-columns: repeat(3, minmax(0, var(--mother-w))); grid-auto-rows: var(--mother-h); gap: var(--space-5); padding-top: var(--space-3); }
 .mother {
   position: relative; min-width: 0; padding: var(--space-4) var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr 20px 20px 30px; justify-items: center; align-items: center;
@@ -416,7 +408,6 @@ section.mother-garden {
 
 /* ---------- Cups: one per mother; filled = drinking, dashed = not ---------- */
 .cups-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--text-md); font-weight: 800; }
-.mother-garden-head .cups-line > span:first-child { width: 100%; }
 .cups { display: inline-flex; flex-wrap: wrap; gap: 5px; padding-left: var(--space-1); }
 .cup {
   display: inline-block; width: 15px; height: 15px; transform: rotate(-45deg); border-radius: 50% 50% 50% 0;
@@ -466,6 +457,12 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .tint-bees { background: var(--color-accent-soft); }
 .tint-research { background: var(--color-primary-soft); }
 .tint-shop { background: var(--color-secondary-soft); }
+.tint-mothers { background: var(--color-friend-soft); }
+/* Ripe gifts waiting in that place (accent badge, top-right). */
+.place-badge {
+  position: absolute; top: -9px; right: -7px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: var(--border-hair);
+  background: var(--color-accent); color: var(--color-text); font-size: var(--text-xs); line-height: 20px; font-weight: 800;
+}
 section.place-panel { min-height: 160px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
 .place-panel h2 { display: flex; align-items: center; gap: var(--space-5); margin-bottom: 14px; font-size: var(--text-title); line-height: var(--leading-title); }
 .place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; }

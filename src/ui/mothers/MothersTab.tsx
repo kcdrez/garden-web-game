@@ -2,21 +2,23 @@ import { motherStatesAt, wellMothers } from '../../game/wellMothers';
 import type { ViewProps } from '../viewProps';
 import { CupsLine } from './CupsLine';
 import { MotherTile } from './MotherTile';
+import { mothersNoteText } from './labels';
 
-/** The mother garden, in the scene beside the bed (from the first graduation): who's drinking, and each mother. */
-export function MotherGarden(props: ViewProps) {
+/** The Mothers place (R2 M1): who's drinking, then every mother in a 3-column grid. */
+export function MothersTab(props: ViewProps) {
   const { s, now } = props;
   if (!s.mothers?.length) return null;
   const states = motherStatesAt(s, now);
+  const w = wellMothers(s, now);
   return (
-    <section className="mother-garden" aria-label="Mother garden">
-      <div className="mother-garden-head">
-        <h3>💛 Mother garden</h3>
-        <CupsLine w={wellMothers(s, now)} />
+    <>
+      <div className="details-box mothers-status">
+        <CupsLine w={w} />
+        <span className="muted">{mothersNoteText(w)}</span>
       </div>
       <div className="mother-grid">
         {s.mothers.map((_, i) => <MotherTile key={i} {...props} index={i} state={states[i]} />)}
       </div>
-    </section>
+    </>
   );
 }

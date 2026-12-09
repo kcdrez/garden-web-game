@@ -1,11 +1,9 @@
 import { Garden } from './garden/Garden';
-import { MotherGarden } from './mothers/MotherGarden';
 import type { ViewProps } from './viewProps';
 
-/** The scene (layout pass L3): the garden, and the mother garden beside it. */
+/** The scene on grass (R2): only the bed and the dock; the mothers are a place on the rail. */
 export const Scene = (props: ViewProps) => (
   <div className="scene">
     <Garden {...props} />
-    <MotherGarden {...props} />
   </div>
 );

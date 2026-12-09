@@ -28,7 +28,7 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
     graduate: (plot) => {
       const name = game.plots[plot]?.friend?.name;
       if (!name || !confirm(graduateQuestion(name))) return;
-      // She appears in the mother garden beside the bed (it appears with the first graduation).
+      // She appears in the Mothers place on the rail (it appears with the first graduation).
       if (apply((g, t) => graduate(g, plot, t, pace), `🎓 ${name} moved to the mother garden.`)) patchUi({ selected: null });
     },
   };

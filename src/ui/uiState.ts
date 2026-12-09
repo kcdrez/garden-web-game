@@ -1,9 +1,9 @@
 import type { PlantId, PlantKind } from '../game/content';
 
 /** The places on the rail (the panel beside it shows one). */
-export type Place = 'well' | 'bees' | 'research' | 'shop';
+export type Place = 'well' | 'mothers' | 'bees' | 'research' | 'shop';
 
-/** What a details popover is open on: a plot, or a mother in the mother garden. */
+/** What a details popover is open on: a plot, or a mother in the Mothers place. */
 export type Selection = { at: 'plot' | 'mother'; index: number };
 
 /** What the player is looking at (not saved with the game; the place is remembered on its own). */

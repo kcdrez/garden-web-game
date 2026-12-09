@@ -1,4 +1,5 @@
 import { hiveStatus } from '../../game/hive';
+import { MothersTab } from '../mothers/MothersTab';
 import type { ViewProps } from '../viewProps';
 import { BeesTab } from './BeesTab';
 import { PlaceRail } from './PlaceRail';
@@ -7,7 +8,7 @@ import { ResearchTab } from './ResearchTab';
 import { ShopTab } from './ShopTab';
 import { WellTab } from './WellTab';
 
-const BODIES = { well: WellTab, bees: BeesTab, research: ResearchTab, shop: ShopTab };
+const BODIES = { well: WellTab, mothers: MothersTab, bees: BeesTab, research: ResearchTab, shop: ShopTab };
 
 /** The places: the rail, and the chosen place's panel (or how to unlock it). */
 export function Panels(props: ViewProps) {

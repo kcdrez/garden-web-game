@@ -7,5 +7,6 @@ export const PlaceEntry = ({ place, current, onPick }: { place: PlaceInfo; curre
     <span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>
     <span className="place-name">{place.name}</span>
     <span className="place-status">{place.status}</span>
+    {place.badge && <span className="place-badge">{place.badge}</span>}
   </button>
 );
