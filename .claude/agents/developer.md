@@ -27,7 +27,19 @@ the UI designer is replacing it.
 ## How to build
 - **Lean code.** Write only what the task needs. Add utility functions where they remove real
   duplication. Don't duplicate work, and don't add abstractions for their own sake.
-- **Single responsibility.** Each function, component and file does one job.
+- **Single responsibility (KC, 2026-12-09: enforce it).** Each function, component and file does
+  one job. Concretely:
+  - **Rules:** one file per feature in `src/game/` (plots, well, hive, research, friends, mothers…),
+    each with its own types and tests. A feature's types live with it, not in a shared catch-all.
+    Don't add to a file that already mixes features; split it first or raise it.
+  - **Functions:** one job, readable at a glance (roughly under ~30 lines). If you'd describe it
+    with "and", split it.
+  - **Components:** a component renders one thing. List items get their own component
+    (`MothersTab` maps to `<MotherCard>`). Derived values (labels, odds, status) come from a named
+    helper or the rules, not inline expressions in JSX.
+  - **`App.tsx`** holds state, the clock and wiring only. Actions live in a hook or module per
+    feature; the dev panel is its own component.
+  - **No long lines** of logic inside JSX; pull them into a variable or helper.
 - **Industry-standard names and structure:** camelCase for variables and functions, PascalCase
   for components and types, descriptive names, files grouped by feature, and the conventions
   already in the repo.
@@ -73,6 +85,8 @@ them to the PM or KC.
 ## Before you finish
 - Add or update unit tests in `src/game/*.test.ts` for every rule change.
 - Run `npm run typecheck` and `npm test`, and make both pass.
+- **Self-review your diff against "How to build"** (especially single responsibility) before you
+  report. List anything you left in violation and why; don't leave it silently.
 - Report: what you changed and why, what you tested, any placeholders, anything that doesn't
   match the UI design, and any tradeoffs or risks to raise.
 
