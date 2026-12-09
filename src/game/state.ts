@@ -21,6 +21,7 @@ import {
   type PlantId,
   type ResearchId,
 } from './content';
+import { rollColour, type PlantColour, type Rng } from './colour';
 
 export interface Plot {
   plant: PlantId;
@@ -31,6 +32,8 @@ export interface Plot {
   /** Basil's help banked so far: extra growing time, counted up to `boostAt` (see `growthAt`). */
   boostMs?: number;
   boostAt?: number;
+  /** B+: the colour rolled at planting (radish and pumpkin only for now; see `rollColour`). */
+  colour?: PlantColour;
 }
 
 /** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */
@@ -495,7 +498,8 @@ export function removeHerb(state: GameState, corner: number, now: number): Resul
 
 // ---------- Actions ----------
 
-export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number): Result {
+/** `rng` rolls the plant's colour (see `rollColour`); tests pass a fixed one. */
+export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
   if (def.kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
@@ -510,7 +514,8 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water}).` };
 
   const plots = s.plots.slice();
-  plots[plotIndex] = { plant: plantId, plantedAt: now };
+  const colour = rollColour(plantId, rng);
+  plots[plotIndex] = colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now };
   return {
     ok: true,
     state: {
@@ -526,13 +531,13 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
  * Plant from the seed bar: use a seed you own, or buy one and plant it in the same click (UI
  * decision, 2026-12-08). Nothing is bought if it can't be planted.
  */
-export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantId, now: number): Result {
+export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   if (PLANTS[plantId].kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
-  if (s.seeds[plantId] > 0) return plant(s, plotIndex, plantId, now);
+  if (s.seeds[plantId] > 0) return plant(s, plotIndex, plantId, now, rng);
   const bought = buySeed(s, plantId, now);
   if (!bought.ok) return bought;
-  return plant(bought.state, plotIndex, plantId, now);
+  return plant(bought.state, plotIndex, plantId, now, rng);
 }
 
 export type HarvestUse = 'sell' | 'bees' | 'notes';

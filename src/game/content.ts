@@ -393,3 +393,24 @@ export type BPlusTimer = keyof typeof BPLUS_PACE;
 export type BPlusPace = Record<BPlusTimer, number>;
 /** The divisors the dev panel offers per timer. */
 export const BPLUS_PACE_CHOICES = [1, 60, 720];
+
+/**
+ * B+ plant colours (proposal "Colour: a tint system"; plan 2026-12-09 §4). A colour is hue
+ * (0–359°), saturation and brightness (0–100). These kinds roll one when planted, near their
+ * natural hue; other kinds have none yet.
+ */
+export interface ColourRange {
+  /** Natural hue, in degrees. */
+  hue: number;
+  /** The rolled hue is the natural hue ± up to this many degrees. */
+  hueSpread: number;
+  saturation: [min: number, max: number];
+  brightness: [min: number, max: number];
+}
+
+export const PLANT_COLOURS: Partial<Record<PlantId, ColourRange>> = {
+  // [PLACEHOLDER: hue ~350° ± 20°, saturation 60–85, brightness 45–75 (inside the 25–90 band)]
+  radish: { hue: 350, hueSpread: 20, saturation: [60, 85], brightness: [45, 75] },
+  // [PLACEHOLDER: hue ~28° ± 20°, saturation 60–85, brightness 45–75]
+  pumpkin: { hue: 28, hueSpread: 20, saturation: [60, 85], brightness: [45, 75] },
+};
