@@ -12,7 +12,7 @@ import { settle } from './settle';
 export function restMother(state: GameState, index: number, now: number): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No mother there.' };
+  if (!mother) return { ok: false, error: 'No one there.' };
   if (mother.resting) return { ok: false, error: `${mother.name} is already resting.` };
   const mothers = s.mothers!.slice();
   mothers[index] = { ...mother, resting: true };
@@ -46,7 +46,7 @@ export const canWake = (state: GameState, index: number, now: number): boolean =
 export function wakeMother(state: GameState, index: number, now: number, restInstead?: number): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No mother there.' };
+  if (!mother) return { ok: false, error: 'No one there.' };
   if (!canWake(s, index, now)) return { ok: false, error: `${mother.name} is already awake.` };
   const mothers = s.mothers!.slice();
   if (!wakeNeedsChoice(s, index, now)) {
@@ -56,7 +56,7 @@ export function wakeMother(state: GameState, index: number, now: number, restIns
   if (restInstead === undefined) return { ok: false, error: 'Choose who rests instead.' };
   const other = mothers[restInstead];
   if (!other || motherStates(mothers, wellBatch(s))[restInstead] !== 'drinking') {
-    return { ok: false, error: 'Only a drinking mother can rest instead.' };
+    return { ok: false, error: "Only a friend who's drinking can rest instead." };
   }
   // Swap places in the seat line, so she drinks where the other one did.
   mothers[index] = { ...mother, resting: false, seat: seatOf(other) };

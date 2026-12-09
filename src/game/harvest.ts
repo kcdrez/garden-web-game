@@ -20,7 +20,7 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   const s = settle(state, now);
   const status = tileStatus(s, plotIndex, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
-  if (s.plots[plotIndex]!.friend) return { ok: false, error: 'She is staying as a friend.' };
+  if (s.plots[plotIndex]!.friend) return { ok: false, error: "They're staying as a friend." };
   const picked = pickPlot(s, plotIndex, status.plant, now);
   if (use === 'sell') return { ok: true, state: { ...picked, coins: picked.coins + harvestValue(status.plant) } };
   if (use === 'notes') return toNotes(picked, status.plant, now);

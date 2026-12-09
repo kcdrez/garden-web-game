@@ -44,7 +44,7 @@ describe('graduation and mothers', () => {
     expect(collected.mothers![0].gift).toEqual({ startedAt: at, ms: GIFT_MS, roll: 0.2 });
     expect(collectMotherGift(collected, 0, at + GIFT_MS - 1, PACE).ok).toBe(false);
     expect(giftStatus(collected, collected.mothers![0], at + GIFT_MS).kind).toBe('ripe');
-    expect(collectMotherGift(collected, 1, at + GIFT_MS, PACE)).toEqual({ ok: false, error: 'No mother there.' });
+    expect(collectMotherGift(collected, 1, at + GIFT_MS, PACE)).toEqual({ ok: false, error: 'No one there.' });
   });
 
   it('adds later mothers after earlier ones, and new friends avoid mothers\' names', () => {

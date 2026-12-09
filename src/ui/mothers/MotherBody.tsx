@@ -23,11 +23,11 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
     <>
       <RestSwitch m={m} index={index} onDrink={onWake} onRest={actions.restMother} />
       {pausedBy && <p className="details-note" data-role="mother-state">{STATE_EMOJI[pausedBy]} {STATE_NOTE[pausedBy]}</p>}
-      <GiftBox gift={motherGiftStatus(s, m, now)} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
+      <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
         onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }} />
       {state === 'napping' && canWake && (
         <button className="primary wide" data-action="wake-now" data-mother={index} onClick={onWake}>
-          💧 Wake her now<small>someone else rests instead</small>
+          💧 Wake {m.name} now<small>someone else rests instead</small>
         </button>
       )}
       <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(m)} /></MoreInfo>

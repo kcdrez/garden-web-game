@@ -3,7 +3,7 @@
 const PILLS = {
   ready: { text: '✓ Ready', cls: 'corner-pill' },
   gift: { text: '✓ Gift', cls: 'corner-pill' },
-  graduate: { text: '🎓 Ready', cls: 'corner-pill graduate' },
+  graduate: { text: '🌳 Ready', cls: 'corner-pill graduate' },
 } as const;
 
 /** ✓ Ready / ✓ Gift (top-right, sunflower) or 🎓 Ready (top-left, rose). */

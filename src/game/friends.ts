@@ -63,7 +63,7 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   const plot = s.plots[tile];
   if (!friendsUnlocked(s)) return { ok: false, error: 'Build the beehive first.' };
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  if (plot.friend) return { ok: false, error: 'She is already staying.' };
+  if (plot.friend) return { ok: false, error: "They're already staying." };
   if (!FRIENDS.kinds.includes(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay.' };
   const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);

@@ -64,7 +64,7 @@ describe('the 💧 petal', () => {
     const friend = filled.plots[P]!.friend!;
     expect(petalFilled(friend, 'water', at + GIFT_MS - 1)).toBe(true);
     expect(petalFilled(friend, 'water', at + GIFT_MS)).toBe(false);
-    expect(fillPetalBlock(filled, P, 'water', at + GIFT_MS)).toBe('Collect her gift first');
+    expect(fillPetalBlock(filled, P, 'water', at + GIFT_MS)).toBe('Collect their gift first');
     const collected = ok(collectGift(filled, P, at + GIFT_MS, PACE, seq(0.1)));
     expect(collected.coins).toBe(filled.coins + 206);
     const next = collected.plots[P]!.friend!;

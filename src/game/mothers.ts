@@ -85,7 +85,7 @@ export const motherGiftStatus = (s: GameState, mother: Mother, now: number): Gif
 export function collectMotherGift(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No mother there.' };
+  if (!mother) return { ok: false, error: 'No one there.' };
   const taken = takeGift(s, mother, giftClock(mother, now), pace, rng);
   if (!taken.ok) return taken;
   const { pausedAt: _, ...rest } = mother;

@@ -8,9 +8,9 @@ import { CURRENCY_EMOJI } from '../format';
 /** What a ready friend says. */
 export const READY_LINE = '“I think I’m ready.”';
 
-/** What graduating means (her Next step box). */
-export const NEXT_STEP_TEXT =
-  'She can move to the mother garden. She keeps giving gifts there while she drinks, and frees this plot.';
+/** What putting down roots means (their Next step box), name first. */
+export const nextStepText = (name: string): string =>
+  `${name} can move to the meadow. They keep giving gifts there while they drink, and this plot frees up.`;
 
 /** Her stage in a word. */
 export const stageText = (stage: FriendStage): string => (stage.kind === 'friend' ? 'Friend' : 'Grown');
@@ -25,18 +25,18 @@ export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.pers
 /** Her next stage on the front of her details (KC #22): `Grows up in` / `12m 25s`, or null once she's ready. */
 export function nextStageRow(stage: FriendStage): { label: string; ms: number } | null {
   if (stage.kind === 'friend') return { label: 'Grows up in', ms: stage.grownInMs };
-  if (stage.kind === 'grown') return { label: 'Ready to be a mother in', ms: stage.readyInMs };
+  if (stage.kind === 'grown') return { label: 'Ready to put down roots in', ms: stage.readyInMs };
   return null;
 }
 
-/** Graduate's subline: where she goes, and how many mothers drink there now. */
+/** Put down roots' subline: where they go, and how many drink there now. */
 export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `to the mother garden · ${w.drinking} of ${w.total} drinking` : 'to the mother garden';
+  w ? `to the meadow · ${w.drinking} of ${w.total} drinking` : 'to the meadow';
 
 /** What the 💧 petal does, filled or not. */
 export function petalEffectText(filled: boolean): string {
   const leans = CURRENCY_EMOJI[PETALS.water.tilts];
-  return filled ? `Her next gift leans to ${leans} and is a little bigger.` : `Fill it: her next gift leans to ${leans} and grows a little.`;
+  return filled ? `Their next gift leans to ${leans} and is a little bigger.` : `Fill it: their next gift leans to ${leans} and grows a little.`;
 }
 
 /** Her tile's classes: stage, a ripe gift (ready ring), selected, touched by the selected pot. */

@@ -31,7 +31,7 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
         {stage.kind === 'ready' && <p className="say" data-role="stage" data-stage="ready">{READY_LINE}</p>}
         {stage.kind === 'ready' && <NextStep {...her} />}
         <NextStage stage={stage} />
-        <GiftBox gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} onCollect={() => actions.collectGift(index)}
+        <GiftBox gift={gift} name={friend.name} label={giftLabel(oddsPercent(giftOdds(friend)))} onCollect={() => actions.collectGift(index)}
           data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
         <PetalBox {...her} friend={friend} />
         <FriendName name={friend.name} index={index} actions={actions} />

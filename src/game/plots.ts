@@ -82,7 +82,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  if (plot.friend) return { ok: false, error: 'She is staying as a friend.' };
+  if (plot.friend) return { ok: false, error: "They're staying as a friend." };
   const ready = tileStatus(s, plotIndex, now).kind === 'ready';
   const fruit = PLANTS[plot.plant].kind === 'fruit';
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };

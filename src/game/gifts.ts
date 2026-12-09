@@ -145,6 +145,6 @@ export function giftDetails(friend: Giver): GiftDetails {
  */
 export function takeGift(s: GameState, giver: Giver, now: number, pace: BPlusPace, rng: Rng) {
   const status = giftStatus(s, giver, now);
-  if (status.kind !== 'ripe') return { ok: false as const, error: 'Her gift is still ripening.' };
+  if (status.kind !== 'ripe') return { ok: false as const, error: 'This gift is still ripening.' };
   return { ok: true as const, wallet: { [status.currency]: s[status.currency] + status.amount }, gift: newGift(now, pace, rng) };
 }

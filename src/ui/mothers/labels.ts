@@ -14,16 +14,16 @@ const STATE_WORD: Record<MotherState, string> = { drinking: 'Drinking', napping:
 
 /** What her state means, in her details (not shown while she drinks). */
 export const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, string> = {
-  napping: 'Napping: the well is short, so the newest mothers nap. She wakes on her own when a cup frees. Nothing is lost.',
-  resting: 'Resting: no water, no gift. Her gift waits where it was. Nothing is lost.',
+  napping: 'Napping: the well is short, so the newest arrivals nap. They wake on their own when a cup frees. Nothing is lost.',
+  resting: 'Resting: no water, no gift. Their gift waits where it was. Nothing is lost.',
 };
 
 /** `Eager radish`. */
 export const motherKindText = (m: Mother): string => `${PERSONALITIES[m.personality].name} ${PLANTS[m.plant].name.toLowerCase()}`;
 
-/** Under her name in her details: `Eager radish · Mother · 😴 Napping`. */
+/** Under their name in their details: `Eager radish · Rooted · 😴 Napping`. */
 export const motherSubline = (m: Mother, state: MotherState): string =>
-  `${motherKindText(m)} · Mother · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;
+  `${motherKindText(m)} · Rooted · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;
 
 /** Her tile's gift label while it ripens: the time left (`1h 10m`). */
 export const motherChipLabel = (gift: GiftStatus): string => (gift.kind === 'ripening' ? formatDuration(gift.remainingMs) : '');
@@ -41,7 +41,7 @@ export const cancelWakeText = (name: string, state: MotherState): string =>
 
 /** Under the cups in the Mothers place. [PLACEHOLDER: R2 mockup copy] */
 export const mothersNoteText = (w: WellMothers): string =>
-  `They drink ${w.upkeepAll} 💧/hr. Tap a mother for her gift and to rest her.`;
+  `They drink ${w.upkeepAll} 💧/hr. Tap a friend for their gift and to rest them.`;
 
 /** `💧 5 of 8 drinking`. */
 export const cupsText = (w: WellMothers): string => `💧 ${w.drinking} of ${w.total} drinking`;
@@ -55,6 +55,6 @@ export function plantingShareText(w: WellMothers): string {
 /** Who drinks next: the first napping mother, the free seats, or nobody (a new mother naps). */
 export function nextToDrinkText(w: WellMothers): string {
   if (w.nextToDrink) return `Next to drink when a seat frees: ${w.nextToDrink}.`;
-  if (w.freeSeats === 0) return 'All seats taken: the next mother to graduate naps.';
-  return `${w.freeSeats} free: the next ${w.freeSeats === 1 ? 'mother drinks' : `${w.freeSeats} mothers drink`}.`;
+  if (w.freeSeats === 0) return 'All seats taken: the next friend to put down roots naps.';
+  return `${w.freeSeats} free: the next ${w.freeSeats === 1 ? 'friend drinks' : `${w.freeSeats} drink`}.`;
 }

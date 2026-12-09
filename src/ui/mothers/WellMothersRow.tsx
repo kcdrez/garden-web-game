@@ -17,7 +17,7 @@ export function WellMothersRow({ s, now }: { s: GameState; now: number }) {
         <span className="muted">−{w.upkeepAll} 💧/hr from the flow</span>
       </span>
       <MoreInfo action="well-mothers-details" role="well-mothers-details">
-        <span>Each drinking mother: {w.upkeepEach} 💧/hr. Napping and resting cost nothing.</span>
+        <span>Each drinking friend: {w.upkeepEach} 💧/hr. Napping and resting cost nothing.</span>
         <span>{plantingShareText(w)}</span>
         <span>{nextToDrinkText(w)}</span>
       </MoreInfo>

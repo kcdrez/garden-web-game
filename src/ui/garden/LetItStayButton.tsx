@@ -5,6 +5,6 @@ export const LetItStayButton = ({ index, fresh, onStay }: { index: number; fresh
   <button className="primary friend wide icon-row" data-action="let-it-stay" data-plot={index} onClick={onStay}>
     {fresh && <NewMark />}
     <span aria-hidden="true">💛</span>
-    <span>Let it stay<small>Keep her as a friend: a name and gifts</small></span>
+    <span>Let it stay<small>becomes a friend: a name and gifts</small></span>
   </button>
 );

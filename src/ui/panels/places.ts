@@ -49,7 +49,7 @@ function mothersPlace(s: GameState, now: number): PlaceInfo[] {
   if (!s.mothers?.length) return [];
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
   const status = `${wellMothers(s, now).drinking} of ${s.mothers.length} drink`;
-  return [{ id: 'mothers', name: 'Mothers', emoji: '💛', open: true, status, badge: ripe ? `🎁 ${ripe}` : undefined }];
+  return [{ id: 'mothers', name: 'Meadow', emoji: '💛', open: true, status, badge: ripe ? `🎁 ${ripe}` : undefined }];
 }
 
 /** The places in rail order. The fixed ones show from the start so you can see what's coming (a locked one says how to unlock it); Mothers arrives with the first graduation. */

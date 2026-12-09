@@ -12,7 +12,7 @@ export function giftChipText(gift: GiftStatus, label: string, paused: boolean): 
 /** Beside the chip in her details: `ripe in 4h 48m`, `paused while she naps`, or `ready for you`. */
 export function giftWhenText(gift: GiftStatus, pausedBy?: 'napping' | 'resting'): string {
   if (gift.kind === 'ripe') return 'ready for you';
-  if (pausedBy) return `paused while she ${pausedBy === 'napping' ? 'naps' : 'rests'}`;
+  if (pausedBy) return `paused while they ${pausedBy === 'napping' ? 'nap' : 'rest'}`;
   return `ripe in ${formatDuration(gift.remainingMs)}`;
 }
 
