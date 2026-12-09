@@ -454,10 +454,11 @@ button.details-rename:hover:not(:disabled) { background: none; }
 
 /* ---------- The Mothers place (R2 M1): cups status, then a 3-column grid of mother tiles ---------- */
 .mothers-status { margin-bottom: 14px; }
-.mother-grid { display: grid; grid-template-columns: repeat(3, minmax(0, var(--mother-w))); grid-auto-rows: var(--mother-h); gap: var(--space-5); padding-top: var(--space-3); }
+/* Tiles are at least --mother-h and grow to fit face + name + state + chip, so the chip never sits on the edge (KC #28). */
+.mother-grid { display: grid; grid-template-columns: repeat(3, minmax(0, var(--mother-w))); grid-auto-rows: minmax(var(--mother-h), auto); gap: var(--space-5); padding-top: var(--space-3); }
 .mother {
   position: relative; min-width: 0; padding: var(--space-4) var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr 20px 20px 30px; justify-items: center; align-items: center;
+  grid-template-rows: auto 20px 20px 30px; align-content: center; justify-items: center; align-items: center;
   background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm);
   font-size: var(--text-md); line-height: var(--leading-sm); font-weight: 800;
 }
