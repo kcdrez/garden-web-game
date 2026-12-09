@@ -30,6 +30,8 @@ Everything below is committed and pushed (to `main`). Where things stand:
 - **Festival clock (KC, 2026-12-09):** yearly returning festivals are OK, but on the real-world
   calendar or an in-game clock? Undecided. (Real-world ties to real holidays and seasons; an
   in-game year could be shorter so festivals come round more often.)
+- **Caps vs uncapped knobs (KC, 2026-12-09): OPEN** until the end game is designed. Draft split
+  (flat knobs uncapped OGame-style, natural limits and % boosts capped): `design/progression/caps-draft.md`.
 - **Queue C "One pin"** chosen (KC, 2026-12-09), pending a sim check.
 - **Older threads still open:** garden size long term (#12); D16 cancel for builds/research;
   herbs 4–5 (thyme, dill); herbs weak early (#26); the sim doesn't model fruits, herbs or notes
