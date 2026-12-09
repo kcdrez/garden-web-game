@@ -65,6 +65,19 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 | `--color-water` | `#2E6A9E` | Water text |
 | `--color-water-fill` | `#3A74AA` | Water bars (well, resource pill) |
 | `--color-pot` | `#C46F45` | Herb pot body (outlined in ink) |
+| `--color-sky` | `#D7ECF5` | Optional sky band (decoration; never behind loose text) |
+
+### Friends, mothers and water (layout pass L3, KC 2026-12-09)
+| Token | Hex | Use it for |
+|---|---|---|
+| `--color-friend` | `#A63D6B` | Rose: friend ribbon edge, 🎓 / 💛 buttons, gift progress line |
+| `--color-friend-soft` | `#F9DFE8` | Name ribbon, mother garden header, friend/mother details header |
+| `--color-rest` | `#4D4A8C` | Dusk: the "resting" word, the chosen 🌙 half |
+| `--color-rest-soft` | `#E6E4F2` | A resting mother's card |
+| `--color-water-soft` | `#DCEAF6` | Well tint, the chosen 💧 half, a filled petal mark |
+
+Cards on grass keep the 2px ink outline (rose on grass is only 3.0). Contrast and colour-blind
+checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.png](mockups/lp-colorblind-check.png).
 
 ### States
 | Token | Hex | Use it for |
@@ -100,6 +113,12 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 | warning on surface / bg | 5.6 / 5.2 | 4.5 ✓ |
 | water on surface | 5.4 | 4.5 ✓ |
 | white on toast | 15.4 | 4.5 ✓ |
+| white on friend; friend on surface / bg | 6.0 / 5.7 / 5.3 | 4.5 ✓ |
+| text / text-muted on friend-soft | 12.3 / 5.2 | 4.5 ✓ |
+| rest on rest-soft / surface / bg | 6.3 / 7.4 / 6.9 | 4.5 ✓ |
+| text / text-muted on rest-soft | 12.3 / 5.2 | 4.5 ✓ |
+| text / water / text-muted on water-soft | 12.6 / 4.7 / 5.3 | 4.5 ✓ |
+| friend-soft ribbon vs soil; friend line vs track | 5.7 / 3.8 | 3 ✓ (UI shape) |
 | text on grass (only inside tags; for the record) | 7.7 | — |
 | accent ring vs soil / wood-dark | 3.9 / 4.5 | 3 ✓ (UI shape; plus a 2px ink outline) |
 | outline (ink) vs grass / paper | 7.7 / 13.6 | 3 ✓ |
@@ -211,6 +230,20 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Progress bar** | 6px on plots, 8px in sheets, radius-pill; growth solid; seed head striped accent | | | | |
 | **Tab bar** | surface, ink top edge, 4 tabs 72h, sprite 24 + label 12; active = primary-soft + outline + primary-pressed label + `aria-current` | | | ring | locked tab: 🔒 replaces sprite |
 
+**Layout pass L3 components (KC, 2026-12-09; every state on the [component board](mockups/lp-components.png)):**
+| Component | Spec |
+|---|---|
+| **Plot tile (fixed)** | 132×132 desktop / 80×94 phone: sprite slot, name line, **one** status line. Nothing inside a tile is a button; the whole tile is one tap. Corner marks: 💧 petal top-left (solid water-soft = filled, dashed = empty), ✓ Ready / ✓ Gift pill top-right, 🎓 Ready rose pill top-left (replaces the petal mark), herb helper bottom-right |
+| **Friend tile** | soil tile + rose **name ribbon** (friend-soft, 1.5px friend edge, "💛 Pip") instead of the plain name; status line = the gift chip |
+| **Gift chip** | ripening: surface, 1.5px **dashed** ink, glance label + 3px rose progress line · ripe: accent, solid ink, what's inside (`🍯 ×4`) · paused: hatched surface/sunken, muted, `⏸ 40m left` |
+| **Mother tile** | 108×116 sticker: face, name, state word, gift chip; state badge top-left. Drinking: solid, 💧, water word · Napping: dashed, sunken, 😴, face slightly faded · Resting: solid, rest-soft, 🌙, rest word · Gift ripe: ready ring · Selected: ink + paper + ink halo |
+| **Cups line** | one cup per mother; filled water-fill = drinking, dashed border-strong = not; `💧 5 of 8 drinking`. Past 12 mothers, words only |
+| **Rest switch** | two labelled halves "💧 Drink \| 🌙 Rest", 46px, chosen = outline + lift-sm + ✓ badge (water-soft, or rest-soft with rest text) |
+| **Who rests instead?** | a step inside her details: friend-soft note box, a grid of the drinking mothers' faces (76px buttons: name + gift time), Cancel (secondary, subline) |
+| **Details popover** (≥1024px) | 340px paper card, outline, radius 20, lift + soft shadow, pointer to the tile; friend-soft header with hero sprite, display title, subline, ✕ 44. Opens beside the tile on the side with room. Click another tile = moves in one tap; Esc / ✕ closes and focus returns to the tile. Phone: bottom sheet (after test 1) |
+| **Place rail entry** | min 64h: 40px tinted icon circle (well water-soft, hive accent-soft, almanac primary-soft, shop secondary-soft, friends friend-soft), name 15/800, live status 12/700 muted; current = surface + outline + lift-sm + `aria-current` |
+| **Place panel** | paper; display title 26 with a 48px tinted icon circle; the place's status and knob cards |
+
 **Confirmations:** none for undoable actions (harvest, plant, buy, return seed): toast with
 **Undo** for 4s. Dig up: inline two-step ("Dig up" → "Tap again to dig up", 3s).
 
@@ -250,6 +283,12 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Research: Quick roots / Second picking / Keen eye | ⏩ / 🍀 / 🔍 | knob name |
 | Chapters: Soil / Water / Bees / Herbs / Market / Seeds | 🌱 / 💧 / 🐝 / 🌿 / 🧺 / 🌾 | "<name> chapter" |
 | Plants | as in `content.ts` | the plant name |
+| Friend | 💛 | "friend" |
+| Graduate | 🎓 | "graduate" |
+| Gift ripening / paused | 🎁 / ⏸ | "gift ripening" / "gift paused" |
+| Napping / resting | 😴 / 🌙 | "napping" / "resting" |
+| Water petal | 💧 | "water petal filled" / "water petal empty" |
+| Cups | filled / dashed cup | "N of M mothers drinking" |
 
 **Emoji risk:** 🫜 Radish (Unicode 16, 2024) shows as an empty box on older phones. It's the
 first seed a player sees; swap it or ship one small SVG `[PLACEHOLDER: radish icon]`. Real art
@@ -270,6 +309,7 @@ will replace emoji one row of this table at a time.
 | Sheet open / close | 260ms / 200ms slide | `--ease-out` / ease-in | 120ms fade |
 | Yard place select | panel content cross-fade 160ms | ease-out | instant |
 | Toast in / out | 200ms rise / 200ms fade | ease-out | fade only |
+| Details popover in | 160ms fade + 4px move from the tile | `--ease-out` | fade only |
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
 `--dur-pop` 450ms · `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
@@ -285,7 +325,7 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
    Herb pots on bed corners. When the field outgrows the screen, the scene scrolls; the dock stays.
 3. **Dock** (fixed, floating sticker card above the tab bar, thumb zone): "Harvest to" +
    3 options (🪙 Sell · 🍯 Bees · 📖 Notes; options appear as they unlock; **nothing picked on
-   arrival**), then the seed tray (kind picker + packets, scrolls sideways), then a one-line
+   arrival**), then the seed tray (kind picker + packets; they wrap, never scroll sideways: layout pass L3), then a one-line
    seed summary. With nothing picked, tapping a ready plot swaps the dock to that plot's choices.
 4. **Tab bar** (fixed): 🌱 Garden · 🏡 Yard · 📖 Almanac · 🛒 Shop.
 5. **Yard tab:** top ~40% is the illustrated scene: places (🪣 Well · 🌱 Beds · 🐝 Hive, more as
@@ -304,9 +344,11 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 - **Seed track per plant:** plot sheet (3 stepping stones) and Almanac → 🌾 Seeds ribbon (a list
   of plants, each with its 3 stones).
 
-**Desktop (≥ 1024px):** one page, no sheets, same skin. Top bar across; left: garden scene + dock
-(static, under the bed); right: fixed 440px column with Yard · Almanac · Shop tabs (Yard shows a
-smaller scene strip above its knobs). Plots 132px squares, `--icon-plot` 48px slot.
+**Desktop (≥ 1024px), layout pass L3 (KC, 2026-12-09):** top bar across · **scene** (the bed with the
+dock under it, and the mother garden beside it, on grass) · **place rail** 160px (Well, Hive, Almanac,
+Shop, each with a tinted icon, name and live status; no tabs) · **place panel** 380px. Plot and
+mother details open in a popover beside the tile. Plots 132px squares, `--icon-plot` 48px slot.
+Kind chips and seed packets **wrap** (no sideways scrolling anywhere).
 **Tablet (760–1023px):** phone layout, max content width 600px, centred on grass.
 
 ## 8. Tap counts (check-in)

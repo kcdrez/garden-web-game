@@ -38,6 +38,14 @@
   --color-water: #2E6A9E;
   --color-water-fill: #3A74AA;
   --color-pot: #C46F45;
+  --color-sky: #D7ECF5;          /* optional sky band (decoration only) */
+
+  /* ---------- 1. Color: friends, mothers, water (layout pass L3, 2026-12-09) ---------- */
+  --color-friend: #A63D6B;       /* rose: ribbon edge, 🎓/💛 buttons, gift progress line */
+  --color-friend-soft: #F9DFE8;  /* ribbon, mother garden header, friend details header */
+  --color-rest: #4D4A8C;         /* dusk: "resting" word, chosen 🌙 half */
+  --color-rest-soft: #E6E4F2;    /* a resting mother's card */
+  --color-water-soft: #DCEAF6;   /* Well tint, chosen 💧 half, filled petal mark */
 
   /* ---------- 1. Color: states ---------- */
   --color-success: #2F6F3E;
