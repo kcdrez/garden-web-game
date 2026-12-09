@@ -101,5 +101,14 @@
 ## Discussion
 *(KC's pushback and replies go here.)*
 
+**KC, 2026-12-09:**
+1. **Queue: C, "One pin"** (one shared up-next item for the builder *or* research).
+2. **Currency roles:** no strong preference on looks-only vs power for coins; likes the clean
+   split (🪙 looks, 🍯 makes, 📖 knows). Not married to anything yet.
+3. **Festivals:** yearly and returning instead of limited-time trophies is OK. **Open:** real-world
+   calendar or an in-game clock? (added to open questions)
+
 ## Decision
-Pending.
+**Queue C "One pin" (KC, 2026-12-09)**, pending a sim check against A and no queue. Currency
+roles adopted as a working split (🪙 looks, 🍯 makes, 📖 knows), placeholders only. Festivals
+yearly and returning; clock open.
