@@ -14,8 +14,13 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - ~~#42 Desktop fit, options only (no build). UI designer. [Brief](briefs/2026-12-11-desktop-fit.md) · [#30](open-questions.md)~~ Done: KC picked B.
 - ~~#44 Builder visibility, mock only: the Slot chip as specced + a walking-builder skeleton. UI designer, game designer (who the walker is). [Brief](briefs/2026-12-11-builder-visibility.md) · [#31](open-questions.md)~~ Done: see Next session.
 - ~~#76 Research-opened seeds show in the tray when the research finishes (Herbs 1 researched showed no Herbs tab or pots below 40 🪙). Developer. [D43](open-questions.md) · [Bug](bugs.md)~~ Built (edbd142); tester verifies.
-- #79, #82–#87 Friend copy and teaching ([#36](open-questions.md), [proposal](proposals/2026-12-11-friends-words.md)). KC picked (2026-12-11): watering P2 and stages Young → Grown → Rooted: developer builds these words now. UI designer mocks V2 (the friend speaks) for KC. Open with KC: the keep button and whether to say "friend" at all.
-- #36 Is watering a friend worth its water? Simulator, one question (KC, 2026-12-11). [#36](open-questions.md)
+- #79, #82–#87 Speaking plants, option A ([D50](open-questions.md), [D51](open-questions.md); [words](proposals/2026-12-11-friends-words.md), [UI](ui/2026-12-11-speaking-plants.md)). Small. In order:
+  - 0. UI designer: A's spec into the style guide before any build (voice bubble §4, voice toast, gift-label flip ring, motion + reduced motion §6, `--radius-voice` and `--dur-voice-beat` in theme.css, icon table 💛 = keep and 🌳 meadow, the shorter keep subline and Grown row, the Meadow note). Developer starts when it's in.
+  - 1. Developer: W1 strings (no "friend" on screen) + the Young / Grown / Rooted stage row. Copy only.
+  - 2. Developer: P2 watering (💧 Water and the Care box after the first gift; 5 → 2 💧 only if the game designer agrees).
+  - 3. Developer: the voice bubble (`VoiceLine`, two beats on naming) with the 13 essential lines plus the softer napping line.
+  - 4. Developer: the voice toast for putting down roots. Then UI designer spot-checks, PM signs off, tester.
+- ~~#36 Is watering worth its water? Simulator.~~ Done: 5 → 2 💧, pending the game designer's agreement ([D50](open-questions.md)).
 - #49 Early crops go obsolete in ~15 min: the first-hour stage of the D27 crop-mix review, run now (KC, 2026-12-11). Simulator, then game designer if numbers can't fix it. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [#32](open-questions.md)
 - #42 Desktop fit, option B with the softening list (KC, 2026-12-11; D47). Big. UI designer writes it into style guide §7 and theme.css; developer builds after the #36 words. Desktop only; phone must not change. [Doc](ui/2026-12-11-desktop-fit.md) · [D47](open-questions.md)
 
@@ -37,9 +42,12 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - Polish batch additions from KC batch 8: #70 harvest button and New line say Hive ([D44](open-questions.md), KC confirmed); #72 the water timer word gets a fixed width so the bar stops jumping (bug); #73 + #74 👷 marks every builder job: clear details row, Clear / Well / Hive buttons ([D46](open-questions.md)); #75 "Then you can plant here" (the UI designer's wording, KC 2026-12-11); #77 notes line "instead of selling it", and every New line uses the New pill; #78 New pill clears the button text; #81 the name field on its own row, sized for 24 characters (also the guide's text-field style). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - #71 A free builder chip opens a short list of what the builder can do (Well, Hive, a 🪨 plot), each a link; writing rule: don't name the gesture (KC confirmed). UI designer, developer. [D45](open-questions.md)
 - Polish batch additions from KC batch 9 (herb pots): #88 a hover tip says what a thing is, the callout says why the tap failed, and the tip hides while its callout shows (the pot corner's tip stacked on its callout; bug); #90 + #91 pots answer like the bed: growing/full pots open a details popover, an empty pot with no herb picked picks one and opens the Herbs tab, the strip under the garden goes ([D48](open-questions.md)); #92 the herb seed card drops "pot −50 🪙" (planting never charges it) for a need line when there's no empty pot ([D49](open-questions.md); bug). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- #93 The coins need line names only harvests: one line at 390, at most two sources (e.g. harvests and gifts), never seed refunds. UI designer (words), developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - #89 Should placing an herb pot take the builder's time? Game designer, 2–3 options, then KC; pots stay instant until then. [#37](open-questions.md)
 
 ## Stretch
+- Speaking plants option B: they speak in the garden (bubble over the tile, fade timer, one-speaker queue). KC loves it; back when KC has played A and voices go unheard behind a tap, starting with one greeting per visit. [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
+- The 17 nice-to-have voice lines (gift almost ripe, seed promise, rotation lines, later personalities). After KC hears the essential 13. [Script](proposals/2026-12-11-friends-words.md)
 - #60 Dig up a fruit plant: findable without adding a tap to the pick. KC found today's path, so low priority; UI designer only if the PM still thinks it's worth it. [D38](open-questions.md)
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
 - #44 The walking builder NPC: eventually, possibly (KC, 2026-12-11); needs a character and art. [Brief](briefs/2026-12-11-builder-visibility.md)
@@ -56,3 +64,4 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #72 monospace for the water timer: the digits are already tabular; the jump is the text's length changing. Fixed width instead. PM, KC can override.
 - #91 planting a guessed herb on the first tap of an empty pot: it would spend 40 🪙 and 10 💧 on a seed the player never chose. The first tap picks an herb; the next plants it. See D48. PM, KC can override.
 - #92 keeping the pot's price on the herb seed card under a clearer word: planting never charges for a pot, so any price there misleads. A need line instead. See D49. PM, KC can override.
+- #93 listing every coin source on the need line (and naming seed refunds): turns a one-line hint into a lookup table, and a refund undoes a purchase rather than earning. A state-aware source ("collect Pip's gift") waits for the master gardener. PM, KC can override.

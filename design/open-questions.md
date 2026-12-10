@@ -90,6 +90,15 @@ details) is the base. Naming in two beats. The softer napping line ("A nap in th
 safe with me."). W1 wording with no "friend" on screen: yes. Watering 5 → 2 💧 (simulator): go
 ahead if the game designer agrees. Pot time: KC asks whether 2 min is flat for every pot (it seems
 negligible) or rises per pot; designer to answer.
+Recorded (PM): **D50** (KC decision: A, two beats, softer napping, W1) and **D51** (PM, KC can
+override: B goes to Stretch; A ships alone, its voice toast is the taste of B). #36 struck. Build
+order in [backlog.md](backlog.md) Now: the UI designer adds A to the style guide first, then the
+developer builds W1 words + stages, P2 watering, the voice bubble with the 13 essential lines and
+the napping line, then the voice toast.
+
+**KC feedback batch 10 (2026-12-11, main 7f11aa4):** #93 (the coins need line names only
+harvests), triaged in the same file: a copy tweak for the UI designer, polish batch (Next session).
+One line, at most two sources, no seed refunds.
 
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
@@ -127,9 +136,9 @@ batch (Next session); pots stay instant until #37 is decided.
    with #57/#59, D35 (#53), D36 (#45/#55), #54, D39 (#61); UI designer spot-checks.
    In parallel, design only: UI designer on #30 (desktop fit) and #31 (builder mock).
 2b. **Batch 8 (Now):** ~~developer builds D43~~ built (edbd142); tester verifies it in step 3.
-   #36: KC picked P2 and Young/Grown/Rooted (developer builds those words now); UI designer mocks
-   V2 (the friend speaks) for KC; the keep button and "friend" vocabulary stay open with KC;
-   simulator checks whether watering is worth its water. Then the #49 first-hour sim (KC: now).
+   #36: decided (D50, D51). UI designer adds A's spec to the style guide; then the developer
+   builds W1 + stages, P2 watering, the voice bubble with its lines, the voice toast (order in
+   backlog Now). Then the #49 first-hour sim (KC: now).
 2c. **#42 B (D47, Now, big):** UI designer writes B and its softening list into style guide §7 and
    `theme.css`; developer builds it after the #36 words. Say so if it grows past the desktop
    layout (phone must not change).
@@ -559,6 +568,30 @@ batch (Next session); pots stay instant until #37 is decided.
   🪴 pot · place one on a ＋ corner, −50 🪙"); with an empty pot, no line. Rejected: keep the sticker
   and rename "pot" (still a price the Plant action doesn't charge); show it only when you have no
   empty pot (still reads as part of planting's price).
+- **D50: a kept plant speaks, in their details (KC decision, 2026-12-11; question #36, KC feedback
+  #79, #82–#87).** Option **A** of the speaking-plants mocks is the base: a rose-edged voice bubble
+  at the top of their details showing their latest line, plus a voice toast for moving to the
+  meadow. The first meeting comes in **two beats** (named, then who they are, 1.2 s apart). Napping
+  uses the softer line ("A nap in the sun. Your gift is safe with me."). Words: **W1**, no "friend"
+  on screen (`💛 Keep this radish`, then just their name). Already decided and folded in: watering
+  **P2** and stages **Young → Grown → Rooted**. Watering cost 5 → 2 💧: go ahead if the game
+  designer agrees (simulator's finding). KC loves option B (they speak in the garden) but allowed it
+  to be a stretch goal; see D51. Rejected: K1 / K2 (both say "friend"), V1 (plain labels and a
+  personality card), one bubble for naming (86 characters, the personality gets lost in the
+  thanks), the scripted napping line (reads as waiting on your well). Proposals:
+  [friends words](proposals/2026-12-11-friends-words.md),
+  [speaking plants](ui/2026-12-11-speaking-plants.md).
+- **D51: speaking in the garden (option B) goes to Stretch; A ships alone (PM decision, KC can
+  override, 2026-12-11).** KC left this to the PM ("a stretch goal if too much"). It's too much for
+  now: on a 4-column phone bed the bubble covers the neighbouring tile, often the one you came to
+  harvest; it needs a fade timer and a one-speaker queue (new code to build and test); and several
+  plants greeting you on load starts to feel like they want something, against the voice rules'
+  no-nagging line. A is small and B is A plus a scene layer, so building A first loses nothing.
+  The taste of B in test 1 is A's voice toast (moment 9). Revisit when KC has played A: if voices
+  go unheard because they live behind a tap, B comes back, starting with one greeting per visit.
+  Where the two proposals' strings differ (keep subline, Grown row, the keep toast), the UI
+  designer's measured versions win. Rejected: B now (medium, and its costs land on the phone, where
+  KC plays); a cut-down B without a queue (two plants grown overnight would talk over each other).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -816,8 +849,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     on phone (the style guide says the bar has no room left), and what the Almanac shows instead.
     **Game designer:** who studies: the master gardener (D5; research.md's "lessons from the master
     gardener") or a new character, and can that wait for the guide (an emoji placeholder, as 👷)?
-36. **A new friend's words don't teach what a friend is, does or wants (KC feedback #79, #82–#87,
-    2026-12-11), game designer and UI designer together, one pass.** KC's points: "Let it stay ·
+36. ~~**A new friend's words don't teach what a friend is, does or wants (KC feedback #79, #82–#87,
+    2026-12-11), game designer and UI designer together, one pass.**~~ → decided, see D50, D51
+    (2026-12-11; the watering cost 5 → 2 💧 waits only on the game designer's agreement). KC's points: "Let it stay ·
     becomes a friend" feels off (`LetItStayButton.tsx:8`); "💧 drink petal" (lowercase, and what is a
     drink petal?); "🎁 a bit of everything, extra …" (lowercase, cut off, `gifts.ts:113-114`); "Grows
     up in" (the friend's stage timer, easy to read as crop growth); the personality ("Generous: what

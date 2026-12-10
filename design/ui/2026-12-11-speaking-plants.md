@@ -203,4 +203,6 @@ scene layer, a fade timer, a one-speaker queue and collision with tiles).
 (none yet)
 
 ## Decision
-Pending.
+**KC decision, 2026-12-11** ([D50](../open-questions.md)): **A** is the base, with **two beats** for the first meeting, the **softer napping line** and the **W1** strings; this doc's shorter keep subline and Grown row stand.
+**PM decision, KC can override, 2026-12-11** ([D51](../open-questions.md)): **B goes to Stretch.** KC loves it, but on a phone it covers the neighbouring tile, needs a fade timer and a speaking queue, and several greetings on load start to feel naggy. A's voice toast (moment 9) is the taste of B for now. Revisit after KC plays A.
+**Before the developer starts:** the A spec above goes into the style guide (voice bubble in §4, voice toast variant, gift-label flip ring, motion and reduced motion in §6, the two new tokens in `theme.css`, the icon table's 💛 = keep and 🌳 meadow, the Meadow note string).

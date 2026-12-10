@@ -381,4 +381,5 @@ So the mock needs moments 1, 2, 5, 6, 7, 8 and 9. The other 17 lines can come la
 **One change to the words, so the screen doesn't show a loss.** At 2 💧 the More info line "Watering adds about 1 🍯" reads like "pay 2, get 1", a comparison players will make without being asked. The real payoff is size *and* better odds of 🍯. Suggested line: **`Watering: about +1 to the gift, and better odds of 🍯.`** (UI to check the length.) Copy to update: `Water · 2 💧`, blocked `Need 2 💧`.
 
 ## Decision
-Pending.
+**KC decision, 2026-12-11** ([D50](../open-questions.md)): **W1** ("Keep", then just their name; no "friend" on screen), **V2** (the plant speaks) as the UI designer's option A (voice in their details), first meeting in **two beats**, the softer napping line ("A nap in the sun. Your gift is safe with me."), watering **P2**, stages **Young → Grown → Rooted**. Watering 5 → 2 💧 if the game designer agrees with the simulator. Built first: the 13 essential lines (moments 1, 2, 5, 6, 7, 8, 9) plus the napping line; the other nice-to-have lines wait.
+**PM decision, KC can override, 2026-12-11** ([D51](../open-questions.md)): speaking in the garden (option B) goes to Stretch. Rejected here: K1, K2 (both say "friend"), W2, W3, V1, P1, P3.
