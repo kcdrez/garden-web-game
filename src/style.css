@@ -176,17 +176,16 @@ button.helper-chip:active:not(:disabled) { transform: translateY(var(--press-dep
 .builder.busy:hover .helper-body, .builder.busy:focus-visible .helper-body { animation-iteration-count: infinite; }
 .researcher.busy .helper-badge.book { animation: researcher-page var(--dur-builder-tap) ease-in-out var(--builder-taps); }
 .researcher.busy:hover .helper-badge.book, .researcher.busy:focus-visible .helper-badge.book { animation-iteration-count: infinite; }
-/* The researcher arrives with the Almanac (the Hive built): the usual pop; reduced motion, a fade. */
-button.researcher { --pop-from: translateY(calc(-1 * var(--space-2))); animation: pop-in var(--dur-pop) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .builder.busy .helper-badge.tool, .builder.busy .helper-body, .researcher.busy .helper-badge.book { animation: none; }
-  button.researcher { animation-name: fade-in; }
 }
 /* Tablet and desktop: 52px chips right after the currencies (the bar's gap spaces them). */
 @media (min-width: 760px) {
   button.helper-chip { min-height: var(--control-h-primary); max-width: 260px; overflow: hidden; gap: var(--space-4); padding: 0 var(--space-6) var(--space-2) var(--space-3); }
   .helper-short { display: none; }
 }
+/* Tablets and small desktops: the helper chips always take their own line, so the sticky bar's height doesn't jump when research starts or ends (#67 spot-check). */
+@media (min-width: 760px) and (max-width: 1365px) { header.top .helpers:has(button.researcher) { flex-basis: 100%; } }
 /* Phones: tags in a row hanging from the bar's ledge at the right; each hit area reaches 44px down, into the bed's rim. */
 @media (max-width: 759px) {
   header.top .helpers { position: absolute; right: var(--space-4); top: 100%; gap: var(--space-3); align-items: flex-start; }
@@ -197,6 +196,7 @@ button.researcher { --pop-from: translateY(calc(-1 * var(--space-2))); animation
   }
   button.helper-chip::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44px; }
   .helper-words { display: none; }
+  .researcher .helper-badge.book { font-size: var(--icon-researcher-badge); bottom: -3px; right: -9px; }
   .helper-line { left: var(--space-3); right: var(--space-3); bottom: var(--space-1); height: 3px; border-radius: var(--space-1); }
 }
 
