@@ -5,34 +5,70 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Corrected 2026-12-10 (PM, main d88284f + working tree; checked again at dc5244e and dec0200).** This list had fallen behind: it still showed D29 slice 1 as next to build, but slice 1 has been on main since before the phase-1 batch (steps 1–6, 3360813 … 7e026e7; spot-check a236da9, fixes 6c7aab7). The tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are built too; all moved to **Done**. Order from here: [D158](open-questions.md) (PM call, KC can override).
+**Corrected 2026-12-10 (PM, main 8705373).** The Almanac shelf (dd820e8) and the Hybrids tab (eedc46d) are built, the
+phase-3 spot-check is written (3ea953a), the density review is in (da39244) and the play build exists (8705373); all
+moved to **Done**. KC decided the review: option B, with KC's real-time play (D) as its test ([D166](open-questions.md)).
+Order from here: [D167](open-questions.md) (PM call, KC can override). Nothing in Now polishes a screen option C (#88)
+may rework.
 
-**Build order (D158, D165):** *(Correction, PM 2026-12-10 at dec0200: the phase-2 spot-check (fixes ded2dfc) and the
-phase-3 batch (ebc5f1e, with D164 and #191) are built and moved to Done; the Almanac shelf is in build.)*
-1. **Almanac shelf: in build** (developer, working tree; D132, D144 item 6; medium). Answers KC's play-test note ("Almanac feels busy and lots of whitespace … might need click throughs"). Today's chapters and slice 1's Bees knob rows only: no new knobs, no new milestones. Then the artist spot-checks it, and the phase-3 batch (ebc5f1e), which has no spot-check on record. [Spec](ui/2026-12-10-almanac-shelf-spec.md) · [Mocks](ui/2026-12-10-research-tree.md)
-2. **Hybrids seed tab** ([D165](open-questions.md), PM call, KC can override; KC's play note; small). Its own tab after the kind tabs, shown once you own a hybrid seed; radish × pumpkin moves out of Veggies. The tab comes from `unlock: 'pairing'`, the plant's rule kind stays as is. No More sign. Artist names it ("Hybrids" or cozier), developer builds (tab, `seenKinds`-style filter, links, tests).
-3. **Tester: first full pass** ([D70](open-questions.md)), once items 1–2 land. It has never run (there's no `e2e/` yet), so it covers everything since the tutorial: **D29 slice 1 included** (it never had its tester pass), test 2's pairing and hatch, the glossary batch, the phone tab bar, #29, #67, #186, the phase-1/2/3 batches, D164's signs, the Almanac shelf, D165, and the built bugs in [bugs.md](bugs.md) (#191 included). Includes D120's tab steps and #178's checks. Bugs to bugs.md, PM triages.
+**Build order (D167):**
+1. **B, part 1: flags and gates** (developer, small). Herbs hidden behind a flag; going to seed gives 🪻 lavender only
+   (🍀 clover off); a gate hook for the Bees knobs and 📦 Boxes. Old saves keep what they have. [Brief](briefs/2026-12-10-density-trim-b.md)
+2. **Phase-3 fixes F1–F6** (developer; the artist adds F5's token to `theme.css`). Real bugs (F1 stuck hover on
+   phones, F6 the done toast at the bottom on phones) and cheap a11y/label fixes (F3, F4) in signs and seeding words
+   that B keeps; F2 and F5 are one-liners. F7 waits (Next session). [Fix list](ui/2026-12-10-phase3-spotcheck.md)
+3. **Artist spot-check: the Almanac shelf** (built dd820e8, never checked) **and B's screens** (the shelf without
+   Herbs, the Flowers sign after lavender). Must-fixes only: no polish on screens C may rework. [Spec](ui/2026-12-10-almanac-shelf-spec.md)
+4. **Tester: first full pass** ([D70](open-questions.md)), after items 1–3. It has never run (no `e2e/`), so it covers
+   everything since the tutorial: D29 slice 1, test 2's pairing and hatch, the glossary batch, the phone tab bar, #29,
+   #67, #186, the phase-1/2/3 batches, D164's signs, the Almanac shelf, D165, B, and the built bugs in [bugs.md](bugs.md)
+   (#191 included). Weight it toward days 1–10, the flows KC is playing now; a bug there costs KC real days.
+5. **B, part 2: the designer's knob pick** (then one line for the developer): which Bees knob opens first, and when
+   the second and 📦 Boxes open (off day 1). Design lane now; builds as soon as it lands.
+6. **B item 4: the repeated harvest choice** (game designer options, artist screen; small to medium). Builds once
+   the options are in and scoped. Worth doing properly: C changes when systems arrive, not how a harvest is routed.
 
 **Waiting on the artist first:**
-- **#88** the pot corner's hover tip says what it is, the callout says why not. May be moot after D151 item 6 (no hover tips on pots): the artist checks it in the next spot-check (Now, item 1). *(Correction, PM 2026-12-10: the phase-2 spot-check, ded2dfc, didn't record it.)* [Bug](bugs.md)
+- **Bug #88** (bugs.md numbering, not open question #88) the pot corner's hover tip vs its callout: moot while herbs are hidden (D167). Comes back with herbs. [Bug](bugs.md)
 
 **Waiting on KC:**
-- D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
-- **Play D29 slice 1 on purpose** (going to seed for 🪻 lavender and 🍀 clover, 📦 Boxes, the two Bees knobs). KC's first note (the gate's timing) became D160; D29 slice 2 is scoped after KC has felt the rest (D75).
+- **Real-time play** on the play build (D166, option D): notes on every "what's this?" and every chore. PM triages
+  them (now vs punt) as they come.
+- **#88 C, when the designer's proposal is in** (core direction).
+- D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a
+  well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn"). See Next session.
-- The Well's first upgrade ([#82](open-questions.md)): parked by KC ("hold for now"), waits on D138's sim runs.
-- Grown stage, colour and endless garden (Pick up here items 1–3 in [open-questions.md](open-questions.md)).
+- The Well's first upgrade ([#82](open-questions.md)): parked by KC ("hold for now"). B leaves the Well as built (D167 item 2).
+- Grown stage, colour and endless garden (in the history notes of [open-questions.md](open-questions.md)).
 
-**Pacing (design lane):**
-- **Spread target decided: option C** ([D138](open-questions.md), KC). First lever built (D146, 5e0d019). Next: the 🍯 / 📖 mix of the later kind gates; per-visit progress as a report to KC, incl. the D19 B bend. [Proposal](proposals/2026-12-10-player-spread.md)
-- **Well's first upgrade: parked by KC** ([#82](open-questions.md)). Designer recommends C′; waits on D138's lever runs. [Intended path §4](proposals/2026-12-10-intended-path.md)
+**Simulator:**
+- **D138 calendar rerun with B's gates** (D167 item 7), after item 1: new things per visit on day 1, when each kind
+  lands without Herbs in the research order, the honey-order spread, no new stuck state with lavender as the only seed
+  head. Doesn't block the build.
 
 **Design lane (not blocking the build):**
-- Game designer: [#87](open-questions.md) whether a hybrid's rules ever follow a kind (a flower-ish hybrid to the Hive?), when pumpkin × sunflower is scoped for test 3. Not blocking D165.
+- Game designer: **[#88](open-questions.md) option C**, every new system arrives through a friend, with a story, as a
+  proposal for D29 slice 2's design pass. Each new mechanic names its day per player type and what it competes with
+  (D167 item 6).
+- Game designer: [#87](open-questions.md) whether a hybrid's rules ever follow a kind, when pumpkin × sunflower is scoped.
 - Game designer: [#55](open-questions.md) what care is for (care hidden since D95; D97 waits on this).
-- Game designer: D29 slice 2's open questions, so slice 2 can be scoped once KC has played slice 1: the five-button ready popover ([#50](open-questions.md)), Heirloom vs line seeds, lettuce's parent, Boxes' late prices ([#52](open-questions.md)). See Next session.
+- Game designer: D29 slice 2's open questions (#50 the five-button popover, which B item 4 should fit; Heirloom vs
+  line seeds; lettuce's parent; #52 Boxes' late prices). These now go through C's pass (#88). See Next session.
+- ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun above; the next lever waits on its result.
 
 ## Next session
+- **The 5-tab desktop fit** (Veggies, Flowers, Fruits, Herbs, Hybrids on the desktop seed panel; PM call, D167, KC can
+  override). Moot while herbs are hidden: at most four tabs show. Comes back when herbs return or any fifth tab
+  appears. Artist, then developer.
+- **F7, the "Soil 2: going to seed" preset sends a flower to the Hive first** (dev only; phase-3 spot-check). Punted:
+  KC is playing the build with no dev tools, and B changes what that preset shows. Comes back the next time someone needs
+  to check going to seed's New line from a preset. Developer, tiny.
+- **The hybrid-seedling card gap** (the developer's note on the Hybrids tab, eedc46d). Punted: in real time the
+  first hybrid seedling lands around day 22 (D129), past KC's test, and C or slice 2 reshapes what seedlings are for
+  (as D155 punted the discard button). Comes back with slice 2's seedling design, or sooner if the card shows
+  something *wrong* (then it's a bug and joins the next fix batch). Developer.
+- **KC's dev-tools-busy nit.** Moot for the playtest: the play build (8705373) has no dev tools. Comes back if KC
+  raises it again while testing on the dev server. Developer.
 - Seedling discard button (playtest phase 3; punted, D155): nothing is lost by waiting, and D29 slice 2 reshapes what seedlings are for. Comes back with slice 2's design, or if an unwanted seedling ever blocks play. (Was "with #186's design"; #186 is built, 8532bdb, PM 2026-12-10.) Game designer. [Brief](briefs/2026-12-10-playtest-phase3.md)
 - Words explained in More info (Eager / Rooted / Awake; playtest phase 3; punted, D155): the kind shows in full (dd83c3e), Eager's perk line ships in the phase-2 batch (D147 item 1), Awake / Resting is on the switch. Comes back if KC still stalls on a word after playing the phase-2 build. [Brief](briefs/2026-12-10-playtest-phase3.md)
 - A "keep resting" pin for a plant resting for the Well (phase-2 build note; punted, [D161](open-questions.md) item 1): they wake on their own when there's room, and the swap covers choosing someone else. Comes back if KC wants to pick who gets the next free seat; then tiny (the rules' `resting` flag exists). Developer.
@@ -42,12 +78,12 @@ phase-3 batch (ebc5f1e, with D164 and #191) are built and moved to Done; the Alm
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
 - #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
-- D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC has played slice 1 on purpose (Now, Waiting on KC). Big, and needs a design pass first (the questions below). Builds into the Almanac shelf (D158). [D75](open-questions.md)
+- D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC has played slice 1 on purpose (Now, Waiting on KC). *(PM 2026-12-10: its design pass now starts from C, #88, and KC's real-time play, D166.)* Big, and needs a design pass first (the questions below). Builds into the Almanac shelf (D158). [D75](open-questions.md)
 - The other hand-made hybrids move up the ladder like radish × pumpkin did in D129 (more cost, more reward, one clear weakness, sim solved-pick check). Punted (D157): only radish × pumpkin is built, and D29 slice 2 / the pairing leg's placement sets where hybrids sit. Comes back when a second hybrid is scoped. Game designer, then simulator. [First hybrids](proposals/2026-12-09-first-hybrids.md)
 - D29 slice 2 design questions: the five-button ready popover ([#50](open-questions.md), designer's default B), Heirloom vs line seeds, lettuce's parent, Boxes' late prices beside #38's R ([#52](open-questions.md)).
 - Relative pairings as botanical families where possible, and whether the step is framed as bees cross-pollinating or seeds traded with a neighbour (KC, 2026-12-10; [#86](open-questions.md), [D159](open-questions.md) part 2). Punted to D29 slice 2's design pass: re-pairing moves the unlock order, which slice 2 sets. Game designer; input from the simulator's [seeding choice](sim/2026-12-10-seeding-choice.md) run (in progress). [Tech tree §3](progression/tech-tree.md)
 - #63 Where each kind's new seeds come from: the seed-track part moved to Now (phase-3 batch item 7, [D163](open-questions.md)). Left here: research-locked ghosts (marigold, tulip, rose…) and announcing a kind with no seeds yet (fruit, herbs). Punted because D29 slice 2 moves where research sources sit (D42); comes back with slice 2's design. Game designer, then artist. [#34](open-questions.md)
-- #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
+- #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
 - **Bird animation for going to seed** (KC, [D162](open-questions.md): "eventually id like a bird animation like the bee polinating. can wait on it though"). Birds visit the seed head and leave the new seed, like the bee's route (#186). Artist, then developer.
@@ -135,6 +171,11 @@ phase-3 batch (ebc5f1e, with D164 and #191) are built and moved to Done; the Alm
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~`npm run play`: a build with no dev tools on port 4173, for KC's real-time play~~ (8705373)
+- ~~PM review of mechanic density~~ (da39244); decided D166, D167
+- ~~Phase-3 artist spot-check and its fix list F1–F7~~ (3ea953a); fixes in Now item 2 (F7 Next session)
+- ~~**D165 the Hybrids seed tab**~~ (eedc46d; name and icon are placeholders). Tester in the first pass.
+- ~~**The Almanac shelf** (D132, D144 item 6)~~ (dd820e8). Artist spot-check in Now item 3; tester in the first pass.
 - ~~A seed tab's More sign goes once you have every seed of that kind (hybrids and parked plants don't count)~~ (dec0200)
 - ~~**Playtest phase 3 batch** (D155's four items, D159, D160, D162, D164 one sign per seed tab with the faded next flower, the Nursery sign, #191 seed heads in the stuck guard)~~ (ebc5f1e; words c82970b). Artist spot-check not on record (Now, item 1); tester in the first pass.
 - ~~Phase-2 artist spot-check and its fixes~~ (ded2dfc)

@@ -2,51 +2,46 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main dec0200)
+## ▶ Pick up here (2026-12-10, PM, main 8705373)
 
-**Correction (PM, 2026-12-10, at dec0200):** the order below said the phase-2 spot-check and the phase-3 batch were
-next. Both are built: the spot-check's fixes in ded2dfc, the phase-3 batch with D164's signs and #191 in ebc5f1e, and
-the More sign's "all done" rule in dec0200. The Almanac shelf is in build (uncommitted in the working tree).
-*(Earlier correction, at 8891355: D29 slice 1 was already on main; D145, D155 and D157 carry dated notes.)* The
-[backlog](backlog.md) is the live list.
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 8705373):** the order below this note
+used to say the Almanac shelf, then D165, then the tester. The shelf (dd820e8) and the Hybrids tab (eedc46d) are
+built; the phase-3 spot-check is written (3ea953a); KC decided the density review (D166). The old order is in the
+history notes below.
 
-**Built (on main):** D29 slice 1 (D131), the tutorial follow-ups (3239c63), #29 hash URLs (dfa7dc4), #67 the
-researcher chip (a00976e, 5f4c48d), #186 the bee between rooted parents (8532bdb), the phase-1 playtest batch with
-D146 (5e0d019), bugs #187–#190 (a813d70, dd83c3e), D156 real time by default (2a55cc2), D157 the hybrid at D129's
-numbers (d88284f), the phase-2 batch (dc5244e; notes in D161) and its spot-check fixes (ded2dfc), the phase-3 batch
-with D159, D160, D162, D164 and #191 (ebc5f1e), the More sign going once a tab is complete (dec0200). Commits in the
-backlog's Done.
+**Built (on main):** everything listed in the backlog's Done, most recently the phase-3 batch (ebc5f1e), the More
+sign's "all done" rule (dec0200), the Almanac shelf (dd820e8), the Hybrids tab (eedc46d) and `npm run play`, a build
+with no dev tools on port 4173 for KC's real-time play (8705373).
 
-**In build:** the Almanac shelf (D132, D144 item 6; developer, working tree).
+**KC is playing (D166, option D):** a real-time save on the play build. Every "what's this?" and every chore is the
+note we want.
 
-**What's first next (D158 as corrected, D165; PM calls, KC can override):**
-1. Finish the Almanac shelf; artist spot-checks it. The artist also spot-checks the phase-3 batch (ebc5f1e), which
-   has no spot-check on record.
-2. **D165: a Hybrids seed tab** (small). Radish × pumpkin moves out of Veggies; the tab shows once you own a hybrid;
-   rule kind unchanged; the artist names it.
-3. The tester's first full pass. It has **never run** (no `e2e/`), so D29 slice 1 hasn't had its tester pass either.
+**What's first next (D167; PM calls, KC can override):**
+1. **B, part 1** (developer, small): herbs behind a flag, going to seed gives lavender only (clover off), a gate hook
+   for the Bees knobs and 📦 Boxes. [Brief](briefs/2026-12-10-density-trim-b.md)
+2. **Phase-3 fixes F1–F6** (developer, artist adds F5's token). F7 waits. [Fix list](ui/2026-12-10-phase3-spotcheck.md)
+3. **Artist spot-check** of the Almanac shelf (never spot-checked) and B's screens; must-fixes only.
+4. **Tester's first full pass** (never run).
+In parallel (design lane): the designer picks the first Bees knob and when the second and Boxes open (quick; then
+one line for the developer), proposes options for the repeated harvest choice (B item 4, with the artist), and
+proposes C (#88). The simulator reruns D138's calendar after part 1.
 
-**Waiting on KC (from play):**
-- **Play slice 1 on purpose:** going to seed (🪻 lavender, 🍀 clover), 📦 Boxes, the Bees knobs. KC's first note on it
-  (the gate's timing) is in D160; D29 slice 2 is scoped after KC has felt the rest (D75). After the phase-3 batch:
-  whether going to seed at Soil 2 feels like its own moment.
-- After the phase-2 build: whether Eager / Rooted / Awake still stall (D155's punt), and the snip's worth (#85).
-- D88 looks on main: #174 switch, #181 packets and job box, #185 dev panel.
+**Waiting on KC:**
+- Feel, from the real-time play (D).
+- C (#88), when the designer's proposal is in: core direction.
+- Still open from before: Grown stage, colour, endless garden (history below, items 1–3); alpha #65–#68 and the Well
+  #82, both parked by KC; the D88 looks on main (#174, #181, #185).
 
-**Waiting on KC (decisions):**
-1. Grown stage ([proposal](proposals/2026-12-10-grown-stage.md)): option "First seeds" (recommended), G1, G3 or G4; then
-   the name, Mature 🌿 (recommended) or Flowering 🌼 (D136).
-2. Colour ([analysis](proposals/2026-12-10-colour-system.md)): identity or breeding goal; cosmetic or worth something;
-   how many things may change a plant's colour. Plus: blendColour avoids the soil colour vs #58, and one name for the
-   care "hue nudge" (it changes shade).
-3. Endless garden ([sim](sim/2026-12-10-endless-garden.md), D135): ×1.3 per plot only works if water grows with land;
-   designer to pick Well levels past 12 with refill vs water per fenced area, then rerun ×1.2 / ×1.25 / ×1.3.
-4. Alpha #65–#68: parked by KC ("ignore alpha launch action steps rn"). [Brief](briefs/2026-12-10-alpha-launch.md)
-5. The Well's first upgrade (#82): parked by KC, waits on D138's lever runs.
+**Design lane:** #88 C, B item 4 (harvest choice), #55 care, D29 slice 2's questions (#50, #52, #86, Heirloom vs line
+seeds, lettuce's parent), #87 when the second hybrid is scoped.
 
-**Design lane:** #55 care (game designer); D29 slice 2's questions (#50, #52, Heirloom vs line seeds, lettuce's
-parent, #86 the Relative pairings and framing, D159), ready for when KC has played slice 1; the simulator's
-[seeding choice](sim/2026-12-10-seeding-choice.md) run (is going to seed a real choice against harvesting); the next D138 lever (the 🍯 / 📖 mix), simulator.
+### Pick-up notes at dec0200 (history; superseded by the note above)
+
+**In build then:** the Almanac shelf. **Order then (D158, D165):** finish the shelf and spot-check it and the phase-3
+batch; D165 the Hybrids tab; the tester's first full pass. **Waiting on KC then:** play slice 1 on purpose (going to
+seed, Boxes, the Bees knobs; became D166's real-time play); after the phase-2 build, whether Eager / Rooted / Awake
+still stall, and the snip's worth (#85, now parked). Decisions: Grown stage, colour, endless garden, alpha (parked),
+the Well #82 (parked).
 
 ### Pick-up notes at 3ad5aba (history; superseded by the note above)
 
@@ -1809,6 +1804,50 @@ batch (Next session); pots stay instant until #37 is decided.
   - **Rejected:** keep hybrids in their first parent's tab (a cross-kind plant would sit in the wrong place, and
     which parent is "first" is arbitrary); show a hybrid in both parents' tabs (the same packet twice, two places to
     look); wait for the second hybrid (KC sees the question now, and it's a tab plus a filter either way).
+- **D166: respace and trim the weak mechanics (option B), with KC's real-time play (D) as its test (KC decision,
+  2026-12-10; answers the [mechanic density review](reviews/2026-12-10-mechanic-density.md)).** KC: "b, ill try d but
+  i want to keep working on this too". B: take out what doesn't yet give a decision in days 1–10 and move things off
+  day 1, behind flags and gates, nothing deleted: (1) herbs hide behind a flag, (2) going to seed starts as one beat,
+  🌻 sunflower → 🪻 lavender, with 🍀 clover deferred, (3) one Bees knob first, the second later, (4) the designer
+  and the artist fix the repeated harvest choice. Meanwhile KC plays a real-time save on the play build (`npm run play`,
+  no dev tools, port 4173; 8705373) and notes every "what's this?" and every chore. KC liked C most in principle: "to
+  make things feel real and enhanced not just mechanics smushed together. whatever answer we go with should be a story
+  of some kind", and is open to changing, adding or removing mechanics completely, as long as the heart stays true. So
+  C goes to the game designer as a proposal (#88, below), and B is built so that C can replace it cheaply.
+  On herbs KC left it to the PM: "i dont care about herbs either way to either hide it or keep it for the test", and
+  earlier: "in principle im okay with free money to opt into. its doing something else so its just a nice icing on
+  the cake. but negotiable." The PM's call is D167.
+  Rejected: A alone (leaves the four non-earners in place, and check-ins stay a to-do list); C now (core direction, so
+  it goes through the designer's proposal and KC first, and it's a full re-sim); D alone (KC wants to keep building).
+  [Brief](briefs/2026-12-10-density-trim-b.md)
+- **D167: how B is built, herbs, and a rule for the pipeline (PM call, KC can override, 2026-12-10; follows D166).**
+  1. **Herbs: hidden for the test.** The Herbs chapter, herb seeds, pots and pot builds stop being offered behind a
+     flag (as care was, D95). Old saves keep what they have. Why: the snip sim (#85) says the help is worth ~0 to
+     check-in players, so for most players it's a chore that pays a little; pots made the garden "visually busy" (KC,
+     phase 2); and hiding them makes KC's test a cleaner read of the core. KC's "free money to opt into" still holds:
+     herbs come back with a job (#26) or a story (C, or slice 2), aimed at week 2–3. Rejected: keeping them for the
+     test (one more day-1-to-day-5 system KC already has notes on, and the test is about what's left without the weak
+     ones); deleting them (nothing is lost by a flag).
+  2. **The Well's upgrades stay as built.** The review's option A moves them off day 1, but that's #82, which KC
+     parked, and water is the limit that binds everyone, so it needs its own sim. Rejected: moving them in B (it
+     reopens a parked question through the back door).
+  3. **🍀 Clover:** going to seed gives 🪻 lavender only; peas → clover is off until slice 2 gives clover a reason to
+     be planted (the seeding sim: clover never pays). Old saves keep clover. This answers the "clover never pays" note.
+  4. **B's build order** (backlog Now): part 1 flags and gates (developer) → the phase-3 fixes F1–F6 → the artist's
+     spot-check of the Almanac shelf and B's screens → the tester's first full pass. In parallel, the designer picks
+     the first Bees knob and when the second knob and 📦 Boxes open (quick), and proposes options for the repeated
+     harvest choice (item 4). The 5-tab desktop fit, F7 and the hybrid-seedling card gap wait (backlog Next session,
+     with reasons). Nothing gets polished that C may rework.
+  5. **C goes to the game designer** as a proposal for D29 slice 2's design pass (#88): every new system arrives
+     through a friend, with a story, in days 10–30, and it may re-space day 1's core four. KC decides it (core
+     direction).
+  6. **Pipeline rule:** every new mechanic (proposal or brief) names the day it arrives for each player type (active,
+     regular, casual) and what it competes with (🍯 honey, plots, 👷 the builder, 💧 water, attention). If it lands in
+     days 1–2, something already there has to move. Rejected: a hard cap on new things per day (a count would be
+     gamed; naming the day and the competition makes the designer and the PM look at the calendar every time).
+  7. **Re-sim:** one D138 calendar rerun after part 1 (herbs out of the research order removes a honey sink, so
+     kinds may land earlier and refill day 1). It doesn't block the build. #85 and #82 don't rerun now.
+  [Brief](briefs/2026-12-10-density-trim-b.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2435,6 +2474,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     against an hour without its help on up to four plots, so snipping may be a solved "never". The simulator is
     checking it ([herb snip](sim/2026-12-10-herb-snip.md)). If it is, the fix is the snip's value (numbers), not a new
     rule (D150). The Snip rename and its Undo don't wait on this.
+    **Parked (PM, 2026-12-10):** herbs are hidden behind a flag (D167 item 1); this comes back with herbs.
 86. **Which plant does each Relative come from, and how is the step framed? (KC, 2026-12-10; D159 part 2), game
     designer, with D29 slice 2's design pass.** Revisit [tech tree §3](progression/tech-tree.md)'s relative_gives so
     pairings are botanical families where possible (radish → broccoli and rose → apple already are; sunflower →
@@ -2447,3 +2487,12 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     hybrid. Open: does a flower-ish hybrid go to the Hive, does a fruit-ish one regrow, can one be an herb in a pot?
     Rule kind = the parent whose behaviour it carries (first-hybrids option B), a fixed kind per pair, or a new
     hybrid kind with its own rules? Not blocking D165's build: radish × pumpkin behaves as a veggie either way.
+88. **Option C: does every new system arrive through a friend, with a story? (KC, 2026-12-10; D166, D167 item 5),
+    game designer, then KC.** KC liked C most in principle: "to make things feel real and enhanced not just mechanics
+    smushed together. whatever answer we go with should be a story of some kind." KC is open to changing, adding or
+    removing mechanics completely, as long as the heart (plants that feel like friends) stays true. The designer
+    proposes it for D29 slice 2's design pass: which systems arrive through which plant and when (e.g. the Almanac
+    when your first friend is Grown, going to seed when they move to the Meadow), whether day 1's core four (Hive,
+    Almanac, 📖 notes, the first friend; D26, D32, D62, D160) re-space, what fast players do while they wait, and what
+    the hidden herbs and clover come back as. Each new mechanic names its day per player type and what it competes
+    with (D167 item 6). Core direction, so KC decides. Big if taken whole; a full re-sim. [Review §6 C](reviews/2026-12-10-mechanic-density.md)
