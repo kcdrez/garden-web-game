@@ -7,10 +7,10 @@ import { seedsPick } from './seedsStatus';
 const pickSeed = (s: GameState, id: keyof typeof PLANTS) => seedsPick(s, { selectedSeed: id, selectedLine: null }, T0);
 
 describe('the Seeds status line (D47): what a plot tap plants, first match wins', () => {
-  it('a line with seeds in her pouch: her name and kind, and how many are left', () => {
+  it('a line with seeds in her pouch: her name and kind; only the sentence counts them (D91)', () => {
     const s = withMothers(1, () => ({ name: 'Pip', plant: 'pumpkin', seeds: 3 }));
     expect(seedsPick(s, { selectedSeed: 'radish', selectedLine: 0 }, T0)).toEqual({
-      plant: "Pip's 🎃", detail: '3 left', words: "Picked: Pip's pumpkin, 3 left.",
+      plant: "Pip's 🎃", detail: '', words: "Picked: Pip's pumpkin, 3 left.",
     });
   });
 
@@ -46,9 +46,9 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     expect(pickSeed({ ...s, pots }, 'basil').detail).toBe('');
   });
 
-  it('owned: how many are left, even when coins are short', () => {
+  it('owned: the name alone, even when coins are short; the sentence counts them (D91)', () => {
     const s = { ...withSeed(withSeed(withSeed(newGame(T0)))), coins: 0 };
-    expect(pickSeed(s, 'radish')).toEqual({ plant: '🫜 Radish', detail: '3 left', words: 'Picked: Radish, 3 left.' });
+    expect(pickSeed(s, 'radish')).toEqual({ plant: '🫜 Radish', detail: '', words: 'Picked: Radish, 3 left.' });
   });
 
   it('not owned and you can pay: the name alone, no price (D84)', () => {

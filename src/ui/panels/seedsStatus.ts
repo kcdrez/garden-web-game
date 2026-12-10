@@ -10,26 +10,26 @@ import { waterAt } from '../../game/well';
 import { moreCoins } from '../garden/needLines';
 import { activeLine, type UiState } from '../uiState';
 
-/** The plant part (`🫜 Radish`, `Pip's 🎃`), its detail (`3 left`, shown on line 2; empty for none) and the screen-reader sentence. */
+/** The plant part (`🫜 Radish`, `Pip's 🎃`), its detail (`Need 3 🪙`, shown on line 2; empty for none) and the screen-reader sentence. */
 export type SeedsPick = { plant: string; detail: string; words: string };
 
 
-/** A picked line with seeds in her pouch: `Pip's 🎃`, `3 left`. */
+/** A picked line with seeds in her pouch: `Pip's 🎃`; only the sentence counts them (D91). */
 function linePick(s: GameState, index: number): SeedsPick {
   const m = s.mothers![index];
   const def = PLANTS[m.plant];
   const left = pouchOf(m);
-  return { plant: `${m.name}'s ${def.emoji}`, detail: `${left} left`, words: `Picked: ${m.name}'s ${def.name.toLowerCase()}, ${left} left.` };
+  return { plant: `${m.name}'s ${def.emoji}`, detail: '', words: `Picked: ${m.name}'s ${def.name.toLowerCase()}, ${left} left.` };
 }
 
-/** The detail and the sentence's end for a shop seed, first match wins (desktop-fit "Seeds status line"); one you can pay for has none (D84). */
+/** The detail and the sentence's end for a shop seed, first match wins (desktop-fit "Seeds status line"); one you can pay for has none (D84), nor one you own (the sentence counts them, D91). */
 function seedDetail(s: GameState, def: PlantDef, now: number): { detail: string; words: string } {
   const coins = seedCoinsShort(s, def.id);
   if (def.waterCost > waterAt(s, now).capacity) return { detail: 'Well too small', words: '; your Well is too small.' };
   if (coins > 0) return { detail: `Need ${coins} 🪙`, words: `, need ${moreCoins(coins)}.` };
   if (def.kind === 'herb' && !hasEmptyPot(s)) return { detail: 'Need a 🪴 pot', words: ', needs an empty pot.' };
   const owned = s.seeds[def.id];
-  if (owned > 0) return { detail: `${owned} left`, words: `, ${owned} left.` };
+  if (owned > 0) return { detail: '', words: `, ${owned} left.` };
   return { detail: '', words: '.' };
 }
 
