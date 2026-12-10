@@ -34,7 +34,7 @@ Everything is committed and pushed to `main` (except where noted below).
    asked to stay keeps her personality** (not the 50/50 roll); a growing line crop doesn't show whose
    line it is; Generous reads "bigger harvest" but means "sells for more". UI designer: spot-check
    the line packet, the tap button copy and the small face on the seed card.
-3. Undo toast instead of confirm boxes. Then a tester pass. Then **play test 1**.
+3. ~~Undo toast instead of confirm boxes~~: was already built (these notes were stale); tightened and two bugs fixed 2026-12-10. Open: on phone the toast covers the dock's bottom (UI designer to place it). Then a tester pass. Then **play test 1**.
 
 **Waiting on KC**
 - #29 routing: a hash URL per place, after test 1.
