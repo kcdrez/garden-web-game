@@ -1,0 +1,115 @@
+import { expect, test } from '@playwright/test';
+import { count, freshGame, plant, playTutorial, plots, skip, tapReady } from './helpers';
+
+// Day 1 on a fresh save: the three-crop tutorial (brief 2026-12-10-tutorial), the gift, the bloom that opens the Hive,
+// the Hive and its first honey, and the save surviving a reload. The core loop: plant, wait, harvest, sell, buy.
+
+test('a fresh save starts with 1 coin, the radish, and the carrot as the next seed', async ({ page }) => {
+  await freshGame(page);
+  expect(await count(page, 'Coins')).toBe(1);
+  await expect(page.locator('[data-action=select][aria-label^="Radish"]')).toBeVisible();
+  await expect(page.locator('[data-action=select][aria-label^="Carrot"]')).toHaveAttribute('aria-label', /need 4 more Coins/);
+  // Places that aren't open yet say so.
+  await expect(page.locator('[data-action=tab]', { hasText: 'Hive' })).toContainText('opens later');
+  await expect(page.locator('[data-action=tab]', { hasText: 'Almanac' })).toContainText('opens later');
+});
+
+test('radish: plant, wait, one tap sells for coins, and Undo is offered', async ({ page }) => {
+  await freshGame(page);
+  await plant(page, 'Radish');
+  expect(await count(page, 'Coins')).toBe(0);
+  await expect(plots(page).first()).toContainText('Radish');
+  await skip(page, '10s');
+  await expect(plots(page).first()).toContainText('Ready');
+  await tapReady(page);
+  expect(await count(page, 'Coins')).toBe(4);
+  await expect(page.locator('li.toast')).toContainText('+4');
+  await expect(page.locator('li.toast [data-action=undo]')).toBeVisible();
+});
+
+test('the tutorial ends with the gardener, a sunflower, and the bloom opens the Hive', async ({ page }) => {
+  await freshGame(page);
+  await playTutorial(page);
+
+  // "You did it": one line, one gift, the Flowers tab, and the sunflower in hand.
+  const guide = page.locator('li.toast.guide');
+  await expect(guide).toContainText('Look at that pumpkin');
+  await expect(guide).toContainText('Sunflower seed');
+  await expect(page.locator('[data-action=kind]', { hasText: 'Flowers' })).toBeVisible();
+  await expect(page.locator('[data-action=select][aria-label^="Sunflower"]')).toBeVisible();
+  // The gardener's line has no timer: it waits for ✕.
+  await page.waitForTimeout(6_000);
+  await expect(guide).toBeVisible();
+  await page.locator('[data-action=close-guide]').click();
+  await expect(guide).toBeHidden();
+
+  // The bloom: 20 s later a bee rests on it and the Hive opens.
+  await page.locator('.bed [data-action=plant]').first().click();
+  await skip(page, '10s', '10s');
+  const bloom = page.locator('.bed [data-action=plot-details]', { hasText: 'Ready' });
+  await expect(bloom).toContainText('A bee is resting on it');
+  await expect(page.locator('[data-action=tab]', { hasText: 'Hive' })).not.toContainText('opens later');
+
+  // The first bloom doesn't sell in one tap before the Hive is built: its details say it can wait.
+  const coins = await count(page, 'Coins');
+  await bloom.click();
+  await expect(page.getByRole('dialog')).toContainText('can wait in bloom until your');
+  expect(await count(page, 'Coins')).toBe(coins);
+  await page.keyboard.press('Escape');
+
+  // Build the Hive (90 coins, 10 min), then send the flower to the bees for honey.
+  await page.locator('[data-action=tab]', { hasText: 'Hive' }).click();
+  await page.locator('[data-action=build-hive]').click();
+  expect(await count(page, 'Coins')).toBe(coins - 90);
+  await skip(page, '5m', '5m');
+  await page.locator('[data-action=tab]', { hasText: 'Garden' }).click();
+  await bloom.click();
+  await page.locator('[role=dialog] [data-action=harvest]', { hasText: 'Hive' }).click();
+  await skip(page, '1m');
+  await expect.poll(() => count(page, 'Honey')).toBeGreaterThan(0);
+  // The Almanac opens with the Hive (#62: its lock line pointed at the Hive, so the promise is kept).
+  await expect(page.locator('[data-action=tab]', { hasText: 'Almanac' })).not.toContainText('opens later');
+});
+
+test('the save survives a reload: coins, a growing crop and the clock', async ({ page }) => {
+  await freshGame(page);
+  await plant(page, 'Radish');
+  await skip(page, '10s');
+  await tapReady(page);
+  await plant(page, 'Radish');
+  const before = { coins: await count(page, 'Coins'), water: await count(page, 'Water') };
+  await page.reload();
+  await expect(page.locator('.bed')).toBeVisible();
+  expect(await count(page, 'Coins')).toBe(before.coins);
+  expect(await count(page, 'Water')).toBe(before.water);
+  await expect(plots(page).first()).toContainText('Radish');
+  await skip(page, '10s');
+  await tapReady(page);
+  expect(await count(page, 'Coins')).toBe(before.coins + 4);
+});
+
+test('buying: clearing a rock plot costs coins and gives a second plot; the last coins are kept for a seed (#191)', async ({ page }) => {
+  await freshGame(page);
+  for (let i = 0; i < 3; i++) {
+    await plant(page, 'Radish');
+    await skip(page, '10s');
+    await tapReady(page);
+  }
+  // 1 + 3 × 3 = 10 coins, nothing growing: spending them all on the plot would leave no way to plant (#191).
+  expect(await count(page, 'Coins')).toBe(10);
+  await page.locator('.bed [data-action=clear-details]').first().click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Clear plot/ }).click();
+  await expect(page.locator('li.toast')).toContainText('Save enough Coins for a seed first');
+  expect(await count(page, 'Coins')).toBe(10);
+  await page.keyboard.press('Escape');
+
+  // One more radish: 13 coins, and the plot is cleared by the builder.
+  await plant(page, 'Radish');
+  await skip(page, '10s');
+  await tapReady(page);
+  await page.locator('.bed [data-action=clear-details]').first().click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Clear plot/ }).click();
+  await expect.poll(() => count(page, 'Coins')).toBe(3);
+  await skip(page, '1m');
+  await expect(page.locator('.bed [data-action=plant]')).toHaveCount(2);
+});
