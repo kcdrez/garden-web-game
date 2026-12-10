@@ -8,7 +8,8 @@ import { harvestGain } from './harvestGain';
 
 type TakeButtonsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId; uses: HarvestUse[]; fresh: HarvestChoice[] };
 
-const LABEL: Record<HarvestUse, string> = { sell: '🪙 Sell', bees: '🍯 Bees', notes: '📖 Notes' };
+/** Where a harvest goes, by its place's name (D44: the Hive, as everywhere else). */
+const LABEL: Record<HarvestUse, string> = { sell: '🪙 Sell', bees: '🐝 Hive', notes: '📖 Notes' };
 const UNIT: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', notes: '📖' };
 
 /** Where a ready crop can go, each with its gain; a place it can't go now says why (the hive is full). New ones are marked. */

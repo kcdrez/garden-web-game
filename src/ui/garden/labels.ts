@@ -43,12 +43,12 @@ export const gainText = (amount: number, use: HarvestUse): string => `+${amount}
 
 const USE_EMOJI: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', notes: '📖' };
 
-/** The one guide line when a plot first has a new choice. [PLACEHOLDER: copy, until the UI designer's pass] */
+/** The one guide line when a plot first has a new choice; the New pill goes before it (#77, D44). No links: you're mid-harvest. */
 export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
   sell: '',
-  bees: 'New: flowers can go to the bees for 🍯 honey.',
-  notes: 'New: any harvest can go into the Almanac as 📖 notes.',
-  stay: 'New: now you can keep one as a friend.',
+  bees: 'Flowers can go to the 🐝 Hive for 🍯 honey.',
+  notes: 'Any harvest can go into the Almanac as 📖 notes, instead of selling it.',
+  stay: 'Now you can keep one as a friend.',
 };
 
 /** A ready crop's details title: `Radish is ready`. */

@@ -552,6 +552,11 @@ button.details-rename:hover:not(:disabled) { background: none; }
 .take-buttons button, .icon-row { position: relative; }
 .new-mark { position: absolute; top: -11px; left: var(--space-4); z-index: 1; padding: 0 7px; line-height: 19px; border-radius: var(--radius-pill);
   background: var(--color-accent); color: var(--color-text); border: var(--border-hair); font-size: var(--text-xs); font-weight: 800; font-style: normal; }
+/* On a button (#78) it rides on the top edge, its bottom on the label's line, with room above it. */
+.take-buttons:has(.new-mark), .icon-row:has(.new-mark) { margin-top: var(--space-4); }
+.take-buttons button > .new-mark, .icon-row > .new-mark { top: -17px; }
+/* Leading a guide line (#77): the same pill, inline before the sentence. */
+.details-note > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-right: var(--space-3); }
 
 /* ---------- The Mothers place (R2 M1): cups status, then a 3-column grid of mother tiles ---------- */
 .mothers-status { margin-bottom: 14px; }
