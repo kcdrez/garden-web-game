@@ -28,8 +28,12 @@ Everything is committed and pushed to `main` (except where noted below).
 
 **Next, in order**
 1. ~~Build seed card **B**~~ built 2026-12-10 (minus on costs; fruit and herb repicks say "free"). UI designer: spot-check, and update the style guide's recipe-strip section.
-2. **Step 6: line seeds.** Tap a Rooted friend for seeds; the pouch holds 5. Crops carry the
-   personality bonus (Generous ×1.15, Eager ×0.85, Sweet/Curious/Thrifty ×1.30 on their family).
+2. ~~**Step 6: line seeds.**~~ Built 2026-12-10 (save v20). Placeholders: `LINE_SEEDS` (3 per tap, pouch 5,
+   colour shift ±4° hue / ±3 sat and brightness, brightness bounded 25–90). Developer's calls for KC:
+   a full pouch disables the tap (gift stays); a dug-up line seed returns to her pouch; **a line crop
+   asked to stay keeps her personality** (not the 50/50 roll); a growing line crop doesn't show whose
+   line it is; Generous reads "bigger harvest" but means "sells for more". UI designer: spot-check
+   the line packet, the tap button copy and the small face on the seed card.
 3. Undo toast instead of confirm boxes. Then a tester pass. Then **play test 1**.
 
 **Waiting on KC**
