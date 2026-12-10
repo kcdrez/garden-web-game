@@ -259,6 +259,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Plot tile** | soil, 2px soil-dark, raised-soil inset; 4 columns; 84px tall on phone | edge lightens | scale(.97) 90ms | ring | locked: fence meadow, not tiles |
 | **Plot, ready** | 3px accent ring + 2px ink, ✓ Ready pill top-right, gain chip(s) for what it gives (`+18 🪙`; a flower adds `+1 🍯` once the hive is built). One choice: one tap harvests; 2+ choices open Plot choices | | | | |
 | **Herb pot** | pot colour, ink outline, lift-sm, on a bed corner | | press | ring | — |
+| **＋ corner / pot being made / pots waiting** (D52, 2026-12-09) | ＋: surface, 2px dashed primary; with a pot waiting a tap sets it down (`🪴 Pot set down` + Undo), with none it opens **Make a pot here** (clear-plot details with 🪴, `Make pot`). Being made: sunken, 2px dashed ink, 🛠️, not a button. **Pots waiting** chip under the bed (`1 pot waiting`, surface pill 44h with a 28px pot circle); while it shows, ＋ corners show on every seed kind. Spec: [pot builds](2026-12-09-pot-builds.md) | chip: sunken tint | press | ring | ＋ with every plot beside it locked: as today (aria-disabled + callout) |
 | **Seed packet** | accent-soft, 2px wood edge, 60×62, sprite + price; owned count badge | lift 1px | press | ring | dashed, disabled-bg, price in disabled-text |
 | **Seed packet, selected** | primary-soft, `--outline`, lift-sm + 3px primary-soft halo | | | | |
 | **Kind picker** | surface, 2px border-strong, 56×62, sprite + "Veg ▾" | | | ring | |
@@ -293,10 +294,11 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 - **Rows** (`.ledger`: a 2-column grid, label column auto, gap 6px × `--space-4`):
   - `.ledger-lab`: the row label, display font 800, `--text-md`, line height 1: **Plant**, **Get**, **Helps** (herbs only).
   - `.ledger-row`: the row's chips and words, wrapping, gap 5px.
-  - `.ledger-word`: connecting words, `--text-sm` 800 muted, no wrap ("or", "pot", "in 5m, then every 5m, free").
+  - `.ledger-word`: connecting words, `--text-sm` 800 muted, no wrap ("or", "in 5m, then every 5m, free").
   - `.ledger-helps`: the herb's effect (its emoji + text), `--text-sm` 700 in text colour.
 - **Plant:** the seed, then the water. A seed you own: `−1 🫜 your seed` (own chip); otherwise its price:
-  `−2 🪙` (cost chip). Water: `−6 💧`. An herb adds the word "pot" and `🪴 −10 🪙`.
+  `−2 🪙` (cost chip). Water: `−6 💧`. An herb shows no pot price (D49: planting never charges for one);
+  with no empty pot on the bed it gets a need line (below).
 - **Get:** `🪙 4`; a flower adds "or" `🍯 1`; then the time words `in 5m`. A plant that picks again adds
   `, then every 5m, free` (no more water). A fruit instead adds an **Again** row (`−5 💧 → 🪙 47 in 15m`; §4 "Fruit drink").
 - **Chips** (`.st`): 38h desktop / 34h phone, `--radius-md`, 1.5px edge, `--text-md` (phone `--text-sm`), tabular
@@ -320,6 +322,8 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
   | Coins | `Need 3 more 🪙 · sell a harvest` | "Short: need 3 more coins; sell a harvest." |
   | Water now | `Need 2 more 💧 · next +5 in 1m` (time ticks with the 1s clock; if there's no next batch: `· the well is filling`) | "Short: need 2 more water; the well is filling." (no time: the sentence isn't live, so it doesn't tick) |
   | Well too small | `Well holds 160 · make it bigger at the Well` | "Short: your well holds 160; make it bigger at the Well." |
+  | No empty pot, one waiting (herbs; D49) | `Need an empty 🪴 pot · set yours on a ＋` | "Short: need an empty pot; set the waiting one on an empty corner." |
+  | No empty pot, none waiting (herbs; D49) | `Need an empty 🪴 pot · make one on a ＋` | "Short: need an empty pot; the builder can make one on an empty corner." |
   A seed you own is never short on coins, but can still be short on water. No `aria-live` on the card: the
   pick is announced by the packet's label, and a ticking time must not re-announce.
 
@@ -354,14 +358,15 @@ Replaces the builder half of the old Slot chip row.
   | Pressed | sticker press (§4) | | | |
   | Focus | `--focus-ring`; busy: the taps replay while focused | | | |
 
-  Busy titles: well **"Well getting bigger"** · plot **"Clearing a plot"** · hive **"Building the hive"**. The
+  Busy titles: well **"Well getting bigger"** · plot **"Clearing a plot"** · hive **"Building the hive"** · pot
+  **"Making a pot"** (D52). The
   time uses the shared `formatDuration` ("29m", "3h 12m"). Free vs busy never relies on colour or motion: the
   words, the dashed vs solid edge and 💤 vs 🔨 each carry it. Contrast: text 12.3:1 and muted 5.2:1 on
   primary-soft; 14.6:1 / 6.2:1 on surface; progress fill on its track 3.8:1 (UI shape).
 - **Tap:** busy: opens the place being built (well → Well, hive → Hive) exactly as its rail entry does
   (desktop: the panel; phone: set the place and scroll its panel into view), focus to the panel title.
-  Clearing a plot: scroll that plot into view and focus it (no popover). **Free (D45):** opens a small details
-  popover, "What to build", listing up to 3 jobs (🪣 Well, 🐝 Hive, 🪨 a plot) as place links with their cost
+  Clearing a plot or making a pot: scroll that plot or corner into view and focus it (no popover). **Free (D45):** opens a small details
+  popover, "What to build", listing up to 4 jobs (🪣 Well, 🐝 Hive, 🪨 a plot, 🪴 a pot) as place links with their cost
   and time; spec in [polish batch Part 4](2026-12-11-polish-batch.md#d45-the-free-builder-chip-opens-what-to-build).
   Starting a build from the free chip is 3 taps (chip, job link, the 👷 button); from the place rail or a 🪨
   tile it stays 2 (§8).
@@ -589,6 +594,8 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Cups | filled / dashed cup | "N of M mothers drinking" |
 | Grows in (R2 recipe strip; seed card B says "in 5m" instead) | ⏱️ | "grows in" |
 | Plot to clear (R2; replaces 🔒 on clear-able plots) | 🪨 | "plot to clear" |
+| Herb pot (D52: make, set down, pick up, need line, "What to build") | 🪴 | "pot" (`aria-hidden` where the words say it). On the bed and the waiting chip a pot is drawn as a terracotta circle, not the emoji |
+| Being built / made (a plot being cleared, a pot being made) | 🛠️ | "plot being cleared" / "pot being made" |
 | Research-locked land (R2) | 🔒 | "locked" |
 | New / soon (R2) | "New" / "soon" (text) | "new" / "coming soon" |
 
@@ -730,6 +737,8 @@ go to seed, shop, other places' knobs, other seed kinds.
 pick whatever place is open); changing seed while a place is open is +1 (the Seeds entry). Hidden to get
 there: the tray and seed card while a place is open; the Seeds status line keeps the pick in view.
 Meadow → take line seeds → plant: 2 (the take picks her line; pending the game designer).
+**Pots (D52):** set a waiting pot down = 1 (＋) · make a pot = 2 on the Herbs tab, 3 elsewhere · move a pot = 3
+(pot, `🪴 Pick up pot`, ＋). Hidden one tap away: the ＋ corners while no pot waits (Herbs tab only), a pot's price.
 **Kept plants (D50):** keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`) · collect a gift = 2 · water = 2 ·
 put down roots = 2. The voice adds no taps and nothing to dismiss.
 **Fruit (S1, D54):** each berry = 2 taps (pick, then the waiting tile again to water it), no dialog. Short of
