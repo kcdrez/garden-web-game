@@ -370,5 +370,15 @@ So the mock needs moments 1, 2, 5, 6, 7, 8 and 9. The other 17 lines can come la
 
 **Monetization:** still nothing to log. Selling voice packs would be selling a plant's character, as noted above. I'd keep that off the list unless KC asks.
 
+### 2026-12-11 · Designer reply 3: the watering sim
+**Sim:** [2026-12-11-watering-worth](../sim/2026-12-11-watering-worth.md). **KC:** "check the simulator's recommendation with the designer, and if agreed then go for it."
+
+**I agree with all three parts: cost `[5 → 2 💧]`, keep ½ portion, Generous label threshold `[15 → 12]`.**
+- The sim corrected my balance note: I said the well spills for casual and regular players, so 5 💧 is free. In the first two weeks it almost never spills (19% casual, 0% the others), so 5 💧 was a real loss for everyone. 2 💧 breaks even for every profile, so watering becomes a choice about the 🍯 lean, not a tax. That's what care should be.
+- ½ portion, not 1: agreed. 1 portion makes it a sure win, so you'd water every time without thinking about it (a chore, a "solved" pick). And it does less than cutting the cost anyway.
+- Threshold 12, not weight 25: agreed. It only changes a label rule, and the gift odds stay as they are. **One condition for later:** when Sunny ("a mix") is designed, its gift weights must keep A − C ≤ 12, or Sunny will show "Mixed, more …" before it's even watered.
+
+**One change to the words, so the screen doesn't show a loss.** At 2 💧 the More info line "Watering adds about 1 🍯" reads like "pay 2, get 1", a comparison players will make without being asked. The real payoff is size *and* better odds of 🍯. Suggested line: **`Watering: about +1 to the gift, and better odds of 🍯.`** (UI to check the length.) Copy to update: `Water · 2 💧`, blocked `Need 2 💧`.
+
 ## Decision
 Pending.
