@@ -25,12 +25,11 @@ export function LockedTile(props: TileProps) {
   return <ClearTile {...props} cost={cost} buildMs={buildMs} />;
 }
 
-/** The plot being built: 🛠️ and its progress. */
+/** The plot being built: 🛠️ and its progress (bar and time share one status line, like a growing plot). */
 const BuildingTile = ({ t, progress, remainingMs }: { t: string; progress: number; remainingMs: number }) => (
   <div className={`plot locked${t}`}>
     <span className="plot-icon">🛠️</span>
-    <Bar progress={progress} />
-    <span className="plot-time">{formatDuration(remainingMs)}</span>
+    <span className="plot-line"><Bar progress={progress} /><span className="plot-time">{formatDuration(remainingMs)}</span></span>
   </div>
 );
 
