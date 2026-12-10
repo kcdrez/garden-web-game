@@ -43,7 +43,7 @@ describe('plots', () => {
     const s0: GameState = { ...rich(pastTutorial(newGame(T0))), owned: Array.from({ length: GARDEN.size }, (_, i) => GARDEN.areaOf(i) === 0) };
     expect(unlockPlot(s0, T0).ok).toBe(false);
     expect(unlockPlot(rich(newGame(T0)), T0, 3).ok).toBe(false); // fenced, even with plots left in the open area
-    const s1: GameState = { ...s0, research: { done: ['bees1', 'bees2', 'soil2'], current: null } };
+    const s1: GameState = { ...s0, research: { done: ['soil2'], current: null } };
     expect(unlockPlot(s1, T0).ok).toBe(true);
   });
 });

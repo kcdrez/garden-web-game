@@ -25,9 +25,10 @@ export type PlantKind = 'veggie' | 'flower' | 'fruit' | 'herb';
 
 /**
  * What unlocks a seed: free from the start, an Almanac level, a later Almanac level ('almanac', not built yet),
- * or only a pairing in the Meadow ('pairing': never in the shop, test 2).
+ * only a pairing in the Meadow ('pairing': never in the shop, test 2), or a parent going to seed ('seeding', D76:
+ * see RELATIVES).
  */
-export type Unlock = 'start' | ResearchId | 'almanac' | 'pairing';
+export type Unlock = 'start' | ResearchId | 'almanac' | 'pairing' | 'seeding';
 
 export interface PlantDef {
   id: PlantId;
@@ -172,20 +173,20 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   // D63 (2026-12-10): the 2-minute light row (2 min · 3 💧 · 28 🪙 · seed 7): a carrot's water, more coins, slower.
   peas: crop('peas', 'Peas', '🫛', 2 * MINUTE, 'light'),
   // hive 45s → 20s: the stay-and-watch flower (3 🍯/min while you wait vs sunflower's 2) [PLACEHOLDER: test 1, KC 2026-12-10].
-  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 20 * SECOND }, 'bees1'),
-  lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'bees1'),
+  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 20 * SECOND }, 'seeding'),
+  lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'seeding'),
   pumpkin: PUMPKIN,
   beans: crop('beans', 'Beans', '🫘', 2 * MINUTE, 'thirsty', 'almanac'),
   marigold: flower('marigold', 'Marigold', '🌼', { growMs: 5 * MINUTE, water: 4, sells: 30, seed: 8, honey: 4, hiveMs: 5 * MINUTE }, 'almanac'),
   tomato: crop('tomato', 'Tomato', '🍅', 15 * MINUTE, 'normal', 'almanac'),
   cucumber: crop('cucumber', 'Cucumber', '🥒', 15 * MINUTE, 'thirsty', 'almanac'),
   pepper: crop('pepper', 'Pepper', '🫑', 30 * MINUTE, 'light', 'almanac'),
-  tulip: flower('tulip', 'Tulip', '🌷', { growMs: 30 * MINUTE, water: 8, sells: 90, seed: 22, honey: 6, hiveMs: 8 * MINUTE }, 'bees4'),
+  tulip: flower('tulip', 'Tulip', '🌷', { growMs: 30 * MINUTE, water: 8, sells: 90, seed: 22, honey: 6, hiveMs: 8 * MINUTE }, 'almanac'),
   // Water 10 → 14 so the onion stops being hour 1's solved pick (first-hour option A, KC 2026-12-09;
   // design/sim/ first-hour re-check, commit ba9264c).
   onion: crop('onion', 'Onion', '🧅', 1 * HOUR, 'light', 'start', { water: 14 }),
   melon: crop('melon', 'Melon', '🍈', 1 * HOUR, 'normal'),
-  rose: flower('rose', 'Rose', '🌹', { growMs: 1 * HOUR, water: 10, sells: 150, seed: 38, honey: 8, hiveMs: 12 * MINUTE }, 'bees4'),
+  rose: flower('rose', 'Rose', '🌹', { growMs: 1 * HOUR, water: 10, sells: 150, seed: 38, honey: 8, hiveMs: 12 * MINUTE }, 'almanac'),
   corn: crop('corn', 'Corn', '🌽', 2 * HOUR, 'normal', 'soil1'),
   waterLily: flower('waterLily', 'Water lily', '🪷', { growMs: 2 * HOUR, water: 30, sells: 200, seed: 50, honey: 12, hiveMs: 20 * MINUTE }, 'water2'),
   broccoli: crop('broccoli', 'Broccoli', '🥦', 4 * HOUR, 'normal', 'almanac'),
@@ -215,6 +216,19 @@ export const PLANTS: Record<PlantId, PlantDef> = {
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
+
+/**
+ * Going to seed (D29 slice 1, D76): a ready parent can give up its harvest to grow a head; when the head is done,
+ * the child kind is learned (`GameState.relatives`). Head = clamp(2 × the child's grow time, 2 m, 48 h) (tech tree).
+ */
+export const RELATIVES: Partial<Record<PlantId, { child: PlantId; headMs: number }>> = {
+  sunflower: { child: 'lavender', headMs: 4 * MINUTE },
+  peas: { child: 'clover', headMs: 2 * MINUTE },
+};
+
+/** The plant whose going to seed gives this one, or null. */
+export const relativeParent = (child: PlantId): PlantId | null =>
+  PLANT_IDS.find((id) => RELATIVES[id]?.child === child) ?? null;
 
 export interface WellLevel {
   /** Most water the well holds at this level. */
@@ -284,16 +298,12 @@ export const HIVE = {
   // no later than a saver. 95 fails by 1 🪙 to the build guard that keeps a seed's worth.
   cost: 90,
   buildMs: 10 * MINUTE,
-  /** Flowers the hive holds at once (🐝 Bees 2: roomyCapacity; 🐝 Bees 5: one more). */
+  /** Flowers the hive holds at once before 📦 Boxes (each Boxes level holds one more; D131). */
   capacity: 5,
-  roomyCapacity: 10,
-  /**
-   * Each flower has its own time in the hive (PlantDef.hiveMs): quick flowers suit players who
-   * are around, slow rich ones suit players who leave (KC, 2026-12-08). Busy bees research
-   * multiplies every flower's time by this.
-   */
-  busyFactor: 0.75,
+  // Each flower has its own time in the hive (PlantDef.hiveMs): quick flowers suit players who are around, slow
+  // rich ones suit players who leave (KC, 2026-12-08). 🐝 Busy wings shortens every flower's time (BEE_KNOB_LEVELS).
 };
+
 
 /** Plots you can have before researching a bigger garden. */
 /**
@@ -329,8 +339,21 @@ export const CHAPTER_IDS = Object.keys(CHAPTERS) as ChapterId[];
 /** Chapters that have more levels coming (shown as "more later"). */
 export const CHAPTERS_WITH_MORE_LATER: ChapterId[] = ['herbs'];
 
+/**
+ * 🐝 Bees is two knobs, honey only (D130, D131): Busy wings (the bees' time on each flower) and Rich comb (honey
+ * per flower). A knob's levels are ordinary research levels (`busyWings3`), each after the one before.
+ */
+export type KnobId = 'busyWings' | 'richComb';
+type UpTo15 = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+export type KnobLevelId = `busyWings${UpTo15}` | `richComb${Exclude<UpTo15, 15>}`;
+export const KNOBS: Record<KnobId, { name: string; emoji: string; chapter: ChapterId }> = {
+  busyWings: { name: 'Busy wings', emoji: '🐝', chapter: 'bees' },
+  richComb: { name: 'Rich comb', emoji: '🐝', chapter: 'bees' },
+};
+export const KNOB_IDS = Object.keys(KNOBS) as KnobId[];
+
 export type ResearchId =
-  | 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5'
+  | KnobLevelId
   | 'soil1' | 'soil2' | 'soil3' | 'soil4' | 'soil5'
   | 'water1' | 'water2' | 'water3' | 'water4' | 'water5'
   | 'herbs1' | 'herbs2' | 'herbs3';
@@ -348,6 +371,8 @@ export interface ResearchDef {
   durationMs: number;
   /** Needs ALL of these first (the previous level, sometimes a level in another chapter). */
   after: ResearchId[];
+  /** A knob's level (🐝 Bees), not a chapter's own. */
+  knob?: KnobId;
 }
 
 const TIMES = [5 * MINUTE, 30 * MINUTE, 2 * HOUR, 6 * HOUR, 12 * HOUR];
@@ -363,16 +388,49 @@ function level(chapter: ChapterId, n: number, unlocks: string, opts: { also?: Re
     after: [...prev, ...(opts.also ?? [])],
   };
 }
-// Bees costs honey only (more of it).
-const BEE_HONEY = [5, 30, 80, 180, 400];
-const NONE = [0, 0, 0, 0, 0];
+/**
+ * Bees' two knobs by level (D130's steps; D131): honey cost (L1 10, × 1.4 a level, rounded), study minutes (L1 15,
+ * × 1.45 a level, rounded, capped at 36 h), Busy wings' % off each flower's hive time (20 at L1, +3 a level, at most
+ * 60), Rich comb's % more honey a flower (50 at L1, +2 a level, at most 75; it stops at level 14). No notes.
+ * [PLACEHOLDER: per-level numbers, until the simulator's Run 1 rerun with these steps (D130)]
+ */
+export const BEE_KNOB_LEVELS: { cost: number; minutes: number; busyWings: number; richComb: number | null }[] = [
+  { cost: 10, minutes: 15, busyWings: 20, richComb: 50 },
+  { cost: 14, minutes: 22, busyWings: 23, richComb: 52 },
+  { cost: 20, minutes: 32, busyWings: 26, richComb: 54 },
+  { cost: 27, minutes: 46, busyWings: 29, richComb: 56 },
+  { cost: 38, minutes: 66, busyWings: 32, richComb: 58 },
+  { cost: 54, minutes: 96, busyWings: 35, richComb: 60 },
+  { cost: 75, minutes: 139, busyWings: 38, richComb: 62 },
+  { cost: 105, minutes: 202, busyWings: 41, richComb: 64 },
+  { cost: 148, minutes: 293, busyWings: 44, richComb: 66 },
+  { cost: 207, minutes: 425, busyWings: 47, richComb: 68 },
+  { cost: 289, minutes: 616, busyWings: 50, richComb: 70 },
+  { cost: 405, minutes: 894, busyWings: 53, richComb: 72 },
+  { cost: 567, minutes: 1296, busyWings: 56, richComb: 74 },
+  { cost: 794, minutes: 1879, busyWings: 59, richComb: 75 },
+  { cost: 1111, minutes: 2160, busyWings: 60, richComb: null },
+];
+
+/** What a knob level does, in a few words (its `unlocks`). */
+const KNOB_EFFECT: Record<KnobId, (pct: number) => string> = {
+  busyWings: (pct) => `Bees ${pct}% quicker on each flower`,
+  richComb: (pct) => `${pct}% more 🍯 from each flower`,
+};
+
+/** A knob's levels, as research levels: `busyWings1` … each after the one before. */
+function knobLevels(knob: KnobId): [ResearchId, ResearchDef][] {
+  const rows = BEE_KNOB_LEVELS.filter((row) => row[knob] !== null);
+  return rows.map((row, i) => {
+    const id = `${knob}${i + 1}` as ResearchId;
+    const after = i > 0 ? [`${knob}${i}` as ResearchId] : [];
+    const unlocks = KNOB_EFFECT[knob](row[knob]!);
+    return [id, { id, chapter: KNOBS[knob].chapter, level: i + 1, unlocks, cost: row.cost, notes: 0, durationMs: row.minutes * MINUTE, after, knob }];
+  });
+}
 
 export const RESEARCH: Record<ResearchId, ResearchDef> = {
-  bees1: level('bees', 1, '🪻 Lavender and 🍀 clover', { honey: BEE_HONEY, notes: NONE }),
-  bees2: level('bees', 2, '🏠 Roomy Hive: holds 10 flowers', { honey: BEE_HONEY, notes: NONE }),
-  bees3: level('bees', 3, '🐝 Busy bees: a third faster', { honey: BEE_HONEY, notes: NONE }),
-  bees4: level('bees', 4, '🌹 Rose and 🌷 tulip', { honey: BEE_HONEY, notes: NONE }),
-  bees5: level('bees', 5, '🏠 +1 room in the Hive', { honey: BEE_HONEY, notes: NONE }),
+  ...(Object.fromEntries(KNOB_IDS.flatMap(knobLevels)) as Record<KnobLevelId, ResearchDef>),
   // Soil 1 and Water 1 take an hour, so notes and friends (which open with them) land a check-in
   // after the hive, not in the same sitting (R16 TA2-L1, KC 2026-12-10) [PLACEHOLDER: test 1].
   soil1: level('soil', 1, '🌽 Corn', { durationMs: HOUR }),
@@ -392,8 +450,12 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
 };
 
 export const RESEARCH_IDS = Object.keys(RESEARCH) as ResearchId[];
-/** "🌱 Soil 2": how a level is named everywhere. */
-export const researchName = (id: ResearchId) => `${CHAPTERS[RESEARCH[id].chapter].emoji} ${CHAPTERS[RESEARCH[id].chapter].name} ${RESEARCH[id].level}`;
+/** What a level belongs to (its knob, else its chapter): its name and emoji. */
+const levelOwner = (id: ResearchId) => { const def = RESEARCH[id]; return def.knob ? KNOBS[def.knob] : CHAPTERS[def.chapter]; };
+/** "Soil 2", "Busy wings 3": a level's name without its emoji (what a screen reader hears). */
+export const researchTitle = (id: ResearchId) => `${levelOwner(id).name} ${RESEARCH[id].level}`;
+/** "🌱 Soil 2", "🐝 Busy wings 3": how a level is named everywhere. */
+export const researchName = (id: ResearchId) => `${levelOwner(id).emoji} ${researchTitle(id)}`;
 /** The Water levels that make batches bigger, in order. */
 export const BATCH_LEVELS: ResearchId[] = ['water1', 'water3', 'water5'];
 

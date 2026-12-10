@@ -43,7 +43,10 @@ export function canStudy(s: GameState, def: ResearchDef, status: ResearchItemSta
  * `Need 12 more 🍯` and what a screen reader hears (`need 12 more Honey`); null when you have both.
  */
 export function studyShortWords(s: GameState, def: ResearchDef): { sub: string; spoken: string } | null {
-  if (s.honey < def.cost) return { sub: `Need ${def.cost - s.honey} more 🍯`, spoken: `need ${def.cost - s.honey} more Honey` };
+  if (s.honey < def.cost) {
+    const n = Math.ceil(def.cost - s.honey); // honey keeps its fraction (B2): 9.04 of 10 still needs 1
+    return { sub: `Need ${n} more 🍯`, spoken: `need ${n} more Honey` };
+  }
   if (s.notes < def.notes) {
     const n = def.notes - s.notes;
     return { sub: `Need ${n} more 📖`, spoken: `need ${n} more Note${n === 1 ? '' : 's'}` };

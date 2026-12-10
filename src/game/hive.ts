@@ -2,8 +2,8 @@
 // builder, and turns queued flowers into honey one at a time, each at its own speed (computed on
 // read up to a time). Pure rules: `now` comes in as an argument.
 
-import { HIVE, PLANTS, type PlantId } from './content';
-import { hasResearched } from './research';
+import { BEE_KNOB_LEVELS, HIVE, PLANTS, type PlantId } from './content';
+import { knobLevel } from './research';
 import type { GameState, Result } from './state';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { settle } from './settle';
@@ -22,22 +22,49 @@ export interface HiveState {
   since: number;
   /** Mint's extra honey, per queued flower. */
   extra?: number[];
+  /** 📦 Boxes level (0–15): the hive holds one more flower a level (D131). */
+  boxes: number;
+  /** A Boxes build in progress, or null. */
+  boxesStartedAt: number | null;
+  /** The bees have made honey at least once (going to seed opens then, D76). */
+  madeHoney: boolean;
 }
 
 /** Flowers can go to the bees; they're the plants that make honey. */
 export const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 
+/** 🐝 Busy wings: the share of each flower's hive time left at the level learned (1 before level 1). */
+const busyWingsFactor = (s: GameState): number => {
+  const level = knobLevel(s, 'busyWings');
+  return level ? 1 - BEE_KNOB_LEVELS[level - 1].busyWings / 100 : 1;
+};
+
+/** 🐝 Rich comb: how many times the honey a flower makes at the level learned (1 before level 1). */
+const richCombFactor = (s: GameState): number => {
+  const level = knobLevel(s, 'richComb');
+  return level ? 1 + BEE_KNOB_LEVELS[level - 1].richComb! / 100 : 1;
+};
+
 /** Time the bees take on one of this flower, after research. */
-export const hiveMsFor = (s: GameState, id: PlantId) =>
-  Math.round((PLANTS[id].hiveMs ?? 0) * (hasResearched(s, 'bees3') ? HIVE.busyFactor : 1));
+export const hiveMsFor = (s: GameState, id: PlantId) => Math.round((PLANTS[id].hiveMs ?? 0) * busyWingsFactor(s));
 
-export const hiveCapacity = (s: GameState) =>
-  (hasResearched(s, 'bees2') ? HIVE.roomyCapacity : HIVE.capacity) + (hasResearched(s, 'bees5') ? 1 : 0);
+/** Honey the bees make from a flower given with `honey` (mint's extra counted), after Rich comb. Keeps its fraction (B2). */
+export const honeyMade = (s: GameState, honey: number): number => honey * richCombFactor(s);
 
-/** The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. */
+/** Honey the queued flower at `k` will make, after research (shown whole, D130). */
+export const queuedHoney = (s: GameState, k: number): number =>
+  honeyMade(s, (PLANTS[s.hive.queue[k]].honey ?? 0) + (s.hive.extra?.[k] ?? 0));
+
+/** Flowers the hive holds: 5, and one more a 📦 Boxes level. */
+export const hiveCapacity = (s: GameState) => HIVE.capacity + s.hive.boxes;
+
 /** Is there a free place in the hive's queue for one more flower? */
 export const hiveHasRoom = (s: GameState) => hiveCapacity(s) - s.hive.queue.length >= 1;
 
+/**
+ * The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. Each flower's honey
+ * counts Rich comb as learned when it finishes. The first honey made opens going to seed (`madeHoney`).
+ */
 export function runHive(s: GameState, upTo: number): GameState {
   if (!s.hive.built || s.hive.queue.length === 0) return s;
   let { since } = s.hive;
@@ -47,13 +74,13 @@ export function runHive(s: GameState, upTo: number): GameState {
     const ms = hiveMsFor(s, id);
     if (since + ms > upTo) break;
     since += ms;
-    made += (PLANTS[id].honey ?? 0) + (s.hive.extra?.[k] ?? 0);
+    made += queuedHoney(s, k);
     done++;
   }
   if (done === 0) return s;
   const queue = s.hive.queue.slice(done);
   const extra = s.hive.extra?.slice(done);
-  return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, extra, since: queue.length ? since : upTo } };
+  return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, extra, since: queue.length ? since : upTo, madeHoney: true } };
 }
 
 /** Is this tile a flower in bloom (ready)? */

@@ -31,7 +31,7 @@ describe('harvest: sell or give to the bees', () => {
 
   it('needs a hive, and only flowers go to the bees', () => {
     expect(harvest(ripe(newGame(T0), T0), P, T0, 'bees').ok).toBe(false);
-    const hived: GameState = { ...newGame(T0), hive: { unlocked: true, built: true, buildStartedAt: null, queue: [], since: T0 } };
+    const hived: GameState = { ...newGame(T0), hive: { ...newGame(T0).hive, unlocked: true, built: true } };
     expect(harvest(ripe(hived, T0, 'carrot'), P, T0, 'bees').ok).toBe(false);
     expect(harvest(ripe(hived, T0), P, T0, 'bees').ok).toBe(true);
   });

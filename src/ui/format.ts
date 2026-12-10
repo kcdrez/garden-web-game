@@ -27,5 +27,11 @@ export function herbText(def: PlantDef): string {
 
 export const CURRENCY_EMOJI: Record<Currency, string> = { coins: '🪙', honey: '🍯', notes: '📖' };
 
+/** A banked amount as shown (B2, D130): honey keeps its fraction, the counter shows what you can spend. */
+export const wholeAmount = (amount: number): number => Math.floor(amount);
+
+/** One flower's honey as shown (D130): the nearest whole, .5 up (Rich comb L1: 🍀 1 → 2, 🌻 2 → 3, 🪻 3 → 5). */
+export const flowerHoney = (honey: number): number => Math.round(honey);
+
 /** A count in halves as said aloud: 1.5 → `1½`, 0.5 → `½`, 2 → `2`. */
 export const formatHalves = (n: number): string => (Number.isInteger(n) ? `${n}` : `${Math.floor(n) || ''}½`);

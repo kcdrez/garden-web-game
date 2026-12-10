@@ -1,7 +1,7 @@
 // The Almanac's research (D20): its own slot, one level at a time, paid in honey and notes.
 // Pure rules: `now` comes in as an argument.
 
-import { RESEARCH, RESEARCH_IDS, researchName, type ResearchId } from './content';
+import { RESEARCH, RESEARCH_IDS, researchName, type KnobId, type ResearchId } from './content';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 
@@ -12,6 +12,9 @@ export interface ResearchState {
 }
 
 export const hasResearched = (s: GameState, id: ResearchId) => s.research.done.includes(id);
+
+/** A knob's level: how many of its levels are learned (they're learned in order). */
+export const knobLevel = (s: GameState, knob: KnobId): number => s.research.done.filter((id) => RESEARCH[id].knob === knob).length;
 
 /**
  * The Almanac opens when the beehive is built (KC, 2026-12-08): every level costs honey, so it

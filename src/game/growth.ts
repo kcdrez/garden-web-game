@@ -26,6 +26,8 @@ export interface Plot {
   line?: PlotLine;
   /** Test 2: grown from a pair's seedling (see seedlings.ts): its personality's bonus applies. */
   hatch?: PlotHatch;
+  /** Going to seed (D76): the harvest was given up at `startedAt`; when the head is done, `gives` is learned. */
+  seeding?: { startedAt: number; gives: PlantId };
   /** Grown from a gift seed (the tutorial's): dug up, it goes back as a gift, so it still can't be returned for coins. */
   gift?: true;
 }

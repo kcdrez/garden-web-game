@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatShortDuration } from './format';
+import { flowerHoney, formatShortDuration, wholeAmount } from './format';
 
 describe('formatShortDuration (the helper tags on phones)', () => {
   it('drops the seconds once there is a minute or more', () => {
@@ -11,5 +11,12 @@ describe('formatShortDuration (the helper tags on phones)', () => {
 
   it('counts the last minute in seconds', () => {
     expect(formatShortDuration(40_000)).toBe('40s');
+  });
+});
+
+describe('honey shown whole (B2, D130)', () => {
+  it('the counter shows what you can spend; a flower its nearest whole, .5 up', () => {
+    expect([wholeAmount(9.96), wholeAmount(4.5), wholeAmount(3)]).toEqual([9, 4, 3]);
+    expect([flowerHoney(1.5), flowerHoney(3), flowerHoney(4.5), flowerHoney(3.04)]).toEqual([2, 3, 5, 3]);
   });
 });

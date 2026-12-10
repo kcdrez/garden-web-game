@@ -1,24 +1,35 @@
 // Seeds: which can be bought, buying them, taking one from your bag, and returning one at full price.
 // Pure rules: `now` comes in as an argument.
 
-import { PLANTS, WELL_LEVELS, researchName, type PlantId, type ResearchId } from './content';
+import { PLANTS, WELL_LEVELS, relativeParent, researchName, type PlantId, type ResearchId } from './content';
 import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { HELD_BY_TUTORIAL, tutorialHoldsSeed } from './tutorial';
 
-/** Can this seed be bought yet? A starting seed waits for the tutorial's end unless it's one of its three (D62). */
+/**
+ * Can this seed be bought yet? A kind learned by going to seed always can (D76); a starting seed waits for the
+ * tutorial's end unless it's one of its three (D62).
+ */
 export function seedUnlocked(s: GameState, id: PlantId): boolean {
+  if (s.relatives.includes(id)) return true;
   const u = PLANTS[id].unlock;
   if (u === 'start') return !tutorialHoldsSeed(s, id);
-  return u !== 'almanac' && u !== 'pairing' && hasResearched(s, u);
+  return u !== 'almanac' && u !== 'pairing' && u !== 'seeding' && hasResearched(s, u);
 }
 
-/** Why this seed can't be bought yet: held by the tutorial, a later chapter, research to do, or only a pairing makes it. */
+/** `From a 🌻 sunflower gone to seed`: where a seed that going to seed gives comes from. */
+const fromSeedHead = (id: PlantId): string => {
+  const parent = PLANTS[relativeParent(id)!];
+  return `From a ${parent.emoji} ${parent.name.toLowerCase()} gone to seed`;
+};
+
+/** Why this seed can't be bought yet: held by the tutorial, a later chapter, research to do, a parent to go to seed, or only a pairing makes it. */
 function lockedSeedError(id: PlantId): string {
   const { unlock } = PLANTS[id];
   if (unlock === 'start') return HELD_BY_TUTORIAL;
   if (unlock === 'pairing') return 'Only a pairing in the Meadow makes this one';
+  if (unlock === 'seeding') return fromSeedHead(id);
   return unlock === 'almanac' ? 'Coming in a later Almanac chapter' : `Study ${researchName(unlock as ResearchId)} first`;
 }
 

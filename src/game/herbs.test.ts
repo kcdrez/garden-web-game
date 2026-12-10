@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLANT_IDS } from './content';
 import { honeyAt, pickPauseMs, waterCostAt } from './herbs';
-import type { GameState } from './state';
+import { newGame, type GameState } from './state';
 import { P, T0, herbal, ok } from './testing';
 import { waterAt } from './well';
 import { hiveMsFor } from './hive';
@@ -18,7 +18,7 @@ describe('herb help', () => {
   // A crop that grows within basil's regrow time, so picking the basil pauses help for the rest.
   const crop = PLANT_IDS.map((id) => PLANTS[id]).find((d) => d.kind === 'veggie' && d.unlock === 'start' && d.growMs >= 20 * 60_000 && d.growMs <= 60 * 60_000)!;
   const withHerb = (herb: 'chives' | 'mint') => {
-    const base = { ...herbal(), research: { done: ['bees1', 'bees2', 'soil2', 'herbs1', 'herbs2', 'herbs3'] as GameState['research']['done'], current: null } };
+    const base = { ...herbal(), research: { done: ['soil2', 'herbs1', 'herbs2', 'herbs3'] as GameState['research']['done'], current: null } };
     return ok(plantHerb(ok(setDownPot(base, C, T0)), C, herb, T0));
   };
 
@@ -67,7 +67,7 @@ describe('herb help', () => {
   it('mint: a flower next to it, once fully grown, gives the bees half again as much honey', () => {
     const flower = PLANT_IDS.map((id) => PLANTS[id]).find((d) => d.kind === 'flower' && d.unlock === 'start')!;
     const s0 = withHerb('mint');
-    const s: GameState = { ...s0, hive: { unlocked: true, built: true, buildStartedAt: null, queue: [], since: T0 } };
+    const s: GameState = { ...s0, hive: { ...newGame(T0).hive, unlocked: true, built: true } };
     const full = T0 + PLANTS.mint.growMs;
     const grown = ok(buyAndPlant(s, P, flower.id, full));
     const ready = full + flower.growMs;

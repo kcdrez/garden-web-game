@@ -1,13 +1,25 @@
 import { describe, expect, it } from 'vitest';
+import type { ResearchId } from './content';
 import { migrateSave } from './migrate';
 import { nextPot } from './potBuilds';
 import { newGame, type GameState } from './state';
 import { T0, herbal, pastTutorial, withPairs } from './testing';
+import { hiveCapacity } from './hive';
+import { seedUnlocked } from './seeds';
 import { tutorialDone } from './tutorial';
 
-/** A v22 save: today's shape without test 2's clearing and seedlings, and no hybrid in the counts. */
+type OldBees = 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5';
+type OldResearch = { done?: (ResearchId | OldBees)[]; current?: { id: ResearchId | OldBees; startedAt: number } | null };
+
+/** A v23 save: today's shape without slice 1's fields (relatives, Boxes, madeHoney); `research` may hold the old Bees levels. */
+function v23(s: GameState, research: OldResearch = {}) {
+  const { relatives: _r, hive: { boxes: _b, boxesStartedAt: _bs, madeHoney: _m, ...hive }, ...rest } = s;
+  return { ...rest, hive, research: { ...s.research, ...research }, version: 23 };
+}
+
+/** A v22 save: v23 without test 2's clearing and seedlings, and no hybrid in the counts. */
 function v22(s: GameState) {
-  const { clearing: _c, seedlings: _s, seeds: { hybrid: _h, ...seeds }, harvested: { hybrid: _hh, ...harvested }, ...rest } = s;
+  const { clearing: _c, seedlings: _s, seeds: { hybrid: _h, ...seeds }, harvested: { hybrid: _hh, ...harvested }, ...rest } = v23(s);
   return { ...rest, seeds, harvested, version: 22 };
 }
 
@@ -36,7 +48,7 @@ describe('save migration', () => {
     pots[6] = { herb: null };
     pots[7] = { herb: { plant: 'basil', plantedAt: T0 } };
     const s = migrateSave(v20({ ...herbal(), pots }))!;
-    expect(s).toMatchObject({ version: 23, loosePots: 0, potBuild: null });
+    expect(s).toMatchObject({ version: 24, loosePots: 0, potBuild: null });
     expect(nextPot(s)).toEqual({ cost: 300, buildMs: 15 * 60_000 });
   });
 
@@ -50,7 +62,7 @@ describe('save migration v21 → v22 (the tutorial, D61–D65)', () => {
   it('a save past the first pumpkin is past the tutorial, with no gift, and its hive stays open', () => {
     const old = { ...pastTutorial(newGame(T0)), seedsSeen: ['radish', 'lettuce', 'sunflower', 'peas'] } as GameState;
     const s = migrateSave(v21(old))!;
-    expect(s).toMatchObject({ version: 23, giftSeeds: [], hive: { unlocked: true } });
+    expect(s).toMatchObject({ version: 24, giftSeeds: [], hive: { unlocked: true } });
     expect(tutorialDone(s)).toBe(true);
     expect(s.seedsSeen).toEqual(['radish', 'sunflower', 'peas']); // lettuce left the starting seeds
   });
@@ -74,11 +86,60 @@ describe('save migration v22 → v23 (test 2, D105: the Meadow carries over)', (
     const meadow = withPairs(7);
     const s = migrateSave(v22(meadow))!;
     expect(s).toEqual(meadow);
-    expect(s).toMatchObject({ version: 23, clearing: null, seedlings: [] });
+    expect(s).toMatchObject({ version: 24, clearing: null, seedlings: [] });
     expect([s.seeds.hybrid, s.harvested.hybrid]).toEqual([0, 0]);
   });
 
-  it('older saves come through v22 → v23 too', () => {
-    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 23, clearing: null, seedlings: [] });
+  it('older saves come through v22 → v23 → v24 too', () => {
+    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 24, clearing: null, seedlings: [], relatives: [] });
+    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 24, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
+  });
+});
+
+describe('save migration v23 → v24 (D29 slice 1, D131: nobody loses anything)', () => {
+  const builtHive = (): GameState => {
+    const s = pastTutorial(newGame(T0));
+    return { ...s, honey: 7, hive: { ...s.hive, unlocked: true, built: true } };
+  };
+  const bees = (n: number): OldBees[] => Array.from({ length: n }, (_, i) => `bees${i + 1}` as OldBees);
+
+  it('a save with no Bees levels: nothing learned, no Boxes; a built Hive has made honey', () => {
+    const s = migrateSave(v23(builtHive()))!;
+    expect(s).toMatchObject({ version: 24, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
+    expect(migrateSave(v23(newGame(T0)))!.hive.madeHoney).toBe(false);
+  });
+
+  it('Bees 1 → lavender and clover learned (their seeds stay buyable)', () => {
+    const s = migrateSave(v23(builtHive(), { done: bees(1) }))!;
+    expect(s.relatives).toEqual(['lavender', 'clover']);
+    expect(s.research.done).toEqual([]);
+    expect(seedUnlocked(s, 'lavender') && seedUnlocked(s, 'clover')).toBe(true);
+  });
+
+  it('Bees 2 → Boxes 5 (holds 10, as Roomy hive did)', () => {
+    const s = migrateSave(v23(builtHive(), { done: bees(2) }))!;
+    expect([s.hive.boxes, hiveCapacity(s)]).toEqual([5, 10]);
+  });
+
+  it('Bees 3 → Busy wings 3; Bees 4 → rose and tulip; Bees 5 → Boxes 6 (holds 11); other chapters kept', () => {
+    const s = migrateSave(v23(builtHive(), { done: [...bees(5), 'soil1'] }))!;
+    expect(s.research.done).toEqual(['soil1', 'busyWings1', 'busyWings2', 'busyWings3']);
+    expect(s.relatives).toEqual(['lavender', 'clover', 'rose', 'tulip']);
+    expect(seedUnlocked(s, 'rose') && seedUnlocked(s, 'tulip')).toBe(true);
+    expect([s.hive.boxes, hiveCapacity(s)]).toEqual([6, 11]);
+  });
+
+  it('a Bees level in study is stopped and its honey refunded; another chapter in study carries on', () => {
+    const studying = migrateSave(v23(builtHive(), { done: bees(2), current: { id: 'bees3', startedAt: T0 } }))!;
+    expect(studying.research.current).toBeNull();
+    expect(studying.honey).toBe(7 + 80);
+    const soil = migrateSave(v23(builtHive(), { done: bees(1), current: { id: 'soil1', startedAt: T0 } }))!;
+    expect(soil.research.current).toEqual({ id: 'soil1', startedAt: T0 });
+    expect(soil.honey).toBe(7);
+  });
+
+  it('a Bees 1 in study is refunded 5 🍯 and learns nothing', () => {
+    const s = migrateSave(v23(builtHive(), { current: { id: 'bees1', startedAt: T0 } }))!;
+    expect([s.honey, s.relatives, s.research.current]).toEqual([12, [], null]);
   });
 });

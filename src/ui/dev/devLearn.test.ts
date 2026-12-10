@@ -10,9 +10,9 @@ describe('dev Learn (D117)', () => {
   it("learns the chapter's next level now, free, and keeps the garden", () => {
     const s = { ...fresh(), honey: 3, notes: 1 };
     const after = devLearn(s, 'bees', T0);
-    expect(after.research.done).toEqual(['bees1']);
+    expect(after.research.done).toEqual(['busyWings1']);
     expect([after.honey, after.notes, after.coins]).toEqual([3, 1, s.coins]);
-    expect(nextLevel(after.research, 'bees')).toBe('bees2');
+    expect(nextLevel(after.research, 'bees')).toBe('busyWings2');
   });
 
   it('learns what a level needs first: herbs1 needs soil2, and its gift pot arrives', () => {

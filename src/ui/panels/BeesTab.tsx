@@ -34,7 +34,7 @@ function Hive({ s, hive }: { s: GameState; hive: Extract<HiveStatus, { kind: 'bu
     <div className={`hive${hive.queue.length ? '' : ' idle'}`}>
       <span className="hive-icon">🐝</span>
       {Array.from({ length: hive.capacity }, (_, i) => (
-        <HiveSlot key={i} s={s} flower={hive.queue[i]} working={i === 0 && hive.nextHoneyInMs !== null}
+        <HiveSlot key={i} s={s} index={i} flower={hive.queue[i]} working={i === 0 && hive.nextHoneyInMs !== null}
           nextHoneyInMs={hive.nextHoneyInMs} />
       ))}
     </div>

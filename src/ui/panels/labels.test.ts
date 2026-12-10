@@ -11,8 +11,8 @@ const withPurse = (honey: number, notes: number): GameState => ({ ...fresh, hone
 
 describe('the Almanac’s next-level line (#109)', () => {
   it('says "Next:", the unlock and the time, no level arrow', () => {
-    expect(nextLevelText(RESEARCH.bees1)).toMatch(/^Next: 🪻 Lavender and 🍀 clover · /);
-    expect(nextLevelText(RESEARCH.bees1)).not.toContain('→');
+    expect(nextLevelText(RESEARCH.soil1)).toMatch(/^Next: 🌽 Corn · /);
+    expect(nextLevelText(RESEARCH.soil1)).not.toContain('→');
   });
 });
 
@@ -29,6 +29,13 @@ describe('a chapter button says why it can’t start (D58)', () => {
     expect(studyShortWords(withPurse(def.cost, def.notes - 1), def)).toEqual({ sub: 'Need 1 more 📖', spoken: 'need 1 more Note' });
   });
 
+  it('honey keeps its fraction (B2): what is still missing rounds up', () => {
+    const bw = RESEARCH.busyWings1; // 10 🍯
+    expect(studyShortWords(withPurse(9.04, 0), bw)).toEqual({ sub: 'Need 1 more 🍯', spoken: 'need 1 more Honey' });
+    expect(studyShortWords(withPurse(4.5, 0), bw)!.sub).toBe('Need 6 more 🍯');
+    expect(studyShortWords(withPurse(10, 0), bw)).toBeNull();
+  });
+
   it('nothing when you have both', () => {
     expect(studyShortWords(withPurse(def.cost, def.notes), def)).toBeNull();
   });
@@ -37,7 +44,7 @@ describe('a chapter button says why it can’t start (D58)', () => {
 describe('the Almanac’s honey line (D58)', () => {
   const opened = (ids: ResearchId[], honey: number, notes = 0): GameState => ({ ...withPurse(honey, notes), research: { done: ids, current: null } });
   const hint = (s: GameState) => honeyHint(s, researchStatus(s, T0));
-  const cheapest = Math.min(RESEARCH.bees1.cost, RESEARCH.soil1.cost, RESEARCH.water1.cost);
+  const cheapest = Math.min(RESEARCH.busyWings1.cost, RESEARCH.soil1.cost, RESEARCH.water1.cost);
 
   it('links the Hive while no open chapter is affordable', () => {
     const line = hint(opened([], 0))!;
@@ -50,7 +57,7 @@ describe('the Almanac’s honey line (D58)', () => {
   });
 
   it('stays while short, even with other levels learned', () => {
-    expect(hint(opened(['bees1', 'soil1', 'water1'], 0))).not.toBeNull();
+    expect(hint(opened(['busyWings1', 'soil1', 'water1'], 0))).not.toBeNull();
   });
 });
 

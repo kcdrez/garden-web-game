@@ -1,6 +1,6 @@
 // Test-only helpers shared by the rule tests (*.test.ts). Not imported by the game.
 
-import { BPLUS_PACE, GARDEN, PLANTS, WELL_LEVELS, type PlantDef, type PlantId } from './content';
+import { BPLUS_PACE, GARDEN, PLANTS, WELL_LEVELS, type KnobId, type PlantDef, type PlantId, type ResearchId } from './content';
 import type { Rng } from './colour';
 import { letItStay } from './friends';
 import { changeMothers, type Mother } from './mothers';
@@ -43,8 +43,14 @@ export const herbal = (): GameState => ({
   loosePots: 1,
   water: { amount: 150, updatedAt: T0 },
   owned: newGame(T0).owned.map((o, i) => o || [0, 1, 4].includes(i)),
-  research: { done: ['bees1', 'bees2', 'soil2', 'herbs1'], current: null },
+  research: { done: ['soil2', 'herbs1'], current: null },
 });
+
+/** The same state with a 🐝 Bees knob learned up to `level` (its levels in order), and nothing else learned. */
+export const withKnob = (s: GameState, knob: KnobId, level: number): GameState => {
+  const done = Array.from({ length: level }, (_, i) => `${knob}${i + 1}` as ResearchId);
+  return { ...s, research: { done, current: null } };
+};
 
 /** Put a ready flower (or veggie) in plot 0 at time `at`. */
 export const ripe = (s: GameState, at: number, id: keyof typeof PLANTS = 'sunflower'): GameState => {

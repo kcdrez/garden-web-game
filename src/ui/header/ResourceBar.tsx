@@ -4,6 +4,7 @@ import type { Actions } from '../actions/types';
 import type { CalloutInfo } from '../callout/useCallout';
 import type { Pulse } from '../callout/usePulse';
 import { CurrencyItem } from './CurrencyItem';
+import { wholeAmount } from '../format';
 import { placeList } from '../panels/places';
 import { CURRENCY_PLACE, currencyCallout, type Resource } from './labels';
 import { WaterItem } from './WaterItem';
@@ -28,12 +29,12 @@ function shortcutFor(s: GameState, now: number, c: Currency, actions: Pick<Actio
 /** The currencies at the top: water, coins, honey and notes (honey and notes from the start, KC 2026-12-08). */
 export function ResourceBar({ s, now, splashing, pulse, onExplain, actions }: ResourceBarProps) {
   const goWell = () => actions.goTo({ to: 'place', place: 'well' });
-  const explain = (c: Currency) => (target: Element) => onExplain(target, currencyCallout(c, s[c], shortcutFor(s, now, c, actions)));
+  const explain = (c: Currency) => (target: Element) => onExplain(target, currencyCallout(c, wholeAmount(s[c]), shortcutFor(s, now, c, actions)));
   return (
     <div className="resources">
       <WaterItem s={s} now={now} splashing={splashing} pulse={pulseFor(pulse, 'water')} onTap={onExplain} onGoWell={goWell} />
       {CURRENCIES.map((c) => (
-        <CurrencyItem key={c} currency={c} amount={s[c]} pulse={pulseFor(pulse, c)}
+        <CurrencyItem key={c} currency={c} amount={wholeAmount(s[c])} pulse={pulseFor(pulse, c)}
           onTap={explain(c)} />
       ))}
     </div>

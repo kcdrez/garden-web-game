@@ -1,11 +1,17 @@
 // Save upgrades: an older save shape in, today's GameState out (or null to start fresh). Pure.
 
-import { POT, TUTORIAL } from './content';
+import { POT, TUTORIAL, type PlantId, type ResearchId } from './content';
 import type { HiveState } from './hive';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
-type SaveV22 = Omit<GameState, 'version' | 'clearing' | 'seedlings'> & { version: 22 };
+/** v23's Bees chapter, five levels (D131 replaced them with two knobs). */
+type OldBeesId = 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5';
+type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId | OldBeesId; startedAt: number } | null };
+type SaveV23 = Omit<GameState, 'version' | 'relatives' | 'hive' | 'research'> & {
+  version: 23; hive: Omit<HiveState, 'boxes' | 'boxesStartedAt' | 'madeHoney'>; research: ResearchV23;
+};
+type SaveV22 = Omit<SaveV23, 'version' | 'clearing' | 'seedlings'> & { version: 22 };
 type SaveV21 = Omit<SaveV22, 'version' | 'giftSeeds' | 'hive'> & { version: 21; hive: Omit<HiveState, 'unlocked'> };
 type SaveV20 = Omit<SaveV21, 'version' | 'loosePots' | 'potBuild'> & { version: 20 };
 
@@ -40,18 +46,47 @@ function fromV21(old: SaveV21): SaveV22 {
  * v22 → v23 (test 2, pairing and the hatch; D105: the Meadow carries over, no wipe): an empty clearing, no
  * seedlings, and the hybrid in the seed and harvest counts.
  */
-function fromV22(old: SaveV22): GameState {
+function fromV22(old: SaveV22): SaveV23 {
   return {
     ...old, version: 23, clearing: null, seedlings: [],
     seeds: { ...old.seeds, hybrid: 0 }, harvested: { ...old.harvested, hybrid: 0 },
   };
 }
 
+/** What each old Bees level cost (its honey comes back if it was being studied; `content.ts` no longer has them). */
+const OLD_BEES_HONEY: Record<OldBeesId, number> = { bees1: 5, bees2: 30, bees3: 80, bees4: 180, bees5: 400 };
+const isOldBees = (id: string): id is OldBeesId => id in OLD_BEES_HONEY;
+
+/** What the old Bees levels learned become: their plants learned as Relatives (Bees 1, Bees 4). */
+const relativesFrom = (had: (id: OldBeesId) => boolean): PlantId[] =>
+  [...(had('bees1') ? (['lavender', 'clover'] as const) : []), ...(had('bees4') ? (['rose', 'tulip'] as const) : [])];
+
+/** Bees 3 (a quarter faster) becomes Busy wings 3 (26% faster); the other old Bees levels leave the list. */
+const doneFrom = (old: ResearchV23, had: (id: OldBeesId) => boolean): ResearchId[] => [
+  ...old.done.filter((id): id is ResearchId => !isOldBees(id)),
+  ...(had('bees3') ? (['busyWings1', 'busyWings2', 'busyWings3'] as const) : []),
+];
+
+/**
+ * v23 → v24 (D29 slice 1, D131: nobody loses anything). Bees 1 → lavender and clover learned; Bees 4 → rose and
+ * tulip; Bees 2 / 5 → 📦 Boxes 5 / 6 (holds 10 / 11, as before); Bees 3 → Busy wings 3; a Bees level being studied
+ * stops and its honey comes back. A built Hive has made honey, so going to seed is open.
+ */
+function fromV23(old: SaveV23): GameState {
+  const had = (id: OldBeesId) => old.research.done.includes(id);
+  const studying = old.research.current;
+  const refund = studying && isOldBees(studying.id) ? OLD_BEES_HONEY[studying.id] : 0;
+  const research = { done: doneFrom(old.research, had), current: refund ? null : (studying as GameState['research']['current']) };
+  const hive = { ...old.hive, boxes: (had('bees2') ? 5 : 0) + (had('bees5') ? 1 : 0), boxesStartedAt: null, madeHoney: old.hive.built };
+  return { ...old, version: 24, honey: old.honey + refund, relatives: relativesFrom(had), hive, research };
+}
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 23) return raw as GameState;
-  if (raw.version === 22) return fromV22(raw as SaveV22);
-  if (raw.version === 21) return fromV22(fromV21(raw as SaveV21));
-  if (raw.version === 20) return fromV22(fromV21(fromV20(raw as SaveV20)));
+  if (raw.version === 24) return raw as GameState;
+  if (raw.version === 23) return fromV23(raw as SaveV23);
+  if (raw.version === 22) return fromV23(fromV22(raw as SaveV22));
+  if (raw.version === 21) return fromV23(fromV22(fromV21(raw as SaveV21)));
+  if (raw.version === 20) return fromV23(fromV22(fromV21(fromV20(raw as SaveV20))));
   return null;
 }

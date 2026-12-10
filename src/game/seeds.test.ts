@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_LEVELS } from './content';
-import { buySeed, canGetSeed, returnableSeeds, seedCoinsShort, seedShortfall, sellSeed, takeSeed } from './seeds';
+import { buySeed, canGetSeed, seedUnlocked, returnableSeeds, seedCoinsShort, seedShortfall, sellSeed, takeSeed } from './seeds';
 import { newGame } from './state';
 import { T0, ok, pastTutorial, rich, withSeed } from './testing';
 
@@ -27,6 +27,25 @@ describe('seeds', () => {
     expect(s.coins).toBe(1000);
     expect(s.seeds.sunflower).toBe(0);
     expect(sellSeed(s, 'sunflower', T0).ok).toBe(false);
+  });
+
+  it('lavender and clover come from going to seed (D76): locked until learned, naming the parent; then buyable', () => {
+    const s = rich(pastTutorial(newGame(T0)));
+    expect([seedUnlocked(s, 'lavender'), seedUnlocked(s, 'clover')]).toEqual([false, false]);
+    const lav = buySeed(s, 'lavender', T0);
+    expect(!lav.ok && lav.error).toBe('From a 🌻 sunflower gone to seed');
+    const clo = buySeed(s, 'clover', T0);
+    expect(!clo.ok && clo.error).toBe('From a 🫛 peas gone to seed');
+    const learned = { ...s, relatives: ['lavender' as const] };
+    expect(seedUnlocked(learned, 'lavender')).toBe(true);
+    expect(seedUnlocked(learned, 'clover')).toBe(false);
+    expect(buySeed(learned, 'lavender', T0).ok).toBe(true);
+  });
+
+  it('rose and tulip are parked (no source in slice 1) unless a save learned them (D131)', () => {
+    const s = rich(pastTutorial(newGame(T0)));
+    expect(seedUnlocked(s, 'rose')).toBe(false);
+    expect(seedUnlocked({ ...s, relatives: ['rose' as const] }, 'rose')).toBe(true);
   });
 });
 

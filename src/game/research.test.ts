@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { HIVE, PLANTS, RESEARCH, WELL_BATCHES } from './content';
+import { PLANTS, RESEARCH, RESEARCH_IDS, WELL_BATCHES, researchName } from './content';
 import { researchStatus, startResearch } from './research';
-import { buySeed } from './seeds';
 import { newGame, type GameState } from './state';
-import { T0, ok, rich, toBees } from './testing';
+import { T0, ok } from './testing';
 import { waterAt } from './well';
 import { settle } from './settle';
 
@@ -19,16 +18,17 @@ describe('research', () => {
 
   it('costs honey (and notes), takes time, one at a time, and goes level by level', () => {
     const s0 = honeyed(newGame(T0));
-    expect(startResearch({ ...s0, hive: newGame(T0).hive }, 'bees1', T0).ok).toBe(false); // no beehive: Almanac closed
-    expect(startResearch(s0, 'bees2', T0).ok).toBe(false); // needs Bees 1
-    const s1 = ok(startResearch(s0, 'bees1', T0));
-    expect(s1.honey).toBe(1000 - RESEARCH.bees1.cost);
-    expect(startResearch(s1, 'bees1', T0 + 1).ok).toBe(false);
-    const done = T0 + RESEARCH.bees1.durationMs;
+    expect(startResearch({ ...s0, hive: newGame(T0).hive }, 'busyWings1', T0).ok).toBe(false); // no beehive: Almanac closed
+    expect(startResearch(s0, 'busyWings2', T0).ok).toBe(false); // needs Busy wings 1
+    const s1 = ok(startResearch(s0, 'busyWings1', T0));
+    expect(s1.honey).toBe(1000 - RESEARCH.busyWings1.cost);
+    expect(startResearch(s1, 'richComb1', T0 + 1).ok).toBe(false); // one at a time
+    const done = T0 + RESEARCH.busyWings1.durationMs;
     const st = researchStatus(s1, done).items;
-    expect(st.find((i) => i.id === 'bees1')!.status).toBe('done');
-    expect(st.find((i) => i.id === 'bees2')!.status).toBe('available');
-    expect(st.find((i) => i.id === 'bees3')!.status).toBe('locked');
+    expect(st.find((i) => i.id === 'busyWings1')!.status).toBe('done');
+    expect(st.find((i) => i.id === 'busyWings2')!.status).toBe('available');
+    expect(st.find((i) => i.id === 'busyWings3')!.status).toBe('locked');
+    expect(st.find((i) => i.id === 'richComb1')!.status).toBe('available'); // each knob starts open
     expect(st.find((i) => i.id === 'soil1')!.status).toBe('available'); // every chapter starts open
     // Soil 2 costs notes too; Herbs 1 also needs Soil 2.
     const soil1: GameState = { ...honeyed(newGame(T0)), research: { done: ['soil1'], current: null } };
@@ -48,40 +48,39 @@ describe('research', () => {
     expect(waterAt(s, at + b1.everyMs).amount).toBe(before + b1.amount);
   });
 
-  it('gates seeds: lavender seeds only after Bees 1', () => {
-    const s0 = rich(newGame(T0));
-    expect(buySeed(s0, 'lavender', T0).ok).toBe(false);
-    const { s, at } = after(s0, 'bees1', T0);
-    expect(buySeed(s, 'lavender', at).ok).toBe(true);
-  });
-
-  it('Busy bees speeds up the hive from the moment it finishes', () => {
-    const queue = Array(Math.ceil(RESEARCH.bees3.durationMs / SUN_MS) + 10).fill('sunflower'); // more than the research takes to finish
-    const withHive: GameState = {
-      ...honeyed(newGame(T0)),
-      hive: { unlocked: true, built: true, buildStartedAt: null, queue, since: T0 },
-      research: { done: ['bees1', 'bees2'], current: null },
-    };
-    const s = ok(startResearch(withHive, 'bees3', T0));
-    const done = T0 + RESEARCH.bees3.durationMs;
-    const oldRate = Math.floor(RESEARCH.bees3.durationMs / SUN_MS) * SUN_HONEY; // made before it finishes
+  it('Busy wings speeds up the hive from the moment it finishes', () => {
+    const queue = Array(Math.ceil(RESEARCH.busyWings1.durationMs / SUN_MS) + 10).fill('sunflower'); // more than the research takes to finish
+    const withHive: GameState = { ...honeyed(newGame(T0)), hive: { ...newGame(T0).hive, unlocked: true, built: true, queue, since: T0 } };
+    const s = ok(startResearch(withHive, 'busyWings1', T0));
+    const done = T0 + RESEARCH.busyWings1.durationMs;
+    const oldRate = Math.floor(RESEARCH.busyWings1.durationMs / SUN_MS) * SUN_HONEY; // made before it finishes
     const honeyAt = (t: number) => settle(s, t).honey;
-    const base = 1000 - RESEARCH.bees3.cost;
+    const base = 1000 - RESEARCH.busyWings1.cost;
     expect(honeyAt(done)).toBe(base + oldRate);
     // The next flower uses the new, faster rate (partial progress from before carries over).
-    const carried = RESEARCH.bees3.durationMs % SUN_MS;
-    const busyMs = Math.round(SUN_MS * HIVE.busyFactor);
+    const carried = RESEARCH.busyWings1.durationMs % SUN_MS;
+    const busyMs = 48_000; // 60 s × 0.80
     expect(honeyAt(done + busyMs - carried)).toBe(base + oldRate + SUN_HONEY);
     expect(honeyAt(done + busyMs - carried - 1)).toBe(base + oldRate);
   });
 
-  it('Roomy hive raises how many flowers the hive holds', () => {
-    const base: GameState = {
-      ...newGame(T0),
-      hive: { unlocked: true, built: true, buildStartedAt: null, queue: [], since: T0 },
-      research: { done: ['bees1', 'bees2'], current: null },
-    };
-    const full = ok(toBees(base, HIVE.roomyCapacity, T0));
-    expect(toBees(full, 1, T0).ok).toBe(false);
+  it('Rich comb counts for a flower the bees finish after it lands, not before (mid-queue)', () => {
+    const queue = Array(Math.ceil(RESEARCH.richComb1.durationMs / SUN_MS) + 10).fill('sunflower');
+    const withHive: GameState = { ...honeyed(newGame(T0)), hive: { ...newGame(T0).hive, unlocked: true, built: true, queue, since: T0 } };
+    const s = ok(startResearch(withHive, 'richComb1', T0));
+    const done = T0 + RESEARCH.richComb1.durationMs;
+    const before = Math.floor(RESEARCH.richComb1.durationMs / SUN_MS) * SUN_HONEY;
+    const base = 1000 - RESEARCH.richComb1.cost;
+    expect(settle(s, done).honey).toBe(base + before);
+    const next = done + SUN_MS - (RESEARCH.richComb1.durationMs % SUN_MS);
+    expect(settle(s, next).honey).toBe(base + before + SUN_HONEY * 1.5);
+  });
+
+  it("Bees' knob levels follow the plan's table: 15 Busy wings, 14 Rich comb, each after the last, honey only", () => {
+    expect([RESEARCH.busyWings1.cost, RESEARCH.busyWings1.durationMs, RESEARCH.busyWings1.notes]).toEqual([10, 15 * 60_000, 0]);
+    expect([RESEARCH.richComb2.cost, RESEARCH.richComb2.durationMs, RESEARCH.richComb2.after]).toEqual([14, 22 * 60_000, ['richComb1']]);
+    expect([RESEARCH.busyWings15.cost, RESEARCH.busyWings15.durationMs]).toEqual([1111, 36 * 3_600_000]);
+    expect(RESEARCH_IDS.filter((id) => RESEARCH[id].knob === 'richComb')).toHaveLength(14);
+    expect([researchName('busyWings3'), researchName('soil2')]).toEqual(['🐝 Busy wings 3', '🌱 Soil 2']);
   });
 });

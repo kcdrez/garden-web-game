@@ -79,8 +79,8 @@ function play() {
   wait(2 * HOUR);
   step('settle the hive', settle(s, now));
   step('honey and notes for research', { ...s, honey: s.honey + 500, notes: s.notes + 500 });
-  step('research bees1', startResearch(s, 'bees1', now));
-  wait(RESEARCH.bees1.durationMs);
+  step('research busyWings1', startResearch(s, 'busyWings1', now));
+  wait(RESEARCH.busyWings1.durationMs);
   step('research soil1', startResearch(s, 'soil1', now));
   wait(RESEARCH.soil1.durationMs);
   // Notes open with the first Soil or Water level (R16 N1).
@@ -91,7 +91,7 @@ function play() {
   wait(RESEARCH.soil2.durationMs);
   step('research herbs1', startResearch(s, 'herbs1', now));
   wait(RESEARCH.herbs1.durationMs);
-  step('buy and return a seed', sellSeed(ok(buySeed(s, 'lavender', now)), 'lavender', now));
+  step('buy and return a seed', sellSeed(ok(buySeed(s, 'corn', now)), 'corn', now));
   step('set down the Herbs 1 pot', setDownPot(s, 6, now));
   step('plant basil', plantHerb(s, 6, 'basil', now));
   step('plant carrot by basil', buyAndPlant(s, P, 'carrot', now, rng()));
