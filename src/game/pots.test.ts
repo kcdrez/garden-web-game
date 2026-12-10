@@ -31,7 +31,7 @@ describe('herb pots (basil)', () => {
     const s = herbal();
     const shut = { ...s, owned: s.owned.map((o, t) => o && !cornerTiles(C).includes(t)) };
     expect(cornerHasOpenPlot(shut, C)).toBe(false);
-    expect(setDownPot(shut, C, T0)).toEqual({ ok: false, error: 'A pot needs an open plot beside it.' });
+    expect(setDownPot(shut, C, T0)).toEqual({ ok: false, error: 'A pot needs an open plot beside it' });
     const one = { ...shut, owned: shut.owned.map((o, t) => o || t === cornerTiles(C)[0]) };
     expect(cornerHasOpenPlot(one, C)).toBe(true);
     expect(openPlotsAround(one, C)).toBe(1);

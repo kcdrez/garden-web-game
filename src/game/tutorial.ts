@@ -7,7 +7,7 @@ import type { GameState } from './state';
 import { rebaseWater, tankBatch, waterFor } from './well';
 
 /** What a seed or plot the tutorial holds says (D62, D64): its own gate only (#62). */
-export const HELD_BY_TUTORIAL = `Opens when your first ${PLANTS[TUTORIAL.endsWith].emoji} ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in.`;
+export const HELD_BY_TUTORIAL = `Opens when your first ${PLANTS[TUTORIAL.endsWith].emoji} ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in`;
 
 /** Is the tutorial over: the first pumpkin harvested, or (an older save) a Hive built or being built? */
 export const tutorialDone = (s: GameState): boolean =>

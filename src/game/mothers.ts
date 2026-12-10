@@ -68,8 +68,8 @@ export function graduate(state: GameState, tile: number, now: number, pace: BPlu
   const s = settle(state, now);
   const plot = s.plots[tile];
   const friend = plot?.friend;
-  if (!plot || !friend) return { ok: false, error: 'No one there.' };
-  if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet.` };
+  if (!plot || !friend) return { ok: false, error: 'No one there' };
+  if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet` };
   const mother: Mother = {
     name: friend.name, personality: friend.personality, plant: plot.plant,
     ...(plot.colour ? { colour: plot.colour } : {}),
@@ -91,7 +91,7 @@ export const motherGiftStatus = (s: GameState, mother: Mother, now: number): Gif
 export function collectMotherGift(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No one there.' };
+  if (!mother) return { ok: false, error: 'No one there' };
   const taken = takeGift(s, mother, giftClock(mother, now), pace, rng);
   if (!taken.ok) return taken;
   const next = nextMotherGift(s, index, { ...mother, gift: { ...taken.gift, startedAt: now } }, now);
@@ -109,9 +109,9 @@ export function nextMotherGift(s: GameState, index: number, mother: Mother, now:
 /** Rename a Rooted friend (any time; it's free, like a friend on a plot, KC #27). */
 export function renameMother(s: GameState, index: number, typed: string): Result {
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No one there.' };
+  if (!mother) return { ok: false, error: 'No one there' };
   const name = cleanName(typed);
-  if (!name) return { ok: false, error: 'They need a name.' };
+  if (!name) return { ok: false, error: 'They need a name' };
   const mothers = s.mothers!.slice();
   mothers[index] = { ...mother, name };
   return { ok: true, state: { ...s, mothers } };

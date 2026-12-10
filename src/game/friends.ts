@@ -75,13 +75,13 @@ export function suggestName(s: GameState, rng: Rng): string {
 export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random, typed?: string): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
-  if (!friendsUnlocked(s)) return { ok: false, error: 'You can keep a plant once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac.' };
-  if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  if (plot.friend) return { ok: false, error: "They're already staying." };
-  if (!canBeKept(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
-  if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay.' };
+  if (!friendsUnlocked(s)) return { ok: false, error: 'You can keep a plant once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac' };
+  if (!plot) return { ok: false, error: 'Nothing planted there' };
+  if (plot.friend) return { ok: false, error: "They're already staying" };
+  if (!canBeKept(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name.toLowerCase()} can't stay yet` };
+  if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay' };
   const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);
-  if (!name) return { ok: false, error: 'They need a name.' };
+  if (!name) return { ok: false, error: 'They need a name' };
   // A line crop keeps her mother's personality (step 6); the draw still happens, so the rolls after it don't move.
   const rolled: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
   const personality = plot.line?.personality ?? rolled;
@@ -93,7 +93,7 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend };
   const after = { ...s, plots };
-  if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
+  if (isStuck(after, now)) return { ok: false, error: 'Sell this one so you can buy seeds' };
   return { ok: true, state: after };
 }
 
@@ -129,9 +129,9 @@ export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: numb
 /** Rename the friend on this tile (any time; it's free). */
 export function renameFriend(s: GameState, tile: number, typed: string): Result {
   const plot = s.plots[tile];
-  if (!plot?.friend) return { ok: false, error: 'No one there.' };
+  if (!plot?.friend) return { ok: false, error: 'No one there' };
   const name = cleanName(typed);
-  if (!name) return { ok: false, error: 'They need a name.' };
+  if (!name) return { ok: false, error: 'They need a name' };
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend: { ...plot.friend, name } };
   return { ok: true, state: { ...s, plots } };
@@ -144,7 +144,7 @@ export function renameFriend(s: GameState, tile: number, typed: string): Result 
 export function collectGift(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
-  if (!plot?.friend) return { ok: false, error: 'No one there.' };
+  if (!plot?.friend) return { ok: false, error: 'No one there' };
   const taken = takeGift(s, plot.friend, now, pace, rng);
   if (!taken.ok) return taken;
   const plots = s.plots.slice();

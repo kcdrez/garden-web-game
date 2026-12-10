@@ -74,12 +74,12 @@ export function potBuildStatus(state: GameState, now: number): PotBuildStatus {
 
 /** Why a pot can't be made at this corner, or null. */
 function buildError(s: GameState, corner: number, cost: number): string | null {
-  if (!hasResearched(s, POT.giftWith)) return `Study ${researchName(POT.giftWith)} first.`;
-  if (corner < 0 || corner >= CORNERS) return 'No such corner.';
-  if (!cornerFree(s, corner)) return 'There is already a pot there.';
-  if (!cornerHasOpenPlot(s, corner)) return 'A pot needs an open plot beside it.';
+  if (!hasResearched(s, POT.giftWith)) return `Study ${researchName(POT.giftWith)} first`;
+  if (corner < 0 || corner >= CORNERS) return 'No such corner';
+  if (!cornerFree(s, corner)) return 'There is already a pot there';
+  if (!cornerHasOpenPlot(s, corner)) return 'A pot needs an open plot beside it';
   if (isBuilding(s)) return SLOT_BUSY;
-  return s.coins < cost ? 'Not enough coins.' : null;
+  return s.coins < cost ? 'Not enough coins' : null;
 }
 
 /** Book the builder to make a pot at this corner (D52). Can't be undone (D16). */

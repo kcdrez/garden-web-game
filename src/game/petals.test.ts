@@ -129,7 +129,7 @@ describe('care turned off (D95)', () => {
     expect(wateringOpen(open)).toBe(false);
     expect(wateringNew(open)).toBe(false);
     expect(fillPetalBlock(open, P, 'water', at)).toBe('Care is off');
-    expect(fillPetal(open, P, 'water', at)).toEqual({ ok: false, error: 'Care is off.' });
+    expect(fillPetal(open, P, 'water', at)).toEqual({ ok: false, error: 'Care is off' });
   });
 
   it('still opens watering in the save, so turning care on later finds it open', () => {

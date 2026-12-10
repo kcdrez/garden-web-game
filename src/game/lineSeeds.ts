@@ -61,10 +61,10 @@ export function seedTake(s: GameState, mother: Mother, now: number): SeedTake | 
 export function takeLineSeeds(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No one there.' };
+  if (!mother) return { ok: false, error: 'No one there' };
   const take = seedTake(s, mother, now);
-  if (!take) return { ok: false, error: 'This gift is still ripening.' };
-  if (take.seeds === 0) return { ok: false, error: `${mother.name}'s pouch is full.` };
+  if (!take) return { ok: false, error: 'This gift is still ripening' };
+  if (take.seeds === 0) return { ok: false, error: `${mother.name}'s pouch is full` };
   const paid = take.kept ? { ...s, [take.kept.currency]: s[take.kept.currency] + take.kept.amount } : s;
   const next = { ...mother, seeds: pouchOf(mother) + take.seeds, gift: newGift(now, pace, rng) };
   return { ok: true, state: nextMotherGift(paid, index, next, now) };
@@ -83,8 +83,8 @@ function lineCrop(mother: Mother, index: number, now: number, rng: Rng): Plot {
 export function plantLineSeed(state: GameState, plotIndex: number, index: number, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No one there.' };
-  if (pouchOf(mother) < 1) return { ok: false, error: `No seeds of ${mother.name}'s left.` };
+  if (!mother) return { ok: false, error: 'No one there' };
+  if (pouchOf(mother) < 1) return { ok: false, error: `No seeds of ${mother.name}'s left` };
   const sown = sow(s, plotIndex, lineCrop(mother, index, now, rng), now);
   return sown.ok ? { ok: true, state: withPouch(sown.state, index, pouchOf(mother) - 1) } : sown;
 }

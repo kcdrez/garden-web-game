@@ -5688,7 +5688,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"ok":false,"error":"Care is off."}",
+    "save": "{"ok":false,"error":"Care is off"}",
     "step": "fill petal (care off)",
   },
   {

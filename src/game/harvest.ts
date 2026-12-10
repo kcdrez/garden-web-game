@@ -30,8 +30,8 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
 /** The harvest itself, from a settled state. */
 function takeHarvest(s: GameState, plotIndex: number, now: number, use: HarvestUse): Result {
   const status = tileStatus(s, plotIndex, now);
-  if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
-  if (s.plots[plotIndex]!.friend) return { ok: false, error: "They're staying here." };
+  if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there' };
+  if (s.plots[plotIndex]!.friend) return { ok: false, error: "They're staying here" };
   const picked = pickPlot(s, plotIndex, status.plant, now);
   if (use === 'sell') return { ok: true, state: { ...picked, coins: picked.coins + plotSellValue(s.plots[plotIndex]!) } };
   if (use === 'notes') return toNotes(picked, status.plant, now);
@@ -63,7 +63,7 @@ function toBees(picked: GameState, plotIndex: number, plant: PlantId, now: numbe
 
 /** Refuse a harvest that would leave you unable to ever plant again. */
 function unlessStuck(after: GameState, now: number): Result {
-  if (isStuck(after, now)) return { ok: false, error: 'Sell this one, so you can buy seeds!' };
+  if (isStuck(after, now)) return { ok: false, error: 'Sell this one so you can buy seeds' };
   return { ok: true, state: after };
 }
 

@@ -29,7 +29,7 @@ export function useGame(say: Say, sayUndo: SayUndo) {
   /** Put the game back as it was before an action, if nothing else changed since. */
   const undoTo = (ticket: UndoTicket<GameState>) => () => {
     const before = undoState(ticket, changes.current);
-    if (!before) return say('Too late to undo: the garden changed since.', 'error');
+    if (!before) return say('Too late to undo: the garden changed since', 'error');
     change(before);
     setNow(gameNow());
   };

@@ -35,7 +35,7 @@ describe('plots', () => {
     const two = settle(clearing, T0 + PLOT_UNLOCKS[0].buildMs);
     const r = unlockPlot(two, T0 + PLOT_UNLOCKS[0].buildMs, 0);
     expect(r.ok).toBe(false);
-    expect(!r.ok && r.error).toBe('Opens when your first 🎃 pumpkin comes in.');
+    expect(!r.ok && r.error).toBe('Opens when your first 🎃 pumpkin comes in');
     expect(unlockPlot(pastTutorial(two), T0 + PLOT_UNLOCKS[0].buildMs, 0).ok).toBe(true);
   });
 

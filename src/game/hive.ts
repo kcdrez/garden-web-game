@@ -112,23 +112,23 @@ export function hiveStatus(state: GameState, now: number): HiveStatus {
 }
 
 /** The hive's own gate (#62), as its lock line says it. */
-export const HIVE_LOCKED = `Opens when your first ${PLANTS[HIVE.opensWithBloom].emoji} ${PLANTS[HIVE.opensWithBloom].name.toLowerCase()} blooms.`;
+export const HIVE_LOCKED = `Opens when your first ${PLANTS[HIVE.opensWithBloom].emoji} ${PLANTS[HIVE.opensWithBloom].name.toLowerCase()} blooms`;
 
 export function buildHive(state: GameState, now: number): Result {
   const s = settle(state, now);
   const st = hiveStatus(s, now);
   if (st.kind === 'locked') return { ok: false, error: HIVE_LOCKED };
-  if (st.kind !== 'available') return { ok: false, error: 'The hive is already built.' };
+  if (st.kind !== 'available') return { ok: false, error: 'The Hive is already built' };
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough coins.' };
+  if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough coins' };
   return guardBuild({ ...s, coins: s.coins - HIVE.cost, hive: { ...s.hive, buildStartedAt: now } }, now);
 }
 
 /** Give a flower to the bees: it joins the queue with the `honey` it will make, if the hive has room. */
 export function queueFlower(s: GameState, flower: PlantId, honey: number, now: number): Result {
-  if (!isFlower(flower)) return { ok: false, error: 'Bees only want flowers.' };
-  if (!s.hive.built) return { ok: false, error: 'Build a beehive first.' };
-  if (!hiveHasRoom(s)) return { ok: false, error: 'The hive is full.' };
+  if (!isFlower(flower)) return { ok: false, error: 'Bees only want flowers' };
+  if (!s.hive.built) return { ok: false, error: 'Build a beehive first' };
+  if (!hiveHasRoom(s)) return { ok: false, error: 'The Hive is full' };
   // Mint's extra honey is kept per flower, beside the queue.
   const extra = [...(s.hive.extra ?? s.hive.queue.map(() => 0)), honey - (PLANTS[flower].honey ?? 0)];
   const since = s.hive.queue.length ? s.hive.since : now;

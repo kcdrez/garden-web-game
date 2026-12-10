@@ -17,7 +17,7 @@ describe('graduation and mothers', () => {
 
   it('only a ready friend can graduate', () => {
     const { s, since } = ready();
-    expect(graduate(s, P, since + RADISH_READY_MS - 1)).toEqual({ ok: false, error: `${FRIENDS.names[0]} isn't ready yet.` });
+    expect(graduate(s, P, since + RADISH_READY_MS - 1)).toEqual({ ok: false, error: `${FRIENDS.names[0]} isn't ready yet` });
     expect(graduate(s, P + 1, since + RADISH_READY_MS).ok).toBe(false);
   });
 
@@ -44,7 +44,7 @@ describe('graduation and mothers', () => {
     expect(collected.mothers![0].gift).toEqual({ startedAt: at, ms: GIFT_MS, roll: 0.2 });
     expect(collectMotherGift(collected, 0, at + GIFT_MS - 1, PACE).ok).toBe(false);
     expect(giftStatus(collected, collected.mothers![0], at + GIFT_MS).kind).toBe('ripe');
-    expect(collectMotherGift(collected, 1, at + GIFT_MS, PACE)).toEqual({ ok: false, error: 'No one there.' });
+    expect(collectMotherGift(collected, 1, at + GIFT_MS, PACE)).toEqual({ ok: false, error: 'No one there' });
   });
 
   it('adds later mothers after earlier ones, and new friends avoid mothers\' names', () => {
@@ -93,7 +93,7 @@ describe('renaming a Rooted friend (KC #27)', () => {
     const s = withMothers(2);
     const renamed = ok(renameMother(s, 1, ' Juniper '));
     expect(renamed.mothers!.map((m) => m.name)).toEqual(['M0', 'Juniper']);
-    expect(renameMother(s, 1, ' ')).toEqual({ ok: false, error: 'They need a name.' });
-    expect(renameMother(s, 2, 'Juniper')).toEqual({ ok: false, error: 'No one there.' });
+    expect(renameMother(s, 1, ' ')).toEqual({ ok: false, error: 'They need a name' });
+    expect(renameMother(s, 2, 'Juniper')).toEqual({ ok: false, error: 'No one there' });
   });
 });

@@ -15,6 +15,6 @@ describe('names', () => {
     const s = newGame(T0);
     expect(s.gardenName).toBe('My Garden');
     expect(ok(renameGarden(s, ' Juniper Hollow ')).gardenName).toBe('Juniper Hollow');
-    expect(renameGarden(s, '  ')).toEqual({ ok: false, error: 'Your garden needs a name.' });
+    expect(renameGarden(s, '  ')).toEqual({ ok: false, error: 'Your garden needs a name' });
   });
 });

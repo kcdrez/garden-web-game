@@ -666,7 +666,7 @@ that starts in lower case.
 | Button label, tab, title, place name, rail entry | a capital (a verb first when it acts) | nothing | `Clear plot`, `Put down roots`, `Take 3 🎃 seeds`, `What I can build`, `The Meadow` |
 | Subline (under a button, title or rail entry), chip, tag, state word, row text, need line | a capital, unless it starts with a number or a sign | nothing | `Stays here · gets a name`, `Waits by the bed`, `Gift ripe`, `Awake`, `Need 3 🪙`, `3 left`, `−80 🪙 · 30m`, `8h 59m` |
 | Toast for something that happened (gain, status) | the gain or emoji, then a capital | nothing, never `!` | `+3 🎃 Pip's seeds · tap an empty plot to plant`, `🌙 Pip is resting`, `Fresh garden` |
-| Error toast (a rule said no) | a capital | **a full stop**: it's one sentence saying why | `The Hive is full.` |
+| Error toast (a rule said no) | a capital | nothing: **no toast ends with a stop** (the error colour already says a rule said no; 2026-12-10, full sweep) | `The Hive is full`, `Not enough coins` |
 | Line in a box, note, callout sub, lock line, More info, empty state | a capital | **a full stop** when it's a sentence or a `Label: sentence.` | `Resting: no water, no gift. Their gift waits where it was.` |
 | `Label: value` row (numbers, no verb) | a capital | nothing | `Next pick: 🪙 47 in 15m`, `Size: 250 💧` |
 | A plant's or the gardener's words | their own voice | their own punctuation (`!` allowed) | `“Look at all this space! Roots, go!”` |

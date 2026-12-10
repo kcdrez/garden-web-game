@@ -25,10 +25,10 @@ export function drinkShortfall(state: GameState, plotIndex: number, now: number)
 export function giveDrink(state: GameState, plotIndex: number, now: number): Result {
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
-  if (!plot?.awaitingDrink) return { ok: false, error: "That plant isn't waiting for a drink." };
+  if (!plot?.awaitingDrink) return { ok: false, error: "That plant isn't waiting for a drink" };
   const info = waterFor(s.water, s.well, now, tankBatch(s));
   const cost = drinkCost(s, plotIndex);
-  if (waterNeed(info, cost)) return { ok: false, error: `Not enough water (needs ${cost}).` };
+  if (waterNeed(info, cost)) return { ok: false, error: `Not enough water (needs ${cost})` };
   const plots = s.plots.slice();
   plots[plotIndex] = { plant: plot.plant, plantedAt: now, picks: plot.picks };
   return { ok: true, state: { ...s, water: rebaseWater(info, now, info.amount - cost), plots } };

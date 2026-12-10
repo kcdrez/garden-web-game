@@ -12,8 +12,8 @@ import { settle } from './settle';
 export function restMother(state: GameState, index: number, now: number): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No one there.' };
-  if (mother.resting) return { ok: false, error: `${mother.name} is already resting.` };
+  if (!mother) return { ok: false, error: 'No one there' };
+  if (mother.resting) return { ok: false, error: `${mother.name} is already resting` };
   const mothers = s.mothers!.slice();
   mothers[index] = { ...mother, resting: true };
   return { ok: true, state: changeMothers(s, now, mothers) };
@@ -46,17 +46,17 @@ export const canWake = (state: GameState, index: number, now: number): boolean =
 export function wakeMother(state: GameState, index: number, now: number, restInstead?: number): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
-  if (!mother) return { ok: false, error: 'No one there.' };
-  if (!canWake(s, index, now)) return { ok: false, error: `${mother.name} is already awake.` };
+  if (!mother) return { ok: false, error: 'No one there' };
+  if (!canWake(s, index, now)) return { ok: false, error: `${mother.name} is already awake` };
   const mothers = s.mothers!.slice();
   if (!wakeNeedsChoice(s, index, now)) {
     mothers[index] = { ...mother, resting: false };
     return { ok: true, state: changeMothers(s, now, mothers) };
   }
-  if (restInstead === undefined) return { ok: false, error: 'Choose who rests instead.' };
+  if (restInstead === undefined) return { ok: false, error: 'Choose who rests instead' };
   const other = mothers[restInstead];
   if (!other || motherStates(mothers, wellBatch(s))[restInstead] !== 'drinking') {
-    return { ok: false, error: 'Only someone awake can rest.' };
+    return { ok: false, error: 'Only someone awake can rest' };
   }
   // Swap places in the seat line, so she drinks where the other one did.
   mothers[index] = { ...mother, resting: false, seat: seatOf(other) };

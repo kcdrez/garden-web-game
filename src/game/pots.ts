@@ -44,11 +44,11 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   let s = settle(state, now);
   const def = PLANTS[plantId];
   const pot = s.pots[corner];
-  if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots.' };
-  if (!pot) return { ok: false, error: 'Place a pot there first.' };
-  if (pot.herb) return { ok: false, error: 'That pot already has an herb.' };
+  if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots' };
+  if (!pot) return { ok: false, error: 'Place a pot there first' };
+  if (pot.herb) return { ok: false, error: 'That pot already has an herb' };
   const info = waterFor(s.water, s.well, now, tankBatch(s));
-  if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost}).` };
+  if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost})` };
   if (s.seeds[plantId] < 1) {
     const bought = buySeed(s, plantId, now);
     if (!bought.ok) return bought;
@@ -69,7 +69,7 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
 export function pickHerb(state: GameState, corner: number, now: number, use: 'sell' | 'notes' = 'sell'): Result {
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
-  if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there.' };
+  if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there' };
   if (use === 'notes' && !notesOpen(s0)) return { ok: false, error: NOTES_LOCKED };
   const s = bankBoosts(s0, corner, now);
   const pots = s.pots.slice();
@@ -83,7 +83,7 @@ export function pickHerb(state: GameState, corner: number, now: number, use: 'se
 export function removeHerb(state: GameState, corner: number, now: number): Result {
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
-  if (!herb) return { ok: false, error: 'That pot is empty.' };
+  if (!herb) return { ok: false, error: 'That pot is empty' };
   const seedBack = seedComesBack(herb, now);
   const s = bankBoosts(s0, corner, now);
   const pots = s.pots.slice();

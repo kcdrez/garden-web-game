@@ -24,7 +24,7 @@ export const almanacOpen = (s: GameState) => s.hive.built;
  * learned (R16 N1, KC 2026-12-10). Until then a harvest can't go to notes.
  */
 export const notesOpen = (s: GameState) => hasResearched(s, 'soil1') || hasResearched(s, 'water1');
-export const NOTES_LOCKED = 'Notes open once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac.';
+export const NOTES_LOCKED = 'Notes open once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac';
 
 export function researchDoneAt(state: GameState): number | null {
   const c = state.research.current;
@@ -68,15 +68,15 @@ export function startResearch(state: GameState, id: ResearchId, now: number): Re
   const s = settle(state, now);
   const def = RESEARCH[id];
   const item = researchStatus(s, now).items.find((i) => i.id === id)!;
-  if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
-  if (item.status === 'done') return { ok: false, error: 'Already researched.' };
-  if (s.research.current) return { ok: false, error: 'Already researching something.' };
+  if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built' };
+  if (item.status === 'done') return { ok: false, error: 'Already researched' };
+  if (s.research.current) return { ok: false, error: 'Already researching something' };
   if (item.status === 'locked') {
     const missing = def.after.filter((a) => !hasResearched(s, a)).map(researchName);
-    return { ok: false, error: `Study ${missing.join(' and ')} first.` };
+    return { ok: false, error: `Study ${missing.join(' and ')} first` };
   }
-  if (s.honey < def.cost) return { ok: false, error: 'Not enough honey.' };
-  if (s.notes < def.notes) return { ok: false, error: 'Not enough notes.' };
+  if (s.honey < def.cost) return { ok: false, error: 'Not enough honey' };
+  if (s.notes < def.notes) return { ok: false, error: 'Not enough notes' };
   const research = { ...s.research, current: { id, startedAt: now } };
   return { ok: true, state: { ...s, honey: s.honey - def.cost, notes: s.notes - def.notes, research } };
 }

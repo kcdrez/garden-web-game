@@ -41,9 +41,9 @@ describe('pot builds (D52)', () => {
 
   it('refuses without Herb lore, coins, a free corner with an open plot, or a free builder', () => {
     expect(buildPot({ ...owning(1), research: { done: [], current: null } }, 6, T0).ok).toBe(false);
-    expect(buildPot({ ...owning(1), coins: 149 }, 6, T0)).toEqual({ ok: false, error: 'Not enough coins.' });
+    expect(buildPot({ ...owning(1), coins: 149 }, 6, T0)).toEqual({ ok: false, error: 'Not enough coins' });
     expect(buildPot(ok(setDownPot(owning(1), 6, T0)), 6, T0).ok).toBe(false);
-    expect(buildPot(owning(1), CORNERS - 1, T0)).toEqual({ ok: false, error: 'A pot needs an open plot beside it.' });
+    expect(buildPot(owning(1), CORNERS - 1, T0)).toEqual({ ok: false, error: 'A pot needs an open plot beside it' });
     const busy = ok(unlockPlot(owning(1), T0));
     expect(buildPot(busy, 6, T0)).toEqual({ ok: false, error: SLOT_BUSY });
   });

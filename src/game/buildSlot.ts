@@ -14,10 +14,10 @@ export function isBuilding(state: GameState): boolean {
   );
 }
 
-export const SLOT_BUSY = 'Something is already being built.';
+export const SLOT_BUSY = 'Something is already being built';
 
 /** Builds can't be undone, so refuse one that would leave the player unable to ever plant. */
 export function guardBuild(after: GameState, now: number): Result {
-  if (isStuck(after, now)) return { ok: false, error: 'Keep enough coins for a seed first!' };
+  if (isStuck(after, now)) return { ok: false, error: 'Keep enough coins for a seed first' };
   return { ok: true, state: after };
 }

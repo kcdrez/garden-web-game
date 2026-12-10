@@ -48,7 +48,7 @@ export function waterNeed(info: WaterInfo, water: number): PlantShortfall | null
 /** `rng` rolls the plant's colour (see `rollColour`); tests pass a fixed one. */
 export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
-  const error = groundError(s, plotIndex, plantId) ?? (s.seeds[plantId] < 1 ? `No ${PLANTS[plantId].name} seeds.` : null);
+  const error = groundError(s, plotIndex, plantId) ?? (s.seeds[plantId] < 1 ? `No ${PLANTS[plantId].name.toLowerCase()} seeds` : null);
   if (error) return { ok: false, error };
   const colour = rollColour(plantId, rng);
   const sown = sow(s, plotIndex, colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now }, now);
@@ -57,9 +57,9 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
 
 /** Why this plant can't go in this plot at all (an herb, a plot you don't own or one in use), or null. */
 function groundError(s: GameState, plotIndex: number, plantId: PlantId): string | null {
-  if (PLANTS[plantId].kind === 'herb') return 'Herbs grow in pots on the corners.';
-  if (!s.owned[plotIndex]) return 'No such plot.';
-  return s.plots[plotIndex] ? 'That plot is already planted.' : null;
+  if (PLANTS[plantId].kind === 'herb') return 'Herbs grow in pots on the corners';
+  if (!s.owned[plotIndex]) return 'No such plot';
+  return s.plots[plotIndex] ? 'That plot is already planted' : null;
 }
 
 /**
@@ -73,9 +73,9 @@ export function sow(s: GameState, plotIndex: number, plot: Plot, now: number): R
   const info = waterFor(s.water, s.well, now, tankBatch(s));
   const water = waterCostAt(s, plotIndex, plot.plant, now);
   if (water > info.capacity) {
-    return { ok: false, error: `${def.name} needs ${water} water; your well only holds ${info.capacity}.` };
+    return { ok: false, error: `${def.name} needs ${water} water; your Well only holds ${info.capacity}` };
   }
-  if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water}).` };
+  if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water})` };
   const plots = s.plots.slice();
   plots[plotIndex] = plot;
   return { ok: true, state: { ...s, water: rebaseWater(info, now, info.amount - water), plots } };
@@ -87,7 +87,7 @@ export function sow(s: GameState, plotIndex: number, plot: Plot, now: number): R
  */
 export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
-  if (PLANTS[plantId].kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
+  if (PLANTS[plantId].kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners' };
   if (s.seeds[plantId] > 0) return plant(s, plotIndex, plantId, now, rng);
   const bought = buySeed(s, plantId, now);
   if (!bought.ok) return bought;
@@ -98,11 +98,11 @@ export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantI
 export function removePlant(state: GameState, plotIndex: number, now: number): Result {
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
-  if (!plot) return { ok: false, error: 'Nothing planted there.' };
-  if (plot.friend) return { ok: false, error: "They're staying here." };
+  if (!plot) return { ok: false, error: 'Nothing planted there' };
+  if (plot.friend) return { ok: false, error: "They're staying here" };
   const ready = tileStatus(s, plotIndex, now).kind === 'ready';
   const fruit = PLANTS[plot.plant].kind === 'fruit';
-  if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead!" };
+  if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead" };
   // Cancel (KC, 2026-12-08, option B): a plant that hasn't given anything yet goes back in
   // the bag as a seed; the water is used up. A fruit plant that's been picked gives nothing back.
   const seedBack = plotSeedComesBack(s, plotIndex, now);
@@ -110,6 +110,6 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   plots[plotIndex] = null;
   const emptied = { ...s, plots };
   const after = seedBack ? giveSeedBack(emptied, plot) : emptied;
-  if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
+  if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you earn coins for seeds" };
   return { ok: true, state: after };
 }

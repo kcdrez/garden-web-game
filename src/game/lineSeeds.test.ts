@@ -31,8 +31,8 @@ describe('the tap: her gift or seeds of her line', () => {
   });
 
   it('is refused while her gift ripens', () => {
-    expect(takeLineSeeds(garden(), 0, RIPE - 1, PACE)).toEqual({ ok: false, error: 'This gift is still ripening.' });
-    expect(takeLineSeeds(garden(), 1, RIPE, PACE)).toEqual({ ok: false, error: 'No one there.' });
+    expect(takeLineSeeds(garden(), 0, RIPE - 1, PACE)).toEqual({ ok: false, error: 'This gift is still ripening' });
+    expect(takeLineSeeds(garden(), 1, RIPE, PACE)).toEqual({ ok: false, error: 'No one there' });
   });
 
   it('takes only what fits in a nearly full pouch, and nothing (gift kept) in a full one', () => {
@@ -41,7 +41,7 @@ describe('the tap: her gift or seeds of her line', () => {
     const full = garden('eager', LINE_SEEDS.pouch);
     expect(seedsFromTap(full.mothers![0])).toBe(0);
     expect(seedTake(full, full.mothers![0], RIPE)).toEqual({ seeds: 0, kept: null });
-    expect(takeLineSeeds(full, 0, RIPE, PACE)).toEqual({ ok: false, error: "Pip's pouch is full." });
+    expect(takeLineSeeds(full, 0, RIPE, PACE)).toEqual({ ok: false, error: "Pip's pouch is full" });
     expect(collectMotherGift(full, 0, RIPE, PACE).ok).toBe(true);
   });
 
@@ -108,7 +108,7 @@ describe('planting a line seed', () => {
   });
 
   it('is refused with an empty pouch, and follows the plot and water rules', () => {
-    expect(plantLineSeed(garden(), P, 0, RIPE)).toEqual({ ok: false, error: "No seeds of Pip's left." });
+    expect(plantLineSeed(garden(), P, 0, RIPE)).toEqual({ ok: false, error: "No seeds of Pip's left" });
     expect(plantLineSeed(garden('eager', 1), P + 1, 0, RIPE).ok).toBe(false);
     const dry = { ...garden('eager', 1), water: { amount: 0, updatedAt: RIPE } };
     expect(plantLineSeed(dry, P, 0, RIPE).ok).toBe(false);

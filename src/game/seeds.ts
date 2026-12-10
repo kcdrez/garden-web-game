@@ -18,7 +18,7 @@ export function seedUnlocked(s: GameState, id: PlantId): boolean {
 function lockedSeedError(id: PlantId): string {
   const { unlock } = PLANTS[id];
   if (unlock === 'start') return HELD_BY_TUTORIAL;
-  return unlock === 'almanac' ? 'Coming in a later Almanac chapter.' : `Study ${researchName(unlock as ResearchId)} first.`;
+  return unlock === 'almanac' ? 'Coming in a later Almanac chapter' : `Study ${researchName(unlock as ResearchId)} first`;
 }
 
 /** Seeds of this kind you could return for coins: the ones you hold that weren't a gift. */
@@ -58,9 +58,9 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
   if (!seedUnlocked(s, plantId)) return { ok: false, error: lockedSeedError(plantId) };
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {
-    return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${capacity}.` };
+    return { ok: false, error: `${def.name} needs ${def.waterCost} water; your Well only holds ${capacity}` };
   }
-  if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough coins.' };
+  if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough coins' };
   return {
     ok: true,
     state: { ...s, coins: s.coins - def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] + 1 } },
@@ -71,8 +71,8 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
 export function sellSeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
-  if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds to return.` };
-  if (returnableSeeds(s, plantId) < 1) return { ok: false, error: `That ${def.name.toLowerCase()} seed was a gift.` };
+  if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name.toLowerCase()} seeds to return` };
+  if (returnableSeeds(s, plantId) < 1) return { ok: false, error: `That ${def.name.toLowerCase()} seed was a gift` };
   return {
     ok: true,
     state: { ...s, coins: s.coins + def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },

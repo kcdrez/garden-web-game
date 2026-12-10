@@ -12,6 +12,6 @@ export function cleanName(raw: string): string | null {
 /** Name your garden (the header shows it). */
 export function renameGarden(s: GameState, raw: string): Result {
   const name = cleanName(raw);
-  if (!name) return { ok: false, error: 'Your garden needs a name.' };
+  if (!name) return { ok: false, error: 'Your garden needs a name' };
   return { ok: true, state: { ...s, gardenName: name } };
 }

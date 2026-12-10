@@ -46,7 +46,7 @@ export function fillPetalBlock(s: GameState, tile: number, petal: PetalId, now: 
 export function fillPetal(state: GameState, tile: number, petal: PetalId, now: number): Result {
   const s = settle(state, now);
   const blocked = fillPetalBlock(s, tile, petal, now);
-  if (blocked) return { ok: false, error: `${blocked}.` };
+  if (blocked) return { ok: false, error: blocked };
   const plot = s.plots[tile]!;
   const friend = plot.friend!;
   const gift = { ...friend.gift, petals: [...giftPetals(friend.gift), petal] };

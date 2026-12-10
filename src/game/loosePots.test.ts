@@ -23,7 +23,7 @@ describe('loose pots (D52)', () => {
     expect(s.pots[C]).toEqual({ herb: null });
     expect(s.loosePots).toBe(0);
     expect(s.coins).toBe(herbal().coins);
-    expect(setDownPot(s, 7, T0)).toEqual({ ok: false, error: 'No pot waiting by the bed.' });
+    expect(setDownPot(s, 7, T0)).toEqual({ ok: false, error: 'No pot waiting by the bed' });
     expect(setDownPot({ ...s, loosePots: 1 }, C, T0).ok).toBe(false);
   });
 
