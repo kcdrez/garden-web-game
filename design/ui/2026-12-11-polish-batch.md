@@ -1,4 +1,4 @@
-# Polish batch: spot check of the 2026-12-11 fixes, and specs for #40, #47, #48, #50/#51, #56, #58
+# Polish batch: spot check of the 2026-12-11 fixes, and specs for #40, #47, #48, #50/#51, #56, #58 (+ batch 7: #62, #64, #66, #69 in Part 3)
 
 UI designer, 2026-12-11. Source: KC batches 5–6 in [the feedback log](2026-12-09-kc-feedback-l3.md), PM
 buckets in [backlog.md](../backlog.md). The values below are exact so the developer can build from this
@@ -228,14 +228,240 @@ with paper. Not reachable from today's ranges by random roll; watch it when hybr
 
 ---
 
+## Part 3. Batch 7 (#62, #64, #66, #69)
+
+Added 2026-12-11 from KC batch 7 ([feedback log](2026-12-09-kc-feedback-l3.md), PM triage #62–#69) and
+D40–D42 in [open-questions.md](../open-questions.md). A developer is already building F1, F2, #40, #47, #48
+and #58 from Part 2; nothing in those sections changes. Where Part 3 touches an earlier section it says so
+and adds to it. **#65 is #50** (the ": every chapter costs honey" tail is already removed there): no work.
+**#67** (researcher chip) has its own doc: [2026-12-11-researcher-chip.md](2026-12-11-researcher-chip.md).
+
+### #62 One lock line per place, from the start (with #33)
+**Problem.** Before the Hive unlocks, the locked Almanac shows the *Hive's* gate ("Unlocks after your first
+🎃 Pumpkin harvest", because `lockedPlaceHint` in `panels/places.ts` only looks at the hive), then switches
+to its own gate once you reach it. The goalpost moves after you get there.
+
+**Game designer's answer to #33** ([proposal](../proposals/2026-12-11-lock-lines-seed-sources-researcher.md),
+option A, not yet decided by KC): **one hop**. Each place states only its own gate, from minute one, and the
+chain lives in the link. Condition: the Hive, reached through that link, leads with its own lock line in the
+same style. This spec follows A. If KC picks B or C instead, only the Almanac's sentence changes; the
+component below stays.
+
+**Lock line (component; the #50 line, generalised).** One `p.unlock-hint` at the top of a locked place's
+panel: `🔒` + one sentence, `--text-md` 700, `--color-text`, `--leading-md`; the 🔒 is `aria-hidden` and the
+sentence starts "Locked:" for screen readers (visually hidden prefix). Names in it follow the #51 place-link
+rule and D40 (below). It never changes wording while the place is locked.
+
+| Place | Lock line, from the first minute until it opens | Link goes to |
+|---|---|---|
+| 📖 Almanac | `🔒 Opens when your [🐝 Hive] is built.` | the Hive (as its rail entry, with the title glow, #51) |
+| 🐝 Hive | `🔒 Opens after your first [🎃 Pumpkin] harvest.` | the 🎃 seed in the tray (see "Plant link" under #64) |
+
+- One verb for both: **"Opens"** (today the Hive says "Unlocks"). Places open; the rail's status already says
+  "Opens soon".
+- Code shape (developer's call, noted for clarity): the hint is per place, e.g. `lockedPlaceHint(place, hive)`,
+  and the Almanac's branch no longer looks at the hive's state.
+- The rail status stays "Opens soon" for both (rail lines are not link places).
+
+**UI half of #33: does the Hive reached by the link read as the next step?** Yes, with the plant link: the
+Hive panel shows only its lock line, and its 🎃 link is the next step, which lands on the pumpkin's seed card
+(price, need lines per D36). Chain: Almanac → Hive → Pumpkin, one tap each, every line true from the start,
+never more than one gate per sentence. Not adding the Hive's build row or cost before it unlocks (it would
+be a second "how" in a locked panel).
+
+**Why not name the pumpkin in the Almanac too** (#33 option B), from the visual side: it needs a clause that
+is true before the pumpkin and stale after it, so either the text changes again (KC's complaint) or it
+keeps saying something already done. One hop avoids both.
+
+**Taps:** Almanac lock → Hive: 1. → Pumpkin seed selected: 2. No change to check-in taps.
+
+### #64 / D40 Links name anything you can go and get or use (extends the #51 rule and audit)
+**The rule, as D40 widens it** (replaces the #51 "Rule for when a name is a link" paragraph once approved;
+the #51 audit rows stay and the rows below are added):
+
+A word is a link when **all** of these hold:
+1. **There's a place behind it**: a place or level name (#51), or a mechanic noun with one fixed place:
+   **flowers → 🌸 Flowers seeds**, **🍯 / honey → 🐝 Hive**, **📖 / notes → 📖 Almanac**, **💧 / water →
+   🪣 Well**, and (new, for #62) **a plant name → its seed in the tray**. 🪙 coins have no place: never a link.
+2. **It's plain text that stays on screen**: a panel, a details popover, the seed card. **Never** inside a
+   button (including its subline), a toast, a callout (callouts get their shortcut button), a tile, a rail
+   line, a tag or a sticker.
+3. **First mention in a block only.** A block is one paragraph, one row, one need line or one details box.
+   Later mentions in the same block are plain.
+4. **Not where you already are.** No link to the place whose panel you're reading (🍯 in the Hive panel,
+   💧 in the Well panel), and none from the seed card to the tray (it would replace the card you're reading).
+5. **Going there helps with what the sentence says.** A number with a unit (`20 🍯`, `−6 💧`, `6 💧/hr`) is an
+   amount, not a pointer: the emoji in an amount is never a link. Link the word, or the emoji + word.
+
+**Look:** the place link (#51): `--color-primary-pressed`, 800, underline, offset 3px, hover primary-soft,
+44px hit area via `padding-block: 10px; margin-block: -10px` inline. Link text = emoji + name
+(`🌸 flowers`, `🪣 Well`); when the sentence already has the word bare ("flowers"), the link is the word
+and its emoji is added only if the sentence has none nearby (keep the sentence readable, no doubled emoji).
+
+**Tap targets (one tap each):**
+- **Place / level**: as #51 (opens the place, focus to its title, the title glows once).
+- **Flowers → 🌸 Flowers seeds** (new): switches the tray to the Flowers tab (`setKind('flower')`, which keeps
+  or picks a flower seed as today), scrolls the dock into view on phone (it's already on screen on desktop),
+  focus goes to the Flowers tab, and the tab glows once (`--dur-pulse`, `.row.glow` keyframes; reduced motion:
+  the 3px accent outline only). If no flower seed has been seen yet (no Flowers tab), "flowers" is **plain
+  text**, not a link (the #34 ghost packet will give it a target later).
+- **Plant → its seed** (new, for #62): selects that seed in its tab (`selectSeed`, D36: short seeds select
+  too), scrolls the dock into view on phone, the packet glows once, focus to the packet. If the seed is the
+  dimmed "next" packet, the link glows that packet without selecting it; if it isn't in the tray at all,
+  plain text.
+- **🍯 → Hive, 📖 → Almanac, 💧 → Well**: as a place link.
+
+Screen reader: "Go to Flowers seeds", "Go to Pumpkin seed", "Go to Hive" (`aria-label` on the link; the
+visible text stays short).
+
+**Audit, added rows** (D40 nouns; the #51 rows stand, with one change marked):
+
+| Where | Copy today | Change |
+|---|---|---|
+| `panels/BeesTab.tsx:17` Hive, ready to build | "Bees turn flowers into 🍯 · 10m" | **`Bees turn [flowers] into 🍯 · 10m`**: "flowers" → 🌸 Flowers seeds (first case, KC #64). 🍯 plain (you're in the Hive) |
+| `panels/places.ts:76` locked Hive | "🔒 Unlocks after your first 🎃 Pumpkin harvest." | **`🔒 Opens after your first [🎃 Pumpkin] harvest.`** (#62). *Changes the #51 row* that said "no link (a plant, not a place)": D40 gives a plant a place (its seed) |
+| `panels/places.ts:74` locked Almanac | (see #50) | as #50/#51, shown from the start (#62) |
+| `mothers/labels.ts:44` Meadow panel note | "They drink 6 💧/hr. Tap a friend…" | `6 💧/hr` is an amount: **no link**. No other noun with a place |
+| `mothers/labels.ts:51` plantingShareText (Meadow "More info") | "…of the flow (3 of 6 💧/hr)…" | no link (amount); the "flow" is the Well's, but the sentence explains a split, it doesn't ask you to act |
+| `mothers/WellMothersRow.tsx` (Well panel) | "−6 💧/hr from the flow", "Each drinking friend: 1 💧/hr…" | no link (you're in the Well) |
+| `mothers/labels.ts:17` napping note | "the well is short…" | already a link (#51): `the [🪣 Well] is short` |
+| `friends/labels.ts` petalEffectText (friend details) | "Their next gift leans to 🍯…" | no link: 🍯 here names what the gift brings, not a place to go |
+| `garden/recipe.ts` / `format.ts:18` mint's seed card helps line | "nearby flowers give 2× honey" | no link (rule 4: from the seed card to the tray) |
+| `garden/needLines.ts:22` well too small | (see #51) | as #51 |
+| `garden/labels.ts:49-50` New harvest-choice lines | "flowers can go to the bees for 🍯 honey", "…into the Almanac as 📖 notes" | no link (in the harvest choice; leaving mid-harvest is wrong, #51) |
+| `header/labels.ts:19-20` honey / notes callouts | "Bees make it from flowers. Spend it in the Almanac." | no inline links (callout); shortcut as #51 (`Almanac ›` once open) |
+| `panels/ChapterRow.tsx` chapter unlock text | "🌸 Lavender and clover", "🍯 Roomy hive"… | **untouched**: Almanac v2 contents are a placeholder (D42). Revisit with the D29 slice |
+| `friends/PetalBox.tsx`, `TakeButtons.tsx`, `RestSwitch.tsx`, `PotInfo.tsx` | 💧 / 🍯 / 📖 in buttons | no link (buttons) |
+| `useWellSplash.ts:17`, `messages.ts` | 💧 / 📖 in toasts | no link (toasts) |
+
+Net change from D40 today: **two new links** (Hive "flowers", Hive lock "Pumpkin") on top of #51's. That is
+the point of rule 3–5: D40 widens what *can* be a link, and the copy we have rarely needs it.
+
+### #66 / D41 Locked land opens its details, like a 🪨 plot
+**Problem.** The 🪨 plot opens a details popover (D37); the fenced 🌱 Soil 2 land beside it answers with a
+callout that looks like the Undo toast. Two answers to "what is this?" on one bed.
+
+**Rule (D41):** a tap on anything on the bed opens its details popover. A **callout** is only for a tap that
+tried to do something and couldn't (plant short of coins or water, place a pot with no open plot beside it).
+
+**Locked land details** (`Meadow.tsx`; the code name stays, but players never see "Meadow" here, because
+💛 Meadow is the friends' place):
+
+- **Trigger:** the whole fenced land stays one button (44px+ everywhere). It gets `.selected` while open
+  (same ink + paper + ink halo as a selected plot, on its 2px dashed edge). Hover/press: unchanged (#48's
+  `(hover: hover)` wrapping applies).
+- **Anchor:** the popover points at the land's **sign** (`🌱 Soil 2` tag), not the whole 2×3 area (Radix
+  `Popover.Anchor` on the sign). On phone it opens under the sign, which keeps it on screen; anchoring the
+  area would put it under the bed's bottom edge, over the dock.
+- **Head** (`DetailsHead`): face **🔒** (the land's own icon, as the 🪨 plot uses 🪨), title **"More land"**,
+  subline **"6 more plots for the bed"** (count from `GARDEN`, the tiles in area 1). Surface header (not
+  friend-soft).
+- **Body:**
+  1. Lock line (the #62 component, inside the details body): **`🔒 Opens with [🌱 Soil 2]`**, the level as a
+     requirement link (`button.req-link`): opens the Almanac with the Soil chapter glowing (`showResearch`,
+     as the callout's `Almanac ›` did). The Almanac still locked? It opens the locked Almanac, whose own line
+     says `Opens when your [🐝 Hive] is built.` (one hop, #33).
+  2. While Soil 2 is being studied, a second line under it: **`📖 Studying · 12m 30s`** with an 8px progress
+     bar (sheet size, §4), tabular time, `--text-sm` 700 muted. Nothing while not studying.
+  3. A plain line, muted `--text-sm`: **"Each plot is cleared like the 🪨 ones."** (so "6 more plots" isn't read
+     as 6 free plots; they still cost coins and the builder).
+- **No action button** (nothing to do here; the step is in the Almanac). ✕ and Esc close; focus to the title
+  on open, back to the land on close (as every details popover).
+- **Screen reader:** the land's label: "More land, locked: opens with Soil 2. Show details."
+- **Taps:** land → link → Almanac with the chapter glowing: **2**, the same as today's callout path
+  (land → `Almanac ›`). Nothing gets slower.
+- **Also** `LockedTile.tsx` `NeedsResearchTile` (a 🔒 tile in an open area when the next plot needs
+  research): same rule, same details with "1 more plot" / the level it needs. It can't show with today's
+  content (all open-area tiles are clearable), so build it only if it's cheap to share the component;
+  otherwise delete the callout path when soil 3+ land arrives.
+
+Contrast: everything reuses the details popover's checked pairs (text on paper 14.6:1; link
+primary-pressed on paper ≥ 7:1; muted 6.2:1).
+
+**Every other tap that still answers with a callout:**
+
+| Tap | Where | Answer today | Failure? | What to do |
+|---|---|---|---|---|
+| Locked land (🌱 Soil 2) | bed | `researchCallout` | no | **details, above (D41)** |
+| 🔒 tile needing research | bed | `researchCallout` | no | details, above (unreachable today) |
+| Empty plot, short of 🪙 / 💧 / well too small | bed | `shortfallCallout` | **yes** | keep |
+| Line seed on a plot, water short | bed | `shortfallCallout` | **yes** | keep |
+| Pot spot: no open plot beside it / short of 🪙 | bed (corners) | `potNeedsPlotCallout` / `coinsShortCallout` | **yes** (you tried to place a pot) | keep |
+| 💧 water, 🪙 🍯 📖 in the top bar | bar | `waterCallout` / `currencyCallout` ("what's this") | no | **not on the bed, so D41 doesn't cover it. For the PM:** either write the bar's info callouts into D41 as the one exception (my lean for now: the bar has no details popover and a 2-line answer is the right size), or later let 💧 / 🍯 / 📖 open their place (D40's map, as the builder chip does) and keep a callout only for 🪙 |
+| Dimmed "next" seed packet | tray | `explainNextSeed` → shortfall callout | no (it's a goal, not a try) | **not in this batch**: it belongs to #34 (the GD recommends that not-yet packets select like any seed, D36, and the card says what's missing). Until then it stays |
+
+### #69 Clear tag switches on the tile's width (extends F2)
+**Problem.** F2 switches the clear tag to the short form below 760px. Desktop tiles shrink too (112–150px),
+and at a 1280px window "Clear · 10 🪙" ellipsizes. Costs reach **1800** (`PLOT_UNLOCKS`), and the 🔨 prefix
+adds ~22px.
+
+**Measured** (real build, Nunito 800, tag padding as built; px):
+
+| Tag | Phone (12px) | Desktop (14px) |
+|---|---|---|
+| `Clear · 10 🪙` | 83 | 108 |
+| `Clear · 500 🪙` | 91 | 116 |
+| `Clear · 1800 🪙` | 98 | **125** |
+| `🔨 Clear · 1800 🪙` | 109 | 138 |
+| `−1800 🪙` | 65 | 86 |
+| `🔨 −1800 🪙` | 83 | 108 |
+| Tile content box (tile − 2×2 border − side padding) | 82 − 8 = **74** | 1280: 120 − 20 = **100** · 1440: 150 − 20 = **130** · min 112 − 20 = **92** |
+
+**Pick (answering the developer's two options): both, and they're one change.**
+1. **Drop the 🔨 prefix from the tag**, long and short. The builder chip now says "busy" in the bar, and the
+   tile's details already say it on the disabled button ("Builder busy · 12m"). The tile's `aria-label`
+   keeps it: "Clear this plot, 40 coins. Builder busy." With the prefix, no short form fits a phone tile
+   (`🔨 −1800 🪙` is 83px on a 74px box), so it has to go.
+2. **Switch by the tile's width with a container query**, not the viewport:
+   - `.plot.clear { container: plot-tile / inline-size; }` (the tile's grid column sets its width, so
+     inline-size containment is safe).
+   - The tag holds both texts: `<span class="tag-long">Clear · 40 🪙</span><span class="tag-short" aria-hidden="true">−40 🪙</span>`
+     (the button's `aria-label` carries the words; both spans are hidden from screen readers if simpler).
+   - Default: short shown, long hidden. **`@container plot-tile (min-width: 126px)`**: long shown, short
+     hidden. 126 = the widest long tag (`Clear · 1800 🪙`, 125px at desktop size) + 1. One number covers every
+     cost in `PLOT_UNLOCKS` at both font sizes (phone's long tags are narrower).
+   - Remove the `max-width: 759px` text switch from F2 and the desktop "use the side padding" tweak, if the
+     query replaces them (developer's call; if the padding tweak stays, the threshold becomes 126 − the extra
+     width the tag gets, and the doc should say the new number).
+   - Result: phone (74) short; 1280 desktop (100) short; 1440 desktop (130) long; a tablet-wide phone layout
+     (tile ~140, content ~136) long. Nothing ever ellipsizes.
+   - Guard: a unit test that the longest `Clear · N 🪙` stays within 4 digits (a 5-digit cost moves the number).
+3. Short form stays F2's: `−40 🪙` (minus, number first, §4a), `.warn.dash` when short of coins, as today.
+
+Checked on the build (main, CSS and markup injected, costs 10 / 500 / 1800 on the real clear tiles): 390px
+shows `−10 / −500 / −1800 🪙` (50–64px on 82px tiles), 1280px the same (69–86px on 120px tiles), 1440px
+`Clear · 10 / 500 / 1800 🪙` (108–124px on 150px tiles); none clipped, all inside their tile, corner pills
+and layout unchanged by the containment.
+
+Fallback if container queries misbehave in a target browser (all current ones support them): compute it in
+`ClearTile` from a `ResizeObserver` width with the same 126px threshold.
+
+---
+
 ## Tokens to add when approved
 `--pop-align-offset: -48px` (desktop). Everything else reuses existing tokens (`--lift`, `--press-depth`,
 `--outline`, `--shadow-plot`, `--space-*`, `--radius-lg`, `--dur-pulse`). The phone `--gap-plot`
 duplicate is removed (8px). The ΔE 15 floor goes in the guide's §1 as "Plant colours vs soil".
 
+Part 3 adds no colour or size tokens (the lock line, place/plant links and locked-land details reuse
+existing ones). The #69 threshold (126px) stays a raw value with a comment: custom properties can't be used
+in `@container` conditions. Guide updates after approval: §4 "Lock line" and "Locked land details" rows,
+§4a the D40 link rule, §4 Clear tag (no 🔨; switches at 126px tile content width).
+
 ## Discussion
 - **Coordinator, 2026-12-11:** asked to confirm the #47 pointer colour and lift choices and pick between
   the alignOffset options. Answered above: confirm both; (a) −48.
+
+- **Coordinator, 2026-12-11 (batch 7, developer's F2 questions):** (1) #69: container query **and** drop
+  the 🔨 prefix; see #69 for numbers. (2) "The clear tag keeps 🔨 while busy (phone `🔨 −40 🪙`)": **no**,
+  the tag drops 🔨 in both forms; busy lives in the builder chip, the details button and the tile's
+  `aria-label`. (3) #48, "after hover-then-press the ink ring stays while the pointer is on the tile; the
+  press only resets the lift": **yes, confirmed.** Watch one detail: today's
+  `button.plot:active { box-shadow: var(--shadow-plot) }` would wipe the ring; inside `(hover: hover)` the
+  pressed shadow should be `0 0 0 2px var(--color-outline), var(--shadow-plot)` (with `translate: 0`,
+  `scale(.97)`). On touch (no hover) pressed stays as today.
+- **Game designer, 2026-12-11 (#33):** one hop, with the Hive leading with its own lock line in the same
+  style. Followed in #62.
 
 ## Decision
 Pending.
