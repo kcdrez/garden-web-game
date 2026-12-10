@@ -9,7 +9,7 @@ type KindSignCardProps = { s: GameState; kind: PlantKind; next: PlantId | null; 
 
 /** A line of the card, its pieces side by side (the Next line has two links). */
 const SignText = ({ line, cls, actions }: { line: SignLine; cls: string; actions: Pick<Actions, 'goTo'> }) => (
-  <p className={cls}>{line.map((piece, i) => <LinkedLine key={i} text={piece} actions={actions} />)}</p>
+  <p className={cls}>{line.map((piece, i) => <LinkedLine key={i} text={piece} actions={actions} iconsHidden />)}</p>
 );
 
 /**

@@ -10,7 +10,7 @@ import { learnedRelativeMessage } from './seedingLabels';
 export const newlyLearned = (known: PlantId[], relatives: PlantId[]): PlantId[] => relatives.filter((id) => !known.includes(id));
 
 /** The plot that was going to seed for `child`, or null. */
-const headTile = (plots: (Plot | null)[], child: PlantId): number | null => {
+export const headTile = (plots: (Plot | null)[], child: PlantId): number | null => {
   const tile = plots.findIndex((p) => p?.seeding?.gives === child);
   return tile < 0 ? null : tile;
 };
@@ -21,14 +21,16 @@ const headTile = (plots: (Plot | null)[], child: PlantId): number | null => {
  * sits at the plot the head was on (toast placement B).
  */
 export function useLearnedToast(loaded: GameState, s: GameState, say: Say) {
-  const last = useRef<{ relatives: PlantId[]; plots: (Plot | null)[] }>(loaded);
+  const lastRelatives = useRef(loaded.relatives);
+  const lastPlots = useRef(loaded.plots);
   useEffect(() => {
-    const fresh = newlyLearned(last.current.relatives, s.relatives);
-    const before = last.current.plots;
-    last.current = s;
+    const fresh = newlyLearned(lastRelatives.current, s.relatives);
+    lastRelatives.current = s.relatives;
     if (!fresh.length) return;
     const child = fresh[fresh.length - 1];
-    const tile = headTile(before, child);
+    const tile = headTile(lastPlots.current, child);
     say({ text: learnedRelativeMessage(child), ...(tile === null ? {} : { anchor: atPlot(tile) }) });
   }, [s.relatives]);
+  // Declared after the toast effect, so on the render where the head finishes it still reads the plots from before.
+  useEffect(() => { lastPlots.current = s.plots; }, [s.plots]);
 }

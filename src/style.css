@@ -1648,7 +1648,7 @@ button.go-to-seed {
   background: var(--color-accent-soft); border: 2px dashed var(--color-accent-text); box-shadow: var(--lift); font-weight: 800;
 }
 button.go-to-seed:hover:not(:disabled, .blocked) { background: var(--color-accent-soft); filter: brightness(.97); }
-button.go-to-seed .ic { font-size: 22px; line-height: 0; vertical-align: -3px; }
+button.go-to-seed .ic { font-size: var(--icon-next-glyph); line-height: 0; vertical-align: -3px; }
 button.go-to-seed small { color: var(--color-accent-text); }
 button.go-to-seed:has(.new-mark) { margin-top: var(--space-4); }
 button.go-to-seed > .new-mark { top: -17px; }
@@ -1713,7 +1713,7 @@ button.go-to-seed > .new-mark { top: -17px; }
    sign, not a seed (no packet body, no price, no lift). The card it shows sits in the seed card's slot. */
 button.sign {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  width: var(--packet-w); height: var(--packet-h); margin-left: var(--space-4); padding: 0;
+  width: var(--packet-w); height: var(--packet-h); padding: 0;
   background: transparent; border: 0; box-shadow: none;
 }
 button.sign:hover:not(:disabled, .blocked), button.sign:active:not(:disabled, .blocked) { background: transparent; transform: none; }
@@ -1727,8 +1727,9 @@ button.sign:focus-visible { box-shadow: var(--focus-ring); }
   width: 6px; height: 20px; background: var(--color-surface-sunken);
   border: 1.5px solid var(--color-border-strong); border-top: 0; border-radius: 0 0 3px 3px;
 }
-.sign-next { font-size: 22px; line-height: 1; opacity: var(--ghost-opacity); filter: grayscale(.35); }
-button.sign:hover:not(:disabled, .blocked) .sign-board { background: var(--color-surface-sunken); }
+.sign-next { font-size: var(--icon-next-glyph); line-height: 1; opacity: var(--ghost-opacity); filter: grayscale(.35); }
+/* Only where hover is real: a phone's tap leaves :hover stuck, and this would beat the on look below. */
+@media (hover: hover) { button.sign:hover:not(:disabled, .blocked, [aria-pressed="true"]) .sign-board { background: var(--color-surface-sunken); } }
 button.sign:active:not(:disabled, .blocked) .sign-board { translate: 0 1px; }
 button.sign[aria-pressed="true"] .sign-board { background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); }
 button.sign[aria-pressed="true"] .sign-stake { border-color: var(--color-outline); }

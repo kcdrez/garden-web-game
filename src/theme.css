@@ -96,6 +96,7 @@
   --icon-plot: 52px;  --icon-plot-glyph: 46px;   /* phone; desktop follows the tile (below) */
   --icon-ui: 28px;    --icon-ui-glyph: 24px;
   --icon-res: 26px;   --icon-res-glyph: 22px;    /* currency icons (phone); 30 / 26 on desktop */
+  --icon-next-glyph: 22px; /* a plant you'll get, shown small: the go-to-seed result, the Unlock sign's next flower */
   --icon-packet: 40px; --icon-packet-glyph: 36px; /* seed packet sprite, every size (D47); was 36/32, larger for #150 */
   --icon-build: 34px; --icon-build-glyph: 30px; /* the 👷 on a build button, left of both lines (#128), every size */
   --icon-place: 52px;

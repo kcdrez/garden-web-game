@@ -1,7 +1,7 @@
 // Links in plain text (#51, D40): a name with a place behind it (a place, a plant's seed in the
 // tray, or a kind's seeds). Pure: targets in, words out.
 
-import { PLANTS, researchName, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
+import { PLANTS, researchName, researchTitle, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
 import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
 import type { GameState } from '../../game/state';
 import { PLACE_NAMES } from '../panels/placeNames';
@@ -38,7 +38,7 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
     case 'placePot':
       return { text: PLACE_ONE, label: 'Place a pot' };
     case 'research':
-      return { text: researchName(target.id), label: `Go to ${researchName(target.id)} in the Almanac` };
+      return { text: researchName(target.id), label: `Go to ${researchTitle(target.id)} in the Almanac` };
   }
 }
 
