@@ -1,4 +1,5 @@
-import { hiveStatus } from '../../game/hive';
+import { LinkedLine } from '../common/LinkedLine';
+import { LockLine } from '../common/LockLine';
 import { MothersTab } from '../mothers/MothersTab';
 import type { ViewProps } from '../viewProps';
 import { BeesTab } from './BeesTab';
@@ -20,7 +21,7 @@ export function Panels(props: ViewProps) {
       <PlaceRail places={places} shown={place.id} actions={actions} />
       <section className="place-panel" aria-label={place.name}>
         <h2 tabIndex={-1}><span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>{place.name}</h2>
-        {place.open ? <Body {...props} /> : <p className="unlock-hint">{lockedPlaceHint(hiveStatus(s, now))}</p>}
+        {place.open ? <Body {...props} /> : <LockLine><LinkedLine text={lockedPlaceHint(place.id, s)} actions={actions} /></LockLine>}
       </section>
     </aside>
   );

@@ -661,7 +661,8 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .row.done { opacity: 0.55; }
 .row.locked { opacity: 0.5; font-size: var(--text-sm); }
 .row button { min-height: var(--control-h); }
-.unlock-hint { color: var(--color-text-muted); margin: var(--space-4) 0; }
+/* A lock line (#62): 🔒 and one sentence, what opens this place; never changes while it's locked. */
+.unlock-hint { margin: var(--space-4) 0; font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700; color: var(--color-text); }
 /* A requirement link pointed here (R2 #16): the chapter glows once. Its glow pads out past the row so the text keeps its place (KC #33). */
 .row.glow {
   animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md);

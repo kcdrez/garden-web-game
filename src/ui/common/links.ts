@@ -1,22 +1,56 @@
-// Links in plain text (#51, D40): a name with a place behind it. Pure: targets in, words out.
+// Links in plain text (#51, D40): a name with a place behind it (a place, a plant's seed in the
+// tray, or a kind's seeds). Pure: targets in, words out.
 
-import { PLACE_NAMES } from '../panels/places';
+import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
+import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
+import type { GameState } from '../../game/state';
+import { PLACE_NAMES } from '../panels/placeNames';
 import type { Place } from '../uiState';
+import { KIND_NAMES } from './kinds';
 
-/** Where a link goes: a place on the rail. */
-export type LinkTarget = { to: 'place'; place: Place };
+/** Where a link goes: a place on the rail, a plant's seed in the tray, or a kind's tab of seeds. */
+export type LinkTarget = { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId } | { to: 'kind'; kind: PlantKind };
 
 /** A sentence with at most one link in it (D40: first mention only): the words around it and where it goes. */
 export type LinkedText = { before: string; link?: LinkTarget; after?: string };
 
-/** A link's visible words (`🪣 Well`) and what a screen reader hears (`Go to Well`). */
+/** A link's visible words (`🪣 Well`, `🎃 Pumpkin`, `flowers`) and what a screen reader hears (`Go to Well`). */
 export function linkWords(target: LinkTarget): { text: string; label: string } {
-  const { name, emoji } = PLACE_NAMES[target.place];
-  return { text: `${emoji} ${name}`, label: `Go to ${name}` };
+  switch (target.to) {
+    case 'place': {
+      const { name, emoji } = PLACE_NAMES[target.place];
+      return { text: `${emoji} ${name}`, label: `Go to ${name}` };
+    }
+    case 'seed': {
+      const { name, emoji } = PLANTS[target.plant];
+      return { text: `${emoji} ${name}`, label: `Go to ${name} seed` };
+    }
+    case 'kind': {
+      const { name } = KIND_NAMES[target.kind];
+      return { text: name.toLowerCase(), label: `Go to ${name} seeds` };
+    }
+  }
+}
+
+/** A seed or kind link has somewhere to land only once it's in the tray (a shown or the "next" packet; a kind's tab). */
+export function canLink(s: GameState, target: LinkTarget): boolean {
+  switch (target.to) {
+    case 'place':
+      return true;
+    case 'seed':
+      return seenSeeds(s).includes(target.plant) || nextSeedIn(s, PLANTS[target.plant].kind) === target.plant;
+    case 'kind':
+      return seenKinds(s).includes(target.kind);
+  }
 }
 
 /** A sentence with a place link: `withPlaceLink('the ', 'well', ' is short')`. */
 export const withPlaceLink = (before: string, place: Place, after = ''): LinkedText => ({ before, link: { to: 'place', place }, after });
+
+/** A sentence with a link if it can land (`canLink`), else the same words as plain text (D40). */
+export function linkIfThere(s: GameState, before: string, target: LinkTarget, after = ''): LinkedText {
+  return canLink(s, target) ? { before, link: target, after } : { before: `${before}${linkWords(target).text}${after}` };
+}
 
 /** The sentence as plain words, link included (`… at the 🪣 Well`): for keys and tests. */
 export const plainText = ({ before, link, after = '' }: LinkedText): string => `${before}${link ? linkWords(link).text : ''}${after}`;

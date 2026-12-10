@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { HOUR } from '../../game/content';
+import { HIVE, HOUR, PLANTS } from '../../game/content';
 import { motherGiftStatus } from '../../game/mothers';
+import { newGame } from '../../game/state';
 import { T0, withMothers } from '../../game/testing';
-import { giftsReadyLabel, placeList } from './places';
+import { plainText } from '../common/links';
+import { giftsReadyLabel, lockedPlaceHint, placeList } from './places';
 
 describe('the Meadow on the place rail (KC #39)', () => {
   const meadow = (n: number, at: number) => placeList(withMothers(n), at).find((p) => p.id === 'mothers')!;
@@ -22,5 +24,26 @@ describe('the Meadow on the place rail (KC #39)', () => {
   it('reads "gifts" to a screen reader', () => {
     expect(giftsReadyLabel(1)).toBe('1 gift ready');
     expect(giftsReadyLabel(12)).toBe('12 gifts ready');
+  });
+});
+
+describe('lock lines (#62): one per place, its own gate, from the start', () => {
+  const fresh = newGame(T0);
+
+  it('the Almanac points at the Hive, before and after the Hive opens', () => {
+    const almanac = lockedPlaceHint('research', fresh);
+    expect(plainText(almanac)).toBe('Opens when your 🐝 Hive is built.');
+    expect(almanac.link).toEqual({ to: 'place', place: 'bees' });
+    const hiveOpen = { ...fresh, harvested: { ...fresh.harvested, pumpkin: 1 } };
+    expect(lockedPlaceHint('research', hiveOpen)).toEqual(almanac);
+  });
+
+  it('the Hive names its plant, a link once its seed is in the tray', () => {
+    const plant = PLANTS[HIVE.unlockAfterHarvesting];
+    const line = `Opens after your first ${plant.emoji} ${plant.name} harvest.`;
+    expect(plainText(lockedPlaceHint('bees', fresh))).toBe(line);
+    const seen = { ...fresh, seedsSeen: [...fresh.seedsSeen, plant.id] };
+    expect(lockedPlaceHint('bees', seen).link).toEqual({ to: 'seed', plant: plant.id });
+    expect(plainText(lockedPlaceHint('bees', seen))).toBe(line);
   });
 });

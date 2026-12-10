@@ -18,7 +18,7 @@ import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
 
 /** Keep the planting seed in the kind you're looking at: the first one shown, if it isn't already. */
-function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantId {
+export function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantId {
   if (PLANTS[current].kind === kind) return current;
   return seenSeeds(game, kind)[0] ?? current;
 }

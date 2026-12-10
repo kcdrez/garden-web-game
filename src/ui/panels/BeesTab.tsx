@@ -1,11 +1,12 @@
 import { hiveStatus, type HiveStatus } from '../../game/hive';
 import type { GameState } from '../../game/state';
 import { BuildButton } from '../common/BuildButton';
+import { LinkedLine } from '../common/LinkedLine';
 import { Row } from '../common/Row';
 import { Upgrading } from '../common/Upgrading';
-import { formatDuration } from '../format';
 import type { ViewProps } from '../viewProps';
 import { HiveSlot } from './HiveSlot';
+import { hiveNoteText } from './labels';
 
 /** The beehive: build it, watch it being built, then its slots. */
 export function BeesTab({ s, now, actions }: ViewProps) {
@@ -14,7 +15,7 @@ export function BeesTab({ s, now, actions }: ViewProps) {
     case 'locked':
       return null;
     case 'available': {
-      const note = <span className="muted">Bees turn flowers into 🍯 · {formatDuration(hive.buildMs)}</span>;
+      const note = <span className="muted"><LinkedLine text={hiveNoteText(s, hive.buildMs)} actions={actions} /></span>;
       return (
         <Row>
           <span className="stack">Beehive {note}</span>

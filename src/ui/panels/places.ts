@@ -1,7 +1,8 @@
 // The place rail's list (layout pass L3): each place with its tint, whether it's open, and a live
 // status that says why to go there. [PLACEHOLDER: status words, until the UI designer's copy pass]
 
-import { PLANTS } from '../../game/content';
+import { HIVE } from '../../game/content';
+import { linkIfThere, withPlaceLink, type LinkedText } from '../common/links';
 import { hiveStatus, type HiveStatus } from '../../game/hive';
 import { motherGiftStatus } from '../../game/mothers';
 import { almanacOpen, researchStatus } from '../../game/research';
@@ -10,14 +11,7 @@ import { waterAt, wellStatus } from '../../game/well';
 import { wellMothers } from '../../game/wellMothers';
 import { formatDuration } from '../format';
 import type { Place } from '../uiState';
-
-/** Each place's name and rail emoji: the rail, the panel title and every link to it (#51) use these. */
-export const PLACE_NAMES: Record<Place, { name: string; emoji: string }> = {
-  well: { name: 'Well', emoji: '🪣' },
-  mothers: { name: 'Meadow', emoji: '💛' },
-  bees: { name: 'Hive', emoji: '🐝' },
-  research: { name: 'Almanac', emoji: '📖' },
-};
+import { PLACE_NAMES } from './placeNames';
 
 /** `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39). */
 export type PlaceInfo = { id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number };
@@ -77,9 +71,12 @@ export function placeList(s: GameState, now: number): PlaceInfo[] {
 /** The place to show: the chosen one, or the well (a place that isn't there, e.g. Mothers after a reset). */
 export const shownPlace = (places: PlaceInfo[], chosen: Place): PlaceInfo => places.find((p) => p.id === chosen) ?? places[0];
 
-/** What a locked place says: the hive's unlock, or (the Almanac) the hive being built. */
-export function lockedPlaceHint(hive: HiveStatus): string {
-  if (hive.kind !== 'locked') return '🔒 Opens when your 🐝 beehive is built: every chapter costs honey.';
-  const plant = PLANTS[hive.unlockAfter];
-  return `🔒 Unlocks after your first ${plant.emoji} ${plant.name} harvest.`;
+/**
+ * A locked place's lock line (#62): only its own gate, the same words from the first minute until it
+ * opens; the chain lives in the link (one hop, #33). The Almanac points at the Hive; the Hive at the
+ * plant whose harvest opens it (its seed in the tray, D40).
+ */
+export function lockedPlaceHint(place: Place, s: GameState): LinkedText {
+  if (place === 'research') return withPlaceLink('Opens when your ', 'bees', ' is built.');
+  return linkIfThere(s, 'Opens after your first ', { to: 'seed', plant: HIVE.unlockAfterHarvesting }, ' harvest.');
 }

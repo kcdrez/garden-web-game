@@ -6,6 +6,7 @@ import {
 } from '../../game/content';
 import { hasResearched, type ResearchItemStatus } from '../../game/research';
 import type { GameState } from '../../game/state';
+import { linkIfThere, type LinkedText } from '../common/links';
 import { formatDuration } from '../format';
 
 /** A chapter's levels: how many are learned, what they unlocked, and the next one (if any). */
@@ -33,3 +34,7 @@ export const researchCost = (def: ResearchDef): string => `${def.cost} 🍯${def
 export function canStudy(s: GameState, def: ResearchDef, status: ResearchItemStatus, studying: boolean): boolean {
   return status === 'available' && !studying && s.honey >= def.cost && s.notes >= def.notes;
 }
+
+/** The Hive before it's built: `Bees turn [flowers] into 🍯 · 10m`, "flowers" linking the Flowers seeds once there are some (D40, #64). */
+export const hiveNoteText = (s: GameState, buildMs: number): LinkedText =>
+  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ` into 🍯 · ${formatDuration(buildMs)}`);
