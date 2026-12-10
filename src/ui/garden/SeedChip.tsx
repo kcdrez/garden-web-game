@@ -1,6 +1,8 @@
 import { PLANTS, type PlantId } from '../../game/content';
+import { canBeKept } from '../../game/friends';
 import type { SeedShortfall } from '../../game/seeds';
 import type { GameState } from '../../game/state';
+import { KeepMark } from './KeepMark';
 import { packetClass, packetLabel, savedShare } from './labels';
 
 type SeedChipProps = { s: GameState; id: PlantId; selected: boolean; short: SeedShortfall | null; onSelect(id: PlantId): void };
@@ -8,7 +10,7 @@ type SeedChipProps = { s: GameState; id: PlantId; selected: boolean; short: Seed
 /**
  * A seed packet in the tray: sprite, price, and the seeds you own as a corner badge. One you can't
  * get yet is "short" (R2 #14, D36): dashed, warning price, and when it's coins, a coin line filling
- * as you save. It still selects like any seed; the seed card says what's short.
+ * as you save. It still selects like any seed; the seed card says what's short. A 💛 marks a kind that can be kept (#137).
  */
 export function SeedChip({ s, id, selected, short, onSelect }: SeedChipProps) {
   const def = PLANTS[id];
@@ -16,6 +18,7 @@ export function SeedChip({ s, id, selected, short, onSelect }: SeedChipProps) {
   return (
     <button className={packetClass(selected, short, s.giftSeeds.includes(id))} data-action="select" data-plant={id} aria-pressed={selected}
       aria-label={packetLabel(def, short)} onClick={() => onSelect(id)}>
+      {canBeKept(id) && <KeepMark />}
       <span className="packet-icon" aria-hidden="true">{def.emoji}</span>
       <span className="price" aria-hidden="true">{def.seedPrice} 🪙</span>
       {owned > 0 && <span className="badge corner">×{owned}</span>}

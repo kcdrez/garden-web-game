@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
 import { plainText } from '../common/links';
 import { needLine, needWords } from './needLines';
-import { packetClass, packetLabel } from './labels';
+import { linePacketLabel, packetClass, packetLabel } from './labels';
 
 describe('seed card need lines (D36)', () => {
   it('coins: how many more and how to get them', () => {
@@ -37,5 +37,10 @@ describe('short packets stay selectable (D36)', () => {
     expect(packetLabel(def, null)).toBe(`Carrot, ${def.seedPrice} coins`);
     expect(packetLabel(def, { kind: 'coins', missing: 3 })).toBe(`Carrot, ${def.seedPrice} coins, need 3 more coins`);
     expect(packetLabel(def, { kind: 'well', needs: 200, capacity: 160 })).toBe(`Carrot, ${def.seedPrice} coins, Well too small`);
+  });
+
+  it('say a kind can be kept, as its 💛 shows (#137)', () => {
+    expect(packetLabel(PLANTS.radish, null)).toBe(`Radish, ${PLANTS.radish.seedPrice} coins, can be kept`);
+    expect(linePacketLabel('Pip', 'Pumpkin', 3)).toBe("Pip's pumpkin seeds, 3 left, can be kept");
   });
 });

@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
+import { canBeKept } from '../../game/friends';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
@@ -95,15 +96,19 @@ export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 export const packetClass = (selected: boolean, short: SeedShortfall | null, gift = false): string =>
   `packet${selected ? ' selected' : ''}${short ? ' short' : ''}${gift ? ' gift' : ''}`;
 
-/** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`. */
+/** Said after a packet's name when its kind can be kept (#137), as its 💛 shows. */
+const CAN_BE_KEPT = ', can be kept';
+
+/** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`, `Radish, 1 coins, can be kept`. */
 export function packetLabel(def: PlantDef, short: SeedShortfall | null): string {
-  const base = `${def.name}, ${def.seedPrice} coins`;
+  const base = `${def.name}, ${def.seedPrice} coins${canBeKept(def.id) ? CAN_BE_KEPT : ''}`;
   if (!short) return base;
   return `${base}, ${short.kind === 'coins' ? `need ${moreCoins(short.missing)}` : 'Well too small'}`;
 }
 
-/** A line packet's name for screen readers: `Pip's pumpkin seeds, 3 left`. */
-export const linePacketLabel = (name: string, kind: string, left: number): string => `${name}'s ${kind.toLowerCase()} seeds, ${left} left`;
+/** A line packet's name for screen readers: `Pip's pumpkin seeds, 3 left, can be kept` (a line's kind always can). */
+export const linePacketLabel = (name: string, kind: string, left: number): string =>
+  `${name}'s ${kind.toLowerCase()} seeds, ${left} left${CAN_BE_KEPT}`;
 
 /** The kind the tray shows: the picked tab, or the first kind with seeds if that one has none yet. */
 export const trayKind = (picked: PlantKind, kinds: PlantKind[]): PlantKind => (kinds.includes(picked) ? picked : kinds[0] ?? picked);

@@ -478,7 +478,7 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* Kind chips and seed packets wrap: no sideways scrolling anywhere (layout pass L3). The kind tabs
    sit on their own line above the seeds, so they stay put however many seeds there are (KC #36). */
 .seed-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.seeds { display: flex; flex-wrap: wrap; gap: var(--gap-tray); align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
+.seeds { display: flex; flex-wrap: wrap; gap: var(--gap-tray-row) var(--gap-tray); align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
 .seed-info { line-height: 1.5; margin: 0; font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
 /* Seed card (seed-card clarity B, KC 2026-12-10): "Plant" / "Get" / "Helps" rows of chips.
    Costs read "−1 🪙", gains "🪙 4". Not buttons, so no ink outline. */
@@ -547,6 +547,12 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
 .packet .price { color: var(--color-text); }
+/* The 💛 keep mark (#137): a rose disc overhanging the top edge only, clear of the neighbour's ×N badge. */
+.keep-mark {
+  position: absolute; top: -11px; left: var(--space-1); width: var(--mark-packet); height: var(--mark-packet); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--mark-packet-glyph); line-height: 1;
+  background: var(--color-friend); border: var(--border-hair);
+}
 
 /* ---------- The nudge (R2 #14/#15): a "not yet" tap marks what you tapped: ring + a short shake ---------- */
 /* For its moment the ring wins over every state's own edge or drop (hence !important, the only one). */

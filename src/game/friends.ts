@@ -49,11 +49,14 @@ export interface Friend {
  */
 export const friendsUnlocked = (s: GameState) => notesOpen(s);
 
+/** Can a plant of this kind be kept once it's ready (test 1: radish and pumpkin)? */
+export const canBeKept = (kind: PlantId): boolean => FRIENDS.kinds.includes(kind);
+
 /** Can the plant on this tile be asked to stay right now? */
 export function canBefriend(s: GameState, tile: number, now: number): boolean {
   const plot = s.plots[tile];
   return (
-    !!plot && !plot.friend && friendsUnlocked(s) && FRIENDS.kinds.includes(plot.plant) && tileStatus(s, tile, now).kind === 'ready'
+    !!plot && !plot.friend && friendsUnlocked(s) && canBeKept(plot.plant) && tileStatus(s, tile, now).kind === 'ready'
   );
 }
 
@@ -75,7 +78,7 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   if (!friendsUnlocked(s)) return { ok: false, error: 'You can keep a plant once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac.' };
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
   if (plot.friend) return { ok: false, error: "They're already staying." };
-  if (!FRIENDS.kinds.includes(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
+  if (!canBeKept(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay.' };
   const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);
   if (!name) return { ok: false, error: 'They need a name.' };
