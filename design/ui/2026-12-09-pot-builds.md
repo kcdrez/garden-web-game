@@ -178,6 +178,59 @@ the ＋ corners appearing on every tab do the announcing, and they stay until yo
 - Today's build shows `pot 🪴 −300 🪙` on the basil card with an empty pot on the bed (the ladder's
   price); §8 removes it.
 
+## Spot-check (artist, 2026-12-09)
+Build: commit `0ce3d1d` on `worktree-agent-adca7b4d010ae718c` (own dev server, port 5193), at 390×844
+and 1440×900, plus 390 with reduced motion. Checked: the gift chip (1 and 2 pots), the chip's callout and
+the ＋ glow, set down, "Make a pot here" (enough coins and short), "What to build" → `🪴 A pot`, booking
+it, the busy chip and the 🛠️ corner, Pick up (empty and with basil), the D49 card, and the screens next
+to a waiting strawberry (`−5 💧` tag) and Pip's voice bubble. It matches the spec and the mockups
+closely: sizes, colours, words, tap counts (gift → set down 1 tap; make a pot 2 on Herbs, 3 from the
+chip), the corner the pot row picks (the free corner touching the most open plots), and focus (keyboard
+focus on the pot being made shows the focus ring).
+
+**The developer's calls**
+- Screen-reader label "2 pots waiting by the bed. Set one on an empty corner.": **accepted**, better
+  than my "…". The spec's §1 now reads that way by this note.
+- The ＋ glow still plays under reduced motion, only the chip's arrival halo is off: **accepted**. The
+  glow is information (which corners take the pot), and a fading ring doesn't move anything. Follow-up
+  for consistency: under reduced motion, use the global glow's reduced form (ring held, then off, no fade).
+- `button.with-sub` for Pick up: **accepted**. Subline `--color-text-muted` 6.2:1 on surface, 5.1:1 on
+  the hover sunken bg. I'll add it to the style guide's buttons as "secondary with a subline".
+- Desktop: the ＋ tip can show while "Make a pot here" is open: **accepted** (a hover extra on another
+  corner; nothing is hidden behind it). But see must-fix 1.
+- Pick up stays in the strip until D48: **accepted**.
+
+**Must-fix before merge**
+1. **Desktop: the left column's ＋ tips are cut off.** `[data-tip]` tips hang right-aligned under their
+   element, so a corner in column 0 (x 77–115 at 1440) pushes `Make a pot here · −150 🪙` off the left
+   edge of the screen ("t here · −150 🪙" is all you see). The old tip had the same flaw, but every
+   Herbs-tab visit now shows a price there. Fix: for `.pot-spot` in corner column 0, anchor the tip
+   `left: 0; right: auto` (or `data-tip-side="start"`). One CSS rule.
+
+That's the only one. Everything else is a follow-up.
+
+**Follow-up**
+- **Phone: a pot on a top corner covers a friend's corner pill.** Pip's `🌸 Ready` pill (accent, right
+  side) and the graduate pill (left side) sit at the tile's top edge; at 89px tiles a pot on either top
+  corner sits on the pill (the basil at corner 6 covers the end of "Ready"). Pre-existing (pots could
+  already go there), but the gift makes pots common. Desktop is fine (wider tiles). For the PM: move
+  the pills inward (`--space-6` from the edge) on phones, or drop them below the rim.
+- **＋ corners now show on every tab while a pot waits,** so they touch the `✓ Ready` pills on veggie
+  tiles too (1–4px at 390 and 1440). Not covering words; same fix as above.
+- **Pot strip:** `Dig up` and `✕` are 34px tall beside the 49px Pick up (under the 44px target, and the
+  row looks uneven). Pre-existing; D48's pot popover replaces the strip, so fix it there.
+- **Builder chip tap → pot being made:** on touch it scrolls there but nothing marks it (focus ring is
+  keyboard-only, correctly). `revealLater(..., glow = true)` would make it glow once, as links do (#51).
+  Applies to the plot being cleared too.
+- **Phone builder tag** reads `4m 59s` under 5 minutes and grows to ~90px, covering more of the
+  top-right ＋ (see "Also found"). Pre-existing in `builderWords`' short form; spec says `4m`.
+- Style guide: add the `.pot-wait` chip, `.pot.making` and the with-sub button to the components list
+  (I'll do it with the next guide pass).
+
+Fit with main: the `−5 💧` fruit tag and the waiting-pot chip don't collide; Pip's voice bubble popover
+fits with the ＋ corners round it on both sizes; the pick-up toast wraps to 2 lines at 390 and sits at the
+bottom (the pot it would anchor to is gone), which is fine.
+
 ## Discussion
 - Rejected for the waiting spot: **above the bed's top edge** (the developer's suggestion; collides
   with the builder tag and the top ＋ row on phones); **inside the Herbs tray** (not "by the bed", and
