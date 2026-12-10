@@ -1,7 +1,7 @@
 # Brief: playtest consistency (lock lines, wallet popovers, helper text, tab title)
 
 **Date:** 2026-12-10 · **For:** KC (four calls), then artist (words, look) and developer
-**Status:** Draft, waiting on KC (open questions #72–#75)
+**Status:** Approved by KC (2026-12-10: #74 by KC, D139; #72, #73, #75 accepted on KC's reply, D140–D142, KC can override) → In design (artist: about lines, lock and title words)
 **Links:** [playtest 2026-12-10, phase 1](../playtest-2026-12-10.md) · [backlog](../backlog.md) · related decisions D23,
 D58, D68, D107, D109 and the one-hop rule (#33, [proposal](../proposals/2026-12-11-lock-lines-seed-sources-researcher.md))
 
@@ -180,10 +180,10 @@ test. C goes to Stretch with web push.
 
 | # | Item | Recommendation | Alternatives | KC's call |
 |---|---|---|---|---|
-| #72 | a. Lock lines | **B**: `🔒 Opens when …` first, then one optional muted "about" line. Meadow: `Opens when a plant you keep is ready to move.` + `A home for the plants you keep.` | A condition only · C preview card | |
-| #73 | b. Wallet popovers | **A**: one link each, always shown (locked places too). Coins → `Seeds ›`. Amends D109's "Coins none" | B links only to open places · C no links | |
-| #74 | c. Helper text | **A**: one always-visible "about" line per place, shared with a. **No per-tab toggle** (pushback above); "I've played before" stays Stretch | B "What's this?" toggle · C tap the title | |
-| #75 | d. Tab title | **B**: `Hive · Sunny Patch`, Next session; ready counts (C) to Stretch with web push | A leave it · C with ready count | |
+| #72 | a. Lock lines | **B**: `🔒 Opens when …` first, then one optional muted "about" line. Meadow: `Opens when a plant you keep is ready to move.` + `A home for the plants you keep.` | A condition only · C preview card | **B**, accepted on KC's reply, KC can override (D140) |
+| #73 | b. Wallet popovers | **A**: one link each, always shown (locked places too). Coins → `Seeds ›`. Amends D109's "Coins none" | B links only to open places · C no links | **A**, Coins → `Seeds ›`, accepted on KC's reply, KC can override (D141) |
+| #74 | c. Helper text | **A**: one always-visible "about" line per place, shared with a. **No per-tab toggle** (pushback above); "I've played before" stays Stretch | B "What's this?" toggle · C tap the title | **A**. KC: "im willing to concede the toggle for a better approach" (D139) |
+| #75 | d. Tab title | **B**: `Hive · Sunny Patch`, Next session; ready counts (C) to Stretch with web push | A leave it · C with ready count | **B**, Next session, accepted on KC's reply, KC can override (D142) |
 
 After KC's calls: the artist writes the about lines and the exact lock and title words (glossary R-rules). The developer
 builds a–c as one small batch after D29 slice 1, and d in Next session. The artist spot-checks; the tester covers it in

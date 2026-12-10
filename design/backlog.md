@@ -5,10 +5,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main 3ad5aba): the lists had fallen behind the build. The glossary batch, #181, the phone tab bar and all of batches 16–19's build lists are on main; they moved to **Done** with their commits. Everything below is open.
 
 ## Now
-Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the phone tab bar → (3) D29 slice 1. **(1) and (2) are built** (Done). **D29 slice 1 is now ready to build** (Run 1 and #51 landed; [build plan](plans/2026-12-10-d29-slice-1-build.md), PM, KC can override). The developer finishes the small item in hand, then starts slice 1. The tester's first full pass runs now.
+Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the phone tab bar → (3) D29 slice 1. **(1) and (2) are built** (Done). **D29 slice 1 is now ready to build** (Run 1 and #51 landed; [build plan](plans/2026-12-10-d29-slice-1-build.md), PM, KC can override). The developer finishes the small item in hand, then builds the playtest batch (D145, KC), then starts slice 1. The tester's first full pass runs now.
 
 **Developer-ready** (approved or specced, no open question), in this order:
-0. **D29 slice 1** ([build plan](plans/2026-12-10-d29-slice-1-build.md); D75–D77, D130; medium, 6 commits, one save bump v23 → v24): going to seed (sunflower → 🪻 lavender 4 m, peas → 🍀 clover 2 m, opens at the first honey, seed puff A), 📦 Boxes (holds 5, +1 a level, coins and builder), 🐝 Bees as Busy wings / Rich comb with B2, two Bees rows in today's Almanac (no new layout). Takes priority over items 1–3 once the current one is done. Artist spot-checks after steps 4 and 5; tester after all six.
+0. **D29 slice 1** ([build plan](plans/2026-12-10-d29-slice-1-build.md); D75–D77, D130; medium, 6 commits, one save bump v23 → v24): going to seed (sunflower → 🪻 lavender 4 m, peas → 🍀 clover 2 m, opens at the first honey, seed puff A), 📦 Boxes (holds 5, +1 a level, coins and builder), 🐝 Bees as Busy wings / Rich comb with B2, two Bees rows in today's Almanac (no new layout). Takes priority over items 1–3 once the current one is done, **but the playtest batch below goes first** (D145, KC). Artist spot-checks after steps 4 and 5; tester after all six.
 1. **Tutorial follow-ups 2–6** (small; [spot-check §Follow-up](ui/2026-12-10-tutorial.md)): the new Flowers tab fades in (`KindTabs.tsx`, `--dur-base`) · the gift packet's pop plays once, when the gift lands (`useBecameTrue`, the seed bar) · the Hive glow waits for 60% on screen (`useSeenOnce.ts`, `threshold: 0.6`; check it still applies on phones after D120's tabs) · a dug-up gift seed keeps its gift mark, no `↩ Return` (`giftSeeds` on dig-up, `src/game/`) · callout screen-reader text without a doubled stop (`Callout.tsx`; may be moot after the copy sweep 3fdd348: confirm first). None is in a commit message; the developer confirms each is still open before starting.
 2. **#29 a hash URL per place** (routing b, KC-approved; small). One hash hook replaces `savePlace`; a place or tab switch pushes one history entry, popovers and seed picks don't. Phones and desktop share place ids (D120 addendum 4), so tabs need no special case. `App.tsx`, `storage.ts`, the tab bar. [Plan](plans/2026-12-09-routing.md)
 3. **#67 researcher chip, option A** (KC picked A, 3fc2f09; small to medium): an emoji placeholder distinct from 👷 (identity open, leaning master gardener). Top bar (`src/ui/header/`). Artist spot-checks the phone bar after (the doc is older than D120). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
@@ -28,25 +28,39 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 
 **Waiting on KC:**
 - D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
-- **[#64](open-questions.md)** the pairing leg: designer recommends pollinating 12 h, hybrid crop 1 h, a kept hybrid 14 d → 28 d, same-kind seedling S3 "Grow up here". [Proposal](proposals/2026-12-10-pairing-leg.md). Feeds D29, not slice 1.
+- ~~**[#64](open-questions.md)** the pairing leg~~: decided, D129 (and D134). Was: designer recommends pollinating 12 h, hybrid crop 1 h, a kept hybrid 14 d → 28 d, same-kind seedling S3 "Grow up here". [Proposal](proposals/2026-12-10-pairing-leg.md). Feeds D29, not slice 1.
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): see Next session.
+- The Well's first upgrade ([#82](open-questions.md)): parked by KC ("hold for now"), waits on D138's sim runs.
 
-**KC play test 2026-12-10, phase 1** ([KC's notes](playtest-2026-12-10.md); triage D137, PM, KC can override). Design lane: none of it blocks D29 slice 1. Copy and UI fixes land as one batch after slice 1.
-- Disabled states: some wiggle, some do nothing; one behaviour. Artist audits ([consistency audit](ui/2026-12-10-consistency-audit.md)), then developer.
-- Garden pills: what each pill says (`Soil 2` on locked plots, `Plant` on a bed; is there a better indicator?). Artist audit, then developer.
-- One-line buttons: nothing wraps (`Need n coins` is back on the shop button; a selected strawberry wraps). Artist audit, then developer.
-- Link underlines with icons: underline only the text, or a different indicator. Artist audit, then developer.
-- `Clear · −n`: the dot looks odd; best words. Artist audit, then developer.
-- Almanac layout: "busy, and lots of whitespace", might need click-throughs. Artist proposes now; the build waits for D29 slice 1, which changes the Almanac's rows. Medium.
-- Lock lines, wallet popovers, helper text: PM [brief](briefs/2026-12-10-playtest-consistency.md), **waiting on KC** ([#72–#74](open-questions.md)). Then artist (words), developer (small batch).
-- Well upgrade (2 m): needed, or too short for an upgrade that comes after a few days? Simulator data, then game designer.
-- Intended path per player type, with target times and reasons ("Well L1 around day 3–5 because …"), so the sim has targets. Game designer + simulator; start from [target-audit](progression/target-audit.md), which covers part of it. Medium.
+**KC play test 2026-12-10, phase 1** ([KC's notes](playtest-2026-12-10.md); triage D137). **Built now, before D29 slice 1** ([D145](open-questions.md), KC direction, overrides D137's "after slice 1": KC wants to test the result). Everything below is decided.
+
+*Build now, in this order (before D29 slice 1):*
+1. **Artist, can start now:** the about line per place (Hive keeps #107's; Well, Almanac, Meadow new; Seeds none) and the lock-line words (line 1 the 🔒 condition, line 2 the about line) ([D139](open-questions.md), [D140](open-questions.md), [brief](briefs/2026-12-10-playtest-consistency.md)); the five audit rules into the style guide and `theme.css` (`--tag-pad-tight`) ([D144](open-questions.md)).
+2. **Developer, one batch (small overall), starting with what needs no new words:**
+   - (a) wallet popovers: one link each, always shown, Coins → `Seeds ›`, drop the hide-while-locked check (D141, amends D109; tiny);
+   - (b) the Seeds rail entry is one line, the pick: `Need N 🪙` and `Well too small` go, `Need a 🪴 pot` only if a tap already says it; the screen-reader sentence keeps the reason (D143, D144 item 4);
+   - (c) blocked taps: every one shakes softly and says why, ~12 buttons and one shared helper (D144 item 1);
+   - (d) tile pills hold numbers only; drop `Plant`, `🌱 Soil 2`, `After 🎃` (D144 item 2);
+   - (e) the rocky tag is `−25 🪙` at every width; the container query goes (D144 item 3);
+   - (f) never wrap: one-line rule and fixes W1–W8 (D144 item 4);
+   - (g) underline the words only on icon links (D144 item 5);
+   - (h) once the artist's words land: lock lines and about lines on every place, one shared component (D139, D140).
+   Artist spot-checks; the tester covers it in the next full pass. [Audit](ui/2026-12-10-consistency-audit.md)
+3. **Then D29 slice 1** (item 0 above).
+
+*After D29 slice 1:*
+- **The Almanac shelf** (D144 item 6, the same layout as D132's research tree, so one design): one chapter open at a time, A's row rules inside. Medium. Waits because slice 1 changes the Almanac's rows. [Audit §6](ui/2026-12-10-consistency-audit.md)
+
+*Pacing (design lane):*
+- **Spread target decided: option C** ([D138](open-questions.md), KC). Simulator now: C's checks on today's build, then number levers only (Soil 2 below the first bee levels, then the 🍯 / 📖 mix of the later kind gates), per-visit progress as a report. Report to KC, incl. the D19 B bend. [Proposal](proposals/2026-12-10-player-spread.md)
+- **Well's first upgrade: parked by KC** ("hold for now", [#82](open-questions.md)). Designer recommends C′; it waits on D138's lever runs, then gets its own sim run. [Intended path §4](proposals/2026-12-10-intended-path.md)
+- ~~Intended path per player type~~: written ([proposal](proposals/2026-12-10-intended-path.md)); its tables are D138's kinds calendar (placeholders).
 
 **Design lane (not blocking the build):**
 - Game designer: [#55](open-questions.md) what care is for (care hidden since D95; the revised care-rings sim b855b9d failed the no-solved-pick test, so D97 waits on this, not on another sim run).
 
 ## Next session
-- Browser tab title `Place · Garden name` (playtest 2026-12-10; [brief §d](briefs/2026-12-10-playtest-consistency.md), [#75](open-questions.md), waiting on KC). Tiny; developer, next to `usePlaceHash`.
+- Browser tab title `Place · Garden name` (playtest 2026-12-10; approved, [D142](open-questions.md), KC can override; [brief §d](briefs/2026-12-10-playtest-consistency.md)). Artist sets the exact format, then developer, tiny, next to `usePlaceHash`.
 - ~~Step 7, Grown influence~~: dropped (D136). "Raised by Pip" family badges are liked; colour drift waits on the colour analysis.
 - #186 Rooted plants stay put; the bee flies between the two to pollinate, the seed appears in the clearing without the parents (KC, 2026-12-10, [D126](open-questions.md)). Small to medium. Artist specs the bee's path and the clearing, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - **Alpha launch** (KC, 2026-12-10): free static hosting, client-side only, two waves (friends and family, then LinkedIn). The tutorial is built and played; starts when KC answers #65–#68; then small (deploy, `?dev` flag, feedback link, alpha notice) plus analytics (medium). Next session, PM, KC can override ([D125](open-questions.md)). [Brief](briefs/2026-12-10-alpha-launch.md)
@@ -123,6 +137,8 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - One dev preset per research level (#179): 18 buttons that wipe the save; a `Learn` row instead. See D117. PM, KC can override.
 - Removing Undo from Keep to stop the personality re-roll (#175): D31 keeps Undo; the roll moves to the plant instead. See D115. PM, KC can override.
 - Building the phone tab bar before test 2 (#180): delays the hatch and collides with its merge. See D119. PM, KC can override.
+- A "What's this?" toggle on every place (playtest 2026-12-10, KC's first idea): new players don't open toggles, it's a second disclosure beside `More info ▸`, and D23 asks for state shown. KC conceded it for the about line. See D139.
+- Links on wallet popovers only to open places (#73 B): the links come and go, which is what KC noticed. See D141. PM, KC can override.
 - A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
 
 ## Done

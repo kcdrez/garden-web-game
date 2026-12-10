@@ -323,4 +323,11 @@ If KC prefers one rule only, **B** is the fallback: it fits the physics but trea
 _(KC's pushback and replies go here.)_
 
 ## Decision
-Pending.
+**Option C (KC, 2026-12-10: "c"), see D138 in [open-questions](../open-questions.md).** New kinds of play follow the
+intended path's calendar per player type (±1 day in week 1, ±20% after); counts get the loose band (active ÷ regular
+1.2–2.0×, casual 2/day ÷ regular 0.5–0.8×, once a day ≥ 0.3×); day 1 is measured in visits. Questions 2–4 are taken
+as C states them (PM reading, KC can override): regular is the reference, the once-a-day player is held to every kind
+by ~day 30 with a floor, and a racer may run up to ~2× regular on counts. All bands and the calendar stay placeholders
+until the sim and KC set them. Next: the simulator runs C's checks on today's build, then the number levers in §4's
+order; the Well stays out of those runs (parked, #82). When results land, KC sees the D19 B bend (kind gates paid
+less in honey).

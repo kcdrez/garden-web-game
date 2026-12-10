@@ -431,4 +431,12 @@ the study button. The study button is shaped like the 👷 build button: the pri
 _(none yet)_
 
 ## Decision
-Pending.
+- **4b, `Need N 🪙` on the Seeds rail entry: drop it (KC, 2026-12-10), see D143 in
+  [open-questions](../open-questions.md).** KC confirmed the Seeds rail entry is the button meant. Amends D84 and D91.
+  `Well too small` and `Need a 🪴 pot` stay for now; whether they go too is part of 4a.
+- **Items 1, 2, 3, 4a, 5 and 6: as recommended (KC, 2026-12-10: "yea go with the recommendations"), see D144.**
+  Blocked taps B, tile pills B, the rocky tag `−25 🪙`, never wrap with fixes W1–W8, underline the words only, the
+  Almanac shelf B with A's row rules. On the rail (4a / W1): one line, the pick; `Well too small` goes too, and
+  `Need a 🪴 pot` goes only if a tap already says it (PM call, KC can override). Item 6 is the layout D132 already
+  picked for the research tree, so that question stays settled.
+- **Build order (D145, KC direction):** items 1–5 and 4b now, before D29 slice 1; item 6 after slice 1.

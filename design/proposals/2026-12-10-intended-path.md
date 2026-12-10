@@ -312,4 +312,9 @@ calendar days, medians.
 _(KC's pushback and replies go here.)_
 
 ## Decision
-Pending.
+**The Well (§4): held (KC, 2026-12-10: "hold for now"), open question #82 in [open-questions](../open-questions.md).**
+C′ stays the recommendation and isn't run or built yet. It depends on D138 (the spread target, option C): the
+simulator first tunes the kind gates against this file's tables with the Well unchanged, so the two aren't tuned
+against each other; C′ gets its own run after that.
+**The milestone tables (§3)** become D138's kinds calendar as they stand, as placeholders the sim checks against.
+**Still open:** the Well and friends off the spread (§1), with #82.

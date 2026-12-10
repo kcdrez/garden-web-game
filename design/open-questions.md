@@ -15,9 +15,12 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
 3. Endless garden ([sim](sim/2026-12-10-endless-garden.md), D135): ×1.3 per plot only works if water grows with land;
    designer to pick Well levels past 12 with refill vs water per fenced area, then rerun ×1.2 / ×1.25 / ×1.3.
 4. Merge the branch to main.
-5. Play test 2026-12-10, phase 1 (D137): four consistency calls, #72 lock lines, #73 wallet popovers, #74 helper text
-   (the PM pushes back on the per-tab toggle), #75 tab title. [Brief](briefs/2026-12-10-playtest-consistency.md) has a
-   decisions table. The artist's audit and the designer and simulator's pacing work are running. Phase 2+ notes pending.
+5. Play test 2026-12-10, phase 1 (D137). **All answered 2026-12-10:** the spread target is C (D138; the simulator
+   now tests number levers against it); the about line, not a toggle (D139); lock lines, wallet popovers and the tab
+   title as recommended (D140–D142); `Need N 🪙` leaves the Seeds rail (D143); the artist's audit as recommended
+   (D144, incl. the Almanac shelf, the same layout D132 picked for the research tree). **Build now (D145, KC):** the
+   playtest batch before D29 slice 1; the Almanac shelf after slice 1; the tab title Next session. The Well's first
+   upgrade is parked by KC (#82, waits on D138's sim runs). Phase 2+ notes pending.
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
@@ -1390,6 +1393,97 @@ batch (Next session); pots stay instant until #37 is decided.
   ready count in it goes to Stretch with web push. `Adds 6 more plots` is done (3b0fc7a). Rejected: holding slice 1
   for the audits (they're copy and UI, and slice 1 touches different screens); building any of the brief's items
   before KC answers (#74 pushes back on KC's own idea).
+- **D138: the player spread is option C: new kinds of play on a calendar, counts on a loose band (KC decision,
+  2026-12-10; replaces the 1.3–1.5× band of #19 and target audit Q1 as the sim's spread target).** KC: "c".
+  - **Kinds** (a new kind of play or plant family: the Hive and honey, going to seed, the first friend asked to stay,
+    Soil 2, Soil 3 / blueberry, Water 2 / water lily, Herbs 1, Soil 4 / grapes, Soil 5 / trees, the first pairing) follow
+    the [intended path](proposals/2026-12-10-intended-path.md)'s day per player type: ±1 day in week 1, ±20% after.
+  - **Counts** (plots, Well and other levels, Bees and Boxes knobs, pots, coins) get a loose band and are flagged only
+    outside it: active ÷ regular 1.2–2.0×, casual 2/day ÷ regular 0.5–0.8×, once a day ≥ 0.3×.
+  - **Day 1** is measured in visits, not days.
+  - **The proposal's questions 2–4 come with C as written** (PM reading, KC can override): regular (4 visits a day) is
+    the reference; the once-a-day player meets every kind by about day 30, with a floor and no count band; a racer may
+    run up to ~2× regular on counts, and no more than ~2 days ahead of active on kinds. The intended path's day tables
+    (mostly the designer's `D` rows) become the kinds calendar as they stand.
+    `[PLACEHOLDER: the bands and the kinds calendar, simulator, then KC]`
+  - **Next:** the simulator runs C's checks on today's build, then number levers only, in the proposal's order: Soil 2
+    priced below the first bee levels, then the 🍯 / 📖 mix of the later kind gates. Per-visit progress (option D's
+    lens) is a report, not a gate. The Well isn't changed in these runs: it's parked (#82), so the two don't get tuned
+    against each other.
+  - **KC should see one thing when results land:** the second lever moves the kind gates' cost from honey toward 📖
+    and Coins, which bends D19 B (honey as the active player's edge) for those gates. The honey edge moves to counts.
+  - Rejected: A, one band from week 2 (treats a new plant and a seventh plot alike, and tunes counts that already
+    pass); B, a band per phase (the fallback, same reason); D as the gate (kept as a report). Nothing is built.
+  [Proposal](proposals/2026-12-10-player-spread.md) · [visit shortfall sim](sim/2026-12-10-visit-shortfall.md)
+- **D139: every place has one always-visible "about" line; no "What's this?" toggle (KC decision, 2026-12-10; answers
+  #74).** KC: "im willing to concede the toggle for a better approach." One muted sentence per place, in the same
+  spot, saying what the place is for. It's the same sentence as a locked place's second line (D140), so a player
+  meets it before the place opens and it stays after. The Hive keeps #107's line. The Meadow's line splits: the about
+  line, then `Awake plants use N 💧/hr` as status. The Almanac's honey hint (D58) stays a separate status line. Seeds
+  has none (the seed card does that job). Hiding them all ("I've played before") stays in Stretch. The artist writes
+  the words. Rejected: a toggle per tab (KC's first idea; new players don't open toggles, it's a second disclosure
+  beside `More info ▸`, and D23 asks for state shown, not explained); tap the place's title for a popover (hard to
+  discover; may come later as an addition if panels feel wordy). [Brief §c](briefs/2026-12-10-playtest-consistency.md)
+- **D140: every lock line says how to open first, then an optional "about" line (PM recommendation, accepted on KC's
+  reply with no objection, KC can override, 2026-12-10; answers #72).** Line 1 is always the 🔒 condition (`Opens
+  when …` / `Opens with …` / `Needs …`, one hop, #33). Line 2 (muted, one sentence, optional) is the place's about
+  line (D139). Meadow, working copy: `Opens when a plant you keep is ready to move.` + `A home for the plants you
+  keep.` (amends D68's wording). Exact words are the artist's. Rejected: the condition only (loses the "what is this"
+  KC liked in the Meadow's line); a preview card (a new pattern for a one-line job).
+  [Brief §a](briefs/2026-12-10-playtest-consistency.md)
+- **D141: every wallet popover has one link, always shown, to where you get more (PM recommendation, accepted on
+  KC's reply with no objection, KC can override, 2026-12-10; answers #73, amends D109).** Water → `Well ›`, Honey →
+  `Hive ›`, Notes → `Almanac ›`, **Coins → `Seeds ›`** (D109 had no link on Coins). The links no longer hide while
+  the Hive or Almanac is locked (a check carried over from #51 that nobody decided); a link to a locked place lands on
+  its lock line, which now says how to open it (D140). Rejected: links only to open places (they come and go, which
+  is what KC noticed); no links at all (undoes #51 and D109); two links on Coins, Seeds and the rocky plots (D109
+  already rejected a second button in a one-line tip, and the rocky plots are in view).
+  [Brief §b](briefs/2026-12-10-playtest-consistency.md)
+- **D142: the browser tab title is `Place · Garden name` (PM recommendation, accepted on KC's reply with no
+  objection, KC can override, 2026-12-10; answers #75).** `Hive · Sunny Patch`; on phones the Garden tab reads
+  `Garden · Sunny Patch`. The place goes first because browsers cut tab titles from the right. Next session, tiny,
+  beside `usePlaceHash`. `[PLACEHOLDER: exact format and separator, artist]` Rejected: leaving `Garden` (the back
+  history reads `Garden` five times since #29); a ready count in the title (a pull signal; Stretch with web push).
+  [Brief §d](briefs/2026-12-10-playtest-consistency.md)
+- **D143: the Seeds rail entry drops `Need N 🪙` (KC decision, 2026-12-10; consistency audit item 4b, amends D84 and
+  D91).** KC confirmed the Seeds rail entry is the "Need n coins" button from the play test and wants it gone. Tapping
+  an empty plot already says what's short (`Need 3 more 🪙`), and so does the seed card, which retires D84's reason
+  for keeping it. A coin-short pick shows its name alone (`🫜 Radish`); the screen-reader sentence keeps the shortfall
+  (as D91 kept the count). `Well too small` and `Need a 🪴 pot` stay (KC named only the coin line); whether the rail
+  becomes one line in every case goes with #79 (settled in D144 item 4). Builds in the playtest batch with D139–D141
+  (after D29 slice 1 per D137; moved ahead of it by D145).
+  Rejected: keeping it (KC: gone). [Audit §4](ui/2026-12-10-consistency-audit.md)
+- **D144: the artist's consistency audit, as recommended (KC decision, 2026-12-10; answers #76–#81).** KC: "yea go
+  with the recommendations".
+  1. **Blocked taps (B):** every tap on something that can't act answers the same way, with a soft shake and the
+     reason. Rejected: A, disabled stays silent (keeps the dead taps KC flagged); C, nothing shakes (drops the shake KC
+     approved in R2, and a callout alone is easy to miss under a thumb).
+  2. **Tile pills (B):** a bottom pill holds a number only, gold for a gain and paper for a cost. `Plant`, `🌱 Soil 2`
+     and `After 🎃` go; the ghost sprite, the 🔒 / 🪧 sign and a tap say it. Rejected: A, one look per kind (keeps six
+     pills); C, no pills (prices leave the bed).
+  3. **The rocky plot's tag (1):** `−25 🪙` at every width; the rocks say "clear". Rejected: `Clear −25 🪙` (still a verb in a
+     pill, and 4-digit prices fit only at 1440); `Clear` (loses the price you're saving toward).
+  4. **Never wrap (4a):** buttons, tabs, tags, pills, chips and rail statuses are one line, with an ellipsis if they
+     overflow and shorter words rather than a second line; only prose wraps. Fixes W1–W8 as listed in the audit. PM
+     call on D143's leftover (KC can override): the Seeds rail entry is one line, the pick. `Well too small` goes too,
+     because the plot tap's callout already says it and links to the Well. `Need a 🪴 pot` goes only if the developer
+     confirms a tap already says it; otherwise it stays and comes back to the PM.
+  5. **Links with icons (A):** the underline goes under the words only, never the icon or the space after it.
+     Rejected: B, a chevron with no underline (colour-only in a sentence, and `›` already means "more"); C, a chip
+     (reads as a tag, against item 2).
+  6. **The Almanac (B, the shelf):** one chapter open at a time, with A's tidy row rules inside. Rejected: A alone
+     (still everything at once, 13+ rows under D29); C, covers with a page per chapter (always one more tap, comparing
+     chapters means going back and forth, and a new back layer on phones). **This doesn't reopen the research tree:** D132 had already picked layout B,
+     the shelf, for it. This is the same layout, so today's Almanac and D29's research tree are one design, and
+     nothing about the research-tree layout is left open.
+  The artist adds the five rules to the style guide (§3, §4, §4a) and `src/theme.css` (one new token,
+  `--tag-pad-tight`). Build order: D145. [Audit](ui/2026-12-10-consistency-audit.md)
+- **D145: the playtest batch is built now, before D29 slice 1; the Almanac shelf stays after it (KC direction,
+  2026-12-10; overrides D137's "after slice 1").** KC wants to test the result. The developer builds D139–D141, D143
+  and D144 items 1–5 now, then D29 slice 1. The Almanac shelf (D144 item 6) still waits for slice 1, which changes the
+  Almanac's rows (two Bees knob rows), so the shelf is built once, on the final rows. The tab title (D142) stays Next
+  session. While the artist writes the about lines and lock words (D139, D140), the developer starts on the items that
+  need no new words.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1509,7 +1603,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       everyone. Guard: the best crop should depend on how you play (active: fast crops earn more
       per minute; leaving: long crops earn far more per water). Master gardener nudge stays an
       option for later.
-19. **Play-style balance (tuning pass 2026-12-08, `npm run sim -- styles`).** Targets (KC): after a
+19. ~~**Play-style balance (tuning pass 2026-12-08, `npm run sim -- styles`).**~~ → the target is replaced, see D138 (KC, 2026-12-10: kinds on a calendar, counts on a loose band). Originally: Targets (KC): after a
     day, vs. checking in hourly: every 5 min ≈ 1.3–1.5×, every 3 h ≈ 0.8×, every 8 h ≈ 0.6×.
     Changes made: one shared build slot; the well starts with 24 water but holds 160 (~8 h of
     refill); upgrades mainly add capacity; coins per water roughly flat across crops; two long
@@ -1942,23 +2036,56 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     into the backlog and bug list for the PM, and compares real pacing with the simulator's.
     Proposes, never decides. PM recommends creating it once wave 1 has data, not before.
     [Brief](briefs/2026-12-10-alpha-launch.md)
-72. **Lock lines: one pattern (KC play test 2026-12-10), for KC.** The Meadow's `A home for plants you keep, once
+72. ~~**Lock lines: one pattern (KC play test 2026-12-10), for KC.**~~ → decided, see D140 (B, accepted on KC's reply). Originally: The Meadow's `A home for plants you keep, once
     they're ready to move.` reads as info, while every other lock line says how to open. PM recommends (B): line 1 is
     always the 🔒 condition (`Opens when …` / `Opens with …` / `Needs …`, one hop, #33), and an optional line 2 (muted,
     one sentence) says what the place is for. Meadow: `Opens when a plant you keep is ready to move.` + `A home for the
     plants you keep.` Alternatives: condition only (A); a preview card (C).
     [Brief §a](briefs/2026-12-10-playtest-consistency.md)
-73. **Wallet popovers: one rule (KC play test 2026-12-10), for KC.** The Honey and Notes links weren't removed. They
+73. ~~**Wallet popovers: one rule (KC play test 2026-12-10), for KC.**~~ → decided, see D141 (A, Coins → Seeds, accepted on KC's reply). Originally: The Honey and Notes links weren't removed. They
     hide while the Hive or Almanac is locked, a check carried over from #51 that nobody decided (D109's note says
     "whenever the Hive is on the rail"). PM recommends (A): one link each, always shown, to where you get more. Water →
     Well, Honey → Hive, Notes → Almanac, **Coins → Seeds** (amends D109's "Coins none"). Alternatives: links only to
     open places (B); no links (C). [Brief §b](briefs/2026-12-10-playtest-consistency.md)
-74. **Helper text and "What's this?" (KC play test 2026-12-10), for KC.** PM pushes back on a toggle per tab: new
+74. ~~**Helper text and "What's this?" (KC play test 2026-12-10), for KC.**~~ → decided, see D139 (KC: A, the about line). Originally: PM pushes back on a toggle per tab: new
     players don't open toggles, it's a second disclosure beside `More info ▸`, and D23 asks for state shown, not
     explained. PM recommends (A): one always-visible "about" line per place, the same sentence as #72's line 2. "I've
     played before" stays in Stretch. Alternatives: KC's toggle (B); tap the place's title for a popover (C).
     [Brief §c](briefs/2026-12-10-playtest-consistency.md)
-75. **Browser tab title (KC play test 2026-12-10), for KC.** Today it's always `Garden` (`index.html`), so the back
+75. ~~**Browser tab title (KC play test 2026-12-10), for KC.**~~ → decided, see D142 (B, accepted on KC's reply; Next session). Originally: Today it's always `Garden` (`index.html`), so the back
     history from #29 reads `Garden` five times. PM recommends (B): `Hive · Sunny Patch` (place first, because tabs cut
     off from the right), tiny, Next session. A ready count in the title goes to Stretch with web push.
     `[PLACEHOLDER: exact format, artist]` [Brief §d](briefs/2026-12-10-playtest-consistency.md)
+76. ~~**Blocked taps: one behaviour (KC play test 2026-12-10, consistency audit item 1), for KC.**~~ → decided, see D144 (KC: the artist's recommendation). Originally: Some disabled
+    controls wiggle, some do nothing. Artist recommends (B): every blocked tap answers the same way, a soft shake and
+    the reason. Alternatives: disabled is silent and only normal-looking things shake (A); nothing shakes, a callout
+    only (C). Small. [Audit §1](ui/2026-12-10-consistency-audit.md)
+77. ~~**Tile pills: what they say (KC play test 2026-12-10, audit item 2), for KC.**~~ → decided, see D144 (KC: the artist's recommendation). Originally: Six white pills mean four different
+    things. Artist recommends (B): a bottom pill holds a number only (gold for a gain, paper for a cost); drop `Plant`,
+    `🌱 Soil 2` and `After 🎃` (the ghost sprite, the 🔒 / 🪧 sign and a tap say it). Alternatives: one look per kind
+    (A); no pills, a quiet bed (C). Small. [Audit §2](ui/2026-12-10-consistency-audit.md)
+78. ~~**The rocky plot's tag `Clear · −n 🪙` (KC play test 2026-12-10, audit item 3), for KC.**~~ → decided, see D144 (KC: the artist's recommendation). Originally: Artist recommends (1):
+    `−25 🪙` at every width (the rocks say "clear"). Alternatives: `Clear −25 🪙` (2); `Clear` (3). Small.
+    [Audit §3](ui/2026-12-10-consistency-audit.md)
+79. ~~**Buttons and tags never wrap (KC play test 2026-12-10, audit item 4a), for KC.**~~ → decided, see D144 (KC: the artist's recommendation). Originally: Artist recommends yes: one
+    line always, an ellipsis if it overflows, shorter words rather than a second line; only prose wraps. Fix list
+    W1–W8 (the selected `🍓 Strawberry` on the Seeds rail, the ready tag, kind tabs at 360, and others). Item 4b, the
+    `Need N 🪙` part, is decided (D143); whether `Well too small` and `Need a 🪴 pot` also leave the rail goes with
+    this rule. Small. [Audit §4](ui/2026-12-10-consistency-audit.md)
+80. ~~**Links that start with an icon (KC play test 2026-12-10, audit item 5), for KC.**~~ → decided, see D144 (KC: the artist's recommendation). Originally: Artist recommends (A):
+    underline the words only, never the icon or the space after it. Alternatives: a `›` chevron and no underline (B);
+    a soft chip (C). Small. [Audit §5](ui/2026-12-10-consistency-audit.md)
+81. ~~**The Almanac's layout (KC play test 2026-12-10, audit item 6), for KC.**~~ → decided, see D144 (KC: the artist's recommendation). Originally: KC: "busy, and lots of whitespace".
+    Artist recommends (B), the shelf: one chapter open at a time, with A's tidy row rules inside it. Alternatives: a
+    tidy list (A); covers you tap through to a chapter page (C, bold). PM note: D132 already picked the shelf for the
+    research tree, so B here is the same design and may need only KC's nod. The build waits for D29 slice 1, which
+    changes the Almanac's rows. Medium. [Audit §6](ui/2026-12-10-consistency-audit.md) ·
+    [research tree](ui/2026-12-10-research-tree.md)
+82. **The Well's first upgrade: when, and how long (KC play test 2026-12-10), for KC.** (parked by KC, 2026-12-10:
+    "hold for now") KC: "Well getting bigger is only 2m. Seems short as this upgrade will likely come after a few
+    days." Designer recommends C′: start the well at a casual player's night, drop the minute-long early Wells, and make
+    the first upgrade an hours-long build around days 3–5; B (hours, not minutes) is the fallback, A (keep it) the
+    control. Also open there: whether the Well and friends sit off the spread (intended path §1). **Depends on D138:**
+    the simulator's lever runs leave the Well alone so the two aren't tuned against each other; C′ gets its own run
+    once those land. [Intended path §4](proposals/2026-12-10-intended-path.md) ·
+    [sim](sim/2026-12-10-well-and-unlock-timing.md)
