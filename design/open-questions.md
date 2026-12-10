@@ -1202,7 +1202,8 @@ batch (Next session); pots stay instant until #37 is decided.
   i like the bee" (after asking whether pairing read as plants having sex). The button is `🐝 Pollinate`, the picker
   `Pollinate Pip with:`; a bee carries pollen between the two plants while the timer runs; no lean-in, no 💐. The
   rest of the hatch spec (the seed opens in the clearing, the seedling card, Dipped two-tone) goes ahead as the
-  artist recommended. The verb lives in one constant.
+  artist recommended. The verb lives in one constant. **Toast (KC, 2026-12-10):** `🐝 A bee is pollinating Pip and Moss` (the bee does
+  the pollinating). KC on the bigger rock: "rocks look good".
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
