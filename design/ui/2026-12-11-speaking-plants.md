@@ -206,3 +206,49 @@ scene layer, a fade timer, a one-speaker queue and collision with tiles).
 **KC decision, 2026-12-11** ([D50](../open-questions.md)): **A** is the base, with **two beats** for the first meeting, the **softer napping line** and the **W1** strings; this doc's shorter keep subline and Grown row stand.
 **PM decision, KC can override, 2026-12-11** ([D51](../open-questions.md)): **B goes to Stretch.** KC loves it, but on a phone it covers the neighbouring tile, needs a fade timer and a speaking queue, and several greetings on load start to feel naggy. A's voice toast (moment 9) is the taste of B for now. Revisit after KC plays A.
 **Before the developer starts:** the A spec above goes into the style guide (voice bubble in §4, voice toast variant, gift-label flip ring, motion and reduced motion in §6, the two new tokens in `theme.css`, the icon table's 💛 = keep and 🌳 meadow, the Meadow note string).
+
+## Spot-check (UI designer, 2026-12-11)
+Build: branch `worktree-agent-ac860c0e2cd41803b` (4 commits on main, head 2127f65). Checked at 390×844, at 1280×800,
+and at 390 with reduced motion, through keep → name → both beats, first gift, watering (Generous and Eager), short of
+water, Grown, ready, put down roots, and their Meadow details. Napping wasn't reached in my save (the rule is unit-tested).
+**Overall it matches the spec closely:** the bubble, the tail, the two beats (1.2s apart, together under reduced
+motion), the halo, the head band note, the `New` pill, the stage rows (both one line at 390), the Care box and its
+three states, the `🌳 The meadow` heading and rail icon, and the voice toast's layout all match §4, §5 and §6.
+
+**Must fix before merge**
+1. **The voice toast grows a stray speech-bubble tail.** The toast root gets the class `voice`, so the bubble's
+   `.voice:first-child::before/::after` tail draws on it: a rose tail 26px from its left edge. On a phone it happens to
+   point near the plot, but not at it; on desktop (bottom centre) it points at nothing. The spec has no tail on the
+   toast. Fix: give the toast its own class (e.g. `toast-voice`) or scope the tail to `.voice-lines > .voice:first-child`.
+2. **The gift label is cut off at 390 at the moment that matters.** A watered Generous plant shows
+   `🎁 a bit of everything, extr…`, and it pushes `ripe in 9h 59m` onto two lines, right under "My next gift will be
+   sweeter." The §4 flip spec and every mock use `Mixed` / `Mixed, more honey` (the friends-words before → after table:
+   `Mostly honey` / `Coins & honey` / `Mixed` / `Mixed, more honey`). This build is what makes the flip a featured moment, so
+   the label should ship with it. Small: `giftLabel` and its tests and snapshot. If the PM rules the shared set out of
+   scope, the fallback is to let the chip wrap rather than truncate, never an ellipsis on the label that teaches watering.
+3. **The name field's screen-reader label still says "Friend's name"** (name step and rename). W1 says `Their name`.
+   One string, two places.
+
+**Follow-up (fine to merge without)**
+- **More info's `Generous: bigger harvest`:** wrong (it's crops from their seeds, sold for more), but it's one tap
+  away and not new to this build. It belongs with the game designer's perk/seeds wording and More info's label column
+  (answer 7, never mocked). Do both together next.
+- **Toasts cover the bottom of a tall popover on a phone.** `+16 🍯 from Pip` and `💧 Pip is watered.` sit over the
+  Care box's effect line for 4s, and after beat 2 `💛 Meet Pip` covers More info. It's toast placement, not new here, but
+  the voice made the popover taller. Revisit with the bottom sheet.
+- **A stray space before punctuation after a currency icon:** `more 🍯 .`, `(more 🍯 ).`, `gifts mostly 🪙  and 🍯`.
+  It's the icon's inline spacing; trim it after the icon when punctuation follows.
+- **The gift toast** reads `+16 🍯 from Pip`; the script table has `🎁 +16 🍯 from Pip`. A copy nit.
+- **Their Meadow details replay the roots line with a halo** (and screen readers hear it again) right after the voice
+  toast said it. Harmless; mark the line heard when the toast shows if it bothers in play.
+
+**The developer's own calls**
+- **No Undo on the watering toast:** agreed. The spec says no Undo; the a3 mock was wrong.
+- **4px top margin on the voice column:** agreed. It's the mock's value, and the tail's tip just meets the head band.
+- **The toast face is an emoji at `--icon-ui`:** agreed. `--icon-ui` is 28px, which is what the spec asks for; the real
+  plant art can come with the art pass.
+- **Invented `[PLACEHOLDER]` strings:** all fine as placeholders. "Collect a gift first" never shows (Care is hidden
+  until watering opens); "They're staying here." and "They need a name." keep W1's no-"friend" rule; "All seats taken:
+  the next to put down roots naps." reads well. The Eager note `Can't wait to grow · gifts mostly 🪙 and 🍯` fits one
+  line at 390 and matches the Generous pattern. Lowercase "meadow" in Next step is consistent with W1 until #50
+  (capitalise) is decided. List them in open questions for KC as usual.
