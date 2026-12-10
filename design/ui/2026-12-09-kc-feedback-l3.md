@@ -633,3 +633,102 @@ Passes:
   (`the well is filling`), `:48` (`your well holds`) and `garden/labels.ts:102` (`well too small`). Each → `Well`.
 - Check a long ripening time beside the longest gift label at 390 (`🎁 Coins and honey` + `Ripe in 23h 59m`):
   by width it fits (~270 of ~290px), not seen in a preset.
+
+## Batch 15 (KC, 2026-12-10, on main 58921c8: Meadow lively, D78/D79/D82, batch 14, the dev presets; triaged by the PM below as #136–#152)
+
+KC, verbatim:
+
+> 1. Clear plot timings feel weird. 10s, 20s, 45s, then boom 10m 30m. Check with designer and sim for all unlock levels
+> 2. It's not communicated well or at all on what plants can grow roots and what can't. Either needs to be everything or needs a way to show this somehow
+> 3. In garden, the name pill and gift pill overlap
+> 4. care: 6 water still feels negligible especially after a couple of well upgrades. I still feel like it should scale or something. Still feels like an obvious choice to always do with minimal consequences
+> 5. care: 'Until their gift ripens: bigger, more 🍯.' This is unclear. Sounds like guaranteed honey but just changes the ratio for the next drop and then goes back to normal
+> 6. I think the sun icon needs the same treatment as the moon, hard to see. This is causing minor jumping anyways when toggling back and forth
+> 7. Care feels weird that it disappears when you go to the meadow. I get it from a design, but as a user it's odd. The whole care thing feels like a miss to me tbh. I like the idea but maybe we need to revisit it or something
+> 8. Wake/rest feels inconsistent with the test awake/resting. I think should be consistent, probably the latter. Similar to 'paused while they rest' should be consistent I think
+> 9. 'Gift size: 7 portions' this still seems to have no meaning to a user.
+> 10. Edit plant name ui feels clunky. Just me?
+> 11. Gift icon now overhangs the plot tile
+> 12. I don't think the well needs the x of y awake on the category button. Artist thinks it should be there?
+> 13. Might need better explanation text for what regrow on berries mean. Could go a few places, ill let artist decide if needed and if so where
+> 14. I don't think we need 'plant name's seeds 4 left'. The x left is what can be omitted imo
+> 15. Some of the plant icons are very tiny, like the one above but not exclusively. Can we make them larger at all? I don't think my parents will be able to see it with bad eyes lol
+> 16. I thought we were doing the plant text on the garden itself? Was that too hard and punted or something or do I mis remember?
+> 17. Plot selection highlight overlaps the Ready pip on another plot. Problem or acceptable? Maybe just a zindex fix?
+
+PM triage (2026-12-10; checked in the code and in the browser on 58921c8, my own Vite on another port, Chromium,
+390×844 and 1440×900, the `Kept friend` and `Meadow (mixed)` presets). Buckets in [backlog.md](../backlog.md),
+D89–D94 and questions #55–#58 in [open-questions.md](../open-questions.md). **"Before?"** answers D88: was it
+reported before, and was it built.
+
+| # | KC # | Point | Before? (D88) | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|---|
+| 136 | 1 | Clear-plot times jump 45s → 10m → 30m; check every level | New. (The first step is 5s, not 10s; `PLOT_UNLOCKS` in `content.ts`.) | **Agree, and it's worse than the times.** The ladder is 5s · 20s · 45s · **10m · 30m** · 1h · 2h · 4h · 8h · 12h · 16h, and the price *drops* from 60 🪙 (45s) to **40 🪙** (10m), so the 5th plot is cheaper and 13× slower than the 4th. Steps 1–3 were set for the first session (D18/D19) and steps 4–5 for the hour after it; nobody has looked at the seam since the tutorial moved plots 3–4 behind the pumpkin (D64), which means the 20s and 45s plots now open *after* the first 5 minutes, when 20s is too short to notice. The pots (5m · 15m · 30m, D52) and the Well (2m · 10m · 30m · 1h) were matched to this ladder, so the fix has to look at all three. **Designer:** one smooth ladder for all 11 plots (time and price), with how it sits beside the Well, pots and Hive (10m), and what each step is *for* (which session it belongs to). **Simulator:** the plots-first and the 5-minute / hourly / daily profiles on the current ladder and the designer's, days 0–7 | balance (pacing) | game designer, then simulator | Now (design lane; not blocking test 2) |
+| 137 | 2 | Nobody can tell which plants can put down roots | New | **Agree, and here's why it's like that:** only radish and pumpkin can be kept (`FRIENDS.kinds`). That was test 1's scope on purpose (B+ plan): each kind that stays needs stage times, a colour range and tinted art, and test 2's pairing is radish × pumpkin. It was never meant to be secret; the game simply never says it (a ready carrot just has no 💛 Keep button). **"Everything" is already the plan** for D29 slice 2 (#50: every plant can both seed and be kept), which is after test 2. **Until then, show it:** the artist picks the one mark (PM lean: a small 💛 on the seed packets of kinds that can stay, show-don't-tell, nothing on the ready popover since KC dislikes dead buttons there). See D94 | teaching (show it) | artist (one mark), then developer | Now (before test 2: the player needs both kinds kept) |
+| 138 | 3 | On the bed, the name pill and the gift pill overlap | New on the tile (the gift labels were #83) | **Agree, measured.** A kept plant with a ripe gift stacks sprite, name pill and the `🍯 ×16` gift pill in a ~80px phone tile; the gift pill covers the bottom half of `Pip`. On desktop they just touch. Same root as #146: the kept-plant tile's bottom edge is out of room. One artist fix for both | bug (layout) | artist (kept-plant tile anatomy), then developer | Now |
+| 139 | 4 | Care: 6 💧 still negligible, should scale, always the obvious pick | **Yes: #125.** Built as F1 (D82, 6 💧 / +1½, 40b3ac0) | **KC is right, and the sim said so before we built it:** F1 "doesn't scale (+45 / +28 / −5 by day 30), but test 2 ends before that matters" ([care sim](../sim/2026-12-10-care.md)). It passed for two weeks on paper; in play, after two Well upgrades, it's free again. Numbers can't fix it (the sim tried C1/C2, nothing passed). **Reopens #46**, bundled with #140, #142 and #144 into one designer question: see #55 | mechanic (reopened) | game designer; KC decides | Now (design); see #55 |
+| 140 | 5 | `Until their gift ripens: bigger, more 🍯.` reads as guaranteed honey | New (D50's line) | **Agree.** It promises honey; the rule only raises honey's odds for this one gift. If care survives #55 in any form, the line must say odds and "this gift" (e.g. `This gift: a bit bigger, honey more likely`). Not fixed alone: the words follow the mechanic | copy | game designer with #55, artist words | With #55 |
+| 141 | 6 | The ☀️ needs the 🌙's treatment; the switch jumps when toggling | Related: **#121** (the 🌙 and 😴 on dark discs, M1, built 9f20a18). The ☀️ was left bare | **Agree, both halves.** The moon sits on a `--mark-inline` dusk disc, the sun doesn't, so the two halves of `☀️ Wake \| 🌙 Rest` are built differently and the switch shifts a few px when the ✓ moves. **Artist:** one line: ☀️ on a day disc the same size (its colour), both halves identical in box; then the developer. Check the jump is gone by measuring both states | look (accessibility) | artist (one line), then developer | Now (quick) |
+| 142 | 7 | Care disappears in the Meadow; "the whole care thing feels like a miss" | New (by design: care was only ever for plants on a plot; rooted plants have none, meadow tweaks §2) | **Agree it's odd from the player's side.** The relationship verb stops exactly when the plant becomes most "yours" (named, rooted, in its own place). Part of #55: whatever care becomes has to work in the bed **and** the Meadow, or have a reason that's visible in play for stopping | mechanic (reopened) | game designer | With #55 |
+| 143 | 8 | `Wake \| Rest` vs `Awake / Resting`; `Paused while they rest` | New (Set A's switch was verbs, D78) | **Agree, take the latter.** The switch sets a state, so it should name the state, like everywhere else: `☀️ Awake \| 🌙 Resting` (the ✓ shows which). The gift's paused note says the state too: `Paused · Napping` / `Paused · Resting`. The toast follows (`🌙 Bean is resting`). **Keep** the one real action as a verb: `☀️ Wake Bean now` (a button that does something, not a switch). See D89 | copy | developer | Now (easy win) |
+| 144 | 9 | `Gift size: 7 portions` still means nothing | **Yes: #86 (batch 6).** Designed in the [friends words proposal](../proposals/2026-12-11-friends-words.md) ("More info: readable numbers": sizes in 🪙/🍯/📖, never portions). **Never built** (`GiftDetailsView.tsx:16` still prints portions). My miss: it went into #36's design pass and the build took the voice and the labels, not More info | **No ambiguity in what's wrong** (an internal unit on screen). Build the size line from the spec now, without its watering sub-line (that waits on #55): `Gift size: 192 🪙, or 16 🍯, or 16 📖` from `giftWater`. Per D88 the after-screenshot goes to KC. See D93 | copy (second report) | developer | Now (easy win) |
+| 145 | 10 | Editing a plant's name feels clunky | Rename was raised three times, **each built**: #27 pencil (208700a), #81 field on its own row (3424b9d), #124 Cancel (af1b254) | **Not just you.** Each fix added a piece and nobody looked at the sum: on a phone, tapping ✏️ adds a full-width field **under the name, which still shows**, then a row of Save + Cancel, pushing the whole popover down ~150px; on desktop the ✏️'s focus ring sits on the name's last letter. Per D88 I'm not having anyone build a fourth fix on a guess. **Question for KC (#58):** which part grates: (a) the name shown twice, (b) everything jumping down, (c) two big buttons for a one-word edit, or something else? PM lean for the artist after that: edit in place (the title becomes the field at the same size, small ✓ / ✕), nothing moves | flow (repeat area) | KC first, then artist, then developer | Now (KC first) |
+| 146 | 11 | The gift icon overhangs the plot tile | New | **Agree, seen:** the ripening 🎁 chip on a kept plant sits on the tile's bottom border, half outside it (phone), and touches the name pill (desktop). Same fix as #138. (If you meant the `✓ Gift` pip on top: that overhangs the top edge on purpose, exactly like `✓ Ready`, one tile anatomy, #43.) | bug (layout) | artist with #138 | Now |
+| 147 | 12 | The Well's rail entry doesn't need `5 of 7 awake`; "artist thinks it should be there?" | New. **Straight answer: no, the artist didn't ask for it.** It came from the designer's Set A table (rail / cups: `5 of 8 awake`), which KC picked as D78. The artist's batch 14 spot-check actually flagged that it wraps (`awake` alone on line 2) and offered to trim it | **Agree, drop it.** The Meadow's rail entry already says how many are awake, and the Well's panel keeps the cups line (`☀️ 5 of 7 awake` with the cups), where the water cost is explained. The Well's rail line goes back to the water alone (`80/160`, or `Getting bigger` while building). See D90 | copy | developer | Now (easy win) |
+| 148 | 13 | Better words for what Regrow means on berries; artist decides if and where | Related: **#113**, the label `Again` → `Regrow` (built ab62e7f) | **Agree it's still thin.** `Regrow` names the thing but not the deal (plant once, pick again and again, a drink per pick, D83). **Artist:** decide whether and where; PM lean: one short line on the fruit's seed card (the only place you decide to buy it), e.g. `Plant once, pick again every 15m`, not a tooltip and not on the tile | copy (teaching) | artist | Now (with the artist's batch) |
+| 149 | 14 | Drop `4 left` from `Pip's 🎃 · 4 left` | **Yes, discussed in #131:** I kept `N left` in D84 (dropped only the price). Built that way (53229b9) | **KC's call, and I won't fight it.** My reason to keep it was "a count, not a cost", but the packet beside it already shows `4 left`, and the rail's job is "what a tap plants". My reading of where: the **Seeds rail entry's second line** (desktop), for both a line's seeds and gift seeds you hold. The details that say a tap *won't* plant stay (`Need 3 🪙`, `Well too small`, `Need a 🪴 pot`). Screen-reader words keep the count. After-screenshot to KC (D88). See D91 | copy | developer | Now (easy win) |
+| 150 | 15 | Some icons are very tiny (KC's parents won't see them) | **Yes: batch 1 #2** ("everything looks zoomed out"), answered by the round 2 scale tokens (`--icon-plot`, `--icon-ui`, `--icon-res`, `--icon-packet`), built | **Agree, and it's a real accessibility gap, not taste.** The scale pass gave every *main* icon a token, but emoji **inside text** have none and render at the text's size (13–16px): the 🍯 in the `×16` gift pill, the 🪙 in `−30` and `Clear · 30`, the 🪙 🍯 📖 in `gifts mostly 🪙 and 🍯`, the 💧 on a kept tile's corner. The dark 🪙 emoji is the worst at that size. **Artist:** an inline-icon floor (a token, e.g. never below ~20px on phone, larger than the text it sits in) and an audit list (file → fix), one developer batch. A text-size setting is a good idea for later (Stretch), not a substitute | look (accessibility) | artist (rule + audit), then developer | Now |
+| 151 | 16 | "I thought we were doing the plant text on the garden itself?" | **Yes: D51** (PM, 2026-12-11) | **Straight answer below the table.** | flow (heart) | PM → KC (#57) | KC first |
+| 152 | 17 | A selected tile's highlight covers the Ready pip of the tile next to it | New | **A problem, small, and yes it's a z-index fix.** The selected ring is drawn outside the tile and the neighbour's pip overhangs into the same gap, and the selected tile is raised over it. A pip is the bed's most important signal ("this one is ready"), so nothing on the bed should cover it. Pips sit above any tile's ring (still under popovers and their pointer). See D92 | bug (layering) | developer | Now (easy win) |
+
+### #151: speaking in the garden (straight answer for KC)
+
+You remember right that it was on the table, and that you loved it. It wasn't punted because it was too hard to build.
+- **What happened:** the artist mocked two versions: **A**, a plant speaks in their details (a bubble at the top, plus a
+  toast when they move to the Meadow), and **B**, they also speak **on the garden** (bubbles over the bed). You chose A
+  as the base, said you loved B, and left it to me: "a stretch goal if too much" (D50, 2026-12-11).
+- **My call (D51, PM, KC can override):** B to Stretch, A ships alone. Reasons: on a 4-column phone bed a bubble covers
+  the tile next to it, often the one you came to harvest; it needs a fade timer and a one-speaker queue (two plants
+  grown overnight would talk over each other); and several plants greeting you on every load starts to feel like they
+  want something, against the voice rules' no-nagging line. A is a part of B, so building A first lost nothing.
+- **What I wrote down as the way back:** "Revisit when KC has played A: if voices go unheard because they live behind
+  a tap, B comes back, starting with one greeting per visit." You've now played A, and your question is that signal.
+- **What changed since:** the Meadow is now an open field (D81), with room around each plant and no harvest tiles to
+  cover. That removes my main objection there.
+- **PM lean (question #57):** bring B back next session as a thin slice: **in the Meadow first**, one plant greets you
+  per visit, one bubble at a time, it fades on its own. The bed waits until we see how that feels, because the covering
+  problem is still real on a phone bed. Your call: yes, no, or straight to the bed.
+
+### #55 (reopens #46): care, for the designer and KC
+
+KC now says "the whole care thing feels like a miss … maybe we need to revisit it." Four items are one problem:
+#139 (a flat cost is free once the Well grows; the sim predicted it), #140 (the words promise honey; the rule tilts
+odds), #142 (care stops at the Meadow, where the plant is most yours) and #144 (the gift's size has no unit a player
+knows, so "bigger" can't be felt). **Whether test 2 still ships care is KC's call** (it reverses D82, and care is a
+heart verb). PM answer to "should test 2 ship care at all": **not as it is.** Test 2 exists for pairing and the
+hatch (#48); a verb KC already calls a miss only adds noise to that read. PM lean: **hide care for test 2** (a flag,
+small; the gift goes back to its base size, which the sim already checked against a plot), and let test 2 also tell
+us what a kept plant feels like with no verb. **The cost, said plainly:** "no care at all" (P3) was rejected with
+D50/D51 because young plants would have nothing to do for days. At test 2's ÷720 pace those days are minutes, so the
+cost is small *in the test*; it is not a vote to drop care from the game. The designer's pass runs now, in parallel, and lands after test 2 unless
+it comes back small. Detail in #55.
+
+### Build list (developer, Now; one commit, or one per item)
+- **#143 / D89:** `src/ui/mothers/RestSwitch.tsx`: the halves read `☀️ Awake` and `🌙 Resting` (still with the ✓ on the
+  chosen one); the screen-reader labels follow. `src/ui/gifts/labels.ts:14`: `Paused while they nap` / `… rest` →
+  `Paused · Napping` / `Paused · Resting`. The swap toast (`src/ui/actions/messages.ts:60`) `· 🌙 Bean rests` → `· 🌙 Bean is resting`.
+  `Wake Bean now` (the napping button) stays a verb. Update the label tests. Check at 390 that both halves fit one line.
+- **#144 / D93:** `src/ui/friends/GiftDetailsView.tsx`: the size line reads `Gift size: 192 🪙, or 16 🍯, or 16 📖`
+  (the amounts this gift would give, from `giftWater` and the gift's per-currency rates, as `takeGift` pays them; a
+  helper in `gifts.ts` with a test). No portions anywhere on screen. The odds line and the watering sub-line are
+  untouched for now (#55). Before/after screenshot at 390 goes to KC (D88).
+- **#147 / D90:** `src/ui/panels/places.ts:32`: the Well's rail line drops ` · N of M awake`. The Meadow's entry
+  (`:62`) and the Well panel's cups line are unchanged. Check at 1280 and 1440: one line.
+- **#149 / D91:** `src/ui/panels/seedsStatus.ts`: `linePick` and the shop seed's `N left` return no detail (line 2 shows
+  only `Need N 🪙`, `Well too small`, `Need a 🪴 pot`); the screen-reader sentence keeps the count. Update
+  `seedsStatus.test.ts`. Before/after screenshot at 1440 with a line packet picked goes to KC (D88).
+- **#152 / D92:** `src/style.css`: a tile's pip (`✓ Ready`, `✓ Gift`) stacks above any neighbouring tile's selected ring
+  and lift; popovers and their pointer stay above pips. Check at 390 and 1440: select the tile above and beside a
+  ready one; the pip shows whole.
+- **After the artist's lines:** #141 (sun disc), #138 + #146 (kept-plant tile), #137 (the keepable mark), #150 (inline
+  icon floor and audit), #148 (if the artist adds a line). **After KC:** #145 (rename), #151 (speech), #55 (care).

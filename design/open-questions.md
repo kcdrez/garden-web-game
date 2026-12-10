@@ -6,6 +6,20 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 15 (2026-12-10, on 58921c8): triaged as #136–#152, not yet committed** (end of
+`design/ui/2026-12-09-kc-feedback-l3.md`). Batch 14 is built and spot-checked (53229b9, f034d1d, ad05345, 8b3f0b2,
+bf6d799, 0e23560, 318b386, 2aca752, 58921c8). New: D89 (switch says `Awake | Resting`), D90 (Well rail is water only),
+D91 (KC: Seeds rail drops `N left`), D92 (nothing covers a pip), D93 (gift size in 🪙/🍯/📖, never portions), D94 (test 2
+keeps radish + pumpkin keepable; the game shows which); questions #55 (care, reopened), #56 (plot ladder), #57 (speech
+in the garden), #58 (rename).
+- **Easy wins (developer, Now):** #143 / D89, #144 / D93, #147 / D90, #149 / D91, #152 / D92. Exact changes in the
+  feedback log's build list. #144 and #149 close with a screenshot KC has seen (D88).
+- **Artist (Now):** #141 sun disc, #138 + #146 kept-plant tile bottom edge, #137 the keepable mark, #150 inline-icon
+  floor + audit, #148 Regrow line (if needed). Then the developer.
+- **Game designer:** #55 care (one pass, now); #56 plot ladder with the simulator (design lane, not blocking test 2).
+- **For KC:** #55 (does test 2 ship care? PM lean: hide it for the test), #57 (speech back, Meadow first?), #58 (which
+  part of rename is clunky).
+
 **KC feedback batch 14 (2026-12-10, laptop, a89a852): triaged as #127–#135** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). New: D83 (a fruit's pick pours its drink in the same tap; designer
 confirms first), D84 (Seeds rail drops the price), D85 (`Send flowers`), D86 (a busy builder chip glows its job),
@@ -15,7 +29,7 @@ which part of What I can build isn't centred) and #54 (writing rules, artist).
   (`places.ts` overlap; the Meadow preset needs D78/D79). Exact changes in the feedback log's build list.
 - **Artist, after Meadow B's spec:** one-liners #128 (👷 at button height) and #133 (the short packet's bar on the
   bottom edge), then #54's rules and audit. **Game designer:** D83's quick confirm (with the artist on the 💧 words).
-- **For KC:** nothing open (#53 closed 2026-12-10).
+- **For KC:** nothing open from batch 14 (#53 closed 2026-12-10).
 
 **Play test 1 is over (KC, 2026-12-10, D69):** "meadow is good. Needs some tweaking but worth continuing."
 The tutorial (D61–D66) is built (13620e7) and spot-checked with no must-fix (e0f0211); batch 12's #111–#114b
@@ -1044,6 +1058,36 @@ batch (Next session); pots stay instant until #37 is decided.
   more than one reading; (3) the fix is checked by measuring that exact thing on a screenshot, and the after
   screenshot goes to KC with the build. Reason: #106 → #115 → #129 was fixed for what we could measure, not for
   what KC sees.
+- **D89: the rest switch names the state: `☀️ Awake | 🌙 Resting` (PM decision, KC can override, 2026-12-10; KC feedback
+  #143, amends D78).** KC: "Wake/rest feels inconsistent with the text awake/resting … probably the latter." The switch
+  sets a state, so it says the state, like the kind line, the state line and the spots. The paused gift note says it
+  too: `Paused · Napping` / `Paused · Resting`; the swap toast `· 🌙 Bean is resting`. The one real action stays a
+  verb: `☀️ Wake Bean now`. Rejected: verbs everywhere (`Wake` / `Rest` on the spots and lines too: a plant's state
+  isn't a command).
+- **D90: the Well's rail line is water only (PM decision, KC can override, 2026-12-10; KC feedback #147, amends D78's
+  rail line).** `80/160`, no ` · 5 of 7 awake`. The Meadow's rail entry says who's awake; the Well's panel keeps the
+  cups line where the water cost is explained. The count came from the designer's Set A table, not the artist; the
+  artist's batch 14 spot-check had flagged it wrapping. Rejected: `80/160 · 5/7 ☀️` (the artist's shorter version: still
+  the Meadow's news on the Well's entry).
+- **D91: the Seeds rail entry drops `N left` (KC decision, 2026-12-10; KC feedback #149, overrides D84's keep).** KC:
+  "The x left is what can be omitted imo." Line 2 shows only why a plot tap won't plant (`Need 3 🪙`, `Well too
+  small`, `Need a 🪴 pot`); the packet keeps its `4 left`; screen readers keep the count. PM read of where: the Seeds
+  rail entry (desktop), for line seeds and held gift seeds; the after-screenshot goes to KC (D88).
+- **D92: nothing on the bed covers a pip (PM decision, KC can override, 2026-12-10; KC feedback #152).** A tile's
+  `✓ Ready` / `✓ Gift` pip stacks above any neighbour's selected ring or lift; popovers and their pointer stay on top.
+  Reason: the pip is the bed's main signal. Rejected: accepting the overlap (it hides "ready" exactly when you're
+  looking at the bed).
+- **D93: More info gives a gift's size in 🪙 / 🍯 / 📖, never portions (PM decision, KC can override, 2026-12-10; KC
+  feedback #144, second report of #86).** `Gift size: 192 🪙, or 16 🍯, or 16 📖`, from the friends-words spec's
+  "readable numbers" ([proposal](proposals/2026-12-11-friends-words.md)), which was designed for #86 and never built.
+  The watering sub-line waits on #55. Rejected: removing More info's numbers (the B+ layered-disclosure layer). Closes
+  with a screenshot KC has seen (D88).
+- **D94: test 2 keeps radish and pumpkin as the kinds that can stay, and the game shows which ones (PM decision, KC can
+  override, 2026-12-10; KC feedback #137).** Every kind that stays needs stage times, a colour range and tinted art, and
+  test 2's pairing is radish × pumpkin; every plant becoming keepable is already D29 slice 2's plan (#50). Until then
+  the artist picks one mark (PM lean: a small 💛 on the packets of kinds that can stay; nothing added to the ready
+  popover). Rejected: making every kind keepable before test 2 (art and numbers for ~20 kinds, ahead of the slice that
+  plans it); a disabled `Keep` on other kinds' ready popovers (a dead button on every harvest, KC's batch 1 point).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1395,19 +1439,19 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     to look at with the crop-mix stage (T4 and crop jobs): what makes the first post-tutorial seeds
     feel like a step up, not down (the gift sunflower and the bees may already carry it). Not urgent;
     judge after KC plays the tutorial.
-45. **A better word than "drinking" (KC, 2026-12-10, feedback #123), game designer.** KC: "I don't love
+45. ~~**A better word than "drinking" (KC, 2026-12-10, feedback #123), game designer.**~~ → decided, see D78 (switch words amended by D89). KC: "I don't love
     'drinking'. Any better ideas?" The word sits in the Drink | Rest switch, the cups line (`💧 5 of 8
     drinking`), the Well's More info, the kind line and D73's state line. **Ask:** 2–3 sets for all three states
     together (drinking / napping / resting today). Napping (the well is short, not your choice) and resting (your
     choice) must stay distinct. Neutral language holds. Names last: a clearer test word is enough.
-46. **Is care a real choice? (KC, 2026-12-10, feedback #125), game designer, simulator if needed.** KC: "Giving
+46. ~~**Is care a real choice? (KC, 2026-12-10, feedback #125), game designer, simulator if needed.**~~ → decided, see D82; **reopened as #55** (KC, batch 15). KC: "Giving
     extra water to a plant seems like 'yea duh I'll do that it's basically nothing'. Does it scale or grow?" It
     doesn't: a flat 2 💧 for +½ portion and a tilt to honey, once per gift (D50, P2). After the 5 → 2 💧 cut it
     breaks even or better for every profile ([sim](sim/2026-12-11-watering-worth.md)), so it's a solved pick.
     **Ask:** 2–3 options that make care a trade-off or set it aside (one bold), e.g. the honey tilt with no size
     bonus, a cost that competes with planting, care hidden until it carries a choice. Note the sim's "Mixed" label
     edge (Generous flips at weight 19).
-47. **A seed take that doesn't fit the pouch (KC, 2026-12-10, feedback #126), game designer.** With 4 of 5 in
+47. ~~**A seed take that doesn't fit the pouch (KC, 2026-12-10, feedback #126), game designer.**~~ → decided, see D79. With 4 of 5 in
     her pouch, taking seeds gives 1 seed and gives up the whole gift (`seedsFromTap`, `lineSeeds.ts`). KC: "maybe
     taking seeds is all of them but if it's going to fill the pouch then the remainder can be the rest of the
     gift? Or is that just part of the choice. Seems feel bad." **Ask:** KC's option and at least one simpler
@@ -1420,7 +1464,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     cost). [Plan](plans/2026-12-09-bplus-playable-test.md).
     **Decided (2026-12-10):** KC delegated ("whatever you think is best"); the PM lean stands: test 2 is
     step 8 only (pairing, hybrid, hatch). Step 7 (Grown influence) waits until after test 2.
-49. **The Meadow's look (KC, 2026-12-10, feedback #120, #121), artist.** KC: "They went from being cute in the
+49. ~~**The Meadow's look (KC, 2026-12-10, feedback #120, #121), artist.**~~ → decided, see D81. KC: "They went from being cute in the
     garden to just a bunch of tiles." **Ask:** a mock where rooted plants keep their bed look (sprite at size,
     colour, face, name) so the Meadow reads as a place. It must fit 5–10 and stay plain enough to redo at the
     reskin. Include the 🌙 / 😴 marks' contrast on cream (#121). Before test 2: the hatch happens here.
@@ -1452,10 +1496,53 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the two lines and not level with `🪨 A plot`, (b) the 🪨 beside `A plot`, (c) on desktop, the popover hanging to
     the right of the builder chip and not centred under it, or something else (a screenshot with a circle)? Then the
     artist specs it and D88 applies. History: #106, #115, built 2ac0dab ([feedback log](ui/2026-12-09-kc-feedback-l3.md)).
-54. **Capitalisation and punctuation rules (KC, 2026-12-10, feedback #135), artist.** KC: "Buttons sentence case or
+54. ~~**Capitalisation and punctuation rules (KC, 2026-12-10, feedback #135), artist.**~~ → done: the artist's rules in style guide §4a and the audit, built in 2aca752. KC: "Buttons sentence case or
     camel case? Helper text sentence or all lowercase? Use periods or none at all?" **Ask:** a short table in style
     guide §4a for each kind of text (buttons, titles, tabs, chips, row labels, helper text and sublines, callouts,
     lock lines, toasts, need lines, a plant's words, screen-reader labels), then an audit list (file:line → fix)
     for one developer batch after the D78/D79/D82 merge. PM leans, not decisions: sentence case everywhere; proper
     names keep their capital; no full stop on labels and phrases; a full stop only on full sentences; the toast's
     lower-case hint after ` · ` justified or dropped. The artist decides (KC can override).
+
+55. **Care, again: what is it for, and does test 2 ship it? (KC, 2026-12-10, feedback #139, #140, #142, #144; reopens
+    #46), game designer, then KC.** KC: "6 water still feels negligible especially after a couple of well upgrades …
+    Still feels like an obvious choice", "'Until their gift ripens: bigger, more 🍯.' … Sounds like guaranteed honey",
+    "Care feels weird that it disappears when you go to the meadow … The whole care thing feels like a miss to me
+    tbh. I like the idea but maybe we need to revisit it." F1 (D82) is built and plays as the sim predicted: free once
+    the Well grows. **Ask the designer (one pass, 2–4 options, one bold):** what care is *for* in a friendship, not a
+    better number (the sim showed none exists). Every option must (1) work in the bed **and** the Meadow, or make its
+    stop visible and reasonable; (2) not be a solved pick for one player across visits; (3) say plainly what it does
+    (odds are odds; one gift or every gift); (4) show its effect in units the player has (D93), never portions; (5)
+    keep the no-punishment promise (nothing declines if you skip it); (6) not deepen the honey shortcut (#32). Starting
+    points already on file: F2 (a second care, Share a harvest), F3 (care grows the plant, not the gift). Worth
+    weighing as the bold: care with no economy at all (a ritual the plant answers in words, D50's voice), or care tied
+    to test 2's pairing. Simulator only if the pick needs numbers.
+    **For KC now: does test 2 ship care?** Options: (a) F1 as built (a known miss in the test); (b) **hide care for
+    test 2** (a flag; gifts at their base size, already checked against a plot by the care sim), the PM lean: test 2
+    is for pairing and the hatch, and a verb KC calls a miss only adds noise; the cost is that kept plants have one
+    verb fewer, which at ÷720 is minutes, not days (P3 was rejected for the real game for that reason, D50/D51, and
+    this isn't a vote to drop care); (c) wait for the redesign before test 2 (delays the hatch). Care is a heart verb
+    and D82 is KC's, so KC decides. [Feedback log](ui/2026-12-09-kc-feedback-l3.md) · [care sim](sim/2026-12-10-care.md)
+    · [proposal](proposals/2026-12-10-meadow-tweaks.md).
+56. **The plot ladder: one smooth climb for all 11 plots (KC, 2026-12-10, feedback #136), game designer, then
+    simulator.** KC: "Clear plot timings feel weird. 10s, 20s, 45s, then boom 10m 30m. Check with designer and sim for
+    all unlock levels." Today (`PLOT_UNLOCKS`): 5s/10 🪙 · 20s/30 · 45s/60 · **10m/40** · 30m/80 · 1h/150 · 2h/300 ·
+    4h/500 · 8h/800 · 12h/1,200 · 16h/1,800. The price dips at the 10m step, and since D64 the 20s and 45s plots open
+    after the tutorial, when they're too short to notice. Pots (D52) and the Well were matched to this ladder. **Ask:**
+    the designer proposes one ladder (time and price per step, what session each belongs to, how it sits beside the
+    Well, the pots and the Hive's 10m); the simulator runs it against today's on the 5-minute, hourly, daily and
+    plots-first profiles, days 0–7. Not blocking test 2. Numbers stay `[PLACEHOLDER]` until KC picks.
+57. **Speaking in the garden: bring D51's option B back? (PM, 2026-12-10, KC feedback #151), KC.** KC: "I thought we
+    were doing the plant text on the garden itself? Was that too hard and punted …?" D51 put B in Stretch with a
+    revisit "when KC has played A"; that's now. The Meadow field (D81) has room around each plant and no harvest tiles to
+    cover, which removes D51's main objection there. **PM lean:** next session, a thin B **in the Meadow first**: one
+    greeting per visit, one bubble at a time, fades on its own; the bed later, if the Meadow version earns it. KC: yes,
+    no, or the bed too?
+58. **Rename: which part feels clunky? (KC, 2026-12-10, feedback #145), KC, then artist.** KC: "Edit plant name ui
+    feels clunky. Just me?" Rename has been touched three times (#27 pencil, #81 field width, #124 Cancel), each built,
+    never looked at as a whole. Seen on 58921c8: on a phone the ✏️ adds a full-width field under the name (which still
+    shows), then a Save + Cancel row, pushing the popover down ~150px; on desktop the ✏️'s focus ring sits on the name's
+    last letter. **Ask KC (D88):** (a) the name shown twice, (b) everything jumping down, (c) two big buttons for a
+    one-word edit, or something else? PM lean for the artist after: edit in place (the title becomes the field, same
+    size, small ✓ / ✕), nothing moves; the same for the garden's name.
+

@@ -7,27 +7,19 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 ## Now
 Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
 - **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
-- **KC batch 13 easy wins** (#118 / D71 cursor, #119 notes on the seed card, #122 / D73 state line stays put, #124 rename Cancel). Developer; artist spot-checks #119 and #124 at 390. [Build list](ui/2026-12-09-kc-feedback-l3.md)
-- **KC batch 14** (#127–#135, [feedback log](ui/2026-12-09-kc-feedback-l3.md)):
-  - Easy wins, developer: #131 Seeds rail drops the price ([D84](open-questions.md)) · #134 busy builder chip glows its job ([D86](open-questions.md)) · after the D78/D79/D82 merge: #132 `Send flowers` ([D85](open-questions.md), same `places.ts`).
-  - #130 Dev presets `Jump to` (five presets), developer, right after the D78/D79/D82 merge. Small-medium. [D87](open-questions.md)
-  - ~~#129 What I can build "not centred"~~: closed, KC 2026-12-10 ("it looks fine now"; fixed in 2ac0dab).
-  - #127 A fruit's pick pours its drink: game designer confirms, artist words the 💧, then developer. [D83](open-questions.md)
-  - Artist one-liners, after Meadow B's spec: #128 👷 at the build button's height · #133 coin-short packet bar on the bottom edge. Then developer.
-  - #135 Capitalisation and punctuation rules + audit: artist ([#54](open-questions.md)); the fixes as one developer batch after the merge.
+- **KC batch 15** (#136–#152, [feedback log](ui/2026-12-09-kc-feedback-l3.md)):
+  - Easy wins, developer: #143 `☀️ Awake | 🌙 Resting` and `Paused · Resting` ([D89](open-questions.md)) · #144 gift size in 🪙/🍯/📖, screenshot to KC ([D93](open-questions.md)) · #147 Well rail water only ([D90](open-questions.md)) · #149 Seeds rail drops `N left`, screenshot to KC ([D91](open-questions.md)) · #152 pips above a selected ring ([D92](open-questions.md)).
+  - Artist, then developer: #141 ☀️ on a disc like the 🌙 (no switch jump) · #138 + #146 kept-plant tile: name pill, gift pill and 🎁 chip fit inside the tile · #137 one mark for kinds that can stay ([D94](open-questions.md)) · #150 inline-icon size floor + audit (accessibility) · #148 what Regrow means, if and where the artist decides.
+  - Game designer: #139 / #140 / #142 / #144 care reopened, question [#55](open-questions.md) (one pass; KC decides whether test 2 ships it).
+  - Game designer, then simulator: #136 one plot ladder for all 11 plots, beside the Well, pots and Hive, question [#56](open-questions.md). Design lane, not blocking test 2.
+  - KC first: #145 rename ([#58](open-questions.md)) · #151 speech in the garden ([#57](open-questions.md)).
 - **Ready for the developer** (specced or approved, not built):
-  - #56 A plain `🥕 Veggies` label that becomes the kind tabs, plus the phone wrap fix. **First:** the tutorial's gift now lands on the wrapped tabs (artist follow-up 1). [Spec](ui/2026-12-11-polish-batch.md)
-  - Spec batch (0601a47): #94 build details say each fact once ([#40](open-questions.md)), #101 / #90 / #91 pots answer with a details popover ([D48](open-questions.md)), #106 / #115 even What I can build rows, #99 / #114a one look for a coin-short seed ([#41](open-questions.md)). [Spec](ui/2026-12-10-spec-batch.md)
   - #88 Hover tip says what, the callout says why not. Artist adds the one line to the guide. [Bug](bugs.md)
   - Tutorial follow-ups 2–6 (Flowers tab fade-in, gift pop plays once, Hive glow threshold 0.6, gift seed keeps its mark after dig-up, callout double full stop). Small. [Spot-check](ui/2026-12-10-tutorial.md)
-- **Meadow tweaks, design only** (KC's "needs some tweaking", D69; built before test 2):
-  - Game designer, one pass: [#45](open-questions.md) a word for "drinking" (#123), [#46](open-questions.md) care as a real choice (#125; simulator if numbers), [#47](open-questions.md) the near-full pouch (#126).
-  - Artist: [#49](open-questions.md) the Meadow's look (#120) with the 🌙 / 😴 contrast (#121). Mock first; PM scopes.
 - **D29 slice 1, design only: scoped** ([D76](open-questions.md), [D77](open-questions.md); [proposal](proposals/2026-12-10-d29-slice-1.md)). Two verbs, result-first `🪻 Lavender · 4m` (no 🌾), opens at the first honey, costs the harvest and plot time; Bees L1 front-loaded. Left in design:
   - Simulator Run 1: Bees L1 felt (B1, B1 + B2, rounding per level, clover vs D33) plus whether Boxes' 5-flower hold binds. Behind anything test 2 needs; must land before slice 1's build. [D77](open-questions.md)
   - Artist: the seed head on the plot without 🌾, and the button's words. [#51](open-questions.md)
-- **Test 2 refresh** (PM with the game designer, after the tweak pass): steps 7–8 against today's Meadow and pouch. Scope question for KC: [#48](open-questions.md) (PM lean: pairing and the hatch only). [Plan](plans/2026-12-09-bplus-playable-test.md)
-- #38 Coins meaningful past two weeks ([D53](open-questions.md)). Simulator's R1–R4 runs are uncommitted on main; check they finished, commit, then to KC. [Sim](sim/2026-12-09-midgame-coins.md)
+- **Test 2 refresh** (PM with the game designer): step 8 only (pairing and the hatch, [#48](open-questions.md) decided) against today's Meadow and pouch; waits on KC's answer to [#55](open-questions.md) (care in or out). [Plan](plans/2026-12-09-bplus-playable-test.md)
 
 ## Next session
 - #67 Researcher chip, option A (KC picked A, 3fc2f09; emoji placeholder distinct from 👷, identity open, leaning master gardener). Developer, after the tutorial (same top bar; the tutorial's gardener may set the emoji). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
@@ -46,7 +38,7 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 ## Stretch
 - "Tell me when it's ready" (opt-in) during the tutorial pumpkin's 5 minutes. Needs web push. [Proposal](proposals/2026-12-09-first-session-choices.md)
 - Lettuce back with a job of its own (a D29 seed-track Relative or later stage). [D61](open-questions.md)
-- Speaking plants option B: they speak in the garden. Back when KC has played A. [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
+- Speaking plants option B: they speak in the garden. KC has played A; whether it comes back (PM lean: next session, Meadow first) is [#57](open-questions.md). [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
 - The 17 nice-to-have voice lines. After KC hears the essential 13. [Script](proposals/2026-12-11-friends-words.md)
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
 - #44 The walking builder NPC: eventually, possibly (KC, 2026-12-11); needs a character and art. [Brief](briefs/2026-12-11-builder-visibility.md)
@@ -54,6 +46,8 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - #80 Moderation for anything players name or make, once others can see it. PM scopes it then. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - "I've played before" setting that hides helper text (KC #108: "down the road, nothing now"). [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Background animals, emoji only, no mechanics (KC, 2026-12-10): one animal passes every 2–4 min; CSS overlay, clicks pass through, off with reduced motion. Artist specs, developer builds. [Idea #4](progression/endgame-ideas.md)
+
+- A text-size setting (KC #150: "my parents … bad eyes"): after the inline-icon floor; not a substitute for it. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
 - #60 Dig up a fruit plant (was Stretch): solved by S1 (d0dd4bc). After every pick a fruit waits for its drink, and tapping it then opens its details with Dig up (`WaitingDetails`). PM, KC can override.
@@ -85,8 +79,17 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - #131 dropping every Seeds rail detail: on desktop the rail is the only place that says why a plot tap won't plant. Only the price goes. See D84. PM, KC can override.
 - #130 a dev state editor or saved custom presets: a tool project, not what KC needs to feel test 2. See D87. PM, KC can override.
 
+- Making every kind keepable before test 2 (#137): art and numbers for ~20 kinds ahead of D29 slice 2, which plans it. Show which kinds can stay instead. See D94. PM, KC can override.
+- A disabled `Keep` on the ready popover of kinds that can't stay (#137): a dead button on every harvest. See D94. PM, KC can override.
+- `80/160 · 5/7 ☀️` on the Well's rail (#147): still the Meadow's news on the Well's entry. See D90. PM, KC can override.
+- Verbs on every rooted-plant state (#143): a plant's state isn't a command; only `Wake Bean now` stays a verb. See D89. PM, KC can override.
+- A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
+
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git.
+- ~~#56 Veggies label → kind tabs; spec batch #94, #101, #106 / #115, #99 / #114a~~ (2ac0dab) · ~~#38 mid-game coin runs, D80 prices~~ (ddf64a3, 7679210, ee4b39f)
+- ~~KC batch 13 easy wins #118, #119, #122, #124~~ (af1b254) · ~~Meadow tweaks D78, D79, D82~~ (40b3ac0) · ~~Meadow look D81~~ (9f20a18)
+- ~~KC batch 14: #131 / D84~~ (53229b9) · ~~#134 / D86~~ (f034d1d, glow fix 58921c8) · ~~#132 / D85~~ (ad05345) · ~~#130 / D87 dev presets~~ (8b3f0b2) · ~~#127 / D83~~ (bf6d799) · ~~#128~~ (0e23560) · ~~#133~~ (318b386) · ~~#135 / #54 case and punctuation~~ (2aca752)
 - ~~#41 clear-plot tile timer gap~~ (fc230a5) · ~~#43, #57, #59 one tile anatomy~~ (2a7ffc9) · ~~#45 + #55 short seeds stay selectable, D36~~ (aae60fa) · ~~#53 start with 1 🪙, D35~~ (5bbd5d7) · ~~#54 callout durations~~ (22da881) · ~~#61 next seed only in its own tab, D39~~ (9d3fdfd)
 - ~~#40 selected packet halo~~ (807c066) · ~~#44 builder chip, asleep / working~~ (48281ed) · ~~#46 clearing opens details, D37~~ (6e3b9a5) · ~~#47 popover pointer~~ (5715350, 8628c80) · ~~#48 plot hover~~ (c29427c) · ~~#58 random colours clear of the soil~~ (d1c2f09)
 - ~~#50, #62, #64 one lock line per place, D40 links~~ (b17784a) · ~~#51 place links, Well/Almanac shortcuts~~ (9aec1be) · ~~#66 locked land opens details, D41~~ (7da9461) · ~~#69 clear tag by tile width~~ (b282642)
