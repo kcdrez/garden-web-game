@@ -79,6 +79,11 @@ Recorded (PM): D44 and D45 marked KC-confirmed; #42 B with its softening list is
 decision; #30 struck); #36 marked partly answered. Backlog: #42 B, the #49 sim, #36's decided parts
 (P2, Young/Grown/Rooted), the V2 mocks and the watering sim move to Now.
 
+**#37 pot time (KC, 2026-12-11):** KC leans **B** (a pot is a 👷 builder job), for consistency:
+coins buy built things everywhere else, so an instant pot is the odd exception. Before deciding:
+the simulator compares rising prices, builder job times and the designer's concerns; then the game
+designer picks the best fit with KC's consistency point in mind.
+
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
