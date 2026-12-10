@@ -1,0 +1,424 @@
+<!doctype html>
+<!-- Phase 2 visual items (KC playtest 2026-12-10). Proposal: ../2026-12-10-phase2-visual.md.
+     Static mockup on the real tokens (src/theme.css). Render: phase2-render.cjs. Emoji are placeholder art. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2 visual items</title>
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); font-size: var(--text-md); }
+  section { padding: 16px; width: 390px; }
+  section.wide { width: 1920px; }
+  h2 { font-family: var(--font-display); font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 14px; margin: 14px 0 6px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .opt { border: 2px dashed var(--color-border-strong); border-radius: 16px; padding: 10px; margin-bottom: 12px; background: var(--color-bg); }
+  .opt > b { display: block; font-size: 14px; margin-bottom: 8px; }
+  .opt.rec { border: 3px solid var(--color-primary); }
+  .opt.rec > b::after { content: '  · recommended'; color: var(--color-primary); }
+  .note { font-size: 12px; color: var(--color-text-muted); margin: 6px 0 0; line-height: 1.3; }
+  .row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+
+  /* buttons as built */
+  button { font: inherit; font-weight: 700; border-radius: var(--radius-sticker); border: var(--outline); background: var(--color-surface);
+    color: var(--color-text); box-shadow: var(--lift-sm); padding: 4px 8px; }
+  .primary, .sub { min-height: var(--control-h-primary); width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; line-height: 1.15; box-shadow: var(--lift); }
+  .primary { background: var(--color-primary); color: var(--color-text-on-primary); }
+  .primary.friend { background: var(--color-friend); }
+  small { font-size: var(--text-sm); font-weight: 700; }
+  .sub small { color: var(--color-text-muted); }
+  .blocked { background: var(--color-disabled-bg); color: var(--color-disabled-text); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+  .blocked small { color: var(--color-disabled-text); }
+
+  /* the drawn keep heart */
+  .heart { display: inline-block; width: 18px; height: 17px; line-height: 0; flex: none; }
+  .heart svg { width: 100%; height: 100%; display: block; }
+  .heart svg { fill: var(--color-friend); stroke: var(--color-outline); stroke-width: 1.8; stroke-linejoin: round; }
+  /* proposed: on a rose button the heart sits on a cream disc (the --mark-inline pattern) */
+  .heart-disc { width: 30px; height: 30px; border-radius: 50%; background: var(--color-surface); border: var(--border-hair);
+    display: inline-grid; place-items: center; flex: none; }
+  .heart-disc .heart { width: 18px; height: 17px; }
+
+  /* leading-icon slot: the builder pattern (#128) for every two-line button */
+  .lead { display: grid; grid-template-columns: auto auto; column-gap: var(--space-4); justify-content: center; align-content: center;
+    justify-items: start; text-align: left; }
+  .lead > .slot { grid-row: span 2; width: var(--icon-build); height: var(--icon-build); display: grid; place-items: center;
+    font-size: var(--icon-build-glyph); line-height: 1; }
+  .lead > .slot.disc { width: 30px; height: 30px; }
+
+  .details-box { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--color-surface);
+    border: 1.5px solid var(--color-border); }
+  .details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
+  .details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .field { display: flex; gap: 8px; }
+  .field input { flex: 1; min-height: 44px; border: var(--outline); border-radius: 10px; font: inherit; padding: 0 10px; background: var(--color-surface); }
+  .field button { min-height: 44px; background: var(--color-friend); color: #fff; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--lift); }
+
+  /* a plot tile */
+  .bed { background: var(--color-wood); border: var(--outline); border-radius: 18px; padding: 10px; box-shadow: var(--lift);
+    display: grid; grid-template-columns: repeat(4, 76px); gap: 8px; position: relative; }
+  .bed.narrow { grid-template-columns: repeat(4, 64px); }
+  .bed.three { grid-template-columns: repeat(3, 76px); }
+  .tile { position: relative; height: 92px; border-radius: 12px; background: var(--color-soil); border: 1.5px dashed var(--color-soil-dark);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--color-text-on-soil); font-weight: 800; font-size: 12px; }
+  .tile .spr { font-size: 34px; line-height: 1.1; }
+  .tile.ready { border: 3px solid var(--color-accent); }
+  .pill { position: absolute; top: -9px; right: 4px; background: var(--color-accent); color: var(--color-text); border: var(--border-hair);
+    border-radius: 999px; font-size: 11px; padding: 0 6px; font-weight: 800; white-space: nowrap; }
+  .tile .corner-heart { position: absolute; top: -11px; left: -6px; }
+  .tile .pill.short { right: -4px; }
+  .tile.lit { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .tile.preview { box-shadow: inset 0 0 0 999px rgba(217, 235, 200, .28); border: 2px solid var(--color-primary-soft); }
+  .tile.preview::after { content: '🌿'; position: absolute; bottom: 3px; right: 4px; font-size: 13px; }
+  .tile .bar { width: 80%; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, .32); overflow: hidden; margin-top: 4px; }
+  .tile .bar i { display: block; height: 100%; background: var(--color-primary-soft); }
+  .tile.locked { background: var(--color-grass); border: 2px dashed var(--color-primary); }
+
+  /* pots */
+  .pot, .spot { position: absolute; width: 38px; height: 38px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center;
+    font-size: 22px; line-height: 1; z-index: 2; }
+  .pot { background: var(--color-pot); border: var(--outline); box-shadow: var(--lift-sm); }
+  .spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 900; font-size: 20px; }
+  .spot.dim { border-color: var(--color-border-strong); color: var(--color-border-strong); opacity: .8; }
+  .spot.sel { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+  /* proposed growing ring: the gift mark's conic ring, in primary (the full pot's ring colour) */
+  .pot.ring { border: 3px solid transparent;
+    background: linear-gradient(var(--color-pot), var(--color-pot)) padding-box,
+      conic-gradient(var(--color-primary) calc(var(--p) * 1turn), var(--color-border) 0) border-box; }
+  .pot.ring::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; border: var(--border-hair); }
+  .pot.full { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
+  .pot .seedling { filter: none; font-size: 18px; }
+  .tip { position: absolute; background: var(--color-toast); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 8px; white-space: nowrap; z-index: 5; }
+  .pop { position: absolute; background: var(--color-surface); border: var(--outline); border-radius: 16px; box-shadow: var(--shadow-pop);
+    padding: 10px 12px; z-index: 4; width: 230px; font-size: 13px; }
+  .pop b { font-size: 15px; display: block; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 6px; border: var(--outline); border-radius: 999px;
+    background: var(--color-surface); box-shadow: var(--lift-sm); font-weight: 800; font-size: 14px; }
+  .chip .potdot { width: 28px; height: 28px; border-radius: 50%; background: var(--color-pot); border: var(--border-hair); display: grid; place-items: center; font-size: 15px; }
+  .modebar { display: flex; align-items: center; gap: 8px; background: var(--color-primary-soft); border: 1.5px solid var(--color-primary);
+    border-radius: 14px; padding: 6px 6px 6px 12px; font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .modebar span { flex: 1; }
+  .modebar button { min-height: 44px; padding: 0 14px; }
+
+  /* the partner picker */
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .face { min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px;
+    font-size: 13px; position: relative; }
+  .face .f { font-size: 30px; line-height: 1.1; }
+  .face small { font-size: 12px; color: var(--color-text-muted); text-align: center; line-height: 1.2; }
+  .face.asleep { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); box-shadow: none; color: var(--color-disabled-text); }
+  .face.asleep .f { filter: grayscale(.6); opacity: .8; }
+  .face .zz { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--color-rest); color: #fff;
+    font-size: 12px; display: grid; place-items: center; border: var(--border-hair); }
+  .legend { font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); margin: 0 0 6px; }
+
+  /* the popover card shell */
+  .card { background: var(--color-surface); border: var(--outline); border-radius: 18px; box-shadow: var(--shadow-pop); overflow: hidden; }
+  .card .head { background: var(--color-friend-soft); padding: 10px 12px; display: flex; gap: 10px; align-items: center; border-bottom: 1.5px solid var(--color-border); }
+  .card .head .f { font-size: 34px; }
+  .card .head b { font-size: 17px; display: block; }
+  .card .body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* progress bar options */
+  .pb { height: 10px; border-radius: 999px; background: var(--color-border); overflow: hidden; position: relative; margin: 6px 0; }
+  .pb.soil { background: rgba(0, 0, 0, .32); }
+  .pb i { display: block; height: 100%; background: var(--color-primary); position: relative; overflow: hidden; transition: width 1s linear; }
+  .pb.soil i { background: var(--color-primary-soft); }
+  .pb.stripes i { background-image: linear-gradient(45deg, rgba(255,255,255,.28) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.28) 50%, rgba(255,255,255,.28) 75%, transparent 75%);
+    background-size: 14px 14px; animation: stripes 1s linear infinite; }
+  .pb.soil.stripes i { background-color: var(--color-primary-soft); background-image: linear-gradient(45deg, rgba(47,111,62,.25) 25%, transparent 25%, transparent 50%, rgba(47,111,62,.25) 50%, rgba(47,111,62,.25) 75%, transparent 75%); }
+  @keyframes stripes { to { background-position: 14px 0; } }
+  .pb.glint i::after { content: ''; position: absolute; inset: 0; width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-120%);
+    animation: glint 2.4s ease-in-out infinite; }
+  @keyframes glint { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(260%); } }
+  .pb.tip { overflow: visible; }
+  .pb.tip i { border-radius: 999px; overflow: visible; }
+  .pb.tip i::after { content: ''; position: absolute; right: -3px; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translateY(-50%);
+    background: var(--color-surface); border: 2px solid var(--color-primary); animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translateY(-50%) scale(1.25); } }
+  .seedbar i { background: repeating-linear-gradient(135deg, var(--color-accent) 0 4px, var(--color-accent-soft) 4px 7px) !important; animation: none !important; }
+  .seedbar i::after { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .pb i, .pb i::after { animation: none !important; transition: none !important; }
+    .pb.glint i::after { display: none; }
+  }
+  .frame-desk { display: grid; grid-template-columns: 640px 200px 400px; height: 560px; border: var(--outline); border-radius: 12px; overflow: hidden; background: var(--color-grass); position: relative; }
+  .frame-desk .top { position: absolute; inset: 0 0 auto 0; height: 70px; background: var(--color-surface); border-bottom: var(--outline); display: flex; align-items: center; padding: 0 16px; font-weight: 800; z-index: 3; }
+  .frame-desk .col { padding-top: 84px; position: relative; }
+  .frame-desk .rail { background: var(--color-surface-sunken); border-left: var(--outline); padding: 84px 10px 0; }
+  .frame-desk .panel { background: var(--color-surface); padding: 84px 14px 0; overflow: hidden; position: relative; }
+  .frame-desk .railitem { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 12px; padding: 10px; margin-bottom: 8px; font-weight: 800; font-size: 14px; }
+  .meadowfield { background: var(--color-grass); border: var(--outline); border-radius: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px; }
+  .meadowfield div { height: 96px; border-radius: 12px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 30px; }
+  .scrollbar { position: absolute; right: 3px; top: 84px; width: 6px; height: 160px; border-radius: 3px; background: var(--color-border-strong); }
+  .callout-label { position: absolute; background: var(--color-accent-soft); border: 1.5px solid var(--color-accent-text); color: var(--color-accent-text); font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 8px; z-index: 6; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <path id="h" d="M12 20.5 C 5.5 15.5 1.5 11.6 1.5 7.2 C 1.5 3.9 4 1.5 7.1 1.5 C 9.2 1.5 11 2.7 12 4.4 C 13 2.7 14.8 1.5 16.9 1.5 C 20 1.5 22.5 3.9 22.5 7.2 C 22.5 11.6 18.5 15.5 12 20.5 Z"/>
+</defs></svg>
+
+<!-- ============ 1. Keep heart ============ -->
+<section id="s1">
+  <h2>1 · One keep heart</h2>
+  <div class="opt">
+    <b>Today: two hearts</b>
+    <div class="row" style="align-items:center">
+      <div style="position:relative;width:66px;height:76px;background:var(--color-accent-soft);border:2px solid var(--color-wood);border-radius:12px;display:grid;place-items:center;font-size:30px">🥕
+        <span class="heart" style="position:absolute;top:-8px;left:2px;width:14px;height:13px"><svg viewBox="0 0 24 22"><use href="#h"/></svg></span></div>
+      <div style="flex:1"><button class="primary friend" style="flex-direction:row;justify-content:flex-start;gap:10px;padding:6px 12px;text-align:left">
+        <span style="font-size:20px">💛</span><span style="display:flex;flex-direction:column">Keep this carrot<small>Stays here · gets a name · brings gifts</small></span></button></div>
+    </div>
+    <p class="note">Packet: drawn rose heart. Keep button, "💛 What's their name?", "💛 Keep", "💛 Meet Pip": the yellow emoji.</p>
+  </div>
+  <div class="opt rec">
+    <b>A · The drawn rose heart everywhere</b>
+    <button class="primary friend lead"><span class="slot disc heart-disc"><span class="heart"><svg viewBox="0 0 24 22"><use href="#h"/></svg></span></span>
+      <span>Keep this carrot</span><small>Stays here · gets a name · brings gifts</small></button>
+    <div class="details-box friend" style="margin-top:10px">
+      <h4><span class="heart"><svg viewBox="0 0 24 22"><use href="#h"/></svg></span> What's their name?</h4>
+      <div class="field"><input value="Pip" aria-label="Their name"><button><span class="heart-disc" style="width:24px;height:24px"><span class="heart" style="width:14px;height:13px"><svg viewBox="0 0 24 22"><use href="#h"/></svg></span></span>Keep</button></div>
+    </div>
+    <p class="note">On a rose button the heart sits on a cream disc (rose on rose would vanish; cream on rose 5.7:1). On cream or rose-soft it stands alone (5.7 / 4.8:1). The toast keeps a disc too: <b>♥ Meet Pip</b>.</p>
+  </div>
+  <div class="opt">
+    <b>B · Yellow 💛 everywhere (packet goes back to the emoji)</b>
+    <p class="note" style="margin:0">Cheapest in code, but the packet's 💛 was replaced on purpose (#165: the emoji couldn't centre, and yellow on the yellow packet read weakly). Undoes a fix.</p>
+  </div>
+  <h3>…and on the plant (KC's link)</h3>
+  <div class="opt rec">
+    <b>C · Heart on the ready tile while keeping is new</b>
+    <div class="bed three" style="grid-template-columns:repeat(3,76px)">
+      <div class="tile ready"><span class="pill short">✓ Ready</span><span class="corner-heart heart-disc" style="width:24px;height:24px"><span class="heart" style="width:14px;height:13px"><svg viewBox="0 0 24 22"><use href="#h"/></svg></span></span><span class="spr">🥕</span>Carrot</div>
+      <div class="tile ready"><span class="pill short">✓ Ready</span><span class="corner-heart heart-disc" style="width:24px;height:24px"><span class="heart" style="width:14px;height:13px"><svg viewBox="0 0 24 22"><use href="#h"/></svg></span></span><span class="spr">🥕</span>Carrot</div>
+      <div class="tile"><span class="spr">🌱</span><span class="bar"><i style="width:40%"></i></span></div>
+    </div>
+    <p class="note">Top-left, where a kept plant's 💧 petal will go (a ready crop has none). Shows on ready tiles of keepable kinds until you keep your first plant (the same span as the "New" keep line), then retires; the packet heart carries on.</p>
+  </div>
+  <div class="opt">
+    <b>D · Heart on every keepable ready tile, always</b>
+    <p class="note" style="margin:0">Same mark, never retires. Clear link, but a bed of ready radishes wears 12 hearts next to 12 ✓ Ready pills.</p>
+  </div>
+</section>
+
+<!-- ============ 2. Pollinate colour ============ -->
+<section id="s2">
+  <h2>2 · Pollinate: what rose means</h2>
+  <div class="opt">
+    <b>Today</b>
+    <div class="details-box"><h4 style="color:var(--color-text-muted)">Fern's gift</h4>
+      <button class="primary">Collect<small>+192 🪙</small></button></div>
+    <div style="height:10px"></div>
+    <button class="sub" style="border-color:var(--color-friend);box-shadow:0 3px 0 var(--color-friend)">🐝 Pollinate<small>Both skip a gift · 1m</small></button>
+    <p class="note">Rose edge = the gift ring, the gift line, the Keep button. Reads "this is about the gift".</p>
+  </div>
+  <div class="opt rec">
+    <b>A · A plain sticker, like every other action</b>
+    <button class="sub lead"><span class="slot">🐝</span><span>Pollinate</span><small>Both skip a gift · 1m</small></button>
+    <div style="height:10px"></div>
+    <button class="sub lead blocked"><span class="slot" style="filter:grayscale(1)">🐝</span><span>Pollinate</span><small>Wake Fern first</small></button>
+    <p class="note">Ink edge, 🐝 in the leading slot. Rose keeps one meaning: keeping a plant and what a kept plant is (name pill, gift ring, Keep / Move buttons). Second row: blocked while resting (designer item 3, D144).</p>
+  </div>
+  <div class="opt">
+    <b>B · Bee gold (the go-to-seed family)</b>
+    <button class="sub lead" style="background:var(--color-accent-soft);border-color:var(--color-accent-text);box-shadow:0 3px 0 var(--color-accent-text)"><span class="slot">🐝</span><span>Pollinate</span><small style="color:var(--color-accent-text)">Both skip a gift · 1m</small></button>
+    <p class="note">"The bees make new plants" (go to seed already wears it). But gold is also ✓ Ready and the ripe gift chip, and the pollen chip sits in the gift chip's slot: swaps one confusion for another.</p>
+  </div>
+  <div class="opt">
+    <b>C · Gifts leave rose (ring and line turn gold)</b>
+    <p class="note" style="margin:0">Rose = kept plants and their actions (Keep, Move, Pollinate); gold = anything ripe or ripening. Bigger: touches the gift ring, gift line, gift bar and the tile spec (#138, #176).</p>
+  </div>
+</section>
+
+<!-- ============ 3. Move to the Meadow ============ -->
+<section id="s3">
+  <h2>3 · Move to the Meadow</h2>
+  <div class="opt">
+    <b>Today: emoji inline, text-sized</b>
+    <button class="primary friend"><span>🌳 Move to the Meadow</span><small>3 of 5 awake there</small></button>
+  </div>
+  <div class="opt rec">
+    <b>A · The leading slot (the builder pattern, #128)</b>
+    <button class="primary friend lead"><span class="slot">🌳</span><span>Move to the Meadow</span><small>3 of 5 awake there</small></button>
+    <p class="note">34px slot, 30px glyph, spanning both lines, pair centred. The same slot for every two-line button with an icon: 👷 builds, ♥ Keep, 🌳 Move, 🐝 Pollinate, 🪴 Pick up pot.</p>
+  </div>
+  <div class="opt">
+    <b>B · Big icon left-aligned (today's Keep layout)</b>
+    <button class="primary friend" style="flex-direction:row;justify-content:flex-start;gap:10px;padding:6px 16px;text-align:left"><span style="font-size:30px;line-height:1">🌳</span><span style="display:flex;flex-direction:column">Move to the Meadow<small>3 of 5 awake there</small></span></button>
+    <p class="note">Works, but it's the second of two patterns we already have; the words drift left on wide panels.</p>
+  </div>
+</section>
+
+<!-- ============ 5. Partner picker ============ -->
+<section id="s5">
+  <h2>5 · "Pollinate Pebble with:"</h2>
+  <div class="opt">
+    <b>Today: a title-only box, faces outside it</b>
+    <div class="details-box friend"><h4>Pollinate Pebble with:</h4></div>
+    <div class="grid4" style="margin-top:8px">
+      <button class="face"><span class="f">🎃</span>Moss<small>Makes a hybrid</small></button>
+      <button class="face"><span class="f">🎃</span>Acorn<small>Makes a hybrid</small></button>
+      <button class="face"><span class="f">🥕</span>Biscuit<small>Makes a carrot</small></button>
+      <button class="face"><span class="f">🥕</span>Puddle<small>Makes a carrot</small></button>
+    </div>
+  </div>
+  <div class="opt rec">
+    <b>A · One box holds the question and the answers</b>
+    <div class="details-box">
+      <h4>🐝 Pollinate Pebble with:</h4>
+      <div class="grid4">
+        <button class="face"><span class="f">🎃</span>Moss<small>Makes a hybrid</small></button>
+        <button class="face"><span class="f">🎃</span>Acorn<small>Makes a hybrid</small></button>
+        <button class="face"><span class="f">🥕</span>Biscuit<small>Makes a carrot</small></button>
+        <button class="face asleep" aria-disabled="true"><span class="zz">🌙</span><span class="f">🥕</span>Puddle<small>Wake first</small></button>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+    <button class="sub">Cancel</button>
+    <p class="note">Surface box, border edge (not rose: this is a bee action, item 2 A). Sleeping partners last, blocked with their 😴/🌙 disc and "Wake first"; a tap shakes and says "Wake Puddle first" (designer item 3). "Who rests instead?" gets the same box.</p>
+  </div>
+  <div class="opt">
+    <b>B · No box: a plain legend over the grid</b>
+    <p class="legend">Pollinate Pebble with:</p>
+    <div class="grid4">
+      <button class="face"><span class="f">🎃</span>Moss<small>Makes a hybrid</small></button>
+      <button class="face"><span class="f">🎃</span>Acorn<small>Makes a hybrid</small></button>
+      <button class="face"><span class="f">🥕</span>Biscuit<small>Makes a carrot</small></button>
+      <button class="face"><span class="f">🥕</span>Puddle<small>Makes a carrot</small></button>
+    </div>
+    <p class="note">Lightest. But the popover then has a voice bubble, a legend and a grid floating together; the step doesn't read as one "mode".</p>
+  </div>
+</section>
+
+<!-- ============ 6. Herb pots ============ -->
+<section id="s6">
+  <h2>6 · Herb pots</h2>
+  <div class="opt">
+    <b>Today: a pot saved by the bed (every tab)</b>
+    <div class="bed narrow" style="padding:14px">
+      <div class="tile ready"><span class="pill">✓ Ready</span><span class="spr">🥕</span>Carrot</div>
+      <div class="tile"><span class="spr">🪨</span></div><div class="tile locked"></div><div class="tile locked"></div>
+      <div class="tile"><span class="spr">🪨</span></div><div class="tile"></div><div class="tile locked"></div><div class="tile locked"></div>
+      <span class="spot" style="left:14px;top:14px">＋</span><span class="spot" style="left:86px;top:14px">＋</span><span class="spot dim" style="left:158px;top:14px">＋</span><span class="spot dim" style="left:230px;top:14px">＋</span><span class="spot dim" style="left:302px;top:14px">＋</span>
+      <span class="spot" style="left:14px;top:114px">＋</span><span class="pot" style="left:86px;top:114px"><span class="seedling">🌱</span></span><span class="spot" style="left:158px;top:114px">＋</span><span class="spot dim" style="left:230px;top:114px">＋</span><span class="spot dim" style="left:302px;top:114px">＋</span>
+      <span class="spot" style="left:14px;top:214px">＋</span><span class="spot" style="left:86px;top:214px">＋</span><span class="spot" style="left:158px;top:214px">＋</span><span class="spot dim" style="left:230px;top:214px">＋</span><span class="spot dim" style="left:302px;top:214px">＋</span>
+    </div>
+    <p class="note">15 marks on 8 tiles. Growing pot: a 🌱 with no timer.</p>
+  </div>
+
+  <div class="opt rec">
+    <b>A · Calm bed outside the mode (designer B)</b>
+    <div class="bed narrow" style="padding:14px">
+      <div class="tile ready"><span class="pill">✓ Ready</span><span class="spr">🥕</span>Carrot</div>
+      <div class="tile"><span class="spr">🪨</span></div><div class="tile locked"></div><div class="tile locked"></div>
+      <div class="tile"><span class="spr">🪨</span></div><div class="tile"></div><div class="tile locked"></div><div class="tile locked"></div>
+      <span class="pot ring" style="left:86px;top:114px;--p:.35"><span class="seedling">🌿</span></span>
+    </div>
+    <div style="height:10px"></div>
+    <span class="chip"><span class="potdot">🪴</span>1 🪴 pot waiting · Place</span>
+    <p class="note">Only real pots. A growing pot wears the gift mark's ring in leaf green (fills with growth; the full pot's green ring is where it lands). Tap target 44px (hit area around the 38px pot).</p>
+  </div>
+
+  <div class="opt rec">
+    <b>A · In the 🪴 placing mode</b>
+    <div class="modebar"><span>🪴 Place a pot · tap a ＋</span><button>Done</button></div>
+    <div class="bed narrow" style="padding:14px">
+      <div class="tile ready preview"><span class="pill">✓ Ready</span><span class="spr">🥕</span>Carrot</div>
+      <div class="tile"><span class="spr">🪨</span></div><div class="tile locked"></div><div class="tile locked"></div>
+      <div class="tile preview"><span class="spr">🪨</span></div><div class="tile preview"></div><div class="tile locked"></div><div class="tile locked"></div>
+      <span class="spot" style="left:14px;top:14px">＋</span>
+      <span class="spot" style="left:14px;top:114px">＋</span><span class="pot ring" style="left:86px;top:114px;--p:.35"><span class="seedling">🌿</span></span><span class="spot sel" style="left:158px;top:114px">＋</span>
+      <span class="spot" style="left:86px;top:214px">＋</span><span class="spot" style="left:158px;top:214px">＋</span>
+    </div>
+    <p class="note">Only corners that touch an open plot. The selected ＋ previews its plots: a leaf-green inner edge + soft wash + a small 🌿 (the herb's icon, not colour alone) instead of the yellow outline. First tap previews, second tap places (or opens 🪴 Make herb pot). No hover tips in the mode: the preview says it, so nothing stacks.</p>
+  </div>
+
+  <div class="opt">
+    <b>Fallback B · No mode (designer A): Herbs tab only, no dim corners</b>
+    <p class="note" style="margin:0">Same calm bed on Veggies / Flowers / Fruits; on Herbs, only useful ＋ show (8 here, not 15). The tile preview still replaces the yellow outline, and the hover tip goes (the popover says it).</p>
+  </div>
+
+  <h3>Hover tip + tap popover today</h3>
+  <div class="opt" style="position:relative;height:150px">
+    <div class="bed" style="grid-template-columns:repeat(2,76px);padding:14px;width:186px">
+      <div class="tile ready lit"><span class="spr">🥕</span></div><div class="tile lit"><span class="spr">🪨</span></div>
+      <span class="spot sel" style="left:86px;top:14px">＋</span>
+    </div>
+    <span class="tip" style="left:20px;top:40px">Make a pot here · −150 🪙</span>
+    <div class="pop" style="left:150px;top:8px"><b>🪴 Herb pot</b>Helps the plots around it<br><button class="primary" style="margin-top:6px;min-height:44px">👷 Make pot</button></div>
+  </div>
+</section>
+
+<!-- ============ 7. Progress bars ============ -->
+<section id="s7">
+  <h2>7 · Progress bars that look alive</h2>
+  <div class="opt">
+    <b>Today: fill steps once a second, nothing else moves</b>
+    <div class="pb"><i style="width:42%"></i></div>
+    <div class="pb seedbar"><i style="width:60%"></i></div>
+    <p class="note">The diagonal stripes already mean "going to seed" (D76, second bar).</p>
+  </div>
+  <div class="opt rec">
+    <b>A · A slow glint + smooth fill</b>
+    <div class="pb glint"><i style="width:42%"></i></div>
+    <div style="background:var(--color-soil);padding:8px 12px;border-radius:10px"><div class="pb soil glint"><i style="width:65%"></i></div></div>
+    <p class="note">A soft light passes along the fill every 2.4s (the ready bob's beat), and the fill eases 1s linear between ticks. Reduced motion: no glint, no easing.</p>
+  </div>
+  <div class="opt">
+    <b>B · Moving stripes (Bootstrap)</b>
+    <div class="pb stripes"><i style="width:42%"></i></div>
+    <div style="background:var(--color-soil);padding:8px 12px;border-radius:10px"><div class="pb soil stripes"><i style="width:65%"></i></div></div>
+    <p class="note">What KC named. But stripes already mean "going to seed", and 12 scrolling bars on a full bed is the busiest thing on screen.</p>
+  </div>
+  <div class="opt">
+    <b>C · A breathing tip</b>
+    <div class="pb tip"><i style="width:42%"></i></div>
+    <div style="background:var(--color-soil);padding:8px 12px;border-radius:10px"><div class="pb soil tip"><i style="width:65%"></i></div></div>
+    <p class="note">A cream bead at the fill's end swells gently. Marks "now", quiet; the bead needs 2px more height on tiles.</p>
+  </div>
+</section>
+
+<!-- ============ 4. Meadow scroll (desktop) ============ -->
+<section id="s4" class="wide">
+  <h2>4 · A long Meadow on desktop</h2>
+  <div class="row" style="gap:20px;flex-wrap:nowrap">
+    <div style="flex:1">
+      <h3>Today, scrolled 300px</h3>
+      <div class="frame-desk" style="grid-template-columns:300px 110px 200px;height:420px">
+        <div class="top">Top bar (sticky, 138px at 1280)</div>
+        <div class="col"><div class="bed" style="grid-template-columns:repeat(2,60px);transform:translateY(-70px);margin-left:20px"><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div></div>
+          <span class="callout-label" style="left:12px;top:180px">bed slides under the bar</span></div>
+        <div class="rail" style="padding-top:20px"><div class="railitem" style="margin-top:40px">Almanac</div><div class="railitem">Meadow</div></div>
+        <div class="panel" style="padding-top:84px"><div class="meadowfield" style="grid-template-columns:repeat(2,1fr)"><div>🥕</div><div>🎃</div><div>🥕</div><div>🥕</div></div></div>
+      </div>
+      <p class="note">The page scrolls; the scene is sticky at 76px but the bar is 138px, so the bed's top hides; the rail scrolls away.</p>
+    </div>
+    <div style="flex:1">
+      <h3>A · Only the panel scrolls (recommended)</h3>
+      <div class="frame-desk" style="grid-template-columns:300px 110px 200px;height:420px">
+        <div class="top">Top bar</div>
+        <div class="col"><div class="bed" style="grid-template-columns:repeat(2,60px);margin-left:20px"><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div></div></div>
+        <div class="rail"><div class="railitem">Seeds</div><div class="railitem">Well</div><div class="railitem">Meadow</div></div>
+        <div class="panel"><div class="meadowfield" style="grid-template-columns:repeat(2,1fr);margin-top:-60px"><div>🥕</div><div>🎃</div><div>🥕</div><div>🥕</div><div>🥕</div><div>🎃</div></div><span class="scrollbar"></span></div>
+      </div>
+      <p class="note">Page height = window. Bed, rail and bar never move; the panel scrolls in itself (wheel, touch, keyboard).</p>
+    </div>
+    <div style="flex:1">
+      <h3>B · Sticky everything, page scrolls</h3>
+      <div class="frame-desk" style="grid-template-columns:300px 110px 200px;height:420px">
+        <div class="top">Top bar</div>
+        <div class="col"><div class="bed" style="grid-template-columns:repeat(2,60px);margin-left:20px"><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div><div class="tile" style="height:60px"></div></div></div>
+        <div class="rail"><div class="railitem">Seeds</div><div class="railitem">Well</div><div class="railitem">Meadow</div></div>
+        <div class="panel"><div class="meadowfield" style="grid-template-columns:repeat(2,1fr);margin-top:-60px"><div>🥕</div><div>🎃</div><div>🥕</div><div>🥕</div><div>🥕</div><div>🎃</div></div></div>
+      </div>
+      <p class="note">Scene and rail sticky with top = the bar's real height (a token, not a guess). Looks the same; the page scrollbar is the panel's.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
