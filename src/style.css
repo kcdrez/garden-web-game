@@ -85,10 +85,65 @@ button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; 
   .res-word .res-line { margin-top: var(--space-1); }
 }
 
+/* ---------- Builder chip (#44): asleep when free, hammering when busy (style guide §4) ---------- */
+button.builder { position: relative; display: inline-flex; align-items: center; text-align: left; white-space: nowrap; color: var(--color-text); }
+button.builder.free { border-style: dashed; background: var(--color-primary-soft); box-shadow: none; }
+button.builder.free:hover:not(:disabled) { background: var(--color-surface-sunken); }
+button.builder.busy:hover:not(:disabled) { background: var(--color-surface); }
+button.builder:active:not(:disabled) { transform: translateY(var(--press-depth)); box-shadow: none; }
+.builder-who { position: relative; flex: none; width: var(--icon-builder); height: var(--icon-builder); display: grid; place-items: center; font-size: var(--icon-builder-glyph); line-height: 1; }
+.builder-body { display: inline-block; }
+.builder-badge { position: absolute; font-size: var(--icon-builder-badge); line-height: 1; }
+.builder-badge.zz { top: -2px; right: -6px; }
+.builder-badge.tool { bottom: -1px; right: -7px; transform-origin: 85% 85%; }
+.builder-words { display: flex; flex-direction: column; min-width: 0; }
+.builder-words b { font-size: var(--text-md); font-weight: 800; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; }
+.builder-words small { font-size: var(--text-sm); font-weight: 700; line-height: 1.2; color: var(--color-text-muted); font-variant-numeric: var(--font-num); }
+.builder-line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; overflow: hidden; background: var(--color-border); }
+.builder-line .progress-line { position: static; display: block; height: 100%; background: var(--color-primary); }
+/* Hammer taps: --builder-taps times whenever the busy badge mounts, looping only while hovered or focused. */
+@keyframes builder-tap {
+  0% { transform: rotate(0deg); }
+  45% { transform: rotate(var(--builder-tap-windup)); }
+  60% { transform: rotate(var(--builder-tap-strike)); }
+  75% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes builder-dip {
+  0%, 55% { transform: translateY(0); }
+  62% { transform: translateY(var(--builder-tap-dip)); }
+  80%, 100% { transform: translateY(0); }
+}
+.builder.busy .builder-badge.tool { animation: builder-tap var(--dur-builder-tap) ease-in-out var(--builder-taps); }
+.builder.busy .builder-body { animation: builder-dip var(--dur-builder-tap) ease-out var(--builder-taps); }
+.builder.busy:hover .builder-badge.tool, .builder.busy:focus-visible .builder-badge.tool,
+.builder.busy:hover .builder-body, .builder.busy:focus-visible .builder-body { animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .builder.busy .builder-badge.tool, .builder.busy .builder-body { animation: none; }
+}
+/* Tablet and desktop: a 52px chip right after the currencies (the bar's gap spaces it). */
+@media (min-width: 760px) {
+  button.builder { min-height: var(--control-h-primary); max-width: 260px; overflow: hidden; gap: var(--space-4); padding: 0 var(--space-6) var(--space-2) var(--space-3); }
+  .builder-short { display: none; }
+}
+/* Phones: a tag hanging from the bar's ledge at the right; its hit area reaches 44px down, into the bed's rim. */
+@media (max-width: 759px) {
+  header.top button.builder {
+    position: absolute; right: var(--space-4); top: 100%; height: var(--builder-tag-h); gap: var(--space-2); padding: 0 var(--space-4) 0 var(--space-3);
+    border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker);
+    font-size: var(--text-sm); line-height: 1; font-weight: 800; font-variant-numeric: var(--font-num);
+  }
+  button.builder::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44px; }
+  .builder-words { display: none; }
+  .builder-line { left: var(--space-3); right: var(--space-3); bottom: var(--space-1); height: 3px; border-radius: var(--space-1); }
+}
+
 /* ---------- Layout (R2): scene on grass · rail · panel. Below 1200px: one column, centred. ---------- */
 main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6);
   width: 100%; max-width: 640px; margin: 0 auto; padding: var(--pad-scene) var(--pad-scene) 96px; }
 .scene { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); }
+/* Phones: room under the bar for the builder tag (#44), so at rest it hangs over grass, not a tile. */
+@media (max-width: 759px) { main { padding-top: calc(var(--pad-scene) + var(--builder-tag-clear)); } }
 @media (min-width: 1200px) {
   main { max-width: none; margin: 0; padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); }
   /* The page scrolls; the scene stays in view (sticky), and the --plot clamp keeps it shorter than the window. */
@@ -214,6 +269,8 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 /* Plot tiles that are buttons: the edge lightens on hover, the tile squashes a little when pressed. */
 button.plot:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
 button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
+/* The plot being cleared, focused by the builder chip (#44): the same ring as a button. */
+div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
 
 /* Land you don't own yet (R2): grass-dark meadow, dashed wood-dark edge. A plot to clear shows a
@@ -557,6 +614,12 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .place-gifts-glyph { font-size: 14px; }
 section.place-panel { min-height: 160px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
 .place-panel h2 { display: flex; align-items: center; gap: var(--space-5); margin-bottom: 14px; font-size: var(--text-title); line-height: var(--leading-title); }
+/* The builder chip moves focus here (#44): no ring on a title, and it scrolls clear of the sticky top bar
+   (phone: one row + the hanging tag; tablet: the bar wraps to two rows; desktop: one row). */
+.place-panel h2 { scroll-margin-top: calc(var(--control-h) + 2 * var(--space-2) + var(--builder-tag-h) + var(--space-4)); }
+.place-panel h2:focus { outline: none; }
+@media (min-width: 760px) { .place-panel h2 { scroll-margin-top: calc(2 * var(--control-h-primary) + 3 * var(--space-5) + var(--space-4)); } }
+@media (min-width: 1200px) { .place-panel h2 { scroll-margin-top: calc(var(--control-h-primary) + 3 * var(--space-5)); } }
 /* The UI font, as on the rail: the display font's tall ascent set the emoji ~3px high in its circle (KC #35). */
 .place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; font-family: var(--font-ui); }
 @media (min-width: 1200px) {
@@ -689,6 +752,7 @@ button.callout-go:hover:not(:disabled) { background: var(--color-accent); filter
 /* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: overlays
    are portalled to <body>. */
 button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+button.builder.free:focus-visible { box-shadow: var(--focus-ring); }
 
 /* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
 .plant-art { display: block; width: 1em; height: 1em; }

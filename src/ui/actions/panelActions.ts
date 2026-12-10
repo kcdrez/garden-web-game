@@ -5,14 +5,17 @@ import { sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
 import { savePlace } from '../../storage';
 import { researchCallout } from './nudges';
+import type { Place } from '../uiState';
 import type { ActionContext, PanelActions } from './types';
 
+/** Show a place's panel (remembered). Dropping a requirement link's glow makes it play once per tap, not on return (KC #34). */
+export function goToPlace(patchUi: ActionContext['patchUi'], place: Place): void {
+  savePlace(place);
+  patchUi({ place, glow: null });
+}
+
 export function panelActions({ ui, apply, patchUi, nudge }: ActionContext): PanelActions {
-  /** Going to another place drops a requirement link's glow, so it plays once per tap, not on return (KC #34). */
-  const setPlace: PanelActions['setPlace'] = (place) => {
-    savePlace(place);
-    patchUi({ place, glow: null });
-  };
+  const setPlace: PanelActions['setPlace'] = (place) => goToPlace(patchUi, place);
   const showResearch: PanelActions['showResearch'] = (id) => {
     savePlace('research');
     patchUi({ place: 'research', glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });

@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { buildHive } from '../../game/hive';
+import { unlockPlot } from '../../game/plotUnlocks';
+import { HIVE } from '../../game/content';
+import { newGame } from '../../game/state';
+import { ok, rich, T0 } from '../../game/testing';
+import { upgradeWell } from '../../game/well';
+import { builderFreeInMs, builderJob, builderTarget } from './builder';
+
+const fresh = () => rich(newGame(T0));
+const hiveReady = () => ({ ...fresh(), harvested: { ...fresh().harvested, [HIVE.unlockAfterHarvesting]: 1 } });
+
+describe('the builder chip (#44)', () => {
+  it('is free with nothing building, and opens the Well', () => {
+    const s = fresh();
+    expect(builderJob(s, T0)).toEqual({ kind: 'free' });
+    expect(builderFreeInMs(s, T0)).toBeNull();
+    expect(builderTarget(s, T0)).toEqual({ at: 'place', place: 'well' });
+  });
+
+  it('opens the Hive when free and the hive is ready to build', () => {
+    expect(builderTarget(hiveReady(), T0)).toEqual({ at: 'place', place: 'bees' });
+  });
+
+  it('is busy on the well upgrade, and opens the Well', () => {
+    const s = ok(upgradeWell(fresh(), T0));
+    const job = builderJob(s, T0 + 1000);
+    expect(job.kind).toBe('well');
+    expect(builderFreeInMs(s, T0 + 1000)).toBe(job.kind === 'free' ? null : job.remainingMs);
+    expect(builderTarget(s, T0 + 1000)).toEqual({ at: 'place', place: 'well' });
+  });
+
+  it('is busy on the hive, and opens the Hive', () => {
+    const s = ok(buildHive(hiveReady(), T0));
+    expect(builderJob(s, T0).kind).toBe('hive');
+    expect(builderTarget(s, T0)).toEqual({ at: 'place', place: 'bees' });
+  });
+
+  it('is busy clearing a plot, and points at that plot', () => {
+    const s = ok(unlockPlot(fresh(), T0));
+    const job = builderJob(s, T0);
+    expect(job.kind).toBe('plot');
+    expect(builderTarget(s, T0)).toEqual({ at: 'plot', index: s.plotBuild!.index });
+  });
+
+  it('is free again once the build is done', () => {
+    const s = ok(upgradeWell(fresh(), T0));
+    expect(builderJob(s, T0 + 1000 * 24 * 3600 * 365).kind).toBe('free');
+  });
+});

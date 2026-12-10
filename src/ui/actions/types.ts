@@ -2,6 +2,7 @@ import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../g
 import type { HarvestUse } from '../../game/harvest';
 import type { GameState, Result } from '../../game/state';
 import type { Nudge } from '../callout/useNudge';
+import type { BuilderTarget } from '../common/builder';
 import type { Resource } from '../header/labels';
 import type { ToastAnchor } from '../toastPlacement';
 import type { Place, Selection, UiState } from '../uiState';
@@ -27,7 +28,7 @@ export interface ActionContext {
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions;
+export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions;
 
 export interface GardenActions {
   /** Pick a seed, even one you can't get yet (D36: its seed card says what's short). */
@@ -82,6 +83,11 @@ export interface PanelActions {
   showResearch(id: ResearchId): void;
   /** Something research opens was tapped: say which level, with a shortcut to the Almanac. */
   explainResearch(id: ResearchId, at: Element): void;
+}
+
+export interface BuilderActions {
+  /** The builder chip (#44): open the place being built (or to build), or bring the plot being cleared into view. */
+  openBuilderTarget(target: BuilderTarget): void;
 }
 
 export interface NameActions {

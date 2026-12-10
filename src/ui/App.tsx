@@ -11,8 +11,10 @@ import { panelActions } from './actions/panelActions';
 import { potActions } from './actions/potActions';
 import { detailsActions } from './actions/detailsActions';
 import { nameActions } from './actions/nameActions';
+import { builderActions } from './actions/builderActions';
 import { startingUi, type UiState } from './uiState';
 import { DevPanel } from './dev/DevPanel';
+import { BuilderChip } from './header/BuilderChip';
 import { GardenName } from './header/GardenName';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
@@ -42,6 +44,7 @@ export function App() {
   const ctx: ActionContext = { game, ui, pace, apply, patchUi, nudge: nudge.nudge, pulse: nudge.pulseResource };
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx),
+    ...builderActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {
@@ -60,6 +63,7 @@ export function App() {
       <header className="top">
         <GardenName name={s.gardenName} actions={actions} />
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} />
+        <BuilderChip s={s} now={now} onOpen={actions.openBuilderTarget} />
       </header>
 
       <main>

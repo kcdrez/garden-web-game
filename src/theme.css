@@ -91,6 +91,10 @@
   --icon-place: 52px;
   --icon-hero: 56px;
   --icon-chapter: 96px;
+  /* Builder chip (#44): phone tag sizes; the 760px+ block below has the chip's. */
+  --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 13px;
+  --builder-tag-h: 34px;    /* the phone tag hanging from the top bar */
+  --builder-tag-clear: 12px; /* extra scene padding on phones, so the tag hangs over grass */
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;
@@ -170,6 +174,17 @@
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;
   --bob-height: 3px;
+  /* Builder hammer taps (#44): one tap, played --builder-taps times when a build starts or the page opens. */
+  --dur-builder-tap: 1.2s;
+  --builder-taps: 4;
+  --builder-tap-windup: 30deg;
+  --builder-tap-strike: -15deg;
+  --builder-tap-dip: 2px;
+}
+
+/* Tablet and desktop (760px+): the builder chip sits in the top bar at full size. */
+@media (min-width: 760px) {
+  :root { --icon-builder: 40px; --icon-builder-glyph: 32px; --icon-builder-badge: 18px; }
 }
 
 /* Desktop (R2, from 1200px): Scale 2 at full size. The tile shrinks to fit a shorter or narrower

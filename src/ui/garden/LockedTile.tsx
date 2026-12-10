@@ -16,16 +16,19 @@ export function LockedTile(props: TileProps) {
   const plotBuild = plotBuildStatus(s, now);
   if (plotBuild.kind === 'building') {
     if (plotBuild.index !== index) return <LaterTile t={t} />;
-    return <BuildingTile t={t} progress={plotBuild.progress} remainingMs={plotBuild.remainingMs} />;
+    return <BuildingTile t={t} index={index} progress={plotBuild.progress} remainingMs={plotBuild.remainingMs} />;
   }
   if (plotBuild.next === null) return <NeedsResearchTile t={t} research={plotBuild.needsResearch ?? 'soil2'} onTap={actions.explainResearch} />;
   // D37: every plot to clear opens its details first (a build spends coins and the builder, and can't be undone).
   return <ClearTile {...props} cost={plotBuild.next.cost} buildMs={plotBuild.next.buildMs} />;
 }
 
-/** The plot being built: 🛠️ and its progress (bar and time share one status line, like a growing plot). */
-const BuildingTile = ({ t, progress, remainingMs }: { t: string; progress: number; remainingMs: number }) => (
-  <div className={`plot locked${t}`}>
+/**
+ * The plot being built: 🛠️ and its progress (bar and time share one status line, like a growing plot).
+ * Focusable from script only, so the builder chip can bring it into view (#44).
+ */
+const BuildingTile = ({ t, index, progress, remainingMs }: { t: string; index: number; progress: number; remainingMs: number }) => (
+  <div className={`plot locked${t}`} data-plot={index} tabIndex={-1}>
     <span className="plot-icon">🛠️</span>
     <span className="plot-line"><Bar progress={progress} /><span className="plot-time">{formatDuration(remainingMs)}</span></span>
   </div>

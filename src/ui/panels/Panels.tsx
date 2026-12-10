@@ -19,7 +19,7 @@ export function Panels(props: ViewProps) {
     <aside className="places">
       <PlaceRail places={places} shown={place.id} actions={actions} />
       <section className="place-panel" aria-label={place.name}>
-        <h2><span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>{place.name}</h2>
+        <h2 tabIndex={-1}><span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>{place.name}</h2>
         {place.open ? <Body {...props} /> : <p className="unlock-hint">{lockedPlaceHint(hiveStatus(s, now))}</p>}
       </section>
     </aside>
