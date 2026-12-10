@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { BPLUS_PACE_CHOICES, type BPlusPace, type BPlusTimer } from '../../game/content';
 import { getSpeed, setSpeed, skip } from '../../clock';
 import { loadDevOpen, saveDevOpen } from '../../storage';
+import { JumpRow } from './JumpRow';
+import type { Preset } from './presets';
 import { ResetDialog } from './ResetDialog';
 
 const SPEEDS = [1, 60, 600];
@@ -16,12 +18,13 @@ type DevProps = {
   onPace(pace: BPlusPace): void;
   onGive(gift: DevGift): void;
   onReset(): void;
+  onJump(preset: Preset): void;
   /** The game clock moved (speed or skip): redraw now. */
   onClock(): void;
 };
 
-/** The dev widget (bottom corner): clock speed and skips, B+ test pace, give, reset. */
-export function DevPanel({ pace, onPace, onGive, onReset, onClock }: DevProps) {
+/** The dev widget (bottom corner): clock speed and skips, B+ test pace, give, jump to a preset, reset. */
+export function DevPanel({ pace, onPace, onGive, onReset, onJump, onClock }: DevProps) {
   const [open, setOpen] = useState(loadDevOpen);
   const [speed, setSpeedUi] = useState(getSpeed);
   const toggle = () => {
@@ -33,9 +36,13 @@ export function DevPanel({ pace, onPace, onGive, onReset, onClock }: DevProps) {
     setSpeedUi(getSpeed());
     onClock();
   };
-  // A reset restarts the clock at 1×.
+  // A reset or a jump restarts the clock at 1×.
   const reset = () => {
     onReset();
+    setSpeedUi(getSpeed());
+  };
+  const jump = (preset: Preset) => {
+    onJump(preset);
     setSpeedUi(getSpeed());
   };
   return (
@@ -46,6 +53,7 @@ export function DevPanel({ pace, onPace, onGive, onReset, onClock }: DevProps) {
           <SkipRow onClock={onClock} />
           {PACE_TIMERS.map(([timer, label]) => <PaceRow key={timer} timer={timer} label={label} pace={pace} onPace={onPace} />)}
           <GiveRow onGive={onGive} />
+          <JumpRow onJump={jump} />
         </>
       )}
       <div className="dev-foot">

@@ -67,15 +67,20 @@ export function useGame(say: Say, sayUndo: SayUndo) {
   const give = ({ coins = 0, honey = 0, notes = 0 }: DevGift) =>
     change({ ...game, coins: game.coins + coins, honey: game.honey + honey, notes: game.notes + notes });
 
-  /** Dev: erase the save and start over (the Reset dialog asked first). */
-  const reset = () => {
-    clearGame();
+  /** Dev: replace the save with `build`'s game, on a fresh 1× clock (Reset, Jump to; a dialog asked first). */
+  const replace = (build: (now: number) => GameState) => {
     resetClock();
     const t = gameNow();
     changes.current++;
-    setGame(loadGame(t));
+    keep(build(t));
     setNow(t);
   };
 
-  return { game, s, now, apply, mark, give, reset, tick: () => setNow(gameNow()) };
+  /** Dev: erase the save and start over. */
+  const reset = () => {
+    clearGame();
+    replace(loadGame);
+  };
+
+  return { game, s, now, apply, mark, give, reset, replace, tick: () => setNow(gameNow()) };
 }

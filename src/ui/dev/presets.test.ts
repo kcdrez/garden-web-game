@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+import { BPLUS_PACE, LINE_SEEDS, type BPlusPace } from '../../game/content';
+import { friendStage } from '../../game/friends';
+import { motherGiftStatus } from '../../game/mothers';
+import { migrateSave } from '../../game/migrate';
+import { tileStatus } from '../../game/plots';
+import { hasResearched } from '../../game/research';
+import { settle } from '../../game/settle';
+import type { GameState } from '../../game/state';
+import { tutorialDone } from '../../game/tutorial';
+import { waterAt } from '../../game/well';
+import { motherStatesAt } from '../../game/wellMothers';
+import { pouchOf, seedTake } from '../../game/lineSeeds';
+import { buildPreset, PRESETS, type PresetId } from './presets';
+
+const NOW = 1_800_000_000_000;
+/** Every B+ timer at design time (the slowest dev pace). */
+const SLOW: BPlusPace = { friendStages: 1, gifts: 1, pairing: 1, motherUpkeep: 1 };
+const seeded = () => {
+  let x = 0.37;
+  return () => (x = (x * 9301 + 0.49297) % 1);
+};
+const build = (id: PresetId, pace: BPlusPace = BPLUS_PACE): GameState =>
+  buildPreset(PRESETS.find((p) => p.id === id)!, NOW, pace, seeded());
+const friends = (s: GameState) => s.plots.filter((p) => p?.friend);
+const ready = (s: GameState) => s.plots.filter((_, i) => tileStatus(s, i, NOW).kind === 'ready');
+
+describe('dev presets (D87): played with the real rules, ending now', () => {
+  for (const pace of [BPLUS_PACE, SLOW]) {
+    for (const { id } of PRESETS) {
+      it(`${id} at friend stages ÷${pace.friendStages}: settled at now, and loads as a save`, () => {
+        const s = build(id, pace);
+        expect(settle(s, NOW)).toBe(s);
+        expect(migrateSave(JSON.parse(JSON.stringify(s)))).toEqual(s);
+      });
+    }
+  }
+
+  it('After tutorial: the first pumpkin in, its gift given, two plots, about 100 🪙 and half a well', () => {
+    const s = build('afterTutorial');
+    expect(tutorialDone(s)).toBe(true);
+    expect(s.seeds.sunflower).toBe(1);
+    expect(s.owned.filter(Boolean)).toHaveLength(2);
+    expect(s.coins).toBeGreaterThanOrEqual(90);
+    expect(waterAt(s, NOW).amount).toBeGreaterThanOrEqual(80);
+  });
+
+  it('Hive + Almanac: the Hive built with a flower brewing, Soil 1 done, Let it stay on a ready radish, honey and notes', () => {
+    const s = build('hiveAlmanac');
+    expect(s.hive.built).toBe(true);
+    expect(s.hive.queue).toEqual(['sunflower']);
+    expect(hasResearched(s, 'soil1')).toBe(true);
+    expect(ready(s).map((p) => p!.plant)).toEqual(['radish']);
+    expect(s.honey).toBeGreaterThan(0);
+    expect(s.notes).toBeGreaterThan(0);
+  });
+
+  it('Kept friend: one named friend, Grown (a stage short of rooting), and a ready crop', () => {
+    const s = build('keptFriend');
+    const [plot] = friends(s);
+    expect(friends(s)).toHaveLength(1);
+    expect(plot!.friend!.name).not.toBe('');
+    expect(friendStage(plot!, plot!.friend!, NOW).kind).toBe('grown');
+    expect(ready(s).some((p) => !p!.friend)).toBe(true);
+  });
+
+  it('First rooted: one rooted plant, no friend left on the bed, their gift on the way', () => {
+    const s = build('firstRooted');
+    expect(s.mothers).toHaveLength(1);
+    expect(friends(s)).toHaveLength(0);
+    expect(motherGiftStatus(s, s.mothers![0], NOW).kind).toBe('ripening');
+  });
+
+  for (const pace of [BPLUS_PACE, SLOW]) {
+    it(`Meadow (mixed) at ÷${pace.gifts}: awake, napping and resting, one ripe gift on a pouch at 4 of 5 (split take)`, () => {
+      const s = build('meadowMixed', pace);
+      expect(new Set(motherStatesAt(s, NOW))).toEqual(new Set(['drinking', 'napping', 'resting']));
+      const ripe = s.mothers!.filter((m) => motherGiftStatus(s, m, NOW).kind === 'ripe');
+      expect(ripe).toHaveLength(1);
+      expect(pouchOf(ripe[0])).toBe(LINE_SEEDS.pouch - 1);
+      expect(seedTake(s, ripe[0], NOW)!.kept).not.toBeNull();
+    });
+  }
+});

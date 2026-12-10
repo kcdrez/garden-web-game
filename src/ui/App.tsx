@@ -20,6 +20,7 @@ import { isDesktop } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
 import { usePlaceForWidth } from './panels/usePlaceForWidth';
 import { DevPanel } from './dev/DevPanel';
+import { devActions } from './dev/devActions';
 import { BuilderChip } from './header/BuilderChip';
 import { GardenName } from './header/GardenName';
 import { ResourceBar } from './header/ResourceBar';
@@ -32,7 +33,7 @@ import { useToast } from './useToast';
 
 export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
-  const { game, s, now, apply, mark, give, reset, tick } = useGame(say, sayUndo);
+  const { game, s, now, apply, mark, give, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), loadPlace())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
@@ -61,12 +62,7 @@ export function App() {
     setPace(p);
     savePace(p);
   };
-  const startOver = () => {
-    reset();
-    splash.forget();
-    patchUi({ selectedSeed: 'radish', selectedLine: null, lastHerb: null, selected: null });
-    say('Fresh garden!');
-  };
+  const dev = devActions({ pace, reset, replace, patchUi, say, forgetSplash: splash.forget });
 
   return (
     <>
@@ -81,7 +77,7 @@ export function App() {
         <Panels s={s} now={now} ui={ui} actions={actions} />
       </main>
 
-      <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={startOver} onClock={tick} />
+      <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={dev.startOver} onJump={dev.jumpTo} onClock={tick} />
       <Toast toast={toast} onDismiss={dismiss} />
       <Callout shown={nudge.shown} onClose={nudge.hide} onHold={nudge.hold} />
     </>
