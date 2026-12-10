@@ -2,6 +2,7 @@ import type { GameState } from '../../game/state';
 import { waterAt, wellBatch } from '../../game/well';
 import { nextBatchText, waterCallout } from './labels';
 import type { CalloutInfo } from '../callout/useCallout';
+import { WaterLine } from './WaterLine';
 
 type WaterItemProps = {
   s: GameState; now: number; splashing: boolean; pulse: number | null;
@@ -16,6 +17,7 @@ export function WaterItem({ s, now, splashing, pulse, onTap, onGoWell }: WaterIt
   const batch = wellBatch(s);
   const amount = Math.floor(w.amount);
   const progress = w.nextInMs === null ? 1 : 1 - w.nextInMs / batch.everyMs;
+  const dueAt = w.nextInMs === null ? null : now + w.nextInMs;
   const cls = `res water${splashing ? ' splash' : ''}${pulse ? ' pulse' : ''}`;
   const callout = () => waterCallout(amount, w.capacity, w.nextInMs, batch.amount, onGoWell);
   return (
@@ -25,7 +27,7 @@ export function WaterItem({ s, now, splashing, pulse, onTap, onGoWell }: WaterIt
       <span className="res-num">{amount}<span className="res-of"> / {w.capacity}</span></span>
       <small className="res-word">
         {nextBatchText(w.nextInMs, batch.amount)}
-        <span className="res-line"><i style={{ width: `${(progress * 100).toFixed(1)}%` }} /></span>
+        <WaterLine progress={progress} dueAt={dueAt} />
       </small>
     </button>
   );

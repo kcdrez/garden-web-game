@@ -1,15 +1,15 @@
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { BOXES_MAX, boxesStatus, startBoxes } from './boxes';
 import { BEES_OPENS_AFTER, BOXES_LEVELS, PLANT_IDS, RESEARCH } from './content';
 import { hiveCapacity } from './hive';
 import { settle } from './settle';
 import { newGame, type GameState } from './state';
-import { T0, ok, pastTutorial, rich, toBees } from './testing';
+import { T0, boxesGateMet, ok, pastTutorial, rich, toBees } from './testing';
 import { upgradeWell } from './well';
 
 const MIN = 60_000;
 const builtHive = (s: GameState): GameState => ({ ...s, hive: { ...s.hive, unlocked: true, built: true } });
-const fresh = () => rich(builtHive(pastTutorial(newGame(T0))));
+const fresh = () => boxesGateMet(rich(builtHive(pastTutorial(newGame(T0)))));
 const atLevel = (boxes: number) => ({ ...fresh(), hive: { ...fresh().hive, boxes } });
 
 describe('📦 Boxes', () => {
@@ -31,16 +31,20 @@ describe('📦 Boxes', () => {
     expect(startBoxes(unbuilt, T0).ok).toBe(false);
   });
 
-  it("the gate hook (D166): today it waits for nothing past the Hive; a pick there closes it until that level is learned", () => {
-    expect(BEES_OPENS_AFTER).toEqual({ busyWings: [], richComb: [], boxes: [] });
-    expect([RESEARCH.busyWings1.after, RESEARCH.richComb1.after]).toEqual([[], []]);
-    BEES_OPENS_AFTER.boxes = ['soil2'];
-    onTestFinished(() => { BEES_OPENS_AFTER.boxes = []; });
-    expect(boxesStatus(fresh(), T0).kind).toBe('closed');
-    expect(startBoxes(fresh(), T0)).toEqual({ ok: false, error: 'Study 🌱 Soil 2 first' });
-    const learned = { ...fresh(), research: { done: ['soil2' as const], current: null } };
-    expect(boxesStatus(learned, T0).kind).toBe('idle');
-    expect(boxesStatus(atLevel(1), T0).kind).toBe('idle'); // an old save's boxes stay open
+  it("D171's gates: Busy wings with the Hive, Boxes after Soil 3 and Water 2, Rich comb after Soil 4", () => {
+    expect(BEES_OPENS_AFTER).toEqual({ busyWings: [], boxes: ['soil3', 'water2'], richComb: ['soil4'] });
+    expect([RESEARCH.busyWings1.after, RESEARCH.richComb1.after]).toEqual([[], ['soil4']]);
+  });
+
+  it('is locked on a built Hive until both gate levels are learned, naming the ones still to learn', () => {
+    const hive = rich(builtHive(pastTutorial(newGame(T0))));
+    expect(boxesStatus(hive, T0)).toEqual({ kind: 'locked', needs: ['soil3', 'water2'] });
+    expect(startBoxes(hive, T0)).toEqual({ ok: false, error: 'Study 🌱 Soil 3 and 💧 Water 2 first' });
+    const soil3 = { ...hive, research: { done: ['soil3' as const], current: null } };
+    expect(boxesStatus(soil3, T0)).toEqual({ kind: 'locked', needs: ['water2'] });
+    expect(boxesStatus(fresh(), T0).kind).toBe('idle');
+    const oldSave = { ...hive, hive: { ...hive.hive, boxes: 1 } };
+    expect(boxesStatus(oldSave, T0).kind).toBe('idle'); // an old save's boxes stay open
   });
 
   it('costs coins and books the builder; capacity rises only when the build finishes', () => {

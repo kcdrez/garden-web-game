@@ -77,7 +77,7 @@ describe('a blocked study tap always nudges (D144 item 1)', () => {
 
   it('locked: a callout names the level it needs, with a shortcut that opens it', () => {
     const blocked = studyBlocked(fresh, RESEARCH.herbs1, 'locked', null, goTo)!;
-    expect(blocked.why).toMatchObject({ title: 'Needs 🌱 Soil 2', go: { label: 'Soil 2 ›' } });
+    expect(blocked.why).toMatchObject({ title: 'Needs', level: 'soil2', go: { label: 'Soil 2 ›' } });
     blocked.why!.go!.onGo();
     expect(goTo).toHaveBeenCalledWith('soil2');
   });

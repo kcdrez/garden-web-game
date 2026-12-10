@@ -1,7 +1,8 @@
-// The "More …" sign at the end of a seed tab (D164, amends D163): which tabs have one, and the one next seed-track kind
-// its card names. Pure rules: no browser code.
+// The "More …" sign at the end of a seed tab (D164, amends D163): which tabs have one, and the next seeds it names
+// (the next coin seed, D173, and the next seed-track kind). Pure rules: no browser code.
 
 import { PLANT_IDS, PLANTS, RELATIVES, SEEDING_GIVES, SIGN_KINDS, isHybrid, offeredChild, type PlantId, type PlantKind } from './content';
+import { nextSeedIn } from './seedReveal';
 import { tabKind, type SeedTab } from './seedTabs';
 import type { GameState } from './state';
 
@@ -41,3 +42,13 @@ export function nextRelative(s: GameState, kind: PlantKind): PlantId | null {
   }
   return null;
 }
+
+/** A coin seed of this kind you haven't met yet: while there is one, more of the kind still come from coins. */
+export const coinSeedsLeft = (s: GameState, kind: PlantKind): boolean =>
+  PLANT_IDS.some((id) => PLANTS[id].kind === kind && PLANTS[id].unlock === 'start' && !s.seedsSeen.includes(id));
+
+/**
+ * The seed a sign's face shows, or null: the next coin seed when it's this kind (it took over the dimmed packet, D173
+ * item 1, phase-4 spec §5), else the kind birds bring next (D163). The nearer goal wins.
+ */
+export const signNextSeed = (s: GameState, kind: PlantKind): PlantId | null => nextSeedIn(s, kind) ?? nextRelative(s, kind);

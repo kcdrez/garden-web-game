@@ -2,8 +2,10 @@ import { PLANTS, TUTORIAL, type ChapterId, type PlantId } from '../game/content'
 import { cornerTiles } from '../game/corners';
 import { pouchOf } from '../game/lineSeeds';
 import { seenSeeds } from '../game/seedReveal';
-import { tabOf, type SeedTab } from '../game/seedTabs';
+import { signKind } from '../game/seedSigns';
+import { seenTabs, tabOf, type SeedTab } from '../game/seedTabs';
 import type { GameState } from '../game/state';
+import { trayTab } from './garden/labels';
 
 /** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
 export type Place = 'seeds' | 'well' | 'mothers' | 'bees' | 'research';
@@ -68,6 +70,13 @@ export const patched = (u: UiState, p: Partial<UiState>): UiState =>
  */
 export const placePatch = (desktop: boolean, from: Place, to: Place): Partial<UiState> =>
   desktop || from === to ? { place: to, glow: null } : { place: to, glow: null, selected: null, placing: null };
+
+/**
+ * The tray's sign is on and the open tab still has one (D164): its card shows in the seed card's slot, the pick loses its
+ * green, and an empty plot's tap turns the sign off instead of planting (D173 item 2).
+ */
+export const signShowing = (s: GameState, ui: Pick<UiState, 'signOn' | 'kind'>): boolean =>
+  ui.signOn && signKind(s, trayTab(ui.kind, seenTabs(s))) !== null;
 
 /** A seed in your hand: its tab, and the seed picked (not a line). */
 export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: tabOf(seed), selectedSeed: seed, picked: null });

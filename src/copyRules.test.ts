@@ -103,3 +103,13 @@ describe('copy rules for errors and toasts (§4a)', () => {
     expect(copyBreak('Not enough Coins')).toBeNull();
   });
 });
+
+describe('the chapter mark (D170 item 6, phase-4 spec §2, D173 item 3)', () => {
+  // `researchName` is the emoji and title as plain text: on screen a bare 💧 reads as water. Every line that names a level
+  // draws the chapter mark instead. Exempt: the dev panel's Learn row, and for now the rules' error toasts (spec places
+  // 9–15, next session), which live in src/game, not src/ui.
+  it('researchName reaches no screen', () => {
+    const users = Object.entries(UI).filter(([path, code]) => !path.startsWith('./ui/dev/') && /\bresearchName\b/.test(code));
+    expect(users.map(([path]) => path)).toEqual([]);
+  });
+});

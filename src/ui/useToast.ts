@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ResearchId } from '../game/content';
 import type { ToastAnchor } from './toastPlacement';
 
 /** A kept plant speaking in a toast (D50, putting down roots): their face, their line, and what screen readers hear. */
@@ -7,9 +8,10 @@ export type ToastVoice = { face: string; line: string; said: string };
 /**
  * What a message says: plain words, or plain words under a kept plant's line (the voice toast). `guide`: it's the
  * master gardener's word (tutorial), with no timer. `anchor`: on phones it sits at that plot (toast placement B).
- * `keep`: the drawn keep heart leads it (D151 item 1a; an emoji can't say it).
+ * `keep`: the drawn keep heart leads it (D151 item 1a; an emoji can't say it). `level`: it ends with an Almanac level,
+ * drawn with its chapter mark (phase-4 spec §2).
  */
-export type Message = string | { text: string; voice?: ToastVoice; guide?: true; anchor?: ToastAnchor; keep?: true };
+export type Message = string | { text: string; voice?: ToastVoice; guide?: true; anchor?: ToastAnchor; keep?: true; level?: ResearchId };
 
 /**
  * A message at the bottom; `undo` adds an Undo button that puts things back. `anchor`: the plot or
@@ -17,6 +19,7 @@ export type Message = string | { text: string; voice?: ToastVoice; guide?: true;
  */
 export type Toast = {
   text: string; kind: 'ok' | 'error'; id: number; undo?: () => void; anchor?: ToastAnchor; voice?: ToastVoice; guide?: true; keep?: true;
+  level?: ResearchId;
   /** It's going (its time is up, or it was dismissed): it fades out. */
   closed?: true;
 };
@@ -24,7 +27,7 @@ export type Say = (message: Message, kind?: Toast['kind']) => void;
 export type SayUndo = (message: Message, undo: () => void, anchor: ToastAnchor) => void;
 
 /** A message's words and voice, ready for a toast. */
-const parts = (m: Message): Pick<Toast, 'text' | 'voice' | 'guide' | 'anchor' | 'keep'> => (typeof m === 'string' ? { text: m } : m);
+const parts = (m: Message): Pick<Toast, 'text' | 'voice' | 'guide' | 'anchor' | 'keep' | 'level'> => (typeof m === 'string' ? { text: m } : m);
 
 /**
  * The latest message, `say` to show one, `sayUndo` for one with Undo, and `dismiss` to let it go. Any new

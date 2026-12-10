@@ -1,7 +1,7 @@
 // Words on the researcher chip (#67, #35 option A; spec design/ui/2026-12-11-researcher-chip.md).
 // [PLACEHOLDER: researcher words until the identity is decided (#35; leaning master gardener)]
 
-import { researchName, researchTitle } from '../../game/content';
+import { researchTitle } from '../../game/content';
 import type { ResearchView } from '../../game/research';
 import { formatDuration, formatShortDuration } from '../format';
 import { spokenDuration } from '../garden/recipe';
@@ -14,7 +14,8 @@ export function researcherWords(current: ResearchView['current']): HelperWords {
   }
   const time = formatDuration(current.remainingMs);
   return {
-    title: `Studying ${researchName(current.id)}`,
+    title: 'Studying',
+    level: current.id,
     sub: `${time} left`,
     short: formatShortDuration(current.remainingMs),
     label: `Studying ${researchTitle(current.id)}, ${spokenDuration(current.remainingMs)} left.`,

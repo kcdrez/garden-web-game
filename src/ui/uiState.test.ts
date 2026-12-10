@@ -1,8 +1,10 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { cornerTiles } from '../game/corners';
 import { revealSeeds } from '../game/seedReveal';
-import { herbal, withHerbs } from '../game/testing';
-import { herbToPick, patched, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, startingUi } from './uiState';
+import { herbal, T0, withHerbs } from '../game/testing';
+import { newGame } from '../game/state';
+import { PLANT_IDS, PLANTS } from '../game/content';
+import { herbToPick, patched, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, signShowing, startingUi } from './uiState';
 
 describe('plots a pot would help, previewed (D151 item 6)', () => {
   const s = { ...herbal(), owned: herbal().owned.map(() => true) };
@@ -75,5 +77,14 @@ describe('the row-marker sign (D164)', () => {
     expect(patched(on, { picked: { from: 'line', index: 0 } }).signOn).toBe(false);
     expect(patched(on, { kind: 'flower' }).signOn).toBe(false);
     expect(patched(on, { signOn: false }).signOn).toBe(false);
+  });
+
+  it('shows (one green, an empty plot only turns it off, D173 item 2) only while the open tab still has a sign', () => {
+    const on = patched(startingUi('seeds'), { signOn: true });
+    const s = newGame(T0);
+    expect(signShowing(s, on)).toBe(true);
+    expect(signShowing(s, startingUi('seeds'))).toBe(false);
+    const everyVeggie = PLANT_IDS.filter((id) => PLANTS[id].kind === 'veggie');
+    expect(signShowing({ ...s, seedsSeen: everyVeggie }, on)).toBe(false); // every veggie met: the sign is gone
   });
 });

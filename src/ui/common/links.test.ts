@@ -11,7 +11,7 @@ describe('links in plain text (D40)', () => {
     expect(linkWords({ to: 'place', place: 'well' })).toEqual({ text: '🪣 Well', label: 'Go to Well' });
     expect(linkWords({ to: 'seed', plant: 'pumpkin' })).toEqual({ text: '🎃 Pumpkin', label: 'Go to pumpkin seeds' });
     expect(linkWords({ to: 'kind', kind: 'flower' })).toEqual({ text: 'flowers', label: 'Go to flower seeds' });
-    expect(linkWords({ to: 'research', id: 'soil2' })).toEqual({ text: '🌱 Soil 2', label: 'Go to Soil 2 in the Almanac' });
+    expect(linkWords({ to: 'research', id: 'soil2' })).toEqual({ text: 'Soil 2', label: 'Go to Soil 2 in the Almanac', mark: 'soil' });
   });
 
   it('a kind links only once its tab is there', () => {

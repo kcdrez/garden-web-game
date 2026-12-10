@@ -13,7 +13,7 @@ import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
 import { gameNow } from '../../clock';
 import { harvestGain } from '../garden/harvestGain';
 import { goneToSeedMessage } from '../garden/seedingLabels';
-import { activeLine, activeSeedling, giftPicked } from '../uiState';
+import { activeLine, activeSeedling, giftPicked, signShowing } from '../uiState';
 import { dugUpMessage, guideMessage, harvestMessage } from './messages';
 import { nudgeShortfall } from './shortNudge';
 import { atPlot } from '../toastPlacement';
@@ -47,12 +47,14 @@ export function gardenActions(ctx: ActionContext): GardenActions {
     if (apply((g, t) => plantSeedling(g, plot, index, t), '')) patchUi({ picked: null });
   };
   return {
-    // D36: any shown seed selects, even one you can't plant yet (the "next" seed too, #99); its seed card says what's short.
+    // D36: any shown seed selects, even one you can't plant yet; its seed card says what's short.
     selectSeed: (id) => patchUi({ selectedSeed: id, picked: null }),
     selectLine: (index) => patchUi({ picked: { from: 'line', index } }),
     toggleSign: () => patchUi({ signOn: !ui.signOn }),
     setKind: (tab) => patchUi({ kind: tab, selectedSeed: seedForTab(game, ui.selectedSeed, tab), picked: null }),
     plant: (plot, at) => {
+      // The sign is on (D173 item 2): this tap turns it off and shows the pick again; the next one plants.
+      if (signShowing(game, ui)) return patchUi({ signOn: false });
       const seedling = activeSeedling(game, ui);
       if (seedling !== null) return plantPickedSeedling(plot, seedling, at);
       const line = activeLine(game, ui);

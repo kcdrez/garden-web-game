@@ -29,7 +29,7 @@ describe('research', () => {
     expect(st.find((i) => i.id === 'busyWings1')!.status).toBe('done');
     expect(st.find((i) => i.id === 'busyWings2')!.status).toBe('available');
     expect(st.find((i) => i.id === 'busyWings3')!.status).toBe('locked');
-    expect(st.find((i) => i.id === 'richComb1')!.status).toBe('available'); // each knob starts open
+    expect(st.find((i) => i.id === 'richComb1')!.status).toBe('locked'); // Rich comb waits on Soil 4 (D171)
     expect(st.find((i) => i.id === 'soil1')!.status).toBe('available'); // every chapter starts open
     // Soil 2 costs notes too; Herbs 1 also needs Soil 2.
     const soil1: GameState = { ...honeyed(newGame(T0)), research: { done: ['soil1'], current: null } };
@@ -67,7 +67,10 @@ describe('research', () => {
 
   it('Rich comb counts for a flower the bees finish after it lands, not before (mid-queue)', () => {
     const queue = Array(Math.ceil(RESEARCH.richComb1.durationMs / SUN_MS) + 10).fill('sunflower');
-    const withHive: GameState = { ...honeyed(newGame(T0)), hive: { ...newGame(T0).hive, unlocked: true, built: true, queue, since: T0 } };
+    const withHive: GameState = {
+      ...honeyed(newGame(T0)), hive: { ...newGame(T0).hive, unlocked: true, built: true, queue, since: T0 },
+      research: { done: ['soil4'], current: null }, // its gate (D171)
+    };
     const s = ok(startResearch(withHive, 'richComb1', T0));
     const done = T0 + RESEARCH.richComb1.durationMs;
     const before = Math.floor(RESEARCH.richComb1.durationMs / SUN_MS) * SUN_HONEY;

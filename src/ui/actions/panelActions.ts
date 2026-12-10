@@ -1,4 +1,4 @@
-import { PLANTS, RESEARCH, researchName, type ChapterId, type ResearchId } from '../../game/content';
+import { PLANTS, RESEARCH, type ChapterId, type ResearchId } from '../../game/content';
 import { startBoxes } from '../../game/boxes';
 import { buildHive } from '../../game/hive';
 import { almanacOpen, startResearch } from '../../game/research';
@@ -75,7 +75,7 @@ export function panelActions(ctx: ActionContext): PanelActions {
   const setPlace: PanelActions['setPlace'] = (place) => goToPlace(ctx, place);
   return {
     returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name.toLowerCase()} seed`),
-    research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}`),
+    research: (id) => apply((g, t) => startResearch(g, id, t), { text: 'Studying', level: id }),
     buildHive: () => apply(buildHive, 'Building a beehive'),
     upgradeWell: () => apply(upgradeWell, 'Making the Well bigger'),
     buildBoxes: () => apply(startBoxes, 'Adding a box to the Hive'),

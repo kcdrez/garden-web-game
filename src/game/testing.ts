@@ -1,6 +1,6 @@
 // Test-only helpers shared by the rule tests (*.test.ts). Not imported by the game.
 
-import { BPLUS_PACE, GARDEN, HERBS, PLANTS, SEEDING_GIVES, WELL_LEVELS, type KnobId, type PlantDef, type PlantId, type ResearchId } from './content';
+import { BEES_OPENS_AFTER, BPLUS_PACE, GARDEN, HERBS, PLANTS, SEEDING_GIVES, WELL_LEVELS, type KnobId, type PlantDef, type PlantId, type ResearchId } from './content';
 import type { Rng } from './colour';
 import { letItStay } from './friends';
 import { changeMothers, type Mother } from './mothers';
@@ -39,6 +39,10 @@ export const seq = (...xs: number[]): Rng => {
 
 /** The same state past the tutorial (its first pumpkin harvested, D62): every starting seed and plot is open. */
 export const pastTutorial = (s: GameState): GameState => ({ ...s, harvested: { ...s.harvested, pumpkin: Math.max(1, s.harvested.pumpkin) } });
+
+/** The same state with 📦 Boxes' gate learned (D171: 🌱 Soil 3 and 💧 Water 2). */
+export const boxesGateMet = (s: GameState): GameState =>
+  ({ ...s, research: { ...s.research, done: [...s.research.done, ...BEES_OPENS_AFTER.boxes] } });
 
 /** The same state with plenty of coins. */
 export const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });

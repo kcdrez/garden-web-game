@@ -2,6 +2,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import type { ShownCallout } from './useCallout';
 import { IconText } from '../common/IconText';
+import { LevelText, levelWords } from '../common/LevelText';
 import { overlayPadding } from '../common/tabBarClearance';
 import { calloutSpoken } from './spoken';
 
@@ -17,7 +18,7 @@ type CalloutProps = { shown: ShownCallout | null; onClose(): void; onHold(held: 
 export function Callout({ shown, onClose, onHold }: CalloutProps) {
   const anchor = useRef<Element | null>(null);
   anchor.current = shown?.target ?? null;
-  const spoken = shown ? calloutSpoken(shown.title, shown.sub) : '';
+  const spoken = shown ? calloutSpoken(levelWords(shown.title, shown.level), shown.sub) : '';
   return (
     <>
       <div role="status" className="sr-only">{spoken}</div>
@@ -53,7 +54,7 @@ function CalloutCard({ shown, onClose, onHold }: CalloutProps & { shown: ShownCa
   return (
     <Popover.Content className="callout" side="bottom" sideOffset={10} collisionPadding={overlayPadding()}
       onOpenAutoFocus={keepFocus} onCloseAutoFocus={keepFocus} data-role="callout" {...holdHandlers}>
-      <span className="callout-text"><IconText text={shown.title} />{shown.sub && <small><IconText text={shown.sub} /></small>}</span>
+      <span className="callout-text"><LevelText text={shown.title} level={shown.level} />{shown.sub && <small><IconText text={shown.sub} /></small>}</span>
       {shown.go && <button className="callout-go" data-action="callout-go" onClick={go}>{shown.go.label}</button>}
       <Popover.Arrow className="callout-arrow" width={14} height={7} />
     </Popover.Content>

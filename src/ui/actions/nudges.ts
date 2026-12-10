@@ -1,7 +1,7 @@
 // Callout words for "not yet" taps (R2 #14/#15). Pure: amounts in, words out.
 // [PLACEHOLDER: sublines, until the UI designer's copy pass]
 
-import { researchName, researchTitle, type ResearchId } from '../../game/content';
+import { researchTitle, type ResearchId } from '../../game/content';
 import type { PlantShortfall } from '../../game/plots';
 import type { CalloutInfo } from '../callout/useCallout';
 import { formatDuration } from '../format';
@@ -30,10 +30,10 @@ export function shortfallCallout(short: PlantShortfall, batch: number, goWell: (
   }
 }
 
-/** Land or a level that research opens: `Opens with 🌱 Soil 2` and a shortcut to the Almanac. */
+/** Land or a level that research opens: `Opens with (🌱) Soil 2` (its chapter mark) and a shortcut to the Almanac. */
 export const researchCallout = (id: ResearchId, onGo: () => void): CalloutInfo =>
-  ({ title: `Opens with ${researchName(id)}`, sub: 'Study it in the Almanac', go: { label: 'Almanac ›', onGo } });
+  ({ title: 'Opens with', level: id, sub: 'Study it in the Almanac', go: { label: 'Almanac ›', onGo } });
 
-/** A tap on a level that waits on another chapter (Almanac shelf spec §4): `Needs 🌱 Soil 2`, with a shortcut to it. */
+/** A tap on a level that waits on another chapter (Almanac shelf spec §4): `Needs (🌱) Soil 2`, with a shortcut to it. */
 export const lockedLevelCallout = (id: ResearchId, onGo: () => void): CalloutInfo =>
-  ({ title: `Needs ${researchName(id)}`, go: { label: `${researchTitle(id)} ›`, onGo } });
+  ({ title: 'Needs', level: id, go: { label: `${researchTitle(id)} ›`, onGo } });

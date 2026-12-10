@@ -1,5 +1,5 @@
 import { PLANTS, type PlantKind } from '../../game/content';
-import { nextRelative, signKind } from '../../game/seedSigns';
+import { signKind } from '../../game/seedSigns';
 import { seenTabs } from '../../game/seedTabs';
 import { returnableSeeds } from '../../game/seeds';
 import { parentNames } from '../pairing/labels';
@@ -36,7 +36,7 @@ export function SeedInfo({ s, now, ui, actions }: ViewProps) {
 
 /** The tab's sign card (D164) in the seed card's slot. */
 const SignInfo = ({ s, kind, actions }: Pick<ViewProps, 's' | 'actions'> & { kind: PlantKind }) => (
-  <div className="seed-info-row"><KindSignCard s={s} kind={kind} next={nextRelative(s, kind)} actions={actions} /></div>
+  <div className="seed-info-row"><KindSignCard s={s} kind={kind} actions={actions} /></div>
 );
 
 /** A picked line seed's card: her face, "Pip's pumpkin", and her personality on what you get (no Return: it isn't from the shop). */

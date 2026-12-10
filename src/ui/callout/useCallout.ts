@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
+import type { ResearchId } from '../../game/content';
 import { calloutToken, tokenMs } from '../messageTimes';
 
 /** What a callout says: a short line, an optional subline, and an optional shortcut button. */
 export interface CalloutInfo {
   title: string;
+  /** An Almanac level the title ends with, drawn with its chapter mark (phase-4 spec §2). */
+  level?: ResearchId;
   sub?: string;
   go?: { label: string; onGo(): void };
 }

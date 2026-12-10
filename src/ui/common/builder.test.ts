@@ -5,7 +5,7 @@ import { unlockPlot } from '../../game/plotUnlocks';
 import { POT } from '../../game/content';
 import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
-import { herbal, ok, rich, T0, withHerbs } from '../../game/testing';
+import { boxesGateMet, herbal, ok, rich, T0, withHerbs } from '../../game/testing';
 import { upgradeWell } from '../../game/well';
 import { builderFreeInMs, builderJob, builderTarget } from './builder';
 
@@ -36,7 +36,7 @@ describe('the builder chip (#44)', () => {
   });
 
   it('is busy on 📦 Boxes (D131), and opens the Hive', () => {
-    const built = { ...fresh(), hive: { ...fresh().hive, unlocked: true, built: true } };
+    const built = boxesGateMet({ ...fresh(), hive: { ...fresh().hive, unlocked: true, built: true } });
     const s = ok(startBoxes(built, T0));
     expect(builderJob(s, T0 + 60_000)).toMatchObject({ kind: 'boxes', remainingMs: 9 * 60_000 });
     expect(builderTarget(s, T0)).toEqual({ at: 'place', place: 'bees' });

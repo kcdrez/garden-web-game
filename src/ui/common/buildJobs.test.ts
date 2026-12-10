@@ -2,7 +2,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import { GARDEN, POT } from '../../game/content';
 import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
-import { herbal, ok, pastTutorial, rich, T0, withHerbs } from '../../game/testing';
+import { boxesGateMet, herbal, ok, pastTutorial, rich, T0, withHerbs } from '../../game/testing';
 import { upgradeWell } from '../../game/well';
 import { buildJobs } from './buildJobs';
 
@@ -21,7 +21,7 @@ describe('"What to build" jobs (D45)', () => {
   });
 
   it("offers the Hive's next 📦 Boxes level in the Hive's place once it's built, not while one builds or at max", () => {
-    const built = { ...pastTutorial(fresh()), hive: { ...fresh().hive, unlocked: true, built: true } };
+    const built = boxesGateMet({ ...pastTutorial(fresh()), hive: { ...fresh().hive, unlocked: true, built: true } });
     expect(buildJobs(built, T0).map((j) => j.kind)).toEqual(['well', 'boxes', 'plot']);
     expect(buildJobs(built, T0)[1]).toEqual({ kind: 'boxes', cost: 60, buildMs: 10 * 60_000, holds: 6 });
     const building = { ...built, hive: { ...built.hive, boxesStartedAt: T0 } };

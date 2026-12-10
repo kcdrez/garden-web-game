@@ -1,8 +1,8 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
-import { hasSign, nextRelative } from './seedSigns';
+import { coinSeedsLeft, hasSign, nextRelative, signNextSeed } from './seedSigns';
 import { PLANT_IDS, PLANTS } from './content';
 import { newGame, type GameState } from './state';
-import { T0, withClover } from './testing';
+import { pastTutorial, T0, withClover } from './testing';
 
 const seen = (...ids: GameState['seedsSeen']): GameState => ({ ...newGame(T0), seedsSeen: ids });
 
@@ -44,5 +44,25 @@ describe('the More … sign (D164)', () => {
 
   it('a kind learned another way (an old save, D131) is never named', () => {
     expect(nextRelative(seen('sunflower', 'lavender'), 'flower')).toBeNull();
+  });
+});
+
+describe('the sign takes over the next coin seed (D173 item 1, phase-4 spec §5)', () => {
+  it('its face shows the next coin seed in its own kind only; else birds\' next', () => {
+    const s = pastTutorial(seen('radish', 'sunflower', 'carrot'));
+    expect(signNextSeed(s, 'veggie')).toBe('peas');
+    expect(signNextSeed(s, 'flower')).toBe('lavender');
+    expect(signNextSeed(s, 'fruit')).toBeNull();
+  });
+
+  it('the Fruits sign takes the strawberry when it is the next coin seed', () => {
+    const coinVeggies = PLANT_IDS.filter((id) => PLANTS[id].kind === 'veggie' && PLANTS[id].unlock === 'start');
+    expect(signNextSeed(pastTutorial(seen('sunflower', ...coinVeggies)), 'fruit')).toBe('strawberry');
+  });
+
+  it('knows when every coin seed of a kind is met', () => {
+    const coinVeggies = PLANT_IDS.filter((id) => PLANTS[id].kind === 'veggie' && PLANTS[id].unlock === 'start');
+    expect(coinSeedsLeft(seen(...coinVeggies.slice(1)), 'veggie')).toBe(true);
+    expect(coinSeedsLeft(seen(...coinVeggies), 'veggie')).toBe(false);
   });
 });

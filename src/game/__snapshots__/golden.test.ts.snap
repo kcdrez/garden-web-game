@@ -91,7 +91,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -359,7 +359,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -628,7 +628,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -893,7 +893,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -1162,7 +1162,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -1427,7 +1427,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -1696,7 +1696,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -1969,7 +1969,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -2240,7 +2240,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -2511,7 +2511,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -2780,7 +2780,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -3046,7 +3046,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -3312,7 +3312,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -3582,7 +3582,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -3852,7 +3852,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -4118,7 +4118,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -4388,7 +4388,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -4658,7 +4658,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -4928,7 +4928,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -5194,7 +5194,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -5460,7 +5460,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -5726,7 +5726,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -5992,7 +5992,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -6262,7 +6262,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -6528,7 +6528,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -6794,7 +6794,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -7064,7 +7064,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -7331,7 +7331,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -7599,7 +7599,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -7866,7 +7866,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -8140,7 +8140,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -8411,7 +8411,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -8682,7 +8682,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -8949,7 +8949,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -9224,7 +9224,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -9498,7 +9498,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -9772,7 +9772,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -10046,7 +10046,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -10320,7 +10320,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -10594,7 +10594,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -10867,7 +10867,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -11140,7 +11140,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",
@@ -11414,7 +11414,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
           },
           {
             "id": "richComb1",
-            "status": "available",
+            "status": "locked",
           },
           {
             "id": "richComb2",

@@ -4,14 +4,33 @@ import { count, freshGame, plant, playTutorial, plots, skip, tapReady } from './
 // Day 1 on a fresh save: the three-crop tutorial (brief 2026-12-10-tutorial), the gift, the bloom that opens the Hive,
 // the Hive and its first honey, and the save surviving a reload. The core loop: plant, wait, harvest, sell, buy.
 
-test('a fresh save starts with 1 coin, the radish, and the carrot as the next seed', async ({ page }) => {
+test('a fresh save starts with 1 coin, the radish, and the carrot as the next seed on the Veggies sign', async ({ page }) => {
   await freshGame(page);
   expect(await count(page, 'Coins')).toBe(1);
   await expect(page.locator('[data-action=select][aria-label^="Radish"]')).toBeVisible();
-  await expect(page.locator('[data-action=select][aria-label^="Carrot"]')).toHaveAttribute('aria-label', /need 4 more Coins/);
+  // D173 item 1 (phase-4 spec §5): no dimmed next packet; the next coin seed is on its kind's sign, its price a goal.
+  await expect(page.locator('[data-action=select][aria-label^="Carrot"]')).toHaveCount(0);
+  await expect(page.locator('[data-action=kind-sign]')).toHaveAttribute('aria-label', 'More veggies, next: carrot, 5 Coins');
   // Places that aren't open yet say so.
   await expect(page.locator('[data-action=tab]', { hasText: 'Hive' })).toContainText('opens later');
   await expect(page.locator('[data-action=tab]', { hasText: 'Almanac' })).toContainText('opens later');
+});
+
+test('one green at a time: the sign on drops the pick\'s green; an empty plot\'s tap turns it off, then plants (D173 item 2)', async ({ page }) => {
+  await freshGame(page);
+  const radish = page.locator('[data-action=select][aria-label^="Radish"]');
+  const sign = page.locator('[data-action=kind-sign]');
+  const empty = page.locator('.bed [data-action=plant]').first();
+  await expect(radish).toHaveAttribute('aria-pressed', 'true');
+  await sign.click();
+  await expect(sign).toHaveAttribute('aria-pressed', 'true');
+  await expect(radish).toHaveAttribute('aria-pressed', 'false');
+  await empty.click();
+  await expect(sign).toHaveAttribute('aria-pressed', 'false');
+  await expect(radish).toHaveAttribute('aria-pressed', 'true');
+  expect(await count(page, 'Coins')).toBe(1); // nothing planted
+  await empty.click();
+  await expect(plots(page).first()).toContainText('Radish');
 });
 
 test('radish: plant, wait, one tap sells for coins, and Undo is offered', async ({ page }) => {

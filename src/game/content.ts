@@ -473,13 +473,13 @@ export const BEE_KNOB_LEVELS: { cost: number; minutes: number; busyWings: number
 
 /**
  * The gate hook for 🐝 Bees (D166, brief part 1 item 3): the levels each knob's first level and 📦 Boxes wait for, on
- * top of the built Hive. [PLACEHOLDER: today's timing (nothing extra) until the game designer picks when each opens
- * (brief part 2 item 4); the pick goes in here, one line each, e.g. `boxes: ['soil3']`]
+ * top of the built Hive. D171 (option A′): Busy wings comes with the Hive; Boxes once 🫐 Soil 3 and 💧 Water 2 are both
+ * learned; Rich comb with 🍇 Soil 4.
  */
 export const BEES_OPENS_AFTER: Record<KnobId | 'boxes', ResearchId[]> = {
   busyWings: [],
-  richComb: [],
-  boxes: [],
+  boxes: ['soil3', 'water2'],
+  richComb: ['soil4'],
 };
 
 /** What a knob level does, in a few words (its `unlocks`). */

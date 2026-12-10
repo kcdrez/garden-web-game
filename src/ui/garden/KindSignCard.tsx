@@ -1,11 +1,13 @@
-import type { PlantId, PlantKind } from '../../game/content';
+import type { PlantKind } from '../../game/content';
+import { nextSeedIn } from '../../game/seedReveal';
+import { nextRelative } from '../../game/seedSigns';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { KIND_NAMES } from '../common/kinds';
 import { LinkedLine } from '../common/LinkedLine';
-import { howMoreText, nextLine, signTitle, type SignLine } from './signLabels';
+import { coinNextLine, howMoreText, nextLine, signTitle, type SignLine } from './signLabels';
 
-type KindSignCardProps = { s: GameState; kind: PlantKind; next: PlantId | null; actions: Pick<Actions, 'goTo'> };
+type KindSignCardProps = { s: GameState; kind: PlantKind; actions: Pick<Actions, 'goTo'> };
 
 /** A line of the card, its pieces side by side (the Next line has two links). */
 const SignText = ({ line, cls, actions }: { line: SignLine; cls: string; actions: Pick<Actions, 'goTo'> }) => (
@@ -13,15 +15,19 @@ const SignText = ({ line, cls, actions }: { line: SignLine; cls: string; actions
 );
 
 /**
- * The sign's card in the seed card's slot (D164, §8): the tab's icon and `More flowers`, then the `Next:` line when D163's
- * rule names one (Flowers only), then how more of the kind come, muted. Plain text with real links.
+ * The sign's card in the seed card's slot (D164, §8): the tab's icon and `More flowers`, then a `Next:` line for the next
+ * coin seed when it's this kind (D173, phase-4 spec §5) and one for the kind birds bring next (D163), then how more of the
+ * kind come, muted. Plain text with real links.
  */
-export function KindSignCard({ s, kind, next, actions }: KindSignCardProps) {
+export function KindSignCard({ s, kind, actions }: KindSignCardProps) {
+  const coin = nextSeedIn(s, kind);
+  const birds = nextRelative(s, kind);
   return (
     <div className="sign-card" data-role="sign-card">
       <span className="sign-card-title"><span aria-hidden="true">{KIND_NAMES[kind].emoji}</span>{signTitle(kind)}</span>
-      {next && <SignText line={nextLine(s, next)} cls="sign-card-next" actions={actions} />}
-      <SignText line={[howMoreText(kind)]} cls="sign-card-how" actions={actions} />
+      {coin && <SignText line={coinNextLine(s, coin)} cls="sign-card-next" actions={actions} />}
+      {birds && <SignText line={nextLine(s, birds)} cls="sign-card-next" actions={actions} />}
+      <SignText line={[howMoreText(s, kind)]} cls="sign-card-how" actions={actions} />
     </div>
   );
 }

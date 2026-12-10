@@ -1,7 +1,7 @@
 // 📦 Boxes (D29, D131): a Hive knob, built with the shared builder for coins. Each level the hive holds one more
 // flower. Pure rules: `now` comes in as an argument.
 
-import { BEES_OPENS_AFTER, BOXES_LEVELS, researchName } from './content';
+import { BEES_OPENS_AFTER, BOXES_LEVELS, researchName, type ResearchId } from './content';
 import type { GameState, Result } from './state';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { hiveCapacity } from './hive';
@@ -26,8 +26,8 @@ export function finishBoxes(s: GameState, now: number): GameState {
   return { ...s, hive: { ...s.hive, boxes: s.hive.boxes + 1, boxesStartedAt: null } };
 }
 
-/** The levels 📦 Boxes still waits for (its gate, BEES_OPENS_AFTER); none once a box is built or building. */
-function boxesWaitsFor(s: GameState) {
+/** The levels 📦 Boxes still waits for (its gate, BEES_OPENS_AFTER, D171); none once a box is built or building. */
+function boxesWaitsFor(s: GameState): ResearchId[] {
   if (s.hive.boxes > 0 || s.hive.boxesStartedAt !== null) return [];
   return BEES_OPENS_AFTER.boxes.filter((id) => !hasResearched(s, id));
 }
@@ -37,13 +37,19 @@ export const boxesOpen = (s: GameState): boolean => s.hive.built && boxesWaitsFo
 
 export type BoxesStatus =
   | { kind: 'closed' }
+  | { kind: 'locked'; needs: ResearchId[] }
   | { kind: 'idle'; holds: number; next: { holds: number; cost: number; buildMs: number } | null }
   | { kind: 'building'; holds: number; remainingMs: number; progress: number };
 
-/** Boxes now: closed until the Hive is built and its gate is met; then idle (with the next level, or null at max) or being built. */
+/**
+ * Boxes now: closed until the Hive is built, locked while its gate waits for levels (`needs`, D171); then idle (with the
+ * next level, or null at max) or being built.
+ */
 export function boxesStatus(state: GameState, now: number): BoxesStatus {
   const s = settle(state, now);
-  if (!boxesOpen(s)) return { kind: 'closed' };
+  if (!s.hive.built) return { kind: 'closed' };
+  const needs = boxesWaitsFor(s);
+  if (needs.length) return { kind: 'locked', needs };
   const holds = hiveCapacity(s);
   const doneAt = boxesDoneAt(s);
   if (doneAt !== null) {

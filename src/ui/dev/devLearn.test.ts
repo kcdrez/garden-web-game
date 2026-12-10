@@ -17,7 +17,9 @@ describe('dev Learn (D117)', () => {
 
   it('🐝 Bees raises its two knobs in turn, the one with fewer levels first (Busy wings on a tie)', () => {
     const learned = [1, 2, 3, 4].reduce((s) => devLearn(s, 'bees', T0), fresh()).research.done;
-    expect(learned).toEqual(['busyWings1', 'richComb1', 'busyWings2', 'richComb2']);
+    // Rich comb 1 brings its gate, Soil 4 and what that needs (D171); the knobs still alternate.
+    expect(learned.filter((id) => RESEARCH[id].knob)).toEqual(['busyWings1', 'richComb1', 'busyWings2', 'richComb2']);
+    expect(learned).toContain('soil4');
   });
 
   it('once Rich comb is all learned, 🐝 finishes Busy wings, then has nothing left', () => {

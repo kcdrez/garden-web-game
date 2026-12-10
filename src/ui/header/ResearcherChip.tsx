@@ -29,6 +29,6 @@ const ResearcherSprite = ({ busy }: { busy: boolean }) => (
   <span className="helper-who" aria-hidden="true">
     <span className="helper-body">🧑‍🌾</span>
     {!busy && <span className="helper-badge zz">💤</span>}
-    <span key={busy ? 'reading' : 'dozing'} className="helper-badge book">📖</span>
+    <span key={busy ? 'reading' : 'dozing'} className="helper-badge page">📖</span>
   </span>
 );

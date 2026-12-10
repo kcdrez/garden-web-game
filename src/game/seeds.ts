@@ -56,6 +56,9 @@ export const canGetSeed = (s: GameState, id: PlantId, wellCapacity: number) =>
 export const seedCoinsShort = (s: GameState, id: PlantId): number =>
   s.seeds[id] > 0 ? 0 : Math.max(0, PLANTS[id].seedPrice - s.coins);
 
+/** The well can't hold this seed's water, so it can't be planted even with the coins. */
+export const wellTooSmall = (s: GameState, id: PlantId): boolean => PLANTS[id].waterCost > WELL_LEVELS[s.well.level].capacity;
+
 /** Why a seed can't be had yet: coins missing, or a well too small for it. */
 export type SeedShortfall = { kind: 'coins'; missing: number } | { kind: 'well'; needs: number; capacity: number };
 
@@ -65,8 +68,7 @@ export function seedShortfall(state: GameState, id: PlantId, now: number): SeedS
   if (s.seeds[id] > 0) return null;
   const coins = seedCoinsShort(s, id);
   if (coins > 0) return { kind: 'coins', missing: coins };
-  const capacity = WELL_LEVELS[s.well.level].capacity;
-  return PLANTS[id].waterCost > capacity ? { kind: 'well', needs: PLANTS[id].waterCost, capacity } : null;
+  return wellTooSmall(s, id) ? { kind: 'well', needs: PLANTS[id].waterCost, capacity: WELL_LEVELS[s.well.level].capacity } : null;
 }
 
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {

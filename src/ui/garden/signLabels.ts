@@ -3,6 +3,9 @@
 
 import { PLANTS, relativeParent, researchTitle, SEEDING_OPENS_WITH, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
 import { seedingOpen } from '../../game/seeding';
+import { nextSeedIn } from '../../game/seedReveal';
+import { wellTooSmall } from '../../game/seeds';
+import { coinSeedsLeft, signNextSeed } from '../../game/seedSigns';
 import type { GameState } from '../../game/state';
 import { KIND_NAMES } from '../common/kinds';
 import { withPlaceLink, type LinkedText } from '../common/links';
@@ -10,22 +13,43 @@ import { withPlaceLink, type LinkedText } from '../common/links';
 /** A line of the sign's card: one or more pieces, each with at most one link (the Next line has two). */
 export type SignLine = LinkedText[];
 
-/** The sign's board words: `More` over the kind (`veggies`); a Flowers sign with its next flower shows `More` alone. */
+/** The sign's board words: `More` over the kind (`veggies`); a sign with a next seed (its picture) shows `More` alone. */
 export const signWords = (kind: PlantKind, withPicture: boolean): string[] =>
   withPicture ? ['More'] : ['More', KIND_NAMES[kind].name.toLowerCase()];
 
 /** The card's title, after the tab's icon: `More flowers`. */
 export const signTitle = (kind: PlantKind): string => `More ${KIND_NAMES[kind].name.toLowerCase()}`;
 
-/** The sign read out: `More veggies`, `More flowers, next: lavender`. */
-export const signLabel = (kind: PlantKind, next: PlantId | null): string =>
-  `${signTitle(kind)}${next ? `, next: ${PLANTS[next].name.toLowerCase()}` : ''}`;
+/** A next coin seed's price as spoken: `, 60 Coins`, and `, well too small` when that's why it waits (spec §5). */
+const coinWords = (s: GameState, id: PlantId): string =>
+  `, ${PLANTS[id].seedPrice} Coins${wellTooSmall(s, id) ? ', well too small' : ''}`;
 
-/** The card's last line, muted: how more of this kind come. Herbs have no sign yet (D164). */
-export function howMoreText(kind: PlantKind): LinkedText {
+/** The sign read out: `More veggies`, `More flowers, next: lavender`, `More veggies, next: melon, 60 Coins`. */
+export function signLabel(s: GameState, kind: PlantKind): string {
+  const next = signNextSeed(s, kind);
+  if (!next) return signTitle(kind);
+  const price = next === nextSeedIn(s, kind) ? coinWords(s, next) : '';
+  return `${signTitle(kind)}, next: ${PLANTS[next].name.toLowerCase()}${price}`;
+}
+
+/**
+ * The card's last line, muted: how more of this kind come. Veggies come from coins until every coin veggie is met, then
+ * from the Almanac, as fruits always do (spec §5). Herbs have no sign yet (D164).
+ */
+export function howMoreText(s: GameState, kind: PlantKind): LinkedText {
+  const name = KIND_NAMES[kind].name.toLowerCase();
   if (kind === 'flower') return withPlaceLink('🐦 Birds bring new flowers when a plant goes to seed. Some come from the ', 'research', '.');
-  if (kind === 'fruit') return withPlaceLink('📖 New fruits come from studying in the ', 'research', '.');
-  return { before: `🪙 New ${KIND_NAMES[kind].name.toLowerCase()} show up as you earn coins.` };
+  if (kind === 'fruit' || !coinSeedsLeft(s, kind)) return withPlaceLink(`📖 New ${name} come from studying in the `, 'research', '.');
+  return { before: `🪙 New ${name} show up as you earn coins.` };
+}
+
+/**
+ * The card's line for the next coin seed (D173 item 1, spec §5): `Next: 🍈 Melon · 60 🪙`, with ` · Needs a bigger
+ * [🪣 Well]` when the well can't hold it (coins or not). The price is a goal, not a shortfall: no "you have".
+ */
+export function coinNextLine(s: GameState, id: PlantId): SignLine {
+  const head = `Next: ${PLANTS[id].emoji} ${PLANTS[id].name} · ${PLANTS[id].seedPrice} 🪙`;
+  return [wellTooSmall(s, id) ? withPlaceLink(`${head} · Needs a bigger `, 'well') : { before: head }];
 }
 
 /**

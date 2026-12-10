@@ -88,7 +88,7 @@ button.res:active:not(:disabled, .blocked) { transform: none; }
 .res-word { font-size: var(--text-xs); line-height: 1.1; font-weight: 700; color: var(--color-text-muted); white-space: nowrap; font-variant-numeric: var(--font-num); }
 /* Water: the 4px fill line toward the next batch sits under the number (no pill for it to escape, #3). */
 .res-line { display: block; height: 4px; margin-top: 3px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
-.res-line > i { display: block; height: 100%; background: var(--color-water-fill); }
+.res-line > i { display: block; position: relative; height: 100%; background: var(--color-water-fill); }
 /* A batch arrived: a water ring for a moment (motion table: well batch arrives). */
 button.res.water.splash { box-shadow: 0 0 0 3px var(--color-water-fill); transition: box-shadow var(--dur-slow) var(--ease-out); }
 /* Not enough (R2): one pulse, warning-soft tint + warning ring + warning number; reduced motion: no scale. */
@@ -149,9 +149,10 @@ button.helper-chip:active:not(:disabled, .blocked) { transform: translateY(var(-
 .helper-badge.zz { top: -2px; right: -6px; }
 .helper-badge.tool { bottom: -1px; right: -7px; transform-origin: 85% 85%; }
 /* The researcher's 📖 is always on, bottom-right; its page turns about the spine (#67). */
-.helper-badge.book { bottom: -1px; right: -7px; transform-origin: 0 100%; }
+.helper-badge.page { bottom: -1px; right: -7px; transform-origin: 0 100%; }
 .helper-words { display: flex; flex-direction: column; min-width: 0; }
-.helper-words b { font-size: var(--text-md); font-weight: 800; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; }
+/* One clipped line that can hold the chapter mark (phase-4 spec §2, place 8): the icon leading, so the mark isn't cut (§4's rule). */
+.helper-words b { font-size: var(--text-md); font-weight: 800; line-height: var(--leading-icon); overflow: hidden; text-overflow: ellipsis; }
 .helper-words small { font-size: var(--text-sm); font-weight: 700; line-height: 1.2; color: var(--color-text-muted); font-variant-numeric: var(--font-num); }
 .helper-line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; overflow: hidden; background: var(--color-border); }
 .helper-line .progress-line { position: relative; display: block; height: 100%; background: var(--color-primary); }
@@ -177,10 +178,10 @@ button.helper-chip:active:not(:disabled, .blocked) { transform: translateY(var(-
 .builder.busy .helper-body { animation: builder-dip var(--dur-builder-tap) ease-out var(--builder-taps); }
 .builder.busy:hover .helper-badge.tool, .builder.busy:focus-visible .helper-badge.tool,
 .builder.busy:hover .helper-body, .builder.busy:focus-visible .helper-body { animation-iteration-count: infinite; }
-.researcher.busy .helper-badge.book { animation: researcher-page var(--dur-builder-tap) ease-in-out var(--builder-taps); }
-.researcher.busy:hover .helper-badge.book, .researcher.busy:focus-visible .helper-badge.book { animation-iteration-count: infinite; }
+.researcher.busy .helper-badge.page { animation: researcher-page var(--dur-builder-tap) ease-in-out var(--builder-taps); }
+.researcher.busy:hover .helper-badge.page, .researcher.busy:focus-visible .helper-badge.page { animation-iteration-count: infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .builder.busy .helper-badge.tool, .builder.busy .helper-body, .researcher.busy .helper-badge.book { animation: none; }
+  .builder.busy .helper-badge.tool, .builder.busy .helper-body, .researcher.busy .helper-badge.page { animation: none; }
 }
 /* Tablet and desktop: 52px chips right after the currencies (the bar's gap spaces them). */
 @media (min-width: 760px) {
@@ -199,7 +200,7 @@ button.helper-chip:active:not(:disabled, .blocked) { transform: translateY(var(-
   }
   button.helper-chip::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44px; }
   .helper-words { display: none; }
-  .researcher .helper-badge.book { font-size: var(--icon-researcher-badge); bottom: -3px; right: -9px; }
+  .researcher .helper-badge.page { font-size: var(--icon-researcher-badge); bottom: -3px; right: -9px; }
   .helper-line { left: var(--space-3); right: var(--space-3); bottom: var(--space-1); height: 3px; border-radius: var(--space-1); }
 }
 
@@ -287,18 +288,18 @@ button.lead {
 /* A running fill looks alive (D151 item 7): it eases between the clock's ticks, and a soft light passes along it once per
    --dur-glint, every bar in step (--glint-delay, set at mount). Never on a paused (`still`) or seed-head (striped) bar;
    neither with reduced motion. */
-.bar-fill, .progress-line { overflow: hidden; transition: width 1s linear; }
+.bar-fill, .progress-line, .res-line > i { overflow: hidden; transition: width 1s linear; }
 .bar-fill { position: relative; }
-.bar-fill::after, .progress-line::after {
+.bar-fill::after, .progress-line::after, .res-line > i::after {
   content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text-on-primary) 55%, transparent), transparent);
   transform: translateX(-120%); animation: glint var(--dur-glint) ease-in-out var(--glint-delay, 0s) infinite;
 }
 @keyframes glint { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(260%); } }
-.bar.still .bar-fill::after, .bar.seed .bar-fill::after { display: none; }
+.bar.still .bar-fill::after, .bar.seed .bar-fill::after, .res-line.still > i::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .bar-fill, .progress-line { transition: none; }
-  .bar-fill::after, .progress-line::after { display: none; }
+  .bar-fill, .progress-line, .res-line > i { transition: none; }
+  .bar-fill::after, .progress-line::after, .res-line > i::after { display: none; }
 }
 
 /* ---------- The garden: the wooden bed (wood + wood-dark inset + ink outline + lift) ---------- */
@@ -1363,6 +1364,9 @@ button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
   .place-panel .ledger { grid-column: 1 / -1; grid-row: 2; }
   /* Seeds rail status: the pick on line 1; `Need a 🪴 pot` alone on line 2 (#97); each one line with `…` (D144). */
   .place-status :is(.pick-plant, .pick-detail) { display: block; overflow: hidden; text-overflow: ellipsis; }
+  /* #199 (phase-4 spec §4): a one-line, clipped line that holds an emoji needs the icon leading, or the glyph is cut. */
+  .place-status :is(.pick-plant, .pick-detail) { line-height: var(--leading-icon); }
+  .place-status :is(.pick-plant, .pick-detail) .ic { vertical-align: -0.1em; }
 }
 
 /* ---------- Rows in the place panels ---------- */
@@ -1372,6 +1376,8 @@ button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
 .row > .muted { flex: 1; }
 .row > .stack { display: flex; flex-direction: column; flex: 1; }
 .stack .muted { font-weight: 700; line-height: var(--leading-icon); }
+/* 📦 Boxes before its gate (D171): the book goal line's lock, its chapter marks on a 24px line (phase-4 spec §2, place 16). */
+.stack .boxes-lock { line-height: var(--leading-icon); }
 .row.done { opacity: 0.55; }
 .row button:not(.req-link) { min-height: var(--control-h); }
 /* A lock line (#62): 🔒 and one sentence, what opens this place; never changes while it's locked. */
@@ -1414,12 +1420,12 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 /* The honey line (D58) reads as one block with the about line above it. */
 .almanac-hint { margin: calc(-1 * var(--space-2)) 0 var(--space-5); line-height: var(--leading-icon); }
 .shelf { display: flex; flex-direction: column; gap: var(--space-4); }
-.book {
+.shelf > .book {
   background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm); overflow: hidden;
   scroll-margin-top: calc(var(--control-h) + 2 * var(--space-2) + var(--builder-tag-h) + var(--space-4));
 }
-@media (min-width: 760px) { .book { scroll-margin-top: calc(2 * var(--control-h-primary) + 3 * var(--space-5) + var(--space-4)); } }
-@media (min-width: 1200px) { .book { scroll-margin-top: 0; } } /* inside the panel's own scroll */
+@media (min-width: 760px) { .shelf > .book { scroll-margin-top: calc(2 * var(--control-h-primary) + 3 * var(--space-5) + var(--space-4)); } }
+@media (min-width: 1200px) { .shelf > .book { scroll-margin-top: 0; } } /* inside the panel's own scroll */
 /* Its next level waits on another chapter: dashed and sunken, the disc greyed (the rail's "later" look); text stays full. */
 .book.locked { background: var(--color-surface-sunken); border: 2px dashed var(--color-border-strong); box-shadow: none; --book-lift: 0 0 transparent; }
 .book.locked .book-disc { border-style: dashed; background: transparent; filter: grayscale(.8); }
@@ -1450,6 +1456,15 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 .disc-soil { background: var(--color-primary-soft); }
 .disc-water { background: var(--color-water-soft); }
 .disc-herbs { background: var(--color-herb-soft); }
+/* The chapter mark (D170 item 6, phase-4 spec §2): the book's disc, word-sized, wherever a line names a chapter or level.
+   It takes the place of the space after it; in a link the link's own gap does that. No edge on the dark toast or callout. */
+.chapter-mark {
+  display: inline-flex; align-items: center; justify-content: center; width: var(--chapter-mark); height: var(--chapter-mark);
+  border-radius: 50%; border: var(--border-hair); font-size: var(--chapter-mark-glyph); line-height: 1;
+  vertical-align: middle; margin: -2px var(--space-2) 0 0;
+}
+.link-words > .chapter-mark { margin-right: 0; }
+:is(.toast, .callout) .chapter-mark { border-color: transparent; }
 .book-spine { display: flex; flex-direction: column; min-width: 0; }
 .book-name { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 button.book-toggle, button.book-toggle:is(:hover, :active):not(:disabled, .blocked) {

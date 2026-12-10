@@ -1,8 +1,8 @@
 // Links in plain text (#51, D40): a name with a place behind it (a place, a plant's seed in the
 // tray, or a kind's seeds). Pure: targets in, words out.
 
-import { PLANTS, researchName, researchTitle, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
-import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
+import { PLANTS, RESEARCH, researchTitle, type ChapterId, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
+import { seenKinds, seenSeeds } from '../../game/seedReveal';
 import type { GameState } from '../../game/state';
 import { PLACE_NAMES } from '../panels/placeNames';
 import type { Place } from '../uiState';
@@ -20,8 +20,11 @@ export type LinkTarget =
 /** A sentence with at most one link in it (D40: first mention only): the words around it and where it goes. */
 export type LinkedText = { before: string; link?: LinkTarget; after?: string };
 
-/** A link's visible words (`🪣 Well`, `🎃 Pumpkin`, `flowers`) and what a screen reader hears (`Go to Well`). */
-export function linkWords(target: LinkTarget): { text: string; label: string } {
+/**
+ * A link's visible words (`🪣 Well`, `🎃 Pumpkin`, `flowers`) and what a screen reader hears (`Go to Well`). A level's
+ * words are its title, led by its chapter's mark (`mark`, phase-4 spec §2), never the bare emoji.
+ */
+export function linkWords(target: LinkTarget): { text: string; label: string; mark?: ChapterId } {
   switch (target.to) {
     case 'place': {
       const { name, emoji } = PLACE_NAMES[target.place];
@@ -38,11 +41,14 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
     case 'placePot':
       return { text: PLACE_ONE, label: 'Place a pot' };
     case 'research':
-      return { text: researchName(target.id), label: `Go to ${researchTitle(target.id)} in the Almanac` };
+      return { text: researchTitle(target.id), label: `Go to ${researchTitle(target.id)} in the Almanac`, mark: RESEARCH[target.id].chapter };
   }
 }
 
-/** A seed or kind link has somewhere to land only once it's in the tray (a shown or the "next" packet; a kind's tab). */
+/**
+ * A seed or kind link has somewhere to land only once it's in the tray (a shown packet; a kind's tab). The "next" seed
+ * is on its sign now, not a packet (D173 item 1), so a link to it is plain words (D40).
+ */
 export function canLink(s: GameState, target: LinkTarget): boolean {
   switch (target.to) {
     case 'place':
@@ -50,7 +56,7 @@ export function canLink(s: GameState, target: LinkTarget): boolean {
     case 'research':
       return true;
     case 'seed':
-      return seenSeeds(s).includes(target.plant) || nextSeedIn(s, PLANTS[target.plant].kind) === target.plant;
+      return seenSeeds(s).includes(target.plant);
     case 'kind':
       return seenKinds(s).includes(target.kind);
   }

@@ -6,7 +6,7 @@ import { useToastPlacement } from './useToastPlacement';
 import { GuideClose } from './voice/GuideClose';
 import { useGuideDismiss } from './voice/useGuideDismiss';
 import { VoiceToastBody } from './voice/VoiceToastBody';
-import { IconText } from './common/IconText';
+import { LevelText } from './common/LevelText';
 import { KeepMark } from './garden/KeepMark';
 
 /**
@@ -48,7 +48,7 @@ export function Toast({ toast, onDismiss }: { toast: ToastMessage | null; onDism
   );
 }
 
-/** A plain toast's words, led by the keep heart when it's about keeping (D151 item 1a). */
+/** A plain toast's words, led by the keep heart when it's about keeping (D151 item 1a); a level wears its chapter mark. */
 const ToastText = ({ toast }: { toast: ToastMessage }) => (
-  <RadixToast.Description>{toast.keep && <KeepMark size="disc" />}<IconText text={toast.text} /></RadixToast.Description>
+  <RadixToast.Description>{toast.keep && <KeepMark size="disc" />}<LevelText text={toast.text} level={toast.level} /></RadixToast.Description>
 );
