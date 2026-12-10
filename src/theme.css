@@ -140,6 +140,8 @@
   --mark-packet: 26px; --mark-packet-glyph: 20px;
   /* #165 / #60 (KC: Q2): the keep mark is a small drawn heart inside a packet's top-left corner; replaces --mark-packet* once built */
   --keep-heart-small: 14px;
+  /* #165 / #60 look B: the drawn keep heart's width, sitting on a packet's top edge like a seal (every size, like the packet). */
+  --keep-heart: 22px;
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;

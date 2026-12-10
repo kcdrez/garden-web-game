@@ -9,7 +9,7 @@ import { seedRecipe, spokenDuration } from './recipe';
 
 describe('seed card (B)', () => {
   const s = newGame(T0);
-  /** Keeping is open (a Soil level learned), so a keepable kind's 💛 note shows (D103). */
+  /** Keeping is open (a Soil level learned), so a keepable kind's keep note shows (D103). */
   const keepingOpen = { ...s, research: { ...s.research, done: ['soil1' as const] } };
 
   it('every cost has a minus; gains do not', () => {

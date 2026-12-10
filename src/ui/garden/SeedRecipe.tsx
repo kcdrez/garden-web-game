@@ -53,7 +53,7 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
 /** A line across the card, under the rows (#148, #137). Screen readers hear it in the sentence. */
 const LedgerNote = ({ text }: { text: string }) => <span className="ledger-note" aria-hidden="true"><IconText text={text} /></span>;
 
-/** The keep note (#137): its 💛 on the inline rose disc, then the words (D103). Screen readers hear it in the sentence. */
+/** The keep note (#137): the drawn keep heart, then the words (D103). Screen readers hear it in the sentence. */
 const KeepNote = ({ text }: { text: string }) => <span className="ledger-note" aria-hidden="true"><KeepMark size="inline" />{text}</span>;
 
 /** A fruit's "Regrow" row (S1, #113): `Regrow −5 💧 → 🪙 47 in 15m`, and its note `Plant once, pick again and again` (#148). */

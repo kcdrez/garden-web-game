@@ -7,7 +7,7 @@ import { linePacketLabel, packetClass } from './labels';
 
 type LinePacketProps = { m: Mother; index: number; selected: boolean; onSelect(index: number): void };
 
-/** A mother's line seeds in the tray (step 6): their face and "3 left", rose like everything friend (layout pass), and the 💛 (a line can always be kept, #137). */
+/** A mother's line seeds in the tray (step 6): their face and "3 left", rose like everything friend (layout pass), and the keep heart (a line can always be kept, #137). */
 export function LinePacket({ m, index, selected, onSelect }: LinePacketProps) {
   const left = pouchOf(m);
   return (

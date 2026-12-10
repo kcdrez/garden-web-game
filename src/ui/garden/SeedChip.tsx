@@ -10,7 +10,7 @@ type SeedChipProps = { s: GameState; id: PlantId; selected: boolean; short: Seed
 /**
  * A seed packet in the tray: sprite, price, and the seeds you own as a corner badge. One you can't
  * get yet is "short" (R2 #14, D36): dashed, warning price, and when it's coins, a coin line filling
- * as you save. It still selects like any seed; the seed card says what's short. A 💛 marks a kind that can be kept, once keeping is open (#137, D103).
+ * as you save. It still selects like any seed; the seed card says what's short. A drawn heart marks a kind that can be kept, once keeping is open (#137, D103).
  */
 export function SeedChip({ s, id, selected, short, onSelect }: SeedChipProps) {
   const def = PLANTS[id];

@@ -95,12 +95,12 @@ export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 export const packetClass = (selected: boolean, short: SeedShortfall | null, gift = false): string =>
   `packet${selected ? ' selected' : ''}${short ? ' short' : ''}${gift ? ' gift' : ''}`;
 
-/** Said after a packet's name when its kind can be kept (#137), as its 💛 shows. */
+/** Said after a packet's name when its kind can be kept (#137), as its keep heart shows. */
 const CAN_BE_KEPT = ', can be kept';
 
 /**
  * A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`,
- * `Radish, 1 coin, can be kept` (`keepable`: its 💛 shows, D103).
+ * `Radish, 1 coin, can be kept` (`keepable`: its keep heart shows, D103).
  */
 export function packetLabel(def: PlantDef, short: SeedShortfall | null, keepable: boolean): string {
   const base = `${def.name}, ${coinCount(def.seedPrice)}${keepable ? CAN_BE_KEPT : ''}`;

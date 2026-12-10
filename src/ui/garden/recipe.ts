@@ -28,7 +28,7 @@ export type Recipe = {
   /** A fruit's repick (S1): its drink → its pick, and when, with the note under it that says what that means (#148). */
   again?: RecipeRow & { note: string };
   helps?: { icon: string; text: string };
-  /** A kind that can be kept, once keeping is open (#137, D103): the card's last line, after a 💛 disc. */
+  /** A kind that can be kept, once keeping is open (#137, D103): the card's last line, after the drawn keep heart. */
   keepNote?: string;
   /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
   needs: LinkedText[];
@@ -39,7 +39,7 @@ export type Recipe = {
 const MINUS = '−';
 /** Under a fruit's Regrow row (#148): the deal's shape, not its numbers. */
 const REGROW_NOTE = 'Plant once, pick again and again';
-/** The last line on a keepable kind's card (#137); the view puts the 💛 on its disc before it (D103). */
+/** The last line on a keepable kind's card (#137); the view puts the keep heart before it (D103). */
 const KEEP_NOTE = "Can be kept when it's ready";
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
