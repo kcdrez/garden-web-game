@@ -98,8 +98,12 @@ test('buying: clearing a rock plot costs coins and gives a second plot; the last
   // 1 + 3 × 3 = 10 coins, nothing growing: spending them all on the plot would leave no way to plant (#191).
   expect(await count(page, 'Coins')).toBe(10);
   await page.locator('.bed [data-action=clear-details]').first().click();
-  await page.getByRole('dialog').getByRole('button', { name: /^Clear plot/ }).click();
-  await expect(page.locator('li.toast')).toContainText('Save enough Coins for a seed first');
+  // #197: the button shows the blocked look and says why before the tap; a tap only shakes it (no red toast).
+  const clear = page.getByRole('dialog').getByRole('button', { name: /^Clear plot/ });
+  await expect(clear).toHaveAttribute('aria-disabled', 'true');
+  await expect(clear).toContainText('for a seed');
+  await clear.click({ force: true }); // aria-disabled: Playwright would wait for it to enable
+  await expect(page.locator('li.toast')).toHaveCount(0);
   expect(await count(page, 'Coins')).toBe(10);
   await page.keyboard.press('Escape');
 

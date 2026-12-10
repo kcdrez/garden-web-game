@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildButtonWords, costAndTime, jobBoxSpoken, jobBoxText, lockedBuildWords } from './buildButtonWords';
+import { buildBlocked, buildButtonWords, costAndTime, jobBoxSpoken, jobBoxText, lockedBuildWords, STRANDED_WORDS } from './buildButtonWords';
 
 describe('the 👷 build button (D46)', () => {
   it('shows its cost minus first when it can start', () => {
@@ -21,6 +21,12 @@ describe('the 👷 build button (D46)', () => {
 
   it('short of coins wins over busy', () => {
     expect(buildButtonWords(88, 12 * 60_000, 120)).toEqual({ sub: 'Need 88 more 🪙', spoken: 'need 88 more Coins', canStart: false });
+  });
+
+  it('#197: a build the guard would refuse is blocked and says why, with no toast (a tap only shakes it)', () => {
+    expect(STRANDED_WORDS.canStart).toBe(false);
+    expect(STRANDED_WORDS.sub).toMatch(/seed/);
+    expect(buildBlocked(STRANDED_WORDS, false)).toEqual({});
   });
 
   it("the builder's rows say the price and time the same way", () => {

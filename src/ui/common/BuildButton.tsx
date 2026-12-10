@@ -23,14 +23,16 @@ type BuildButtonProps = {
   locked?: CalloutInfo;
   /** How long the job takes: a build's details put it on the subline (#94); the panels say it in their row. */
   buildMs?: number;
+  /** The build guard would refuse it (#197): blocked, and it says why. */
+  stranded?: boolean;
 };
 
 /**
  * A button that books the one builder (D46): a 👷 left of `{verb}` over its cost (#128), or why it can't start yet
  * (`Need 88 more 🪙`, `Builder busy · 12m`), blocked: a tap shakes it. Screen readers hear "uses the builder".
  */
-export function BuildButton({ s, now, action, verb, cost, onClick, onBlocked, wide, plot, locked, buildMs }: BuildButtonProps) {
-  const words = locked ? lockedBuildWords(cost) : buildWordsFor(s, now, cost, buildMs);
+export function BuildButton({ s, now, action, verb, cost, onClick, onBlocked, wide, plot, locked, buildMs, stranded }: BuildButtonProps) {
+  const words = locked ? lockedBuildWords(cost) : buildWordsFor(s, now, cost, buildMs, stranded);
   const blocked = buildBlocked(words, s.coins < cost, locked);
   return (
     <BlockedButton className={`primary build lead${wide ? ' wide' : ''}`} data-action={action} data-plot={plot} blocked={blocked} onBlocked={onBlocked}

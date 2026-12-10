@@ -61,8 +61,6 @@ test('the Flowers sign shows lavender as next, then drops its Next line once the
 });
 
 test('keyboard: focus after going to seed, and after the head finishes, is not lost to the page (Arthur\'s note)', async ({ page }) => {
-  // Bug #193: today focus drops to <body> after the popover action and again when the head's tile is replaced.
-  test.fail(true, 'bug #193: focus falls to the page body');
   await page.locator('.bed [data-action=plot-details]', { hasText: 'Ready' }).focus();
   await page.keyboard.press('Enter');
   await page.locator('[data-action=go-to-seed]').focus();

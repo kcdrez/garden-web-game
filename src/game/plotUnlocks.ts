@@ -2,7 +2,7 @@
 // Pure rules: `now` comes in as an argument.
 
 import { GARDEN, PLOT_UNLOCKS, START, TUTORIAL, researchName, type ResearchId } from './content';
-import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
+import { guardBuild, isBuilding, SLOT_BUSY, strandsGarden } from './buildSlot';
 import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
@@ -79,3 +79,6 @@ export function unlockPlot(state: GameState, now: number, index = firstUnlockabl
   if (s.coins < next.cost) return { ok: false, error: 'Not enough Coins' };
   return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
 }
+
+/** Clearing this plot now would be refused because nothing could be planted after it (#191's guard; #197). */
+export const clearStrandsGarden = (state: GameState, now: number, index: number): boolean => strandsGarden(unlockPlot(state, now, index));

@@ -17,8 +17,14 @@ export function isBuilding(state: GameState): boolean {
 
 export const SLOT_BUSY = 'Something is already being built';
 
+/** Why a build is refused when it would leave the player unable to ever plant. */
+export const STRANDS_GARDEN = 'Save enough Coins for a seed first';
+
 /** Builds can't be undone, so refuse one that would leave the player unable to ever plant. */
 export function guardBuild(after: GameState, now: number): Result {
-  if (isStuck(after, now)) return { ok: false, error: 'Save enough Coins for a seed first' };
+  if (isStuck(after, now)) return { ok: false, error: STRANDS_GARDEN };
   return { ok: true, state: after };
 }
+
+/** A build's attempt was refused by the guard above (#197: its button shows why before the tap). */
+export const strandsGarden = (attempt: Result): boolean => !attempt.ok && attempt.error === STRANDS_GARDEN;

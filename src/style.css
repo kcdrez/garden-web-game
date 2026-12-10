@@ -1421,17 +1421,21 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 @media (min-width: 760px) { .book { scroll-margin-top: calc(2 * var(--control-h-primary) + 3 * var(--space-5) + var(--space-4)); } }
 @media (min-width: 1200px) { .book { scroll-margin-top: 0; } } /* inside the panel's own scroll */
 /* Its next level waits on another chapter: dashed and sunken, the disc greyed (the rail's "later" look); text stays full. */
-.book.locked { background: var(--color-surface-sunken); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+.book.locked { background: var(--color-surface-sunken); border: 2px dashed var(--color-border-strong); box-shadow: none; --book-lift: 0 0 transparent; }
 .book.locked .book-disc { border-style: dashed; background: transparent; filter: grayscale(.8); }
 /* A link pointed here (R2 #16, spec §5): the ring around the card, once. */
 .book.glow { animation: book-glow var(--dur-pulse) var(--ease-out); }
-/* Ring only, no fill; the card keeps its lift (spot-check S3). The shared glow stays for packets, tabs and titles. */
+/* Ring only, no fill; the card keeps its lift (spot-check S3), and a locked card keeps having none (#194, --book-lift).
+   The shared glow stays for packets, tabs and titles. */
 @keyframes book-glow {
-  0%, 60% { box-shadow: 0 0 0 3px var(--color-accent), var(--lift-sm); }
-  100% { box-shadow: 0 0 0 3px transparent, var(--lift-sm); }
+  0%, 60% { box-shadow: 0 0 0 3px var(--color-accent), var(--book-lift, var(--lift-sm)); }
+  100% { box-shadow: 0 0 0 3px transparent, var(--book-lift, var(--lift-sm)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  @keyframes book-glow { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent), var(--lift-sm); } 100% { box-shadow: var(--lift-sm); } }
+  @keyframes book-glow {
+    0%, 99% { box-shadow: 0 0 0 3px var(--color-accent), var(--book-lift, var(--lift-sm)); }
+    100% { box-shadow: var(--book-lift, var(--lift-sm)); }
+  }
 }
 /* The spine: the toggle's ::after covers the whole head; the lock line's links sit above it. */
 .book-head {
@@ -1644,6 +1648,11 @@ button.callout-go:hover:not(:disabled, .blocked) { background: var(--color-accen
    are portalled to <body>. */
 button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 button.helper-chip.free:focus-visible { box-shadow: var(--focus-ring); }
+/* Controls whose own shadow outranks the ring above (#195): the rock and ready plots, the picked and short packets, the
+   go-to-seed button and the current tab (its desktop rail entry is above, with .place.current). */
+button.plot.locked.clear:focus-visible, button.plot.ready:focus-visible,
+.packet:is(.selected, .short):focus-visible:not(:disabled, .blocked), button.go-to-seed:focus-visible,
+button.tab[aria-current='page']:not(.home):focus-visible { box-shadow: var(--focus-ring); }
 
 /* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
 .plant-art { display: block; width: 1em; height: 1em; }

@@ -1,4 +1,5 @@
 import { isBuilding } from '../../game/buildSlot';
+import { clearStrandsGarden } from '../../game/plotUnlocks';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -16,6 +17,7 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
   const short = s.coins < cost;
   const open = isSelected(ui, 'plot', index);
   const busy = isBuilding(s);
+  const stranded = clearStrandsGarden(s, now, index);
   const tag = clearTagText(cost);
   const tile = (
     <button className={`plot locked clear${short ? ' short' : ''}${open ? ' selected' : ''}${t}`} data-action="clear-details" data-plot={index}
@@ -27,7 +29,7 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('plot', index, o, short)} trigger={tile}>
       <BuildDetails s={s} now={now} head={ROCKY_PLOT} action="unlock-plot" verb="Clear plot" plot={index} cost={cost} buildMs={buildMs}
-        onBuild={() => actions.unlockPlot(index)} onBlocked={actions.blockedTap} />
+        onBuild={() => actions.unlockPlot(index)} onBlocked={actions.blockedTap} stranded={stranded} />
     </DetailsPopover>
   );
 }

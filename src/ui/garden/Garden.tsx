@@ -11,6 +11,7 @@ import { LoosePotChip } from './LoosePotChip';
 import { PotLayer } from './PotLayer';
 import { PotModeBar } from './PotModeBar';
 import { Tile } from './Tile';
+import { useKeepPlotFocus } from './useKeepPlotFocus';
 
 /** A tile in the fenced area (any one tells whether it's open). */
 const FENCED_TILE = Array.from({ length: GARDEN.size }, (_, i) => i).find((i) => GARDEN.areaOf(i) !== 0) ?? 0;
@@ -30,6 +31,7 @@ export function Garden(props: ViewProps) {
   const desktop = useMediaQuery(DESKTOP);
   const garden = useRef<HTMLElement>(null);
   useOutsideClose(garden, !!ui.placing, actions.stopPlacingPot, BED_OVERLAYS);
+  useKeepPlotFocus(garden);
   const previewed = previewTiles(s, ui);
   return (
     <section className="garden" aria-label="Garden" ref={garden}>

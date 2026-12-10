@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS, WELL_LEVELS } from './content';
-import { unlockPlot } from './plotUnlocks';
+import { clearStrandsGarden, firstUnlockable, unlockPlot } from './plotUnlocks';
 import { newGame, type GameState } from './state';
 import { P, T0, ok, rich, withSeed } from './testing';
 import { upgradeWell } from './well';
@@ -31,6 +31,16 @@ describe('build guard', () => {
   it('allows the same unlock when something is growing', () => {
     const base = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(unlockPlot({ ...base, coins: PLOT_UNLOCKS[0].cost }, T0).ok).toBe(true);
+  });
+
+  it('#197: says before the tap that clearing would strand the garden, and only for the guard', () => {
+    const base = newGame(T0);
+    const stranding: GameState = { ...base, coins: PLOT_UNLOCKS[0].cost, seeds: { ...base.seeds, radish: 0 } };
+    expect(clearStrandsGarden(stranding, T0, firstUnlockable(stranding))).toBe(true);
+    const growing = ok(plant(withSeed(base), P, 'radish', T0));
+    expect(clearStrandsGarden({ ...growing, coins: PLOT_UNLOCKS[0].cost }, T0, firstUnlockable(growing))).toBe(false);
+    const short: GameState = { ...stranding, coins: PLOT_UNLOCKS[0].cost - 1 };
+    expect(clearStrandsGarden(short, T0, firstUnlockable(short))).toBe(false); // short of coins says so instead
   });
 
   it('always offers a seed that costs 1 Coin and fits the starting well', () => {

@@ -71,7 +71,6 @@ test('tap targets are at least 44×44 at 360 (style guide §4), counting invisib
 });
 
 test('every control shows the focus ring when reached by keyboard (style guide: --focus-ring)', async ({ page }) => {
-  test.fail(true, 'bug #195: rock plots, ready plots, seed packets, the go-to-seed button and the current tab show no ring');
   await page.goto('/');
   await jump(page, 'goingToSeed');
   const missing: string[] = [];

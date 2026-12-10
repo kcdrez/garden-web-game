@@ -29,9 +29,15 @@ export function buildButtonWords(short: number, busyMs: number | null, cost: num
   return { sub: `−${cost} 🪙`, spoken: `−${cost} Coins`, canStart: true };
 }
 
-/** The button's words for this game: how many coins short, and how long the builder is busy. */
-export const buildWordsFor = (s: GameState, now: number, cost: number, buildMs?: number): BuildButtonWords =>
-  buildButtonWords(Math.max(0, cost - s.coins), builderFreeInMs(s, now), cost, buildMs);
+/**
+ * A build the guard would refuse, since nothing could be planted after it (#191, #197): blocked, the reason on the button.
+ * [PLACEHOLDER: words; Arthur checks them in the spot-check]
+ */
+export const STRANDED_WORDS: BuildButtonWords = { sub: 'Keep 🪙 for a seed', spoken: 'keep enough Coins for a seed', canStart: false };
+
+/** The button's words for this game: how many coins short, how long the builder is busy, or that it would strand the garden. */
+export const buildWordsFor = (s: GameState, now: number, cost: number, buildMs?: number, stranded = false): BuildButtonWords =>
+  stranded ? STRANDED_WORDS : buildButtonWords(Math.max(0, cost - s.coins), builderFreeInMs(s, now), cost, buildMs);
 
 /**
  * Why the button can't start (audit item 1 B): not open yet, a callout says what opens it (`locked`); short of coins

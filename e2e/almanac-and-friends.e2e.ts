@@ -35,7 +35,6 @@ test('the shelf is Bees, Soil, Water with one book open; studying Soil 2 spends 
 });
 
 test('a locked book glowing from a link shows only the ring, not the lift shadow (Arthur\'s question)', async ({ page }) => {
-  test.fail(true, 'bug #194: the locked book shows the 2px lift for the 1.2 s of the glow');
   await page.goto('/');
   await jump(page, 'goingToSeed');
   await learn(page, 'soil'); // Soil 3: Soil's next level (4) needs Water 2, so the Soil book is locked.
