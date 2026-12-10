@@ -1,7 +1,9 @@
 # Brief: playtest phase 2, the PM's items (chips, renaming, moving to the Meadow, copy rules)
 
 **Date:** 2026-12-10 · **For:** KC (the decisions below), then the artist (style-guide wording) and the developer
-**Status:** Draft (PM), waiting on KC's calls in the table at the end
+**Status:** Draft (PM), waiting on KC's calls in the table at the end. **Update 2026-12-10:** e′ (herb Undo) and (e)'s Dig up
+line are decided by D150 (KC's words; the herb pot note follows `Snip`, artist's final words). KC asked for (a)'s
+reasoning (below). (a)–(d) and the rest of (e) are still open
 **Links:** [playtest 2026-12-10, phase 2](../playtest-2026-12-10.md) · [backlog](../backlog.md) · [bugs](../bugs.md) ·
 visual items: [artist](../ui/2026-12-10-phase2-visual.md) · friends and herbs: [game designer](../proposals/2026-12-10-phase2-friends-herbs.md) ·
 related: D45, D47, D98, D106, D116, D120, D144, style guide §4a
@@ -52,6 +54,20 @@ So they're only different when they're **free**. When busy, both navigate.
 | C. The builder navigates too | Free builder jumps to the best build. | The same shape for both chips. | There's no single place to jump to. It throws away D45's list, which KC liked. |
 
 **Recommend A.** Size: tiny (one string).
+
+**KC asked (2026-12-10): why keep the researcher chip as it is?**
+- **They already match where it counts.** When busy, both chips take you to the job. They differ only when free,
+  and there the shape follows where the work lives.
+- **The builder's work has no home.** Its next job could be a plot, a pot, the Hive, the Well or Boxes, so the only
+  way to show the options in one tap is a list (D45, which you liked).
+- **The researcher's work has one home, and it's already a list.** Every chapter, its price and its Study button
+  are in the Almanac. A "What to study" popover would be a second Almanac: two places to study from, two lists to
+  keep in step, built just as the Almanac becomes the shelf (D144 item 6).
+- **The surprise is fixed with words, not UI.** The free subline `Pick a chapter in the Almanac` says what the tap
+  does before you tap.
+- **The honest cost:** with the shelf (one chapter open at a time) studying from a free chip may take a tap more
+  than a popover would (chip, chapter, Study). If that drags in play, the cheaper fix is the shelf opening on a
+  chapter you can afford, not a second list.
 
 ## (b) Name editing: what tapping away does
 

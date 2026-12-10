@@ -402,4 +402,14 @@ plot's button is `Clear plot` (`ClearTile.tsx:29`), so `Make pot` and `Clear plo
 _(KC's pushback and the designer's replies go here.)_
 
 ## Decision
-Pending.
+**KC, 2026-12-10: all as recommended except items 2, 4 and 7** (recorded by the PM; [decision log](../open-questions.md)).
+- **1, 3, 5, 6, 8: as recommended** (D147). Item 3: KC asked why sleeping plants can't pollinate; the answer is this
+  item's reasoning (the Water is the price of a seedling; otherwise "rest them, then pollinate" is the solved pick).
+  It stands unless KC objects.
+- **2: one state** (C, merge napping into resting), **the word still open** (D148, #84): KC asked "call it dormant
+  anyways or keep resting?".
+- **4: keep the Meadow; the clearing is the Nursery** (A, D149). KC asked whether the player sees the name: yes, on the
+  clearing's pill, the hatch toast and the seedling card.
+- **7: as recommended** (A, D150): keep D16's rule and say it, Undo on the herb snip, Pick → `Snip`. KC worries snipping
+  is useless; the simulator is checking it ([herb snip](../sim/2026-12-10-herb-snip.md)), and the snip's value stays
+  open until it lands (#85).

@@ -22,7 +22,12 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
    playtest batch before D29 slice 1; the Almanac shelf after slice 1; the tab title Next session. The Well's first
    upgrade is parked by KC (#82, waits on D138's sim runs).
 6. Play test 2026-12-10, phase 2 (triaged 2026-12-10, [backlog](backlog.md)): bugs #187 / #188 go to the developer's
-   next batch; the artist and the game designer are writing options; the PM's five calls are #83 ([brief](briefs/2026-12-10-playtest-phase2.md)).
+   next batch; the PM's five calls are #83 ([brief](briefs/2026-12-10-playtest-phase2.md)). **KC answered the
+   designer's and the artist's options (2026-12-10):** D147–D151, all as recommended except one rest state (D148, its
+   word open as #84), the Nursery is the clearing (D149), and the herb's Snip (D150, its value open as #85, sim
+   running). Bugs #189 (desktop sticky offset) and #190 (pot tap targets) are fixed in the working tree. Still for KC:
+   #83 (a)–(d) and the rest of (e); KC asked for (a)'s reasoning (in the brief). Low-priority chore: the code cleanup
+   of "mother" and other old words (D152, Stretch).
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
@@ -1492,6 +1497,76 @@ batch (Next session); pots stay instant until #37 is decided.
   flip it. Built in the D145 batch. The second recommendation is a playtest note, not a build: KC records what they
   study first and why, which settles the research order the D138 calendar assumes before later kinds are tuned. The
   honey→📖 cost mix (bends D19 B) and longer study times on kind levels stay untested proposals.
+- **D147: phase 2, friends and herbs: items 1, 3, 5, 6 and 8 as recommended (KC decision, 2026-12-10).** KC took the
+  game designer's recommendation on every item except 2, 4 and 7 (those are D148–D150). The words are working copy;
+  the artist sets the final words (glossary R-rules).
+  1. **Personalities (A):** More info on a friend *and* a rooted plant says what the perk does and where, under the
+     odds: `Eager: plants from their seeds grow in 15% less time` / `Generous: plants from their seeds sell for 15%
+     more 🪙`; a friend who isn't rooted yet adds a muted `Their seeds come once they're in the Meadow.` Eager's note
+     drops `Can't wait to grow` (it promised the friend grows faster; it doesn't). No rule change. Rejected: B, the perk
+     in the note (stat lines where identity goes first); C, the perk acts on the plant itself (a new rule that moves the
+     balanced friend economy; kept in mind for D29 after a sim).
+  3. **Pollinating stays awake-only (A):** a not-awake plant shows `🐝 Pollinate` blocked with its reason (D144's
+     blocked tap); sleeping partners show blocked, last, in `Pollinate Pip with:`. **KC asked why sleeping plants can't
+     pollinate.** Pollinating plants keep their seat and drink Water while their gifts pause, so the Water is the price
+     of a seedling. If a resting plant could pollinate, pollinating would cost nothing, and "rest them, then pollinate"
+     would be the solved pick. The recommendation stands unless KC objects. Rejected: B, wake and pollinate in one flow
+     (stacks two choices, who rests and who pairs, into one tap; a later shortcut if A feels slow in play).
+  5. **Moving to the Meadow (A):** the next-step note says the gift comes along (`Their gift comes with them, and this
+     plot frees up.`); the button's subline warns only when there's no seat (`No room to wake · they'll rest`).
+     Rejected: B, on the button every time (too long for one line at 390px, and only the first move needs it).
+  6. **Herb pots: a pot-placing mode (B, KC's idea), with no dim corners ever.** Outside the mode the bed shows only
+     real pots; `🪴 Place a pot` enters it from the Herbs tab, the `1 🪴 pot waiting` chip and an herb seed's `Need a 🪴
+     pot` line; in it, only useful corners show ＋, and a tap previews the plots it helps. The herb's popover states its
+     help in one line. Look: D151 item 6. Rejected: A, Herbs tab only (still 10–20 marks there); C, pots only where four
+     plots meet (changes a decided layout to fix what B fixes).
+  8. **`Make herb pot`** (KC's words), and never "pot" without 🪴. Rejected: B, the verb alone (vague); C, `planter`
+     (renames a built word).
+  [Proposal](proposals/2026-12-10-phase2-friends-herbs.md)
+- **D148: napping and resting are one state; its name is still open (KC decision, 2026-12-10; designer item 2 C;
+  amends D78 and D114).** A plant is awake or not. The Well's case and the player's rest become one state, with the
+  reason as a subline (`… until the Well has room`, and they wake on their own; otherwise until you wake them). 😴 and
+  "napping" go; D50's nap line becomes the line for the Well's case. No rule change: both already pause the gift and
+  drink nothing. **The word is open (#84):** KC asked "call it dormant anyways or keep resting?". The build can start
+  on today's word, since it's one string. Rejected: A, two words (`Dormant` for the Well, `Resting` for the player)
+  and B, `Napping` · `Tucked in`: both keep two states for one effect, which is the blur KC noticed.
+  [Proposal §2](proposals/2026-12-10-phase2-friends-herbs.md)
+- **D149: the Meadow keeps its name; the clearing where seeds open is the Nursery (KC decision, 2026-12-10; designer
+  item 4 A).** **KC asked whether the player ever sees "Nursery".** Yes, in three places: the clearing's pill, the
+  hatch toast (`🌱 A seedling in the Nursery`) and the seedling card. Both of KC's meanings (young plants raised, baby
+  plants made) are true there. Rejected: B, renaming the Meadow (a nursery is where young plants start, so "Rooted in
+  the Nursery" reads backwards for grown friends, and it reopens D56, D68, D107 and D140); C, two places (big, a sixth
+  place in the phone bar's `More`; a D29 question, not now). [Proposal §4](proposals/2026-12-10-phase2-friends-herbs.md)
+- **D150: herbs: keep D16's rule and say it, Undo on the snip, Pick → Snip; the snip's value waits on the sim (KC
+  decision, 2026-12-10; designer item 7 A).** One sentence for every plant: *a plant gives its seed back until it
+  first gives you something* (a grown herb's help counts). Dig up's subline before is KC's `The seed comes back, the
+  Water does not`; after, it says nothing comes back and why. The herb's pick gets Undo like every harvest and is
+  renamed `Snip`, for herbs only, so it no longer reads as `🪴 Pick up pot`. This also answers the brief's e′ (herb
+  Undo) and the Dig up row of its (e). **Open (#85):** KC worries snipping is useless (6 🪙 against an hour of help on
+  up to four plots). The simulator is checking it now ([herb snip](sim/2026-12-10-herb-snip.md)); if it's a solved
+  "never snip", the fix is the snip's value (numbers), not a new rule. Rejected: B, the seed always comes back
+  (reopens KC's D16 and changes the fruit economy without a sim). [Proposal §7](proposals/2026-12-10-phase2-friends-herbs.md)
+- **D151: phase 2 visual items, all as recommended (KC decision, 2026-12-10).**
+  1a. The drawn rose heart everywhere for keeping (on a cream disc on rose buttons and the dark toast). Rejected: 💛
+  everywhere. 1b. A heart on the ready tile while keeping is new. Rejected: always, or none.
+  2. `🐝 Pollinate` is a plain sticker; rose means keeping and kept plants. Rejected: bee gold, or gifts leaving rose.
+  3. The Move button's 🌳 in the leading-icon slot (the builder pattern). Rejected: a big left-aligned icon.
+  4. Desktop ≥1200px: the page never scrolls; only the place panel does. Rejected: B, fixing sticky with a
+     tracked bar height (fragile across three heights). This supersedes bug #189's stopgap at ≥1200px.
+  5. One box holds `🐝 Pollinate Pip with:` and the faces, sleeping partners last and blocked (also `Who rests
+     instead?`). Rejected: a plain legend. KC's question here is answered in D147 item 3. With D148 the sleeping
+     disc is 🌙 only.
+  6a. The calm bed and the 🪴 placing mode's look (D147 item 6), a tile preview instead of the yellow outline, no
+     hover tips on pots. 6b. A green progress ring on a growing pot.
+  7. Progress bars: a slow glint and a smooth fill on running timers only; none with reduced motion. Rejected: moving
+     stripes (stripes already mean "going to seed"), a breathing tip (needs taller bars).
+  [Proposal](ui/2026-12-10-phase2-visual.md)
+- **D152: a code cleanup of obsolete words, as a low-priority chore (KC request, 2026-12-10; Stretch is a PM call, KC
+  can override).** Remove "mother" and other retired words from `src/` (the list is in the [backlog](backlog.md)'s
+  Stretch). Nothing a player sees changes. **Saves must keep working:** the save's `mothers` field and the
+  `garden.tab` value `mothers` are stored in players' browsers, so either a save migration renames them or they keep
+  their stored names behind a renamed type. Rejected: doing it now (no player-facing gain while the phase-2 batch
+  waits, and it touches ~100 files).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2105,3 +2180,15 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     "and"; "or" lists drop the commas (`192 🪙 or 16 🍯 or 16 📖`, as the seed card already does). (e) Final words for
     the Notes line, `Full-grown in:`, Dig up, and the herb pot's pause note; herb harvests get Undo (designer to confirm).
     Small overall. [Brief](briefs/2026-12-10-playtest-phase2.md)
+    **Update (2026-12-10):** e′ (herb Undo) and (e)'s Dig up line are decided by D150 (KC's words; the herb pot note
+    follows `Snip`). KC asked for the reasoning behind (a); it's in the brief's (a), "KC asked". (a)–(d) and the rest
+    of (e) are still open.
+84. **The one rest state's word: `Resting` or `Dormant`? (KC, 2026-12-10; after D148), for KC.** KC: "call it
+    dormant anyways or keep resting?" Designer's view: `Resting` (warm, already the switch's word, D89); `Dormant`
+    is planty but colder, and close to "dead" for some players, and fits best when it's the Well's doing, which is now
+    only a subline. KC is answering. One string either way; the D148 build doesn't wait on it.
+    [Proposal §2](proposals/2026-12-10-phase2-friends-herbs.md)
+85. **Is snipping an herb ever worth it? (KC, 2026-12-10; after D150), simulator, then KC.** An herb sells for 6 🪙
+    against an hour without its help on up to four plots, so snipping may be a solved "never". The simulator is
+    checking it ([herb snip](sim/2026-12-10-herb-snip.md)). If it is, the fix is the snip's value (numbers), not a new
+    rule (D150). The Snip rename and its Undo don't wait on this.

@@ -286,4 +286,10 @@ ease-in-out, all bars in sync); never on ready, paused or blocked bars. Reduced 
 - If KC picks designer item 2 C (one "Resting" state), the 😴 disc in item 5's sleeping face becomes 🌙 only.
 
 ## Decision
-Pending.
+**KC, 2026-12-10: all items as recommended** (D151, recorded by the PM; [decision log](../open-questions.md)): 1a A, 1b C,
+2 A, 3 A, 4 A, 5 A, 6a A (with the designer's placing mode, D147 item 6), 6b the ring, 7 A.
+- On item 5, KC asked why sleeping plants can't pollinate. The answer is the designer's item 3: pollinating plants keep
+  their seat and drink Water while their gifts pause, so the Water is the price of a seedling, and letting resting
+  plants pollinate would make "rest them, then pollinate" the solved pick. The recommendation stands unless KC objects.
+- The designer's item 2 went to one rest state (D148), so the sleeping partner's disc is 🌙 only; its word is open (#84).
+- Item 4 supersedes bug #189's sticky fix at ≥1200px.

@@ -53,37 +53,31 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 
 **KC play test 2026-12-10, phase 2** ([KC's notes](playtest-2026-12-10.md) "Phase 2"; triage PM 2026-12-10, KC can override). Everything below is in design or waits on KC, except the two bugs. Build order once decided (PM, KC can override): one phase-2 batch right after the phase-1 batch's spot-check fixes, all copy and small UI, so it goes before anything new.
 
-*Developer, next batch (D144 never-wrap follow-ups, no decision needed):*
+*Developer, next batch (D144 never-wrap follow-ups and two spot-check bugs, no decision needed):*
 - #187 the locked land's subline wraps → `Adds 6 more plots`, one line. [Bug](bugs.md)
 - #188 the Meadow head `Eager radish · 🌳 Rooted · ☀️ Awake` wraps → one line, the kind takes the ellipsis. [Bug](bugs.md)
+- #189 desktop: the sticky garden slides under the two-line top bar (fixed in the working tree with a measured bar height; a stopgap until D151 item 4). [Bug](bugs.md)
+- #190 herb pots and ＋ corners are 38px, under the 44px tap target (fixed in the working tree, a 44px hit circle). [Bug](bugs.md)
 
-*Artist ([phase-2 visual](ui/2026-12-10-phase2-visual.md)), options for KC:*
-- The keep-heart colour matches the seed packet's drawn heart (D60) on the keep button, the name prompt and its button. Maybe also a heart on the plot or in the popover, so the hint visibly points at the plant.
-- The Pollinate button's pink outline reads as "gift". Give it its own colour.
-- 🌳 Move to the Meadow: the emoji takes the button's full height.
-- The Meadow scrolls the whole page: only the container should scroll, and/or the garden is sticky.
-- `Pollinate Teacup with:` gets its own container?
-- Herb pots once unlocked: the garden is busy. Hide the dimmed ＋ corners, the hover and tap tips stack, the yellow plot lines while an herb is selected, and a progress ring on a growing pot. The "add pot" mode itself is the game designer's (below); the artist covers how it looks.
-- Progress bars animate (a Bootstrap-style stripe?) so it's clear they're moving. Must respect reduced motion.
-
-*Game designer ([phase-2 friends and herbs](proposals/2026-12-10-phase2-friends-herbs.md)), options for KC:*
-- Personalities: define each one and how much (Eager's "grows faster" in numbers) in More info. Is "Loves to share" flavour or a mechanic?
-- Napping vs resting: names that don't blur (dormant, or something more planty?).
-- Pollinating while napping or resting: a disabled Pollinate button, and resting or napping partners shown disabled in the pick list.
-- Rename the Meadow to the Nursery? (Thematic, a double meaning.) Touches D107 and every Meadow string, so it goes to KC as a name call.
-- Moving to the Meadow: is the gift kept? The move's description says so either way.
-- Herb pot placement: an "add pot" mode instead of the ＋ on every corner, which stays forever while a pot is saved.
-- An herb dug up after pruning doesn't return the seed. Explain the rule, and say whether berries are affected the same way.
-- The herb pot popover explains what it does.
-- `Make pot` → `Make herb pot` (`pot` reads like `plot` at a glance).
-- Herb harvests have no Undo (plot harvests do). The PM recommends adding it. Designer to confirm there's no mechanical reason. [Brief §e](briefs/2026-12-10-playtest-phase2.md)
+*Phase-2 build list, decided (KC, 2026-12-10, [D147](open-questions.md)–[D151](open-questions.md)).* Artist finalises the words and the guide rules first ([visual](ui/2026-12-10-phase2-visual.md), [friends and herbs](proposals/2026-12-10-phase2-friends-herbs.md)); then the developer, one batch, small to medium overall (the pot mode and the desktop panel scroll are the biggest):
+- Personalities: the perk line on friends and rooted plants, Eager's note reworded (D147 item 1).
+- One rest state: napping merges into resting, the Well's reason as a subline, 😴 goes; the word waits on [#84](open-questions.md) but is one string, so the build doesn't (D148).
+- Pollinate shown blocked when not awake; sleeping partners blocked, last, in one box with the question (D147 item 3, D151 item 5; also `Who rests instead?`).
+- Move to the Meadow: the note says the gift comes along; `No room to wake · they'll rest` only when there's no seat (D147 item 5); 🌳 in the leading-icon slot (D151 item 3).
+- The clearing is named `Nursery`: its pill, the hatch toast, the seedling card (D149).
+- Herb pots: the 🪴 placing mode, no dim corners, tile preview instead of the yellow outline, no hover tips on pots, a green ring on a growing pot, the herb's help in one line (D147 item 6, D151 item 6); `Make herb pot` (D147 item 8).
+- Herbs: Pick → `Snip` with Undo; Dig up says D16's rule before and after (D150). The snip's value waits on the [sim](sim/2026-12-10-herb-snip.md) ([#85](open-questions.md)); the rename and Undo don't.
+- The keep heart: the drawn rose heart everywhere, and on the ready tile while keeping is new (D151 item 1).
+- `🐝 Pollinate` a plain sticker (D151 item 2).
+- Desktop ≥1200px: only the place panel scrolls (D151 item 4; replaces #189's stopgap there).
+- Progress bars: a slow glint and smooth fill on running timers, none with reduced motion (D151 item 7).
 
 *PM ([brief](briefs/2026-12-10-playtest-phase2.md)), for KC:*
-- (a) The researcher chip jumps, the builder chip opens a list: keep it, and say the rule (recommend A).
+- (a) The researcher chip jumps, the builder chip opens a list: keep it, and say the rule (recommend A). KC asked for the reasoning (2026-12-10): added to the brief's (a); still open.
 - (b) Tapping away from a name field cancels (recommend A, amends D98).
 - (c) Moving a plant to the Meadow takes you there (recommend A).
 - (d) Copy rules: a capital after every ` · ` (about 20 strings); alternatives are "or"; "or" lists drop the commas, as on the seed card; four `water` → `Water` (D106 R1). Artist writes the rules into §4a; developer sweeps.
-- (e) Copy: the Notes line, `Full-grown in:` (and every split countdown row gets a colon), Dig up `The seed comes back, the Water does not`, and the herb pot's pause note.
+- (e) Copy: the Notes line, `Full-grown in:` (and every split countdown row gets a colon). The Dig up line, the herb pot's note and herb Undo are decided by D150 (the herb build list above).
 
 *Pacing (design lane):*
 - **Spread target decided: option C** ([D138](open-questions.md), KC). Simulator now: C's checks on today's build, then number levers only (Soil 2 below the first bee levels, then the 🍯 / 📖 mix of the later kind gates), per-visit progress as a report. Report to KC, incl. the D19 B bend. [Proposal](proposals/2026-12-10-player-spread.md)
@@ -123,6 +117,13 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - "I've played before" setting that hides helper text (KC #108: "down the road, nothing now"). [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Background animals, emoji only, no mechanics (KC, 2026-12-10): one animal passes every 2–4 min; CSS overlay, clicks pass through, off with reduced motion. Artist specs, developer builds. [Idea #4](progression/endgame-ideas.md)
 
+- **`chore:` code cleanup of obsolete words** (KC request, [D152](open-questions.md); low priority). Nothing on screen changes. **Saves must not break:** the save's `mothers` field (`GameState.mothers`, `src/game/state.ts:56`) and the `garden.tab` localStorage value `'mothers'` (`Place`, `src/ui/uiState.ts:8`; `storage.ts`) need a save migration or must keep their stored names behind renamed code; the herb's `picks` field likewise. Found in `src/` (2026-12-10):
+  - **mother** (~100 files): the place id `'mothers'`; types `Mother`, `MotherState`, `WellMothers`; files `game/mothers.ts`, `game/wellMothers.ts`, `ui/mothers/` (`MothersTab`, `MotherDetails`, `MotherBody`, `MotherFace`, `MotherSpot`, `WellMothersRow`), `ui/actions/motherActions.ts`; functions such as `restMother`, `wakeMother`, `collectMotherGift`, `motherStates`, `withMothers`, `motherGifts`, `motherVoice`, `MOTHERS`; "mother garden" in comments.
+  - **she / her** in comments (~150 lines in ~47 files, e.g. `PlantFace.tsx`, `recipe.ts`, `seedsStatus.ts`, `mothers.ts`; `style.css` "Her details"; a `her` props variable in `FriendDetails.tsx`) → they/them.
+  - **napping** (~120, computed, not saved): `napping`, `Napping`, `nappingNote`, 😴, once D148 is built (the build itself may retire most).
+  - **Pick for herbs** (after D150): `pickHerb`, `herbToPick`/`pickedHerb` where they mean snipping (not seed picks), the `picks` count, `Nothing ready to pick there`.
+  - **graduate** (`graduate`, `graduatedAt`, `graduateSubline`): the old word for Move to the Meadow; `graduatedAt` is saved.
+  - Leave alone: `hatch` (still the moment's name in specs) and `clearing` (the code name for the Nursery is fine).
 - A text-size setting (KC #150: "my parents … bad eyes"): after the inline-icon floor; not a substitute for it. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
@@ -174,6 +175,11 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - A "What's this?" toggle on every place (playtest 2026-12-10, KC's first idea): new players don't open toggles, it's a second disclosure beside `More info ▸`, and D23 asks for state shown. KC conceded it for the about line. See D139.
 - Links on wallet popovers only to open places (#73 B): the links come and go, which is what KC noticed. See D141. PM, KC can override.
 - A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
+- Renaming the Meadow to the Nursery (playtest phase 2, KC's idea): backwards for grown, rooted friends, and it reopens four word decisions; the clearing is the Nursery instead. See D149 (KC).
+- Two rest words (`Dormant` / `Resting`, or `Napping` / `Tucked in`): two states for one effect. See D148 (KC).
+- Wake and pollinate in one tap: stacks two choices; a later shortcut if the blocked button feels slow. See D147 (KC).
+- The seed always comes back on Dig up: reopens D16 and the fruit economy. See D150 (KC).
+- Moving stripes on progress bars: stripes already mean "going to seed". See D151 (KC).
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
