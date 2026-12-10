@@ -175,20 +175,160 @@ plot tap will plant. A wrong plant is undoable (4s Undo), but it's a surprise.
 3. **Desktop opens on Seeds**; no hash = Seeds (#29).
 4. **No automatic jump back to Seeds** after starting a build or study: a panel swapping under the
    pointer is worse than one click.
-5. Copy: the empty-pot hint reads "Pick an herb in 🌱 Seeds, then tap the pot"; the well-too-small
-   callout gets a "Well ›" shortcut like "Almanac ›" (optional).
+5. Copy: ~~the empty-pot hint reads "Pick an herb in 🌱 Seeds, then tap the pot"~~ (overtaken by
+   D48: an empty pot with no herb picked picks one itself, and the pick shows in the Seeds status
+   line); the well-too-small callout gets a "Well ›" shortcut like "Almanac ›" (already specced in the
+   [polish batch](2026-12-11-polish-batch.md) #51 audit, with the need line's 🪣 Well link).
 6. Rail order: **Seeds first**, then Well, Meadow, Hive, Almanac (5 × 72px fits in 650px). Icon 🌱
    on primary-soft, name "Seeds".
 
 With 1 and 2, B costs at most +1 click per check-in, and only when you change seed. The ~650px
 pointer trip from packet to plot when you change seed stays; that's B's built-in cost.
-I'll write B into style guide §7 and theme.css (the `--plot` clamp from `OPTIONS.b` in
-[desktop-fit-render.js](mockups/desktop-fit-render.js)) once KC confirms the softening list.
+KC approved the softening list (D47, batch 8 round). The build spec is below and in the style guide
+(§4 "Seeds rail entry" / "Seeds panel", §7 "Desktop").
+
+## For the developer (B)
+Spec render of the current build with B faked in (rail entry added, dock moved into the panel, the CSS
+below): [1280×650](mockups/desktop-fit-b-spec-1280.png) ·
+[1280, long tray + short seed](mockups/desktop-fit-b-spec-long-1280.png) ·
+[1200×650](mockups/desktop-fit-b-spec-1200.png) · [1440×800](mockups/desktop-fit-b-spec-1440.png) ·
+script [desktop-fit-b-spec-render.js](mockups/desktop-fit-b-spec-render.js). The status lines in the
+render are typed in, not computed. Two changes from KC's mock, both found by measuring the current
+build: packets in the panel are **66×76, 5 across** (the mock's 80×84, 4 across pushed the seed card
+under the fold with 12 veggies), and the seed card **sticks to the bottom of the window** when the
+tray is taller than the window.
+
+### Measured (spec CSS on the current build)
+| Window | Tile | Page | Seed card bottom (8 seeds / 12 seeds + short) |
+|---|---|---|---|
+| 1200×650 | 121 | 650 (no scroll) | 570 / 650 (pinned) |
+| 1280×650 (1280×720 laptop) | **141** | 650 (no scroll) | 570 / 650 (pinned) |
+| 1366×680 | 150 | 680 / 684 with the long tray | 570 / 664 |
+| 1440×800 | 150 | 800 | 570 / 664 |
+A 4th bed row at 1280×650: tile 113 (the clamp divides the height by `--plot-rows`).
+
+### Breakpoints: what changes where
+| Width | Layout | Changes? |
+|---|---|---|
+| **< 760px (phone)** | dock under the bed, places under the garden in a 2-column grid | **No.** No Seeds entry, packets 66×76, tray gap 10px. Must be pixel-identical to today. |
+| **760–1199px (tablet)** | phone layout, 600px column | **No.** Same as phone. |
+| **≥ 1200px (desktop)** | scene (bed only) · rail 200 · panel 400; Seeds first in the rail, open by default | Yes: everything below. |
+
+### Tokens for `src/theme.css` (not edited here: a developer is changing theme.css on a branch)
+Add to `:root` (phone and tablet value, unchanged look):
+```css
+--gap-tray: 10px;   /* gap between seed packets (today a literal 10px in .seeds) */
+```
+In the `@media (min-width: 1200px)` block:
+```css
+/* B (D47): the scene is the bed only, so the clamp no longer budgets 440px for the dock.
+   160 = top bar 78 + scene padding 2×22 + bed padding/border 2×16 + lift 3 + 3 slack.
+   116 = scene side padding 2×24 + bed padding/border 2×16 + 3 column gaps 3×12. */
+--plot: clamp(112px, min((100dvh - 160px - (var(--plot-rows) - 1) * var(--gap-plot)) / var(--plot-rows), (100vw - var(--rail-w) - var(--panel-w) - 116px) / 4), 150px);
+--gap-tray: 6px;    /* 5 packets across the 360px panel content */
+```
+**Remove** from the ≥1200px block: `--icon-packet: 44px; --icon-packet-glyph: 38px;` and
+`--packet-w: 84px; --packet-h: 92px;` (on desktop the tray now lives only in the Seeds panel and uses
+the phone size, 66×76 with a 36/32 sprite). Update the `:root` comments that say "84×92 on desktop"
+and "44 / 38 on desktop".
+**Unchanged:** `--rail-w` 200px, `--panel-w` 400px, `--plot-h` (= `--plot`), `--gap-plot` 12px,
+`--pad-bed` 14px, chip height 38px (desktop), all colours. The Seeds tint is `--color-primary-soft`
+(as the Almanac's); no new colour.
+
+### CSS (≥1200px only; values are tokens or the existing literals)
+```css
+/* The dock in the Seeds panel drops its sticker frame: the panel is the paper. */
+.place-panel .dock { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; gap: var(--space-5); }
+.seeds { gap: var(--gap-tray); }                    /* all sizes; 10px below 1200 */
+.place-panel .kind { flex: 1 1 auto; padding: 0 var(--space-3); font-size: var(--text-sm); white-space: nowrap; }
+.place-panel .kinds { display: flex; width: 100%; } /* keeps flex-wrap: wrap (a 5th kind wraps) */
+/* Seed card: name + Return on row 1, the ledger under them, full width. */
+.place-panel .seed-info-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-4);
+  margin-top: var(--space-2); padding: var(--space-5) 0; border-top: 1.5px dashed var(--color-border);
+  position: sticky; bottom: 0; z-index: 2; background: var(--color-bg); /* pinned when the tray is long */
+}
+.place-panel .recipe { display: contents; }
+.place-panel .recipe-who { grid-column: 1; grid-row: 1; }
+.place-panel .seed-info-row > button { grid-column: 2; grid-row: 1; }
+.place-panel .ledger { grid-column: 1 / -1; grid-row: 2; }
+/* Seeds rail status: the plant, then the detail; the detail never breaks inside itself. */
+.place-status .pick-detail { white-space: nowrap; }
+```
+4 kinds measured 355px wide in the 360px panel content at `--text-sm`; they fit on one line.
+
+### Behaviour (one rule each)
+1. **Where the dock mounts:** once. At ≥1200px inside the Seeds panel; below 1200px under the bed
+   as today. Don't render it twice and hide one (two trays confuse screen readers and the e2e tests).
+   A `DESKTOP = '(min-width: 1200px)'` next to `PHONE` in `common/useMediaQuery.ts` fits.
+2. **The place list:** `Place` gains `'seeds'`. Seeds is first in the rail and exists **only at
+   ≥1200px**. It has no locked, "Opens soon" or build state.
+3. **On load:** desktop opens on **Seeds**, whatever place was remembered. Below 1200px, the
+   remembered place (or the Well) as today. `savePlace` never stores `'seeds'`, so a phone's
+   remembered place stays a real place.
+4. **Crossing 1200px** (resize, rotate): going down with Seeds open shows the remembered place (or the
+   Well); going up keeps whatever place is open (no forced jump to Seeds mid-visit).
+5. **No automatic jump back to Seeds** after starting a build or study, after the builder chip, an
+   "Almanac ›" / "Well ›" shortcut or any place link. The player goes back with one click.
+6. **A plot tap plants the picked seed whatever place is open** (unchanged: `ui.selectedSeed` /
+   `activeLine`). The Seeds status line is what tells the player what that is.
+7. **Line seeds (pending the game designer's nod):** taking a mother's line seeds also picks her line
+   (`selectedLine` = her index, `kind` = her plant's kind). Toast: `+3 🎃 Pip's seeds · tap an empty
+   plot to plant` (Undo as today; undoing empties the pouch, so the pick falls back to the seed by
+   the existing `activeLine` rule). A full pouch (tap greyed) changes nothing.
+   Recommended at every size (one selection rule; on phone the dock shows the pick under the bed).
+   If the PM reads "phone must not change" strictly, desktop-only is fine.
+8. **Herb pots (D48):** an empty pot with no herb picked picks one and switches the tray to Herbs, but
+   never switches the panel; on desktop the Seeds status line shows the herb.
+9. **#29 routing (b), when it's built:** at ≥1200px no hash = Seeds; `#seeds` = Seeds; `#well` etc.
+   as places. Below 1200px `#seeds` is treated as no hash.
+10. **Focus:** Seeds behaves like any rail entry (focus stays on the entry; `aria-current="page"`).
+    Things that open a place (builder chip, place links) still move focus to that panel's title.
+
+### Seeds status line (what a plot tap plants)
+First match wins. Visible text is `aria-hidden`; the entry carries the sentence in `.sr-only`.
+Not `aria-live`. Plant part and detail are two spans (`.pick-detail` doesn't break).
+| Picked | Visible | Screen reader (after "Seeds.") |
+|---|---|---|
+| A line with seeds | `Pip's 🎃 · 3 left` | "Picked: Pip's pumpkin, 3 left." |
+| Well too small for it | `🎃 Pumpkin · well too small` | "Picked: Pumpkin; your well is too small." |
+| Not owned, short on coins | `🎃 Pumpkin · need 3 🪙` | "Picked: Pumpkin, need 3 more coins." |
+| An herb with no empty pot (D49) | `🌿 Basil · need a 🪴 pot` | "Picked: Basil, needs an empty pot." |
+| Owned | `🫜 Radish · 3 left` | "Picked: Radish, 3 left." |
+| Not owned, can pay | `🫜 Radish · −2 🪙` | "Picked: Radish, 2 coins each." |
+Short on water right now shows the normal line (as the packet does, D36: water refills by itself).
+`need N 🪙` uses the same missing amount as the card's need line. It wraps to 2 lines in the 200px
+rail (plant on line 1, detail on line 2); the entry grows to ~74px. 5 entries still fit in 650px.
+
+### Flows to verify (developer self-check; the tester's pass covers it fully)
+- [ ] **Phone 390×844 and tablet 900×1000 unchanged:** before/after screenshots match (no Seeds entry,
+      dock under the bed, packet 66×76, gap 10px, places grid).
+- [ ] 1280×650 mid-game: no page scroll, tile 141, seed card fully visible, Seeds current.
+- [ ] 1200×650 (tile 121), 1366×680 and 1440×800 (tile 150); a 4-row bed at 1280×650 fits (tile ~113).
+- [ ] 12+ seeds in one kind: the card stays pinned at the window bottom; the scene stays put.
+- [ ] Reload on desktop after leaving the Well open: opens on Seeds. Same on phone: opens on the Well.
+- [ ] Pick Radish → Well → Raise → tap an empty plot: plants Radish; the status line goes 3 → 2 left.
+- [ ] Each status line row above, including a line seed, a short seed and an herb with no pot.
+- [ ] Meadow → take line seeds: status shows her line; a plot tap plants it; Undo restores.
+- [ ] Start a build or study: the panel stays on that place (no jump to Seeds).
+- [ ] Empty pot, no herb picked, Well open: the herb shows in the status line; the panel stays on Well.
+- [ ] Return a seed from the Seeds panel; open the Well; Undo still works.
+- [ ] Resize 1300 → 1000 with Seeds open: remembered place shows, dock under the bed; 1000 → 1300
+      keeps the place.
+- [ ] Keyboard: Seeds is the first rail stop, focus ring visible; a screen reader reads the sentence.
+- [ ] Reduced motion: nothing new moves (the panel swap uses the existing place-select fade or none).
+
+### Still open
+- **Game designer's nod on behaviour 7** (line seeds picked on take), and whether it applies on phone.
+- **Seeds icon 🌱** is also the seedling stage on a plot. Fine in the rail (a word sits next to it);
+  revisit with real art.
+- `100vw` counts a classic (non-overlay) scrollbar. If the page scrolls (long tray) on Windows, the
+  bed can run ~15px into the scene's padding. Watch for it in play; fix is a 16px slack in the 116.
 
 ## Decision
-**B, seeds become a place (KC, 2026-12-11)**: "you're never going to be doing both hive/well/almanac
-and seeds or anything simultaneously, so I think this makes the most sense." Desktop (≥1200px) only;
-phone and tablet keep the dock under the bed.
-Rejected: **A** (bench beside the bed; KC's reason above: seeds and a place aren't used together, so the seeds
-can have the panel), **C** (drawer; reverses the always-open panel, biggest build).
-Open: the softening list above (Seeds status line, line seeds picked on take, open on Seeds).
+**B, seeds become a place, with the softening list (KC, 2026-12-11; D47)**: "you're never going to be
+doing both hive/well/almanac and seeds or anything simultaneously, so I think this makes the most
+sense." Desktop (≥1200px) only; phone and tablet keep the dock under the bed. KC approved the
+softening list (items 1–4 and 6; item 5's pot hint replaced by D48) in the batch 8 round.
+Rejected: **A** (bench beside the bed; seeds and a place aren't used together, so the seeds can have
+the panel), **C** (drawer; reverses the always-open panel, biggest build).

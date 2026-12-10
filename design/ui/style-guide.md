@@ -219,7 +219,8 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   ink (tags, small chips) · `--border-control` 2px border-strong (unselected segment) · `--border-plot`
   2px soil-dark · ready ring 3px accent + 2px ink · active knob 3px primary.
   **Dashed = "not yet"** (empty, locked, builder free, skipped, disabled). **Solid = here and usable.**
-- **Sizes (R2):** `--plot` tile (below) · `--packet-w/h` 84×92 desktop, 66×76 phone · `--mother-w/h` 112×132 ·
+- **Sizes (R2):** `--plot` tile (below) · `--packet-w/h` 66×76 everywhere (since D47 the desktop tray lives in the
+  Seeds panel; the old 84×92 desktop size is gone) · `--gap-tray` 10px, 6px at ≥1200px (5 packets across the panel) · `--mother-w/h` 112×132 ·
   `--control-h` 48 (every control) · `--control-h-primary` 52 (primary buttons, currency items) · `--rail-w` 200 ·
   `--panel-w` 400 · `--pop-w` 360.
 - **Nudge (R2):** `--nudge-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning)`: paper gap like the
@@ -263,6 +264,8 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Clear-plot details** (R2) | popover / sheet: 🪨 hero, "Clear this plot"; warning-soft dashed box "Costs 500 🪙 · you have 412" + coin line + "88 more · sell a few harvests"; "🔨 Builder takes 4h"; a disabled button that says why ("Clear plot / Need 88 more 🪙" or "Builder busy · 12m") | | | | |
 | **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it | | | | |
 | **Meadow rail place** (R2 M1; "Meadow" per the neutral-language call) | 💛 friend-soft icon, "Meadow", status "5 of 8 drink"; appears with the first graduation. Ripe gifts (#39 option A, KC 2026-12-10, built): a 22px ripe-gift chip "🎁 N ready" (`.gift-chip.ripe.place-gifts`) replaces the status line inside the entry, so it never overlaps a neighbour; screen readers hear "N gifts ready". See [2026-12-10-meadow-gift-pip.md](2026-12-10-meadow-gift-pip.md). The panel holds the cups line and a 3-column grid of mother tiles | | | | |
+| **Seeds rail entry** (desktop ≥1200px only; D47, KC 2026-12-11) | first in the rail; 🌱 on primary-soft (`tint-seeds`, same value as the Almanac's; the icon and name tell them apart), name "Seeds"; the status line is **what a plot tap plants**: `🫜 Radish · 3 left`, `🫜 Radish · −2 🪙`, `🎃 Pumpkin · need 3 🪙`, `🎃 Pumpkin · well too small`, `🌿 Basil · need a 🪴 pot`, `Pip's 🎃 · 3 left` (full table and screen-reader sentences: [desktop-fit, "Seeds status line"](2026-12-11-desktop-fit.md#seeds-status-line-what-a-plot-tap-plants)). Plant part on line 1, the detail (`.pick-detail`, no break) on line 2. No locked or build state | as Place rail entry | press | ring | never |
+| **Seeds panel** (desktop ≥1200px; D47) | the place panel with title "🌱 Seeds" and the phone dock's parts in the same order: kind tabs (one row, full width, each tab `flex: 1`, `--text-sm` 800, padding 0 `--space-3`; a 5th kind wraps), packets 66×76 with `--gap-tray` 6px (5 across), then the **seed card**: name left + ↩ Return right on row 1, the ledger full width under them, 38px chips, a 1.5px dashed border-color line above it. No dock sticker frame (the panel is the paper). When the tray is taller than the window, the card **sticks to the window bottom** (`position: sticky; bottom: 0`, `--color-bg` behind it) | packets/tabs as their own rows | | | |
 | **Badge** | pill, text-xs 800, 1.5px ink edge; count = primary/white; level = sunken/text; notification = accent/text | | | | |
 | **Seed-track stone** | 48×44 pebble; done = primary-soft + outline + ✓; next = accent-soft + outline, label in accent-text; later = dashed sunken; dotted wood-dark path between | | | | |
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
@@ -388,7 +391,7 @@ Replaces the builder half of the old Slot chip row.
 | **Rest switch** | two labelled halves "💧 Drink \| 🌙 Rest", 46px, chosen = outline + lift-sm + ✓ badge (water-soft, or rest-soft with rest text) |
 | **Who rests instead?** | a step inside her details: friend-soft note box, a grid of the drinking mothers' faces (76px buttons: name + gift time), Cancel (secondary, subline) |
 | **Details popover** (≥1200px) | 360px paper card, outline, radius 20, lift + soft shadow, pointer to the tile; friend-soft header with hero sprite, display title, subline, ✕ 44. Opens beside the tile on the side with room. Click another tile = moves in one tap; Esc / ✕ closes and focus returns to the tile. Phone: bottom sheet (after test 1); until then the same popover opens under the tile |
-| **Place rail entry** | min 72h (R2): 48px tinted icon circle (well water-soft, hive accent-soft, almanac primary-soft, shop secondary-soft, friends and mothers friend-soft), name 18/800, live status 14/700 muted; current = surface + outline + lift-sm + `aria-current` |
+| **Place rail entry** | min 72h (R2): 48px tinted icon circle (seeds and almanac primary-soft, well water-soft, hive accent-soft, shop secondary-soft, friends and mothers friend-soft), name 18/800, live status 14/700 muted; current = surface + outline + lift-sm + `aria-current` |
 | **Place panel** | paper; display title 32 (`--text-title`) with a 52px tinted icon circle; the place's status and knob cards |
 
 **Confirmations:** none for undoable actions (harvest, plant, buy, return seed): toast with
@@ -434,6 +437,7 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Beds (place) | 🌱 | "beds" |
 | Hive (place) / bees | 🐝 | "hive" |
 | Builder (build slot, buttons) | 🔨 | "builder" |
+| Seeds (desktop place, D47) | 🌱 | none: the entry's sentence says "Seeds. Picked: …" |
 | Builder chip: the builder (placeholder until a sprite) / free / working | 👷 / 💤 / 🔨 | none: the chip's label says it ("Builder free…" / "Builder busy: …") |
 | Locked | 🔒 | "locked" |
 | Ready | ✓ (text) | "ready" |
@@ -534,19 +538,33 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 - **Seed track per plant:** plot sheet (3 stepping stones) and Almanac → 🌾 Seeds ribbon (a list
   of plants, each with its 3 stones).
 
-**Desktop (≥ 1200px), layout pass R2 (KC, 2026-12-09):** top bar across (sticky) · **scene** on grass
-(only the wooden bed with the dock under it, centred) · **place rail** 200px on sunken paper (Well,
-Meadow once someone graduates, Hive, Almanac, Shop; tinted icon, name, live status) · **place panel**
-400px on paper. Plot and mother details open in a popover beside the tile. The page scrolls and the
-scene column is sticky; it never outgrows the window because the tile shrinks instead:
-`--plot: clamp(112px, min((100dvh - 440px) / var(--plot-rows), (100vw - 712px) / 4), 150px)`, plant slot
-`calc(var(--plot) * .53)`. A 4th bed row means `--plot-rows: 4`, never an overflowing scene.
-Kind chips and seed packets **wrap** (no sideways scrolling anywhere).
-**Tablet (760–1199px):** phone layout, max content width 600px, centred on grass; the Builder chip sits
-in the top bar after the currencies, as on desktop.
-**Desktop: B "seeds become a place" (KC, 2026-12-11, #42)** will replace the dock under the bed on
-≥1200px. Its spec lands here once KC confirms the softening list in
-[desktop-fit](2026-12-11-desktop-fit.md) ("KC picked B").
+**Desktop (≥ 1200px): R2 (KC, 2026-12-09) with B "seeds become a place" (D47, KC 2026-12-11, #42).**
+Top bar across (sticky) · **scene** on grass: **only the wooden bed**, centred (no dock) · **place rail**
+200px on sunken paper: **🌱 Seeds first**, then Well, Meadow (once someone graduates), Hive, Almanac;
+tinted icon, name, live status · **place panel** 400px on paper. Plot and mother details open in a
+popover beside the tile.
+- **Seeds is a place on the rail** (§4 "Seeds rail entry", "Seeds panel"): its panel holds the tray and
+  the seed card. The panel shows Seeds most of the time and a place only while you visit it (this
+  replaces L3's "the right panel is only for places").
+- **A plot tap plants the picked seed whatever place is open.** The Seeds entry's status line shows
+  what that is, so the pick is always on screen.
+- **Desktop opens on Seeds** on every load (the remembered place is for phone and tablet; Seeds is never
+  remembered). With #29 routing (b): no hash = Seeds, `#seeds` = Seeds.
+- **Nothing jumps back to Seeds** by itself (after a build, a study, the builder chip or a place link):
+  a panel swapping under the pointer is worse than one click.
+- **Taking a mother's line seeds picks her line** (pending the game designer's nod; see the
+  [desktop-fit](2026-12-11-desktop-fit.md#for-the-developer-b) behaviour list).
+- **The tile:** the page scrolls only if the Seeds tray is taller than the window (the card then sticks
+  to the window bottom); the scene column is sticky and never outgrows the window because the tile
+  shrinks instead:
+  `--plot: clamp(112px, min((100dvh - 160px - (var(--plot-rows) - 1) * var(--gap-plot)) / var(--plot-rows), (100vw - var(--rail-w) - var(--panel-w) - 116px) / 4), 150px)`,
+  plant slot `calc(var(--plot) * .53)`. Tile 121 at 1200 wide, 141 at 1280, 150 from ~1320. A 4th bed
+  row means `--plot-rows: 4`, never an overflowing scene.
+- Kind chips and seed packets **wrap** (no sideways scrolling anywhere).
+- Developer spec (tokens, CSS, behaviour, checklist): [desktop-fit, "For the developer (B)"](2026-12-11-desktop-fit.md#for-the-developer-b).
+
+**Tablet (760–1199px):** phone layout (dock under the bed, no Seeds entry), max content width 600px,
+centred on grass; the Builder chip sits in the top bar after the currencies, as on desktop. Unchanged by B.
 
 ## 8. Tap counts (check-in)
 Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one upgrade.
@@ -560,6 +578,10 @@ Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one
 
 One-off pick or go to seed: 2 taps (plot → choice). Hidden one tap away: plot details, dig up,
 go to seed, shop, other places' knobs, other seed kinds.
+**Desktop (B, D47):** the same 8. Replanting the *same* seed after a knob is 0 extra (a plot tap plants the
+pick whatever place is open); changing seed while a place is open is +1 (the Seeds entry). Hidden to get
+there: the tray and seed card while a place is open; the Seeds status line keeps the pick in view.
+Meadow → take line seeds → plant: 2 (the take picks her line; pending the game designer).
 
 ## Stretch (noted, not built)
 - **Dark mode:** swap values under `[data-theme=dark]`; names are semantic. The ink outline
