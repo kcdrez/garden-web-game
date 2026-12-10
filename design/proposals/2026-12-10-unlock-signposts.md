@@ -154,4 +154,5 @@ consistency, so it has to be the quietest of the three.
 (KC's and the PM's pushback and replies go here.)
 
 ## Decision
-Pending.
+
+**KC, 2026-12-10 (D164):** option B, with the next flower shown faded on the Flowers sign ("go with B, show faded next flower on sign").

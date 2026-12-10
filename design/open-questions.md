@@ -1780,6 +1780,16 @@ batch (Next session); pots stay instant until #37 is decided.
   showing the ghost only after Soil 2 (misses KC's complaint, which is the early tray); option C's parent line alone
   (the going-to-seed button already says it at the plant; KC's note is about the tray); ghosts in Veggies (KC: coins
   reveal them as they come).
+- **D164: one sign at the end of each seed tab, with the next flower faded on the Flowers sign (KC decision,
+  2026-12-10; amends D163).** KC: "go with B, show faded next flower on sign". From the
+  [unlock signposts proposal](proposals/2026-12-10-unlock-signposts.md), option B: Veggies, Flowers and Fruits each end
+  with a generic sign ("More flowers"). Its card says how more of that kind come (Veggies: coins; Flowers: birds after
+  🌱 Soil 2, and the Almanac; Fruits: the Almanac) and, where it won't go stale, a `Next:` line (Flowers only for now:
+  🪻 lavender, then 🍀 clover, by D163's selection rule). The Flowers sign shows that next flower faded on its face.
+  Every seed card says where its plant came from ("🐦 Birds brought it from your 🌻 Sunflower"). D163's lavender
+  ghost packet becomes this sign. Rejected: A (generic, no names), C (a description line per tab). Fruits' and
+  research flowers' `Next:` lines, a Herbs sign and a seed-track view wait for D29 slice 2. Builds in the phase-3 batch
+  (item 7); the artist sets the look and words.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
