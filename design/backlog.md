@@ -7,10 +7,15 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 ## Now
 Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
 - **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
+- **KC batch 17** (#163–#171, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Nothing goes to the developer before test 2 merges: the visual items share test 2's packet and tile CSS, the copy joins the glossary batch.
+  - Glossary batch (developer, after test 2's build): #166 `Move to the Meadow` ([D107](open-questions.md), amends D106) · #167–#170 copy ([D108](open-questions.md)) · #171 Honey's shortcut → `Hive ›` ([D109](open-questions.md)).
+  - Artist, in the hatch spec's packet section: #163 the short packet's coin line over the 🪙 (third report, D88) · #165 the packet's 💛 ([#60](open-questions.md)). Build after test 2 merges.
+  - Artist, after the hatch spec: #164 🪨 plots as soil with rocks ([D110](open-questions.md), [#61](open-questions.md); supersedes #95). Build after test 2 merges; after-screenshot to KC (D88).
+  - Tester: geometry check, the packet's coin line never overlaps the 🪙 (#163).
 - **KC batch 16** (#153–#162, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Build after the copy sweep merges (shared files):
   - Easy wins, developer: #153 Meadow drops the middle-column stagger ([D100](open-questions.md)) · #154 toasts 6s, 9s with a hint ([D101](open-questions.md)) · #159 `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖` ([D102](open-questions.md)) · #161 + #162 💛 only once keeping opens, rose disc on the card's note ([D103](open-questions.md)).
   - Artist, then developer: #160 Awake / Resting halves carry their own sublines; the state box stays for Napping only.
-  - Artist proposes, KC decides, then one developer batch: #158 the glossary (names, vocabulary, icon + name, with an audit), with #155 cups, #156 "short" Well, #157 the Hive's `Send flowers` (second report of D85). [#59](open-questions.md)
+  - Glossary decided ([D106](open-questions.md)): #158 with #155, #156, #157 and #160, one developer batch after test 2's build (with batch 17's copy). [Glossary](ui/2026-12-10-glossary.md)
 - **KC batch 15** (#136–#152): built and merged, see Done. Still open from it: care rings (D97) wait on the simulator's revised run; speech in the garden (D96) is Next session.
 - **Ready for the developer** (specced or approved, not built):
   - #88 Hover tip says what, the callout says why not. Artist adds the one line to the guide. [Bug](bugs.md)
@@ -23,7 +28,6 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 ## Next session
 - #67 Researcher chip, option A (KC picked A, 3fc2f09; emoji placeholder distinct from 👷, identity open, leaning master gardener). Developer, after the tutorial (same top bar; the tutorial's gardener may set the emoji). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
 - #29 Hash URL per place (routing b), approved for after play test 1. Developer. [Plan](plans/2026-12-09-routing.md)
-- #95 🪨 plots: stripes like the mocks, without looking like the research-locked fenced land. Artist. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
 - **Test 2 build** (steps 7–8 or 8 alone, per #48), after the Meadow tweaks are built. Developer. [Plan](plans/2026-12-09-bplus-playable-test.md)
@@ -85,6 +89,10 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - Keeping the Meadow's middle-column stagger and making it read as intentional (#153): a look project for a feel the field already has. See D100. PM, KC can override.
 - Toasts that stay until tapped (#154): they pile up as chores on a busy harvest. See D101. PM, KC can override.
 - Showing the 💛 keep mark before keeping opens (#162): a promise for a verb a new player can't use yet. See D103. PM, KC can override.
+- #95 green stripes on 🪨 plots (was Next session): KC moved on (#164); still reads as grass. Superseded by D110. PM, KC can override.
+- `…allows a new plant here` (#168, KC's suggestion): rules-speak; each place gets words for its own job. See D108. PM, KC can override.
+- Gray 🪨 plots (#164): gray reads as disabled, and a 🪨 plot is the most tappable thing early. See D110. PM, KC can override.
+- `Transplant to the Meadow` (#166): a technical verb on the friendship moment. See D107. PM, KC can override.
 - A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
 
 ## Done

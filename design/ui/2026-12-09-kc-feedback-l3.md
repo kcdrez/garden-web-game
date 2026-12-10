@@ -798,3 +798,63 @@ this batch on those files until the sweep is merged and checked.
   (`--mark-inline` size, `--color-friend`, like the ☀️ / 🌙 inline discs). Check on `After tutorial` (no 💛 anywhere) and
   `Kept friend` (💛 on radish and pumpkin, disc in the note).
 - **After the artist:** #160 (switch sublines). **After KC decides #59:** #155, #156, #157, #158 in one batch.
+
+## Batch 17 (KC, 2026-12-10, on main 8020639: glossary decided (D106), test 2 in build; triaged by the PM below as #163–#171)
+
+KC, verbatim:
+
+> 1. Progress bar on seed packet overlapping coin icon
+> 2. Plots with rocks maybe are gray bg color instead of green? Or better yet, just covered in rocks in a fun way
+> 3. Yellow heart icon feels off. maybe just cuz its emoji but it feels off center in the circle and it feels like its covering too much of the seed packet. Not sure smaller is the right solution though
+> 4. Puts down roots might be unclear. Sounds like it's staying put and getting stronger. Maybe just 'moves to meadow' or something
+> 5. '6 more plots for the bed' awkward. Maybe '…plots for the garden' or something
+> 6. 'Room for one more plant' awkward. Maybe '…allows a new plant here' or something. Same on the builder popover
+> 7. 'I do one job at a time' awkward. 'I can build one thing at a time' or something
+> 8. 'Put a harvest in the Almanac instead of selling it. For research.' Awkward phrasing and awkward line break
+> 9. Should honey pop over in the wallet be to the hive not almanac? I get why cuz you spend it there, but hive is where you get it?
+
+PM triage (2026-12-10; checked in the code on main 8020639 and in the browser, my own Vite on another port, Chromium,
+390×844 and 1440×900, presets `After tutorial` and `Kept friend`). Decisions D107–D110, questions #60–#61 in
+[open-questions.md](../open-questions.md); buckets in [backlog.md](../backlog.md). **Test 2** marks an item that touches
+what test 2 is changing: the artist's hatch spec adds a seedling packet (`.packet.seedling`, the parents' faces in the
+price slot, `--packet-parent`) and two-tone hybrids on bed tiles, packets and the Meadow
+(`design/ui/mockups/hatch-spec.css` §6–7). **Glossary batch** = the D106 developer batch, after test 2's build.
+
+| # | KC # | Point | Before? (D88) | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|---|
+| 163 | 1 | The coin-short packet's bar overlaps the 🪙 | **Yes, third time: #98 (bar touched the digits), #133 (bar moved to the bottom edge, built and spot-checked 2aca752).** D88 applies | **Plainly: #133 was built as specced, then #150 broke it, and nobody re-measured.** #133 put the 4px line at 68–72px, under the price's *line box* (ends 68). #150 (6bca899) then raised the inline icon floor, so the price's 🪙 is a 27px box running **47.8–74.8px** of the 76px packet: the line now sits across its lower 7px. Measured the same at 390 and 1440. #150's spot-check didn't reopen the short packet. Fix belongs with the artist, not a CSS nudge: the line, the coin and the seedling packet's new parent faces share the same bottom of the packet. Spec it in the hatch spec's packet section, **measured against the coin's glyph box**, keeping KC's #133 ask (bar on the bottom edge, sprite and price where every packet has them). PM lean: the line *is* the bottom edge (it replaces the dashed bottom border's middle) rather than sitting above it. After-screenshot to KC (D88). **Tester:** add a geometry check that `.save-line` and `.price .ic` don't overlap, so a fourth report can't happen silently | look (bug) | artist (in the hatch spec), then developer | Now. **Test 2** (packet) |
+| 164 | 2 | 🪨 plots: gray, or better, covered in rocks | **Yes: #95** (batch 11, KC wanted the mocks' green stripes; Next session, never specced). KC has now moved on from stripes, so #95 is superseded, not built late | **Agree with "covered in rocks"; push back on gray.** In every UI gray says disabled or locked, and a 🪨 plot is the opposite: the cheapest, most tappable thing on an early bed (`−25 🪙`). The real fault is the green: a 🪨 tile reads as grass, the same family as the fenced More land beside it, which *is* locked. Direction (D110): a 🪨 plot is **the bed's soil with rocks on it** (the big 🪨 plus scattered pebbles), so it reads as "part of my bed, clear me"; the fenced land stays green and striped. Artist proposes one or two looks at 390 and 1440 on `After tutorial`; KC sees the before/after (D88) | look | artist, then developer | Now (design, after the hatch spec); build after test 2 merges. **Test 2** (bed tile CSS, two-tone hybrids) |
+| 165 | 3 | The 💛 on a packet: off centre in its disc, covers too much of the packet; not smaller | New (follow-up to #137, 61be21e, and #161's inline disc) | **Agree on both faults, and agree smaller isn't it.** Off centre: the 💛 emoji glyph doesn't sit centred in a 26px disc (emoji side bearing), and no size fixes that. Covering: it overhangs the top-left over the sprite (the radish's leaves, the pumpkin's stem). PM lean for the artist: take it off the sprite (the packet's edge, as a small rose tab or seal, or the price row's free side) and draw the heart (CSS or SVG) so it centres. One mark everywhere: the packet, the seed card's inline disc (D103), and a keepable hybrid's seedling packet (D105). The artist shows two looks; KC picks (#60) | look | artist (in the hatch spec), then developer | Now. **Test 2** (packet) |
+| 166 | 4 | "Puts down roots" sounds like staying put; maybe "moves to meadow" | **Reopens one D106 row** (KC took "put down roots everywhere" this morning) | **KC is right, and the reason is when the words are read.** The button is read *before* the move; "put down roots" describes what happens *after* (the plant settles). Read cold, it says "stay here and get stronger", the opposite of leaving the plot. KC's "move" says the act. Keep the warmth where it already is: their voice line (`So much room. Thank you for all of it.`, `Roots, go!`) and the stage label once they're there, `Rooted`, which is exactly KC's reading and true at that point. D107: the act is **Move to the Meadow**, the state is **Rooted**. Rejected: `Transplant` (the right gardener's word, but a technical verb on the friendship moment); keeping D106's phrase. Strings below | copy (vocabulary) | developer | Glossary batch (amends D106 R5) |
+| 167 | 5 | `6 more plots for the bed` | New | **Agree.** The player never sees "bed" as a name; the bed's title is `My Garden`. `6 more plots for your garden` | copy | developer | Glossary batch |
+| 168 | 6 | `Room for one more plant`, here and in What I can build | Related: #158 asked whether "plant" is capitalised (D106: no). New on the wording | **Agree it's awkward; push back on "allows"** (rules-speak). Two places, two jobs: the 🪨 details head says what clearing gives, `Clear it to plant here`; the builder's row says what the job is, `One more plot to plant` (beside `A home for an herb`) | copy | developer | Glossary batch |
+| 169 | 7 | `I do one job at a time` | New | **Agree, KC's words as they are:** `I can build one thing at a time` | copy | developer | Glossary batch |
+| 170 | 8 | Notes' callout: awkward words, awkward break | Related: #158 (D106 capitals) | **Agree.** `For research.` is a fragment, and it lands alone on the second line at 390 (screenshot). Same shape as Honey's (`Bees make it from flowers. Spend it in the Almanac.`): `You get them from harvests. Spend them in the Almanac.` Two short sentences, true before and after the Notes choice opens | copy | developer | Glossary batch |
+| 171 | 9 | Honey's callout shortcut: Hive, not Almanac? | New (follows #51's shortcuts) | **Agree.** Rule (D109): a currency's shortcut goes to **the place that makes it** (Water → Well, as today; Honey → Hive); if no place makes it, the place that uses it (Notes → Almanac, unchanged); Coins none. The Honey line already names the Almanac as where you spend it. The shortcut shows whenever the Hive is on the rail | behaviour | developer | Glossary batch (same file and function as #170); could go alone now, it touches no test 2 file |
+
+### Build list (developer; the glossary batch after test 2's build, with D106's audit)
+- **#166 / D107** (and grep the merged tree for `put down roots`, test 2's pairing views included):
+  - `src/ui/friends/GraduateButton.tsx:6`: `🌳 Put down roots` → `🌳 Move to the Meadow`
+  - `src/ui/friends/labels.ts:28` (`graduateSubline`): `To the Meadow · 5 of 7 awake` → `5 of 7 awake there`; with no
+    Meadow yet, `To the Meadow` → `This plot frees up`
+  - `src/ui/actions/messages.ts:39`: `${name} put down roots in the Meadow` → `${name} moved to the Meadow` (the toast
+    `🌳 Pip moved to the Meadow` and the screen-reader sentence)
+  - `src/ui/panels/places.ts:86`: `A home for plants you keep, once they're ready to move.` (replaces D106's `… once they
+    put down roots.`)
+  - `src/ui/mothers/labels.ts:53–55` (D106's new lines): `No water for more awake: the next to move to the Meadow naps.`
+    / `Water for 1 more awake: the next to move to the Meadow is awake.` / `Water for 2 more awake: the next 2 to move
+    to the Meadow are awake.`
+  - Unchanged: `Rooted` (stage label), the voice lines, internal names (`roots`, `graduate`). Check the button at 390:
+    one line.
+- **#167:** `src/ui/garden/labels.ts:130`: `` `${n} more plot${…} for your garden` `` (and the comment at `:128`).
+- **#168:** `src/ui/garden/labels.ts:147` `ROCKY_PLOT.sub`: `Clear it to plant here`; `src/ui/header/builderLabels.ts:40`
+  `WHAT.plot`: `One more plot to plant`.
+- **#169:** `src/ui/header/WhatToBuild.tsx:16` `sub`: `I can build one thing at a time`.
+- **#170:** `src/ui/header/labels.ts:20` `CURRENCY_HELP.notes`: `You get them from harvests. Spend them in the Almanac.`
+  Check at 390: no sentence ends alone on a line.
+- **#171 / D109:** `src/ui/header/labels.ts` + `ResourceBar.tsx`: replace `SPENT_IN_ALMANAC` with one shortcut per
+  currency: Honey → `Hive ›` (`goTo` the Hive place, shown when the Hive is on the rail), Notes → `Almanac ›` (as today,
+  once it's open), Coins none. Unit test for the three.
+- **After the artist (Now, in the hatch spec's packet section):** #163, #165. **After the artist (after the hatch spec):**
+  #164. All three wait for test 2's merge (same packet and tile CSS). #163 and #164 close with an after-screenshot KC has
+  seen (D88).

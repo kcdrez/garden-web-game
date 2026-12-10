@@ -6,6 +6,19 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 17 (2026-12-10, on 8020639): triaged as #163–#171, not yet committed** (end of
+`design/ui/2026-12-09-kc-feedback-l3.md`). In flight: test 2 (pairing and the hatch) in a worktree, the artist's hatch
+spec, and the glossary batch (D106) queued after test 2's build. New: D107 (`Move to the Meadow`, stage stays
+`Rooted`; amends D106), D108 (batch 17's copy), D109 (a currency's shortcut goes where it's made: Honey → Hive), D110
+(🪨 plots are soil with rocks, supersedes #95); questions #60 (the packet's 💛), #61 (the 🪨 look).
+- **Glossary batch (developer, after test 2's build):** D106's audit plus #166–#171, exact strings in the feedback
+  log's build list.
+- **Artist (Now):** #163 (third report of the packet's coin line: #150's bigger 🪙 runs under it; re-spec against the
+  coin's glyph box) and #165 / #60 (the 💛) in the hatch spec's packet section; then #164 / #61 (the 🪨 look). All
+  three build after test 2 merges. #163 and #164 close with an after-screenshot KC has seen (D88).
+- **Tester:** a geometry check that the packet's coin line and 🪙 don't overlap.
+- **For KC:** nothing blocking. #60 and #61 come back as looks to pick.
+
 **KC feedback batch 16 (2026-12-10, on 7262492): triaged as #153–#162, not yet committed** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). Batch 15 is built and merged (6c23e90, 91a766e, 649e704, 61be21e, 4d4aece,
 6bca899, 7262492); the full copy sweep is landing (b1bb992…5079df3). New: D100 (Meadow drops the stagger), D101 (toasts
@@ -1157,6 +1170,34 @@ batch (Next session); pots stay instant until #37 is decided.
   has water for N awake" replaces cups/short; plant and harvest, not crop; gift grows / is ripe / waits; "keep" is
   only the 💛; "put down roots" everywhere; the Awake/Resting switch carries fixed sublines (#160, option A).
   Applied in one developer batch after test 2's build (both touch the same files).
+- **D107: going to the Meadow is "Move to the Meadow"; once there the plant is "Rooted" (PM decision, KC can override,
+  2026-12-10; KC feedback #166, amends D106's R5 row "put down roots everywhere").** KC: "Puts down roots might be
+  unclear. Sounds like it's staying put and getting stronger. Maybe just 'moves to meadow'". The button is read before
+  the move, and "put down roots" describes after it. The act: `🌳 Move to the Meadow` (subline `5 of 7 awake there`),
+  the toast `🌳 Pip moved to the Meadow`, the lock line `… once they're ready to move.`, the Well's next-to-wake lines
+  `… the next to move to the Meadow …`. The stage label `Rooted` and the plants' voice lines stay (true once they're
+  there, and that's where the warmth lives). Rejected: `Transplant` (the right gardener's word, but a technical verb on
+  the friendship moment); keeping "put down roots" (KC's reading is the natural one). Strings in the
+  [feedback log](ui/2026-12-09-kc-feedback-l3.md) build list; built in the glossary batch. The artist updates the
+  [glossary](ui/2026-12-10-glossary.md) R5 row.
+- **D108: batch 17's copy joins the glossary batch (PM decision, KC can override, 2026-12-10; KC feedback #167–#170).**
+  `6 more plots for your garden`; the 🪨 details head `Clear it to plant here` and the builder's row `One more plot to
+  plant`; `I can build one thing at a time` (KC's words); Notes' callout `You get them from harvests. Spend them in the
+  Almanac.` Rejected: `…allows a new plant here` (KC's suggestion for #168: rules-speak; the two places get the words
+  for their own job instead); one shared string for the 🪨 head and the builder's row (one says what clearing gives,
+  the other what the job is). [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- **D109: a currency's callout shortcut goes to the place that makes it (PM decision, KC can override, 2026-12-10; KC
+  feedback #171, amends #51).** Water → `Well ›` (unchanged), Honey → `Hive ›` (was `Almanac ›`), Notes → `Almanac ›`
+  (no place makes them, so the place that uses them), Coins none. The Honey line still says `Spend it in the
+  Almanac.` Rejected: two shortcuts on Honey's callout (a second button in a one-line tip); keeping the Almanac
+  (a player tapping a count is asking "how do I get more?").
+- **D110: a 🪨 plot looks like soil with rocks on it, not grass and not gray (PM decision on direction, KC can
+  override, 2026-12-10; KC feedback #164, supersedes #95's stripes).** KC: "gray bg … Or better yet, just covered in
+  rocks in a fun way". The green made it read as grass, the same family as the fenced More land, which is locked. A
+  🪨 plot is part of the bed, the bed's soil with the big 🪨 and scattered pebbles; the fenced land stays green and
+  striped. The artist designs the look (#61). Rejected: gray (it reads as disabled, and a 🪨 plot is the cheapest,
+  most tappable thing on an early bed); #95's green stripes (still grass). Closes with an after-screenshot KC has seen
+  (D88: second report of the 🪨 look).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1629,3 +1670,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     + name**: PM lean, both in a sentence (`the 🪨 rocky ones`), the icon alone on counts, tags and chips (`−25 🪙`),
     with an audit. Starts from the swept text (the copy sweep has just changed the wallet words, the water line and
     the box heads). One developer batch after KC decides; the Hive line's after-screenshot goes to KC (D88).
+60. **The 💛 keep mark on a seed packet: where and how it's drawn (PM, 2026-12-10, KC feedback #165), artist proposes,
+    KC picks.** KC: "feels off center in the circle and … like its covering too much of the seed packet. Not sure
+    smaller is the right solution though." The 💛 emoji doesn't centre in the 26px rose disc (`.keep-mark.packet`), and
+    the disc overhangs the sprite's top-left. PM lean: off the sprite (the packet's edge as a small rose tab or seal, or
+    the price row's free side) and a drawn heart (CSS or SVG) that centres. One mark for the packet, the seed card's
+    inline disc (D103) and a keepable hybrid's seedling packet (D105). Two looks in the hatch spec's packet section
+    (test 2 changes the packet), measured at 390 and 1440 on `Kept friend`.
+61. **The 🪨 plot's look (PM, 2026-12-10, KC feedback #164, D110), artist proposes, KC sees it.** Soil with rocks on
+    it, clearly part of the bed and clearly different from the fenced More land; one or two looks at 390 and 1440 on
+    `After tutorial`, including a selected and a cleared-in-progress 🪨 tile. After the hatch spec; built after test 2
+    merges (bed tile CSS). D88: KC sees the before and after.
