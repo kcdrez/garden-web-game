@@ -5,21 +5,20 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git on 2026-12-10 (PM): every item below is open; everything built moved to **Done** with its commit.
 
 ## Now
-- **The three-crop tutorial** (KC, 2026-12-10; [D61](open-questions.md)–[D66](open-questions.md)). Small to medium. [Brief](briefs/2026-12-10-tutorial.md) · [Spec](ui/2026-12-10-tutorial.md) · [Proposal](proposals/2026-12-09-first-session-choices.md)
-  - Developer: building on its own branch (radish → carrot → pumpkin, gift 🌻 + 1 💧, Hive on the first bloom, peas, plots 3–4 held, new save version). Then artist spot-check, PM sign-off.
-  - The gardener's gift line is a PM placeholder ([#43](open-questions.md)); KC judges it in play.
-- **KC batch 12 easy wins** (#111, #112, #114b). Developer, on the tutorial branch or right after it merges (same file, `places.ts`). [Feedback log](ui/2026-12-09-kc-feedback-l3.md) · [D67](open-questions.md) · [D68](open-questions.md)
-- **Artist specs in progress** (then developer):
-  - #94 Clear and Make-a-pot details say each fact once. [#40](open-questions.md)
-  - #101 / #90 / #91 Pots answer with a details popover, not the strip under the garden. [D48](open-questions.md)
-  - #106 / #115 "What I can build" rows that wrap keep even padding (D60's longer words; plot row at 390 and 1440 with Soil 2). 
-  - #99 / #114a One look for a coin-short seed (dashed + coin line for the "next" teaser too). No longer waits on #63 (PM, 2026-12-10). [#41](open-questions.md)
-  - #113 Fruit "Again" row label; PM lean `Regrow`. Quick, one word if the artist agrees. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
-- **Never built, ready for the developer** (approved and specced, slipped through; after the tutorial merges):
-  - #56 A plain `🥕 Veggies` label from the start that becomes the kind tabs, plus the phone wrap fix (`.kind` padding 10px, `.kinds` radius 16px). KC settled option A (13c64e0). [Spec](ui/2026-12-11-polish-batch.md)
-  - #88 A hover tip says what a thing is; the callout says why the tap failed; the tip hides while its callout shows. Today the dimmed pot corner's tip and callout both say "No open plot beside it" (`NO_PLOT_SPOT`, `potLabels.ts`). Artist adds the one line to the guide. [Bug](bugs.md)
-- #38 Coins meaningful past two weeks ([D53](open-questions.md)). Simulator's R1–R4 runs are uncommitted on main; finish and commit, then it goes to KC: price alone doesn't make the builder bind, only longer mid-game build times do. [Sim](sim/2026-12-09-midgame-coins.md) · [#38](open-questions.md)
-- **Tester: first full pass,** once the tutorial and the items above are in. The tester has never run (no `e2e/` yet); D43 (#76) and the bug list's built items wait on it. One pass, not per item.
+Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
+- **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
+- **KC batch 13 easy wins** (#118 / D71 cursor, #119 notes on the seed card, #122 / D73 state line stays put, #124 rename Cancel). Developer; artist spot-checks #119 and #124 at 390. [Build list](ui/2026-12-09-kc-feedback-l3.md)
+- **Ready for the developer** (specced or approved, not built):
+  - #56 A plain `🥕 Veggies` label that becomes the kind tabs, plus the phone wrap fix. **First:** the tutorial's gift now lands on the wrapped tabs (artist follow-up 1). [Spec](ui/2026-12-11-polish-batch.md)
+  - Spec batch (0601a47): #94 build details say each fact once ([#40](open-questions.md)), #101 / #90 / #91 pots answer with a details popover ([D48](open-questions.md)), #106 / #115 even What I can build rows, #99 / #114a one look for a coin-short seed ([#41](open-questions.md)). [Spec](ui/2026-12-10-spec-batch.md)
+  - #88 Hover tip says what, the callout says why not. Artist adds the one line to the guide. [Bug](bugs.md)
+  - Tutorial follow-ups 2–6 (Flowers tab fade-in, gift pop plays once, Hive glow threshold 0.6, gift seed keeps its mark after dig-up, callout double full stop). Small. [Spot-check](ui/2026-12-10-tutorial.md)
+- **Meadow tweaks, design only** (KC's "needs some tweaking", D69; built before test 2):
+  - Game designer, one pass: [#45](open-questions.md) a word for "drinking" (#123), [#46](open-questions.md) care as a real choice (#125; simulator if numbers), [#47](open-questions.md) the near-full pouch (#126).
+  - Artist: [#49](open-questions.md) the Meadow's look (#120) with the 🌙 / 😴 contrast (#121). Mock first; PM scopes.
+- **D29 slice brief** (PM, now, design only; D42's wait ended with test 1). Then the game designer reconciles the seed track with line seeds, Let it stay and the tutorial. No Almanac v2 polish meanwhile. [D42](open-questions.md) · [D70](open-questions.md)
+- **Test 2 refresh** (PM with the game designer, after the tweak pass): steps 7–8 against today's Meadow and pouch. Scope question for KC: [#48](open-questions.md) (PM lean: pairing and the hatch only). [Plan](plans/2026-12-09-bplus-playable-test.md)
+- #38 Coins meaningful past two weeks ([D53](open-questions.md)). Simulator's R1–R4 runs are uncommitted on main; check they finished, commit, then to KC. [Sim](sim/2026-12-09-midgame-coins.md)
 
 ## Next session
 - #67 Researcher chip, option A (KC picked A, 3fc2f09; emoji placeholder distinct from 👷, identity open, leaning master gardener). Developer, after the tutorial (same top bar; the tutorial's gardener may set the emoji). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
@@ -27,7 +26,9 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 - #95 🪨 plots: stripes like the mocks, without looking like the research-locked fenced land. Artist. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
-- #68 / D42 Write the D29 slice brief (Almanac v2 is a placeholder). PM, then game designer, after KC plays the tutorial. Unblocks #63. [D42](open-questions.md)
+- **Test 2 build** (steps 7–8 or 8 alone, per #48), after the Meadow tweaks are built. Developer. [Plan](plans/2026-12-09-bplus-playable-test.md)
+- #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
+- D29 slice build, after play test 2. Big; PM re-scopes it from the brief first. [D70](open-questions.md)
 - #63 Where each kind's new seeds come from (one ghost per kind, its card links to the source). Blocked on D42/D29's sources. [#34](open-questions.md)
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
 
@@ -59,6 +60,8 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 - #108 hiding the Almanac's chapter buttons when you can't afford them: hides each chapter's price, which is the choice. See D58. PM, KC can override.
 - #103 first-person rows in "What to build": four sentences where a scannable list was. See D60. PM, KC can override.
 - #96 revealing the Meadow only at the first graduation: the Next step link would have nowhere to go the first time. See D56. PM, KC can override.
+- #116 opening the Hive when a flower goes there, or a Hive link in the toast (KC's two ideas): pulls you out of the bed mid-harvest / a second control in a short toast that holds Undo. The rail entry shows the arrival instead. See D72. PM, KC can override.
+- #117 closing details on Undo: Undo already returns you to the screen you were on (the ready crop's choices, after Let it stay). No change. See D74. PM, KC can override.
 - #113 "every 15m" on the fruit row (KC's suggestion): the regrow starts only after each drink, so it isn't true; a label that names the regrow instead. PM, KC can override.
 
 ## Done
@@ -75,3 +78,6 @@ Struck from the lists above on 2026-12-10, each checked against git.
 - ~~#96 Meadow on the rail from the start, D56~~ (4aded09) · ~~#98, #104, #110~~ (d14bdd9) · ~~#102 harvest buttons, D59~~ (857df19) · ~~#107, #108, #109, D58~~ (2ee9285) · ~~requirement link hit area (artist spot-check)~~ (c24266f)
 - ~~#97 Seeds rail detail line~~ (986a835) · ~~#100 no "sell a harvest", D57~~ (63359eb; one leftover is #114b) · ~~#103 What I can build, D60~~ (d75e957)
 - ~~Tutorial: artist spec~~ (a284415) · ~~simulator check of D64~~ (1159b5c)
+- ~~The three-crop tutorial, D61–D66~~ (13620e7; artist spot-check, no must-fix, e0f0211) · ~~#111 Meadow lock line, D68 · #112 rail order, D67~~ (13620e7) · ~~#114b callout drops "Sell a harvest"~~ (a88efed) · ~~#113 `Regrow`~~ (ab62e7f) · ~~artist specs #94, #101, #106, #99~~ (0601a47; build in Now)
+- ~~#68 / D42 D29 brief waits for test 1~~: test 1 ended (D69); the brief moved to Now
+- ~~**Play test 1**~~ ended 2026-12-10 (KC: "worth continuing", D69)

@@ -6,6 +6,26 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**Play test 1 is over (KC, 2026-12-10, D69):** "meadow is good. Needs some tweaking but worth continuing."
+The tutorial (D61–D66) is built (13620e7) and spot-checked with no must-fix (e0f0211); batch 12's #111–#114b
+and #113 are built (13620e7, a88efed, ab62e7f). The [plan](plans/2026-12-09-bplus-playable-test.md) is updated.
+- **What's next (D70):** build lane: easy wins and specced Now items → the Meadow tweaks (#120–#126) → test 2
+  (pairing and the hatch) → play test 2 → the D29 slice. Design lane, in parallel: the PM writes the D29 slice
+  brief now (design only). No Almanac v2 polish (D42).
+- **The tester's first full pass runs now** on main (test 1 flow + tutorial); its bugs are triaged before test 2 starts.
+- **KC feedback batch 13 (#116–#126)**, triaged at the end of `design/ui/2026-12-09-kc-feedback-l3.md`. New:
+  D71 (no not-allowed cursor), D72 (a hive harvest doesn't open the Hive; the rail entry shows the arrival),
+  D73 (a rooted plant's state line always shows), D74 (Undo unchanged); questions #45 ("drinking"), #46 (care
+  as a choice), #47 (the near-full pouch), #48 (test 2 scope, **for KC**), #49 (the Meadow's look).
+  - **Easy wins (developer, Now):** #118, #119, #122, #124, exact changes in the feedback log's build list.
+  - **Game designer, one pass (Now, design):** #45, #46, #47. **Artist (Now, design):** #49 (with #121), before test 2.
+  - **Next session:** #116's arrival moment on the Hive rail entry (artist).
+- **For KC:** #48 (does test 2 include Grown influence, or pairing and the hatch only? PM lean: hatch only).
+- **Still uncommitted on main:** the simulator's mid-game coin runs (`design/sim/2026-12-09-midgame-coins.md`,
+  `tools/progression/midgame-coins.ts`); check they finished, then commit.
+- **Waiting on KC's feel from play:** the tutorial (three lessons? the gift's 💧 on the sunflower? the bee? Hive
+  first or plots first?).
+
 **KC feedback batch 12 (2026-12-10): triaged as #111–#115** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). New: D67 (rail in unlock order, Meadow last), D68 (Meadow
 lock line in everyday words). Easy wins for the developer: #111, #112, #114b (drop the callout's "Sell a
@@ -25,7 +45,7 @@ The gardener's line is a placeholder for the PM. Next: the developer builds it.
 **Still running at the end of the session:** the simulator's mid-game coin runs R1–R4 (`design/sim/2026-12-09-midgame-coins.md`,
 `tools/progression/midgame-coins.ts`). Commit whatever they left, then check whether they finished.
 
-**The three-crop tutorial (KC, 2026-12-10; not built).** D61 (lettuce out), D62 (radish → carrot →
+**The three-crop tutorial (KC, 2026-12-10; built 13620e7, spot-checked e0f0211).** D61 (lettuce out), D62 (radish → carrot →
 pumpkin, veggies only; the gardener's gift 🌻 + 1 💧; the Hive opens on its bloom; D6 restored, D8
 superseded, D14 amended, D20 reworded), and PM calls D63 (peas on the 2-min row), D64 (plots 3–4
 open at the tutorial's end), D65 (the Hive shown coming; the first bloom never sells in one tap).
@@ -204,9 +224,9 @@ batch (Next session); pots stay instant until #37 is decided.
 2c. **#42 B (D47, Now, big):** UI designer writes B and its softening list into style guide §7 and
    `theme.css`; developer builds it after the #36 words. Say so if it grows past the desktop
    layout (phone must not change).
-3. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
+3. **Tester pass** (now, per D70; one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
    step 2 so it tests the flow KC will play.
-4. **Play test 1 continues.** Watch for: do you queue lavender before leaving (if never, try its
+4. ~~**Play test 1 continues.**~~ Ended 2026-12-10 (D69). Was watching for: do you queue lavender before leaving (if never, try its
    hive time 4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends
    feel too strong (fallback H2b, half honey gifts); first-friend delay after the hive; and (#49)
    which early crops you skip.
@@ -841,6 +861,52 @@ batch (Next session); pots stay instant until #37 is decided.
   Still one sentence, its own gate (#62), the same from the first minute; "grown roots" leads into
   the Rooted stage word. Rejected: `Opens later` alone (no reason to look forward to it); hiding the
   Meadow until it opens (undoes D56).
+- **D69: play test 1 is over; the friend cycle continues (KC decision, 2026-12-10).** KC: "I think in
+  general meadow is good. Needs some tweaking but worth continuing and ending test 1." B+ (keep a plant,
+  they grow up, put down roots in the Meadow, drink, give gifts and line seeds) stays the game's direction.
+  The "tweaking" is KC feedback batch 13 (#116–#126). Test 2 (pairing and the hatch) is next, per the
+  [plan](plans/2026-12-09-bplus-playable-test.md). This ends D42's wait, so the D29 slice brief can be
+  written and sequenced (D70).
+- **D70: after test 1: Meadow tweaks, then test 2; the D29 brief now, design only; the tester now (PM
+  decision, KC can override, 2026-12-10; D42, D69).**
+  - **Build lane, in order:** (1) the batch 13 easy wins and the already-specced Now items (#56, the spec batch,
+    tutorial follow-ups); (2) the Meadow tweaks once designed (#120–#126); (3) test 2, steps 7–8, after the PM
+    refreshes them (scope question #48); (4) play test 2; (5) the D29 slice build.
+  - **Design lane, in parallel:** the PM writes the D29 slice brief now. The game designer reconciles D29's seed
+    track with what test 1 built (line seeds, Let it stay, the tutorial's held seeds, D61's "lettuce back as a
+    Relative") once the batch 13 pass is done. No Almanac v2 polish meanwhile (D42 holds).
+  - **The tester's first full pass runs now,** on main as of the tutorial (e0f0211 and the easy wins that land
+    meanwhile), covering the test 1 flow end to end: first visit, tutorial, Hive, Almanac, Let it stay, Rooted,
+    Meadow, line seeds, pots. Test 1 and the tutorial are both finished and spot-checked, so this is the
+    checkpoint. Its bugs are triaged before test 2's build starts. Items still in build are named as known.
+  - **Why test 2 before D29:** it's the heart (feeling 5, the hatch), and KC's verdict was "worth continuing".
+    It's about 3 commits against D29's big rework, and its design exists while D29's doesn't yet reconcile with
+    B+. D29 also changes the well's flow, so seats for mothers would shift under test 2 mid-test if it landed first.
+  - Rejected: D29 built before test 2 (big, its design isn't reconciled, and it retunes the Meadow's water under
+    test 2); both in the build lane at once (two big changes under one play test, so KC can't tell which one
+    changed the feel); the tester after test 2 (it has never run, and waiting puts it three features deep).
+- **D71: disabled buttons keep the arrow cursor (PM decision, KC can override, 2026-12-10; KC feedback #118).**
+  `button:disabled` drops `cursor: not-allowed` (from slice 1) for the default cursor. Every disabled button now
+  says why on its face (D46, D58, R2 #15), so the 🚫 cursor only scolds. The dashed "not yet" look stays.
+  Honest note: KC named the cursor on 2026-12-09 (L3 #15). The triage fixed the missing feedback and never
+  logged the cursor. Rejected: keeping it (it's a browser convention, but a second "no" after the reason, on
+  the screen KC hit twice).
+- **D72: a flower sent to the Hive doesn't open the Hive; the Hive's rail entry shows it arrive (PM decision,
+  KC can override, 2026-12-10; KC feedback #116).** The harvest stays in the bed. The artist designs a small
+  arrival moment on the Hive's rail entry (the place-opening glow or a flower flying in), visible on phone and
+  desktop with no tap. Rejected: opening the Hive (KC's first idea; it pulls you out of the bed mid-harvest, and
+  several ready flowers would bounce you back and forth); a Hive link in the toast (KC's alternative; a second
+  control in a 4-second toast that holds Undo and on phone sits under the plot; the rail entry is a tap away).
+- **D73: a rooted plant's details always show their state line, in the same place (PM decision, KC can
+  override, 2026-12-10; KC feedback #122).** Drinking gets a line too (`Drinking: 1 💧/hr from your well. Their
+  gift keeps growing.`, the word pending #45), held at two lines' height, so Drink ↔ Rest changes words and
+  never moves the gift box. Rejected: hiding the note while drinking (today; the jump makes the switch look
+  like it changed the whole card).
+- **D74: Undo returns you to the screen you were on; no change (PM decision, KC can override, 2026-12-10; KC
+  feedback #117).** Undo only restores the game state (`useGame.ts`). The one popover KC saw is Let it stay's: it
+  opens the new friend's details, and after Undo the same popover shows the ready crop's choices, which is where
+  the player pressed Let it stay. Every other undoable action closes its details first, so nothing opens.
+  Rejected: closing the details on Undo (you'd tap the plot again to make the choice you were already making).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1192,3 +1258,30 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     to look at with the crop-mix stage (T4 and crop jobs): what makes the first post-tutorial seeds
     feel like a step up, not down (the gift sunflower and the bees may already carry it). Not urgent;
     judge after KC plays the tutorial.
+45. **A better word than "drinking" (KC, 2026-12-10, feedback #123), game designer.** KC: "I don't love
+    'drinking'. Any better ideas?" The word sits in the Drink | Rest switch, the cups line (`💧 5 of 8
+    drinking`), the Well's More info, the kind line and D73's state line. **Ask:** 2–3 sets for all three states
+    together (drinking / napping / resting today). Napping (the well is short, not your choice) and resting (your
+    choice) must stay distinct. Neutral language holds. Names last: a clearer test word is enough.
+46. **Is care a real choice? (KC, 2026-12-10, feedback #125), game designer, simulator if needed.** KC: "Giving
+    extra water to a plant seems like 'yea duh I'll do that it's basically nothing'. Does it scale or grow?" It
+    doesn't: a flat 2 💧 for +½ portion and a tilt to honey, once per gift (D50, P2). After the 5 → 2 💧 cut it
+    breaks even or better for every profile ([sim](sim/2026-12-11-watering-worth.md)), so it's a solved pick.
+    **Ask:** 2–3 options that make care a trade-off or set it aside (one bold), e.g. the honey tilt with no size
+    bonus, a cost that competes with planting, care hidden until it carries a choice. Note the sim's "Mixed" label
+    edge (Generous flips at weight 19).
+47. **A seed take that doesn't fit the pouch (KC, 2026-12-10, feedback #126), game designer.** With 4 of 5 in
+    her pouch, taking seeds gives 1 seed and gives up the whole gift (`seedsFromTap`, `lineSeeds.ts`). KC: "maybe
+    taking seeds is all of them but if it's going to fill the pouch then the remainder can be the rest of the
+    gift? Or is that just part of the choice. Seems feel bad." **Ask:** KC's option and at least one simpler
+    one. PM lean: never offer a short take (the button shows only when all 3 fit, otherwise `Pouch nearly
+    full` with a plant-first hint): no fractions and nothing to judge.
+48. **Test 2's scope: Grown influence in or out? (PM, 2026-12-10), KC.** Test 2 was steps 7 (Grown plants pass
+    their personality to neighbouring plots, pick and stick) and 8 (pairing, hybrid, hatch). PM lean: build 8
+    alone and hold 7 until after test 2, because the sim found its layout payoff small (+1–4%) and the hatch is
+    the feeling test 2 exists for. Keep 7 if KC felt the Grown stage was empty in test 1 (the plan's named
+    cost). [Plan](plans/2026-12-09-bplus-playable-test.md).
+49. **The Meadow's look (KC, 2026-12-10, feedback #120, #121), artist.** KC: "They went from being cute in the
+    garden to just a bunch of tiles." **Ask:** a mock where rooted plants keep their bed look (sprite at size,
+    colour, face, name) so the Meadow reads as a place. It must fit 5–10 and stay plain enough to redo at the
+    reskin. Include the 🌙 / 😴 marks' contrast on cream (#121). Before test 2: the hatch happens here.

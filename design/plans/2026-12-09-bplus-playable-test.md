@@ -1,6 +1,6 @@
 # Build plan: the smallest playable B+ "plant friends" test
 
-**Date:** 2026-12-09 · **By:** PM · **For:** KC (approve before any code) · **Status:** Draft
+**Date:** 2026-12-09 · **By:** PM · **For:** KC (approve before any code) · **Status:** Test 1 built and **ended** (KC, 2026-12-10, D69); test 2 next, after the Meadow tweaks (D70)
 **Brief:** [2026-12-09-bplus-playable-test](../briefs/2026-12-09-bplus-playable-test.md) · **Design:** [B+ write-up](../proposals/2026-12-09-plant-friends-bplus.md) ("Smallest playable test", rounds 12–13) · **Sims:** [mechanics](../sim/2026-12-09-bplus-mechanics.md), [water](../sim/2026-12-09-bplus-water.md)
 All numbers are `[PLACEHOLDER]`. KISS: nothing below is a new mechanic; where the build can't hold a design rule as written, it's a question for KC (section 7).
 
@@ -131,3 +131,23 @@ Rejected: reset (the prototype's usual habit) because it throws away the plots t
 - Step 1 colour: pumpkins look muddy on brown soil and the darkest shades near the soil colour
   (raise the brightness floor or lighten the soil); sprouts barely show their colour (tiny bulb).
   Feeling 5 needs colour visible at sprout. KC: carry on, fix contrast later.
+
+## Play test 1 ended (KC, 2026-12-10; D69)
+KC: "I think in general meadow is good. Needs some tweaking but worth continuing and ending test 1."
+- **Verdict:** the friend → rooted cycle is worth continuing. The tweaks are KC feedback batch 13 (#116–#126 in
+  `design/ui/2026-12-09-kc-feedback-l3.md`): the Meadow's look (#120, #121), its words (#123 "drinking"), care
+  as a real choice (#125), the near-full pouch (#126), and three easy wins (#119, #122, #124).
+- **The five feelings, as far as KC said:** 1–4 are answered "good, keep going" overall. Care (#125) and the pouch
+  (#126) are where "is it a real choice?" failed. Feeling 4 (friends or a counter?) leans counter on looks alone (#120).
+  Feeling 5 (the hatch) is test 2.
+- **Also built during test 1, beyond this plan:** speaking plants A (D50), herb pots (D52), the fruit drink (S1),
+  first-hour numbers (D55) and the three-crop tutorial (D61–D66).
+
+## Test 2: what changes before it's built (PM, 2026-12-10; D70)
+- **Order:** the Meadow tweaks (#120–#126) first, because pairing and the hatch happen in the Meadow. Then steps 7–8.
+- **Refresh before building:** steps 7–8 were written on 2026-12-09, before line seeds, the tutorial and the
+  Meadow on the rail. The PM refreshes this section with the game designer once the tweak pass is decided:
+  where the pair tap lives in today's Meadow, and how the hybrid seed sits next to line seeds in the pouch and tray.
+- **Water stays on test 1's numbers** (decision 3: 1/hr upkeep, ¾ guard), so the D29 well can't retune test 2 mid-test.
+- **Scope question for KC (#48):** PM lean is to build step 8 (pairing and the hatch) alone and move step 7 (Grown
+  influence) to after test 2, unless KC felt the Grown stage was empty in test 1.

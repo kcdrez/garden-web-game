@@ -430,3 +430,63 @@ that branch or right after it merges.
 | 113 | 3 | Fruit "Again −5 💧 → 🪙 47 in 15m" still feels off; "every 15m"? | Agree it's off, **pushback on "every"**: the regrow starts only after each drink, so "every 15m" promises something the plant doesn't do. The label is the problem: "Again" doesn't say what repeats. PM lean: label `Regrow`, the row unchanged (`Regrow −5 💧 → 🪙 47 in 15m`); the sentence for screen readers already says "after each pick". The code marks the label a placeholder for the artist | copy | artist (label and width at 390), then developer | Now (quick) |
 | 114 | 4 | Coin-short seed faded with no bar; the callout says "sell a harvest" | (a) Same as #99 / question #41, which the artist is speccing now. PM call: the look **no longer waits on #34 / #63** (ghosts for research-locked seeds wait on D29; one look for "save for this" doesn't). (b) Agree, a D57 leftover: tapping the faded teaser calls `explainNextSeed` → `coinsShortCallout`, whose default sub is "Sell a harvest to earn them". Drop the sub | (a) look (b) copy | (a) artist, then developer (b) developer | (a) Now (b) Now (easy win) |
 | 115 | 5 | What I can build padding wonky with "room for one more plant" | Same as #106 (artist speccing now), worse with D60's longer words. The spec must cover the plot row at 390 and 1440, with and without Soil 2, and the pot row | bug (layout) | artist, then developer | Now |
+
+## Batch 13 (KC, 2026-12-10, on main e0f0211 with the tutorial; triaged by the PM below as #116–#126)
+
+KC, verbatim:
+
+> 1. Adding flower to hive opens the hive tab as a QOL maybe. Alternative the new text with a link to the hive
+> 2. Undo opens the plants pop over, if there was a choice or always?
+> 3. Research still has cursor: cancel or whatever. Is that just being missed or just de prioritized?
+> 4. Once notes are unlocked, the GET: x or y in the seeds selection should show that like flowers do
+> 5. Meadow needs a visual lift. They went from being cute in the garden to just a bunch of tiles
+> 6. Rest moon icon hard to see on the beige or white bg
+> 7. Toggle drink/rest has the helper text show up. Helpful, but the gift section jumps so it feels like it changes. Should visually stay put so its clear that its changing when you toggle it
+> 8. I don't love "drinking". Any better ideas?
+> 9. Rename plant maybe cancel button?
+> 10. Is care actually a choice? Giving extra water to a plant seems like "yea duh I'll do that it's basically nothing". Does it scale or grow?
+> 11. Taking seeds to the pouch can feel bad if it's nearly full. Take all 192 coins or only one seed. I wonder if taking seeds is all of them but if it's going to fill the pouch then the remainder can be the rest of the gift? Or is that just part of the choice. Seems feel bad
+
+Same message: play test 1 ended ("I think in general meadow is good. Needs some tweaking but worth continuing
+and ending test 1."), recorded as D69. Items 5–11 are the "tweaking": all Meadow and friends.
+
+PM triage (2026-12-10; checked in the code on main e0f0211; buckets in [backlog.md](../backlog.md), D69–D74 and
+questions #45–#49 in [open-questions.md](../open-questions.md)).
+
+| # | KC # | Point | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|
+| 116 | 1 | A flower sent to the Hive opens the Hive, or the toast links it | **Pushback on both.** Auto-open pulls you out of the bed mid-harvest, and with three flowers ready you'd bounce Hive, bed, Hive. A link in the toast is a second control in a 4-second toast that already holds Undo and, on phone, sits under the plot (placement B). What KC is missing is *seeing the flower arrive*. Today the toast says `🌻 → 🐝` and the Hive's rail entry quietly turns to `Honey in 4m`. Ask the artist for a small arrival moment on the Hive's rail entry (the same glow the tutorial gives a place that opens, or a 🌻 flying to it), which is visible on both layouts and needs no tap. See D72 | look (motion) | artist, then developer | Next session |
+| 117 | 2 | Undo opens the plant's popover: when there was a choice, or always? | **What happens (`useGame.ts` `undoTo`, the `apply` callers in `src/ui/actions/`):** Undo only puts the game state back. It never opens anything. Checked in the browser: sell a radish in one tap, then Undo: nothing opens (390 and 1440). The one case is **💛 Let it stay**: keeping a plant opens their details to name them (`friendActions.ts:20` selects the plot). If you Undo from there, the details stay open and now show the ready crop with its choices again (Sell / Hive / Let it stay). So it isn't "if there was a choice": you were already in that popover when you pressed Let it stay. Harvest, Dig up, Graduate and pot pick-up all close the details, so Undo opens nothing after them. **Pushback, no change:** Undo should return you to the screen you were on, and that screen was the choice. You can pick Sell right there without tapping the plot again. See D74 | flow | — | Rejected (no change) |
+| 118 | 3 | Research buttons still show the "not allowed" cursor: missed or deprioritised? | **Missed. It wasn't deprioritised.** It's one global rule from slice 1 (`src/style.css:187`, `button:disabled { cursor: not-allowed; … }`, commit 4868941), so every disabled button has it: Almanac study buttons, Build, Water, line seeds. KC named it on 2026-12-09 (L3 #15, "zero feedback except cursor … same with unlocking via research"). We read that as "no feedback on phone" and fixed the feedback (callouts, D41; reasons on buttons, D58), but nobody looked at the cursor itself. It was never logged, so the PM should have caught it. Now that every disabled button says why on its face, the 🚫 cursor is just a scold. Fix: default cursor. See D71 | bug (look) | developer; artist adds one line to the guide's §4 disabled column | Now (easy win) |
+| 119 | 4 | Once notes are open, the seed card's Get row should show notes, as flowers show honey | Agree. Notes open with the first Soil or Water level (`notesOpen`, `src/game/research.ts:26`) and every harvest can then go to notes, but `getPart` (`src/ui/garden/recipe.ts:90`) adds only a flower's 🍯. Exact change in the build list. Check at 390: the widest card is a flower line seed (`🪙 21 · Generous` `🍯 2` `📖 3`) | copy | developer; artist spot-checks the widest row | Now (easy win) |
+| 120 | 5 | The Meadow needs a visual lift: "cute in the garden", "just a bunch of tiles" in the Meadow | Agree. This hits the heart (plants that feel like friends): a kept plant looks most alive on the bed and least alive where they live for good. Test 2's pairing and hatch happen in the Meadow, so this has to be in place before test 2, or the hatch lands on a spreadsheet. **Artist:** how do rooted plants keep the look they had in the bed (their sprite at size, colour, face, name) in the Meadow, so it reads as a place and not a list? It must still fit 5–10 and stay plain enough to rebuild at the reskin. A mock, then the PM scopes it. See #49 | look | artist (mock first) | Now (design), built before test 2 |
+| 121 | 6 | The 🌙 rest icon is hard to see on beige or white | Agree. The emoji's pale yellow crescent sits on `--color-rest-soft` and the cream surface. **Artist:** a backing that gives it contrast (as the friend face's rose circle does) or a different mark, and the same for 😴 napping. Fold into #120's pass | look (accessibility) | artist | Now (with #120) |
+| 122 | 7 | Toggling Drink / Rest shows helper text, and the gift box jumps | Agree. `MotherBody.tsx` draws the state line only while napping or resting (`STATE_NOTE` has no drinking entry), so the gift box drops a line or two when you switch to Rest. The line should always be there and only its words should change. See D73. Exact change in the build list; the word "drinking" may change with #123, but the line's place doesn't | bug (layout) | developer | Now (easy win) |
+| 123 | 8 | "Drinking": better words? | Agree it's off: it describes a cost, not a friend. It's on screen in the switch, the cups line (`💧 5 of 8 drinking`), the Well's More info and the kind line, so it's a word with a mechanic behind it, not a label. **Game designer:** 2–3 word sets for the three states together (today drinking / napping / resting). PM note for the designer: napping is the well running short and resting is the player's choice, so the set has to keep those two apart. Names last, so test words are fine. See #45 | copy (names) | game designer | Now (design, with #125 and #126) |
+| 124 | 9 | Rename: a Cancel button? | Agree. Today only Esc cancels (`NameField.tsx`), and phones have no Esc. ✕ closes the whole popover. Add `Cancel` beside `Save`. Exact change in the build list | flow | developer; artist spot-checks the row at 390 | Now (easy win) |
+| 125 | 10 | Is care a choice? "Yea duh"; does it scale or grow? | **KC is right, and the sim already says so.** It doesn't scale: a flat `2 💧` for +½ portion and a tilt to honey, once per gift (P2, D50). After the 5 → 2 💧 cut, watering breaks even or better for casual, regular and active players ([sim](../sim/2026-12-11-watering-worth.md): +1 / +22 / +23 💧-eq over two weeks), so it's a solved pick, which KC's rules ban. **Game designer:** make it a real choice or take it out: e.g. the tilt alone with no size bonus (the choice becomes "do I want honey?"), a cost that competes with planting, or hiding care until it can carry a trade-off. The simulator checks the numbers only if the pick needs them. See #46 | mechanic | game designer, maybe simulator | Now (design, with #123 and #126) |
+| 126 | 11 | Taking seeds into a nearly full pouch: 1 seed for a 192 🪙 gift feels bad | Agree it feels bad. The button is honest (`seedsFromTap` caps the take at what fits, `lineSeeds.ts:20`, and the button says how many), but it's a trap: one tap gives up a whole gift for one seed. That leans against "no punishment". **Game designer:** KC's idea (fill the pouch and turn the rest into part of the gift), plus at least one simpler option. PM lean: never offer a short take, so the seeds button appears only when all 3 fit (otherwise `Pouch nearly full` with the plant-first hint). It has no fractions and nothing to compute. KC's option shows a smaller gift you'd have to judge. See #47 | mechanic | game designer | Now (design, with #123 and #125) |
+
+**Build list (developer, Now; one commit, or one per item):**
+- **#118 / D71:** `src/style.css:187`: `cursor: not-allowed` → `cursor: default` in `button:disabled`. Nothing else
+  changes (dashed edge, colours, the reason on the button). Check: hovering a disabled Almanac study button and
+  `👷 Clear plot · Need N more` shows the arrow.
+- **#119:** `getPart` in `src/ui/garden/recipe.ts` takes `notes: boolean`, which `seedRecipe` passes as
+  `notesOpen(s)` (from `src/game/research.ts`). When it's true, push `{ kind: 'get', icon: '📖', text: `${notesValue(def.id)}` }`
+  after the honey sticker (`notesValue` from `src/game/harvest.ts`). Screen-reader words: `4 coins, 2 honey or 3 notes`
+  (or `4 coins or 3 notes` without honey; the last one joins with "or", the rest with commas). The flower honey rule is
+  unchanged. Rule test: Soil 1 researched → the radish card's Get has 📖; a fresh game → it doesn't.
+- **#122 / D73:** `STATE_NOTE` in `src/ui/mothers/labels.ts` gains `drinking: { before: 'Drinking: N 💧/hr from your
+  well. Their gift keeps growing.' }` (N = the build's upkeep each, as `upkeepEachText`; a function if it must take
+  `w`). `MotherBody.tsx` always renders `StateNote` (drop the `pausedBy &&`), with the `💧` emoji from `STATE_EMOJI`.
+  The note gets `min-height` for two lines at `--leading` so switching Drink ↔ Rest never moves the gift box (napping's
+  longer note may push it, which is fine: napping isn't a toggle). `GiftBox`'s `pausedBy` stays as it is.
+- **#124:** `NameField` gets an optional `cancel?: string`. When it's set, a secondary `<button type="button"
+  data-action="cancel-name" onClick={onCancel}>Cancel</button>` goes after Save. `RenameField` (`DetailsHead.tsx`)
+  and the garden name (`GardenName.tsx`) pass `cancel="Cancel"`. The first naming beat (`NameFriendStep`) doesn't
+  (it has its own flow; D50's two beats). Artist spot-checks that input + Save + Cancel fit one row at 390, or
+  that Cancel wraps under Save cleanly.
+
+Pattern worth naming: #117, #122 and #116 are all about **seeing a change happen in place**. Undo puts you back where
+you were. A switch changes words in a line that doesn't move. A flower's arrival shows on the Hive's entry, and
+nothing navigates for you.
