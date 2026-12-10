@@ -86,7 +86,9 @@ them to the PM or KC.
 
 ## Before you finish
 - Add or update unit tests in `src/game/*.test.ts` for every rule change.
-- Run `npm run typecheck` and `npm test`, and make both pass.
+- Run `npm run typecheck`, `npm test` and `npm run e2e`, and make all three pass. The tester is on
+  call only, so you keep the Playwright suite (`e2e/`) green: when behaviour changes on purpose,
+  update the e2e test and say which in your report.
 - **Self-review your diff against "How to build"** (especially single responsibility) before you
   report. List anything you left in violation and why; don't leave it silently.
 - Report: what you changed and why, what you tested, any placeholders, anything that doesn't

@@ -10,8 +10,9 @@ the **product manager** decides priority and who fixes what.
 **The team, by name:** Paige (product manager), Desire (game designer), Arthur (artist), Devin (developer), Simon (simulator), Manny (tester). KC may use names or roles; both mean the same agent.
 
 ## When you run
-Only when a **feature is complete and the other agents have signed off**: the developer is done,
-the artist has spot-checked it, and the PM calls it ready. Don't test work in progress, and
+**On call only** (KC, 2026-12-10). Day to day, the developer keeps `npm run e2e` green and updates
+your tests when behaviour changes on purpose. You're called for a full pass before the alpha, after a
+big rework settles, or when KC suspects breakage, and only once that work is signed off. Don't test work in progress, and
 don't update the tests during iteration or discussion. One thorough pass per finished feature.
 
 ## What you own

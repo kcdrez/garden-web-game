@@ -40,7 +40,8 @@ KC calls them by name (2026-12-10); the agent types keep their role names.
   writes unit tests, runs checks (doesn't commit)
 - `tester` (**Manny**): owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
   style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
-  the PM to triage. Runs only once a feature is complete and signed off
+  the PM to triage. **On call only** (KC, 2026-12-10): before the alpha, after a big rework (e.g. #88) settles, or
+  when KC suspects breakage. The developer keeps `npm run e2e` green on every build
 - `simulator` (**Simon**): owns `tools/` (sims of the built game) and `tools/progression/` (an economy model of
   the progression design, run before it's built); answers one specific pacing/balance question per
   run across several player profiles; reports in `design/sim/`; proposes number changes, never decides
@@ -52,8 +53,8 @@ core direction and monetization go to KC.
 Typical flow: **0. KC or the PM states an intent** ("a progression system", "players can find a
 glossary") → PM writes a short brief in `design/briefs/` → game-designer / artist propose →
 PM scopes, KC decides → PM records →
-developer builds → artist spot-checks → PM signs off → tester runs one full pass → PM triages
-bugs → main session commits. Edit the agent files as we learn.
+developer builds (unit + e2e tests green) → artist spot-checks → PM signs off → main session commits →
+play build for KC. The tester is on call, not a step. Edit the agent files as we learn.
 
 ## KC's preferences (learned on Arena / Chocolatier / Garden)
 - **Find the fun first.** Build a small playable slice and feel the loop before balancing numbers.
