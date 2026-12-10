@@ -23,7 +23,7 @@ import { isStuck } from '../../src/game/stuck';
 import { placePot, plantHerb } from '../../src/game/pots';
 import { CORNERS, cornerTiles } from '../../src/game/corners';
 
-const MIN = 60_000, D = 24 * HOUR, DAYS = 21;
+const MIN = 60_000, D = 24 * HOUR, DAYS = Number(process.env.POT_DAYS ?? 21);
 const THINK = 2_000, IDLE = 60_000, CAP = 30 * MIN;
 const CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'fruit' && PLANTS[id].kind !== 'herb');
 
@@ -43,21 +43,31 @@ function checkins(p: Prof, R: () => number): number[] {
   return out.sort((a, b) => a - b);
 }
 
-export interface Variant { id: string; pots: boolean; prices: number[]; buildMs: number; order: 'potFirst' | 'buildsFirst' }
+export interface Variant {
+  id: string; pots: boolean; prices: number[]; buildMs: number; order: 'potFirst' | 'buildsFirst';
+  /** Pot ladder (#37, KC 2026-12-11): builder time per pot, by pots owned (capped at the last). Overrides buildMs. */
+  times?: number[];
+  /** The first pot comes free with Herbs 1: placed at once, no coins, no builder job (assumption Q1). */
+  freeFirst?: boolean;
+}
 const FLAT = [50], RISING = [50, 75, 100, 150, 200, 300];
 const price = (v: Variant, n: number) => v.prices[Math.min(n, v.prices.length - 1)];
+const potMs = (v: Variant, n: number) => (v.times ? v.times[Math.min(n, v.times.length - 1)] : v.buildMs);
 
 interface Run {
   herbsAt: number | null; busyAtHerbs: number | null; // ms of builder job left when Herbs 1 finished (0 = free)
   firstPotAt: number | null; firstBasilFullAt: number | null; pots: { t: number; tiles: number }[];
   loop: { t: number; we: number }[]; jobs: { t: number; kind: 'plot' | 'well' | 'pot' | 'hive'; ms: number }[];
   potFirstChoices: number; potChoices: number; // when the builder was free and both a pot and a plot/Well were affordable
+  /** Each bought pot: when, its price, coins in hand, the cheapest open build (plot or Well), and coins sold so far. */
+  buys: { t: number; n: number; price: number; coins: number; build: number; soldSoFar: number; wantedAt: number }[];
+  sold: { t: number; sold: number }[];
 }
 
 export function play(v: Variant, prof: Prof, seed: number): Run {
   const R = rng(seed * 7919 + prof.times.length * 31);
   let s: GameState = newGame(0);
-  const run: Run = { herbsAt: null, busyAtHerbs: null, firstPotAt: null, firstBasilFullAt: null, pots: [], loop: [], jobs: [], potFirstChoices: 0, potChoices: 0 };
+  const run: Run = { herbsAt: null, busyAtHerbs: null, firstPotAt: null, firstBasilFullAt: null, pots: [], loop: [], jobs: [], potFirstChoices: 0, potChoices: 0, buys: [], sold: [] };
   let sold = 0, spentH = 0, spentN = 0;
   let potJob: { corner: number; doneAt: number } | null = null;
   const builderBusy = (st: GameState, now: number) => isBuilding(st) || (potJob !== null && now < potJob.doneAt);
@@ -89,12 +99,28 @@ export function play(v: Variant, prof: Prof, seed: number): Run {
   };
   const potsOwned = (st: GameState) => st.pots.filter(Boolean).length + (potJob ? 1 : 0);
   const wantPot = (st: GameState) => v.pots && hasResearched(st, 'herbs1') ? nextCorner(st) : null;
+  let wantedSince: number | null = null; // when the next pot first had a corner and the builder was free (for Q2's wait for coins)
+  const cheapestBuild = (st: GameState, now: number) => {
+    const pb = plotBuildStatus(st, now), ws = wellStatus(st, now);
+    return Math.min(pb.kind === 'idle' && pb.next ? pb.next.cost : Infinity, ws.kind === 'idle' && ws.next ? ws.next.cost : Infinity);
+  };
   const tryPot = (now: number): boolean => {
     const c = wantPot(s);
     if (!c) return false;
-    const cost = price(v, potsOwned(s));
+    const n = potsOwned(s);
+    if (v.freeFirst && n === 0 && !potJob) { // Q1: the free pot arrives with Herbs 1
+      const pots = s.pots.slice(); pots[c.corner] = { herb: null };
+      s = { ...s, pots };
+      run.pots.push({ t: now, tiles: c.tiles });
+      if (run.firstPotAt === null) run.firstPotAt = now;
+      return true;
+    }
+    if (wantedSince === null && (v.buildMs === 0 && !v.times || !builderBusy(s, now))) wantedSince = now;
+    const cost = price(v, n);
     if (s.coins < cost + PLANTS.basil.seedPrice + 30) return false; // P3: keep enough for the basil that goes in it, and seeds
-    if (v.buildMs === 0) {
+    const buy = { t: now, n: n + 1, price: cost, coins: s.coins, build: cheapestBuild(s, now), soldSoFar: sold, wantedAt: wantedSince ?? now };
+    if (v.buildMs === 0 && !v.times) {
+      run.buys.push(buy); wantedSince = null;
       const r = placePot({ ...s, coins: s.coins + 50 - cost }, c.corner, now); // the build charges 50: pay the rising price instead
       if (!r.ok) return false;
       s = r.state;
@@ -103,9 +129,11 @@ export function play(v: Variant, prof: Prof, seed: number): Run {
       return true;
     }
     if (builderBusy(s, now)) return false;
+    run.buys.push(buy); wantedSince = null;
     s = { ...s, coins: s.coins - cost };
-    potJob = { corner: c.corner, doneAt: now + v.buildMs };
-    run.jobs.push({ t: now, kind: 'pot', ms: v.buildMs });
+    const ms = potMs(v, n);
+    potJob = { corner: c.corner, doneAt: now + ms };
+    run.jobs.push({ t: now, kind: 'pot', ms });
     return true;
   };
   const finishPotJob = (now: number) => {
@@ -169,8 +197,10 @@ export function play(v: Variant, prof: Prof, seed: number): Run {
     // 5. pots that don't need the builder, or pot-first builder order
     const potAffordable = !!wantPot(s) && s.coins >= price(v, potsOwned(s)) + PLANTS.basil.seedPrice + 30;
     const buildAffordable = !builderBusy(s, now) && Math.min(pb.kind === 'idle' && pb.next ? pb.next.cost : Infinity, ws.kind === 'idle' && ws.next ? ws.next.cost : Infinity) <= s.coins;
-    if (v.buildMs > 0 && potAffordable && buildAffordable && !builderBusy(s, now)) { run.potChoices++; if (v.order === 'potFirst') run.potFirstChoices++; }
-    if (v.buildMs === 0 || v.order === 'potFirst') if (tryPot(now)) return true;
+    const timed = v.buildMs > 0 || !!v.times;
+    if (timed && potAffordable && buildAffordable && !builderBusy(s, now)) { run.potChoices++; if (v.order === 'potFirst') run.potFirstChoices++; }
+    if (v.freeFirst && potsOwned(s) === 0 && wantPot(s)) { if (tryPot(now)) return true; }
+    if (!timed || v.order === 'potFirst') if (tryPot(now)) return true;
     // 6. plant (as tools/sim.ts's smart player)
     const free = freePlots(s);
     if (free.length) {
@@ -196,7 +226,7 @@ export function play(v: Variant, prof: Prof, seed: number): Run {
       const wl = wellStatus(s, now);
       const wu = upgradeWell(s, now); if (wu.ok && !isStuckBot(wu.state, now)) { s = wu.state; if (wl.kind === 'idle' && wl.next) run.jobs.push({ t: now, kind: 'well', ms: wl.next.buildMs }); return true; }
     }
-    if (v.buildMs > 0 && v.order === 'buildsFirst') if (tryPot(now)) return true;
+    if (timed && v.order === 'buildsFirst') if (tryPot(now)) return true;
     return false;
   };
   const nextEvent = (now: number): number => {
@@ -222,6 +252,7 @@ export function play(v: Variant, prof: Prof, seed: number): Run {
     }
     const st = settle(s, now);
     run.loop.push({ t: now, we: sold / 12 + st.honey + spentH + st.notes + spentN });
+    run.sold.push({ t: now, sold });
   }
   return run;
 }
@@ -243,7 +274,7 @@ const VARIANTS: Variant[] = [
   ]),
 ];
 
-if (process.argv[1]?.endsWith('pots.ts')) {
+if (process.argv[1]?.endsWith('pots.ts') && !process.env.POT_LADDER) {
   for (const p of PROFS) {
     const control = SEEDS.map((sd) => play(VARIANTS[0], p, sd));
     const herbsDay = control.map((r) => r.herbsAt).filter((x): x is number => x !== null);
@@ -273,3 +304,52 @@ if (process.argv[1]?.endsWith('pots.ts')) {
   }
 }
 export { WELL_LEVELS, PLOT_UNLOCKS, START };
+
+// ---------------------------------------------------------------- #37 follow-up: KC's pot ladder (POT_LADDER=1)
+// Report: design/sim/2026-12-11-pot-ladder.md. Run: POT_LADDER=1 POT_DAYS=35 npx tsx tools/progression/pots.ts
+// Q1: does the free first pot with Herbs 1 matter? Q2: does a cost ladder stay a real coin decision in weeks 2–4?
+const KC_TIMES = [2 * MIN, 5 * MIN, 15 * MIN, 30 * MIN];
+const LADDERS: Record<string, number[]> = {
+  'designer 50→300': RISING,
+  ...(process.env.POT_LADDERS ? JSON.parse(process.env.POT_LADDERS) as Record<string, number[]> : {}),
+};
+if (process.argv[1]?.endsWith('pots.ts') && process.env.POT_LADDER) {
+  const LV = (id: string, prices: number[], freeFirst: boolean, order: Variant['order']): Variant => ({ id, pots: true, prices, buildMs: 0, order, times: KC_TIMES, freeFirst });
+  const variants: Variant[] = Object.entries(LADDERS).flatMap(([name, prices]) => [
+    LV(`${name}, bought first`, prices, false, 'potFirst'),
+    LV(`${name}, free first`, prices, true, 'potFirst'),
+    LV(`${name}, bought first, builds first`, prices, false, 'buildsFirst'),
+    LV(`${name}, free first, builds first`, prices, true, 'buildsFirst'),
+  ]);
+  const med = (xs: number[]) => { const a = xs.filter((x) => Number.isFinite(x)).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : NaN; };
+  const pc = (x: number) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(0)}%`;
+  const soldAt = (r: Run, t: number) => [...r.sold].reverse().find((x) => x.t <= t)?.sold ?? 0;
+  for (const p of PROFS) {
+    const control = SEEDS.map((sd) => play(VARIANTS[0], p, sd));
+    console.log(`\n-- ${p.name} (${DAYS} days)`);
+    console.log('variant | busy at Herbs 1 | 1st pot wait (all · busy seeds) | 1st basil helping | pots d+7·d+14·d+28 | loop gain d+7·d+14 | 1 day\'s coins at Herbs 1');
+    for (const v of variants) {
+      const rows = SEEDS.map((sd, i) => {
+        const r = play(v, p, sd), c = control[i];
+        if (r.herbsAt === null) return null;
+        const t0 = r.herbsAt;
+        const gain = (d: number) => (at(r, t0 + d * D) - at(r, t0)) / Math.max(1, at(c, t0 + d * D) - at(c, t0)) - 1;
+        const perDay = (t: number) => (soldAt(r, t) - soldAt(r, t - 3 * D)) / 3;
+        return { r, t0, busy: (r.busyAtHerbs ?? 0) > 0, wait: r.firstPotAt === null ? Infinity : r.firstPotAt - t0, basil: r.firstBasilFullAt === null ? Infinity : r.firstBasilFullAt - t0,
+          pots: [7, 14, 28].map((d) => r.pots.filter((x) => x.t < t0 + d * D).length), g7: gain(7), g14: gain(14), day0: perDay(t0), perDay };
+      }).filter((x): x is NonNullable<typeof x> => x !== null);
+      const busy = rows.filter((x) => x.busy);
+      console.log(`${v.id.padEnd(44)} | ${Math.round(100 * busy.length / rows.length)}% | ${h(med(rows.map((x) => x.wait)))} · ${busy.length ? h(med(busy.map((x) => x.wait))) : '—'} | ${h(med(rows.map((x) => x.basil)))} | ${[0, 1, 2].map((k) => mean(rows.map((x) => x.pots[k])).toFixed(1)).join('·')} | ${pc(mean(rows.map((x) => x.g7)))} · ${pc(mean(rows.map((x) => x.g14)))} | ${Math.round(med(rows.map((x) => x.day0)))}`);
+      if (process.env.BUYS) {
+        // Q2: each bought pot, by its number: median day (after Herbs 1), price as a share of a day's coins then, coins in hand,
+        // cheapest open build, the wait for coins (from wanting it with the builder free), and how often both were affordable at once.
+        for (let n = 1; n <= 8; n++) {
+          const b = rows.flatMap((x) => x.r.buys.filter((y) => y.n === n).map((y) => ({ ...y, t0: x.t0, day: x.perDay(y.t) })));
+          if (!b.length) continue;
+          const both = b.filter((y) => y.coins >= y.price + y.build + PLANTS.basil.seedPrice + 30).length;
+          console.log(`     pot ${n}: ${b.length}/${rows.length} seeds · day +${med(b.map((y) => (y.t - y.t0) / D)).toFixed(1)} (game day ${med(b.map((y) => y.t / D)).toFixed(1)}) · price ${b[0].price} = ${Math.round(100 * med(b.map((y) => y.price / Math.max(1, y.day))))}% of a day's coins (${Math.round(med(b.map((y) => y.day)))}/day) · in hand ${Math.round(med(b.map((y) => y.coins)))} · next build ${med(b.map((y) => y.build))} · waited ${h(med(b.map((y) => y.t - y.wantedAt)))} · could afford pot + build: ${Math.round(100 * both / b.length)}%`);
+        }
+      }
+    }
+  }
+}
