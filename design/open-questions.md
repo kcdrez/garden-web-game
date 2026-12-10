@@ -49,7 +49,8 @@ Everything is committed and pushed to `main` (except where noted below).
 
 **PM leftovers**
 - Record the D23/D25 revisions.
-- Queue the D27 crop-mix pacing review.
+- ~~Queue the D27 crop-mix pacing review.~~ Queued 2026-12-10: [brief](briefs/2026-12-10-crop-mix-pacing-review.md),
+  backlog Next session, simulator runs it after play test 1.
 - Later: late-game friend value (0.1–0.2× a plot) and casual players' honey share. These depend
   on the D29 well and hive; the built well upgrades capacity, but D29 upgrades flow.
 
