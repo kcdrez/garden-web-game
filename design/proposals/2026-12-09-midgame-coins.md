@@ -228,6 +228,90 @@ Built game, days 0–42, casual / regular / active, 12 seeds each, D52 pots incl
 7. **Harvest routing:** share of harvests sent to 🪙 / 🍯 / 📖 on days 14–28 under each option.
 8. **Control:** seed share 25% → 35% for every crop except the radish, alone and on top of B.
 
+## Recommendation after the sim (2026-12-09)
+Source: [midgame-coins sim](../sim/2026-12-09-midgame-coins.md). Target: amended D19 / D53. After
+week 1, coins and the builder both bind and take turns, play style decides which binds more, and the
+horizon is about day 30–35.
+
+**The idea in one line: builder jobs are paced by time, builder-free buys are paced by coins.** The
+probe shows the limit only alternates when both kinds of want are open at once. So the two levers go
+on different sinks, not one scale on everything. The Well and plots get long build times and modest
+prices. Trees and late study get the higher prices. Active players chain the builder and run out of
+coins. Casual players miss build finishes and wait on the builder. That's "play style decides",
+from numbers alone.
+
+### 1. Price and build time together: candidate R (numbers only)
+| Sink | Coins | Build time |
+|---|---|---|
+| 🪨 plots 10 / 11 / 12 | B k1: 2,500 / 5,000 / 9,000 | ×3: 24 / 36 / 48 h (now 8 / 12 / 16) |
+| Well 8 / 9 / 10 / 11 / 12 | B k1: 2,000 / 4,000 / 8,000 / 14,000 / 22,000 | 36 / 48 / 72 / 96 / 120 h (now 12 / 16 / 24 / 36 / 48) |
+| Fruit seeds grapes / cherry / apple / lemon | **B k1.5:** 1,800 / 4,500 / 7,500 / 9,000 | none (no builder) |
+| Pots 5 / 6 / 7+ | B k1: 1,500 / 3,000 / 5,000 | none |
+| Study: Soil 5 / Water 5 / Herbs 3 | 18,000 🪙 each (needs D26 reopened, see 2) | as now |
+
+`[PLACEHOLDER: all R numbers, for the sim to tune]`. The Well 12 build is 5 days, not the probe's 6:
+the probe's casual player waited on the builder too long. Plots 2–9, Well 1–7 and the free pot
+through pot 4 stay as they are, so days 0–4 don't change. **Risk:** the active player reaches Well 8
+around days 4–6, so a 36 h job lands at the end of their first week. The sim has to check their
+builder idle time stays within +10%.
+
+### 2. D26: try without it first, but I expect we'll need it
+The sim showed B alone can't hold a regular player past about day 22. The only sinks without a
+builder are trees and pots, and they run out. Candidate R **without** the study costs (R−) is the
+D26-safe run. If it holds regular and casual to day 28 or later with a coin share of 15% or more, D26
+stays closed. If not, here's the question for KC:
+> **D26 (reopen?):** after week 3, nothing but study is left to spend on, so coins stop mattering
+> unless study costs some. Should the last three study levels (Soil 5, Water 5, Herbs 3) cost 🪙 as
+> well as 🍯 + 📖, about two days of income each?
+
+### 3. Casual never short of coins, and visits with nothing to buy
+- **Pushback: a casual player who is mostly limited by the builder is on target.** KC asked for play
+  style to decide which limit is scarcer. The goal for casual players should be that coins bind
+  *sometimes* (15% or more of visits on days 7–35), not half the time. The numbers fix is already in
+  R: the builder-free sinks (trees, late study) get the higher scale. Those are the only things a
+  casual player can't buy just by waiting for the builder. If 15% isn't reached, raise trees and the
+  study costs to k2 (lemon 12,000, study 24,000). Don't touch the builder sinks.
+- **Nothing to buy from day 25–29:** B k1.5 on the coin-paced sinks moves this to about day 29–31,
+  per the sim. Whatever is left past day 30 is the horizon D53 accepted. A visit with nothing to buy
+  still has planting, the harvest choice and friends. **The smallest mechanic, when content comes, is
+  the 🪙 dye that's already designed (B+).** I'm stopping there.
+
+### 4. Well levels 6–12 (numbers only)
+They never matter because nobody in the sim is away long enough to fill them. They should become
+**the builder's long jobs, priced modestly** (R above). Their capacity should be sized to time away
+at full flow (40 💧/h), so each level buys something you can name:
+
+| Well level | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| Capacity now | 950 | 1,190 | 1,490 | 1,860 | 2,325 |
+| R `[PLACEHOLDER]` | 960 (1 day) | 1,440 (1½ days) | 1,920 (2 days) | 2,400 (2½ days) | 2,880 (3-day weekend) |
+
+Levels 6–7 stay as they are (day 0–4 rule). This only pays off for players who sometimes take a day
+or a weekend off, and the sim doesn't model them yet (run R4). A bigger well means "come back to
+more", never "lose less": a full well just stops filling, and nothing decays. **Fallback if R4 still
+shows no one feels it (numbers only):** end the Well at level 10 (2 days). Move its build time onto
+plots 11–12 (48 / 72 h) so the builder still has long jobs.
+
+### 5. Sim runs to confirm
+All runs use the built game, days 0–45, casual / regular / active, 12 seeds, cheapest-first plus
+Well-first.
+- **R1, candidate R** (with study costs).
+- **R2, R−** (no study costs, D26 kept).
+- **R3, R at time ×2** (plots 16 / 24 / 32 h, Well 8–12 at 24 / 32 / 48 / 64 / 80 h). This checks
+  whether a shorter stretch still alternates.
+- **R4, R with an "away" variant of each profile:** one 24 h gap and one 48 h weekend per week, plus
+  the new Well capacities. It reports the Well-felt row per level.
+
+**Report for each run:** the limit split (a / b / c / d) on days 7–35 and the switches between
+limits. Also: the last day with a coin choice of 50% or more, the share of visits with nothing to
+buy on days 25–35, the first-week builder and research idle time, and the day of the active player's
+Soil 5.
+
+**Pass:** for regular and active players, coins and builder each bind on 15% or more of days, with 2
+or more switches. Casual players: coins bind on 15% or more of days. The last day with a choice is
+28 or later for casual and regular. Nothing to buy on fewer than 25% of visits before day 30. The
+first week stays within +10%.
+
 ## Discussion
 _(KC's pushback and replies go here.)_
 
