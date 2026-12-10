@@ -1303,6 +1303,14 @@ batch (Next session); pots stay instant until #37 is decided.
   on the proposal's placeholder Bees L1 (D77 says Run 1 lands first, and slice 1 bumps the save, so a rebuild costs
   a second bump); building #186 / D126 now (the artist's spec isn't written, and D124 holds pairing rebuilds until
   the slice that places pairing).
+- **D129: the pairing leg takes the designer's recommendation, pending the simulator (KC decision, 2026-12-10;
+  answers #64).** KC: "Move forward with designer times for now with simulator testing to verify." Pollinating stays
+  12 h (one gift each); the hybrid crop 1 h · 💧 64 · sells 380; a kept hybrid 14 d → 28 d; same-kind seedlings keep
+  their kind's stages; no gate (opens with two awake rooted plants). Same-kind seedling: **S3, "Grow up here"** (it
+  can grow up in the Meadow beside its parents). Test pace: Pairing ÷60 by default, stages ÷720, the crop on real
+  time. The simulator runs the proposal's three checks (hybrid crop never the best plant; leg timeline about day 8 /
+  22 / 50; S3's two routes, neither winning for every profile) and the designer's fallback numbers apply if a check
+  fails. Not built until D29 places the pairing leg. [Proposal](proposals/2026-12-10-pairing-leg.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1801,7 +1809,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     words); (b) a line seed passes its personality on most of the time, not always (designer sets the odds); (c) line
     crops roll fresh like any plant (the line keeps only its colour and bonus). **PM lean: (a)**, because it makes
     pollinating matter, and the fault KC hit is that nobody could see the rule, not the rule itself.
-64. **Partly answered (KC, 2026-12-10): "i think its a test speed then": at 60× (12 min) pollinating felt like come back later, so the 12 h design time stands; the hybrid crop and hatched stages still go to the designer.** **The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
+64. **Decided (KC, 2026-12-10): the designer's recommendation, pending the simulator, see D129.** **Partly answered (KC, 2026-12-10): "i think its a test speed then": at 60× (12 min) pollinating felt like come back later, so the 12 h design time stands; the hybrid crop and hatched stages still go to the designer.** **The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
     designer, then KC.** KC: "I feel like hybrids should take longer to grow? It's a later game feature so the same
     pumpkin + pumpkin hybrid should be more than just a pumpkin? Same with growing/maturing. I feel like time table
     should be longer on everything for this leg of the system" and "The 1 minute pollinate feels negligible. I feel
