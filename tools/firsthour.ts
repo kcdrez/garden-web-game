@@ -4,7 +4,10 @@
 // Run: npx tsx tools/firsthour.ts            (baseline + every option, ~1–2 min)
 //      npx tsx tools/firsthour.ts base       (one option by id; see OPTIONS)
 //      DAY=1 npx tsx tools/firsthour.ts A   (day 1: a 16-hour waking day, day profiles; strawberry check)
-// Report: design/sim/2026-12-11-first-hour-crops.md; option A re-check: design/sim/2026-12-11-first-hour-option-a.md
+//      npx tsx tools/firsthour.ts S1          (S1 "a drink for every berry": every option whose id starts with S1)
+//      DRINK=4 HIVE_COST=94 DAY=1 npx tsx tools/firsthour.ts S1-d5-s34   (sensitivity overrides)
+// Report: design/sim/2026-12-11-first-hour-crops.md; option A re-check: design/sim/2026-12-11-first-hour-option-a.md;
+//         S1 drink per berry: design/sim/2026-12-11-strawberry-drink.md
 //
 // How it works. Each profile is a list of visits; while present the player acts every THINK_MS (harvest, research,
 // plant, build) and waits for the next event. Three named crop policies pick what to plant. "Best pick" comes from
@@ -19,7 +22,7 @@ import { harvest } from '../src/game/harvest';
 import { buyAndPlant, tileStatus } from '../src/game/plots';
 import { researchStatus, startResearch } from '../src/game/research';
 import { buildHive, hiveCapacity, hiveStatus } from '../src/game/hive';
-import { waterAt, wellStatus } from '../src/game/well';
+import { rebaseWater, waterAt, wellStatus } from '../src/game/well';
 import { freePlots, plotBuildStatus, unlockPlot } from '../src/game/plotUnlocks';
 import { seedUnlocked } from '../src/game/seeds';
 
@@ -50,6 +53,7 @@ const HOUR1_PROFILES: Profile[] = [
 const DAY_PROFILES: Profile[] = [
   { id: 'c5', name: 'checks every 5 min (16 h, upper bound)', visits: every(5 * MIN) },
   { id: 'c30', name: 'checks every 30 min', visits: every(30 * MIN) },
+  { id: 'c60', name: 'active: hourly (16 visits)', visits: every(60 * MIN) },
   { id: 'c180', name: 'regular: every 3 h (6 visits)', visits: every(180 * MIN) },
   { id: 'casual', name: 'casual: start, +8 h', visits: [FIRST, { at: 8 * 60 * MIN }] },
 ];
@@ -64,22 +68,32 @@ function nextPresence(p: Profile, t: number): number {
 }
 
 // ---------------------------------------------------------------- policies
-type Policy = 'ladder' | 'perWater' | 'saver' | 'perVisit' | 'berry';
+type Policy = 'ladder' | 'ladderB' | 'perWater' | 'saver' | 'perVisit' | 'berry' | 'berries';
 export const POLICIES: Record<Policy, string> = {
   ladder: 'newest: the priciest seed you can buy and water now (KC\'s ladder)',
+  ladderB: 'ladder, but builds the hive the moment it can pay for it, before replanting (S1 hive check)',
   perWater: 'best 🪙 per 💧 (net of seed) among what fits the water now',
   saver: 'best 🪙 per 💧 among seeds you can afford; waits for the water if it doesn\'t fit yet',
   perVisit: 'best 🪙 per minute of plot time, counted to your next visit',
   berry: 'saver, but one 🍓 strawberry first once it is in reach (waits for its 💧); only with fruit allowed',
+  berries: 'a 🍓 on every free plot whenever one can be planted, else saver (the spare-plot filler); only with fruit allowed',
 };
+/** Policies that plant fruit on purpose (run only when fruit is allowed). */
+const FRUIT_POLICIES: Policy[] = ['berry', 'berries'];
 const profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
 
 interface Sim {
   s: GameState; t: number; vi: number; hold: number;
   plantings: { t: number; id: PlantId }[]; builds: number; honeyMade: number; firstPumpkinAt: number | null; hiveAt: number | null;
   waterBindsAt: number | null; coinsAt60: number | null; earned60: number;
+  drinks: number; drinkWater: number; thirstyMs: number;
 }
-interface Opts { fruit: boolean }
+/** `drink`: S1, a fruit waits after each pick until it gets this much 💧 (undefined: picks are free, as built). */
+interface Opts { fruit: boolean; drink?: number }
+// S1 in the sim only: a fruit plant waiting for its drink is stored as planted far in the future (it never ripens), with
+// the pick time kept in the offset so the wait can be measured.
+const WAITING = 1e13;
+const isWaiting = (pl: GameState['plots'][number]) => !!pl && pl.plantedAt >= WAITING;
 
 /** Crops you could plant on a free plot right now. */
 function plantable(s: GameState, now: number, o: Opts): PlantId[] {
@@ -118,11 +132,12 @@ function choose(pol: Policy, p: Profile, s: GameState, now: number, o: Opts): Ch
   const hiveCrop = HIVE.unlockAfterHarvesting;
   const firstHive = s.harvested[hiveCrop] < 1 && !s.plots.some((pl) => pl?.plant === hiveCrop);
   if (firstHive && opts.includes(hiveCrop)) return hiveCrop;
+  if (pol === 'berries' && o.fruit && opts.includes('strawberry')) return 'strawberry';
   if (pol === 'berry' && o.fruit && !s.plots.some((pl) => pl?.plant === 'strawberry') && seedUnlocked(s, 'strawberry')) {
     const d = PLANTS.strawberry;
     if (s.seeds.strawberry > 0 || s.coins >= d.seedPrice) return opts.includes('strawberry') ? 'strawberry' : 'wait';
   }
-  if (pol === 'saver' || pol === 'berry') {
+  if (pol === 'saver' || pol === 'berry' || pol === 'berries') {
     const cap = WELL_LEVELS[s.well.level].capacity;
     const buyable = PLANT_IDS.filter((id) => {
       const d = PLANTS[id];
@@ -133,7 +148,7 @@ function choose(pol: Policy, p: Profile, s: GameState, now: number, o: Opts): Ch
     return target && opts.includes(target) ? target : 'wait';
   }
   const score = (id: PlantId): number => {
-    if (pol === 'ladder') return PLANTS[id].seedPrice + PLANTS[id].sellPrice / 1000;
+    if (pol === 'ladder' || pol === 'ladderB') return PLANTS[id].seedPrice + PLANTS[id].sellPrice / 1000;
     if (pol === 'perWater') return profit(id) / PLANTS[id].waterCost + profit(id) / 1e4;
     const ready = now + THINK_MS + PLANTS[id].growMs;
     return profit(id) / (nextPresence(p, ready) + THINK_MS - now);
@@ -157,7 +172,23 @@ function step(sim: Sim, p: Profile, pol: Policy, o: Opts, onDecide?: (sim: Sim, 
     if (!r.ok) { r = harvest(s, i, now, 'sell'); if (r.ok && now < HOUR1) sim.earned60 += PLANTS[id].sellPrice; }
     if (r.ok) {
       sim.s = r.state; sim.honeyMade += r.state.honey - before;
+      if (o.drink !== undefined && PLANTS[id].kind === 'fruit') {
+        const plots = sim.s.plots.slice(); plots[i] = { ...plots[i]!, plantedAt: WAITING + now }; sim.s = { ...sim.s, plots };
+      }
       if (id === 'pumpkin' && sim.firstPumpkinAt === null) sim.firstPumpkinAt = now;
+      return true;
+    }
+  }
+  // 1b. S1: give a waiting fruit its drink (every policy does this first: it's the plant already in the ground)
+  if (o.drink !== undefined) {
+    for (let i = 0; i < s.plots.length; i++) {
+      const pl = s.plots[i];
+      if (!pl || !isWaiting(pl)) continue;
+      const info = waterAt(s, now);
+      if (info.amount < o.drink) break;
+      const plots = s.plots.slice(); plots[i] = { ...pl, plantedAt: now };
+      sim.s = { ...s, plots, water: rebaseWater(info, now, info.amount - o.drink) };
+      sim.drinks++; sim.drinkWater += o.drink; sim.thirstyMs += now - (pl.plantedAt - WAITING);
       return true;
     }
   }
@@ -167,6 +198,11 @@ function step(sim: Sim, p: Profile, pol: Policy, o: Opts, onDecide?: (sim: Sim, 
       const r = startResearch(s, id, now);
       if (r.ok) { sim.s = r.state; return true; }
     }
+  }
+  // 2b. ladderB: the hive before replanting, as soon as it's affordable
+  if (pol === 'ladderB' && hiveStatus(s, now).kind === 'available' && s.coins >= HIVE.cost) {
+    const r = buildHive(s, now);
+    if (r.ok) { sim.s = r.state; sim.builds += HIVE.cost; sim.hiveAt = now; return true; }
   }
   // 3. plant
   const free = freePlots(s);
@@ -211,7 +247,7 @@ function honeyShortAfter(s: GameState, id: PlantId): boolean {
 
 function nextEventAt(s: GameState, now: number): number {
   const ts: number[] = [];
-  s.plots.forEach((pl, i) => { if (pl) { const st = tileStatus(s, i, now); if (st.kind === 'growing') ts.push(now + st.remainingMs); } });
+  s.plots.forEach((pl, i) => { if (pl && !isWaiting(pl)) { const st = tileStatus(s, i, now); if (st.kind === 'growing') ts.push(now + st.remainingMs); } });
   const w = waterAt(s, now); if (w.nextInMs !== null) ts.push(now + w.nextInMs);
   const hs = hiveStatus(s, now);
   if (hs.kind === 'built' && hs.nextHoneyInMs !== null) ts.push(now + hs.nextHoneyInMs);
@@ -223,7 +259,9 @@ function nextEventAt(s: GameState, now: number): number {
 }
 
 const clone = (sim: Sim): Sim => ({ ...sim, plantings: sim.plantings.slice() });
-const start = (): Sim => ({ s: newGame(0), t: 0, vi: 0, hold: 0, plantings: [], builds: 0, honeyMade: 0, firstPumpkinAt: null, hiveAt: null, waterBindsAt: null, coinsAt60: null, earned60: 0 });
+const start = (): Sim => ({ s: newGame(0), t: 0, vi: 0, hold: 0, plantings: [], builds: 0, honeyMade: 0, firstPumpkinAt: null, hiveAt: null, waterBindsAt: null, coinsAt60: null, earned60: 0, drinks: 0, drinkWater: 0, thirstyMs: 0 });
+/** Time fruit spent waiting for a drink, counting plants still waiting at END. */
+const thirstyTotal = (sim: Sim) => sim.thirstyMs + sim.s.plots.reduce((n, pl) => n + (pl && isWaiting(pl) ? END - (pl.plantedAt - WAITING) : 0), 0);
 
 /** Play from `sim` to the end of the hour (mutates and returns it). */
 function playOn(sim: Sim, p: Profile, pol: Policy, o: Opts, onDecide?: (sim: Sim, opts: PlantId[]) => Choice | undefined): Sim {
@@ -304,7 +342,12 @@ const A1: Patch = { onion: { waterCost: 14 } };
 const A2: Patch = { ...A1, strawberry: { regrowMs: 15 * MIN, sellPrice: 47 } };
 const A2b: Patch = { ...A1, strawberry: { regrowMs: 15 * MIN, sellPrice: 47, seedPrice: 100 } };
 const RUNGS: Patch = { lettuce: { sellPrice: 7 }, carrot: { sellPrice: 20 } };
-type Option = { id: string; what: string; patch: Patch; startWater?: number; fruit?: 'both' | 'only' };
+type Option = { id: string; what: string; patch: Patch; startWater?: number; fruit?: 'both' | 'only'; drink?: number; hive?: number };
+// S1 "a drink for every berry" (design/proposals/2026-12-11-first-hour-crops.md, follow-up): after each pick a fruit waits
+// for a drink of about half its regrow row's water. 15-min regrow: row 12 💧 → drink 6, pick 47 (135 × 0.35). 5-min regrow
+// (as built): row 8 💧 → drink 4, pick 33. Seed 34 = the crop rule (a quarter of the 15-min row's 135). Hive 100 → 95 / 90.
+const B15 = (seedPrice: number): Patch => ({ strawberry: { regrowMs: 15 * MIN, sellPrice: 47, seedPrice } });
+const B5 = (seedPrice: number): Patch => ({ strawberry: { regrowMs: 5 * MIN, sellPrice: 33, seedPrice } });
 export const OPTIONS: Option[] = [
   { id: 'base', what: 'as built', patch: {} },
   // A: raise the weak early crops (D27: never nerf) so net 🪙 per 💧 climbs gently instead of 3 → 8.9, and each pair
@@ -323,7 +366,20 @@ export const OPTIONS: Option[] = [
   { id: 'A2b', what: 'A2 + strawberry seed 68 → 100', patch: A2b, fruit: 'only' },
   { id: 'Afull', what: 'option A in full: A2 + lettuce sells 6 → 7, carrot 18 → 20', patch: { ...A2, ...RUNGS }, fruit: 'only' },
   { id: 'Afull-b', what: 'option A in full with strawberry seed 100', patch: { ...A2b, ...RUNGS }, fruit: 'only' },
+  // S1 (numbers as built otherwise: onion 14, lettuce 7, carrot 20 are now in content.ts).
+  { id: 'S1-nodrink', what: 'control: regrow 15, pick 47, seed 68, no drink (the old problem)', patch: B15(68), fruit: 'only' },
+  { id: 'S1-d6', what: 'S1: regrow 15, pick 47, drink 6, seed 68', patch: B15(68), fruit: 'only', drink: 6 },
+  { id: 'S1-d6-s34', what: 'S1: regrow 15, pick 47, drink 6, seed 34', patch: B15(34), fruit: 'both', drink: 6 },
+  { id: 'S1-d5', what: 'S1: regrow 15, pick 47, drink 5, seed 68', patch: B15(68), fruit: 'only', drink: 5 },
+  { id: 'S1-d5-s34', what: 'S1: regrow 15, pick 47, drink 5, seed 34', patch: B15(34), fruit: 'only', drink: 5 },
+  { id: 'S1-r5-d4-s34', what: 'S1: regrow 5 (as built), pick 33, drink 4 (the rule), seed 34', patch: B5(34), fruit: 'only', drink: 4 },
+  { id: 'S1-r5-d3-s34', what: 'S1: regrow 5, pick 33, drink 3 (sensitivity), seed 34', patch: B5(34), fruit: 'only', drink: 3 },
+  { id: 'S1-d6-s34-h95', what: 'S1 d6 seed 34, hive 95', patch: B15(34), fruit: 'both', drink: 6, hive: 95 },
+  { id: 'S1-d6-s34-h90', what: 'S1 d6 seed 34, hive 90', patch: B15(34), fruit: 'both', drink: 6, hive: 90 },
+  { id: 'S1-d5-s34-h95', what: 'S1 d5 seed 34, hive 95', patch: B15(34), fruit: 'only', drink: 5, hive: 95 },
+  { id: 'S1-d5-s34-h90', what: 'S1 d5 seed 34, hive 90', patch: B15(34), fruit: 'only', drink: 5, hive: 90 },
 ];
+const HIVE_COST = HIVE.cost;
 const START_WATER = START.water;
 const ORIGINAL = Object.fromEntries(PLANT_IDS.map((id) => [id, { ...PLANTS[id] }])) as Record<PlantId, (typeof PLANTS)[PlantId]>;
 function apply(patch: Patch) {
@@ -336,17 +392,21 @@ function apply(patch: Patch) {
 function runOption(opt: Option, o: Opts, rollouts: boolean) {
   apply(opt.patch);
   START.water = opt.startWater ?? START_WATER;
+  // Sensitivity: HIVE_COST=94 / DRINK=4 override the option's hive price and drink.
+  HIVE.cost = process.env.HIVE_COST ? Number(process.env.HIVE_COST) : opt.hive ?? HIVE_COST;
+  const drink = process.env.DRINK ? Number(process.env.DRINK) : opt.drink;
+  if (drink !== undefined) o = { ...o, drink };
   console.log(`\n=== ${opt.id}: ${opt.what}${o.fruit ? ' (strawberry allowed)' : ''} ===`);
   const unit = EARLY.filter((id) => PLANTS[id].kind !== 'fruit' || o.fruit).map((id) => `${PLANTS[id].emoji} ${profit(id)}/${PLANTS[id].waterCost}💧/${PLANTS[id].growMs / SEC}s=${(profit(id) / PLANTS[id].waterCost).toFixed(1)}`).join('  ');
   console.log(`net 🪙 / 💧 / grow = per 💧: ${unit}`);
   for (const p of PROFILES) {
-    const res = (Object.keys(POLICIES) as Policy[]).filter((pol) => pol !== 'berry' || o.fruit).map((pol) => {
+    const res = (Object.keys(POLICIES) as Policy[]).filter((pol) => !FRUIT_POLICIES.includes(pol) || o.fruit).map((pol) => {
       const sim = playOn(start(), p, pol, o);
       return { pol, sim, w: worth(sim) };
     }).sort((a, b) => b.w - a.w);
     console.log(`\n-- ${p.name} --`);
     for (const r of res) {
-      console.log(`  ${r.pol.padEnd(8)} worth ${Math.round(r.w).toString().padStart(4)}  sold<60 ${r.sim.earned60}  🪙@60 ${r.sim.coinsAt60}  💧binds ${r.sim.waterBindsAt === null ? '—' : fmt(r.sim.waterBindsAt)}  🎃1st ${r.sim.firstPumpkinAt === null ? '—' : fmt(r.sim.firstPumpkinAt)}  hive ${r.sim.hiveAt === null ? '—' : fmt(r.sim.hiveAt)}  🍓picks ${settle(r.sim.s, END).harvested.strawberry}  plantings(${WINDOWS.slice(1).map((w) => w / MIN).join('/')} min): ${plantTable(r.sim)}`);
+      console.log(`  ${r.pol.padEnd(8)} worth ${Math.round(r.w).toString().padStart(4)}  sold<60 ${r.sim.earned60}  🪙@60 ${r.sim.coinsAt60}  💧binds ${r.sim.waterBindsAt === null ? '—' : fmt(r.sim.waterBindsAt)}  🎃1st ${r.sim.firstPumpkinAt === null ? '—' : fmt(r.sim.firstPumpkinAt)}  hive ${r.sim.hiveAt === null ? '—' : fmt(r.sim.hiveAt)}  🍓picks ${settle(r.sim.s, END).harvested.strawberry}${o.drink !== undefined ? ` drinks ${r.sim.drinks} (${r.sim.drinkWater}💧, thirsty ${(thirstyTotal(r.sim) / 3_600_000).toFixed(1)} plant-h)` : ''}  plantings(${WINDOWS.slice(1).map((w) => w / MIN).join('/')} min): ${plantTable(r.sim)}`);
     }
     const after5 = res[0].sim.plantings.filter((x) => x.t >= 5 * MIN && x.t < HOUR1);
     const roles = [...new Set(after5.map((x) => x.id))].map((id) => `${PLANTS[id].emoji}${after5.filter((x) => x.id === id).length}`).join(' ');
@@ -372,10 +432,22 @@ function runOption(opt: Option, o: Opts, rollouts: boolean) {
   }
 }
 
+/** S1 applied to every fruit: pick per drink (drink = half the regrow row's 💧) next to the same row's crop, net of its seed. */
+function fruitDrinkTable() {
+  const rows: [string, number, number][] = [['🍓 15m', 12, 135], ['🍓 5m', 8, 95], ['🫐 30m', 16, 190], ['🍇 1h', 20, 240], ['🍒 2h', 30, 380], ['🍎 4h', 45, 600], ['🍋 8h', 80, 1070]];
+  console.log('S1 for every fruit (content.ts fruit() rule; drink = round(row 💧 × 0.5)):');
+  for (const [name, w, sells] of rows) {
+    const pick = Math.round(sells * 0.35), drink = Math.round(w * 0.5), crop = (sells - Math.max(1, Math.round(sells / 4))) / w;
+    console.log(`  ${name.padEnd(7)} pick ${String(pick).padStart(3)} / drink ${String(drink).padStart(2)} 💧 = ${(pick / drink).toFixed(1)} 🪙/💧   crop on that row (net of seed) ${crop.toFixed(1)}   drink for parity ${(pick / crop).toFixed(1)}`);
+  }
+}
+
 const only = process.argv[2];
-for (const opt of OPTIONS.filter((x) => !only || x.id === only)) {
+if (only?.startsWith('S1')) fruitDrinkTable();
+for (const opt of OPTIONS.filter((x) => !only || x.id === only || (only === 'S1' && x.id.startsWith('S1')))) {
   if (opt.fruit !== 'only') runOption(opt, { fruit: false }, true);
   if (opt.id === 'base' || opt.fruit) runOption(opt, { fruit: true }, true);
 }
 apply({});
 START.water = START_WATER;
+HIVE.cost = HIVE_COST;

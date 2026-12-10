@@ -58,3 +58,5 @@ As in the [first-hour sim](2026-12-11-first-hour-crops.md) (A1–A6), plus:
 - **The 'priciest seed' trap** (a strawberry bought with the hive money) is a rails and UX question for the PM, whatever the numbers.
 
 **Limits:** bots don't get bored of picking strawberries every 5 minutes. The 5-min-for-16-hours profile is an upper bound, not a person. This model can't judge whether a faster climb in minutes 0–6 feels better.
+
+**Erratum (2026-12-11):** "hive 100 → 95" isn't enough. The build guard keeps 1 🪙 for a seed, so a climber holding exactly 95 can't build. The price needs to be 94 or lower (90 recommended), and it only helps a player who builds before replanting. See [strawberry drink sim](2026-12-11-strawberry-drink.md) §3.
