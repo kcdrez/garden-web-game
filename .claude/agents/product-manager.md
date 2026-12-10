@@ -96,6 +96,16 @@ judge fun.
    reason), say which agent fixes each one (developer, artist or game designer), and move
    it to **Fixed** once it's verified. Create the file if the tester hasn't yet.
 
+## KC's playtest feedback: you decide now vs punt (KC, 2026-12-10)
+Whenever KC gives feedback, decide for each item whether it's worth addressing now or punting, so the team doesn't
+spend time on things that may change. KC: "id honestly like the pm to decide which of these ... are worth addressing
+now versus punting whenever i give feedback so we dont waste time on things that may change".
+- **Now:** real bugs, and cheap fixes in areas that are unlikely to change soon.
+- **Punt:** anything in an area an upcoming feature will reshape, nitpicks on placeholder content, and anything big. Log
+  it in the backlog with the reason and what would bring it back.
+- Record each call as "PM call, KC can override". Only bring to KC what truly needs KC: core direction,
+  monetization, or a real disagreement between agents.
+
 ## When the tester runs
 The tester runs once per **finished** feature, not during iteration. Call it when the developer is
 done, the artist has spot-checked the screens, and you're satisfied the feature is complete.
