@@ -6,6 +6,19 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 18 (2026-12-10, on 265156c): triaged as #172–#180, not yet committed** (end of
+`design/ui/2026-12-09-kc-feedback-l3.md`). New: D112 (`Clear · −25 🪙`), D113 (the gift chip's odds as icons), D114
+(the state box stays for napping and pairing), D115 (personality is the plant's: Undo can't re-roll, a bug), D116 (dev
+panel closes on an outside tap), D117 (dev `Learn` row), D118 (`What should I build?`), D119 (phone tab bar: design
+now, build after test 2); questions #62 (the tab bar, for KC on the mock), #63 (do line seeds always share a
+personality? for KC).
+- **Easy win (developer, Now, no test 2 or glossary file):** #178 / D116.
+- **Right after test 2 merges (developer):** #175 / D115 (the re-roll fix), #179 / D117 (Learn row).
+- **Glossary batch:** add #172 / D112, #173 / D113, #174 / D114, #177 / D118.
+- **Artist (Now):** #176 (the ripening 🎁 mark looks ready at 0%); #180 the tab bar options per the
+  [brief](briefs/2026-12-10-phone-tab-bar.md).
+- **For KC:** #63 (PM lean: keep families, show where the personality came from). #62 when the mock is ready.
+
 **KC feedback batch 17 (2026-12-10, on 8020639): triaged as #163–#171, not yet committed** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). In flight: test 2 (pairing and the hatch) in a worktree, the artist's hatch
 spec, and the glossary batch (D106) queued after test 2's build. New: D107 (`Move to the Meadow`, stage stays
@@ -1204,6 +1217,41 @@ batch (Next session); pots stay instant until #37 is decided.
   rest of the hatch spec (the seed opens in the clearing, the seedling card, Dipped two-tone) goes ahead as the
   artist recommended. The verb lives in one constant. **Toast (KC, 2026-12-10):** `🐝 A bee is pollinating Pip and Moss` (the bee does
   the pollinating). KC on the bigger rock: "rocks look good".
+- **D112: the wide clear tag is minus first, `Clear · −25 🪙` (PM decision, KC can override, 2026-12-10; KC feedback
+  #172).** Style guide §4a puts the minus first on every price; the narrow tag (`−25 🪙`) and the build button
+  (`−60 🪙 · 2m`) already do, so only the wide form disagreed. Rejected: dropping `Clear ·` on wide tiles too (the
+  verb says what the tag is for where there's room). Built in the glossary batch (same file).
+  [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- **D113: the ripening gift chip shows its likely currencies as icons, `🎁 🪙 🍯` (PM decision, KC can override,
+  2026-12-10; KC feedback #173, KC's suggestion; an exception to D106 R6).** Eager `🎁 🪙 🍯`, Generous `🎁 🪙 🍯 📖`,
+  top odds first, the same cut as today's words; screen readers keep the words (`Coins and Honey`, R1). Reason: with
+  care hidden (D95) the chip never changes, and in words it repeats the personality note right above it. Rejected:
+  the words (a third sentence for one fact); no label (a bare 🎁 next to `Ripe in 4h 48m`). Built in the glossary batch.
+- **D114: when the Awake / Resting state box goes (#160), it stays for napping and pairing (PM decision, KC can
+  override, 2026-12-10; KC feedback #174).** KC: "Is from your well needed?" The Awake line KC quotes is the box #160
+  removes (D106 option A), so it goes; test 2 shows its pairing line (`Awake · pairing with Moss · 40s`) in that same
+  box (D73's place), so the box renders for napping and pairing. After-screenshot to KC (D88).
+- **D115: a plant's personality and first gift belong to the plant, not the tap, so Undo can't re-roll them (PM
+  decision, KC can override, 2026-12-10; KC feedback #175, a bug).** Keep → Undo → Keep rolled again (`Math.random` on
+  each tap). The roll is now seeded from the plot (`plantedAt` and tile). Line and seedling crops inherit as before;
+  the seedling is rolled when pollinating starts and stays hidden past the Undo toast, so it needs no change.
+  Rejected: removing Undo from Keep (D31: Undo instead of asking); hiding the personality until the toast is gone (the
+  first meeting is the moment that should show it).
+- **D116: a tap outside the dev panel closes it (PM decision, KC can override, 2026-12-10; KC feedback #178).** Escape
+  too; the outside tap still acts; taps inside the Reset / Jump confirm don't count.
+- **D117: a dev `Learn` row, one button per Almanac chapter (PM decision, KC can override, 2026-12-10; KC feedback #179,
+  extends D87).** Each learns that chapter's next level now, free, plus any level it needs, and keeps the garden (no
+  wipe). Rejected: one preset per level (18 buttons that wipe the save); a "finish the study" button (`Skip +1h` does
+  it).
+- **D118: the free builder chip's subline is `What should I build?` (PM decision, KC can override, 2026-12-10; KC
+  feedback #177).** KC asked for first person and an invitation; `Let me show you what I can build` is 260px against
+  today's 189 in the top bar at 1440 (measured), `What should I build?` 210. It matches the popover's first-person
+  words. Built in the glossary batch.
+- **D119: a phone tab bar is designed now and built after test 2 (PM decision on order, KC can override, 2026-12-10;
+  KC feedback #180; whether to change D47 for phones is KC's, #62).** The artist proposes options and a mock per the
+  [brief](briefs/2026-12-10-phone-tab-bar.md). The build goes after test 2 merges and after the glossary batch, before
+  D29 slice 1. Reason: test 2 should play on the layout KC knows, and a shell change would collide with both merges.
+  Size: medium-large. Rejected: building it before test 2 (delays the hatch, collides with its merge).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1687,3 +1735,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     it, clearly part of the bed and clearly different from the fenced More land; one or two looks at 390 and 1440 on
     `After tutorial`, including a selected and a cleared-in-progress 🪨 tile. After the hatch spec; built after test 2
     merges (bed tile CSS). D88: KC sees the before and after.
+62. **A bottom tab bar on phones instead of scrolling? (KC, 2026-12-10, feedback #180; would change D47 for phones),
+    artist proposes, KC decides.** KC: "Many mobile apps have a toolbar on the bottom to switch between. I think id
+    prefer that over the up and down scrolling. Would that work for us?" PM: yes, it can work. It's medium-large, so
+    it's designed now and built after test 2 and the glossary batch (D119). The artist brings 2–3 options at 390 and
+    360: which tabs, whether the bed stays visible, what happens to the rail's status lines, tap counts against today,
+    tablets. KC picks from the mock. [Brief](briefs/2026-12-10-phone-tab-bar.md)
+63. **Should a plant from a line seed always share its parent's personality? (PM, 2026-12-10, KC feedback #175), KC.**
+    KC: "I get generous every time. ii thought it was randomly generated?" A fresh plant's personality is a real 50/50.
+    A line-seed crop always takes the rooted parent's (plan step 6), so after one Generous plant roots, every keep from
+    their pouch is Generous too, and with two personalities that looks fixed. (The Undo re-roll is a bug and is fixed,
+    D115.) **For KC:** (a) keep it: families share a personality, and test 2's pollinating (1 in N seedlings gets any
+    personality) is the way to a new one; the keep moment says where it came from (`Generous, like Maple`; artist's
+    words); (b) a line seed passes its personality on most of the time, not always (designer sets the odds); (c) line
+    crops roll fresh like any plant (the line keeps only its colour and bonus). **PM lean: (a)**, because it makes
+    pollinating matter, and the fault KC hit is that nobody could see the rule, not the rule itself.

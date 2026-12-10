@@ -7,6 +7,12 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 ## Now
 Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
 - **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
+- **KC batch 18** (#172–#180, [feedback log](ui/2026-12-09-kc-feedback-l3.md)).
+  - Easy win, developer, now: #178 a tap outside closes the dev panel ([D116](open-questions.md)).
+  - Developer, right after test 2 merges: #175 Keep → Undo can't re-roll a personality ([D115](open-questions.md), bug) · #179 dev `Learn` row ([D117](open-questions.md)).
+  - Glossary batch: #172 `Clear · −25 🪙` ([D112](open-questions.md)) · #173 gift chip odds as icons ([D113](open-questions.md)) · #174 state box stays for napping and pairing when #160 lands ([D114](open-questions.md)) · #177 `What should I build?` ([D118](open-questions.md)).
+  - Artist: #176 the ripening 🎁 mark reads as ready at 0%; build after test 2 merges. #180 phone tab bar options and mock ([brief](briefs/2026-12-10-phone-tab-bar.md), [D119](open-questions.md), KC decides [#62](open-questions.md)).
+  - For KC: [#63](open-questions.md) do line seeds always share their parent's personality?
 - **KC batch 17** (#163–#171, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Nothing goes to the developer before test 2 merges: the visual items share test 2's packet and tile CSS, the copy joins the glossary batch.
   - Glossary batch (developer, after test 2's build): #166 `Move to the Meadow` ([D107](open-questions.md), amends D106) · #167–#170 copy ([D108](open-questions.md)) · #171 Honey's shortcut → `Hive ›` ([D109](open-questions.md)).
   - Artist, in the hatch spec's packet section: #163 the short packet's coin line over the 🪙 (third report, D88) · #165 the packet's 💛 ([#60](open-questions.md)). Build after test 2 merges.
@@ -37,6 +43,8 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - D29 slice 2 design questions: the five-button ready popover ([#50](open-questions.md), designer's default B), Heirloom vs line seeds, lettuce's parent, Boxes' late prices beside #38's R ([#52](open-questions.md)).
 - #63 Where each kind's new seeds come from (one ghost per kind, its card links to the source). Blocked on D42/D29's sources. [#34](open-questions.md)
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
+
+- #180 Phone tab bar build (medium-large), after test 2 merges and the glossary batch, before D29 slice 1; only if KC picks it from the mock ([#62](open-questions.md)). [Brief](briefs/2026-12-10-phone-tab-bar.md) · [D119](open-questions.md)
 
 ## Stretch
 - "Tell me when it's ready" (opt-in) during the tutorial pumpkin's 5 minutes. Needs web push. [Proposal](proposals/2026-12-09-first-session-choices.md)
@@ -93,6 +101,11 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - `…allows a new plant here` (#168, KC's suggestion): rules-speak; each place gets words for its own job. See D108. PM, KC can override.
 - Gray 🪨 plots (#164): gray reads as disabled, and a 🪨 plot is the most tappable thing early. See D110. PM, KC can override.
 - `Transplant to the Meadow` (#166): a technical verb on the friendship moment. See D107. PM, KC can override.
+- `Let me show you what I can build` (#177, KC's suggestion): +71px on the top bar's builder chip; `What should I build?` keeps the invitation. See D118. PM, KC can override.
+- Words on the ripening gift chip (#173): with care hidden they repeat the personality note. See D113. PM, KC can override.
+- One dev preset per research level (#179): 18 buttons that wipe the save; a `Learn` row instead. See D117. PM, KC can override.
+- Removing Undo from Keep to stop the personality re-roll (#175): D31 keeps Undo; the roll moves to the plant instead. See D115. PM, KC can override.
+- Building the phone tab bar before test 2 (#180): delays the hatch and collides with its merge. See D119. PM, KC can override.
 - A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
 
 ## Done

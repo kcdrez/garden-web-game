@@ -858,3 +858,70 @@ price slot, `--packet-parent`) and two-tone hybrids on bed tiles, packets and th
 - **After the artist (Now, in the hatch spec's packet section):** #163, #165. **After the artist (after the hatch spec):**
   #164. All three wait for test 2's merge (same packet and tile CSS). #163 and #164 close with an after-screenshot KC has
   seen (D88).
+
+## Batch 18 (KC, 2026-12-10, on main 265156c: test 2 (Pollinate, D111) in a worktree, glossary batch queued after it; triaged by the PM below as #172–#180)
+
+KC, verbatim:
+
+> 1. Clear 25 coins on the pill should maybe say -25 coins? With the minus
+> 2. Gifts pills, was this covered already? '🎁 Coins and honey' maybe should just be icons?
+> 3. 'Awake: 1 💧/hr from your Well. Their gift keeps growing.' Is from your well needed? There's only one water source. A bit confusing because the well is the thing that holds the water but water is the resource. Maybe I'm over thinking it
+> 4. Are personality traits always identical or random? I get generous every time. ii thought it was randomly generated? If random is intended, the undo button creates an issue to game it
+> 5. Gift icon on a rooted plant makes it seem like a gift is ready to get before it has a progress on it. So the first minute or so feels weird
+> 6. 'See what to build' -> something more inviting like 'Let me show you what I can do/build' or something
+> 7. Off click closes dev menu
+> 8. Dev jump to unlock herbs, or maybe for each research or something. Not sure best way to do it but it'd be nice to just button click to jump ahead fast
+> 9. For mobile, I'm not sure if the scrolling nature is the right solution. Many mobile apps have a toolbar on the bottom to switch between. I think id prefer that over the up and down scrolling. Would that work for us?
+
+PM triage (2026-12-10; checked in the code on main 265156c and in test 2's worktree (1c0f10f), and in the browser on my own
+Vite (port 5197), Chromium, 390×844 and 1440×900, presets `Kept friend` and `Meadow (mixed)`). Decisions D112–D119,
+questions #62–#63 in [open-questions.md](../open-questions.md); buckets in [backlog.md](../backlog.md). **Test 2** = a
+file test 2's branch changes (it merges first). **Glossary batch** = the D106 developer batch after test 2's merge.
+
+| # | KC # | Point | Before? (D88) | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|---|
+| 172 | 1 | The clear tag says `Clear · 25 🪙`; should it be minus? | New. (#69 gave the tag two forms by tile width; the narrow one is already `−25 🪙`) | **Agree: it breaks our own rule.** Style guide §4a puts the minus first on every price (`−60 🪙 · 2m` on the build button, `−25 🪙` on the narrow tag). Only the wide form left it out, so on a phone you see `−25 🪙` and on desktop `Clear · 25 🪙` for the same tile. D112: `Clear · −25 🪙`. I'm keeping the verb where it fits: on a wide tile it says what the tag is for | copy | developer | Glossary batch (`garden/labels.ts` is test 2's and the glossary's: same file as #167, #168) |
+| 173 | 2 | Gift chip `🎁 Coins and honey`: covered? icons? | **Partly covered:** #21 made the *tile's* gift icon only (done); D106 R1 makes the words `Coins and Honey`; R6 says a short label without a number uses the word, not the icon. So the glossary *would have* kept the words. KC's idea is new | **Agree with KC, as an R6 exception.** With care hidden (D95), the chip never changes, and it's the third place the same fact shows: the note under the name says `gifts mostly Coins and Honey`, More info gives the odds, and the chip says it again. As icons it becomes a glance mark (like the ripe chip's `🍯 ×4`), not a third sentence. D113: Eager `🎁 🪙 🍯`, Generous `🎁 🪙 🍯 📖`, top odds first (the same cut as today's words: one icon at ≥60%, two when the third is ≤15%). Screen readers keep the words. Rejected: the words (they repeat the note); no label at all (the chip would only say 🎁 next to `Ripe in 4h 48m`) | copy + look | developer; artist spot-checks the chip | Glossary batch (`game/gifts.ts`, `gifts/labels.ts`: R1 and test 2 touch both) |
+| 174 | 3 | `Awake: 1 💧/hr from your Well. Their gift keeps growing.`: is "from your Well" needed? | **Already decided, not yet built:** this is the state box that #160 / D106 (option A) removes. The switch's Awake half says `1 💧/hr · gift grows` instead, and "keeps" is out of the vocabulary (R5). KC's second look at the same box, so D88: KC gets the after-screenshot | **KC isn't overthinking it. The line goes.** The 💧 says it's water, and the Well is the only source. One thing the glossary batch must not break: **test 2 uses this same box** for the pairing line (`Awake · pairing with Moss · 40s`, worktree `mothers/labels.ts`, D73's place). D114: when #160 lands, the state box shows for **napping and pairing**, not for awake or resting | copy | developer | Glossary batch (D114 note) |
+| 175 | 4 | Personality: always Generous? Undo lets you game it | New | **Straight answer: it's random, but there are two things wrong with how it plays.** (1) **The roll is a real 50/50** (`friends.ts:89`, `Math.random`, no seed; presets use `Math.random` too). (2) **A plant grown from a rooted plant's line seed always takes that parent's personality** (`friends.ts:90`, plan step 6, by design), and the seed card says so in small print (`🪙 21 · Generous`). So once one Generous plant reaches the Meadow and you plant from their pouch, every keep from that pouch is Generous. With two personalities and no fresh keeps, that looks like "Generous every time". Not a bug in the roll, but the family rule is invisible at the moment it matters. (3) **Undo does let you re-roll, and that is a bug:** Keep → see `Eager` → Undo → Keep again rolls again (fresh plants only). The **seedling** (test 2) is rolled when pollinating starts and stays hidden until it opens (1m at test pace, the toast is gone by then), so Undo on Pollinate re-rolls blind and can't be gamed. D115: a plant's personality and first gift come from the plant, not the tap (an rng seeded from the plot's `plantedAt` and tile), so Keep → Undo → Keep gives the same answer. Whether a family should always share one personality is KC's call (#63) | bug + design | developer (fix); game designer (#63, if KC wants a change) | **Now, right after test 2 merges** (`friends.ts` is test 2's) |
+| 176 | 5 | The 🎁 on a kept plant's tile looks ready before it has any progress | New (follow-up to #138 A) | **Agree.** The mark is a full-colour 🎁 on a disc, and at 0% its ring is plain grey, so for the first minute it's a present with nothing to say it isn't ready. The ready signal is the `✓ Gift` pip (D92), so the mark has to read as "on its way". PM lean for the artist: the 🎁 is muted while it ripens (like the unfilled petal mark's grayscale) and the rose ring carries the progress. Full colour belongs to the ripe pip. The Meadow spot's dashed `🎁 1h 10m` chip already reads as waiting; check it anyway | look | artist (one line in the guide), then developer | Now (artist), build after test 2 merges (`style.css`) |
+| 177 | 6 | `See what to build` → something more inviting, like `Let me show you what I can build` | New | **Agree on first person, push back on the length.** It's the free builder chip's subline (desktop only; on phones the chip says `Free`). Measured at 1440: today 189px wide, `Let me show you what I can build` **260px** (+71 in the top bar, more at 760), `What should I build?` 210px. D118: `What should I build?` The builder asks, it invites a tap, and it matches the popover's `What I can build` / `I can build one thing at a time` | copy | developer | Glossary batch (`builderLabels.ts`, with #168) |
+| 178 | 7 | A tap outside closes the dev menu | New | **Agree.** D116: while open, a tap outside the panel closes it (and saves it closed); the tap still does what it was aimed at; Escape closes too. A tap inside the Reset / Jump confirm (its own dialog, outside the panel in the page) must not count as outside | tooling | developer | **Now (easy win)** |
+| 179 | 8 | A dev button to jump ahead: herbs open, or each research | Related: **#130 / D87** (presets). KC's ask is the one D87 left out: a level, not a whole garden | **Agree; a row, not more presets.** One preset per research level would be 18 buttons that all wipe the save. D117: a `Learn` row in the dev panel, one button per chapter (`🐝` `🌱` `💧` `🌿`), each learns that chapter's next level now, free, along with any level it needs (`herbs1` needs `soil2`). It keeps the garden (no wipe, no confirm) and ignores the Hive gate, so `🌿` works from any save. With `Hive + Almanac` it's two taps to herbs. Rejected: presets per level (wipe the save, 18 buttons); a "finish what's studying" button (`Skip +1h` already does it) | tooling | developer | Now, right after test 2 merges (`App.tsx`, `dev/` are test 2's) |
+| 180 | 9 | Phones: a bottom tab bar instead of scrolling | Related: **D47** (desktop fit B kept phones on the dock-under-the-bed layout); this would change D47 for phones | **Yes, I think it works, and it's a real layout project, not a tweak.** Measured: the phone page is 1,509px on an 844px screen, and every place sits below the bed and the seeds. Tabs (Garden, Well, Hive, Almanac, Meadow) put each one tap away. Costs: the bed is out of sight in a place, or has to shrink to stay; the rail's status lines become badges; five tabs is the cap for later places; it touches the shell, every panel's phone layout, links and toasts. **Before or after test 2: after.** Test 2 is about the pollinating and the hatch, so it should play on the layout KC knows, and a shell change now would collide with test 2's merge and the glossary batch. The artist designs it now in parallel: [brief](../briefs/2026-12-10-phone-tab-bar.md). KC sees the mock (#62), and the build goes after the glossary batch and before D29 slice 1 (D119) | layout | artist (options + mock), then KC, then developer | Now (design); build Next session |
+
+### Build list
+**Easy win (developer, Now; touches no test 2 or glossary file):**
+- **#178 / D116:** `src/ui/dev/DevPanel.tsx`: while `open`, a `pointerdown` listener on `document` closes the panel
+  (`saveDevOpen(false)`) when the target is outside `.dev` and outside any open dialog (`[role="alertdialog"]`, the
+  Radix portal); `Escape` closes too; the listener is removed when closed. Don't stop the event (the outside tap still
+  acts). Unit or e2e check: tap the bed with the panel open → closed and the plot opened; open Jump to's confirm and
+  press Cancel → panel still open.
+
+**Right after test 2 merges (developer, small):**
+- **#175 / D115:** `src/game/friends.ts` `letItStay`: draw the personality and the first gift from an rng seeded by the
+  plot (`plantedAt` and tile), not the tap's `rng` (`colour.ts` has the `Rng` type; add a small seeded generator in
+  `game/`, pure). Name suggestion can keep the tap's rng (the player types it). Unit test: keep → undo (the before state)
+  → keep gives the same personality and the same first gift; two different plants can differ. Line and seedling crops
+  unchanged (they inherit).
+- **#179 / D117:** `src/ui/dev/DevPanel.tsx` `LearnRow` + a pure `devLearn(s, chapter)` beside the dev actions: adds the
+  chapter's next level and its `also` levels to `research.done` (no cost, no time, no Hive check); a chapter at its
+  last level shows its button disabled. Wired like Give (no confirm, no wipe). Check: `Hive + Almanac` → `🌿` → the gift
+  pot and basil appear.
+
+**Glossary batch (with D106 and batch 17):**
+- **#172 / D112:** `src/ui/garden/labels.ts:144` `clearTagText`: `long: \`Clear · −${cost} 🪙\`` (the minus is U+2212, as in `short`);
+  update the comment at `:141`. Check the wide tag still fits on one line at 1440 and at the narrowest width that shows
+  the long form; if the extra character tips it, move the container-query threshold, not the words.
+- **#173 / D113:** the ripening gift chip's label becomes icons. In `src/game/gifts.ts`, next to `giftLabel` (which
+  stays, with R1's capitals, for screen readers): `giftIcons(percent)`, using the same cut (A ≥ 60 → one icon;
+  C ≤ 15 → two; else three, high to low, ties 🪙 🍯 📖). `GiftChip` shows `🎁 🪙 🍯`; its `aria-label` keeps the words.
+  Applies wherever the chip shows the odds label (friend and rooted-plant details); the Meadow spot's time chip is
+  unchanged. Artist spot-checks spacing at 390.
+- **#174 / D114:** when #160 removes the Awake / Resting state box, `StateNote` renders for **napping and pairing**
+  (test 2's `rootedStateNote`). After-screenshot of a rooted plant's switch to KC (D88).
+- **#177 / D118:** `src/ui/header/builderLabels.ts:24`: `sub: 'What should I build?'`, `label: 'Builder free. What should I
+  build?'`. Check at 760 and 1440: the chip stays one line and the bar doesn't wrap.
+
+**Artist:** #176 (the ripening 🎁 mark), then the developer after test 2 merges. #180 options and a mock per the
+[brief](../briefs/2026-12-10-phone-tab-bar.md).
