@@ -1,30 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { pickUpMessage, SET_DOWN_MESSAGE } from '../actions/messages';
 import {
-  emptyPotLabel, fullPotLabel, growingPotLabel, HERB_POT, loosePotWords, makePotSpot, nextTapPlants, pickPausesHelp, pickUpSub, potDigUpSub,
-  potHelpSub, potMakingTip, SET_DOWN_SPOT,
+  emptyPotLabel, fullPotLabel, growingPotLabel, HERB_POT, loosePotWords, MAKE_HERB_POT, makePotLabel, nextTapPlants, herbHelpLine, snipNote,
+  pickUpSub, PLACING_TEXT, potHelpSub, SET_DOWN_LABEL,
 } from './potLabels';
 
 describe('pot words (D52)', () => {
   it('the pots waiting chip', () => {
-    expect(loosePotWords(1)).toEqual({ text: '1 pot waiting', label: '1 pot waiting by the bed. Set it on an empty corner.' });
-    expect(loosePotWords(2).text).toBe('2 pots waiting');
+    expect(loosePotWords(1)).toEqual({ text: '1 🪴 pot waiting · Place', label: '1 pot waiting by the bed. Place it' });
+    expect(loosePotWords(2).text).toBe('2 🪴 pots waiting · Place');
   });
 
-  it('the ＋ corners', () => {
-    expect(SET_DOWN_SPOT).toEqual({ tip: 'Set down a pot', label: 'Set down a pot here' });
-    expect(makePotSpot(150)).toEqual({ tip: 'Make a pot here · −150 🪙', label: 'Make a pot here, 150 Coins, uses the builder' });
-  });
-
-  it('a pot being made', () => {
-    expect(potMakingTip(4 * 60_000)).toBe('Making a pot · 4m left');
+  it('the ＋ corners and the placing mode (D147 items 6 and 8): no hover tips', () => {
+    expect(SET_DOWN_LABEL).toBe('Set down a pot here');
+    expect(makePotLabel(150)).toBe('Make an herb pot here, 150 Coins, uses the builder');
+    expect(MAKE_HERB_POT).toBe('Make herb pot');
+    expect(PLACING_TEXT).toBe('🪴 Place a pot · Tap a ＋');
   });
 
   it('pick up and set down', () => {
     expect(pickUpSub(null)).toBe('Waits by the bed');
     expect(pickUpSub('basil')).toBe('Digs up the basil first');
     expect(pickUpMessage(null)).toBe('🪴 The pot waits by the bed');
-    expect(pickUpMessage('basil')).toBe('🪴 Basil dug up · the pot waits by the bed');
+    expect(pickUpMessage('basil')).toBe('🪴 Basil dug up · The pot waits by the bed');
     expect(SET_DOWN_MESSAGE).toBe('🪴 Pot set down');
   });
 
@@ -44,15 +42,13 @@ describe("a pot's details and its name (#101)", () => {
     expect(growingPotLabel('basil', 39 * 60_000)).toBe('Basil pot, growing, helps in 39 minutes');
   });
 
-  it('a full pot says how many plots it helps, and what picking costs', () => {
+  it('a full pot says how many plots it helps, how, and what a snip costs (D147 item 6, D150)', () => {
     expect(potHelpSub(4)).toBe('Helping 4 plots');
     expect(potHelpSub(1)).toBe('Helping 1 plot');
     expect(fullPotLabel('basil', 4)).toBe('Basil pot, fully grown, helping 4 plots');
-    expect(pickPausesHelp(60 * 60_000)).toBe('Picking it pauses its help for 1h.');
+    expect(snipNote(60 * 60_000)).toBe('Snip it and its help stops for 1h while it regrows.');
+    expect(herbHelpLine('basil')).toBe('🌿 Nearby plots grow 1.5× faster');
+    expect(herbHelpLine('chives')).toBe('🌾 Planting nearby takes half the Water');
   });
 
-  it('dig up says what comes back', () => {
-    expect(potDigUpSub(true)).toBe('The seed comes back, the Water does not');
-    expect(potDigUpSub(false)).toBe('Frees the pot · nothing comes back');
-  });
 });

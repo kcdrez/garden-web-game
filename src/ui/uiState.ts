@@ -16,6 +16,9 @@ export type Packet = { from: 'line' | 'seedling'; index: number };
 /** An Almanac chapter a requirement link pointed at: it glows once (`n` restarts the glow). */
 export type Glow = { chapter: ChapterId; n: number };
 
+/** The 🪴 placing mode (D147 item 6): ＋ corners show, and `preview` is the ＋ tapped once (its plots light up), or null. */
+export type PotPlacing = { preview: number | null };
+
 /** What the player is looking at (not saved with the game; the place is remembered on its own). */
 export interface UiState {
   selectedSeed: PlantId;
@@ -29,6 +32,8 @@ export interface UiState {
   selected: Selection | null;
   place: Place;
   glow: Glow | null;
+  /** Placing a pot (D147 item 6), or null: outside the mode the bed shows only real pots. */
+  placing: PotPlacing | null;
 }
 
 /** The UI on opening the game, at the remembered place. */
@@ -40,14 +45,15 @@ export const startingUi = (place: Place): UiState => ({
   selected: null,
   place,
   glow: null,
+  placing: null,
 });
 
 /**
  * Going to a place: a requirement link's glow is dropped, so it plays once per tap (KC #34). Below 1200px a new
- * place is a new room (D120), so a tile's details on the room you left close with it.
+ * place is a new room (D120), so a tile's details on the room you left close with it, and so does placing a pot.
  */
 export const placePatch = (desktop: boolean, from: Place, to: Place): Partial<UiState> =>
-  desktop || from === to ? { place: to, glow: null } : { place: to, glow: null, selected: null };
+  desktop || from === to ? { place: to, glow: null } : { place: to, glow: null, selected: null, placing: null };
 
 /** A seed in your hand: its kind's tab, and the seed picked (not a line). */
 export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: PLANTS[seed].kind, selectedSeed: seed, picked: null });
@@ -66,10 +72,24 @@ export const herbToPick = (s: GameState, ui: Pick<UiState, 'lastHerb'>): PlantId
 export const isSelected = (ui: UiState, at: Selection['at'], index: number): boolean =>
   ui.selected?.at === at && ui.selected.index === index;
 
-/** The plots that light up: those around a pot or a ＋ corner whose details are open. */
-export function touchedTiles(ui: Pick<UiState, 'selected'>): number[] {
+/** The corner whose plots are previewed: a pot or ＋ whose details are open, else the ＋ tapped once while placing. */
+function previewCorner(ui: Pick<UiState, 'selected' | 'placing'>): number | null {
   const sel = ui.selected;
-  return sel && (sel.at === 'pot' || sel.at === 'corner') ? cornerTiles(sel.index) : [];
+  if (sel && (sel.at === 'pot' || sel.at === 'corner')) return sel.index;
+  return ui.placing?.preview ?? null;
+}
+
+/** The plots a pot there would help, previewed (D151 item 6, instead of the yellow outline): the open ones around that corner. */
+export function previewTiles(s: GameState, ui: Pick<UiState, 'selected' | 'placing'>): number[] {
+  const corner = previewCorner(ui);
+  return corner === null ? [] : cornerTiles(corner).filter((t) => s.owned[t]);
+}
+
+/** The herb icon on previewed plots (colour never alone): the pot's herb, else the herb an empty pot would take, else 🪴. */
+export function previewIcon(s: GameState, ui: UiState): string {
+  const sel = ui.selected;
+  const herb = sel?.at === 'pot' ? s.pots[sel.index]?.herb?.plant : herbToPick(s, ui);
+  return herb ? PLANTS[herb].emoji : '🪴';
 }
 
 /** The index of the picked packet of this kind, or null. */

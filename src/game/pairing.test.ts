@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canRestInstead, restMother, wakeMother, wakeNeedsChoice } from './restSwitch';
 import { collectMotherGift, changeMothers, motherGiftStatus } from './mothers';
-import { offersPair, pairBlock, pairPartners, pairingOf, startPairing } from './pairing';
+import { offersPair, pairBlock, pairCandidates, pairPartners, pairingOf, startPairing } from './pairing';
 import { settle } from './settle';
 import { motherStatesAt } from './wellMothers';
 import { motherVoice } from './voice';
@@ -27,9 +27,22 @@ describe('who can pair', () => {
     expect(pairBlock(s, 2, T0 + 1)).toBe('Wake M2 first');
   });
 
-  it('says no one is awake to pair with when the list would be empty', () => {
+  it('a resting partner doesn\'t block the button: the list shows them, and only an awake one can be picked (D147 item 3)', () => {
     const s = ok(restMother(withPairs(2), 1, T0 + 1));
-    expect(pairBlock(s, 0, T0 + 1)).toBe('No one awake to pollinate with');
+    expect(pairBlock(s, 0, T0 + 1)).toBeNull();
+    expect(pairCandidates(s, 0)).toEqual([1]);
+    expect(pairPartners(s, 0, T0 + 1)).toEqual([]);
+    expect(startPairing(s, 0, 1, T0 + 1, PACE).ok).toBe(false);
+  });
+
+  it('says no one is there to pair with when there is no one else at all', () => {
+    expect(pairBlock(withPairs(1), 0, T0)).toBe('No one awake to pollinate with');
+  });
+
+  it('a plant that isn\'t awake hears "Wake … first" before the clearing being busy', () => {
+    const s = ok(restMother(paired(withPairs(4)), 2, T0 + 11));
+    expect(pairBlock(s, 2, T0 + 11)).toBe('Wake M2 first');
+    expect(pairBlock(s, 3, T0 + 11)).toBe('The clearing is busy');
   });
 
   it('a rooted hybrid has no Pair (and isn\'t a partner); one already pairing shows none', () => {

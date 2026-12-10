@@ -9,9 +9,9 @@ import { dugUpMessage, harvestMessage } from './messages';
 import { nudgeShortfall } from './shortNudge';
 import type { ActionContext, PotActions } from './types';
 
-type HerbPotActions = Omit<PotActions, 'placePot' | 'pickUpPot' | 'explainLoosePots'>;
+type HerbPotActions = Omit<PotActions, 'pickUpPot'>;
 
-/** Making a pot, and the herb in a pot: plant, pick, dig up. Setting pots down and picking them up: loosePotActions. */
+/** Making a pot, and the herb in a pot: plant, snip (D150), dig up. Setting pots down and picking them up: loosePotActions. */
 export function potActions(ctx: ActionContext): HerbPotActions {
   const { game, ui, apply, patchUi } = ctx;
   /** Plant `herb` in this empty pot and close its details; short of coins or water, the pot (`at`) says why. */
@@ -26,9 +26,9 @@ export function potActions(ctx: ActionContext): HerbPotActions {
     patchUi({ ...(herb ? seedPicked(herb) : {}), selected: { at: 'pot', index: corner } });
   };
   return {
-    // A build can't be undone (D16), so no toast; the corner shows the pot being made.
+    // A build can't be undone (D16), so no toast; the corner shows the pot being made, and the placing mode ends (D147 item 6).
     buildPot: (corner) => {
-      if (apply((g, t) => buildPot(g, corner, t), '')) patchUi({ selected: null });
+      if (apply((g, t) => buildPot(g, corner, t), '')) patchUi({ selected: null, placing: null });
     },
     // An empty pot plants the picked herb (no details); anything else opens or closes its details.
     tapPot: (corner, at) => {
@@ -39,9 +39,11 @@ export function potActions(ctx: ActionContext): HerbPotActions {
       if (isSelected(ui, 'pot', corner)) return patchUi({ selected: null });
       openPot(corner, !pot.herb);
     },
+    // A snip (D150) acts at once with Undo, like every harvest.
     pickHerb: (corner, use) => {
       const herb = game.pots[corner]?.herb;
-      if (apply((g, t) => pickHerb(g, corner, t, use), herb ? harvestMessage(herb.plant, use) : '')) patchUi({ selected: null });
+      const message = herb ? harvestMessage(herb.plant, use) : '';
+      if (apply((g, t) => pickHerb(g, corner, t, use), message, { at: 'pot', index: corner })) patchUi({ selected: null });
     },
     removeHerb: (corner) => {
       const herb = game.pots[corner]?.herb;

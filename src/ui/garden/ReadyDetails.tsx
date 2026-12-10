@@ -15,7 +15,7 @@ import { LetItStayButton } from './LetItStayButton';
 import { NameFriendStep } from './NameFriendStep';
 import { TakeButtons } from './TakeButtons';
 import { GoToSeedButton } from './GoToSeedButton';
-import { DIG_UP_NOTHING_BACK, newChoiceLine, readyTitle, waitForHiveText } from './labels';
+import { DIG_UP_GIVEN, newChoiceLine, readyTitle, waitForHiveText } from './labels';
 import { IconText } from '../common/IconText';
 
 type ReadyDetailsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId };
@@ -58,7 +58,7 @@ function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsPro
       {child && <GoToSeedButton index={index} parent={plant} child={child} fresh={fresh.includes('seed')} onSeed={() => actions.goToSeed(index)} />}
       {choices.includes('stay') && <LetItStayButton index={index} def={PLANTS[plant]} fresh={fresh.includes('stay')} onStay={onStay} />}
       {/* A fruit plant stays after picking; digging it up frees the plot. */}
-      {PLANTS[plant].kind === 'fruit' && <DigUpButton action="remove" plot={index} sub={DIG_UP_NOTHING_BACK} onDigUp={() => actions.removePlant(index)} />}
+      {PLANTS[plant].kind === 'fruit' && <DigUpButton action="remove" plot={index} sub={DIG_UP_GIVEN} onDigUp={() => actions.removePlant(index)} />}
     </>
   );
 }

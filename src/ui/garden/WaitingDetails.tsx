@@ -5,7 +5,7 @@ import { DetailsHead } from '../details/DetailsHead';
 import { PlantFace } from '../PlantFace';
 import { DigUpButton } from './DigUpButton';
 import { DrinkBox } from './DrinkBox';
-import { DIG_UP_NOTHING_BACK, FRUIT_PLANT_ICON, WAITING_SUBLINE } from './labels';
+import { DIG_UP_GIVEN, FRUIT_PLANT_ICON, WAITING_SUBLINE } from './labels';
 
 type WaitingDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
@@ -19,7 +19,7 @@ export function WaitingDetails({ s, now, actions, index }: WaitingDetailsProps) 
         face={<PlantFace plant={def.id} colour={plot.colour} stage="grown" fallback={FRUIT_PLANT_ICON} />} />
       <div className="details-body">
         <DrinkBox s={s} now={now} actions={actions} index={index} />
-        <DigUpButton action="remove" plot={index} sub={DIG_UP_NOTHING_BACK} onDigUp={() => actions.removePlant(index)} />
+        <DigUpButton action="remove" plot={index} sub={DIG_UP_GIVEN} onDigUp={() => actions.removePlant(index)} />
       </div>
     </>
   );

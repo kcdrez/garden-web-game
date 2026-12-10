@@ -1,7 +1,7 @@
 // Words and class names for the friend views.
 
 import { CURRENCIES, PERSONALITIES, PETALS, type Currency, type PersonalityId } from '../../game/content';
-import type { Friend, FriendStage } from '../../game/friends';
+import type { FriendStage } from '../../game/friends';
 import type { Plot } from '../../game/growth';
 import type { GameState } from '../../game/state';
 import type { WellMothers } from '../../game/wellMothers';
@@ -10,9 +10,9 @@ import { withPlaceLink, type LinkedText } from '../common/links';
 import { CURRENCY_EMOJI, formatHalves } from '../format';
 import { awakeCountText } from '../mothers/stateWords';
 
-/** What moving to the Meadow means (their Next step box), name first, the Meadow a place link (D56). */
+/** What moving to the Meadow means (their Next step box, D147 item 5): name first, the Meadow a place link (D56). */
 export const nextStepText = (name: string): LinkedText =>
-  withPlaceLink(`${name} can move to the `, 'mothers', ". There they bring gifts while they're awake, and this plot frees up.");
+  withPlaceLink(`${name} can move to the `, 'mothers', '. Their gift comes with them, and this plot frees up.');
 
 /** A line plant's personality and where it came from (#63): `Generous, like Maple`. */
 export const likeParentText = (personality: PersonalityId, parent: string): string => `${PERSONALITIES[personality].name}, like ${parent}`;
@@ -21,22 +21,43 @@ export const likeParentText = (personality: PersonalityId, parent: string): stri
 export const lineParentName = (s: GameState, plot: Pick<Plot, 'line'>): string | undefined =>
   plot.line ? s.mothers?.[plot.line.mother]?.name : undefined;
 
-/** More info's last line: `Eager: grows faster`. */
-export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk}`;
+/** A perk's share as a whole percent away from 1: 0.85 → 15, 1.15 → 15. */
+const perkPercent = (share: number): number => Math.round(Math.abs(1 - share) * 100);
+
+/**
+ * More info's perk line, on a friend and a rooted plant (D147 item 1): what it does and where, from the numbers in
+ * content. `Eager: plants from their seeds grow in 15% less time.` / `Generous: plants from their seeds sell for 15% more 🪙.`
+ */
+export function perkText(personality: PersonalityId): string {
+  const { name, bonus } = PERSONALITIES[personality];
+  if (bonus.growTime) return `${name}: plants from their seeds grow in ${perkPercent(bonus.growTime)}% less time.`;
+  return `${name}: plants from their seeds sell for ${perkPercent(bonus.value ?? 1)}% more 🪙.`;
+}
+
+/** Under the perk on a friend who isn't rooted yet (D147 item 1): their seeds come later. */
+export const SEEDS_LATER = "Their seeds come once they're in the Meadow.";
 
 /**
  * The stage row on the front of their details (KC #22, W1): where they are and the next change,
  * `🌱 Young · full-grown in` / `12m 25s`, `🌿 Grown · to the meadow in` / `4d 20h`; null once ready.
  */
 export function nextStageRow(stage: FriendStage): { label: string; ms: number } | null {
-  if (stage.kind === 'friend') return { label: '🌱 Young · full-grown in', ms: stage.grownInMs };
-  if (stage.kind === 'grown') return { label: '🌿 Grown · to the Meadow in', ms: stage.readyInMs };
+  if (stage.kind === 'friend') return { label: '🌱 Young · Full-grown in:', ms: stage.grownInMs };
+  if (stage.kind === 'grown') return { label: '🌿 Grown · To the Meadow in:', ms: stage.readyInMs };
   return null;
 }
 
-/** Move to the Meadow's subline (D107): how many are awake there now, or, with no Meadow yet, what it frees. */
-export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `${awakeCountText(w.drinking, w.total)} there` : 'This plot frees up';
+/** Move to the Meadow's subline when the Well has no room for one more awake (D147 item 5): they'll arrive resting. */
+export const NO_ROOM_SUBLINE = "No room to wake · They'll rest";
+
+/**
+ * Move to the Meadow's subline (D107, D147 item 5): with no room to wake, that they'll rest; else how many are awake
+ * there now, or, with no Meadow yet, what it frees.
+ */
+export function graduateSubline(w: WellMothers): string {
+  if (w.freeSeats === 0) return NO_ROOM_SUBLINE;
+  return w.total ? `${awakeCountText(w.drinking, w.total)} there` : 'This plot frees up';
+}
 
 /** Under Care's row (D50): what watering does, before and after. */
 export function careEffectText(watered: boolean): string {
@@ -68,6 +89,6 @@ export function friendTileClass(stage: FriendStage, ripe: boolean, selected: boo
 export const oddsPairs = (percent: Record<Currency, number>): string[] =>
   CURRENCIES.map((c) => `${percent[c]}% ${CURRENCY_EMOJI[c]}`);
 
-/** More info's size line (D93), in the player's own units: `Gift size: 192 🪙, or 16 🍯, or 16 📖`. */
+/** More info's size line (D93), in the player's own units: `Gift size: 192 🪙 or 16 🍯 or 16 📖`. */
 export const giftSizeText = (sizes: Record<Currency, number>): string =>
-  `Gift size: ${CURRENCIES.map((c) => `${sizes[c]} ${CURRENCY_EMOJI[c]}`).join(', or ')}`;
+  `Gift size: ${CURRENCIES.map((c) => `${sizes[c]} ${CURRENCY_EMOJI[c]}`).join(' or ')}`;

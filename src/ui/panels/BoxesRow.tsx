@@ -5,8 +5,8 @@ import { Upgrading } from '../common/Upgrading';
 import { formatDuration } from '../format';
 import type { ViewProps } from '../viewProps';
 
-/** `📦 Boxes · holds 5`: how many flowers the Hive holds now. */
-const holdsLine = (holds: number) => `📦 Boxes · holds ${holds}`;
+/** `📦 Boxes · Holds 5`: how many flowers the Hive holds now. */
+const holdsLine = (holds: number) => `📦 Boxes · Holds ${holds}`;
 
 /** The row's title when it can grow: `📦 Boxes`, so it never wraps at 360 (audit W7); the numbers go on the subline. */
 const BOXES_TITLE = '📦 Boxes';

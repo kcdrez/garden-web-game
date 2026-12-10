@@ -24,7 +24,7 @@ describe('how long messages stay (#54)', () => {
   });
 
   it('gives an ok toast with a hint after · the longer time (D101)', () => {
-    expect(toastToken('ok', "+1 🎃 Pip's seed + 11 🍯 · tap an empty plot to plant")).toBe('--dur-toast-long');
+    expect(toastToken('ok', "+1 🎃 Pip's seed + 11 🍯 · Tap an empty plot to plant")).toBe('--dur-toast-long');
   });
 
   it('gives an error toast the error time, hint or not', () => {

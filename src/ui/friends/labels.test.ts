@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
 import { plainText } from '../common/links';
-import { careEffectText, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterBlocked, waterButtonWords, WATERING_INFO } from './labels';
+import { careEffectText, perkText, SEEDS_LATER, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterBlocked, waterButtonWords, WATERING_INFO } from './labels';
 
 describe('the Care box (P2, D50)', () => {
   it('says what watering does, before and after', () => {
@@ -31,8 +31,8 @@ describe('the Care box (P2, D50)', () => {
 
 describe('a kept plant’s stage row (W1: Young → Grown → Rooted)', () => {
   it('says where they are and the next change, in one line', () => {
-    expect(nextStageRow({ kind: 'friend', grownInMs: 5 })).toEqual({ label: '🌱 Young · full-grown in', ms: 5 });
-    expect(nextStageRow({ kind: 'grown', readyInMs: 7 })).toEqual({ label: '🌿 Grown · to the Meadow in', ms: 7 });
+    expect(nextStageRow({ kind: 'friend', grownInMs: 5 })).toEqual({ label: '🌱 Young · Full-grown in:', ms: 5 });
+    expect(nextStageRow({ kind: 'grown', readyInMs: 7 })).toEqual({ label: '🌿 Grown · To the Meadow in:', ms: 7 });
   });
 
   it('has no row once they’re ready (their Next step says it)', () => {
@@ -40,22 +40,31 @@ describe('a kept plant’s stage row (W1: Young → Grown → Rooted)', () => {
   });
 });
 
-describe('moving to the Meadow (W1, D107)', () => {
-  it('says how many are awake there, or what it frees; never "friend"', () => {
-    expect(graduateSubline(null)).toBe('This plot frees up');
-    expect(graduateSubline({ drinking: 5, total: 8 } as WellMothers)).toBe('5 of 8 awake there');
+describe('moving to the Meadow (W1, D107, D147 item 5)', () => {
+  it('says how many are awake there, or what it frees, or that they\'ll rest with no room; never "friend"', () => {
+    expect(graduateSubline({ drinking: 0, total: 0, freeSeats: 3 } as WellMothers)).toBe('This plot frees up');
+    expect(graduateSubline({ drinking: 5, total: 8, freeSeats: 1 } as WellMothers)).toBe('5 of 8 awake there');
+    expect(graduateSubline({ drinking: 5, total: 8, freeSeats: 0 } as WellMothers)).toBe("No room to wake · They'll rest");
     expect(plainText(nextStepText('Pip'))).not.toMatch(/friend/i);
   });
 
   it('Next step links the Meadow (D56)', () => {
     const text = nextStepText('Pip');
     expect(text.link).toEqual({ to: 'place', place: 'mothers' });
-    expect(plainText(text)).toBe("Pip can move to the 🌳 Meadow. There they bring gifts while they're awake, and this plot frees up.");
+    expect(plainText(text)).toBe('Pip can move to the 🌳 Meadow. Their gift comes with them, and this plot frees up.');
+  });
+});
+
+describe('More info: the perk, where it acts (D147 item 1)', () => {
+  it('says the number and that it\'s for plants from their seeds', () => {
+    expect(perkText('eager')).toBe('Eager: plants from their seeds grow in 15% less time.');
+    expect(perkText('generous')).toBe('Generous: plants from their seeds sell for 15% more 🪙.');
+    expect(SEEDS_LATER).toBe("Their seeds come once they're in the Meadow.");
   });
 });
 
 describe('More info (D93)', () => {
   it('gives the gift size in coins, honey or notes, never portions', () => {
-    expect(giftSizeText({ coins: 192, honey: 16, notes: 16 })).toBe('Gift size: 192 🪙, or 16 🍯, or 16 📖');
+    expect(giftSizeText({ coins: 192, honey: 16, notes: 16 })).toBe('Gift size: 192 🪙 or 16 🍯 or 16 📖');
   });
 });

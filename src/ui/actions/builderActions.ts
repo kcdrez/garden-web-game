@@ -18,6 +18,7 @@ export function builderActions(ctx: ActionContext): BuilderActions {
     openMakePot: (corner, coinsShort) => {
       showGarden(ctx);
       patchUi({ kind: 'herb', selectedSeed: seedForKind(game, ui.selectedSeed, 'herb'), picked: null });
+      patchUi({ placing: { preview: corner } });
       openDetails(patchUi, 'corner', corner);
       scrollLater(`.pot-spot[data-corner="${corner}"]`);
       if (coinsShort) pulse('coins');

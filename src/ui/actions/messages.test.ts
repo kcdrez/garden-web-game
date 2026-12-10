@@ -8,15 +8,15 @@ describe('Meadow toasts (D78, D79)', () => {
   });
 
   it('a seed take, and the rest of the gift when they don’t all fit', () => {
-    expect(lineSeedsMessage('🎃', { seeds: 3, kept: null }, 'Pip')).toBe("+3 🎃 Pip's seeds · tap an empty plot to plant");
+    expect(lineSeedsMessage('🎃', { seeds: 3, kept: null }, 'Pip')).toBe("+3 🎃 Pip's seeds · Tap an empty plot to plant");
     const split = { seeds: 1, kept: { currency: 'coins' as const, amount: 128 } };
-    expect(lineSeedsMessage('🎃', split, 'Pip')).toBe("+1 🎃 Pip's seed + 128 🪙 · tap an empty plot to plant");
+    expect(lineSeedsMessage('🎃', split, 'Pip')).toBe("+1 🎃 Pip's seed + 128 🪙 · Tap an empty plot to plant");
   });
 });
 
 describe('kept plant toasts (D50, W1)', () => {
-  it('keeping: 💛 Meet Pip', () => {
-    expect(stayMessage('Pip')).toBe('💛 Meet Pip');
+  it('keeping: ♥ Meet Pip, the drawn heart, never 💛 (D151 item 1a)', () => {
+    expect(stayMessage('Pip')).toEqual({ text: 'Meet Pip', keep: true });
   });
 
   it('a gift: 🎁 +16 🍯 from Pip (nothing while it ripens)', () => {

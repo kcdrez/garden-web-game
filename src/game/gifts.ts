@@ -88,7 +88,7 @@ export function giftContents(s: GameState, giver: Giver): GiftContents {
   return { currency, amount: giftAmount(giftWater(s, giver.gift), currency) };
 }
 
-/** Its size in each currency, whichever it turns out to be (D93): `192 🪙, or 16 🍯, or 16 📖`. */
+/** Its size in each currency, whichever it turns out to be (D93): `192 🪙 or 16 🍯 or 16 📖`. */
 export function giftSizes(s: GameState, gift: Gift): Record<Currency, number> {
   const water = giftWater(s, gift);
   return { coins: giftAmount(water, 'coins'), honey: giftAmount(water, 'honey'), notes: giftAmount(water, 'notes') };
@@ -113,7 +113,7 @@ const CURRENCY_WORDS: Record<Currency, string> = { coins: 'Coins', honey: 'Honey
  * A glance label for her odds while a gift ripens (proposal "Layered disclosure"). Takes the
  * rounded percentages, sorted high to low as A ≥ B ≥ C (ties in the order 🪙, 🍯, 📖); the first
  * rule that fits wins. Short, capitalised forms (friends-words shared set, the D50 mocks): `Mostly
- * Honey`, `Coins and Honey`, `Mixed`, `Mixed, more Honey`; when the top two are nearly even (A − B ≤ 5)
+ * Honey`, `Coins or Honey` (a gift is one currency: alternatives say "or", D154 d), `Mixed`, `Mixed, more Honey`; when the top two are nearly even (A − B ≤ 5)
  * it's plain `Mixed`. [PLACEHOLDER: thresholds 60 / 15 / 12 / 5 from the proposal; A − C 15 → 12 so
  * Generous flips with margin when watered (watering sim 2026-12-11, designer agreed)]
  */
@@ -122,7 +122,7 @@ export function giftLabel(percent: Record<Currency, number>): string {
   const [a, b, c] = CURRENCIES.slice().sort((x, y) => percent[y] - percent[x]);
   const [A, B, C] = [percent[a], percent[b], percent[c]];
   if (A >= 60) return `Mostly ${CURRENCY_WORDS[a]}`;
-  if (C <= 15) return `${CURRENCY_WORDS[a]} and ${CURRENCY_WORDS[b]}`;
+  if (C <= 15) return `${CURRENCY_WORDS[a]} or ${CURRENCY_WORDS[b]}`;
   if (A - C <= 12 || A - B <= 5) return 'Mixed';
   return `Mixed, more ${CURRENCY_WORDS[a]}`;
 }

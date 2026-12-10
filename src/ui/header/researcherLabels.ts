@@ -10,7 +10,7 @@ import type { HelperWords } from './HelperChip';
 /** What the chip says for the level being studied (or none), and the sentence a screen reader hears instead. */
 export function researcherWords(current: ResearchView['current']): HelperWords {
   if (!current) {
-    return { title: 'Free to study', sub: 'Tap to pick a chapter', short: 'Free', label: 'Free to study. Open the Almanac.' };
+    return { title: 'Free to study', sub: 'Pick a chapter in the Almanac', short: 'Free', label: 'Free to study. Open the Almanac.' };
   }
   const time = formatDuration(current.remainingMs);
   return {

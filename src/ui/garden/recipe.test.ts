@@ -51,7 +51,7 @@ describe('seed card (B)', () => {
     expect(r.get.stickers.length).toBeGreaterThan(0);
     expect(r.needs).toHaveLength(2);
     expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙`);
-    expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
+    expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · Next \+\d+ in /);
     expect(r.sentence).toMatch(/ Short: need \d+ more Coins?\. Short: need \d+ more Water; the Well is filling\.$/);
   });
 
@@ -63,7 +63,7 @@ describe('seed card (B)', () => {
     expect(radish.sentence).toMatch(new RegExp(`Get ${PLANTS.radish.sellPrice} Coins? or ${notes} Notes? in `));
     const flower = seedRecipe(studied, PLANTS.sunflower, T0);
     expect(flower.get.stickers.map((st) => st.icon)).toEqual(['🪙', '🍯', '📖']);
-    expect(flower.sentence).toMatch(/Get 6 Coins, 2 Honey or 1 Note in /);
+    expect(flower.sentence).toMatch(/Get 6 Coins or 2 Honey or 1 Note in /);
   });
 
   it('a fresh game shows no 📖 on the Get row', () => {
@@ -92,11 +92,12 @@ describe('seed card (B)', () => {
     const r = seedRecipe(waiting, PLANTS.basil, T0);
     expect(r.plant.stickers.map((st) => st.icon)).toEqual(['🪙', '💧']);
     expect(r.sentence).not.toMatch(/pot that costs/);
-    expect(r.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · set yours on a ＋']);
+    expect(r.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · 🪴 Place a pot']);
+    expect(r.needs[0].link).toEqual({ to: 'placePot' });
     expect(r.sentence).toMatch(/ Short: need an empty pot; set the waiting one on an empty corner\.$/);
 
     const none = seedRecipe({ ...waiting, loosePots: 0 }, PLANTS.basil, T0);
-    expect(none.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · make one on a ＋']);
+    expect(none.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · 🪴 Place a pot']);
     expect(none.sentence).toMatch(/the builder can make one on an empty corner\.$/);
 
     expect(seedRecipe(ok(setDownPot(waiting, 6, T0)), PLANTS.basil, T0).needs).toEqual([]);

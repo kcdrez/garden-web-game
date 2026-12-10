@@ -16,7 +16,6 @@ describe('the gift box beside a ripening chip', () => {
   });
 
   it('says why it waits, in the state words (D89)', () => {
-    expect(giftWhenText(ripening, 'napping')).toBe('Paused · Napping');
     expect(giftWhenText(ripening, 'resting')).toBe('Paused · Resting');
     expect(giftWhenText(ripening, 'pairing')).toBe('Paused · Pollinating');
   });

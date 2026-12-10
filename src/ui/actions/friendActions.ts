@@ -7,10 +7,20 @@ import { fillPetal } from '../../game/petals';
 import { hearNewestRoots } from '../../game/voice';
 import { gameNow } from '../../clock';
 import { giftMessage, petalMessage, rootsMessage, stayMessage } from './messages';
-import { atPlot } from '../toastPlacement';
+import { revealLater } from '../common/reveal';
+import { anchorSelector, atMother, atPlot } from '../toastPlacement';
+import { goToPlace } from './panelActions';
 import type { ActionContext, FriendActions } from './types';
 
-export function friendActions({ game, pace, apply, mark, patchUi }: ActionContext): FriendActions {
+/** After a move to the Meadow (D154 c): go there, and the newcomer's spot comes into view with focus and glows once. */
+function greetInMeadow(ctx: ActionContext, arrived: number): void {
+  ctx.patchUi({ selected: null });
+  goToPlace(ctx, 'mothers');
+  revealLater(anchorSelector(atMother(arrived)), 'center', true);
+}
+
+export function friendActions(ctx: ActionContext): FriendActions {
+  const { game, pace, apply, mark, patchUi } = ctx;
   return {
     letItStay: (plot, name) => {
       // Acts at once with Undo (D31/#28), no "are you sure?".
@@ -31,12 +41,14 @@ export function friendActions({ game, pace, apply, mark, patchUi }: ActionContex
     graduate: (plot) => {
       const p = game.plots[plot];
       if (!p?.friend) return;
-      // They appear in the Meadow place on the rail (it opens with the first one to move there). Undo instead of asking.
-      // The voice toast says their roots line, so it's heard: their Meadow details show it without replaying it.
+      // They go to the end of the Meadow (it opens with the first one to move there), and so does the player (D154 c):
+      // the voice toast says their roots line there, with Undo instead of asking. Their Meadow details show the line
+      // without replaying it. On desktop the garden stays in view; only the panel changes.
+      const arrived = game.mothers?.length ?? 0;
       const message = rootsMessage(p.friend.name, p.friend.personality, p.plant);
-      if (!apply((g, t) => graduate(g, plot, t, pace), message, atPlot(plot))) return;
+      if (!apply((g, t) => graduate(g, plot, t, pace), message, atMother(arrived))) return;
       mark(hearNewestRoots);
-      patchUi({ selected: null });
+      greetInMeadow(ctx, arrived);
     },
   };
 }

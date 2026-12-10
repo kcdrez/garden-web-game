@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Keep `--top-bar-h` on the page equal to the sticky top bar's real height (it wraps the helper chips onto a second
- * line at 760–1365px), so what sticks under it (the desktop scene) never slides beneath it. Returns the bar's ref.
+ * Keep `--top-bar-h` on the page equal to the top bar's real height (it wraps the helper chips onto a second line at
+ * 760–1365px), so desktop's --plot clamp fits the bed in the window under it (the page never scrolls, D151 item 4).
+ * Returns the bar's ref.
  */
 export function useTopBarHeight() {
   const ref = useRef<HTMLElement>(null);

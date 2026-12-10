@@ -8,24 +8,27 @@ import { cancelWakeText, whoRestsGiftText, whoRestsText } from './labels';
 
 type WhoRestsProps = { s: GameState; states: MotherState[]; waking: number; now: number; onPick(i: number): void; onCancel(): void };
 
-/** "Who rests instead?": a grid of the awake mothers' faces (not one pairing, test 2); picking one wakes `waking` in her place. */
+/**
+ * "Who rests instead?" (D151 item 5: one box holds the question and the faces): the awake plants (not one pairing,
+ * test 2); picking one wakes `waking` in their place. Cancel under the box.
+ */
 export function WhoRests({ s, states, waking, now, onPick, onCancel }: WhoRestsProps) {
   const mothers = s.mothers ?? [];
   const awake = mothers.flatMap((m, i) => (canRestInstead(s, states, i) ? [{ m, i }] : []));
-  const her = mothers[waking];
+  const them = mothers[waking];
   return (
     <>
-      <DetailsBox title="Who rests instead?" tone="friend" role="who-rests">
-        <span>{whoRestsText(awake.length, her.name)}</span>
+      <DetailsBox title="Who rests instead?" role="who-rests">
+        <span>{whoRestsText(awake.length, them.name)}</span>
+        <div className="who-rests-grid">
+          {awake.map(({ m, i }) => (
+            <button key={i} data-action="rest-instead" data-mother={i} onClick={() => onPick(i)}>
+              <MotherFace m={m} />{m.name}<small>{whoRestsGiftText(motherGiftStatus(s, m, now))}</small>
+            </button>
+          ))}
+        </div>
       </DetailsBox>
-      <div className="who-rests-grid">
-        {awake.map(({ m, i }) => (
-          <button key={i} data-action="rest-instead" data-mother={i} onClick={() => onPick(i)}>
-            <MotherFace m={m} />{m.name}<small>{whoRestsGiftText(motherGiftStatus(s, m, now))}</small>
-          </button>
-        ))}
-      </div>
-      <button className="wide sub" data-action="cancel-wake" onClick={onCancel}>Cancel<small>{cancelWakeText(her.name, states[waking])}</small></button>
+      <button className="wide sub" data-action="cancel-wake" onClick={onCancel}>Cancel<small>{cancelWakeText(them.name)}</small></button>
     </>
   );
 }

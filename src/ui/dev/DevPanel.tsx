@@ -7,7 +7,7 @@ import { JumpRow } from './JumpRow';
 import { LearnRow } from './LearnRow';
 import type { Preset } from './presets';
 import { ResetDialog } from './ResetDialog';
-import { useOutsideClose } from './useOutsideClose';
+import { useOutsideClose } from '../common/useOutsideClose';
 
 const SPEEDS = [1, 60, 600];
 const SKIPS = [[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const;

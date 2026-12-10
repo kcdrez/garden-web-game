@@ -11,14 +11,19 @@ import { formatDuration } from '../format';
 /** A word as it starts a line: `Pollinate`, `Pollinating`. */
 const capital = (word: string): string => word[0].toUpperCase() + word.slice(1);
 
-/** The button's label: `🐝 Pollinate`. */
-export const POLLINATE_LABEL = `🐝 ${capital(PAIR_VERB.base)}`;
+/** The button's icon and word: 🐝 in its leading slot, `Pollinate` (D151 items 2 and 3). */
+export const POLLINATE_ICON = '🐝';
+export const POLLINATE_WORD = capital(PAIR_VERB.base);
 
 /** Under 🐝 Pollinate: what it costs and how long, `Both skip a gift · 1m`. */
 export const pairSubline = (ms: number): string => `Both skip a gift · ${formatDuration(ms)}`;
 
-/** Over the partner grid: `Pollinate Pip with:` (KC asked for the colon). */
-export const pickTitle = (name: string): string => `${capital(PAIR_VERB.base)} ${name} with:`;
+/** The partner box's title: `🐝 Pollinate Pip with:` (KC asked for the colon; D151 item 5). */
+export const pickTitle = (name: string): string => `${POLLINATE_ICON} ${POLLINATE_WORD} ${name} with:`;
+
+/** Under a resting partner's face, and what a tap on it says (D147 item 3): `Wake first`, `Wake Moss first`. */
+export const WAKE_FIRST = 'Wake first';
+export const wakeFirstText = (name: string): string => `Wake ${name} first`;
 
 /** Under a partner's face: what the two would make, `Makes a hybrid`, `Makes a radish`. */
 export const makesText = (plant: PlantId): string => `Makes a ${PLANTS[plant].name.toLowerCase()}`;
@@ -26,9 +31,12 @@ export const makesText = (plant: PlantId): string => `Makes a ${PLANTS[plant].na
 /** The bee at work, mid-sentence (KC): `a bee is pollinating Pip and Moss` (`capital` it to start a line). */
 export const beeAtWork = (a: string, b: string): string => `a bee is ${PAIR_VERB.ing} ${a} and ${b}`;
 
-/** Their state line while it runs (D73, the same place): `Awake · a bee is pollinating Pip and Moss · 40s`. */
+/** A seedling's crop's stage, after its parents' names. */
+export const HATCH_STAGE_WORD = { growing: 'Growing', ready: 'Ready' } as const;
+
+/** Their state line while it runs (D73, the same place): `Awake · A bee is pollinating Pip and Moss · 40s`. */
 export const pairingNote = (awake: string, them: [string, string], remainingMs: number): string =>
-  `${awake} · ${beeAtWork(...them)} · ${formatDuration(remainingMs)}`;
+  `${awake} · ${capital(beeAtWork(...them))} · ${formatDuration(remainingMs)}`;
 
 /** Short, where a time stands alone: the switch's disabled Resting half, the rail. `Pollinating · 40s`. */
 export const pollinatingText = (remainingMs: number): string => `${capital(PAIR_VERB.ing)} · ${formatDuration(remainingMs)}`;
@@ -39,8 +47,8 @@ export const POLLINATING_WORD = capital(PAIR_VERB.ing);
 /** A parent's spot chip while it runs: `🐝 40s`. [PLACEHOLDER: spec's new words] */
 export const pollenChipText = (remainingMs: number): string => `🐝 ${formatDuration(remainingMs)}`;
 
-/** The toast when it starts: `🐝 A bee is pollinating Pip and Moss · back in 1m`. */
-export const pairingMessage = (a: string, b: string, ms: number): string => `🐝 ${capital(beeAtWork(a, b))} · back in ${formatDuration(ms)}`;
+/** The toast when it starts: `🐝 A bee is pollinating Pip and Moss · Back in 1m`. */
+export const pairingMessage = (a: string, b: string, ms: number): string => `🐝 ${capital(beeAtWork(a, b))} · Back in ${formatDuration(ms)}`;
 
 /** A seedling's parents' names (their indexes in the Meadow), in pairing order. */
 export const parentNames = (s: GameState, parents: Seedling['parents']): [string, string] => {
@@ -61,8 +69,8 @@ export const SEEDS_FULL = 'Your seeds are full';
 /** Under `Your seeds are full`. [PLACEHOLDER: spec's new words] */
 export const SEEDS_FULL_HINT = 'Plant one to make room';
 
-/** The toast when it's taken: `+1 🌱 Pip and Moss's seedling · tap an empty plot to plant`. */
-export const takeSeedlingMessage = (name: string): string => `+1 🌱 ${name} · tap an empty plot to plant`;
+/** The toast when it's taken: `+1 🌱 Pip and Moss's seedling · Tap an empty plot to plant`. */
+export const takeSeedlingMessage = (name: string): string => `+1 🌱 ${name} · Tap an empty plot to plant`;
 
 /** Under the closed seed, and the closed card's sub: `Opens in 40s`. [PLACEHOLDER: spec's new words] */
 export const opensInText = (remainingMs: number): string => `Opens in ${formatDuration(remainingMs)}`;
@@ -77,8 +85,11 @@ export const closedClearingLabel = (a: string, b: string, remainingMs: number): 
 /** The opened clearing, read out: `Pip and Moss's seedling, new`. */
 export const openClearingLabel = (a: string, b: string, fresh: boolean): string => `${seedlingName(a, b)}${fresh ? ', new' : ''}`;
 
-/** Said once, politely, when the seed opens on screen: `Pip and Moss's seed opened`. [PLACEHOLDER: spec's new words] */
-export const seedOpenedText = (a: string, b: string): string => `${a} and ${b}'s seed opened`;
+/** The clearing's name on screen (D149): where a seed opens and a seedling waits. */
+export const NURSERY = 'Nursery';
+
+/** The toast when a seed opens (D149). */
+export const HATCHED_MESSAGE = `🌱 A seedling in the ${NURSERY}`;
 
 /** A parent's spot while it runs, read out: `Pip, awake, a bee is pollinating Pip and Moss, 40s left`; a ripe gift
  *  says itself instead of the time (`…, gift 🪙 ×16`). */

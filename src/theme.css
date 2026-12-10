@@ -226,6 +226,7 @@
   --dur-slow: 260ms;
   --dur-pop: 450ms;
   --dur-bob: 2.4s;
+  --dur-glint: var(--dur-bob); /* D151 item 7: a running progress fill's glint, once per beat, every bar in step */
   --dur-toast: 6s;      /* D101: an ok toast; paused while hovered/focused */
   --dur-toast-long: 9s; /* D101: an ok toast with a hint after ' · ' */
   --dur-nudge: 360ms;   /* R2: shake on a "not yet" tap (a plot; since D36 not a seed packet) */

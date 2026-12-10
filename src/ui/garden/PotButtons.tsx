@@ -2,7 +2,7 @@ import { seedComesBack, type Plot } from '../../game/growth';
 import type { Actions } from '../actions/types';
 import { DigUpButton } from './DigUpButton';
 import { PickUpButton } from './PickUpButton';
-import { potDigUpSub } from './potLabels';
+import { digUpSubline } from './labels';
 
 type PotButtonsProps = { now: number; actions: Actions; corner: number; herb: Plot | null };
 
@@ -11,7 +11,7 @@ export function PotButtons({ now, actions, corner, herb }: PotButtonsProps) {
   return (
     <div className="pot-actions">
       <PickUpButton herb={herb?.plant ?? null} onPickUp={() => actions.pickUpPot(corner)} />
-      {herb && <DigUpButton action="remove-herb" corner={corner} sub={potDigUpSub(seedComesBack(herb, now))} onDigUp={() => actions.removeHerb(corner)} />}
+      {herb && <DigUpButton action="remove-herb" corner={corner} sub={digUpSubline(seedComesBack(herb, now))} onDigUp={() => actions.removeHerb(corner)} />}
     </div>
   );
 }

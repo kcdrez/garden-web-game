@@ -9,7 +9,9 @@ import { useAddedSince } from '../common/useAddedSince';
 import { useArrivedHere } from '../common/useArrivedHere';
 import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
+import { potsOpen } from './cornerView';
 import { LinePacket } from './LinePacket';
+import { PlacePotButton } from './PlacePotButton';
 import { SeedChip } from './SeedChip';
 import { SeedlingPacket } from './SeedlingPacket';
 import { trayKind } from './labels';
@@ -19,7 +21,7 @@ import { trayKind } from './labels';
  * line seeds while her pouch has some, then pairs' seedlings (test 2), then the one "next" seed as a goal (in its own kind's tab only, D39):
  * a short packet like any other, which selects (#99). Above them, the kind's name, which becomes the kind
  * tabs once a second kind has seeds (#56, rails 1B). A kind that appears, and the gift packet when it lands, show it once (tutorial §2); so does a kind a seed
- * head gives (D76), marked New until tried.
+ * head gives (D76), marked New until tried. On the Herbs tab, `🪴 Place a pot` enters the placing mode (D147 item 6).
  */
 export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const kinds = seenKinds(s);
@@ -33,6 +35,7 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const seedling = activeSeedling(s, ui);
   const seedlings = s.seedlings.flatMap((sd, i) => (PLANTS[sd.plant].kind === kind ? [i] : []));
   const shopPick = line === null && seedling === null;
+  const placePot = kind === 'herb' && potsOpen(s) && !ui.placing;
   const packet = (id: PlantId) => (
     <SeedChip key={id} s={s} id={id} selected={shopPick && id === ui.selectedSeed} short={seedShortfall(s, id, now)}
       pop={(giftPop && s.giftSeeds.includes(id)) || fromSeedHead.includes(id)} fresh={untriedRelative(s, id)} onSelect={actions.selectSeed} />
@@ -49,6 +52,7 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
         ))}
         {next && packet(next)}
       </div>
+      {placePot && <PlacePotButton onPlace={actions.startPlacingPot} />}
     </div>
   );
 }

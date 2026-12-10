@@ -51,7 +51,7 @@ export const waitingPlotLabel = (def: PlantDef, cost: number, short: boolean): s
   short ? `${def.name}, waiting for a drink: need ${cost} Water` : `${drinkRowText(def)}, ${cost} Water`;
 
 /** Under a waiting fruit's name in its details. [PLACEHOLDER: words] */
-export const WAITING_SUBLINE = 'Picked · waiting for a drink';
+export const WAITING_SUBLINE = 'Picked · Waiting for a drink';
 
 /**
  * What the drink brings, under the drink row: `Next pick: 🪙 47 in 15m.` No emoji before the colon: its side
@@ -75,7 +75,7 @@ export const TAKE_LABEL: Record<HarvestUse, string> = { sell: 'Sell', bees: 'Hiv
 const NEW_CHOICE_LINE: Record<Exclude<HarvestChoice, 'seed'>, string> = {
   sell: '',
   bees: 'Flowers can go to the 🐝 Hive for 🍯 Honey.',
-  notes: 'Any harvest can go into the Almanac as 📖 Notes, instead of selling it.',
+  notes: 'Any harvest can now go to the Almanac as 📖 Notes, or be sold for 🪙 Coins.',
   stay: "Keep a plant instead of harvesting it. They'll get a name and bring gifts.",
 };
 
@@ -86,17 +86,29 @@ export const newChoiceLine = (choice: HarvestChoice, child: PlantId | null): str
 /** The keep button (W1): `Keep this radish`. */
 export const keepLabel = (def: PlantDef): string => `Keep this ${def.name.toLowerCase()}`;
 /** Its subline (W1, the form that fits one line at 390px). */
-export const KEEP_SUBLINE = 'Stays here · gets a name · brings gifts';
+export const KEEP_SUBLINE = 'Stays here · Gets a name · Brings gifts';
 
 /** A ready crop's details title: `Radish is ready`. */
 export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;
 
-/** Under a growing crop's name: `Growing`, or with basil's help (one line at 360px, D144). */
-export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 basil helps' : 'Growing');
+/** The growing box's countdown label: a label whose value sits apart on the right ends with a colon (D154 e). */
+export const READY_IN = 'Ready in:';
 
-/** Dig up's subline: what comes back (KC's words, D150; 272px of the button's 292px at 360px). */
-export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, the Water does not' : DIG_UP_NOTHING_BACK);
-export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
+/** Under a growing crop's name: `Growing`, or with basil's help (one line at 360px, D144). */
+export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 Basil helps' : 'Growing');
+
+/**
+ * D16's rule, said the same way on every plant and pot (D150): a plant gives its seed back until it first gives you
+ * something. After that, Dig up says nothing comes back, and why. [PLACEHOLDER: the designer's working copy; artist
+ * to confirm the final words]
+ */
+export const DIG_UP_GIVEN = "Nothing comes back: it's already given";
+
+/** Dig up's subline on a plot or pot: the seed comes back (KC's words, D150; 272px of the button's 292px at 360px), or D16's after line. */
+export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, the Water does not' : DIG_UP_GIVEN);
+
+/** Dig up's subline on a seed head: it gave its harvest up for the seed, so nothing comes back (D76). */
+export const DIG_UP_NOTHING_BACK = 'Frees the plot · Nothing comes back';
 
 /**
  * A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36), plus `short-coins`
@@ -106,7 +118,7 @@ export const packetClass = (selected: boolean, short: SeedShortfall | null, gift
   `packet${selected ? ' selected' : ''}${short ? ` short short-${short.kind}` : ''}${gift ? ' gift' : ''}`;
 
 /** Said after a packet's name when its kind can be kept (#137), as its keep heart shows. */
-const CAN_BE_KEPT = ', can be kept';
+export const CAN_BE_KEPT = ', can be kept';
 
 /**
  * A packet's name for screen readers, with what it's short of: `Turnip, 12 Coins, need 3 more Coins`,

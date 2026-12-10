@@ -15,7 +15,8 @@ import { CareBox } from './CareBox';
 import { FriendGift } from './FriendGift';
 import { GiftDetailsView } from './GiftDetailsView';
 import { KindLine } from './KindLine';
-import { lineParentName, perkText, WATERING_INFO } from './labels';
+import { lineParentName, SEEDS_LATER, WATERING_INFO } from './labels';
+import { PerkLine } from './PerkLine';
 import { NextStage } from './NextStage';
 import { NextStep } from './NextStep';
 import { IconText } from '../common/IconText';
@@ -56,11 +57,12 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
   );
 }
 
-/** More info: the gift's numbers, what watering does (once it's open), and their perk. */
+/** More info: the gift's numbers, what watering does (once it's open), their perk, and that their seeds come later (D147 item 1). */
 const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (
   <MoreInfo action="friend-details" role="gift-details">
     <GiftDetailsView d={giftDetails(s, friend)} />
     {wateringOpen(s) && <span><IconText text={WATERING_INFO} /></span>}
-    <span>{perkText(friend)}</span>
+    <PerkLine personality={friend.personality} />
+    <span>{SEEDS_LATER}</span>
   </MoreInfo>
 );

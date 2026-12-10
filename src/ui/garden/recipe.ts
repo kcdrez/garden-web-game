@@ -86,7 +86,7 @@ function needsPart(needs: PlantShortfall[], batch: number): { lines: LinkedText[
 function potNeedPart(s: GameState, def: PlantDef): { lines: LinkedText[]; words: string } {
   if (def.kind !== 'herb' || hasEmptyPot(s)) return { lines: [], words: '' };
   const waiting = s.loosePots > 0;
-  return { lines: [potNeedLine(waiting)], words: ` ${potNeedWords(waiting)}` };
+  return { lines: [potNeedLine()], words: ` ${potNeedWords(waiting)}` };
 }
 
 /** A line seed's card (step 6): whose line it is and her personality; `seedling`: a pair's seedling (test 2), `name` both parents. */
@@ -99,8 +99,8 @@ function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words:
   return { sticker: own('seed'), words: `uses 1 of ${line.name}'s seeds` };
 }
 
-/** "4 Coins, 2 Honey or 3 Notes": commas, and "or" before the last. */
-const orList = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`);
+/** "4 Coins or 2 Honey or 3 Notes": "or" between every item, no commas (D154 d3). */
+const orList = (items: string[]) => items.join(' or ');
 
 /** What comes back and when; a line's personality tags the number it boosts (`🪙 21 · Generous`, `in 2m 33s · Eager`). Notes once open (#119). */
 function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {

@@ -7,7 +7,7 @@ import { formatDuration } from '../format';
 
 /** When more water comes: `next +5 in 1m`, or `the Well is filling` if no batch is due. */
 const nextBatch = (nextInMs: number | null, batch: number): string =>
-  nextInMs === null ? 'the Well is filling' : `next +${batch} in ${formatDuration(nextInMs)}`;
+  nextInMs === null ? 'The Well is filling' : `Next +${batch} in ${formatDuration(nextInMs)}`;
 
 /** `Coin` or `Coins` for `n` of them (a name, D106 R1). */
 const coinWord = (n: number): string => (n === 1 ? 'Coin' : 'Coins');
@@ -29,7 +29,7 @@ export function needLine(short: PlantShortfall, batch: number): LinkedText {
     case 'water':
       return { before: `Need ${short.missing} more 💧 · ${nextBatch(short.nextInMs, batch)}` };
     case 'well':
-      return withPlaceLink(`Well holds ${short.capacity} · make it bigger at the `, 'well');
+      return withPlaceLink(`Well holds ${short.capacity} · Make it bigger at the `, 'well');
   }
 }
 
@@ -37,8 +37,7 @@ export function needLine(short: PlantShortfall, batch: number): LinkedText {
  * An herb with no empty pot on the bed (D49): `Need an empty 🪴 pot · set yours on a ＋` while one
  * waits by the bed, else `… make one on a ＋`. Not a link: a ＋ isn't a place.
  */
-export const potNeedLine = (waiting: boolean): LinkedText =>
-  ({ before: `Need an empty 🪴 pot · ${waiting ? 'set yours' : 'make one'} on a ＋` });
+export const potNeedLine = (): LinkedText => ({ before: 'Need an empty 🪴 pot · ', link: { to: 'placePot' } });
 
 /** The pot need line's screen-reader sentence. */
 export const potNeedWords = (waiting: boolean): string =>

@@ -37,7 +37,7 @@ describe('gifts', () => {
     expect(contents(0.5, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 16 });
   });
 
-  it('show their size in each currency, as a gift would pay it (D93): 192 🪙, or 16 🍯, or 16 📖', () => {
+  it('show their size in each currency, as a gift would pay it (D93): 192 🪙 or 16 🍯 or 16 📖', () => {
     const { s } = withFriend('radish', 0, 0.6);
     expect(giftSizes(s, s.plots[P]!.friend!.gift)).toEqual({ coins: 192, honey: 16, notes: 16 });
     const watered = { ...s, research: { done: ['water1' as const], current: null } };
@@ -103,8 +103,8 @@ describe('gift label', () => {
   const label = (coins: number, honey: number, notes: number) => giftLabel({ coins, honey, notes });
 
   it('reads the personalities as the design does (short forms, D50 mocks)', () => {
-    expect(label(50, 40, 10)).toBe('Coins and Honey'); // Eager
-    expect(label(42, 50, 8)).toBe('Honey and Coins'); // Eager, watered
+    expect(label(50, 40, 10)).toBe('Coins or Honey'); // Eager
+    expect(label(42, 50, 8)).toBe('Honey or Coins'); // Eager, watered
     expect(label(34, 33, 33)).toBe('Mixed'); // Generous
     expect(label(28, 44, 28)).toBe('Mixed, more Honey'); // Generous, watered
     expect(label(70, 20, 10)).toBe('Mostly Coins');
@@ -115,7 +115,7 @@ describe('gift label', () => {
 
   it('takes the first rule that fits, at the thresholds', () => {
     expect(label(60, 30, 10)).toBe('Mostly Coins'); // 1. A ≥ 60 beats 2.
-    expect(label(59, 26, 15)).toBe('Coins and Honey'); // 2. C ≤ 15
+    expect(label(59, 26, 15)).toBe('Coins or Honey'); // 2. C ≤ 15
     expect(label(50, 34, 16)).toBe('Mixed, more Coins'); // 4.
     expect(label(40, 31, 29)).toBe('Mixed'); // 3. A − C ≤ 12 (11)
     expect(label(38, 33, 26)).toBe('Mixed'); // A − C = 12, at the threshold
@@ -126,8 +126,8 @@ describe('gift label', () => {
   });
 
   it('breaks ties in the order coins, honey, notes', () => {
-    expect(label(45, 45, 10)).toBe('Coins and Honey');
-    expect(label(10, 45, 45)).toBe('Honey and Notes');
+    expect(label(45, 45, 10)).toBe('Coins or Honey');
+    expect(label(10, 45, 45)).toBe('Honey or Notes');
     expect(label(42, 16, 42)).toBe('Mixed');
   });
 });

@@ -7,9 +7,14 @@ import type { GameState } from '../../game/state';
 import { PLACE_NAMES } from '../panels/placeNames';
 import type { Place } from '../uiState';
 import { KIND_NAMES } from './kinds';
+import { PLACE_A_POT } from '../garden/potLabels';
 
-/** Where a link goes: a place on the rail, a plant's seed in the tray (`lower`: its name mid-sentence, `🌻 sunflower`), or a kind's tab of seeds. */
-export type LinkTarget = { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId; lower?: boolean } | { to: 'kind'; kind: PlantKind };
+/**
+ * Where a link goes: a place on the rail, a plant's seed in the tray (`lower`: its name mid-sentence, `🌻 sunflower`), a
+ * kind's tab of seeds, or the 🪴 placing mode on the bed (D147 item 6).
+ */
+export type LinkTarget =
+  | { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId; lower?: boolean } | { to: 'kind'; kind: PlantKind } | { to: 'placePot' };
 
 /** A sentence with at most one link in it (D40: first mention only): the words around it and where it goes. */
 export type LinkedText = { before: string; link?: LinkTarget; after?: string };
@@ -29,6 +34,8 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
       const { name, one } = KIND_NAMES[target.kind];
       return { text: name.toLowerCase(), label: `Go to ${one} seeds` };
     }
+    case 'placePot':
+      return { text: PLACE_A_POT, label: 'Place a pot' };
   }
 }
 
@@ -36,6 +43,7 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
 export function canLink(s: GameState, target: LinkTarget): boolean {
   switch (target.to) {
     case 'place':
+    case 'placePot':
       return true;
     case 'seed':
       return seenSeeds(s).includes(target.plant) || nextSeedIn(s, PLANTS[target.plant].kind) === target.plant;

@@ -2,14 +2,28 @@ import { describe, expect, it } from 'vitest';
 import { cornerTiles } from '../game/corners';
 import { revealSeeds } from '../game/seedReveal';
 import { herbal } from '../game/testing';
-import { herbToPick, pickedHerb, placePatch, seedPicked, touchedTiles } from './uiState';
+import { herbToPick, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, startingUi } from './uiState';
 
-describe('plots that light up', () => {
+describe('plots a pot would help, previewed (D151 item 6)', () => {
+  const s = { ...herbal(), owned: herbal().owned.map(() => true) };
   it("a pot's or a ＋ corner's plots while its details are open (D52, D48)", () => {
-    expect(touchedTiles({ selected: { at: 'pot', index: 6 } })).toEqual(cornerTiles(6));
-    expect(touchedTiles({ selected: { at: 'corner', index: 7 } })).toEqual(cornerTiles(7));
-    expect(touchedTiles({ selected: { at: 'plot', index: 7 } })).toEqual([]);
-    expect(touchedTiles({ selected: null })).toEqual([]);
+    expect(previewTiles(s, { selected: { at: 'pot', index: 6 }, placing: null })).toEqual(cornerTiles(6));
+    expect(previewTiles(s, { selected: { at: 'corner', index: 7 }, placing: null })).toEqual(cornerTiles(7));
+    expect(previewTiles(s, { selected: { at: 'plot', index: 7 }, placing: null })).toEqual([]);
+    expect(previewTiles(s, { selected: null, placing: null })).toEqual([]);
+  });
+
+  it('the ＋ tapped once while placing a pot, only on open plots', () => {
+    expect(previewTiles(s, { selected: null, placing: { preview: 6 } })).toEqual(cornerTiles(6));
+    expect(previewTiles(s, { selected: null, placing: { preview: null } })).toEqual([]);
+    const someOwned = herbal();
+    expect(previewTiles(someOwned, { selected: null, placing: { preview: 6 } })).toEqual(cornerTiles(6).filter((t) => someOwned.owned[t]));
+  });
+
+  it("wears the herb's icon: the pot's herb, else the one an empty pot would take, else 🪴", () => {
+    const ui = { ...startingUi('seeds'), placing: { preview: 6 } };
+    expect(previewIcon(herbal(), ui)).toBe('🪴');
+    expect(previewIcon(herbal(), { ...ui, lastHerb: 'basil' })).toBe('🌿');
   });
 });
 
@@ -38,7 +52,7 @@ describe('going to a place', () => {
   });
 
   it('below 1200px a new room closes the tile details that were on the one you left (D120)', () => {
-    expect(placePatch(false, 'seeds', 'mothers')).toEqual({ place: 'mothers', glow: null, selected: null });
+    expect(placePatch(false, 'seeds', 'mothers')).toEqual({ place: 'mothers', glow: null, selected: null, placing: null });
     expect(placePatch(false, 'seeds', 'seeds')).toEqual({ place: 'seeds', glow: null });
   });
 

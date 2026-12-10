@@ -14,11 +14,11 @@ import { MotherDetails } from './MotherDetails';
 import { MotherFace } from './MotherFace';
 import { StateMark } from './StateMark';
 import { motherChipLabel, spotLabel } from './labels';
-import { spotWord, STATE_WORD } from './stateWords';
+import { shownState, spotWord, stateWord } from './stateWords';
 
-/** Her spot's classes: state, being pollinated (test 2), a ripe gift (ring on the mound), selected. */
+/** Her spot's classes: the shown state (D148), being pollinated (test 2), a ripe gift (ring on the mound), selected. */
 const spotClass = (state: MotherState, pollinating: boolean, ripe: boolean, selected: boolean) =>
-  `meadow-spot ${state}${pollinating ? ' pollinating' : ''}${ripe ? ' ripe' : ''}${selected ? ' selected' : ''}`;
+  `meadow-spot ${shownState(state)}${pollinating ? ' pollinating' : ''}${ripe ? ' ripe' : ''}${selected ? ' selected' : ''}`;
 
 type SpotChip = { gift: GiftStatus; label: string; paused: boolean; pairing: PairingView | null };
 
@@ -41,7 +41,7 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   const m = s.mothers![index];
   const gift = motherGiftStatus(s, m, now);
   const open = isSelected(ui, 'mother', index);
-  // Their gift waits while they nap, rest or a bee pollinates them (test 2: both skip a gift).
+  // Their gift waits while they rest or a bee pollinates them (test 2: both skip a gift).
   const chip: SpotChip = { gift, label: motherChipLabel(gift), paused: state !== 'drinking' || !!m.pairing, pairing: pairingView(s, index, now) };
   const spot = (
     <button className={spotClass(state, !!m.pairing, gift.kind === 'ripe', open)}
@@ -49,7 +49,7 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
       aria-label={spotSays(m.name, state, chip)}>
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
-      <span className="spot-word">{STATE_WORD[state]}</span>
+      <span className="spot-word">{stateWord(state)}</span>
       <SpotChipView {...chip} />
     </button>
   );

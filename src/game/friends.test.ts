@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FRIENDS } from './content';
-import { canBefriend, canBeKept, friendsUnlocked, keepingOpenFor, friendStage, letItStay, renameFriend, suggestName } from './friends';
+import { canBefriend, canBeKept, friendsUnlocked, keepingOpenFor, friendStage, letItStay, renameFriend, showsKeepHeart, suggestName } from './friends';
 import { COLOUR, GIFT_MS, P, PACE, RADISH_GROWN_MS, RADISH_READY_MS, T0, ok, seq, withFriend, withReady } from './testing';
 import { harvest } from './harvest';
 import { removePlant } from './plots';
@@ -26,6 +26,18 @@ describe('let it stay', () => {
     expect(keepingOpenFor(closed, 'radish')).toBe(false);
     expect(keepingOpenFor(open, 'radish')).toBe(true);
     expect(keepingOpenFor(open, 'carrot')).toBe(false);
+  });
+
+  it('a ready keepable tile wears the keep heart until the first plant is kept (D151 item 1b)', () => {
+    const { s, readyAt } = withReady();
+    expect(showsKeepHeart(s, P, readyAt)).toBe(true);
+    expect(showsKeepHeart(withReady('radish', false).s, P, readyAt)).toBe(false);
+    expect(showsKeepHeart(withReady('carrot').s, P, readyAt)).toBe(false);
+    expect(showsKeepHeart(s, P, readyAt - 1)).toBe(false);
+    const kept = ok(letItStay(s, P, readyAt, PACE, seq(0, 0, 0.3)));
+    const another = { ...kept, plots: kept.plots.map((p, i) => (i === P + 1 ? { ...s.plots[P]! } : p)) };
+    expect(canBefriend(another, P + 1, readyAt)).toBe(true);
+    expect(showsKeepHeart(another, P + 1, readyAt)).toBe(false);
   });
 
   it('keeps a ready radish as a named friend with a personality, her colour, and a gift on the way', () => {

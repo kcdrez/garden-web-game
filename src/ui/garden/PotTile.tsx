@@ -1,15 +1,18 @@
-import type { MouseEvent } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { openPlotsAround } from '../../game/pots';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected, pickedHerb } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { PotDetails } from './PotDetails';
-import { potPos, tipSide } from './potPos';
+import { potPos } from './potPos';
 import { potView, type PotView } from './potView';
 
 /** What's drawn in the pot: the herb, a 🌱, or the picked herb's ghost in an empty one. */
 const PotGlyph = ({ view }: { view: PotView }) =>
   view.glyph && <span className={view.ghost ? 'ghost' : undefined} aria-hidden="true">{view.glyph}</span>;
+
+/** Where the pot sits, and how far a growing one has grown (`--p`, its green ring, D151 item 6b). */
+const potStyle = (corner: number, view: PotView): CSSProperties => ({ ...potPos(corner), ...(view.progress === undefined ? {} : { '--p': view.progress }) });
 
 /**
  * A pot on a corner (D48, #101): its details open beside it, as a plot's do. The tap is the pot's own
@@ -24,8 +27,8 @@ export function PotTile(props: ViewProps & { corner: number }) {
     actions.tapPot(corner, e.currentTarget);
   };
   const button = (
-    <button className={`pot ${view.state}${open ? ' selected' : ''}`} style={potPos(corner)} data-tip-side={tipSide(corner)} data-action="pot"
-      data-corner={corner} data-tip={view.tip} aria-label={view.label} onClick={tap}>
+    <button className={`pot ${view.state}${open ? ' selected' : ''}`} style={potStyle(corner, view)} data-action="pot"
+      data-corner={corner} aria-label={view.label} onClick={tap}>
       <PotGlyph view={view} />
     </button>
   );

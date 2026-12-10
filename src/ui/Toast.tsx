@@ -7,6 +7,7 @@ import { GuideClose } from './voice/GuideClose';
 import { useGuideDismiss } from './voice/useGuideDismiss';
 import { VoiceToastBody } from './voice/VoiceToastBody';
 import { IconText } from './common/IconText';
+import { KeepMark } from './garden/KeepMark';
 
 /**
  * The message at the bottom (Radix Toast: a live region, pause on hover and focus, F8 to reach it
@@ -33,7 +34,7 @@ export function Toast({ toast, onDismiss }: { toast: ToastMessage | null; onDism
       {toast && (
         <RadixToast.Root key={toast.id} className={toastClass(toast)} type={toast.kind === 'error' ? 'foreground' : 'background'}
           open={!toast.closed} onOpenChange={(open) => !open && onDismiss()}>
-          {toast.voice ? <VoiceToastBody text={toast.text} voice={toast.voice} /> : <RadixToast.Description><IconText text={toast.text} /></RadixToast.Description>}
+          {toast.voice ? <VoiceToastBody text={toast.text} voice={toast.voice} /> : <ToastText toast={toast} />}
           {toast.guide && <GuideClose onClose={onDismiss} />}
           {toast.undo && (
             <RadixToast.Action altText="Undo" asChild>
@@ -46,3 +47,8 @@ export function Toast({ toast, onDismiss }: { toast: ToastMessage | null; onDism
     </RadixToast.Provider>
   );
 }
+
+/** A plain toast's words, led by the keep heart when it's about keeping (D151 item 1a). */
+const ToastText = ({ toast }: { toast: ToastMessage }) => (
+  <RadixToast.Description>{toast.keep && <KeepMark size="disc" />}<IconText text={toast.text} /></RadixToast.Description>
+);

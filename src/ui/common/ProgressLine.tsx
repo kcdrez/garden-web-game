@@ -1,4 +1,8 @@
-/** A thin progress line along the bottom of a chip or pill (gift ripening). */
-export const ProgressLine = ({ progress }: { progress: number }) => (
-  <i className="progress-line" style={{ width: `${(progress * 100).toFixed(1)}%` }} aria-hidden="true" />
-);
+import { fillStyle } from './Bar';
+import { useGlintDelay } from './useGlintDelay';
+
+/** A thin progress line along the bottom of a chip or pill (gift ripening); it glints like a bar (D151 item 7). */
+export function ProgressLine({ progress }: { progress: number }) {
+  const delay = useGlintDelay();
+  return <i className="progress-line" style={fillStyle(progress, delay)} aria-hidden="true" />;
+}

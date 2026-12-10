@@ -8,12 +8,12 @@ import { IconText } from '../common/IconText';
 
 type GiftBoxProps = {
   gift: GiftStatus;
-  /** The chip's glance label, `🪙 🍯` (D113), and its words for screen readers, `Coins and Honey`. */
+  /** The chip's glance label, `🪙 🍯` (D113), and its words for screen readers, `Coins or Honey`. */
   label: string;
   spoken: string;
   /** Whose gift it is (the box title, name first). */
   name: string;
-  /** A rooted plant whose gift waits: why (napping, resting, pairing). */
+  /** A rooted plant whose gift waits: why (resting, pairing). */
   pausedBy?: GiftPause;
   onCollect(): void;
   /** Tags the Collect button for tests and tools. */
@@ -42,7 +42,7 @@ export function GiftBox({ gift, label, spoken, name, pausedBy, onCollect, data, 
             <GiftChip gift={gift} label={label} spoken={spoken} paused={!!pausedBy} flip={flip} />
             <span className="muted num">{giftWhenText(gift, pausedBy)}</span>
           </div>
-          <Bar progress={gift.progress} cls="wide gift" />
+          <Bar progress={gift.progress} cls={`wide gift${pausedBy ? ' still' : ''}`} />
         </>
       )}
     </DetailsBox>

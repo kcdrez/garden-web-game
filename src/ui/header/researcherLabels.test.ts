@@ -4,7 +4,7 @@ import { researcherWords } from './researcherLabels';
 describe('the researcher chip words (#67)', () => {
   it('says the researcher is free', () => {
     expect(researcherWords(null)).toEqual({
-      title: 'Free to study', sub: 'Tap to pick a chapter', short: 'Free', label: 'Free to study. Open the Almanac.',
+      title: 'Free to study', sub: 'Pick a chapter in the Almanac', short: 'Free', label: 'Free to study. Open the Almanac.',
     });
   });
 

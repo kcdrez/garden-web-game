@@ -4,7 +4,7 @@
 import type { CalloutInfo } from './callout/useCallout';
 
 /** A theme duration token. */
-export type DurationToken = '--dur-callout' | '--dur-callout-long' | '--dur-toast' | '--dur-toast-long' | '--dur-toast-error' | '--dur-base' | '--dur-pulse' | '--dur-voice-beat' | '--dur-hatch' | '--dur-slow' | '--dur-seed-drift';
+export type DurationToken = '--dur-callout' | '--dur-callout-long' | '--dur-toast' | '--dur-toast-long' | '--dur-toast-error' | '--dur-base' | '--dur-pulse' | '--dur-voice-beat' | '--dur-hatch' | '--dur-slow' | '--dur-seed-drift' | '--dur-glint';
 
 /** A CSS time (`6s`, `360ms`) in ms; anything else is Infinity (stays until dismissed, so it's never lost). */
 export function parseCssTime(value: string): number {
@@ -16,7 +16,7 @@ export function parseCssTime(value: string): number {
 /** A callout's time: title only, or longer with a subline or a shortcut button. */
 export const calloutToken = (info: CalloutInfo): DurationToken => (info.sub || info.go ? '--dur-callout-long' : '--dur-callout');
 
-/** What sets an ok toast's hint apart from its news (`+1 🎃 Pip's seed · tap an empty plot to plant`). */
+/** What sets an ok toast's hint apart from its news (`+1 🎃 Pip's seed · Tap an empty plot to plant`). */
 const HINT_SEPARATOR = ' · ';
 
 /** A toast's time: an error stays longest; an ok toast with a hint after ` · ` longer than a plain one (D101). */

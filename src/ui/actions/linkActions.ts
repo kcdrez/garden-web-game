@@ -4,6 +4,7 @@ import { revealLater } from '../common/reveal';
 import { HOME } from '../panels/tabs';
 import { seedForKind } from './gardenActions';
 import { goToPlace, showPlace } from './panelActions';
+import { startPlacing } from './potModeActions';
 import type { ActionContext, LinkActions } from './types';
 
 /** Links in plain text and callout shortcuts (#51, D40): each goes where its name points, in one tap. */
@@ -29,7 +30,8 @@ export function linkActions(ctx: ActionContext): LinkActions {
     goTo: (target) => {
       if (target.to === 'place') showPlace(ctx, target.place);
       else if (target.to === 'seed') showSeed(target.plant);
-      else showKind(target.kind);
+      else if (target.to === 'kind') showKind(target.kind);
+      else startPlacing(ctx);
     },
   };
 }

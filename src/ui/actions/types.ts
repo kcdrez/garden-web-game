@@ -37,7 +37,7 @@ export interface ActionContext {
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
+export type Actions = GardenActions & PotActions & PotModeActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
   & VoiceActions & PairingActions & BlockedActions;
 
 /**
@@ -70,13 +70,18 @@ export interface GardenActions {
   explainHeldPlot(at: Element): void;
 }
 
+export interface PotModeActions {
+  /** Enter the 🪴 placing mode (D147 item 6): the Herbs tab, the waiting chip, an herb seed's pot line. */
+  startPlacingPot(): void;
+  /** Leave it: Done, Esc, or a tap outside the bed. */
+  stopPlacingPot(): void;
+  /** A ＋ in the mode: the first tap previews its plots; a second sets a waiting pot down (Undo) or opens Make herb pot. */
+  tapCorner(corner: number): void;
+}
+
 export interface PotActions {
-  /** Set a waiting pot down on this ＋ corner (D52), with Undo; with no open plot beside it, `at` says why. */
-  placePot(corner: number, at: Element): void;
-  /** 👷 Make a pot on this corner (D52): books the builder, closes the details. */
+  /** 👷 Make a pot on this corner (D52): books the builder, closes the details and ends the placing mode. */
   buildPot(corner: number): void;
-  /** The "pots waiting" chip (`at`): where a waiting pot goes; the ＋ corners that can take it glow once. */
-  explainLoosePots(at: Element): void;
   /** A pot (`at`): an empty one plants the picked herb (or picks one and opens its details); otherwise its details open or close (D48). */
   tapPot(corner: number, at: Element): void;
   pickHerb(corner: number, use: 'sell' | 'notes'): void;

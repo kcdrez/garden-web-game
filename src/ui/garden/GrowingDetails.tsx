@@ -10,7 +10,7 @@ import { HatchSub } from '../pairing/HatchSub';
 import { formatDuration } from '../format';
 import { PlantFace } from '../PlantFace';
 import { DigUpButton } from './DigUpButton';
-import { digUpSubline, growingSubline } from './labels';
+import { digUpSubline, growingSubline, READY_IN } from './labels';
 
 type Growing = Extract<PlotStatus, { kind: 'growing' }>;
 type GrowingDetailsProps = { s: GameState; now: number; actions: Actions; index: number; status: Growing };
@@ -26,7 +26,7 @@ export function GrowingDetails({ s, now, actions, index, status }: GrowingDetail
         face={<PlantFace plant={def.id} colour={plot?.colour} stage="sprout" />} />
       <div className="details-body">
         <DetailsBox title="Growing" role="growing">
-          <div className="details-row"><span>Ready in</span><span className="num">{formatDuration(status.remainingMs)}</span></div>
+          <div className="details-row"><span>{READY_IN}</span><span className="num">{formatDuration(status.remainingMs)}</span></div>
           <Bar progress={status.progress} cls="wide" />
         </DetailsBox>
         <DigUpButton action="remove" plot={index} sub={digUpSubline(plotSeedComesBack(s, index, now))} onDigUp={() => actions.removePlant(index)} />

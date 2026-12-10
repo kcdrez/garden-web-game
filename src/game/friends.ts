@@ -57,6 +57,15 @@ export const canBeKept = (kind: PlantId): boolean => FRIENDS.kinds.includes(kind
 /** Is keeping open and this kind keepable? Only then does its 💛 show (D103: no promise before the verb opens). */
 export const keepingOpenFor = (s: GameState, kind: PlantId): boolean => friendsUnlocked(s) && canBeKept(kind);
 
+/** Has the player ever kept a plant: one on the bed or in the Meadow? */
+const hasKept = (s: GameState): boolean => s.plots.some((p) => !!p?.friend) || (s.mothers?.length ?? 0) > 0;
+
+/**
+ * Should this ready tile wear the keep heart (D151 item 1b)? While keeping is new: it's open and nothing is kept yet;
+ * then the mark retires (the packet heart and the Keep button carry on).
+ */
+export const showsKeepHeart = (s: GameState, tile: number, now: number): boolean => !hasKept(s) && canBefriend(s, tile, now);
+
 /** Can the plant on this tile be asked to stay right now? */
 export function canBefriend(s: GameState, tile: number, now: number): boolean {
   const plot = s.plots[tile];

@@ -1,12 +1,12 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { NAMES } from '../../game/content';
 
 type NameFieldProps = {
   /** What the field starts with (a suggestion or the current name), all selected so typing replaces it. */
   initial: string;
   label: string;
-  /** The confirm button's words. */
-  confirm: string;
+  /** The confirm button's words (and mark). */
+  confirm: ReactNode;
   onSave(name: string): void;
   onCancel(): void;
   role: string;

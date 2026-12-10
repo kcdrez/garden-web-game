@@ -69,7 +69,7 @@ header.top h1.editing .ic { display: none; }
   background: var(--color-surface); border: var(--border-control); border-radius: var(--radius-sticker);
 }
 .name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; }
+.name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; flex-direction: row; gap: var(--space-3); }
 /* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
 .resources { display: flex; align-items: center; gap: var(--space-2); }
 button.res {
@@ -151,7 +151,7 @@ button.helper-chip:active:not(:disabled, .blocked) { transform: translateY(var(-
 .helper-words b { font-size: var(--text-md); font-weight: 800; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; }
 .helper-words small { font-size: var(--text-sm); font-weight: 700; line-height: 1.2; color: var(--color-text-muted); font-variant-numeric: var(--font-num); }
 .helper-line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; overflow: hidden; background: var(--color-border); }
-.helper-line .progress-line { position: static; display: block; height: 100%; background: var(--color-primary); }
+.helper-line .progress-line { position: relative; display: block; height: 100%; background: var(--color-primary); }
 /* Hammer taps: --builder-taps times whenever the busy badge mounts, looping only while hovered or focused. */
 @keyframes builder-tap {
   0% { transform: rotate(0deg); }
@@ -208,27 +208,19 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-item
 @media (max-width: 759px) { main { padding-top: calc(var(--pad-scene) + var(--builder-tag-clear)); } }
 @media (min-width: 1200px) {
   main { max-width: none; margin: 0; padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); }
-  /* The page scrolls; the scene stays in view (sticky) just under the top bar, at the bar's measured height
-     (`--top-bar-h`, set by useTopBarHeight; it takes a second line at 1200–1365px), and the --plot clamp keeps it
-     shorter than the window. The fallback is the one-line bar. */
-  .scene { position: sticky; top: var(--top-bar-h, calc(var(--control-h-primary) + 2 * var(--space-5))); padding: 22px var(--space-7); }
+  .scene { padding: 22px var(--space-7); }
+  /* The page never scrolls (D151 item 4): it is the window's height; the top bar, scene and rail stay put and only the
+     place panel scrolls, inside itself. The --plot clamp keeps the scene shorter than the window. */
+  #app { height: 100dvh; overflow: hidden; }
+  main { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  aside.places { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  section.place-panel { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 }
 
 /* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
 section { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--pad-sheet); }
 .num { font-variant-numeric: var(--font-num); }
 
-/* CSS tooltips (hover extras only; every meaning is also in words or a tap). */
-[data-tip] { position: relative; }
-[data-tip]:hover { z-index: 30; }
-[data-tip]:hover::after {
-  content: attr(data-tip); position: absolute; top: calc(100% + var(--space-3)); right: 0; z-index: 20;
-  white-space: nowrap; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
-  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700;
-  background: var(--color-toast); color: var(--color-text-on-primary); pointer-events: none;
-}
-/* A tip near the left edge (the bed's left column of corners) starts at its left edge, so it stays on screen. */
-[data-tip][data-tip-side='start']:hover::after { left: 0; right: auto; }
 
 /* ---------- Buttons: every button is a secondary sticker (ink outline + hard drop); it presses down ---------- */
 button {
@@ -256,18 +248,6 @@ button.primary.friend { background: var(--color-friend); }
 button.primary.friend:hover:not(:disabled, .blocked) { background: var(--color-friend); filter: brightness(.92); }
 button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
 button.wide { width: 100%; }
-/* A secondary button with a subline (🪴 Pick up pot, D52): label over a muted subline, as the take buttons. */
-button.with-sub { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
-button.with-sub small { color: var(--color-text-muted); }
-/* A button that books the builder (D46): the 👷 left of both lines in its --icon-build slot, label over subline beside it, the pair centred (#128). */
-button.primary.build {
-  display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-4);
-  justify-content: center; align-content: center; justify-items: start; text-align: left;
-}
-.build-who {
-  grid-row: span 2; width: var(--icon-build); height: var(--icon-build); font-size: var(--icon-build-glyph); line-height: 1;
-  display: flex; align-items: center; justify-content: center;
-}
 button.text-link {
   min-height: 44px; align-self: flex-start; padding: 0; border: none; background: none; box-shadow: none;
   color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
@@ -276,8 +256,16 @@ button.text-link:hover:not(:disabled, .blocked) { background: none; }
 button.sub, button.danger.wide { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
 button.sub { box-shadow: var(--lift); }
 button.sub small, button.danger small { color: var(--color-text-muted); }
-button.icon-row { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; padding: var(--space-3) var(--space-5); }
-button.icon-row > span:last-child { display: flex; flex-direction: column; }
+/* A two-line button with an icon (D151 item 3; the builder pattern, #128): 👷 builds, Keep, 🌳 Move, 🐝 Pollinate, 🪴 Pick up
+   pot. The icon sits in its --icon-build slot left of both lines, label over subline beside it, the pair centred. */
+button.lead {
+  display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-4);
+  justify-content: center; align-content: center; justify-items: start; text-align: left;
+}
+.lead-icon {
+  grid-row: span 2; width: var(--icon-build); height: var(--icon-build); font-size: var(--icon-build-glyph); line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
 .badge {
   display: inline-block; min-width: 1.4em; padding: 0 var(--space-3); border-radius: var(--radius-pill); text-align: center;
   background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
@@ -293,6 +281,22 @@ button.icon-row > span:last-child { display: flex; flex-direction: column; }
 .bar.wide .bar-fill { background: var(--color-primary); }
 .bar.wide.gift .bar-fill { background: var(--color-friend); }
 .progress-line { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-friend); }
+/* A running fill looks alive (D151 item 7): it eases between the clock's ticks, and a soft light passes along it once per
+   --dur-glint, every bar in step (--glint-delay, set at mount). Never on a paused (`still`) or seed-head (striped) bar;
+   neither with reduced motion. */
+.bar-fill, .progress-line { overflow: hidden; transition: width 1s linear; }
+.bar-fill { position: relative; }
+.bar-fill::after, .progress-line::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text-on-primary) 55%, transparent), transparent);
+  transform: translateX(-120%); animation: glint var(--dur-glint) ease-in-out var(--glint-delay, 0s) infinite;
+}
+@keyframes glint { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(260%); } }
+.bar.still .bar-fill::after, .bar.seed .bar-fill::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill, .progress-line { transition: none; }
+  .bar-fill::after, .progress-line::after { display: none; }
+}
 
 /* ---------- The garden: the wooden bed (wood + wood-dark inset + ink outline + lift) ---------- */
 section.garden { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-6); width: 100%; padding: 0; background: none; border: none; border-radius: 0; }
@@ -338,7 +342,14 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 .plot.empty, .plot.ready, .plot.waiting { grid-template-rows: 1fr auto; }
 .plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 14px, var(--color-soil) 14px 18px); border-style: dashed; }
 .plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
-.plot.touched { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+/* A pot there would help it (D151 item 6, instead of the yellow outline): a leaf-green inner edge, a soft leaf wash and the
+   herb's icon small in the corner (--preview-icon, set on .plots), so colour is never the only sign. */
+.plot.previewed::after {
+  content: var(--preview-icon, ''); position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: flex-end; padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm); line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--color-primary-soft); background: color-mix(in srgb, var(--color-primary-soft) 28%, transparent);
+}
 .plot.boosted .bar-fill { background: var(--color-primary-soft); }
 /* Selected (details open): ink + paper + ink halo. */
 /* .plot.locked.selected: land you don't own drops its shadow (below), but never the halo when its details are open. */
@@ -519,13 +530,27 @@ button.plot.friend { color: var(--color-text-on-soil); }
 .pot:hover:not(:disabled, .blocked) { background: var(--color-pot); }
 .pot:active:not(:disabled, .blocked), .pot-spot:active:not(:disabled, .blocked) { transform: translate(-50%, calc(-50% + var(--space-1))); }
 .pot.full, .pot.full:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
+/* A growing pot wears the gift mark's ring in leaf green (D151 item 6b): it fills with --p, then becomes the full pot's ring. */
+.pot.growing, .pot.growing:hover:not(:disabled, .blocked) {
+  border: var(--mark-corner-ring) solid transparent;
+  background: linear-gradient(var(--color-pot), var(--color-pot)) padding-box,
+    conic-gradient(var(--color-primary) calc(var(--p) * 1turn), var(--color-border) 0) border-box;
+}
+.pot.growing::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; border: var(--border-hair); pointer-events: none; }
 .pot.selected, .pot-spot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
 /* A pot being made (D52): sunken, dashed ink, 🛠️; not a button, no lift. */
 .pot.making, .pot.making:hover { background: var(--color-surface-sunken); border: 2px dashed var(--color-outline); box-shadow: none; }
 div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-/* ＋ corners a waiting pot can go on glow once when the "pots waiting" chip is tapped (D52). */
-.pot-spot[data-glow] { animation: pot-halo var(--dur-pulse) ease-out; }
-@keyframes pot-halo { from { box-shadow: 0 0 0 4px var(--color-primary-soft); } to { box-shadow: 0 0 0 4px transparent; } }
+/* The 🪴 placing mode's bar above the bed (D151 item 6): a primary-soft strip with a primary edge, the words and Done. */
+.pot-mode-bar {
+  display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  background: var(--color-primary-soft); border: 1.5px solid var(--color-primary); border-radius: var(--radius-md);
+  font-size: var(--text-md); font-weight: 800; white-space: nowrap;
+}
+.pot-mode-bar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pot-mode-bar button { min-height: 44px; padding: 0 var(--space-6); }
+/* `🪴 Place a pot` on the Herbs tab (D147 item 6). */
+button.place-pot { align-self: flex-start; min-height: 44px; margin-top: var(--space-4); padding: 0 var(--space-6); white-space: nowrap; }
 /* Pots waiting by the bed (D52): a surface pill under the bed, an empty pot circle and the count. */
 .pot-wait {
   align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-4); min-height: 44px;
@@ -537,7 +562,6 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @keyframes pot-wait-in { from { box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); } to { box-shadow: var(--lift-sm), 0 0 0 4px transparent; } }
 @media (prefers-reduced-motion: reduce) { .pot-wait { animation: none; } }
 .pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
-.pot-spot[aria-disabled='true'] { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
 /* An empty pot shows the picked herb as a ghost, as an empty plot does (#43, #101). */
 .pot .ghost { opacity: var(--ghost-opacity); filter: saturate(.6); }
 /* A pot's details (#101): Pick up pot, then Dig up (danger) last, full width and stacked. */
@@ -652,11 +676,22 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   position: absolute; z-index: 1; top: 4px; left: 4px; width: var(--keep-heart-small); height: calc(var(--keep-heart-small) * .92);
 }
 .keep-mark-inline { width: 18px; height: 17px; vertical-align: -3px; margin-right: 6px; }
+/* On a rose button or the dark toast the heart sits on a cream disc (D151 item 1a), the --mark-inline disc; on a ready
+   tile it's the corner disc, top-left where a kept plant's 💧 petal goes (D151 item 1b). */
+.keep-mark-disc, .keep-mark-corner {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--color-surface); border: var(--border-hair);
+}
+.keep-mark-disc { width: var(--mark-inline); height: var(--mark-inline); }
+.keep-mark-disc svg { width: 18px; height: 17px; }
+.keep-mark-corner { position: absolute; top: var(--space-4); left: var(--space-4); width: var(--mark-corner); height: var(--mark-corner); }
+.keep-mark-corner svg { width: var(--keep-heart-small); height: calc(var(--keep-heart-small) * .92); }
+.toast .keep-mark-disc { margin-right: var(--space-3); vertical-align: middle; }
 
 /* ---------- The nudge (R2 #14/#15): a "not yet" tap marks what you tapped: ring + a short shake ---------- */
 /* For its moment the ring wins over every state's own edge or drop (hence !important, the only one). */
 [data-nudged] { box-shadow: var(--nudge-ring) !important; z-index: 3; animation: nudge-shake var(--dur-nudge) ease-out; }
-.packet[data-nudged], .pot-spot[data-nudged] { background: var(--color-warning-soft); }
+.packet[data-nudged] { background: var(--color-warning-soft); }
 @keyframes nudge-shake { 0%, 100% { translate: 0; } 20%, 60% { translate: -3px; } 40%, 80% { translate: 3px; } }
 @media (prefers-reduced-motion: reduce) { [data-nudged] { animation: none; } }
 /* A blocked button that says why on itself (audit item 1 B): no callout, so its subline flashes once in warning, as the
@@ -822,12 +857,12 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .take-buttons button { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
 .take-buttons button small { color: var(--color-text-muted); }
 /* "New" (R2): accent pill on a choice or packet that just arrived, until it's used. */
-.take-buttons button, .icon-row { position: relative; }
+.take-buttons button, button.lead { position: relative; }
 .new-mark { position: absolute; top: -11px; left: var(--space-4); z-index: 1; padding: 0 7px; line-height: 19px; border-radius: var(--radius-pill);
   background: var(--color-accent); color: var(--color-text); border: var(--border-hair); font-size: var(--text-xs); font-weight: 800; font-style: normal; }
 /* On a button (#78) it rides on the top edge, its bottom on the label's line, with room above it. */
-.take-buttons:has(.new-mark), .icon-row:has(.new-mark) { margin-top: var(--space-4); }
-.take-buttons button > .new-mark, .icon-row > .new-mark { top: -17px; }
+.take-buttons:has(.new-mark), button.lead:has(.new-mark) { margin-top: var(--space-4); }
+.take-buttons button > .new-mark, button.lead > .new-mark { top: -17px; }
 /* Leading a guide line (#77): the same pill, inline before the sentence. */
 .details-note > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-right: var(--space-3); }
 
@@ -1089,9 +1124,7 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 }
 .spot-word { font-size: var(--text-xs); line-height: 16px; font-weight: 800; color: var(--color-text); }
 .meadow-spot .gift-chip { height: 26px; padding: 0 8px; font-size: var(--text-xs); }
-/* States: napping = dashed pale mound, tilted grey plant; resting = a dusk oval behind them; ripe = the ready ring on the mound. */
-.meadow-spot.napping .spot-art .plot-icon { transform: rotate(-12deg); transform-origin: 50% 100%; filter: grayscale(.35); opacity: .85; }
-.meadow-spot.napping .spot-art::after { border-style: dashed; background: var(--color-soil-empty); box-shadow: none; }
+/* States (one rest state, D148): resting = a dusk oval behind them; ripe = the ready ring on the mound. */
 .meadow-spot.resting::before {
   content: ''; position: absolute; left: 2px; right: 2px; top: 2px; height: calc(var(--meadow-art) + 22px); border-radius: 50%;
   background: radial-gradient(closest-side, var(--color-rest-shade) 55%, transparent);
@@ -1099,14 +1132,12 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 .meadow-spot.ripe .spot-art::after {
   box-shadow: inset 0 3px 0 var(--color-soil-empty), 0 0 0 3px var(--color-accent), 0 0 0 4.5px var(--color-outline);
 }
-.meadow-spot.ripe.napping .spot-art::after { box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 4.5px var(--color-outline); }
 
-/* ---------- State marks (M1, #141): ☀️ / 😴 / 🌙 on a disc; a spot shows only 😴 / 🌙 ---------- */
+/* ---------- State marks (M1, #141): ☀️ / 🌙 on a disc; a spot shows only 🌙 (one rest state, D148) ---------- */
 .state-mark {
   display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; border: var(--border-hair); line-height: 1;
 }
 .state-mark.drinking { background: var(--color-day); }
-.state-mark.napping { background: var(--color-nap); }
 .state-mark.resting { background: var(--color-rest); }
 .state-mark.spot { position: absolute; z-index: 3; top: 0; left: 0; width: var(--mark); height: var(--mark); font-size: var(--mark-glyph); }
 .state-mark.inline {
@@ -1157,16 +1188,19 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 }
 .who-rests-grid .plot-icon { width: var(--icon-pick); height: var(--icon-pick); font-size: var(--icon-pick-glyph); }
 .who-rests-grid small { font-size: var(--text-xs); color: var(--color-text-muted); }
-/* ---------- 1. The 🐝 Pollinate button (a rooted plant's details, below the gift box) ---------- */
-/* A secondary button with a subline, rose-edged like everything friend; Collect stays the only primary. */
-button.sub.pollinate { border-color: var(--color-friend); box-shadow: 0 3px 0 var(--color-friend); }
-button.sub.pollinate:hover:not(:disabled, .blocked) { background: var(--color-friend-soft); }
-button.sub.pollinate:is(:disabled, .blocked) { border-color: var(--color-border-strong); box-shadow: none; }
-button.sub.pollinate:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
+/* ---------- 1. The 🐝 Pollinate button: a plain sticker, 🐝 in the leading slot (D151 item 2; rose means keeping) ---------- */
+button.sub:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
+button.pollinate.blocked .lead-icon { filter: var(--icon-waiting-filter); }
 
 /* The partner picker reuses .who-rests-grid; the "Makes a …" line may wrap to two lines, so the face buttons grow. */
 .who-rests-grid.partners button { height: auto; min-height: 96px; padding: var(--space-3) var(--space-1); }
 .who-rests-grid.partners small { line-height: 1.2; text-align: center; }
+/* A resting partner (D151 item 5): last, blocked, their face greyed, the 🌙 disc in the top-right corner. */
+.who-rests-grid button { position: relative; }
+.who-rests-grid button.blocked .plot-icon { filter: var(--icon-waiting-filter); }
+.who-rests-grid .state-mark { position: absolute; top: var(--space-2); right: var(--space-2); margin: 0; }
+/* The pick-one box holds its faces (D151 item 5); on the narrowest phones its padding gives way so four faces fit. */
+@media (max-width: 389px) { .details-box:is([data-role='pair-with'], [data-role='who-rests']) { padding-inline: var(--space-4); } }
 /* ---------- 8. A pollinating plant's switch: the Resting half is disabled and says why (`Pollinating · 40s`) ---------- */
 .rest-switch button:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
 
@@ -1210,9 +1244,9 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 /* The builder chip moves focus here (#44): no ring on a title, and it scrolls clear of the sticky top bar
    (phone: one row + the hanging tag; tablet: the bar wraps to two rows; desktop: one row). */
 .place-panel h2 { scroll-margin-top: calc(var(--control-h) + 2 * var(--space-2) + var(--builder-tag-h) + var(--space-4)); }
-.place-panel h2:focus { outline: none; }
+.place-panel h2:focus, .place-panel:focus { outline: none; }
 @media (min-width: 760px) { .place-panel h2 { scroll-margin-top: calc(2 * var(--control-h-primary) + 3 * var(--space-5) + var(--space-4)); } }
-@media (min-width: 1200px) { .place-panel h2 { scroll-margin-top: calc(var(--control-h-primary) + 3 * var(--space-5)); } }
+@media (min-width: 1200px) { .place-panel h2 { scroll-margin-top: 0; } } /* inside the panel's own scroll */
 /* The UI font, as on the rail: the display font's tall ascent set the emoji ~3px high in its circle (KC #35). */
 .place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; font-family: var(--font-ui); }
 @media (min-width: 1200px) {

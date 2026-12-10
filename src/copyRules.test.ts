@@ -39,13 +39,17 @@ const ALL_TEXT = messages({ ...RULES, ...UI, ...CONTENT }, new RegExp(LITERAL, '
 
 /** Words the glossary retired (D106 R1, R2, R5; D107), and what to say instead. */
 const RETIRED: [RegExp, string][] = [
-  [/\bcups?\b/, 'the Well has water for N awake'],
+  [/\bcups?\b/, 'the Well has Water for N awake'],
   [/put down roots|grown roots/i, 'Move to the Meadow'],
   [/\bcrops?\b/, 'plant or harvest'],
   [/\bripen(s|ing)\b/, 'a gift grows'],
   [/(\d|\}|more|enough|of) (coins?|honey|notes?|water)\b/, 'Coins, Honey, Notes, Water are names'],
   [/roomy hive|busy bees|\bBees [1-5]\b/i, '🐝 Busy wings, 🐝 Rich comb or 📦 Boxes (D29 slice 1)'],
+  [/\bnap(s|ping)\b/i, 'Resting (D153: one rest state)'],
 ];
+
+/** Each part after a ` · ` is its own short line, so it starts with a capital (D154 d1). */
+const lowerAfterDot = (text: string): boolean => / · [a-z]/.test(text);
 
 /** Which retired word a text uses, or null. */
 function glossaryMiss(text: string): string | null {
@@ -72,6 +76,12 @@ describe('copy rules for errors and toasts (§4a)', () => {
     expect(ALL_TEXT.map(glossaryMiss).filter(Boolean)).toEqual([]);
   });
 
+  it('every part after a ` · ` starts with a capital (D154 d1)', () => {
+    expect(ALL_TEXT.filter(lowerAfterDot)).toEqual([]);
+    expect(lowerAfterDot('Picked · waiting for a drink')).toBe(true);
+    expect(lowerAfterDot('Picked · Waiting for a drink')).toBe(false);
+  });
+
   it('the glossary guard catches the old words', () => {
     expect(glossaryMiss('All 5 cups are taken')).not.toBeNull();
     expect(glossaryMiss('🌳 Put down roots')).not.toBeNull();
@@ -81,6 +91,7 @@ describe('copy rules for errors and toasts (§4a)', () => {
     expect(glossaryMiss('Not enough honey')).not.toBeNull();
     expect(glossaryMiss('🏠 Roomy hive: holds 10 flowers')).not.toBeNull();
     expect(glossaryMiss('Study 🐝 Bees 3 first')).not.toBeNull();
+    expect(glossaryMiss('Napping until the Well has room')).not.toBeNull();
     expect(glossaryMiss('🐝 Busy wings 3')).toBeNull();
     expect(glossaryMiss('need 3 more Coins')).toBeNull();
   });

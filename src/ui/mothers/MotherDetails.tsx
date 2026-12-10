@@ -37,7 +37,9 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
   const pairing = usePairPick(actions, index);
   const body = () => {
     if (waking.choosing) return <WhoRests s={s} states={states} waking={index} now={now} onPick={waking.pick} onCancel={waking.cancel} />;
-    if (pairing.picking) return <PartnerPicker s={s} index={index} now={now} onPick={pairing.pick} onCancel={pairing.cancel} />;
+    if (pairing.picking) {
+      return <PartnerPicker s={s} index={index} now={now} onPick={pairing.pick} onCancel={pairing.cancel} onBlocked={actions.blockedTap} />;
+    }
     return <MotherBody s={s} m={m} index={index} state={states[index]} now={now} pace={pace} actions={actions} canWake={canWake(s, index, now)}
       onWake={waking.wake} pairing={pairingView(s, index, now)} onPair={pairing.open} />;
   };

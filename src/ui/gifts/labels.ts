@@ -15,12 +15,12 @@ export function giftChipText(gift: GiftStatus, label: string, paused: boolean): 
 /** The ripening chip's glance label (D113): its likely currencies as icons, `🪙 🍯`; screen readers keep the words. */
 export const giftIcons = (percent: Record<Currency, number>): string => giftLeaning(percent).map((c) => CURRENCY_EMOJI[c]).join(' ');
 
-/** Why a rooted plant's gift waits: they nap, rest, or a bee is pollinating them (test 2: both skip a gift). */
-export type GiftPause = 'napping' | 'resting' | 'pairing';
+/** Why a rooted plant's gift waits: they rest (either reason, D148), or a bee is pollinating them (test 2: both skip a gift). */
+export type GiftPause = 'resting' | 'pairing';
 
-const PAUSE_WORD: Record<GiftPause, string> = { napping: STATE_WORD.napping, resting: STATE_WORD.resting, pairing: POLLINATING_WORD };
+const PAUSE_WORD: Record<GiftPause, string> = { resting: STATE_WORD.resting, pairing: POLLINATING_WORD };
 
-/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Napping` (D89), `Paused · Pollinating`. */
+/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Resting` (D89), `Paused · Pollinating`. */
 export function giftWhenText(gift: Extract<GiftStatus, { kind: 'ripening' }>, pausedBy?: GiftPause): string {
   if (pausedBy) return `Paused · ${PAUSE_WORD[pausedBy]}`;
   return `Ripe in ${formatDuration(gift.remainingMs)}`;

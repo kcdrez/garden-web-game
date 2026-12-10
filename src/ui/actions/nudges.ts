@@ -19,7 +19,7 @@ export function shortfallCallout(short: PlantShortfall, batch: number, goWell: (
     case 'coins':
       return { info: coinsShortCallout(short.missing), resource: 'coins' };
     case 'water': {
-      const next = short.nextInMs === null ? '' : ` · next +${batch} in ${formatDuration(short.nextInMs)}`;
+      const next = short.nextInMs === null ? '' : ` · Next +${batch} in ${formatDuration(short.nextInMs)}`;
       return { info: { title: `The Well needs ${short.missing} more 💧`, sub: `Wait for it to fill${next}` }, resource: 'water' };
     }
     case 'well':
@@ -33,9 +33,3 @@ export function shortfallCallout(short: PlantShortfall, batch: number, goWell: (
 /** Land or a level that research opens: `Opens with 🌱 Soil 2` and a shortcut to the Almanac. */
 export const researchCallout = (id: ResearchId, onGo: () => void): CalloutInfo =>
   ({ title: `Opens with ${researchName(id)}`, sub: 'Study it in the Almanac', go: { label: 'Almanac ›', onGo } });
-
-/** A corner whose plots are all locked can't take a pot (KC #38). */
-export const potNeedsPlotCallout: CalloutInfo = { title: 'No open plot beside it', sub: 'A pot helps the plots around it: open one first' };
-
-/** The "pots waiting" chip (D52): where a waiting pot goes. */
-export const loosePotCallout: CalloutInfo = { title: 'Set it on a ＋ corner', sub: 'An herb in it helps the plots around it' };

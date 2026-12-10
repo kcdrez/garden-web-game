@@ -18,18 +18,18 @@ export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', c
   return use === 'notes' ? `+${notesValue(plant)} 📖` : `+${coins} 🪙`;
 }
 
-/** Picking a pot up (D52): `🪴 The pot waits by the bed`, or with an herb in it `🪴 Basil dug up · the pot waits by the bed`. */
+/** Picking a pot up (D52): `🪴 The pot waits by the bed`, or with an herb in it `🪴 Basil dug up · The pot waits by the bed`. */
 export const pickUpMessage = (herb: PlantId | null): string =>
-  `🪴 ${herb ? `${PLANTS[herb].name} dug up · the pot` : 'The pot'} waits by the bed`;
+  `🪴 ${herb ? `${PLANTS[herb].name} dug up · The pot` : 'The pot'} waits by the bed`;
 
 /** Setting a waiting pot down (D52). */
 export const SET_DOWN_MESSAGE = '🪴 Pot set down';
 
 export const dugUpMessage = (name: string, seedBack: boolean): string =>
-  seedBack ? `Dug up the ${name} · seed back` : `Dug up the ${name}`;
+  seedBack ? `Dug up the ${name} · Seed back` : `Dug up the ${name}`;
 
-/** `💛 Meet Pip` (keeping a plant, with Undo; W1). */
-export const stayMessage = (name: string): string => `💛 Meet ${name}`;
+/** `♥ Meet Pip` (keeping a plant, with Undo; W1), the drawn heart leading it (D151 item 1a). */
+export const stayMessage = (name: string): Message => ({ text: `Meet ${name}`, keep: true });
 
 /**
  * Moving to the Meadow, in their voice (the voice toast, D50, with Undo): `“So much room. Thank you for
@@ -46,11 +46,11 @@ export const giftMessage = (gift: GiftStatus | null, name: string): string =>
   gift?.kind === 'ripe' ? `🎁 +${gift.amount} ${CURRENCY_EMOJI[gift.currency]} from ${name}` : '';
 
 /**
- * `+3 🎃 Pip's seeds · tap an empty plot to plant` for a tap on her ripe gift (the take picks her line, D47);
+ * `+3 🎃 Pip's seeds · Tap an empty plot to plant` for a tap on her ripe gift (the take picks her line, D47);
  * with the rest of the gift, `+1 🎃 Pip's seed + 128 🪙 · …` (D79).
  */
 export const lineSeedsMessage = (emoji: string, take: SeedTake, name: string): string =>
-  `+${take.seeds} ${emoji} ${name}'s seed${take.seeds === 1 ? '' : 's'}${keptText(take)} · tap an empty plot to plant`;
+  `+${take.seeds} ${emoji} ${name}'s seed${take.seeds === 1 ? '' : 's'}${keptText(take)} · Tap an empty plot to plant`;
 
 /** `💧 Pip is watered` (no Undo; D50). */
 export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[petal].emoji} ${name} is watered`;

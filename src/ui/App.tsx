@@ -9,6 +9,7 @@ import { gardenActions } from './actions/gardenActions';
 import { motherActions } from './actions/motherActions';
 import { openPlace, panelActions } from './actions/panelActions';
 import { potActions } from './actions/potActions';
+import { potModeActions } from './actions/potModeActions';
 import { loosePotActions } from './actions/loosePotActions';
 import { detailsActions } from './actions/detailsActions';
 import { nameActions } from './actions/nameActions';
@@ -34,6 +35,7 @@ import { useNudge } from './callout/useNudge';
 import { Toast } from './Toast';
 import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
+import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
 
 export function App() {
@@ -56,12 +58,13 @@ export function App() {
 
   const splash = useWellSplash(s, now, say);
   useLearnedToast(game, s, say);
+  useHatchToast(game, s, say);
 
   const ctx: ActionContext = {
     game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, block: nudge.block, explain: nudge.explain, pulse: nudge.pulseResource,
   };
   const actions: Actions = {
-    ...gardenActions(ctx), ...potActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
+    ...gardenActions(ctx), ...potActions(ctx), ...potModeActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
     ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
     ...voiceActions(ctx), ...pairingActions(ctx), ...blockedActions(ctx),
   };

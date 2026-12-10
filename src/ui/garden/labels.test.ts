@@ -84,17 +84,21 @@ describe('locked land details (D41, #66)', () => {
 describe('the keep button (W1, no "friend" on screen)', () => {
   it('names the plant in lower case, with a one-line subline', () => {
     expect(keepLabel(PLANTS.radish)).toBe('Keep this radish');
-    expect(KEEP_SUBLINE).toBe('Stays here · gets a name · brings gifts');
+    expect(KEEP_SUBLINE).toBe('Stays here · Gets a name · Brings gifts');
   });
 });
 
 describe('one-line sublines (D144, D150)', () => {
   it('a growing crop says basil helps in the short form', () => {
-    expect(growingSubline(true)).toBe('Growing · 🌿 basil helps');
+    expect(growingSubline(true)).toBe('Growing · 🌿 Basil helps');
     expect(growingSubline(false)).toBe('Growing');
   });
 
   it("Dig up keeps KC's words while the seed comes back", () => {
     expect(digUpSubline(true)).toBe('The seed comes back, the Water does not');
+  });
+
+  it('after a plant first gives something, Dig up says nothing comes back and why: D16, said once for plots and pots (D150)', () => {
+    expect(digUpSubline(false)).toBe("Nothing comes back: it's already given");
   });
 });

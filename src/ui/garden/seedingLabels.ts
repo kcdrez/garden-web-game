@@ -12,7 +12,7 @@ const headMs = (parent: PlantId): number => RELATIVES[parent]?.headMs ?? 0;
 export const seedButtonText = (parent: PlantId, child: PlantId): string => `${PLANTS[child].name} · ${formatDuration(headMs(parent))}`;
 
 /** The button's subline (one line at 390px, lower case like Keep's). */
-export const SEED_SUBLINE = 'goes to seed · gives up this harvest';
+export const SEED_SUBLINE = 'Goes to seed · Gives up this harvest';
 
 /** The button read out: `Let it go to seed for lavender, 4 minutes. Gives up this harvest.` */
 export const seedButtonLabel = (parent: PlantId, child: PlantId): string =>
@@ -37,6 +37,6 @@ export const seedingDetailsText = (child: PlantId, remainingMs: number): string 
 export const goneToSeedMessage = (parent: PlantId, child: PlantId): string =>
   `${PLANTS[parent].emoji} ${PLANTS[parent].name} is going to seed for ${PLANTS[child].emoji} ${PLANTS[child].name.toLowerCase()}`;
 
-/** The toast when the head is done (live or on return): `🪻 Lavender is in your seeds · tap an empty plot to plant`. */
+/** The toast when the head is done (live or on return): `🪻 Lavender is in your seeds · Tap an empty plot to plant`. */
 export const learnedRelativeMessage = (child: PlantId): string =>
-  `${PLANTS[child].emoji} ${PLANTS[child].name} is in your seeds · tap an empty plot to plant`;
+  `${PLANTS[child].emoji} ${PLANTS[child].name} is in your seeds · Tap an empty plot to plant`;

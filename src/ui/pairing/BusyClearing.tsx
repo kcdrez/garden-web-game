@@ -5,7 +5,7 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { ClosedMiddle, OpenMiddle } from './ClearingMiddle';
 import type { ClearingView } from './clearingView';
-import { closedClearingLabel, openClearingLabel, seedOpenedText } from './labels';
+import { closedClearingLabel, openClearingLabel } from './labels';
 import { SeedlingCard } from './SeedlingCard';
 import { useHatchMoment, type HatchMoment } from './useHatchMoment';
 
@@ -22,7 +22,7 @@ const clearingLabel = (view: ClearingView): string =>
 /**
  * The clearing while it holds a seed or a seedling: a nursery (bee-path spec §4, D126), one button. No parent faces:
  * they stay rooted in their spots and the field's bee flies to them. The seed opens live (`hatching`) or greets a
- * come-back (`greeting`). A tap: the seed's or the seedling's card.
+ * come-back (`greeting`); the hatch toast says it (D149, useHatchToast). A tap: the seed's or the seedling's card.
  */
 export function BusyClearing({ s, ui, actions, view }: BusyClearingProps) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -36,11 +36,8 @@ export function BusyClearing({ s, ui, actions, view }: BusyClearingProps) {
     </button>
   );
   return (
-    <>
-      <DetailsPopover open={open} onOpenChange={(o) => actions.showDetails('seedling', 0, o)} trigger={clearing}>
-        <SeedlingCard s={s} view={view} actions={actions} />
-      </DetailsPopover>
-      <span className="sr-only" role="status">{moment === 'hatching' ? seedOpenedText(...view.names) : ''}</span>
-    </>
+    <DetailsPopover open={open} onOpenChange={(o) => actions.showDetails('seedling', 0, o)} trigger={clearing}>
+      <SeedlingCard s={s} view={view} actions={actions} />
+    </DetailsPopover>
   );
 }

@@ -30,23 +30,30 @@ export function offersPair(s: GameState, index: number): boolean {
   return !!m && !m.pairing && canPairKind(m.plant);
 }
 
-/** The awake rooted plants `index` could pair with now (any pairing kind, the same one too). */
+/** The other rooted plants `index` could ever pair with, awake or not (any pairing kind, the same one too). */
+export const pairCandidates = (s: GameState, index: number): number[] =>
+  (s.mothers ?? []).flatMap((m, i) => (i !== index && canPairKind(m.plant) ? [i] : []));
+
+/** The awake rooted plants `index` could pair with now. */
 export function pairPartners(state: GameState, index: number, now: number): number[] {
   const s = settle(state, now);
   const states = motherStatesAt(s, now);
-  return (s.mothers ?? []).flatMap((m, i) => (i !== index && states[i] === 'drinking' && canPairKind(m.plant) ? [i] : []));
+  return pairCandidates(s, index).filter((i) => states[i] === 'drinking');
 }
 
-/** Why `index` can't start a pairing now, or null: the clearing busy, them not awake, or no one awake to pair with. */
+/**
+ * Why `index` can't pick a partner now, or null: them not awake (said first: it's the player's to fix, D147 item 3),
+ * the clearing busy, or no one else to pair with. Sleeping partners don't block: the list shows them, blocked.
+ */
 export function pairBlock(state: GameState, index: number, now: number): string | null {
   const s = settle(state, now);
   const m = s.mothers?.[index];
   if (!m) return 'No one there';
   if (m.pairing) return `A bee is ${PAIR_VERB.ing} ${m.name}`;
   if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
-  if (s.clearing) return 'The clearing is busy';
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
-  return pairPartners(s, index, now).length ? null : `No one awake to ${PAIR_VERB.base} with`;
+  if (s.clearing) return 'The clearing is busy';
+  return pairCandidates(s, index).length ? null : `No one awake to ${PAIR_VERB.base} with`;
 }
 
 /** A parent as the pairing starts: pairing, and saying so. */

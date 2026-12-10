@@ -11,7 +11,7 @@ export function NextStep({ s, now, actions, index }: { s: GameState; now: number
   return (
     <DetailsBox title="Next step" role="next-step">
       <span><LinkedLine text={nextStepText(s.plots[index]?.friend?.name ?? '')} actions={actions} /></span>
-      <GraduateButton actions={actions} index={index} sub={graduateSubline(s.mothers?.length ? wellMothers(s, now) : null)} />
+      <GraduateButton actions={actions} index={index} sub={graduateSubline(wellMothers(s, now))} />
     </DetailsBox>
   );
 }

@@ -4,6 +4,7 @@ import type { CalloutInfo } from '../callout/useCallout';
 import { BlockedButton } from './BlockedButton';
 import { buildBlocked, buildWordsFor, lockedBuildWords } from './buildButtonWords';
 import { IconText } from './IconText';
+import { LeadIcon } from './LeadIcon';
 
 type BuildButtonProps = {
   s: GameState;
@@ -32,9 +33,9 @@ export function BuildButton({ s, now, action, verb, cost, onClick, onBlocked, wi
   const words = locked ? lockedBuildWords(cost) : buildWordsFor(s, now, cost, buildMs);
   const blocked = buildBlocked(words, s.coins < cost, locked);
   return (
-    <BlockedButton className={`primary build${wide ? ' wide' : ''}`} data-action={action} data-plot={plot} blocked={blocked} onBlocked={onBlocked}
+    <BlockedButton className={`primary build lead${wide ? ' wide' : ''}`} data-action={action} data-plot={plot} blocked={blocked} onBlocked={onBlocked}
       onClick={onClick}>
-      <span className="build-who" aria-hidden="true">👷</span>
+      <LeadIcon>👷</LeadIcon>
       <span>{verb}<span className="sr-only">, uses the builder,</span></span>
       <small aria-hidden="true"><IconText text={words.sub} /></small>
       <span className="sr-only">{words.spoken}</span>

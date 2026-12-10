@@ -14,10 +14,13 @@ import { WaitingPlot } from './WaitingPlot';
 
 type TileProps = ViewProps & { index: number; t: string };
 
-/** One garden tile; `touched`: the selected pot helps it. It keeps track of the bee (D65), which outlasts a growing → ready swap. */
-export function Tile(props: ViewProps & { index: number; touched: boolean }) {
-  const { s, now, index, touched } = props;
-  const t = touched ? ' touched' : '';
+/**
+ * One garden tile; `previewed`: a pot there (the selected one, or a ＋ being placed) would help it (D151 item 6). It keeps
+ * track of the bee (D65), which outlasts a growing → ready swap.
+ */
+export function Tile(props: ViewProps & { index: number; previewed: boolean }) {
+  const { s, now, index, previewed } = props;
+  const t = previewed ? ' previewed' : '';
   const bee = useBee(beeTile(s, now) === index);
   return s.owned[index] ? <PlotTile {...props} t={t} bee={bee} /> : <LockedTile {...props} t={t} />;
 }
