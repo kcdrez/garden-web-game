@@ -2,7 +2,36 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 825dc53)
+## ▶ Pick up here (2026-12-10, PM, main 5e42de7)
+
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 5e42de7):** the "first next" list at
+825dc53 is built through step 3 (h and i edf37f2; j 276d6b3; spot-check fixes 5131c2f, 5e42de7). Its steps 3–4
+(Manny's second pass, the rebuild) now wait on #91 (D177).
+
+**KC decided #88: story B (D176).** KC's concern with it is the core loop, now open question **#91**: a fast loop
+from the first second that slows down progressively, in breadth and depth, tutorial included (this overturns #90's
+restated R2). Story B's build waits on #91.
+
+**How KC works (2026-12-10):** KC reviews at the end or when a build is ready to test; the PM makes the team's calls
+(logged, KC can override) and brings KC only core direction, monetization or a real disagreement.
+
+**Built (on main):** everything in the backlog's Done, most recently 5e42de7 (D175's j and its spot-check fixes).
+
+**KC's play build:** still the one from c5e89da (port 4173); no rebuild until the core-loop slice (D177 item 3).
+
+**What's first next (PM calls, KC can override):**
+1. **Desire: the core-loop proposal** ([brief](briefs/2026-12-10-core-loop.md), goals first, then options). #82 folds
+   into it (D177 item 2).
+2. **Simon: the water-rhythm run finishes** as an input to that proposal, nothing built from it alone (D177 item 1).
+3. **KC decides #91**, then Desire scopes story B act 1 (B-1) on that loop, then Devin builds the core-loop slice
+   and B-1, and the next play build is that slice.
+No build is queued for Devin until #91 is decided. Manny's second pass waits for the rework to settle.
+
+**Waiting on KC:** #91 (once Desire's goals and options are in); review of D170–D177 at the next playtest (D174
+changes D18's start water, D175 item 8 amends D16). Still open from before: Grown stage, colour, endless garden;
+alpha #65–#68, parked by KC; the D88 looks on main (#174, #181, #185).
+
+### Pick-up notes at 825dc53 (history; superseded by the note above)
 
 The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 2cee15d):** the batch's steps a–g are
 built: Manny's bugs (23a3845) and Arthur's spec plus D171's gates (743cd89). #89 is decided as D174 (team pick).
@@ -2045,6 +2074,33 @@ batch (Next session); pots stay instant until #37 is decided.
      Arthur says whether the toast shows on every plant. Rejected: refunding water on any dig-up (D16, KC's).
   9. **A browser tab title for the play build:** the main session is doing it now. D142's full `Place · Garden name`
      stays Next session.
+- **D176: story progression is option B, "a garden that grows from friends" (KC decision, 2026-12-10; resolves #88).**
+  KC: "okay finished. i dont love option a. c seems too much. lets go with b." 📖 notes come only from friends' gifts, a
+  friend's first gift is a related seed in place of going to seed, Grown gives a trick; shipped in halves, act 1 (B-1)
+  first. This reopens D26, D32, D76, D160, D29's seeding and slice 1's built seeding code, and Grown's job (B's trick
+  vs the Grown stage proposal's G2); each is settled in B's design pass, not here. Rejected: story A (KC: "i dont love
+  option a"); story C (KC: "c seems too much"). **B's build waits on #91 (the core loop and its expansion)**, KC's
+  concern with B: "im concerned by moving things over to this that you dont get a fast loop that progressively gets
+  slower". [Proposal](proposals/2026-12-10-story-progression.md)
+- **D177: what waits on #91, and this session's order (PM call, KC can override, 2026-12-10, at 5e42de7).**
+  Checked against git: D174's h and i (edf37f2) and D175's j1–j3 with the spot-check fixes (276d6b3, 5e42de7) are built.
+  1. **Simon's water-rhythm run finishes, as an input to #91 only.** It measures one candidate for the core loop's water
+     pace; it isn't built or tuned on its own. Its report goes to Desire's core-loop proposal and gets scored against
+     #91's goals once they're written. D174's confirm run (the tapper's 0/16) folds into it: E itself may change.
+     Rejected: building the rhythm now (it sets the loop's pace before the loop is defined); stopping the run (it is
+     the evidence the proposal needs).
+  2. **#82 (the Well's ladder and the batch size) folds into #91.** The Well's flow and batch size are the depth axis of
+     the water loop, so they're answered inside the core-loop proposal, not in a separate pass. KC's "batches on the
+     Well, an early faster Well" (D175 item 3) go with it. Rejected: a separate #82 pass (would tune a ladder #91 may
+     replace).
+  3. **The rest of D175 and D174:** j is built. Item 3 (upgrade homes) goes to #91 (the Well) and B's pass (the Bees
+     knobs on the Hive). Items 6, 7 and 9's Next-session part unchanged. **Manny's second pass waits** until #91 and
+     B-1 settle (a big rework; he's on call, D172's waiting bugs stay listed); Devin keeps `npm run e2e` green. **The
+     play build rebuild waits** too: the next build KC plays is the core-loop slice, since E and the tutorial pace are
+     what #91 reshapes. KC can ask for the current build any time (cheap). Rejected: rebuilding now (KC would judge a
+     pace that's about to change).
+  4. **B item 6 (the repeated harvest choice) is dropped:** D169 paused it for #88, and B removes the notes route it
+     fixed. Comes back if B's design leaves a repeated harvest choice. Rejected list in the backlog.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2661,6 +2717,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-10, KC's input (D175 item 3):** "Water bigger batches feels like it should be a well upgrade no
       research" and "maybe well needs an early upgrade to speed up water rate". Desire includes "the batch size lives
       on the Well (a building upgrade, not Water lore)" as an option.
+    - **2026-12-10 (D177 item 2): folded into #91.** The Well's flow and batch size are answered inside the core-loop
+      proposal, not a separate pass.
 83. ~~**Play test 2026-12-10, phase 2: the PM's five calls (2026-12-10), for KC.**~~ Decided: D154. (a) Researcher chip jumps, builder
     chip opens a list. PM recommends keeping it: both go to their work, and the Almanac is the researcher's list. (b) Tapping
     away from a name field: PM recommends cancel (amends D98; phones have no cancel today). (c) Moving a plant to the
@@ -2694,8 +2752,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     hybrid. Open: does a flower-ish hybrid go to the Hive, does a fruit-ish one regrow, can one be an herb in a pot?
     Rule kind = the parent whose behaviour it carries (first-hybrids option B), a fixed kind per pair, or a new
     hybrid kind with its own rules? Not blocking D165's build: radish × pumpkin behaves as a veggie either way.
-88. **Option C: does every new system arrive through a friend, with a story? (KC, 2026-12-10; D166, D167 item 5),
-    game designer, then KC.** KC liked C most in principle: "to make things feel real and enhanced not just mechanics
+88. ~~**Option C: does every new system arrive through a friend, with a story? (KC, 2026-12-10; D166, D167 item 5),
+    game designer, then KC.**~~ → decided, see D176 (KC: story B; its build waits on #91). KC liked C most in principle: "to make things feel real and enhanced not just mechanics
     smushed together. whatever answer we go with should be a story of some kind." KC is open to changing, adding or
     removing mechanics completely, as long as the heart (plants that feel like friends) stays true. The designer
     proposes it for D29 slice 2's design pass: which systems arrive through which plant and when (e.g. the Almanac
@@ -2739,3 +2797,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     **The question for KC (with the rebuild, once the targets are in):** "Your 'no new goals' note is what story B is
     for. Do we build story B act 1 next (each new system arrives through a friend, the gardener names the goal and
     leaves the how to discover), or keep today's systems and add only an objective list?"
+    - **2026-12-10: KC chose story B (D176); the follow-up is #91.** KC's note overturns the [goals-and-ramp
+      proposal](proposals/2026-12-10-goals-and-ramp.md)'s restated R2, which dropped the 0–3 and 3–10 minute bands
+      because the tutorial "fails them by design": the ramp starts fast from the first second, tutorial included (KC:
+      "right now the tutorial loop is poor. 10s, 45s, 5min is huge"). The tutorial (D62) is reopened for pace. #90's
+      other targets carry into #91's goals.
+91. **The core loop and its expansion: what the core loop is, and how it grows in breadth and depth, with a ramp that
+    starts fast from the first second (KC, 2026-12-10; D176), game designer and simulator, then KC.** KC: "im concerned
+    by moving things over to this that you dont get a fast loop that progressively gets slower. is that in the design
+    cuz i missed it if so. right now the tutorial loop is poor. 10s, 45s, 5min is huge and waiting for water sucks.
+    those need to be decided early what the core loop is and how it expands outwards both in breadth and depth. i
+    think theres potential". Goals first: Desire defines the core loop, its breadth (new things to do) and depth (the
+    same things growing), and a wait ladder that starts in seconds, tutorial included (overturns #90's restated R2);
+    then options. Simon's water-rhythm run (D177 item 1) and #82 (D177 item 2) feed it. Core direction (the core loop),
+    so KC decides. Story B's build (D176) waits on it. [Proposal](proposals/2026-12-10-core-loop.md) (in progress) ·
+    [brief](briefs/2026-12-10-core-loop.md)
