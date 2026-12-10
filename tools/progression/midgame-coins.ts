@@ -21,7 +21,8 @@ import { harvest, notesValue } from '../../src/game/harvest';
 import { researchStatus, startResearch, almanacOpen, hasResearched } from '../../src/game/research';
 import { buildHive, hiveStatus, hiveCapacity } from '../../src/game/hive';
 import { upgradeWell, waterAt, wellStatus } from '../../src/game/well';
-import { plotBuildStatus, freePlots, unlockPlot } from '../../src/game/plotUnlocks';
+import { plotBuildStatus, freePlots, unlockPlot, nextPlotHeld } from '../../src/game/plotUnlocks';
+import { tutorialDone } from '../../src/game/tutorial';
 import { isBuilding } from '../../src/game/buildSlot';
 import { seedUnlocked } from '../../src/game/seeds';
 import { isStuck } from '../../src/game/stuck';
@@ -36,7 +37,7 @@ const MIN = 60_000, D = 24 * HOUR;
 const DAYS = Number(process.env.MC_DAYS ?? 45), NSEEDS = Number(process.env.MC_SEEDS ?? 12);
 /** M10: what a 💧 earns in a crop after its seed (potato 10.0, corn 9.5, melon 9.0 🪙 per 💧), to price a fruit's drink. */
 const WATER_COINS = 9.5;
-const EARLY = 1000, THINK = 2_000, IDLE = 60_000, CAP = 30 * MIN;
+const EARLY = 1000, THINK = 2_000, IDLE = Number(process.env.MC_IDLE_MS ?? 60_000), CAP = 30 * MIN; // MC_IDLE_MS: #56 sensitivity
 const PACE = { ...BPLUS_PACE, friendStages: 1, gifts: 1, pairing: 1, motherUpkeep: 1 }; // design time (M8)
 const CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'fruit' && PLANTS[id].kind !== 'herb');
 const TREES: PlantId[] = ['blueberry', 'grapes', 'cherry', 'apple', 'lemon']; // M4: the strawberry is the strawberry sim's
@@ -44,8 +45,9 @@ const TREES: PlantId[] = ['blueberry', 'grapes', 'cherry', 'apple', 'lemon']; //
 // ---------------------------------------------------------------- prices
 export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit: Partial<Record<PlantId, number>>; study: Partial<Record<ResearchId, number>>; seedShare: number | null; /** probe: build times × this on plots 10–12 and Well 8–12 */ timeScale?: number;
   /** candidate R: build hours for plots 10–12 and Well 8–12, and Well 8–12 capacities */ plotH?: number[]; wellH?: number[]; wellCap?: number[];
-  /** MC_SET=price: rising study prices; the n-th coin-priced study bought costs studyRamp[n] (any level in `study`) */ studyRamp?: number[] }
-const BASE: Prices = {
+  /** MC_SET=price: rising study prices; the n-th coin-priced study bought costs studyRamp[n] (any level in `study`) */ studyRamp?: number[];
+  /** #56 plot ladder: build time of every plot (2–12), in ms */ plotMs?: number[] }
+export const BASE: Prices = {
   plots: PLOT_UNLOCKS.map((p) => p.cost),
   well: WELL_LEVELS.map((w) => w.cost),
   pots: [150, 300, 500, 800, 1200], // D52: price of pot n+1 when you own n (the free pot is pot 1); the last repeats (cap)
@@ -92,6 +94,7 @@ function apply(p: Prices) {
   PLOT_UNLOCKS.forEach((u, i) => (u.buildMs = i >= 8 ? PLOT_MS0[i] * ts : PLOT_MS0[i]));
   WELL_LEVELS.forEach((w, i) => (w.buildMs = i >= 8 ? WELL_MS0[i] * ts : WELL_MS0[i]));
   p.plotH?.forEach((h, j) => (PLOT_UNLOCKS[8 + j].buildMs = h * HOUR));
+  p.plotMs?.forEach((ms, i) => (PLOT_UNLOCKS[i].buildMs = ms));
   p.wellH?.forEach((h, j) => (WELL_LEVELS[8 + j].buildMs = h * HOUR));
   WELL_LEVELS.forEach((w, i) => (w.capacity = i >= 8 && p.wellCap ? p.wellCap[i - 8] : CAP0[i]));
   for (const id of PLANT_IDS) {
@@ -104,7 +107,8 @@ function apply(p: Prices) {
 
 // ---------------------------------------------------------------- profiles
 /** `away` (R4): from day 7, each week one 24 h gap (day 2 of the week, from 07:00) and a 48 h weekend (days 5–6). */
-interface Prof { name: string; times: number[]; away?: boolean }
+/** #56 (plot-ladder.ts): `jitterMin` replaces the ±20 min check-in jitter; `firstTutorial`: the first visit lasts until the tutorial's gift is planted. */
+export interface Prof { name: string; times: number[]; away?: boolean; jitterMin?: number; firstTutorial?: boolean }
 export const PROFS: Prof[] = [
   { name: 'casual', times: [1, 13] }, // 08:00, 20:00
   { name: 'regular', times: [0, 16 / 3, 32 / 3, 16] }, // 07:00, 12:20, 17:40, 23:00
@@ -116,14 +120,17 @@ function rng(seed: number) {
 }
 function checkins(p: Prof, R: () => number): number[] {
   const out: number[] = [];
-  for (let d = 0; d < DAYS; d++) for (const h of p.times) out.push(Math.max(0, (d * 24 + h) * HOUR + (d || h ? (R() * 2 - 1) * 20 * MIN : 0)));
+  for (let d = 0; d < DAYS; d++) for (const h of p.times) out.push(Math.max(0, (d * 24 + h) * HOUR + (d || h ? (R() * 2 - 1) * (p.jitterMin ?? 20) * MIN : 0)));
   const gone = (t: number) => { const d = Math.floor(t / D), w = Math.floor(d / 7), dw = d % 7; return !!p.away && w >= 1 && (dw === 2 || dw === 5 || dw === 6); };
   return out.filter((t) => !gone(t)).sort((a, b) => a - b); // jitter is drawn first, so the RNG stream matches the home profile
 }
 
 // ---------------------------------------------------------------- one player
-export type Policy = 'cheapest' | 'well' | 'plants';
-type Sink = 'plot' | 'well' | 'pot' | 'tree' | 'study';
+/** #56: cheapestAll = the hive is one more cheapest-first buy (not built the moment it opens); plotsFirst = the next plot before any other buy, the hive included. */
+export type Policy = 'cheapest' | 'well' | 'plants' | 'cheapestAll' | 'plotsFirst';
+type Sink = 'plot' | 'well' | 'pot' | 'tree' | 'study' | 'hive';
+/** #56: what the caller sees: each arrival, each action, each leave (visit = check-in index). */
+export type Observe = (s: GameState, now: number, visit: number, ev: 'arrive' | 'act' | 'leave') => void;
 interface Cand { sink: Sink; price: number; ok: boolean; id?: PlantId | ResearchId }
 export interface Run {
   visits: { t: number; n: number; sum: number; min: number; purse: number; level: number; full: boolean; water: number; freeAfter: number; coinShort: boolean; timeShort: boolean }[];
@@ -136,7 +143,7 @@ export interface Run {
   at: Partial<Record<string, number>>; // milestones: herbs1, soil5, plots12, well12, studyAll
 }
 
-export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): Run {
+export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, observe?: Observe): Run {
   apply(prices);
   const R = rng(seed * 7919 + prof.times.length * 31);
   let s: GameState = newGame(0);
@@ -180,10 +187,12 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): 
     const out: Cand[] = [];
     const pb = plotBuildStatus(st, now), ws = wellStatus(st, now), busy = builderBusy(st, now);
     const nPlot = owned(st) - 1 + (pb.kind === 'building' ? 1 : 0);
-    if (nPlot < PLOT_UNLOCKS.length && (owned(st) + (pb.kind === 'building' ? 1 : 0) < 6 || hasResearched(st, 'soil2')))
+    // #56: a plot the tutorial holds (D64) isn't for sale yet (before: listed, failed, and saved for)
+    if (nPlot < PLOT_UNLOCKS.length && !nextPlotHeld(st) && (owned(st) + (pb.kind === 'building' ? 1 : 0) < 6 || hasResearched(st, 'soil2')))
       out.push({ sink: 'plot', price: PLOT_UNLOCKS[nPlot].cost, ok: !busy && pb.kind === 'idle' && !!pb.next });
     const lv = st.well.level + 1 + (ws.kind === 'upgrading' ? 1 : 0);
     if (lv < WELL_LEVELS.length) out.push({ sink: 'well', price: WELL_LEVELS[lv].cost, ok: !busy && ws.kind === 'idle' });
+    if ((policy === 'cheapestAll' || policy === 'plotsFirst') && st.hive.unlocked && !st.hive.built && st.hive.buildStartedAt === null) out.push({ sink: 'hive', price: HIVE.cost, ok: !busy });
     if (hasResearched(st, 'herbs1') && potsOwned(st) > 0 && nextCorner(st) !== null) out.push({ sink: 'pot', price: potPrice(potsOwned(st)), ok: !busy });
     const free = freePlots(st).length, w = waterAt(st, now).amount;
     for (const f of TREES) if (seedUnlocked(st, f) && !planted.has(f)) out.push({ sink: 'tree', id: f, price: PLANTS[f].seedPrice, ok: free > 0 && w >= PLANTS[f].waterCost });
@@ -198,16 +207,17 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): 
   };
   // M2: the early ladder (≤ 1,000 🪙) is bought cheapest-first by every policy; the policy orders the dearer buys
   const slotFree = (c: Cand) => (c.sink === 'tree' ? true : c.sink === 'study' ? !s.research.current : c.ok); // builder jobs: ok = the builder is free
-  const rank = (c: Cand) => (c.price <= EARLY ? -1 : policy === 'well' ? (c.sink === 'well' ? 0 : 1) : policy === 'plants' ? (c.sink === 'tree' || c.sink === 'plot' ? 0 : 1) : 0);
+  const rank = (c: Cand) => (policy === 'plotsFirst' && c.sink === 'plot' ? -2 : c.price <= EARLY ? -1 : policy === 'well' ? (c.sink === 'well' ? 0 : 1) : policy === 'plants' ? (c.sink === 'tree' || c.sink === 'plot' ? 0 : 1) : 0);
   /** Buy the first open buy in policy order that's free to take and affordable after saving for the ones ahead of it. */
-  const buy = (now: number): boolean => {
-    const cands = candidates(s, now).sort((a, b) => rank(a) - rank(b) || a.price - b.price);
+  const buy = (now: number, only?: Sink): boolean => {
+    const cands = candidates(s, now).filter((c) => !only || c.sink === only).sort((a, b) => rank(a) - rank(b) || a.price - b.price);
     let reserve = 0;
     for (const c of cands) {
       if (c.ok && s.coins - reserve >= c.price) {
         let r: ReturnType<typeof unlockPlot> | null = null, ms = 0;
         if (c.sink === 'plot') { const pb = plotBuildStatus(s, now); r = unlockPlot(s, now); ms = pb.kind === 'idle' && pb.next ? pb.next.buildMs : 0; }
         else if (c.sink === 'well') { r = upgradeWell(s, now); ms = WELL_LEVELS[s.well.level + 1].buildMs; }
+        else if (c.sink === 'hive') { r = buildHive(s, now); ms = HIVE.buildMs; }
         else if (c.sink === 'pot') {
           const corner = nextCorner(s)!, n = potsOwned(s);
           s = { ...s, coins: s.coins - c.price };
@@ -226,7 +236,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): 
         }
         if (r && r.ok && !stuckBot(r.state, now)) {
           s = r.state;
-          if (c.sink === 'plot' || c.sink === 'well') run.builder.push({ t: now, ms });
+          if (c.sink === 'plot' || c.sink === 'well' || c.sink === 'hive') run.builder.push({ t: now, ms });
           run.buys.push({ t: now, sink: c.sink, price: c.price, id: c.id });
           return true;
         }
@@ -302,10 +312,12 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): 
       if (r.ok) { s = r.state; return true; }
     }
     // 4. the hive
-    if (s.hive.buildStartedAt === null && !s.hive.built && !builderBusy(s, now)) {
+    if (policy !== 'cheapestAll' && policy !== 'plotsFirst' && s.hive.buildStartedAt === null && !s.hive.built && !builderBusy(s, now)) {
       const r = buildHive(s, now);
       if (r.ok && !stuckBot(r.state, now)) { s = r.state; run.builder.push({ t: now, ms: HIVE.buildMs }); return true; }
     }
+    // 4b. #56 plots-first: the next plot before planting (the stuck guard still keeps a seed's worth)
+    if (policy === 'plotsFirst' && buy(now, 'plot')) return true;
     // 5. plant (tools/sim.ts's smart player; a pumpkin first for the hive and the friend)
     const free = freePlots(s);
     if (free.length) {
@@ -357,13 +369,17 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): 
       // time short = a builder job (or a coin-priced study) is affordable but its slot is busy
       coinShort: cands.some((c) => slotFree(c) && c.price > s.coins + ready),
       timeShort: cands.some((c) => !slotFree(c) && c.price <= s.coins + ready) };
-    while (now - start < CAP) {
-      if (step(now, nextAt)) { now += THINK; continue; }
+    observe?.(settle(s, now), now, k, 'arrive');
+    // #56: a first visit that waits for the tutorial's gift to be planted (the bot jumps to the next event meanwhile)
+    const holding = () => k === 0 && !!prof.firstTutorial && !(tutorialDone(s) && s.seeds[HIVE.opensWithBloom] === 0);
+    while (now - start < (k === 0 && prof.firstTutorial ? 2 * HOUR : CAP)) {
+      if (step(now, nextAt)) { now += THINK; observe?.(settle(s, now), now, k, 'act'); continue; }
       const t = Math.max(now + 1_000, nextEvent(now));
-      if (t - now > IDLE) break;
+      if ((t - now > IDLE && !holding()) || !Number.isFinite(t)) break;
       now = t;
     }
     const st = settle(s, now);
+    observe?.(st, now, k, 'leave');
     visit.freeAfter = freePlots(st).length;
     run.visits.push(visit);
     run.plotsAt.push({ t: now, crop: owned(st) - st.plots.filter((p) => p && (p.friend || PLANTS[p.plant].kind === 'fruit')).length });
