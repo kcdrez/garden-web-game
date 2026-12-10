@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { hasSign, nextRelative } from './seedSigns';
 import { PLANT_IDS, PLANTS } from './content';
 import { newGame, type GameState } from './state';
-import { T0 } from './testing';
+import { T0, withClover } from './testing';
 
 const seen = (...ids: GameState['seedsSeen']): GameState => ({ ...newGame(T0), seedsSeen: ids });
 
@@ -26,12 +26,20 @@ describe('the More … sign (D164)', () => {
   });
 
   it('one at a time: lavender before clover; clover once lavender is learned and you have peas; then none', () => {
+    onTestFinished(withClover());
     expect(nextRelative(seen('sunflower', 'peas'), 'flower')).toBe('lavender');
     const lavender = { ...seen('sunflower', 'peas', 'lavender'), relatives: ['lavender'] } as GameState;
     expect(nextRelative(lavender, 'flower')).toBe('clover');
     expect(nextRelative({ ...lavender, seedsSeen: ['sunflower', 'lavender'] }, 'flower')).toBeNull();
     const both = { ...seen('sunflower', 'peas', 'lavender', 'clover'), relatives: ['lavender', 'clover'] } as GameState;
     expect(nextRelative(both, 'flower')).toBeNull();
+  });
+
+  it('with clover off (D167): nothing after lavender, and the Flowers sign goes once every other flower is in', () => {
+    const lavender = { ...seen('sunflower', 'peas', 'lavender'), relatives: ['lavender'] } as GameState;
+    expect(nextRelative(lavender, 'flower')).toBeNull();
+    const flowers = PLANT_IDS.filter((id) => PLANTS[id].kind === 'flower' && PLANTS[id].unlock !== 'almanac' && id !== 'clover');
+    expect(hasSign(seen(...flowers), 'flower')).toBe(false);
   });
 
   it('a kind learned another way (an old save, D131) is never named', () => {

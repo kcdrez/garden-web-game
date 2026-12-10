@@ -3,7 +3,7 @@
 // 🌱 Soil 2 (D160). A head already growing finishes, and kinds already learned stay, whatever the gate says (old saves
 // that opened it with the first honey lose nothing). Pure rules: `now` comes in as an argument.
 
-import { RELATIVES, SEEDING_OPENS_WITH, type PlantId } from './content';
+import { offeredChild, SEEDING_OPENS_WITH, type PlantId } from './content';
 import { headDoneAt, type Plot } from './growth';
 import { tileStatus } from './plots';
 import { hasResearched } from './research';
@@ -19,11 +19,11 @@ const seedingFor = (s: GameState, child: PlantId): boolean => s.plots.some((p) =
 
 /**
  * The kind this plot would give by going to seed now, or null: a ready plot (not a friend) whose kind has a Relative
- * not learned yet and not already seeding elsewhere, once going to seed is open.
+ * not learned yet and not already seeding elsewhere, once going to seed is open. Only kinds offered now (D167: 🪻 lavender).
  */
 export function seedOffer(s: GameState, tile: number, now: number): PlantId | null {
   const plot = s.plots[tile];
-  const child = plot ? RELATIVES[plot.plant]?.child : undefined;
+  const child = plot ? offeredChild(plot.plant) : undefined;
   if (!plot || !child || plot.friend || !seedingOpen(s)) return null;
   if (s.relatives.includes(child) || seedingFor(s, child)) return null;
   return tileStatus(s, tile, now).kind === 'ready' ? child : null;

@@ -1,10 +1,11 @@
 // 📦 Boxes (D29, D131): a Hive knob, built with the shared builder for coins. Each level the hive holds one more
 // flower. Pure rules: `now` comes in as an argument.
 
-import { BOXES_LEVELS } from './content';
+import { BEES_OPENS_AFTER, BOXES_LEVELS, researchName } from './content';
 import type { GameState, Result } from './state';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { hiveCapacity } from './hive';
+import { hasResearched } from './research';
 import { settle } from './settle';
 
 /** The highest Boxes level. */
@@ -25,15 +26,24 @@ export function finishBoxes(s: GameState, now: number): GameState {
   return { ...s, hive: { ...s.hive, boxes: s.hive.boxes + 1, boxesStartedAt: null } };
 }
 
+/** The levels 📦 Boxes still waits for (its gate, BEES_OPENS_AFTER); none once a box is built or building. */
+function boxesWaitsFor(s: GameState) {
+  if (s.hive.boxes > 0 || s.hive.boxesStartedAt !== null) return [];
+  return BEES_OPENS_AFTER.boxes.filter((id) => !hasResearched(s, id));
+}
+
+/** Is 📦 Boxes open: the Hive is built and its gate is met (an old save's boxes stay open). */
+export const boxesOpen = (s: GameState): boolean => s.hive.built && boxesWaitsFor(s).length === 0;
+
 export type BoxesStatus =
   | { kind: 'closed' }
   | { kind: 'idle'; holds: number; next: { holds: number; cost: number; buildMs: number } | null }
   | { kind: 'building'; holds: number; remainingMs: number; progress: number };
 
-/** Boxes now: closed until the Hive is built; then idle (with the next level, or null at max) or being built. */
+/** Boxes now: closed until the Hive is built and its gate is met; then idle (with the next level, or null at max) or being built. */
 export function boxesStatus(state: GameState, now: number): BoxesStatus {
   const s = settle(state, now);
-  if (!s.hive.built) return { kind: 'closed' };
+  if (!boxesOpen(s)) return { kind: 'closed' };
   const holds = hiveCapacity(s);
   const doneAt = boxesDoneAt(s);
   if (doneAt !== null) {
@@ -44,10 +54,12 @@ export function boxesStatus(state: GameState, now: number): BoxesStatus {
   return { kind: 'idle', holds, next };
 }
 
-/** Book the builder for the next Boxes level: the Hive is built, the builder free, not at max, coins enough, not stuck. */
+/** Book the builder for the next Boxes level: the Hive is built and its gate met, the builder free, not at max, coins enough, not stuck. */
 export function startBoxes(state: GameState, now: number): Result {
   const s = settle(state, now);
   if (!s.hive.built) return { ok: false, error: 'Build a beehive first' };
+  const waits = boxesWaitsFor(s);
+  if (waits.length) return { ok: false, error: `Study ${waits.map(researchName).join(' and ')} first` };
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   if (s.hive.boxes >= BOXES_MAX) return { ok: false, error: 'The Hive has all its Boxes' };
   const { cost } = boxesLevel(s.hive.boxes + 1);

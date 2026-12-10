@@ -1,12 +1,15 @@
 // The "More …" sign at the end of a seed tab (D164, amends D163): which tabs have one, and the one next seed-track kind
 // its card names. Pure rules: no browser code.
 
-import { PLANT_IDS, PLANTS, RELATIVES, SIGN_KINDS, isHybrid, type PlantId, type PlantKind } from './content';
+import { PLANT_IDS, PLANTS, RELATIVES, SEEDING_GIVES, SIGN_KINDS, isHybrid, offeredChild, type PlantId, type PlantKind } from './content';
 import { tabKind, type SeedTab } from './seedTabs';
 import type { GameState } from './state';
 
-/** A seed a player can get in this build: not a parked later-Almanac plant, not a hybrid (pairing only). */
-const gettable = (id: PlantId): boolean => PLANTS[id].unlock !== 'almanac' && !isHybrid(id);
+/** A going-to-seed kind that's off now (🍀 clover, D167): no new player can get it. */
+const seedingOff = (id: PlantId): boolean => PLANTS[id].unlock === 'seeding' && !SEEDING_GIVES.includes(id);
+
+/** A seed a player can get in this build: not a parked later-Almanac plant, not a hybrid (pairing only), not off. */
+const gettable = (id: PlantId): boolean => PLANTS[id].unlock !== 'almanac' && !isHybrid(id) && !seedingOff(id);
 
 /**
  * Does this kind's tab end with a sign? Only while some seed of the kind you can get is still not in your seeds: once
@@ -29,11 +32,12 @@ const nextCandidate = (s: GameState, parent: PlantId, child: PlantId): boolean =
 /**
  * The next kind going to seed brings, as this tab's sign names it (D163, D164), or null: the first candidate of this
  * kind in RELATIVES' authored order (🪻 lavender, then 🍀 clover), so never more than one. It shows before Soil 2 opens
- * going to seed. Research-locked kinds, hybrids and two-steps-away kinds never show.
+ * going to seed. Research-locked kinds, hybrids, two-steps-away kinds and kinds that are off (🍀 clover, D167) never show.
  */
 export function nextRelative(s: GameState, kind: PlantKind): PlantId | null {
-  for (const [parent, rel] of Object.entries(RELATIVES) as [PlantId, { child: PlantId }][]) {
-    if (PLANTS[rel.child].kind === kind && nextCandidate(s, parent, rel.child)) return rel.child;
+  for (const parent of Object.keys(RELATIVES) as PlantId[]) {
+    const child = offeredChild(parent);
+    if (child && PLANTS[child].kind === kind && nextCandidate(s, parent, child)) return child;
   }
   return null;
 }

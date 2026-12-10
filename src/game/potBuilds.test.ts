@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { isBuilding, SLOT_BUSY } from './buildSlot';
 import { POT } from './content';
 import { CORNERS } from './corners';
@@ -7,7 +7,10 @@ import { unlockPlot } from './plotUnlocks';
 import { bestFreeCorner, buildPot, nextPot, ownedPots, potBuildStatus } from './potBuilds';
 import { settle } from './settle';
 import type { GameState } from './state';
-import { T0, herbal, ok } from './testing';
+import { T0, herbal, ok, withHerbs } from './testing';
+
+// Herbs are off for B (D167); these tests cover them, so turn them on.
+beforeEach(withHerbs);
 
 const MIN = 60_000;
 /** Herb lore done with `n` pots owned (all loose). */

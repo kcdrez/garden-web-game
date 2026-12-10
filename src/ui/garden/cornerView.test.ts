@@ -1,11 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { CORNERS } from '../../game/corners';
 import { setDownPot } from '../../game/loosePots';
 import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
 import { startingUi } from '../uiState';
-import { herbal, ok, T0 } from '../../game/testing';
+import { herbal, ok, T0, withHerbs } from '../../game/testing';
 import { cornerView, placePotShown, potsOpen } from './cornerView';
+
+// Herbs are off for B (D167); these tests cover them, so turn them on.
+beforeEach(withHerbs);
 
 const noneWaiting = () => ({ ...herbal(), loosePots: 0 });
 

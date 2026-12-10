@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { PLANTS, PLANT_IDS } from './content';
 import { honeyAt, pickPauseMs, waterCostAt } from './herbs';
 import { newGame, type GameState } from './state';
-import { P, T0, herbal, ok } from './testing';
+import { P, T0, herbal, ok, withHerbs } from './testing';
 import { waterAt } from './well';
 import { hiveMsFor } from './hive';
 import { buyAndPlant, tileStatus } from './plots';
@@ -10,6 +10,9 @@ import { harvest } from './harvest';
 import { setDownPot } from './loosePots';
 import { pickHerb, plantHerb } from './pots';
 import { settle } from './settle';
+
+// Herbs are off for B (D167); these tests cover them, so turn them on.
+beforeEach(withHerbs);
 
 describe('herb help', () => {
   // Corner 6 touches plots 0, 1, 4 and 5 (the starting plot).

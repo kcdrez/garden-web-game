@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { BOXES_MAX, boxesStatus, startBoxes } from './boxes';
-import { BOXES_LEVELS, PLANT_IDS } from './content';
+import { BEES_OPENS_AFTER, BOXES_LEVELS, PLANT_IDS, RESEARCH } from './content';
 import { hiveCapacity } from './hive';
 import { settle } from './settle';
 import { newGame, type GameState } from './state';
@@ -29,6 +29,18 @@ describe('📦 Boxes', () => {
     const unbuilt = rich(pastTutorial(newGame(T0)));
     expect(boxesStatus(unbuilt, T0).kind).toBe('closed');
     expect(startBoxes(unbuilt, T0).ok).toBe(false);
+  });
+
+  it("the gate hook (D166): today it waits for nothing past the Hive; a pick there closes it until that level is learned", () => {
+    expect(BEES_OPENS_AFTER).toEqual({ busyWings: [], richComb: [], boxes: [] });
+    expect([RESEARCH.busyWings1.after, RESEARCH.richComb1.after]).toEqual([[], []]);
+    BEES_OPENS_AFTER.boxes = ['soil2'];
+    onTestFinished(() => { BEES_OPENS_AFTER.boxes = []; });
+    expect(boxesStatus(fresh(), T0).kind).toBe('closed');
+    expect(startBoxes(fresh(), T0)).toEqual({ ok: false, error: 'Study 🌱 Soil 2 first' });
+    const learned = { ...fresh(), research: { done: ['soil2' as const], current: null } };
+    expect(boxesStatus(learned, T0).kind).toBe('idle');
+    expect(boxesStatus(atLevel(1), T0).kind).toBe('idle'); // an old save's boxes stay open
   });
 
   it('costs coins and books the builder; capacity rises only when the build finishes', () => {

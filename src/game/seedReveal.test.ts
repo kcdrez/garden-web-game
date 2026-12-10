@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { harvest } from './harvest';
 import { PLANTS } from './content';
 import { nextSeed, nextSeedIn, revealSeeds, seenKinds, seenSeeds } from './seedReveal';
 import { settle } from './settle';
 import { seedShortfall } from './seeds';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, pastTutorial, ripe } from './testing';
+import { P, T0, ok, pastTutorial, ripe, withHerbs } from './testing';
 
 describe('seeds appear as you reach them', () => {
   it('starts with the radish (1 🪙 buys it, D35), and the carrot as the next goal', () => {
@@ -69,6 +69,7 @@ describe('seeds research opens show at once (D43, KC #76)', () => {
     settle({ ...newGame(T0), coins: 0, research: { done, current: null } }, T0);
 
   it('Herbs 1 done at 0 🪙: basil is in the tray, short of coins, with its Herbs tab', () => {
+    onTestFinished(withHerbs());
     const s = researched(['soil2', 'herbs1']);
     expect(seenSeeds(s, 'herb')).toEqual(['basil']);
     expect(seenKinds(s)).toContain('herb');

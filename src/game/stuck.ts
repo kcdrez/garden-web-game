@@ -1,7 +1,7 @@
 // The stuck check: could the player ever plant again? Builds, harvests and digging up use it so
 // no choice leaves the garden dead. Pure rules: `now` comes in as an argument.
 
-import { PLANTS, PLANT_IDS, WELL_LEVELS } from './content';
+import { HERBS, PLANTS, PLANT_IDS, WELL_LEVELS } from './content';
 import { seedUnlocked } from './seeds';
 import type { GameState } from './state';
 import { settle } from './settle';
@@ -15,7 +15,7 @@ import { settle } from './settle';
 export function isStuck(state: GameState, now: number): boolean {
   const s = settle(state, now);
   if (s.plots.some((p) => p !== null && !p.friend && !p.seeding)) return false;
-  if (s.pots.some((p) => p?.herb)) return false; // an herb can still be picked for coins
+  if (HERBS.enabled && s.pots.some((p) => p?.herb)) return false; // an herb can still be snipped for coins
   // Coins plus what you could get back by returning seeds.
   const liquid = s.coins + PLANT_IDS.reduce((sum, id) => sum + s.seeds[id] * PLANTS[id].seedPrice, 0);
   const next = WELL_LEVELS[s.well.level + 1];

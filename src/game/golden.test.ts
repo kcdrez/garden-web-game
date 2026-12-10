@@ -2,12 +2,12 @@
 // feature, with a fixed rng and pace. The snapshot is the save JSON and the key reads after each
 // step; a refactor that moves code must leave it byte for byte the same.
 
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { BPLUS_PACE, HIVE, PLANTS, PLOT_UNLOCKS, POT, RESEARCH, WELL_LEVELS } from './content';
 import { newGame, type GameState, type Result } from './state';
 import { collectGift, friendStage, letItStay } from './friends';
 import { collectMotherGift, graduate, motherGiftStatus } from './mothers';
-import { P, T0, ok, seq } from './testing';
+import { P, T0, ok, seq, withHerbs, withClover } from './testing';
 import { upgradeWell, waterAt, wellStatus } from './well';
 import { buySeed, sellSeed } from './seeds';
 import { researchStatus, startResearch } from './research';
@@ -24,6 +24,10 @@ import { giftStatus } from './gifts';
 import { settle } from './settle';
 import { motherStatesAt, wellMothers } from './wellMothers';
 import { restMother, wakeMother, wakeNeedsChoice } from './restSwitch';
+
+// Herbs are off for B (D167); these tests cover them, so turn them on. Clover too: the play-through goes to seed with peas.
+beforeEach(withHerbs);
+beforeEach(withClover);
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;

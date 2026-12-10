@@ -1,7 +1,7 @@
 // The Almanac's research (D20): its own slot, one level at a time, paid in honey and notes.
 // Pure rules: `now` comes in as an argument.
 
-import { RESEARCH, RESEARCH_IDS, researchName, type KnobId, type ResearchId } from './content';
+import { RESEARCH, RESEARCH_IDS, chapterOffered, researchName, type KnobId, type ResearchId } from './content';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 
@@ -62,14 +62,20 @@ function currentResearch(s: GameState, now: number): ResearchView['current'] {
   return { id: c.id, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / RESEARCH[c.id].durationMs };
 }
 
+/** A level on the shelf: its chapter is offered (🌿 Herbs is off for now, D167). */
+const levelOffered = (id: ResearchId): boolean => chapterOffered(RESEARCH[id].chapter);
+
+/** The level being studied and every offered level's status (a level already studying finishes either way). */
 export function researchStatus(state: GameState, now: number): ResearchView {
   const s = settle(state, now);
-  return { current: currentResearch(s, now), items: RESEARCH_IDS.map((id) => ({ id, status: itemStatus(s, id) })) };
+  const items = RESEARCH_IDS.filter(levelOffered).map((id) => ({ id, status: itemStatus(s, id) }));
+  return { current: currentResearch(s, now), items };
 }
 
 export function startResearch(state: GameState, id: ResearchId, now: number): Result {
   const s = settle(state, now);
   const def = RESEARCH[id];
+  if (!levelOffered(id)) return { ok: false, error: 'That chapter is closed for now' };
   const item = researchStatus(s, now).items.find((i) => i.id === id)!;
   if (!almanacOpen(s)) return { ok: false, error: 'The Almanac opens when the beehive is built' };
   if (item.status === 'done') return { ok: false, error: 'Already researched' };

@@ -1,12 +1,24 @@
 // Test-only helpers shared by the rule tests (*.test.ts). Not imported by the game.
 
-import { BPLUS_PACE, GARDEN, PLANTS, WELL_LEVELS, type KnobId, type PlantDef, type PlantId, type ResearchId } from './content';
+import { BPLUS_PACE, GARDEN, HERBS, PLANTS, SEEDING_GIVES, WELL_LEVELS, type KnobId, type PlantDef, type PlantId, type ResearchId } from './content';
 import type { Rng } from './colour';
 import { letItStay } from './friends';
 import { changeMothers, type Mother } from './mothers';
 import { motherStatesAt } from './wellMothers';
 import { newGame, type GameState, type Result } from './state';
 import { harvest } from './harvest';
+
+/** Turns herbs on (they're off for B, D167); returns the undo, for `beforeEach` or `onTestFinished`. */
+export const withHerbs = () => {
+  HERBS.enabled = true;
+  return () => { HERBS.enabled = false; };
+};
+
+/** Lets going to seed give 🍀 clover again (off for B, D167); returns the undo, for `beforeEach` or `onTestFinished`. */
+export const withClover = () => {
+  SEEDING_GIVES.push('clover');
+  return () => { SEEDING_GIVES.splice(SEEDING_GIVES.indexOf('clover'), 1); };
+};
 
 /** A fixed start time for tests. */
 export const T0 = 1_000_000;

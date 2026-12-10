@@ -1,11 +1,10 @@
 // "What to build" (D45): the jobs the free builder could start, in a fixed order. Pure.
 
-import { POT, WELL_LEVELS } from '../../game/content';
+import { WELL_LEVELS } from '../../game/content';
 import { boxesStatus } from '../../game/boxes';
 import { hiveStatus } from '../../game/hive';
 import { firstUnlockable, nextPlotHeld, plotBuildStatus } from '../../game/plotUnlocks';
-import { bestFreeCorner, potBuildStatus } from '../../game/potBuilds';
-import { hasResearched } from '../../game/research';
+import { bestFreeCorner, potBuildStatus, potJobsOpen } from '../../game/potBuilds';
 import type { GameState } from '../../game/state';
 import { wellStatus } from '../../game/well';
 
@@ -45,11 +44,11 @@ function plotJob(s: GameState, now: number): BuildJob[] {
   return [{ kind: 'plot', cost: plot.next.cost, buildMs: plot.next.buildMs, index }];
 }
 
-/** A pot (D52), once Herbs 1 is learned, while none is being made and a free corner has an open plot beside it. */
+/** A pot (D52), while pot jobs are open (herbs on, Herbs 1 learned), while none is being made and a free corner has an open plot beside it. */
 function potJob(s: GameState, now: number): BuildJob[] {
   const pot = potBuildStatus(s, now);
   const corner = bestFreeCorner(s);
-  if (!hasResearched(s, POT.giftWith) || pot.kind !== 'idle' || corner === null) return [];
+  if (!potJobsOpen(s) || pot.kind !== 'idle' || corner === null) return [];
   return [{ kind: 'pot', cost: pot.next.cost, buildMs: pot.next.buildMs, corner }];
 }
 

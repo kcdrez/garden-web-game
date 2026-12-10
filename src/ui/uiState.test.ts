@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { cornerTiles } from '../game/corners';
 import { revealSeeds } from '../game/seedReveal';
-import { herbal } from '../game/testing';
+import { herbal, withHerbs } from '../game/testing';
 import { herbToPick, patched, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, startingUi } from './uiState';
 
 describe('plots a pot would help, previewed (D151 item 6)', () => {
@@ -35,6 +35,7 @@ describe('the herb an empty pot plants (#101)', () => {
   });
 
   it('with none picked, an empty pot picks the last one planted, else the first shown', () => {
+    onTestFinished(withHerbs());
     const s = revealSeeds(herbal());
     expect(herbToPick(s, { lastHerb: 'chives' })).toBe('chives');
     expect(herbToPick(s, { lastHerb: null })).toBe('basil');

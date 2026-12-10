@@ -1,11 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { PLANTS } from './content';
 import { cornerTiles } from './corners';
 import { setDownPot } from './loosePots';
 import { buyAndPlant } from './plots';
 import { cornerHasOpenPlot, hasEmptyPot, openPlotsAround, plantHerb, removeHerb } from './pots';
 import { newGame } from './state';
-import { P, T0, herbal, ok } from './testing';
+import { P, T0, herbal, ok, withHerbs } from './testing';
+
+// Herbs are off for B (D167); these tests cover them, so turn them on.
+beforeEach(withHerbs);
 
 describe('herb pots (basil)', () => {
   // Corner 6 touches plots 0, 1, 4 and 5 (the starting plot).

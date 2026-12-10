@@ -228,6 +228,18 @@ export const RELATIVES: Partial<Record<PlantId, { child: PlantId; headMs: number
 };
 
 /**
+ * The kinds going to seed offers now (D166, D167 item 3): 🪻 lavender only. 🍀 clover is off until D29 slice 2 gives it
+ * a reason to be planted. A head already growing still finishes, and a kind already learned stays.
+ */
+export const SEEDING_GIVES: PlantId[] = ['lavender'];
+
+/** The kind this parent's going to seed gives now, or undefined (no Relative, or its child is off). */
+export const offeredChild = (parent: PlantId): PlantId | undefined => {
+  const child = RELATIVES[parent]?.child;
+  return child && SEEDING_GIVES.includes(child) ? child : undefined;
+};
+
+/**
  * The seed tabs that end with a "More …" sign (D164): its card says how more of that kind come. Herbs wait for D29
  * slice 2 (no Herbs tab before the first herb).
  */
@@ -376,6 +388,17 @@ export const CHAPTER_IDS = Object.keys(CHAPTERS) as ChapterId[];
 export const CHAPTERS_WITH_MORE_LATER: ChapterId[] = ['herbs'];
 
 /**
+ * Herbs are off for option B (D166, D167 item 1), as care was (D95): the 🌿 Herbs chapter, herb seeds, the Herbs tab,
+ * pot builds and snipping aren't offered. An old save keeps its pots, herbs and herb seeds (its herbs still help).
+ * Tests turn it on.
+ */
+export const HERBS = { enabled: false };
+/** Is this chapter on the Almanac shelf? (🌿 Herbs only while herbs are on.) */
+export const chapterOffered = (chapter: ChapterId): boolean => chapter !== 'herbs' || HERBS.enabled;
+/** Are this kind's seeds offered? (herbs only while herbs are on.) */
+export const kindOffered = (kind: PlantKind): boolean => kind !== 'herb' || HERBS.enabled;
+
+/**
  * 🐝 Bees is two knobs, honey only (D130, D131): Busy wings (the bees' time on each flower) and Rich comb (honey
  * per flower). A knob's levels are ordinary research levels (`busyWings3`), each after the one before.
  */
@@ -448,6 +471,17 @@ export const BEE_KNOB_LEVELS: { cost: number; minutes: number; busyWings: number
   { cost: 1111, minutes: 2160, busyWings: 60, richComb: null },
 ];
 
+/**
+ * The gate hook for 🐝 Bees (D166, brief part 1 item 3): the levels each knob's first level and 📦 Boxes wait for, on
+ * top of the built Hive. [PLACEHOLDER: today's timing (nothing extra) until the game designer picks when each opens
+ * (brief part 2 item 4); the pick goes in here, one line each, e.g. `boxes: ['soil3']`]
+ */
+export const BEES_OPENS_AFTER: Record<KnobId | 'boxes', ResearchId[]> = {
+  busyWings: [],
+  richComb: [],
+  boxes: [],
+};
+
 /** What a knob level does, in a few words (its `unlocks`). */
 const KNOB_EFFECT: Record<KnobId, (pct: number) => string> = {
   busyWings: (pct) => `Bees ${pct}% quicker on each flower`,
@@ -459,7 +493,7 @@ function knobLevels(knob: KnobId): [ResearchId, ResearchDef][] {
   const rows = BEE_KNOB_LEVELS.filter((row) => row[knob] !== null);
   return rows.map((row, i) => {
     const id = `${knob}${i + 1}` as ResearchId;
-    const after = i > 0 ? [`${knob}${i}` as ResearchId] : [];
+    const after = i > 0 ? [`${knob}${i}` as ResearchId] : BEES_OPENS_AFTER[knob];
     const unlocks = KNOB_EFFECT[knob](row[knob]!);
     return [id, { id, chapter: KNOBS[knob].chapter, level: i + 1, unlocks, cost: row.cost, notes: 0, durationMs: row.minutes * MINUTE, after, knob }];
   });

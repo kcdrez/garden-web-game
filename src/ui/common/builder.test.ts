@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { startBoxes } from '../../game/boxes';
 import { buildHive } from '../../game/hive';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { POT } from '../../game/content';
 import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
-import { herbal, ok, rich, T0 } from '../../game/testing';
+import { herbal, ok, rich, T0, withHerbs } from '../../game/testing';
 import { upgradeWell } from '../../game/well';
 import { builderFreeInMs, builderJob, builderTarget } from './builder';
 
@@ -51,6 +51,7 @@ describe('the builder chip (#44)', () => {
   });
 
   it('is busy making a pot (D52), counts it for every 👷 button, and points at its corner', () => {
+    onTestFinished(withHerbs());
     const s = ok(buildPot(herbal(), 6, T0));
     const job = builderJob(s, T0 + 60_000);
     expect(job).toMatchObject({ kind: 'pot', corner: 6, remainingMs: POT.buildMs[0] - 60_000 });

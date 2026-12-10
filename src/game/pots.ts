@@ -2,7 +2,7 @@
 // potBuilds.ts; setting them down and picking them up is loosePots.ts.
 // A pot change first banks the basil help its plots got so far. Pure rules: `now` comes in as an argument.
 
-import { PLANTS, type PlantId } from './content';
+import { HERBS, PLANTS, type PlantId } from './content';
 import { cornerTiles } from './corners';
 import { growthAt, plotStatus, seedComesBack, type Plot } from './growth';
 import { harvestValue, notesValue } from './harvest';
@@ -12,6 +12,9 @@ import { buySeed } from './seeds';
 import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor } from './well';
 import { settle } from './settle';
+
+/** Planting and snipping herbs are off with herbs (D167); an herb already in a pot stays and still helps. */
+const HERBS_CLOSED = 'Herbs are closed for now';
 
 /** A pot on a plot corner (KC, 2026-12-08). Any herb can grow in it. */
 export interface Pot {
@@ -45,6 +48,7 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   const def = PLANTS[plantId];
   const pot = s.pots[corner];
   if (def.kind !== 'herb') return { ok: false, error: 'Only herbs grow in pots' };
+  if (!HERBS.enabled) return { ok: false, error: HERBS_CLOSED };
   if (!pot) return { ok: false, error: 'Place a pot there first' };
   if (pot.herb) return { ok: false, error: 'That pot already has an herb' };
   const info = waterFor(s.water, s.well, now, tankBatch(s));
@@ -67,6 +71,7 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
 
 /** Pick a fully grown herb: sells cheap (or a few notes), and it stops helping until it grows back. */
 export function pickHerb(state: GameState, corner: number, now: number, use: 'sell' | 'notes' = 'sell'): Result {
+  if (!HERBS.enabled) return { ok: false, error: HERBS_CLOSED };
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
   if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there' };

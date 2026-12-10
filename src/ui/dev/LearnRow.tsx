@@ -1,4 +1,4 @@
-import { CHAPTER_IDS, CHAPTERS, researchName, type ChapterId } from '../../game/content';
+import { CHAPTER_IDS, CHAPTERS, chapterOffered, researchName, type ChapterId } from '../../game/content';
 import type { ResearchState } from '../../game/research';
 import { nextLevel } from './devLearn';
 
@@ -9,7 +9,7 @@ export function LearnRow({ research, onLearn }: LearnProps) {
   return (
     <div className="dev-row">
       <span className="muted">Learn</span>
-      {CHAPTER_IDS.map((chapter) => <LearnButton key={chapter} chapter={chapter} research={research} onLearn={onLearn} />)}
+      {CHAPTER_IDS.filter(chapterOffered).map((chapter) => <LearnButton key={chapter} chapter={chapter} research={research} onLearn={onLearn} />)}
     </div>
   );
 }

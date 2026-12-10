@@ -2,6 +2,7 @@
 // pot would help an open plot (to set a waiting pot down, or to make one), else nothing. No dim corners, ever. Pure.
 
 import { POT } from '../../game/content';
+import { potJobsOpen } from '../../game/potBuilds';
 import { cornerHasOpenPlot, hasEmptyPot } from '../../game/pots';
 import { hasResearched } from '../../game/research';
 import type { GameState } from '../../game/state';
@@ -21,10 +22,11 @@ export function placePotShown(s: GameState, ui: Pick<UiState, 'placing' | 'selec
   return potsOpen(s) && !ui.placing && s.loosePots === 0 && !needLineShows;
 }
 
-/** What corner `c` shows; pots and pots being made always, ＋ only while `placing`. */
+/** What corner `c` shows; pots and pots being made always, ＋ only while `placing` (to make one, only while pot jobs are open). */
 export function cornerView(s: GameState, c: number, placing: boolean): CornerView {
   if (s.pots[c]) return 'pot';
   if (s.potBuild?.corner === c) return 'making';
   if (!placing || !cornerHasOpenPlot(s, c)) return null;
-  return s.loosePots > 0 ? 'setDown' : 'make';
+  if (s.loosePots > 0) return 'setDown';
+  return potJobsOpen(s) ? 'make' : null;
 }

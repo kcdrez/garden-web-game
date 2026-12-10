@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { PLANTS } from './content';
 import { plotStatus } from './growth';
 import { buyAndPlant, plant, plantShortfall, plotSeedComesBack, removePlant } from './plots';
 import { setDownPot } from './loosePots';
 import { plantHerb } from './pots';
 import { newGame, type GameState } from './state';
-import { P, T0, herbal, ok, pastTutorial, rich, tooBig, withSeed } from './testing';
+import { P, T0, herbal, ok, pastTutorial, rich, tooBig, withSeed, withHerbs } from './testing';
 import { returnableSeeds } from './seeds';
 import { giveTutorialGift } from './tutorial';
 import { waterAt } from './well';
@@ -89,6 +89,7 @@ describe('digging up the gift seed (tutorial, D62)', () => {
 
 describe('does digging up give the seed back?', () => {
   it("counts basil's help: a boosted crop that's ready gives nothing back", () => {
+    onTestFinished(withHerbs());
     // Corner 6 touches the starting plot; the basil is full from T0 + its grow time.
     const basilFull = T0 + PLANTS.basil.growMs;
     const s = ok(plantHerb(ok(setDownPot(herbal(), 6, T0)), 6, 'basil', T0));

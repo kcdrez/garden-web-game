@@ -1,7 +1,7 @@
 // Pot builds (D52): the shared builder makes a pot at a ＋ corner. Price and time climb with the
 // pots you own (placed or loose). Pure rules: `now` comes in as an argument.
 
-import { POT, researchName } from './content';
+import { HERBS, POT, researchName } from './content';
 import { CORNERS, cornerTiles } from './corners';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { cornerHasOpenPlot } from './pots';
@@ -72,8 +72,12 @@ export function potBuildStatus(state: GameState, now: number): PotBuildStatus {
   return { kind: 'building', corner, remainingMs: doneAt - now, progress: 1 - (doneAt - now) / buildMs };
 }
 
+/** Can the builder make pots: herbs are on (D167) and Herbs 1 is learned. */
+export const potJobsOpen = (s: GameState): boolean => HERBS.enabled && hasResearched(s, POT.giftWith);
+
 /** Why a pot can't be made at this corner, or null. */
 function buildError(s: GameState, corner: number, cost: number): string | null {
+  if (!HERBS.enabled) return 'Herb pots are closed for now';
   if (!hasResearched(s, POT.giftWith)) return `Study ${researchName(POT.giftWith)} first`;
   if (corner < 0 || corner >= CORNERS) return 'No such corner';
   if (!cornerFree(s, corner)) return 'There is already a pot there';

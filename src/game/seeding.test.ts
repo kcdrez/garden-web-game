@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS, type PlantId } from './content';
 import { plotStatus } from './growth';
 import { harvest } from './harvest';
@@ -6,10 +6,11 @@ import { harvestChoices, oneTapUse } from './harvestChoices';
 import { plotSeedComesBack, removePlant, tileStatus } from './plots';
 import { canGoToSeed, goToSeed, untriedRelative } from './seeding';
 import { unlockPlot } from './plotUnlocks';
+import { seedUnlocked } from './seeds';
 import { settle } from './settle';
 import { isStuck } from './stuck';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, pastTutorial, rich, ripe } from './testing';
+import { P, T0, ok, pastTutorial, rich, ripe, withClover } from './testing';
 
 /**
  * Past the tutorial, rich, with the Hive built, its first honey made and 🌱 Soil 2 learned (going to seed is open, D160).
@@ -70,6 +71,7 @@ describe('going to seed: the offer', () => {
   });
 
   it('a ready peas loses its one-tap sell until clover is learned', () => {
+    onTestFinished(withClover());
     const peas = ripe(honeyed(), T0, 'peas');
     expect(harvestChoices(peas, P, T0)).toEqual(['sell', 'seed']);
     expect(oneTapUse(peas, P, T0)).toBeNull();
@@ -77,8 +79,30 @@ describe('going to seed: the offer', () => {
   });
 });
 
+describe('going to seed: lavender only (D167)', () => {
+  it('a ready peas never goes to seed: clover is off, so its one-tap sell stays', () => {
+    const peas = ripe(honeyed(), T0, 'peas');
+    expect(canGoToSeed(peas, P, T0)).toBe(false);
+    expect(harvestChoices(peas, P, T0)).toEqual(['sell']);
+    expect(oneTapUse(peas, P, T0)).toBe('sell');
+  });
+
+  it('an old save keeps clover: its seeds can still be bought', () => {
+    expect(seedUnlocked({ ...honeyed(), relatives: ['clover'] }, 'clover')).toBe(true);
+    expect(seedUnlocked(honeyed(), 'clover')).toBe(false);
+  });
+
+  it("#191 with one head kind: broke, a ready 🌻 goes to seed while the ready 🫛 is a crop to sell", () => {
+    const both = readyAt(ripe(broke(honeyed()), T0), 0, 'peas');
+    const one = ok(goToSeed(both, P, T0));
+    expect(canGoToSeed(one, 0, T0)).toBe(false);
+    expect(isStuck(one, T0)).toBe(false);
+  });
+});
+
 describe('going to seed: the head', () => {
   it('gives up the harvest and pays nothing; the head is 4m for a sunflower, 2m for peas', () => {
+    onTestFinished(withClover());
     const s0 = ripe(honeyed(), T0);
     const s = ok(goToSeed(s0, P, T0));
     expect([s.coins, s.honey, s.harvested.sunflower]).toEqual([s0.coins, s0.honey, s0.harvested.sunflower]);
@@ -108,6 +132,7 @@ describe('going to seed: the head', () => {
   });
 
   it('settles across a long absence, both heads in the order they finished', () => {
+    onTestFinished(withClover());
     const peasFirst = ok(goToSeed(readyAt(ripe(honeyed(), T0), 0, 'peas'), P, T0));
     const both = ok(goToSeed(peasFirst, 0, T0));
     const back = settle(both, T0 + 10 * 24 * 60 * MINUTE);
@@ -130,6 +155,7 @@ describe('going to seed: the head', () => {
   });
 
   it("#191: another head isn't a crop: with 0 🪙 and no seeds, a ready 🌻 and 🫛 can't both go to seed", () => {
+    onTestFinished(withClover());
     const both = readyAt(ripe(broke(honeyed()), T0), 0, 'peas');
     const one = ok(goToSeed(both, P, T0));
     expect(goToSeed(one, 0, T0)).toEqual({ ok: false, error: 'Sell this one so you can buy seeds' });

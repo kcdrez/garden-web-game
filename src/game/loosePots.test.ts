@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { PLANTS, RESEARCH } from './content';
 import { pickUpPot, setDownPot } from './loosePots';
 import { plantHerb } from './pots';
 import { startResearch } from './research';
 import { settle } from './settle';
-import { T0, herbal, ok } from './testing';
+import { T0, herbal, ok, withHerbs } from './testing';
+
+// Herbs are off for B (D167); these tests cover them, so turn them on.
+beforeEach(withHerbs);
 
 const C = 6;
 

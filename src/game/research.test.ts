@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { PLANTS, RESEARCH, RESEARCH_IDS, WELL_BATCHES, researchName } from './content';
 import { researchStatus, startResearch } from './research';
 import { newGame, type GameState } from './state';
-import { T0, ok } from './testing';
+import { T0, ok, withHerbs } from './testing';
 import { waterAt } from './well';
 import { settle } from './settle';
 
@@ -17,6 +17,7 @@ describe('research', () => {
   };
 
   it('costs honey (and notes), takes time, one at a time, and goes level by level', () => {
+    onTestFinished(withHerbs());
     const s0 = honeyed(newGame(T0));
     expect(startResearch({ ...s0, hive: newGame(T0).hive }, 'busyWings1', T0).ok).toBe(false); // no beehive: Almanac closed
     expect(startResearch(s0, 'busyWings2', T0).ok).toBe(false); // needs Busy wings 1

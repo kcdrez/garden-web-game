@@ -1,7 +1,7 @@
 // Seeds: which can be bought, buying them, taking one from your bag, and returning one at full price.
 // Pure rules: `now` comes in as an argument.
 
-import { PLANTS, WELL_LEVELS, relativeParent, researchName, type PlantId, type ResearchId } from './content';
+import { PLANTS, WELL_LEVELS, kindOffered, relativeParent, researchName, type PlantId, type ResearchId } from './content';
 import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
@@ -9,9 +9,10 @@ import { HELD_BY_TUTORIAL, tutorialHoldsSeed } from './tutorial';
 
 /**
  * Can this seed be bought yet? A kind learned by going to seed always can (D76); a starting seed waits for the
- * tutorial's end unless it's one of its three (D62).
+ * tutorial's end unless it's one of its three (D62). A kind that's off (herbs, D167) never can.
  */
 export function seedUnlocked(s: GameState, id: PlantId): boolean {
+  if (!kindOffered(PLANTS[id].kind)) return false;
   if (s.relatives.includes(id)) return true;
   const u = PLANTS[id].unlock;
   if (u === 'start') return !tutorialHoldsSeed(s, id);
