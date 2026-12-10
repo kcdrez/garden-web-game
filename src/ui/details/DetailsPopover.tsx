@@ -1,6 +1,7 @@
 import * as Popover from '@radix-ui/react-popover';
 import type { ReactElement, ReactNode } from 'react';
 import { useMediaQuery } from '../common/useMediaQuery';
+import { DetailsPointer } from './DetailsPointer';
 
 /** Phones: no room beside a tile, so details open under it (the bottom sheet comes after test 1). */
 const PHONE = '(max-width: 760px)';
@@ -45,7 +46,7 @@ export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', ch
           sideOffset={phone ? 8 : 16} alignOffset={phone ? 0 : -30}
           collisionPadding={8} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost}>
           {children}
-          <Popover.Arrow asChild width={18} height={9}><span className="details-pointer" /></Popover.Arrow>
+          <DetailsPointer />
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

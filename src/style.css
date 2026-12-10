@@ -409,11 +409,17 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 @keyframes pop-in { from { opacity: 0; transform: var(--pop-from); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .details-pop[data-state='open'] { animation-name: fade-in; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-/* The pointer: a paper diamond with an ink edge, over the popover's own edge. */
-.details-pointer {
-  display: block; position: relative; top: -9px; width: 18px; height: 18px; transform: rotate(45deg);
-  background: var(--color-bg); border-right: var(--outline); border-bottom: var(--outline);
-}
+/*
+ * The pointer (#47): the outline runs on along its two sides, and its face is the colour of the part
+ * it opens from: the header on the top edge (phone, under the tile), paper elsewhere.
+ */
+.details-pointer { overflow: visible; }
+.details-pointer-ink { fill: var(--color-outline); }
+.details-pointer-face { fill: var(--pointer-face, var(--color-bg)); }
+.details-pop[data-side='bottom'] { --pointer-face: var(--color-surface); }
+.details-pop[data-side='bottom']:has(.details-head.friend) { --pointer-face: var(--color-friend-soft); }
+/* Above the tile, the pointer sits on the lift too. */
+.details-pop[data-side='top'] .details-pointer { filter: drop-shadow(var(--lift)); }
 .details-head {
   display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-5) 10px 14px;
   border-radius: 18px 18px 0 0; border-bottom: 1.5px solid var(--color-border); background: var(--color-surface);
