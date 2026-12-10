@@ -20,8 +20,12 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
   - 2. Developer: P2 watering (💧 Water and the Care box after the first gift; 5 → 2 💧 only if the game designer agrees).
   - 3. Developer: the voice bubble (`VoiceLine`, two beats on naming) with the 13 essential lines plus the softer napping line.
   - 4. Developer: the voice toast for putting down roots. Then UI designer spot-checks, PM signs off, tester.
+- #89 Herb pots, M3 lite (KC, 2026-12-09; [D52](open-questions.md)). Medium. After speaking plants. UI designer specs the loose-pot spot by the bed and the pick up / set down controls first; developer builds: the builder makes pots, pick up / set down replaces Move and Remove (no refunds), the ladder counts owned pots, the free first pot arrives with Herbs 1 already built, prices 150 → 300 → 500 → 800 → 1,200 🪙 (cap placeholder, [#39](open-questions.md)), times 5 → 15 → 30 min. [Proposal](proposals/2026-12-11-pot-time.md) · [Sim](sim/2026-12-11-pot-ladder.md)
+- #38 Coins meaningful past two weeks (KC, 2026-12-09; [D53](open-questions.md)). In progress: game designer proposes price changes to existing sinks, simulator tests them; no new mechanic unless numbers fail. [#38](open-questions.md)
+- #32 Strawberry fix S1 (a drink per berry) + hive 95 🪙 (KC delegated, 2026-12-09; [D54](open-questions.md)). In progress: simulator checking; developer builds if the sim supports it, otherwise back to KC. [Proposal](proposals/2026-12-11-first-hour-crops.md)
+- ~~#32 First-hour option A numbers: onion 14 💧, lettuce sells 7, carrot sells 20.~~ Built (52134b9). [D55](open-questions.md)
 - ~~#36 Is watering worth its water? Simulator.~~ Done: 5 → 2 💧, pending the game designer's agreement ([D50](open-questions.md)).
-- #49 Early crops go obsolete in ~15 min: the first-hour stage of the D27 crop-mix review, run now (KC, 2026-12-11). Simulator, then game designer if numbers can't fix it. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [#32](open-questions.md)
+- ~~#49 Early crops go obsolete in ~15 min: the first-hour stage of the D27 crop-mix review, run now (KC, 2026-12-11). Simulator, then game designer if numbers can't fix it.~~ Option A built (D55); the strawberry part continues as #32 above (D54). [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [#32](open-questions.md)
 - #42 Desktop fit, option B with the softening list (KC, 2026-12-11; D47). Big. UI designer writes it into style guide §7 and theme.css; developer builds after the #36 words. Desktop only; phone must not change. [Doc](ui/2026-12-11-desktop-fit.md) · [D47](open-questions.md)
 
 ## Next session
@@ -43,7 +47,6 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #71 A free builder chip opens a short list of what the builder can do (Well, Hive, a 🪨 plot), each a link; writing rule: don't name the gesture (KC confirmed). UI designer, developer. [D45](open-questions.md)
 - Polish batch additions from KC batch 9 (herb pots): #88 a hover tip says what a thing is, the callout says why the tap failed, and the tip hides while its callout shows (the pot corner's tip stacked on its callout; bug); #90 + #91 pots answer like the bed: growing/full pots open a details popover, an empty pot with no herb picked picks one and opens the Herbs tab, the strip under the garden goes ([D48](open-questions.md)); #92 the herb seed card drops "pot −50 🪙" (planting never charges it) for a need line when there's no empty pot ([D49](open-questions.md); bug). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - #93 The coins need line names only harvests: one line at 390, at most two sources (e.g. harvests and gifts), never seed refunds. UI designer (words), developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
-- #89 Should placing an herb pot take the builder's time? Game designer, 2–3 options, then KC; pots stay instant until then. [#37](open-questions.md)
 
 ## Stretch
 - Speaking plants option B: they speak in the garden (bubble over the tile, fade timer, one-speaker queue). KC loves it; back when KC has played A and voices go unheard behind a tap, starting with one greeting per visit. [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)

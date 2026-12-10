@@ -6,6 +6,17 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**Latest (2026-12-09, KC's calls on pots, coins and fruit)**
+- **Built:** first-hour option A numbers (D55, 52134b9): onion 14 💧, lettuce sells 7, carrot 20.
+- **First next (Now, in order):** finish speaking plants option A (D50); then the pots build, M3
+  lite (D52): the builder makes pots, loose pots wait by the bed, pick up / set down, the free
+  first pot with Herbs 1, prices 150 → 1,200 🪙 (cap is a placeholder, #39), times 5 → 15 → 30 min.
+  The developer builds; the UI designer specs the loose-pot spot first.
+- **In progress:** the strawberry sim (D54: S1, a drink per berry, and the hive at 95 🪙; builds
+  without another KC call if the sim supports it) and the mid-game coins question (D53, #38:
+  designer proposes sink prices, simulator tests them; numbers first).
+- **Waiting on KC's feel from play:** speaking plants A and the free pot, once built.
+
 **Where things stand**
 - **B+ playable test 1** (`design/plans/2026-12-09-bplus-playable-test.md`): every build step is
   done (0–6, plus the Undo toast). 186 tests pass. **Save version 20** (fresh start). Phone
@@ -597,6 +608,52 @@ batch (Next session); pots stay instant until #37 is decided.
   Where the two proposals' strings differ (keep subline, Grown row, the keep toast), the UI
   designer's measured versions win. Rejected: B now (medium, and its costs land on the phone, where
   KC plays); a cut-down B without a queue (two plants grown overnight would talk over each other).
+- **D52: herb pots are built by the 👷 builder and carried by you: M3 lite (KC decision,
+  2026-12-09; question #37, KC feedback #89).** KC approved the game designer's best fit after the
+  pot-ladder sim. **(1) M3 lite:** building is unchanged (tap a ＋ corner → details → 👷 job → the
+  builder makes the pot at that corner). A spot by the bed holds loose pots: the Herbs 1 gift and
+  any pot you pick up. Setting one down on an open corner is instant and free, with Undo. **Pick
+  up / set down replaces Move and Remove;** no refunds (you never lose a pot). A herb in a pot you
+  pick up is dug up first (today's rule); a herb that moves with its pot settles in. **(2) The
+  ladder counts pots you own** (placed or loose), so picking up and rebuilding can't game it.
+  **(3) The free first pot arrives with Herbs 1, already built** (it skips the builder; the sim
+  showed it cuts the wait for the first basil from 7–13 h, or about a week for players who build
+  first, to about 1 h). **(4) Prices match the 🪨 plot ladder:** pots 2–6 cost 150 → 300 → 500 →
+  800 → 1,200 🪙, capped at 1,200 `[PLACEHOLDER: cap, the 12 h plot price; see #39]`. **(5) Times**
+  5 → 15 → 30 min, then 30 min for every later pot. Being built now. Rejected: A, a pot bought
+  like a seed (the instant exception KC flagged); C, pots only from research (bold; loses the coin
+  choice); M1, Move and Remove with a refund ladder (the free pot would become a free instant
+  button, the exception again, and M3's waiting spot is needed for the free pot anyway); M2, the
+  builder moves pots too (brings back the locked door, no Undo); ladder (a) 50 → 300 (a nod, not a
+  choice, for everyone but actives' first days); price by share of income (player math, a passive
+  rule). Known weak spot: for casual and regular players no pot price is a coin choice in weeks
+  2–4; that's the coin pile-up, question #38, not a pot problem.
+  [Proposal](proposals/2026-12-11-pot-time.md) · [sim](sim/2026-12-11-pot-ladder.md).
+- **D53: coins stay meaningful well past two weeks; numbers first (KC decision, 2026-12-09;
+  direction, question #38).** KC: "2 weeks is way too short." Today casual and regular players
+  finish every plot and Well level by days 12–16, then pile up 12k–30k 🪙 at about 6k a day
+  ([sim](sim/2026-12-11-pot-ladder.md)). KISS: the game designer proposes price changes to the
+  **existing** sinks (plots, Well levels, pots, seeds, the Hive), and the simulator tests them,
+  before any new mechanic is proposed. In progress. Rejected for now: a new coin sink or mechanic
+  first (only if the numbers can't do it).
+- **D54: the strawberry fix is delegated: S1 and the hive at 95 🪙 if the sim supports them (KC
+  decision, 2026-12-09; question #32).** KC: "if the designer and/or sim say so." **S1:** a fruit
+  plant needs a drink of water before each new berry (one rule for every fruit, since all six use
+  `fruit()`); hive price 100 → 95 🪙 (90 if another policy lands just short). The simulator is
+  checking the designer's three questions (drink 6 or 5 💧; regrow 15 or 5 min with a drink; seed
+  34 and the priciest-seed policy reaching the hive on time). If the sim supports it, the developer
+  builds it with no further KC call; the PM records the numbers as a follow-up here. If it doesn't,
+  it comes back to KC. Rejected (by the sim): regrow 5 → 15 min / 1 h, seed 68 → 100, lower pick
+  prices (the strawberry stays 2–4× until a pick sells for ~12 🪙, gutted); S2, the berry bed (the
+  designer drops it); S3, one of each fruit for life (kept in mind for the D29 slice, not a balance
+  fix). [Proposal](proposals/2026-12-11-first-hour-crops.md) ·
+  [sim](sim/2026-12-11-first-hour-option-a.md).
+- **D55: first-hour option A numbers (KC decision, 2026-12-09; question #32, KC feedback #49).**
+  Onion 10 → 14 💧, lettuce sells 6 → 7, carrot sells 18 → 20. Every rung gets played and nothing
+  dies (sim re-check). **Built** (52134b9). Rejected: B, the first hour runs on plots (bold); C,
+  early crops as the roots of lines (already planned under D29, not a first-hour fix); the light
+  1.4× per 💧 variant (a solved pick in every row; belongs to the crop-mix review's later stages).
+  [Proposal](proposals/2026-12-11-first-hour-crops.md) · [sim](sim/2026-12-11-first-hour-option-a.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -830,6 +887,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     review as a new "first hour" stage ([brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
     Open for KC: is a ladder where early crops retire acceptable in the first hour, as long as they
     come back as a choice later (friends, line seeds, notes)?
+    **Partly answered (KC, 2026-12-09):** option A's numbers are built (D55); the strawberry fix S1
+    and the hive at 95 🪙 are delegated to the designer and sim (D54), sim running.
 33. **The Almanac's lock line should be the same from the start (KC feedback #62, 2026-12-11), for
     the game designer and UI designer together.** Bug: before the hive unlocks, the Almanac shows the
     Hive's condition (first 🎃 harvest), then switches to its own (Hive built). PM lean: each place
@@ -882,8 +941,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     open: the keep button (KC isn't sure about "friend" language in the game at all, so neither K1
     nor K2 yet); the first meeting (KC likes the bold **V2**, the friend speaks, but wants mocks
     first, UI designer); and whether watering is worth its water (simulator).
-37. **Should placing an herb pot take time? (KC feedback #89, 2026-12-11), game designer, then KC.**
-    Today a pot is 50 🪙, instant, no builder, and Undo takes it back (`placePot`,
+37. ~~**Should placing an herb pot take time? (KC feedback #89, 2026-12-11), game designer, then KC.**~~
+    → decided, see D52 (KC, 2026-12-09: M3 lite, plot-ladder prices, free first pot). Originally: Today a pot is 50 🪙, instant, no builder, and Undo takes it back (`placePot`,
     `src/game/pots.ts`). KC: it feels odd when nearly everything else that costs coins takes time.
     PM framing: seeds cost coins and are instant too; the line the game draws is **built things
     take the 👷 builder** (a 🪨 plot, the Well, the Hive), **bought things don't** (seeds). So: is a
@@ -894,3 +953,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     lose its Undo; D45's builder list grows to four lines; D46's 👷 would mark the pot button.
     **Game designer:** 2–3 options (instant as a bought item; a builder job; one bold), with the
     effect on herbs' early weakness (#26). Pots stay instant in the build until KC picks.
+38. **Coins stop mattering after two weeks (KC, 2026-12-09), game designer, then simulator.** KC:
+    "2 weeks is way too short." Casual and regular players finish every plot and Well level by days
+    12–16, then pile up 12k–30k 🪙 at about 6k a day ([sim](sim/2026-12-11-pot-ladder.md)). Direction
+    decided (D53): numbers first, price changes to existing sinks only, tested by the simulator before
+    any new mechanic. **Game designer:** price changes for existing sinks (plots, Well levels, pots,
+    seeds, the Hive), no nerfs to what players already own (D27). **Simulator:** do coins stay a
+    choice for casual, regular and active players into weeks 3–4+? In progress. Open for KC after
+    the sim: how long coins should stay meaningful (a target day), if numbers alone can't hold it.
+39. **Pot price cap (2026-12-09).** D52 caps pots at 1,200 🪙 `[PLACEHOLDER: the 12 h 🪨 plot price,
+    chosen to match the plot ladder; not tested exactly, the sim ran 50 → 300 and a steeper ladder]`.
+    Revisit with #38's sink prices; one sim run can confirm when active players buy each pot.
