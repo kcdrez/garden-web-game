@@ -1206,7 +1206,7 @@ button.tab:focus-visible { box-shadow: var(--focus-ring); }
 /* Not open yet (the rail's "later"): a dashed, grey disc; it still opens, to its lock line. */
 .tab.later .tab-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
 .tab-badge {
-  position: absolute; top: 0; left: calc(50% + 6px); height: var(--tab-badge-h); padding: 0 var(--space-3);
+  position: absolute; top: calc(var(--space-5) * -1); right: max(0px, calc(50% - 32px)); height: var(--tab-badge-h); padding: 0 var(--space-3);
   display: inline-flex; align-items: center; white-space: nowrap;
   border: var(--border-hair); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-text);
   font: 800 var(--text-xs)/1 var(--font-ui); font-variant-numeric: var(--font-num);
@@ -1216,7 +1216,7 @@ button.tab:focus-visible { box-shadow: var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .tab.opening { animation-timing-function: step-end; } }
 /* The raised Garden button (home): its disc rises above the bar; the whole slot is the target. */
 button.tab.home {
-  flex: 0 0 var(--tab-home-slot); margin-top: calc(var(--tab-home-rise) * -1); justify-content: flex-end; padding-bottom: var(--space-2);
+  flex: 0 0 var(--tab-home-slot); margin-top: calc(var(--tab-home-rise) * -1); justify-content: flex-end; padding-bottom: 0;
 }
 .tab.home .tab-icon {
   width: var(--tab-home); height: var(--tab-home); font-size: var(--tab-home-glyph);
@@ -1225,7 +1225,7 @@ button.tab.home {
 /* Current = pressed in: the disc drops by the press depth and loses its lift (shape, not only colour). */
 .tab.home[aria-current='page'] { color: var(--color-text); }
 .tab.home[aria-current='page'] .tab-icon { background: var(--color-primary-soft); box-shadow: none; transform: translateY(var(--press-depth)); }
-.tab.home .tab-badge { top: calc(var(--tab-home-rise) * -1 + var(--space-1)); left: calc(50% + 14px); }
+.tab.home .tab-badge { top: calc(var(--tab-home-rise) * -1 + var(--space-1)); left: calc(50% + 14px); right: auto; }
 /* Its focus ring is round, on the disc. */
 button.tab.home:focus-visible { box-shadow: none; }
 button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }

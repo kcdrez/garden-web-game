@@ -35,7 +35,8 @@ a sixth room (`More`, future): [more](mockups/tabs-final-more-390.png)
   `--tabbar-h` (64) + `env(safe-area-inset-bottom)`, which needs `viewport-fit=cover` in `index.html`'s viewport meta.
   Background `--color-surface`, top edge `--outline`, horizontal padding `--space-2`.
 - **Five slots, always. It never scrolls sideways** and never adds a sixth slot (see "A sixth room").
-- **A side tab** (`button.tab`, `flex: 1`, about 70px at 360 and 78 at 390, 56px tall inside the bar, so ≥ 44×44): the
+- **A side tab** (`button.tab`, `flex: 1`, margin `--space-2` `--space-1`: 64px wide at 360, 72 at 390, 120 on tablet, and
+  54px tall inside the bar, so ≥ 44×44): the
   `--tab-icon` 36px tinted disc (`.tint-well`, `-bees`, `-research`, `-mothers`, the rail's tints) with a `--border-hair`
   ink edge, glyph `--tab-icon-glyph` 22; under it the name, `--text-xs` 800, `--color-text-muted`.
   - **Current:** `--color-primary-soft` background, `--outline` edge, `--radius-lg`, `--lift-sm`, name in `--color-text`,
@@ -48,8 +49,9 @@ a sixth room (`More`, future): [more](mockups/tabs-final-more-390.png)
   - Slot `--tab-home-slot` (76px) wide. The disc is `--tab-home` 60px, glyph 🌼 at `--tab-home-glyph` 32, `--outline`
     and `--lift`, and it rises `--tab-home-rise` (16px) above the bar's top edge. The label "Garden" sits under it, inside
     the bar.
-  - **Tap target:** the whole slot, 76 wide by 80 tall (the bar plus the rise), which is above 44×44. The part of the
-    disc above the bar is part of the button.
+  - **Tap target:** the whole slot, 76 wide by 74 tall (the bar's 54 plus the rise, plus the side tabs' bottom margin),
+    which is above 44×44. The part of the disc above the bar is part of the button. Its padding-bottom is 0, so the
+    "Garden" label sits on the same baseline as the side tabs' names.
   - **Away** (another room open): `--color-accent-soft` fill, raised with `--lift`, muted label.
   - **Current:** **pressed in**. The disc drops by `--press-depth` and loses its lift, the fill becomes
     `--color-primary-soft`, the label goes to `--color-text` 800, and it gets `aria-current="page"`. Current is shown by
@@ -61,7 +63,10 @@ a sixth room (`More`, future): [more](mockups/tabs-final-more-390.png)
     `env(safe-area-inset-bottom)`. Pages pad their bottom by `--tabbar-h + --tab-home-rise + safe area`, so nothing ends
     under the disc. Toasts, callouts and the dev widget clear the same height.
 - **Badges** (`.tab-badge`): `--tab-badge-h` 20px, `--color-accent` fill, `--border-hair` ink, `--radius-pill`,
-  `--text-xs` 800 tabular text, overlapping the disc's top-right. Text only: `✓ N` or `New`, never an emoji (the
+  `--text-xs` 800 tabular text, padding `0 --space-3`. **Position (side tabs):** astride the bar's top edge, its right
+  edge 32px right of the tab's centre, growing leftwards: `top: calc(var(--space-5) * -1)`, `left: auto`,
+  `right: max(0px, calc(50% - 32px))`. So it never covers the glyph, never crosses into the next tab, and `✓ 12` still fits
+  in the Meadow corner at 360 (the right edge clamps to the tab). Text only: `✓ N` or `New`, never an emoji (the
   builder-badge exception to the 20px inline-icon rule). Badges only for things **ready for you**:
   | Tab | Badge | Source | Screen reader (added to the tab's name) |
   |---|---|---|---|
@@ -136,7 +141,7 @@ Hidden to get there: the other rooms' status lines (in their rooms) and the bed 
 stands in).
 
 ### Accessibility
-- Tabs are ≥ 70×56, and the Garden slot is 76×80.
+- Side tabs are ≥ 64×54, and the Garden slot is 76×74.
 - Contrast: muted name on surface 6.2:1; badge text on accent 8.5:1; current name (text) on primary-soft ≥ 12:1; the
   ink edges are the UI shapes.
 - Current is never colour alone: the sticker on side tabs, pressed-in on Garden, and `aria-current` on both.
