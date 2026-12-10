@@ -2,7 +2,7 @@
 // each cost with a minus, and a "Get" line with what comes back and when. An herb adds "Helps".
 
 import type { PersonalityId, PlantDef } from '../../game/content';
-import { keepingOpenFor } from '../../game/friends';
+import { keepingLockedFor, keepingOpenFor } from '../../game/friends';
 import { notesValue } from '../../game/harvest';
 import { isFlower } from '../../game/hive';
 import { lineGrowMs, lineSellPrice } from '../../game/lineBonus';
@@ -14,6 +14,7 @@ import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
 import type { LinkedText } from '../common/links';
 import { formatDuration, herbText } from '../format';
+import { CARD_KEEP_LOCK_WORDS } from '../friends/keepLock';
 import { linePerkText, seedlingPerkText, type CoinWord } from '../friends/labels';
 import { needLine, needWords, potNeedLine, potNeedWords } from './needLines';
 import { seedSourceText, seedSourceWords } from './signLabels';
@@ -39,6 +40,8 @@ export type Recipe = {
   source?: LinkedText;
   /** A kind that can be kept, once keeping is open (#137, D103): the card's last line, after the drawn keep heart. */
   keepNote?: string;
+  /** A keepable kind while keeping is locked (j1): the card's last line says which levels open it (the view links them). */
+  keepLocked?: true;
   /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
   needs: LinkedText[];
   /** The whole card as one sentence, for screen readers. */
@@ -66,14 +69,14 @@ export function spokenDuration(ms: number): string {
 const everyText = (ms: number) => `every ${formatDuration(ms)}`;
 
 /** The seed: one you own (`−1 🫜 seed`, D122), or its price (`−2 🪙`, dashed warning when you can't pay, D36). */
-function seedPart(def: PlantDef, owned: number, coinsShort: boolean): { sticker: Sticker; words: string } {
+export function seedPart(def: PlantDef, owned: number, coinsShort: boolean): { sticker: Sticker; words: string } {
   if (owned > 0) return { sticker: { kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text: 'seed' }, words: `uses 1 of your ${def.name.toLowerCase()} seeds` };
   const kind = coinsShort ? 'short' : 'cost';
   return { sticker: { kind, icon: '🪙', lead: `${MINUS}${def.seedPrice}` }, words: `costs ${plural(def.seedPrice, 'Coin')}` };
 }
 
 /** Its water; dashed warning when you're short or the well can't hold it (the need line says which, D36). */
-function waterPart(def: PlantDef, have: number, capacity: number): { sticker: Sticker; words: string } {
+export function waterPart(def: PlantDef, have: number, capacity: number): { sticker: Sticker; words: string } {
   const cost = def.waterCost;
   const base = { icon: '💧', lead: `${MINUS}${cost}` };
   // Short: the dashed chip alone (the water pill shows what you have; KC 2026-12-10). A well too
@@ -109,7 +112,7 @@ function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words:
 const orList = (items: string[]) => items.join(' or ');
 
 /** What comes back and when; a line's personality changes the numbers, plain (its perk note says why). Notes once open (#119). */
-function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
+export function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
   const coins = lineSellPrice(def.id, personality);
   const growMs = lineGrowMs(def.id, personality);
   const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}` }];
@@ -130,7 +133,7 @@ function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
 }
 
 /** A fruit's repick (S1): `−5 💧 → 🪙 47 in 15m`, after each pick, and what that means (#148). No math: one drink, one pick. */
-function againPart(def: PlantDef): { row: RecipeRow & { note: string }; words: string } | undefined {
+export function againPart(def: PlantDef): { row: RecipeRow & { note: string }; words: string } | undefined {
   if (!def.drinkWater || !def.regrowMs) return undefined;
   const stickers: Sticker[] = [
     { kind: 'cost', icon: '💧', lead: `${MINUS}${def.drinkWater}` },
@@ -154,9 +157,15 @@ function sourcePart(s: GameState, def: PlantDef, line?: LineInfo): { text?: Link
   return text ? { text, words: ` ${seedSourceWords(s, def.id)}.` } : { words: '' };
 }
 
-/** A kind that can be kept, once keeping is open (#137, D103): its note, and the sentence's words for it. */
-const keepPart = (s: GameState, def: PlantDef): { note?: string; words: string } =>
-  keepingOpenFor(s, def.id) ? { note: KEEP_NOTE, words: ` ${KEEP_NOTE}.` } : { words: '' };
+/**
+ * A kind that can be kept: once keeping is open its note (#137, D103), before that which levels open it (j1); and the
+ * sentence's words for it.
+ */
+function keepPart(s: GameState, def: PlantDef): { note?: string; locked?: true; words: string } {
+  if (keepingOpenFor(s, def.id)) return { note: KEEP_NOTE, words: ` ${KEEP_NOTE}.` };
+  return keepingLockedFor(s, def.id) ? { locked: true, words: ` ${CARD_KEEP_LOCK_WORDS}` } : { words: '' };
+}
+
 /** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs an empty pot (D49). */
 export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: LineInfo): Recipe {
   const w = waterAt(s, now);
@@ -176,7 +185,7 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words + perk.words + source.words + keep.words;
   const plant = { stickers: [seed.sticker, water.sticker] };
   const needLines = [...needs.lines, ...pot.lines];
-  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needLines, perkNote: perk.note, source: source.text, keepNote: keep.note, sentence };
+  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needLines, perkNote: perk.note, source: source.text, keepNote: keep.note, keepLocked: keep.locked, sentence };
 }
 
 /** A line seed card's title: `Pip's pumpkin`. */

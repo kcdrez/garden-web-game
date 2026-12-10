@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { count, giveCoins, jump, learn, skip } from './helpers';
+import { count, giveCoins, jump, learn, plant, skip, tapReady } from './helpers';
 
 // The Almanac shelf (shelf spec, S1–S3; no Herbs book, D167), studying with honey and notes, and the first friend.
 
@@ -61,4 +61,21 @@ test('first friend: keep a ready radish, name them, and they stay after a reload
   await expect(friend).toBeVisible();
   await page.reload();
   await expect(friend).toBeVisible();
+});
+
+test('before keeping opens, the first radish sold says which levels open it, once a session (j1)', async ({ page }) => {
+  await page.goto('/');
+  await jump(page, 'afterTutorial');
+  const toast = page.locator('li.toast');
+  const sellRadish = async () => {
+    await plant(page, 'Radish');
+    await skip(page, '10s');
+    await tapReady(page);
+  };
+  await sellRadish();
+  await expect(toast).toContainText('To keep one, learn');
+  await expect(toast).toContainText('Soil 1 or');
+  await sellRadish();
+  await expect(toast).toContainText('+');
+  await expect(toast).not.toContainText('To keep one');
 });

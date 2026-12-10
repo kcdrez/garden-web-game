@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FRIENDS } from './content';
-import { canBefriend, canBeKept, friendsUnlocked, keepingOpenFor, friendStage, letItStay, renameFriend, showsKeepHeart, suggestName } from './friends';
+import { canBefriend, canBeKept, friendsUnlocked, keepingLockedFor, keepingOpenFor, friendStage, letItStay, renameFriend, showsKeepHeart, suggestName } from './friends';
 import { COLOUR, GIFT_MS, P, PACE, RADISH_GROWN_MS, RADISH_READY_MS, T0, ok, seq, withFriend, withReady } from './testing';
 import { harvest } from './harvest';
 import { removePlant } from './plots';
@@ -26,6 +26,13 @@ describe('let it stay', () => {
     expect(keepingOpenFor(closed, 'radish')).toBe(false);
     expect(keepingOpenFor(open, 'radish')).toBe(true);
     expect(keepingOpenFor(open, 'carrot')).toBe(false);
+  });
+
+  it('a keepable kind is locked until keeping opens, so its words can say what opens it (j1); other kinds never are', () => {
+    const closed = withReady('radish', false).s;
+    expect(keepingLockedFor(closed, 'radish')).toBe(true);
+    expect(keepingLockedFor(closed, 'carrot')).toBe(false);
+    expect(keepingLockedFor(withReady('radish', true).s, 'radish')).toBe(false);
   });
 
   it('a ready keepable tile wears the keep heart until the first plant is kept (D151 item 1b)', () => {

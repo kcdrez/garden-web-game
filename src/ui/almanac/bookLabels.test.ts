@@ -59,9 +59,17 @@ describe('the rows inside an open book (spec §4)', () => {
 
   it('a chapter: one row, its next level, with the full unlock as the result line', () => {
     expect(bookRows(learned(['soil1']), 'soil')).toEqual([
-      { key: 'soil2', id: 'soil2', title: 'Soil 2', level: null, result: { lead: '🌱 Bigger garden: plots 7–12 · Going to seed' } },
+      { key: 'soil2', id: 'soil2', title: 'Soil 2', level: null, result: { lead: '🌱 Bigger garden: plots 7–12 · Going to seed' }, seeds: [], alsoKeep: false },
     ]);
     expect(bookRows(learned(['water1', 'water2', 'water3', 'water4', 'water5']), 'water')).toEqual([]);
+  });
+
+  it('a level that opens a seed shows its seed card lines (j2); Soil 1 and Water 1 also open keeping until one is learned (j1)', () => {
+    const [soil1] = bookRows(fresh, 'soil');
+    expect(soil1.seeds!.map((seed) => seed.name)).toEqual(['🌽 Corn']);
+    expect(soil1.alsoKeep).toBe(true);
+    expect(bookRows(fresh, 'water')[0].alsoKeep).toBe(true);
+    expect(bookRows(learned(['soil1']), 'water')[0].alsoKeep).toBe(false);
   });
 
   it('the learned footer: chapter books once a level is learned; never 🐝 Bees', () => {

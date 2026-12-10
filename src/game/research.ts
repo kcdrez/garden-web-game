@@ -22,11 +22,14 @@ export const knobLevel = (s: GameState, knob: KnobId): number => s.research.done
  */
 export const almanacOpen = (s: GameState) => s.hive.built;
 
+/** The levels that open 📖 Notes (and keeping a plant, which opens with them): either one. */
+export const NOTES_LEVELS: ResearchId[] = ['soil1', 'water1'];
+
 /**
  * 📖 Notes open with the first page that asks for them: once a 🌱 Soil or 💧 Water level is
  * learned (R16 N1, KC 2026-12-10). Until then a harvest can't go to notes.
  */
-export const notesOpen = (s: GameState) => hasResearched(s, 'soil1') || hasResearched(s, 'water1');
+export const notesOpen = (s: GameState) => NOTES_LEVELS.some((id) => hasResearched(s, id));
 export const NOTES_LOCKED = 'Notes open once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac';
 
 export function researchDoneAt(state: GameState): number | null {

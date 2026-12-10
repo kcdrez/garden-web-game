@@ -21,10 +21,11 @@ export const emptyTagText = (chivesWater: number | null): string | null => (chiv
 
 /**
  * An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 Water`. While the
- * unlock sign is on, plain soil whose tap turns the sign off: `Empty plot, back to your seeds` (D173 item 2, phase 4 P2).
+ * unlock sign is on, plain soil whose tap turns the sign off: `Empty plot, back to your seeds` (D173 item 2, phase 4 P2),
+ * with `, chives help here` when the chives badge shows (Arthur's P2 call).
  */
 export function emptyPlotLabel(def: PlantDef, chivesWater: number | null, signOn = false): string | undefined {
-  if (signOn) return 'Empty plot, back to your seeds';
+  if (signOn) return `Empty plot${chivesWater === null ? '' : ', chives help here'}, back to your seeds`;
   if (def.kind === 'herb') return undefined;
   return `Plant ${def.name.toLowerCase()}${chivesWater === null ? '' : `, ${chivesWater} Water`}`;
 }
@@ -73,13 +74,16 @@ export const gainText = (amount: number, use: HarvestUse): string => `+${amount}
 
 const USE_EMOJI: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', notes: '📖' };
 
+/** A take button's subline: what it gives (`+4 🪙`); the Hive's says the honey comes later, no number (D175 item 5, H1). */
+export const takeSubline = (amount: number, use: HarvestUse): string => (use === 'bees' ? 'Honey later' : gainText(amount, use));
+
 /** Where a harvest goes, by its place's name (D44: the Hive, as everywhere else); no icon, the gain under it carries the unit (D59). */
 export const TAKE_LABEL: Record<HarvestUse, string> = { sell: 'Sell', bees: 'Hive', notes: 'Notes' };
 
 /** The one guide line when a plot first has a new choice; the New pill goes before it (#77, D44). No links: you're mid-harvest. */
 const NEW_CHOICE_LINE: Record<Exclude<HarvestChoice, 'seed'>, string> = {
   sell: '',
-  bees: 'Flowers can go to the 🐝 Hive for 🍯 Honey.',
+  bees: 'Flowers can go to the 🐝 Hive. The bees make 🍯 Honey from them.',
   notes: 'Any harvest can now go to the Almanac as 📖 Notes, or be sold for 🪙 Coins.',
   stay: "Keep a plant instead of harvesting it. They'll get a name and bring gifts.",
 };
@@ -181,9 +185,9 @@ export const clearTileLabel = (cost: number, busy: boolean): string =>
 /** A held plot, read out: `Plot, opens when your first pumpkin comes in`. */
 export const HELD_PLOT_LABEL = `Plot, opens when your first ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in`;
 
-/** The ready flower's note before the Hive is built (D65): `This sunflower can wait in bloom until your [🐝 Hive] is built.` */
+/** The ready flower's note before the Hive is started (D65, D174): `This sunflower can wait in bloom until you start your [🐝 Hive].` */
 export const waitForHiveText = (def: PlantDef): LinkedText =>
-  withPlaceLink(`This ${def.name.toLowerCase()} can wait in bloom until your `, 'bees', ' is built.');
+  withPlaceLink(`This ${def.name.toLowerCase()} can wait in bloom until you start your `, 'bees', '.');
 
 /** A ready plot's words for screen readers when the bee rests on it (D65). */
 export const BEE_RESTING = 'A bee is resting on it.';

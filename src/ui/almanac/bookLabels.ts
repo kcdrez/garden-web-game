@@ -3,10 +3,11 @@
 import {
   CHAPTERS_WITH_MORE_LATER, KNOB_IDS, KNOBS, RESEARCH, RESEARCH_IDS, researchTitle, type ChapterId, type KnobId, type ResearchId,
 } from '../../game/content';
-import { hasResearched, knobLevel, type ResearchView } from '../../game/research';
+import { hasResearched, knobLevel, notesOpen, NOTES_LEVELS, type ResearchView } from '../../game/research';
 import type { GameState } from '../../game/state';
 import { formatShortDuration } from '../format';
 import { knobDoneLine, knobNextLine, type ResultLine } from './resultLines';
+import { levelSeedLines, type SeedLines } from './seedLines';
 
 /** A chapter's levels: how many are learned (🐝 Bees: both knobs added up), what they unlocked, and the next one. */
 export function chapterProgress(s: GameState, chapter: ChapterId) {
@@ -72,9 +73,12 @@ export const studiedProgress = (chapter: ChapterId, current: ResearchView['curre
 
 /**
  * One row inside an open book (spec §4): the level its button studies (`id`) as the title, and what it does. A knob
- * at its max has no `id`: its name, its level (`Lv 14`) and what it does now.
+ * at its max has no `id`: its name, its level (`Lv 14`) and what it does now. A level that opens seeds shows each one's
+ * lines instead of its result line (`seeds`, j2); Soil 1 and Water 1 say they open keeping too (`alsoKeep`, j1).
  */
-export interface StudyRowView { key: string; id: ResearchId | null; title: string; level: number | null; result: ResultLine }
+export interface StudyRowView {
+  key: string; id: ResearchId | null; title: string; level: number | null; result: ResultLine; seeds?: SeedLines[]; alsoKeep?: boolean;
+}
 
 function knobRow(s: GameState, knob: KnobId): StudyRowView {
   const level = knobLevel(s, knob);
@@ -83,12 +87,18 @@ function knobRow(s: GameState, knob: KnobId): StudyRowView {
   return { key: knob, id: next, title: researchTitle(next), level: null, result: knobNextLine(knob, level) };
 }
 
+/** A chapter's next level: what it opens (its seeds' lines, if any), and whether it opens keeping, until one such level is learned. */
+const levelRow = (s: GameState, id: ResearchId): StudyRowView => ({
+  key: id, id, title: researchTitle(id), level: null, result: { lead: RESEARCH[id].unlocks },
+  seeds: levelSeedLines(s, id), alsoKeep: NOTES_LEVELS.includes(id) && !notesOpen(s),
+});
+
 /** A book's rows: one per knob (🐝 Bees), else the chapter's next level; a finished chapter has none. */
 export function bookRows(s: GameState, chapter: ChapterId): StudyRowView[] {
   const knobs = chapterKnobs(chapter);
   if (knobs.length) return knobs.map((knob) => knobRow(s, knob));
   const { next } = chapterProgress(s, chapter);
-  return next ? [{ key: next, id: next, title: researchTitle(next), level: null, result: { lead: RESEARCH[next].unlocks } }] : [];
+  return next ? [levelRow(s, next)] : [];
 }
 
 /** A chapter book's footer once a level is learned: `Learned: 🌽 Corn · …`; null for 🐝 Bees (its rows carry the levels). */

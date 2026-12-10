@@ -7,16 +7,16 @@ import type { Block, Nudge } from '../callout/useNudge';
 import type { BuilderTarget } from '../common/builder';
 import type { LinkTarget } from '../common/links';
 import type { Resource } from '../header/labels';
-import type { ToastAnchor } from '../toastPlacement';
+import type { UndoAt } from '../toastPlacement';
 import type { Message } from '../useToast';
 import type { Place, Selection, UiState } from '../uiState';
 
 /**
  * Run a game rule now; on success keep (and save) the new state and toast `success`. `undoAt`: the
  * toast has ↩ Undo, which restores the state from before (instead of asking first, D31/#28), and
- * belongs to that plot or pot (on phones it sits there).
+ * belongs to that plot or pot (on phones it sits there), or sits at the bottom (`AT_BOTTOM`, planting).
  */
-export type Apply = (run: (g: GameState, t: number) => Result, success: Message, undoAt?: ToastAnchor) => boolean;
+export type Apply = (run: (g: GameState, t: number) => Result, success: Message, undoAt?: UndoAt) => boolean;
 
 /** What every action module works with. Rebuilt each render, so it's never stale. */
 export interface ActionContext {

@@ -33,7 +33,7 @@ function PlotTile({ bee, ...props }: TileProps & { bee: ReturnType<typeof useBee
   if (s.plots[index]?.friend) return <FriendTile {...props} />;
   switch (status.kind) {
     case 'empty':
-      return leaving ? <SeedLeavingTile index={index} leaving={leaving} /> : <EmptyPlot {...props} />;
+      return leaving ? <SeedLeavingTile index={index} leaving={leaving} /> : <EmptyPlot {...props} beeLeaving={bee.bee === 'leaving'} onBeeLeft={bee.left} />;
     case 'waiting':
       return <WaitingPlot {...props} />;
     case 'growing':

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
 import {
   clearTagText, clearTileLabel, digUpSubline, growingSubline, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, drinkTagText, emptyPlotLabel,
-  emptyTagText, HELD_PLOT_LABEL, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitForHiveText,
+  emptyTagText, HELD_PLOT_LABEL, takeSubline, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitForHiveText,
   waitingPlotLabel,
 } from './labels';
 import { plainText } from '../common/links';
@@ -12,9 +12,9 @@ describe('the tutorial in the garden (D64, D65)', () => {
     expect(HELD_PLOT_LABEL).toBe('Plot, opens when your first pumpkin comes in');
   });
 
-  it('a ready flower before the Hive can wait in bloom, with a link to the Hive', () => {
+  it('a ready flower before the Hive is started can wait in bloom, with a link to the Hive (D174)', () => {
     const note = waitForHiveText(PLANTS.sunflower);
-    expect(plainText(note)).toBe('This sunflower can wait in bloom until your 🐝 Hive is built.');
+    expect(plainText(note)).toBe('This sunflower can wait in bloom until you start your 🐝 Hive.');
     expect(note.link).toEqual({ to: 'place', place: 'bees' });
   });
 });
@@ -55,9 +55,16 @@ describe('empty plot tag (#43, D144: a pill holds a number and nothing else)', (
     expect(emptyPlotLabel(PLANTS.basil, null)).toBeUndefined();
   });
 
-  it('while the sign is on, plain soil that leads back to the seeds, whatever the pick (phase 4 P2)', () => {
+  it('while the sign is on, plain soil that leads back to the seeds, whatever the pick; chives beside it say so (phase 4 P2)', () => {
     expect(emptyPlotLabel(PLANTS.radish, null, true)).toBe('Empty plot, back to your seeds');
-    expect(emptyPlotLabel(PLANTS.carrot, 3, true)).toBe('Empty plot, back to your seeds');
+    expect(emptyPlotLabel(PLANTS.carrot, 3, true)).toBe('Empty plot, chives help here, back to your seeds');
+  });
+});
+
+describe('the flower’s Hive button (D175 item 5)', () => {
+  it('says the honey comes later, no icon and no number; other places keep their gain', () => {
+    expect(takeSubline(2, 'bees')).toBe('Honey later');
+    expect(takeSubline(4, 'sell')).toBe('+4 🪙');
   });
 });
 

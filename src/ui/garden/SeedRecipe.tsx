@@ -6,6 +6,8 @@ import type { Recipe, RecipeRow } from './recipe';
 import { RecipeSticker } from './RecipeSticker';
 import { IconText } from '../common/IconText';
 import { KeepMark } from './KeepMark';
+import { KeepLevelLinks } from '../friends/KeepLevelLinks';
+import { CARD_KEEP_LOCK } from '../friends/keepLock';
 
 /**
  * The selected seed's card (seed-card clarity B): "Plant" with each cost, "Get" with what comes
@@ -47,6 +49,7 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
         {recipe.perkNote && <LedgerNote text={recipe.perkNote} />}
         {recipe.source && <span className="ledger-note"><LinkedLine text={recipe.source} actions={actions} wordsHidden /></span>}
         {recipe.keepNote && <KeepNote text={recipe.keepNote} />}
+        {recipe.keepLocked && <KeepLockNote actions={actions} />}
       </div>
     </div>
   );
@@ -57,6 +60,13 @@ const LedgerNote = ({ text }: { text: string }) => <span className="ledger-note"
 
 /** The keep note (#137): the drawn keep heart, then the words (D103). Screen readers hear it in the sentence. */
 const KeepNote = ({ text }: { text: string }) => <span className="ledger-note" aria-hidden="true"><KeepMark size="inline" />{text}</span>;
+
+/** A keepable kind while keeping is locked (j1): `🔒 Can be kept once you learn [(🌱) Soil 1] or [(💧) Water 1]`, links reachable. */
+const KeepLockNote = ({ actions }: { actions: Pick<Actions, 'goTo'> }) => (
+  <span className="ledger-note" data-role="keep-lock">
+    <span aria-hidden="true"><IconText text={`🔒 ${CARD_KEEP_LOCK}`} /></span><KeepLevelLinks actions={actions} />
+  </span>
+);
 
 /** A fruit's "Regrow" row (S1, #113): `Regrow −5 💧 → 🪙 47 in 15m`, and its note `Plant once, pick again and again` (#148). */
 const AgainRow = ({ row }: { row: RecipeRow & { note: string } }) => (

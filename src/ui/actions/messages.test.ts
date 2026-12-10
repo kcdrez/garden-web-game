@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { giftMessage, guideMessage, lineSeedsMessage, petalMessage, rootsMessage, stayMessage, wakeMessage } from './messages';
+import {
+  boughtSeedText, giftMessage, guideMessage, keepHintMessage, lineSeedsMessage, ownSeedText, petalMessage, plantMessage, rootsMessage, stayMessage,
+  wakeMessage,
+} from './messages';
+
+describe('planting (j3) and the keep hint (j1)', () => {
+  it('planting says what it used, minus first: the seed (or its price), then the water', () => {
+    expect(plantMessage(boughtSeedText(24), 8)).toBe('−24 🪙 −8 💧');
+    expect(plantMessage(ownSeedText('🌻 seed'), 1)).toBe('−1 🌻 seed −1 💧');
+    expect(plantMessage(ownSeedText("🎃 Pip's seed"), 8)).toBe("−1 🎃 Pip's seed −8 💧");
+    expect(plantMessage(ownSeedText('seedling'), 8)).toBe('−1 seedling −8 💧');
+  });
+
+  it('a sale while keeping is locked names both levels that open it, drawn with their chapter marks', () => {
+    expect(keepHintMessage('+4 🪙')).toEqual({ text: '+4 🪙 · To keep one, learn', level: ['soil1', 'water1'] });
+  });
+});
 
 describe('Meadow toasts (D78, D79)', () => {
   it('waking says awake, never drink', () => {

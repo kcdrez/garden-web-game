@@ -50,6 +50,21 @@ test('radish: plant, wait, one tap sells for coins, and Undo is offered', async 
   await expect(page.locator('li.toast [data-action=undo]')).toBeVisible();
 });
 
+test('planting says what it used, at the bottom, and Undo gives the seed and water back (j3)', async ({ page }) => {
+  await freshGame(page);
+  const water = await count(page, 'Water');
+  await plant(page, 'Radish');
+  expect(await count(page, 'Coins')).toBe(0);
+  const toast = page.locator('li.toast');
+  await expect(toast).toContainText('−1 🪙 −1 💧');
+  // Not at the plot: the next plot in a replant run stays clear (Arthur's j3 placement).
+  await expect(page.locator('.toast-viewport[data-placed]')).toHaveCount(0);
+  await toast.locator('[data-action=undo]').click();
+  expect(await count(page, 'Coins')).toBe(1);
+  expect(await count(page, 'Water')).toBe(water);
+  await expect(plots(page).first()).not.toContainText('Radish');
+});
+
 test('the tutorial ends with the gardener, a sunflower, and the bloom opens the Hive', async ({ page }) => {
   await freshGame(page);
   await playTutorial(page);
@@ -76,7 +91,7 @@ test('the tutorial ends with the gardener, a sunflower, and the bloom opens the 
   // The first bloom doesn't sell in one tap before the Hive is built: its details say it can wait.
   const coins = await count(page, 'Coins');
   await bloom.click();
-  await expect(page.getByRole('dialog')).toContainText('can wait in bloom until your');
+  await expect(page.getByRole('dialog')).toContainText('can wait in bloom until you start your');
   expect(await count(page, 'Coins')).toBe(coins);
   await page.keyboard.press('Escape');
 

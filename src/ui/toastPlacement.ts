@@ -4,6 +4,13 @@
 /** The plot, pot or Meadow spot an Undo toast belongs to. */
 export type ToastAnchor = { at: 'plot' | 'pot' | 'mother'; index: number };
 
+/**
+ * Where an Undo toast goes: at its tile, or at the usual bottom spot at every width (`AT_BOTTOM`: planting, j3, so a
+ * replant run never taps the toast meant for the plot before).
+ */
+export type UndoAt = ToastAnchor | typeof AT_BOTTOM;
+export const AT_BOTTOM = 'bottom';
+
 /** An Undo toast for this plot. */
 export const atPlot = (index: number): ToastAnchor => ({ at: 'plot', index });
 

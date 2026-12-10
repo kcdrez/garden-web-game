@@ -4,8 +4,12 @@ import { BEE_KNOB_LEVELS, PLANTS, type KnobId, type PlantId } from '../../game/c
 import { hiveMsAt, richCombHoney } from '../../game/hive';
 import { formatDuration } from '../format';
 
-/** The words, then the before → after pair that never splits (`1m → 48s`; the new number stands out). */
+/**
+ * The words, then the before → after pair that never splits (`1m → 48s`; the new number stands out). `meaning`: a
+ * sentence before them saying what the knob does (j2b: `Bees make honey quicker from every flower.`).
+ */
 export interface ResultLine {
+  meaning?: string;
   lead: string;
   pair?: { from: string; to: string; unit: string };
 }
@@ -19,10 +23,19 @@ const hiveTimeText = (level: number): string => formatDuration(Math.round(hiveMs
 /** A Rich comb level's honey bonus, whole percent (`BEE_KNOB_LEVELS`): +0, +50, +52 … +75. */
 const richCombPct = (level: number): string => `+${level ? BEE_KNOB_LEVELS[level - 1].richComb ?? 0 : 0}%`;
 
-/** `🌻 Sunflower in the Hive: `, `🍯 From every flower: `: what a knob's line is about. */
+/**
+ * What Busy wings means (j2b): every flower's own time in the Hive once its turn comes (`hiveMsAt`), so the line
+ * doesn't promise anything about the flowers ahead of it.
+ */
+const BUSY_WINGS_MEANING = 'Bees make honey quicker from every flower.';
+
+/** The sentence before a knob's line: Busy wings says what it means (j2b); Rich comb's line says it already. */
+const knobMeaning = (knob: KnobId) => (knob === 'busyWings' ? { meaning: BUSY_WINGS_MEANING } : {});
+
+/** `🌻 Sunflower: `, `🍯 From every flower: `: what a knob's line is about. */
 function knobLead(knob: KnobId, level: number): string {
   const { emoji, name } = PLANTS[KNOB_FLOWER];
-  if (knob === 'busyWings') return `${emoji} ${name} in the Hive: `;
+  if (knob === 'busyWings') return `${emoji} ${name}: `;
   return level === 0 ? `${emoji} ${name} makes ` : '🍯 From every flower: ';
 }
 
@@ -33,14 +46,15 @@ function knobValue(knob: KnobId, level: number, first: boolean): string {
 }
 
 /**
- * A knob's next level (D131, M2: never a decimal): `🌻 Sunflower in the Hive: 1m → 48s`; Rich comb's first level
+ * A knob's next level (D131, M2: never a decimal): `Bees make honey quicker from every flower.` / `🌻 Sunflower: 1m → 48s`; Rich comb's first level
  * `🌻 Sunflower makes 2 → 3 🍯`, then its own percents, `🍯 From every flower: +50% → +52%`.
  */
 export function knobNextLine(knob: KnobId, level: number): ResultLine {
   const first = knob === 'richComb' && level === 0;
   const pair = { from: knobValue(knob, level, first), to: knobValue(knob, level + 1, first), unit: first ? ' 🍯' : '' };
-  return { lead: knobLead(knob, level), pair };
+  return { ...knobMeaning(knob), lead: knobLead(knob, level), pair };
 }
 
 /** A knob at its max: what it does now (`🍯 From every flower: +75%`). */
-export const knobDoneLine = (knob: KnobId, level: number): ResultLine => ({ lead: `${knobLead(knob, level)}${knobValue(knob, level, false)}` });
+export const knobDoneLine = (knob: KnobId, level: number): ResultLine =>
+  ({ ...knobMeaning(knob), lead: `${knobLead(knob, level)}${knobValue(knob, level, false)}` });

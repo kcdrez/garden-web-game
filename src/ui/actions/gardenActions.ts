@@ -2,20 +2,19 @@ import { PLANTS, type PlantId } from '../../game/content';
 import { giveDrink } from '../../game/fruitDrink';
 import { harvest, type HarvestUse } from '../../game/harvest';
 import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
-import { plantLineSeed } from '../../game/lineSeeds';
-import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall, type PlantShortfall } from '../../game/plots';
+import { plotSeedComesBack, removePlant } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { goToSeed, seedOffer } from '../../game/seeding';
-import { plantSeedling } from '../../game/seedlings';
 import { seenSeedsIn, tabOf, type SeedTab } from '../../game/seedTabs';
 import { afterOk, type GameState } from '../../game/state';
-import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
+import { HELD_BY_TUTORIAL, harvestEndsTutorial, tutorialDone } from '../../game/tutorial';
+import { keepingLockedFor } from '../../game/friends';
 import { gameNow } from '../../clock';
 import { harvestGain } from '../garden/harvestGain';
 import { goneToSeedMessage } from '../garden/seedingLabels';
-import { activeLine, activeSeedling, giftPicked, signShowing } from '../uiState';
-import { dugUpMessage, guideMessage, harvestMessage } from './messages';
-import { nudgeShortfall } from './shortNudge';
+import { giftPicked, type UiState } from '../uiState';
+import { dugUpMessage, guideMessage, harvestMessage, keepHintMessage } from './messages';
+import { plantAction } from './plantActions';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
 
@@ -31,38 +30,21 @@ function harvestText(game: GameState, plot: number, use: HarvestUse): string {
   return p ? harvestMessage(p.plant, use, harvestGain(game, plot, p.plant, use, gameNow())) : '';
 }
 
+/** The first radish or pumpkin sold after the tutorial while keeping is locked says which levels open it, once a session (j1). */
+function keepHintDue(game: GameState, ui: UiState, plot: number, use: HarvestUse): boolean {
+  const p = game.plots[plot];
+  return use === 'sell' && !ui.keepHintSaid && !!p && tutorialDone(game) && keepingLockedFor(game, p.plant);
+}
+
 export function gardenActions(ctx: ActionContext): GardenActions {
   const { game, ui, apply, patchUi, nudge } = ctx;
-  const nudgeShort = (at: Element, short: PlantShortfall) => nudgeShortfall(ctx, at, short);
-  /** Plant one of her line's seeds; if the water isn't there yet, the plot (`at`) says why. */
-  const plantLine = (plot: number, line: number, at: Element) => {
-    const short = waterShortfall(game, plot, game.mothers![line].plant, gameNow());
-    if (!short) return void apply((g, t) => plantLineSeed(g, plot, line, t), '');
-    nudgeShort(at, short);
-  };
-  /** Plant the picked seedling (test 2), then let go of the pick (each one is different); short of water, the plot says why. */
-  const plantPickedSeedling = (plot: number, index: number, at: Element) => {
-    const short = waterShortfall(game, plot, game.seedlings[index].plant, gameNow());
-    if (short) return nudgeShort(at, short);
-    if (apply((g, t) => plantSeedling(g, plot, index, t), '')) patchUi({ picked: null });
-  };
   return {
     // D36: any shown seed selects, even one you can't plant yet; its seed card says what's short.
     selectSeed: (id) => patchUi({ selectedSeed: id, picked: null }),
     selectLine: (index) => patchUi({ picked: { from: 'line', index } }),
     toggleSign: () => patchUi({ signOn: !ui.signOn }),
     setKind: (tab) => patchUi({ kind: tab, selectedSeed: seedForTab(game, ui.selectedSeed, tab), picked: null }),
-    plant: (plot, at) => {
-      // The sign is on (D173 item 2): this tap turns it off and shows the pick again; the next one plants.
-      if (signShowing(game, ui)) return patchUi({ signOn: false });
-      const seedling = activeSeedling(game, ui);
-      if (seedling !== null) return plantPickedSeedling(plot, seedling, at);
-      const line = activeLine(game, ui);
-      if (line !== null) return plantLine(plot, line, at);
-      const short = plantShortfall(game, plot, ui.selectedSeed, gameNow());
-      if (!short) return void apply((g, t) => buyAndPlant(g, plot, ui.selectedSeed, t), '');
-      nudgeShort(at, short);
-    },
+    plant: plantAction(ctx),
     harvest: (plot, use) => {
       // The choices it showed are no longer new.
       const shown = harvestChoices(game, plot, gameNow());
@@ -73,7 +55,9 @@ export function gardenActions(ctx: ActionContext): GardenActions {
         return;
       }
       // Undo instead of asking (one tap can harvest).
-      if (apply(run, harvestText(game, plot, use), atPlot(plot))) patchUi({ selected: null });
+      const text = harvestText(game, plot, use);
+      const hint = keepHintDue(game, ui, plot, use);
+      if (apply(run, hint ? keepHintMessage(text) : text, atPlot(plot))) patchUi({ selected: null, ...(hint && { keepHintSaid: true }) });
     },
     // Gives up the harvest, so Undo, as a harvest; the choices it showed are no longer new.
     goToSeed: (plot) => {

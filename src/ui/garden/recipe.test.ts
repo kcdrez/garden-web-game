@@ -151,9 +151,14 @@ describe('seed card (B)', () => {
     expect(carrot.sentence).not.toMatch(/kept/);
   });
 
-  it('says nothing about keeping before keeping opens (D103)', () => {
+  it('before keeping opens, no keep note (D103), but which levels open it (j1); a kind that can’t be kept says nothing', () => {
     const radish = seedRecipe(s, PLANTS.radish, T0);
     expect(radish.keepNote).toBeUndefined();
-    expect(radish.sentence).not.toMatch(/kept/);
+    expect(radish.keepLocked).toBe(true);
+    expect(radish.sentence).toMatch(/ Can be kept once you learn Soil 1 or Water 1\.$/);
+    const carrot = seedRecipe(s, PLANTS.carrot, T0);
+    expect(carrot.keepLocked).toBeUndefined();
+    expect(carrot.sentence).not.toMatch(/kept/);
+    expect(seedRecipe(keepingOpen, PLANTS.radish, T0).keepLocked).toBeUndefined();
   });
 });

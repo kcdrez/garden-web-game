@@ -57,6 +57,9 @@ export const canBeKept = (kind: PlantId): boolean => FRIENDS.kinds.includes(kind
 /** Is keeping open and this kind keepable? Only then does its 💛 show (D103: no promise before the verb opens). */
 export const keepingOpenFor = (s: GameState, kind: PlantId): boolean => friendsUnlocked(s) && canBeKept(kind);
 
+/** Is this kind keepable but keeping not open yet? Its words then say which levels open it (j1). */
+export const keepingLockedFor = (s: GameState, kind: PlantId): boolean => !friendsUnlocked(s) && canBeKept(kind);
+
 /** Has the player ever kept a plant: one on the bed or in the Meadow? */
 const hasKept = (s: GameState): boolean => s.plots.some((p) => !!p?.friend) || (s.mothers?.length ?? 0) > 0;
 

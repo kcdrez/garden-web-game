@@ -6,7 +6,7 @@ import type { Actions } from '../actions/types';
 import { BlockedButton } from '../common/BlockedButton';
 import { NewMark } from '../common/NewMark';
 import { harvestGain } from './harvestGain';
-import { gainText, TAKE_LABEL } from './labels';
+import { TAKE_LABEL, takeSubline } from './labels';
 import { IconText } from '../common/IconText';
 
 type TakeButtonsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId; uses: HarvestUse[]; fresh: HarvestChoice[] };
@@ -17,7 +17,7 @@ export function TakeButtons({ s, now, actions, index, plant, uses, fresh }: Take
     <div className="take-buttons">
       {uses.map((use) => {
         const ok = canTake(s, index, use, now);
-        const sub = ok ? gainText(harvestGain(s, index, plant, use, now), use) : 'Hive full';
+        const sub = ok ? takeSubline(harvestGain(s, index, plant, use, now), use) : 'Hive full';
         return (
           <BlockedButton key={use} data-action="harvest" data-use={use} data-plot={index} blocked={ok ? null : {}} onBlocked={actions.blockedTap}
             onClick={() => actions.harvest(index, use)}>

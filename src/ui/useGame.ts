@@ -6,7 +6,7 @@ import type { DevGift } from './dev/DevPanel';
 import { clearGame, loadGame, saveGame } from '../storage';
 import type { Apply } from './actions/types';
 import type { Say, SayUndo } from './useToast';
-import { undoState, undoTicket, type UndoTicket } from './undo';
+import { undoState, undoTicket, type UndoTicket } from '../game/undo';
 
 /**
  * The game and the time it's drawn at. `s` is the game with finished timers applied (and saved);

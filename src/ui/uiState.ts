@@ -41,6 +41,8 @@ export interface UiState {
   placing: PotPlacing | null;
   /** The open tab's row-marker sign is on (D164): its card shows in the seed card's slot; the picked seed stays picked. */
   signOn: boolean;
+  /** The sale toast has said which levels open keeping (j1): once a session, so it's not saved. */
+  keepHintSaid: boolean;
 }
 
 /** The UI on opening the game, at the remembered place, with the Almanac book that opens on arrival. */
@@ -55,6 +57,7 @@ export const startingUi = (place: Place, book: ChapterId | null = null): UiState
   book,
   placing: null,
   signOn: false,
+  keepHintSaid: false,
 });
 
 /** A patch that picks a packet or changes the tab turns the sign off (phase-3 words §8), unless it sets the sign itself. */

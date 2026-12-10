@@ -3,6 +3,8 @@
 import { PETALS, PLANTS, TUTORIAL, type PersonalityId, type PetalId, type PlantId } from '../../game/content';
 import type { GiftStatus } from '../../game/gifts';
 import { harvestValue, notesValue } from '../../game/harvest';
+import { NOTES_LEVELS } from '../../game/research';
+import { keepHintText } from '../friends/keepLock';
 import { spokenText, voiceText } from '../../game/voice';
 import { CURRENCY_EMOJI } from '../format';
 import type { Message } from '../useToast';
@@ -17,6 +19,21 @@ export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', c
   if (use === 'bees') return `${PLANTS[plant].emoji} ${PLANTS[plant].name} to the 🐝 Hive`;
   return use === 'notes' ? `+${notesValue(plant)} 📖` : `+${coins} 🪙`;
 }
+
+/** A sale that also says which levels open keeping (j1): `+4 🪙 · To keep one, learn (🌱) Soil 1 or (💧) Water 1`. */
+export const keepHintMessage = (sold: string): Message => ({ text: keepHintText(sold), level: NOTES_LEVELS });
+
+/**
+ * What planting used (j3, the mirror of a sale's `+4 🪙`): the seed, then the water, `−24 🪙 −8 💧`; a seed you own
+ * `−1 🌻 seed −1 💧`, `−1 🎃 Pip's seed −8 💧`, `−1 seedling −8 💧` (the seed card's own-seed words).
+ */
+export const plantMessage = (seed: string, water: number): string => `${seed} −${water} 💧`;
+
+/** A bought seed's part of the planting toast: `−24 🪙`. */
+export const boughtSeedText = (price: number): string => `−${price} 🪙`;
+
+/** A seed you own, used: `−1 🌻 seed`, `−1 🎃 Pip's seed`, `−1 seedling`. */
+export const ownSeedText = (what: string): string => `−1 ${what}`;
 
 /** Picking a pot up (D52): `🪴 The pot waits by the bed`, or with an herb in it `🪴 Basil dug up · The pot waits by the bed`. */
 export const pickUpMessage = (herb: PlantId | null): string =>
