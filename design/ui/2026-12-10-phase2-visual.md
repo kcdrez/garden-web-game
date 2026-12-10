@@ -293,3 +293,18 @@ ease-in-out, all bars in sync); never on ready, paused or blocked bars. Reduced 
   plants pollinate would make "rest them, then pollinate" the solved pick. The recommendation stands unless KC objects.
 - The designer's item 2 went to one rest state (D148), so the sleeping partner's disc is 🌙 only; its word is open (#84).
 - Item 4 supersedes bug #189's sticky fix at ≥1200px.
+
+**Artist calls, 2026-12-10 (one-line fixes, D144; measured in the build at 360, 390 and 1280px):**
+- **Meadow head (#188): the kind alone, `Generous radish`.** Dropping only `🌳 Rooted` still left ` · (🌙) Resting`
+  at 87–100px, so `Generous radish` (107px) cut at 360 and `Generous pumpkin` (123px) at 360 and 390. The state
+  already shows right under the head on the Awake / Resting switch (selected, ✓) and on the spot, so the head drops
+  it too ("say each fact once"). Works with either rest word (#84). Rejected: drop `🌳 Rooted` only (still cuts
+  common kinds); the disc without its word (a lone ☀️ reads as decoration).
+- **Basil on a growing crop: `Growing · 🌿 basil helps`** (159px of 190px; uses the shared word Helps).
+- **Dig up, seed back: KC's own words, `The seed comes back, the Water does not`.** The button's subline has 292px at
+  360px (308px from 390px); KC's words are 272px, so they fit. The 237px in the bug was the old `…, not the Water`
+  form. The PM's fallback isn't needed.
+- **Garden name spacing** (`--garden-tag-max-w-two: calc(100% - 236px)`, `--space-3` padding both sides): OK.
+- **Withdrawn: the locked Herbs study "📖 pulse".** Not reproducible: the button (`.study.blocked`, no subline) gets
+  `data-nudged="flash"`, but with no `<small>` nothing flashes, so it shows only the ring and shake. What I saw was most
+  likely the researcher chip's 📖 page turn.

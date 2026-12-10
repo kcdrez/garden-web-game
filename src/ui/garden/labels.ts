@@ -91,11 +91,11 @@ export const KEEP_SUBLINE = 'Stays here · gets a name · brings gifts';
 /** A ready crop's details title: `Radish is ready`. */
 export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;
 
-/** Under a growing crop's name: `Growing`, or with basil's help. */
-export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 basil next to it helps' : 'Growing');
+/** Under a growing crop's name: `Growing`, or with basil's help (one line at 360px, D144). */
+export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 basil helps' : 'Growing');
 
-/** Dig up's subline: what comes back (KC, 2026-12-08, option B). */
-export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, not the Water' : DIG_UP_NOTHING_BACK);
+/** Dig up's subline: what comes back (KC's words, D150; 272px of the button's 292px at 360px). */
+export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, the Water does not' : DIG_UP_NOTHING_BACK);
 export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 
 /**

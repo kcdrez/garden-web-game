@@ -14,7 +14,6 @@ import { VoiceLine } from '../voice/VoiceLine';
 import { MotherBody } from './MotherBody';
 import { MotherFace } from './MotherFace';
 import { WhoRests } from './WhoRests';
-import { RootedState } from './RootedState';
 import { pairingView } from '../pairing/pairingView';
 import { useWakeChoice } from './useWakeChoice';
 
@@ -45,7 +44,7 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
   return (
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={PERSONALITIES[m.personality].note}
-        sub={<KindLine personality={m.personality} plant={m.plant} rest={<RootedState state={states[index]} />} />}
+        sub={<KindLine personality={m.personality} plant={m.plant} />}
         rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />
       <div className="details-body">
         <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />

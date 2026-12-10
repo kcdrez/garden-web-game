@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
 import {
-  clearTagText, clearTileLabel, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, drinkTagText, emptyPlotLabel,
+  clearTagText, clearTileLabel, digUpSubline, growingSubline, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, drinkTagText, emptyPlotLabel,
   emptyTagText, HELD_PLOT_LABEL, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitForHiveText,
   waitingPlotLabel,
 } from './labels';
@@ -85,5 +85,16 @@ describe('the keep button (W1, no "friend" on screen)', () => {
   it('names the plant in lower case, with a one-line subline', () => {
     expect(keepLabel(PLANTS.radish)).toBe('Keep this radish');
     expect(KEEP_SUBLINE).toBe('Stays here · gets a name · brings gifts');
+  });
+});
+
+describe('one-line sublines (D144, D150)', () => {
+  it('a growing crop says basil helps in the short form', () => {
+    expect(growingSubline(true)).toBe('Growing · 🌿 basil helps');
+    expect(growingSubline(false)).toBe('Growing');
+  });
+
+  it("Dig up keeps KC's words while the seed comes back", () => {
+    expect(digUpSubline(true)).toBe('The seed comes back, the Water does not');
   });
 });

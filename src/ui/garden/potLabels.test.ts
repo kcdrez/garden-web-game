@@ -52,7 +52,7 @@ describe("a pot's details and its name (#101)", () => {
   });
 
   it('dig up says what comes back', () => {
-    expect(potDigUpSub(true)).toBe('The seed comes back, not the Water');
+    expect(potDigUpSub(true)).toBe('The seed comes back, the Water does not');
     expect(potDigUpSub(false)).toBe('Frees the pot · nothing comes back');
   });
 });
