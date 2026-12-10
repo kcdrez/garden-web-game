@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS } from '../../game/content';
+import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
 import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText, lockedLandLabel, lockedLandSub } from './labels';
 
 describe('empty plot tag (#43)', () => {
@@ -19,14 +19,13 @@ describe('empty plot tag (#43)', () => {
   });
 });
 
-describe('clear plot tag (F2)', () => {
-  it('reads as words on desktop and as a cost on phone', () => {
-    expect(clearTagText(40, false, false)).toBe('Clear · 40 🪙');
-    expect(clearTagText(40, false, true)).toBe('−40 🪙');
+describe('clear plot tag (F2, #69)', () => {
+  it('has words and a cost form, never a 🔨', () => {
+    expect(clearTagText(40)).toEqual({ long: 'Clear · 40 🪙', short: '−40 🪙' });
   });
 
-  it('adds 🔨 while the builder is busy', () => {
-    expect(clearTagText(40, true, true)).toBe('🔨 −40 🪙');
+  it('every cost fits the 126px switch: at most 4 digits (a 5-digit cost moves the number)', () => {
+    expect(Math.max(...PLOT_UNLOCKS.map((u) => u.cost))).toBeLessThan(10_000);
   });
 
   it('is read out in full words', () => {

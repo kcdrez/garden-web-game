@@ -282,8 +282,15 @@ div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .plot-icon.rock { font-size: calc(var(--icon-plot-glyph) * .65); }
 button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); }
 .tag.dash { border-style: dashed; }
-/* A plot to clear's tag may use the tile's side padding so "Clear · 40 🪙" isn't cut (F2). */
-.plot.clear .tag { max-width: calc(100% + 2 * var(--space-4)); padding-inline: var(--space-4); }
+/* A plot to clear's tag switches on the tile's own width (#69): the cost alone (`−40 🪙`) on a narrow tile,
+   `Clear · 40 🪙` from 126px of content (the widest, `Clear · 1800 🪙` at 14px, is 125px). A raw value:
+   custom properties can't be used in @container conditions. */
+.plot.clear { container: plot-tile / inline-size; }
+.plot.clear .tag-long { display: none; }
+@container plot-tile (min-width: 126px) {
+  .plot.clear .tag-long { display: inline; }
+  .plot.clear .tag-short { display: none; }
+}
 .tag.warn { color: var(--color-warning); }
 .meadow {
   position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);

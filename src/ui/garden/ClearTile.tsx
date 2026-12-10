@@ -1,5 +1,4 @@
 import { isBuilding } from '../../game/buildSlot';
-import { PHONE, useMediaQuery } from '../common/useMediaQuery';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -16,12 +15,14 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
   const short = s.coins < cost;
   const open = isSelected(ui, 'plot', index);
   const busy = isBuilding(s);
-  const tag = clearTagText(cost, busy, useMediaQuery(PHONE));
+  const tag = clearTagText(cost);
   const tile = (
     <button className={`plot locked clear${short ? ' short' : ''}${open ? ' selected' : ''}${t}`} data-action="clear-details" data-plot={index}
       aria-label={clearTileLabel(cost, busy)}>
       <span className="plot-icon rock" aria-hidden="true">🪨</span>
-      <span className={`tag${short ? ' warn dash' : ''}`}>{tag}</span>
+      <span className={`tag${short ? ' warn dash' : ''}`} aria-hidden="true">
+        <span className="tag-long">{tag.long}</span><span className="tag-short">{tag.short}</span>
+      </span>
     </button>
   );
   return (
