@@ -1295,6 +1295,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     alone and hold 7 until after test 2, because the sim found its layout payoff small (+1–4%) and the hatch is
     the feeling test 2 exists for. Keep 7 if KC felt the Grown stage was empty in test 1 (the plan's named
     cost). [Plan](plans/2026-12-09-bplus-playable-test.md).
+    **Decided (2026-12-10):** KC delegated ("whatever you think is best"); the PM lean stands: test 2 is
+    step 8 only (pairing, hybrid, hatch). Step 7 (Grown influence) waits until after test 2.
 49. **The Meadow's look (KC, 2026-12-10, feedback #120, #121), artist.** KC: "They went from being cute in the
     garden to just a bunch of tiles." **Ask:** a mock where rooted plants keep their bed look (sprite at size,
     colour, face, name) so the Meadow reads as a place. It must fit 5–10 and stay plain enough to redo at the
