@@ -214,7 +214,7 @@ surface. Each state has a shape and a word:
 | Selected (segment, packet, place, tab) | ink outline + ✓ badge (segment, place) or raised sticker | `aria-checked` / `aria-selected` / `aria-current` |
 | Kept plant's gift ripening / ripe (#138 A, #176) | grey 🎁 corner disc with a filling rose ring / full-colour ✓ Gift pip + ready ring | the pip's "✓ Gift" |
 | Rooted plant awake / napping / resting (D78, D81) | no mark / 😴 on a dark brown disc + tilted plant + dashed mound / 🌙 on a dusk disc | `awake` / `napping` / `resting` ([check](mockups/meadow-lively-colourblind.png)) |
-| Builder free / busy (#44) | dashed chip + 💤 / solid chip + 🔨 + progress line | "Builder free" / "Well getting bigger · 29m left" (phone: "free" / "29m") |
+| Helper free / busy (#44 builder, #67 researcher) | dashed chip + 💤 / solid chip + 🔨 (builder) or the page-turning 📖 (researcher) + progress line; the researcher is told apart by 🧑‍🌾 + its always-on 📖 and its fixed place (left of the builder) | "Builder free" / "Well getting bigger · 29m left"; "Free to study" / "Studying 🌱 Soil 2 · 9m 59s left" (phone: "Free" / "29m") |
 
 No separate colour-blind mode is needed (stretch goal stays parked).
 R2 check: [r2-colorblind-check.png](mockups/r2-colorblind-check.png). "Saving for" stays distinct by its
@@ -344,7 +344,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Yard place, selected** | primary-soft, 3px outline, ✓ badge top-left, paper halo | | | | |
 | **Knob card** | surface, `--outline`, lift-sm, name + `Lv N`, result "from → **to**", button right | | | ring on button | button disabled with reason |
 | **Knob card, in progress** | 3px primary edge, active-knob bg, `Lv 4 → 5`, progress bar, secondary button "📖 26m / studying" | | | | |
-| **Slot chip** (top bar) | for the builder, see **Builder chip** below the seed card (#44, KC 2026-12-11). A research chip, when it comes, uses the same frame: surface, outline, lift-sm, title + "26m left", 4px progress line | | press | ring | **Free:** dashed outline, primary-soft |
+| **Slot chip** (top bar) | retired: see **Helper chips (builder, researcher)** below the seed card (#44, #67) | | | | |
 | **Currency item** (R2, replaces the resource pill) | no box: icon (`--icon-res`) + tabular number (`--text-num`) + a small muted word under it on desktop ("coins"); water shows `78 / 160` with the next batch as its word and a 4px fill line under the number; 52h tap target | surface-sunken tint | — | ring | **Not enough:** one pulse (`--dur-pulse`): warning-soft tint + nudge ring + warning number; reduced motion: no scale. **Tap:** a callout under it that explains the currency |
 | **Callout** (R2) | ink (toast) card, white 16/800 + 14/700 sunken subline, radius 14, pointer toward the target, optional accent shortcut button ("Almanac ›"); one at a time; stays until the next tap anywhere, or `--dur-callout` 6s (title only) / `--dur-callout-long` 9s (with a subline or a shortcut button), paused while hovered or while its button has focus (§6 "How long messages stay"); `role="status"` reads the reason; the target keeps focus | | | | |
 | **Packet, short** (R2 "saving for"; D36, 2026-12-11; #99 2026-12-10) | unlocked but can't plant from the tray, **and the one "next" seed** (rails 1B / D39; `.packet.teaser` is gone, [spec batch](2026-12-10-spec-batch.md) §4: same look, selects, full-colour sprite; a faded sprite now means only #63's ghost, which has a 🔒 badge, no price and no line): **short on coins** = dashed border-strong edge, surface bg, price in warning; **no coin line** (D121, 2026-12-10: a bar means time; the warning colour goes only on what you're short of). **Well too small** = the same dashed look, price in its normal colour (replaces the grey `.dim`, which read as "can't tap"). **Short on water right now:** looks normal (water refills by itself; a tray flipping every minute is noise). **Selected + short:** primary-soft bg, **2px dashed ink** edge (`--outline` width and colour, dashed), the usual 4px primary-soft halo + `--lift-sm`, price stays as unselected | | tap **selects it** like any seed (no shake, no callout, no pulse; the seed card says what's short). The nudge stays on the plot tap | ring | no `aria-disabled` (it's a normal pick now); `aria-label` adds the shortfall: "Turnip, 12 coins, need 3 more coins" / "Pumpkin, 40 coins, well too small" |
@@ -357,7 +357,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Seeds panel** (desktop ≥1200px; D47) | the place panel with title "🌱 Seeds" and the phone dock's parts in the same order: kind tabs (one row, full width, each tab `flex: 1`, `--text-sm` 800, padding 0 `--space-3`; a 5th kind wraps), packets 66×76 with `--gap-tray` 6px (5 across), then the **seed card**: name left + ↩ Return right on row 1, the ledger full width under them, 38px chips, a 1.5px dashed border-color line above it. No dock sticker frame (the panel is the paper). When the tray is taller than the window, the card **sticks to the window bottom** (`position: sticky; bottom: 0`, `--color-bg` behind it) | packets/tabs as their own rows | | | |
 | **Badge** | pill, text-xs 800, 1.5px ink edge; count = primary/white; level = sunken/text; notification = accent/text | | | | |
 | **Seed-track stone** | 48×44 pebble; done = primary-soft + outline + ✓; next = accent-soft + outline, label in accent-text; later = dashed sunken; dotted wood-dark path between | | | | |
-| **Almanac chapter row** (Almanac v2, the placeholder the D29 slice replaces, D42; no layout polish beyond this) | `.row`: chapter title (emoji + name), muted `Lv N`, muted `Next: 🪻 Lavender and 🍀 clover · 5m` (#109; never `→ 1:`); right: the **study button**, a column (`inline-flex`, centred): price `30 🍯` (or `15 🍯 20 📖`) over a `--text-sm` 700 subline `Need 27 more 🍯` (honey first, then notes) while the level is open but you can't pay (D58); screen readers hear ", need 27 more honey". Rows are split by a 1.5px dashed border line. **Honey line** (`.almanac-hint`, muted, `0 0 --space-4` 8px margin) above the rows while an open level exists and you can afford none: `Chapters cost 🍯 honey from the 🐝 Hive.` with "🐝 Hive" a place link | | press | ring | open but short: disabled look + the `Need N more` subline. Locked (an earlier level missing): **full opacity** (#110, the row is never faded), `--text-sm`, the line `🔒 needs [🌱 Soil 2] · Next: …` with the level as a link; the button shows the price, disabled, no subline (the lock line says why) |
+| **Almanac chapter row** (Almanac v2, the placeholder the D29 slice replaces, D42; no layout polish beyond this) | `.row`: chapter title (emoji + name), muted `Lv N`, muted `Next: 🪻 Lavender and 🍀 clover · 5m` (#109; never `→ 1:`); right: the **study button**, a column (`inline-flex`, centred): price `30 🍯` (or `15 🍯 20 📖`) over a `--text-sm` 700 subline `Need 27 more 🍯` (honey first, then notes) while the level is open but you can't pay (D58); screen readers hear ", need 27 more honey". Rows are split by a 1.5px dashed border line. **Honey line** (`.almanac-hint`, muted, `0 0 --space-4` 8px margin) above the rows while an open level exists and you can afford none: `Chapters cost 🍯 honey from the 🐝 Hive.` with "🐝 Hive" a place link | | press | ring | open but short: disabled look + the `Need N more` subline. Locked (an earlier level missing): **full opacity** (#110, the row is never faded), `--text-sm`, the line `🔒 needs [🌱 Soil 2] · Next: …` with the level as a link; the button shows the price, disabled, no subline (the lock line says why). **Being studied (#67):** the right column says `Studying` (`--text-sm` 700, muted, no `…`); under the row's text an 8px bar (`Bar` `wide`) then the time left `📖 9m 59s` (muted, tabular). There is no separate "Studying …" row at the top any more: the researcher chip says it |
 | **Hive, built** | flower slots row; under it one muted line (`.hive-note`, `--space-4` 8px top margin, #107): `Bees turn [flowers] into 🍯: when you harvest one, choose Hive.` "flowers" links the Flowers seeds when there are some (D40) | | | | |
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
 | **Almanac ribbon, selected** | primary bg, white text | | | | |
@@ -411,14 +411,24 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
   A seed you own is never short on coins, but can still be short on water. No `aria-live` on the card: the
   pick is announced by the packet's label, and a ticking time must not re-announce.
 
-**Builder chip** (#44, KC 2026-12-11; [proposal](2026-12-11-builder-visibility.md); mockups
-[phone](mockups/builder-chip-phone.png) · [desktop](mockups/builder-chip-desktop.png) · [page](mockups/builder-chip.html)).
+**Helper chips (builder, researcher)** (#44 builder, KC 2026-12-11, [proposal](2026-12-11-builder-visibility.md), mockups
+[phone](mockups/builder-chip-phone.png) · [desktop](mockups/builder-chip-desktop.png) · [page](mockups/builder-chip.html);
+#67 researcher, option A, [spec](2026-12-11-researcher-chip.md), [spot-check](2026-12-10-researcher-chip-spotcheck.md)).
+Two helpers, **one frame** (`HelperChip`, `.helper-chip`): everything below is the builder's spec and holds for the
+researcher too, unless the **Researcher** notes at the end say otherwise. Order: **researcher left, builder rightmost**
+(the builder's place since #44). The researcher appears once the Almanac is open (the Hive built); before that the
+builder is alone, exactly as below.
 The one builder as a little person: **asleep when free, hammering when busy**. 👷 is a placeholder in a fixed
 sprite slot; a real sprite (and who they are) comes later without moving anything. Pronoun: they.
 Replaces the builder half of the old Slot chip row.
-- **Where:** 760px and up: in the top bar, right after the currencies (gap `--space-7`; wraps with the bar).
-  Phone (<760px): a **tag hanging from the top bar's ledge** at the right (`right: var(--space-4)`), part of
-  the sticky bar. The scene gets `--builder-tag-clear` (24px since #58; was 12) more top padding, so at rest the tag hangs over
+- **Where:** 760px and up: in the top bar, right after the currencies (gap `--space-7`), both chips in one
+  `.helpers` row, gap `--space-5` between them. With both chips, **760–1365px puts the row on its own line** under
+  the name and currencies (`flex-basis: 100%`), so the bar's height never changes when a title changes (one line
+  at 1280 fitted by 5px for some titles and not others: the garden jumped 60px when research finished). From
+  1366px both sit on the currencies' line (≥49px slack with the longest titles). The builder alone keeps one line
+  from 1200px.
+  Phone (<760px): **tags hanging from the top bar's ledge** at the right (`.helpers` at `right: var(--space-4)`,
+  gap `--space-3`), part of the sticky bar. The scene gets `--builder-tag-clear` (24px since #58; was 12) more top padding, so at rest the tag hangs over
   grass and the bed's rim, never a tile.
 - **Anatomy, 760px+:** a button, min height `--control-h-primary` (52), padding 0 `--space-6` `--space-2`
   `--space-3`, gap `--space-4`, `--radius-sticker`, max width 260px (the title ellipsizes). Sprite slot
@@ -427,7 +437,9 @@ Replaces the builder half of the old Slot chip row.
   line along the bottom edge (track `--color-border`, fill `--color-primary`).
 - **Anatomy, phone tag:** a button `--builder-tag-h` (34px) tall, its top flush under the bar's ink line (no
   top border; radius 0 0 `--radius-sticker` `--radius-sticker`), padding 0 `--space-4` 0 `--space-3`, gap
-  `--space-2`; sprite slot 24 (glyph 20), badge 13; one word or a time, `--text-sm` 800 tabular. Its **hit area
+  `--space-2`; sprite slot 24 (glyph 20), badge 16; one word or a time, `--text-sm` 800 tabular. The time drops
+  seconds from a minute up (`formatShortDuration`: "40s", "9m", "1h 12m"). Tag widths: 67–75px at "9m"/"Free",
+  96px at "1h 12m", 104px at "12h 59m". Its **hit area
   is 44px tall** (an invisible extension down into the bed's rim, never over a tile). Busy adds a 3px progress
   line inside the bottom edge (inset 6px). Known cost: once you scroll, the tag can sit over the top-right
   corner of the tile row under the bar; it moves off as you keep scrolling. If that bothers in play, the
@@ -436,7 +448,7 @@ Replaces the builder half of the old Slot chip row.
 
   | | Look | Sprite | Desktop words | Phone words |
   |---|---|---|---|---|
-  | **Free** | primary-soft, **dashed** 2px ink edge, no lift | 👷 + 💤 badge top-right (6px out), still | **Builder free** / See what to build | **free** |
+  | **Free** | primary-soft, **dashed** 2px ink edge, no lift | 👷 + 💤 badge top-right (6px out), still | **Builder free** / What should I build? | **Free** |
   | **Busy** | surface, solid 2px ink edge, `--lift-sm`, progress line | 👷 + 🔨 badge bottom-right; hammer taps (below) | what they're doing / **29m left** | **29m** |
   | Hover (pointer) | free: surface-sunken tint; busy: the taps replay while hovered | | | |
   | Pressed | sticker press (§4) | | | |
@@ -455,7 +467,7 @@ Replaces the builder half of the old Slot chip row.
   Starting a build from the free chip is 3 taps (chip, job link, the 👷 button); from the place rail or a 🪨
   tile it stays 2 (§8).
 - **Screen readers:** the sprite and badge are `aria-hidden`; the button's label is the sentence: "Builder
-  free. See what to build." / "Builder busy: Well getting bigger, 29m left." No `aria-live` (the time ticks).
+  free. What should I build?" (D118) / "Builder busy: Well getting bigger, 29m left." No `aria-live` (the time ticks).
 - **Motion, "hammer taps":** one tap = `--dur-builder-tap` (1.2s). The 🔨 badge rotates about its handle end
   (`transform-origin: 85% 85%`): 0 → `--builder-tap-windup` (30deg) at 45%, ease-in-out → `--builder-tap-strike`
   (−15deg) at 60% (the strike) → −4deg at 75% → 0 at 100%. At the strike the 👷 dips `--builder-tap-dip` (2px):
@@ -476,6 +488,25 @@ Replaces the builder half of the old Slot chip row.
   CSS only (`animation-iteration-count: var(--builder-taps)`, `infinite` under `:hover` / `:focus-visible`).
   Optional later: replay the 4 taps when the tab becomes visible again (re-key the badge on `visibilitychange`).
 - **Not now (Stretch):** the walking builder, a real sprite, a name or face, a "done" moment.
+- **Researcher (#67)** `[PLACEHOLDER: identity, sprite and words until #35 is decided; leaning master gardener]`:
+
+  | | Sprite | Desktop words | Phone words | Screen reader |
+  |---|---|---|---|---|
+  | **Free** | 🧑‍🌾 + 💤 top-right + 📖 bottom-right, still | **Free to study** / Tap to pick a chapter | **Free** | "Free to study. Open the Almanac." |
+  | **Busy** | 🧑‍🌾 + 📖 bottom-right, page turns (below) | **Studying 🌱 Soil 2** / 9m 59s left | **9m** | "Studying Soil 2, 9 minutes 59 seconds left." |
+
+  The **📖 is the researcher's mark, always on** (it is what tells the two "Free" tags apart, with the order).
+  On the 760px+ chip it is the builder's badge (18px, `bottom: -1px; right: -7px`). On the **phone tag it is 13px,
+  `bottom: -3px; right: -9px`** (`--icon-researcher-badge`): at 16px the book hid the 24px figure's face and fork
+  (spot-check #67). Its word carries the state, so it is exempt from the 20px floor, as the builder's badge.
+  **Tap:** busy opens the Almanac with the studied chapter glowing (`showResearch(id)`); free opens the Almanac.
+  **Motion, "page turns":** busy only, the 📖 tilts 0 → −8deg → 0 about its spine (`transform-origin: 0 100%`),
+  `--dur-builder-tap` × `--builder-taps`, ease-in-out, loops while hovered/focused; the figure stays still.
+  Reduced motion: none. **No arrival animation:** it would replay on every page load (a mount can't tell
+  "the Almanac just opened" from "you came back"); the Almanac's own unlock moment is the arrival.
+  **Phone name tag beside two tags:** `--garden-tag-max-w-two: calc(100% - 242px)` (= 8 left + 12 clear + two
+  104px tags at "12h 59m" + 6 gap + 8 right), 118px at 360, 148px at 390; the rename field uses the same width.
+  A fixed reservation, so nothing moves as times tick.
 
 **Voice: a kept plant speaks** (speaking plants **A**, KC 2026-12-11, [D50](../open-questions.md);
 [proposal](2026-12-11-speaking-plants.md); board [speak-board.png](mockups/speak-board.png); script and words:
@@ -733,7 +764,7 @@ grew a 12px tag by 4px); the line makes room instead: every `.tag` uses `line-he
 tag never clips a 20px emoji, and all tags stay one height), and text that wraps and may hold an emoji (callouts, toasts,
 details subs and box lines, More info, Almanac row lines, lock lines) uses `line-height: var(--leading-icon)`
 (`max(1.5em, 24px)`); one-line labels keep theirs. Wrap each emoji in a string with the shared `IconText` (used by `LinkedLine`).
-Exempt: sprite slots and marks (their own tokens, all ≥ 20 except the builder badge at 16, whose word says it),
+Exempt: sprite slots and marks (their own tokens, all ≥ 20 except the builder badge at 16 and the researcher's phone 📖 at 13, whose words say it),
 `aria-label`/`.sr-only` text, the dev panel. Audit list: [batch 15](2026-12-10-batch15.md) §#150. A text-size setting
 is Stretch, not a substitute.
 
@@ -755,6 +786,7 @@ is Stretch, not a substitute.
 | Seeds (desktop place, D47) | 🌱 | none: the entry's sentence says "Seeds. Picked: …" |
 | Builder chip: the builder (placeholder until a sprite) / free / working | 👷 / 💤 / 🔨 | none: the chip's label says it ("Builder free…" / "Builder busy: …") |
 | Master gardener (tutorial; placeholder until art; the researcher may share it, #35) | 🧑‍🌾 | none: `aria-hidden`, the card reads "The master gardener says: …" |
+| Researcher chip (#67): the researcher (placeholder, #35) / its mark, studying / free | 🧑‍🌾 / 📖 / 💤 | none: the chip's label says it ("Free to study…" / "Studying …"). 📖 here is the Almanac's book, the same as the tab |
 | Gift (the gardener's plain line) | 🎁 | `aria-hidden`; the sentence says "Gift: …" |
 | Held plot (D64) | 🪧 | none: the tile's label says "Plot, opens when your first pumpkin comes in" |
 | Resting bee (first bloom, D65) | 🐝 | `aria-hidden`; the tile's label adds "A bee is resting on it" |
@@ -819,6 +851,8 @@ will replace emoji one row of this table at a time.
 | Tile target glow (a plot or pot: busy builder chip D86, a link landing) | ring only, never the fill: 3px `--color-accent` outline at 2px offset, held 60% of `--dur-pulse`, then fades to transparent. The tile's own background and shadow never change (a background glow fades a tile to the bed behind it, #134) | ease-out | ring shows 1.2s, no fade |
 | Builder hammer taps (#44) | `--dur-builder-tap` 1.2s × `--builder-taps` 4 (4.8s) when a build starts or the page opens; loops only while hovered/focused | ease-in-out | none: the still rest frame |
 | Builder free (#44) | still; 💤 doesn't move | — | same |
+| Researcher page turns (#67) | the 📖 tilts 0 → −8deg → 0 about its spine, `--dur-builder-tap` 1.2s × `--builder-taps` 4 when a study starts or the page opens; loops only while hovered/focused; the figure is still | ease-in-out | none |
+| Researcher free / arriving (#67) | still; no arrival animation (it would replay on every load) | — | same |
 | Voice line arrives (D50) | `--dur-base` 200ms: fade 0 → 1 + rise 6px (`translateY(6px)` → 0, up toward their face) | `--ease-out` | appears at once, no rise |
 | Voice halo (new line, D50) | 4px friend-soft halo held, then fades out over the last 400ms of `--dur-pulse` (1.2s), once | `--ease-out` | the halo shows for 1.2s and goes without fading |
 | First meeting: beat 2 (D50) | starts **`--dur-voice-beat` (1.2s) after beat 1** finishes appearing; same 200ms fade + rise; beat 1 stays | `--ease-out` | **both beats appear together**, still as two bubbles; no wait |
@@ -831,14 +865,14 @@ will replace emoji one row of this table at a time.
 | Hive rail entry opens (tutorial) | 3px accent glow, fading over the last 400ms of `--dur-pulse`, once, first time on screen | `--ease-out` | glow shows 1.2s, no fade |
 | The hatch, live (test 2; the seed opens while the clearing is on screen) | `--dur-hatch` 1.6s, once: wobble 0–400ms, shell splits 400–700ms, seedling rises .4 → 1 500–950ms, six dot flowers bloom 800–1260ms (40ms apart), clearing glows 880–1680ms, parents hop 5px, `New` pops in; then still ([spec](2026-12-10-hatch.md) §3) | ease-in-out / `--ease-out` / `--ease-bounce` | the opened clearing fades in over `--dur-base`; nothing else moves |
 | The hatch, come-back (first time the unseen seedling comes into view) | flowers bloom + the glow, ~800ms, once | `--ease-bounce` / `--ease-out` | nothing moves |
-| The pollinating bee (D111; the clearing while busy) | `--dur-bee-trip` 8s loop: sits on one parent 30% (that face rocks −3°/2° once), arcs 28px over the seed 20%, sits on the other 30%, flies back 20%; faces where it flies; leaves (rise 28px + fade, `--dur-slow`) when the seed opens. An allowed loop like the ready bob: slow, mostly still, only while busy | ease-in-out | still, resting on the seed's shoulder; no rocking |
+| The pollinating bee (D111, D126; bee-path spec) | `--dur-bee-trip` 10s loop over the Meadow, the parents in their own spots: sits on the first-picked 24% (their face rocks −3°/2° once), flies 16%, sits on the other 24% (rocks), flies to the seed 12%, hovers over it 8% (leaves the pollen speck), flies back 16%; each leg arcs 24px; faces where it flies next; pauses while a details popover is open; leaves (rise 24px + fade, `--dur-slow`) from wherever it is when the seed opens | ease-in-out | still, resting on the seed's shoulder; no rocking |
 
 Voice rules: nothing in the voice loops or repeats; a line never moves after it has arrived; no input waits
 on the second beat (you can tap anything in the details at once). If the details close before beat 2, beat 2
 is simply there next time (no animation). Closing and reopening never replays an animation.
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
-`--dur-pop` 450ms · `--dur-hatch` 1.6s (the hatch, test 2) · `--dur-bee-trip` 8s (the pollinating bee, D111) · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
+`--dur-pop` 450ms · `--dur-hatch` 1.6s (the hatch, test 2) · `--dur-bee-trip` 10s (the pollinating bee, D111, D126) · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
 flight to the first bloom, tutorial) ·
 `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
 
@@ -881,7 +915,11 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 ## 7. Layout
 **Phone (< 760px), mobile first; designed at 390×844 and 360×740 (D120, 2026-12-10).**
 1. **Top bar** (sticky, every room): 4 currency items (water wider, fill line), the garden-name tag hanging from its left
-   ledge and the **Builder chip** tag from its right ledge (§4 "Builder chip").
+   ledge and **two hanging tags** from its right ledge once the Almanac is open: researcher, then builder rightmost,
+   gap `--space-3` (§4 "Helper chips"). Before the Hive only the builder's hangs. With two, the name tag is capped at
+   `--garden-tag-max-w-two` (`calc(100% - 242px)`: room for both tags at their widest, "12h 59m"), so the tags
+   never touch it at 360px and nothing shifts as times tick. Known cost: once you scroll, both tags sit over the top-right
+   tiles of the row under the bar (fallback: 44px icon-only buttons inside the bar).
 2. **Tab bar** (fixed, bottom; §4 "Tab bar"): 🪣 Well · 🐝 Hive · 🌼 **Garden** (raised, centre) · 📖 Almanac · 🌳 Meadow.
    Left to right is unlock order (D67) with home in the middle. It never scrolls sideways; a sixth room takes `More` in
    the Well's slot. Pages pad their bottom by the bar + `--tab-home-rise` + the safe area.
@@ -928,7 +966,9 @@ popover beside the tile.
 - Developer spec (tokens, CSS, behaviour, checklist): [desktop-fit, "For the developer (B)"](2026-12-11-desktop-fit.md#for-the-developer-b).
 
 **Tablet (760–1199px):** the phone's rooms and tab bar (D120), content max width 600px, centred on grass; each tab slot
-at most `--tab-max-w` (120px), the five centred. The Builder chip sits in the top bar after the currencies, as on desktop.
+at most `--tab-max-w` (120px), the five centred. The helper chips sit in the top bar as on desktop: with both, on
+their own line under the name and currencies (760–1365px, §4 "Helper chips"), left-aligned; the bar is 138px tall
+(194px at 760–~880, where the currencies wrap too).
 
 ## 8. Tap counts (check-in)
 Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one upgrade.
@@ -937,7 +977,7 @@ Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one
 |---|---|---|
 | Harvest 3 | 3 (a plot with 2+ choices takes 2) | 3, but 19px-tall buttons |
 | Replant 3 | 3 (+1 to change seed) | 3, seed bar hidden off-screen on phone |
-| Start one knob | 2 (builder chip → Raise) | scroll + 1 |
+| Start one knob | 2 (builder chip → Raise; a study: researcher chip → study) | scroll + 1 |
 | **Total** | **8** (+1 to change seed, +1 per plot with 2+ choices) | 7 + scrolling + misses |
 
 One-off pick or go to seed: 2 taps (plot → choice). Hidden one tap away: plot details, dig up,
