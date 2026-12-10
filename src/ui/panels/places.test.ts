@@ -27,8 +27,24 @@ describe('the Meadow on the place rail (KC #39)', () => {
   });
 });
 
+describe('the Meadow from the start (D56)', () => {
+  const rail = (s: ReturnType<typeof newGame>) => placeList(s, T0).map((p) => p.id);
+
+  it('keeps its slot after the Well, locked until the first graduation', () => {
+    const fresh = newGame(T0);
+    expect(rail(fresh)).toEqual(['well', 'mothers', 'bees', 'research']);
+    expect(placeList(fresh, T0)[1]).toMatchObject({ id: 'mothers', open: false, status: 'Opens soon' });
+    expect(rail(withMothers(1))).toEqual(rail(fresh));
+    expect(placeList(withMothers(1), T0)[1]).toMatchObject({ open: true, status: '1 of 1 drink' });
+  });
+});
+
 describe('lock lines (#62): one per place, its own gate, from the start', () => {
   const fresh = newGame(T0);
+
+  it('the Meadow says what opens it, no link', () => {
+    expect(lockedPlaceHint('mothers', fresh)).toEqual({ before: 'Opens when a plant you keep puts down roots.' });
+  });
 
   it('the Almanac points at the Hive, before and after the Hive opens', () => {
     const almanac = lockedPlaceHint('research', fresh);

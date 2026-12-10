@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
+import { plainText } from '../common/links';
 import { careEffectText, graduateSubline, nextStageRow, nextStepText, waterButtonWords, WATERING_INFO } from './labels';
 
 describe('the Care box (P2, D50)', () => {
@@ -37,6 +38,12 @@ describe('putting down roots (W1)', () => {
   it('says "the meadow", never "friend"', () => {
     expect(graduateSubline(null)).toBe('to the meadow');
     expect(graduateSubline({ drinking: 5, total: 8 } as WellMothers)).toBe('to the meadow · 5 of 8 drinking');
-    expect(nextStepText('Pip')).not.toMatch(/friend/i);
+    expect(plainText(nextStepText('Pip'))).not.toMatch(/friend/i);
+  });
+
+  it('Next step links the Meadow (D56)', () => {
+    const text = nextStepText('Pip');
+    expect(text.link).toEqual({ to: 'place', place: 'mothers' });
+    expect(plainText(text)).toBe('Pip can move to the 🌳 Meadow. They keep giving gifts there while they drink, and this plot frees up.');
   });
 });

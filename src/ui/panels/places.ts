@@ -53,34 +53,36 @@ function almanacLine(s: GameState, now: number): string {
   return cur ? `Studying · ${formatDuration(cur.remainingMs)}` : 'Pick a chapter';
 }
 
-/** The Mothers place, from the first graduation (R2 M1): how many drink, and how many gifts are ripe. */
-function mothersPlace(s: GameState, now: number): PlaceInfo[] {
-  if (!s.mothers?.length) return [];
+/** The Meadow (D56): shown from the start, locked until the first graduation; then how many drink, and how many gifts are ripe. */
+function meadowPlace(s: GameState, now: number): PlaceInfo {
+  const names = { id: 'mothers' as const, ...PLACE_NAMES.mothers };
+  if (!s.mothers?.length) return { ...names, open: false, status: 'Opens soon' };
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
   const status = `${wellMothers(s, now).drinking} of ${s.mothers.length} drink`;
-  return [{ id: 'mothers', ...PLACE_NAMES.mothers, open: true, status, gifts: ripe }];
+  return { ...names, open: true, status, gifts: ripe };
 }
 
-/** The places in rail order. The fixed ones show from the start so you can see what's coming (a locked one says how to unlock it); Mothers arrives with the first graduation. */
+/** The places in rail order. They all show from the start so you can see what's coming (a locked one says how to unlock it). */
 export function placeList(s: GameState, now: number): PlaceInfo[] {
   const hive = hiveStatus(s, now);
   return [
     { id: 'well', ...PLACE_NAMES.well, open: true, status: wellLine(s, now) },
-    ...mothersPlace(s, now),
+    meadowPlace(s, now),
     { id: 'bees', ...PLACE_NAMES.bees, open: hive.kind !== 'locked', status: hiveLine(hive) },
     { id: 'research', ...PLACE_NAMES.research, open: almanacOpen(s), status: almanacLine(s, now) },
   ];
 }
 
-/** The place to show: the chosen one, or the well (a place that isn't there, e.g. Mothers after a reset). */
+/** The place to show: the chosen one, or the well (a place that isn't on this rail, e.g. Seeds on a phone). */
 export const shownPlace = (places: PlaceInfo[], chosen: Place): PlaceInfo => places.find((p) => p.id === chosen) ?? places[0];
 
 /**
  * A locked place's lock line (#62): only its own gate, the same words from the first minute until it
  * opens; the chain lives in the link (one hop, #33). The Almanac points at the Hive; the Hive at the
- * plant whose harvest opens it (its seed in the tray, D40).
+ * plant whose harvest opens it (its seed in the tray, D40); the Meadow says what opens it, no link (D56).
  */
 export function lockedPlaceHint(place: Place, s: GameState): LinkedText {
+  if (place === 'mothers') return { before: 'Opens when a plant you keep puts down roots.' };
   if (place === 'research') return withPlaceLink('Opens when your ', 'bees', ' is built.');
   return linkIfThere(s, 'Opens after your first ', { to: 'seed', plant: HIVE.unlockAfterHarvesting }, ' harvest.');
 }

@@ -3,11 +3,12 @@
 import { CURRENCIES, PERSONALITIES, PETALS, type Currency } from '../../game/content';
 import type { Friend, FriendStage } from '../../game/friends';
 import type { WellMothers } from '../../game/wellMothers';
+import { withPlaceLink, type LinkedText } from '../common/links';
 import { CURRENCY_EMOJI } from '../format';
 
-/** What putting down roots means (their Next step box), name first. */
-export const nextStepText = (name: string): string =>
-  `${name} can move to the meadow. They keep giving gifts there while they drink, and this plot frees up.`;
+/** What putting down roots means (their Next step box), name first, the Meadow a place link (D56). */
+export const nextStepText = (name: string): LinkedText =>
+  withPlaceLink(`${name} can move to the `, 'mothers', '. They keep giving gifts there while they drink, and this plot frees up.');
 
 /** More info's last line: `Eager: grows faster`. */
 export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk}`;
