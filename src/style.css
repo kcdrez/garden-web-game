@@ -44,6 +44,9 @@ button.garden-name { font: inherit; border: none; background: none; box-shadow: 
 }
 .name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; }
+/* The garden's name in the bar keeps its field and Save side by side (the bar has room; it wraps the rest). */
+header.top .name-field { flex: none; flex-wrap: nowrap; }
+header.top .name-field input { flex: none; width: var(--field-name-w); }
 /* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
 .resources { display: flex; align-items: center; gap: var(--space-2); }
 button.res {
