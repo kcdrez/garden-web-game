@@ -10,9 +10,9 @@ export function pacedMs(designMs: number, pace: BPlusPace, timer: BPlusTimer): n
   return designMs / pace[timer];
 }
 
-/** A pace from a save or dev setting: unknown or invalid entries fall back to the defaults. */
-export function normalizePace(raw: unknown): BPlusPace {
-  const pace = { ...BPLUS_PACE };
+/** A pace from a save or dev setting: unknown or invalid entries fall back to `base` (the fast test pace by default). */
+export function normalizePace(raw: unknown, base: BPlusPace = BPLUS_PACE): BPlusPace {
+  const pace = { ...base };
   if (raw && typeof raw === 'object') {
     for (const timer of Object.keys(pace) as BPlusTimer[]) {
       const v = (raw as Record<string, unknown>)[timer];

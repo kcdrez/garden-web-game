@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BPLUS_PACE } from './content';
+import { BPLUS_PACE, PLAY_PACE } from './content';
 import { normalizePace, pacedMs } from './pace';
 
 const DAY = 24 * 60 * 60_000;
@@ -15,7 +15,13 @@ describe('B+ pace', () => {
     expect(pacedMs(12 * 60 * 60_000, { ...BPLUS_PACE, pairing: 1 }, 'pairing')).toBe(12 * 60 * 60_000);
   });
 
-  it('defaults to ÷720 for stages, gifts and pairing, ÷1 for upkeep', () => {
+  it('plays at real design time by default (D156); unsaved dev settings fall back to it', () => {
+    expect(PLAY_PACE).toEqual({ friendStages: 1, gifts: 1, pairing: 1, motherUpkeep: 1 });
+    expect(normalizePace(null, PLAY_PACE)).toEqual(PLAY_PACE);
+    expect(normalizePace({ gifts: 720 }, PLAY_PACE)).toEqual({ ...PLAY_PACE, gifts: 720 });
+  });
+
+  it('tests run fast: ÷720 for stages, gifts and pairing, ÷1 for upkeep', () => {
     expect(BPLUS_PACE).toEqual({ friendStages: 720, gifts: 720, pairing: 720, motherUpkeep: 1 });
   });
 

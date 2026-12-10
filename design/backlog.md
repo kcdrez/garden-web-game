@@ -84,10 +84,19 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - **Well's first upgrade: parked by KC** ("hold for now", [#82](open-questions.md)). Designer recommends C′; it waits on D138's lever runs, then gets its own sim run. [Intended path §4](proposals/2026-12-10-intended-path.md)
 - ~~Intended path per player type~~: written ([proposal](proposals/2026-12-10-intended-path.md)); its tables are D138's kinds calendar (placeholders).
 
+**KC play test 2026-12-10, phase 3** ([KC's notes](playtest-2026-12-10.md) "Phase 3"; [brief](briefs/2026-12-10-playtest-phase3.md); PM call, KC can override, [D155](open-questions.md)). No bugs. **One small batch, after D29 slice 1:**
+1. Taking a seedling goes to Seeds with its packet picked and glowing; the toast stays (D154(c)'s rule). Developer, tiny.
+2. A seedling says what its personality does: `Generous: sells for 15% more 🪙` under the packet's Get row (the ` · Generous` tag goes) and on the seedling card in place of the gift note. Game designer confirms, artist words, developer small.
+3. The Well's Meadow rows rewritten in one pass (`All plants`, not `Everyone`; no share math), after the phase-2 Resting merge lands; artist shows KC a before/after. Artist, then developer, tiny.
+4. The dev panel shows each timer's design time (`Pairing · 12 h`) so ÷720 isn't read as the design. Developer, tiny.
+Punted (Next session): the seedling discard button and the "More info explains Eager / Rooted / Awake" idea.
+
 **Design lane (not blocking the build):**
 - Game designer: [#55](open-questions.md) what care is for (care hidden since D95; the revised care-rings sim b855b9d failed the no-solved-pick test, so D97 waits on this, not on another sim run).
 
 ## Next session
+- Seedling discard button (playtest phase 3; punted, D155): nothing is lost by waiting, and #186 / D29 slice 2 reshape the Nursery and what seedlings are for. Comes back with #186's design, or if an unwanted seedling ever blocks play. Game designer. [Brief](briefs/2026-12-10-playtest-phase3.md)
+- Words explained in More info (Eager / Rooted / Awake; playtest phase 3; punted, D155): the kind shows in full (dd83c3e), Eager's perk line ships in the phase-2 batch (D147 item 1), Awake / Resting is on the switch. Comes back if KC still stalls on a word after playing the phase-2 build. [Brief](briefs/2026-12-10-playtest-phase3.md)
 - Browser tab title `Place · Garden name` (playtest 2026-12-10; approved, [D142](open-questions.md), KC can override; [brief §d](briefs/2026-12-10-playtest-consistency.md)). Artist sets the exact format, then developer, tiny, next to `usePlaceHash`.
 - ~~Step 7, Grown influence~~: dropped (D136). "Raised by Pip" family badges are liked; colour drift waits on the colour analysis.
 - #186 Rooted plants stay put; the bee flies between the two to pollinate, the seed appears in the clearing without the parents (KC, 2026-12-10, [D126](open-questions.md)). Small to medium. Artist specs the bee's path and the clearing, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
@@ -127,6 +136,8 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - A text-size setting (KC #150: "my parents … bad eyes"): after the inline-icon floor; not a substitute for it. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
+- Gift odds on a seedling's popup or packet (playtest phase 3, D155): a seedling gives no gifts until it's kept, and then its More info shows them. Revisit if keeping seedlings becomes common (D29 slice 2).
+- A slower dev default for pairing (playtest phase 3, D155): pairing and gifts share one design length (12 h), so both stay ÷720; the dev panel offers ÷60.
 - #60 Dig up a fruit plant (was Stretch): solved by S1 (d0dd4bc). After every pick a fruit waits for its drink, and tapping it then opens its details with Dig up (`WaitingDetails`). PM, KC can override.
 - #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
 - Replacing every Almanac chapter in D29 slice 1: it's D29's whole build, and Water lore → Slow spring would change the Meadow mothers' water. Bees corner only. See D75. PM, KC can override.

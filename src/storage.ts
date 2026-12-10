@@ -1,4 +1,4 @@
-import type { BPlusPace } from './game/content';
+import { PLAY_PACE, type BPlusPace } from './game/content';
 import { migrateSave } from './game/migrate';
 import { normalizePace } from './game/pace';
 import { newGame, type GameState } from './game/state';
@@ -43,9 +43,9 @@ export function clearGame(): void {
 export function loadPace(): BPlusPace {
   try {
     const raw = localStorage.getItem(PACE_KEY);
-    return normalizePace(raw ? JSON.parse(raw) : null);
+    return normalizePace(raw ? JSON.parse(raw) : null, PLAY_PACE);
   } catch {
-    return normalizePace(null);
+    return normalizePace(null, PLAY_PACE);
   }
 }
 

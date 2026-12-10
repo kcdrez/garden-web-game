@@ -26,7 +26,8 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
    designer's and the artist's options (2026-12-10):** D147–D151, all as recommended except one rest state (D148, its
    word `Resting`, D153), the Nursery is the clearing (D149), and the herb's Snip (D150, its value open as #85, sim
    running). Bugs #189 (desktop sticky offset) and #190 (pot tap targets) are fixed in the working tree. The PM's calls
-   #83 are all accepted (D154). Low-priority chore: the code cleanup
+   #83 are all accepted (D154). Phase 3 triaged (D155, PM call): one small batch after D29 slice 1, two items
+   punted. Low-priority chore: the code cleanup
    of "mother" and other old words (D152, Stretch).
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
@@ -1576,6 +1577,23 @@ batch (Next session); pots stay instant until #37 is decided.
   to the Meadow goes there, the newcomer glowing; on desktop the garden stays in view. (d) a capital after every ` · `;
   alternatives say "or", never "and"; "or" lists drop the commas (`192 🪙 or 16 🍯 or 16 📖`). (e) the brief's words
   (Notes line, label colons, Dig up, the herb note), with the artist's one-line forms where KC's words don't fit.
+- **D155: playtest phase 3, triaged: one small batch after D29 slice 1, two items punted (PM call, KC can override;
+  2026-12-10).** Under KC's standing direction (the PM decides what's addressed now and what's punted "so we dont
+  waste time on things that may change"). No bugs. **Batch, after slice 1:** (1) `Take the seedling` goes to Seeds
+  with its packet picked and glowing (D154(c)'s rule); (2) a seedling's personality says what it does
+  (`Generous: sells for 15% more 🪙`) on the packet and the seedling card, replacing the ` · Generous` tag and the
+  friend's gift note; (3) the artist rewrites the Well's Meadow rows in one pass after the Resting merge (`All plants`,
+  no share math), KC reacts to a before/after; (4) the dev panel shows each timer's design time. **Answered:**
+  pollinating is 1 min at ÷720 (design 12 h, D129); the default stays ÷720. **Punted:** a seedling discard button
+  (comes back with #186), More info explaining Eager / Rooted / Awake (comes back if a word still stalls KC after the
+  phase-2 build). **Rejected:** gift odds on a seedling (it gives none until kept). Rejected for the take flow: Seeds
+  with nothing picked (an extra tap), staying put (the seedling vanishes into the tray).
+  [Brief](briefs/2026-12-10-playtest-phase3.md)
+- **D156: the game plays at real time by default (KC decision, 2026-12-10; overrides D155 call 1).** KC: "can the
+  default values for growth be the real ones for the speeds on everything? this keeps coming up where i think its too
+  fast". Friend stages, gifts and pollinating start at ÷1 (`PLAY_PACE`); the dev panel still offers ÷60 and ÷720, and
+  a pace KC set there earlier stays saved in the browser until changed. Rule tests keep the fast ÷720 pace
+  (`BPLUS_PACE`). Crops, builds, the Well and research already ran at real time (dev clock speed 1×).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

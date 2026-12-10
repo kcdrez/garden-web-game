@@ -546,6 +546,11 @@ export const BPLUS_PACE = {
 };
 
 export type BPlusTimer = keyof typeof BPLUS_PACE;
+/**
+ * The pace the game starts at: every B+ timer at its real design time (KC, 2026-12-10, D156: "the default values for
+ * growth be the real ones"). BPLUS_PACE stays the fast pace for rule tests; the dev panel still offers ÷60 and ÷720.
+ */
+export const PLAY_PACE: { [K in BPlusTimer]: number } = { friendStages: 1, gifts: 1, pairing: 1, motherUpkeep: 1 };
 export type BPlusPace = Record<BPlusTimer, number>;
 /** The divisors the dev panel offers per timer. */
 export const BPLUS_PACE_CHOICES = [1, 60, 720];
