@@ -67,6 +67,15 @@ open for art polish; lean master gardener. For now any emoji person distinct fro
 #56: KC, PM and UI designer agree: a plain "🥕 Veggies" heading from the start that turns into
 kind tabs when a second kind arrives (KC had meant this all along).
 
+**KC's answers (2026-12-11, batch 8 round):** #70 plain (D44 stands). #71 popover (D45 stands).
+#42 option B with the UI designer's softening list (picked seed in the Seeds entry, line seeds pick
+their line, desktop opens on Seeds, Seeds first, no auto-jump back, copy tweaks). #49 run the
+first-hour economy sim now. #36 friends words: KC isn't sure about "friend" language in the game
+at all (neither K1 nor K2); likes the bold V2 (the friend speaks) but wants mocks first; petals P2
+(💧 Water, after the first friend's first gift); stages Young → Grown → Rooted for now (KC will try
+it; "friend" vocabulary overall still in question); simulator checks whether watering is worth its
+water. #75: the UI designer's "Then you can plant here".
+
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
