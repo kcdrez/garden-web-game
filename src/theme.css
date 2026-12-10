@@ -46,6 +46,7 @@
   --color-rest: #4D4A8C;         /* dusk: "resting" word, chosen 🌙 half */
   --color-rest-soft: #E6E4F2;    /* the chosen 🌙 Rest half */
   --color-water-soft: #DCEAF6;   /* Well tint, filled petal mark */
+  --color-herb-soft: #E5EBCB;    /* Herbs chapter disc tint (sage), the Almanac shelf; decoration, the emoji says it */
 
   /* ---------- 1. Color: the Meadow and the rooted states (D78, D81) ---------- */
   --color-rest-shade: #4D4A8C4D; /* dusk at 30%: the oval behind a resting plant (decoration only) */
@@ -187,6 +188,11 @@
   --tab-home-rise: 16px;    /* how far the Garden disc rises above the bar's top edge (pages pad for it) */
   --tab-home-slot: 76px;    /* the centre slot's width on phones */
   --tab-max-w: 120px;       /* tablet: a slot's width, the five centred */
+  /* The Almanac shelf (D132, D144 item 6, D158; design/ui/2026-12-10-almanac-shelf-spec.md). */
+  --book-disc: 44px; --book-disc-glyph: 24px; /* an Almanac book's chapter disc */
+  --book-head-h: 64px;      /* a book's head (the spine): min height, the tap target */
+  --book-progress-h: 4px;   /* the studying line along a spine's bottom edge */
+  --study-w: 128px;         /* the study button's min width: `Need 12 more 🍯` fits; it grows past */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;

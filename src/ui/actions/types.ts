@@ -1,4 +1,4 @@
-import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
+import type { BPlusPace, ChapterId, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { GameState, Result } from '../../game/state';
 import type { CalloutInfo } from '../callout/useCallout';
@@ -134,6 +134,8 @@ export interface PanelActions {
   setPlace(place: Place): void;
   /** Go to the Almanac and make this level's chapter glow (a requirement link, R2 #16). */
   showResearch(id: ResearchId): void;
+  /** Tap an Almanac book's spine: open it (the open one closes), or close it if it's open (spec §3). */
+  toggleBook(chapter: ChapterId): void;
   /** Something research opens was tapped: say which level, with a shortcut to the Almanac. */
   explainResearch(id: ResearchId, at: Element): void;
 }

@@ -1,4 +1,4 @@
-import { PLAY_PACE, type BPlusPace } from './game/content';
+import { CHAPTER_IDS, PLAY_PACE, type BPlusPace, type ChapterId } from './game/content';
 import { migrateSave } from './game/migrate';
 import { normalizePace } from './game/pace';
 import { newGame, type GameState } from './game/state';
@@ -10,6 +10,9 @@ const PACE_KEY = 'garden.pace';
 /** UI settings, not part of the save: the open place (phones and tablets reopen on it; the Garden tab is `seeds`, D120) and whether the dev panel is open. */
 const TAB_KEY = 'garden.tab';
 const DEV_OPEN_KEY = 'garden.devOpen';
+/** UI setting, not part of the save: the Almanac book open last (spec §3); `none` once they were all closed. */
+const BOOK_KEY = 'garden.almanacBook';
+const NO_BOOK = 'none';
 
 export function loadGame(now: number): GameState {
   try {
@@ -71,6 +74,25 @@ export function savePlace(place: Place): void {
     localStorage.setItem(TAB_KEY, place);
   } catch {
     // storage unavailable: the place lasts until reload
+  }
+}
+
+/** The Almanac book opened last on this device: a chapter, null (all closed), or undefined (never chosen here). */
+export function loadBook(): ChapterId | null | undefined {
+  try {
+    const raw = localStorage.getItem(BOOK_KEY);
+    if (raw === NO_BOOK) return null;
+    return CHAPTER_IDS.find((id) => id === raw);
+  } catch {
+    return undefined;
+  }
+}
+
+export function saveBook(book: ChapterId | null): void {
+  try {
+    localStorage.setItem(BOOK_KEY, book ?? NO_BOOK);
+  } catch {
+    // storage unavailable: the book lasts until reload
   }
 }
 

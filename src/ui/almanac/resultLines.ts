@@ -1,0 +1,46 @@
+// A study row's result line (spec §4): what the next level does, without its time (the time is on the button, W8).
+
+import { BEE_KNOB_LEVELS, PLANTS, type KnobId, type PlantId } from '../../game/content';
+import { hiveMsAt, richCombHoney } from '../../game/hive';
+import { formatDuration } from '../format';
+
+/** The words, then the before → after pair that never splits (`1m → 48s`; the new number stands out). */
+export interface ResultLine {
+  lead: string;
+  pair?: { from: string; to: string; unit: string };
+}
+
+/** The flower a knob's result line names (O2: always 🌻 sunflower, every player's first flower and the Hive's own). */
+const KNOB_FLOWER: PlantId = 'sunflower';
+
+/** A hive time as the table shows it, to the nearest second (`48s`, `1m`). */
+const hiveTimeText = (level: number): string => formatDuration(Math.round(hiveMsAt(KNOB_FLOWER, level) / 1000) * 1000);
+
+/** A Rich comb level's honey bonus, whole percent (`BEE_KNOB_LEVELS`): +0, +50, +52 … +75. */
+const richCombPct = (level: number): string => `+${level ? BEE_KNOB_LEVELS[level - 1].richComb ?? 0 : 0}%`;
+
+/** `🌻 Sunflower in the Hive: `, `🍯 From every flower: `: what a knob's line is about. */
+function knobLead(knob: KnobId, level: number): string {
+  const { emoji, name } = PLANTS[KNOB_FLOWER];
+  if (knob === 'busyWings') return `${emoji} ${name} in the Hive: `;
+  return level === 0 ? `${emoji} ${name} makes ` : '🍯 From every flower: ';
+}
+
+/** A knob's value at a level, as its line says it (`48s`, `+52%`); Rich comb's first step is the sunflower's honey. */
+function knobValue(knob: KnobId, level: number, first: boolean): string {
+  if (knob === 'busyWings') return hiveTimeText(level);
+  return first ? `${richCombHoney(PLANTS[KNOB_FLOWER].honey ?? 0, level)}` : richCombPct(level);
+}
+
+/**
+ * A knob's next level (D131, M2: never a decimal): `🌻 Sunflower in the Hive: 1m → 48s`; Rich comb's first level
+ * `🌻 Sunflower makes 2 → 3 🍯`, then its own percents, `🍯 From every flower: +50% → +52%`.
+ */
+export function knobNextLine(knob: KnobId, level: number): ResultLine {
+  const first = knob === 'richComb' && level === 0;
+  const pair = { from: knobValue(knob, level, first), to: knobValue(knob, level + 1, first), unit: first ? ' 🍯' : '' };
+  return { lead: knobLead(knob, level), pair };
+}
+
+/** A knob at its max: what it does now (`🍯 From every flower: +75%`). */
+export const knobDoneLine = (knob: KnobId, level: number): ResultLine => ({ lead: `${knobLead(knob, level)}${knobValue(knob, level, false)}` });

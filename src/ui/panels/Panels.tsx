@@ -8,7 +8,7 @@ import { PlaceRail } from './PlaceRail';
 import { LockedPlace } from './LockedPlace';
 import { PlaceAbout } from './PlaceAbout';
 import { placeList, shownPlace } from './places';
-import { ResearchTab } from './ResearchTab';
+import { ResearchTab } from '../almanac/ResearchTab';
 import { seedsEntry } from './seedsPlace';
 import { usePanelScroll } from './usePanelScroll';
 import { WellTab } from './WellTab';

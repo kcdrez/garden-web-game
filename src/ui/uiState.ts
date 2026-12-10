@@ -32,14 +32,16 @@ export interface UiState {
   selected: Selection | null;
   place: Place;
   glow: Glow | null;
+  /** The Almanac's open book (one at a time, spec §3), or null when every book is closed. */
+  book: ChapterId | null;
   /** Placing a pot (D147 item 6), or null: outside the mode the bed shows only real pots. */
   placing: PotPlacing | null;
   /** The open tab's row-marker sign is on (D164): its card shows in the seed card's slot; the picked seed stays picked. */
   signOn: boolean;
 }
 
-/** The UI on opening the game, at the remembered place. */
-export const startingUi = (place: Place): UiState => ({
+/** The UI on opening the game, at the remembered place, with the Almanac book that opens on arrival. */
+export const startingUi = (place: Place, book: ChapterId | null = null): UiState => ({
   selectedSeed: 'radish',
   picked: null,
   kind: 'veggie',
@@ -47,6 +49,7 @@ export const startingUi = (place: Place): UiState => ({
   selected: null,
   place,
   glow: null,
+  book,
   placing: null,
   signOn: false,
 });

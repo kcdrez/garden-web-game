@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { BPlusPace } from '../game/content';
-import { loadPace, loadPlace, savePace } from '../storage';
+import { loadBook, loadPace, loadPlace, savePace } from '../storage';
 import { Rooms } from './Rooms';
 import { TabBar } from './panels/TabBar';
 import type { ActionContext, Actions } from './actions/types';
@@ -19,6 +19,7 @@ import { voiceActions } from './actions/voiceActions';
 import { pairingActions } from './actions/pairingActions';
 import { blockedActions } from './actions/blockedActions';
 import { patched, startingUi, type UiState } from './uiState';
+import { arrivalBook } from './almanac/openBook';
 import { DESKTOP, isDesktop, useMediaQuery } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
 import { linkedPlace, usePlaceHash } from './panels/usePlaceHash';
@@ -42,13 +43,14 @@ export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
   const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
-  const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace())));
+  const [ui, setUi] = useState<UiState>(() =>
+    startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace()), arrivalBook(s, now, loadBook())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => patched(u, p));
   const desktop = useMediaQuery(DESKTOP);
   const topBar = useTopBarHeight();
-  usePlaceHash(ui.place, (place) => openPlace({ ui, patchUi }, place));
+  usePlaceHash(ui.place, (place) => openPlace({ game, ui, patchUi }, place));
 
   // The clock: computed state is redrawn once a second (React only touches what changed).
   useEffect(() => {
