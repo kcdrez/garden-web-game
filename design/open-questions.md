@@ -2,7 +2,49 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM audit at main 3ad5aba)
+## ▶ Pick up here (2026-12-10, PM audit at main d88284f)
+
+**Correction (PM, 2026-12-10):** the previous notes here and the backlog still showed D29 slice 1 as next to build. It
+was already on main (steps 1–6, 3360813 … 7e026e7; artist spot-check a236da9, fixes 6c7aab7), merged with the branch
+before the phase-1 batch, so KC's play test today ran on a build that had it. The branch `claude/focused-wright-wx1os2`
+is merged. D145, D155 and D157 carry dated correction notes. The [backlog](backlog.md) is the live list.
+
+**Built (on main):** D29 slice 1 (D131), the tutorial follow-ups (3239c63), #29 hash URLs (dfa7dc4), #67 the
+researcher chip (a00976e, 5f4c48d), #186 the bee between rooted parents (8532bdb), the phase-1 playtest batch with
+D146 (5e0d019), bugs #187–#190 (a813d70, dd83c3e), D156 real time by default (2a55cc2), D157 the hybrid at D129's
+numbers (d88284f). Commits in the backlog's Done.
+
+**In build:** the phase-2 batch (D147–D151, D153, D154), developer, working tree.
+
+**What's first next (D158, PM call, KC can override):**
+1. Finish the phase-2 batch; artist spot-checks.
+2. The phase-3 batch (D155's four items; tiny to small).
+3. The tester's first full pass. It has **never run** (no `e2e/`), so D29 slice 1 hasn't had its tester pass either.
+   Runs alongside the next feature's build.
+4. **Next feature: the Almanac shelf** (D132, D144 item 6; medium). A short artist build spec first (today's four
+   chapters on layout B), then the developer.
+
+**Waiting on KC (from play):**
+- **Play slice 1 on purpose:** going to seed (🪻 lavender, 🍀 clover), 📦 Boxes, the Bees knobs. No play note covers it
+  yet, and D29 slice 2 is scoped after KC has felt it (D75).
+- After the phase-2 build: whether Eager / Rooted / Awake still stall (D155's punt), and the snip's worth (#85).
+- D88 looks on main: #174 switch, #181 packets and job box, #185 dev panel.
+
+**Waiting on KC (decisions):**
+1. Grown stage ([proposal](proposals/2026-12-10-grown-stage.md)): option "First seeds" (recommended), G1, G3 or G4; then
+   the name, Mature 🌿 (recommended) or Flowering 🌼 (D136).
+2. Colour ([analysis](proposals/2026-12-10-colour-system.md)): identity or breeding goal; cosmetic or worth something;
+   how many things may change a plant's colour. Plus: blendColour avoids the soil colour vs #58, and one name for the
+   care "hue nudge" (it changes shade).
+3. Endless garden ([sim](sim/2026-12-10-endless-garden.md), D135): ×1.3 per plot only works if water grows with land;
+   designer to pick Well levels past 12 with refill vs water per fenced area, then rerun ×1.2 / ×1.25 / ×1.3.
+4. Alpha #65–#68: parked by KC ("ignore alpha launch action steps rn"). [Brief](briefs/2026-12-10-alpha-launch.md)
+5. The Well's first upgrade (#82): parked by KC, waits on D138's lever runs.
+
+**Design lane:** #55 care (game designer); D29 slice 2's questions (#50, #52, Heirloom vs line seeds, lettuce's
+parent), ready for when KC has played slice 1; the next D138 lever (the 🍯 / 📖 mix), simulator.
+
+### Pick-up notes at 3ad5aba (history; superseded by the note above)
 
 Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-wx1os2`, waiting on KC to merge it to `main`. The [backlog](backlog.md) is the live list; this is the summary.
 
@@ -1494,6 +1536,10 @@ batch (Next session); pots stay instant until #37 is decided.
   Almanac's rows (two Bees knob rows), so the shelf is built once, on the final rows. The tab title (D142) stays Next
   session. While the artist writes the about lines and lock words (D139, D140), the developer starts on the items that
   need no new words.
+  *Correction (PM, 2026-12-10):* the "before / after D29 slice 1" order here was moot. Slice 1 was already built and
+  on main (3360813 … 7e026e7, spot-check fixes 6c7aab7) when the playtest batch was built (5e0d019), so KC's play test
+  ran on a build with slice 1. The shelf's reason to wait (build it once, on slice 1's final rows) is met; it's
+  re-sequenced in D158. The decision itself stands.
 - **D146: Soil 2 costs 5 🍯 + 4 📖, below the first bee levels (KC decision, 2026-12-10; first D138 lever).** KC: "yes
   do the recomendations". The sim ([spread-c-levers](sim/2026-12-10-spread-c-levers.md)) put Soil 2 on target for
   every profile at any total under ~20 (regular d4 → d1–2, casual 2/day d7 → d2–4, once a day d13 → d4–8); ±20% doesn't
@@ -1591,6 +1637,10 @@ batch (Next session); pots stay instant until #37 is decided.
   phase-2 build). **Rejected:** gift odds on a seedling (it gives none until kept). Rejected for the take flow: Seeds
   with nothing picked (an extra tap), staying put (the seedling vanishes into the tray).
   [Brief](briefs/2026-12-10-playtest-phase3.md)
+  *Correction (PM, 2026-12-10):* "after D29 slice 1" assumed slice 1 was still to come; it was already on main. The
+  batch now follows the phase-2 batch (item 3 needs its Resting merge), per D158. "Comes back with #186" for the
+  discard button: #186 is built (8532bdb), so it comes back with D29 slice 2. The default pace line is overridden by
+  D156.
 - **D156: the game plays at real time by default (KC decision, 2026-12-10; overrides D155 call 1).** KC: "can the
   default values for growth be the real ones for the speeds on everything? this keeps coming up where i think its too
   fast". Friend stages, gifts and pollinating start at ÷1 (`PLAY_PACE`); the dev panel still offers ÷60 and ÷720, and
@@ -1612,6 +1662,27 @@ batch (Next session); pots stay instant until #37 is decided.
   where the leg sits, more cost and more reward, one clear weakness, the sim's solved-pick check). Level 2+ waits for
   neighbours (D34 (2)). Rejected: a new designer proposal now (it would re-answer D129 with no new information).
   [Pairing leg proposal](proposals/2026-12-10-pairing-leg.md) · [first hybrids](proposals/2026-12-09-first-hybrids.md)
+  *Correction (PM, 2026-12-10):* the Now item is built (d88284f). Where this places the hybrid against "D29 slice 2",
+  slice 1 is already built; slice 2 is still the next D29 step, so the punt stands as written.
+- **D158: what's built next, after the phase-2 batch: the phase-3 batch, the tester's first full pass, then the
+  Almanac shelf as the next feature (PM call, KC can override, 2026-12-10).** The backlog had fallen behind: D29 slice
+  1 was built before the phase-1 batch, so every "before / after slice 1" in D145 and D155 is moot (corrections noted
+  there). Order:
+  1. The phase-2 batch (in build), then the artist's spot-check.
+  2. The phase-3 batch (D155's four items, tiny to small): cheap, decided, and item 3 needs phase 2's Resting merge.
+  3. The tester's first full pass (D70), which has never run: it covers everything since the tutorial, D29 slice 1
+     included. It runs alongside item 4's build, and doesn't block it.
+  4. **The next feature is the Almanac shelf** (D132, D144 item 6; medium): every chapter a row with its level and
+     next goal or lock line, one open in place. Today's four chapters and slice 1's two Bees knob rows only; no new
+     knobs or milestones. Why: it answers a feeling KC had in play ("Almanac feels busy and lots of whitespace … might
+     need click throughs"); it's fully decided; its wait (slice 1's rows) is over; and it's the frame D29 slice 2's
+     knobs go into, so it's built once. Design step: a short artist build spec mapping today's chapters onto layout B
+     (the mocks show D29's five chapters), then the developer.
+  Rejected for next: **D29 slice 2** (big, with open design questions #50 and #52, and D75 scopes it after KC has
+  played slice 1, which no play note covers yet; the designer works its questions in parallel); **alpha launch prep**
+  (parked by KC, and it needs KC's answers to #65–#68 first; small plus medium analytics once it's unparked); **the
+  browser tab title, D142** (tiny; it stays Next session, or rides along with the shelf if the artist's format is
+  ready). [Mocks](ui/2026-12-10-research-tree.md) · [backlog](backlog.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
