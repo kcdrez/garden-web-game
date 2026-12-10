@@ -556,7 +556,7 @@ Widths measured at 390×844 in the build's fonts.
 | Put down roots subline | `to the meadow · 5 of 8 awake` (D78) | |
 | Meadow heading | `🌳 The meadow` | |
 | Meadow spot (D81) | name pill `Pip` / `awake` · `napping` · `resting` / gift chip | 10 characters max for the word (§4 "Meadow field") |
-| Rooted details subline | `Generous radish · Rooted · ☀️ Awake` / `· 😴 Napping` / `· 🌙 Resting` (each state's emoji on its `--mark-inline` disc: day, nap, dusk; #141) | wraps to 2 lines on a phone; fine in the head |
+| Rooted details subline | `Generous radish · 🌳 Rooted · ☀️ Awake` (🌳 like 🌱 Young / 🌿 Grown, D127) / `· 😴 Napping` / `· 🌙 Resting` (each state's emoji on its `--mark-inline` disc: day, nap, dusk; #141) | wraps to 2 lines on a phone; fine in the head |
 | Meadow panel note | `Awake plants use 6 💧/hr in all. Tap one for their gift or to rest them.` `[PLACEHOLDER: words, game designer]` | 6 is the total for everyone awake |
 | Well row (More info) | `Everyone awake in the meadow: 1 💧/hr each. Napping and resting cost nothing.` · `1 cup free: the next to put down roots is awake.` (2+: `2 cups free: the next 2 to put down roots are awake.`) · `All cups taken: the next to put down roots naps.` | the two cup lines share one shape; "cup", never "seat" |
 | Errors | `No one there.` / `Only someone who's awake can rest.` | |

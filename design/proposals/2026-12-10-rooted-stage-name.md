@@ -39,4 +39,4 @@ little length in lock lines. `Home` is out (taken).
 ## Discussion
 
 ## Decision
-Pending.
+**KC, 2026-12-10: keep Rooted and add 🌳** (D127): `Generous radish · 🌳 Rooted · ☀️ Awake`, so the three stages read 🌱 Young · 🌿 Grown · 🌳 Rooted. The artist's suggestion. Rejected: Settled, Home, no third word (reasons in the table above).

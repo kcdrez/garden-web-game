@@ -1338,6 +1338,13 @@ batch (Next session); pots stay instant until #37 is decided.
   the bee travels), which stays possible as polish if the artist wants it. Artist specs the bee's path, the parents'
   spots while pollinating, and the clearing without parents (reduced motion included); developer builds after.
   [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- **D127: keep `Rooted`, with 🌳 beside it (KC decision, 2026-12-10; after D126).** KC wondered about `Settled`;
+  the game designer and artist both recommended keeping Rooted, which D126 makes literally true (parents stay put).
+  The rooted details subline gains the stage icon the other stages have: `Generous radish · 🌳 Rooted · ☀️ Awake`, so
+  the stages read 🌱 Young · 🌿 Grown · 🌳 Rooted. Rejected: Settled (reads like a person settling down or done
+  growing, flat as an adjective, awkward beside the rest states); Home (taken: the Meadow and pots are "a home for");
+  no third word, the Meadow as the stage (the designer's runner-up; longer lock lines). Built (one string, in
+  `RootedState.tsx`). [Proposal](proposals/2026-12-10-rooted-stage-name.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
