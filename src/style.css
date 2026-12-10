@@ -467,7 +467,9 @@ button.plot.friend { color: var(--color-text-on-soil); }
    The raise is instant (translate isn't transitioned); a press drops it back like any sticker. */
 .packet.selected, .packet.selected:hover:not(:disabled) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
 .packet.selected:active:not(:disabled) { box-shadow: none; translate: none; }
-.save-line { position: absolute; left: 10px; right: 10px; bottom: 7px; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.save-line { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+/* The coin line clears the price (#98): the packet grows below it. */
+.packet:has(.save-line) { padding-bottom: 10px; }
 .save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
 /* The one "next" seed (R2 "soon" teaser): dashed, see-through, greyed sprite; the price is the goal. */
 .packet.teaser, .packet.teaser:hover:not(:disabled) { background: transparent; border: 2px dashed var(--color-border-strong); box-shadow: none; }
@@ -749,8 +751,12 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .row > .stack { display: flex; flex-direction: column; flex: 1; }
 .stack .muted { font-weight: 700; }
 .row.done { opacity: 0.55; }
-.row.locked { opacity: 0.5; font-size: var(--text-sm); }
+.row.locked { font-size: var(--text-sm); }
 .row button { min-height: var(--control-h); }
+/* A chapter's study button: its price over why it can't start (D58). */
+button.study { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+/* The Almanac's honey line over its chapters (D58); the Hive line's gap, below it. */
+.almanac-hint { margin: 0 0 var(--space-4); }
 /* A lock line (#62): 🔒 and one sentence, what opens this place; never changes while it's locked. */
 .unlock-hint { margin: var(--space-4) 0; font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700; color: var(--color-text); }
 /* A requirement link pointed here (R2 #16): the chapter glows once. Its glow pads out past the row so the text keeps its place (KC #33). */
@@ -765,7 +771,8 @@ button.req-link {
   display: inline; padding: 0; border: none; border-radius: var(--radius-sm); background: none; box-shadow: none;
   color: var(--color-primary-pressed); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
 }
-button.req-link:hover:not(:disabled) { background: var(--color-primary-soft); }
+/* The hover colour hugs the words, not the 44px hit area (#104). */
+button.req-link:hover:not(:disabled) { background: var(--color-primary-soft); background-clip: content-box; }
 button.req-link:active:not(:disabled) { transform: none; }
 /* A link in plain text (#51, D40): the same look; its hit area is 44px tall without pushing lines apart. */
 button.go-link { padding-block: 10px; margin-block: -10px; }
@@ -776,6 +783,8 @@ button.go-link { padding-block: 10px; margin-block: -10px; }
 /* ---------- Hive ---------- */
 .hive { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .hive-icon { font-size: var(--icon-ui); }
+/* The built Hive's line under its slots (#107); its gap is the lock line's. */
+.hive-note { margin: var(--space-4) 0 0; }
 .hive.idle .hive-icon { opacity: 0.35; filter: grayscale(1); }
 .slot {
   width: 48px; height: 48px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border-strong); background: var(--color-accent-soft);
