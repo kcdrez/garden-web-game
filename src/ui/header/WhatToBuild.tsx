@@ -13,7 +13,7 @@ export function WhatToBuild({ s, now, actions, onGo }: WhatToBuildProps) {
   const jobs = buildJobs(s, now);
   return (
     <>
-      <DetailsHead title="What to build" sub="One job at a time" face="👷" />
+      <DetailsHead title="What I can build" sub="I do one job at a time" face="👷" />
       <div className="details-body">
         <div className="details-box job-rows">
           {jobs.map((job) => <BuildJobRow key={job.kind} job={job} coins={s.coins} actions={actions} onGo={onGo} />)}
