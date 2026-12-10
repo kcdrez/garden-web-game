@@ -236,6 +236,9 @@ export const SIGN_KINDS: PlantKind[] = ['veggie', 'flower', 'fruit'];
 /** The Almanac level that opens going to seed (D160: 🌱 Soil 2, with plots 7–12; was the first honey, D76). */
 export const SEEDING_OPENS_WITH: ResearchId = 'soil2';
 
+/** A hybrid: a plant only a pairing makes (D165: it has its own seed tab; its rule kind is unchanged). */
+export const isHybrid = (id: PlantId): boolean => PLANTS[id].unlock === 'pairing';
+
 /** The plant whose going to seed gives this one, or null. */
 export const relativeParent = (child: PlantId): PlantId | null =>
   PLANT_IDS.find((id) => RELATIVES[id]?.child === child) ?? null;

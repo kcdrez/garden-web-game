@@ -44,6 +44,10 @@ describe('the herb an empty pot plants (#101)', () => {
   it("picking a seed shows its kind's tab and drops a picked line", () => {
     expect(seedPicked('basil')).toEqual({ kind: 'herb', selectedSeed: 'basil', picked: null });
   });
+
+  it('picking a hybrid shows the Hybrids tab, not Veggies (D165)', () => {
+    expect(seedPicked('hybrid').kind).toBe('hybrids');
+  });
 });
 
 describe('going to a place', () => {

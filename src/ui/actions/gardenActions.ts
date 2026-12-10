@@ -1,4 +1,4 @@
-import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
+import { PLANTS, type PlantId } from '../../game/content';
 import { giveDrink } from '../../game/fruitDrink';
 import { harvest, type HarvestUse } from '../../game/harvest';
 import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
@@ -7,7 +7,7 @@ import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShort
 import { unlockPlot } from '../../game/plotUnlocks';
 import { goToSeed, seedOffer } from '../../game/seeding';
 import { plantSeedling } from '../../game/seedlings';
-import { seenSeeds } from '../../game/seedReveal';
+import { seenSeedsIn, tabOf, type SeedTab } from '../../game/seedTabs';
 import { afterOk, type GameState } from '../../game/state';
 import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
 import { gameNow } from '../../clock';
@@ -19,10 +19,10 @@ import { nudgeShortfall } from './shortNudge';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
 
-/** Keep the planting seed in the kind you're looking at: the first one shown, if it isn't already. */
-export function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantId {
-  if (PLANTS[current].kind === kind) return current;
-  return seenSeeds(game, kind)[0] ?? current;
+/** Keep the planting seed in the tab you're looking at: the first one shown, if it isn't already. */
+export function seedForTab(game: GameState, current: PlantId, tab: SeedTab): PlantId {
+  if (tabOf(current) === tab) return current;
+  return seenSeedsIn(game, tab)[0] ?? current;
 }
 
 /** A harvest's toast: what it gave, `+4 🪙`. */
@@ -51,7 +51,7 @@ export function gardenActions(ctx: ActionContext): GardenActions {
     selectSeed: (id) => patchUi({ selectedSeed: id, picked: null }),
     selectLine: (index) => patchUi({ picked: { from: 'line', index } }),
     toggleSign: () => patchUi({ signOn: !ui.signOn }),
-    setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), picked: null }),
+    setKind: (tab) => patchUi({ kind: tab, selectedSeed: seedForTab(game, ui.selectedSeed, tab), picked: null }),
     plant: (plot, at) => {
       const seedling = activeSeedling(game, ui);
       if (seedling !== null) return plantPickedSeedling(plot, seedling, at);

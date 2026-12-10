@@ -1,10 +1,11 @@
 // Words and small derived values for the garden views.
 
 import type { CSSProperties } from 'react';
-import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PlantKind, type PersonalityId, type ResearchId } from '../../game/content';
+import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PersonalityId, type ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
+import type { SeedTab } from '../../game/seedTabs';
 import { formatDuration } from '../format';
 import { likeParentText } from '../friends/labels';
 import { withPlaceLink, type LinkedText } from '../common/links';
@@ -138,8 +139,8 @@ export const linePacketLabel = (name: string, kind: string, left: number, person
 export const seedlingPacketLabel = (name: string, kind: string, keepable: boolean): string =>
   `${name}, ${kind.toLowerCase()}${keepable ? CAN_BE_KEPT : ''}`;
 
-/** The kind the tray shows: the picked tab, or the first kind with seeds if that one has none yet. */
-export const trayKind = (picked: PlantKind, kinds: PlantKind[]): PlantKind => (kinds.includes(picked) ? picked : kinds[0] ?? picked);
+/** The tab the tray shows: the picked one, or the first with seeds if that one has none yet. */
+export const trayTab = (picked: SeedTab, tabs: SeedTab[]): SeedTab => (tabs.includes(picked) ? picked : tabs[0] ?? picked);
 
 /** Where the locked meadow sits on the bed: the columns of the area 🌱 Soil 2 opens, every row. */
 export function meadowArea(): CSSProperties {

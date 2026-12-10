@@ -1,11 +1,12 @@
 // The "More …" sign at the end of a seed tab (D164, amends D163): which tabs have one, and the one next seed-track kind
 // its card names. Pure rules: no browser code.
 
-import { PLANT_IDS, PLANTS, RELATIVES, SIGN_KINDS, type PlantId, type PlantKind } from './content';
+import { PLANT_IDS, PLANTS, RELATIVES, SIGN_KINDS, isHybrid, type PlantId, type PlantKind } from './content';
+import { tabKind, type SeedTab } from './seedTabs';
 import type { GameState } from './state';
 
 /** A seed a player can get in this build: not a parked later-Almanac plant, not a hybrid (pairing only). */
-const gettable = (id: PlantId): boolean => PLANTS[id].unlock !== 'almanac' && PLANTS[id].unlock !== 'pairing';
+const gettable = (id: PlantId): boolean => PLANTS[id].unlock !== 'almanac' && !isHybrid(id);
 
 /**
  * Does this kind's tab end with a sign? Only while some seed of the kind you can get is still not in your seeds: once
@@ -14,6 +15,12 @@ const gettable = (id: PlantId): boolean => PLANTS[id].unlock !== 'almanac' && PL
  */
 export const hasSign = (s: GameState, kind: PlantKind): boolean =>
   SIGN_KINDS.includes(kind) && PLANT_IDS.some((id) => PLANTS[id].kind === kind && gettable(id) && !s.seedsSeen.includes(id));
+
+/** The kind whose sign ends this tab, or null: the Hybrids tab never has one (D165 item 3), a kind's only per `hasSign`. */
+export function signKind(s: GameState, tab: SeedTab): PlantKind | null {
+  const kind = tabKind(tab);
+  return kind && hasSign(s, kind) ? kind : null;
+}
 
 /** A going-to-seed child not learned yet whose parent is already in your seeds (D163 item 1). */
 const nextCandidate = (s: GameState, parent: PlantId, child: PlantId): boolean =>

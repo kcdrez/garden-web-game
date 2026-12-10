@@ -1,8 +1,9 @@
-import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
+import type { PlantId, PlantKind } from '../../game/content';
 import { seenSeeds } from '../../game/seedReveal';
+import { tabOf } from '../../game/seedTabs';
 import { revealLater } from '../common/reveal';
 import { HOME } from '../panels/tabs';
-import { seedForKind } from './gardenActions';
+import { seedForTab } from './gardenActions';
 import { goToPlace, showPlace, showResearch } from './panelActions';
 import { startPlacing } from './potModeActions';
 import type { ActionContext, LinkActions } from './types';
@@ -14,7 +15,7 @@ export function linkActions(ctx: ActionContext): LinkActions {
   const showTray = () => goToPlace(ctx, HOME);
   /** A plant's seed (D40): its tab, and the packet selected (a "next" packet only glows); it glows once. */
   const showSeed = (plant: PlantId) => {
-    const kind = PLANTS[plant].kind;
+    const kind = tabOf(plant);
     showTray();
     if (seenSeeds(game).includes(plant)) patchUi({ kind, selectedSeed: plant, picked: null });
     else patchUi({ kind });
@@ -23,7 +24,7 @@ export function linkActions(ctx: ActionContext): LinkActions {
   /** A kind's seeds (D40): its tab, keeping or picking a seed of that kind as the tab does; the tab glows once. */
   const showKind = (kind: PlantKind) => {
     showTray();
-    patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), picked: null });
+    patchUi({ kind, selectedSeed: seedForTab(game, ui.selectedSeed, kind), picked: null });
     revealLater(`.kind[data-kind="${kind}"]`, 'center', true);
   };
   return {

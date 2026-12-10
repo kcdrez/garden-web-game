@@ -1,5 +1,6 @@
-import type { BPlusPace, ChapterId, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
+import type { BPlusPace, ChapterId, PetalId, PlantId, ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
+import type { SeedTab } from '../../game/seedTabs';
 import type { GameState, Result } from '../../game/state';
 import type { CalloutInfo } from '../callout/useCallout';
 import type { Block, Nudge } from '../callout/useNudge';
@@ -56,7 +57,7 @@ export interface GardenActions {
   selectSeed(id: PlantId): void;
   /** Pick a mother's line seeds (her index in the mother garden). */
   selectLine(index: number): void;
-  setKind(kind: PlantKind): void;
+  setKind(tab: SeedTab): void;
   /** The tab's row-marker sign (D164): show its card in the seed card's slot, or hide it; the picked seed stays picked. */
   toggleSign(): void;
   /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */

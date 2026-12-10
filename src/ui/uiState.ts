@@ -1,7 +1,8 @@
-import { PLANTS, TUTORIAL, type ChapterId, type PlantId, type PlantKind } from '../game/content';
+import { PLANTS, TUTORIAL, type ChapterId, type PlantId } from '../game/content';
 import { cornerTiles } from '../game/corners';
 import { pouchOf } from '../game/lineSeeds';
 import { seenSeeds } from '../game/seedReveal';
+import { tabOf, type SeedTab } from '../game/seedTabs';
 import type { GameState } from '../game/state';
 
 /** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
@@ -24,8 +25,8 @@ export interface UiState {
   selectedSeed: PlantId;
   /** Line seeds or a seedling picked instead of `selectedSeed`, or null. */
   picked: Packet | null;
-  /** Which kind of seed the seed tray shows (its tabs). */
-  kind: PlantKind;
+  /** Which tab the seed tray shows: a kind, or Hybrids (D165). */
+  kind: SeedTab;
   /** The herb last planted in a pot this visit: an empty pot picks it again (#101), or null. */
   lastHerb: PlantId | null;
   /** The tile whose details are open beside it, or null. */
@@ -68,8 +69,8 @@ export const patched = (u: UiState, p: Partial<UiState>): UiState =>
 export const placePatch = (desktop: boolean, from: Place, to: Place): Partial<UiState> =>
   desktop || from === to ? { place: to, glow: null } : { place: to, glow: null, selected: null, placing: null };
 
-/** A seed in your hand: its kind's tab, and the seed picked (not a line). */
-export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: PLANTS[seed].kind, selectedSeed: seed, picked: null });
+/** A seed in your hand: its tab, and the seed picked (not a line). */
+export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: tabOf(seed), selectedSeed: seed, picked: null });
 
 /** The gardener's gift lands in your hand (D62). */
 export const giftPicked = (): Partial<UiState> => seedPicked(TUTORIAL.gift.seed);

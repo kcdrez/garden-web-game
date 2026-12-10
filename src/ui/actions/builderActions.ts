@@ -1,7 +1,7 @@
 import { revealLater, scrollLater } from '../common/reveal';
 import { anchorSelector, atPlot } from '../toastPlacement';
 import { openDetails } from './detailsActions';
-import { seedForKind } from './gardenActions';
+import { seedForTab } from './gardenActions';
 import { showGarden, showPlace } from './panelActions';
 import type { ActionContext, BuilderActions } from './types';
 
@@ -17,7 +17,7 @@ export function builderActions(ctx: ActionContext): BuilderActions {
     // The ＋ corners show on the Herbs kind (desktop: the kind only, the open place stays, D47).
     openMakePot: (corner, coinsShort) => {
       showGarden(ctx);
-      patchUi({ kind: 'herb', selectedSeed: seedForKind(game, ui.selectedSeed, 'herb'), picked: null });
+      patchUi({ kind: 'herb', selectedSeed: seedForTab(game, ui.selectedSeed, 'herb'), picked: null });
       patchUi({ placing: { preview: corner } });
       openDetails(patchUi, 'corner', corner);
       scrollLater(`.pot-spot[data-corner="${corner}"]`);

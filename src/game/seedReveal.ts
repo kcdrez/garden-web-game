@@ -3,7 +3,7 @@
 // opens shows as soon as the research is done, short or not (D43). One "next" seed shows dimmed as
 // a goal. Pure rules: no browser code.
 
-import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId, type PlantKind } from './content';
+import { PLANTS, PLANT_IDS, WELL_LEVELS, isHybrid, type PlantId, type PlantKind } from './content';
 import { seedUnlocked } from './seeds';
 import type { GameState } from './state';
 
@@ -27,8 +27,9 @@ export function revealSeeds(s: GameState): GameState {
 export const seenSeeds = (s: GameState, kind?: PlantKind): PlantId[] =>
   PLANT_IDS.filter((id) => s.seedsSeen.includes(id) && (!kind || PLANTS[id].kind === kind));
 
-/** The kinds that have a seed to show, in list order. */
-export const seenKinds = (s: GameState): PlantKind[] => [...new Set(seenSeeds(s).map((id) => PLANTS[id].kind))];
+/** The kinds that have a seed to show, in list order (hybrids have their own tab, D165, so they don't count). */
+export const seenKinds = (s: GameState): PlantKind[] =>
+  [...new Set(seenSeeds(s).filter((id) => !isHybrid(id)).map((id) => PLANTS[id].kind))];
 
 /** The one "next" seed: the cheapest unlocked one you haven't met (ties in list order), or null. */
 export function nextSeed(s: GameState): PlantId | null {

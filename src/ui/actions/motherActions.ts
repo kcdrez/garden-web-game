@@ -2,6 +2,7 @@ import { PLANTS } from '../../game/content';
 import { seedTake, takeLineSeeds } from '../../game/lineSeeds';
 import { collectMotherGift, motherGiftStatus } from '../../game/mothers';
 import { restMother, wakeMother } from '../../game/restSwitch';
+import { tabOf } from '../../game/seedTabs';
 import { gameNow } from '../../clock';
 import { giftMessage, lineSeedsMessage, wakeMessage } from './messages';
 import type { ActionContext, MotherActions } from './types';
@@ -19,7 +20,7 @@ export function motherActions({ game, pace, apply, patchUi }: ActionContext): Mo
       const m = game.mothers?.[index];
       const take = m ? seedTake(game, m, gameNow()) : null;
       const message = m && take ? lineSeedsMessage(PLANTS[m.plant].emoji, take, m.name) : '';
-      if (m && apply((g, t) => takeLineSeeds(g, index, t, pace), message)) patchUi({ picked: { from: 'line', index }, kind: PLANTS[m.plant].kind });
+      if (m && apply((g, t) => takeLineSeeds(g, index, t, pace), message)) patchUi({ picked: { from: 'line', index }, kind: tabOf(m.plant) });
     },
     restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting`),
     wakeMother: (index, restInstead) => {

@@ -1,6 +1,6 @@
 import { PLANTS, type PlantKind } from '../../game/content';
-import { seenKinds } from '../../game/seedReveal';
-import { hasSign, nextRelative } from '../../game/seedSigns';
+import { nextRelative, signKind } from '../../game/seedSigns';
+import { seenTabs } from '../../game/seedTabs';
 import { returnableSeeds } from '../../game/seeds';
 import { parentNames } from '../pairing/labels';
 import { PlantFace } from '../PlantFace';
@@ -8,7 +8,7 @@ import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { lineSeedTitle, seedRecipe } from './recipe';
 import { KindSignCard } from './KindSignCard';
-import { trayKind } from './labels';
+import { trayTab } from './labels';
 import { ReturnSeedButton } from './ReturnSeedButton';
 import { SeedRecipe } from './SeedRecipe';
 
@@ -19,8 +19,8 @@ type CardProps = Pick<ViewProps, 's' | 'now' | 'actions'> & { index: number };
  * ↩ Return while you own one you bought (a gift has none; it replaces the Shop).
  */
 export function SeedInfo({ s, now, ui, actions }: ViewProps) {
-  const kind = trayKind(ui.kind, seenKinds(s));
-  if (ui.signOn && hasSign(s, kind)) return <SignInfo s={s} kind={kind} actions={actions} />;
+  const sign = signKind(s, trayTab(ui.kind, seenTabs(s)));
+  if (ui.signOn && sign) return <SignInfo s={s} kind={sign} actions={actions} />;
   const seedling = activeSeedling(s, ui);
   if (seedling !== null) return <SeedlingInfo s={s} now={now} index={seedling} actions={actions} />;
   const line = activeLine(s, ui);

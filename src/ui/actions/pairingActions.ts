@@ -1,6 +1,6 @@
-import { PLANTS } from '../../game/content';
 import { pairingMs, startPairing } from '../../game/pairing';
 import { meetSeedling, takeSeedling } from '../../game/seedlings';
+import { tabOf } from '../../game/seedTabs';
 import { revealLater } from '../common/reveal';
 import { pairingMessage, parentNames, seedlingName, takeSeedlingMessage } from '../pairing/labels';
 import { HOME } from '../panels/tabs';
@@ -26,7 +26,7 @@ export function pairingActions(ctx: ActionContext): PairingActions {
       if (!apply(takeSeedling, message)) return;
       const index = game.seedlings.length;
       goToPlace(ctx, HOME);
-      patchUi({ selected: null, picked: { from: 'seedling', index }, kind: PLANTS[seedling.plant].kind });
+      patchUi({ selected: null, picked: { from: 'seedling', index }, kind: tabOf(seedling.plant) });
       revealLater(`.packet[data-seedling="${index}"]`, 'center', true);
     },
     meetSeedling: () => mark(meetSeedling),
