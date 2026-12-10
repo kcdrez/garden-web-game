@@ -44,8 +44,13 @@
   --color-friend: #A63D6B;       /* rose: ribbon edge, 🎓/💛 buttons, gift progress line */
   --color-friend-soft: #F9DFE8;  /* ribbon, mother garden header, friend details header */
   --color-rest: #4D4A8C;         /* dusk: "resting" word, chosen 🌙 half */
-  --color-rest-soft: #E6E4F2;    /* a resting mother's card */
-  --color-water-soft: #DCEAF6;   /* Well tint, chosen 💧 half, filled petal mark */
+  --color-rest-soft: #E6E4F2;    /* the chosen 🌙 Rest half */
+  --color-water-soft: #DCEAF6;   /* Well tint, filled petal mark */
+
+  /* ---------- 1. Color: the Meadow and the rooted states (D78, D81) ---------- */
+  --color-nap: #5A4A3E;          /* the 😴 napping disc */
+  --color-rest-shade: #4D4A8C4D; /* dusk at 30%: the oval behind a resting plant (decoration only) */
+  --color-awake-soft: #FFF0C4;   /* the chosen ☀️ Wake half */
 
   /* ---------- 1. Color: the master gardener (tutorial, 2026-12-10) ---------- */
   --color-guide: #2F6F3E;       /* the master gardener's card edge and face ring (leaf green) */
@@ -100,6 +105,17 @@
   --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 13px;
   --builder-tag-h: 34px;    /* the phone tag hanging from the top bar */
   --builder-tag-clear: 12px; /* extra scene padding on phones, so the tag hangs over grass */
+  /* The Meadow field (D81): phone and tablet; the 1200px block has desktop's. */
+  --meadow-art: 64px;          /* a rooted plant's sprite slot; the art fills it */
+  --meadow-mound-w: 78px;      /* soil mound under it (never wider than the spot − 8px) */
+  --meadow-mound-h: 18px;
+  --meadow-sky-h: 56px;        /* sky band, hill included */
+  --meadow-hill-h: 22px;       /* the hill's rise; the fence stands on it */
+  --meadow-clearing-h: 46px;   /* the sunny clearing (test 2's hatch) */
+  --meadow-stagger: 14px;      /* extra top padding on the middle column's spots */
+  /* Sleep marks (M1): 😴 / 🌙 on a dark disc. */
+  --mark: 30px;  --mark-glyph: 17px;                /* on a Meadow spot */
+  --mark-inline: 22px; --mark-inline-glyph: 13px;   /* beside a word */
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;
@@ -214,5 +230,8 @@
     --icon-res: 30px; --icon-res-glyph: 26px;
     --gap-tray: 6px;    /* 5 packets across the 360px panel content */
     --text-tile: var(--text-md);
+    --meadow-art: 80px; --meadow-mound-w: 96px; --meadow-mound-h: 20px;
+    --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-h: 52px; --meadow-stagger: 18px;
+    --mark: 34px; --mark-glyph: 20px;
   }
 }

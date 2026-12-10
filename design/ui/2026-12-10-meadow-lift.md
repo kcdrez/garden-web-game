@@ -1,6 +1,6 @@
 # Meadow lift (#120) and the rest marks (#121)
 
-**Date:** 2026-12-10 · **Owner:** artist · **For:** KC (PM scopes) · **Status:** proposal, KC decides
+**Date:** 2026-12-10 · **Owner:** artist · **For:** KC (PM scopes) · **Status:** **decided (D81): B with C's lively feel, M1 marks**; words per D78
 **Source:** [KC feedback batch 13](2026-12-09-kc-feedback-l3.md) #120, #121 · open question #49 ([open-questions](../open-questions.md)).
 **Brief:** none for this one. The PM's read of #120 stands in: rooted plants keep the look they had on the bed (sprite at
 size, colour, face, name) so the Meadow reads as a place, not a list. It has to fit 5–10, stay plain enough to redo at the
@@ -62,7 +62,7 @@ Resting: a dusk-tinted patch (`--color-grass-dusk`). Ripe: the sunflower ring, a
   tiles". No natural spot for the hatch; it would be one more card.
 - **Taps:** unchanged (below).
 
-### B · One fenced meadow (recommended) · size: medium
+### B · One fenced meadow (recommended; **chosen, made lively**, see "Spec for B, lively") · size: medium
 The panel holds **one field**: grass, a little picket fence along the top (the fence the locked land on the bed already
 uses, so the two read as the same family), and a **sunny clearing** under the fence. The plants stand in it in the same
 3-column order, **with no card around each one**. What you tap is each plant's spot: the outlined soil mound, the rose
@@ -132,40 +132,136 @@ tritan; the nap disc stays brown in all three. The two never meet on one ground 
 protan/deutan the radishes and pumpkins lose their tint, as on the bed, but each plant's name pill, shape and word
 carry it. Napping also keeps its tilt and dashed mound. No colour-blind mode needed.
 
-## Spec for B (if chosen) · what the developer needs
-**New tokens** (to add to the guide §1 and `src/theme.css` once approved):
-| Token | Value | Use it for |
-|---|---|---|
-| `--color-nap` | `#5A4A3E` | The 😴 napping mark's disc |
-| `--color-rest-shade` | `rgb(77 74 140 / .30)` | The dusk shade on the grass behind a resting plant (decoration only) |
-| `--meadow-art` | 50px phone, 60px at ≥1200px | A rooted plant's sprite (the mound is the slot's width minus 12px, 14px tall) |
-| `--mark` / `--mark-inline` | 30px / 22px | The rest / napping disc in the Meadow / beside a word |
+## Spec for B, lively (approved, D81) · what the developer needs
+**Mockups** (the real build in the mid-game save, field drawn with the tokens below; script
+[meadow-lively-render.cjs](mockups/meadow-lively-render.cjs)):
+[phone](mockups/meadow-lively-phone.png) · [phone, all 10](mockups/meadow-lively-phone-ten.png) ·
+[phone, spot states](mockups/meadow-lively-phone-states.png) · [phone, a resting plant's details](mockups/meadow-lively-phone-details.png) ·
+[desktop](mockups/meadow-lively-desktop.png) · [desktop, a napping plant's details](mockups/meadow-lively-desktop-details.png) ·
+[colour-blind check](mockups/meadow-lively-colourblind.png). (The earlier `meadow-lift-b-*` shots are the plain B, kept for the record.)
 
-(A would also need `--color-grass-dusk: #849E7F`; C needs nothing new in colour.)
+**What "lively" adds to B** (from C, without C's scene swap): a **sky band** with two clouds, a hill and the fence on
+the horizon; **more flowers** (a row along the fence, a tuft beside every mound, a verge along the bottom); **fuller,
+bigger art** (64px on a phone, 80px on desktop, on a rounder mound with a lit top edge); and a gentle **picture-book
+stagger** (the middle column sits a little lower, so rows don't read as a table). Nothing moves; it's a still picture.
 
-**The field:** `--color-grass` with the scene's dot texture, `--outline`, `--radius-bed`, `--lift` + a 4px inset
-`--color-grass-dark` edge. The fence: two `--color-wood-dark` rails with `--color-surface` pickets, decoration only.
-The clearing: a soft `--color-accent-soft` oval, 62% wide, 46px tall, `aria-hidden`.
+**Words (D78):** under each plant `awake` / `napping` / `resting` (lower case, as today's tile). Cups line `☀️ 5 of 8 awake`.
+Switch `☀️ Wake | 🌙 Rest`. Kind line `Eager radish · Rooted · 🌙 Resting` (sleep marks as inline discs, below).
 
-**A spot (button):** 3 columns, `gap 12px 4px`; inside: mark (if any), mound + art, name pill (`.ribbon`), word
-(`--text-xs` / 800 / `--color-text`; `--text-sm` at ≥1200px), gift chip (26px, `--text-xs` on a phone so `🎁 8h 59m` fits).
-| State | Look |
+### Tokens (now in the guide §1–§3 and `src/theme.css`)
+| Token | Phone | ≥1200px | Use it for |
+|---|---|---|---|
+| `--color-nap` | `#5A4A3E` | | The 😴 napping mark's disc |
+| `--color-rest-shade` | `#4D4A8C4D` (dusk at 30%) | | The soft dusk oval behind a resting plant (decoration) |
+| `--color-awake-soft` | `#FFF0C4` | | The chosen `☀️ Wake` half of the switch (was water-soft under "Drink") |
+| `--meadow-art` | 64px | 80px | A rooted plant's sprite slot (square; the art fills it, `font-size` = the slot) |
+| `--meadow-mound-w` / `-h` | 78 / 18px | 96 / 20px | The soil mound under the art (never wider than the spot − 8px) |
+| `--meadow-sky-h` | 56px | 68px | Sky band, hill included |
+| `--meadow-hill-h` | 22px | 26px | The hill's rise at the bottom of the sky band; the fence stands on it |
+| `--meadow-clearing-h` | 46px | 52px | The sunny clearing (test 2's hatch lands here) |
+| `--meadow-stagger` | 14px | 18px | Extra top padding on the middle column's spots |
+| `--mark` / `--mark-glyph` | 30 / 17px | 34 / 20px | The sleep disc on a plant in the Meadow / its emoji |
+| `--mark-inline` / `--mark-inline-glyph` | 22 / 13px | same | The sleep disc beside a word (switch, kind line, state line, Who rests) |
+
+### The field (top to bottom; one `div`, `aria-hidden` except the spots)
+| Part | Look |
 |---|---|
-| Drinking | soil mound with ink edge; no mark |
-| Napping | mound `--color-soil-empty` with a dashed ink edge; sprite −12°, `grayscale(.35)`, opacity .85; 😴 disc |
-| Resting | `--color-rest-shade` oval behind the spot; 🌙 disc |
-| Gift ripe | mound ring: 3px `--color-accent` + 1.5px ink outside it; chip `ripe` |
-| Hover (pointer only) | spot fills with `--color-surface` at 35% |
-| Pressed | the art moves down `--press-depth`, as a plot |
-| Focus | `--focus-ring` on the spot's rounded box (`--radius-lg`) |
-| Selected (details open) | `--color-surface` at 45% + 2px ink ring around the spot |
-| Disabled | never (a spot always opens their details) |
+| Field | `--color-grass` + the scene's dot texture, `--outline`, `--radius-bed`, `--lift` + inset 4px `--color-grass-dark`; `overflow: hidden`; side padding `--space-4` (phone) / `--space-5` (≥1200) |
+| Sky band | full width, `--meadow-sky-h`, `--color-sky`; two clouds (`--color-surface` ellipses, upper left and right). **No sun**: ☀️ now means Awake |
+| Hill | bottom `--meadow-hill-h` of the band, a wide `--color-grass-dark` arc (50% / 100% top radius), 8% wider than the field on each side |
+| Fence | on the hill: two 3px `--color-wood-dark` rails; 6px `--color-surface` pickets with 1px `--color-wood-dark` sides, every 26px (wood-dark edges keep them visible on the pale sky) |
+| Fence flowers | a 14px strip at the hill's foot: dot flowers every 23px, alternating surface and friend-soft petals |
+| Clearing | `--color-accent-soft` radial oval, 62% wide, `--meadow-clearing-h` tall, pulled up 6px into the hill; two dot flowers at 12% from each side; the middle stays empty for the hatch |
+| Spots | 3 columns, `gap 10px 4px`, `align-items: start` (below) |
+| Verge | 22px strip of dot flowers along the bottom |
 
-**Screen reader:** each spot's label is `Name, state word, gift …` (today's tile label); the field, fence and
-clearing are `aria-hidden`.
-**Motion:** nothing new. Reduced motion: unchanged. (The hatch's motion is test 2's spec.)
-**Contrast added:** ink word on grass 7.7 : 1; rose pill text 12.3 : 1 (unchanged); mound ink edge vs grass 7.7 : 1;
-dusk / nap discs as above.
+**Dot flower** (the only flower drawing): an 11px circle, `--color-accent` centre (2px) and `--color-surface` or
+`--color-friend-soft` petals (to 5px), no outline (scenery, so it never reads as tappable). **Not emoji on purpose:**
+🌼 🌷 are seeds you grow; a marigold in the meadow would read as "did I plant that?". One CSS gradient each, so the
+reskin swaps them with one image.
+
+### A spot (the button)
+`<button>` per plant, the whole spot is the hit area: **102 × 162px on a 390 phone** (middle column 176), **108 × 180 on
+desktop**. Inside, centred, top to bottom, `gap 3px`, padding `6px 2px 8px` (middle column `+ --meadow-stagger` on top):
+1. **Art box** `--meadow-mound-w` × (`--meadow-art` + 12px): mound at the bottom (`--color-soil`, `--border-hair`, 50% radius,
+   `inset 0 3px 0 --color-soil-empty` for the lit top); the sprite slot centred, 7px above the bottom. Mark (if any) at its
+   top-left corner. A flower tuft (two dot flowers, 22×16) at the mound's lower right; mirrored on even spots.
+2. **Name pill** (`.ribbon` look: `--color-friend-soft`, 1.5px `--color-friend`, pill, 19px line, `--text-xs` 800; ellipsis if long).
+3. **Word** `--text-xs` / 800 / `--color-text` (`--text-sm` at ≥1200px). Room for 10 characters.
+4. **Gift chip** 26px tall, `--text-xs` (28px, `--text-sm` at ≥1200px), so `🎁 8h 59m` fits.
+
+| State | Look | Not colour alone because |
+|---|---|---|
+| Awake | soil mound, solid ink edge, lit top; **no mark** (the everyday state) | word `awake`; the cups line counts them |
+| Napping | mound `--color-soil-empty`, **dashed** ink edge, no lit top; sprite −12° (from its base), `grayscale(.35)`, opacity .85; **😴 disc** (`--color-nap`) | tilt + dashed mound + disc + word |
+| Resting | **🌙 disc** (`--color-rest`); a `--color-rest-shade` oval behind the art (50% radius, fading from 55%) | disc + word |
+| Gift ripe | mound ring: 3px `--color-accent` + 1.5px ink outside it; chip `ripe` (sunflower) | ring + chip words (`×192`) |
+| Hover (pointer only) | spot fills `--color-surface` at 35%, `--radius-lg` | (hover adds only) |
+| Pressed | art box moves down `--press-depth`, `--dur-fast` | |
+| Focus | `--focus-ring` on the spot's `--radius-lg` box | |
+| Selected (details open) | `--color-surface` at 45% + 2px ink ring (`0 0 0 2px --color-outline`) | ring |
+| Disabled | never: a spot always opens their details | |
+
+### Marks (M1) everywhere a sleep state shows
+One rule: **a sleep mark keeps its dark disc wherever it sits; awake stays light.** Discs have a `--border-hair` ink edge.
+- Meadow spot: `--mark` disc, top-left of the art box.
+- Switch `☀️ Wake | 🌙 Rest`: the 🌙 sits in a `--mark-inline` disc on both halves (chosen or not); ☀️ stays a plain emoji.
+  Chosen Wake half: `--color-awake-soft`, ink text; chosen Rest half: `--color-rest-soft`, `--color-rest` text (unchanged). ✓ badge as today.
+- Kind line, state line (`🌙 Resting: …`, `😴 Napping: …`), Who rests instead?, toasts on paper: inline disc.
+  Toasts on the dark toast background keep the plain emoji (the toast is already dark).
+- **☀️ never stands alone.** It's pale yellow on paper (1.5 : 1), which is fine beside its word (the word carries it,
+  as 💧 did) but not as a mark. So no ☀️ badge on awake plants and no sun in the sky.
+
+### Phone, 10 plants
+4 rows (3 + 3 + 3 + 1), the 10th alone at the left. Field 334 × 844px on a 390 phone; the page scrolls, as today,
+with the cups line above it. Nothing shrinks with the count. Past 12 (not in test 2): same field, more rows.
+
+### Desktop (≥1200px) and tablet (760–1199px)
+Desktop: same field in the 400px place panel (359px wide), the bigger values above; the panel scrolls. Tablet uses the
+phone values. Details open beside the spot (left), as today.
+
+**Screen reader:** each spot's label is `Name, awake|napping|resting, gift …` (today's tile label with the new word); sky,
+fence, flowers, clearing and marks are `aria-hidden`. The switch group's label becomes `Bramble: wake or rest`.
+**Motion:** nothing new; the field is still. Pressed uses the usual press. Reduced motion: unchanged.
+**Rebuild at the reskin:** five pieces, each one CSS background or one image: sky band (incl. hill and fence), dot
+flower, mound, sleep disc, clearing. The plant sprite is the same slot as on the bed.
+
+### Contrast (checked 2026-12-10)
+| Pair | Ratio | Needs |
+|---|---|---|
+| 🌙 / 😴 yellow (`#F8C838`, sampled) on rest / nap disc | 5.0 / 5.4 | 3 ✓ |
+| rest / nap disc vs grass; vs surface | 3.9 / 4.2; 7.4 / 8.0 | 3 ✓ |
+| ink word on grass / on the rest shade (`#849E7F`) | 7.7 / 5.3 | 4.5 ✓ |
+| ink on hover / selected fill | 9.8 / 10.4 | 4.5 ✓ |
+| name pill text on friend-soft; friend edge vs grass | 12.3; 3.0 | 4.5 ✓; 3 ✓ |
+| soil mound vs grass; ink edge vs grass | 3.5; 7.7 | 3 ✓ |
+| ripe ring: accent vs soil; ink outside vs grass | 3.9; 7.7 | 3 ✓ |
+| focus ring vs its surface gap | 6.3 | 3 ✓ |
+| ink on awake-soft (chosen Wake half) | 13.6 | 4.5 ✓ |
+| ☀️ on surface / awake-soft | 1.5 / 1.4 | **n/a: never alone**, always beside "Wake" / "awake" |
+| sky, clouds, hill, dot flowers vs grass | 1.2–1.9 | **n/a: decoration only**; wood-dark fence edges vs sky 6.8 |
+| nap disc vs rest disc | 1.1 | **n/a**: never told apart by colour (emoji, word, tilt) |
+
+**Colour blindness** ([check](mockups/meadow-lively-colourblind.png), Machado 2009): the dusk disc stays blue under
+protan/deutan and slate under tritan; the nap disc stays brown. Tritan turns the grass teal and the sky pale; the sky
+still reads as sky by its clouds and fence. No colour-blind mode needed.
+
+### Wording calls on the D78 / D79 / D82 build (2026-12-10, asked by the coordinator)
+Held to the rules I'd propose for the capitalisation and punctuation pass (pending the PM): buttons start with their
+verb and have no full stop; notes and lines in boxes are sentences with a full stop; a `Label: sentence.` line keeps
+one shape across its siblings; toasts lead with the gain, then a lower-case hint after ` · `, no full stop.
+| # | Where | Today in the build | Call |
+|---|---|---|---|
+| 1 | Line seeds take buttons | `Or take 3 🎃 seeds` / `Take 1 🎃 seed + 128 🪙` | **One style, no "Or":** `Take 3 🎃 seeds` / `Take 1 🎃 seed + 128 🪙`. The secondary button under Collect already says "instead"; "Or" makes the label start with a connector |
+| 2 | Its subline | `Pip's pouch: 4 of 5` | **Yes, show the change:** `Pip's pouch: 4 → 5 of 5`, the after number in `--color-success` (the knob pattern "→ 185 💧"). When nothing changes (pouch full): `Pip's pouch: 5 of 5` |
+| 3a | Well row, no cup | "All cups taken: the next to put down roots naps." | Keep |
+| 3b | Well row, cups free | "1 free: the next one is awake." | `1 cup free: the next to put down roots is awake.` (2+: `2 cups free: the next 2 to put down roots are awake.`) Same shape as 3a; "the next one is awake" read as someone already here |
+| 3c | Meadow note `[PLACEHOLDER]` | "Awake, they use 6 💧/hr. Tap one …" | `Awake plants use 6 💧/hr in all. Tap one for their gift or to rest them.` ("Awake, they" reads as an aside; "in all" says 6 is the total). Keep the placeholder mark: the game designer owns the words |
+| 3d | Take toast | `+1 🎃 Pip's seed + 128 🪙 · tap an empty plot to plant` | Keep (gain first, hint after ` · `, no stop) |
+| 3e | seat → cup | | Keep; "cup" everywhere matches the cups line |
+| 4 | Care box vs More info | "a little bigger" vs "+1½ portions" | Drop "a little": `Their next gift: bigger and sweeter (more 🍯).` / `Until their gift ripens: bigger, more 🍯.` The number stays in More info only (no player maths on the box) |
+| 5 | Style guide | `💧 Drink \| 🌙 Rest`, `💧 Drinking`, `Water · 2 💧`, "about +1" | Done: guide §4 now has D78's words, `Water · 6 💧`, `Need 6 💧`, and More info's +1½ line |
+Also flagged (not mine to word): `💧 Wake Moss now` leads with 💧; under D78 ☀️ may fit better.
 
 ## Inspiration, and what makes ours different
 Drawn from picture-book allotment spreads (a fenced patch, each plant in its own mound) and the "pasture" screens of
@@ -183,9 +279,20 @@ too much layout for this pass, and on a phone the swap happens out of sight.
 use a 26px chip at `--text-xs` so it fits.
 
 ## Discussion
+- Artist, after D81: decor flowers are drawn dots, not 🌼/🌷, because those are seeds the player grows. No sun in the sky
+  because ☀️ now means Awake.
+- Artist, for the game designer / PM (not a look call): while a plant **naps**, the switch shows **☀️ Wake ✓** (you
+  chose awake; the well can't seat them). With the old "Drink" it read as a wish; with "Wake" a chosen Wake next to a
+  😴 can read as a contradiction. The state line explains it, and it's worth watching in test 2. Also `💧 Wake Moss now`
+  still leads with 💧; under D78 it may want ☀️ (the designer's words).
 - Pushback (to the PM's "sprite at size, colour, face"): there's no separate face on the sprites today; the plant art
   *is* the face. All options keep it at bed size. A drawn face is reskin work.
 - The game designer's #45 renames: no layout change needed as long as each word stays ≤ 10 characters.
 
 ## Decision
-Pending.
+**KC, 2026-12-10 (D81):** *"b with the lively feel"*: B (one fenced meadow in the panel, no scene swap), borrowing C's
+liveliness (sky band, more flowers, fuller and bigger art). Marks: **M1** (dark discs). Words: **D78** Awake / Napping /
+Resting (☀️ 😴 🌙), switch `☀️ Wake | 🌙 Rest`. Spec above; guide §1–§5 and `src/theme.css` updated.
+Rejected: **A** (patch cards): fixes "paper" but stays a grid of tiles. **C** (scene swap): changes the settled D47
+layout and the swap happens off-screen on a phone; its liveliness was kept, its swap wasn't. **M2** (drawn marks): two
+new SVGs and breaks "emoji chosen once". **M3** (state pill): competes with the gift chip and squeezes the words.
