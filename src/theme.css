@@ -135,6 +135,7 @@
   /* Corner marks on a tile (#138/#146): the 💧 petal (top-left) and the ripening 🎁 (top-right), inside the tile. */
   --mark-corner: 28px; --mark-corner-glyph: 20px;
   --mark-corner-ring: 3px;                          /* the ripening 🎁's progress ring */
+  --icon-waiting-filter: grayscale(1);              /* #176: a mark still on its way (the ripening 🎁's glyph, the unwatered petal); colour means ready */
   /* #165 / #60 (KC: Q2): the keep mark, a small drawn heart inside a packet's top-left corner (every size, like the packet) */
   --keep-heart-small: 14px;
 

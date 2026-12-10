@@ -209,7 +209,7 @@ surface. Each state has a shape and a word:
 | Held plot (tutorial, D64) | sand + **dotted** wood-dark edge + 🪧 | `after 🎃` ([check](mockups/tutorial-6-colourblind-check.png)) |
 | First bloom before the Hive (D65) | 🐝 resting on the flower | tile label "A bee is resting on it"; rail `Ready to build` |
 | Selected (segment, packet, place, tab) | ink outline + ✓ badge (segment, place) or raised sticker | `aria-checked` / `aria-selected` / `aria-current` |
-| Kept plant's gift ripening / ripe (#138 A) | 🎁 corner disc with a filling ring / ✓ Gift pip + ready ring | the pip's "✓ Gift" |
+| Kept plant's gift ripening / ripe (#138 A, #176) | grey 🎁 corner disc with a filling rose ring / full-colour ✓ Gift pip + ready ring | the pip's "✓ Gift" |
 | Rooted plant awake / napping / resting (D78, D81) | no mark / 😴 on a dark brown disc + tilted plant + dashed mound / 🌙 on a dusk disc | `awake` / `napping` / `resting` ([check](mockups/meadow-lively-colourblind.png)) |
 | Builder free / busy (#44) | dashed chip + 💤 / solid chip + 🔨 + progress line | "Builder free" / "Well getting bigger · 29m left" (phone: "free" / "29m") |
 
@@ -257,6 +257,7 @@ Scale 2 (layout pass R2, 2026-12-09): every size one step up, the plant the most
 | `--mark` / `--mark-glyph` | 32 / 20px (phone) · 36 / 24px (≥1200px) (#150; were 30 / 17 · 34 / 20) | | A sleep disc on a Meadow spot |
 | `--mark-inline` / `--mark-inline-glyph` | 28 / 20px (#141/#150; were 22 / 13) | | A state disc beside a word: ☀️ day, 😴 nap, 🌙 dusk, one box for all three |
 | `--mark-corner` / `--mark-corner-glyph` | 28 / 20px (phone) · 34 / 24px (≥1200px); ring `--mark-corner-ring` 3px | | A kept-plant tile's corner marks: 💧 petal (top-left), ripening 🎁 (top-right) (#138 A) |
+| `--icon-waiting-filter` | `grayscale(1)` | | #176: a mark that's still on its way is grey: the ripening 🎁's glyph (on its inner `.gift-glyph` span, never the ring) and the unwatered petal. Full colour means ready |
 | `--mark-packet` / `--mark-packet-glyph` | 26 / 20px, every size | | The 💛 keep mark on a seed packet (#137) |
 | `--icon-place` | 52px slot | | Yard places |
 | `--icon-hero` | 56px slot | | Plot sheet title |
@@ -607,7 +608,7 @@ warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows
 | Component | Spec |
 |---|---|
 | **Plot tile (fixed)** | `--plot` square (150 at most, shrinks to fit) desktop / ~82×100 phone (R2): sprite slot, name line, **one** status line. Nothing inside a tile is a button; the whole tile is one tap. Corner marks: 💧 petal top-left (solid water-soft = filled, dashed = empty; `--mark-corner`), ✓ Ready / ✓ Gift pill top-right, 🌳 Ready rose pill top-left (replaces the petal mark), herb helper bottom-right |
-| **Friend tile** (kept plant; #138/#146 **A**, 2026-12-10) | **Two rows, like every tile:** sprite, then the rose **name pill** (KC #30; `.ribbon`: friend-soft, 1.5px friend edge, `--radius-pill`; no 💛 at any size). **No gift chip on the tile.** The gift lives in the **top-right corner**: ripening = 🎁 on a `--mark-corner` surface disc with a `--mark-corner-ring` progress ring (rose done, border track rest) + ink hairline, inset like the petal; ripe = the disc gives way to the `✓ Gift` pip (overhangs on purpose). The ripe amount is on Collect (`+16 🍯`) and the toast. Spec: [batch 15](2026-12-10-batch15.md) |
+| **Friend tile** (kept plant; #138/#146 **A**, 2026-12-10) | **Two rows, like every tile:** sprite, then the rose **name pill** (KC #30; `.ribbon`: friend-soft, 1.5px friend edge, `--radius-pill`; no 💛 at any size). **No gift chip on the tile.** The gift lives in the **top-right corner**: ripening = 🎁 on a `--mark-corner` surface disc with a `--mark-corner-ring` progress ring (rose done, border track rest) + ink hairline, inset like the petal; **the 🎁 glyph is grey while it ripens** (`--icon-waiting-filter` on an inner `aria-hidden` span; the ring stays rose, #176, [spec](2026-12-10-gift-mark-muted.md)); ripe = the disc gives way to the `✓ Gift` pip (overhangs on purpose). The ripe amount is on Collect (`+16 🍯`) and the toast. Spec: [batch 15](2026-12-10-batch15.md) |
 | **Gift chip** | ripening: surface, 1.5px **dashed** ink, glance label + 3px rose progress line · ripe: accent, solid ink, what's inside (`🍯 ×4`) · paused: hatched surface/sunken, muted, `⏸ 40m left` |
 | **Meadow spot** (replaces the mother tile, D81) | see "Meadow field" below |
 | **Cups line** | one cup per rooted plant; filled water-fill = awake, dashed border-strong = not; `☀️ 5 of 8 awake` (D78), the ☀️ on its day disc (#141). Past 12, words only |

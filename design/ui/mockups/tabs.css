@@ -1,0 +1,82 @@
+/* Phone tab bar mock (#180 / #62): injected into the live build by tabs-render.cjs. Proposal: ../2026-12-10-phone-tabs.md.
+   Proposed tokens (not in src/theme.css until KC picks an option). */
+:root {
+  --tabbar-h: 64px;            /* the bar, without the iPhone safe area under it */
+  --tab-icon: 36px; --tab-icon-glyph: 22px;
+  --tab-badge-h: 20px;
+  --tab-home: 60px;            /* option C: the raised Garden button */
+  --sheet-peek: 64px;          /* option C: how much bed shows above a place sheet */
+  --bed-compact-h: 66px;       /* option B: a tile row when the bed stays on screen (100 today) */
+}
+
+/* ---------- The bar (all options) ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 0 var(--space-2) env(safe-area-inset-bottom);
+  display: flex; align-items: stretch; background: var(--color-surface); border-top: var(--outline);
+}
+.tab {
+  flex: 1 1 0; min-width: 0; min-height: 44px; margin: var(--space-2) var(--space-1); padding: var(--space-1) 0 0;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  border: 2px solid transparent; border-radius: var(--radius-lg); background: none; box-shadow: none;
+  font: 800 var(--text-xs)/var(--leading-xs) var(--font-ui); color: var(--color-text-muted);
+}
+.tab-icon {
+  width: var(--tab-icon); height: var(--tab-icon); border-radius: 50%; border: var(--border-hair);
+  display: grid; place-items: center; font-size: var(--tab-icon-glyph); line-height: 1;
+}
+.tab[aria-current='page'] { background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); box-shadow: var(--lift-sm); }
+.tab.later .tab-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
+.tab-badge {
+  position: absolute; top: 0; left: calc(50% + 6px); height: var(--tab-badge-h); padding: 0 var(--space-3);
+  display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap;
+  border: var(--border-hair); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-text);
+  font: 800 var(--text-xs)/1 var(--font-ui); font-variant-numeric: var(--font-num);
+}
+.tint-garden { background: var(--color-accent-soft); }
+.tint-well { background: var(--color-water-soft); }
+.tint-bees { background: var(--color-accent-soft); }
+.tint-research { background: var(--color-primary-soft); }
+.tint-mothers { background: var(--color-friend-soft); }
+
+/* Room for the bar under every screen; toasts and the dev widget sit above it. */
+body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+.toast-viewport:not([data-placed]) { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-4)); }
+.dev { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-4)); }
+
+/* ---------- A "Rooms": a tab swaps the whole screen ---------- */
+.optA.on-garden aside.places { display: none; }
+.optA.on-place .scene { display: none; }
+.optA.on-place .rail, .optB .rail, .optC .rail { display: none; }
+.optA.on-place aside.places { padding-top: var(--space-2); }
+
+/* ---------- B "Bed stays": a compact bed on top, the tabs swap the half under it ---------- */
+.optB { --plot-h: var(--bed-compact-h); --icon-plot: 30px; --icon-plot-glyph: 26px; }
+.optB .plot .plot-line { height: 22px; }
+.optB .bed { position: sticky; top: 92px; z-index: 5; }
+.optB.on-place .dock { display: none; }
+.optB.on-seeds aside.places { display: none; }
+
+/* ---------- C "Home in the middle": a raised Garden button, places open as sheets over the garden ---------- */
+.optC .tab.home { flex: 0 0 76px; margin-top: calc(var(--space-6) * -1); }
+.optC .tab.home .tab-icon { width: var(--tab-home); height: var(--tab-home); font-size: 32px; border: var(--outline); box-shadow: var(--lift); }
+.optC .tab.home[aria-current='page'] { background: none; border-color: transparent; box-shadow: none; }
+.optC .tab.home[aria-current='page'] .tab-icon { background: var(--color-primary-soft); }
+.optC.on-garden aside.places { display: none; }
+.optC.on-place aside.places {
+  position: fixed; left: 0; right: 0; z-index: 20; overflow: auto;
+  top: calc(58px + var(--builder-tag-clear) + var(--sheet-peek)); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding: var(--space-7) var(--space-4) var(--space-4); background: var(--color-bg);
+  border-top: var(--outline); border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: 0 -10px 30px rgba(42, 35, 32, .18);
+}
+.optC.on-place aside.places section.place-panel { border: none; background: none; padding-top: 0; }
+.sheet-grip {
+  position: absolute; top: var(--space-3); left: 50%; transform: translateX(-50%); width: 44px; height: 5px;
+  border-radius: var(--radius-pill); background: var(--color-border-strong);
+}
+
+/* ---------- Tablet (760–1199): the same bar, its tabs kept to the 600px column ---------- */
+@media (min-width: 760px) {
+  .tabbar { justify-content: center; }
+  .tab { flex: 0 1 120px; }
+}
