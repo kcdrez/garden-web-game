@@ -75,6 +75,9 @@ at all (neither K1 nor K2); likes the bold V2 (the friend speaks) but wants mock
 (💧 Water, after the first friend's first gift); stages Young → Grown → Rooted for now (KC will try
 it; "friend" vocabulary overall still in question); simulator checks whether watering is worth its
 water. #75: the UI designer's "Then you can plant here".
+Recorded (PM): D44 and D45 marked KC-confirmed; #42 B with its softening list is **D47** (KC
+decision; #30 struck); #36 marked partly answered. Backlog: #42 B, the #49 sim, #36's decided parts
+(P2, Young/Grown/Rooted), the V2 mocks and the watering sim move to Now.
 
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
@@ -97,15 +100,27 @@ PM, KC can override. Question #36 (friend copy and teaching, GD + UI, one pass f
 Now: D43 (developer) and #36 (design only). The rest folds into the polish batch (Next session).
 Names moderation (#80) waits for anything players name being visible to others (Stretch).
 
+**KC feedback batch 9 (2026-12-11, main 2b38663, herb pots):** #88–#92, triaged in the same file.
+New: D48 (pots answer taps like the rest of the bed: details popover for growing/full pots; an
+empty pot with no herb picked picks one, spends nothing) and D49 (an herb's seed card shows no pot
+price; a missing pot is a need line, since planting never charges for one), both PM, KC can
+override. Question #37 (should a pot take the builder's time? PM leans yes; KC picks after the game
+designer's options). #88 (hover tip stacks on the callout) is a bug. All of it goes to the polish
+batch (Next session); pots stay instant until #37 is decided.
+
 **Next, in order**
 1. ~~Toast placement B~~ built (cc21519), style guide synced (d2b98eb).
 2. **Test-1 friction fixes (Now, small):** UI designer specs D36's short seed card and the callout
    time (#54) and one tile anatomy for empty and ready plots (#57/#59); developer builds #41, #43
    with #57/#59, D35 (#53), D36 (#45/#55), #54, D39 (#61); UI designer spot-checks.
    In parallel, design only: UI designer on #30 (desktop fit) and #31 (builder mock).
-2b. **Batch 8 (Now):** developer builds D43 (research-opened seeds revealed at once; KC can't reach
-   herbs without it). Game designer + UI designer answer #36 (friend copy and teaching) in one
-   proposal; KC picks; developer builds the words before KC plays more of test 1's friends.
+2b. **Batch 8 (Now):** ~~developer builds D43~~ built (edbd142); tester verifies it in step 3.
+   #36: KC picked P2 and Young/Grown/Rooted (developer builds those words now); UI designer mocks
+   V2 (the friend speaks) for KC; the keep button and "friend" vocabulary stay open with KC;
+   simulator checks whether watering is worth its water. Then the #49 first-hour sim (KC: now).
+2c. **#42 B (D47, Now, big):** UI designer writes B and its softening list into style guide §7 and
+   `theme.css`; developer builds it after the #36 words. Say so if it grows past the desktop
+   layout (phone must not change).
 3. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
    step 2 so it tests the flow KC will play.
 4. **Play test 1 continues.** Watch for: do you queue lavender before leaving (if never, try its
@@ -476,14 +491,15 @@ Names moderation (#80) waits for anything players name being visible to others (
   so basil could still hide); show the "next" seed in any tab again (undoes D39, the vanishing
   "fruit"). Developer, Now; a rule test that Herbs 1 at 0 🪙 shows the Herbs tab.
 - **D44: the harvest choice says Hive, not bees; its "New" line has no link (PM decision, KC can
-  override, 2026-12-11; KC feedback #70).** The place is "Hive" everywhere else, so the button
+  override, 2026-12-11; KC feedback #70; KC confirmed 2026-12-11: plain, no link).** The place is "Hive" everywhere else, so the button
   becomes `🐝 Hive` (was `🍯 Bees`; its gain stays `+1 🍯`) and the guide line names the Hive. The
   line stays unlinked, as the polish batch's audit set: it sits in the harvest choice, and the
   button right under it is the action; a link would send you away from the harvest to read about
   what the button does. Rejected: a link to the Hive there (KC's suggestion; see above); keep
   "Bees" (the only place where bees stand in for the Hive).
 - **D45: a free builder chip opens a short list of what the builder can do; copy doesn't name the
-  gesture (PM decision, KC can override, 2026-12-11; KC feedback #71).** Busy: unchanged (opens the
+  gesture (PM decision, KC can override, 2026-12-11; KC feedback #71; KC confirmed 2026-12-11: the
+  popover).** Busy: unchanged (opens the
   job). Free: today it opens the Hive if it can be built, else the Well, and never mentions rocks.
   Instead it opens a small details popover (D41's pattern) with one line per kind of job available
   now, each a D40 link: the Well's next level and price, the Hive (when it can be built), and
@@ -498,6 +514,39 @@ Names moderation (#80) waits for anything players name being visible to others (
   (Clear plot, the Well's upgrade, the Hive) shows 👷 the same way, so "this uses the builder" is
   learned once. UI designer specs the one pattern (with the polish batch's clear-tag change, which
   already drops 🔨). Rejected: 👷 on the clear button only (three build buttons, three looks).
+- **D47: desktop fit is option B, seeds become a place, with the UI designer's softening list (KC
+  decision, 2026-12-11; KC feedback #42, question #30).** KC: "you're never going to be doing both
+  hive/well/almanac and seeds or anything simultaneously." Desktop (≥1200px) only; phone and tablet
+  keep the dock under the bed. The softening list, approved by KC in the batch 8 round: (1) the
+  Seeds rail entry shows the picked seed as its live status, so what a plot tap plants is always on
+  screen; (2) taking a mother's line seeds picks her line (a selection rule; game designer to nod);
+  (3) desktop opens on Seeds, and no hash means Seeds (#29); (4) no automatic jump back to Seeds
+  after starting a build or study; (5) copy tweaks (the empty-pot hint, an optional "Well ›"
+  shortcut on the well-too-small callout); (6) Seeds first in the rail. Item 5's empty-pot hint is
+  overtaken by D48 (the hint goes; an empty pot picks an herb itself). Rejected: A, a bench beside
+  the bed (seeds and a place aren't used together, so the seeds can have the panel); C, a drawer
+  (reverses the always-open panel, biggest build). See `design/ui/2026-12-11-desktop-fit.md`.
+- **D48: herb pots answer taps the way the rest of the bed does (PM decision, KC can override,
+  2026-12-11; KC feedback #90, #91).** Today every pot state answers with a text strip under the
+  garden (`PotInfo.tsx`) that pushes the tray down; D41's audit missed pots. Now: a growing or full
+  pot opens a details popover (name, state, Pick / 📖 / Dig up), as a plot does. An empty pot with
+  an herb picked plants it on the tap (unchanged, like an empty plot; short of 🪙 or 💧 is a failed
+  tap, so a callout). An empty pot with no herb picked opens the Herbs tab and picks an herb (the
+  last one planted, else the first shown) and spends nothing; the next tap plants it. A growing or
+  full pot never switches the tray. The strip under the garden goes. On desktop under D47 the pick
+  shows in the Seeds rail entry, so no panel switch. UI designer specs what the empty pot shows on
+  that first tap and the pot details (polish batch); developer builds. Rejected: plant a guessed
+  herb on the first tap (spends 40 🪙 and 10 💧 on a seed the player never chose); keep the strip
+  and only reword it (KC's #90: the one bed item that answers below the bed and moves the tray).
+- **D49: an herb's seed card lists only what planting spends; a missing pot is a need line (PM
+  decision, KC can override, 2026-12-11; KC feedback #92).** Bug: the card's Plant row adds
+  "pot 🪴 −50 🪙" to every herb (`garden/recipe.ts:102,106`), but planting never charges for a pot
+  (it's placed on a ＋ corner, `placePot`), and with an empty pot already placed the card still
+  shows −50 🪙. Now the Plant row shows the seed and the water only; with no empty pot, a need line
+  in D36's style says what's missing and where to get it (wording: UI designer, e.g. "Needs an empty
+  🪴 pot · place one on a ＋ corner, −50 🪙"); with an empty pot, no line. Rejected: keep the sticker
+  and rename "pot" (still a price the Plant action doesn't charge); show it only when you have no
+  empty pot (still reads as part of planting's price).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -696,7 +745,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     built right after play test 1** (Next session, not before: it isn't on feeling 1 and the test
     order from #28 is set). (c) would hide the garden and undo L3. Deep links to a single friend
     wait for neighbours. See `design/plans/2026-12-09-routing.md`.
-30. **Desktop fit: play without scrolling on a laptop (KC feedback #42, 2026-12-11), for the UI
+30. ~~Desktop fit: play without scrolling on a laptop~~ → decided, see D47 (KC, 2026-12-11: option B
+    with the softening list). Originally: **Desktop fit: play without scrolling on a laptop (KC feedback #42, 2026-12-11), for the UI
     designer.** At ≥1200px the scene column stacks the bed above the dock (seed tray + seed card),
     so on a 1280×720 or 1366×768 laptop KC scrolls down to read the card and back up to tap a plot.
     Question: 2–4 layouts (one bold) where the bed, the seed tray and the selected seed's card are
@@ -775,3 +825,21 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     PM condition: every label must still make sense with no tutorial (returning players, a second
     friend weeks later). Neutral language holds (they/them; KC's neutral-language rules). Names
     stay placeholders for test 1 (KC: names last); aim for clear, not final.
+    **Partly answered (KC, 2026-12-11, batch 8 round; proposal
+    `design/proposals/2026-12-11-friends-words.md`):** watering **P2** (💧 Water, shown after the
+    first friend's first gift); stages **Young → Grown → Rooted** for now (KC will try them). Still
+    open: the keep button (KC isn't sure about "friend" language in the game at all, so neither K1
+    nor K2 yet); the first meeting (KC likes the bold **V2**, the friend speaks, but wants mocks
+    first, UI designer); and whether watering is worth its water (simulator).
+37. **Should placing an herb pot take time? (KC feedback #89, 2026-12-11), game designer, then KC.**
+    Today a pot is 50 🪙, instant, no builder, and Undo takes it back (`placePot`,
+    `src/game/pots.ts`). KC: it feels odd when nearly everything else that costs coins takes time.
+    PM framing: seeds cost coins and are instant too; the line the game draws is **built things
+    take the 👷 builder** (a 🪨 plot, the Well, the Hive), **bought things don't** (seeds). So: is a
+    pot built or bought? **PM lean: built, a short builder job** (`[PLACEHOLDER: time]`), because
+    it's the one thing put on the bed that skips the builder, and it becomes a choice against the
+    Well or a 🪨 plot. Costs: herbs are already weak early (#26) and this adds a wait before a 1 h
+    herb; builder jobs can't be undone (D16), so a pot would open details first (D37, +1 tap) and
+    lose its Undo; D45's builder list grows to four lines; D46's 👷 would mark the pot button.
+    **Game designer:** 2–3 options (instant as a bought item; a builder job; one bold), with the
+    effect on herbs' early weakness (#26). Pots stay instant in the build until KC picks.
