@@ -1800,7 +1800,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     words); (b) a line seed passes its personality on most of the time, not always (designer sets the odds); (c) line
     crops roll fresh like any plant (the line keeps only its colour and bonus). **PM lean: (a)**, because it makes
     pollinating matter, and the fault KC hit is that nobody could see the rule, not the rule itself.
-64. **The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
+64. **Partly answered (KC, 2026-12-10): "i think its a test speed then": at 60× (12 min) pollinating felt like come back later, so the 12 h design time stands; the hybrid crop and hatched stages still go to the designer.** **The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
     designer, then KC.** KC: "I feel like hybrids should take longer to grow? It's a later game feature so the same
     pumpkin + pumpkin hybrid should be more than just a pumpkin? Same with growing/maturing. I feel like time table
     should be longer on everything for this leg of the system" and "The 1 minute pollinate feels negligible. I feel
