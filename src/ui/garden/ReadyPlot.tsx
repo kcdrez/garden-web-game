@@ -12,7 +12,8 @@ import { ReadyTag } from './ReadyTag';
 
 /**
  * A ready plot: ✓ Ready, it bobs, and a tag. With one place to go, one tap harvests it and the tag
- * shows the gain; with more choices (or Let it stay), a tap opens them.
+ * shows the gain; with more choices (or Let it stay), a tap opens them. Same anatomy as an empty
+ * plot (#57/#59): the plant, then the tag in the same slot.
  */
 export function ReadyPlot({ s, now, ui, actions, index, t, plant }: ViewProps & { index: number; t: string; plant: PlantId }) {
   const open = isSelected(ui, 'plot', index);
@@ -28,8 +29,7 @@ export function ReadyPlot({ s, now, ui, actions, index, t, plant }: ViewProps & 
       <CornerPill kind="ready" />
       <HelperMark>{[mintBadge(s, index, plant, now)]}</HelperMark>
       <span className="plot-icon bounce"><PlantFace plant={plant} colour={s.plots[index]?.colour} stage="grown" /></span>
-      <span className="plot-label" />
-      <span className="plot-line"><ReadyTag s={s} now={now} index={index} plant={plant} quick={quick} /></span>
+      <ReadyTag s={s} now={now} index={index} plant={plant} quick={quick} />
     </button>
   );
   return (

@@ -7,10 +7,16 @@ import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
 
-/** An empty plot's tag: `Plant 🥕`, with chives' water `· 3 💧` (herbs go in pots, so nothing). */
+/** An empty plot's tag: `Plant` (the ghost shows which, #43), with chives' water `· 3 💧` (herbs go in pots, so nothing). */
 export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
   if (def.kind === 'herb') return '';
-  return `Plant ${def.emoji}${chivesWater === null ? '' : ` · ${chivesWater} 💧`}`;
+  return `Plant${chivesWater === null ? '' : ` · ${chivesWater} 💧`}`;
+}
+
+/** An empty plot's name for screen readers (the ghost is hidden): `Plant Radish`, `Plant Radish, 3 water`. */
+export function emptyPlotLabel(def: PlantDef, chivesWater: number | null): string | undefined {
+  if (def.kind === 'herb') return undefined;
+  return `Plant ${def.name}${chivesWater === null ? '' : `, ${chivesWater} water`}`;
 }
 
 /** A growing plot's icon: a fruit plant regrowing is a 🌳; otherwise 🌱, then 🌿 past halfway. */
