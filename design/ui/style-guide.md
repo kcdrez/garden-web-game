@@ -510,8 +510,10 @@ Replaces the builder half of the old Slot chip row.
   `--dur-builder-tap` × `--builder-taps`, ease-in-out, loops while hovered/focused; the figure stays still.
   Reduced motion: none. **No arrival animation:** it would replay on every page load (a mount can't tell
   "the Almanac just opened" from "you came back"); the Almanac's own unlock moment is the arrival.
-  **Phone name tag beside two tags:** `--garden-tag-max-w-two: calc(100% - 242px)` (= 8 left + 12 clear + two
-  104px tags at "12h 59m" + 6 gap + 8 right), 118px at 360, 148px at 390; the rename field uses the same width.
+  **Phone name tag beside two tags:** `--garden-tag-max-w-two: calc(100% - 236px)` (= 8 left + 6 clear + two
+  104px tags at "12h 59m" + 6 gap + 8 right), 124px at 360, 154px at 390; the rename field uses the same width.
+  The name tag's inline padding is `--space-3` both sides, so the default `My Garden` fits at 360 with both tags
+  (spot-check, 2026-12-10; was 12 clear and an 8px right padding, which cut it to `My Gard…`).
   A fixed reservation, so nothing moves as times tick.
 
 **Voice: a kept plant speaks** (speaking plants **A**, KC 2026-12-11, [D50](../open-questions.md);
@@ -960,7 +962,7 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 1. **Top bar** (sticky, every room): 4 currency items (water wider, fill line), the garden-name tag hanging from its left
    ledge and **two hanging tags** from its right ledge once the Almanac is open: researcher, then builder rightmost,
    gap `--space-3` (§4 "Helper chips"). Before the Hive only the builder's hangs. With two, the name tag is capped at
-   `--garden-tag-max-w-two` (`calc(100% - 242px)`: room for both tags at their widest, "12h 59m"), so the tags
+   `--garden-tag-max-w-two` (`calc(100% - 236px)`: room for both tags at their widest, "12h 59m"), so the tags
    never touch it at 360px and nothing shifts as times tick. Known cost: once you scroll, both tags sit over the top-right
    tiles of the row under the bar (fallback: 44px icon-only buttons inside the bar).
 2. **Tab bar** (fixed, bottom; §4 "Tab bar"): 🪣 Well · 🐝 Hive · 🌼 **Garden** (raised, centre) · 📖 Almanac · 🌳 Meadow.

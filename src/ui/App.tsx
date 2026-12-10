@@ -28,6 +28,7 @@ import { ResearcherChip } from './header/ResearcherChip';
 import { GardenName } from './header/GardenName';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
+import { useTopBarHeight } from './header/useTopBarHeight';
 import { Callout } from './callout/Callout';
 import { useNudge } from './callout/useNudge';
 import { Toast } from './Toast';
@@ -44,6 +45,7 @@ export function App() {
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));
   const desktop = useMediaQuery(DESKTOP);
+  const topBar = useTopBarHeight();
   usePlaceHash(ui.place, (place) => openPlace({ ui, patchUi }, place));
 
   // The clock: computed state is redrawn once a second (React only touches what changed).
@@ -72,7 +74,7 @@ export function App() {
 
   return (
     <>
-      <header className="top">
+      <header className="top" ref={topBar}>
         <GardenName name={s.gardenName} actions={actions} />
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} actions={actions} />
         <div className="helpers">

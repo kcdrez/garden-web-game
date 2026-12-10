@@ -109,7 +109,7 @@
   --builder-tag-h: 34px;    /* the phone tag hanging from the top bar */
   --builder-tag-clear: 24px; /* extra scene padding on phones, so the hanging tags (builder, garden name) end above the bed and never cover a pip (D92, #58); was 12px */
   --garden-tag-max-w: 55%;   /* phones: the garden name's tag hanging from the bar's left ledge (#58, D98) */
-  --garden-tag-max-w-two: calc(100% - 242px); /* phones, once the researcher tag hangs too (#67): the name tag stops short of both helper tags at their widest ("12h 59m"); artist spot-check */
+  --garden-tag-max-w-two: calc(100% - 236px); /* phones, once the researcher tag hangs too (#67): the name tag stops short of both helper tags at their widest ("12h 59m"), the same 6px apart as the tags are (was 12px; "My Garden" fits at 360, spot-check 2026-12-10); artist spot-check */
   /* The Meadow field (D81): phone and tablet; the 1200px block has desktop's. */
   --meadow-art: 64px;          /* a rooted plant's sprite slot; the art fills it */
   --meadow-mound-w: 78px;      /* soil mound under it (never wider than the spot − 8px) */
@@ -260,9 +260,10 @@
 @media (min-width: 1200px) {
   :root {
     /* B (D47): the scene is the bed only, so the clamp no longer budgets 440px for the dock.
-       160 = top bar 78 + scene padding 2×22 + bed padding/border 2×16 + lift 3 + 3 slack.
+       The top bar's measured height (`--top-bar-h`, 138 when the helper chips take a second line at 1200–1365px; one
+       line is 78) + 82 = scene padding 2×22 + bed padding/border 2×16 + lift 3 + 3 slack (#189).
        116 = scene side padding 2×24 + bed padding/border 2×16 + 3 column gaps 3×12. */
-    --plot: clamp(112px, min((100dvh - 160px - (var(--plot-rows) - 1) * var(--gap-plot)) / var(--plot-rows), (100vw - var(--rail-w) - var(--panel-w) - 116px) / 4), 150px);
+    --plot: clamp(112px, min((100dvh - var(--top-bar-h, 78px) - 82px - (var(--plot-rows) - 1) * var(--gap-plot)) / var(--plot-rows), (100vw - var(--rail-w) - var(--panel-w) - 116px) / 4), 150px);
     --plot-h: var(--plot);
     --gap-plot: 12px;
     --pad-bed: 14px;

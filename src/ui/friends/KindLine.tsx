@@ -13,11 +13,17 @@ type KindLineProps = {
   like?: string;
 };
 
-/** Under a kept plant's name (W1): `Generous radish`, the personality word in ink. */
+/**
+ * Under a kept plant's name (W1): `Generous radish`, the personality word in ink. One line (D144, #188): the kind
+ * takes the ellipsis, so what follows it (`rest`) and the New pill always show.
+ */
 export const KindLine = ({ personality, plant, rest, fresh = false, like }: KindLineProps) => (
-  <>
-    <strong className="details-sub-word">{PERSONALITIES[personality].name}</strong> {PLANTS[plant].name.toLowerCase()}
-    {like && `, like ${like}`}{rest}
+  <span className="kind-line">
+    <span className="kind-line-kind">
+      <strong className="details-sub-word">{PERSONALITIES[personality].name}</strong> {PLANTS[plant].name.toLowerCase()}
+      {like && `, like ${like}`}
+    </span>
+    {rest && <span className="kind-line-rest">{rest}</span>}
     {fresh && <NewMark />}
-  </>
+  </span>
 );

@@ -117,7 +117,7 @@ button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; 
   header.top:has(button.researcher) h1 { max-width: var(--garden-tag-max-w-two); }
   header.top:has(button.researcher) h1.editing { width: var(--garden-tag-max-w-two); }
   header.top button.garden-name {
-    position: relative; min-height: 0; height: 100%; padding: 0 var(--space-4) 0 var(--space-3); background: var(--color-surface);
+    position: relative; min-height: 0; height: 100%; padding: 0 var(--space-3); background: var(--color-surface);
     border: var(--outline); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker);
   }
   header.top button.garden-name:hover:not(:disabled, .blocked) { background: var(--color-surface); }
@@ -208,8 +208,10 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-item
 @media (max-width: 759px) { main { padding-top: calc(var(--pad-scene) + var(--builder-tag-clear)); } }
 @media (min-width: 1200px) {
   main { max-width: none; margin: 0; padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); }
-  /* The page scrolls; the scene stays in view (sticky), and the --plot clamp keeps it shorter than the window. */
-  .scene { position: sticky; top: calc(var(--control-h-primary) + 2 * var(--space-5)); padding: 22px var(--space-7); }
+  /* The page scrolls; the scene stays in view (sticky) just under the top bar, at the bar's measured height
+     (`--top-bar-h`, set by useTopBarHeight; it takes a second line at 1200–1365px), and the --plot clamp keeps it
+     shorter than the window. The fallback is the one-line bar. */
+  .scene { position: sticky; top: var(--top-bar-h, calc(var(--control-h-primary) + 2 * var(--space-5))); padding: 22px var(--space-7); }
 }
 
 /* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
@@ -542,6 +544,10 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .pot-actions { display: flex; flex-direction: column; gap: var(--space-4); }
 .pot-actions button { width: 100%; min-height: var(--control-h-primary); box-shadow: var(--lift); }
 @media (max-width: 759px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
+/* The hit area is 44px whatever the drawn size (style guide §4, #190): an invisible circle centred on the pot. */
+.pot::before, .pot-spot::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; transform: translate(-50%, -50%);
+}
 
 /* ---------- The dock: seed tray + seed info, a surface sticker under the bed ---------- */
 .dock {
@@ -737,9 +743,14 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .details-title-row .rename-field input { font-family: var(--font-display); font-size: var(--text-xl); }
 .details-head.renaming .details-close { visibility: hidden; }
 .details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
+/* A kept plant's kind line (#188): the kind cuts off first, so its state and New pill always show. */
+.kind-line { display: flex; align-items: baseline; min-width: 0; white-space: nowrap; }
+.kind-line-kind { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.kind-line-rest, .kind-line > .new-mark { flex: none; }
+.kind-line-rest { white-space: pre; }
 /* A kept plant's head (W1): the personality word in ink, and their note across the whole band under face and name. */
 .details-sub-word { color: var(--color-text); font-weight: 800; }
-.details-sub > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-left: var(--space-3); }
+.details-sub .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-left: var(--space-3); }
 .details-head:has(.details-head-note) { flex-wrap: wrap; row-gap: var(--space-2); }
 .details-head:has(.details-head-note) > .details-head-text { flex: 1 1 0; }
 .details-head-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }

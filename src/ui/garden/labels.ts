@@ -136,10 +136,10 @@ export function meadowArea(): CSSProperties {
   return { gridColumn: `${cols[0] + 1} / ${cols[cols.length - 1] + 2}`, gridRow: `1 / span ${rows}` };
 }
 
-/** How many plots the fenced land adds (the tiles outside area 0): `Adds 6 more plots to your garden` (#167, KC playtest 2026-12-10). */
+/** How many plots the fenced land adds (the tiles outside area 0): `Adds 6 more plots` (#167; one line, D144 / #187). */
 export function lockedLandSub(): string {
   const n = Array.from({ length: GARDEN.size }, (_, i) => i).filter((i) => GARDEN.areaOf(i) !== 0).length;
-  return `Adds ${n} more plot${n === 1 ? '' : 's'} to your garden`;
+  return `Adds ${n} more plot${n === 1 ? '' : 's'}`;
 }
 
 /** The fenced land's name for screen readers: `More land, locked: opens with Soil 2. Show details.` */
