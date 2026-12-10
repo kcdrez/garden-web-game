@@ -2,50 +2,61 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (updated 2026-12-10)
+## ▶ Pick up here (end of session, 2026-12-10)
 
 Everything is committed and pushed to `main` (except where noted below).
 
 **Where things stand**
-- **Building B+ playable test 1** (`design/plans/2026-12-09-bplus-playable-test.md`). Steps 0–5 are
-  built: theme, friends, gifts, Rooted friends in the Meadow, water upkeep. The SRP refactor
-  (`design/plans/2026-12-09-srp-refactor.md`) is done. Radix is used for overlays only (D31).
-  Layout L3 and UI round 2 are built. KC's play feedback batches 1–3 (#1–38,
-  `design/ui/2026-12-09-kc-feedback-l3.md`) are fixed. 162 tests pass. Save version 19 (fresh
-  start). Phone preview: rebuild and republish the private page "Garden (preview)".
-- **Decided this session:**
-  - KISS rule added to the game designer's brief.
-  - R12–R15 balance: gift worth 0.8 h of well flow, and Generous ×1.15.
-  - Neutral language: "Rooted" and "the Meadow".
-  - Early-game rails, and keep the Wake button.
-  - The Harvest-to mode was dropped (D24 note).
+- **B+ playable test 1** (`design/plans/2026-12-09-bplus-playable-test.md`): every build step is
+  done (0–6, plus the Undo toast). 186 tests pass. **Save version 20** (fresh start). Phone
+  preview: the private page "Garden (preview)" is current as of the Undo toast + clover commit;
+  rebuild with `npx vite build --base=./ --outDir <scratch>` and republish after each change.
+- **Built 2026-12-10:**
+  - D32 (R16): 📖 notes and 💛 Let it stay open with the first Soil/Water level; Soil 1 / Water 1
+    take 1 h; sunflower 2 🍯.
+  - D33: clover's hive time 45 s → 20 s (the stay-and-watch flower).
+  - Seed card **B** (Plant / Get, a minus on every cost, repicks "free", no "have N" when short,
+    "well too small").
+  - Step 6 line seeds (take 3 seeds instead of a ripe gift, pouch 5, personality bonus + colour).
+  - #39 option A: the Meadow's ripe gifts as a "🎁 N ready" chip inside its rail entry.
+  - Undo toast tightened (it was already built; these notes had been stale): short copy, two bugs.
+- **Sims 2026-12-10:** R16 currency timing (`design/sim/2026-12-09-bplus-currency-timing.md`, with
+  an erratum) and sunflower vs lavender (`design/sim/2026-12-10-sunflower-vs-lavender.md`):
+  lavender is not dominated (it wins per hive slot for quick leavers); no change for test 1.
+- The style guide was synced to the build (seed card B, the minus rule, no Harvest-to bar, name
+  pill, Meadow rail chip).
 
-**Done 2026-12-10**
-- R16 sim ran (`design/sim/2026-12-09-bplus-currency-timing.md`); KC approved the recommendation
-  for test 1 and it is built (D32).
-- Seed card: KC reviewed B and C mockups and asked for a minus on every cost (done in the mockups).
-  KC hasn't picked B or C yet.
+**In progress when the session ended (check, then re-run if unfinished)**
+1. **Phone toast placement** (UI designer): on a 390px phone the Undo toast covers the bottom of the
+   seed dock. Proposal due at `design/ui/2026-12-10-toast-placement.md` (2–3 options + mockups).
+   If it's missing, re-run it. Then KC picks, and the developer builds it.
 
 **Next, in order**
-1. ~~Build seed card **B**~~ built 2026-12-10 (minus on costs; fruit and herb repicks say "free"). UI designer: spot-check, and update the style guide's recipe-strip section.
-2. ~~**Step 6: line seeds.**~~ Built 2026-12-10 (save v20). Placeholders: `LINE_SEEDS` (3 per tap, pouch 5,
-   colour shift ±4° hue / ±3 sat and brightness, brightness bounded 25–90). Developer's calls for KC:
-   a full pouch disables the tap (gift stays); a dug-up line seed returns to her pouch; **a line crop
-   asked to stay keeps her personality** (not the 50/50 roll); a growing line crop doesn't show whose
-   line it is; Generous reads "bigger harvest" but means "sells for more". UI designer: spot-check
-   the line packet, the tap button copy and the small face on the seed card.
-3. ~~Undo toast instead of confirm boxes~~: was already built (these notes were stale); tightened and two bugs fixed 2026-12-10. Open: on phone the toast covers the dock's bottom (UI designer to place it). Then a tester pass. Then **play test 1**.
+1. KC picks a toast placement; developer builds it.
+2. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages).
+3. **Play test 1.** Watch for: do you queue lavender before leaving (if never, try its hive time
+   4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends feel too
+   strong (fallback H2b, half honey gifts); first-friend delay after the hive.
+4. After test 1: the D27 crop-mix pacing review ([brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
+
+**Open calls for KC (from line seeds; defaults are built)**
+- A line crop asked to stay keeps her mother's personality (not the 50/50 roll). OK?
+- A full pouch greys out the seed tap and her gift stays. A dug-up line seed returns to her pouch.
+- A growing line crop shows only "Pumpkin", not whose line it is (small to add).
+- Generous reads "bigger harvest" but means "sells for more"; reword?
+- Placeholders: `LINE_SEEDS` (3 per tap, pouch 5, shift ±4° hue / ±3 sat and brightness,
+  brightness bounded 25–90).
 
 **Waiting on KC**
 - #29 routing: a hash URL per place, after test 1.
 - Hybrid questions (`design/proposals/2026-12-09-first-hybrids.md`), before test 2.
 
 **UI designer leftovers**
-- Line seeds UI in the style guide: `[PLACEHOLDER: line seeds UI]` until step 6 is built (2026-12-10).
-- ~~#39 Meadow gift pip~~: option A built 2026-12-10.
-- Dock and mockups after the Harvest-to bar was removed. The style guide still describes the bar
-  and calls the name pill a "ribbon".
-- Tokens for raw rgb and px values, and the text-field style.
+- Line seeds in the style guide (still `[PLACEHOLDER: line seeds UI]`), and a spot-check of the
+  built line packet, the "Or take 3 🎃 seeds" copy and the small face on the seed card.
+- Spot-check seed card B as built.
+- Dock mockups after the Harvest-to bar was removed (the style guide itself is synced).
+- Tokens for raw rgb and px values (proposed names in style guide §3), and the text-field style.
 - Pencil look, taller Meadow tile, 🌳 icon, and where ↩ Return sits.
 - Hatched-plot look; colour contrast for pumpkins and sprouts.
 - Flowers' hive time is no longer shown anywhere.
