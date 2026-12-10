@@ -9,10 +9,10 @@ export function giftChipText(gift: GiftStatus, label: string, paused: boolean): 
   return paused ? `⏸ ${formatDuration(gift.remainingMs)}` : `🎁 ${label}`;
 }
 
-/** Beside a ripening chip in their details: `ripe in 4h 48m` or `paused while they nap`. */
+/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused while they nap`. */
 export function giftWhenText(gift: Extract<GiftStatus, { kind: 'ripening' }>, pausedBy?: 'napping' | 'resting'): string {
-  if (pausedBy) return `paused while they ${pausedBy === 'napping' ? 'nap' : 'rest'}`;
-  return `ripe in ${formatDuration(gift.remainingMs)}`;
+  if (pausedBy) return `Paused while they ${pausedBy === 'napping' ? 'nap' : 'rest'}`;
+  return `Ripe in ${formatDuration(gift.remainingMs)}`;
 }
 
 /** The Collect button's subline: what you get. */

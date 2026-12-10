@@ -34,10 +34,10 @@ export function panelActions({ game, ui, apply, patchUi, nudge }: ActionContext)
     patchUi({ place: 'research', glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });
   };
   return {
-    returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name} seed.`),
-    research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}.`),
-    buildHive: () => apply(buildHive, 'Building a beehive.'),
-    upgradeWell: () => apply(upgradeWell, 'Making the well bigger.'),
+    returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name.toLowerCase()} seed`),
+    research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}`),
+    buildHive: () => apply(buildHive, 'Building a beehive'),
+    upgradeWell: () => apply(upgradeWell, 'Making the Well bigger'),
     setPlace,
     showResearch,
     explainResearch: (id, at) => nudge(at, researchCallout(id, () => showResearch(id))),

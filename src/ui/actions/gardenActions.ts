@@ -74,7 +74,7 @@ export function gardenActions(ctx: ActionContext): GardenActions {
       if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack), atPlot(plot))) patchUi({ selected: null });
     },
     unlockPlot: (plot) => {
-      if (apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot.')) patchUi({ selected: null });
+      if (apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot')) patchUi({ selected: null });
     },
   };
 }

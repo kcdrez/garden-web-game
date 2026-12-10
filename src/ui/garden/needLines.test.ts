@@ -13,7 +13,7 @@ describe('seed card need lines (D36)', () => {
 
   it('water now: the next batch and its time, which screen readers never hear', () => {
     expect(plainText(needLine({ kind: 'water', missing: 2, nextInMs: 60_000 }, 5))).toBe('Need 2 more 💧 · next +5 in 1m');
-    expect(plainText(needLine({ kind: 'water', missing: 2, nextInMs: null }, 5))).toBe('Need 2 more 💧 · the well is filling');
+    expect(plainText(needLine({ kind: 'water', missing: 2, nextInMs: null }, 5))).toBe('Need 2 more 💧 · the Well is filling');
     expect(needWords({ kind: 'water', missing: 2, nextInMs: 60_000 })).toBe('Short: need 2 more water; the well is filling.');
   });
 

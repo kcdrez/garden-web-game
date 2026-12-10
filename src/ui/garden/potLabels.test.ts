@@ -21,8 +21,8 @@ describe('pot words (D52)', () => {
   });
 
   it('pick up and set down', () => {
-    expect(pickUpSub(null)).toBe('waits by the bed');
-    expect(pickUpSub('basil')).toBe('digs up the basil first');
+    expect(pickUpSub(null)).toBe('Waits by the bed');
+    expect(pickUpSub('basil')).toBe('Digs up the basil first');
     expect(pickUpMessage(null)).toBe('🪴 The pot waits by the bed');
     expect(pickUpMessage('basil')).toBe('🪴 Basil dug up · the pot waits by the bed');
     expect(SET_DOWN_MESSAGE).toBe('🪴 Pot set down');
@@ -52,7 +52,7 @@ describe("a pot's details and its name (#101)", () => {
   });
 
   it('dig up says what comes back', () => {
-    expect(potDigUpSub(true)).toBe('the seed comes back, not the water');
-    expect(potDigUpSub(false)).toBe('frees the pot · nothing comes back');
+    expect(potDigUpSub(true)).toBe('The seed comes back, not the water');
+    expect(potDigUpSub(false)).toBe('Frees the pot · nothing comes back');
   });
 });

@@ -14,7 +14,7 @@ describe('the builder chip words (#44)', () => {
       title: 'Well getting bigger', sub: '29m left', short: '29m', label: 'Builder busy: Well getting bigger, 29m left.',
     });
     expect(builderWords({ kind: 'plot', index: 3, remainingMs: 60_000, progress: 0 }).title).toBe('Clearing a plot');
-    expect(builderWords({ kind: 'hive', remainingMs: 60_000, progress: 0 }).title).toBe('Building the hive');
+    expect(builderWords({ kind: 'hive', remainingMs: 60_000, progress: 0 }).title).toBe('Building the Hive');
     expect(builderWords({ kind: 'pot', corner: 6, remainingMs: 4 * 60_000, progress: 0.2 })).toEqual({
       title: 'Making a pot', sub: '4m left', short: '4m', label: 'Builder busy: Making a pot, 4m left.',
     });
@@ -29,14 +29,14 @@ describe('"What to build" rows (D45)', () => {
       link: '🪣 Well', what: '→ 240 💧', right: '−60 🪙 · 40m', short: false, label: 'Go to Well, make it bigger, 60 coins, 40 minutes',
     });
     expect(jobWords({ kind: 'plot', cost: 40, buildMs: 10 * 60_000, index: 3 }, 40)).toMatchObject({
-      what: 'room for one more plant', label: 'Go to the next plot to clear, 40 coins, 10 minutes',
+      what: 'Room for one more plant', label: 'Go to the next plot to clear, 40 coins, 10 minutes',
     });
   });
 
   it('a pot (D52): link, what, cost and time, or how many more coins', () => {
     const pot = { kind: 'pot', cost: 150, buildMs: 5 * 60_000, corner: 6 } as const;
     expect(jobWords(pot, 200)).toEqual({
-      link: '🪴 A pot', what: 'a home for an herb', right: '−150 🪙 · 5m', short: false,
+      link: '🪴 A pot', what: 'A home for an herb', right: '−150 🪙 · 5m', short: false,
       label: 'Go to a free corner, make a pot, 150 coins, 5 minutes',
     });
     expect(jobWords(pot, 112)).toMatchObject({ right: 'Need 38 more 🪙', short: true, label: 'Go to a free corner, make a pot, need 38 more coins' });
@@ -44,6 +44,6 @@ describe('"What to build" rows (D45)', () => {
 
   it('say how many more coins when you are short', () => {
     const hive = jobWords({ kind: 'hive', cost: 120, buildMs: 10 * 60_000 }, 48);
-    expect(hive).toMatchObject({ link: '🐝 Hive', what: 'bees make 🍯', right: 'Need 72 more 🪙', short: true, label: 'Go to Hive, need 72 more coins' });
+    expect(hive).toMatchObject({ link: '🐝 Hive', what: 'Bees make 🍯', right: 'Need 72 more 🪙', short: true, label: 'Go to Hive, need 72 more coins' });
   });
 });

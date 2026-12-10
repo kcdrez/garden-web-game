@@ -26,7 +26,7 @@ export function devActions({ pace, reset, replace, patchUi, say, forgetSplash }:
   return {
     startOver: () => {
       reset();
-      freshUi('Fresh garden!');
+      freshUi('Fresh garden');
     },
     // A preset that no longer fits the rules says which step refused, and the save stays as it was.
     jumpTo: (preset: Preset) => {
@@ -35,7 +35,7 @@ export function devActions({ pace, reset, replace, patchUi, say, forgetSplash }:
       } catch (e) {
         return say(`${preset.label}: ${(e as Error).message}`, 'error');
       }
-      freshUi(`Jumped to ${preset.label}.`);
+      freshUi(`Jumped to ${preset.label}`);
     },
   };
 }

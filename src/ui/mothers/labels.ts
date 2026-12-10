@@ -17,13 +17,13 @@ const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
 
 /** What her state means, always in her details (D73); awake says what she costs (`upkeep` 💧/hr). */
 export const stateNote = (state: MotherState, upkeep: number): LinkedText =>
-  state === 'drinking' ? { before: `${STATE_WORD.drinking}: ${upkeep} 💧/hr from your well. Their gift keeps growing.` } : STATE_NOTE[state];
+  state === 'drinking' ? { before: `${STATE_WORD.drinking}: ${upkeep} 💧/hr from your Well. Their gift keeps growing.` } : STATE_NOTE[state];
 
 /** Her tile's gift label while it ripens: the time left (`1h 10m`). */
 export const motherChipLabel = (gift: GiftStatus): string => (gift.kind === 'ripening' ? formatDuration(gift.remainingMs) : '');
 
-/** Under a face in "Who rests instead?": her gift's time, or `gift ripe`. */
-export const whoRestsGiftText = (gift: GiftStatus): string => (gift.kind === 'ripe' ? 'gift ripe' : formatDuration(gift.remainingMs));
+/** Under a face in "Who rests instead?": her gift's time, or `Gift ripe`. */
+export const whoRestsGiftText = (gift: GiftStatus): string => (gift.kind === 'ripe' ? 'Gift ripe' : formatDuration(gift.remainingMs));
 
 /** "Who rests instead?": why, for `name`. */
 export const whoRestsText = (awake: number, name: string): string =>
@@ -37,9 +37,9 @@ export const cancelWakeText = (name: string, state: MotherState): string =>
 export const mothersNoteText = (w: WellMothers): string =>
   `Awake plants use ${w.upkeepAll} 💧/hr in all. Tap one for their gift or to rest them.`;
 
-/** The well's More info (W1): `Everyone awake in the meadow: 4 💧/hr each. Napping and resting cost nothing.` */
+/** The well's More info (W1): `Everyone awake in the Meadow: 4 💧/hr each. Napping and resting cost nothing.` */
 export const upkeepEachText = (w: WellMothers): string =>
-  `Everyone awake in the meadow: ${w.upkeepEach} 💧/hr each. Napping and resting cost nothing.`;
+  `Everyone awake in the Meadow: ${w.upkeepEach} 💧/hr each. Napping and resting cost nothing.`;
 
 /** `☀️ 5 of 8 awake`. */
 export const cupsText = (w: WellMothers): string => `${STATE_EMOJI.drinking} ${awakeCountText(w.drinking, w.total)}`;

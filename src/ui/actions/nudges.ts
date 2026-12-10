@@ -20,7 +20,7 @@ export function shortfallCallout(short: PlantShortfall, batch: number, goWell: (
       return { info: coinsShortCallout(short.missing), resource: 'coins' };
     case 'water': {
       const next = short.nextInMs === null ? '' : ` · next +${batch} in ${formatDuration(short.nextInMs)}`;
-      return { info: { title: `The well needs ${short.missing} more 💧`, sub: `Wait for it to fill${next}` }, resource: 'water' };
+      return { info: { title: `The Well needs ${short.missing} more 💧`, sub: `Wait for it to fill${next}` }, resource: 'water' };
     }
     case 'well':
       return {

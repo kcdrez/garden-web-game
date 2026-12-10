@@ -25,9 +25,9 @@ function linePick(s: GameState, index: number): SeedsPick {
 /** The detail and the sentence's end for a shop seed, first match wins (desktop-fit "Seeds status line"); one you can pay for has none (D84). */
 function seedDetail(s: GameState, def: PlantDef, now: number): { detail: string; words: string } {
   const coins = seedCoinsShort(s, def.id);
-  if (def.waterCost > waterAt(s, now).capacity) return { detail: 'well too small', words: '; your well is too small.' };
-  if (coins > 0) return { detail: `need ${coins} 🪙`, words: `, need ${moreCoins(coins)}.` };
-  if (def.kind === 'herb' && !hasEmptyPot(s)) return { detail: 'need a 🪴 pot', words: ', needs an empty pot.' };
+  if (def.waterCost > waterAt(s, now).capacity) return { detail: 'Well too small', words: '; your Well is too small.' };
+  if (coins > 0) return { detail: `Need ${coins} 🪙`, words: `, need ${moreCoins(coins)}.` };
+  if (def.kind === 'herb' && !hasEmptyPot(s)) return { detail: 'Need a 🪴 pot', words: ', needs an empty pot.' };
   const owned = s.seeds[def.id];
   if (owned > 0) return { detail: `${owned} left`, words: `, ${owned} left.` };
   return { detail: '', words: '.' };

@@ -30,7 +30,7 @@ export function ChapterRow({ s, chapter, research, actions, glow }: ChapterRowPr
         <span className="muted">{status === 'locked' && <MissingLevels ids={missingLevels(s, def)} actions={actions} />}{nextLevelText(def)}</span>
       </span>
       {status === 'researching'
-        ? <span className="muted">studying…</span>
+        ? <span className="muted">Studying</span>
         : <StudyButton s={s} id={next} status={status} studying={!!research.current} actions={actions} />}
     </Row>
   );

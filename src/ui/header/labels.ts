@@ -36,6 +36,6 @@ export const nextBatchText = (nextInMs: number | null, amount: number): string =
 
 /** Tapping the water: `💧 Water · 78 / 160`, when the next batch comes, and `Well ›` (where you make it bigger, #51). */
 export function waterCallout(amount: number, capacity: number, nextInMs: number | null, batch: number, goWell: () => void): CalloutInfo {
-  const next = nextInMs === null ? 'The well is full.' : `+${batch} in ${formatDuration(nextInMs)}.`;
+  const next = nextInMs === null ? 'The Well is full.' : `+${batch} in ${formatDuration(nextInMs)}.`;
   return { title: `💧 Water · ${amount} / ${capacity}`, sub: `Each crop needs some. ${next}`, go: wellShortcut(goWell) };
 }

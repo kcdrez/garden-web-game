@@ -8,7 +8,7 @@ import type { MotherState } from '../../game/drinking';
 export const STATE_EMOJI: Record<MotherState, string> = { drinking: '☀️', napping: '😴', resting: '🌙' };
 export const STATE_WORD: Record<MotherState, string> = { drinking: 'Awake', napping: 'Napping', resting: 'Resting' };
 
-/** Under a plant in the Meadow: `awake`, `napping`, `resting` (lower case, D81). */
+/** A Meadow spot's state mid-sentence in its screen-reader label: `awake`, `napping`, `resting` (the spot shows STATE_WORD, #135). */
 export const spotWord = (state: MotherState): string => STATE_WORD[state].toLowerCase();
 
 /** `5 of 8 awake` (the rail, the cups, put down roots). */

@@ -5,9 +5,9 @@ import type { PlantShortfall } from '../../game/plots';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import { formatDuration } from '../format';
 
-/** When more water comes: `next +5 in 1m`, or `the well is filling` if no batch is due. */
+/** When more water comes: `next +5 in 1m`, or `the Well is filling` if no batch is due. */
 const nextBatch = (nextInMs: number | null, batch: number): string =>
-  nextInMs === null ? 'the well is filling' : `next +${batch} in ${formatDuration(nextInMs)}`;
+  nextInMs === null ? 'the Well is filling' : `next +${batch} in ${formatDuration(nextInMs)}`;
 
 /** `3 more coins`, `1 more coin` (screen-reader words). */
 export const moreCoins = (n: number): string => `${n} more coin${n === 1 ? '' : 's'}`;

@@ -33,9 +33,9 @@ export function loosePotWords(n: number): { text: string; label: string } {
   return { text, label: `${text} by the bed. Set ${n === 1 ? 'it' : 'one'} on an empty corner.` };
 }
 
-/** Pick up's subline: `waits by the bed`, or `digs up the basil first` with an herb in the pot. */
+/** Pick up's subline: `Waits by the bed`, or `Digs up the basil first` with an herb in the pot. */
 export const pickUpSub = (herb: PlantId | null): string =>
-  herb ? `digs up the ${PLANTS[herb].name.toLowerCase()} first` : 'waits by the bed';
+  herb ? `Digs up the ${PLANTS[herb].name.toLowerCase()} first` : 'Waits by the bed';
 
 // A pot's details (D48, #101, spec batch §2).
 
@@ -56,7 +56,7 @@ export const potHelpSub = (helping: number): string => `Helping ${helping} plot$
 export const pickPausesHelp = (ms: number): string => `Picking it pauses its help for ${formatDuration(ms)}.`;
 
 /** Dig up's subline on a pot that has given something: nothing comes back. */
-export const DIG_UP_POT_NOTHING_BACK = 'frees the pot · nothing comes back';
+export const DIG_UP_POT_NOTHING_BACK = 'Frees the pot · nothing comes back';
 
 /** A pot's Dig up subline: the seed comes back (as on a plot), or nothing does. */
 export const potDigUpSub = (seedBack: boolean): string => (seedBack ? digUpSubline(true) : DIG_UP_POT_NOTHING_BACK);

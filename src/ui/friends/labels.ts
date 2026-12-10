@@ -20,13 +20,13 @@ export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.pers
  */
 export function nextStageRow(stage: FriendStage): { label: string; ms: number } | null {
   if (stage.kind === 'friend') return { label: '🌱 Young · full-grown in', ms: stage.grownInMs };
-  if (stage.kind === 'grown') return { label: '🌿 Grown · to the meadow in', ms: stage.readyInMs };
+  if (stage.kind === 'grown') return { label: '🌿 Grown · to the Meadow in', ms: stage.readyInMs };
   return null;
 }
 
 /** Put down roots' subline: where they go, and how many are awake there now. */
 export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `to the meadow · ${awakeCountText(w.drinking, w.total)}` : 'to the meadow';
+  w ? `To the Meadow · ${awakeCountText(w.drinking, w.total)}` : 'To the Meadow';
 
 /** Under Care's row (D50): what watering does, before and after. */
 export function careEffectText(watered: boolean): string {

@@ -7,7 +7,7 @@ import type { Place } from '../uiState';
 export const PLACE_NAMES: Record<Place, { name: string; emoji: string; title?: string }> = {
   seeds: { name: 'Seeds', emoji: '🌱' },
   well: { name: 'Well', emoji: '🪣' },
-  mothers: { name: 'Meadow', emoji: '🌳', title: 'The meadow' },
+  mothers: { name: 'Meadow', emoji: '🌳', title: 'The Meadow' },
   bees: { name: 'Hive', emoji: '🐝' },
   research: { name: 'Almanac', emoji: '📖' },
 };

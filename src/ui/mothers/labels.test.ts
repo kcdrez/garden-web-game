@@ -16,7 +16,7 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
 
   it('the panel note and the well row', () => {
     expect(mothersNoteText(w({}))).toBe('Awake plants use 6 💧/hr in all. Tap one for their gift or to rest them.');
-    expect(upkeepEachText(w({}))).toBe('Everyone awake in the meadow: 4 💧/hr each. Napping and resting cost nothing.');
+    expect(upkeepEachText(w({}))).toBe('Everyone awake in the Meadow: 4 💧/hr each. Napping and resting cost nothing.');
     expect(plantingShareText(w({ plantingShare: 0.5, flow: 20, seats: 3 }))).toBe('Planting always keeps 50% of the flow (10 of 20 💧/hr), so 3 can be awake.');
   });
 
@@ -26,7 +26,7 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
   });
 
   it('every state has a note, so the line never comes and goes (D73)', () => {
-    expect(plainText(stateNote('drinking', 1))).toBe('Awake: 1 💧/hr from your well. Their gift keeps growing.');
+    expect(plainText(stateNote('drinking', 1))).toBe('Awake: 1 💧/hr from your Well. Their gift keeps growing.');
     expect(plainText(stateNote('resting', 1))).toMatch(/^Resting: /);
     expect(plainText(stateNote('napping', 1))).toMatch(/^Napping: /);
   });

@@ -24,18 +24,18 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     const s = { ...newGame(T0), coins: 0 };
     const pick = pickSeed(s, tooBig.id);
     expect(pick.plant).toBe(`${tooBig.emoji} ${tooBig.name}`);
-    expect(pick.detail).toBe('well too small');
-    expect(pick.words).toBe(`Picked: ${tooBig.name}; your well is too small.`);
+    expect(pick.detail).toBe('Well too small');
+    expect(pick.words).toBe(`Picked: ${tooBig.name}; your Well is too small.`);
   });
 
   it('not owned and short on coins: the missing amount, as on the seed card', () => {
     const s = { ...newGame(T0), coins: PLANTS.pumpkin.seedPrice - 3 };
-    expect(pickSeed(s, 'pumpkin')).toEqual({ plant: '🎃 Pumpkin', detail: 'need 3 🪙', words: 'Picked: Pumpkin, need 3 more coins.' });
+    expect(pickSeed(s, 'pumpkin')).toEqual({ plant: '🎃 Pumpkin', detail: 'Need 3 🪙', words: 'Picked: Pumpkin, need 3 more coins.' });
   });
 
   it('an herb with no empty pot needs one', () => {
     const pick = pickSeed(herbal(), 'basil');
-    expect(pick.detail).toBe('need a 🪴 pot');
+    expect(pick.detail).toBe('Need a 🪴 pot');
     expect(pick.words).toBe('Picked: Basil, needs an empty pot.');
   });
 

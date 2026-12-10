@@ -55,7 +55,7 @@ export const WAITING_SUBLINE = 'Picked · waiting for a drink';
  * bearing left a gap there.
  */
 export const drinkEffectText = (def: PlantDef): string =>
-  `Next pick: 🪙 ${def.sellPrice} in ${formatDuration(def.regrowMs ?? def.growMs)}.`;
+  `Next pick: 🪙 ${def.sellPrice} in ${formatDuration(def.regrowMs ?? def.growMs)}`;
 
 /** The herb a full pot shows; a growing one is a 🌱. */
 export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS[plant].emoji : '🌱');
@@ -79,7 +79,7 @@ export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
 /** The keep button (W1): `Keep this radish`. */
 export const keepLabel = (def: PlantDef): string => `Keep this ${def.name.toLowerCase()}`;
 /** Its subline (W1, the form that fits one line at 390px). */
-export const KEEP_SUBLINE = 'stays here · gets a name · brings gifts';
+export const KEEP_SUBLINE = 'Stays here · gets a name · brings gifts';
 
 /** A ready crop's details title: `Radish is ready`. */
 export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;
@@ -88,8 +88,8 @@ export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;
 export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 basil next to it helps' : 'Growing');
 
 /** Dig up's subline: what comes back (KC, 2026-12-08, option B). */
-export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'the seed comes back, not the water' : DIG_UP_NOTHING_BACK);
-export const DIG_UP_NOTHING_BACK = 'frees the plot · nothing comes back';
+export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, not the water' : DIG_UP_NOTHING_BACK);
+export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 
 /** A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36); a gift in hand (it pops in, D62). */
 export const packetClass = (selected: boolean, short: SeedShortfall | null, gift = false): string =>
@@ -143,8 +143,8 @@ export const ROCKY_PLOT = { face: '🪨', title: 'Rocky plot', sub: 'Room for on
 export const clearTileLabel = (cost: number, busy: boolean): string =>
   `Clear this plot, ${cost} coins${busy ? ', builder busy' : ''}`;
 
-/** A held plot's tag (D64): `after 🎃`, the plant that ends the tutorial. */
-export const HELD_PLOT_TAG = `after ${PLANTS[TUTORIAL.endsWith].emoji}`;
+/** A held plot's tag (D64): `After 🎃`, the plant that ends the tutorial. */
+export const HELD_PLOT_TAG = `After ${PLANTS[TUTORIAL.endsWith].emoji}`;
 
 /** A held plot, read out: `Plot, opens when your first pumpkin comes in`. */
 export const HELD_PLOT_LABEL = `Plot, opens when your first ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in`;

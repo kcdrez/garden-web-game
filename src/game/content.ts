@@ -363,7 +363,7 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   bees2: level('bees', 2, '🏠 Roomy hive: holds 10 flowers', { honey: BEE_HONEY, notes: NONE }),
   bees3: level('bees', 3, '🐝 Busy bees: a third faster', { honey: BEE_HONEY, notes: NONE }),
   bees4: level('bees', 4, '🌹 Rose and 🌷 tulip', { honey: BEE_HONEY, notes: NONE }),
-  bees5: level('bees', 5, '🏠 +1 room in the hive', { honey: BEE_HONEY, notes: NONE }),
+  bees5: level('bees', 5, '🏠 +1 room in the Hive', { honey: BEE_HONEY, notes: NONE }),
   // Soil 1 and Water 1 take an hour, so notes and friends (which open with them) land a check-in
   // after the hive, not in the same sitting (R16 TA2-L1, KC 2026-12-10) [PLACEHOLDER: test 1].
   soil1: level('soil', 1, '🌽 Corn', { durationMs: HOUR }),

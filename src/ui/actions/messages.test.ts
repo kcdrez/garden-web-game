@@ -3,8 +3,8 @@ import { giftMessage, guideMessage, lineSeedsMessage, petalMessage, rootsMessage
 
 describe('Meadow toasts (D78, D79)', () => {
   it('waking says awake, never drink', () => {
-    expect(wakeMessage('Pip', 'Bean')).toBe('☀️ Pip is awake; 🌙 Bean rests.');
-    expect(wakeMessage('Pip', null)).toBe('☀️ Pip is awake.');
+    expect(wakeMessage('Pip', 'Bean')).toBe('☀️ Pip is awake · 🌙 Bean rests');
+    expect(wakeMessage('Pip', null)).toBe('☀️ Pip is awake');
   });
 
   it('a seed take, and the rest of the gift when they don’t all fit', () => {
@@ -24,17 +24,17 @@ describe('kept plant toasts (D50, W1)', () => {
     expect(giftMessage({ kind: 'ripening', remainingMs: 5, progress: 0.5 }, 'Pip')).toBe('');
   });
 
-  it('watering: 💧 Pip is watered.', () => {
-    expect(petalMessage('water', 'Pip')).toBe('💧 Pip is watered.');
+  it('watering: 💧 Pip is watered', () => {
+    expect(petalMessage('water', 'Pip')).toBe('💧 Pip is watered');
   });
 
   it('putting down roots speaks in their voice, read as one sentence', () => {
     expect(rootsMessage('Pip', 'generous', 'radish')).toEqual({
-      text: '🌳 Pip put down roots in the meadow',
+      text: '🌳 Pip put down roots in the Meadow',
       voice: {
         face: '🫜',
         line: '“So much room. Thank you for all of it.”',
-        said: 'Pip says: So much room. Thank you for all of it. Pip put down roots in the meadow.',
+        said: 'Pip says: So much room. Thank you for all of it. Pip put down roots in the Meadow.',
       },
     });
   });

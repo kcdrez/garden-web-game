@@ -11,7 +11,7 @@ type BusyKind = Exclude<BuilderJob['kind'], 'free'>;
 const BUSY_TITLE: Record<BusyKind, string> = {
   well: 'Well getting bigger',
   plot: 'Clearing a plot',
-  hive: 'Building the hive',
+  hive: 'Building the Hive',
   pot: 'Making a pot',
 };
 
@@ -37,7 +37,7 @@ const JOB: Record<BuildJob['kind'], { link: string; spoken: string }> = {
 };
 
 /** The row's muted "what" for jobs whose words don't change. */
-const WHAT: Record<Exclude<BuildJob['kind'], 'well'>, string> = { hive: 'bees make 🍯', plot: 'room for one more plant', pot: 'a home for an herb' };
+const WHAT: Record<Exclude<BuildJob['kind'], 'well'>, string> = { hive: 'Bees make 🍯', plot: 'Room for one more plant', pot: 'A home for an herb' };
 
 /** The row's muted "what": the well's next size, or what the hive, a plot or a pot gives you. */
 const jobWhat = (job: BuildJob): string => (job.kind === 'well' ? `→ ${job.capacity} 💧` : WHAT[job.kind]);

@@ -15,7 +15,7 @@ export function useWellSplash(s: GameState, now: number, say: Say): { splashing:
   const water = Math.floor(waterAt(s, now).amount);
   useEffect(() => {
     if (last.current && last.current.storedAt === s.water.updatedAt && water > last.current.water) {
-      say(`💧 +${water - last.current.water}: the well filled up`);
+      say(`💧 +${water - last.current.water}: the Well filled up`);
       setSplashUntil(Date.now() + 1500);
     }
     last.current = { water, storedAt: s.water.updatedAt };

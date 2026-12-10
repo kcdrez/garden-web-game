@@ -17,7 +17,7 @@ export function WhatToBuild({ s, now, actions, onGo }: WhatToBuildProps) {
       <div className="details-body">
         <div className="details-box job-rows">
           {jobs.map((job) => <BuildJobRow key={job.kind} job={job} coins={s.coins} actions={actions} onGo={onGo} />)}
-          {jobs.length === 0 && <p className="muted job-none">Nothing to build right now.</p>}
+          {jobs.length === 0 && <p className="muted job-none">Nothing to build right now</p>}
         </div>
       </div>
     </>

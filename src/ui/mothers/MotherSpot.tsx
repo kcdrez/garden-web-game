@@ -9,7 +9,7 @@ import { MotherDetails } from './MotherDetails';
 import { MotherFace } from './MotherFace';
 import { StateMark } from './StateMark';
 import { motherChipLabel, spotLabel } from './labels';
-import { spotWord } from './stateWords';
+import { STATE_WORD } from './stateWords';
 
 /** Her spot's classes: state, a ripe gift (ring on the mound), selected. */
 const spotClass = (state: MotherState, ripe: boolean, selected: boolean) =>
@@ -30,7 +30,7 @@ export function MotherSpot({ s, now, ui, actions, index, state }: ViewProps & { 
       aria-label={spotLabel(m.name, state, giftChipText(gift, chipLabel, paused))}>
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
-      <span className="spot-word">{spotWord(state)}</span>
+      <span className="spot-word">{STATE_WORD[state]}</span>
       <GiftChip gift={gift} label={chipLabel} paused={paused} />
     </button>
   );

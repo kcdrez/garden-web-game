@@ -32,7 +32,7 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
         instead={<LineSeedsButton s={s} m={m} index={index} now={now} onTake={actions.takeLineSeeds} />} />
       {state === 'napping' && canWake && (
         <button className="primary wide" data-action="wake-now" data-mother={index} onClick={onWake}>
-          {STATE_EMOJI.drinking} Wake {m.name} now<small>someone else rests instead</small>
+          {STATE_EMOJI.drinking} Wake {m.name} now<small>Someone else rests instead</small>
         </button>
       )}
       <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(m)} /></MoreInfo>

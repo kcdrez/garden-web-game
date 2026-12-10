@@ -33,10 +33,10 @@ export const stayMessage = (name: string): string => `💛 Meet ${name}`;
 
 /**
  * Putting down roots, in their voice (the voice toast, D50, with Undo): `“So much room. Thank you for
- * all of it.”` over `🌳 Pip put down roots in the meadow`.
+ * all of it.”` over `🌳 Pip put down roots in the Meadow`.
  */
 export function rootsMessage(name: string, personality: PersonalityId, plant: PlantId): Message {
-  const what = `${name} put down roots in the meadow`;
+  const what = `${name} put down roots in the Meadow`;
   const said = `${saysText(name, spokenText('roots', personality, name))} ${what}.`;
   return { text: `🌳 ${what}`, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name)), said } };
 }
@@ -52,12 +52,12 @@ export const giftMessage = (gift: GiftStatus | null, name: string): string =>
 export const lineSeedsMessage = (emoji: string, take: SeedTake, name: string): string =>
   `+${take.seeds} ${emoji} ${name}'s seed${take.seeds === 1 ? '' : 's'}${keptText(take)} · tap an empty plot to plant`;
 
-/** `💧 Pip is watered.` (no Undo; D50). */
-export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[petal].emoji} ${name} is watered.`;
+/** `💧 Pip is watered` (no Undo; D50). */
+export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[petal].emoji} ${name} is watered`;
 
 /** Waking a mother; with `other`, she rests in her place. */
 export const wakeMessage = (name: string, other: string | null | undefined): string =>
-  other ? `${STATE_EMOJI.drinking} ${name} is awake; ${STATE_EMOJI.resting} ${other} rests.` : `${STATE_EMOJI.drinking} ${name} is awake.`;
+  other ? `${STATE_EMOJI.drinking} ${name} is awake · ${STATE_EMOJI.resting} ${other} rests` : `${STATE_EMOJI.drinking} ${name} is awake`;
 
 /** The gift in words: `🎁 🌻 Sunflower seed · 💧 1`, and as screen readers hear it, `a sunflower seed and 1 water`. */
 export function giftWords(): { shown: string; spoken: string } {

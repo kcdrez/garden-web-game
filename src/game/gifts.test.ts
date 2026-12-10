@@ -82,8 +82,8 @@ describe('gift label', () => {
   const label = (coins: number, honey: number, notes: number) => giftLabel({ coins, honey, notes });
 
   it('reads the personalities as the design does (short forms, D50 mocks)', () => {
-    expect(label(50, 40, 10)).toBe('Coins & honey'); // Eager
-    expect(label(42, 50, 8)).toBe('Honey & coins'); // Eager, watered
+    expect(label(50, 40, 10)).toBe('Coins and honey'); // Eager
+    expect(label(42, 50, 8)).toBe('Honey and coins'); // Eager, watered
     expect(label(34, 33, 33)).toBe('Mixed'); // Generous
     expect(label(28, 44, 28)).toBe('Mixed, more honey'); // Generous, watered
     expect(label(70, 20, 10)).toBe('Mostly coins');
@@ -94,7 +94,7 @@ describe('gift label', () => {
 
   it('takes the first rule that fits, at the thresholds', () => {
     expect(label(60, 30, 10)).toBe('Mostly coins'); // 1. A ≥ 60 beats 2.
-    expect(label(59, 26, 15)).toBe('Coins & honey'); // 2. C ≤ 15
+    expect(label(59, 26, 15)).toBe('Coins and honey'); // 2. C ≤ 15
     expect(label(50, 34, 16)).toBe('Mixed, more coins'); // 4.
     expect(label(40, 31, 29)).toBe('Mixed'); // 3. A − C ≤ 12 (11)
     expect(label(38, 33, 26)).toBe('Mixed'); // A − C = 12, at the threshold
@@ -105,8 +105,8 @@ describe('gift label', () => {
   });
 
   it('breaks ties in the order coins, honey, notes', () => {
-    expect(label(45, 45, 10)).toBe('Coins & honey');
-    expect(label(10, 45, 45)).toBe('Honey & notes');
+    expect(label(45, 45, 10)).toBe('Coins and honey');
+    expect(label(10, 45, 45)).toBe('Honey and notes');
     expect(label(42, 16, 42)).toBe('Mixed');
   });
 });

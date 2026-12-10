@@ -9,7 +9,7 @@ import { plainText } from '../common/links';
 
 describe('the tutorial in the garden (D64, D65)', () => {
   it('a held plot says its own gate: `after 🎃`', () => {
-    expect(HELD_PLOT_TAG).toBe('after 🎃');
+    expect(HELD_PLOT_TAG).toBe('After 🎃');
     expect(HELD_PLOT_LABEL).toBe('Plot, opens when your first pumpkin comes in');
   });
 
@@ -37,7 +37,7 @@ describe('a fruit waiting for its drink (S1)', () => {
   });
 
   it('says what the drink brings, with no math', () => {
-    expect(drinkEffectText(PLANTS.strawberry)).toBe('Next pick: 🪙 47 in 15m.');
+    expect(drinkEffectText(PLANTS.strawberry)).toBe('Next pick: 🪙 47 in 15m');
   });
 });
 
@@ -86,6 +86,6 @@ describe('locked land details (D41, #66)', () => {
 describe('the keep button (W1, no "friend" on screen)', () => {
   it('names the plant in lower case, with a one-line subline', () => {
     expect(keepLabel(PLANTS.radish)).toBe('Keep this radish');
-    expect(KEEP_SUBLINE).toBe('stays here · gets a name · brings gifts');
+    expect(KEEP_SUBLINE).toBe('Stays here · gets a name · brings gifts');
   });
 });

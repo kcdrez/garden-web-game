@@ -21,7 +21,7 @@ export function motherActions({ game, pace, apply, patchUi }: ActionContext): Mo
       const message = m && take ? lineSeedsMessage(PLANTS[m.plant].emoji, take, m.name) : '';
       if (m && apply((g, t) => takeLineSeeds(g, index, t, pace), message)) patchUi({ selectedLine: index, kind: PLANTS[m.plant].kind });
     },
-    restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting.`),
+    restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting`),
     wakeMother: (index, restInstead) => {
       const message = wakeMessage(nameOf(index) ?? '', nameOf(restInstead));
       apply((g, t) => wakeMother(g, index, t, restInstead), message);
