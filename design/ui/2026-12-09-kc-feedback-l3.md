@@ -393,7 +393,7 @@ at 390 and 1440, with nothing to fix:
 
 The style guide is updated: the Seeds rail row, the need-line table, the clear-plot details and the What to build head.
 
-## Batch 12 (KC, 2026-12-10, end of session; recorded, not triaged)
+## Batch 12 (KC, 2026-12-10, end of session; triaged by the PM below as #111–#115)
 
 KC: "Record these but no actions." For the PM to triage next session. Notes in *italics* are the main
 session's pointers, not decisions.
@@ -417,3 +417,16 @@ session's pointers, not decisions.
 5. **What I can build padding.** "Padding on what the builder can make gets wonky when there's extra text
    like 'room for one more plant'." *Same as #106 (the wrapped-row spec still owed by the artist); now
    worse with D60's longer row words.*
+
+PM triage (2026-12-10; buckets in [backlog.md](../backlog.md), D67–D68 in
+[open-questions.md](../open-questions.md)). Checked in the code on main 3699317. #111 and #112 touch
+`src/ui/panels/places.ts`, which the tutorial branch also edits (the Hive's lock line), so they go on
+that branch or right after it merges.
+
+| # | KC # | Point | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|
+| 111 | 1 | Meadow lock line means nothing to a new player | Agree. "Keep" and "puts down roots" are words a player meets hours later (Let it stay opens with the first Soil or Water level, D32). The line should say what the place is in everyday words, and still name its own gate (#62). New line: `A home for plants you keep, once they've grown roots.` It promises the heart (a plant can stay) and maps onto the Rooted stage word the player sees later. See D68 | copy | developer | Now (easy win) |
+| 112 | 2 | Rail in unlock order, Meadow last | Agree. Since D56 the locked Meadow sits second from minute one, which reads as "next" when it's the farthest off. Unlock order is Well, Hive (first bloom), Almanac (Hive built), Meadow (first plant rooted, which needs Let it stay, which needs an Almanac level), so it's strict. Phone 2×2 reads Well, Hive / Almanac, Meadow, top-left to bottom-right; desktop Seeds first as now. Last is also a slot that never moves when it opens, D56's reason for a fixed slot. See D67 | flow | developer; artist updates the guide's rail row | Now (easy win) |
+| 113 | 3 | Fruit "Again −5 💧 → 🪙 47 in 15m" still feels off; "every 15m"? | Agree it's off, **pushback on "every"**: the regrow starts only after each drink, so "every 15m" promises something the plant doesn't do. The label is the problem: "Again" doesn't say what repeats. PM lean: label `Regrow`, the row unchanged (`Regrow −5 💧 → 🪙 47 in 15m`); the sentence for screen readers already says "after each pick". The code marks the label a placeholder for the artist | copy | artist (label and width at 390), then developer | Now (quick) |
+| 114 | 4 | Coin-short seed faded with no bar; the callout says "sell a harvest" | (a) Same as #99 / question #41, which the artist is speccing now. PM call: the look **no longer waits on #34 / #63** (ghosts for research-locked seeds wait on D29; one look for "save for this" doesn't). (b) Agree, a D57 leftover: tapping the faded teaser calls `explainNextSeed` → `coinsShortCallout`, whose default sub is "Sell a harvest to earn them". Drop the sub | (a) look (b) copy | (a) artist, then developer (b) developer | (a) Now (b) Now (easy win) |
+| 115 | 5 | What I can build padding wonky with "room for one more plant" | Same as #106 (artist speccing now), worse with D60's longer words. The spec must cover the plot row at 390 and 1440, with and without Soil 2, and the pot row | bug (layout) | artist, then developer | Now |

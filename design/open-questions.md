@@ -6,11 +6,17 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
-**KC feedback batch 12 (2026-12-10, end of session): recorded, not triaged.** Five items at the end of
-`design/ui/2026-12-09-kc-feedback-l3.md`: the Meadow lock line means nothing to a new player; rail in
-unlock order with the Meadow last (main session agrees); the fruit "Again … in 15m" wording; coin-short
-seeds faded with no bar (#41) plus a leftover "Sell a harvest" callout (D57, `nudges.ts`); What I can
-build padding (#106). PM triages first thing.
+**KC feedback batch 12 (2026-12-10): triaged as #111–#115** (end of
+`design/ui/2026-12-09-kc-feedback-l3.md`). New: D67 (rail in unlock order, Meadow last), D68 (Meadow
+lock line in everyday words). Easy wins for the developer: #111, #112, #114b (drop the callout's "Sell a
+harvest" sub), on the tutorial branch or right after it (same `places.ts`). Artist: #113 (fruit row label,
+lean `Regrow`), #114a = #99 (now unblocked from #34), #115 = #106.
+
+**Backlog audited against git (PM, 2026-12-10).** It was stale: most of batches 5–11 were built. Built
+items moved to backlog **Done** with commits. Found never built though approved: **#56** (Veggies label
+that becomes tabs, KC settled) and **#88** (hover tip vs callout); both in Now after the tutorial.
+**#67** researcher chip (KC picked A) is next session. #60 dropped: S1 made Dig up reachable. The tester
+has never run: one full pass after the tutorial.
 
 **Tutorial spec done (artist, 2026-12-10, a284415):** `design/ui/2026-12-10-tutorial.md` with mockups;
 4 new tokens listed in the guide, not yet in `theme.css`; developer must hide `↩ Return` on the gift seed.
@@ -821,6 +827,20 @@ batch (Next session); pots stay instant until #37 is decided.
   - At the bloom, a bee rests on the sunflower until the Hive is built.
   Rejected: telling the player to save their coins (a forced pick dressed as advice; hive first is
   not always best); a hive price discount or earlier unlock (numbers the sim says change nothing).
+- **D67: the rail follows unlock order, the Meadow last (PM decision, KC can override, 2026-12-10;
+  KC feedback #112).** Rail: (Seeds on desktop), Well, Hive, Almanac, Meadow. KC asked; the main
+  session agreed. Since D56 the locked Meadow shows from minute one, and second place made the
+  farthest-off place read as the next one. The order is strict (the Meadow needs a rooted plant,
+  which needs Let it stay, which needs an Almanac level), so no entry ever opens out of order. Phone
+  2×2 reads Well, Hive / Almanac, Meadow. Amends D56's "after the Well" slot; last still never moves
+  when it opens. Rejected: keeping the Meadow second (looks next); reordering by how often a place is
+  used (the order would shift as play changes, and the Well is used most from the start anyway).
+- **D68: the Meadow's lock line in everyday words (PM decision, KC can override, 2026-12-10; KC
+  feedback #111).** `🔒 A home for plants you keep, once they've grown roots.` Replaces D56's `Opens
+  when a plant you keep puts down roots.`, which used two words a new player meets only hours later.
+  Still one sentence, its own gate (#62), the same from the first minute; "grown roots" leads into
+  the Rooted stage word. Rejected: `Opens later` alone (no reason to look forward to it); hiding the
+  Meadow until it opens (undoes D56).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1144,6 +1164,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     seed you haven't reached is a greyed teaser with none (rails 1B, D39). Both mean "save for
     this". PM lean: same dashed look and coin line; the teaser keeps only its greyed sprite, and
     opens its seed card when tapped, as #34 proposes for ghosts. Decide with #34, not separately.
+    *(2026-12-10, PM, KC can override)* No longer waits on #34: KC hit it again (#114), and one look
+    for "save for this" doesn't depend on where research-locked seeds come from. The artist specs it
+    now; ghosts for research-locked seeds still wait on D29 (#63).
 42. **More thematic tutorial crops? (KC, 2026-12-10), game designer, then KC.** KC: radish,
     carrot and pumpkin "are fine but if theres something more thematic that would be ideal". Each
     crop must still teach its lesson (now; longer but worth more; walk away). Doesn't block the
