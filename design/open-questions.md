@@ -20,7 +20,9 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
    title as recommended (D140–D142); `Need N 🪙` leaves the Seeds rail (D143); the artist's audit as recommended
    (D144, incl. the Almanac shelf, the same layout D132 picked for the research tree). **Build now (D145, KC):** the
    playtest batch before D29 slice 1; the Almanac shelf after slice 1; the tab title Next session. The Well's first
-   upgrade is parked by KC (#82, waits on D138's sim runs). Phase 2+ notes pending.
+   upgrade is parked by KC (#82, waits on D138's sim runs).
+6. Play test 2026-12-10, phase 2 (triaged 2026-12-10, [backlog](backlog.md)): bugs #187 / #188 go to the developer's
+   next batch; the artist and the game designer are writing options; the PM's five calls are #83 ([brief](briefs/2026-12-10-playtest-phase2.md)).
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
@@ -2095,3 +2097,11 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the simulator's lever runs leave the Well alone so the two aren't tuned against each other; C′ gets its own run
     once those land. [Intended path §4](proposals/2026-12-10-intended-path.md) ·
     [sim](sim/2026-12-10-well-and-unlock-timing.md)
+83. **Play test 2026-12-10, phase 2: the PM's five calls (2026-12-10), for KC.** (a) Researcher chip jumps, builder
+    chip opens a list. PM recommends keeping it: both go to their work, and the Almanac is the researcher's list. (b) Tapping
+    away from a name field: PM recommends cancel (amends D98; phones have no cancel today). (c) Moving a plant to the
+    Meadow: PM recommends going there, the newcomer glowing. (d) Copy rules: a capital after every ` · ` (PM reads
+    KC's "capitalized" as `· gifts`, since the currencies are already capitalised, D106); alternatives are "or", never
+    "and"; "or" lists drop the commas (`192 🪙 or 16 🍯 or 16 📖`, as the seed card already does). (e) Final words for
+    the Notes line, `Full-grown in:`, Dig up, and the herb pot's pause note; herb harvests get Undo (designer to confirm).
+    Small overall. [Brief](briefs/2026-12-10-playtest-phase2.md)

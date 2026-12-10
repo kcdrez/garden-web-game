@@ -51,6 +51,40 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 *After D29 slice 1:*
 - **The Almanac shelf** (D144 item 6, the same layout as D132's research tree, so one design): one chapter open at a time, A's row rules inside. Medium. Waits because slice 1 changes the Almanac's rows. [Audit §6](ui/2026-12-10-consistency-audit.md)
 
+**KC play test 2026-12-10, phase 2** ([KC's notes](playtest-2026-12-10.md) "Phase 2"; triage PM 2026-12-10, KC can override). Everything below is in design or waits on KC, except the two bugs. Build order once decided (PM, KC can override): one phase-2 batch right after the phase-1 batch's spot-check fixes, all copy and small UI, so it goes before anything new.
+
+*Developer, next batch (D144 never-wrap follow-ups, no decision needed):*
+- #187 the locked land's subline wraps → `Adds 6 more plots`, one line. [Bug](bugs.md)
+- #188 the Meadow head `Eager radish · 🌳 Rooted · ☀️ Awake` wraps → one line, the kind takes the ellipsis. [Bug](bugs.md)
+
+*Artist ([phase-2 visual](ui/2026-12-10-phase2-visual.md)), options for KC:*
+- The keep-heart colour matches the seed packet's drawn heart (D60) on the keep button, the name prompt and its button. Maybe also a heart on the plot or in the popover, so the hint visibly points at the plant.
+- The Pollinate button's pink outline reads as "gift". Give it its own colour.
+- 🌳 Move to the Meadow: the emoji takes the button's full height.
+- The Meadow scrolls the whole page: only the container should scroll, and/or the garden is sticky.
+- `Pollinate Teacup with:` gets its own container?
+- Herb pots once unlocked: the garden is busy. Hide the dimmed ＋ corners, the hover and tap tips stack, the yellow plot lines while an herb is selected, and a progress ring on a growing pot. The "add pot" mode itself is the game designer's (below); the artist covers how it looks.
+- Progress bars animate (a Bootstrap-style stripe?) so it's clear they're moving. Must respect reduced motion.
+
+*Game designer ([phase-2 friends and herbs](proposals/2026-12-10-phase2-friends-herbs.md)), options for KC:*
+- Personalities: define each one and how much (Eager's "grows faster" in numbers) in More info. Is "Loves to share" flavour or a mechanic?
+- Napping vs resting: names that don't blur (dormant, or something more planty?).
+- Pollinating while napping or resting: a disabled Pollinate button, and resting or napping partners shown disabled in the pick list.
+- Rename the Meadow to the Nursery? (Thematic, a double meaning.) Touches D107 and every Meadow string, so it goes to KC as a name call.
+- Moving to the Meadow: is the gift kept? The move's description says so either way.
+- Herb pot placement: an "add pot" mode instead of the ＋ on every corner, which stays forever while a pot is saved.
+- An herb dug up after pruning doesn't return the seed. Explain the rule, and say whether berries are affected the same way.
+- The herb pot popover explains what it does.
+- `Make pot` → `Make herb pot` (`pot` reads like `plot` at a glance).
+- Herb harvests have no Undo (plot harvests do). The PM recommends adding it. Designer to confirm there's no mechanical reason. [Brief §e](briefs/2026-12-10-playtest-phase2.md)
+
+*PM ([brief](briefs/2026-12-10-playtest-phase2.md)), for KC:*
+- (a) The researcher chip jumps, the builder chip opens a list: keep it, and say the rule (recommend A).
+- (b) Tapping away from a name field cancels (recommend A, amends D98).
+- (c) Moving a plant to the Meadow takes you there (recommend A).
+- (d) Copy rules: a capital after every ` · ` (about 20 strings); alternatives are "or"; "or" lists drop the commas, as on the seed card; four `water` → `Water` (D106 R1). Artist writes the rules into §4a; developer sweeps.
+- (e) Copy: the Notes line, `Full-grown in:` (and every split countdown row gets a colon), Dig up `The seed comes back, the Water does not`, and the herb pot's pause note.
+
 *Pacing (design lane):*
 - **Spread target decided: option C** ([D138](open-questions.md), KC). Simulator now: C's checks on today's build, then number levers only (Soil 2 below the first bee levels, then the 🍯 / 📖 mix of the later kind gates), per-visit progress as a report. Report to KC, incl. the D19 B bend. [Proposal](proposals/2026-12-10-player-spread.md)
 - **Well's first upgrade: parked by KC** ("hold for now", [#82](open-questions.md)). Designer recommends C′; it waits on D138's lever runs, then gets its own sim run. [Intended path §4](proposals/2026-12-10-intended-path.md)
