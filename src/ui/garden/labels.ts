@@ -8,7 +8,7 @@ import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
 import { withPlaceLink, type LinkedText } from '../common/links';
-import { moreCoins } from './needLines';
+import { coinCount, moreCoins } from './needLines';
 
 /** An empty plot's tag: `Plant` (the ghost shows which, #43), with chives' water `· 3 💧` (herbs go in pots, so nothing). */
 export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
@@ -16,10 +16,10 @@ export function emptyTagText(def: PlantDef, chivesWater: number | null): string 
   return `Plant${chivesWater === null ? '' : ` · ${chivesWater} 💧`}`;
 }
 
-/** An empty plot's name for screen readers (the ghost is hidden): `Plant Radish`, `Plant Radish, 3 water`. */
+/** An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 water`. */
 export function emptyPlotLabel(def: PlantDef, chivesWater: number | null): string | undefined {
   if (def.kind === 'herb') return undefined;
-  return `Plant ${def.name}${chivesWater === null ? '' : `, ${chivesWater} water`}`;
+  return `Plant ${def.name.toLowerCase()}${chivesWater === null ? '' : `, ${chivesWater} water`}`;
 }
 
 /** A fruit plant between fruits (regrowing, or waiting for its drink). */
@@ -99,9 +99,9 @@ export const packetClass = (selected: boolean, short: SeedShortfall | null, gift
 /** Said after a packet's name when its kind can be kept (#137), as its 💛 shows. */
 const CAN_BE_KEPT = ', can be kept';
 
-/** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`, `Radish, 1 coins, can be kept`. */
+/** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`, `Radish, 1 coin, can be kept`. */
 export function packetLabel(def: PlantDef, short: SeedShortfall | null): string {
-  const base = `${def.name}, ${def.seedPrice} coins${canBeKept(def.id) ? CAN_BE_KEPT : ''}`;
+  const base = `${def.name}, ${coinCount(def.seedPrice)}${canBeKept(def.id) ? CAN_BE_KEPT : ''}`;
   if (!short) return base;
   return `${base}, ${short.kind === 'coins' ? `need ${moreCoins(short.missing)}` : 'Well too small'}`;
 }

@@ -10,8 +10,8 @@ describe('links in plain text (D40)', () => {
 
   it('name where they go, short on screen and in full for screen readers', () => {
     expect(linkWords({ to: 'place', place: 'well' })).toEqual({ text: '🪣 Well', label: 'Go to Well' });
-    expect(linkWords({ to: 'seed', plant: 'pumpkin' })).toEqual({ text: '🎃 Pumpkin', label: 'Go to Pumpkin seed' });
-    expect(linkWords({ to: 'kind', kind: 'flower' })).toEqual({ text: 'flowers', label: 'Go to Flowers seeds' });
+    expect(linkWords({ to: 'seed', plant: 'pumpkin' })).toEqual({ text: '🎃 Pumpkin', label: 'Go to pumpkin seeds' });
+    expect(linkWords({ to: 'kind', kind: 'flower' })).toEqual({ text: 'flowers', label: 'Go to flower seeds' });
   });
 
   it('a kind links only once its tab is there', () => {

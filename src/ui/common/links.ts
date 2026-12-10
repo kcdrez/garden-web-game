@@ -23,11 +23,11 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
     }
     case 'seed': {
       const { name, emoji } = PLANTS[target.plant];
-      return { text: `${emoji} ${target.lower ? name.toLowerCase() : name}`, label: `Go to ${name} seed` };
+      return { text: `${emoji} ${target.lower ? name.toLowerCase() : name}`, label: `Go to ${name.toLowerCase()} seeds` };
     }
     case 'kind': {
-      const { name } = KIND_NAMES[target.kind];
-      return { text: name.toLowerCase(), label: `Go to ${name} seeds` };
+      const { name, one } = KIND_NAMES[target.kind];
+      return { text: name.toLowerCase(), label: `Go to ${one} seeds` };
     }
   }
 }

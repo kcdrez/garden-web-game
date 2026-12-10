@@ -40,7 +40,7 @@ const BuildingTile = ({ t, index, progress, remainingMs }: { t: string; index: n
 
 /** Another plot is being built: this one waits (a faded rock, nothing to tap). */
 const LaterTile = ({ t }: { t: string }) => (
-  <div className={`plot locked later${t}`}><span className="plot-icon rock" role="img" aria-label="plot to clear later">🪨</span></div>
+  <div className={`plot locked later${t}`}><span className="plot-icon rock" role="img" aria-label="Plot to clear later">🪨</span></div>
 );
 
 /** No plot to buy until research says so: a tap says which level, with a shortcut to the Almanac. */

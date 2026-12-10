@@ -11,5 +11,5 @@ export const CornerPill = ({ kind }: { kind: keyof typeof PILLS }) => <span clas
 
 /** Their 💧 petal (top-left): solid when watered, dashed when not (D50). */
 export const PetalMark = ({ filled }: { filled: boolean }) => (
-  <span className={`petal-mark${filled ? ' filled' : ''}`} role="img" aria-label={filled ? 'watered' : 'not watered'}>💧</span>
+  <span className={`petal-mark${filled ? ' filled' : ''}`} role="img" aria-label={filled ? 'Watered' : 'Not watered'}>💧</span>
 );

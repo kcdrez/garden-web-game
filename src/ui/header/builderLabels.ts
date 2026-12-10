@@ -21,7 +21,7 @@ export type BuilderWords = { title: string; sub: string; short: string; label: s
 /** What the chip says for this job, and the sentence a screen reader hears instead. */
 export function builderWords(job: BuilderJob): BuilderWords {
   if (job.kind === 'free') {
-    return { title: 'Builder free', sub: 'See what to build', short: 'free', label: 'Builder free. See what to build.' };
+    return { title: 'Builder free', sub: 'See what to build', short: 'Free', label: 'Builder free. See what to build.' };
   }
   const title = BUSY_TITLE[job.kind];
   const time = formatDuration(job.remainingMs);

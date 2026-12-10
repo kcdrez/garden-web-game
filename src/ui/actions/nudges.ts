@@ -24,7 +24,7 @@ export function shortfallCallout(short: PlantShortfall, batch: number, goWell: (
     }
     case 'well':
       return {
-        info: { title: `Needs ${short.needs} 💧`, sub: `Your well holds ${short.capacity}: make it bigger at the Well`, go: wellShortcut(goWell) },
+        info: { title: `Needs ${short.needs} 💧`, sub: `Your Well holds ${short.capacity}: make it bigger there`, go: wellShortcut(goWell) },
         resource: 'water',
       };
   }

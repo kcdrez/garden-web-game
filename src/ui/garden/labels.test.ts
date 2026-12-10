@@ -44,12 +44,12 @@ describe('a fruit waiting for its drink (S1)', () => {
 describe('empty plot tag (#43)', () => {
   it('says "Plant" (the ghost shows which); screen readers hear the name', () => {
     expect(emptyTagText(PLANTS.radish, null)).toBe('Plant');
-    expect(emptyPlotLabel(PLANTS.radish, null)).toBe('Plant Radish');
+    expect(emptyPlotLabel(PLANTS.radish, null)).toBe('Plant radish');
   });
 
   it("adds chives' water", () => {
     expect(emptyTagText(PLANTS.carrot, 3)).toBe('Plant · 3 💧');
-    expect(emptyPlotLabel(PLANTS.carrot, 3)).toBe('Plant Carrot, 3 water');
+    expect(emptyPlotLabel(PLANTS.carrot, 3)).toBe('Plant carrot, 3 water');
   });
 
   it('says nothing for an herb (herbs go in pots)', () => {

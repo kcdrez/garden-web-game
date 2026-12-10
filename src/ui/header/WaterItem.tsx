@@ -20,7 +20,7 @@ export function WaterItem({ s, now, splashing, pulse, onTap, onGoWell }: WaterIt
   const callout = () => waterCallout(amount, w.capacity, w.nextInMs, batch.amount, onGoWell);
   return (
     <button key={pulse ?? 'rest'} className={cls} data-action="currency" data-currency="water"
-      aria-label={`water ${amount} of ${w.capacity}`} onClick={(e) => onTap(e.currentTarget, callout())}>
+      aria-label={`Water: ${amount} of ${w.capacity}`} onClick={(e) => onTap(e.currentTarget, callout())}>
       <span className="res-icon" aria-hidden="true">💧</span>
       <span className="res-num">{amount}<span className="res-of"> / {w.capacity}</span></span>
       <small className="res-word">

@@ -9,8 +9,14 @@ import { formatDuration } from '../format';
 const nextBatch = (nextInMs: number | null, batch: number): string =>
   nextInMs === null ? 'the Well is filling' : `next +${batch} in ${formatDuration(nextInMs)}`;
 
+/** `coin` or `coins` for `n` of them. */
+const coinWord = (n: number): string => (n === 1 ? 'coin' : 'coins');
+
+/** `12 coins`, `1 coin` (screen-reader words). */
+export const coinCount = (n: number): string => `${n} ${coinWord(n)}`;
+
 /** `3 more coins`, `1 more coin` (screen-reader words). */
-export const moreCoins = (n: number): string => `${n} more coin${n === 1 ? '' : 's'}`;
+export const moreCoins = (n: number): string => `${n} more ${coinWord(n)}`;
 
 /**
  * The visible line: `Need 3 more 🪙`, `Need 2 more 💧 · next +5 in 1m`, or the well

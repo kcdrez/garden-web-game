@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
 import { plainText } from '../common/links';
-import { needLine, needWords } from './needLines';
+import { coinCount, needLine, needWords } from './needLines';
 import { linePacketLabel, packetClass, packetLabel } from './labels';
 
 describe('seed card need lines (D36)', () => {
@@ -9,6 +9,11 @@ describe('seed card need lines (D36)', () => {
     expect(plainText(needLine({ kind: 'coins', missing: 3 }, 5))).toBe('Need 3 more 🪙');
     expect(needWords({ kind: 'coins', missing: 3 })).toBe('Short: need 3 more coins.');
     expect(needWords({ kind: 'coins', missing: 1 })).toBe('Short: need 1 more coin.');
+  });
+
+  it('counts coins with the right word: 1 coin, 12 coins', () => {
+    expect(coinCount(1)).toBe('1 coin');
+    expect(coinCount(12)).toBe('12 coins');
   });
 
   it('water now: the next batch and its time, which screen readers never hear', () => {
@@ -40,7 +45,7 @@ describe('short packets stay selectable (D36)', () => {
   });
 
   it('say a kind can be kept, as its 💛 shows (#137)', () => {
-    expect(packetLabel(PLANTS.radish, null)).toBe(`Radish, ${PLANTS.radish.seedPrice} coins, can be kept`);
+    expect(packetLabel(PLANTS.radish, null)).toBe(`Radish, ${coinCount(PLANTS.radish.seedPrice)}, can be kept`);
     expect(linePacketLabel('Pip', 'Pumpkin', 3)).toBe("Pip's pumpkin seeds, 3 left, can be kept");
   });
 });

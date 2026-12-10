@@ -4,7 +4,7 @@ import { builderWords, jobWords } from './builderLabels';
 describe('the builder chip words (#44)', () => {
   it('says the builder is free', () => {
     expect(builderWords({ kind: 'free' })).toEqual({
-      title: 'Builder free', sub: 'See what to build', short: 'free', label: 'Builder free. See what to build.',
+      title: 'Builder free', sub: 'See what to build', short: 'Free', label: 'Builder free. See what to build.',
     });
   });
 

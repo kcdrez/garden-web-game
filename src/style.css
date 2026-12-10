@@ -682,7 +682,7 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .job-box.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
 .job-box .bar.wide { margin: 0; }
 .bar.wide.save .bar-fill { background: var(--color-accent-text); }
-.details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text-muted); }
+.details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); }
 .details-box.friend h4 { color: var(--color-text); }
 .details-box .muted { font-size: var(--text-sm); }
 .details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
@@ -986,6 +986,8 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .row > .muted { flex: 1; }
 .row > .stack { display: flex; flex-direction: column; flex: 1; }
 .stack .muted { font-weight: 700; }
+/* An Almanac row's missing levels (`🔒 Needs 🌱 Soil 2`): their own line above `Next:`. */
+.missing-levels { display: block; }
 .row.done { opacity: 0.55; }
 .row.locked { font-size: var(--text-sm); }
 .row button:not(.req-link) { min-height: var(--control-h); }
