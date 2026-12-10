@@ -11,8 +11,11 @@ import { wellMothers } from '../../game/wellMothers';
 import { formatDuration } from '../format';
 import type { Place } from '../uiState';
 
-/** `badge`: a small accent count on the entry (ripe gifts). */
-export type PlaceInfo = { id: Place; name: string; emoji: string; open: boolean; status: string; badge?: string };
+/** `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39). */
+export type PlaceInfo = { id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number };
+
+/** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */
+export const giftsReadyLabel = (n: number): string => `${n} ${n === 1 ? 'gift' : 'gifts'} ready`;
 
 /** The well: its water, and how many mothers drink (or that it's getting bigger). */
 function wellLine(s: GameState, now: number): string {
@@ -44,12 +47,12 @@ function almanacLine(s: GameState, now: number): string {
   return cur ? `Studying · ${formatDuration(cur.remainingMs)}` : 'Pick a chapter';
 }
 
-/** The Mothers place, from the first graduation (R2 M1): how many drink, and a 🎁 badge for ripe gifts. */
+/** The Mothers place, from the first graduation (R2 M1): how many drink, and how many gifts are ripe. */
 function mothersPlace(s: GameState, now: number): PlaceInfo[] {
   if (!s.mothers?.length) return [];
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
   const status = `${wellMothers(s, now).drinking} of ${s.mothers.length} drink`;
-  return [{ id: 'mothers', name: 'Meadow', emoji: '💛', open: true, status, badge: ripe ? `🎁 ${ripe}` : undefined }];
+  return [{ id: 'mothers', name: 'Meadow', emoji: '💛', open: true, status, gifts: ripe }];
 }
 
 /** The places in rail order. The fixed ones show from the start so you can see what's coming (a locked one says how to unlock it); Mothers arrives with the first graduation. */

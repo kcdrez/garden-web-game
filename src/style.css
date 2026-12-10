@@ -532,11 +532,12 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .tint-bees { background: var(--color-accent-soft); }
 .tint-research { background: var(--color-primary-soft); }
 .tint-mothers { background: var(--color-friend-soft); }
-/* Ripe gifts waiting in that place (accent badge, top-right). */
-.place-badge {
-  position: absolute; top: -9px; right: -7px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: var(--border-hair);
-  background: var(--color-accent); color: var(--color-text); font-size: var(--text-xs); line-height: 20px; font-weight: 800;
+/* Ripe gifts waiting in that place (KC #39 A): the status line becomes the ripe gift chip, shrunk to 22px. */
+.place-gifts {
+  height: 22px; margin-top: 2px; justify-self: start; padding: 0 var(--space-3) 0 var(--space-2); border: var(--border-hair);
+  color: var(--color-text); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800; font-variant-numeric: var(--font-num);
 }
+.place-gifts-glyph { font-size: 14px; }
 section.place-panel { min-height: 160px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
 .place-panel h2 { display: flex; align-items: center; gap: var(--space-5); margin-bottom: 14px; font-size: var(--text-title); line-height: var(--leading-title); }
 /* The UI font, as on the rail: the display font's tall ascent set the emoji ~3px high in its circle (KC #35). */
