@@ -19,6 +19,10 @@
 > means "keep" and 🌳 is the Meadow (§5); two new tokens, `--radius-voice` and `--dur-voice-beat` (§3, §6).
 > **Fruit drink (S1, D54; spot-check 2026-12-09):** the waiting fruit tile, drink box and the seed card's **Again**
 > row (§4 "Fruit drink"). No new tokens.
+> **Tutorial (D61–D65, artist spec 2026-12-10):** the master gardener's word, the gift landing, the bee on the first
+> bloom, the first-bloom details, the Hive's new lock line and price, and held plots (§4 "Tutorial"; spec
+> [2026-12-10-tutorial.md](2026-12-10-tutorial.md)). Four new tokens: `--color-guide`, `--color-guide-soft`, `--icon-bee`,
+> `--dur-bee` (§1, §2, §6).
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -69,7 +73,7 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 |---|---|---|
 | `--color-grass` | `#9CC27A` | Ground of the Garden and Yard screens (never behind text without a tag) |
 | `--color-grass-dark` | `#86B064` | Locked meadow behind the fence |
-| `--color-path` / `--color-path-edge` | `#E9D3A8` / `#D7BC88` | Paths (decoration only) |
+| `--color-path` / `--color-path-edge` | `#E9D3A8` / `#D7BC88` | Paths (decoration); the ground of a **held plot** (§4 "Tutorial") |
 | `--color-wood` / `--color-wood-dark` | `#A8713F` / `#6E4523` | Raised-bed frame, fence posts, packet edge |
 | `--color-soil` | `#7A4E2E` | Planted plot tile |
 | `--color-soil-dark` | `#4A2E19` | Plot edge, skipped-plot hatch |
@@ -88,6 +92,12 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 | `--color-rest` | `#4D4A8C` | Dusk: the "resting" word, the chosen 🌙 half |
 | `--color-rest-soft` | `#E6E4F2` | A resting mother's card |
 | `--color-water-soft` | `#DCEAF6` | Well tint, the chosen 💧 half, a filled petal mark |
+
+### The master gardener (tutorial, 2026-12-10)
+| Token | Hex | Use it for |
+|---|---|---|
+| `--color-guide` | `#2F6F3E` | The master gardener's word: its card edge and face ring (leaf green; own name so the gardener can get their own colour and dark value without touching buttons) |
+| `--color-guide-soft` | `#D9EBC8` | The master gardener's face circle |
 
 Cards on grass keep the 2px ink outline (rose on grass is only 3.0). Contrast and colour-blind
 checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.png](mockups/lp-colorblind-check.png).
@@ -151,6 +161,9 @@ checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.pn
 | nudge ring (warning) vs its paper gap (R2) | 5.6 | 3 ✓ (UI); vs grass 2.9, which is why the gap is there |
 | voice bubble: text on surface; rose edge vs surface / bg (D50) | 14.6; 5.7 / 5.3 | 4.5 ✓; 3 ✓ (UI shape) |
 | voice toast: text / text-muted on surface (D50) | 14.6 / 6.2 | 4.5 ✓ |
+| gardener's word: guide edge vs surface / bg / grass; text on guide-soft (tutorial) | 5.7 / 5.3 / 3.0; 12.3 | 3 ✓ (UI shape); 4.5 ✓ |
+| held plot: wood-dark dotted edge vs path; path vs the wooden bed (tutorial) | 5.7; 2.8 | 3 ✓ (the edge draws the boundary, not the fill) |
+| Hive rail glow (accent) vs paper (tutorial) | 1.6 | **n/a: decoration only** (the entry's words change) |
 | gift label flip ring (accent) vs surface / friend-soft (D50) | 1.7 / 1.5 | **n/a: decoration only.** It lasts 1.2s and carries nothing: the label's words change and the chip keeps its own ink edge. Never use it as the only sign of a state |
 
 ### Colour blindness
@@ -167,6 +180,9 @@ surface. Each state has a shape and a word:
 | Needs water | dashed blue edge + 💧 | "Needs 8 💧" |
 | Empty | furrow stripes + dashed edge | "Plant 🫜" |
 | Locked land | picket fence + dashed meadow edge + 🔒 sign | "More beds open with 🌱 Soil 2" |
+| Plot to clear | grass-dark + dashed wood-dark edge + 🪨 | `−30 🪙` |
+| Held plot (tutorial, D64) | sand + **dotted** wood-dark edge + 🪧 | `after 🎃` ([check](mockups/tutorial-6-colourblind-check.png)) |
+| First bloom before the Hive (D65) | 🐝 resting on the flower | tile label "A bee is resting on it"; rail `Ready to build` |
 | Selected (segment, packet, place, tab) | ink outline + ✓ badge (segment, place) or raised sticker | `aria-checked` / `aria-selected` / `aria-current` |
 | Builder free / busy (#44) | dashed chip + 💤 / solid chip + 🔨 + progress line | "Builder free" / "Well getting bigger · 29m left" (phone: "free" / "29m") |
 
@@ -273,7 +289,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Packet, short** (R2 "saving for"; D36, 2026-12-11) | unlocked but can't plant from the tray: **short on coins** = dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) under the price filling as you save (#98: the packet keeps its 76px height and takes 10px bottom padding, so its sprite and price sit 5px higher than plain packets; the line is 5px off the bottom, about 2px under the price box). **Well too small** = the same dashed look without the coin line (replaces the grey `.dim`, which read as "can't tap"). **Short on water right now:** looks normal (water refills by itself; a tray flipping every minute is noise). **Selected + short:** primary-soft bg, **2px dashed ink** edge (`--outline` width and colour, dashed), the usual 4px primary-soft halo + `--lift-sm`, price stays warning, coin line stays | | tap **selects it** like any seed (no shake, no callout, no pulse; the seed card says what's short). The nudge stays on the plot tap | ring | no `aria-disabled` (it's a normal pick now); `aria-label` adds the shortfall: "Turnip, 12 coins, need 3 more coins" / "Pumpkin, 40 coins, well too small" |
 | **Seed card** (seed-card clarity **B**, built 2026-12-10; replaces the R2 recipe strip) | see "Seed card" under this table | | | | |
 | **Clear-plot details** (R2) | popover / sheet: 🪨 hero, "Clear this plot"; warning-soft dashed box "Costs 500 🪙 · you have 412" + coin line + "88 more 🪙" (no "where coins come from" tail, D57); "🔨 Builder takes 4h"; a disabled button that says why ("Clear plot / Need 88 more 🪙" or "Builder busy · 12m") | | | | |
-| **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it | | | | |
+| **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it. Opening: an instant swap to the open look plus one accent glow (§4 "Tutorial", Hive rail entry opening) | | | | |
 | **Meadow rail place** (R2 M1; "Meadow" per the neutral-language call) | 🌳 friend-soft icon (was 💛; D50: 💛 now means "keep", so the place reads the same in the rail and its heading `🌳 The meadow`), "Meadow", status "5 of 8 drink". **Always on the rail** (D56, KC #3 2026-12-09): until the first plant puts down roots it wears the **Rail entry, later** look (dashed icon circle, muted name, "Opens soon") and its panel shows the lock line `🔒 Opens when a plant you keep puts down roots.` (no link, its own gate only, #62). So the phone rail is a 2×2 grid (Well, Meadow / Hive, Almanac) from the first minute; desktop shows Seeds, Well, Meadow, Hive, Almanac. Next step's "🌳 Meadow" is a place link (D40) that opens it, locked or not. Ripe gifts (#39 option A, KC 2026-12-10, built): a 22px ripe-gift chip "🎁 N ready" (`.gift-chip.ripe.place-gifts`) replaces the status line inside the entry, so it never overlaps a neighbour; screen readers hear "N gifts ready". See [2026-12-10-meadow-gift-pip.md](2026-12-10-meadow-gift-pip.md). The panel holds the cups line and a 3-column grid of mother tiles | | | | |
 | **Seeds rail entry** (desktop ≥1200px only; D47, KC 2026-12-11) | first in the rail; 🌱 on primary-soft (`tint-seeds`, same value as the Almanac's; the icon and name tell them apart), name "Seeds"; the status line is **what a plot tap plants**: `🫜 Radish` / `3 left`, `🫜 Radish` / `−2 🪙`, `🎃 Pumpkin` / `need 3 🪙`, `🎃 Pumpkin` / `well too small`, `🌿 Basil` / `need a 🪴 pot`, `Pip's 🎃` / `3 left` (line 1 / line 2) (full table and screen-reader sentences: [desktop-fit, "Seeds status line"](2026-12-11-desktop-fit.md#seeds-status-line-what-a-plot-tap-plants)). Plant part on line 1, the detail (`.pick-detail`, `display: block`, no break inside) on line 2, **with no leading `· `**: the line break is the separator (#97, 2026-12-09). No locked or build state | as Place rail entry | press | ring | never |
 | **Seeds panel** (desktop ≥1200px; D47) | the place panel with title "🌱 Seeds" and the phone dock's parts in the same order: kind tabs (one row, full width, each tab `flex: 1`, `--text-sm` 800, padding 0 `--space-3`; a 5th kind wraps), packets 66×76 with `--gap-tray` 6px (5 across), then the **seed card**: name left + ↩ Return right on row 1, the ledger full width under them, 38px chips, a 1.5px dashed border-color line above it. No dock sticker frame (the panel is the paper). When the tray is taller than the window, the card **sticks to the window bottom** (`position: sticky; bottom: 0`, `--color-bg` behind it) | packets/tabs as their own rows | | | |
@@ -512,6 +528,18 @@ look: **waiting is calm, never thirsty.** No droop, no fade, no amber, no dashed
 Words: a plain plant is "the strawberry"; a kept plant uses their name ("Water Pip"). Every later fruit uses the
 same strings with its own name, emoji and numbers.
 
+**Tutorial** (D61–D65; spec and mockups: [2026-12-10-tutorial.md](2026-12-10-tutorial.md)). Three lessons, then one
+warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows or reward screen.
+| Part | Spec |
+|---|---|
+| **Gardener's word** (`.guide-toast`) | The voice toast's box with the master gardener: 44px face circle (`--color-guide-soft`, 1.5px `--color-guide` edge, 🧑‍🌾 at `--icon-ui`, top-aligned); 2px `--color-guide` edge, `--radius-xl`, surface, `--shadow-toast`, padding `--space-4` (40px right for ✕), gap 10px, max `min(440px, calc(100vw - 16px))`. Line in curly quotes `--text-md` 800 / 1.3; plain line `🎁 🌻 Sunflower seed · 💧 1` `--text-sm` 700 muted; ✕ = 44×44 hit area in the top-right corner. **Phone:** toast-B placement under the plot the pumpkin left. **760px+:** bottom centre of the scene column, 24px up. Shown once, **instead of the first pumpkin's harvest toast** (no Undo on that harvest), after the harvest pop. **No timer:** stays until the next tap outside it (which still acts), ✕ or Esc. `role="status"`: "The master gardener says: … Gift: a sunflower seed and 1 water." Line: `“Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive.”` `[PLACEHOLDER: copy, PM to confirm]` |
+| **Gift landing** | With the gardener's word: +1 💧 (count change), the Flowers tab appears **and is selected**, the 🌻 packet pops in **selected** with its `×1` badge (so one plot tap plants it), held tiles turn into 🪨 −30. The gift seed shows **no ↩ Return**. Desktop: the Seeds entry reads `🌻 Sunflower` / `1 left`; an open place panel stays open |
+| **Held plot** (`.plot.held`, D64) | An open-area tile you don't own while the next plot is held (plots 3–4 until the first pumpkin): `--color-path` ground, **2px dotted** `--color-wood-dark` edge, no inset shadow or lift, 🪧 at .8 of the plot glyph, tag `after 🎃`. Never a price, 🪨, 🔒 or fence. Hover: ink edge · pressed: scale(.97) · focus ring. Tap: `aria-disabled` + callout `Opens when your first 🎃 pumpkin comes in.` (title only, no nudge, shake or pulse). Label "Plot, opens when your first pumpkin comes in". Before plot 2 is yours every open tile is the usual 🪨 −10 |
+| **Resting bee** (`.bee`, D65) | 🐝 in a `--icon-bee` slot inside the sprite slot of the **first ready flower in plot order**, while the Hive isn't built (building counts as not built); upper right (`right: -26%; top: 12%`), −14deg, rides the ready bob, `aria-hidden`; the tile label adds "A bee is resting on it." Flight and leaving: §6 |
+| **Hive rail entry opening** | "later" look → open (`Ready to build`), instant swap, plus one 3px `--color-accent` glow (`--dur-pulse`) the first time the open entry is on screen. sr-only status at the bloom: "A bee found your sunflower. The Hive can be built now." No toast |
+| **Ready flower before the Hive** (D65) | Every ready flower opens its details on tap (never a one-tap sell): a `.details-note` first, `This sunflower can wait in bloom until your [🐝 Hive] is built.` (place link; the plant is named, no pronoun), then its takes (`Sell` / `+6 🪙`, plus Keep or go to seed if open). No disabled Hive button |
+| **Hive, locked** | Lock line `🔒 Opens when your first [🌻 sunflower] blooms.` (seed link once there's one in the tray). After the tutorial, under it: the build row as it will be (`Beehive` / `Bees turn [flowers] into 🍯 · 10m`) with `👷 Build` / `−90 🪙` **disabled**, no `Need` subline (the lock line is the reason, as #110). Rail status stays `Opens soon` |
+
 **Line seeds:** being built (2026-12-10); their UI is documented here once built. `[PLACEHOLDER: line seeds UI]`
 
 **Layout pass L3 components (KC, 2026-12-09; every state on the [component board](mockups/lp-components.png)):**
@@ -576,6 +604,10 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Builder (build slot, buttons) | 🔨 | "builder" |
 | Seeds (desktop place, D47) | 🌱 | none: the entry's sentence says "Seeds. Picked: …" |
 | Builder chip: the builder (placeholder until a sprite) / free / working | 👷 / 💤 / 🔨 | none: the chip's label says it ("Builder free…" / "Builder busy: …") |
+| Master gardener (tutorial; placeholder until art; the researcher may share it, #35) | 🧑‍🌾 | none: `aria-hidden`, the card reads "The master gardener says: …" |
+| Gift (the gardener's plain line) | 🎁 | `aria-hidden`; the sentence says "Gift: …" |
+| Held plot (D64) | 🪧 | none: the tile's label says "Plot, opens when your first pumpkin comes in" |
+| Resting bee (first bloom, D65) | 🐝 | `aria-hidden`; the tile's label adds "A bee is resting on it" |
 | Locked | 🔒 | "locked" |
 | Ready | ✓ (text) | "ready" |
 | Undo | ↩ (text) | "undo" |
@@ -635,13 +667,19 @@ will replace emoji one row of this table at a time.
 | First meeting: beat 2 (D50) | starts **`--dur-voice-beat` (1.2s) after beat 1** finishes appearing; same 200ms fade + rise; beat 1 stays | `--ease-out` | **both beats appear together**, still as two bubbles; no wait |
 | Gift label flip ring (watered, D50) | 3px accent ring for `--dur-pulse` 1.2s, fading over its last 400ms, once | `--ease-out` | the ring shows for 1.2s and goes without fading |
 | Voice toast in / out (D50) | as the toast: 200ms rise / 200ms fade | `--ease-out` | fade only |
+| Gardener's word in / out (tutorial) | after the harvest pop (`--dur-pop`): `--dur-base` 8px rise + fade / 200ms fade; nothing loops | `--ease-out` | fade only |
+| Gift packet arrives (tutorial) | scale .6 → 1, `--dur-slow` 260ms; new kind tab fades in `--dur-base` | `--ease-bounce` / `--ease-out` | instant |
+| Bee flies to the first bloom (D65) | `--dur-bee` 1.4s, from 48px right / 40px up on a gentle S (0% `translate(48px,-40px) rotate(6deg)`, 40% `translate(20px,-30px) rotate(-6deg)`, 70% `translate(6px,-8px) rotate(4deg)`, 100% rest at −14deg), fades in over 300ms; only when the plot turns ready on screen, else already resting; then still | `--ease-out` | 200ms fade at its rest spot |
+| Bee leaves (Hive built) | 400ms fade + 8px rise, next time the garden shows | `--ease-out` | gone at once |
+| Hive rail entry opens (tutorial) | 3px accent glow, fading over the last 400ms of `--dur-pulse`, once, first time on screen | `--ease-out` | glow shows 1.2s, no fade |
 
 Voice rules: nothing in the voice loops or repeats; a line never moves after it has arrived; no input waits
 on the second beat (you can tap anything in the details at once). If the details close before beat 2, beat 2
 is simply there next time (no animation). Closing and reopening never replays an animation.
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
-`--dur-pop` 450ms · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) ·
+`--dur-pop` 450ms · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
+flight to the first bloom, tutorial) ·
 `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
 
 **Tokens to add to `src/theme.css` with the speaking-plants build (D50; not in theme.css yet: a developer
@@ -653,6 +691,14 @@ branch is changing that file, so the developer adds these two lines there):**
 Everything else in the voice reuses existing tokens (`--color-friend`, `--color-friend-soft`, `--color-surface`,
 `--color-accent`, `--dur-base`, `--dur-pulse`, `--dur-toast`, `--ease-out`, `--radius-xl`, `--shadow-toast`).
 
+**Tokens to add to `src/theme.css` with the tutorial build (2026-12-10; listed, not added yet):**
+```css
+  --color-guide: #2F6F3E;       /* the master gardener's card edge and face ring */
+  --color-guide-soft: #D9EBC8;  /* the master gardener's face circle */
+  --icon-bee: calc(var(--icon-plot) * .46); /* the resting bee: 24px on a phone tile, ~37px at a 150px desktop tile */
+  --dur-bee: 1.4s;              /* the bee's flight to the first bloom */
+```
+
 **How long messages stay** (#54, 2026-12-11; WCAG 2.2.1):
 | Message | Stays | Token |
 |---|---|---|
@@ -660,6 +706,7 @@ Everything else in the voice reuses existing tokens (`--color-friend`, `--color-
 | Callout with a subline or a shortcut button | 9s | `--dur-callout-long` |
 | Toast with Undo | 4s | `--dur-toast` |
 | Error toast | 8s | `--dur-toast-error` |
+| Gardener's word (tutorial) | until the next tap outside it, ✕ or Esc; shown once | none (no timer) |
 
 Rules: the timer **pauses while the pointer is over it or focus is inside it** and restarts in full when it
 leaves; a ticking time inside doesn't restart it; the next tap anywhere still closes a callout at once;
@@ -750,7 +797,14 @@ put down roots = 2. The voice adds no taps and nothing to dismiss.
 water: 1 tap opens the details that say why. Hidden one tap away: dig up and the drink's result line. Hidden one tap away: their lines (in their
 details), More info's numbers.
 
+**Tutorial (D61–D65):** ready pumpkin → gift planted = 2 (pumpkin, the empty plot: the gift is already picked); the
+gardener's word needs 0 taps to dismiss · sell a ready flower before the Hive = 2 (was 1; D65) · build the Hive = 2
+from the rail, 3 from the flower (flower, Hive link, Build) · why a held plot is closed = 1. Hidden: the Hive's price
+during the tutorial, the gardener's line once closed.
+
 ## Stretch (noted, not built)
+- **The gardener in the garden** (tutorial option B): the master gardener leaning on the bed's rim with a bubble;
+  goes with D51's in-garden speech. Mock: [tutorial-2b](mockups/tutorial-2b-gift-option-b-phone.png).
 - **Dark mode:** swap values under `[data-theme=dark]`; names are semantic. The ink outline
   becomes a light line (`--color-outline` is its own token for that reason).
 - **Colour-blind mode:** not needed (see §1); revisit if testing says otherwise.
