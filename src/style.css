@@ -489,7 +489,7 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .packet.selected, .packet.selected:hover:not(:disabled) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
 .packet.selected:active:not(:disabled) { box-shadow: none; translate: none; }
 .save-line { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
-/* The coin line clears the price (#98): the packet grows below it. */
+/* The coin line clears the price (#98): 10px bottom padding lifts the sprite and price. */
 .packet:has(.save-line) { padding-bottom: 10px; }
 .save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
 /* The one "next" seed (R2 "soon" teaser): dashed, see-through, greyed sprite; the price is the goal. */
@@ -773,7 +773,7 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .stack .muted { font-weight: 700; }
 .row.done { opacity: 0.55; }
 .row.locked { font-size: var(--text-sm); }
-.row button { min-height: var(--control-h); }
+.row button:not(.req-link) { min-height: var(--control-h); }
 /* A chapter's study button: its price over why it can't start (D58). */
 button.study { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
 /* The Almanac's honey line over its chapters (D58); the Hive line's gap, below it. */
