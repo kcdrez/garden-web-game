@@ -760,8 +760,8 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
   .place-panel .recipe-who { grid-column: 1; grid-row: 1; }
   .place-panel .seed-info-row > button { grid-column: 2; grid-row: 1; }
   .place-panel .ledger { grid-column: 1 / -1; grid-row: 2; }
-  /* Seeds rail status: the plant, then the detail; the detail never breaks inside itself. */
-  .place-status .pick-detail { white-space: nowrap; }
+  /* Seeds rail status: the plant on line 1, the detail on line 2 (the break is the separator, #97); the detail never breaks inside itself. */
+  .place-status .pick-detail { display: block; white-space: nowrap; }
 }
 
 /* ---------- Rows in the place panels ---------- */
