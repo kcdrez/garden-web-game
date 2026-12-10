@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Undo toast placement on a phone (2026-12-10)</title>
+<style>
+  body { margin: 0; padding: 24px; background: #E8DCC8; font: 700 15px/1.35 system-ui, sans-serif; color: #2A2320; }
+  h1 { font-size: 22px; margin: 0 0 4px; } p.lede { margin: 0 0 20px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(4, 390px); gap: 28px 24px; }
+  .col h2 { font-size: 17px; margin: 0 0 2px; } .col p { margin: 0 0 8px; font-weight: 600; font-size: 13px; min-height: 54px; }
+  .pick { color: #2E6B2E; }
+  img { width: 390px; display: block; border: 2px solid #2A2320; border-radius: 12px; margin-bottom: 6px; }
+  .cap { font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+</style></head><body>
+<h1>Where the Undo toast sits on a phone (390px)</h1>
+<p class="lede">Screenshots of the real app with each option's CSS applied (B's position is emulated by script). Dashed blue box = the plot the player just acted on. Top row: graduate Pip (top row of the bed, page at the top). Bottom row: sell the pumpkin, page scrolled 150px so the seed dock is in view.</p>
+<div class="grid">
+  <div class="col"><h2>Now: bottom edge</h2><p>Covers the dock (a price, the Plant line, the dev toggle) or whatever is at the bottom of the screen.</p></div>
+  <div class="col"><h2>A · Under the top bar</h2><p>Pinned under the resource bar. Covers the top row of plots, including the one you just acted on. Hard thumb reach.</p></div>
+  <div class="col"><h2>B · At the plot you acted on</h2><p>Just under (or above) the plot, like the callout. Covers the next row of plots for 4s. Needs JS.</p></div>
+  <div class="col"><h2 class="pick">C · In a seam under the bed (pick)</h2><p>A reserved 52px row between the bed and the dock. Covers nothing. CSS only.</p></div>
+  <div><img src="toast-now-top-phone.png" alt="Now, page at top"><div class="cap">Covers the potato packet's price and the dev toggle.</div></div>
+  <div><img src="toast-a-top-phone.png" alt="Option A, page at top"><div class="cap">Covers Pip's plot (and the row-1 Plant tags).</div></div>
+  <div><img src="toast-b-top-phone.png" alt="Option B, page at top"><div class="cap">Under Pip's plot; covers the Pumpkin and Radish below.</div></div>
+  <div><img src="toast-c-top-phone.png" alt="Option C, page at top"><div class="cap">In the seam: no plot, card or button covered.</div></div>
+  <div><img src="toast-now-dock-phone.png" alt="Now, scrolled to dock"><div class="cap">Covers the seed card's Return button.</div></div>
+  <div><img src="toast-a-dock-phone.png" alt="Option A, scrolled"><div class="cap">Covers the pumpkin's plot (just harvested) and the Radish.</div></div>
+  <div><img src="toast-b-dock-phone.png" alt="Option B, scrolled"><div class="cap">Under the pumpkin's plot; covers the bottom row.</div></div>
+  <div><img src="toast-c-dock-phone.png" alt="Option C, scrolled"><div class="cap">Follows the seam as the page scrolls; nothing covered.</div></div>
+</div>
+</body></html>

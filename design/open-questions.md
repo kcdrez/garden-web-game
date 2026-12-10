@@ -26,13 +26,16 @@ Everything is committed and pushed to `main` (except where noted below).
 - The style guide was synced to the build (seed card B, the minus rule, no Harvest-to bar, name
   pill, Meadow rail chip).
 
-**In progress when the session ended (check, then re-run if unfinished)**
-1. **Phone toast placement** (UI designer): on a 390px phone the Undo toast covers the bottom of the
-   seed dock. Proposal due at `design/ui/2026-12-10-toast-placement.md` (2–3 options + mockups).
-   If it's missing, re-run it. Then KC picks, and the developer builds it.
+**Ready for KC**
+1. **Phone toast placement** (UI designer, done): `design/ui/2026-12-10-toast-placement.md`; start
+   with `design/ui/mockups/toast-placement-board.png`. Options: A pinned under the top bar (fails:
+   covers the plot just acted on), B just under the acted-on plot (needs JS, moves around), **C a
+   52px seam between the bed and the dock (recommended)**, CSS-only, with the exact CSS in the doc.
+   C uses CSS anchor positioning (Chromium and Safari 26+; Firefox unconfirmed; falls back to
+   today's bottom position). Check KC's phone browser. Decision: pending.
 
 **Next, in order**
-1. KC picks a toast placement; developer builds it.
+1. KC picks a toast placement (C recommended); developer builds it; UI designer updates the style guide's Toast row.
 2. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages).
 3. **Play test 1.** Watch for: do you queue lavender before leaving (if never, try its hive time
    4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends feel too
