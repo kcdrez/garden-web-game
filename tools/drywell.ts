@@ -111,9 +111,10 @@ const LEVERS: Lever[] = [
   { id: 'pick', name: 'today + the bloom goes to the Hive at its start', bloomToHive: true },
 ];
 if (process.env.START_WATER) LEVERS.push({ id: 'startN', name: `start ${process.env.START_WATER}`, startWater: Number(process.env.START_WATER) });
+// The report's "today" is main before D174 (start 24, gift 1 💧); pinned so the levers stay reproducible now that E is built.
 const ORIGINAL = {
-  startWater: START.water, batches: WELL_BATCHES.map((b) => ({ ...b })), well2: { ...WELL_LEVELS[1] },
-  giftWater: TUTORIAL.gift.water,
+  startWater: 24, batches: WELL_BATCHES.map((b) => ({ ...b })), well2: { ...WELL_LEVELS[1] },
+  giftWater: 1,
   hiveMs: process.env.HIVE_MIN ? Number(process.env.HIVE_MIN) * MIN : HIVE.buildMs,
 };
 function applyLever(l: Lever) {
@@ -264,7 +265,10 @@ function isDry(pol: CropPolicy, s: GameState, now: number): boolean {
   if (s.plots.some((p, i) => tileStatus(s, i, now).kind === 'waiting' && w < drinkCost(s, i) && !!p)) return true;
   if (!freePlots(s).length) return false;
   const now_ = choose(pol, s, w), rich = choose(pol, s, Infinity);
-  return (now_ === null || now_ === 'wait') && rich !== null && rich !== 'wait';
+  // Broke (no seed in hand or affordable: `choose` gives null either way) with a free plot counts as dead time too
+  // (Devin's catch, 2026-12-10); before, a broke, idle garden read as "not dry".
+  if (now_ === null) return true;
+  return now_ === 'wait' && rich !== null && rich !== 'wait';
 }
 const growing = (s: GameState, now: number) => s.plots.some((_, i) => ['growing', 'seeding'].includes(tileStatus(s, i, now).kind));
 
@@ -364,14 +368,16 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
   while (t < DAY) {
     if (here) {
       // Desire's pick: once the Hive is being built, the waiting bloom leaves its plot for the Hive's first slot.
+      // Through the game's own harvest (D174 is built: a Hive being built takes flowers), so its `unlessStuck` guard
+      // applies: a broke player's bloom is refused and stays to be sold (Devin's catch, 2026-12-10).
       if (lever.bloomToHive && s.hive.buildStartedAt !== null && !s.hive.built && bloomOnPlot(s, t) >= 0) {
-        const i = bloomOnPlot(s, t);
-        const plots = s.plots.slice(); plots[i] = null;
-        s = { ...s, plots, harvested: { ...s.harvested, sunflower: s.harvested.sunflower + 1 },
-          hive: { ...s.hive, queue: [...s.hive.queue, 'sunflower'], extra: [...(s.hive.extra ?? []), 0], since: s.hive.buildStartedAt + HIVE.buildMs } };
-        r.income += 5 * (PLANTS.sunflower.honey ?? 0);
-        advance(t + THINK);
-        continue;
+        const res = harvest(s, bloomOnPlot(s, t), t, 'bees');
+        if (res.ok) {
+          s = res.state;
+          r.income += 5 * (PLANTS.sunflower.honey ?? 0);
+          advance(t + THINK);
+          continue;
+        }
       }
       const before = s;
       const a = act(pol, bpol, s, t, keepBloom, !!lever.well2);
