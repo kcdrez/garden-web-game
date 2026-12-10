@@ -11,16 +11,16 @@ describe('the 💧 petal', () => {
     return { s: { ...s, water: { amount: water, updatedAt: at } }, at };
   }
 
-  it('costs 💧 5 from the well and fills for the gift on its way', () => {
+  it('costs 💧 2 from the well and fills for the gift on its way', () => {
     const { s, at } = friendWithWater(12);
     const after = ok(fillPetal(s, P, 'water', at + 1000));
-    expect(after.water).toEqual({ amount: 7, updatedAt: at + 1000 });
+    expect(after.water).toEqual({ amount: 10, updatedAt: at + 1000 });
     expect(petalFilled(after.plots[P]!.friend!, 'water', at + 1000)).toBe(true);
   });
 
   it("is refused when the well is short, already filled, or there's no friend", () => {
-    const { s, at } = friendWithWater(4);
-    expect(fillPetalBlock(s, P, 'water', at)).toBe('Need 5 💧');
+    const { s, at } = friendWithWater(1);
+    expect(fillPetalBlock(s, P, 'water', at)).toBe('Need 2 💧');
     expect(fillPetal(s, P, 'water', at).ok).toBe(false);
     const full = ok(fillPetal({ ...s, water: { amount: 10, updatedAt: at } }, P, 'water', at));
     expect(fillPetalBlock(full, P, 'water', at)).toBe('Already filled');

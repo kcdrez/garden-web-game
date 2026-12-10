@@ -102,7 +102,8 @@ const CURRENCY_WORDS: Record<Currency, string> = { coins: 'coins', honey: 'honey
 /**
  * A glance label for her odds while a gift ripens (proposal "Layered disclosure"). Takes the
  * rounded percentages, sorted high to low as A ≥ B ≥ C (ties in the order 🪙, 🍯, 📖); the first
- * rule that fits wins. [PLACEHOLDER: thresholds 60 / 15 / 15 / 5 from the proposal]
+ * rule that fits wins. [PLACEHOLDER: thresholds 60 / 15 / 12 / 5 from the proposal; A − C 15 → 12 so
+ * Generous flips with margin when watered (watering sim 2026-12-11, designer agreed)]
  */
 export function giftLabel(percent: Record<Currency, number>): string {
   // CURRENCIES is in tie order and the sort is stable.
@@ -110,7 +111,7 @@ export function giftLabel(percent: Record<Currency, number>): string {
   const [A, B, C] = [percent[a], percent[b], percent[c]];
   if (A >= 60) return `mostly ${CURRENCY_WORDS[a]}`;
   if (C <= 15) return `${CURRENCY_WORDS[a]} and ${CURRENCY_WORDS[b]}`;
-  if (A - C <= 15) return 'a bit of everything';
+  if (A - C <= 12) return 'a bit of everything';
   return `a bit of everything, extra ${CURRENCY_WORDS[a]}${A - B <= 5 ? ` and ${CURRENCY_WORDS[b]}` : ''}`;
 }
 

@@ -484,8 +484,9 @@ export interface PetalDef {
   waterCost: number;
 }
 export const PETALS: Record<PetalId, PetalDef> = {
-  // [PLACEHOLDER: +20 to 🍯 (proposal), +½ portion (round 14b, V5b) and 💧 5 to fill (plan §4)]
-  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 0.5, waterCost: 5 },
+  // [PLACEHOLDER: +20 to 🍯 (proposal), +½ portion (round 14b, V5b) and 💧 2 to fill (watering sim
+  // 2026-12-11, designer agreed: 5 → 2 breaks even for every profile)]
+  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 0.5, waterCost: 2 },
 };
 export const PETAL_IDS = Object.keys(PETALS) as PetalId[];
 

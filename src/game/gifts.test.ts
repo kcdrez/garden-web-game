@@ -94,7 +94,9 @@ describe('gift label', () => {
     expect(label(60, 30, 10)).toBe('mostly coins'); // 1. A ≥ 60 beats 2.
     expect(label(59, 26, 15)).toBe('coins and honey'); // 2. C ≤ 15
     expect(label(50, 34, 16)).toBe('a bit of everything, extra coins'); // 4.
-    expect(label(40, 31, 29)).toBe('a bit of everything'); // 3. A − C ≤ 15 (11)
+    expect(label(40, 31, 29)).toBe('a bit of everything'); // 3. A − C ≤ 12 (11)
+    expect(label(38, 33, 26)).toBe('a bit of everything'); // A − C = 12, at the threshold
+    expect(label(39, 33, 26)).toBe('a bit of everything, extra coins'); // A − C = 13
     expect(label(41, 34, 25)).toBe('a bit of everything, extra coins'); // A − C = 16, A − B = 7
     expect(label(41, 36, 23)).toBe('a bit of everything, extra coins and honey'); // A − B = 5
     expect(label(20, 44, 36)).toBe('a bit of everything, extra honey'); // A − B = 8
