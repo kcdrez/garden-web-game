@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- Spec batch 2026-12-10 (#94, #101, #106, #99): the four specs drawn with the game's real CSS
+     (src/theme.css + src/style.css) plus the spec's new rules below, so sizes are the build's.
+     Spec: ../2026-12-10-spec-batch.md. Render: spec-batch-render.cjs. ?part=a|b|c|d shows one part. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec batch 2026-12-10</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<link rel="stylesheet" href="../../../src/style.css" />
+<style>
+/* ---- Board chrome (not part of the spec) ---- */
+body { padding: 16px 15px 40px; }
+.board { display: flex; flex-wrap: wrap; gap: 28px 32px; align-items: flex-start; }
+.part { display: none; }
+.part.on { display: flex; flex-direction: column; gap: 14px; }
+.cap { margin: 0; font: 800 14px/1.3 var(--font-ui); color: var(--color-text); background: var(--color-surface); border: 1.5px solid var(--color-border);
+  border-radius: 10px; padding: 6px 10px; max-width: 360px; }
+.cap b { color: var(--color-primary-pressed); }
+.cap.before { background: var(--color-warning-soft); border-style: dashed; border-color: var(--color-warning); }
+.col { display: flex; flex-direction: column; gap: 12px; width: 360px; }
+.details-pop { position: relative; max-height: none; }
+
+/* ======== THE SPEC'S NEW CSS (tokens only) ======== */
+
+/* #94: the "not yet" job box: shown only while the button can't start; the job's price and time + the coin line when short. */
+.job-box { display: flex; flex-direction: column; gap: var(--space-3); padding: 10px var(--space-5); border-radius: var(--radius-md);
+  background: var(--color-surface); border: 1.5px solid var(--color-border); font-size: var(--text-md); font-weight: 800; font-variant-numeric: var(--font-num); }
+.job-box.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
+.job-box .bar.wide { margin: 0; }
+
+/* #101: pot details. Two wide secondary buttons stacked: Pick up pot, then Dig up (danger) last. */
+.pot-actions { display: flex; flex-direction: column; gap: var(--space-4); }
+.pot-actions button { width: 100%; min-height: var(--control-h-primary); box-shadow: var(--lift); }
+.take-buttons.two { grid-template-columns: repeat(2, 1fr); }
+/* The empty pot shows the picked herb as a ghost, as an empty plot does (#43). */
+.pot .ghost { opacity: .45; filter: saturate(.6); }
+
+/* #106: What I can build rows: a 2-column grid. Link over "what" on the left, cost on the right, centred. */
+.job-row.v2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: var(--space-5); row-gap: 0;
+  align-items: center; min-height: 0; padding-block: var(--space-5); }
+.job-row.v2 > .go-link { grid-column: 1; grid-row: 1; justify-self: start; }
+.job-row.v2 > .job-what { grid-column: 1; grid-row: 2; }
+.job-row.v2 > .job-cost { grid-column: 2; grid-row: 1 / span 2; margin-left: 0; }
+
+/* #99: the "next" seed wears the short look (no faded sprite); the faded sprite belongs to #63's ghost only. */
+.packet.ghost, .packet.ghost:hover { background: transparent; border: 2px dashed var(--color-border-strong); box-shadow: none; }
+.packet.ghost .packet-icon { filter: grayscale(1) brightness(.55); opacity: .55; }
+.packet.ghost .lock { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--color-surface); border: var(--border-hair); font-size: 13px; line-height: 1; }
+.packet.ghost .price { color: var(--color-text-muted); }
+.tray { display: flex; flex-wrap: wrap; gap: var(--gap-tray); align-items: flex-end; padding: 14px 14px 12px; background: var(--color-surface); border: var(--outline);
+  border-radius: var(--radius-dock); box-shadow: var(--lift); width: 360px; }
+.tray .ledger { width: 100%; margin-top: 4px; }
+
+/* Desktop board */
+body.desk .board { gap: 32px 40px; }
+body.desk .col { width: 360px; }
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- ================= A. #94 build details ================= -->
+<section class="part" data-part="a" style="background:none;border:none;padding:0">
+<div class="board">
+  <div class="col">
+    <p class="cap before">Today (390): verb twice, price twice, 👷 twice, three boxes.</p>
+    <div class="details-pop">
+      <div class="details-head"><span class="details-hero">🪨</span><div class="details-head-text"><h2 class="details-title">Clear this plot</h2><p class="details-sub">Then you can plant here</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <div class="details-box"><div class="details-row"><span>Costs <strong>80 🪙</strong></span><span>you have <strong>500</strong></span></div></div>
+        <div class="details-box"><div class="details-row"><span>👷 Builder</span><strong>30m</strong></div></div>
+        <button class="primary build wide"><span><span class="build-who">👷</span>Clear plot</span><small>−80 🪙</small></button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>1. Can start:</b> the head names the thing; the button alone has the verb, price and time.</p>
+    <div class="details-pop" id="a1">
+      <div class="details-head"><span class="details-hero">🪨</span><div class="details-head-text"><h2 class="details-title">Rocky plot</h2><p class="details-sub">Room for one more plant</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <button class="primary build wide"><span><span class="build-who">👷</span>Clear plot</span><small>−80 🪙 · 30m</small></button>
+      </div>
+    </div>
+    <p class="cap"><b>2. Short of coins:</b> the job box (price, time, coin line); the button says why.</p>
+    <div class="details-pop" id="a2">
+      <div class="details-head"><span class="details-hero">🪨</span><div class="details-head-text"><h2 class="details-title">Rocky plot</h2><p class="details-sub">Room for one more plant</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <div class="job-box short"><span>Costs 80 🪙 · 30m</span><div class="bar wide save"><div class="bar-fill" style="width:35%"></div></div></div>
+        <button class="primary build wide" disabled><span><span class="build-who">👷</span>Clear plot</span><small>Need 52 more 🪙</small></button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>3. Builder busy:</b> the same box, plain (nothing to save for); the button says why.</p>
+    <div class="details-pop" id="a3">
+      <div class="details-head"><span class="details-hero">🪨</span><div class="details-head-text"><h2 class="details-title">Rocky plot</h2><p class="details-sub">Room for one more plant</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <div class="job-box"><span>Costs 80 🪙 · 30m</span></div>
+        <button class="primary build wide" disabled><span><span class="build-who">👷</span>Clear plot</span><small>Builder busy · 12m</small></button>
+      </div>
+    </div>
+    <p class="cap"><b>4. Make a pot:</b> the same component, 🪴.</p>
+    <div class="details-pop" id="a4">
+      <div class="details-head"><span class="details-hero">🪴</span><div class="details-head-text"><h2 class="details-title">Herb pot</h2><p class="details-sub">A home for an herb</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <button class="primary build wide"><span><span class="build-who">👷</span>Make pot</span><small>−150 🪙 · 5m</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= B. #101 pot details ================= -->
+<section class="part" data-part="b" style="background:none;border:none;padding:0">
+<div class="board">
+  <div class="col">
+    <p class="cap"><b>Empty pot, first tap</b> (no herb picked): picks basil, switches the tray to Herbs, opens this.</p>
+    <div class="details-pop" id="b1">
+      <div class="details-head"><span class="details-hero">🪴</span><div class="details-head-text"><h2 class="details-title">Empty pot</h2><p class="details-sub">Next tap plants 🌿 basil</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <div class="pot-actions">
+          <button class="with-sub"><span><span aria-hidden="true">🪴 </span>Pick up pot</span><small>waits by the bed</small></button>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><b>Same, short of coins:</b> the D36 need line under the head.</p>
+    <div class="details-pop" id="b1s">
+      <div class="details-head"><span class="details-hero">🪴</span><div class="details-head-text"><h2 class="details-title">Empty pot</h2><p class="details-sub">Next tap plants 🌿 basil</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <span class="ledger-need">Need 12 more 🪙</span>
+        <div class="pot-actions">
+          <button class="with-sub"><span><span aria-hidden="true">🪴 </span>Pick up pot</span><small>waits by the bed</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Growing:</b> when it starts helping; Pick up, then Dig up last.</p>
+    <div class="details-pop" id="b2">
+      <div class="details-head"><span class="details-hero">🌱</span><div class="details-head-text"><h2 class="details-title">Basil</h2><p class="details-sub">Helps once grown</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <div class="details-box"><h4>Growing</h4><div class="details-row"><span>Helps in</span><span class="num">39m</span></div><div class="bar wide"><div class="bar-fill" style="width:35%"></div></div></div>
+        <div class="pot-actions">
+          <button class="with-sub"><span><span aria-hidden="true">🪴 </span>Pick up pot</span><small>digs up the basil first</small></button>
+          <button class="danger wide">Dig up<small>the seed comes back, not the water</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Full:</b> the takes as on a ready plot; one note says what picking costs.</p>
+    <div class="details-pop" id="b3">
+      <div class="details-head"><span class="details-hero">🌿</span><div class="details-head-text"><h2 class="details-title">Basil</h2><p class="details-sub">Helping 4 plots</p></div><button class="details-close">✕</button></div>
+      <div class="details-body">
+        <p class="details-note">Picking it pauses its help for 1h.</p>
+        <div class="take-buttons two"><button>Sell<small>+6 🪙</small></button><button>Notes<small>+3 📖</small></button></div>
+        <div class="pot-actions">
+          <button class="with-sub"><span><span aria-hidden="true">🪴 </span>Pick up pot</span><small>digs up the basil first</small></button>
+          <button class="danger wide">Dig up<small>frees the pot · nothing comes back</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col" style="width:240px">
+    <p class="cap"><b>The pot itself</b> (38px desktop / 28px phone): empty; empty with the picked herb's ghost; growing; full; selected (popover open).</p>
+    <div style="position:relative;height:70px;background:var(--color-wood);border:var(--outline);border-radius:14px">
+      <span class="pot" style="left:30px;top:35px"></span>
+      <span class="pot" style="left:80px;top:35px"><span class="ghost">🌿</span></span>
+      <span class="pot growing" style="left:130px;top:35px">🌱</span>
+      <span class="pot full" style="left:180px;top:35px">🌿</span>
+    </div>
+    <div style="position:relative;height:70px;background:var(--color-wood);border:var(--outline);border-radius:14px">
+      <span class="pot selected" style="left:30px;top:35px"><span class="ghost">🌿</span></span>
+      <span class="pot full selected" style="left:80px;top:35px">🌿</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= C. #106 What I can build ================= -->
+<section class="part" data-part="c" style="background:none;border:none;padding:0">
+<div class="board">
+  <div class="col">
+    <p class="cap before">Today: a long row wraps its cost onto the box's bottom edge; rows 48px whatever they hold.</p>
+    <div class="details-pop">
+      <div class="details-head"><span class="details-hero">👷</span><div class="details-head-text"><h2 class="details-title">What I can build</h2><p class="details-sub">I do one job at a time</p></div><button class="details-close">✕</button></div>
+      <div class="details-body"><div class="details-box job-rows">
+        <div class="job-row"><button class="req-link go-link">🪣 Well</button><span class="job-what">→ 200 💧</span><span class="job-cost">−60 🪙 · 2m</span></div>
+        <div class="job-row"><button class="req-link go-link">🐝 Hive</button><span class="job-what">bees make 🍯</span><span class="job-cost short">Need 13 more 🪙</span></div>
+        <div class="job-row"><button class="req-link go-link">🪨 A plot</button><span class="job-what">room for one more plant</span><span class="job-cost short">Need 28 more 🪙</span></div>
+        <div class="job-row"><button class="req-link go-link">🪴 A pot</button><span class="job-what">a home for an herb</span><span class="job-cost short">Need 73 more 🪙</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Spec:</b> link over its words, cost on the right, centred; 12px above and below every row.</p>
+    <div class="details-pop" id="c1">
+      <div class="details-head"><span class="details-hero">👷</span><div class="details-head-text"><h2 class="details-title">What I can build</h2><p class="details-sub">I do one job at a time</p></div><button class="details-close">✕</button></div>
+      <div class="details-body"><div class="details-box job-rows">
+        <div class="job-row v2"><button class="req-link go-link">🪣 Well</button><span class="job-what">→ 200 💧</span><span class="job-cost">−60 🪙 · 2m</span></div>
+        <div class="job-row v2"><button class="req-link go-link">🐝 Hive</button><span class="job-what">bees make 🍯</span><span class="job-cost short">Need 13 more 🪙</span></div>
+        <div class="job-row v2"><button class="req-link go-link">🪨 A plot</button><span class="job-what">room for one more plant</span><span class="job-cost short">Need 28 more 🪙</span></div>
+        <div class="job-row v2"><button class="req-link go-link">🪴 A pot</button><span class="job-what">a home for an herb</span><span class="job-cost short">Need 73 more 🪙</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Worst case:</b> four-digit prices; the words wrap under themselves, padding stays even.</p>
+    <div class="details-pop" id="c2">
+      <div class="details-head"><span class="details-hero">👷</span><div class="details-head-text"><h2 class="details-title">What I can build</h2><p class="details-sub">I do one job at a time</p></div><button class="details-close">✕</button></div>
+      <div class="details-body"><div class="details-box job-rows">
+        <div class="job-row v2"><button class="req-link go-link">🪣 Well</button><span class="job-what">→ 1,600 💧</span><span class="job-cost">−2,400 🪙 · 12h</span></div>
+        <div class="job-row v2"><button class="req-link go-link">🪨 A plot</button><span class="job-what">room for one more plant</span><span class="job-cost short">Need 1,152 more 🪙</span></div>
+        <div class="job-row v2"><button class="req-link go-link">🪴 A pot</button><span class="job-what">a home for an herb</span><span class="job-cost">−1,200 🪙 · 30m</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= D. #99 coin-short seeds ================= -->
+<section class="part" data-part="d" style="background:none;border:none;padding:0">
+<div class="board">
+  <div class="col">
+    <p class="cap before">Today, 77 🪙: corn (research-opened) short with a coin line; potato (the "next" seed) faded, no line, can't be picked.</p>
+    <div class="tray">
+      <button class="packet"><span class="packet-icon">🥕</span><span class="price">5 🪙</span></button>
+      <button class="packet"><span class="packet-icon">🧅</span><span class="price">42 🪙</span></button>
+      <button class="packet"><span class="packet-icon">🍈</span><span class="price">60 🪙</span></button>
+      <button class="packet short"><span class="packet-icon">🌽</span><span class="price">95 🪙</span><span class="save-line"><i style="width:81%"></i></span></button>
+      <button class="packet teaser"><span class="packet-icon">🥔</span><span class="price">268 🪙</span></button>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Spec:</b> one look for "save for this": dashed, full colour, warning price, coin line. Both pick and show their card.</p>
+    <div class="tray" id="d1">
+      <button class="packet"><span class="packet-icon">🥕</span><span class="price">5 🪙</span></button>
+      <button class="packet"><span class="packet-icon">🧅</span><span class="price">42 🪙</span></button>
+      <button class="packet"><span class="packet-icon">🍈</span><span class="price">60 🪙</span></button>
+      <button class="packet short"><span class="packet-icon">🌽</span><span class="price">95 🪙</span><span class="save-line"><i style="width:81%"></i></span></button>
+      <button class="packet short selected"><span class="packet-icon">🥔</span><span class="price">268 🪙</span><span class="save-line"><i style="width:29%"></i></span></button>
+      <div class="ledger">
+        <span class="ledger-lab">Plant</span><span class="ledger-row"><span class="st short">−268 🪙</span><span class="st cost">−20 💧</span></span>
+        <span class="ledger-lab">Get</span><span class="ledger-row"><span class="st get"><span class="st-icon">🪙</span>540</span><span class="ledger-word">in 8h</span></span>
+        <span class="ledger-need">Need 191 more 🪙</span>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Later, #63 (look only; which seeds is the game designer's):</b> a ghost is the only faded packet: grey sprite, 🔒, no price, no line.</p>
+    <div class="tray" id="d2">
+      <button class="packet"><span class="packet-icon">🥕</span><span class="price">5 🪙</span></button>
+      <button class="packet short"><span class="packet-icon">🌽</span><span class="price">95 🪙</span><span class="save-line"><i style="width:81%"></i></span></button>
+      <button class="packet short"><span class="packet-icon">🥔</span><span class="price">268 🪙</span><span class="save-line"><i style="width:29%"></i></span></button>
+      <button class="packet ghost"><span class="packet-icon">🥦</span><span class="lock">🔒</span></button>
+    </div>
+  </div>
+</div>
+</section>
+
+</div>
+<script>
+  const part = new URLSearchParams(location.search).get('part');
+  document.querySelectorAll('.part').forEach((p) => { if (!part || p.dataset.part === part) p.classList.add('on'); });
+  if (new URLSearchParams(location.search).get('desk')) document.body.classList.add('desk');
+</script>
+</body>
+</html>
