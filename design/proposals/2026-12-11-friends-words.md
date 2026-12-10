@@ -240,7 +240,135 @@ Nothing here is a paid extra. (Personality voice packs under V2 would be one, bu
 7. **More info:** four short lines with a label column (`Gift chances`, `Gift size`, `Generous`), or plain sentences?
 
 ## Discussion
-_(KC's pushback and the designer's replies go here.)_
+
+### 2026-12-11 · KC's answers, round 1
+- **Watering:** P2, yes (Care appears after the first friend's first gift).
+- **Stages:** Young → Grown → Rooted, "fine for now, I'll try it".
+- **Keep button:** "I'm not sure I like the friend language inside of the game, so I don't really like either [K1 'Keep as a friend' or K2 'Let it stay']."
+- **First meeting:** "I like the bolder option (V2, the friend speaks) but need to see mocks for it. That makes it more personal."
+
+K1 and K2 are both out. Below: (1) vocabularies with no "friend" on screen, (2) the V2 script for the UI designer's mocks.
+
+### 2026-12-11 · Designer reply 1: words without "friend"
+
+**I agree with KC, and I think it's the stronger design.** The heart is plants that *feel like* friends. A label that says "friend" tells the player how to feel; a plant with a name, a voice and gifts shows it. KC's two answers fit together: **the plant says the warm things (V2), so the screen can say plain things.** "Friend" stays a design and code word (like "petal"), never on screen.
+
+**What changes in every option below:**
+- On screen, a kept plant is **their name** first, then **they**. When a group word can't be avoided, use **"everyone in the meadow"**, "each one", or "no one", never "friends".
+- Every string that says "friend" today, or did in this proposal, gets rewritten: the keep button, the New line, the master gardener lines, the Meadow's well row, "the next friend to put down roots", the error texts.
+- The stage row stays as decided: `🌱 Young · full-grown in 12m 25s` → `🌿 Grown · can move to the meadow in 2d 4h` → Rooted.
+
+#### W1. "Keep", and then just their name (recommended)
+- **Identity:** harvest or keep: two plain verbs, side by side. After that, the plant only has a name.
+- **How it plays:** the ripe crop shows `Harvest` and `💛 Keep this radish`. Keeping opens the name step. After that, no noun for what they are: the name, the kind, the stage.
+- **What the player feels:** a clear trade ("coins now, or this radish stays"), then a small surprise when the plant turns out to be someone (the V2 reveal). The warmth comes from them, not from the label.
+- **Phase:** early (first keep) and every keep after. Replayability comes from the voices, not from these words.
+- **Pros:** "keep" is the opposite of "harvest", so it's a simple comparison you can read at a glance. It says that the plant stays, which was the PM's condition on K1. It has no category word to be wrong about, and it suits every kind of plant (a pumpkin, a mint, a tree).
+- **Cons:** plain, close to cold, if V2 isn't built. There's no plural noun, so group lines need "everyone" or "each one" (it's doable; see the strings). "Keep" can read as "put it in my bag" for half a second; "this radish" and the subline settle it.
+- *Resembles:* nothing in particular. "Keep or sell" choices are common, but there the kept thing doesn't become a someone.
+- **Size:** small (copy).
+
+| where | string |
+|---|---|
+| keep button | `💛 Keep this radish` |
+| its subline | `stays in this plot · gets a name · brings gifts` |
+| New line (with the `New` pill) | `Keep a plant instead of harvesting it. They'll get a name and bring gifts.` |
+| name step | `💛 What's their name?` · [name] · `💛 Keep` |
+| toast | `💛 Pip is staying` |
+| details head | **`Pip`** / `Generous radish` / `Loves to share · gifts a mix of 🪙 🍯 📖` / `🌱 Young · full-grown in 12m 25s` |
+| put down roots subline | `to the meadow · 5 of 8 drinking` |
+| Meadow heading | `🌳 The meadow` |
+| Meadow card | **`Pip`** / `Generous radish · Rooted · 💧 Drinking` |
+| well row | `Everyone in the meadow: 4 💧/hr each` |
+| next to drink | `The next to put down roots will nap` / `The next one drinks` / `The next 2 drink` |
+| errors | `No one there.` / `Only someone who's drinking can rest.` |
+| master gardener, first keep | *"Every plant you keep has their own nature. It shapes their gifts, and one day the crops from their seeds."* |
+
+#### W2. "Perennial", a garden word for the kept plant
+- **Identity:** give the kept plant a real gardening category: a perennial is a plant that stays.
+- **How it plays:** `🌿 Keep as a perennial`. Kept plants are *perennials*; the Meadow is a perennial meadow (a real kind of planting).
+- **What the player feels:** a gardener's pride, the feeling of learning the craft's words. It's calmer and less tender than W1 with V2.
+- **Phase:** early; it reads more naturally in the mid game, once the Meadow holds several.
+- **Pros:** it fixes the one gap in W1, the plural (`5 perennials drinking`). It's garden-native and carries "lasting". It has a nice echo with Rooted.
+- **Cons:** it's jargon to many players. It's botanically wrong for a radish (an annual), which gardeners will notice. A perennial literally "comes back every year", which isn't our mechanic. It's a category, not an identity: "Pip, a perennial" is further from friend-feel than just "Pip". And it stacks: `Young perennial` sits beside `Generous radish`.
+- *Resembles:* no game I know uses it as a status. That's partly because it's an odd fit.
+- **Size:** small (copy).
+
+| where | string |
+|---|---|
+| keep button | `🌿 Keep as a perennial` |
+| its subline | `stays in this plot · gets a name · brings gifts` |
+| New line | `Keep a plant as a perennial: they stay, get a name and bring gifts.` |
+| details head | **`Pip`** / `Generous radish · perennial` / `Loves to share · gifts a mix of 🪙 🍯 📖` / `🌱 Young · full-grown in 12m 25s` |
+| Meadow heading | `🌳 The meadow · 5 perennials` |
+| Meadow card | **`Pip`** / `Generous radish · Rooted · 💧 Drinking` |
+| well row | `Each perennial drinking: 4 💧/hr` |
+
+#### W3 (bold). Naming *is* keeping
+- **Identity:** breaks the assumption that there's a keep action at all. You don't keep a plant; you give them a name, and a plant with a name stays.
+- **How it plays:** the ripe crop shows `Harvest` and `💛 Name this radish`. The button opens the name field directly (it's the same name step as today, just reached by a different verb). The word "keep" never appears. On screen, the only line between a crop and a someone is the name.
+- **What the player feels:** the most personal option. The act that commits you is giving a name, and the first thing they do (under V2) is answer to it. It's the strongest pairing with V2.
+- **Phase:** early; every naming is a small ceremony.
+- **Pros:** identity first, in the most literal way. No category word at all. "Named" vs "unnamed" is visible state, with no comparison needed.
+- **Cons:** "Name" doesn't say the trade. A player can fairly think "can I name it and still harvest it?", so the subline has to carry the cost (the harvest and the plot). That is the same kind of problem KC raised with "Let it stay": correct, but the verb hides the mechanic. It also makes harvesting a named plant unthinkable by design, which is fine today (you can't), but it closes that door forever.
+- *Resembles:* naming pets or animals (Stardew's barn animals, Nintendogs). *Different:* there, naming comes after the commitment (you bought the animal). Here the naming *is* the commitment, and it costs the harvest.
+- **Size:** small (copy). The name step loses its separate confirm verb.
+
+| where | string |
+|---|---|
+| name button | `💛 Name this radish` |
+| its subline | `instead of harvesting · they stay here and bring gifts` |
+| New line | `Give a plant a name instead of harvesting it. They'll stay and bring gifts.` |
+| name step | `💛 What's their name?` · [name] · `💛 That's them` |
+| toast | `💛 Meet Pip` |
+| details head, Meadow, well row | as W1 |
+
+**Recommendation: W1, "Keep this radish", with no noun after that.** Harvest vs Keep is the clearest choice on the screen. It shows the trade without anyone having to explain it, and that clarity is what KC asked for on "Let it stay". The warmth W3 is after is real, but under V2 it arrives anyway, one tap later, in the plant's own voice ("Pip. I like that."). W1 lets each layer do one job: the button is plain, the plant is warm. I'd borrow one string from W3, the toast **`💛 Meet Pip`** instead of `Pip is staying`, because it costs nothing and it's the first moment the name is used. I'd skip W2: it's a nice word, but it's the wrong fact for a radish, and a category takes us further from "feels like a friend", not closer.
+
+**A pushback on myself:** if V2 isn't built, or gets cut back, W1 is the coldest option here. In that case W3 is the better button, and the subline has to work harder.
+
+### 2026-12-11 · Designer reply 2: V2 script for the mocks
+
+**The voice rules (for writing and for review):**
+- **They thank, describe or show; they never ask, want or complain.** No "I'm thirsty", no "Can we go?", no "I missed you", no "Where were you?", no "Don't…". A line must read as fine if the player never answers it and never comes back.
+- **Only kept plants speak.** An unkept crop never talks, so harvesting never feels like silencing someone. (The task listed "I think I'm ready" first, but in the build it's the line for *ready for the meadow*, so it sits at that point in the order below.)
+- **Every line is true.** It matches the plant's real state and the plain label beside it ("sweeter" means more 🍯 on the label). Nothing promises what the rules don't do. For example, Eager's gifts aren't faster, so no Eager line says they are.
+- **The label carries the mechanic; the line carries the character.** Nothing depends on reading the quote.
+- **Voices:** *Generous* is calm and warm, full sentences, often "for you". *Eager* is quick and bright, short bursts, exclamations, present tense. `{name}` is the player's chosen name. Everything is `[PLACEHOLDER]`.
+- **When lines show:** once per moment per plant, and the first time ever they get the `New` treatment (UI designer). Repeat moments (every gift, every watering) rotate through their lines. Whether a line stays visible or fades is the UI designer's call.
+
+**E = essential for the mock · N = nice-to-have**
+
+| # | moment (trigger) | Generous | Eager | | plain label beside it (from the shared set) |
+|---|---|---|---|---|---|
+| 1 | **Named** (right after `💛 Keep`) | "{name}. I like that. Thank you." | "{name}! That's me!" | E | toast `💛 Meet {name}` |
+| 2 | **Who they are** (details open the first time) | "I love to share, so my gifts are a bit of everything." | "I can't wait to grow! I mostly bring coins and honey." | E | `Generous radish` (+ `New`) · `Loves to share · gifts a mix of 🪙 🍯 📖` |
+| 3 | **A promise about their seeds** (same screen, second line) | "One day, crops from my seeds will sell for more." | "One day, crops from my seeds will grow faster!" | N | More info: `Crops from their seeds sell for ×1.15` / `grow in ×0.85 the time` |
+| 4 | **Gift almost ripe** (last stretch of the first gift timer) | "Something's nearly ready for you." | "Almost… almost…" | N | `🎁 Mixed · ripe in 12m` |
+| 5 | **First gift collected** | "That one's for you. There's more on the way." | "I made that! Already starting the next one!" | E | toast with the amount (`🎁 +16 🍯 from {name}`) |
+| 5a | first gift, by what came out (replaces 5 when shown; shared by personalities) | 🪙 "Coins, all polished." · 🍯 "Honey! Still warm." · 📖 "A page of notes. I wrote what I learned." | | N (3 lines) | same toast |
+| 6 | **Watered** (P2: from their second gift on) | "Ahh, thank you. My next gift will be sweeter." | "Ooh, cold! Next gift's going to be sweet!" | E | `✓ Watered` · `Until their gift ripens: a little bigger, more 🍯` · the gift label flips |
+| 6a | watered, second line for rotation | "That's lovely. A little more honey next time." | "Wheee. More honey coming up!" | N | same |
+| 7 | **Full-grown** (Young → Grown) | "Look how tall I've grown." | "Look! Look how big I got!" | E | `🌿 Grown · can move to the meadow in 2d 4h` |
+| 8 | **Ready for the meadow** (as built) | "I think I'm ready." | "I think I'm ready!" | E (Eager variant N) | Next step box · `🌳 Put down roots` |
+| 9 | **Moved to the meadow** (after `🌳 Put down roots`) | "So much room. Thank you for all of it." | "Look at all this space! Roots, go!" | E | toast `🌳 {name} put down roots in the meadow` · the plot frees up |
+| 10 | **In the meadow, drinking** (card, first view) | "The water here is good. Gifts as always." | "Growing roots and gifts at the same time!" | N | `Generous radish · Rooted · 💧 Drinking` |
+| 11 | **In the meadow, napping** (shared; must never sound sad) | "Napping in the sun. I'll wake when there's water." | | N | `😴 Napping` · existing state note |
+| 12 | **Who they are, later personalities** (same slot as 2) | Sweet: "I have a sweet tooth. My gifts are mostly honey." · Curious: "I'm always learning. I mostly bring notes for your books." · Thrifty: "I know a good price. My gifts are mostly coins." · Sunny: "Everyone's day is better with a bit of sun. My gifts are a mix." | | N (4 lines) | the shared-set personality rows |
+
+**Count: 30 voice lines.** (The plain labels and toasts aren't counted here.)
+- **13 essential:** 2 lines each (Generous and Eager) for moments 1, 2, 5, 6, 7 and 9, plus the one shared line for moment 8. That's 12 new lines, plus "I think I'm ready.", which is already built.
+- **17 nice-to-have:** 3: 2 · 4: 2 · 5a: 3 · 6a: 2 · 8, Eager's variant: 1 · 10: 2 · 11: 1 · 12: 4.
+
+So the mock needs moments 1, 2, 5, 6, 7, 8 and 9. The other 17 lines can come later.
+
+**Notes for the UI designer (questions, not layouts):**
+- Moments 1 and 2 happen within seconds of each other. Do they share one bubble that changes, or show as two beats? This is the moment KC wants "more personal", so it's the one most worth mocking twice.
+- Moment 6 has to sit next to the gift label flip, so the player sees the line and the label change together. The line says "sweeter"; the label shows it.
+- Moment 9 happens as the plant leaves the plot, so it may need to show in the Meadow, or as a toast with their face.
+- The napping line (11) is the riskiest for tone. If it reads as sad in the mock, cut it, and let the plain state note carry napping alone.
+
+**Monetization:** still nothing to log. Selling voice packs would be selling a plant's character, as noted above. I'd keep that off the list unless KC asks.
 
 ## Decision
 Pending.
