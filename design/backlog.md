@@ -2,59 +2,48 @@
 
 Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, what KC needs to feel next), **Next session**, **Stretch**, **Rejected** (with the reason), and **Done** (built items struck from the lists, with their commits). Started 2026-12-10; earlier work is tracked in the "Pick up here" section of [open-questions.md](open-questions.md). KC feedback numbers (#40 on) point to [the KC feedback log](ui/2026-12-09-kc-feedback-l3.md).
 
-Audited against git on 2026-12-10 (PM): every item below is open; everything built moved to **Done** with its commit.
+Audited against git again on 2026-12-10 (PM, main 3ad5aba): the lists had fallen behind the build. The glossary batch, #181, the phone tab bar and all of batches 16–19's build lists are on main; they moved to **Done** with their commits. Everything below is open.
 
 ## Now
-Order per [D124](open-questions.md) (2026-12-10, after play test 2 ended, D123): **(1) the glossary batch** (in flight), then #181 → **(2) the phone tab bar** ([D120](open-questions.md)) → **(3) D29 slice 1**. Design lane in parallel: #64 (feeds D29, not slice 1). D70's order (Meadow tweaks → test 2) is done.
-- **Play test 2: over** ([D123](open-questions.md); KC: "nothing major"; on the hatch: "this is fucking adorable already"). [Plan](plans/2026-12-09-bplus-playable-test.md)
-- **KC batch 19** (#181–#185, test 2's follow-ups, [feedback log](ui/2026-12-09-kc-feedback-l3.md)).
-  - Glossary batch: #182 `−1 🫜 seed`, `−1 🎃 seed`, `−1 🫚 seedling` ([D122](open-questions.md)).
-  - Right after the glossary batch merges (artist's guide line, then developer): #181 the short packet and the job box drop their coin bar; warning colour only on what you're short of ([D121](open-questions.md)); after-screenshot to KC (D88).
-  - Merge: #185 = #178, built in the developer's worktree (d10ce3f), not on main; KC checks it after the merge (D88).
-  - Game designer, design lane: #183 + #184 the pairing leg's times and what a same-kind seedling is ([#64](open-questions.md)); an input to D29, built with the slice that places pairing.
-  - Tester: retire the #163 overlap check; check a short packet and a short job box have no bar.
-- **Phone tab bar** ([D120](open-questions.md), [proposal](ui/2026-12-10-phone-tabs.md)): developer, after the glossary batch and #181.
-- **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
-- **KC batch 18** (#172–#180, [feedback log](ui/2026-12-09-kc-feedback-l3.md)).
-  - Easy win, developer, now: #178 a tap outside closes the dev panel ([D116](open-questions.md)).
-  - Developer, right after test 2 merges: #175 Keep → Undo can't re-roll a personality ([D115](open-questions.md), bug) · #179 dev `Learn` row ([D117](open-questions.md)).
-  - Glossary batch: #172 `Clear · −25 🪙` ([D112](open-questions.md)) · #173 gift chip odds as icons ([D113](open-questions.md)) · #174 state box stays for napping and pairing when #160 lands ([D114](open-questions.md)) · #177 `What should I build?` ([D118](open-questions.md)).
-  - Artist: #176 the ripening 🎁 mark reads as ready at 0%; build after test 2 merges. #180 phone tab bar options and mock ([brief](briefs/2026-12-10-phone-tab-bar.md), [D119](open-questions.md), KC decides [#62](open-questions.md)).
-  - For KC: [#63](open-questions.md) do line seeds always share their parent's personality?
-- **KC batch 17** (#163–#171, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Nothing goes to the developer before test 2 merges: the visual items share test 2's packet and tile CSS, the copy joins the glossary batch.
-  - Glossary batch (developer, after test 2's build): #166 `Move to the Meadow` ([D107](open-questions.md), amends D106) · #167–#170 copy ([D108](open-questions.md)) · #171 Honey's shortcut → `Hive ›` ([D109](open-questions.md)).
-  - Artist, in the hatch spec's packet section: #163 the short packet's coin line over the 🪙 (third report, D88) · #165 the packet's 💛 ([#60](open-questions.md)). Build after test 2 merges.
-  - Artist, after the hatch spec: #164 🪨 plots as soil with rocks ([D110](open-questions.md), [#61](open-questions.md); supersedes #95). Build after test 2 merges; after-screenshot to KC (D88).
-  - ~~Tester: geometry check, the packet's coin line never overlaps the 🪙 (#163).~~ Retired: the line goes ([D121](open-questions.md)).
-- **KC batch 16** (#153–#162, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Build after the copy sweep merges (shared files):
-  - Easy wins, developer: #153 Meadow drops the middle-column stagger ([D100](open-questions.md)) · #154 toasts 6s, 9s with a hint ([D101](open-questions.md)) · #159 `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖` ([D102](open-questions.md)) · #161 + #162 💛 only once keeping opens, rose disc on the card's note ([D103](open-questions.md)).
-  - Artist, then developer: #160 Awake / Resting halves carry their own sublines; the state box stays for Napping only.
-  - Glossary decided ([D106](open-questions.md)): #158 with #155, #156, #157 and #160, one developer batch after test 2's build (with batch 17's copy). [Glossary](ui/2026-12-10-glossary.md)
-- **KC batch 15** (#136–#152): built and merged, see Done. Still open from it: care rings (D97) wait on the simulator's revised run; speech in the garden (D96) is Next session.
-- **Ready for the developer** (specced or approved, not built):
-  - #88 Hover tip says what, the callout says why not. Artist adds the one line to the guide. [Bug](bugs.md)
-  - Tutorial follow-ups 2–6 (Flowers tab fade-in, gift pop plays once, Hive glow threshold 0.6, gift seed keeps its mark after dig-up, callout double full stop). Small. [Spot-check](ui/2026-12-10-tutorial.md)
-- **D29 slice 1, design only: scoped** ([D76](open-questions.md), [D77](open-questions.md); [proposal](proposals/2026-12-10-d29-slice-1.md)). Two verbs, result-first `🪻 Lavender · 4m` (no 🌾), opens at the first honey, costs the harvest and plot time; Bees L1 front-loaded. Left in design:
-  - Simulator Run 1: Bees L1 felt (B1, B1 + B2, rounding per level, clover vs D33) plus whether Boxes' 5-flower hold binds. Behind anything test 2 needs; must land before slice 1's build. [D77](open-questions.md)
-  - Artist: the seed head on the plot without 🌾, and the button's words. [#51](open-questions.md)
-- ~~**Test 2 refresh**~~ done; test 2 built and played ([D123](open-questions.md)). (PM with the game designer): step 8 only (pairing and the hatch, [#48](open-questions.md) decided) against today's Meadow and pouch; waits on KC's answer to [#55](open-questions.md) (care in or out). [Plan](plans/2026-12-09-bplus-playable-test.md)
+Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the phone tab bar → (3) D29 slice 1. **(1) and (2) are built** (Done). D29 slice 1 is next but still in design, so until it's ready the developer takes the ready items below ([D128](open-questions.md), PM, KC can override). The tester's first full pass runs now.
+
+**Developer-ready** (approved or specced, no open question), in this order:
+1. **Tutorial follow-ups 2–6** (small; [spot-check §Follow-up](ui/2026-12-10-tutorial.md)): the new Flowers tab fades in (`KindTabs.tsx`, `--dur-base`) · the gift packet's pop plays once, when the gift lands (`useBecameTrue`, the seed bar) · the Hive glow waits for 60% on screen (`useSeenOnce.ts`, `threshold: 0.6`; check it still applies on phones after D120's tabs) · a dug-up gift seed keeps its gift mark, no `↩ Return` (`giftSeeds` on dig-up, `src/game/`) · callout screen-reader text without a doubled stop (`Callout.tsx`; may be moot after the copy sweep 3fdd348: confirm first). None is in a commit message; the developer confirms each is still open before starting.
+2. **#29 a hash URL per place** (routing b, KC-approved; small). One hash hook replaces `savePlace`; a place or tab switch pushes one history entry, popovers and seed picks don't. Phones and desktop share place ids (D120 addendum 4), so tabs need no special case. `App.tsx`, `storage.ts`, the tab bar. [Plan](plans/2026-12-09-routing.md)
+3. **#67 researcher chip, option A** (KC picked A, 3fc2f09; small to medium): an emoji placeholder distinct from 👷 (identity open, leaning master gardener). Top bar (`src/ui/header/`). Artist spot-checks the phone bar after (the doc is older than D120). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
+
+**Waiting on the artist first:**
+- **#88** the pot corner's hover tip says what it is, the callout says why not (the tip hides while its callout shows). Artist adds the guide line; then developer, small (`potLabels.ts`, `PotSpot.tsx`, `MakePotCorner.tsx`, `nudges.ts`). [Bug](bugs.md)
+- **#51** the seed head on the plot without 🌾, and the Go to seed button's words. Blocks D29 slice 1. [#51](open-questions.md)
+
+**Waiting on the simulator:**
+- **D29 slice 1, Run 1** ([D77](open-questions.md)): Bees L1 felt (B1, B1 + B2, rounding per level, clover vs D33) and whether Boxes' 5-flower hold binds. Must land before slice 1's build.
+
+**PM:**
+- **D29 slice 1: re-scope for the build** once Run 1 and #51 land ([D76](open-questions.md), [D77](open-questions.md); [proposal](proposals/2026-12-10-d29-slice-1.md)). Medium; bumps the save. Two verbs, result-first `🪻 Lavender · 4m`, opens at the first Honey, Bees L1 front-loaded.
+
+**Tester:**
+- **First full pass, now** ([D70](open-questions.md)): main at 3ad5aba (tutorial, test 2's pairing and hatch, the glossary batch, #181, the phone tab bar, spot-checked 14e904e). Creates `e2e/`; includes D120's tab steps, #178's checks (outside tap, Escape, Cancel in a confirm keeps it open), and that a short packet and a short job box have no bar (#163's overlap check is retired). Verifies the built bugs in [bugs.md](bugs.md). Bugs to bugs.md; PM triages.
+
+**Waiting on KC:**
+- D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
+- **[#64](open-questions.md)** the pairing leg: designer recommends pollinating 12 h, hybrid crop 1 h, a kept hybrid 14 d → 28 d, same-kind seedling S3 "Grow up here". [Proposal](proposals/2026-12-10-pairing-leg.md). Feeds D29, not slice 1.
+- **Alpha** [#65–#68](open-questions.md) (then #69–#71): see Next session.
+
+**Design lane (not blocking the build):**
+- Game designer: [#55](open-questions.md) what care is for (care hidden since D95; the revised care-rings sim b855b9d failed the no-solved-pick test, so D97 waits on this, not on another sim run).
 
 ## Next session
+- Step 7, Grown influence (Grown plants pass their personality to neighbouring plots), held after test 2 ([#48](open-questions.md)); not scheduled.
 - #186 Rooted plants stay put; the bee flies between the two to pollinate, the seed appears in the clearing without the parents (KC, 2026-12-10, [D126](open-questions.md)). Small to medium. Artist specs the bee's path and the clearing, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - **Alpha launch** (KC, 2026-12-10): free static hosting, client-side only, two waves (friends and family, then LinkedIn). The tutorial is built and played; starts when KC answers #65–#68; then small (deploy, `?dev` flag, feedback link, alpha notice) plus analytics (medium). Next session, PM, KC can override ([D125](open-questions.md)). [Brief](briefs/2026-12-10-alpha-launch.md)
-- #67 Researcher chip, option A (KC picked A, 3fc2f09; emoji placeholder distinct from 👷, identity open, leaning master gardener). Developer, after the tutorial (same top bar; the tutorial's gardener may set the emoji). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
-- #29 Hash URL per place (routing b), approved for after play test 1. Developer. [Plan](plans/2026-12-09-routing.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
-- ~~**Test 2 build**~~ done, played and ended ([D123](open-questions.md)). (steps 7–8 or 8 alone, per #48), after the Meadow tweaks are built. Developer. [Plan](plans/2026-12-09-bplus-playable-test.md)
 - #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
-- D29 slice 1 build, after play test 2 (it bumps the save). Medium; PM re-scopes it from the designer's proposal first. [Brief](briefs/2026-12-10-d29-progression-slice.md) · [D75](open-questions.md)
 - D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC plays slice 1. Big. [D75](open-questions.md)
 - D29 slice 2 design questions: the five-button ready popover ([#50](open-questions.md), designer's default B), Heirloom vs line seeds, lettuce's parent, Boxes' late prices beside #38's R ([#52](open-questions.md)).
 - #63 Where each kind's new seeds come from (one ghost per kind, its card links to the source). Blocked on D42/D29's sources. [#34](open-questions.md)
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
-
-- #180 Phone tab bar build (medium-large), after test 2 merges and the glossary batch, before D29 slice 1; only if KC picks it from the mock ([#62](open-questions.md)). [Brief](briefs/2026-12-10-phone-tab-bar.md) · [D119](open-questions.md)
 
 ## Stretch
 - "Tell me when it's ready" (opt-in) during the tutorial pumpkin's 5 minutes. Needs web push. [Proposal](proposals/2026-12-09-first-session-choices.md)
@@ -119,8 +108,16 @@ Order per [D124](open-questions.md) (2026-12-10, after play test 2 ended, D123):
 - A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
 
 ## Done
-Struck from the lists above on 2026-12-10, each checked against git.
-- ~~KC batch 15: #143 / D89 (c0941e6), #144 / D93 (a567460), #147 / D90 (b115cb0), #149 / D91 (d62be20), #152 / D92 (87f0e41), care hidden D95 (93d3498), #141 (6c23e90), #138 + #146 (91a766e), #148 (649e704), #137 / D94 (61be21e), #136 / D99 plot ladder (4d4aece), #150 (6bca899), #145 / D98 rename in place (7262492)~~ · ~~full copy sweep~~ (b1bb992, c74d36c, 3fdd348, 5079df3; merging)
+Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~D127 `🌳 Rooted` on the rooted subline~~ (3ad5aba) · ~~D126 / #186 decided~~ (7356908; build in Next session)
+- ~~Phone tab bar, D120 (#180, #62)~~: options (de933e2), spec (0b81c44), build (0b41d43, c338b2e, 11d1aeb), artist spot-check fix (14e904e), developer's calls (2c60ca9). Tester's tab steps in the first pass.
+- ~~KC batch 19: #181 / D121 the coin bar goes, #182 / D122 `−1 🫜 seed`~~ (c81b1df) · ~~#185 = #178~~ (97f4e3a) · ~~#183 + #184 designer's pass~~ (41ac9ad; KC decides #64)
+- ~~Glossary batch: D106–D109, D112–D114, D118 (#155–#158, #160 A, #166–#171, #172, #173, #174, #177)~~ (5615768)
+- ~~KC batch 18: #175 / D115 re-roll fix~~ (3e988e6) · ~~#176 muted ripening 🎁~~ (62a1dca) · ~~#178 / D116 dev panel outside tap, #179 / D117 Learn row~~ (97f4e3a) · ~~#63 (a) a line plant shows whose personality it shares~~ (aa7251f)
+- ~~KC batch 17 looks: #163 coin bar on the packet edge~~ (8b4eda3; then retired by D121) · ~~#164 / D110 rocky plots~~ (4a56f88, round 2 9191fc7) · ~~#165 / #60 keep mark Q2~~ (cab4928, 0f6f575)
+- ~~KC batch 16: #153 / D100~~ (4835752) · ~~#154 / D101~~ (9c49fcb) · ~~#159 / D102~~ (61f6e5d) · ~~#161 + #162 / D103~~ (852482d)
+- ~~Test 2 build: pairing and the hatch, D104, D105, D111~~ (df7786a, 4d73913, 07db597, d51360b; presets 29713b6); played and ended, D123
+- ~~KC batch 15: #143 / D89 (c0941e6), #144 / D93 (a567460), #147 / D90 (b115cb0), #149 / D91 (d62be20), #152 / D92 (87f0e41), care hidden D95 (93d3498), #141 (6c23e90), #138 + #146 (91a766e), #148 (649e704), #137 / D94 (61be21e), #136 / D99 plot ladder (4d4aece), #150 (6bca899), #145 / D98 rename in place (7262492)~~ · ~~full copy sweep~~ (b1bb992, c74d36c, 3fdd348, 5079df3)
 - ~~#56 Veggies label → kind tabs; spec batch #94, #101, #106 / #115, #99 / #114a~~ (2ac0dab) · ~~#38 mid-game coin runs, D80 prices~~ (ddf64a3, 7679210, ee4b39f)
 - ~~KC batch 13 easy wins #118, #119, #122, #124~~ (af1b254) · ~~Meadow tweaks D78, D79, D82~~ (40b3ac0) · ~~Meadow look D81~~ (9f20a18)
 - ~~KC batch 14: #131 / D84~~ (53229b9) · ~~#134 / D86~~ (f034d1d, glow fix 58921c8) · ~~#132 / D85~~ (ad05345) · ~~#130 / D87 dev presets~~ (8b3f0b2) · ~~#127 / D83~~ (bf6d799) · ~~#128~~ (0e23560) · ~~#133~~ (318b386) · ~~#135 / #54 case and punctuation~~ (2aca752)

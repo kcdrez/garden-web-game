@@ -2,78 +2,26 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (end of session, 2026-12-10)
+## ▶ Pick up here (2026-12-10, PM audit at main 3ad5aba)
 
-Everything is committed and pushed to `main` (except where noted below).
+Everything is committed and pushed to `main`. The [backlog](backlog.md) is the live list; this is the summary.
 
 **Alpha launch (KC intent, 2026-12-10): brief written, waiting on KC.**
 [Brief](briefs/2026-12-10-alpha-launch.md). KC decides #65 (repo is public on GitHub), #66 (the URL is
 permanent for saves), #67 (save policy), #68 (analytics), then #69–#71 (dev flag, feedback link,
 player-insights agent). PM call D125: after KC settles #65–#68, in two waves (the tutorial is built and played); backlog Next session.
 
+**Built since the last pick-up (the old notes here had fallen behind):** test 2 (played and ended, D123), all of KC
+batches 16–19's build lists, the glossary batch (5615768), #181 / #182 (c81b1df), #178 / #179 (97f4e3a), the phone tab
+bar (D120; 0b41d43, c338b2e, 11d1aeb, spot-check 14e904e) and D127 (3ad5aba). Commits in the backlog's Done.
+- **What's next (D124, D128):** D29 slice 1 is next in the build lane but waits on the simulator's Run 1 (D77) and the
+  artist's seed head (#51), then the PM's build scope. Meanwhile the developer takes the ready items in backlog Now
+  (tutorial follow-ups 2–6, #29 hash URLs, #67 researcher chip); the tester runs the first full pass now.
+- **For KC:** #64 (the pairing leg; designer recommends S3 and the times in the proposal), #65–#68 (alpha), and the
+  D88 looks on main (#174 switch, #181 packets and job box, #185 dev panel).
+- **Design lane:** #55 care (game designer), #186 / D126 the bee's path (artist, then Next session's build).
 
-**Play test 2 is over (KC, 2026-12-10, D123):** "we can call test 2 complete at this point. nothing major." On the
-hatch: "this is fucking adorable already. good work." KC feedback batch 19 (on 9279efb) is its follow-ups, triaged as
-#181–#185, not yet committed (end of `design/ui/2026-12-09-kc-feedback-l3.md`). New: D121 (the short packet and job
-box drop their coin bar; a bar means time), D122 (`−1 🫜 seed`), D123 (test 2 over), D124 (what's next); question #64
-(the pairing leg's times and "more than just a pumpkin", game designer).
-- **What's next (D124):** the glossary batch (in flight; add #182 / D122) → #181 / D121 right after it merges
-  (artist's guide line first; after-screenshot to KC, D88) → the phone tab bar (D120) → D29 slice 1.
-- **#185 = #178, second report:** built in the developer's worktree (d10ce3f), not on main yet. KC checks it once the
-  batch merges (D88); the tester's #178 check runs on the merged build.
-- **Game designer (design lane, Now):** #64, as an input to D29 (not slice 1).
-- **For KC:** nothing blocking. #64 comes back as options; the optional 60× pollination check is in it.
-
-**KC feedback batch 18 (2026-12-10, on 265156c): triaged as #172–#180, not yet committed** (end of
-`design/ui/2026-12-09-kc-feedback-l3.md`). New: D112 (`Clear · −25 🪙`), D113 (the gift chip's odds as icons), D114
-(the state box stays for napping and pairing), D115 (personality is the plant's: Undo can't re-roll, a bug), D116 (dev
-panel closes on an outside tap), D117 (dev `Learn` row), D118 (`What should I build?`), D119 (phone tab bar: design
-now, build after test 2); questions #62 (the tab bar, for KC on the mock), #63 (do line seeds always share a
-personality? for KC).
-- **Easy win (developer, Now, no test 2 or glossary file):** #178 / D116.
-- **Right after test 2 merges (developer):** #175 / D115 (the re-roll fix), #179 / D117 (Learn row).
-- **Glossary batch:** add #172 / D112, #173 / D113, #174 / D114, #177 / D118.
-- **Artist (Now):** #176 (the ripening 🎁 mark looks ready at 0%); #180 the tab bar options per the
-  [brief](briefs/2026-12-10-phone-tab-bar.md).
-- **For KC:** #63 (PM lean: keep families, show where the personality came from). #62 when the mock is ready.
-
-**KC feedback batch 17 (2026-12-10, on 8020639): triaged as #163–#171, not yet committed** (end of
-`design/ui/2026-12-09-kc-feedback-l3.md`). In flight: test 2 (pairing and the hatch) in a worktree, the artist's hatch
-spec, and the glossary batch (D106) queued after test 2's build. New: D107 (`Move to the Meadow`, stage stays
-`Rooted`; amends D106), D108 (batch 17's copy), D109 (a currency's shortcut goes where it's made: Honey → Hive), D110
-(🪨 plots are soil with rocks, supersedes #95); questions #60 (the packet's 💛), #61 (the 🪨 look).
-- **Glossary batch (developer, after test 2's build):** D106's audit plus #166–#171, exact strings in the feedback
-  log's build list.
-- **Artist (Now):** #163 (third report of the packet's coin line: #150's bigger 🪙 runs under it; re-spec against the
-  coin's glyph box) and #165 / #60 (the 💛) in the hatch spec's packet section; then #164 / #61 (the 🪨 look). All
-  three build after test 2 merges. #163 and #164 close with an after-screenshot KC has seen (D88).
-- **Tester:** a geometry check that the packet's coin line and 🪙 don't overlap.
-- **For KC:** nothing blocking. #60 and #61 come back as looks to pick.
-
-**KC feedback batch 16 (2026-12-10, on 7262492): triaged as #153–#162, not yet committed** (end of
-`design/ui/2026-12-09-kc-feedback-l3.md`). Batch 15 is built and merged (6c23e90, 91a766e, 649e704, 61be21e, 4d4aece,
-6bca899, 7262492); the full copy sweep is landing (b1bb992…5079df3). New: D100 (Meadow drops the stagger), D101 (toasts
-6s, 9s with a hint), D102 (odds as `34% 🪙 · 33% 🍯 · 33% 📖`), D103 (💛 only once keeping opens, on the rose disc);
-question #59 (the glossary).
-- **Easy wins (developer, Now, after the copy sweep merges):** #153 / D100, #154 / D101, #159 / D102, #161 + #162 /
-  D103. Exact changes in the feedback log's build list.
-- **Artist (Now):** #160 the switch halves carry their own sublines (the state box stays for Napping only); #59 the
-  glossary and its audit (#155 cups, #156 short Well, #157 the Hive's line, #158 names, vocabulary, icon + name).
-- **For KC:** #59 once the artist proposes (the PM leans are in it; the one to weigh now: `notes` stays lower case).
-
-**KC feedback batch 15 (2026-12-10, on 58921c8): triaged as #136–#152, not yet committed** (end of
-`design/ui/2026-12-09-kc-feedback-l3.md`). Batch 14 is built and spot-checked (53229b9, f034d1d, ad05345, 8b3f0b2,
-bf6d799, 0e23560, 318b386, 2aca752, 58921c8). New: D89 (switch says `Awake | Resting`), D90 (Well rail is water only),
-D91 (KC: Seeds rail drops `N left`), D92 (nothing covers a pip), D93 (gift size in 🪙/🍯/📖, never portions), D94 (test 2
-keeps radish + pumpkin keepable; the game shows which); questions #55 (care, reopened), #56 (plot ladder), #57 (speech
-in the garden), #58 (rename).
-- **Easy wins (developer, Now):** #143 / D89, #144 / D93, #147 / D90, #149 / D91, #152 / D92. Exact changes in the
-  feedback log's build list. #144 and #149 close with a screenshot KC has seen (D88).
-- **Artist (Now):** #141 sun disc, #138 + #146 kept-plant tile bottom edge, #137 the keepable mark, #150 inline-icon
-  floor + audit, #148 Regrow line (if needed). Then the developer.
-- **Game designer:** #55 care (one pass, now); #56 plot ladder with the simulator (design lane, not blocking test 2).
-- **For KC:** #55 (does test 2 ship care? PM lean: hide it for the test), #57 (speech back, Meadow first?), #58 (which
-  part of rename is clunky).
+### Earlier pick-up notes (history; superseded by the backlog)
 
 **KC feedback batch 14 (2026-12-10, laptop, a89a852): triaged as #127–#135** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). New: D83 (a fruit's pick pours its drink in the same tap; designer
@@ -1345,6 +1293,16 @@ batch (Next session); pots stay instant until #37 is decided.
   growing, flat as an adjective, awkward beside the rest states); Home (taken: the Meadow and pots are "a home for");
   no third word, the Meadow as the stage (the designer's runner-up; longer lock lines). Built (one string, in
   `RootedState.tsx`). [Proposal](proposals/2026-12-10-rooted-stage-name.md)
+- **D128: while D29 slice 1 waits in design, the developer takes the ready small items (PM decision, KC can override,
+  2026-12-10; after D124).** D124's first two steps are built (the glossary batch 5615768 with #181 c81b1df; the phone
+  tab bar, D120). Slice 1 can't start until the simulator's Run 1 (D77) and the artist's seed head (#51) land and the
+  PM scopes the build. Meanwhile, in order: the tutorial follow-ups 2–6 (small), #29 a hash URL per place (KC
+  approved routing b; small, and D120 already shares place ids between tabs and desktop), #67 the researcher chip A
+  (KC picked A). #29 and #67 move from Next session to Now. The tester's first full pass runs now, on a build that
+  includes the tab bar. Rejected: the developer idles until slice 1 (wasted time on approved work); starting slice 1
+  on the proposal's placeholder Bees L1 (D77 says Run 1 lands first, and slice 1 bumps the save, so a rebuild costs
+  a second bump); building #186 / D126 now (the artist's spec isn't written, and D124 holds pairing rebuilds until
+  the slice that places pairing).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1828,7 +1786,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     it, clearly part of the bed and clearly different from the fenced More land; one or two looks at 390 and 1440 on
     `After tutorial`, including a selected and a cleared-in-progress 🪨 tile. After the hatch spec; built after test 2
     merges (bed tile CSS). D88: KC sees the before and after.
-62. **A bottom tab bar on phones instead of scrolling? (KC, 2026-12-10, feedback #180; would change D47 for phones),
+62. **Decided: D120 (KC, 2026-12-10), built.** **A bottom tab bar on phones instead of scrolling? (KC, 2026-12-10, feedback #180; would change D47 for phones),
     artist proposes, KC decides.** KC: "Many mobile apps have a toolbar on the bottom to switch between. I think id
     prefer that over the up and down scrolling. Would that work for us?" PM: yes, it can work. It's medium-large, so
     it's designed now and built after test 2 and the glossary batch (D119). The artist brings 2–3 options at 390 and
