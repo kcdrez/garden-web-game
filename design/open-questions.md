@@ -1600,7 +1600,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     last letter. **Ask KC (D88):** (a) the name shown twice, (b) everything jumping down, (c) two big buttons for a
     one-word edit, or something else? PM lean for the artist after: edit in place (the title becomes the field, same
     size, small ✓ / ✕), nothing moves; the same for the garden's name.
-59. **The game's glossary: which words are names, which words we use, and icon + name (KC, 2026-12-10, feedback #158,
+59. **Partly decided (KC, 2026-12-10): the currencies are always capitalised, mid-sentence too (Coins, Honey, Notes). KC: "i disagree on the currencies. i think those should be capitalized even mid sentence." The rest is with the artist.** **The game's glossary: which words are names, which words we use, and icon + name (KC, 2026-12-10, feedback #158,
     with #155, #156, #157), artist proposes, KC decides.** KC: "All proper nouns need to be analyzed when it means
     something in the game. Not flagging any of these as must fix, flagging as needs decision or consideration on
     rule." The case rules (#135, style guide §4a) and the full copy sweep say *how* to write a word, not *which* words
