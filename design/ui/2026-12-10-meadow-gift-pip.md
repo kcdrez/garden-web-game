@@ -89,4 +89,4 @@ fallback; B keeps too much of the "badge on something" shape KC reacted to.
   toggle sitting over the Almanac entry (dev-only, not part of #39).
 
 ## Decision
-Pending.
+**A, the gift chip in the status line (KC, 2026-12-10).**
