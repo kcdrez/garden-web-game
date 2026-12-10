@@ -1170,7 +1170,7 @@ batch (Next session); pots stay instant until #37 is decided.
   has water for N awake" replaces cups/short; plant and harvest, not crop; gift grows / is ripe / waits; "keep" is
   only the 💛; "put down roots" everywhere; the Awake/Resting switch carries fixed sublines (#160, option A).
   Applied in one developer batch after test 2's build (both touch the same files).
-- **D107: going to the Meadow is "Move to the Meadow"; once there the plant is "Rooted" (PM decision, KC can override,
+- **D107: going to the Meadow is "Move to the Meadow"; once there the plant is "Rooted" (PM decision, **KC approved 2026-12-10: "those are good"**;, KC can override,
   2026-12-10; KC feedback #166, amends D106's R5 row "put down roots everywhere").** KC: "Puts down roots might be
   unclear. Sounds like it's staying put and getting stronger. Maybe just 'moves to meadow'". The button is read before
   the move, and "put down roots" describes after it. The act: `🌳 Move to the Meadow` (subline `5 of 7 awake there`),
@@ -1180,18 +1180,18 @@ batch (Next session); pots stay instant until #37 is decided.
   the friendship moment); keeping "put down roots" (KC's reading is the natural one). Strings in the
   [feedback log](ui/2026-12-09-kc-feedback-l3.md) build list; built in the glossary batch. The artist updates the
   [glossary](ui/2026-12-10-glossary.md) R5 row.
-- **D108: batch 17's copy joins the glossary batch (PM decision, KC can override, 2026-12-10; KC feedback #167–#170).**
+- **D108: batch 17's copy joins the glossary batch (PM decision, **KC approved 2026-12-10: "those are good"**;, KC can override, 2026-12-10; KC feedback #167–#170).**
   `6 more plots for your garden`; the 🪨 details head `Clear it to plant here` and the builder's row `One more plot to
   plant`; `I can build one thing at a time` (KC's words); Notes' callout `You get them from harvests. Spend them in the
   Almanac.` Rejected: `…allows a new plant here` (KC's suggestion for #168: rules-speak; the two places get the words
   for their own job instead); one shared string for the 🪨 head and the builder's row (one says what clearing gives,
   the other what the job is). [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
-- **D109: a currency's callout shortcut goes to the place that makes it (PM decision, KC can override, 2026-12-10; KC
+- **D109: a currency's callout shortcut goes to the place that makes it (PM decision, **KC approved 2026-12-10: "those are good"**;, KC can override, 2026-12-10; KC
   feedback #171, amends #51).** Water → `Well ›` (unchanged), Honey → `Hive ›` (was `Almanac ›`), Notes → `Almanac ›`
   (no place makes them, so the place that uses them), Coins none. The Honey line still says `Spend it in the
   Almanac.` Rejected: two shortcuts on Honey's callout (a second button in a one-line tip); keeping the Almanac
   (a player tapping a count is asking "how do I get more?").
-- **D110: a 🪨 plot looks like soil with rocks on it, not grass and not gray (PM decision on direction, KC can
+- **D110: a 🪨 plot looks like soil with rocks on it, not grass and not gray (PM decision, **KC approved 2026-12-10: "those are good"**; on direction, KC can
   override, 2026-12-10; KC feedback #164, supersedes #95's stripes).** KC: "gray bg … Or better yet, just covered in
   rocks in a fun way". The green made it read as grass, the same family as the fenced More land, which is locked. A
   🪨 plot is part of the bed, the bed's soil with the big 🪨 and scattered pebbles; the fenced land stays green and
