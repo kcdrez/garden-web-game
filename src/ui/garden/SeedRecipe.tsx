@@ -1,23 +1,40 @@
-import { Fragment } from 'react';
 import type { PlantDef } from '../../game/content';
 import type { Recipe } from './recipe';
 import { RecipeSticker } from './RecipeSticker';
 
-/** An arrow between the recipe's groups. */
-const Arrow = () => <span className="arrow" aria-hidden="true">→</span>;
-
-/** The selected seed as stickers (R2 #8, S1): what goes in → how long → what comes out. */
+/**
+ * The selected seed's card (seed-card clarity B): "Plant" with each cost, "Get" with what comes
+ * back and when, and for an herb "Helps". Screen readers hear one sentence; the chips are hidden.
+ */
 export function SeedRecipe({ def, recipe }: { def: PlantDef; recipe: Recipe }) {
-  const groups = [recipe.inputs, recipe.times, recipe.outputs];
+  const { plant, get, helps } = recipe;
   return (
-    <p className="recipe" data-role="recipe">
-      <span className="recipe-who"><span aria-hidden="true">{def.emoji}</span>{def.name}</span>
-      {groups.map((group, g) => (
-        <Fragment key={g}>
-          {g > 0 && <Arrow />}
-          {group.map((st) => <RecipeSticker key={st.icon + st.label} sticker={st} />)}
-        </Fragment>
-      ))}
-    </p>
+    <div className="recipe" data-role="recipe">
+      <span className="recipe-who" aria-hidden="true"><span>{def.emoji}</span>{def.name}</span>
+      <p className="sr-only">{recipe.sentence}</p>
+      <div className="ledger" aria-hidden="true">
+        <span className="ledger-lab">Plant</span>
+        <span className="ledger-row">
+          {plant.stickers.map((st) => <RecipeSticker key={st.icon} sticker={st} />)}
+          {plant.potCost && <><span className="ledger-word">pot</span><RecipeSticker sticker={plant.potCost} /></>}
+        </span>
+        <span className="ledger-lab">Get</span>
+        <span className="ledger-row">
+          {get.stickers.map((st, i) => (
+            <span key={st.icon} className="ledger-item">
+              {i > 0 && <span className="ledger-word">or</span>}
+              <RecipeSticker sticker={st} />
+            </span>
+          ))}
+          <span className="ledger-word">{get.when}</span>
+        </span>
+        {helps && (
+          <>
+            <span className="ledger-lab">Helps</span>
+            <span className="ledger-row"><span className="ledger-helps"><span>{helps.icon}</span> {helps.text}</span></span>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
