@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { BPlusPace } from '../game/content';
 import { loadPace, loadPlace, savePace } from '../storage';
-import { Panels } from './panels/Panels';
-import { Scene } from './Scene';
+import { Rooms } from './Rooms';
+import { TabBar } from './panels/TabBar';
 import type { ActionContext, Actions } from './actions/types';
 import { friendActions } from './actions/friendActions';
 import { gardenActions } from './actions/gardenActions';
@@ -17,9 +17,8 @@ import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
 import { pairingActions } from './actions/pairingActions';
 import { startingUi, type UiState } from './uiState';
-import { isDesktop } from './common/useMediaQuery';
+import { DESKTOP, isDesktop, useMediaQuery } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
-import { usePlaceForWidth } from './panels/usePlaceForWidth';
 import { DevPanel } from './dev/DevPanel';
 import { devActions } from './dev/devActions';
 import { BuilderChip } from './header/BuilderChip';
@@ -40,7 +39,7 @@ export function App() {
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));
-  usePlaceForWidth(ui.place, patchUi);
+  const desktop = useMediaQuery(DESKTOP);
 
   // The clock: computed state is redrawn once a second (React only touches what changed).
   useEffect(() => {
@@ -73,10 +72,8 @@ export function App() {
         <BuilderChip s={s} now={now} actions={actions} />
       </header>
 
-      <main>
-        <Scene s={s} now={now} pace={pace} ui={ui} actions={actions} />
-        <Panels s={s} now={now} pace={pace} ui={ui} actions={actions} />
-      </main>
+      <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} />
+      {!desktop && <TabBar s={s} now={now} ui={ui} actions={actions} />}
 
       <DevPanel pace={pace} research={s.research} onPace={changePace} onGive={give} onLearn={dev.learn} onReset={dev.startOver}
         onJump={dev.jumpTo} onClock={tick} />

@@ -1122,13 +1122,12 @@ button.sub.pollinate:disabled small { color: var(--color-disabled-text); }
 
 /* ---------- Place rail + place panel (R2: sunken rail, paper panel) ---------- */
 aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-.rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+/* The rail is desktop only (below 1200px the tab bar picks the place, D120). */
 .place {
   position: relative; min-height: 72px; padding: var(--space-4) 10px; text-align: left; border-radius: var(--radius-lg);
   display: grid; grid-template-columns: 48px 1fr; gap: 0 10px; align-items: center;
-  background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm);
+  background: none; border: 2px solid transparent; box-shadow: none;
 }
-.place.current, .place.current:hover:not(:disabled) { background: var(--color-primary-soft); }
 .place-icon {
   width: 48px; height: 48px; border-radius: 50%; border: var(--border-hair); flex: none;
   display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1;
@@ -1166,11 +1165,75 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 @media (min-width: 1200px) {
   aside.places { grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 0; align-items: stretch; }
   .rail { display: flex; flex-direction: column; gap: var(--space-4); padding: 20px 10px; background: var(--color-surface-sunken); border-left: var(--outline); }
-  .place { background: none; border: 2px solid transparent; box-shadow: none; }
   .place:hover:not(:disabled) { background: var(--color-bg); }
   .place.current, .place.current:hover:not(:disabled) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
   .place.current:focus-visible { box-shadow: var(--focus-ring); } /* the current entry's lift hid the ring (Seeds is the first stop, D47) */
   section.place-panel { border: none; border-left: 1.5px solid var(--color-border); border-radius: 0; padding: 20px; }
+}
+
+/* ---------- Tab bar (D120; phones and tablets, < 1200px; style guide §4 "Tab bar") ---------- */
+/* Room for the bar under every room (the bar + the Garden disc's rise + the safe area); scrolling into view clears it. */
+@media (max-width: 1199px) {
+  #app { padding-bottom: calc(var(--tabbar-h) + var(--tab-home-rise) + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(var(--tabbar-h) + var(--tab-home-rise) + env(safe-area-inset-bottom)); }
+  aside.places { padding-top: var(--space-2); }
+  .toast-viewport:not([data-placed]) { bottom: calc(var(--tabbar-h) + var(--tab-home-rise) + env(safe-area-inset-bottom) + var(--space-4)); }
+}
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 0 var(--space-2) env(safe-area-inset-bottom);
+  display: flex; align-items: stretch; background: var(--color-surface); border-top: var(--outline);
+}
+button.tab {
+  flex: 1 1 0; min-width: 0; min-height: 44px; margin: var(--space-2) var(--space-1); padding: var(--space-1) 0 0;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  border: 2px solid transparent; border-radius: var(--radius-lg); background: none; box-shadow: none;
+  font: 800 var(--text-xs)/var(--leading-xs) var(--font-ui); color: var(--color-text-muted);
+}
+button.tab:hover:not(:disabled) { background: none; }
+@media (hover: hover) { button.tab:not(.home):hover:not(:disabled) { background: var(--color-surface-sunken); } }
+button.tab:active:not(:disabled) { transform: translateY(var(--press-depth)); box-shadow: none; }
+/* Current (a side tab): a primary-soft sticker, never colour alone. */
+button.tab[aria-current='page']:not(.home), button.tab[aria-current='page']:not(.home):hover:not(:disabled) {
+  background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); box-shadow: var(--lift-sm);
+}
+button.tab:focus-visible { box-shadow: var(--focus-ring); }
+.tab-icon {
+  width: var(--tab-icon); height: var(--tab-icon); border-radius: 50%; border: var(--border-hair);
+  display: grid; place-items: center; font-size: var(--tab-icon-glyph); line-height: 1;
+  transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out;
+}
+/* Not open yet (the rail's "later"): a dashed, grey disc; it still opens, to its lock line. */
+.tab.later .tab-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
+.tab-badge {
+  position: absolute; top: 0; left: calc(50% + 6px); height: var(--tab-badge-h); padding: 0 var(--space-3);
+  display: inline-flex; align-items: center; white-space: nowrap;
+  border: var(--border-hair); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-text);
+  font: 800 var(--text-xs)/1 var(--font-ui); font-variant-numeric: var(--font-num);
+}
+/* A place that just opened on screen glows once, as on the rail (D65). */
+.tab.opening { animation: open-glow var(--dur-pulse) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .tab.opening { animation-timing-function: step-end; } }
+/* The raised Garden button (home): its disc rises above the bar; the whole slot is the target. */
+button.tab.home {
+  flex: 0 0 var(--tab-home-slot); margin-top: calc(var(--tab-home-rise) * -1); justify-content: flex-end; padding-bottom: var(--space-2);
+}
+.tab.home .tab-icon {
+  width: var(--tab-home); height: var(--tab-home); font-size: var(--tab-home-glyph);
+  border: var(--outline); box-shadow: var(--lift); background: var(--color-accent-soft);
+}
+/* Current = pressed in: the disc drops by the press depth and loses its lift (shape, not only colour). */
+.tab.home[aria-current='page'] { color: var(--color-text); }
+.tab.home[aria-current='page'] .tab-icon { background: var(--color-primary-soft); box-shadow: none; transform: translateY(var(--press-depth)); }
+.tab.home .tab-badge { top: calc(var(--tab-home-rise) * -1 + var(--space-1)); left: calc(50% + 14px); }
+/* Its focus ring is round, on the disc. */
+button.tab.home:focus-visible { box-shadow: none; }
+button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
+@media (prefers-reduced-motion: reduce) { .tab-icon { transition: none; } }
+/* Tablet (760–1199): the same bar, each slot at most --tab-max-w, the five centred. */
+@media (min-width: 760px) {
+  .tabbar { justify-content: center; }
+  button.tab, button.tab.home { flex: 0 1 var(--tab-max-w); }
 }
 
 /* ---------- The Seeds place (desktop B, D47): the dock is the Seeds panel's body ---------- */
@@ -1352,6 +1415,8 @@ button.callout-go:hover:not(:disabled) { background: var(--color-accent); filter
   display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--lift-sm); font-size: var(--text-sm);
 }
 .dev.open { padding: var(--space-4); }
+/* Phones and tablets: --space-4 above the tab bar (D120). */
+@media (max-width: 1199px) { .dev { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-4)); } }
 .dev-toggle { border: none; background: none; box-shadow: none; font-weight: 800; }
 /* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
 .dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }

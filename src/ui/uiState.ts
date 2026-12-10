@@ -42,6 +42,13 @@ export const startingUi = (place: Place): UiState => ({
   glow: null,
 });
 
+/**
+ * Going to a place: a requirement link's glow is dropped, so it plays once per tap (KC #34). Below 1200px a new
+ * place is a new room (D120), so a tile's details on the room you left close with it.
+ */
+export const placePatch = (desktop: boolean, from: Place, to: Place): Partial<UiState> =>
+  desktop || from === to ? { place: to, glow: null } : { place: to, glow: null, selected: null };
+
 /** A seed in your hand: its kind's tab, and the seed picked (not a line). */
 export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: PLANTS[seed].kind, selectedSeed: seed, picked: null });
 

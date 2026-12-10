@@ -7,7 +7,7 @@ import type { Place } from './ui/uiState';
 const KEY = 'garden.save';
 /** Dev setting, not part of the save: the B+ timer divisors (see BPLUS_PACE). */
 const PACE_KEY = 'garden.pace';
-/** UI settings, not part of the save: the open place (key kept from the tabs) and whether the dev panel is open. */
+/** UI settings, not part of the save: the open place (phones and tablets reopen on it; the Garden tab is `seeds`, D120) and whether the dev panel is open. */
 const TAB_KEY = 'garden.tab';
 const DEV_OPEN_KEY = 'garden.devOpen';
 
@@ -57,7 +57,7 @@ export function savePace(pace: BPlusPace): void {
   }
 }
 
-/** The tab open last time, or null. */
+/** The place (tab) open last time, or null. */
 export function loadPlace(): Place | null {
   try {
     return localStorage.getItem(TAB_KEY) as Place | null;

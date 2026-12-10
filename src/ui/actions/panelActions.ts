@@ -5,33 +5,49 @@ import { sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
 import { savePlace } from '../../storage';
 import { revealLater } from '../common/reveal';
-import { isRemembered } from '../panels/seedsPlace';
+import { isDesktop } from '../common/useMediaQuery';
+import { HOME } from '../panels/tabs';
 import { researchCallout } from './nudges';
-import type { Place } from '../uiState';
+import { placePatch, type Place } from '../uiState';
 import type { ActionContext, PanelActions } from './types';
 
-/** Show a place's panel (remembered, except Seeds, D47). Dropping a requirement link's glow makes it play once per tap, not on return (KC #34). */
-export function goToPlace(patchUi: ActionContext['patchUi'], place: Place): void {
-  if (isRemembered(place)) savePlace(place);
-  patchUi({ place, glow: null });
+/** What moving between places needs: the open place, and a way to change it. */
+type PlaceContext = Pick<ActionContext, 'ui' | 'patchUi'>;
+
+/**
+ * Show a place's panel, remembered for the next load. Dropping a requirement link's glow makes it play once per tap,
+ * not on return (KC #34). Below 1200px a place is a room (D120): it opens at the top (so does the open tab, tapped
+ * again), and a tile's details close with the screen they were on.
+ */
+export function goToPlace({ ui, patchUi }: PlaceContext, place: Place): void {
+  const desktop = isDesktop();
+  savePlace(place);
+  if (!desktop) window.scrollTo(0, 0);
+  patchUi(placePatch(desktop, ui.place, place));
+}
+
+/** A plot or pot is the target: below 1200px bring up the Garden tab first (desktop's bed is always on screen). */
+export function showGarden(ctx: PlaceContext): void {
+  if (!isDesktop()) goToPlace(ctx, HOME);
 }
 
 /** The place panel's title (focusable, `tabIndex={-1}`); its scroll margin clears the sticky top bar. */
 export const PLACE_TITLE = '.place-panel h2';
 
 /** Go to a place as a link does (#51): open it, bring its title into view with focus, and glow the title once. */
-export function showPlace(patchUi: ActionContext['patchUi'], place: Place): void {
-  goToPlace(patchUi, place);
+export function showPlace(ctx: PlaceContext, place: Place): void {
+  goToPlace(ctx, place);
   revealLater(PLACE_TITLE, 'start', true);
 }
 
-export function panelActions({ game, ui, apply, patchUi, nudge }: ActionContext): PanelActions {
-  const setPlace: PanelActions['setPlace'] = (place) => goToPlace(patchUi, place);
+export function panelActions(ctx: ActionContext): PanelActions {
+  const { game, ui, apply, patchUi, nudge } = ctx;
+  const setPlace: PanelActions['setPlace'] = (place) => goToPlace(ctx, place);
   const showResearch: PanelActions['showResearch'] = (id) => {
     // A locked Almanac has no chapter to glow: open it as a place link does (its lock line says why, #33).
-    if (!almanacOpen(game)) return showPlace(patchUi, 'research');
-    savePlace('research');
-    patchUi({ place: 'research', glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });
+    if (!almanacOpen(game)) return showPlace(ctx, 'research');
+    goToPlace(ctx, 'research');
+    patchUi({ glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });
   };
   return {
     returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name.toLowerCase()} seed`),
