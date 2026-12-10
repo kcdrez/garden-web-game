@@ -6,7 +6,7 @@ import { gameNow } from '../../clock';
 import { giftMessage, lineSeedsMessage, wakeMessage } from './messages';
 import type { ActionContext, MotherActions } from './types';
 
-export function motherActions({ game, pace, apply }: ActionContext): MotherActions {
+export function motherActions({ game, pace, apply, patchUi }: ActionContext): MotherActions {
   const nameOf = (index: number | undefined) => (index === undefined ? undefined : game.mothers?.[index]?.name);
   return {
     collectMotherGift: (index) => {
@@ -14,10 +14,11 @@ export function motherActions({ game, pace, apply }: ActionContext): MotherActio
       const gift = m ? motherGiftStatus(game, m, gameNow()) : null;
       apply((g, t) => collectMotherGift(g, index, t, pace), giftMessage(gift, m?.name ?? ''));
     },
+    // Seeds added to her pouch also pick her line, so the next empty plot tap plants it (D47; a full pouch adds none and changes nothing).
     takeLineSeeds: (index) => {
       const m = game.mothers?.[index];
       const message = m ? lineSeedsMessage(PLANTS[m.plant].emoji, seedsFromTap(m), m.name) : '';
-      apply((g, t) => takeLineSeeds(g, index, t, pace), message);
+      if (m && apply((g, t) => takeLineSeeds(g, index, t, pace), message)) patchUi({ selectedLine: index, kind: PLANTS[m.plant].kind });
     },
     restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting.`),
     wakeMother: (index, restInstead) => {

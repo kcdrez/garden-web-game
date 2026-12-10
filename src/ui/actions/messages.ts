@@ -24,9 +24,9 @@ export const graduateMessage = (name: string): string => `🎓 ${name} joins the
 export const giftMessage = (gift: GiftStatus | null, name: string): string =>
   gift?.kind === 'ripe' ? `+${gift.amount} ${CURRENCY_EMOJI[gift.currency]} from ${name}` : '';
 
-/** `+3 🎃 Pip's seeds` for a tap on her ripe gift. */
+/** `+3 🎃 Pip's seeds · tap an empty plot to plant` for a tap on her ripe gift (the take picks her line, D47). */
 export const lineSeedsMessage = (emoji: string, seeds: number, name: string): string =>
-  `+${seeds} ${emoji} ${name}'s seed${seeds === 1 ? '' : 's'}`;
+  `+${seeds} ${emoji} ${name}'s seed${seeds === 1 ? '' : 's'} · tap an empty plot to plant`;
 
 export const petalMessage = (petal: PetalId, name: string): string =>
   `${PETALS[petal].emoji} ${name}'s ${PETALS[petal].name} petal is filled.`;
