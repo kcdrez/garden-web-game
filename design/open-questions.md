@@ -2818,3 +2818,19 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       principle. go for it" (water may set the pace, never stop the garden; narrows D15). New idea for the tutorial:
       "i wonder if plot 1 is something you unlock as the first initial action. so they all start with rocks and plot 1
       is like 3s just to show how it works?" Desire folds both into the proposal; Simon checks.
+    - **2026-12-10, KC on the #91 package (verbatim):**
+      - Hive: "Is the beehive actually doing anything? It just seems like another delayed currency. Why not just have
+        it cash out like coins? Thematically I love it but mechanically feels annoying. 'Just give me the thing
+        already'. queueing up and having finite amount you can get simulteanously feels like the intention, just unsure
+        as a player"
+      - Builder and book: "if we avoid 'I keep my builder and book busy'. then why have it? is it surving another
+        purpose for the game?"
+      - Tutorial: "Clear plot 1 / Radish loop 2-3x / Clear plot 2 / Carrot 2-3x / Clear plot 3 / *maybe do
+        radish/carrot loop 2-4x here instead / Pumpkin 2-3 / Then the gift and the bees. its rewarding in games to get a
+        lot of stuff (see borderlands or diablo). push a button get one thing is boring (relative). pushing lots of
+        things getting lots of things is fun. ideally youre running 2-3 plots in the first 5 minutes and you get that
+        dopamine hits of lots of things flowing fast (need to define what 'fast' actually means though) plant...wait a
+        few seconds...pop harvest...plant plant...wait...pop pop harvest harvest...plant plant build...pop...plant...pop
+        pop...harvest harvest...plant plant build...new thing! (arbitrary). we need to hook the players. make it
+        rewarding fast. ogame does well too for s1"
+      Not decided yet: Desire revises the package.
