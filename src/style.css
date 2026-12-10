@@ -266,12 +266,12 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 .plot.selected, .mother.selected {
   box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline), var(--shadow-plot); z-index: 2;
 }
-/* Plot tiles that are buttons: the edge lightens on hover, the tile squashes a little when pressed. */
-button.plot:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
+/* Plot tiles that are buttons: they keep their own fill under the pointer (no generic button hover)
+   and squash a little when pressed. Hover itself is pointer-only, below (#48). */
+button.plot:hover:not(:disabled) { background-color: var(--color-soil); }
 button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
 /* The plot being cleared, focused by the builder chip (#44): the same ring as a button. */
 div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
 
 /* Land you don't own yet (R2): grass-dark meadow, dashed wood-dark edge. A plot to clear shows a
    🪨 and its price; research-locked land is one fenced meadow with one sign. */
@@ -280,7 +280,7 @@ button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
 .plot.locked .bar-fill { background: var(--color-primary); }
 .plot.locked.later > * { opacity: .55; }
 .plot-icon.rock { font-size: calc(var(--icon-plot-glyph) * .65); }
-button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); border-color: var(--color-outline); }
+button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); }
 .tag.dash { border-style: dashed; }
 /* A plot to clear's tag may use the tile's side padding so "Clear · 40 🪙" isn't cut (F2). */
 .plot.clear .tag { max-width: calc(100% + 2 * var(--space-4)); padding-inline: var(--space-4); }
@@ -290,8 +290,20 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
   border: 2px dashed var(--color-wood-dark); border-radius: var(--radius-lg); box-shadow: none; color: var(--color-text);
   background: repeating-linear-gradient(90deg, transparent 0 22px, rgb(110 69 35 / .28) 22px 26px), var(--color-grass-dark);
 }
-.meadow:hover:not(:disabled) { background-color: var(--color-grass-dark); border-color: var(--color-outline); }
+.meadow:hover:not(:disabled) { background-color: var(--color-grass-dark); }
 .meadow:active:not(:disabled) { transform: none; }
+
+/* Hover adds, never weakens (#48), and only where there's a pointer (a phone keeps :hover on the last
+   tap). Owned plots get an ink ring (ready ones have it already) and lift 2px; selected wins. Land you
+   don't own darkens its dashed edge to ink. */
+@media (hover: hover) {
+  button.plot:not(.selected):not(.locked):hover:not(:disabled) { box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+  button.plot.locked:hover:not(:disabled), .meadow:hover:not(:disabled) { border-color: var(--color-outline); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button.plot:not(.selected):not(.locked):hover:not(:disabled) { translate: 0 calc(-1 * var(--space-1)); }
+  button.plot:not(.selected):not(.locked):hover:active:not(:disabled) { translate: none; }
+}
 .meadow-icon { font-size: calc(var(--icon-plot-glyph) * .6); line-height: 1; }
 
 /* ---------- Corner marks on a tile (layout pass L3) ---------- */
@@ -316,8 +328,6 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
 }
 .ribbon::before { content: '💛 '; font-size: var(--text-xs); }
 button.plot.friend { color: var(--color-text-on-soil); }
-button.plot.friend:hover:not(:disabled) { background-color: var(--color-soil); border-color: var(--color-wood); }
-button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled) { background-color: var(--color-soil); }
 /* A Friend draws a little smaller; Grown is full size (the plot sprite slot). */
 .plot.friend.stage-friend .plot-icon { font-size: calc(var(--icon-plot-glyph) * .85); }
 
