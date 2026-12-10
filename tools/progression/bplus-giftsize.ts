@@ -95,12 +95,22 @@ interface Run {
   loop: { t: number; coins: number; honey: number; notes: number; plots: number }[]; // cumulative loop income at each check-in end
   bees: number; notesHarvests: number; befriendedAt: number | null; hiveAt: number | null; flow: number[];
   /** Each watering (petal fill): when, and the well's flow per hour then. */
-  waterings: { t: number; flow: number }[];
+  waterings: { t: number; flow: number; cost?: number }[];
   /** Each check-in's arrival: was the well full (it spilled while you were away)? */
   arrivals: { t: number; full: boolean }[];
 }
 /** The 💧 petal as played (watering.ts varies it; defaults = the build's round 14b numbers). */
-export interface PetalOpts { on: boolean; water: number; portions: number }
+export interface PetalOpts {
+  on: boolean; water: number; portions: number;
+  /** care.ts (#46): cost as minutes of the well's current flow, rounded to whole 💧 (overrides `water`). */
+  costMin?: number;
+  /** 🍯 weight a watering adds (default 20, the build's). */
+  lean?: number;
+  /** 'always' (default) waters at the first check-in it can; 'need' only when 🍯 is the currency furthest from its next spend (N1). */
+  policy?: 'always' | 'need';
+  /** The build's P2 (D50): watering opens once a gift has been collected (default true). */
+  gate?: boolean;
+}
 
 /** One player for `days` days. */
 export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, seed: number, days = 14, petal: PetalOpts = { on: true, water: 5, portions: PETAL_PORTIONS }): Run {
@@ -118,6 +128,17 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
     return (water.length ? water : open).sort((a, b) => a.cost + a.notes - (b.cost + b.notes))[0];
   };
   const queued = (st: GameState) => st.hive.queue.reduce((n, q) => n + (PLANTS[q].honey ?? 0), 0);
+  // N1 (care.ts, #46): is 🍯 the currency furthest from the next planned spend? Shortfall as a share of the price:
+  // 🍯 and 📖 for the next research level (honey in the hive's queue counts), 🪙 for the next plot or well build.
+  const honeyFurthest = (st: GameState, now: number) => {
+    const g = goal(st, now);
+    if (!g) return false;
+    const short = (need: number, have: number) => (need > 0 ? Math.max(0, (need - have) / need) : 0);
+    const pb = plotBuildStatus(st, now), ws = wellStatus(st, now);
+    const build = Math.min(pb.kind === 'idle' && pb.next ? pb.next.cost : Infinity, ws.kind === 'idle' && ws.next ? ws.next.cost : Infinity);
+    const h = short(g.cost, st.honey + queued(st)), n = short(g.notes, st.notes), c = Number.isFinite(build) ? short(build, st.coins) : 0;
+    return h > 0 && h >= n && h >= c;
+  };
   const unlocked = (st: GameState) => friendsUnlocked(st) && (v.unlock === 'pumpkin' || st.hive.built);
 
   // G12: the build's isStuck counts a friend's plot as a crop, so its guards let you spend your last coins (builds, bees, notes)
@@ -130,7 +151,7 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
     if (gift && now >= gift.start + GIFT_MS) {
       const f = s.plots[friendTile]!.friend!;
       const odds = { ...PERSONALITIES[f.personality].odds };
-      if (gift.petal) odds.honey += 20;
+      if (gift.petal) odds.honey += petal.lean ?? 20;
       const tot = odds.coins + odds.honey + odds.notes;
       const cur: Currency = gift.roll < odds.coins / tot ? 'coins' : gift.roll < (odds.coins + odds.honey) / tot ? 'honey' : 'notes';
       const amt = Math.max(1, Math.round(giftAmount(v, s.plots[friendTile]!.plant, BASE_PORTIONS + (gift.petal ? petal.portions : 0), flowPerH(s), cur)));
@@ -142,9 +163,10 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
       return true;
     }
     // 2. fill her 💧 petal (5 water) once per gift (G4)
-    if (gift && !gift.petal && petal.on) {
+    if (gift && !gift.petal && petal.on && (petal.gate === false || run.gifts.length > 0) && (petal.policy !== 'need' || honeyFurthest(s, now))) {
       const w = waterAt(s, now);
-      if (w.amount >= petal.water) { s = { ...s, water: rebaseWater(w, now, w.amount - petal.water) }; gift.petal = true; run.waterings.push({ t: now, flow: flowPerH(s) }); return true; }
+      const cost = petal.costMin ? Math.max(1, Math.round((petal.costMin / 60) * flowPerH(s))) : petal.water;
+      if (w.amount >= cost) { s = { ...s, water: rebaseWater(w, now, w.amount - cost) }; gift.petal = true; run.waterings.push({ t: now, flow: flowPerH(s), cost }); return true; }
     }
     // 3. befriend
     if (bef !== 'never' && friendTile < 0 && unlocked(s)) {
@@ -201,6 +223,8 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
       let pick: PlantId | undefined;
       const wantKind = bef !== 'never' && friendTile < 0 && unlocked(s) ? bef : s.harvested.pumpkin < 1 ? 'pumpkin' : undefined; // G6
       if (wantKind && ok(wantKind) && !s.plots.some((p) => p && p.plant === wantKind && !p.friend)) pick = wantKind;
+      // G13 (2026-12-10, build since D62): the hive opens when the first sunflower blooms, so plant one until it has
+      if (!pick && !s.hive.unlocked && ok('sunflower') && !s.plots.some((p) => p && p.plant === 'sunflower')) pick = 'sunflower';
       if (!pick && honeyNeed > 0 && hiveRoom > 0) pick = fits.filter((id) => PLANTS[id].honey).sort((a, b) => PLANTS[b].honey! / PLANTS[b].waterCost - PLANTS[a].honey! / PLANTS[a].waterCost)[0];
       if (!pick) {
         const per = w.amount / free.length, profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
