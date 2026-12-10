@@ -1,7 +1,7 @@
 import { Garden } from './garden/Garden';
 import type { ViewProps } from './viewProps';
 
-/** The scene on grass (R2): only the bed and the dock; the mothers are a place on the rail. */
+/** The scene on grass (R2): the bed, and the dock under it below 1200px (on desktop it's the Seeds place, D47). */
 export const Scene = (props: ViewProps) => (
   <div className="scene">
     <Garden {...props} />

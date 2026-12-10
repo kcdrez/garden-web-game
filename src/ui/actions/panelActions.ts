@@ -5,13 +5,14 @@ import { sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
 import { savePlace } from '../../storage';
 import { revealLater } from '../common/reveal';
+import { isRemembered } from '../panels/seedsPlace';
 import { researchCallout } from './nudges';
 import type { Place } from '../uiState';
 import type { ActionContext, PanelActions } from './types';
 
-/** Show a place's panel (remembered). Dropping a requirement link's glow makes it play once per tap, not on return (KC #34). */
+/** Show a place's panel (remembered, except Seeds, D47). Dropping a requirement link's glow makes it play once per tap, not on return (KC #34). */
 export function goToPlace(patchUi: ActionContext['patchUi'], place: Place): void {
-  savePlace(place);
+  if (isRemembered(place)) savePlace(place);
   patchUi({ place, glow: null });
 }
 

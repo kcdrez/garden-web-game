@@ -14,6 +14,9 @@ import { nameActions } from './actions/nameActions';
 import { builderActions } from './actions/builderActions';
 import { linkActions } from './actions/linkActions';
 import { startingUi, type UiState } from './uiState';
+import { isDesktop } from './common/useMediaQuery';
+import { startPlace } from './panels/seedsPlace';
+import { usePlaceForWidth } from './panels/usePlaceForWidth';
 import { DevPanel } from './dev/DevPanel';
 import { BuilderChip } from './header/BuilderChip';
 import { GardenName } from './header/GardenName';
@@ -29,10 +32,11 @@ export function App() {
   const { toast, say, sayUndo } = useToast();
   const { game, s, now, apply, give, reset, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
-  const [ui, setUi] = useState<UiState>(() => startingUi(loadPlace() ?? 'well'));
+  const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), loadPlace())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));
+  usePlaceForWidth(ui.place, patchUi);
 
   // The clock: computed state is redrawn once a second (React only touches what changed).
   useEffect(() => {

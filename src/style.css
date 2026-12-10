@@ -228,7 +228,7 @@ button.icon-row > span:last-child { display: flex; flex-direction: column; }
 
 /* ---------- The garden: the wooden bed (wood + wood-dark inset + ink outline + lift) ---------- */
 section.garden { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-6); width: 100%; padding: 0; background: none; border: none; border-radius: 0; }
-/* Desktop: the bed has fixed columns and sets the garden's width; the dock wraps inside it. */
+/* Desktop: the bed has fixed columns and sets the garden's width (the dock is in the Seeds panel, D47). */
 @media (min-width: 1200px) {
   section.garden { width: min-content; }
 }
@@ -410,7 +410,7 @@ button.plot.friend { color: var(--color-text-on-soil); }
 /* Kind chips and seed packets wrap: no sideways scrolling anywhere (layout pass L3). The kind tabs
    sit on their own line above the seeds, so they stay put however many seeds there are (KC #36). */
 .seed-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.seeds { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
+.seeds { display: flex; flex-wrap: wrap; gap: var(--gap-tray); align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
 .seed-info { line-height: 1.5; margin: 0; font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
 /* Seed card (seed-card clarity B, KC 2026-12-10): "Plant" / "Get" / "Helps" rows of chips.
    Costs read "−1 🪙", gains "🪙 4". Not buttons, so no ink outline. */
@@ -658,6 +658,7 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .place.later .place-name { color: var(--color-text-muted); }
 .place-name { align-self: end; font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
 .place-status { align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted); }
+.tint-seeds { background: var(--color-primary-soft); }
 .tint-well { background: var(--color-water-soft); }
 .tint-bees { background: var(--color-accent-soft); }
 .tint-research { background: var(--color-primary-soft); }
@@ -685,6 +686,26 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
   .place:hover:not(:disabled) { background: var(--color-bg); }
   .place.current, .place.current:hover:not(:disabled) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
   section.place-panel { border: none; border-left: 1.5px solid var(--color-border); border-radius: 0; padding: 20px; }
+}
+
+/* ---------- The Seeds place (desktop B, D47): the dock is the Seeds panel's body ---------- */
+@media (min-width: 1200px) {
+  /* The dock in the Seeds panel drops its sticker frame: the panel is the paper. */
+  .place-panel .dock { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; gap: var(--space-5); }
+  .place-panel .kind { flex: 1 1 auto; padding: 0 var(--space-3); font-size: var(--text-sm); white-space: nowrap; }
+  .place-panel .kinds { display: flex; width: 100%; } /* keeps flex-wrap: wrap (a 5th kind wraps) */
+  /* Seed card: name + Return on row 1, the ledger under them, full width. */
+  .place-panel .seed-info-row {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-4);
+    margin-top: var(--space-2); padding: var(--space-5) 0; border-top: 1.5px dashed var(--color-border);
+    position: sticky; bottom: 0; z-index: 2; background: var(--color-bg); /* pinned when the tray is long */
+  }
+  .place-panel .recipe { display: contents; }
+  .place-panel .recipe-who { grid-column: 1; grid-row: 1; }
+  .place-panel .seed-info-row > button { grid-column: 2; grid-row: 1; }
+  .place-panel .ledger { grid-column: 1 / -1; grid-row: 2; }
+  /* Seeds rail status: the plant, then the detail; the detail never breaks inside itself. */
+  .place-status .pick-detail { white-space: nowrap; }
 }
 
 /* ---------- Rows in the place panels ---------- */

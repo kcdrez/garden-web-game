@@ -2,8 +2,8 @@ import type { ChapterId, PlantId, PlantKind } from '../game/content';
 import { pouchOf } from '../game/lineSeeds';
 import type { GameState } from '../game/state';
 
-/** The places on the rail (the panel beside it shows one). */
-export type Place = 'well' | 'mothers' | 'bees' | 'research';
+/** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
+export type Place = 'seeds' | 'well' | 'mothers' | 'bees' | 'research';
 
 /** What a details popover is open on: a plot, a mother in the Mothers place, or the fenced land (index 0, D41). */
 export type Selection = { at: 'plot' | 'mother' | 'land'; index: number };
@@ -42,7 +42,7 @@ export const isSelected = (ui: UiState, at: Selection['at'], index: number): boo
   ui.selected?.at === at && ui.selected.index === index;
 
 /** The picked line, while her pouch still has seeds (then planting falls back to the picked seed). */
-export const activeLine = (s: GameState, ui: UiState): number | null => {
+export const activeLine = (s: GameState, ui: Pick<UiState, 'selectedLine'>): number | null => {
   const m = ui.selectedLine === null ? undefined : s.mothers?.[ui.selectedLine];
   return m && pouchOf(m) > 0 ? ui.selectedLine : null;
 };

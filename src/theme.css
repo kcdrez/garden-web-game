@@ -86,7 +86,7 @@
   --icon-plot: 52px;  --icon-plot-glyph: 46px;   /* phone; desktop follows the tile (below) */
   --icon-ui: 28px;    --icon-ui-glyph: 24px;
   --icon-res: 26px;   --icon-res-glyph: 22px;    /* currency icons (phone); 30 / 26 on desktop */
-  --icon-packet: 36px; --icon-packet-glyph: 32px; /* seed packet sprite (phone); 44 / 38 on desktop */
+  --icon-packet: 36px; --icon-packet-glyph: 32px; /* seed packet sprite, every size (D47: the desktop tray is in the Seeds panel) */
   --icon-face: 52px;  --icon-face-glyph: 44px;   /* a mother's face on her tile */
   --icon-place: 52px;
   --icon-hero: 56px;
@@ -119,8 +119,9 @@
   --pop-align-offset: -48px; /* desktop: the popover sits this much higher, so its side pointer lands below the header (#47) */
   --mother-w: 112px;   /* mother tile (R2) */
   --mother-h: 132px;
-  --packet-w: 66px;    /* seed packet (R2): phone; 84×92 on desktop */
+  --packet-w: 66px;    /* seed packet (R2), every size (D47: the desktop tray is in the Seeds panel) */
   --packet-h: 76px;
+  --gap-tray: 10px;    /* gap between seed packets; 6px on desktop (5 across the Seeds panel) */
   --control-h: 48px;   /* every control (R2) */
   --control-h-primary: 52px; /* primary buttons, currency items */
   --panel-w: 400px;    /* desktop place panel */
@@ -193,15 +194,17 @@
    window instead of the page scrolling; the plant slot follows the tile. */
 @media (min-width: 1200px) {
   :root {
-    --plot: clamp(112px, min((100dvh - 440px) / var(--plot-rows), (100vw - 712px) / 4), 150px);
+    /* B (D47): the scene is the bed only, so the clamp no longer budgets 440px for the dock.
+       160 = top bar 78 + scene padding 2×22 + bed padding/border 2×16 + lift 3 + 3 slack.
+       116 = scene side padding 2×24 + bed padding/border 2×16 + 3 column gaps 3×12. */
+    --plot: clamp(112px, min((100dvh - 160px - (var(--plot-rows) - 1) * var(--gap-plot)) / var(--plot-rows), (100vw - var(--rail-w) - var(--panel-w) - 116px) / 4), 150px);
     --plot-h: var(--plot);
     --gap-plot: 12px;
     --pad-bed: 14px;
     --icon-plot: calc(var(--plot) * .53);
     --icon-plot-glyph: calc(var(--icon-plot) * .85);
     --icon-res: 30px; --icon-res-glyph: 26px;
-    --icon-packet: 44px; --icon-packet-glyph: 38px;
-    --packet-w: 84px; --packet-h: 92px;
+    --gap-tray: 6px;    /* 5 packets across the 360px panel content */
     --text-tile: var(--text-md);
   }
 }

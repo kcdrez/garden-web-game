@@ -4,18 +4,19 @@ import { areaOpen } from '../../game/plotUnlocks';
 import { hasResearched } from '../../game/research';
 import type { ViewProps } from '../viewProps';
 import { Meadow } from './Meadow';
+import { DESKTOP, useMediaQuery } from '../common/useMediaQuery';
+import { Dock } from './Dock';
 import { PotInfo } from './PotInfo';
 import { PotLayer } from './PotLayer';
-import { SeedBar } from './SeedBar';
-import { SeedInfo } from './SeedInfo';
 import { Tile } from './Tile';
 
 /** A tile in the fenced area (any one tells whether it's open). */
 const FENCED_TILE = Array.from({ length: GARDEN.size }, (_, i) => i).find((i) => GARDEN.areaOf(i) !== 0) ?? 0;
 
-/** The garden: the wooden bed (plots and pots), the selected pot's card, and under it the dock (seed tray and info). */
+/** The garden: the wooden bed (plots and pots), the selected pot's card, and under it the dock (seed tray and info; on desktop it's the Seeds place, D47). */
 export function Garden(props: ViewProps) {
   const { s, ui } = props;
+  const desktop = useMediaQuery(DESKTOP);
   const herbsOpen = hasResearched(s, 'herbs1');
   // The selected pot's plots light up.
   const touched = ui.selectedPot !== null && s.pots[ui.selectedPot] ? cornerTiles(ui.selectedPot) : [];
@@ -29,10 +30,7 @@ export function Garden(props: ViewProps) {
         </div>
       </div>
       <PotInfo {...props} />
-      <div className="dock">
-        <SeedBar {...props} />
-        <SeedInfo {...props} />
-      </div>
+      {!desktop && <Dock {...props} />}
     </section>
   );
 }
