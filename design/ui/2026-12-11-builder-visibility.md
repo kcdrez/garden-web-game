@@ -103,6 +103,31 @@ Who the walker is (a new character or the master gardener), and whether they get
 before the guide exists. The skeleton deliberately has neither.
 
 ## Discussion
+- **KC, 2026-12-11:** the walking builder is "eventually, possibly", not now. This iteration: a hybrid
+  of (a): a builder emoji in the chip, **sleeping when idle** and **visibly working during a build**
+  (a simple bounce or hammer tap, a "chopping wood" feel); a real sprite later. Who the builder is
+  (probably a new character) is undecided.
+- **UI designer, 2026-12-11:** specced in the style guide §4 "Builder chip"; mockups
+  [phone](mockups/builder-chip-phone.png) · [desktop](mockups/builder-chip-desktop.png) · [page](mockups/builder-chip.html).
+  - **Emoji:** 👷 (Unicode 6, renders everywhere, gender-neutral base form) as the placeholder builder,
+    **💤** badge when free, **🔨** badge when busy (🔨 is already the builder's icon in §5). Not used:
+    😴 (a face, not our builder, and it's the mothers' "napping" mark), 🪓 / 🪚 (Unicode 12/13: missing or
+    odd on older phones and Windows 10; 🪓 also reads as felling the garden's trees), ⚒️ (already "clearing
+    a plot"), 🧑‍🌾 (reads as the player or the master gardener, which would decide the identity question).
+  - **Phone:** the hanging tag still fits: 34px tall under the bar's ink line, a 44px hit area that
+    reaches into the bed's rim, the bed 12px lower. Cost: scrolled, it can sit over a tile corner.
+  - **Pushback, on "working" as a loop:** builds run minutes to hours. A hammer that taps the whole time
+    fails WCAG 2.2.2 (anything that moves by itself for over 5s needs a pause control; level A) and
+    competes with the ready bob, the one motion that should pull your eye. So it taps **4 times (4.8s)**
+    when a build starts and when you open the game during one (the check-in moment, when you'd look),
+    loops while you hover or focus the chip, and otherwise rests in the working pose (👷 + 🔨, the time
+    and the progress line). If KC wants a constant loop, it needs an in-game "calm motion" toggle first
+    (a separate small feature).
+  - **Size:** small (one header component + CSS; no new rules). Tap counts unchanged (start a build: 2).
 
 ## Decision
-Pending.
+**Hybrid chip now; walking builder later (KC, 2026-12-11).** The builder chip with a sleeping (free) /
+working (busy) builder emoji, specced in the style guide §4 "Builder chip" (built next, small). The
+walking builder (b) is Stretch ("eventually, possibly"), waiting on who the builder is (probably a new
+character, undecided) and real art.
+Open for KC: the 4-tap burst instead of a constant loop (see Discussion, WCAG 2.2.2).

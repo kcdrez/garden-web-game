@@ -118,5 +118,77 @@ on purpose; revisit it if the panel ever feels like clutter.
 - Shelf on the left, not the right: order then reads pick (bench) → plant (bed) → manage (places),
   and the bench never sits next to the rail's own buttons.
 
+## KC picked B (2026-12-11)
+KC: "you're never going to be doing both hive/well/almanac and seeds or anything simultaneously, so I
+think this makes the most sense." KC asked which earlier decisions B breaks, and whether that
+assumption is true. I traced each flow through the current build's actions (`src/ui/actions/`),
+since B itself isn't built.
+
+### The fact that decides it
+**A plot tap plants the seed you last picked, whichever place is open** (`gardenActions.plant`
+uses `ui.selectedSeed`, which survives place changes). So you only need the Seeds panel to *change*
+seed or to read the card, not to plant. That makes B cheaper than I wrote above: my con "+1 click to
+get back to Seeds after a knob" is only true when you want a *different* seed.
+
+### What B breaks
+| Earlier call | What it said | What B changes |
+|---|---|---|
+| **L3** (KC, 2026-12-09, [layout pass](2026-12-09-layout-pass.md)) | "The right panel is only for places, so the Well stays open while you look at Pip." | The panel now shows Seeds most of the time; a place shows only while you visit it. The popover half of L3 (details beside the tile) is untouched. |
+| **R2 §7 desktop** (KC, 2026-12-09, style guide §7; R2 M1 "scene = bed + dock") | The scene is the bed with the dock under it. | Scene = bed only; the dock lives in the panel. The `--plot` clamp loses its 440px dock budget (a win: tile 141 at 1280). |
+| **"Desktop is the wider phone"** (the UI brief's principle; L3's pro "desktop and phone share one rule") | Same layout, wider. Not a dated KC decision. | Phone and tablet (<1200px) keep the dock under the bed; desktop puts it on the rail. Same parts in the same order (tray, then card), so nothing inside it is new to learn. |
+| **Rail = your yard's places** (R2 M1: Meadow joined by "the same rule as Well/Hive") | Every rail entry is a place you build up. | Seeds is a tool, not a place: no build, locked or "Opens soon" state. A small conceptual stretch. |
+| **Remembered place** (built: the last place opens on load) and **#29 routing (b)** (KC, 2026-12-11) | Reopen where you left off; a hash per place. | Desktop opens on Seeds; no hash = Seeds; `#seeds` is just another place. |
+
+**B does not break "the panel is always open".** I listed that against B by mistake; it's C's problem.
+B keeps the panel open; it just defaults to Seeds. Also unaffected: D23 (garden always visible; a plot
+tap buys and plants in one click), D24/D38 (choose on the plot), D36 (a short seed selects; the plot
+tap still nudges at the plot when the card is hidden), toast placement B (desktop: bottom centre, and
+Undo works whatever panel is open), and the 8-click check-in (§8).
+
+### Is the assumption true? Flow by flow
+| Flow | Today | B | How often |
+|---|---|---|---|
+| Harvest 3, replant 3, Well → Raise, replant again, **same seed** | 8 + n | 8 + n (**0 extra**) | every check-in |
+| Same, but the second replant is a **different seed** | 8 + n (+1 pick) | **+1** (Seeds) | about 1 check-in in 3, when the crop mix changes (e.g. flowers after a Hive visit) |
+| Buy a seed while a place is open | buying = planting (D23) | as the two rows above | as above |
+| Seed card need line "make it bigger at the Well" → Well → Raise | 2 | 2 (**0 extra**): the well takes minutes to hours, and the seed is still picked when you come back | when a seed outgrows the well |
+| Undo / toasts | — | **0 extra** (no panel dependence) | every action |
+| Meadow: take a mother's line seeds, then plant them | 2 (packet, plot) | **3** (+1 Seeds) | each line-seed take: a few a day once you have mothers |
+| Friends in the bed (Let it stay, Graduate, gifts) | — | **0** (no seeds involved) | — |
+| Herb pots: pick an herb, tap the pot | 2 | **+1** if a place is open (pot info stays under the bed) | rare: a few per game |
+| ↩ Return a seed (on the seed card) | 1 | **+1** if a place is open | rare (the soft-lock net) |
+| Hive: replant flowers while watching its slots | 1 per plot | same flower **0**; different flower **+1**, and the Hive view goes | occasional |
+| "Almanac ›" shortcut, builder chip (#44) | switches place | switches place (same) | — |
+
+**Verdict: KC's assumption mostly holds.** You plant from the bed, not the panel, so a place and the
+seeds are rarely needed together. The real exceptions are **changing seed right after visiting a
+place** (+1, the common one), **line seeds from the Meadow** (+1), and the rare herb-pot and Return
+cases (+1). The bigger cost isn't a click but a **blind spot**: with the Well open you can't see what a
+plot tap will plant. A wrong plant is undoable (4s Undo), but it's a surprise.
+
+### How B softens the exceptions (all small; my recommendation for the build)
+1. **The Seeds rail entry shows the picked seed as its live status**: "🫜 Radish · 3 left",
+   "🫜 Radish · −2 🪙", short: "🎃 Pumpkin · need 3 🪙", a line: "Pip's 🎃 · 3". What a plot tap
+   plants is always on screen. Closes the blind spot at 0 clicks.
+2. **Taking line seeds picks her line** (the toast adds "Tap an empty plot to plant"). Meadow → plot
+   becomes 1 click, better than today's 2. (A selection rule; game designer to nod.)
+3. **Desktop opens on Seeds**; no hash = Seeds (#29).
+4. **No automatic jump back to Seeds** after starting a build or study: a panel swapping under the
+   pointer is worse than one click.
+5. Copy: the empty-pot hint reads "Pick an herb in 🌱 Seeds, then tap the pot"; the well-too-small
+   callout gets a "Well ›" shortcut like "Almanac ›" (optional).
+6. Rail order: **Seeds first**, then Well, Meadow, Hive, Almanac (5 × 72px fits in 650px). Icon 🌱
+   on primary-soft, name "Seeds".
+
+With 1 and 2, B costs at most +1 click per check-in, and only when you change seed. The ~650px
+pointer trip from packet to plot when you change seed stays; that's B's built-in cost.
+I'll write B into style guide §7 and theme.css (the `--plot` clamp from `OPTIONS.b` in
+[desktop-fit-render.js](mockups/desktop-fit-render.js)) once KC confirms the softening list.
+
 ## Decision
-Pending.
+**B, seeds become a place (KC, 2026-12-11)**: "you're never going to be doing both hive/well/almanac
+and seeds or anything simultaneously, so I think this makes the most sense." Desktop (≥1200px) only;
+phone and tablet keep the dock under the bed.
+Rejected: **A** (bench beside the bed; KC's reason above: seeds and a place aren't used together, so the seeds
+can have the panel), **C** (drawer; reverses the always-open panel, biggest build).
+Open: the softening list above (Seeds status line, line seeds picked on take, open on Seeds).

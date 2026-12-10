@@ -160,7 +160,7 @@ surface. Each state has a shape and a word:
 | Empty | furrow stripes + dashed edge | "Plant 🫜" |
 | Locked land | picket fence + dashed meadow edge + 🔒 sign | "More beds open with 🌱 Soil 2" |
 | Selected (segment, packet, place, tab) | ink outline + ✓ badge (segment, place) or raised sticker | `aria-checked` / `aria-selected` / `aria-current` |
-| Builder / research free | dashed slot chip | "🔨 Builder free" |
+| Builder free / busy (#44) | dashed chip + 💤 / solid chip + 🔨 + progress line | "Builder free" / "Well getting bigger · 29m left" (phone: "free" / "29m") |
 
 No separate colour-blind mode is needed (stretch goal stays parked).
 R2 check: [r2-colorblind-check.png](mockups/r2-colorblind-check.png). "Saving for" stays distinct by its
@@ -255,7 +255,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Yard place, selected** | primary-soft, 3px outline, ✓ badge top-left, paper halo | | | | |
 | **Knob card** | surface, `--outline`, lift-sm, name + `Lv N`, result "from → **to**", button right | | | ring on button | button disabled with reason |
 | **Knob card, in progress** | 3px primary edge, active-knob bg, `Lv 4 → 5`, progress bar, secondary button "📖 26m / studying" | | | | |
-| **Slot chip** (top bar) | surface, outline, lift-sm, 46h, title + "26m left", 4px progress line; tap opens Yard / Almanac | | press | ring | **Free:** dashed outline, primary-soft, "🔨 Builder free / Tap to raise a knob" |
+| **Slot chip** (top bar) | for the builder, see **Builder chip** below the seed card (#44, KC 2026-12-11). A research chip, when it comes, uses the same frame: surface, outline, lift-sm, title + "26m left", 4px progress line | | press | ring | **Free:** dashed outline, primary-soft |
 | **Currency item** (R2, replaces the resource pill) | no box: icon (`--icon-res`) + tabular number (`--text-num`) + a small muted word under it on desktop ("coins"); water shows `78 / 160` with the next batch as its word and a 4px fill line under the number; 52h tap target | surface-sunken tint | — | ring | **Not enough:** one pulse (`--dur-pulse`): warning-soft tint + nudge ring + warning number; reduced motion: no scale. **Tap:** a callout under it that explains the currency |
 | **Callout** (R2) | ink (toast) card, white 16/800 + 14/700 sunken subline, radius 14, pointer toward the target, optional accent shortcut button ("Almanac ›"); one at a time; stays until the next tap anywhere, or `--dur-callout` 6s (title only) / `--dur-callout-long` 9s (with a subline or a shortcut button), paused while hovered or while its button has focus (§6 "How long messages stay"); `role="status"` reads the reason; the target keeps focus | | | | |
 | **Packet, short** (R2 "saving for"; D36, 2026-12-11) | unlocked but can't plant from the tray: **short on coins** = dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) under the price filling as you save. **Well too small** = the same dashed look without the coin line (replaces the grey `.dim`, which read as "can't tap"). **Short on water right now:** looks normal (water refills by itself; a tray flipping every minute is noise). **Selected + short:** primary-soft bg, **2px dashed ink** edge (`--outline` width and colour, dashed), the usual 4px primary-soft halo + `--lift-sm`, price stays warning, coin line stays | | tap **selects it** like any seed (no shake, no callout, no pulse; the seed card says what's short). The nudge stays on the plot tap | ring | no `aria-disabled` (it's a normal pick now); `aria-label` adds the shortfall: "Turnip, 12 coins, need 3 more coins" / "Pumpkin, 40 coins, well too small" |
@@ -309,6 +309,69 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
   | Well too small | `Well holds 160 · make it bigger at the Well` | "Short: your well holds 160; make it bigger at the Well." |
   A seed you own is never short on coins, but can still be short on water. No `aria-live` on the card: the
   pick is announced by the packet's label, and a ticking time must not re-announce.
+
+**Builder chip** (#44, KC 2026-12-11; [proposal](2026-12-11-builder-visibility.md); mockups
+[phone](mockups/builder-chip-phone.png) · [desktop](mockups/builder-chip-desktop.png) · [page](mockups/builder-chip.html)).
+The one builder as a little person: **asleep when free, hammering when busy**. 👷 is a placeholder in a fixed
+sprite slot; a real sprite (and who they are) comes later without moving anything. Pronoun: they.
+Replaces the builder half of the old Slot chip row.
+- **Where:** 760px and up: in the top bar, right after the currencies (gap `--space-7`; wraps with the bar).
+  Phone (<760px): a **tag hanging from the top bar's ledge** at the right (`right: var(--space-4)`), part of
+  the sticky bar. The scene gets `--builder-tag-clear` (12px) more top padding, so at rest the tag hangs over
+  grass and the bed's rim, never a tile.
+- **Anatomy, 760px+:** a button, min height `--control-h-primary` (52), padding 0 `--space-6` `--space-2`
+  `--space-3`, gap `--space-4`, `--radius-sticker`, max width 260px (the title ellipsizes). Sprite slot
+  `--icon-builder` (40, glyph 32) with a badge glyph `--icon-builder-badge` (18) on its corner, then the title
+  (`--text-md` 800) over the subline (`--text-sm` 700, text-muted, tabular numbers). Busy adds a 4px progress
+  line along the bottom edge (track `--color-border`, fill `--color-primary`).
+- **Anatomy, phone tag:** a button `--builder-tag-h` (34px) tall, its top flush under the bar's ink line (no
+  top border; radius 0 0 `--radius-sticker` `--radius-sticker`), padding 0 `--space-4` 0 `--space-3`, gap
+  `--space-2`; sprite slot 24 (glyph 20), badge 13; one word or a time, `--text-sm` 800 tabular. Its **hit area
+  is 44px tall** (an invisible extension down into the bed's rim, never over a tile). Busy adds a 3px progress
+  line inside the bottom edge (inset 6px). Known cost: once you scroll, the tag can sit over the top-right
+  corner of the tile row under the bar; it moves off as you keep scrolling. If that bothers in play, the
+  fallback is a 44px icon-only button inside the bar.
+- **States:**
+
+  | | Look | Sprite | Desktop words | Phone words |
+  |---|---|---|---|---|
+  | **Free** | primary-soft, **dashed** 2px ink edge, no lift | 👷 + 💤 badge top-right (6px out), still | **Builder free** / Tap to see what to build | **free** |
+  | **Busy** | surface, solid 2px ink edge, `--lift-sm`, progress line | 👷 + 🔨 badge bottom-right; hammer taps (below) | what they're doing / **29m left** | **29m** |
+  | Hover (pointer) | free: surface-sunken tint; busy: the taps replay while hovered | | | |
+  | Pressed | sticker press (§4) | | | |
+  | Focus | `--focus-ring`; busy: the taps replay while focused | | | |
+
+  Busy titles: well **"Well getting bigger"** · plot **"Clearing a plot"** · hive **"Building the hive"**. The
+  time uses the shared `formatDuration` ("29m", "3h 12m"). Free vs busy never relies on colour or motion: the
+  words, the dashed vs solid edge and 💤 vs 🔨 each carry it. Contrast: text 12.3:1 and muted 5.2:1 on
+  primary-soft; 14.6:1 / 6.2:1 on surface; progress fill on its track 3.8:1 (UI shape).
+- **Tap:** busy: opens the place being built (well → Well, hive → Hive) exactly as its rail entry does
+  (desktop: the panel; phone: set the place and scroll its panel into view), focus to the panel title.
+  Clearing a plot: scroll that plot into view and focus it (no popover). Free: opens the Hive if it's ready
+  to build, else the Well. Starting a build stays 2 taps (chip, then the place's Build/Raise button; §8).
+  No other tap changes.
+- **Screen readers:** the sprite and badge are `aria-hidden`; the button's label is the sentence: "Builder
+  free. Open what you can build." / "Builder busy: Well getting bigger, 29m left." No `aria-live` (the time ticks).
+- **Motion, "hammer taps":** one tap = `--dur-builder-tap` (1.2s). The 🔨 badge rotates about its handle end
+  (`transform-origin: 85% 85%`): 0 → `--builder-tap-windup` (30deg) at 45%, ease-in-out → `--builder-tap-strike`
+  (−15deg) at 60% (the strike) → −4deg at 75% → 0 at 100%. At the strike the 👷 dips `--builder-tap-dip` (2px):
+  55% → 62%, back by 80%. It plays **`--builder-taps` (4) times = 4.8s** whenever the busy badge mounts (a
+  build starts; the page opens while busy), then rests on the 0deg frame; it loops only while the chip is
+  hovered or focused. Free is always still (nothing moves when nothing needs you). Why not loop for the
+  whole build: builds last minutes to hours, WCAG 2.2.2 (level A) needs a pause control for anything that
+  moves by itself for more than 5s, and a constant loop would compete with the ready bob.
+  **Reduced motion:** no animation; busy shows the rest frame (the words and the line carry it). The free ↔
+  busy swap is instant (no transition) in both modes.
+- **Tokens** (to add to `src/theme.css` with the build; phone values first, the 760px+ block overrides):
+  `--icon-builder` 24px / **40px** ≥760 · `--icon-builder-glyph` 20px / **32px** · `--icon-builder-badge` 13px /
+  **18px** · `--builder-tag-h` 34px · `--builder-tag-clear` 12px · `--dur-builder-tap` 1.2s · `--builder-taps` 4 ·
+  `--builder-tap-windup` 30deg · `--builder-tap-strike` −15deg (`-15deg`) · `--builder-tap-dip` 2px. Colours,
+  borders, lift and focus reuse existing tokens. The exact CSS is in the [mockup page](mockups/builder-chip.html).
+- **Code shape (developer's call):** one small component in `src/ui/header/`, fed by the existing
+  `builderFreeInMs` plus what's building (`wellStatus` / `plotBuildStatus` / `hiveStatus`). The animation is
+  CSS only (`animation-iteration-count: var(--builder-taps)`, `infinite` under `:hover` / `:focus-visible`).
+  Optional later: replay the 4 taps when the tab becomes visible again (re-key the badge on `visibilitychange`).
+- **Not now (Stretch):** the walking builder, a real sprite, a name or face, a "done" moment.
 
 **Line seeds:** being built (2026-12-10); their UI is documented here once built. `[PLACEHOLDER: line seeds UI]`
 
@@ -366,7 +429,8 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Well (place) | 🪣 | "well" |
 | Beds (place) | 🌱 | "beds" |
 | Hive (place) / bees | 🐝 | "hive" |
-| Builder | 🔨 | "builder" |
+| Builder (build slot, buttons) | 🔨 | "builder" |
+| Builder chip: the builder (placeholder until a sprite) / free / working | 👷 / 💤 / 🔨 | none: the chip's label says it ("Builder free…" / "Builder busy: …") |
 | Locked | 🔒 | "locked" |
 | Ready | ✓ (text) | "ready" |
 | Undo | ↩ (text) | "undo" |
@@ -415,6 +479,8 @@ will replace emoji one row of this table at a time.
 | Currency pulse (R2) | `--dur-pulse` 1.2s, once | `--ease-out` | ring shows, no scale |
 | Callout in (R2) | 160ms fade + 4px | `--ease-out` | fade only; stays `--dur-callout` 6s / `--dur-callout-long` 9s |
 | Requirement target glow (R2 #16) | `--dur-pulse` 1.2s, once | ease-out | outline shows, no fade |
+| Builder hammer taps (#44) | `--dur-builder-tap` 1.2s × `--builder-taps` 4 (4.8s) when a build starts or the page opens; loops only while hovered/focused | ease-in-out | none: the still rest frame |
+| Builder free (#44) | still; 💤 doesn't move | — | same |
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
 `--dur-pop` 450ms · `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
@@ -438,8 +504,9 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 
 ## 7. Layout
 **Phone (< 760px), mobile first; designed at 390×844.** Ground = grass on Garden and Yard; paper on Almanac and Shop.
-1. **Top bar** (sticky, every screen): 4 resource pills (water wider, fill line). On Garden also
-   2 slot chips (builder, research); tapping one opens its tab at the busy/last place.
+1. **Top bar** (sticky, every screen): 4 currency items (water wider, fill line), and the **Builder
+   chip** as a tag hanging from the bar's bottom-right ledge (§4 "Builder chip"; the scene sits 12px
+   lower for it). A research chip, if it comes, needs its own design pass (no room left in the bar).
 2. **Garden screen:** the wooden raised bed, always 4 columns, sits under the top bar; locked
    land is a fenced meadow with one signpost (the whole sign is a 44px+ link to the Almanac).
    Herb pots on bed corners. When the field outgrows the screen, the scene scrolls; the dock stays.
@@ -471,7 +538,11 @@ scene column is sticky; it never outgrows the window because the tile shrinks in
 `--plot: clamp(112px, min((100dvh - 440px) / var(--plot-rows), (100vw - 712px) / 4), 150px)`, plant slot
 `calc(var(--plot) * .53)`. A 4th bed row means `--plot-rows: 4`, never an overflowing scene.
 Kind chips and seed packets **wrap** (no sideways scrolling anywhere).
-**Tablet (760–1199px):** phone layout, max content width 600px, centred on grass.
+**Tablet (760–1199px):** phone layout, max content width 600px, centred on grass; the Builder chip sits
+in the top bar after the currencies, as on desktop.
+**Desktop: B "seeds become a place" (KC, 2026-12-11, #42)** will replace the dock under the bed on
+≥1200px. Its spec lands here once KC confirms the softening list in
+[desktop-fit](2026-12-11-desktop-fit.md) ("KC picked B").
 
 ## 8. Tap counts (check-in)
 Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one upgrade.
@@ -490,4 +561,7 @@ go to seed, shop, other places' knobs, other seed kinds.
 - **Dark mode:** swap values under `[data-theme=dark]`; names are semantic. The ink outline
   becomes a light line (`--color-outline` is its own token for that reason).
 - **Colour-blind mode:** not needed (see §1); revisit if testing says otherwise.
+- **Walking builder** (#44, "eventually, possibly", KC 2026-12-11): the builder walks from the chip
+  to the job and back. Storyboard in [builder-visibility](2026-12-11-builder-visibility.md). Waits on
+  who the builder is and real art.
 - **Sound:** soft pop on harvest, wooden "tock" on sticker press, water trickle on batch; off by default, one toggle.

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder chip: sleeping / working (#44, 2026-12-11)</title>
+<!-- Static mockup, not game code. Tokens come straight from src/theme.css.
+     Spec: design/ui/style-guide.md "Builder chip"; question: design/ui/2026-12-11-builder-visibility.md -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+/* Proposed tokens (style guide "Builder chip"); they move to src/theme.css when the developer builds it. */
+:root { --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 13px;
+  --builder-tag-h: 34px; --builder-tag-clear: 12px;
+  --dur-builder-tap: 1.2s; --builder-taps: 4; --builder-tap-windup: 30deg; --builder-tap-strike: -15deg; --builder-tap-dip: 2px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); }
+.page { padding: 16px 14px 40px; display: grid; gap: 22px; }
+h1 { font-family: var(--font-display); font-size: var(--text-xl); margin: 0; }
+h2 { font-family: var(--font-display); font-size: var(--text-lg); margin: 0 0 6px; }
+.lede, .cap { margin: 0; color: var(--color-text-muted); font-weight: 700; font-size: var(--text-sm); }
+.cap { margin-top: 6px; }
+
+/* ---------- The chip (as specced) ---------- */
+.builder { position: relative; display: inline-flex; align-items: center; gap: var(--space-4);
+  min-height: var(--control-h-primary); padding: 0 var(--space-6) var(--space-2) var(--space-3);
+  border: var(--outline); border-radius: var(--radius-sticker); background: var(--color-surface); box-shadow: var(--lift-sm);
+  font: inherit; color: var(--color-text); text-align: left; white-space: nowrap; overflow: hidden; max-width: 260px; cursor: pointer; }
+.builder.free { border-style: dashed; background: var(--color-primary-soft); box-shadow: none; }
+.builder:focus-visible, .builder.focus { outline: none; box-shadow: var(--focus-ring); }
+.builder:active { transform: translateY(var(--press-depth)); box-shadow: none; }
+.who { position: relative; flex: none; width: var(--icon-builder); height: var(--icon-builder);
+  display: grid; place-items: center; font-size: var(--icon-builder-glyph); line-height: 1; }
+.badge { position: absolute; font-size: var(--icon-builder-badge); line-height: 1; }
+.badge.zz { top: -2px; right: -6px; }
+.badge.tool { bottom: -1px; right: -7px; transform-origin: 85% 85%; }
+.words { display: flex; flex-direction: column; min-width: 0; }
+.words b { font-size: var(--text-md); font-weight: 800; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; }
+.words small { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: 1.2; font-variant-numeric: var(--font-num); }
+.line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--color-border); }
+.line i { display: block; height: 100%; background: var(--color-primary); }
+
+/* The working burst: 4 hammer taps (4.8s), on mount and while hovered/focused. */
+@keyframes builder-tap {
+  0%   { transform: rotate(0deg); }
+  45%  { transform: rotate(var(--builder-tap-windup)); }
+  60%  { transform: rotate(var(--builder-tap-strike)); }
+  75%  { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes builder-dip {
+  0%, 55% { transform: translateY(0); }
+  62%     { transform: translateY(var(--builder-tap-dip)); }
+  80%, 100% { transform: translateY(0); }
+}
+.busy .badge.tool { animation: builder-tap var(--dur-builder-tap) ease-in-out var(--builder-taps); }
+.busy .who .body { display: inline-block; animation: builder-dip var(--dur-builder-tap) ease-out var(--builder-taps); }
+.busy:hover .badge.tool, .busy:focus-visible .badge.tool { animation-iteration-count: infinite; }
+.busy:hover .who .body, .busy:focus-visible .who .body { animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .busy .badge.tool, .busy .who .body { animation: none !important; }
+}
+/* Frozen frames for the board */
+.f-windup .badge.tool { animation: none; transform: rotate(var(--builder-tap-windup)); }
+.f-strike .badge.tool { animation: none; transform: rotate(var(--builder-tap-strike)); }
+.f-strike .who .body { animation: none; transform: translateY(var(--builder-tap-dip)); }
+.f-rest .badge.tool, .f-rest .who .body { animation: none; }
+
+/* ---------- Mini top bar (desktop) ---------- */
+.bar { display: flex; align-items: center; gap: var(--space-7); padding: var(--space-5) var(--space-7);
+  background: var(--color-surface); border: var(--outline); border-radius: var(--radius-md); flex-wrap: wrap; }
+.bar .name { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; }
+.res { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: var(--text-num); font-variant-numeric: tabular-nums; }
+.res small { font-size: var(--text-sm); color: var(--color-text-muted); }
+.frames { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.tag-cap { font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 4px; }
+
+/* ---------- Phone: the hanging tag ---------- */
+.phone { width: 390px; border: 1px solid var(--color-border); background: var(--color-grass); overflow: hidden; border-radius: 18px; }
+.pbar { position: relative; display: flex; justify-content: space-between; padding: var(--space-2) var(--space-3);
+  background: var(--color-surface); border-bottom: var(--outline); }
+.pbar .res { font-size: var(--text-lg); padding: 0 var(--space-4); min-height: var(--control-h); }
+.pbar .res small { font-size: var(--text-sm); }
+.hang { position: absolute; right: var(--space-4); top: 100%; height: var(--builder-tag-h);
+  display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4) 0 var(--space-3);
+  border: var(--outline); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker);
+  background: var(--color-surface); box-shadow: var(--lift-sm); font: 800 var(--text-sm)/1 var(--font-ui); font-variant-numeric: var(--font-num); color: var(--color-text); }
+.hang::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44px; } /* 44px hit area, reaching into the bed frame, never a tile */
+.hang.free { background: var(--color-primary-soft); border-style: dashed; border-top: none; box-shadow: none; }
+.hang .who { width: var(--icon-builder); height: var(--icon-builder); }
+.hang .line { height: 3px; left: 6px; right: 6px; bottom: 2px; border-radius: 2px; }
+.pscene { padding: calc(var(--pad-scene) + var(--builder-tag-clear)) var(--pad-scene) 10px; }
+.bed { background: var(--color-wood); border: var(--outline); border-radius: var(--radius-bed); padding: var(--pad-bed);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-plot); }
+.tile { height: 100px; background: var(--color-soil); border: var(--border-plot); border-radius: var(--radius-md); box-shadow: var(--shadow-plot);
+  display: grid; place-items: center; font-size: 40px; position: relative; }
+.tile.ready { outline: 3px solid var(--color-accent); }
+.tile .pill { position: absolute; top: -9px; right: -4px; font: 800 var(--text-xs)/1 var(--font-ui); background: var(--color-accent); border: 1.5px solid var(--color-outline); border-radius: 999px; padding: 3px 6px; }
+.tile.clearing { background: var(--color-soil-empty); font-size: 30px; }
+.phones { display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* ---------- Emoji check ---------- */
+.emoji { display: flex; gap: 10px; flex-wrap: wrap; }
+.emoji span { display: grid; justify-items: center; gap: 2px; padding: 6px 8px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 10px; font-size: 34px; }
+.emoji small { font-size: 11px; font-weight: 800; color: var(--color-text-muted); }
+
+@media (min-width: 760px) {
+  :root { --icon-builder: 40px; --icon-builder-glyph: 32px; --icon-builder-badge: 18px; }
+  .page { padding: 24px; }
+  .phone .who { --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 13px; }
+  .phone .hang .who { width: 24px; height: 24px; font-size: 20px; }
+  .phone .hang .badge { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <h1>Builder chip: asleep when free, hammering when busy</h1>
+    <p class="lede">#44, KC 2026-12-11. Placeholder builder 👷 in a fixed sprite slot (real sprite later; who they are is undecided). Live page: hover a busy chip to watch the taps.</p>
+  </div>
+
+  <section>
+    <h2>Desktop / tablet (760px+): in the top bar, after the currencies</h2>
+    <div class="bar">
+      <span class="name">Pip's Patch</span>
+      <span class="res">💧 118<small>/ 200</small></span><span class="res">🪙 146</span><span class="res">🍯 3</span><span class="res">📖 4</span>
+      <button class="builder free" aria-label="Builder free. Open what you can build.">
+        <span class="who" aria-hidden="true"><span class="body">👷</span><span class="badge zz">💤</span></span>
+        <span class="words"><b>Builder free</b><small>Tap to see what to build</small></span>
+      </button>
+    </div>
+    <p class="cap">Free: dashed ink edge, primary-soft, no lift, 💤 badge, still.</p>
+    <div class="bar" style="margin-top:12px">
+      <span class="name">Pip's Patch</span>
+      <span class="res">💧 118<small>/ 200</small></span><span class="res">🪙 146</span><span class="res">🍯 3</span><span class="res">📖 4</span>
+      <button class="builder busy" aria-label="Builder busy: Well getting bigger, 29m left.">
+        <span class="who" aria-hidden="true"><span class="body">👷</span><span class="badge tool">🔨</span></span>
+        <span class="words"><b>Well getting bigger</b><small>29m left</small></span>
+        <span class="line" aria-hidden="true"><i style="width:38%"></i></span>
+      </button>
+    </div>
+    <p class="cap">Busy: solid edge, surface, lift-sm, 🔨 badge, what they're doing + time, 4px progress line.</p>
+  </section>
+
+  <section>
+    <h2>The tap (one cycle 1.2s; 4 taps when the build starts or the page opens, then still)</h2>
+    <div class="frames">
+      <div><p class="tag-cap">rest 0%</p>
+        <button class="builder busy f-rest"><span class="who"><span class="body">👷</span><span class="badge tool">🔨</span></span><span class="words"><b>Clearing a plot</b><small>3h 12m left</small></span><span class="line"><i style="width:20%"></i></span></button></div>
+      <div><p class="tag-cap">wind-up 45%</p>
+        <button class="builder busy f-windup"><span class="who"><span class="body">👷</span><span class="badge tool">🔨</span></span><span class="words"><b>Clearing a plot</b><small>3h 12m left</small></span><span class="line"><i style="width:20%"></i></span></button></div>
+      <div><p class="tag-cap">strike 60% (+2px dip)</p>
+        <button class="builder busy f-strike"><span class="who"><span class="body">👷</span><span class="badge tool">🔨</span></span><span class="words"><b>Clearing a plot</b><small>3h 12m left</small></span><span class="line"><i style="width:20%"></i></span></button></div>
+      <div><p class="tag-cap">focus</p>
+        <button class="builder busy f-rest focus"><span class="who"><span class="body">👷</span><span class="badge tool">🔨</span></span><span class="words"><b>Building the hive</b><small>12m left</small></span><span class="line"><i style="width:70%"></i></span></button></div>
+    </div>
+    <p class="cap">Reduced motion: always the rest frame. Hover or keyboard focus replays the taps for as long as you stay.</p>
+  </section>
+
+  <section>
+    <h2>Phone (&lt; 760px): a tag hanging from the top bar's ledge</h2>
+    <div class="phones">
+      <div class="phone">
+        <div class="pbar">
+          <span class="res">💧 118<small>/200</small></span><span class="res">🪙 146</span><span class="res">🍯 3</span><span class="res">📖 4</span>
+          <button class="hang free" aria-label="Builder free. Open what you can build.">
+            <span class="who" aria-hidden="true"><span class="body">👷</span><span class="badge zz">💤</span></span>free
+          </button>
+        </div>
+        <div class="pscene"><div class="bed">
+          <div class="tile">🌱</div><div class="tile ready"><span class="pill">✓ Ready</span>🥕</div><div class="tile">🌿</div><div class="tile">🌱</div>
+          <div class="tile">🌿</div><div class="tile">🌱</div><div class="tile">🌱</div><div class="tile">🌿</div>
+        </div></div>
+      </div>
+      <div class="phone">
+        <div class="pbar">
+          <span class="res">💧 118<small>/200</small></span><span class="res">🪙 146</span><span class="res">🍯 3</span><span class="res">📖 4</span>
+          <button class="hang busy" aria-label="Builder busy: Well getting bigger, 29m left.">
+            <span class="who" aria-hidden="true"><span class="body">👷</span><span class="badge tool">🔨</span></span>29m
+            <span class="line" aria-hidden="true"><i style="width:38%"></i></span>
+          </button>
+        </div>
+        <div class="pscene"><div class="bed">
+          <div class="tile">🌱</div><div class="tile ready"><span class="pill">✓ Ready</span>🥕</div><div class="tile">🌿</div><div class="tile clearing">🪨</div>
+          <div class="tile">🌿</div><div class="tile">🌱</div><div class="tile">🌱</div><div class="tile">🌿</div>
+        </div></div>
+      </div>
+    </div>
+    <p class="cap">The tag is 34px tall; its 44px hit area reaches into the bed's wooden rim, never a tile. The bed sits 12px lower to make room.</p>
+  </section>
+
+  <section>
+    <h2>Emoji render check</h2>
+    <div class="emoji">
+      <span>👷<small>U6 · pick</small></span><span>💤<small>U6 · pick</small></span><span>🔨<small>U6 · pick</small></span>
+      <span>😴<small>U6.1</small></span><span>🪓<small>U12</small></span><span>🪚<small>U13</small></span><span>⚒️<small>U4.1</small></span>
+      <span>🧑‍🌾<small>U12.1 ZWJ</small></span>
+    </div>
+  </section>
+</div>
+</body>
+</html>
