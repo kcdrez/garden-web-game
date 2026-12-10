@@ -1,0 +1,21 @@
+:root { --color-pebble: #C8B9A3; }
+.plot.locked.clear { --pebble: calc(var(--icon-plot) * .1);
+  border: 2px dashed var(--color-soil-dark); box-shadow: var(--shadow-plot);
+  background:
+    radial-gradient(ellipse calc(var(--pebble) * 1.2) calc(var(--pebble) * 0.90) at 16% 18%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1.2) calc(var(--pebble) * 0.90) at 16% calc(18% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.8) calc(var(--pebble) * 0.60) at 84% 14%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.8) calc(var(--pebble) * 0.60) at 84% calc(14% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1) calc(var(--pebble) * 0.75) at 78% 52%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1) calc(var(--pebble) * 0.75) at 78% calc(52% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.7) calc(var(--pebble) * 0.52) at 22% 58%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.7) calc(var(--pebble) * 0.52) at 22% calc(58% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.8) calc(var(--pebble) * 0.60) at 40% 8%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.8) calc(var(--pebble) * 0.60) at 40% calc(8% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.6) calc(var(--pebble) * 0.45) at 62% 30%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.6) calc(var(--pebble) * 0.45) at 62% calc(30% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.5) calc(var(--pebble) * 0.38) at 90% 36%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.5) calc(var(--pebble) * 0.38) at 90% calc(36% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    var(--color-soil-empty);
+}
+button.plot.locked.clear:hover:not(:disabled) { background-color: var(--color-soil-empty); filter: brightness(1.05); }

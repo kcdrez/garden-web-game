@@ -1,0 +1,18 @@
+:root { --color-pebble: #C8B9A3; }
+.plot.locked.clear { --pebble: calc(var(--icon-plot) * .1);
+  border: 2px dashed var(--color-soil-dark); box-shadow: var(--shadow-plot);
+  background:
+    radial-gradient(ellipse calc(var(--pebble) * 1.2) calc(var(--pebble) * 0.90) at 30% 52%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1.2) calc(var(--pebble) * 0.90) at 30% calc(52% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.9) calc(var(--pebble) * 0.68) at 70% 54%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.9) calc(var(--pebble) * 0.68) at 70% calc(54% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.6) calc(var(--pebble) * 0.45) at 38% 58%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.6) calc(var(--pebble) * 0.45) at 38% calc(58% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.6) calc(var(--pebble) * 0.45) at 63% 60%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 0.6) calc(var(--pebble) * 0.45) at 63% calc(60% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1) calc(var(--pebble) * 0.75) at 50% 61%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1) calc(var(--pebble) * 0.75) at 50% calc(61% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse 36% 22% at 50% 52%, var(--color-soil) 95%, transparent),
+    var(--color-soil-empty);
+}
+button.plot.locked.clear:hover:not(:disabled) { background-color: var(--color-soil-empty); filter: brightness(1.05); }

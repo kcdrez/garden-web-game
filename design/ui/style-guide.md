@@ -87,6 +87,7 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 | `--color-soil` | `#7A4E2E` | Planted plot tile |
 | `--color-soil-dark` | `#4A2E19` | Plot edge, skipped-plot hatch |
 | `--color-soil-empty` | `#8F5F39` | Furrow stripes on an empty plot |
+| `--color-pebble` | `#C8B9A3` | Pebbles on a rocky (🪨) plot, which is untilled `--color-soil-empty` (#164 / D110; look pending KC, [batch 17](2026-12-10-batch17-packet-rocks.md)). Decoration only (2.8:1 on soil) |
 | `--color-text-on-soil` | `#FFF4E2` | Text on plot tiles |
 | `--color-water` | `#2E6A9E` | Water text |
 | `--color-water-fill` | `#3A74AA` | Water bars (well, resource pill) |
@@ -290,6 +291,13 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
 - **Meadow field (D81), phone / ≥1200px:** `--meadow-mound-w` 78 / 96 · `--meadow-mound-h` 18 / 20 · `--meadow-sky-h`
   56 / 68 · `--meadow-hill-h` 22 / 26 · `--meadow-clearing-h` 46 / 52 (§4 "Meadow field"; `--meadow-stagger` retired by D100).
   `--mother-w/h` and `--icon-face` were retired on 2026-12-10 (the field is built).
+- **Pairing and the hatch (test 2, D104/D105; [spec](2026-12-10-hatch.md), options pending KC), phone / ≥1200px:**
+  `--meadow-clearing-busy-h` 112 / 132 (the clearing while it holds a seed or seedling) · `--hatch-seed` 40 / 48 (the
+  closed seed) · `--lean-pair` 6deg (a pairing plant leans toward the clearing) · `--packet-parent` 20px (a seedling
+  packet's parent faces) · `--family-link-near` 4px (the seedling card's line to the parent it takes after) ·
+  `--two-tone-mix` 40% (a hybrid's pale second tone: its own colour mixed into `--color-surface`).
+- **Keep mark drawn (#165, two looks pending KC, question #60):** `--keep-stamp` 30px (A: rose corner) · `--keep-heart`
+  22px (B: the heart as a seal on the packet's top edge; recommended). [Batch 17](2026-12-10-batch17-packet-rocks.md).
 - **Nudge (R2):** `--nudge-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning)`: paper gap like the
   focus ring, amber-brown instead of blue, always with a callout, so the two never mix up.
 - **Raw values still in `src/style.css`** (open, 2026-12-10; not tokens yet): grass dots `rgb(255 255 255 / .22)`
@@ -632,6 +640,21 @@ warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows
 - **10 plants on a phone:** 4 rows (3+3+3+1), field 334×844; the page scrolls; nothing shrinks with the count.
 - **Reskin:** five pieces (sky band, dot flower, mound, sleep disc, clearing), each one background or image.
 
+**Pairing and the hatch (test 2, D104/D105).** Full spec, CSS and mockups: [2026-12-10-hatch.md](2026-12-10-hatch.md)
+(options pending KC: faces in the clearing, the seed opens, two-tone "Dipped"). In short:
+- **`💐 Pair`** (a rooted plant's details, below the gift box): secondary wide, rose edge and rose lift, subline
+  `Both skip a gift · 1m`; disabled says why in the subline. The partner picker reuses Who rests instead?
+  (`Pair Pip with`, faces with `Makes a hybrid` / `Makes a radish`, Cancel).
+- **Pairing spot:** 💐 on a rose `--mark` disc top-left, sprite leans `--lean-pair` toward the middle, word stays
+  `Awake`, chip `💐 40s` (friend-soft, solid rose edge, rose progress line); a ripe gift keeps its ripe chip.
+- **The clearing, busy** (a button): 86% × `--meadow-clearing-busy-h`, parent face · closed seed (or seedling) · parent
+  face; `Opens in 40s` chip, then the seedling's `Pip × Moss` pill and a `New` pill until first opened.
+- **Seedling card:** friend head `Pip × Moss`, kind line `Generous hybrid · Seedling`, the family row (solid 4px line to
+  the parent it takes after, 2px dashed to the other; both solid for `A bit of both`) and the words, `Take the seedling`
+  (disabled `Your seeds are full` · `Plant one to make room`).
+- **Seedling packet:** surface, rose edge, its art on a small soil mound, the two parents' faces in the price slot, keep mark.
+- **Two-tone (every hybrid, every size):** the body's lower part in the pale tone below a wavy line ("Dipped").
+
 **Confirmations:** none for undoable actions (harvest, plant, buy, return seed): toast with
 **Undo** for 4s. Let it stay, Graduate and dig up act at once with an **Undo toast** (D31/#28,
 2026-12-09; replaces the inline two-step for dig up). Reset is the only **AlertDialog**.
@@ -742,6 +765,10 @@ is Stretch, not a substitute.
 | Gift ripening / paused | 🎁 / ⏸ (on a kept-plant tile: 🎁 in the top-right corner mark with its progress ring, #138) | "gift ripening" / "gift paused" (the tile mark keeps the chip's label) |
 | Awake / napping / resting (D78) | ☀️ / 😴 / 🌙, beside a word all three on a `--mark-inline` disc (day / nap / dusk; #141); on a Meadow spot only 😴 / 🌙 (§4 "Meadow field") | "awake" / "napping" / "resting"; `aria-hidden` wherever the word is shown |
 | Can be kept (a seed packet's mark and the seed card's line; #137) | 💛 on a rose disc | none on the packet (`aria-hidden`; the packet label says ", can be kept"); the card line's words say it |
+| Pair (a rooted plant's button, the pair chip, the pairing disc and toast; test 2) | 💐 (not 🌸: that's the Flowers kind tab) | `aria-hidden`; the words say "pair" / "pairing with Moss" |
+| Closed seed / opened shell (the clearing, the seed card) | drawn (wood shell, dashed seam), no emoji | the clearing's label: "Pip and Moss's seed, opens in 40s" / "Pip and Moss's seedling, new" |
+| A pair's seedling (toast, Plant row, the rail chip `🌱 Seedling`) | 🌱 | "seedling" (shares 🌱 with Seeds: both are seeds-family) |
+| Hybrid | its two-tone art, no emoji `[PLACEHOLDER: name]` | "hybrid" |
 | Water (a kept plant, Care box; D50) | 💧 | "water"; the tile's petal-shaped mark: "watered" / "not watered" |
 | Voice bubble (D50) | none: the tail and quotes are the "icon" | "{name} says: …" |
 | Cups | filled / dashed cup | "N of M awake" |
@@ -789,13 +816,15 @@ will replace emoji one row of this table at a time.
 | Bee flies to the first bloom (D65) | `--dur-bee` 1.4s, from 48px right / 40px up on a gentle S (0% `translate(48px,-40px) rotate(6deg)`, 40% `translate(20px,-30px) rotate(-6deg)`, 70% `translate(6px,-8px) rotate(4deg)`, 100% rest at −14deg), fades in over 300ms; only when the plot turns ready on screen, else already resting; then still | `--ease-out` | 200ms fade at its rest spot |
 | Bee leaves (Hive built) | 400ms fade + 8px rise, next time the garden shows | `--ease-out` | gone at once |
 | Hive rail entry opens (tutorial) | 3px accent glow, fading over the last 400ms of `--dur-pulse`, once, first time on screen | `--ease-out` | glow shows 1.2s, no fade |
+| The hatch, live (test 2; the seed opens while the clearing is on screen) | `--dur-hatch` 1.6s, once: wobble 0–400ms, shell splits 400–700ms, seedling rises .4 → 1 500–950ms, six dot flowers bloom 800–1260ms (40ms apart), clearing glows 880–1680ms, parents hop 5px, `New` pops in; then still ([spec](2026-12-10-hatch.md) §3) | ease-in-out / `--ease-out` / `--ease-bounce` | the opened clearing fades in over `--dur-base`; nothing else moves |
+| The hatch, come-back (first time the unseen seedling comes into view) | flowers bloom + the glow, ~800ms, once | `--ease-bounce` / `--ease-out` | nothing moves |
 
 Voice rules: nothing in the voice loops or repeats; a line never moves after it has arrived; no input waits
 on the second beat (you can tap anything in the details at once). If the details close before beat 2, beat 2
 is simply there next time (no animation). Closing and reopening never replays an animation.
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
-`--dur-pop` 450ms · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
+`--dur-pop` 450ms · `--dur-hatch` 1.6s (the hatch, test 2) · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
 flight to the first bloom, tutorial) ·
 `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
 
@@ -908,6 +937,7 @@ pick whatever place is open); changing seed while a place is open is +1 (the See
 there: the tray and seed card while a place is open; the Seeds status line keeps the pick in view.
 Meadow → take line seeds → plant: 2 (the take picks her line; pending the game designer).
 **Meadow (D81):** collect a gift = 3 from another place (rail Meadow, the spot, Collect), 2 if the Meadow is open · wake or rest = 3 / 2 the same way. Hidden to get there: the awake badge and the second 💧 on every plant (the cups line counts them).
+**Pairing and the hatch (test 2):** pair = 3 (spot, `💐 Pair`, face; Undo, no confirm) · the wait = 0 · meet and take = 2 with the Meadow open (clearing, `Take the seedling`), 3 from elsewhere · plant it = 1 (the packet is already picked) · so meet → planted = 3. Hidden one tap away: the partner list, the family comparison (the card).
 **Pots (D52, D48):** pick a full herb = 2 (pot, Sell) · plant an empty pot = 1 with an herb picked, 2 without (the first tap picks and opens its details) · set a waiting pot down = 1 (＋) · make a pot = 2 on the Herbs tab, 3 elsewhere · move a pot = 3
 (pot, `🪴 Pick up pot`, ＋). Hidden one tap away: the ＋ corners while no pot waits (Herbs tab only), a pot's price.
 **Kept plants (D50):** keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`) · collect a gift = 2 · water = 2 ·
