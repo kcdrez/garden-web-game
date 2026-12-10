@@ -47,6 +47,10 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
 
 ## Stretch
+- **A `researcher` agent (KC, 2026-12-10: "add it to the todo list, don't build it").** One agent, two jobs, folding in the alpha brief's `player-insights` idea ([#71](open-questions.md)):
+  - **Outside: prior art.** On request, or as an optional step before the game designer proposes a new system. Searches the web (the game designer has no web tools, so its "Resembles / Different" notes are from memory) and writes a short note in `design/research/`: who already does this and how, what players say about it, what to borrow or avoid, and whether we're too close to an existing game. First candidates: the research tree, terrain zones (endgame idea #1).
+  - **Inside: players.** Starts with the alpha: owns the analytics event list, reads the data, triages written feedback into the backlog for the PM, compares real pacing with the simulator's. Before the alpha, maybe a short survey or interview script for the friends-and-family wave.
+  - Rules: reports facts with sources, never designs or decides; not a required step in every flow. Could trial the outside job once with a general agent before writing the agent file.
 - "Tell me when it's ready" (opt-in) during the tutorial pumpkin's 5 minutes. Needs web push. [Proposal](proposals/2026-12-09-first-session-choices.md)
 - Lettuce back with a job of its own (a D29 seed-track Relative or later stage). [D61](open-questions.md)
 - Speaking plants option B: they speak in the garden. KC has played A; whether it comes back (PM lean: next session, Meadow first) is [#57](open-questions.md). [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
