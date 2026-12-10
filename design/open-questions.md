@@ -1198,6 +1198,11 @@ batch (Next session); pots stay instant until #37 is decided.
   striped. The artist designs the look (#61). Rejected: gray (it reads as disabled, and a 🪨 plot is the cheapest,
   most tappable thing on an early bed); #95's green stripes (still grass). Closes with an after-screenshot KC has seen
   (D88: second report of the 🪨 look).
+- **D111: pairing is pollinating, and a bee does it (KC, 2026-12-10; test 2, D104).** KC: "pollinate good framing and
+  i like the bee" (after asking whether pairing read as plants having sex). The button is `🐝 Pollinate`, the picker
+  `Pollinate Pip with:`; a bee carries pollen between the two plants while the timer runs; no lean-in, no 💐. The
+  rest of the hatch spec (the seed opens in the clearing, the seedling card, Dipped two-tone) goes ahead as the
+  artist recommended. The verb lives in one constant.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1670,14 +1675,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     + name**: PM lean, both in a sentence (`the 🪨 rocky ones`), the icon alone on counts, tags and chips (`−25 🪙`),
     with an audit. Starts from the swept text (the copy sweep has just changed the wallet words, the water line and
     the box heads). One developer batch after KC decides; the Hive line's after-screenshot goes to KC (D88).
-60. **Decided (KC, 2026-12-10): look B, a drawn rose heart with an ink edge on the packet's top edge, everywhere.** **The 💛 keep mark on a seed packet: where and how it's drawn (PM, 2026-12-10, KC feedback #165), artist proposes,
+60. **Decided (KC, 2026-12-10, round 2): Q2, a small drawn heart inside the packet's top-left corner, everywhere. (Look B was built, then rejected by KC as too loud.)** **The 💛 keep mark on a seed packet: where and how it's drawn (PM, 2026-12-10, KC feedback #165), artist proposes,
     KC picks.** KC: "feels off center in the circle and … like its covering too much of the seed packet. Not sure
     smaller is the right solution though." The 💛 emoji doesn't centre in the 26px rose disc (`.keep-mark.packet`), and
     the disc overhangs the sprite's top-left. PM lean: off the sprite (the packet's edge as a small rose tab or seal, or
     the price row's free side) and a drawn heart (CSS or SVG) that centres. One mark for the packet, the seed card's
     inline disc (D103) and a keepable hybrid's seedling packet (D105). Two looks in the hatch spec's packet section
     (test 2 changes the packet), measured at 390 and 1440 on `Kept friend`.
-61. **Decided (KC, 2026-12-10): look A, untilled soil with pebbles scattered all over.** **The 🪨 plot's look (PM, 2026-12-10, KC feedback #164, D110), artist proposes, KC sees it.** Soil with rocks on
+61. **Decided (KC, 2026-12-10): look A, untilled soil with pebbles scattered all over; KC: make the centre rock larger.** **The 🪨 plot's look (PM, 2026-12-10, KC feedback #164, D110), artist proposes, KC sees it.** Soil with rocks on
     it, clearly part of the bed and clearly different from the fenced More land; one or two looks at 390 and 1440 on
     `After tutorial`, including a selected and a cleared-in-progress 🪨 tile. After the hatch spec; built after test 2
     merges (bed tile CSS). D88: KC sees the before and after.
