@@ -16,7 +16,7 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - **Meadow tweaks, design only** (KC's "needs some tweaking", D69; built before test 2):
   - Game designer, one pass: [#45](open-questions.md) a word for "drinking" (#123), [#46](open-questions.md) care as a real choice (#125; simulator if numbers), [#47](open-questions.md) the near-full pouch (#126).
   - Artist: [#49](open-questions.md) the Meadow's look (#120) with the 🌙 / 😴 contrast (#121). Mock first; PM scopes.
-- **D29 slice brief** (PM, now, design only; D42's wait ended with test 1). Then the game designer reconciles the seed track with line seeds, Let it stay and the tutorial. No Almanac v2 polish meanwhile. [D42](open-questions.md) · [D70](open-questions.md)
+- **D29 slice 1, design only** (brief written 2026-12-10, Draft). Game designer, after the #45–#47 pass: reconcile Go to seed with Let it stay and line seeds ([#50](open-questions.md)), the seeding cost, and when Go to seed opens after the tutorial; Boxes prices beside #38's R. Slice = sunflower → lavender, peas → clover, 📦 Boxes, Bees chapter as % knobs ([D75](open-questions.md)). No Almanac v2 polish meanwhile. [Brief](briefs/2026-12-10-d29-progression-slice.md) · [D70](open-questions.md)
 - **Test 2 refresh** (PM with the game designer, after the tweak pass): steps 7–8 against today's Meadow and pouch. Scope question for KC: [#48](open-questions.md) (PM lean: pairing and the hatch only). [Plan](plans/2026-12-09-bplus-playable-test.md)
 - #38 Coins meaningful past two weeks ([D53](open-questions.md)). Simulator's R1–R4 runs are uncommitted on main; check they finished, commit, then to KC. [Sim](sim/2026-12-09-midgame-coins.md)
 
@@ -28,7 +28,8 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
 - **Test 2 build** (steps 7–8 or 8 alone, per #48), after the Meadow tweaks are built. Developer. [Plan](plans/2026-12-09-bplus-playable-test.md)
 - #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
-- D29 slice build, after play test 2. Big; PM re-scopes it from the brief first. [D70](open-questions.md)
+- D29 slice 1 build, after play test 2 (it bumps the save). Medium; PM re-scopes it from the designer's proposal first. [Brief](briefs/2026-12-10-d29-progression-slice.md) · [D75](open-questions.md)
+- D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC plays slice 1. Big. [D75](open-questions.md)
 - #63 Where each kind's new seeds come from (one ghost per kind, its card links to the source). Blocked on D42/D29's sources. [#34](open-questions.md)
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
 
@@ -48,6 +49,7 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 ## Rejected
 - #60 Dig up a fruit plant (was Stretch): solved by S1 (d0dd4bc). After every pick a fruit waits for its drink, and tapping it then opens its details with Dig up (`WaitingDetails`). PM, KC can override.
 - #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
+- Replacing every Almanac chapter in D29 slice 1: it's D29's whole build, and Water lore → Slow spring would change the Meadow mothers' water. Bees corner only. See D75. PM, KC can override.
 - Patching Almanac v2 to drop Roomy hive and lavender before the D29 slice (#68): a rebuild of the same chapters on a guess. See D42. PM, KC can override.
 - #55 as written (refuse to select a seed when water is short): water refills by itself, so the refusal would be for a reason that goes away, and it hides the seed's info. Replaced by D36 (select it, show what's short). PM, KC can override.
 - #60's obvious fix (a ready fruit always opens its details): adds a tap to every pick for a rare action. See D38. PM, KC can override.

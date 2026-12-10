@@ -10,8 +10,11 @@ Everything is committed and pushed to `main` (except where noted below).
 The tutorial (D61–D66) is built (13620e7) and spot-checked with no must-fix (e0f0211); batch 12's #111–#114b
 and #113 are built (13620e7, a88efed, ab62e7f). The [plan](plans/2026-12-09-bplus-playable-test.md) is updated.
 - **What's next (D70):** build lane: easy wins and specced Now items → the Meadow tweaks (#120–#126) → test 2
-  (pairing and the hatch) → play test 2 → the D29 slice. Design lane, in parallel: the PM writes the D29 slice
-  brief now (design only). No Almanac v2 polish (D42).
+  (pairing and the hatch) → play test 2 → the D29 slice. Design lane, in parallel: the D29 slice
+  [brief](briefs/2026-12-10-d29-progression-slice.md) is written (Draft). Slice 1 = lavender and clover from Go
+  to seed, 📦 Boxes on the Hive, the Bees chapter as % knobs; Soil, Water and Herbs wait (D75, PM). The game
+  designer reconciles it after the #45–#47 pass (Go to seed vs Let it stay vs line seeds, #50; the seeding cost;
+  when Go to seed opens after the tutorial). Built after play test 2. No Almanac v2 polish (D42).
 - **The tester's first full pass runs now** on main (test 1 flow + tutorial); its bugs are triaged before test 2 starts.
 - **KC feedback batch 13 (#116–#126)**, triaged at the end of `design/ui/2026-12-09-kc-feedback-l3.md`. New:
   D71 (no not-allowed cursor), D72 (a hive harvest doesn't open the Hive; the rail entry shows the arrival),
@@ -907,6 +910,17 @@ batch (Next session); pots stay instant until #37 is decided.
   opens the new friend's details, and after Undo the same popover shows the ready crop's choices, which is where
   the player pressed Let it stay. Every other undoable action closes its details first, so nothing opens.
   Rejected: closing the details on Undo (you'd tap the plot again to make the choice you were already making).
+- **D75: the first D29 slice is the Bees corner only (PM decision, KC can override, 2026-12-10; D29, D42, D70).**
+  KC: "i thought research wasnt going to give the roomy hives and lavender upgrades directly?" Slice 1 makes the
+  first hour after the Hive D29-true and nothing more: (1) two Relative steps, sunflower → lavender and peas →
+  clover, through 🌾 Go to seed; (2) one Hive knob, 📦 Boxes (coins, builder), replacing Roomy hive (Bees 2) and
+  "+1 room" (Bees 5); (3) the 🐝 Bees chapter rewritten as % knobs (Busy wings, Rich comb), honey only. Soil, Water
+  and Herbs stay v2 placeholders (D42) until slice 2. Design now; build after play test 2 (it bumps the save, which
+  would wipe the test-2 Meadow). Rejected: replacing every chapter in slice 1 (that's D29's whole build: every
+  later plant needs a parent Relative and a category, plots 7–12 move to a Field building, and Water lore → Slow
+  spring changes the water the Meadow's mothers drink); patching Bees without the seed track (D42's rejected
+  third rebuild, and it doesn't answer where lavender comes from). Honest cost: for one test, flowers come from
+  seeds while corn, fruit and herbs still come from study. [Brief](briefs/2026-12-10-d29-progression-slice.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1285,3 +1299,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     garden to just a bunch of tiles." **Ask:** a mock where rooted plants keep their bed look (sprite at size,
     colour, face, name) so the Meadow reads as a place. It must fit 5–10 and stay plain enough to redo at the
     reskin. Include the 🌙 / 😴 marks' contrast on cream (#121). Before test 2: the hatch happens here.
+50. **Go to seed and Let it stay: one verb or two? (PM, 2026-12-10, D29 slice), game designer, then KC only if
+    raised.** D29 and B+ both assume two deliberate plot actions (🌾 Go to seed for a new kind, minutes; 💛 Let it
+    stay for a friend, days), plus line seeds from mothers. Nobody has seen them side by side on one ready plant.
+    **Ask:** the designer reconciles them (options, one bold, e.g. the seed track inside the friend cycle) and
+    checks the ready popover's button count at 390 px. If the recommendation changes D29's two-verb shape, KC
+    decides (it touches the heart). [Brief](briefs/2026-12-10-d29-progression-slice.md).
