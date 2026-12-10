@@ -13,6 +13,7 @@ import { harvestGain } from '../garden/harvestGain';
 import { activeLine } from '../uiState';
 import { dugUpMessage, harvestMessage } from './messages';
 import { shortfallCallout } from './nudges';
+import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
 
 /** Keep the planting seed in the kind you're looking at: the first one shown, if it isn't already. */
@@ -52,14 +53,14 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       // The choices it showed are no longer new; Undo instead of asking (one tap can harvest).
       const shown = harvestChoices(game, plot, gameNow());
       const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
-      if (apply(run, p ? harvestMessage(p.plant, use, gain) : '', true)) patchUi({ selected: null });
+      if (apply(run, p ? harvestMessage(p.plant, use, gain) : '', atPlot(plot))) patchUi({ selected: null });
     },
     removePlant: (plot) => {
       const p = game.plots[plot];
       if (!p) return;
       const name = PLANTS[p.plant].name;
       const seedBack = plotSeedComesBack(game, plot, gameNow());
-      if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack), true)) patchUi({ selected: null });
+      if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack), atPlot(plot))) patchUi({ selected: null });
     },
     unlockPlot: (plot) => apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot.'),
   };

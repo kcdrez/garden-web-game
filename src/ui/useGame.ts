@@ -40,13 +40,13 @@ export function useGame(say: Say, sayUndo: SayUndo) {
     if (s !== game) keep(s);
   }, [s, game]);
 
-  /** Run a game rule now; on success keep the new state (with Undo if `undoable`), else show why not. */
-  const apply: Apply = (run, success, undoable = false) => {
+  /** Run a game rule now; on success keep the new state (with Undo at `undoAt`, if given), else show why not. */
+  const apply: Apply = (run, success, undoAt) => {
     const t = gameNow();
     const r = run(game, t);
     if (r.ok) {
       change(r.state);
-      if (undoable) sayUndo(success, undoTo(undoTicket(game, changes.current)));
+      if (undoAt) sayUndo(success, undoTo(undoTicket(game, changes.current)), undoAt);
       else say(success);
     } else {
       say(r.error, 'error');

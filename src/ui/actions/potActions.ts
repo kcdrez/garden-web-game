@@ -31,7 +31,7 @@ export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): 
       const herb = corner === null ? null : game.pots[corner]?.herb;
       if (corner === null || !herb) return;
       const name = PLANTS[herb.plant].name;
-      apply((g, t) => removeHerb(g, corner, t), dugUpMessage(name, seedComesBack(herb, gameNow())), true);
+      apply((g, t) => removeHerb(g, corner, t), dugUpMessage(name, seedComesBack(herb, gameNow())), { at: 'pot', index: corner });
     },
     closePot: () => patchUi({ selectedPot: null }),
   };

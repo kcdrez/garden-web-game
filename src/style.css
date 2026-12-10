@@ -611,6 +611,9 @@ button.req-link:active:not(:disabled) { transform: none; }
 button.toast-undo { flex: none; min-height: 44px; padding: 0 var(--space-6); border: none; border-radius: var(--radius-pill); box-shadow: none;
   background: var(--color-accent); color: var(--color-text); font-weight: 800; }
 button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
+/* Phones (placement B, KC 2026-12-11): an Undo toast sits just under the plot or pot it belongs to
+   (useToastPlacement sets top/left in page coordinates, so it scrolls with the plot). */
+.toast-viewport[data-placed] { position: absolute; bottom: auto; transform: none; }
 
 /* ---------- Dialog (Radix AlertDialog; only Reset): centred paper card over the scrim ---------- */
 .scrim { position: fixed; inset: 0; z-index: 60; background: var(--color-scrim); animation: fade-in var(--dur-base) ease-out; }
