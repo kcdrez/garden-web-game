@@ -335,7 +335,7 @@ Replaces the builder half of the old Slot chip row.
 
   | | Look | Sprite | Desktop words | Phone words |
   |---|---|---|---|---|
-  | **Free** | primary-soft, **dashed** 2px ink edge, no lift | 👷 + 💤 badge top-right (6px out), still | **Builder free** / Tap to see what to build | **free** |
+  | **Free** | primary-soft, **dashed** 2px ink edge, no lift | 👷 + 💤 badge top-right (6px out), still | **Builder free** / See what to build | **free** |
   | **Busy** | surface, solid 2px ink edge, `--lift-sm`, progress line | 👷 + 🔨 badge bottom-right; hammer taps (below) | what they're doing / **29m left** | **29m** |
   | Hover (pointer) | free: surface-sunken tint; busy: the taps replay while hovered | | | |
   | Pressed | sticker press (§4) | | | |
@@ -347,11 +347,13 @@ Replaces the builder half of the old Slot chip row.
   primary-soft; 14.6:1 / 6.2:1 on surface; progress fill on its track 3.8:1 (UI shape).
 - **Tap:** busy: opens the place being built (well → Well, hive → Hive) exactly as its rail entry does
   (desktop: the panel; phone: set the place and scroll its panel into view), focus to the panel title.
-  Clearing a plot: scroll that plot into view and focus it (no popover). Free: opens the Hive if it's ready
-  to build, else the Well. Starting a build stays 2 taps (chip, then the place's Build/Raise button; §8).
-  No other tap changes.
+  Clearing a plot: scroll that plot into view and focus it (no popover). **Free (D45):** opens a small details
+  popover, "What to build", listing up to 3 jobs (🪣 Well, 🐝 Hive, 🪨 a plot) as place links with their cost
+  and time; spec in [polish batch Part 4](2026-12-11-polish-batch.md#d45-the-free-builder-chip-opens-what-to-build).
+  Starting a build from the free chip is 3 taps (chip, job link, the 👷 button); from the place rail or a 🪨
+  tile it stays 2 (§8).
 - **Screen readers:** the sprite and badge are `aria-hidden`; the button's label is the sentence: "Builder
-  free. Open what you can build." / "Builder busy: Well getting bigger, 29m left." No `aria-live` (the time ticks).
+  free. See what to build." / "Builder busy: Well getting bigger, 29m left." No `aria-live` (the time ticks).
 - **Motion, "hammer taps":** one tap = `--dur-builder-tap` (1.2s). The 🔨 badge rotates about its handle end
   (`transform-origin: 85% 85%`): 0 → `--builder-tap-windup` (30deg) at 45%, ease-in-out → `--builder-tap-strike`
   (−15deg) at 60% (the strike) → −4deg at 75% → 0 at 100%. At the strike the 👷 dips `--builder-tap-dip` (2px):
@@ -406,6 +408,8 @@ Almanac, and the chapter it names glows once (`--dur-pulse`).
 - **Shared words** (use these, not synonyms): **Plant** (what you put in) · **Get** (what comes back) ·
   **Helps** (an herb's effect) · **Costs** (a price in prose or a details box) · **in** (time until: "in 5m") ·
   **then every** (a repeat: "then every 5m") · **or** (one gain or another) · **free** (costs nothing more).
+- **Don't name the gesture** (D45, 2026-12-11). Say what you get ("See what to build", "More info"). Where a
+  sentence needs a verb, **"tap"** is fine on every device; never "click", never "tap/click".
 
 ## 5. Icons and art slots
 Emoji for the prototype; real art later. **Every picture sits in a fixed sprite slot** (`--icon-*`

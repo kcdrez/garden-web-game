@@ -1,4 +1,4 @@
-# Polish batch: spot check of the 2026-12-11 fixes, and specs for #40, #47, #48, #50/#51, #56, #58 (+ batch 7: #62, #64, #66, #69 in Part 3)
+# Polish batch: spot check of the 2026-12-11 fixes, and specs for #40, #47, #48, #50/#51, #56, #58 (+ batch 7: #62, #64, #66, #69 in Part 3; batch 8: #70, #72–#75, #77, #78, #81, D45 in Part 4)
 
 UI designer, 2026-12-11. Source: KC batches 5–6 in [the feedback log](2026-12-09-kc-feedback-l3.md), PM
 buckets in [backlog.md](../backlog.md). The values below are exact so the developer can build from this
@@ -436,6 +436,208 @@ and layout unchanged by the containment.
 Fallback if container queries misbehave in a target browser (all current ones support them): compute it in
 `ClearTile` from a `ResizeObserver` width with the same 126px threshold.
 
+## Part 4. Batch 8 (#70, #72–#75, #77, #78, #81, D45)
+
+Added 2026-12-11 from KC batch 8 ([feedback log](2026-12-09-kc-feedback-l3.md), PM triage #70–#87) and
+D44–D46 in [open-questions.md](../open-questions.md). Nothing in Parts 1–3 changes; where Part 4 touches an
+earlier section it says so. **Not here:** #76 (D43, developer, Now), #79 and #82–#87 (friends copy, #36, game
+designer), #80 (Stretch).
+
+Board, rendered on the real build (fresh browser context, own dev server, KC's save untouched) with the CSS
+below injected: [polish-batch-4-board.png](mockups/polish-batch-4-board.png). Phone first, desktop where it
+differs.
+
+### #70 / D44 + #77 + #78: the harvest choice's words and its New pills
+**Problem.** The button says `🍯 Bees` where every other screen says Hive; the guide line starts with the
+word "New:" while the buttons under it wear a yellow New pill (two looks for one piece of news); and that pill
+sits 6px into the button's label line, touching the emoji.
+
+**Button (D44):** `🐝 Hive`, gain subline unchanged (`+2 🍯`; "Hive full" when it can't take). `TakeButtons.tsx`
+`LABEL.bees = '🐝 Hive'`. The `UNIT` stays 🍯 (the gain is honey).
+
+**Guide lines** (`garden/labels.ts` `NEW_CHOICE_LINE`): the word "New:" goes; the line starts with the
+`NewMark` pill, then a sentence with a capital. No links in any of them (D44; #64 audit row stands).
+
+| Choice | Line (after the pill) |
+|---|---|
+| bees | `Flowers can go to the 🐝 Hive for 🍯 honey.` |
+| notes | `Any harvest can go into the Almanac as 📖 notes, instead of selling it.` (#77; PM wording, true for flowers too) |
+| stay | `Now you can keep one as a friend.` (wording untouched: #79 is with #36; only the pill changes) |
+
+**Both pills stay: the line's and the button's.** Options I weighed:
+- **A. Pill on the line only**, buttons lose theirs. One pill per news; #78 disappears. But the line shows only
+  the first new choice (`fresh[0]`), so when two arrive at once (notes and bees can, as on the board) the
+  second has no marker at all.
+- **B. Same pill on both (recommended).** The identical shape pairs the sentence with its button without colour
+  or words, and every new button is marked even when the line names only one. Cost: two small pills; they
+  sit 30px apart and read as one thing.
+
+**Pill in the line (#77):** the `NewMark` component, inline: `.details-note > .new-mark { position: static;
+display: inline-block; vertical-align: 1px; margin-right: var(--space-3); }` (6px). Same size, colour and border
+as on buttons (accent, `--border-hair`, 19px line, `--text-xs` 800). Screen readers: the pill reads "New",
+then the sentence; add a visually hidden `:` after "New" inside the pill (`<span class="sr-only">:</span>`), so
+it reads "New: Flowers can go…".
+
+**Pill on a button (#78):** it rides on the button's top edge, its bottom on the label line's top, and the
+button gets room above so the pill never touches what's over it:
+```css
+.take-buttons:has(.new-mark), .icon-row:has(.new-mark) { margin-top: var(--space-4); } /* 8px more */
+.take-buttons button > .new-mark, .icon-row > .new-mark { top: -17px; }                 /* was -11px */
+```
+Measured (390 and 1440): the pill's bottom lands exactly on the label's line-box top (0px overlap; was 6px into
+it, about 2px into the glyphs) and its top is 5px under the guide line above. Let it stay's pill keeps its
+left position (`left: var(--space-4)`) and clears the 💛 the same way. If `:has()` is unwelcome, the
+component that renders `NewMark` adds a `has-new` class to the wrapper instead; same values.
+
+**Taps:** unchanged (harvest stays 1 tap from the open choice).
+
+### #72: the water word makes the top bar jump (desktop)
+**Problem.** Digits are tabular, but the word changes length ("+5 in 14m 59s" → "+5 in 5s"), the water item
+narrows by up to 12px, and the currencies and builder chip slide left. Measured on the build at 1440: builder
+chip x 693 → 681 between those two words.
+
+**Fix: one fixed width for the water word, from the longest form any well level can show.**
+Measured at `--text-xs` (12px) Nunito 700, tabular: `+5 in 14m 59s` 79.4 · `+12 in 29m 59s` 86.6 ·
+`+30 in 59m 59s` 86.6 · `+80 in 1h 59m` 80.6 · `+5 in 5s` 44.0 · `full` 19.0 (px).
+```css
+@media (min-width: 760px) {
+  button.res.water .res-word { min-width: var(--res-water-word-w); } /* 88px */
+}
+```
+- **88px** = the widest (86.6) + 1.4 slack. Batches are at most 2 digits and times at most two units
+  (`formatDuration`), so no form exceeds it; a unit test in `header/labels.test.ts` that `nextBatchText`
+  never passes 14 characters for every `WELL_BATCHES` entry guards it (a 3-digit batch moves the number).
+- Desktop only: the word is hidden on phone (`.res-word { font-size: 0 }` below 760px), and the min-width
+  must stay inside the 760px+ query or phone would reserve 88px of nothing.
+- The 4px fill line under the word now always spans 88px, so it stops changing length too.
+- Checked: with the rule, the builder chip sits at x 702 for both words (board, last row).
+- Not fixing: the number `24 / 160` changes width when the amount gains a digit, at most once per batch,
+  while the splash is drawing the eye there anyway. Not worth a digit-padding scheme.
+- Not monospace (KC's idea): the digits are already equal-width; the letters and the number of units are
+  what change, and a monospace face would look foreign in the bar.
+
+### #73 / #74 / D46: 👷 marks every button that books the builder
+**One pattern** for Clear plot (details), the Well's upgrade (Well panel) and the Hive's build (Hive panel):
+
+| Part | Spec |
+|---|---|
+| Kind | **primary** button (guide §4: label + subline). Clear stays `wide` in its details; Well and Hive keep natural width in their rows (min 92w) |
+| Label | `👷` + verb: **`👷 Clear plot`** · **`👷 Make bigger`** (Well; the chip calls it "Well getting bigger") · **`👷 Build`** (Hive; the row already names it). The 👷 is `aria-hidden`, `margin-right: var(--space-2)` (4px), same size as the label text |
+| Subline, can start | the cost, minus first (§4a): **`−40 🪙`**. The time sits beside the button, not on it (the details' 👷 row; the Well and Hive rows' muted line `→ 240 💧 · 40m`, `Bees turn flowers into 🍯 · 10m`) |
+| Disabled, builder busy | label unchanged, subline **`Builder busy · 12m`** (ticks with the 1s clock). Replaces `BuildButton`'s `🔨 Busy` |
+| Disabled, short of coins | label unchanged, subline **`Need 88 more 🪙`** |
+| Screen reader | label + visually hidden `, uses the builder` + subline: "Clear plot, uses the builder, −40 coins" / "…, builder busy, 12 minutes" |
+
+So `BuildButton` takes a `verb` and shows `👷 {verb}` + subline; `clearButtonSub` returns `−${cost} 🪙`
+(today `40 🪙 · 10m`, which also breaks the §4a minus rule). When both are true, short of coins wins (today's
+order in `clearButtonSub`): coins are what the player can act on; busy resolves itself.
+
+**Clear details** (`ClearPlotDetails.tsx`):
+- Row: **`👷 Builder`** left, **`10m`** right (`<strong>`, tabular). Replaces "🔨 Builder takes". The 👷 is
+  `aria-hidden`; the row reads "Builder: 10 minutes" (visually hidden colon).
+- Button as above: `👷 Clear plot` / `−40 🪙`.
+
+**🔨 from now on** means only "hammering" (work in progress): the chip's busy badge and the `Upgrading` line
+(`🔨 12m` under a build's progress bar). It no longer names the builder anywhere. Icon table updated on
+approval (below).
+
+### #75: the clear details' subline
+**`Then you can plant here`** (recommended). KC's "Adds this plot to the bed" is fine too, but under the title
+"Clear this plot" it says "this plot" twice; mine says what you get, in player words. Fallback if KC prefers:
+`Adds this plot to the bed`. (The #66 locked-land subline "6 more plots for the bed" stays: there the count
+is the news.)
+
+### #81: the name field fits a name
+**Problem.** Renaming a friend puts the field inside the title column of the details head, beside Save: the
+input is **98px** (about 9 characters). The naming step (Let it stay) gives 194px; the desktop garden name
+215px.
+
+**Measured** (16px Nunito 800, the field's font): 24-character names `Sir Reginald Pumpkinface` 195 ·
+`abcdefghijklmnopqrstuvwx` 208 · `000…` 230 · all `M` 336 px.
+
+**Text field** (new §4 component; closes the "not in the guide yet" note in `style.css:38`):
+
+| State | Look |
+|---|---|
+| Default | surface bg, `--border-control` (2px border-strong), `--radius-sticker`, min height `--control-h` (48), padding 0 `--space-5` (12), `--text-md` 800 text |
+| Hover (pointer) | unchanged (it's not a button) |
+| Focus | `--focus-ring`, the text all selected on open (today) |
+| Full (24 typed) | the field stops taking keys (`maxLength`), no counter. Nothing else changes |
+
+**Width rule:** the input wants at least **236px** (208 for a typical 24-character name + 24 padding + 4
+border) and wraps under its own row when its container can't give that beside the button:
+```css
+.name-field { flex-wrap: wrap; row-gap: var(--space-4); }
+.name-field input { flex: 1 1 var(--field-name-w); } /* 236px */
+.name-field button.primary { flex: none; margin-left: auto; } /* right-aligned, under the field when it wraps */
+```
+- **Renaming in a details head:** the field leaves the title column and takes **its own row across the whole
+  head**, under hero / title / ✕. Row 1 keeps the current name as the title (no ✏️ while editing), so you see
+  what you're changing. Code: `DetailsHead` gets a `renaming` state, and when set, renders the `NameField` as its
+  last child with `.details-head.renaming { flex-wrap: wrap; row-gap: var(--space-4) }` and
+  `.details-head.renaming > .name-field { flex: 1 1 100%; order: 9 }`. Result at 390 and at 1440: input
+  **330px**, Save under it on the right (330 − Save < 236, so it wraps). Esc cancels; focus returns to the ✏️.
+- **Let it stay's naming step:** box inner 302 → the field takes the full 302, `💛 Stay` under it on the right.
+- **Garden name** (desktop bar): field 236, Save beside it (the bar has room).
+- The 24-character limit stays (`NAMES.maxLength`).
+
+**Taps:** unchanged (✏️, type, Save or Enter).
+
+### D45: the free builder chip opens "What to build"
+**Problem.** "Tap to see what to build" opens the Well (or the Hive), never mentions the 🪨 plots, and names a
+gesture desktop players don't make.
+
+**Chip words (free):** title **Builder free**, subline **See what to build** (was "Tap to see what to build").
+Phone tag unchanged (`free`). Screen reader: "Builder free. See what to build." Busy: unchanged (opens the job).
+
+**Popover** (the details popover, D41's pattern; Radix `Popover`, anchored to the chip):
+- **Where:** phone: under the hanging tag, `side="bottom"`, `align="end"` (right edge 8px from the screen
+  edge); desktop: under the chip, `align="start"`. Pointer (#47) at the chip; paper face.
+- **Head:** face 👷 (no badge), title **What to build**, subline **One job at a time**. Surface header, ✕.
+- **Body:** one `details-box` holding up to **3 job rows**, in a fixed order (so a job never changes place
+  between visits): 🪣 Well, 🐝 Hive, 🪨 plot. A row shows only when that job can be started *in principle*
+  now (exists and isn't locked); being short of coins still shows it.
+
+| Row | Shows when | Link (D40, `req-link` place style) | Muted "what" | Right side |
+|---|---|---|---|---|
+| Well | the well has a next size | `🪣 Well` | `→ 240 💧` (the next size) | `−60 🪙 · 40m` |
+| Hive | `hiveStatus` is `available` | `🐝 Hive` | `bees make 🍯` | `−120 🪙 · 10m` |
+| Plot | a plot can be cleared (`firstUnlockable`) | `🪨 A plot` | `one more to plant` | `−40 🪙 · 10m` |
+| (none) | none of the above | — | `Nothing to build right now.` (muted, one line) | — |
+
+- **Row look:** min height 48px; link left, "what" after it (`--text-sm` 700 muted), right side pushed right
+  (`margin-left: auto`, `--text-sm` 800, tabular, no wrap). Rows divided by `1.5px solid --color-border`; box
+  padding 0 `--space-5`, gap 0. The row wraps on a narrow phone (`flex-wrap: wrap`), right side last.
+- **Short of coins:** the right side reads **`Need 72 more 🪙`** in `--color-warning` (the word "Need" carries
+  it without colour). The row stays a link: going there shows the disabled button and why.
+- **No "from"** on the plot price (D45 said `from −N 🪙`): every clearable plot costs the same next price
+  (`PLOT_UNLOCKS` by count), and the link goes to one plot, so its price is exact.
+- **Link targets (one tap each; the popover closes first):** Well / Hive: as a place link (#51: opens the
+  place, focus to its title, the title glows once). **A plot:** scrolls `firstUnlockable` into view and
+  **opens its clear details** (focus to the details title), so the next tap is `👷 Clear plot`.
+- **Focus:** title on open; Esc / ✕ close and return focus to the chip.
+- **Screen reader:** links "Go to Well, make it bigger, 60 coins, 40 minutes", "Go to Hive, need 72 more
+  coins", "Go to the next plot to clear, 40 coins, 10 minutes" (`aria-label`; visible text stays short).
+- Contrast: all pairs already checked for the popover (text on surface 14.6:1, link primary-pressed ≥ 7:1,
+  muted 6.2:1, warning on surface ≥ 5.6:1 per §1).
+
+**Considered and not taken:** a Build button on each row (2 taps instead of 3) turns the popover into the
+build menu D45 rejected, and puts the same action in two places.
+
+**Taps:** start a build from the free chip: chip → link → `👷` button = **3** (was 2, chip → button). From the
+place rail or a 🪨 tile it stays **2**. The chip becomes a map of all three jobs instead of a shortcut to one;
+the rail and the tile remain the short paths. §8 updated on approval.
+
+### Gesture rule (D45) for §4a
+Copy doesn't name the gesture: say what you get (`See what to build`, `More info`). Where a sentence needs a
+verb, **"tap"** is fine on every device; never "click", never "tap/click". Audit (three strings name it today):
+
+| Where | Copy | Change |
+|---|---|---|
+| `header/builderLabels.ts:20` | "Tap to see what to build" | **`See what to build`** (above) |
+| `garden/PotInfo.tsx:16` | "Empty pot · choose an herb seed, then tap the pot to plant it." | keep (needs a verb) |
+| `mothers/labels.ts:44` | "They drink 6 💧/hr. Tap a friend for their gift and to rest them." | keep (needs a verb) |
+
 ---
 
 ## Tokens to add when approved
@@ -447,6 +649,13 @@ Part 3 adds no colour or size tokens (the lock line, place/plant links and locke
 existing ones). The #69 threshold (126px) stays a raw value with a comment: custom properties can't be used
 in `@container` conditions. Guide updates after approval: §4 "Lock line" and "Locked land details" rows,
 §4a the D40 link rule, §4 Clear tag (no 🔨; switches at 126px tile content width).
+
+Part 4 adds two size tokens: `--res-water-word-w: 88px` (#72) and `--field-name-w: 236px` (#81). Everything
+else reuses existing ones. Guide updates after approval: §4 "Text field", "Build button (👷)", "What to build"
+popover, New pill (on a button: `top: -17px` + 8px room above; inline in a guide line); §5 icon table (👷 =
+builder on buttons and rows, `aria-hidden` + "uses the builder"; 🔨 = hammering only; harvest to the Hive =
+🐝 "to the hive"); §8 start a build from the free chip = 3. **Already in the guide** (D45 is decided): the
+builder chip's free subline and tap behaviour, and the §4a gesture rule.
 
 ## Discussion
 - **Coordinator, 2026-12-11:** asked to confirm the #47 pointer colour and lift choices and pick between
