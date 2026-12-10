@@ -15,6 +15,11 @@ and #113 are built (13620e7, a88efed, ab62e7f). The [plan](plans/2026-12-09-bplu
   to seed, 📦 Boxes on the Hive, the Bees chapter as % knobs; Soil, Water and Herbs wait (D75, PM). The game
   designer reconciles it after the #45–#47 pass (Go to seed vs Let it stay vs line seeds, #50; the seeding cost;
   when Go to seed opens after the tutorial). Built after play test 2. No Almanac v2 polish (D42).
+  **Slice 1 scoped (PM, 2026-12-10):** the designer's [proposal](proposals/2026-12-10-d29-slice-1.md) is taken as
+  D76 (two verbs, result-first button with no 🌾, opens at the first honey, costs the harvest and plot time) and
+  D77 (Bees L1 front-loaded, pending the simulator's Run 1, which also checks Boxes' hold). Open: #51 (seed head
+  look, artist), #52 (slice 2 flags), #50 now a slice 2 question. Nothing for KC in slice 1. Still design only;
+  the build stays after play test 2.
 - **The tester's first full pass runs now** on main (test 1 flow + tutorial); its bugs are triaged before test 2 starts.
 - **KC feedback batch 13 (#116–#126)**, triaged at the end of `design/ui/2026-12-09-kc-feedback-l3.md`. New:
   D71 (no not-allowed cursor), D72 (a hive harvest doesn't open the Hive; the rail entry shows the arrival),
@@ -27,7 +32,7 @@ and #113 are built (13620e7, a88efed, ab62e7f). The [plan](plans/2026-12-09-bplu
 - **Still uncommitted on main:** the simulator's mid-game coin runs (`design/sim/2026-12-09-midgame-coins.md`,
   `tools/progression/midgame-coins.ts`); check they finished, then commit.
 - **Waiting on KC's feel from play:** the tutorial (three lessons? the gift's 💧 on the sunflower? the bee? Hive
-  first or plots first?).
+  first or plots first?). After slice 1's build: whether peas losing their one-tap sell until clover (D76) grates.
 
 **KC feedback batch 12 (2026-12-10): triaged as #111–#115** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). New: D67 (rail in unlock order, Meadow last), D68 (Meadow
@@ -921,6 +926,42 @@ batch (Next session); pots stay instant until #37 is decided.
   spring changes the water the Meadow's mothers drink); patching Bees without the seed track (D42's rejected
   third rebuild, and it doesn't answer where lavender comes from). Honest cost: for one test, flowers come from
   seeds while corn, fruit and herbs still come from study. [Brief](briefs/2026-12-10-d29-progression-slice.md).
+- **D76: D29 slice 1's seed step: two verbs, result-first, opens at the first honey, costs the harvest and the
+  plot's time (PM decision, KC can override, 2026-12-10; D29, D75, #50).** From the designer's
+  [slice 1 proposal](proposals/2026-12-10-d29-slice-1.md) (§1–3), taken as recommended (A, S1, the first-honey
+  gate) with one change. (1) **Two verbs, as D29 wrote them.** In slice 1 Go to seed (sunflower, peas) and Keep
+  (radish, pumpkin) never share a plant, so the popover holds at most four controls at 390 px and nothing
+  collides. (2) **The button leads with the result and drops the process icon (PM change, per D59):**
+  `🪻 Lavender · 4m`, subline saying it goes to seed and gives up this harvest; the artist words it. D59 keeps
+  icons only where they add meaning (👷, 💛); the result plant's emoji does, 🌾 doesn't. That also takes 🌾 off
+  the button, so chives keep 🌾; the seed head's look on the plot is the artist's (#51). Go to seed leaves a
+  kind's popover once its Relative is learned. (3) **Opens at the first honey** ("the bees have been busy", so
+  flowers set seed); the gift sunflower is out by the gate itself, no special rule. Before then the packet ghost
+  says `🔒 after your first 🍯 honey`. (4) **Cost: the plot's time (2 × the child's grow time) and the harvest,
+  no honey** (closes D29's seeding-cost placeholder for slice 1; the later, longer heads are checked with slice
+  2's pacing). Rejected: B (one `Let them stay…` door) for slice 1, because there's nothing to fold yet; it's
+  the default for slice 2, judged after KC plays slice 1. C (choose seeding at planting) and S3 (harvest and
+  still seed) held as fallbacks if B's extra tap feels bad. S2 (5 🍯 to seed): the first honey would be pulled
+  three ways on the busiest return (Soil 1 / Water 1, Bees, seeding). Gating seeding on the first Bees study:
+  makes the plant track wait on research, D29's mix-up in reverse. D (the seed track inside the Keep cycle):
+  breaks the first return (lavender days away, not minutes); the designer recommends against it and so does the
+  PM, so it isn't put to KC unless KC asks (#50 stays open for slice 2). **Accepted cost, watch in play:**
+  ready peas lose their one-tap sell until clover is learned (D24's rule: two choices open the popover); it ends
+  the moment the player seeds once.
+- **D77: Bees level 1 is felt: front-load the first level of each knob, subject to a sim run (PM decision, KC
+  can override, 2026-12-10; D29, D75).** The designer found that `+5%` Rich comb rounds to nothing on a 1–3 🍯
+  flower, so Bees' first study changes no number you can see, which breaks D29's "the result is a number on the
+  thing". Taken: B1, Busy wings L1 `−20%` then `−4%` a level, Rich comb L1 `+50%` then `+5%`, same caps (−60%,
+  +75%), each L1 about 5–10 🍯 `[PLACEHOLDER: B1's numbers until the simulator's Run 1 (proposal §Runs)]`. **PM
+  addition to the run:** the same rounding problem comes back after L1 (a 2 🍯 sunflower sits at 3 🍯 from
+  L1 to L5 and reaches 4 only at the cap, if rounding is to nearest), so report the visible step at every level for 1, 2 and 3 🍯 flowers, and try B1 + B2 (honey
+  kept with its fraction, shown whole) as a variant. Clover at Rich comb L1 (`1 → 2`) must not undo D33's
+  roles; the designer's `+34%` fallback stands. Run 1 is requested now, behind anything test 2 needs; it must
+  land before slice 1's build, not before test 2. **PM change to the runs:** Boxes is in slice 1, so whether its
+  5-flower hold ever binds moves into Run 1 (same profiles, no #38 prices needed; if it never binds, Boxes starts
+  at 3 or holds fewer, or it's a dead knob in slice 1). Only Boxes' effect on the builder numbers rides on #38's
+  next run, which waits on KC's #38 / D26 answer. Rejected: B2 alone (honest but invisible per flower); B3 (study from
+  the Hive's panel) for this slice: a layout change, sent to the artist with #35's researcher chip instead.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1307,3 +1348,17 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     **Ask:** the designer reconciles them (options, one bold, e.g. the seed track inside the friend cycle) and
     checks the ready popover's button count at 390 px. If the recommendation changes D29's two-verb shape, KC
     decides (it touches the heart). [Brief](briefs/2026-12-10-d29-progression-slice.md).
+    **Update (PM, 2026-12-10):** slice 1 is settled without KC (D76: two verbs, they never share a plant in slice
+    1). The question now belongs to slice 2, when every plant can both seed and be kept and the ready popover
+    reaches five or six controls. Designer's default then: B, one `Let them stay…` door with both lengths; C as
+    fallback. D (the seed track inside the Keep cycle) is recorded and recommended against by the designer and
+    the PM; KC sees it only if slice 2's popover can't be fixed otherwise. [Proposal](proposals/2026-12-10-d29-slice-1.md).
+51. **The seed head on the plot, and 🌾 (PM, 2026-12-10, D76), artist.** 🌾 is chives' emoji (`content.ts`). D76
+    takes it off the Go to seed button (result first, no process icon). **Ask:** how a plant gone to seed looks
+    on the plot while its head swells (a timer state beside growing / ready), without 🌾 or anything that reads as
+    an herb. PM lean: chives keep 🌾. Before slice 1's build, not before test 2.
+52. **Slice 2 flags from the D29 slice 1 proposal (PM, 2026-12-10), game designer, later.** Held for slice 2,
+    not decided: Heirloom's free seed overlaps line seeds (designer's lean: Heirloom keeps the ribbon and gets a
+    power line seeds can't give, e.g. a showy look); lettuce's parent (designer's lean: radish → lettuce, broccoli
+    moves down the radish line; simulator checks the veg reorder); Boxes' late prices beside #38's candidate R
+    (with #38's next run; the hold check itself is in Run 1, D77). [Proposal §5](proposals/2026-12-10-d29-slice-1.md).

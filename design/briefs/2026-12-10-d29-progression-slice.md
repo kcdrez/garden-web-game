@@ -1,6 +1,6 @@
 # Brief: the first D29 progression slice
 
-**Date:** 2026-12-10 · **For:** game designer (reconcile first), then simulator if numbers move, then KC · **Status:** Draft → design only now (D70); build after play test 2
+**Date:** 2026-12-10 · **For:** game designer (reconcile first), then simulator if numbers move, then KC · **Status:** In design (approved by PM, KC can override: D75 scope; D76, D77 from the [slice 1 proposal](../proposals/2026-12-10-d29-slice-1.md)); build after play test 2 (D70)
 **Links:** [D29](../open-questions.md) · [D42](../open-questions.md) · [D70](../open-questions.md) · [D75 (this slice's scope)](../open-questions.md) · [#50](../open-questions.md) · [tech tree](../progression/tech-tree.md) · [tech tree proposal](../proposals/2026-12-09-tech-tree-research.md) · [research.md](../research.md) · [mid-game coins](../proposals/2026-12-09-midgame-coins.md)
 
 ## Intent

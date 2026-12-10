@@ -16,7 +16,9 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - **Meadow tweaks, design only** (KC's "needs some tweaking", D69; built before test 2):
   - Game designer, one pass: [#45](open-questions.md) a word for "drinking" (#123), [#46](open-questions.md) care as a real choice (#125; simulator if numbers), [#47](open-questions.md) the near-full pouch (#126).
   - Artist: [#49](open-questions.md) the Meadow's look (#120) with the 🌙 / 😴 contrast (#121). Mock first; PM scopes.
-- **D29 slice 1, design only** (brief written 2026-12-10, Draft). Game designer, after the #45–#47 pass: reconcile Go to seed with Let it stay and line seeds ([#50](open-questions.md)), the seeding cost, and when Go to seed opens after the tutorial; Boxes prices beside #38's R. Slice = sunflower → lavender, peas → clover, 📦 Boxes, Bees chapter as % knobs ([D75](open-questions.md)). No Almanac v2 polish meanwhile. [Brief](briefs/2026-12-10-d29-progression-slice.md) · [D70](open-questions.md)
+- **D29 slice 1, design only: scoped** ([D76](open-questions.md), [D77](open-questions.md); [proposal](proposals/2026-12-10-d29-slice-1.md)). Two verbs, result-first `🪻 Lavender · 4m` (no 🌾), opens at the first honey, costs the harvest and plot time; Bees L1 front-loaded. Left in design:
+  - Simulator Run 1: Bees L1 felt (B1, B1 + B2, rounding per level, clover vs D33) plus whether Boxes' 5-flower hold binds. Behind anything test 2 needs; must land before slice 1's build. [D77](open-questions.md)
+  - Artist: the seed head on the plot without 🌾, and the button's words. [#51](open-questions.md)
 - **Test 2 refresh** (PM with the game designer, after the tweak pass): steps 7–8 against today's Meadow and pouch. Scope question for KC: [#48](open-questions.md) (PM lean: pairing and the hatch only). [Plan](plans/2026-12-09-bplus-playable-test.md)
 - #38 Coins meaningful past two weeks ([D53](open-questions.md)). Simulator's R1–R4 runs are uncommitted on main; check they finished, commit, then to KC. [Sim](sim/2026-12-09-midgame-coins.md)
 
@@ -30,6 +32,7 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
 - D29 slice 1 build, after play test 2 (it bumps the save). Medium; PM re-scopes it from the designer's proposal first. [Brief](briefs/2026-12-10-d29-progression-slice.md) · [D75](open-questions.md)
 - D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC plays slice 1. Big. [D75](open-questions.md)
+- D29 slice 2 design questions: the five-button ready popover ([#50](open-questions.md), designer's default B), Heirloom vs line seeds, lettuce's parent, Boxes' late prices beside #38's R ([#52](open-questions.md)).
 - #63 Where each kind's new seeds come from (one ghost per kind, its card links to the source). Blocked on D42/D29's sources. [#34](open-questions.md)
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
 
@@ -50,6 +53,10 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - #60 Dig up a fruit plant (was Stretch): solved by S1 (d0dd4bc). After every pick a fruit waits for its drink, and tapping it then opens its details with Dig up (`WaitingDetails`). PM, KC can override.
 - #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
 - Replacing every Almanac chapter in D29 slice 1: it's D29's whole build, and Water lore → Slow spring would change the Meadow mothers' water. Bees corner only. See D75. PM, KC can override.
+- A honey cost to go to seed (S2): the first honey would be pulled three ways on the busiest return. See D76. PM, KC can override.
+- Gating Go to seed on the first Bees study: the plant track would wait on research (D29's mix-up in reverse). See D76. PM, KC can override.
+- The seed track inside the Keep cycle (option D) for slice 1: lavender would arrive days later, not minutes. Recorded under #50 for slice 2. See D76. PM, KC can override.
+- B3 (study Bees from the Hive's panel) in slice 1: a layout change; goes with #35's researcher chip instead. See D77. PM, KC can override.
 - Patching Almanac v2 to drop Roomy hive and lavender before the D29 slice (#68): a rebuild of the same chapters on a guess. See D42. PM, KC can override.
 - #55 as written (refuse to select a seed when water is short): water refills by itself, so the refusal would be for a reason that goes away, and it hides the seed's info. Replaced by D36 (select it, show what's short). PM, KC can override.
 - #60's obvious fix (a ready fruit always opens its details): adds a tap to every pick for a rare action. See D38. PM, KC can override.
