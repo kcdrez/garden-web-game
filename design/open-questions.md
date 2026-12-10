@@ -44,13 +44,23 @@ Everything is committed and pushed to `main` (except where noted below).
 - #29 routing: **(b)**, hash URL per place, built after play test 1 as the PM recommended.
 - Older threads: parked, to come back to.
 
+**KC feedback batch 5 (2026-12-11, on the test 1 build d2b98eb):** #40–#56, triaged by the PM in
+`design/ui/2026-12-09-kc-feedback-l3.md`; buckets in [backlog.md](backlog.md). New: D35 (start
+with 1 🪙, KC), D36 and D37 (PM, KC can override), questions #30–#32. Batch 6 is coming (#57 on).
+
 **Next, in order**
-1. Toast placement B: the developer builds it; the UI designer updates the style guide's Toast row.
-2. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages).
-3. **Play test 1.** Watch for: do you queue lavender before leaving (if never, try its hive time
-   4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends feel too
-   strong (fallback H2b, half honey gifts); first-friend delay after the hive.
-4. After test 1: the D27 crop-mix pacing review ([brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
+1. ~~Toast placement B~~ built (cc21519), style guide synced (d2b98eb).
+2. **Test-1 friction fixes (Now, small):** UI designer specs D36's short seed card and the callout
+   time (#54); developer builds #41, #43, D35 (#53), D36 (#45/#55), #54; UI designer spot-checks.
+   In parallel, design only: UI designer on #30 (desktop fit) and #31 (builder mock).
+3. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
+   step 2 so it tests the flow KC will play.
+4. **Play test 1 continues.** Watch for: do you queue lavender before leaving (if never, try its
+   hive time 4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends
+   feel too strong (fallback H2b, half honey gifts); first-friend delay after the hive; and (#49)
+   which early crops you skip.
+5. After test 1: the D27 crop-mix pacing review, now starting with the first hour (#32,
+   [brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
 
 **Open calls for KC (from line seeds; defaults are built)**
 - A line crop asked to stay keeps her mother's personality (not the 50/50 roll). OK?
@@ -335,6 +345,26 @@ Everything is committed and pushed to `main` (except where noted below).
   each needs the solved-pick check. (4) **Test 2: radish × pumpkin only** `[2 min · 32 water ·
   sells 95]`; the hatched plant can stay, using the pumpkin's gift value. Pumpkin × sunflower moves
   to test 3.
+- **D35: a new game starts with 1 🪙, not a radish seed (KC decision, 2026-12-11; KC feedback #53).**
+  Supersedes #12's "you start with one". The first tap on the plot buys and plants the radish, as it
+  does today with no seed in hand; the odd "↩ Return +1 🪙" at minute zero goes away. PM agrees;
+  note for later: D6 has the master gardener hand you a seed, so a gifted seed may come back with
+  the guide. Rejected: keep the seed and hide Return for it (a special case for one seed).
+- **D36: a seed you can't plant yet is still selectable (PM decision, KC can override, 2026-12-11;
+  KC feedback #45, #55).** Tapping any shown seed selects it and shows its seed card; whatever is
+  short (🪙, 💧 right now, or a well too small) shows on the card in the warning style, with how to
+  get it ("need 2 more 💧 · next +5 in 1m"). The nudge stays on the plot tap. The R2 "saving for"
+  packet keeps its dashed look but no longer shakes on tap. Rejected: block selection when water is
+  short (KC's literal #55): water refills by itself, so the pick would be refused for a reason that
+  goes away; and refusing a tap hides the info you need to save up. UI designer specs the card's
+  short state; developer builds.
+- **D37: clearing a plot always opens its details first (PM decision, KC can override, 2026-12-11;
+  KC feedback #46).** Affordable or not, a tap on a 🪨 plot opens the same details (cost, builder
+  time, builder busy or free) with the Clear button. Reason: clearing spends coins and takes the
+  only builder, and builds can't be undone (D16 cancel is open), so a one-tap start breaks the
+  confirmation rule (no confirm only for undoable actions). It also shows the builder at the moment
+  it matters (#31). Cost: two taps instead of one, a few times per session. Rejected: one tap
+  everywhere with a callout when short (keeps the unconfirmed spend).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -402,6 +432,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 12. ~~Starter plant~~ → decided 2026-12-08: no special starter. The radish is the regular 1-coin
     seed; you start with one. Rejected: a special unbuyable starter (an extra special case).
     Tuning note: the radish should earn the fewest coins per water, so fast ≠ best.
+    Revised 2026-12-11: start with 1 🪙 instead of the seed, see D35.
 13. **Master gardener's personal name** (shared title with the prestige rank is fine, D13).
 14. **What opens after the straight path** (well upgrades? something else?), the first-hour design.
 15. **First-session numbers** (first tuning pass 2026-12-08, see `src/game/content.ts` and
@@ -532,3 +563,37 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     built right after play test 1** (Next session, not before: it isn't on feeling 1 and the test
     order from #28 is set). (c) would hide the garden and undo L3. Deep links to a single friend
     wait for neighbours. See `design/plans/2026-12-09-routing.md`.
+30. **Desktop fit: play without scrolling on a laptop (KC feedback #42, 2026-12-11), for the UI
+    designer.** At ≥1200px the scene column stacks the bed above the dock (seed tray + seed card),
+    so on a 1280×720 or 1366×768 laptop KC scrolls down to read the card and back up to tap a plot.
+    Question: 2–4 layouts (one bold) where the bed, the seed tray and the selected seed's card are
+    all visible without scrolling at a 1280×720 window (about 650px of page under the browser bar),
+    with the place rail and panel still beside it; say what each costs on phone (must not change)
+    and in build size. Ideas to test, not a brief: the dock beside the bed instead of under it; plot
+    size from the window height; the seed card inside or over the bed; a short, wide bed.
+    Brief: `design/briefs/2026-12-11-desktop-fit.md`.
+31. **Showing the one builder (KC feedback #44, 2026-12-11), for the UI designer, then the game
+    designer.** KC: the builder is a single queue but the UI doesn't say so. Fact: the style guide
+    already specs a top-bar **Slot chip** ("🔨 Builder free" / "26m left", tap opens what's being
+    built) that was never built. Ask: (a) a quick static mock of the slot chip as specced, as the
+    cheap baseline; (b) KC's bold idea as a **skeleton**: a small builder character idles in the top
+    bar, walks to the thing being built (a 🪨 plot, the Well, the Hive), works there, walks back when
+    done; 3–4 storyboard frames on desktop and phone, what happens when the target is off screen, and
+    the reduced-motion version. Game designer, one line: is the walker a new character or the master
+    gardener (D5), and does it carry identity (a name, a face) before the guide exists? PM read:
+    build the slot chip next session; the walker waits for KC to see the mock (Stretch).
+    Brief: `design/briefs/2026-12-11-builder-visibility.md`.
+32. **Early crops go obsolete in ~15 minutes (KC feedback #49, 2026-12-11), for the simulator, then
+    the game designer.** KC's path: 3 radishes → peas → pumpkin → 3 pumpkins → a coin surplus, after
+    which nothing below the pumpkin is worth planting; lettuce and carrot are skipped from the start.
+    Paper check (`content.ts` BASELINE): coins per 💧 radish 4, lettuce 6, carrot 6, peas 9,
+    pumpkin ~12; coins per minute per plot flat at 18–24 (lettuce and peas lowest). So once coins
+    stop binding, water binds and the newest crop wins; lettuce is dominated everywhere. That's the
+    D18 guard failing in the first hour. **The one question (simulator):** in the first hour, per
+    profile (eager, casual, the leaver), which crops get planted and when does each stop being
+    planted; and which number changes (prices, water, grow times; no new mechanics, no nerfs per
+    D27) give every early crop a role (e.g. the active-play pick vs the leave-it pick). Only if
+    numbers can't do it does the game designer propose options. Folded into the D27 crop-mix
+    review as a new "first hour" stage ([brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
+    Open for KC: is a ladder where early crops retire acceptable in the first hour, as long as they
+    come back as a choice later (friends, line seeds, notes)?

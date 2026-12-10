@@ -7,7 +7,9 @@
 KC (via the pick-up notes): queue the D27 crop-mix pacing review. The game designer asked for it in round 14's pushback: "is the honey crop line too thin, and is that the garden we want?"
 
 ## The one question
-**Does each crop family (coin, honey, notes) stay a live choice at every stage, or does one crop or family become the solved pick?** Answered per profile (casual / regular / active) at days 1, 7, 30 and 60.
+**Does each crop family (coin, honey, notes) stay a live choice at every stage, or does one crop or family become the solved pick?** Answered per profile (casual / regular / active) at **the first hour** and days 1, 7, 30 and 60.
+
+**Added 2026-12-11 (KC feedback #49, open question #32), run first:** the first hour. KC in play: "3 raddish then jumped to peas util i get to pumpkin then i just do like 3 pumpkins to get a surplus of coins which basically makes everything below it obsolete after like 15 minutes"; lettuce and carrot skipped. Paper check: 🪙 per 💧 radish 4, lettuce 6, carrot 6, peas 9, pumpkin ~12; 🪙 per minute per plot flat at 18–24. Which crops does each profile plant in the first hour, when does each stop, and which number changes give every early crop a role? This is play-test data, the signal this review was waiting for.
 
 ## Who and why now
 - Every player past the hive. D27 wants long crops to become the best use of water over time; that only works if the crop line has no dead or solved picks.
@@ -25,6 +27,7 @@ KC (via the pick-up notes): queue the D27 crop-mix pacing review. The game desig
 - Crop numbers in `src/game/content.ts` (read only) and `tools/progression/data.ts`.
 - D27 equal value (4🪙 = 1📖 = 0.8🍯), R15 gift size, R14 V5b personalities.
 - **Play test 1 notes:** did KC plant lavender after Bees 1? Which crops did he leave unplanted?
+  First answer (2026-12-11, #49): lettuce and carrot skipped; pumpkins from ~15 min on.
 
 ## In scope
 - Value per 💧, per plot-hour and per check-in for each crop, by profile and stage.

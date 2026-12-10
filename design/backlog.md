@@ -1,14 +1,34 @@
 # Backlog
 
-Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, what KC needs to feel next), **Next session**, **Stretch**, **Rejected** (with the reason). Started 2026-12-10; earlier work is tracked in the "Pick up here" section of [open-questions.md](open-questions.md).
+Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, what KC needs to feel next), **Next session**, **Stretch**, **Rejected** (with the reason). Started 2026-12-10; earlier work is tracked in the "Pick up here" section of [open-questions.md](open-questions.md). KC feedback numbers (#40 on) point to [the KC feedback log](ui/2026-12-09-kc-feedback-l3.md).
 
 ## Now
-- Play test 1 build: line seeds (step 6), the undo toast, then a tester pass. [Plan](plans/2026-12-09-bplus-playable-test.md)
+- Play test 1 build: line seeds (step 6), the undo toast, toast placement B: built. Next: the test-1 fixes below, then a tester pass. [Plan](plans/2026-12-09-bplus-playable-test.md)
+- #41 Clear-plot build tile: the timer has no gap under the bar (grid rows bug). Developer.
+- #43 Empty plot tag "Plant 🥕" → "Plant" (ghost shows the plant; add an aria-label with its name). Developer.
+- #45 + #55 A seed you can't plant yet is still selectable; the card shows what's short. UI designer specs, developer builds. [D36](open-questions.md)
+- #53 A new game starts with 1 🪙, not a radish seed. Developer (golden snapshot changes). [D35](open-questions.md)
+- #54 The "needs water" callout vanishes before it can be read: longer `--dur-callout` (UI designer), wire `useCallout.ts` to it (developer).
+- #42 Desktop fit, options only (no build). UI designer. [Brief](briefs/2026-12-11-desktop-fit.md) · [#30](open-questions.md)
+- #44 Builder visibility, mock only: the Slot chip as specced + a walking-builder skeleton. UI designer, game designer (who the walker is). [Brief](briefs/2026-12-11-builder-visibility.md) · [#31](open-questions.md)
 
 ## Next session
+- #49 Early crops go obsolete in ~15 min: first-hour stage of the D27 crop-mix review, run first. Simulator, then game designer. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [#32](open-questions.md)
 - Crop-mix pacing review (D27): does every crop family stay a live choice, and is sunflower now the solved pick over lavender? Simulator, after play test 1. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
+- #29 Hash URL per place (routing b). Developer. [Plan](plans/2026-12-09-routing.md)
+- #46 Clearing a plot always opens its details first. Developer. [D37](open-questions.md)
+- #44 Build the top-bar Slot chip (already in the style guide), unless KC picks the walker from the mock. Developer.
+- #42 Build the desktop layout KC picks. Developer.
+- #50 + #51 Almanac lock line drops ": every chapter costs honey"; "beehive" becomes a link; UI designer audits all copy for place/level names that should link. UI designer, developer.
+- #40 Selected seed packet's halo reads as a stray edge (and is 4px vs the guide's 3px). UI designer.
+- #48 Plot hover lightens the edge, which reads as fading: rethink hover vs rest. UI designer.
+- #47 Popover pointer: little ink stubs where it meets the popover's outline. Developer, UI designer eyeballs.
+- #56 A plain "🥕 Veggies" label from the start that becomes kind tabs when a second kind arrives. UI designer.
 
 ## Stretch
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
+- #44 The walking builder NPC, if KC likes the mock. [Brief](briefs/2026-12-11-builder-visibility.md)
+- #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
 
 ## Rejected
+- #55 as written (refuse to select a seed when water is short): water refills by itself, so the refusal would be for a reason that goes away, and it hides the seed's info. Replaced by D36 (select it, show what's short). PM, KC can override.

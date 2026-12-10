@@ -109,3 +109,52 @@ Decided (KC, 2026-12-09): keep the Wake button on napping Meadow friends (wake o
 | # | Item | Owner | Kind |
 |---|---|---|---|
 | 39 | Meadow gift pip on the place rail overlaps the Well button when the Well is selected, and reads as if the gifts belong to the Well | ui-designer | UI design |
+
+## Batch 5 (2026-12-11, B+ test 1 build with toast placement B, commit d2b98eb)
+
+KC: "give pushback if disagreement. i dont want a yes man." Verbatim:
+
+> - when a seed is selected, the green highlight is outside of the tile. intentional?
+> - when clearing a plot, the timer 5s needs a tiny bit top margin
+> - i dont love the layout on destoptop with the garden above and the info below. main issue is that you need to scroll on a laptop or other vertically smaller devices. i find my self scrolling down to see the hint then back up. id like to see some other ideas to solve this
+> - when planting, it seems redundant to have the plant (item) when the whole plot's icon changes to item.
+> - the building has one queue but this doesnt seem obvious in the ui. maybe eventually solved by literally having an npc guy sitting in the nav bar area and then goes to the thing youre building then back up to the top? can we do a simple mock/skeleton of soemthing like that?
+> - when you cant afford a plant, i think it should still be selectable to see the info
+> - when clearing a plot and you cant afford it theres a pop over. when you can, it just starts. feels like a disconnect
+> - the pop over arrows have tiny little "tags" not sure what to call or how to describe it. very nit.
+> - i feel like the hover/not hover state on a plot should be inversed. just me?
+> - early game you unlock like 5 things really fast. there seems like almost no reason to do lettuce or carrot. i just did like 3 raddish then jumped to peas util i get to pumpkin then i just do like 3 pumpkins to get a surplus of coins which basically makes everything below it obsolete after like 15 minutes
+> - "🔒 Opens when your 🐝 beehive is built: every chapter costs honey." i dont think the second part is needed. thoughts?
+> - would be nice if the "beehive" there was a link that took you to the beehive page like others do. should do an audit accross the text to see if theres other items to do that with
+> - is the "new" stuff needed? its probably worth keeping since we have it but i feel like thatll become obsolete when we have the master gardener tutorial guy
+> - i think we can start with one coin, not a raddish seed. its only a tiny shift but feels weird to see the return 1 coin on a new game
+> - the error when planting something without water goes away too fast i cant read it all
+> - seed should error when selecting it without enough water just like when you dont have enough coin
+> - i think the filter for veggies/flowers/etc should exist even when a start game only has veggies. feels abrubt to see it appear when it wasnt before. tutorial may help with this though.
+
+PM triage (buckets live in [backlog.md](../backlog.md); decisions D35–D37 and questions #30–#32 in
+[open-questions.md](../open-questions.md)):
+
+| # | Point | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|
+| 40 | Selected seed's green highlight sits outside the packet | Intentional: style guide "Seed packet, selected" = ink outline + lift + a primary-soft halo (guide 3px, build 4px: drift). Partly agree it's a problem: #D9EBC8 on the #FFF8EC dock is too faint to read as selection, so it looks like a stray edge. Outline + fill + lift already carry "selected" | polish | ui-designer | Next session |
+| 41 | Clear-plot build tile: "5s" needs top margin | Agree, real bug: `.plot.locked` sets 2 grid rows but the building tile has 3 children (icon, bar, time), so the time falls into an implicit row with no gap | bug | developer | Now |
+| 42 | Desktop: garden above, info below needs scrolling on laptops | Agree: scrolling down to read the seed card and back up to tap is pure friction, every planting. Needs options, see #30 | design question | ui-designer | Now (options only) |
+| 43 | Empty plot shows the ghost plant and "Plant 🥕": redundant | Agree: tag becomes "Plant" (chives case "Plant · 3 💧"); the button needs an aria-label with the plant's name since the ghost is aria-hidden | polish | developer | Now |
+| 44 | One builder, but the UI doesn't show it; NPC builder idea; mock asked | Agree on the problem. Fact: the style guide already specs a top-bar "Slot chip" (🔨 Builder free / "26m left") that was never built; today only build buttons say "🔨 Busy". Pushback: the NPC is charming but costly (it walks across two layouts, to places that may be off screen) and is a new character before the master gardener (D5) exists. Mock now, build later; see #31 | design question | ui-designer (mock), game-designer (who the walker is) | Now (mock only); slot chip Next session; NPC Stretch |
+| 45 | Can't-afford seed should still be selectable to see its info | Agree. Tapping a seed is how you learn about it; refusing the tap hides the info you need to save up. See D36 | polish (flow) | ui-designer (card state), developer | Now |
+| 46 | Clear plot: short = popover, affordable = starts at once | Agree, and one step further: an affordable tap spends coins and takes the only builder with no Undo (builds can't be cancelled, D16), which breaks our own confirmation rule. Always open the details. See D37 | polish (flow) | developer | Next session |
+| 47 | Popover pointer has tiny "tags" | Likely the pointer: a rotated square with two ink borders whose ends poke past the popover's outline, and its paper colour doesn't match a tinted header. Nit, agree | polish | developer (UI designer eyeballs) | Next session |
+| 48 | Plot hover/rest feel inverted | Intentional per guide ("edge lightens" on hover: soil-dark #4A2E19 → wood #A8713F). Partly agree with KC: the guide also says "hover only adds", and lightening a dark edge lowers contrast, so hover reads as fading. On empty plots the hover background is hidden under the stripes, so only the edge changes | polish | ui-designer | Next session |
+| 49 | Early economy: lettuce/carrot skipped; pumpkins make lower crops obsolete in ~15 min | Real finding, partly by design. Coins per 💧: radish 4, lettuce 6, carrot 6, peas 9, pumpkin ~12; coins per minute per plot are flat (18–24). Once coins stop binding, water binds and the newest crop wins: the D18 guard ("best crop depends on how you play") fails in the first hour. Lettuce is dominated outright. Pushback: tiers outgrowing each other is normal; the question is whether a lower crop keeps a role. Numbers first (KISS), see #32 | balance | simulator, then game-designer | Next session (first in line) |
+| 50 | Almanac lock: drop ": every chapter costs honey" | Agree, with one condition: the "why" must show once the Almanac opens (chapter prices in 🍯). Otherwise the hive gate looks arbitrary | polish (copy) | developer | Next session (with #51) |
+| 51 | "beehive" in that line should be a link; audit all text for more | Agree, and it's a rule gap, not a wish: the guide says requirements are links (KC #16). UI designer audits every place/level name in copy; developer links them | polish | ui-designer (audit), developer | Next session |
+| 52 | Are the "New" tags needed? | Keep (KC's lean too). Pushback on retiring them later: even with a master gardener, a guide shouldn't speak up for every new seed or button; a quiet tag is the right size for small news. Revisit when the guide is designed | design question | ui-designer (later) | Stretch (revisit) |
+| 53 | Start with 1 coin, not a radish seed | Fine, small, supersedes #12's "you start with one" (see D35). Mild pushback for later: D6 has the master gardener hand you a seed, which is warmer; when the guide exists, a gifted seed may come back. Note: changes the golden snapshot and stuck tests | balance (tiny) | developer | Now |
+| 54 | Water error disappears too fast to read | Agree: the water callout is two lines with a ticking time and lives 3s (`--dur-callout`; `useCallout.ts` hardcodes 3000). Also a WCAG 2.2.1 timing concern | bug | ui-designer (token), developer | Now |
+| 55 | Selecting a seed without enough water should error like coins | Disagree with the literal ask, agree with the intent. Water refills by itself, so blocking the pick is wrong, and with #45 coins won't block it either. Instead the seed card shows what's short ("need 2 more 💧 · next +5 in 1m") on select; the plot tap still nudges. Merged into D36 | polish (flow) | ui-designer, developer | Now (with #45) |
+| 56 | Kind filter should exist from the start | Partly disagree: one tab with nothing to switch to is a dead control (and rails 1B chose to grow the tray). Middle path for the UI designer: a plain "🥕 Veggies" label from the start (no outline, not a button) that becomes tabs, with a "New" on 🌸 Flowers, when the second kind arrives | polish | ui-designer | Next session |
+
+## Batch 6 (pending)
+
+KC said more feedback is coming. Numbering continues at #57.
