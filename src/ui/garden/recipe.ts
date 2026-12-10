@@ -1,7 +1,7 @@
 // The seed card (seed-card clarity, option B; KC 2026-12-10): a "Plant" line with what you put in,
 // each cost with a minus, and a "Get" line with what comes back and when. An herb adds "Helps".
 
-import { PERSONALITIES, type PersonalityId, type PlantDef } from '../../game/content';
+import type { PersonalityId, PlantDef } from '../../game/content';
 import { keepingOpenFor } from '../../game/friends';
 import { notesValue } from '../../game/harvest';
 import { isFlower } from '../../game/hive';
@@ -14,8 +14,9 @@ import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
 import type { LinkedText } from '../common/links';
 import { formatDuration, herbText } from '../format';
-import { likeParentText } from '../friends/labels';
+import { linePerkText, seedlingPerkText, type CoinWord } from '../friends/labels';
 import { needLine, needWords, potNeedLine, potNeedWords } from './needLines';
+import { seedSourceText, seedSourceWords } from './signLabels';
 
 /** cost: sunken · own: a seed you have (leaf) · get: what comes out (accent) · short: not enough coins or water (dashed warning). */
 export type StickerKind = 'cost' | 'own' | 'get' | 'short';
@@ -29,8 +30,13 @@ export type Recipe = {
   /** A fruit's repick (S1): its drink → its pick, and when, with the note under it that says what that means (#148). */
   again?: RecipeRow & { note: string };
   helps?: { icon: string; text: string };
-  /** A line seed (#63): whose personality it shares, `Generous, like Pip`. */
-  familyNote?: string;
+  /**
+   * A line seed or seedling: what its personality does, a note under the rows (D155 item 2, phase-3 words 2e):
+   * `Generous, like Pip: sells for 15% more 🪙`, `Generous: sells for 15% more 🪙`. The boosted number stays plain.
+   */
+  perkNote?: string;
+  /** Where the plant came from (D164): `🐦 Birds brought it from your [🌻 Sunflower].`, for a kind birds brought. */
+  source?: LinkedText;
   /** A kind that can be kept, once keeping is open (#137, D103): the card's last line, after the drawn keep heart. */
   keepNote?: string;
   /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
@@ -102,13 +108,11 @@ function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words:
 /** "4 Coins or 2 Honey or 3 Notes": "or" between every item, no commas (D154 d3). */
 const orList = (items: string[]) => items.join(' or ');
 
-/** What comes back and when; a line's personality tags the number it boosts (`🪙 21 · Generous`, `in 2m 33s · Eager`). Notes once open (#119). */
+/** What comes back and when; a line's personality changes the numbers, plain (its perk note says why). Notes once open (#119). */
 function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
   const coins = lineSellPrice(def.id, personality);
   const growMs = lineGrowMs(def.id, personality);
-  const p = personality ? PERSONALITIES[personality] : undefined;
-  const tag = (boosts: number | undefined) => (p && boosts !== undefined ? ` · ${p.name}` : '');
-  const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}${tag(p?.bonus.value)}` }];
+  const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}` }];
   const gains = [plural(coins, 'Coin')];
   if (isFlower(def.id) && def.honey) {
     stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
@@ -120,10 +124,9 @@ function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
   }
   // Herbs pick again for no more water: say "free" (KC, 2026-12-10). A fruit's repick has its own "Regrow" row (S1, #113).
   const free = def.regrowMs && !def.drinkWater;
-  const when = `in ${formatDuration(growMs)}` + (free ? `, then ${everyText(def.regrowMs!)}, free` : '') + tag(p?.bonus.growTime);
+  const when = `in ${formatDuration(growMs)}` + (free ? `, then ${everyText(def.regrowMs!)}, free` : '');
   const whenWords = `in ${spokenDuration(growMs)}` + (free ? `, then every ${spokenDuration(def.regrowMs!)} at no extra cost` : '');
-  const perk = p ? ` ${p.name}: ${p.perk}.` : '';
-  return { stickers, when, words: `Get ${orList(gains)} ${whenWords}.${perk}` };
+  return { stickers, when, words: `Get ${orList(gains)} ${whenWords}.` };
 }
 
 /** A fruit's repick (S1): `−5 💧 → 🪙 47 in 15m`, after each pick, and what that means (#148). No math: one drink, one pick. */
@@ -135,6 +138,20 @@ function againPart(def: PlantDef): { row: RecipeRow & { note: string }; words: s
   ];
   const words = ` ${REGROW_NOTE}. Regrow, after each pick: give it ${def.drinkWater} Water to get ${plural(def.sellPrice, 'Coin')} in ${spokenDuration(def.regrowMs)}.`;
   return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}`, note: REGROW_NOTE }, words };
+}
+
+/** A line seed's or seedling's perk (phase-3 words 2e): the note on screen, and the sentence's words (Coins, not 🪙). */
+function perkPart(line?: LineInfo): { note?: string; words: string } {
+  if (!line) return { words: '' };
+  const text = (coins: CoinWord) =>
+    line.seedling ? seedlingPerkText(line.personality, coins) : linePerkText(line.personality, line.name, coins);
+  return { note: text('🪙'), words: ` ${text('Coins')}.` };
+}
+
+/** Where a shop seed came from (D164), and the sentence's words for it; a line seed or seedling says whose instead. */
+function sourcePart(s: GameState, def: PlantDef, line?: LineInfo): { text?: LinkedText; words: string } {
+  const text = line ? null : seedSourceText(s, def.id);
+  return text ? { text, words: ` ${seedSourceWords(s, def.id)}.` } : { words: '' };
 }
 
 /** A kind that can be kept, once keeping is open (#137, D103): its note, and the sentence's words for it. */
@@ -152,13 +169,14 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const needs = needsPart(short, tankBatch(s).amount);
   const pot = potNeedPart(s, def);
   const keep = keepPart(s, def);
-  const familyNote = line && !line.seedling ? likeParentText(line.personality, line.name) : undefined;
+  const perk = perkPart(line);
+  const source = sourcePart(s, def, line);
   const plantWords = `${seed.words} and ${water.words}`;
   const title = line ? lineSeedTitle(def, line.name) : def.name;
-  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words + (familyNote ? ` ${familyNote}.` : '') + keep.words;
+  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words + perk.words + source.words + keep.words;
   const plant = { stickers: [seed.sticker, water.sticker] };
   const needLines = [...needs.lines, ...pot.lines];
-  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needLines, familyNote, keepNote: keep.note, sentence };
+  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needLines, perkNote: perk.note, source: source.text, keepNote: keep.note, sentence };
 }
 
 /** A line seed card's title: `Pip's pumpkin`. */

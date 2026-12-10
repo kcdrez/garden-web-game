@@ -943,6 +943,13 @@ button.meadow-clearing:active .hatch-art { transform: translateY(var(--press-dep
 button.meadow-clearing:focus-visible { box-shadow: var(--focus-ring); }
 button.meadow-clearing.selected { background: radial-gradient(closest-side, var(--color-accent-soft) 70%, transparent); box-shadow: 0 0 0 2px var(--color-outline); }
 button.meadow-clearing::before, button.meadow-clearing::after { display: none; } /* the two decoration flowers step aside */
+/* The Nursery's sign (D149, style guide §4): a pill on the busy clearing's top-left, and the seedling card's eyebrow. */
+.nursery-sign {
+  display: inline-block; padding: 0 var(--space-3); border: var(--border-hair); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); font-weight: 800; line-height: 20px; white-space: nowrap;
+}
+.meadow-clearing > .nursery-sign { position: absolute; z-index: 2; top: var(--space-3); left: var(--space-3); }
+.details-head-text > .nursery-sign { margin-bottom: var(--space-1); }
 
 /* The bee (D111, D126; bee-path spec §1): one per Meadow, flying first parent → other parent → the seed → back, so the
    rooted plants stay in their spots. useBeeRoute measures the stops once (and on resize) into custom properties:
@@ -1535,7 +1542,7 @@ button.callout-go:hover:not(:disabled, .blocked) { background: var(--color-accen
 .dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .dev-foot .dev-toggle { margin-left: auto; }
 .dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
-.dev-row .muted { min-width: 40px; }
+.dev-row .muted { min-width: 96px; } /* the pace rows' choices line up (phase-3 words §6) */
 .dev-row button { padding: var(--space-1) var(--space-4); }
 .dev-row button.selected, .dev-row button.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); font-weight: 800; }
 
@@ -1623,3 +1630,33 @@ button.go-to-seed > .new-mark { top: -17px; }
 }
 /* A kind a seed head gave, not tried yet: New on the packet's top-right (the keep mark has the top-left). */
 .packet > .new-mark { left: auto; right: -7px; top: -9px; }
+/* The row-marker sign at the end of a seed tab (D164, phase-3 words §8): a board on a stake in the packet's slot, a
+   sign, not a seed (no packet body, no price, no lift). The card it shows sits in the seed card's slot. */
+button.sign {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  width: var(--packet-w); height: var(--packet-h); margin-left: var(--space-4); padding: 0;
+  background: transparent; border: 0; box-shadow: none;
+}
+button.sign:hover:not(:disabled, .blocked), button.sign:active:not(:disabled, .blocked) { background: transparent; transform: none; }
+button.sign:focus-visible { box-shadow: var(--focus-ring); }
+.sign-board {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; padding: var(--space-1) 0;
+  background: var(--color-surface); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-sm); rotate: -4deg;
+  font-size: var(--text-xs); font-weight: 800; line-height: 1.2; color: var(--color-text-muted); white-space: nowrap;
+}
+.sign-stake {
+  width: 6px; height: 20px; background: var(--color-surface-sunken);
+  border: 1.5px solid var(--color-border-strong); border-top: 0; border-radius: 0 0 3px 3px;
+}
+.sign-next { font-size: 22px; line-height: 1; opacity: var(--ghost-opacity); filter: grayscale(.35); }
+button.sign:hover:not(:disabled, .blocked) .sign-board { background: var(--color-surface-sunken); }
+button.sign:active:not(:disabled, .blocked) .sign-board { translate: 0 1px; }
+button.sign[aria-pressed="true"] .sign-board { background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); }
+button.sign[aria-pressed="true"] .sign-stake { border-color: var(--color-outline); }
+button.sign[aria-pressed="true"] .sign-next { opacity: .8; }
+/* Its card: the tab's icon and `More flowers`, then the Next line (text colour), then how more come (muted). */
+.sign-card { display: flex; flex-direction: column; gap: var(--space-3); flex: 1 1 100%; }
+.sign-card-title { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; }
+.sign-card-title > span { font-size: var(--icon-ui-glyph); line-height: 1; }
+.sign-card p { margin: 0; font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-icon); }
+.sign-card-how { color: var(--color-text-muted); }

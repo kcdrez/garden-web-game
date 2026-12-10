@@ -34,6 +34,27 @@ export function perkText(personality: PersonalityId): string {
   return `${name}: plants from their seeds sell for ${perkPercent(bonus.value ?? 1)}% more 🪙.`;
 }
 
+/** How coins are named: the 🪙 on screen, `Coins` in a screen-reader sentence (as `4 Coins or 2 Honey`). */
+export type CoinWord = '🪙' | 'Coins';
+
+/** What a personality does to a crop from its seed: `sells for 15% more 🪙`, `grows in 15% less time`. */
+function cropPerk(personality: PersonalityId, coins: CoinWord): string {
+  const { bonus } = PERSONALITIES[personality];
+  if (bonus.growTime) return `grows in ${perkPercent(bonus.growTime)}% less time`;
+  return `sells for ${perkPercent(bonus.value ?? 1)}% more ${coins}`;
+}
+
+/**
+ * A seedling's perk line (D155 item 2; artist's final words), on its seed card and the clearing's card:
+ * `Generous: sells for 15% more 🪙` / `Eager: grows in 15% less time`.
+ */
+export const seedlingPerkText = (personality: PersonalityId, coins: CoinWord = '🪙'): string =>
+  `${PERSONALITIES[personality].name}: ${cropPerk(personality, coins)}`;
+
+/** A line seed's perk line, the seedling's shape with whose it is (phase-3 words 2e): `Generous, like Pip: sells for 15% more 🪙`. */
+export const linePerkText = (personality: PersonalityId, parent: string, coins: CoinWord = '🪙'): string =>
+  `${likeParentText(personality, parent)}: ${cropPerk(personality, coins)}`;
+
 /** Under the perk on a friend who isn't rooted yet (D147 item 1): their seeds come later. */
 export const SEEDS_LATER = "Their seeds come once they're in the Meadow.";
 

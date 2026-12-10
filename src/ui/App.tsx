@@ -18,7 +18,7 @@ import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
 import { pairingActions } from './actions/pairingActions';
 import { blockedActions } from './actions/blockedActions';
-import { startingUi, type UiState } from './uiState';
+import { patched, startingUi, type UiState } from './uiState';
 import { DESKTOP, isDesktop, useMediaQuery } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
 import { linkedPlace, usePlaceHash } from './panels/usePlaceHash';
@@ -45,7 +45,7 @@ export function App() {
   const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
-  const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));
+  const patchUi = (p: Partial<UiState>) => setUi((u) => patched(u, p));
   const desktop = useMediaQuery(DESKTOP);
   const topBar = useTopBarHeight();
   usePlaceHash(ui.place, (place) => openPlace({ ui, patchUi }, place));

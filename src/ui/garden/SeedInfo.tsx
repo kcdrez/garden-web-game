@@ -1,17 +1,26 @@
-import { PLANTS } from '../../game/content';
+import { PLANTS, type PlantKind } from '../../game/content';
+import { seenKinds } from '../../game/seedReveal';
+import { hasSign, nextRelative } from '../../game/seedSigns';
 import { returnableSeeds } from '../../game/seeds';
 import { parentNames } from '../pairing/labels';
 import { PlantFace } from '../PlantFace';
 import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { lineSeedTitle, seedRecipe } from './recipe';
+import { KindSignCard } from './KindSignCard';
+import { trayKind } from './labels';
 import { ReturnSeedButton } from './ReturnSeedButton';
 import { SeedRecipe } from './SeedRecipe';
 
 type CardProps = Pick<ViewProps, 's' | 'now' | 'actions'> & { index: number };
 
-/** The selected seed under the tray: its recipe strip, and ↩ Return while you own one you bought (a gift has none; it replaces the Shop). */
+/**
+ * The card under the tray: the tab's sign card while the sign is on (D164), else the selected seed's recipe strip, and
+ * ↩ Return while you own one you bought (a gift has none; it replaces the Shop).
+ */
 export function SeedInfo({ s, now, ui, actions }: ViewProps) {
+  const kind = trayKind(ui.kind, seenKinds(s));
+  if (ui.signOn && hasSign(kind)) return <SignInfo s={s} kind={kind} actions={actions} />;
   const seedling = activeSeedling(s, ui);
   if (seedling !== null) return <SeedlingInfo s={s} now={now} index={seedling} actions={actions} />;
   const line = activeLine(s, ui);
@@ -24,6 +33,11 @@ export function SeedInfo({ s, now, ui, actions }: ViewProps) {
     </div>
   );
 }
+
+/** The tab's sign card (D164) in the seed card's slot. */
+const SignInfo = ({ s, kind, actions }: Pick<ViewProps, 's' | 'actions'> & { kind: PlantKind }) => (
+  <div className="seed-info-row"><KindSignCard s={s} kind={kind} next={nextRelative(s, kind)} actions={actions} /></div>
+);
 
 /** A picked line seed's card: her face, "Pip's pumpkin", and her personality on what you get (no Return: it isn't from the shop). */
 function LineSeedInfo({ s, now, index, actions }: CardProps) {

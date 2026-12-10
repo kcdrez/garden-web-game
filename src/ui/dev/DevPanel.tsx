@@ -6,6 +6,7 @@ import { loadDevOpen, saveDevOpen } from '../../storage';
 import { JumpRow } from './JumpRow';
 import { LearnRow } from './LearnRow';
 import type { Preset } from './presets';
+import { paceLabel } from './paceDesign';
 import { ResetDialog } from './ResetDialog';
 import { useOutsideClose } from '../common/useOutsideClose';
 
@@ -102,11 +103,11 @@ function SkipRow({ onClock }: Pick<DevProps, 'onClock'>) {
   );
 }
 
-/** B+ test pace: each kind of B+ timer runs this many times faster than design time (shown as ×, like Speed). */
+/** B+ test pace: each kind of B+ timer runs this many times faster than its design time (named first, D155 item 4). */
 function PaceRow({ timer, label, pace, onPace }: { timer: BPlusTimer; label: string } & Pick<DevProps, 'pace' | 'onPace'>) {
   return (
     <div className="dev-row">
-      <span className="muted">{label}</span>
+      <span className="muted">{paceLabel(label, timer)}</span>
       {BPLUS_PACE_CHOICES.map((d) => (
         <button key={d} className={pace[timer] === d ? 'selected' : ''} data-action="pace" data-timer={timer} data-divisor={d}
           onClick={() => onPace({ ...pace, [timer]: d })}>{d}×</button>

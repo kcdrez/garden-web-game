@@ -1,4 +1,4 @@
-import { PLANTS, RESEARCH, researchName } from '../../game/content';
+import { PLANTS, RESEARCH, researchName, type ResearchId } from '../../game/content';
 import { startBoxes } from '../../game/boxes';
 import { buildHive } from '../../game/hive';
 import { almanacOpen, startResearch } from '../../game/research';
@@ -48,15 +48,17 @@ export function showPlace(ctx: PlaceContext, place: Place): void {
   revealLater(PLACE_TITLE, 'start', true);
 }
 
+/** Go to the Almanac and make this level's chapter glow (a requirement link, R2 #16). */
+export function showResearch(ctx: Pick<ActionContext, 'game' | 'ui' | 'patchUi'>, id: ResearchId): void {
+  // A locked Almanac has no chapter to glow: open it as a place link does (its lock line says why, #33).
+  if (!almanacOpen(ctx.game)) return showPlace(ctx, 'research');
+  goToPlace(ctx, 'research');
+  ctx.patchUi({ glow: { chapter: RESEARCH[id].chapter, n: (ctx.ui.glow?.n ?? 0) + 1 } });
+}
+
 export function panelActions(ctx: ActionContext): PanelActions {
-  const { game, ui, apply, patchUi, nudge } = ctx;
+  const { apply, nudge } = ctx;
   const setPlace: PanelActions['setPlace'] = (place) => goToPlace(ctx, place);
-  const showResearch: PanelActions['showResearch'] = (id) => {
-    // A locked Almanac has no chapter to glow: open it as a place link does (its lock line says why, #33).
-    if (!almanacOpen(game)) return showPlace(ctx, 'research');
-    goToPlace(ctx, 'research');
-    patchUi({ glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });
-  };
   return {
     returnSeed: (id) => apply((g, t) => sellSeed(g, id, t), `Returned a ${PLANTS[id].name.toLowerCase()} seed`),
     research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}`),
@@ -64,7 +66,7 @@ export function panelActions(ctx: ActionContext): PanelActions {
     upgradeWell: () => apply(upgradeWell, 'Making the Well bigger'),
     buildBoxes: () => apply(startBoxes, 'Adding a box to the Hive'),
     setPlace,
-    showResearch,
-    explainResearch: (id, at) => nudge(at, researchCallout(id, () => showResearch(id))),
+    showResearch: (id) => showResearch(ctx, id),
+    explainResearch: (id, at) => nudge(at, researchCallout(id, () => showResearch(ctx, id))),
   };
 }

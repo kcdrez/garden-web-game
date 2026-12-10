@@ -63,7 +63,8 @@ export const hiveHasRoom = (s: GameState) => hiveCapacity(s) - s.hive.queue.leng
 
 /**
  * The hive turns queued flowers into honey, one at a time (each at its own speed), up to `upTo`. Each flower's honey
- * counts Rich comb as learned when it finishes. The first honey made opens going to seed (`madeHoney`).
+ * counts Rich comb as learned when it finishes. `madeHoney` records the first honey (it opened going to seed until
+ * D160; nothing reads it now).
  */
 export function runHive(s: GameState, upTo: number): GameState {
   if (!s.hive.built || s.hive.queue.length === 0) return s;

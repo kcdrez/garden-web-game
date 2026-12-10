@@ -16,7 +16,7 @@ const headTile = (plots: (Plot | null)[], child: PlantId): number | null => {
 };
 
 /**
- * `🪻 Lavender is in your seeds · tap an empty plot to plant` once per kind learned by going to seed: live, or once on
+ * The done toast (`learnedRelativeMessage`) once per kind learned by going to seed: live, or once on
  * return for a head that finished while away (`loaded`: the save as loaded, before its timers settle). On phones it
  * sits at the plot the head was on (toast placement B).
  */

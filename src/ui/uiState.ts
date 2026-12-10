@@ -34,6 +34,8 @@ export interface UiState {
   glow: Glow | null;
   /** Placing a pot (D147 item 6), or null: outside the mode the bed shows only real pots. */
   placing: PotPlacing | null;
+  /** The open tab's row-marker sign is on (D164): its card shows in the seed card's slot; the picked seed stays picked. */
+  signOn: boolean;
 }
 
 /** The UI on opening the game, at the remembered place. */
@@ -46,7 +48,15 @@ export const startingUi = (place: Place): UiState => ({
   place,
   glow: null,
   placing: null,
+  signOn: false,
 });
+
+/** A patch that picks a packet or changes the tab turns the sign off (phase-3 words §8), unless it sets the sign itself. */
+const picksSomething = (p: Partial<UiState>): boolean => 'selectedSeed' in p || 'picked' in p || 'kind' in p;
+
+/** The UI after a patch: the sign goes off when something else is picked. */
+export const patched = (u: UiState, p: Partial<UiState>): UiState =>
+  ({ ...u, ...p, signOn: 'signOn' in p ? !!p.signOn : u.signOn && !picksSomething(p) });
 
 /**
  * Going to a place: a requirement link's glow is dropped, so it plays once per tap (KC #34). Below 1200px a new

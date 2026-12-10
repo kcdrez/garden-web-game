@@ -88,6 +88,12 @@ export const openClearingLabel = (a: string, b: string, fresh: boolean): string 
 /** The clearing's name on screen (D149): where a seed opens and a seedling waits. */
 export const NURSERY = 'Nursery';
 
+/** The sign on the busy clearing and the seedling card's eyebrow (D149, style guide §4 "Nursery sign"). */
+export const NURSERY_SIGN = `🌱 ${NURSERY}`;
+
+/** The busy clearing's label starts with where it is (the sign is hidden from screen readers): `Nursery: Pip and Moss's seedling`. */
+export const nurseryLabel = (label: string): string => `${NURSERY}: ${label}`;
+
 /** The toast when a seed opens (D149). */
 export const HATCHED_MESSAGE = `🌱 A seedling in the ${NURSERY}`;
 

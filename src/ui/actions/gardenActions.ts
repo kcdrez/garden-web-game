@@ -50,6 +50,7 @@ export function gardenActions(ctx: ActionContext): GardenActions {
     // D36: any shown seed selects, even one you can't plant yet (the "next" seed too, #99); its seed card says what's short.
     selectSeed: (id) => patchUi({ selectedSeed: id, picked: null }),
     selectLine: (index) => patchUi({ picked: { from: 'line', index } }),
+    toggleSign: () => patchUi({ signOn: !ui.signOn }),
     setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), picked: null }),
     plant: (plot, at) => {
       const seedling = activeSeedling(game, ui);

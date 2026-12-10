@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
 import { plainText } from '../common/links';
-import { careEffectText, perkText, SEEDS_LATER, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterBlocked, waterButtonWords, WATERING_INFO } from './labels';
+import { careEffectText, perkText, SEEDS_LATER, seedlingPerkText, linePerkText, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterBlocked, waterButtonWords, WATERING_INFO } from './labels';
 
 describe('the Care box (P2, D50)', () => {
   it('says what watering does, before and after', () => {
@@ -60,6 +60,14 @@ describe('More info: the perk, where it acts (D147 item 1)', () => {
     expect(perkText('eager')).toBe('Eager: plants from their seeds grow in 15% less time.');
     expect(perkText('generous')).toBe('Generous: plants from their seeds sell for 15% more 🪙.');
     expect(SEEDS_LATER).toBe("Their seeds come once they're in the Meadow.");
+  });
+
+  it("a seedling's perk line says what it does to its own crop (D155 item 2)", () => {
+    expect(seedlingPerkText('generous')).toBe('Generous: sells for 15% more 🪙');
+    expect(seedlingPerkText('eager')).toBe('Eager: grows in 15% less time');
+    expect(seedlingPerkText('generous', 'Coins')).toBe('Generous: sells for 15% more Coins');
+    expect(linePerkText('generous', 'Pip')).toBe('Generous, like Pip: sells for 15% more 🪙');
+    expect(linePerkText('eager', 'Pip')).toBe('Eager, like Pip: grows in 15% less time');
   });
 });
 

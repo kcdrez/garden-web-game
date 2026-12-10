@@ -94,11 +94,11 @@ describe('seed card (B)', () => {
     expect(r.sentence).not.toMatch(/pot that costs/);
     expect(r.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · Place one']);
     expect(r.needs[0].link).toEqual({ to: 'placePot' });
-    expect(r.sentence).toMatch(/ Short: need an empty pot; set the waiting one on an empty corner\.$/);
+    expect(r.sentence).toMatch(/ Short: need an empty pot; set the waiting one on an empty corner\. From Herbs 1 in the Almanac\.$/);
 
     const none = seedRecipe({ ...waiting, loosePots: 0 }, PLANTS.basil, T0);
     expect(none.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · Place one']);
-    expect(none.sentence).toMatch(/the builder can make one on an empty corner\.$/);
+    expect(none.sentence).toMatch(/the builder can make one on an empty corner\. From Herbs 1 in the Almanac\.$/);
 
     expect(seedRecipe(ok(setDownPot(waiting, 6, T0)), PLANTS.basil, T0).needs).toEqual([]);
   });
@@ -109,20 +109,37 @@ describe('seed card (B)', () => {
     expect(spokenDuration(90 * 60_000)).toBe('1 hour 30 minutes');
   });
 
-  it('a line seed: her seed on Plant, her personality on the number it boosts, and in the sentence', () => {
+  it('a line seed: her seed on Plant, the number plain, her perk note in the seedling\'s shape (phase-3 words 2e)', () => {
     const generous = seedRecipe(keepingOpen, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'generous' });
     expect(generous.plant.stickers[0]).toEqual({ kind: 'own', icon: '🎃', lead: '−1', text: 'seed' });
-    expect(generous.get.stickers[0].text).toBe(`${Math.round(PLANTS.pumpkin.sellPrice * 1.15)} · Generous`);
+    expect(generous.get.stickers[0].text).toBe(`${Math.round(PLANTS.pumpkin.sellPrice * 1.15)}`);
     expect(generous.get.when).toBe('in 5m');
-    expect(generous.sentence).toMatch(/^Pip's pumpkin\. Plant: uses 1 of Pip's seeds and .+ Generous: bigger harvest\. Generous, like Pip\. Can be kept when it's ready\.$/);
-    expect(generous.familyNote).toBe('Generous, like Pip');
+    expect(generous.perkNote).toBe('Generous, like Pip: sells for 15% more 🪙');
+    expect(generous.sentence).toMatch(/^Pip's pumpkin\. Plant: uses 1 of Pip's seeds and .+ Generous, like Pip: sells for 15% more Coins\. Can be kept when it's ready\.$/);
 
     const eager = seedRecipe(keepingOpen, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'eager' });
-    expect(eager.get.stickers[0].text).toBe(`${PLANTS.pumpkin.sellPrice}`);
-    expect(eager.get.when).toBe('in 4m 15s · Eager');
-    expect(eager.sentence).toMatch(/in 4 minutes 15 seconds\. Eager: grows faster\. Eager, like Pip\. Can be kept when it's ready\.$/);
-    const seedling = seedRecipe(keepingOpen, PLANTS.pumpkin, T0, { name: 'Pip and Moss', personality: 'eager', seedling: true });
-    expect(seedling.familyNote).toBeUndefined();
+    expect(eager.get.when).toBe('in 4m 15s');
+    expect(eager.perkNote).toBe('Eager, like Pip: grows in 15% less time');
+    expect(eager.sentence).toMatch(/in 4 minutes 15 seconds\. Eager, like Pip: grows in 15% less time\. Can be kept when it's ready\.$/);
+  });
+
+  it('a seedling (D155 item 2): the number plain, its perk note, and Coins (not 🪙) in the sentence', () => {
+    const generous = seedRecipe(keepingOpen, PLANTS.hybrid, T0, { name: 'Pip and Moss', personality: 'generous', seedling: true });
+    expect(generous.get.stickers[0].text).toBe(`${Math.round(PLANTS.hybrid.sellPrice * 1.15)}`);
+    expect(generous.perkNote).toBe('Generous: sells for 15% more 🪙');
+    expect(generous.sentence).toContain('. Generous: sells for 15% more Coins.');
+    expect(generous.sentence).not.toContain('more 🪙');
+    const eager = seedRecipe(keepingOpen, PLANTS.hybrid, T0, { name: 'Pip and Moss', personality: 'eager', seedling: true });
+    expect(eager.perkNote).toBe('Eager: grows in 15% less time');
+    expect(seedRecipe(keepingOpen, PLANTS.radish, T0).perkNote).toBeUndefined();
+  });
+
+  it('a kind birds brought says where it came from (D164), as a link; a priced seed says nothing', () => {
+    const learned = { ...keepingOpen, relatives: ['lavender'], seedsSeen: [...keepingOpen.seedsSeen, 'sunflower', 'lavender'] } as typeof keepingOpen;
+    const lavender = seedRecipe(learned, PLANTS.lavender, T0);
+    expect(lavender.source).toEqual({ before: '🐦 Birds brought it from your ', link: { to: 'seed', plant: 'sunflower' } });
+    expect(lavender.sentence).toContain(' Birds brought it from your sunflower.');
+    expect(seedRecipe(learned, PLANTS.radish, T0).source).toBeUndefined();
   });
 
   it('a kind that can be kept ends its card with the keep note; others have none (#137)', () => {

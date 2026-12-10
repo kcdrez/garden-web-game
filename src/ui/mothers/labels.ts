@@ -3,7 +3,6 @@
 import { LINE_SEEDS } from '../../game/content';
 import type { MotherState } from '../../game/drinking';
 import type { GiftStatus } from '../../game/gifts';
-import type { WellMothers } from '../../game/wellMothers';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import type { SeedTake } from '../../game/lineSeeds';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
@@ -63,27 +62,6 @@ export const whoRestsText = (awake: number, name: string): string =>
 
 /** Cancel's subline: they stay as they are. */
 export const cancelWakeText = (name: string): string => `${name} goes on resting`;
-
-/** Under the cups in the Meadow place (W1): the status alone; what the Meadow is for is its about line (D139). */
-export const mothersNoteText = (w: WellMothers): string => `Awake plants use ${w.upkeepAll} 💧/hr in all.`;
-
-/** The well's More info (W1): `Everyone awake in the Meadow: 4 💧/hr each. Resting costs nothing.` */
-export const upkeepEachText = (w: WellMothers): string =>
-  `Everyone awake in the Meadow: ${w.upkeepEach} 💧/hr each. Resting costs nothing.`;
-
-/** Planting's share of the well's flow, and so how many mothers can be awake. */
-export function plantingShareText(w: WellMothers): string {
-  const share = `${w.plantingShare * 100}% of the flow (${w.flow * w.plantingShare} of ${w.flow} 💧/hr)`;
-  return `Planting always gets ${share}, so ${w.seats} can be awake.`;
-}
-
-/** Who wakes next: the first plant resting for the Well, water for more awake, or none (the next to move rests). D107's words. */
-export function nextToWakeText(w: WellMothers): string {
-  if (w.nextToDrink) return `Next to wake when there's Water: ${w.nextToDrink}.`;
-  if (w.freeSeats === 0) return 'No Water for more awake: the next to move to the Meadow rests.';
-  if (w.freeSeats === 1) return 'Water for 1 more awake: the next to move to the Meadow is awake.';
-  return `Water for ${w.freeSeats} more awake: the next ${w.freeSeats} to move to the Meadow are awake.`;
-}
 
 /** `1 🎃 seed`, `3 🎃 seeds`. */
 const seedCountText = (emoji: string, seeds: number): string => `${seeds} ${emoji} seed${seeds === 1 ? '' : 's'}`;

@@ -3,7 +3,7 @@ import { seenSeeds } from '../../game/seedReveal';
 import { revealLater } from '../common/reveal';
 import { HOME } from '../panels/tabs';
 import { seedForKind } from './gardenActions';
-import { goToPlace, showPlace } from './panelActions';
+import { goToPlace, showPlace, showResearch } from './panelActions';
 import { startPlacing } from './potModeActions';
 import type { ActionContext, LinkActions } from './types';
 
@@ -31,6 +31,7 @@ export function linkActions(ctx: ActionContext): LinkActions {
       if (target.to === 'place') showPlace(ctx, target.place);
       else if (target.to === 'seed') showSeed(target.plant);
       else if (target.to === 'kind') showKind(target.kind);
+      else if (target.to === 'research') showResearch(ctx, target.id);
       else startPlacing(ctx);
     },
   };

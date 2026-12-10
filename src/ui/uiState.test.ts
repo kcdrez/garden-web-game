@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cornerTiles } from '../game/corners';
 import { revealSeeds } from '../game/seedReveal';
 import { herbal } from '../game/testing';
-import { herbToPick, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, startingUi } from './uiState';
+import { herbToPick, patched, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, startingUi } from './uiState';
 
 describe('plots a pot would help, previewed (D151 item 6)', () => {
   const s = { ...herbal(), owned: herbal().owned.map(() => true) };
@@ -58,5 +58,17 @@ describe('going to a place', () => {
 
   it("desktop keeps a tile's details open (the bed stays on screen, D47)", () => {
     expect(placePatch(true, 'mothers', 'well')).not.toHaveProperty('selected');
+  });
+});
+
+describe('the row-marker sign (D164)', () => {
+  it('stays on until a packet is picked or the tab changes; the picked seed never changes', () => {
+    const on = patched(startingUi('seeds'), { signOn: true });
+    expect([on.signOn, on.selectedSeed]).toEqual([true, 'radish']);
+    expect(patched(on, { selected: null }).signOn).toBe(true);
+    expect(patched(on, { selectedSeed: 'radish', picked: null }).signOn).toBe(false);
+    expect(patched(on, { picked: { from: 'line', index: 0 } }).signOn).toBe(false);
+    expect(patched(on, { kind: 'flower' }).signOn).toBe(false);
+    expect(patched(on, { signOn: false }).signOn).toBe(false);
   });
 });

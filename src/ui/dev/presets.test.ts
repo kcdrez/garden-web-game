@@ -48,11 +48,18 @@ describe('dev presets (D87): played with the real rules, ending now', () => {
     expect(waterAt(s, NOW).amount).toBeGreaterThanOrEqual(80);
   });
 
-  it('First honey made: the Hive built, honey made, no research yet, a ready sunflower that can go to seed', () => {
+  it("First honey made: the Hive built, honey made, no research yet, a ready sunflower that can't go to seed yet (D160)", () => {
     const s = build('firstHoney');
     expect([s.hive.built, s.hive.madeHoney]).toEqual([true, true]);
     expect(s.research.done).toEqual([]);
     expect(s.honey).toBeGreaterThan(0);
+    expect(ready(s).map((p) => p!.plant)).toEqual(['sunflower']);
+    expect(canGoToSeed(s, GARDEN.startPlot, NOW)).toBe(false);
+  });
+
+  it('Soil 2: going to seed: Soil 2 learned, a ready sunflower that can go to seed', () => {
+    const s = build('goingToSeed');
+    expect(hasResearched(s, 'soil2')).toBe(true);
     expect(ready(s).map((p) => p!.plant)).toEqual(['sunflower']);
     expect(canGoToSeed(s, GARDEN.startPlot, NOW)).toBe(true);
   });

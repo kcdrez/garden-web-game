@@ -1,25 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { WellMothers } from '../../game/wellMothers';
 import { plainText } from '../common/links';
-import { cancelWakeText, lineSeedsButtonText, mothersNoteText, nextToWakeText, plantingShareText, pouchLine, rootedStateNote, spotLabel, switchHalfClass, switchSublines, upkeepEachText, WELL_REST_LINE, whoRestsText } from './labels';
+import { cancelWakeText, lineSeedsButtonText, pouchLine, rootedStateNote, spotLabel, switchHalfClass, switchSublines, WELL_REST_LINE, whoRestsText } from './labels';
 import { awakeCountText, shownState, spotWord, stateWord } from './stateWords';
 
-const w = (extra: Partial<WellMothers>) => ({ nextToDrink: null, freeSeats: 0, upkeepAll: 6, upkeepEach: 4, ...extra }) as WellMothers;
-
 describe('the meadow’s words (W1, no "friend" on screen)', () => {
-  it('says who wakes next with "water for N awake" and "the next to move to the Meadow" (D106, D107)', () => {
-    expect(nextToWakeText(w({ nextToDrink: 'Pip' }))).toBe("Next to wake when there's Water: Pip.");
-    expect(nextToWakeText(w({ freeSeats: 0 }))).toBe('No Water for more awake: the next to move to the Meadow rests.');
-    expect(nextToWakeText(w({ freeSeats: 1 }))).toBe('Water for 1 more awake: the next to move to the Meadow is awake.');
-    expect(nextToWakeText(w({ freeSeats: 2 }))).toBe('Water for 2 more awake: the next 2 to move to the Meadow are awake.');
-  });
-
-  it('the panel note and the well row', () => {
-    expect(mothersNoteText(w({}))).toBe('Awake plants use 6 💧/hr in all.');
-    expect(upkeepEachText(w({}))).toBe('Everyone awake in the Meadow: 4 💧/hr each. Resting costs nothing.');
-    expect(plantingShareText(w({ plantingShare: 0.5, flow: 20, seats: 3 }))).toBe('Planting always gets 50% of the flow (10 of 20 💧/hr), so 3 can be awake.');
-  });
-
   it('a Meadow spot: the lower-case word under them, and what a screen reader hears (D81); one rest state (D148)', () => {
     expect([spotWord('drinking'), spotWord('napping'), spotWord('resting')]).toEqual(['awake', 'resting', 'resting']);
     expect(spotLabel('Pip', 'resting', '⏸ 9h')).toBe('Pip, resting, gift ⏸ 9h');

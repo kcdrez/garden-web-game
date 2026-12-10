@@ -1,25 +1,30 @@
 // Going to seed (D29 slice 1, D76): a ready parent with a Relative gives up its harvest and grows a seed head on its
 // plot; when the head is done, the plot frees and the child kind is learned (its seeds can be bought). It opens with
-// the first honey. Pure rules: `now` comes in as an argument.
+// 🌱 Soil 2 (D160). A head already growing finishes, and kinds already learned stay, whatever the gate says (old saves
+// that opened it with the first honey lose nothing). Pure rules: `now` comes in as an argument.
 
-import { RELATIVES, type PlantId } from './content';
+import { RELATIVES, SEEDING_OPENS_WITH, type PlantId } from './content';
 import { headDoneAt, type Plot } from './growth';
 import { tileStatus } from './plots';
+import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { isStuck } from './stuck';
+
+/** Is going to seed open? (D160: with 🌱 Soil 2 learned) */
+export const seedingOpen = (s: GameState): boolean => hasResearched(s, SEEDING_OPENS_WITH);
 
 /** Is a plot already going to seed for this kind? (one head per child at a time) */
 const seedingFor = (s: GameState, child: PlantId): boolean => s.plots.some((p) => p?.seeding?.gives === child);
 
 /**
  * The kind this plot would give by going to seed now, or null: a ready plot (not a friend) whose kind has a Relative
- * not learned yet and not already seeding elsewhere, once the bees have made honey.
+ * not learned yet and not already seeding elsewhere, once going to seed is open.
  */
 export function seedOffer(s: GameState, tile: number, now: number): PlantId | null {
   const plot = s.plots[tile];
   const child = plot ? RELATIVES[plot.plant]?.child : undefined;
-  if (!plot || !child || plot.friend || !s.hive.madeHoney) return null;
+  if (!plot || !child || plot.friend || !seedingOpen(s)) return null;
   if (s.relatives.includes(child) || seedingFor(s, child)) return null;
   return tileStatus(s, tile, now).kind === 'ready' ? child : null;
 }

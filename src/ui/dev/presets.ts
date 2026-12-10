@@ -11,7 +11,7 @@ import { restMother } from '../../game/restSwitch';
 import type { GameState } from '../../game/state';
 import { readyToPair, seedlingHatched } from './pairPresets';
 import { Play, playToNow } from './play';
-import { FRIEND, HALF_WELL, P, grow, hiveAndFirstHoney, hiveAndSoil, keep, root, secondPlot, stages, takeGiftsBut, tutorial } from './presetSteps';
+import { FRIEND, HALF_WELL, P, grow, hiveAndFirstHoney, hiveAndSoil, keep, root, secondPlot, soil2, stages, takeGiftsBut, tutorial } from './presetSteps';
 
 /** Rooted plants in the mixed Meadow: the fewest that show all three states at the starting well (5 seats, D78). */
 const MEADOW_SIZE = 7;
@@ -33,11 +33,19 @@ function afterTutorial(p: Play): void {
   p.set({ coins: 100 }).water(HALF_WELL);
 }
 
-/** The first honey made (going to seed opens, D76) and a ready sunflower that offers `🪻 Lavender · 4m`. */
+/** The first honey made and a ready sunflower: sell or to the bees (going to seed waits for Soil 2, D160). */
 function firstHoney(p: Play): void {
   tutorial(p);
   hiveAndFirstHoney(p);
   grow(p.water(HALF_WELL), P, 'sunflower');
+}
+
+/** 🌱 Soil 2 learned (going to seed opens, D160) and a ready sunflower that offers `🪻 Lavender · 4m`. */
+function goingToSeed(p: Play): void {
+  tutorial(p);
+  hiveAndSoil(p);
+  soil2(p);
+  grow(p, P, 'sunflower');
 }
 
 function hiveAlmanac(p: Play): void {
@@ -73,7 +81,7 @@ function meadowMixed(p: Play, pace: BPlusPace): void {
   p.do('rest one', (s, at) => restMother(s, RESTING, at)).water(HALF_WELL);
 }
 
-export type PresetId = 'afterTutorial' | 'firstHoney' | 'hiveAlmanac' | 'keptFriend' | 'firstRooted' | 'meadowMixed' | 'readyToPair' | 'seedlingHatched';
+export type PresetId = 'afterTutorial' | 'firstHoney' | 'hiveAlmanac' | 'goingToSeed' | 'keptFriend' | 'firstRooted' | 'meadowMixed' | 'readyToPair' | 'seedlingHatched';
 
 export interface Preset {
   id: PresetId;
@@ -86,6 +94,7 @@ export const PRESETS: Preset[] = [
   { id: 'afterTutorial', label: 'After tutorial', script: afterTutorial },
   { id: 'firstHoney', label: 'First honey made', script: firstHoney },
   { id: 'hiveAlmanac', label: 'Hive + Almanac', script: hiveAlmanac },
+  { id: 'goingToSeed', label: 'Soil 2: going to seed', script: goingToSeed },
   { id: 'keptFriend', label: 'Kept friend', script: keptFriend },
   { id: 'firstRooted', label: 'First rooted', script: firstRooted },
   { id: 'meadowMixed', label: 'Meadow (mixed)', script: meadowMixed },

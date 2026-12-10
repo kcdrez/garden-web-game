@@ -1,7 +1,7 @@
 // Links in plain text (#51, D40): a name with a place behind it (a place, a plant's seed in the
 // tray, or a kind's seeds). Pure: targets in, words out.
 
-import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
+import { PLANTS, researchName, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
 import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
 import type { GameState } from '../../game/state';
 import { PLACE_NAMES } from '../panels/placeNames';
@@ -11,10 +11,11 @@ import { PLACE_ONE } from '../garden/potLabels';
 
 /**
  * Where a link goes: a place on the rail, a plant's seed in the tray (`lower`: its name mid-sentence, `🌻 sunflower`), a
- * kind's tab of seeds, or the 🪴 placing mode on the bed (D147 item 6).
+ * kind's tab of seeds, the 🪴 placing mode on the bed (D147 item 6), or an Almanac level (its chapter glows, R2 #16).
  */
 export type LinkTarget =
-  | { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId; lower?: boolean } | { to: 'kind'; kind: PlantKind } | { to: 'placePot' };
+  | { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId; lower?: boolean } | { to: 'kind'; kind: PlantKind } | { to: 'placePot' }
+  | { to: 'research'; id: ResearchId };
 
 /** A sentence with at most one link in it (D40: first mention only): the words around it and where it goes. */
 export type LinkedText = { before: string; link?: LinkTarget; after?: string };
@@ -36,6 +37,8 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
     }
     case 'placePot':
       return { text: PLACE_ONE, label: 'Place a pot' };
+    case 'research':
+      return { text: researchName(target.id), label: `Go to ${researchName(target.id)} in the Almanac` };
   }
 }
 
@@ -44,6 +47,7 @@ export function canLink(s: GameState, target: LinkTarget): boolean {
   switch (target.to) {
     case 'place':
     case 'placePot':
+    case 'research':
       return true;
     case 'seed':
       return seenSeeds(s).includes(target.plant) || nextSeedIn(s, PLANTS[target.plant].kind) === target.plant;

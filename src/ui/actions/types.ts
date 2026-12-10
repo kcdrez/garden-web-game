@@ -57,6 +57,8 @@ export interface GardenActions {
   /** Pick a mother's line seeds (her index in the mother garden). */
   selectLine(index: number): void;
   setKind(kind: PlantKind): void;
+  /** The tab's row-marker sign (D164): show its card in the seed card's slot, or hide it; the picked seed stays picked. */
+  toggleSign(): void;
   /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */
   plant(plot: number, at: Element): void;
   harvest(plot: number, use: HarvestUse): void;

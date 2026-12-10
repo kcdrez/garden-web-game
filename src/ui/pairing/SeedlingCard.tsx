@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { PERSONALITIES } from '../../game/content';
 import { takesAfter } from '../../game/hatch';
 import { seedlingTrayFull } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
@@ -7,10 +6,12 @@ import type { Actions } from '../actions/types';
 import { BlockedButton } from '../common/BlockedButton';
 import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
+import { seedlingPerkText } from '../friends/labels';
 import { PlantFace } from '../PlantFace';
 import type { ClearingView } from './clearingView';
 import { FamilyRow, type FamilySide } from './FamilyRow';
 import { opensInText, SEEDLING_WORD, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
+import { NurserySign } from './NurserySign';
 import { ParentsName } from './ParentsName';
 import { SeedShell } from './SeedArt';
 
@@ -22,7 +23,7 @@ const familySides = (s: GameState, [left, right]: [number, number]): [FamilySide
 
 /**
  * The clearing's card (hatch spec §4). Closed: `Pip × Moss`, `Opens in 40s`, the family row around the seed, no button.
- * Open: the seedling, `Generous hybrid · Seedling`, its personality, the family row, who it takes after, and
+ * Open: the seedling, `Generous hybrid · Seedling`, its perk line (D155 item 2), the family row, who it takes after, and
  * `Take the seedling` (disabled `Your seeds are full` with the tray full: it waits here, nothing lost).
  */
 export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
@@ -36,9 +37,9 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
   useEffect(() => { if (!closed) actions.meetSeedling(); }, [closed]);
   return (
     <>
-      <DetailsHead tone="friend" title={view.names.join(' and ')} titleNode={<ParentsName names={view.names} />} face={art}
+      <DetailsHead tone="friend" title={view.names.join(' and ')} titleNode={<ParentsName names={view.names} />} face={art} eyebrow={<NurserySign />}
         sub={closed ? opensInText(view.remainingMs) : kind}
-        note={closed ? undefined : PERSONALITIES[seedling.personality].note} />
+        note={closed ? undefined : seedlingPerkText(seedling.personality)} />
       <div className="details-body">
         <div>
           <FamilyRow sides={familySides(s, seedling.parents)} child={child} near={near} />

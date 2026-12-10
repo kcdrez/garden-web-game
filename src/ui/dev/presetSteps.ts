@@ -32,7 +32,7 @@ export function tutorial(p: Play): void {
   p.do('build plot 2', (s, at) => unlockPlot(s, at)).wait(PLOT_UNLOCKS[0].buildMs);
 }
 
-/** The gift sunflower blooms (the Hive opens), the Hive is built and the bees make its first honey (going to seed opens). */
+/** The gift sunflower blooms (the Hive opens), the Hive is built and the bees make its first honey. */
 export function hiveAndFirstHoney(p: Play): void {
   grow(p, P, TUTORIAL.gift.seed).set({ coins: 200 });
   p.do('build the Hive', buildHive).wait(HIVE.buildMs);
@@ -43,6 +43,12 @@ export function hiveAndFirstHoney(p: Play): void {
 export function hiveAndSoil(p: Play): void {
   hiveAndFirstHoney(p);
   p.set({ honey: 20 }).do('study Soil 1', (s, at) => startResearch(s, 'soil1', at)).wait(RESEARCH.soil1.durationMs);
+  p.water(HALF_WELL);
+}
+
+/** 🌱 Soil 2 learned after Soil 1 (plots 7–12 and going to seed open, D160). */
+export function soil2(p: Play): void {
+  p.set({ honey: 20, notes: 20 }).do('study Soil 2', (s, at) => startResearch(s, 'soil2', at)).wait(RESEARCH.soil2.durationMs);
   p.water(HALF_WELL);
 }
 

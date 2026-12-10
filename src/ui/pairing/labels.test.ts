@@ -5,7 +5,7 @@ import { seedlingPacketLabel } from '../garden/labels';
 import { giftWhenText } from '../gifts/labels';
 import { giftPause, rootedStateNote } from '../mothers/labels';
 import {
-  closedClearingLabel, makesText, openClearingLabel, opensInText, pairingMessage, pairingNote, pairSubline, parentNames,
+  closedClearingLabel, makesText, NURSERY_SIGN, nurseryLabel, openClearingLabel, opensInText, pairingMessage, pairingNote, pairSubline, parentNames,
   pickTitle, POLLINATE_ICON, POLLINATE_WORD, WAKE_FIRST, wakeFirstText, pollenChipText, pollinatingSpotLabel, pollinatingText, seedlingName, HATCHED_MESSAGE,
   takeSeedlingMessage, takesAfterText,
 } from './labels';
@@ -42,6 +42,8 @@ describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)'
     expect(closedClearingLabel('Pip', 'Moss', 40_000)).toBe('A bee is pollinating Pip and Moss, seed opens in 40s');
     expect(openClearingLabel('Pip', 'Moss', true)).toBe("Pip and Moss's seedling, new");
     expect(openClearingLabel('Pip', 'Moss', false)).toBe("Pip and Moss's seedling");
+    expect(nurseryLabel(openClearingLabel('Pip', 'Moss', true))).toBe("Nursery: Pip and Moss's seedling, new");
+    expect(NURSERY_SIGN).toBe('🌱 Nursery');
     expect(HATCHED_MESSAGE).toBe('🌱 A seedling in the Nursery');
   });
 

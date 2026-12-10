@@ -5,7 +5,8 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { ClosedMiddle, OpenMiddle } from './ClearingMiddle';
 import type { ClearingView } from './clearingView';
-import { closedClearingLabel, openClearingLabel } from './labels';
+import { closedClearingLabel, nurseryLabel, openClearingLabel } from './labels';
+import { NurserySign } from './NurserySign';
 import { SeedlingCard } from './SeedlingCard';
 import { useHatchMoment, type HatchMoment } from './useHatchMoment';
 
@@ -15,9 +16,9 @@ type BusyClearingProps = ViewProps & { view: ClearingView };
 const clearingClass = (view: ClearingView, moment: HatchMoment, selected: boolean): string =>
   `meadow-clearing ${view.stage === 'pairing' ? 'pollinating' : 'open'}${moment ? ` ${moment}` : ''}${selected ? ' selected' : ''}`;
 
-/** What the clearing reads aloud: the bee at work and when the seed opens, or the seedling (`, new` until met). */
+/** What the clearing reads aloud, after `Nursery: `: the bee at work and when the seed opens, or the seedling (`, new` until met). */
 const clearingLabel = (view: ClearingView): string =>
-  view.stage === 'pairing' ? closedClearingLabel(...view.names, view.remainingMs) : openClearingLabel(...view.names, view.fresh);
+  nurseryLabel(view.stage === 'pairing' ? closedClearingLabel(...view.names, view.remainingMs) : openClearingLabel(...view.names, view.fresh));
 
 /**
  * The clearing while it holds a seed or a seedling: a nursery (bee-path spec §4, D126), one button. No parent faces:
@@ -31,6 +32,7 @@ export function BusyClearing({ s, ui, actions, view }: BusyClearingProps) {
   const clearing = (
     <button ref={ref} className={clearingClass(view, moment, open)} data-action="seedling" data-role="clearing" data-stage={view.stage}
       aria-label={clearingLabel(view)}>
+      <NurserySign />
       {view.fresh && <NewMark />}
       {view.stage === 'pairing' ? <ClosedMiddle {...view} /> : <OpenMiddle {...view} live={moment === 'hatching'} />}
     </button>

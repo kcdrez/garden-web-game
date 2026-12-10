@@ -2,7 +2,7 @@ import type { GameState } from '../../game/state';
 import { wellMothers } from '../../game/wellMothers';
 import { MoreInfo } from '../common/MoreInfo';
 import { CupsLine } from './CupsLine';
-import { nextToWakeText, plantingShareText, upkeepEachText } from './labels';
+import { flowLineText, nextToWakeText, plantingShareText, upkeepEachText } from './meadowWaterLabels';
 import { IconText } from '../common/IconText';
 
 /**
@@ -15,7 +15,7 @@ export function WellMothersRow({ s, now }: { s: GameState; now: number }) {
   return (
     <div className="row well-mothers" data-role="well-mothers">
       <span className="stack"><CupsLine w={w} />
-        <span className="muted">−{w.upkeepAll} <span className="ic">💧</span>/hr from the flow</span>
+        <span className="muted"><IconText text={flowLineText(w)} /></span>
       </span>
       <MoreInfo action="well-mothers-details" role="well-mothers-details">
         <span><IconText text={upkeepEachText(w)} /></span>

@@ -1,17 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS, type PlantId } from './content';
+import { PLANTS, PLOT_UNLOCKS, type PlantId } from './content';
 import { plotStatus } from './growth';
 import { harvest } from './harvest';
 import { harvestChoices, oneTapUse } from './harvestChoices';
 import { plotSeedComesBack, removePlant, tileStatus } from './plots';
 import { canGoToSeed, goToSeed, untriedRelative } from './seeding';
+import { unlockPlot } from './plotUnlocks';
 import { settle } from './settle';
+import { isStuck } from './stuck';
 import { newGame, type GameState } from './state';
 import { P, T0, ok, pastTutorial, rich, ripe } from './testing';
 
-/** Past the tutorial, rich, with the Hive built and its first honey made (going to seed is open). */
+/**
+ * Past the tutorial, rich, with the Hive built, its first honey made and 🌱 Soil 2 learned (going to seed is open, D160).
+ * Soil 1 is left out so a harvest has no 📖 choice (notes open with it).
+ */
 const honeyed = (s: GameState = rich(pastTutorial(newGame(T0)))): GameState =>
-  ({ ...s, hive: { ...s.hive, unlocked: true, built: true, madeHoney: true } });
+  ({ ...s, hive: { ...s.hive, unlocked: true, built: true, madeHoney: true }, research: { done: ['soil2'], current: null } });
+
+/** The same garden before 🌱 Soil 2 (the first honey made: D76's old gate). */
+const beforeSoil2 = (s: GameState = honeyed()): GameState => ({ ...s, research: { done: [], current: null } });
+
+/** No coins and no seeds of any kind (only the plots can help). */
+const broke = (s: GameState): GameState => ({ ...s, coins: 0, seeds: Object.fromEntries(Object.keys(s.seeds).map((id) => [id, 0])) as GameState['seeds'] });
 
 /** A ready `id` on plot `tile` (owned) at T0. */
 const readyAt = (s: GameState, tile: number, id: PlantId): GameState => {
@@ -24,14 +35,25 @@ const MINUTE = 60_000;
 const HEAD = { sunflower: 4 * MINUTE, peas: 2 * MINUTE };
 
 describe('going to seed: the offer', () => {
-  it('opens with the first honey: not before, and never on the gift sunflower before the Hive', () => {
+  it('opens with 🌱 Soil 2 (D160): not with the first honey, not on the gift sunflower before the Hive', () => {
     const gift = ripe(newGame(T0), T0, 'sunflower');
     expect(canGoToSeed(gift, P, T0)).toBe(false);
-    const built = { ...honeyed(), hive: { ...honeyed().hive, madeHoney: false } };
-    expect(canGoToSeed(ripe(built, T0), P, T0)).toBe(false);
-    expect(harvestChoices(ripe(built, T0), P, T0)).toEqual(['sell', 'bees']);
+    expect(canGoToSeed(ripe(beforeSoil2(), T0), P, T0)).toBe(false);
+    expect(harvestChoices(ripe(beforeSoil2(), T0), P, T0)).toEqual(['sell', 'bees']);
+    expect(goToSeed(ripe(beforeSoil2(), T0), P, T0).ok).toBe(false);
     expect(canGoToSeed(ripe(honeyed(), T0), P, T0)).toBe(true);
     expect(harvestChoices(ripe(honeyed(), T0), P, T0)).toEqual(['sell', 'bees', 'seed']);
+  });
+
+  it('a ready peas keeps its one-tap sell until Soil 2', () => {
+    expect(oneTapUse(ripe(beforeSoil2(), T0, 'peas'), P, T0)).toBe('sell');
+  });
+
+  it("an old save opened by the first honey keeps its growing head and its learned kinds (D160)", () => {
+    const seeding = ok(goToSeed(ripe({ ...honeyed(), relatives: ['clover'] }, T0), P, T0));
+    const old = beforeSoil2(seeding);
+    const back = settle(old, T0 + HEAD.sunflower);
+    expect([back.relatives, back.plots[P]]).toEqual([['clover', 'lavender'], null]);
   });
 
   it('only on a ready parent: not growing, not a kind without a Relative', () => {
@@ -103,8 +125,22 @@ describe('going to seed: the head', () => {
   });
 
   it("is refused when the garden would be stuck once the head is done", () => {
-    const broke = ripe({ ...honeyed(), coins: 0 }, T0);
-    expect(goToSeed(broke, P, T0)).toEqual({ ok: false, error: 'Sell this one so you can buy seeds' });
+    const last = ripe(broke(honeyed()), T0);
+    expect(goToSeed(last, P, T0)).toEqual({ ok: false, error: 'Sell this one so you can buy seeds' });
+  });
+
+  it("#191: another head isn't a crop: with 0 🪙 and no seeds, a ready 🌻 and 🫛 can't both go to seed", () => {
+    const both = readyAt(ripe(broke(honeyed()), T0), 0, 'peas');
+    const one = ok(goToSeed(both, P, T0));
+    expect(goToSeed(one, 0, T0)).toEqual({ ok: false, error: 'Sell this one so you can buy seeds' });
+    expect(isStuck(one, T0)).toBe(false);
+  });
+
+  it("#191: a garden with only a seed head and no way to buy a seed is stuck, so spending the last coins is refused", () => {
+    const head = { ...broke(honeyed()), plots: ok(goToSeed(ripe(honeyed(), T0), P, T0)).plots };
+    expect(isStuck(head, T0 + 1)).toBe(true);
+    const lastCoins = ok(goToSeed(ripe({ ...broke(honeyed()), coins: PLOT_UNLOCKS[0].cost }, T0), P, T0));
+    expect(unlockPlot(lastCoins, T0)).toEqual({ ok: false, error: 'Save enough Coins for a seed first' });
   });
 });
 

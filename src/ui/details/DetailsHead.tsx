@@ -11,6 +11,8 @@ type DetailsHeadProps = {
   /** The title drawn richer than its words (a seedling's `Pip × Moss`); `title` stays its name. */
   titleNode?: ReactNode;
   sub?: ReactNode;
+  /** A small sign over the title (the seedling card's `🌱 Nursery`, D149). */
+  eyebrow?: ReactNode;
   /** A line across the whole head band, under face and name (a kept plant's personality, W1). */
   note?: string;
   tone?: 'friend' | '';
@@ -23,12 +25,13 @@ type DetailsHeadProps = {
  * across the band under them. Rose for kept plants. Renaming happens in place (#58, D98); the ✕ hides
  * meanwhile (keeping its space), so the field's ✓ is the only button there.
  */
-export function DetailsHead({ face, title, titleNode, sub, note, tone = '', rename }: DetailsHeadProps) {
+export function DetailsHead({ face, title, titleNode, sub, eyebrow, note, tone = '', rename }: DetailsHeadProps) {
   const [renaming, setRenaming] = useState(false);
   return (
     <div className={`details-head ${tone}${renaming ? ' renaming' : ''}`}>
       <span className="details-hero" aria-hidden="true">{face}</span>
       <div className="details-head-text">
+        {eyebrow}
         {rename
           ? <EditableTitle name={title} editing={renaming} onEdit={() => setRenaming(true)} onRename={rename.onRename}
               onDone={() => setRenaming(false)} role={rename.role} />

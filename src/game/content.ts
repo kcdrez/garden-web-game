@@ -227,6 +227,15 @@ export const RELATIVES: Partial<Record<PlantId, { child: PlantId; headMs: number
   peas: { child: 'clover', headMs: 2 * MINUTE },
 };
 
+/**
+ * The seed tabs that end with a "More …" sign (D164): its card says how more of that kind come. Herbs wait for D29
+ * slice 2 (no Herbs tab before the first herb).
+ */
+export const SIGN_KINDS: PlantKind[] = ['veggie', 'flower', 'fruit'];
+
+/** The Almanac level that opens going to seed (D160: 🌱 Soil 2, with plots 7–12; was the first honey, D76). */
+export const SEEDING_OPENS_WITH: ResearchId = 'soil2';
+
 /** The plant whose going to seed gives this one, or null. */
 export const relativeParent = (child: PlantId): PlantId | null =>
   PLANT_IDS.find((id) => RELATIVES[id]?.child === child) ?? null;
@@ -459,7 +468,8 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   // after the hive, not in the same sitting (R16 TA2-L1, KC 2026-12-10) [PLACEHOLDER: test 1].
   soil1: level('soil', 1, '🌽 Corn', { durationMs: HOUR }),
   // Soil 2 costs less than the first bee levels (KC, 2026-12-10: was 15 🍯 + 20 📖); its time is the table's.
-  soil2: { ...level('soil', 2, `🌱 Bigger garden: plots 7–12`), cost: 5, notes: 4 },
+  // It also opens going to seed (D160; the artist's words).
+  soil2: { ...level('soil', 2, `🌱 Bigger garden: plots 7–12 · Going to seed`), cost: 5, notes: 4 },
   soil3: level('soil', 3, '🫐 Blueberry bushes'),
   soil4: level('soil', 4, '🍇 Grapevines', { also: ['water2'] }),
   soil5: level('soil', 5, '🍒 Cherry and 🍎 apple trees'),
@@ -600,8 +610,6 @@ export const GIFT_PER_WATER: Record<Currency, number> = { coins: 12, honey: 1, n
 export type PersonalityId = 'eager' | 'generous';
 export interface PersonalityDef {
   name: string;
-  /** Her bonus in a few words (it applies to her line's crops, step 6). */
-  perk: string;
   /** Who they are and what they bring, under their name (W1, D50): `Loves to share · Gifts a bit of everything`. */
   note: string;
   /** Gift odds: base weights (sum 100) for 🪙 / 🍯 / 📖. */
@@ -619,8 +627,8 @@ export interface PersonalityDef {
 export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
   // Notes from the friends-words proposal's shared set; KC picked W1 (D50). Eager's `Always in a hurry` (D147 item 1) is
   // the artist's final words (2026-12-10): a temper, not a promise that the plant grows faster; More info says the perk.
-  eager: { name: 'Eager', perk: 'grows faster', note: 'Always in a hurry · Gifts mostly Coins or Honey', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
-  generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
+  eager: { name: 'Eager', note: 'Always in a hurry · Gifts mostly Coins or Honey', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
+  generous: { name: 'Generous', note: 'Loves to share · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 
