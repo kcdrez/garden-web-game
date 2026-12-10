@@ -93,3 +93,64 @@ M11 "Away" profiles: from day 7, no visits for 24 h from 07:00 on day 2 of each 
 3. **Don't take R2 or R3:** R2 fails every coin criterion, and R3 loses the builder limit for active players.
 
 **Limits:** the k2 run is one step past the designer's table and isn't tuned. Passes at the 15% and 2-switch lines are comfortable for regular and active (22–58% of days, 3–5.5 switches), so ±20% on prices shouldn't flip them. The last choice day (29–31) is 1–3 days above the line.
+
+---
+## Follow-up: D80, balancing the coin costs (2026-12-10)
+**Question (KC, D80):** "want to find the right balance of costs". Three runs: Soil 5 coin-free; a tree × study price sweep around R k2; flat vs rising study prices.
+**Model:** the built game, days 0–45, 12 seeds, cheapest-first and Well-first. Base = R at k2 (trees 2,400 / 6,000 / 10,000 / 12,000, builds ×3, new Well capacities).
+**Reproduce:** `MC_SET=price npx tsx tools/progression/midgame-coins.ts` (~12 min). Parts: `MC_PART=1` (~40 s), `MC_PART=3` (~1.5 min), `MC_PART=2 MC_IDS=3` (~5 min), `MC_PART=2 MC_IDS=2 MC_SCALES=0.85,1,1.25,1.5,2` (~5 min).
+**Tool fix (no erratum):** the bot stopped working when the tutorial shipped (13620e7). It never planted the gardener's gift sunflower, so the hive never opened. It plants it first now (M14). Today's baseline and R k2 reproduce the earlier numbers within a few points, so the tables above stand.
+
+### Answer
+**Recommended: Soil 5 / Water 5 / Herbs 3 at a flat 28,000 🪙 each, trees at k2.** It passes every line except active week-1 research, with room on every side. **No price passes that line.** Even 3,000 🪙 per study misses it (+41%), because active players reach all three levels on days 5–7. Leaving Soil 5 free still misses it (+28%) and fails three other lines.
+
+### 1. Soil 5 coin-free (Water 5 / Herbs 3 at 24k)
+| | regular coin days (c / w) | last choice day c / r | nothing to buy d7–30 | wk-1 research, active |
+|---|---|---|---|---|
+| all three 24k | 19 / 60% | 29–31 / 29–30 | 0% | +43% |
+| **Soil 5 free** | **12** / 54% | **22–24 / 23–26** | 11% | **+28%** |
+Water 5 and Herbs 3 also land in an active player's first week (days 6.0 / 6.6 today), so they still wait on coins. Without Soil 5, a regular player's last coin choice moves from about day 30 to about day 23. The variant passes the other lines only with trees doubled (4,800–24,000).
+
+### 2. Price sweep (all three studies coin-priced): which lines fail
+| study 🪙 \ trees × k2 | ×0.7 | ×0.85 | ×1 | ×1.15 | ×1.3 |
+|---|---|---|---|---|---|
+| 17k | coin, last | coin, sw, last | coin, sw, last | coin, sw, last | coin, sw, last |
+| 20k | last | coin, last | coin, last | coin | coin |
+| 24k | last | last | pass | pass | pass |
+| **28k** | last (−1 d) | pass | **pass** | pass | pass |
+| 31k | pass | pass | pass | pass | pass |
+All cells also miss week-1 research (+43%). "Pass" = every other line. **The study price is the main lever; tree prices barely move it.** At 24k the room is thin: regular coin days 19% (line 15%), last day 29 (line 28). At **28k** the room is wider: coin days ≥ 26% (+11 points), switches ≥ 3.8 (+1.8), and the last day is 29–33 (+1). Every cell from 24k to 31k passes with trees at ×1–1.3. From 28k up, trees ×0.85 pass too. The tightest line is the casual Well-first last choice day, stuck at about 29 everywhere.
+
+### 3. Shape: flat vs rising (switches c / w; regular · active)
+| shape | regular | active | fails |
+|---|---|---|---|
+| flat 24k | 2.9 / 5.6 | 3.2 / 5.0 | — |
+| **flat 28k** | **3.8 / 5.3** | **4.2 / 4.0** | — |
+| rising 12 / 24 / 36k (n-th study bought) | 2.8 / 2.0 | 4.1 / **1.8** | coin, sw, last |
+| rising 16 / 24 / 32k | 2.2 / 2.2 | 2.0 / 3.0 | coin |
+| rising 3 / 24 / 45k | 3.7 / **1.7** | 2.3 / 5.7 | sw, last |
+| per level: Soil 5 12k, Water 5 24k, Herbs 3 36k | 5.6 / 5.2 | 2.0 / 2.3 | last (regular Well-first 25) |
+| Soil 5 free, rising 18 / 30k or 12 / 36k | 0.5–2.0 / 4.2–4.3 | 4.0–4.5 / 3.2–4.8 | coin, last |
+**Flat gives the most switches across play styles.** Rising prices make the first study cheap. That study goes early, then nothing is left to want until the dear one, so Well-first players switch less. The per-level shape gives regular players the most switches, but active players end up coin-bound (76–79% of days) with few switches.
+
+### What each profile feels: visit split days 7–35, a coins / b builder / c both / d neither (cheapest · Well-first)
+| set | casual | regular | active |
+|---|---|---|---|
+| today | 0/13/0/87 | 0/8/0/92 | 0/15/0/85 |
+| study 24k | 5/49/0/46 · 15/40/19/26 | 7/31/11/51 · 24/15/33/28 | 19/22/21/38 · 19/18/37/27 |
+| **study 28k** | 5/48/2/45 · 22/36/22/19 | 10/26/17/48 · 23/13/36/28 | 28/15/28/29 · 25/18/37/21 |
+Casual: waits on the builder about half the time, and is rarely short of coins. Regular: half the visits have no limit at all, and the rest are mixed. Active: coins, builder and both each bind on about a quarter of visits. With 28k, **all three profiles get Soil 5 around day 22–24, Water 5 around day 29–32 and Herbs 3 around day 33–36.** Today that's days 27.5 / 13.2 / 5.1 for Soil 5 (casual / regular / active). Coins held on day 35: casual 11k, regular 44k, active 33k (today 169k / 213k / 220k).
+
+### Surprises
+1. **Coin costs make the last study land on the same days for every play style.** An active player's Soil 5 moves 18 days later, a regular player's 9 days, and a casual player's 5 days *earlier*.
+2. **The week-1 research line can't be met with study coin costs.** An active player needs those three studies by about day 7, and holds only 2–8k by then because the bot buys builds first. That idle slot is D80 itself, arriving early: about 36 h of study moves from days 5–7 to days 23–36. Today the active player's study slot is empty from day 6.6 on anyway.
+
+### Assumptions (added)
+M14: the bot plants the gift sunflower before anything else, until the hive opens. M15: casual passes if the builder binds on ≥ 15% of days (KC's change). M16: week 1 is compared per profile and per policy against today. M17: "rising" prices follow the order of purchase: the n-th coin-priced study bought costs the n-th price, whatever the level. The measure counts any visible study the player can't afford as "coins short". That flatters the per-level shape, where a 36k study is visible from about day 14.
+
+### Options for the designer and KC (you decide)
+1. **Recommended:** Soil 5 / Water 5 / Herbs 3 at **28,000 🪙** flat `[PLACEHOLDER]`, trees as R k2. Every cell from 24k to 31k passes with trees ×1–1.3, and from 28k with trees ×0.85 too.
+2. **Week-1 research:** accept the miss, since it's active players only and it's the intended limit. Or drop the research half of that line. No price fixes it; only a design change could (e.g. later study levels that open after week 1).
+3. **Not Soil 5 free, not rising prices.** Both lose switches or the last choice day, and neither fixes week 1.
+
+**Limits:** bots don't feel a 28k price as fair or as a wall. Study-first players weren't modelled: they'd buy Soil 5 sooner and hit the builder harder. The +1-day room on the last choice day is a single line that sits at about 29 everywhere.
