@@ -3,11 +3,12 @@ import { useBecameTrue } from '../common/useBecameTrue';
 import { useSeenOnce } from '../common/useSeenOnce';
 import { giftsReadyLabel, type PlaceInfo } from './places';
 import type { SeedsPick } from './seedsStatus';
+import { IconText } from '../common/IconText';
 
 /** Ripe gifts in a place's status slot (KC #39 option A): the ripe gift chip, "🎁 3 ready", read as "3 gifts ready". */
 const PlaceGifts = ({ n }: { n: number }) => (
   <span className="place-status gift-chip ripe place-gifts">
-    <span aria-hidden="true"><span className="place-gifts-glyph">🎁</span> {n} ready</span>
+    <span aria-hidden="true"><span className="ic">🎁</span> {n} ready</span>
     <span className="sr-only">{giftsReadyLabel(n)}</span>
   </span>
 );
@@ -15,7 +16,7 @@ const PlaceGifts = ({ n }: { n: number }) => (
 /** The Seeds entry's status (D47): the plant, then the detail (if any, D84) that never breaks inside itself; read as one sentence, not live. */
 const PickStatus = ({ pick }: { pick: SeedsPick }) => (
   <span className="place-status">
-    <span aria-hidden="true">{pick.plant}{pick.detail && <> <span className="pick-detail">{pick.detail}</span></>}</span>
+    <span aria-hidden="true"><IconText text={pick.plant} />{pick.detail && <> <span className="pick-detail">{pick.detail}</span></>}</span>
     <span className="sr-only">{pick.words}</span>
   </span>
 );
@@ -24,7 +25,7 @@ const PickStatus = ({ pick }: { pick: SeedsPick }) => (
 function PlaceStatus({ place }: { place: PlaceInfo }) {
   if (place.gifts) return <PlaceGifts n={place.gifts} />;
   if (place.pick) return <PickStatus pick={place.pick} />;
-  return <span className="place-status">{place.status}</span>;
+  return <span className="place-status"><IconText text={place.status} /></span>;
 }
 
 /** The entry's classes: current, "later" (not open yet), and `opening` (it just opened: one glow). */

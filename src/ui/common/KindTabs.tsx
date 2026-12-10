@@ -8,7 +8,7 @@ export function KindTabs({ kinds, shown, actions }: { kinds: PlantKind[]; shown:
     <span className="kinds">
       {kinds.map((k) => (
         <button key={k} className={`kind${shown === k ? ' selected' : ''}`} data-action="kind" data-kind={k} onClick={() => actions.setKind(k)}>
-          {KIND_NAMES[k].emoji} {KIND_NAMES[k].name}
+          <span className="ic">{KIND_NAMES[k].emoji}</span> {KIND_NAMES[k].name}
         </button>
       ))}
     </span>

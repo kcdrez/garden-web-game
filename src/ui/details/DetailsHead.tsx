@@ -2,6 +2,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { useState, type ReactNode } from 'react';
 import { NameField } from '../common/NameField';
 import { EditableTitle } from './EditableTitle';
+import { IconText } from '../common/IconText';
 
 type Rename = { onRename(name: string): boolean; role: string };
 
@@ -34,7 +35,7 @@ export function DetailsHead({ face, title, sub, note, tone = '', rename }: Detai
       </div>
       <Popover.Close className="details-close" data-action="close-details" aria-label="Close">✕</Popover.Close>
       {rename && renaming && <RenameField name={title} rename={rename} onDone={() => setRenaming(false)} />}
-      {note && <p className="details-head-note">{note}</p>}
+      {note && <p className="details-head-note"><IconText text={note} /></p>}
     </div>
   );
 }

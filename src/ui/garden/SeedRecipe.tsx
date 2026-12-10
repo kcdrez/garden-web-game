@@ -4,6 +4,7 @@ import { LinkedLine } from '../common/LinkedLine';
 import { plainText } from '../common/links';
 import type { Recipe, RecipeRow } from './recipe';
 import { RecipeSticker } from './RecipeSticker';
+import { IconText } from '../common/IconText';
 
 /**
  * The selected seed's card (seed-card clarity B): "Plant" with each cost, "Get" with what comes
@@ -49,7 +50,7 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
 }
 
 /** A line across the card, under the rows (#148, #137). Screen readers hear it in the sentence. */
-const LedgerNote = ({ text }: { text: string }) => <span className="ledger-note" aria-hidden="true">{text}</span>;
+const LedgerNote = ({ text }: { text: string }) => <span className="ledger-note" aria-hidden="true"><IconText text={text} /></span>;
 
 /** A fruit's "Regrow" row (S1, #113): `Regrow −5 💧 → 🪙 47 in 15m`, and its note `Plant once, pick again and again` (#148). */
 const AgainRow = ({ row }: { row: RecipeRow & { note: string } }) => (

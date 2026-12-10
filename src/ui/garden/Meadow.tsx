@@ -5,6 +5,7 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { LockedLandDetails } from './LockedLandDetails';
 import { lockedLandLabel, meadowArea } from './labels';
+import { IconText } from '../common/IconText';
 
 /** The level that opens the fenced land. */
 const OPENS_WITH = 'soil2';
@@ -19,7 +20,7 @@ export function Meadow({ s, now, ui, actions }: ViewProps) {
     <button className={`meadow${open ? ' selected' : ''}`} style={meadowArea()} data-action="locked-land" aria-label={lockedLandLabel(OPENS_WITH)}>
       <span className="meadow-icon" aria-hidden="true">🔒</span>
       <Popover.Anchor asChild>
-        <span className="tag dash" aria-hidden="true">{researchName(OPENS_WITH)}</span>
+        <span className="tag dash" aria-hidden="true"><IconText text={researchName(OPENS_WITH)} /></span>
       </Popover.Anchor>
     </button>
   );

@@ -4,6 +4,7 @@ import type { Mother } from '../../game/mothers';
 import type { GameState } from '../../game/state';
 import { PouchLine } from './PouchLine';
 import { lineSeedsButtonText } from './labels';
+import { IconText } from '../common/IconText';
 
 type LineSeedsButtonProps = { s: GameState; m: Mother; index: number; now: number; onTake(index: number): void };
 
@@ -17,7 +18,7 @@ export function LineSeedsButton({ s, m, index, now, onTake }: LineSeedsButtonPro
   if (!take) return null;
   return (
     <button className="sub wide" data-action="take-line-seeds" data-mother={index} disabled={take.seeds === 0} onClick={() => onTake(index)}>
-      {lineSeedsButtonText(PLANTS[m.plant].emoji, take)}
+      <IconText text={lineSeedsButtonText(PLANTS[m.plant].emoji, take)} />
       <PouchLine name={m.name} inPouch={pouchOf(m)} adding={take.seeds} />
     </button>
   );

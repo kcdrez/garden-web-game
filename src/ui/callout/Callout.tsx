@@ -1,6 +1,7 @@
 import * as Popover from '@radix-ui/react-popover';
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import type { ShownCallout } from './useCallout';
+import { IconText } from '../common/IconText';
 
 /** Keep focus on the thing you tapped (the callout only explains it). */
 const keepFocus = (e: Event) => e.preventDefault();
@@ -50,7 +51,7 @@ function CalloutCard({ shown, onClose, onHold }: CalloutProps & { shown: ShownCa
   return (
     <Popover.Content className="callout" side="bottom" sideOffset={10} collisionPadding={8}
       onOpenAutoFocus={keepFocus} onCloseAutoFocus={keepFocus} data-role="callout" {...holdHandlers}>
-      <span className="callout-text">{shown.title}{shown.sub && <small>{shown.sub}</small>}</span>
+      <span className="callout-text"><IconText text={shown.title} />{shown.sub && <small><IconText text={shown.sub} /></small>}</span>
       {shown.go && <button className="callout-go" data-action="callout-go" onClick={go}>{shown.go.label}</button>}
       <Popover.Arrow className="callout-arrow" width={14} height={7} />
     </Popover.Content>

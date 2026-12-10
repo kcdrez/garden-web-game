@@ -6,6 +6,7 @@ import type { Actions } from '../actions/types';
 import { NewMark } from '../common/NewMark';
 import { harvestGain } from './harvestGain';
 import { gainText, TAKE_LABEL } from './labels';
+import { IconText } from '../common/IconText';
 
 type TakeButtonsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId; uses: HarvestUse[]; fresh: HarvestChoice[] };
 
@@ -20,7 +21,7 @@ export function TakeButtons({ s, now, actions, index, plant, uses, fresh }: Take
         return (
           <button key={use} data-action="harvest" data-use={use} data-plot={index} disabled={!ok} onClick={() => actions.harvest(index, use)}>
             {fresh.includes(use) && <NewMark />}
-            {TAKE_LABEL[use]}<small>{sub}</small>
+            {TAKE_LABEL[use]}<small><IconText text={sub} /></small>
           </button>
         );
       })}

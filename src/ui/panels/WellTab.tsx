@@ -18,7 +18,7 @@ export function WellTab({ s, now, actions }: ViewProps) {
       <WellSizeRow s={s} now={now} actions={actions} />
       {/* The well fills in batches (design/water.md); 💧 Water levels make them bigger. */}
       <Row>
-        <span className="stack">Fills +{batch.amount} 💧 every {formatDuration(batch.everyMs)}
+        <span className="stack"><span>Fills +{batch.amount} <span className="ic">💧</span> every {formatDuration(batch.everyMs)}</span>
           <span className="muted">{water.nextInMs === null ? 'Full' : `Next in ${formatDuration(water.nextInMs)}`}</span>
         </span>
       </Row>
@@ -34,14 +34,14 @@ function WellSizeRow({ s, now, actions }: { s: GameState; now: number; actions: 
   if (well.kind === 'upgrading') {
     const next = WELL_LEVELS[well.level + 1].capacity;
     const upgrading = <Upgrading progress={well.progress} remainingMs={well.remainingMs} />;
-    return <Row><span className="stack">Size: {size} → {next} 💧 {upgrading}</span></Row>;
+    return <Row><span className="stack"><span>Size: {size} → {next} <span className="ic">💧</span></span> {upgrading}</span></Row>;
   }
-  if (!well.next) return <Row><span className="stack">Size: {size} 💧 <span className="muted">max</span></span></Row>;
+  if (!well.next) return <Row><span className="stack"><span>Size: {size} <span className="ic">💧</span></span> <span className="muted">max</span></span></Row>;
   const { level, cost, buildMs } = well.next;
   return (
     <Row>
-      <span className="stack">Size: {size} 💧
-        <span className="muted">→ {WELL_LEVELS[level].capacity} 💧 · {formatDuration(buildMs)}</span>
+      <span className="stack"><span>Size: {size} <span className="ic">💧</span></span>
+        <span className="muted">→ {WELL_LEVELS[level].capacity} <span className="ic">💧</span> · {formatDuration(buildMs)}</span>
       </span>
       <BuildButton s={s} now={now} action="upgrade-well" verb="Make bigger" cost={cost} onClick={actions.upgradeWell} />
     </Row>

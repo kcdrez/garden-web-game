@@ -1,6 +1,7 @@
 import type { GiftStatus } from '../../game/gifts';
 import { ProgressLine } from '../common/ProgressLine';
 import { giftChipText } from './labels';
+import { IconText } from '../common/IconText';
 
 /**
  * A gift at a glance (a friend's details or a Meadow spot), never a button: ripening = dashed + `🎁 label`
@@ -14,7 +15,7 @@ export function GiftChip({ gift, label, paused = false, flip = false }: GiftChip
   const state = gift.kind === 'ripe' ? 'ripe' : paused ? 'paused' : 'ripening';
   return (
     <span className={`gift-chip ${state}`} data-role="gift-chip" data-state={state} data-flip={flip || undefined}>
-      <span className="gift-chip-text">{giftChipText(gift, label, paused)}</span>
+      <span className="gift-chip-text"><IconText text={giftChipText(gift, label, paused)} /></span>
       {gift.kind === 'ripening' && !paused && <ProgressLine progress={gift.progress} />}
     </span>
   );

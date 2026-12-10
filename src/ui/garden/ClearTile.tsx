@@ -4,6 +4,7 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { BuildDetails } from '../common/BuildDetails';
 import { clearTagText, clearTileLabel, ROCKY_PLOT } from './labels';
+import { IconText } from '../common/IconText';
 
 type ClearTileProps = ViewProps & { index: number; t: string; cost: number; buildMs: number };
 
@@ -21,7 +22,7 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
       aria-label={clearTileLabel(cost, busy)}>
       <span className="plot-icon rock" aria-hidden="true">🪨</span>
       <span className={`tag${short ? ' warn dash' : ''}`} aria-hidden="true">
-        <span className="tag-long">{tag.long}</span><span className="tag-short">{tag.short}</span>
+        <span className="tag-long"><IconText text={tag.long} /></span><span className="tag-short"><IconText text={tag.short} /></span>
       </span>
     </button>
   );

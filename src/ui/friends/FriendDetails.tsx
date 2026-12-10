@@ -18,6 +18,7 @@ import { KindLine } from './KindLine';
 import { perkText, WATERING_INFO } from './labels';
 import { NextStage } from './NextStage';
 import { NextStep } from './NextStep';
+import { IconText } from '../common/IconText';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
@@ -58,7 +59,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
 const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (
   <MoreInfo action="friend-details" role="gift-details">
     <GiftDetailsView d={giftDetails(s, friend)} />
-    {wateringOpen(s) && <span>{WATERING_INFO}</span>}
+    {wateringOpen(s) && <span><IconText text={WATERING_INFO} /></span>}
     <span>{perkText(friend)}</span>
   </MoreInfo>
 );

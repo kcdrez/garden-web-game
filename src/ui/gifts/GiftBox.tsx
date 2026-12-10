@@ -4,6 +4,7 @@ import { Bar } from '../common/Bar';
 import { DetailsBox } from '../details/DetailsBox';
 import { GiftChip } from './GiftChip';
 import { collectText, giftWhenText } from './labels';
+import { IconText } from '../common/IconText';
 
 type GiftBoxProps = {
   gift: GiftStatus;
@@ -30,7 +31,7 @@ export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead,
     <DetailsBox title={`${name}'s gift`} role="gift">
       {gift.kind === 'ripe' ? (
         <>
-          <button className="primary wide" {...data} onClick={onCollect}>Collect<small>{collectText(gift)}</small></button>
+          <button className="primary wide" {...data} onClick={onCollect}>Collect<small><IconText text={collectText(gift)} /></small></button>
           {instead}
         </>
       ) : (

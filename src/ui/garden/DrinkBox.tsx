@@ -4,6 +4,7 @@ import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { DetailsBox } from '../details/DetailsBox';
 import { drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText } from './labels';
+import { IconText } from '../common/IconText';
 
 type DrinkBoxProps = { s: GameState; now: number; actions: Actions; index: number };
 
@@ -16,13 +17,13 @@ export function DrinkBox({ s, now, actions, index }: DrinkBoxProps) {
   return (
     <DetailsBox title="Care" role="drink">
       <div className="details-row">
-        <span>💧 {what}</span>
+        <span><span className="ic">💧</span> {what}</span>
         <button data-action="give-drink" data-plot={index} disabled={short} aria-label={drinkButtonLabel(what, cost, short)}
           onClick={() => actions.giveDrink(index)}>
-          {drinkButtonText(cost, short)}
+          <IconText text={drinkButtonText(cost, short)} />
         </button>
       </div>
-      <span className="muted">{drinkEffectText(def)}</span>
+      <span className="muted"><IconText text={drinkEffectText(def)} /></span>
     </DetailsBox>
   );
 }

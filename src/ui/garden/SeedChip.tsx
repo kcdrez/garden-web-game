@@ -20,7 +20,7 @@ export function SeedChip({ s, id, selected, short, onSelect }: SeedChipProps) {
       aria-label={packetLabel(def, short)} onClick={() => onSelect(id)}>
       {canBeKept(id) && <KeepMark />}
       <span className="packet-icon" aria-hidden="true">{def.emoji}</span>
-      <span className="price" aria-hidden="true">{def.seedPrice} 🪙</span>
+      <span className="price" aria-hidden="true">{def.seedPrice} <span className="ic">🪙</span></span>
       {owned > 0 && <span className="badge corner">×{owned}</span>}
       {short?.kind === 'coins' && <span className="save-line" aria-hidden="true"><i style={{ width: savedShare(s.coins, def.seedPrice) }} /></span>}
     </button>

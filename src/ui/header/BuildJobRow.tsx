@@ -1,6 +1,7 @@
 import type { Actions } from '../actions/types';
 import type { BuildJob } from '../common/buildJobs';
 import { jobWords } from './builderLabels';
+import { IconText } from '../common/IconText';
 
 /** What a "What to build" link can do: open a place, a plot's clear details or a corner's make-a-pot details. */
 export type JobActions = Pick<Actions, 'openClearPlot' | 'openMakePot' | 'goTo'>;
@@ -27,9 +28,9 @@ export function BuildJobRow({ job, coins, actions, onGo }: BuildJobRowProps) {
   };
   return (
     <div className="job-row" data-role="build-job" data-job={job.kind}>
-      <button className="req-link go-link" data-action="build-job" aria-label={words.label} onClick={go}>{words.link}</button>
-      <span className="job-what" aria-hidden="true">{words.what}</span>
-      <span className={`job-cost${words.short ? ' short' : ''}`} aria-hidden="true">{words.right}</span>
+      <button className="req-link go-link" data-action="build-job" aria-label={words.label} onClick={go}><IconText text={words.link} /></button>
+      <span className="job-what" aria-hidden="true"><IconText text={words.what} /></span>
+      <span className={`job-cost${words.short ? ' short' : ''}`} aria-hidden="true"><IconText text={words.right} /></span>
     </div>
   );
 }

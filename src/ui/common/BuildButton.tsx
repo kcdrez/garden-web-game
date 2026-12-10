@@ -1,5 +1,6 @@
 import type { GameState } from '../../game/state';
 import { buildWordsFor, lockedBuildWords } from './buildButtonWords';
+import { IconText } from './IconText';
 
 type BuildButtonProps = {
   s: GameState;
@@ -28,7 +29,7 @@ export function BuildButton({ s, now, action, verb, cost, onClick, wide, plot, l
     <button className={`primary build${wide ? ' wide' : ''}`} data-action={action} data-plot={plot} disabled={!words.canStart} onClick={onClick}>
       <span className="build-who" aria-hidden="true">👷</span>
       <span>{verb}<span className="sr-only">, uses the builder,</span></span>
-      <small aria-hidden="true">{words.sub}</small>
+      <small aria-hidden="true"><IconText text={words.sub} /></small>
       <span className="sr-only">{words.spoken}</span>
     </button>
   );

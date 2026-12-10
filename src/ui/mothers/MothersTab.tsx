@@ -3,6 +3,7 @@ import type { ViewProps } from '../viewProps';
 import { CupsLine } from './CupsLine';
 import { MeadowField } from './MeadowField';
 import { mothersNoteText } from './labels';
+import { IconText } from '../common/IconText';
 
 /** The Meadow place: who's awake (the cups line and note), then the fenced field (D81). */
 export function MothersTab(props: ViewProps) {
@@ -13,7 +14,7 @@ export function MothersTab(props: ViewProps) {
     <>
       <div className="details-box mothers-status">
         <CupsLine w={w} />
-        <span className="muted">{mothersNoteText(w)}</span>
+        <span className="muted"><IconText text={mothersNoteText(w)} /></span>
       </div>
       <MeadowField {...props} states={motherStatesAt(s, now)} />
     </>

@@ -22,7 +22,7 @@ export function LockedLandDetails({ s, now, actions, research }: LockedLandDetai
       <div className="details-body">
         <LockLine>Opens with <ResearchLink id={research} actions={actions} /></LockLine>
         <Studying s={s} now={now} research={research} />
-        <p className="muted land-note">Each plot is cleared like the 🪨 ones.</p>
+        <p className="muted land-note">Each plot is cleared like the <span className="ic">🪨</span> ones.</p>
       </div>
     </>
   );

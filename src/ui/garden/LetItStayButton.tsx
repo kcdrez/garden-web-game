@@ -8,7 +8,7 @@ type LetItStayButtonProps = { index: number; def: PlantDef; fresh: boolean; onSt
 export const LetItStayButton = ({ index, def, fresh, onStay }: LetItStayButtonProps) => (
   <button className="primary friend wide icon-row" data-action="let-it-stay" data-plot={index} onClick={onStay}>
     {fresh && <NewMark />}
-    <span aria-hidden="true">💛</span>
+    <span className="ic" aria-hidden="true">💛</span>
     <span>{keepLabel(def)}<small>{KEEP_SUBLINE}</small></span>
   </button>
 );

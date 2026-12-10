@@ -6,6 +6,7 @@ import { Row } from '../common/Row';
 import { chapterDoneText, chapterProgress, missingLevels, nextLevelText } from './labels';
 import { MissingLevels } from './MissingLevels';
 import { StudyButton } from './StudyButton';
+import { IconText } from '../common/IconText';
 
 type ChapterRowProps = { s: GameState; chapter: ChapterId; research: ResearchView; actions: Actions; glow: boolean };
 
@@ -13,7 +14,7 @@ type ChapterRowProps = { s: GameState; chapter: ChapterId; research: ResearchVie
 export function ChapterRow({ s, chapter, research, actions, glow }: ChapterRowProps) {
   const { level, learned, next } = chapterProgress(s, chapter);
   const { name, emoji } = CHAPTERS[chapter];
-  const title = <>{emoji} {name} <span className="muted">Lv {level}</span></>;
+  const title = <><span><span className="ic">{emoji}</span> {name}</span> <span className="muted">Lv {level}</span></>;
   const glowCls = glow ? ' glow' : '';
   if (!next) {
     return (
@@ -27,7 +28,7 @@ export function ChapterRow({ s, chapter, research, actions, glow }: ChapterRowPr
   return (
     <Row cls={`${status === 'locked' ? 'locked' : ''}${glowCls}`.trim()} tip={learned || undefined}>
       <span className="stack">{title}
-        <span className="muted">{status === 'locked' && <MissingLevels ids={missingLevels(s, def)} actions={actions} />}{nextLevelText(def)}</span>
+        <span className="muted">{status === 'locked' && <MissingLevels ids={missingLevels(s, def)} actions={actions} />}<IconText text={nextLevelText(def)} /></span>
       </span>
       {status === 'researching'
         ? <span className="muted">Studying</span>
