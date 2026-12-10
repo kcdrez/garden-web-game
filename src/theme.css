@@ -116,6 +116,7 @@
   --plot-rows: 3;      /* rows in the bed; the desktop clamp divides by it */
   --pad-bed: 10px;
   --pop-w: 360px;      /* details popover (R2 mockups) */
+  --pop-align-offset: -48px; /* desktop: the popover sits this much higher, so its side pointer lands below the header (#47) */
   --mother-w: 112px;   /* mother tile (R2) */
   --mother-h: 132px;
   --packet-w: 66px;    /* seed packet (R2): phone; 84×92 on desktop */

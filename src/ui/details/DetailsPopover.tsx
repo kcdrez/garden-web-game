@@ -1,10 +1,8 @@
 import * as Popover from '@radix-ui/react-popover';
 import type { ReactElement, ReactNode } from 'react';
-import { useMediaQuery } from '../common/useMediaQuery';
+import { tokenPx } from '../common/tokenPx';
+import { PHONE, useMediaQuery } from '../common/useMediaQuery';
 import { DetailsPointer } from './DetailsPointer';
-
-/** Phones: no room beside a tile, so details open under it (the bottom sheet comes after test 1). */
-const PHONE = '(max-width: 760px)';
 
 type DetailsPopoverProps = {
   open: boolean;
@@ -34,7 +32,7 @@ function returnFocusIfLost(e: Event) {
 /**
  * A tile's details, beside the tile (layout pass L3). Non-modal: tapping another tile closes this
  * one and opens that one in the same tap. Esc or ✕ closes it and focus returns to the tile.
- * Phone: the same popover, under the tile and kept inside the screen.
+ * Phone: the same popover, under the tile (no room beside it) and kept inside the screen.
  */
 export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', children }: DetailsPopoverProps) {
   const phone = useMediaQuery(PHONE);
@@ -43,7 +41,7 @@ export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', ch
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Content className="details-pop" side={phone ? 'bottom' : side} align={phone ? 'center' : 'start'}
-          sideOffset={phone ? 8 : 16} alignOffset={phone ? 0 : -30}
+          sideOffset={phone ? 8 : 16} alignOffset={phone ? 0 : tokenPx('--pop-align-offset')}
           collisionPadding={8} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost}>
           {children}
           <DetailsPointer />
