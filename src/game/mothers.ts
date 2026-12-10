@@ -11,6 +11,7 @@ import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor, wellBatch } from './well';
 import { settle } from './settle';
 import { cleanName } from './names';
+import { openWatering } from './petals';
 
 /**
  * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
@@ -83,7 +84,7 @@ export const motherGiftStatus = (s: GameState, mother: Mother, now: number): Gif
 
 /**
  * Collect a mother's ripe gift (same as a friend's, and allowed while she naps or rests: nothing
- * is lost); her next one starts now, paused from now if she isn't drinking.
+ * is lost); her next one starts now, paused from now if she isn't drinking. Watering opens (P2).
  */
 export function collectMotherGift(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
@@ -91,7 +92,8 @@ export function collectMotherGift(state: GameState, index: number, now: number, 
   if (!mother) return { ok: false, error: 'No one there.' };
   const taken = takeGift(s, mother, giftClock(mother, now), pace, rng);
   if (!taken.ok) return taken;
-  return { ok: true, state: { ...nextMotherGift(s, index, { ...mother, gift: { ...taken.gift, startedAt: now } }, now), ...taken.wallet } };
+  const next = nextMotherGift(s, index, { ...mother, gift: { ...taken.gift, startedAt: now } }, now);
+  return { ok: true, state: openWatering({ ...next, ...taken.wallet }) };
 }
 
 /** Put `mother` (with her next gift, starting now) at `index`; her gift pauses from now if she isn't drinking. */

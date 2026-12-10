@@ -6,10 +6,10 @@ const PILLS = {
   graduate: { text: '🌳 Ready', cls: 'corner-pill graduate' },
 } as const;
 
-/** ✓ Ready / ✓ Gift (top-right, sunflower) or 🎓 Ready (top-left, rose). */
+/** ✓ Ready / ✓ Gift (top-right, sunflower) or 🌳 Ready (top-left, rose). */
 export const CornerPill = ({ kind }: { kind: keyof typeof PILLS }) => <span className={PILLS[kind].cls}>{PILLS[kind].text}</span>;
 
-/** Her 💧 petal (top-left): solid when filled, dashed when empty. */
+/** Their 💧 petal (top-left): solid when watered, dashed when not (D50). */
 export const PetalMark = ({ filled }: { filled: boolean }) => (
-  <span className={`petal-mark${filled ? ' filled' : ''}`} role="img" aria-label={`water petal ${filled ? 'filled' : 'empty'}`}>💧</span>
+  <span className={`petal-mark${filled ? ' filled' : ''}`} role="img" aria-label={filled ? 'watered' : 'not watered'}>💧</span>
 );

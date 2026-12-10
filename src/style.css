@@ -548,6 +548,8 @@ button.details-rename:hover:not(:disabled) { background: none; }
   background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
 }
 .details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
+/* A box that just arrived (Care, P2) wears the New pill on its top edge. */
+.details-box:has(> .new-mark) { position: relative; }
 .details-box.warn { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
 .bar.wide.save .bar-fill { background: var(--color-accent-text); }
 .details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text-muted); }

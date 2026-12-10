@@ -1,14 +1,47 @@
 import { describe, expect, it } from 'vitest';
 import { collectGift } from './friends';
 import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent } from './gifts';
-import { fillPetal, fillPetalBlock, petalFilled } from './petals';
-import { GIFT_MS, P, PACE, ok, seq, withFriend } from './testing';
+import { collectMotherGift } from './mothers';
+import { fillPetal, fillPetalBlock, petalFilled, wateringNew, wateringOpen } from './petals';
+import { GIFT_MS, P, PACE, T0, ok, seq, withFriend, withMothers } from './testing';
+
+describe('watering opens with the first gift (P2, D50)', () => {
+  it('is closed for the first kept plant until a gift is collected', () => {
+    const { s, at } = withFriend();
+    const wet = { ...s, water: { amount: 50, updatedAt: at } };
+    expect(wateringOpen(wet)).toBe(false);
+    expect(fillPetalBlock(wet, P, 'water', at)).toBe('Collect a gift first');
+    expect(fillPetal(wet, P, 'water', at).ok).toBe(false);
+  });
+
+  it('opens (with New) when a kept plant’s gift is collected, and stays open for every later one', () => {
+    const { s, at } = withFriend();
+    const collected = ok(collectGift({ ...s, water: { amount: 50, updatedAt: at } }, P, at + GIFT_MS, PACE, seq(0.1)));
+    expect(collected.watering).toBe('open');
+    expect(wateringNew(collected)).toBe(true);
+    expect(fillPetalBlock(collected, P, 'water', at + GIFT_MS)).toBeNull();
+  });
+
+  it('a rooted plant’s gift opens it too', () => {
+    const s = withMothers(1);
+    expect(ok(collectMotherGift(s, 0, T0 + GIFT_MS, PACE, seq(0.1))).watering).toBe('open');
+  });
+
+  it('the first watering clears the New pill; a later gift leaves it used', () => {
+    const { s, at } = withFriend();
+    const open = ok(collectGift({ ...s, water: { amount: 50, updatedAt: at } }, P, at + GIFT_MS, PACE, seq(0.1)));
+    const watered = ok(fillPetal(open, P, 'water', at + GIFT_MS));
+    expect(watered.watering).toBe('used');
+    expect(wateringNew(watered)).toBe(false);
+    expect(ok(collectGift(watered, P, at + 2 * GIFT_MS, PACE, seq(0.1))).watering).toBe('used');
+  });
+});
 
 describe('the 💧 petal', () => {
-  /** A friend whose well holds `water`, `ms` into her first gift. */
+  /** A friend whose well holds `water`, `ms` into her first gift, with watering open. */
   function friendWithWater(water: number, personality = 0, roll = 0) {
     const { s, at } = withFriend('radish', personality, roll);
-    return { s: { ...s, water: { amount: water, updatedAt: at } }, at };
+    return { s: { ...s, water: { amount: water, updatedAt: at }, watering: 'open' as const }, at };
   }
 
   it('costs 💧 2 from the well and fills for the gift on its way', () => {

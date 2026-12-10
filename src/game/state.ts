@@ -8,6 +8,7 @@ import type { Plot } from './growth';
 import type { HarvestChoice } from './harvestChoices';
 import type { HiveState } from './hive';
 import type { Mother } from './mothers';
+import type { Watering } from './petals';
 import type { PlotBuild } from './plotUnlocks';
 import type { Pot } from './pots';
 import type { ResearchState } from './research';
@@ -42,6 +43,8 @@ export interface GameState {
   choicesSeen: HarvestChoice[];
   /** B+: mothers in the mother garden, in graduation order. Missing means none yet. */
   mothers?: Mother[];
+  /** P2 (D50): whether watering has opened, and been used. Missing means not open yet. */
+  watering?: Watering;
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };

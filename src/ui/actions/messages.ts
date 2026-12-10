@@ -28,8 +28,8 @@ export const giftMessage = (gift: GiftStatus | null, name: string): string =>
 export const lineSeedsMessage = (emoji: string, seeds: number, name: string): string =>
   `+${seeds} ${emoji} ${name}'s seed${seeds === 1 ? '' : 's'} · tap an empty plot to plant`;
 
-export const petalMessage = (petal: PetalId, name: string): string =>
-  `${PETALS[petal].emoji} ${name}'s ${PETALS[petal].name} petal is filled.`;
+/** `💧 Pip is watered.` (no Undo; D50). */
+export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[petal].emoji} ${name} is watered.`;
 
 /** Waking a mother; with `other`, she rests in her place. */
 export const wakeMessage = (name: string, other: string | null | undefined): string =>

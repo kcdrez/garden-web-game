@@ -20,6 +20,7 @@ import { settle } from './settle';
 import { isStuck } from './stuck';
 import { cleanName } from './names';
 import { notesOpen } from './research';
+import { openWatering } from './petals';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -124,7 +125,7 @@ export function renameFriend(s: GameState, tile: number, typed: string): Result 
   return { ok: true, state: { ...s, plots } };
 }
 
-/** Collect a friend's ripe gift into your currencies; the next one starts ripening now. */
+/** Collect a friend's ripe gift into your currencies; the next one starts ripening now. Watering opens (P2). */
 export function collectGift(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
@@ -133,5 +134,5 @@ export function collectGift(state: GameState, tile: number, now: number, pace: B
   if (!taken.ok) return taken;
   const plots = s.plots.slice();
   plots[tile] = { ...plot, friend: { ...plot.friend, gift: taken.gift } };
-  return { ok: true, state: { ...s, ...taken.wallet, plots } };
+  return { ok: true, state: openWatering({ ...s, ...taken.wallet, plots }) };
 }

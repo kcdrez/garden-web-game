@@ -1,6 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
-import { graduateSubline, nextStageRow, nextStepText } from './labels';
+import { careEffectText, graduateSubline, nextStageRow, nextStepText, waterButtonWords, WATERING_INFO } from './labels';
+
+describe('the Care box (P2, D50)', () => {
+  it('says what watering does, before and after', () => {
+    expect(careEffectText(false)).toBe('Their next gift: a little bigger and sweeter (more 🍯).');
+    expect(careEffectText(true)).toBe('Until their gift ripens: a little bigger, more 🍯.');
+  });
+
+  it('the Water button costs 2 💧 and is read with their name', () => {
+    expect(waterButtonWords('Pip', null)).toEqual({ text: 'Water · 2 💧', label: 'Water Pip, costs 2 water' });
+  });
+
+  it('a blocked button says why, in words', () => {
+    expect(waterButtonWords('Pip', 'Need 2 💧')).toEqual({ text: 'Need 2 💧', label: 'Water Pip: need 2 water' });
+    expect(waterButtonWords('Pip', 'Collect their gift first').label).toBe('Water Pip: collect their gift first');
+  });
+
+  it('More info never shows "pay 2, get 1"', () => {
+    expect(WATERING_INFO).toBe('Watering: about +1 to the gift, and better odds of 🍯.');
+  });
+});
 
 describe('a kept plant’s stage row (W1: Young → Grown → Rooted)', () => {
   it('says where they are and the next change, in one line', () => {

@@ -101,10 +101,11 @@ function play() {
   step('plant radish to keep', buyAndPlant(s, P, 'radish', now, rng()));
   wait(PLANTS.radish.growMs);
   step('let it stay', letItStay(s, P, now, PACE, rng()));
+  wait(MIN);
+  // Watering opens with the first gift collected (P2, D50).
+  step('collect gift', collectGift(s, P, now, PACE, rng()));
   wait(10_000);
   step('fill petal', fillPetal(s, P, 'water', now));
-  wait(MIN);
-  step('collect gift', collectGift(s, P, now, PACE, rng()));
   wait(RESEARCH.water1.durationMs);
   const friend = s.plots[P]!.friend!;
   const readyIn = friendStage(s.plots[P]!, friend, now);

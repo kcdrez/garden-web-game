@@ -29,11 +29,22 @@ export function nextStageRow(stage: FriendStage): { label: string; ms: number } 
 export const graduateSubline = (w: WellMothers | null): string =>
   w ? `to the meadow · ${w.drinking} of ${w.total} drinking` : 'to the meadow';
 
-/** What the 💧 petal does, filled or not. */
-export function petalEffectText(filled: boolean): string {
+/** Under Care's row (D50): what watering does, before and after. */
+export function careEffectText(watered: boolean): string {
   const leans = CURRENCY_EMOJI[PETALS.water.tilts];
-  return filled ? `Their next gift leans to ${leans} and is a little bigger.` : `Fill it: their next gift leans to ${leans} and grows a little.`;
+  return watered ? `Until their gift ripens: a little bigger, more ${leans}.` : `Their next gift: a little bigger and sweeter (more ${leans}).`;
 }
+
+/** The Water button's words (D50): `Water · 2 💧`, or why not (`Need 2 💧`); its label says it with their name. */
+export function waterButtonWords(name: string, blocked: string | null): { text: string; label: string } {
+  const cost = PETALS.water.waterCost;
+  if (!blocked) return { text: `Water · ${cost} 💧`, label: `Water ${name}, costs ${cost} water` };
+  const reason = blocked.replace('💧', 'water');
+  return { text: blocked, label: `Water ${name}: ${reason[0].toLowerCase()}${reason.slice(1)}` };
+}
+
+/** More info's watering line (D50; never "pay 2, get 1"). */
+export const WATERING_INFO = `Watering: about +1 to the gift, and better odds of ${CURRENCY_EMOJI[PETALS.water.tilts]}.`;
 
 /** Her tile's classes: stage, a ripe gift (ready ring), selected, touched by the selected pot. */
 export function friendTileClass(stage: FriendStage, ripe: boolean, selected: boolean, t: string): string {
