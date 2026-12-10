@@ -1,6 +1,6 @@
 import { PLANTS, RESEARCH, researchName } from '../../game/content';
 import { buildHive } from '../../game/hive';
-import { startResearch } from '../../game/research';
+import { almanacOpen, startResearch } from '../../game/research';
 import { sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
 import { savePlace } from '../../storage';
@@ -24,9 +24,11 @@ export function showPlace(patchUi: ActionContext['patchUi'], place: Place): void
   revealLater(PLACE_TITLE, 'start', true);
 }
 
-export function panelActions({ ui, apply, patchUi, nudge }: ActionContext): PanelActions {
+export function panelActions({ game, ui, apply, patchUi, nudge }: ActionContext): PanelActions {
   const setPlace: PanelActions['setPlace'] = (place) => goToPlace(patchUi, place);
   const showResearch: PanelActions['showResearch'] = (id) => {
+    // A locked Almanac has no chapter to glow: open it as a place link does (its lock line says why, #33).
+    if (!almanacOpen(game)) return showPlace(patchUi, 'research');
     savePlace('research');
     patchUi({ place: 'research', glow: { chapter: RESEARCH[id].chapter, n: (ui.glow?.n ?? 0) + 1 } });
   };

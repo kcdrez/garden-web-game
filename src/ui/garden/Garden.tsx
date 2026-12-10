@@ -24,7 +24,7 @@ export function Garden(props: ViewProps) {
       <div className="bed">
         <div className="plots">
           {s.plots.map((_, i) => (areaOpen(s, i) ? <Tile key={i} {...props} index={i} touched={touched.includes(i)} /> : null))}
-          {!areaOpen(s, FENCED_TILE) && <Meadow actions={props.actions} />}
+          {!areaOpen(s, FENCED_TILE) && <Meadow {...props} />}
           <PotLayer {...props} herbsOpen={herbsOpen} />
         </div>
       </div>

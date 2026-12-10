@@ -1,7 +1,7 @@
 // Words and small derived values for the garden views.
 
 import type { CSSProperties } from 'react';
-import { GARDEN, PLANTS, POT, type PlantDef, type PlantId, type PlantKind } from '../../game/content';
+import { CHAPTERS, GARDEN, PLANTS, POT, RESEARCH, type PlantDef, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
@@ -86,6 +86,18 @@ export function meadowArea(): CSSProperties {
   const cols = Array.from({ length: GARDEN.columns }, (_, c) => c).filter((c) => GARDEN.areaOf(c) !== 0);
   const rows = GARDEN.size / GARDEN.columns;
   return { gridColumn: `${cols[0] + 1} / ${cols[cols.length - 1] + 2}`, gridRow: `1 / span ${rows}` };
+}
+
+/** How many plots the fenced land adds (the tiles outside area 0): `6 more plots for the bed`. */
+export function lockedLandSub(): string {
+  const n = Array.from({ length: GARDEN.size }, (_, i) => i).filter((i) => GARDEN.areaOf(i) !== 0).length;
+  return `${n} more plot${n === 1 ? '' : 's'} for the bed`;
+}
+
+/** The fenced land's name for screen readers: `More land, locked: opens with Soil 2. Show details.` */
+export function lockedLandLabel(id: ResearchId): string {
+  const level = RESEARCH[id];
+  return `More land, locked: opens with ${CHAPTERS[level.chapter].name} ${level.level}. Show details.`;
 }
 
 /** The Clear plot button's subline: why not (`Need 88 more 🪙`, `Builder busy · 12m`), else its cost and time. */

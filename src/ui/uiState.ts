@@ -5,8 +5,8 @@ import type { GameState } from '../game/state';
 /** The places on the rail (the panel beside it shows one). */
 export type Place = 'well' | 'mothers' | 'bees' | 'research';
 
-/** What a details popover is open on: a plot, or a mother in the Mothers place. */
-export type Selection = { at: 'plot' | 'mother'; index: number };
+/** What a details popover is open on: a plot, a mother in the Mothers place, or the fenced land (index 0, D41). */
+export type Selection = { at: 'plot' | 'mother' | 'land'; index: number };
 
 /** An Almanac chapter a requirement link pointed at: it glows once (`n` restarts the glow). */
 export type Glow = { chapter: ChapterId; n: number };

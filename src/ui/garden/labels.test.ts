@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
-import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText } from './labels';
+import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText, lockedLandLabel, lockedLandSub } from './labels';
 
 describe('empty plot tag (#43)', () => {
   it('says "Plant" (the ghost shows which); screen readers hear the name', () => {
@@ -32,5 +32,15 @@ describe('clear plot tag (F2)', () => {
   it('is read out in full words', () => {
     expect(clearTileLabel(40, false)).toBe('Clear this plot, 40 coins');
     expect(clearTileLabel(40, true)).toBe('Clear this plot, 40 coins, builder busy');
+  });
+});
+
+describe('locked land details (D41, #66)', () => {
+  it('counts the plots the fenced land adds', () => {
+    expect(lockedLandSub()).toBe('6 more plots for the bed');
+  });
+
+  it('reads its level without the emoji', () => {
+    expect(lockedLandLabel('soil2')).toBe('More land, locked: opens with Soil 2. Show details.');
   });
 });

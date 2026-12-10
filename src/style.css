@@ -263,7 +263,7 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 .plot.touched { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .plot.boosted .bar-fill { background: var(--color-primary-soft); }
 /* Selected (details open): ink + paper + ink halo. */
-.plot.selected, .mother.selected {
+.plot.selected, .mother.selected, .meadow.selected {
   box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline), var(--shadow-plot); z-index: 2;
 }
 /* Plot tiles that are buttons: they keep their own fill under the pointer (no generic button hover)
@@ -305,6 +305,10 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
   button.plot:not(.selected):not(.locked):hover:active:not(:disabled) { translate: none; }
 }
 .meadow-icon { font-size: calc(var(--icon-plot-glyph) * .6); line-height: 1; }
+/* Its details (D41, #66): the lock line, the study time while it's studied, and a plain note. */
+.details-body .unlock-hint { margin: 0; }
+.land-study { display: flex; flex-direction: column; gap: var(--space-2); }
+.land-note { margin: 0; }
 
 /* ---------- Corner marks on a tile (layout pass L3) ---------- */
 .corner-pill {
