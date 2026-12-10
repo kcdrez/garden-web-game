@@ -136,12 +136,8 @@
   /* Corner marks on a tile (#138/#146): the 💧 petal (top-left) and the ripening 🎁 (top-right), inside the tile. */
   --mark-corner: 28px; --mark-corner-glyph: 20px;
   --mark-corner-ring: 3px;                          /* the ripening 🎁's progress ring */
-  /* The 💛 keep mark on a seed packet (#137): every size, like the packet. */
-  --mark-packet: 26px; --mark-packet-glyph: 20px;
-  /* #165 / #60 (KC: Q2): the keep mark is a small drawn heart inside a packet's top-left corner; replaces --mark-packet* once built */
+  /* #165 / #60 (KC: Q2): the keep mark, a small drawn heart inside a packet's top-left corner (every size, like the packet) */
   --keep-heart-small: 14px;
-  /* #165 / #60 look B: the drawn keep heart's width, sitting on a packet's top edge like a seal (every size, like the packet). */
-  --keep-heart: 22px;
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;
