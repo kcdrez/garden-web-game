@@ -349,3 +349,46 @@ seeded save). **Pot branch** = the developer's pot-screens branch (D52), not mer
 Pattern worth naming: #94, #102 and #108 are one habit, a fact said twice (title and button, icon and
 gain, a disabled button with no words). The rule the artist adds to §4a: **say each fact once, on the
 control that acts on it; a disabled control says why.**
+
+### Artist spot-check of the batch 11 easy wins (2026-12-09, main 2ee9285)
+
+Own dev server, 390×844 and 1440×900, seeded saves (fresh; 77 🪙 with corn/potato short, a ready
+sunflower, Pip ready to put down roots, Hive built; Almanac with 3 🍯 and Herbs locked).
+
+**Good as built:** locked Meadow on the rail (phone 2×2 from the first minute; desktop 5 entries), its
+lock line, Next step's `🌳 Meadow` link (opens the Meadow and scrolls to it on phone); the packet coin line
+clears the price (~2px under the price box, 5px off the bottom); `Sell` / `Hive` / `Notes` with the gain
+underneath; place-link hover hugs the words (Next step, Hive line, Almanac honey line); the Hive line; the
+honey line; `Next: …` level lines; the Herbs row unfaded.
+
+**Developer's spacing, approved:** `.hive-note` and `.almanac-hint` margins of `--space-4` (8px) and
+`button.study` as an inline-flex column. Written into the style guide (§4 "Almanac chapter row",
+"Hive, built"). One wording fix: the `.save-line` comment says "the packet grows below it"; it doesn't
+(the packet stays 76px and its contents rise 5px). Change the comment to
+`/* The coin line clears the price (#98): 10px bottom padding lifts the sprite and price. */`. No visual change.
+
+**Fix (new item for the PM to number; bug, look; the #104 complaint is still there in one place):** a requirement link inside an
+Almanac row (`🔒 needs 🌱 Soil 2`, `ResearchLink`, class `req-link` only) picks up `.row button
+{ min-height: var(--control-h) }`, so it is a 48px inline block: the Herbs row's text lines spread
+(Lv 0 → lock line → wrap ~30px apart instead of ~19px) and its hover green fills a 48px-tall box. Exact change
+in `src/style.css`:
+```css
+.row button:not(.req-link) { min-height: var(--control-h); }
+```
+and give `ResearchLink` the hit-area class: `className="req-link go-link"`. Its 44px hit area then comes from
+the go-link padding like every other text link. Check: the Herbs row reads as three even lines and the
+Soil 2 hover hugs the words.
+
+Not batch 11, seen in passing: on desktop the Hive rail status "Send it flowers" wraps to two lines in the
+200px rail (the other entries are one line). Leave for the rail's next pass.
+
+**Added after the pot merge (main d75e957): #97, #100 / D57, #103 / D60.** All three are right as built,
+at 390 and 1440, with nothing to fix:
+- **#97:** the desktop Seeds rail reads `🌽 Corn` over `need 83 🪙`, and line 2 has no leading dot.
+- **#100 / D57:** the seed card's need line is `Need 83 more 🪙`, and the water line keeps its `· next +5 in …`,
+  which is right because D57 is coins only. The clear cost box reads `28 more 🪙`.
+- **#103 / D60:** the head reads `What I can build` / `I do one job at a time`, and the rows read `room for one more
+  plant` and `a home for an herb`. The plot row still wraps its `Need 28 more 🪙` onto a second line at 390.
+  That's #106, the wrapped-row spec still owed by the artist, not a new bug.
+
+The style guide is updated: the Seeds rail row, the need-line table, the clear-plot details and the What to build head.
