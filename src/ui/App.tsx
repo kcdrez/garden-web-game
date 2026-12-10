@@ -69,7 +69,7 @@ export function App() {
 
       <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={startOver} onClock={tick} />
       <Toast toast={toast} />
-      <Callout shown={nudge.shown} onClose={nudge.hide} />
+      <Callout shown={nudge.shown} onClose={nudge.hide} onHold={nudge.hold} />
     </>
   );
 }

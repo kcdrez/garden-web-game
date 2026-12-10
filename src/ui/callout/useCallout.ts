@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { calloutToken, tokenMs } from '../messageTimes';
 
 /** What a callout says: a short line, an optional subline, and an optional shortcut button. */
 export interface CalloutInfo {
@@ -9,20 +10,24 @@ export interface CalloutInfo {
 
 export type ShownCallout = CalloutInfo & { target: Element; id: number };
 
-/** How long a callout stays (style guide `--dur-callout`). */
-const CALLOUT_MS = 3000;
-
 /**
  * The one callout on screen (R2): it points at what you tapped and stays until the next tap
- * anywhere or 3s. Showing a new one replaces the old one.
+ * anywhere, or its time (`--dur-callout` / `--dur-callout-long`, #54). `hold` pauses that time
+ * while it's hovered or focused; letting go starts it again in full. A new one replaces the old one.
  */
 export function useCallout() {
   const [shown, setShown] = useState<ShownCallout | null>(null);
+  const [held, setHeld] = useState(false);
   useEffect(() => {
-    if (!shown) return;
-    const t = setTimeout(() => setShown(null), CALLOUT_MS);
+    if (!shown || held) return;
+    const ms = tokenMs(calloutToken(shown));
+    if (!Number.isFinite(ms)) return;
+    const t = setTimeout(() => setShown(null), ms);
     return () => clearTimeout(t);
-  }, [shown]);
-  const show = (target: Element, info: CalloutInfo) => setShown({ ...info, target, id: Date.now() });
-  return { shown, show, hide: () => setShown(null) };
+  }, [shown, held]);
+  const show = (target: Element, info: CalloutInfo) => {
+    setHeld(false);
+    setShown({ ...info, target, id: Date.now() });
+  };
+  return { shown, show, hide: () => setShown(null), hold: setHeld };
 }

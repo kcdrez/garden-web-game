@@ -29,5 +29,5 @@ export function useNudge() {
     callout.show(target, info);
     if (short) pulseResource(short);
   };
-  return { shown: callout.shown, pulse, pulseResource, explain: callout.show, nudge, hide };
+  return { shown: callout.shown, pulse, pulseResource, explain: callout.show, nudge, hide, hold: callout.hold };
 }
