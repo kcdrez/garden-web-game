@@ -6,8 +6,9 @@ import { ProgressLine } from '../common/ProgressLine';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { builderWords } from './builderLabels';
 import { WhatToBuild } from './WhatToBuild';
+import type { JobActions } from './BuildJobRow';
 
-type BuilderChipProps = { s: GameState; now: number; actions: Pick<Actions, 'openBuilderTarget' | 'openClearPlot' | 'goTo'> };
+type BuilderChipProps = { s: GameState; now: number; actions: JobActions & Pick<Actions, 'openBuilderTarget'> };
 
 /**
  * The one builder in the top bar (#44): asleep when free, hammering when busy. Busy, a tap opens the

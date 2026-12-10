@@ -21,7 +21,6 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
         <span className="ledger-lab" aria-hidden="true">Plant</span>
         <span className="ledger-row" aria-hidden="true">
           {plant.stickers.map((st) => <RecipeSticker key={st.icon} sticker={st} />)}
-          {plant.potCost && <><span className="ledger-word">pot</span><RecipeSticker sticker={plant.potCost} /></>}
         </span>
         <span className="ledger-lab" aria-hidden="true">Get</span>
         <span className="ledger-row" aria-hidden="true">

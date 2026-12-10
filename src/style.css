@@ -198,6 +198,9 @@ button.primary.friend { background: var(--color-friend); }
 button.primary.friend:hover:not(:disabled) { background: var(--color-friend); filter: brightness(.92); }
 button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
 button.wide { width: 100%; }
+/* A secondary button with a subline (🪴 Pick up pot, D52): label over a muted subline, as the take buttons. */
+button.with-sub { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+button.with-sub small { color: var(--color-text-muted); }
 /* A button that books the builder (D46): 👷 before its verb, the label's size. */
 .build-who { margin-right: var(--space-2); }
 button.text-link {
@@ -395,7 +398,23 @@ button.plot.friend { color: var(--color-text-on-soil); }
 .pot:hover:not(:disabled) { background: var(--color-pot); }
 .pot:active:not(:disabled), .pot-spot:active:not(:disabled) { transform: translate(-50%, calc(-50% + var(--space-1))); }
 .pot.full, .pot.full:hover:not(:disabled) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
-.pot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+.pot.selected, .pot-spot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+/* A pot being made (D52): sunken, dashed ink, 🛠️; not a button, no lift. */
+.pot.making, .pot.making:hover { background: var(--color-surface-sunken); border: 2px dashed var(--color-outline); box-shadow: none; }
+div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* ＋ corners a waiting pot can go on glow once when the "pots waiting" chip is tapped (D52). */
+.pot-spot[data-glow] { animation: pot-halo var(--dur-pulse) ease-out; }
+@keyframes pot-halo { from { box-shadow: 0 0 0 4px var(--color-primary-soft); } to { box-shadow: 0 0 0 4px transparent; } }
+/* Pots waiting by the bed (D52): a surface pill under the bed, an empty pot circle and the count. */
+.pot-wait {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-4); min-height: 44px;
+  padding: 0 var(--space-6) 0 var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-md); font-weight: 800; white-space: nowrap;
+  animation: pot-wait-in var(--dur-pulse) ease-out;
+}
+.pot-wait:focus-visible { box-shadow: var(--focus-ring); }
+.pot-wait-pot { width: var(--icon-ui); height: var(--icon-ui); border-radius: 50%; background: var(--color-pot); border: var(--outline); }
+@keyframes pot-wait-in { from { box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); } to { box-shadow: var(--lift-sm), 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pot-wait { animation: none; } }
 .pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
 .pot-spot[aria-disabled='true'] { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
 .pot-info { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;

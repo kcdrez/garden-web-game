@@ -2,18 +2,28 @@ import type { Actions } from '../actions/types';
 import type { BuildJob } from '../common/buildJobs';
 import { jobWords } from './builderLabels';
 
-type BuildJobRowProps = { job: BuildJob; coins: number; actions: Pick<Actions, 'openClearPlot' | 'goTo'>; onGo(): void };
+/** What a "What to build" link can do: open a place, a plot's clear details or a corner's make-a-pot details. */
+export type JobActions = Pick<Actions, 'openClearPlot' | 'openMakePot' | 'goTo'>;
+
+type BuildJobRowProps = { job: BuildJob; coins: number; actions: JobActions; onGo(): void };
+
+/** Go where this job starts; `short`: you can't pay yet (the coins pulse). */
+function goToJob(job: BuildJob, actions: JobActions, short: boolean): void {
+  if (job.kind === 'plot') actions.openClearPlot(job.index, short);
+  else if (job.kind === 'pot') actions.openMakePot(job.corner, short);
+  else actions.goTo({ to: 'place', place: job.kind === 'well' ? 'well' : 'bees' });
+}
 
 /**
  * One job in "What to build" (D45): a link to where you start it, what it does, and its cost and
- * time (or how many more coins). The Well and Hive open as place links; a plot opens its clear details.
+ * time (or how many more coins). The Well and Hive open as place links; a plot opens its clear details;
+ * a pot opens "Make a pot here" on the best free corner (D52).
  */
 export function BuildJobRow({ job, coins, actions, onGo }: BuildJobRowProps) {
   const words = jobWords(job, coins);
   const go = () => {
     onGo();
-    if (job.kind === 'plot') actions.openClearPlot(job.index, words.short);
-    else actions.goTo({ to: 'place', place: job.kind === 'well' ? 'well' : 'bees' });
+    goToJob(job, actions, words.short);
   };
   return (
     <div className="job-row" data-role="build-job" data-job={job.kind}>

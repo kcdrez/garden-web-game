@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, HIVE } from '../../game/content';
+import { GARDEN, HIVE, POT } from '../../game/content';
+import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
-import { ok, rich, T0 } from '../../game/testing';
+import { herbal, ok, rich, T0 } from '../../game/testing';
 import { upgradeWell } from '../../game/well';
 import { buildJobs } from './buildJobs';
 
@@ -22,6 +23,20 @@ describe('"What to build" jobs (D45)', () => {
   it('drops the well while it is growing', () => {
     const s = ok(upgradeWell(rich(fresh()), T0));
     expect(buildJobs(s, T0 + 1000).map((j) => j.kind)).not.toContain('well');
+  });
+
+  it('adds a pot last once Herbs 1 is learned, at the best free corner, even while a pot waits (D52)', () => {
+    const jobs = buildJobs(herbal(), T0);
+    expect(jobs.map((j) => j.kind).at(-1)).toBe('pot');
+    expect(jobs.at(-1)).toEqual({ kind: 'pot', cost: POT.costs[0], buildMs: POT.buildMs[0], corner: 6 });
+    expect(buildJobs(fresh(), T0).map((j) => j.kind)).not.toContain('pot');
+  });
+
+  it('drops the pot while one is being made, or when no free corner has an open plot', () => {
+    const making = ok(buildPot(herbal(), 6, T0));
+    expect(buildJobs(making, T0 + 1000).map((j) => j.kind)).not.toContain('pot');
+    const shut = { ...herbal(), owned: herbal().owned.map(() => false) };
+    expect(buildJobs(shut, T0).map((j) => j.kind)).not.toContain('pot');
   });
 
   it('drops the plot once every open plot is yours', () => {

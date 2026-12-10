@@ -27,6 +27,17 @@ export function needLine(short: PlantShortfall, batch: number): LinkedText {
   }
 }
 
+/**
+ * An herb with no empty pot on the bed (D49): `Need an empty 🪴 pot · set yours on a ＋` while one
+ * waits by the bed, else `… make one on a ＋`. Not a link: a ＋ isn't a place.
+ */
+export const potNeedLine = (waiting: boolean): LinkedText =>
+  ({ before: `Need an empty 🪴 pot · ${waiting ? 'set yours' : 'make one'} on a ＋` });
+
+/** The pot need line's screen-reader sentence. */
+export const potNeedWords = (waiting: boolean): string =>
+  `Short: need an empty pot; ${waiting ? 'set the waiting one' : 'the builder can make one'} on an empty corner.`;
+
 /** The screen-reader sentence it adds; no ticking time, so the card never re-announces. */
 export function needWords(short: PlantShortfall): string {
   switch (short.kind) {

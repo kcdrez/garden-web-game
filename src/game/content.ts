@@ -376,7 +376,7 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   water4: level('water', 4, '🍋 Lemon trees', { also: ['soil4'] }),
   water5: level('water', 5, '💧 Bigger batches: +80 every 2h'),
   // [PLACEHOLDER: meant to land around the end of the first week of play]
-  herbs1: level('herbs', 1, '🪴 Herb pots and 🌿 basil', { also: ['soil2'], at: 2 }),
+  herbs1: level('herbs', 1, '🪴 Your first herb pot and 🌿 basil', { also: ['soil2'], at: 2 }),
   herbs2: level('herbs', 2, '🌾 Chives', { at: 2 }),
   herbs3: level('herbs', 3, '🍃 Mint', { at: 2 }),
 };

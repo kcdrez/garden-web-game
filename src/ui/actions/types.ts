@@ -1,6 +1,7 @@
 import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { GameState, Result } from '../../game/state';
+import type { CalloutInfo } from '../callout/useCallout';
 import type { Nudge } from '../callout/useNudge';
 import type { BuilderTarget } from '../common/builder';
 import type { LinkTarget } from '../common/links';
@@ -27,6 +28,8 @@ export interface ActionContext {
   patchUi(p: Partial<UiState>): void;
   /** Answer a "not yet" tap right where it was (callout + the missing currency pulses). */
   nudge: Nudge;
+  /** Say what a thing is, in a callout at it (not a failure: nothing shakes). */
+  explain(target: Element, info: CalloutInfo): void;
   /** Pulse a currency in the top bar once (you're short of it). */
   pulse(r: Resource): void;
 }
@@ -53,8 +56,12 @@ export interface GardenActions {
 }
 
 export interface PotActions {
-  /** Set a loose pot down on this ＋ corner (D52); with none waiting or no open plot beside it, `at` says why. */
+  /** Set a waiting pot down on this ＋ corner (D52), with Undo; with no open plot beside it, `at` says why. */
   placePot(corner: number, at: Element): void;
+  /** 👷 Make a pot on this corner (D52): books the builder, closes the details. */
+  buildPot(corner: number): void;
+  /** The "pots waiting" chip (`at`): where a waiting pot goes; the ＋ corners that can take it glow once. */
+  explainLoosePots(at: Element): void;
   tapPot(corner: number): void;
   pickHerb(use: 'sell' | 'notes'): void;
   removeHerb(): void;
@@ -100,6 +107,8 @@ export interface BuilderActions {
   openBuilderTarget(target: BuilderTarget): void;
   /** "What to build"'s plot link (D45): bring that plot into view and open its clear details; short of coins pulses them. */
   openClearPlot(index: number, coinsShort: boolean): void;
+  /** "What to build"'s pot link (D52): the Herbs kind, then this corner's Make a pot here; short of coins pulses them. */
+  openMakePot(corner: number, coinsShort: boolean): void;
 }
 
 /** A kept plant's line was shown (D50): newer lines arrive with a halo, already-seen ones don't. */
@@ -127,6 +136,6 @@ export interface NameActions {
 export interface DetailsActions {
   /** Open (or close) a tile's details popover. */
   showDetails(at: Selection['at'], index: number, open: boolean): void;
-  /** Open (or close) a plot-to-clear's details; opening one you can't pay for pulses the coins. */
-  showClearDetails(index: number, open: boolean, coinsShort: boolean): void;
+  /** Open (or close) a build's details (a plot to clear, a ＋ corner's Make a pot here); opening one you can't pay for pulses the coins. */
+  showBuildDetails(at: 'plot' | 'corner', index: number, open: boolean, coinsShort: boolean): void;
 }

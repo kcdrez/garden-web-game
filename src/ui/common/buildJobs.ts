@@ -1,16 +1,19 @@
 // "What to build" (D45): the jobs the free builder could start, in a fixed order. Pure.
 
-import { WELL_LEVELS } from '../../game/content';
+import { POT, WELL_LEVELS } from '../../game/content';
 import { hiveStatus } from '../../game/hive';
 import { firstUnlockable, plotBuildStatus } from '../../game/plotUnlocks';
+import { bestFreeCorner, potBuildStatus } from '../../game/potBuilds';
+import { hasResearched } from '../../game/research';
 import type { GameState } from '../../game/state';
 import { wellStatus } from '../../game/well';
 
-/** A job the builder could start: what it costs and takes; the well's next size; the plot to clear. */
+/** A job the builder could start: what it costs and takes; the well's next size; the plot to clear; the corner for a pot. */
 export type BuildJob =
   | { kind: 'well'; cost: number; buildMs: number; capacity: number }
   | { kind: 'hive'; cost: number; buildMs: number }
-  | { kind: 'plot'; cost: number; buildMs: number; index: number };
+  | { kind: 'plot'; cost: number; buildMs: number; index: number }
+  | { kind: 'pot'; cost: number; buildMs: number; corner: number };
 
 /** The well's next size, if it has one and isn't growing now. */
 function wellJob(s: GameState, now: number): BuildJob[] {
@@ -33,8 +36,17 @@ function plotJob(s: GameState, now: number): BuildJob[] {
   return [{ kind: 'plot', cost: plot.next.cost, buildMs: plot.next.buildMs, index }];
 }
 
+/** A pot (D52), once Herbs 1 is learned, while none is being made and a free corner has an open plot beside it. */
+function potJob(s: GameState, now: number): BuildJob[] {
+  const pot = potBuildStatus(s, now);
+  const corner = bestFreeCorner(s);
+  if (!hasResearched(s, POT.giftWith) || pot.kind !== 'idle' || corner === null) return [];
+  return [{ kind: 'pot', cost: pot.next.cost, buildMs: pot.next.buildMs, corner }];
+}
+
 /**
  * Every job that can start in principle now (it exists and isn't locked; being short of coins still
- * shows it), always Well, Hive, plot, so a job never changes place between visits. `s`: settled.
+ * shows it), always Well, Hive, plot, pot, so a job never changes place between visits. `s`: settled.
  */
-export const buildJobs = (s: GameState, now: number): BuildJob[] => [...wellJob(s, now), ...hiveJob(s, now), ...plotJob(s, now)];
+export const buildJobs = (s: GameState, now: number): BuildJob[] =>
+  [...wellJob(s, now), ...hiveJob(s, now), ...plotJob(s, now), ...potJob(s, now)];

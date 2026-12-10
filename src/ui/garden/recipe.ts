@@ -5,13 +5,13 @@ import { PERSONALITIES, type PersonalityId, type PlantDef } from '../../game/con
 import { isFlower } from '../../game/hive';
 import { lineGrowMs, lineSellPrice } from '../../game/lineBonus';
 import type { PlantShortfall } from '../../game/plots';
-import { nextPot } from '../../game/potBuilds';
+import { hasEmptyPot } from '../../game/pots';
 import { seedNeeds } from '../../game/seedNeeds';
 import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
 import type { LinkedText } from '../common/links';
 import { formatDuration, herbText } from '../format';
-import { needLine, needWords } from './needLines';
+import { needLine, needWords, potNeedLine, potNeedWords } from './needLines';
 
 /** cost: sunken · own: a seed you have (leaf) · get: what comes out (accent) · short: not enough coins or water (dashed warning). */
 export type StickerKind = 'cost' | 'own' | 'get' | 'short';
@@ -20,12 +20,12 @@ export type Sticker = { kind: StickerKind; icon: string; lead?: string; text?: s
 /** A line of chips and when it comes (`🪙 4 in 10s`). */
 export type RecipeRow = { stickers: Sticker[]; when: string };
 export type Recipe = {
-  plant: { stickers: Sticker[]; potCost?: Sticker };
+  plant: { stickers: Sticker[] };
   get: RecipeRow;
   /** A fruit's repick (S1): its drink → its pick, and when. */
   again?: RecipeRow;
   helps?: { icon: string; text: string };
-  /** One line per thing it's short of (D36): `Need 3 more 🪙 · sell a harvest`; a well too small links to it (#51). */
+  /** One line per thing it's short of (D36): `Need 3 more 🪙 · sell a harvest`; a well too small links to it (#51); an herb with no empty pot (D49). */
   needs: LinkedText[];
   /** The whole card as one sentence, for screen readers. */
   sentence: string;
@@ -70,6 +70,13 @@ function needsPart(needs: PlantShortfall[], batch: number): { lines: LinkedText[
   return { lines: needs.map((n) => needLine(n, batch)), words: needs.map((n) => ` ${needWords(n)}`).join('') };
 }
 
+/** An herb with no empty pot on the bed (D49): one more need line, after coins and water. */
+function potNeedPart(s: GameState, def: PlantDef): { lines: LinkedText[]; words: string } {
+  if (def.kind !== 'herb' || hasEmptyPot(s)) return { lines: [], words: '' };
+  const waiting = s.loosePots > 0;
+  return { lines: [potNeedLine(waiting)], words: ` ${potNeedWords(waiting)}` };
+}
+
 /** A line seed's card (step 6): whose line it is and her personality. */
 export type LineInfo = { name: string; personality: PersonalityId };
 
@@ -110,24 +117,22 @@ function againPart(def: PlantDef): { row: RecipeRow; words: string } | undefined
   return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}` }, words };
 }
 
-/** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs a pot on a corner. */
+/** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs an empty pot (D49). */
 export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: LineInfo): Recipe {
   const w = waterAt(s, now);
   const short = seedNeeds(s, def.id, now, !!line);
   const seed = line ? lineSeedPart(def, line.name) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
-  const herb = def.kind === 'herb';
-  const potPrice = nextPot(s).cost;
-  const potCost: Sticker | undefined = herb ? { kind: 'cost', icon: '🪴', text: `${MINUS}${potPrice} 🪙` } : undefined;
   const get = getPart(def, line?.personality);
   const again = againPart(def);
-  const helps = herb ? { icon: def.emoji, text: herbText(def) } : undefined;
+  const helps = def.kind === 'herb' ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);
-  const plantWords = `${seed.words} and ${water.words}` + (herb ? `, plus a pot that costs ${plural(potPrice, 'coin')}` : '');
+  const pot = potNeedPart(s, def);
+  const plantWords = `${seed.words} and ${water.words}`;
   const title = line ? lineSeedTitle(def, line.name) : def.name;
-  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words;
-  const plant = { stickers: [seed.sticker, water.sticker], potCost };
-  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needs.lines, sentence };
+  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words;
+  const plant = { stickers: [seed.sticker, water.sticker] };
+  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: [...needs.lines, ...pot.lines], sentence };
 }
 
 /** A line seed card's title: `Pip's pumpkin`. */

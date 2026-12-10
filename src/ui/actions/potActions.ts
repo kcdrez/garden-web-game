@@ -1,18 +1,19 @@
 import { PLANTS } from '../../game/content';
 import { seedComesBack } from '../../game/growth';
-import { pickUpPot, setDownPot } from '../../game/loosePots';
-import { cornerHasOpenPlot, pickHerb, plantHerb, removeHerb } from '../../game/pots';
+import { buildPot } from '../../game/potBuilds';
+import { pickHerb, plantHerb, removeHerb } from '../../game/pots';
 import { gameNow } from '../../clock';
 import { dugUpMessage, harvestMessage } from './messages';
-import { noLoosePotCallout, potNeedsPlotCallout } from './nudges';
 import type { ActionContext, PotActions } from './types';
 
-export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): PotActions {
+type HerbPotActions = Omit<PotActions, 'placePot' | 'pickUpPot' | 'explainLoosePots'>;
+
+/** Making a pot, and the herb in a pot: plant, pick, dig up. Setting pots down and picking them up: loosePotActions. */
+export function potActions({ game, ui, apply, patchUi }: ActionContext): HerbPotActions {
   return {
-    placePot: (corner, at) => {
-      if (!cornerHasOpenPlot(game, corner)) return nudge(at, potNeedsPlotCallout);
-      if (game.loosePots < 1) return nudge(at, noLoosePotCallout);
-      if (apply((g, t) => setDownPot(g, corner, t), 'Set down a pot.', { at: 'pot', index: corner })) patchUi({ selectedPot: corner });
+    // A build can't be undone (D16), so no toast; the corner shows the pot being made.
+    buildPot: (corner) => {
+      if (apply((g, t) => buildPot(g, corner, t), '')) patchUi({ selected: null });
     },
     tapPot: (corner) => {
       const pot = game.pots[corner];
@@ -33,11 +34,6 @@ export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): 
       if (corner === null || !herb) return;
       const name = PLANTS[herb.plant].name;
       apply((g, t) => removeHerb(g, corner, t), dugUpMessage(name, seedComesBack(herb, gameNow())), { at: 'pot', index: corner });
-    },
-    pickUpPot: () => {
-      const corner = ui.selectedPot;
-      if (corner === null) return;
-      if (apply((g, t) => pickUpPot(g, corner, t), 'The pot waits by the bed.', { at: 'pot', index: corner })) patchUi({ selectedPot: null });
     },
     closePot: () => patchUi({ selectedPot: null }),
   };

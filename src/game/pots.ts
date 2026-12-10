@@ -33,6 +33,9 @@ function bankBoosts(s: GameState, corner: number, now: number): GameState {
 /** A pot needs an open (owned) plot beside it to help: one whose plots are all locked can't take one (KC #38). */
 export const cornerHasOpenPlot = (s: GameState, corner: number) => cornerTiles(corner).some((tile) => s.owned[tile]);
 
+/** An empty pot on the bed, ready for an herb (D49). */
+export const hasEmptyPot = (s: GameState): boolean => s.pots.some((p) => p && !p.herb);
+
 /** Plant an herb in a pot: uses a seed you own, or buys one (like the seed bar on plots). */
 export function plantHerb(state: GameState, corner: number, plantId: PlantId, now: number): Result {
   let s = settle(state, now);

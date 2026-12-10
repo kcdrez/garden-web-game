@@ -12,6 +12,7 @@ const BUSY_TITLE: Record<BusyKind, string> = {
   well: 'Well getting bigger',
   plot: 'Clearing a plot',
   hive: 'Building the hive',
+  pot: 'Making a pot',
 };
 
 /** The chip's words: a title and subline (760px+) and the phone tag's one word or time. */
@@ -32,11 +33,14 @@ const JOB: Record<BuildJob['kind'], { link: string; spoken: string }> = {
   well: { link: '🪣 Well', spoken: 'Go to Well, make it bigger' },
   hive: { link: '🐝 Hive', spoken: 'Go to Hive' },
   plot: { link: '🪨 A plot', spoken: 'Go to the next plot to clear' },
+  pot: { link: '🪴 A pot', spoken: 'Go to a free corner, make a pot' },
 };
 
-/** The row's muted "what": the well's next size, or what the hive or a plot gives you. */
-const jobWhat = (job: BuildJob): string =>
-  job.kind === 'well' ? `→ ${job.capacity} 💧` : job.kind === 'hive' ? 'bees make 🍯' : 'one more to plant';
+/** The row's muted "what" for jobs whose words don't change. */
+const WHAT: Record<Exclude<BuildJob['kind'], 'well'>, string> = { hive: 'bees make 🍯', plot: 'one more to plant', pot: 'one more for herbs' };
+
+/** The row's muted "what": the well's next size, or what the hive, a plot or a pot gives you. */
+const jobWhat = (job: BuildJob): string => (job.kind === 'well' ? `→ ${job.capacity} 💧` : WHAT[job.kind]);
 
 /** What a row says: `🪣 Well` `→ 240 💧` and `−60 🪙 · 40m`, or `Need 72 more 🪙` (`short`) when you can't pay yet. */
 export type JobWords = { link: string; what: string; right: string; short: boolean; label: string };

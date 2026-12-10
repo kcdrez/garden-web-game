@@ -1,8 +1,8 @@
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { BuildButton } from '../common/BuildButton';
+import { BuilderTimeBox } from '../common/BuilderTimeBox';
 import { DetailsHead } from '../details/DetailsHead';
-import { formatDuration } from '../format';
 import { ClearCostBox } from './ClearCostBox';
 
 type ClearPlotDetailsProps = { s: GameState; now: number; actions: Actions; index: number; cost: number; buildMs: number };
@@ -17,12 +17,7 @@ export function ClearPlotDetails({ s, now, actions, index, cost, buildMs }: Clea
       <DetailsHead title="Clear this plot" sub="Then you can plant here" face="🪨" />
       <div className="details-body">
         <ClearCostBox cost={cost} have={s.coins} />
-        <div className="details-box">
-          <div className="details-row">
-            <span><span aria-hidden="true">👷 </span>Builder<span className="sr-only">:</span></span>
-            <strong className="num">{formatDuration(buildMs)}</strong>
-          </div>
-        </div>
+        <BuilderTimeBox buildMs={buildMs} />
         <BuildButton s={s} now={now} action="unlock-plot" verb="Clear plot" cost={cost} wide plot={index} onClick={() => actions.unlockPlot(index)} />
       </div>
     </>

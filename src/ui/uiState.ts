@@ -1,12 +1,13 @@
 import type { ChapterId, PlantId, PlantKind } from '../game/content';
+import { cornerTiles } from '../game/corners';
 import { pouchOf } from '../game/lineSeeds';
 import type { GameState } from '../game/state';
 
 /** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
 export type Place = 'seeds' | 'well' | 'mothers' | 'bees' | 'research';
 
-/** What a details popover is open on: a plot, a mother in the Mothers place, or the fenced land (index 0, D41). */
-export type Selection = { at: 'plot' | 'mother' | 'land'; index: number };
+/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), or a ＋ corner (Make a pot here, D52). */
+export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner'; index: number };
 
 /** An Almanac chapter a requirement link pointed at: it glows once (`n` restarts the glow). */
 export type Glow = { chapter: ChapterId; n: number };
@@ -40,6 +41,12 @@ export const startingUi = (place: Place): UiState => ({
 /** Are this tile's details open? */
 export const isSelected = (ui: UiState, at: Selection['at'], index: number): boolean =>
   ui.selected?.at === at && ui.selected.index === index;
+
+/** The plots that light up: those around the selected pot, or around a ＋ corner whose "Make a pot here" is open. */
+export function touchedTiles(s: GameState, ui: Pick<UiState, 'selectedPot' | 'selected'>): number[] {
+  if (ui.selectedPot !== null && s.pots[ui.selectedPot]) return cornerTiles(ui.selectedPot);
+  return ui.selected?.at === 'corner' ? cornerTiles(ui.selected.index) : [];
+}
 
 /** The picked line, while her pouch still has seeds (then planting falls back to the picked seed). */
 export const activeLine = (s: GameState, ui: Pick<UiState, 'selectedLine'>): number | null => {

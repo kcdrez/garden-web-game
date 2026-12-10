@@ -2,7 +2,7 @@
 // pots you own (placed or loose). Pure rules: `now` comes in as an argument.
 
 import { POT, researchName } from './content';
-import { CORNERS } from './corners';
+import { CORNERS, cornerTiles } from './corners';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { cornerHasOpenPlot } from './pots';
 import { hasResearched } from './research';
@@ -31,6 +31,22 @@ export function nextPot(s: GameState): { cost: number; buildMs: number } {
 /** A corner with no pot on it and none being made there. */
 export const cornerFree = (s: GameState, corner: number): boolean =>
   corner >= 0 && corner < CORNERS && !s.pots[corner] && s.potBuild?.corner !== corner;
+
+/** How many open plots a pot on this corner would help. */
+const openPlotsAround = (s: GameState, corner: number): number => cornerTiles(corner).filter((t) => s.owned[t]).length;
+
+/**
+ * Where "What to build" sends you to make a pot: the free corner touching the most open plots, ties
+ * to the first in reading order; null when no free corner has an open plot beside it.
+ */
+export function bestFreeCorner(s: GameState): number | null {
+  let best: number | null = null;
+  for (let c = 0; c < CORNERS; c++) {
+    if (!cornerFree(s, c) || !cornerHasOpenPlot(s, c)) continue;
+    if (best === null || openPlotsAround(s, c) > openPlotsAround(s, best)) best = c;
+  }
+  return best;
+}
 
 export const potBuildDoneAt = (s: GameState): number | null => (s.potBuild ? s.potBuild.startedAt + s.potBuild.buildMs : null);
 

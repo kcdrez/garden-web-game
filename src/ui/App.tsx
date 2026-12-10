@@ -9,6 +9,7 @@ import { gardenActions } from './actions/gardenActions';
 import { motherActions } from './actions/motherActions';
 import { panelActions } from './actions/panelActions';
 import { potActions } from './actions/potActions';
+import { loosePotActions } from './actions/loosePotActions';
 import { detailsActions } from './actions/detailsActions';
 import { nameActions } from './actions/nameActions';
 import { builderActions } from './actions/builderActions';
@@ -47,10 +48,13 @@ export function App() {
 
   const splash = useWellSplash(s, now, say);
 
-  const ctx: ActionContext = { game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, pulse: nudge.pulseResource };
+  const ctx: ActionContext = {
+    game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, explain: nudge.explain, pulse: nudge.pulseResource,
+  };
   const actions: Actions = {
-    ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx),
-    ...builderActions(ctx), ...linkActions(ctx), ...voiceActions(ctx),
+    ...gardenActions(ctx), ...potActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
+    ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
+    ...voiceActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {

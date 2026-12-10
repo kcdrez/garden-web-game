@@ -3,7 +3,7 @@ import { PLANTS } from './content';
 import { cornerTiles } from './corners';
 import { setDownPot } from './loosePots';
 import { buyAndPlant } from './plots';
-import { cornerHasOpenPlot, plantHerb, removeHerb } from './pots';
+import { cornerHasOpenPlot, hasEmptyPot, plantHerb, removeHerb } from './pots';
 import { newGame } from './state';
 import { P, T0, herbal, ok } from './testing';
 
@@ -36,5 +36,14 @@ describe('herb pots (basil)', () => {
     expect(cornerHasOpenPlot(one, C)).toBe(true);
     expect(setDownPot(one, C, T0).ok).toBe(true);
     expect(newGame(T0).loosePots).toBe(0);
+  });
+});
+
+describe('an empty pot for an herb (D49)', () => {
+  it('counts only pots on the bed with nothing in them', () => {
+    expect(hasEmptyPot(herbal())).toBe(false); // the gift pot is waiting, not on the bed
+    const placed = ok(setDownPot(herbal(), 6, T0));
+    expect(hasEmptyPot(placed)).toBe(true);
+    expect(hasEmptyPot(ok(plantHerb(placed, 6, 'basil', T0)))).toBe(false);
   });
 });

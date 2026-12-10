@@ -14,6 +14,13 @@ export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', c
   return use === 'notes' ? `+${notesValue(plant)} 📖` : `+${coins} 🪙`;
 }
 
+/** Picking a pot up (D52): `🪴 The pot waits by the bed`, or with an herb in it `🪴 Basil dug up · the pot waits by the bed`. */
+export const pickUpMessage = (herb: PlantId | null): string =>
+  `🪴 ${herb ? `${PLANTS[herb].name} dug up · the pot` : 'The pot'} waits by the bed`;
+
+/** Setting a waiting pot down (D52). */
+export const SET_DOWN_MESSAGE = '🪴 Pot set down';
+
 export const dugUpMessage = (name: string, seedBack: boolean): string =>
   seedBack ? `Dug up the ${name} · seed back` : `Dug up the ${name}`;
 

@@ -13,8 +13,8 @@ export function detailsActions({ ui, patchUi, pulse }: ActionContext): DetailsAc
   };
   return {
     showDetails,
-    showClearDetails: (index, open, coinsShort) => {
-      showDetails('plot', index, open);
+    showBuildDetails: (at, index, open, coinsShort) => {
+      showDetails(at, index, open);
       if (open && coinsShort) pulse('coins');
     },
   };

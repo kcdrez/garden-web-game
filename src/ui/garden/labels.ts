@@ -62,15 +62,6 @@ export function potStateText(full: boolean, helping: number, msToFull: number): 
   return `fully grown, helping ${helping} plot${helping === 1 ? '' : 's'}`;
 }
 
-/**
- * An empty corner's tip: set down a waiting pot, or why a pot can't go there (every plot beside it
- * locked, KC #38; no pot waiting). [PLACEHOLDER: copy, until the pot UI is specced (D52)]
- */
-export function potSpotTip(hasOpenPlot: boolean, loose: number): string {
-  if (!hasOpenPlot) return 'No open plot beside it';
-  return loose > 0 ? `Set down a pot (${loose} waiting)` : 'No pot waiting';
-}
-
 /** The herb a full pot shows; a growing one is a 🌱. */
 export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS[plant].emoji : '🌱');
 

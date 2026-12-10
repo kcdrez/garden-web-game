@@ -4,7 +4,7 @@ import { POT } from './content';
 import { CORNERS } from './corners';
 import { setDownPot } from './loosePots';
 import { unlockPlot } from './plotUnlocks';
-import { buildPot, nextPot, ownedPots, potBuildStatus } from './potBuilds';
+import { bestFreeCorner, buildPot, nextPot, ownedPots, potBuildStatus } from './potBuilds';
 import { settle } from './settle';
 import type { GameState } from './state';
 import { T0, herbal, ok } from './testing';
@@ -52,5 +52,19 @@ describe('pot builds (D52)', () => {
     const s = ok(buildPot(owning(1), 6, T0));
     expect(setDownPot(s, 6, T0).ok).toBe(false);
     expect(setDownPot(s, 7, T0).ok).toBe(true);
+  });
+});
+
+describe('the corner "What to build" opens (D52)', () => {
+  it('is the free corner touching the most open plots, ties to the first in reading order', () => {
+    // herbal() owns plots 0, 1, 4 and 5: corner 6 touches all four.
+    expect(bestFreeCorner(owning(1))).toBe(6);
+    const taken = ok(setDownPot(owning(1), 6, T0));
+    expect(bestFreeCorner(taken)).toBe(1); // the first 2-plot corner in reading order
+    expect(bestFreeCorner({ ...owning(1), owned: owning(1).owned.map(() => false) })).toBeNull();
+  });
+
+  it('skips a corner with a pot being made', () => {
+    expect(bestFreeCorner(ok(buildPot(owning(1), 6, T0)))).toBe(1);
   });
 });

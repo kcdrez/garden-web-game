@@ -26,7 +26,7 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
     </button>
   );
   return (
-    <DetailsPopover open={open} onOpenChange={(o) => actions.showClearDetails(index, o, short)} trigger={tile}>
+    <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('plot', index, o, short)} trigger={tile}>
       <ClearPlotDetails s={s} now={now} actions={actions} index={index} cost={cost} buildMs={buildMs} />
     </DetailsPopover>
   );

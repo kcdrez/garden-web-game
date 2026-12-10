@@ -3,6 +3,7 @@
 
 import { PLANTS, type PlantDef } from '../../game/content';
 import { pouchOf } from '../../game/lineSeeds';
+import { hasEmptyPot } from '../../game/pots';
 import { seedCoinsShort } from '../../game/seeds';
 import type { GameState } from '../../game/state';
 import { waterAt } from '../../game/well';
@@ -12,8 +13,6 @@ import { activeLine, type UiState } from '../uiState';
 /** The plant part (`🫜 Radish`, `Pip's 🎃`), its detail (`· 3 left`) and the screen-reader sentence. */
 export type SeedsPick = { plant: string; detail: string; words: string };
 
-/** An empty pot to plant an herb in (D49). */
-const hasEmptyPot = (s: GameState): boolean => s.pots.some((p) => p && !p.herb);
 
 /** A picked line with seeds in her pouch: `Pip's 🎃 · 3 left`. */
 function linePick(s: GameState, index: number): SeedsPick {

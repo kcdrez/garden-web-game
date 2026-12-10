@@ -1,13 +1,12 @@
 import type { GameState } from '../../game/state';
-import type { Actions } from '../actions/types';
 import { buildJobs } from '../common/buildJobs';
 import { DetailsHead } from '../details/DetailsHead';
-import { BuildJobRow } from './BuildJobRow';
+import { BuildJobRow, type JobActions } from './BuildJobRow';
 
-type WhatToBuildProps = { s: GameState; now: number; actions: Pick<Actions, 'openClearPlot' | 'goTo'>; onGo(): void };
+type WhatToBuildProps = { s: GameState; now: number; actions: JobActions; onGo(): void };
 
 /**
- * "What to build" (D45): the free builder's jobs, always Well, Hive, plot, each a link to where you
+ * "What to build" (D45): the free builder's jobs, always Well, Hive, plot, pot, each a link to where you
  * start it (no Build buttons here: the place and the 🪨 tile stay the short paths). `onGo` closes it.
  */
 export function WhatToBuild({ s, now, actions, onGo }: WhatToBuildProps) {

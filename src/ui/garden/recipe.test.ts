@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
 import { newGame } from '../../game/state';
-import { T0 } from '../../game/testing';
+import { setDownPot } from '../../game/loosePots';
+import { herbal, ok, T0 } from '../../game/testing';
 import { plainText } from '../common/links';
 import { seedRecipe, spokenDuration } from './recipe';
 
@@ -51,6 +52,21 @@ describe('seed card (B)', () => {
   it('a line seed is never short on coins', () => {
     const r = seedRecipe({ ...s, coins: 0 }, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'eager' });
     expect(r.needs.some((n) => plainText(n).includes('🪙'))).toBe(false);
+  });
+
+  it('an herb: Plant is the seed and the water only; no empty pot is a need line (D49)', () => {
+    const waiting = herbal();
+    const r = seedRecipe(waiting, PLANTS.basil, T0);
+    expect(r.plant.stickers.map((st) => st.icon)).toEqual(['🪙', '💧']);
+    expect(r.sentence).not.toMatch(/pot that costs/);
+    expect(r.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · set yours on a ＋']);
+    expect(r.sentence).toMatch(/ Short: need an empty pot; set the waiting one on an empty corner\.$/);
+
+    const none = seedRecipe({ ...waiting, loosePots: 0 }, PLANTS.basil, T0);
+    expect(none.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · make one on a ＋']);
+    expect(none.sentence).toMatch(/the builder can make one on an empty corner\.$/);
+
+    expect(seedRecipe(ok(setDownPot(waiting, 6, T0)), PLANTS.basil, T0).needs).toEqual([]);
   });
 
   it('speaks durations in full', () => {
