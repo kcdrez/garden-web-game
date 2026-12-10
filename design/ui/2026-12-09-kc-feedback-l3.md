@@ -392,3 +392,28 @@ at 390 and 1440, with nothing to fix:
   That's #106, the wrapped-row spec still owed by the artist, not a new bug.
 
 The style guide is updated: the Seeds rail row, the need-line table, the clear-plot details and the What to build head.
+
+## Batch 12 (KC, 2026-12-10, end of session; recorded, not triaged)
+
+KC: "Record these but no actions." For the PM to triage next session. Notes in *italics* are the main
+session's pointers, not decisions.
+
+1. **Meadow lock line.** "🔒 Locked: Opens when a plant you keep puts down roots." "This won't make any
+   sense to a new player." *From D56 (#96). A new player knows neither "keep" nor "puts down roots" yet.*
+2. **Rail order.** "I think the order of the shop, hive, meadow should be in the order you unlock/use
+   them. Mostly meadow should be last. Agree?" *Today's order (`placeList` in `src/ui/panels/places.ts`):
+   Seeds (desktop), Well, Meadow, Hive, Almanac. In unlock order it would be Seeds, Well, Hive, Almanac,
+   Meadow. Main session agrees with KC: since D56 puts the locked Meadow on the rail from minute one,
+   sitting second makes the farthest-off place look like the next one. Needs the PM/artist to confirm
+   the phone 2×2 grid still reads well.*
+3. **Fruit "Again" row.** "Again −5 💧 → 🪙 47 in 15m" "maybe should say 'every 15m' or something? Still
+   feels off to me." *From the S1 fruit-drink seed card (artist approved "Again"; style guide §4 Fruit
+   drink). Note the regrow only starts after each drink, so "every 15m" isn't strictly true either.*
+4. **Coin-short seeds.** "When a seed is locked due to not enough coins, it's faded. No progress bar.
+   Feels inconsistent." *Same as #99 / question #41 (one look for coin-short seeds, with #34), still owed
+   by the artist.* "Also, the helper pop over says sell a harvest, which is not strictly true as there
+   are other sources." *A D57 leftover: `coinsShortCallout` in `src/ui/actions/nudges.ts` still defaults
+   its sub to "Sell a harvest to earn them". Likely an easy win.*
+5. **What I can build padding.** "Padding on what the builder can make gets wonky when there's extra text
+   like 'room for one more plant'." *Same as #106 (the wrapped-row spec still owed by the artist); now
+   worse with D60's longer row words.*

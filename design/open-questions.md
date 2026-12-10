@@ -6,6 +6,16 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 12 (2026-12-10, end of session): recorded, not triaged.** Five items at the end of
+`design/ui/2026-12-09-kc-feedback-l3.md`: the Meadow lock line means nothing to a new player; rail in
+unlock order with the Meadow last (main session agrees); the fruit "Again … in 15m" wording; coin-short
+seeds faded with no bar (#41) plus a leftover "Sell a harvest" callout (D57, `nudges.ts`); What I can
+build padding (#106). PM triages first thing.
+
+**Still running at the end of the session:** the artist's tutorial spec (`design/ui/2026-12-10-tutorial.md`,
+mockups) and the simulator's mid-game coin runs R1–R4 (`design/sim/2026-12-09-midgame-coins.md`,
+`tools/progression/midgame-coins.ts`). Commit whatever they left, then check whether they finished.
+
 **The three-crop tutorial (KC, 2026-12-10; not built).** D61 (lettuce out), D62 (radish → carrot →
 pumpkin, veggies only; the gardener's gift 🌻 + 1 💧; the Hive opens on its bloom; D6 restored, D8
 superseded, D14 amended, D20 reworded), and PM calls D63 (peas on the 2-min row), D64 (plots 3–4
