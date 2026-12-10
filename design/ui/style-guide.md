@@ -248,6 +248,8 @@ Scale 2 (layout pass R2, 2026-12-09): every size one step up, the plant the most
 | `--icon-packet` | 40px slot, 36px emoji, every size (#150; was 36 / 32) | | Seed packet sprite |
 | `--icon-pick` | 40px slot, 36px emoji (#150; was `--icon-ui`) | | A face you pick from a grid ("Who rests instead?") |
 | `--icon-inline` / `--icon-inline-min` | 1.4em / 20px: `font-size: max(var(--icon-inline-min), var(--icon-inline))` | | **Any emoji inside text** (#150, §5 "Inline icons") |
+| `--leading-tag` | line-height 20px | | Every `.tag`: fits a 20px inline emoji (§5 "Inline icons") |
+| `--leading-icon` | line-height `max(1.5em, 24px)` | | Text that wraps and may hold an emoji (§5 "Inline icons") |
 | `--icon-build` | 34px slot, 30px emoji, every size | | The 👷 on a build button (#128) |
 | (retired 2026-12-10) `--icon-face` | | | Removed with the tiles; "Who rests instead?" faces use `--icon-pick` (#150) |
 | `--meadow-art` | 64px slot (phone, tablet) · 80px (≥1200px); the art fills it | | A rooted plant in the Meadow field (D81) |
@@ -689,8 +691,12 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 (flowers, mushrooms, trees, paths, the fence) gets `aria-hidden`.
 
 **Inline icons (#150, 2026-12-10).** An emoji inside text is **never smaller than 20px and is 1.4× its text**:
-`.ic { font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 1; vertical-align: -0.18em; }`
-(12px text → 20, 14 → 20, 16 → 22.4). Wrap each emoji in a string with the shared `IconText` (used by `LinkedLine`).
+`.ic { font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 0; vertical-align: -0.18em; }`
+(12px text → 20, 14 → 20, 16 → 22.4). Line-height **0**, so the emoji never makes its line taller (with 1, a 20px emoji
+grew a 12px tag by 4px); the line makes room instead: every `.tag` uses `line-height: var(--leading-tag)` (20px, so a
+tag never clips a 20px emoji, and all tags stay one height), and text that wraps and may hold an emoji (callouts, toasts,
+details subs and box lines, More info, Almanac row lines, lock lines) uses `line-height: var(--leading-icon)`
+(`max(1.5em, 24px)`); one-line labels keep theirs. Wrap each emoji in a string with the shared `IconText` (used by `LinkedLine`).
 Exempt: sprite slots and marks (their own tokens, all ≥ 20 except the builder badge at 16, whose word says it),
 `aria-label`/`.sr-only` text, the dev panel. Audit list: [batch 15](2026-12-10-batch15.md) §#150. A text-size setting
 is Stretch, not a substitute.

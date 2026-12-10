@@ -120,9 +120,12 @@
   --mark: 32px;  --mark-glyph: 20px;                /* on a Meadow spot */
   --mark-inline: 28px; --mark-inline-glyph: 20px;   /* beside a word: same box for ☀️ and 🌙, so nothing jumps */
   /* Inline icons (#150): an emoji inside text is never smaller than this, and a bit larger than its text.
-     Use font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 1 on the emoji's own span. */
+     Use font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 0 on the emoji's own span (.ic),
+     so the emoji never makes its line taller; the line itself makes room (the two leadings below). */
   --icon-inline: 1.4em;
   --icon-inline-min: 20px;
+  --leading-tag: 20px;              /* every .tag's line: fits a 20px emoji, so a tag never clips one; all tags one height */
+  --leading-icon: max(1.5em, 24px); /* text that wraps and may hold an emoji: room between lines for a 20px emoji */
   /* Corner marks on a tile (#138/#146): the 💧 petal (top-left) and the ripening 🎁 (top-right), inside the tile. */
   --mark-corner: 28px; --mark-corner-glyph: 20px;
   --mark-corner-ring: 3px;                          /* the ripening 🎁's progress ring */

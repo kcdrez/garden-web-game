@@ -309,7 +309,7 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 .tag {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-1) 10px;
   border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); color: var(--color-text);
-  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+  font-size: var(--text-sm); line-height: var(--leading-tag); font-weight: 800;
 }
 /* Dashed = "not yet" (empty). */
 /* The selected plant, faded, where you'd plant it (R2 #8, from S2). */
@@ -660,13 +660,13 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .details-title-row .rename-field { margin-left: calc(-1 * (var(--space-3) + 2px)); }
 .details-title-row .rename-field input { font-family: var(--font-display); font-size: var(--text-xl); }
 .details-head.renaming .details-close { visibility: hidden; }
-.details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+.details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
 /* A kept plant's head (W1): the personality word in ink, and their note across the whole band under face and name. */
 .details-sub-word { color: var(--color-text); font-weight: 800; }
 .details-sub > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-left: var(--space-3); }
 .details-head:has(.details-head-note) { flex-wrap: wrap; row-gap: var(--space-2); }
 .details-head:has(.details-head-note) > .details-head-text { flex: 1 1 0; }
-.details-head-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+.details-head-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
 .details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: var(--text-lg); font-weight: 800; box-shadow: none; }
 .details-body { padding: var(--space-5) 14px 0; display: flex; flex-direction: column; gap: var(--space-5); }
 .details-box {
@@ -684,7 +684,7 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .bar.wide.save .bar-fill { background: var(--color-accent-text); }
 .details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); }
 .details-box.friend h4 { color: var(--color-text); }
-.details-box .muted { font-size: var(--text-sm); }
+.details-box .muted { font-size: var(--text-sm); line-height: var(--leading-icon); }
 .details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 /* "What I can build" (D45, #106): job rows divided by hairlines. Every row is two lines: the link over its
    words on the left, the cost centred on the right (never wraps; the left column gives way), even padding. */
@@ -729,7 +729,7 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .petal-filled { color: var(--color-water); font-weight: 800; }
 .more-info {
   display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: 1.5px dashed var(--color-border);
-  font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
+  font-size: var(--text-sm); line-height: var(--leading-icon); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
 }
 .more-info strong { color: var(--color-text); }
 /* Take buttons (sell / bees / notes). */
@@ -985,7 +985,7 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 .row > span:first-child { min-width: 110px; font-weight: 800; }
 .row > .muted { flex: 1; }
 .row > .stack { display: flex; flex-direction: column; flex: 1; }
-.stack .muted { font-weight: 700; }
+.stack .muted { font-weight: 700; line-height: var(--leading-icon); }
 /* An Almanac row's missing levels (`🔒 Needs 🌱 Soil 2`): their own line above `Next:`. */
 .missing-levels { display: block; }
 .row.done { opacity: 0.55; }
@@ -996,7 +996,7 @@ button.study { display: inline-flex; flex-direction: column; align-items: center
 /* The Almanac's honey line over its chapters (D58); the Hive line's gap, below it. */
 .almanac-hint { margin: 0 0 var(--space-4); }
 /* A lock line (#62): 🔒 and one sentence, what opens this place; never changes while it's locked. */
-.unlock-hint { margin: var(--space-4) 0; font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700; color: var(--color-text); }
+.unlock-hint { margin: var(--space-4) 0; font-size: var(--text-md); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text); }
 /* A requirement link pointed here (R2 #16): the chapter glows once. Its glow pads out past the row so the text keeps its place (KC #33). */
 .row.glow {
   animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md);
@@ -1049,7 +1049,7 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 }
 .toast {
   display: flex; align-items: center; gap: var(--space-5); min-height: 52px; padding: var(--space-1) var(--space-1) var(--space-1) 20px;
-  border-radius: var(--radius-pill); font-weight: 800; background: var(--color-toast); color: var(--color-text-on-primary); box-shadow: var(--shadow-toast);
+  border-radius: var(--radius-pill); font-weight: 800; line-height: var(--leading-icon); background: var(--color-toast); color: var(--color-text-on-primary); box-shadow: var(--shadow-toast);
 }
 .toast:not(:has(.toast-undo)) { padding-right: 20px; }
 .toast.error { background: var(--color-error); }
@@ -1071,7 +1071,7 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 }
 .voice-toast-text { display: flex; flex-direction: column; min-width: 0; }
 .voice-toast-line { font-size: var(--text-md); line-height: 1.3; font-weight: 800; }
-.voice-toast-plain { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+.voice-toast-plain { font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
 /* The master gardener's word (tutorial): the voice toast's box with a leaf-green edge and face ring, a ✕ in the
    corner, no timer. It rises after the harvest pop. ≥1200px: bottom centre of the scene column, not the window. */
 .toast.guide { position: relative; align-items: flex-start; padding-right: 40px; border-color: var(--color-guide); max-width: min(440px, calc(100vw - 2 * var(--space-4))); }
@@ -1112,7 +1112,7 @@ button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter
   box-shadow: var(--shadow-toast); font-size: var(--text-md); line-height: 1.3; font-weight: 800;
   animation: callout-in var(--dur-pick) var(--ease-out);
 }
-.callout-text { text-wrap: balance; }
+.callout-text { text-wrap: balance; line-height: var(--leading-icon); }
 .callout-text small { display: block; font-size: var(--text-sm); font-weight: 700; color: var(--color-surface-sunken); }
 .callout-arrow { fill: var(--color-toast); }
 button.callout-go { flex: none; min-height: 44px; padding: 0 var(--space-5); border: none; border-radius: var(--radius-pill); box-shadow: none;
