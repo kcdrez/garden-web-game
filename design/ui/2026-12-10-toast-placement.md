@@ -120,4 +120,7 @@ Notes for the developer:
   lands mid-packet-grid once you scroll. C is that spot, made to follow the garden.
 
 ## Decision
-Pending.
+C rejected (KC, 2026-12-10): "I'd rather not permanent white space for one occasional toast."
+A also fails (covers the plot just acted on). Remaining: B (just under the acted-on plot), or a new
+option with no reserved space and no jump, e.g. Undo shown on the plot or pot itself for 4 s.
+Pending..

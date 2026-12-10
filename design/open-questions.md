@@ -32,10 +32,13 @@ Everything is committed and pushed to `main` (except where noted below).
    covers the plot just acted on), B just under the acted-on plot (needs JS, moves around), **C a
    52px seam between the bed and the dock (recommended)**, CSS-only, with the exact CSS in the doc.
    C uses CSS anchor positioning (Chromium and Safari 26+; Firefox unconfirmed; falls back to
-   today's bottom position). Check KC's phone browser. Decision: pending.
+   today's bottom position). **KC rejected C** (2026-12-10: no permanent white space for an
+   occasional toast; a gap that opens only on demand would make the UI jump). A fails too.
+   Next: KC chooses B, or asks the UI designer for a no-reserved-space option (e.g. Undo on the
+   plot or pot itself for 4 s).
 
 **Next, in order**
-1. KC picks a toast placement (C recommended); developer builds it; UI designer updates the style guide's Toast row.
+1. Toast placement: B, or a new no-reserved-space option from the UI designer (C rejected); then the developer builds it and the UI designer updates the style guide's Toast row.
 2. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages).
 3. **Play test 1.** Watch for: do you queue lavender before leaving (if never, try its hive time
    4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends feel too
