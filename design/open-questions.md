@@ -6,6 +6,17 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 11 (2026-12-09, main d834a25):** #94–#110, triaged in
+`design/ui/2026-12-09-kc-feedback-l3.md`. New: D56 (Meadow in the rail from the start, locked),
+D57 (KC: need lines drop "sell a harvest"; supersedes #93), D58 (Almanac buttons stay and say why,
+one Hive link), D59 (KC: harvest buttons drop the leading icon), D60 ("What to build" head in the
+builder's voice); questions #40 (build details say each fact once) and #41 (one look for coin-short
+seeds, with #34). KC: "merge in the easy wins right away."
+- **Easy wins now** (no collision with the pot branch): #96, #98, #102, #104, #107–#110.
+- **Right after the pot branch merges:** #97, #100, #103 (developer); #94, #101 (D48), #106
+  (artist spec first, then developer).
+- **Next session:** #95 boulder stripes, #105 link-glow padding (artist); #99 with #34.
+
 **Latest (2026-12-09, KC's calls on pots, coins and fruit)**
 - **Built:** first-hour option A numbers (D55, 52134b9): onion 14 💧, lettuce sells 7, carrot 20.
 - **First next (Now, in order):** finish speaking plants option A (D50); then the pots build, M3
@@ -664,6 +675,39 @@ batch (Next session); pots stay instant until #37 is decided.
   early crops as the roots of lines (already planned under D29, not a first-hour fix); the light
   1.4× per 💧 variant (a solved pick in every row; belongs to the crop-mix review's later stages).
   [Proposal](proposals/2026-12-11-first-hour-crops.md) · [sim](sim/2026-12-11-first-hour-option-a.md).
+- **D56: the Meadow is in the rail from the start, locked, and "meadow" in Next step links to it
+  (PM decision, KC can override, 2026-12-09; KC feedback #96).** KC asked for both. Locked, the
+  Meadow states only its own gate (#62): `🔒 Opens when a plant you keep puts down roots.` (rail
+  status "Opens soon", as the Hive and Almanac). It keeps its rail slot (after the Well), so no
+  entry moves when it opens. Next step's `… can move to the [🌳 Meadow].` is a place link (D40).
+  Amends R2 M1 ("appears with the first graduation"). Why: the link needs somewhere to land, and
+  seeing the Meadow early tells a new player a kept plant can stay for good. Rejected: link only
+  after the first graduation (the first time, when it matters most, it would be plain text);
+  keeping the reveal as a surprise (the voice toast is the moment; the place itself isn't).
+- **D57: need lines say only what's short, no coin source (KC decision, 2026-12-09; KC feedback
+  #100).** KC: "'· sell a harvest' don't think we need that text anywhere." The seed card's coins
+  line becomes `Need 12 more 🪙` (sentence "Short: need 12 more coins."), and the clear and
+  make-a-pot cost box drops "· sell a few harvests". **Supersedes** the PM's #93 call (polish batch
+  Part 5, "from harvests and gifts", not built). The water line keeps its "next +5 in 1m": that's
+  when, not where, and it changes what you do (wait).
+- **D58: Almanac chapter buttons stay and say why; one line links the Hive (PM decision, KC can
+  override, 2026-12-09; KC feedback #108).** KC asked for a line linking the Hive and questioned the
+  disabled buttons. Kept: the buttons, because each shows its chapter's price and the choice is
+  which chapter to raise. Changed: a chapter you can't afford says why on its button (`20 🍯` over
+  `Need 12 more 🍯`; notes the same way), as the builder buttons do (D46, R2 #15); and when you
+  can't afford any open chapter, one line at the top: `Chapters cost 🍯 honey from the [🐝 Hive].`
+  On "too many links": D40's limits hold it (plain text, first mention, a place to go), one per
+  panel here. Rejected: hiding unaffordable buttons (hides prices, so the choice); a link on every
+  row (four identical links).
+- **D59: harvest buttons drop their leading icon (KC decision, 2026-12-09; KC feedback #102).**
+  `Sell`, `Hive`, `Notes`; the gain under them keeps its unit (`+20 🪙`, `+2 🍯`, `+3 📖`). Amends
+  D44's `🐝 Hive` label (the word Hive stays). Icons stay where they add meaning: 👷 on builder
+  buttons, 💛 on Keep.
+- **D60: "What to build" speaks as the builder in its head only (PM decision, KC can override,
+  2026-12-09; KC feedback #103).** Head: `What I can build` / `I do one job at a time`. Rows stay
+  short scannable lines: plot `room for one more plant` (was "one more to plant"), pot `a home for
+  an herb` (pot branch's "one more for herbs"); Well and Hive unchanged. Rejected: first-person
+  rows (four sentences where a list was).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -917,6 +961,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     is announced, given #56's tabs; (d) word the source so it works for D29's Relative steps too.
     **UI designer:** the ghost's look next to the dimmed "next" packet and the D36 short packet, and
     the card's source line. Not built until D42's direction is clear on sources.
+    *(2026-12-09)* KC #99 (corn lit with a bar, potato greyed without one) is the same look
+    question; see #41.
 35. **A researcher chip like the builder chip (KC feedback #67, 2026-12-11), UI designer and game
     designer.** The "Studying …" row at the top of the Almanac moves into a chip in the bar (same
     frame as the builder chip: asleep when free, studying when busy). **UI designer:** where it goes
@@ -974,3 +1020,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 39. **Pot price cap (2026-12-09).** D52 caps pots at 1,200 🪙 `[PLACEHOLDER: the 12 h 🪨 plot price,
     chosen to match the plot ladder; not tested exactly, the sim ran 50 → 300 and a steeper ladder]`.
     Revisit with #38's sink prices; one sim run can confirm when active players buy each pot.
+40. **Build details say each fact once (2026-12-09, KC feedback #94), artist.** The clear-plot
+    details repeat the verb (title and button), the price (cost box and button) and the builder (row
+    and button). The pot branch's "Make a pot here" details copy them. PM lean: the head names the
+    thing, the button alone carries verb and price, the cost box shows only when short (its coin
+    line is the goal), the time moves to the button's subline or the head (amends D46's "time
+    beside the button"; PM can amend). Artist: one spec for both details.
+41. **One look for a coin-short seed (2026-12-09, KC feedback #99), artist with #34.** A
+    research-opened seed you can't afford is a short packet with a coin line (D43, D36); the next
+    seed you haven't reached is a greyed teaser with none (rails 1B, D39). Both mean "save for
+    this". PM lean: same dashed look and coin line; the teaser keeps only its greyed sprite, and
+    opens its seed card when tapped, as #34 proposes for ghosts. Decide with #34, not separately.

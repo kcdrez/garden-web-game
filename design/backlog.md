@@ -28,6 +28,23 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - ~~#49 Early crops go obsolete in ~15 min: the first-hour stage of the D27 crop-mix review, run now (KC, 2026-12-11). Simulator, then game designer if numbers can't fix it.~~ Option A built (D55); the strawberry part continues as #32 above (D54). [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [#32](open-questions.md)
 - #42 Desktop fit, option B with the softening list (KC, 2026-12-11; D47). Big. UI designer writes it into style guide §7 and theme.css; developer builds after the #36 words. Desktop only; phone must not change. [Doc](ui/2026-12-11-desktop-fit.md) · [D47](open-questions.md)
 
+- KC batch 11 easy wins (KC, 2026-12-09: "merge in the easy wins right away"). Developer, artist spot-checks. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+  - #96 Meadow in the rail from the start, locked; "meadow" in Next step links to it. [D56](open-questions.md)
+  - #98 The coin line on a short seed packet clears the price.
+  - #102 Harvest buttons `Sell` / `Hive` / `Notes`, no leading icon. [D59](open-questions.md)
+  - #104 Link hover colour stays behind the text, not the 44px hit area.
+  - #107 A built Hive says "Bees turn [flowers] into 🍯 …" under its slots.
+  - #108 Almanac: a chapter you can't afford says why on its button; one line links the Hive. [D58](open-questions.md)
+  - #109 Almanac level line `Next: 🪻 Lavender and 🍀 clover · 5m` (copy only; Almanac v2 is a placeholder, D42).
+  - #110 Locked Almanac rows lose their 50% opacity.
+- KC batch 11, right after the pot branch merges (same files). [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+  - #97 Seeds rail entry: the detail line drops its leading "· ". Developer.
+  - #100 Need lines and cost boxes drop "· sell a harvest" / "· sell a few harvests" (supersedes #93). Developer. [D57](open-questions.md)
+  - #103 "What to build" head in the builder's voice; plot row `room for one more plant`, pot row `a home for an herb`. Developer. [D60](open-questions.md)
+  - #94 Clear and Make-a-pot details say each fact once. Artist specs, developer builds. [#40](open-questions.md)
+  - #101 / #90 / #91 Pots answer with a details popover, not the strip (D48; raised from Next session). Artist specs, developer builds. [D48](open-questions.md)
+  - #106 "What to build" rows that wrap keep even padding (with #103's words and the pot row). Artist, developer.
+
 ## Next session
 - #44 Builder chip with an emoji builder, asleep when idle, bouncing while working (KC, 2026-12-11). UI designer specs, developer builds. [Doc](ui/2026-12-11-builder-visibility.md)
 - Crop-mix pacing review (D27), the later stages (the first hour, #49, is in Now): does every crop family stay a live choice, and is sunflower now the solved pick over lavender? Simulator, after play test 1. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
@@ -45,8 +62,11 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #58 Random plant colours keep clear of the soil (pumpkin's range contains the soil colour); colours a player breeds for on purpose stay reachable (KC, 2026-12-11). UI designer (minimum contrast), game designer (ranges). Before test 2's hybrids. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Polish batch additions from KC batch 8: #70 harvest button and New line say Hive ([D44](open-questions.md), KC confirmed); #72 the water timer word gets a fixed width so the bar stops jumping (bug); #73 + #74 👷 marks every builder job: clear details row, Clear / Well / Hive buttons ([D46](open-questions.md)); #75 "Then you can plant here" (the UI designer's wording, KC 2026-12-11); #77 notes line "instead of selling it", and every New line uses the New pill; #78 New pill clears the button text; #81 the name field on its own row, sized for 24 characters (also the guide's text-field style). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - #71 A free builder chip opens a short list of what the builder can do (Well, Hive, a 🪨 plot), each a link; writing rule: don't name the gesture (KC confirmed). UI designer, developer. [D45](open-questions.md)
-- Polish batch additions from KC batch 9 (herb pots): #88 a hover tip says what a thing is, the callout says why the tap failed, and the tip hides while its callout shows (the pot corner's tip stacked on its callout; bug); #90 + #91 pots answer like the bed: growing/full pots open a details popover, an empty pot with no herb picked picks one and opens the Herbs tab, the strip under the garden goes ([D48](open-questions.md)); #92 the herb seed card drops "pot −50 🪙" (planting never charges it) for a need line when there's no empty pot ([D49](open-questions.md); bug). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
-- #93 The coins need line names only harvests: one line at 390, at most two sources (e.g. harvests and gifts), never seed refunds. UI designer (words), developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- Polish batch additions from KC batch 9 (herb pots): #88 a hover tip says what a thing is, the callout says why the tap failed, and the tip hides while its callout shows (the pot corner's tip stacked on its callout; bug); #90 + #91 (moved to Now as #101) pots answer like the bed: growing/full pots open a details popover, an empty pot with no herb picked picks one and opens the Herbs tab, the strip under the garden goes ([D48](open-questions.md)); #92 the herb seed card drops "pot −50 🪙" (planting never charges it) for a need line when there's no empty pot ([D49](open-questions.md); bug). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- ~~#93 The coins need line names only harvests: one line at 390, at most two sources (e.g. harvests and gifts), never seed refunds. UI designer (words), developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)~~ Superseded by #100 / D57 (KC: no source at all).
+- #95 🪨 plots: stripes like the mocks, without looking like the research-locked fenced land. Artist. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- #99 One look for a coin-short seed (research-opened "short" vs the "next" teaser); decide with #63. Artist, game designer. [#41](open-questions.md)
 
 ## Stretch
 - Speaking plants option B: they speak in the garden (bubble over the tile, fade timer, one-speaker queue). KC loves it; back when KC has played A and voices go unheard behind a tap, starting with one greeting per visit. [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
@@ -56,6 +76,7 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #44 The walking builder NPC: eventually, possibly (KC, 2026-12-11); needs a character and art. [Brief](briefs/2026-12-11-builder-visibility.md)
 - #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
 - #80 Moderation for anything players name or make (friend names, garden name, pictures), once others can see it (neighbourhoods, shared links). PM scopes it then. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- "I've played before" setting that hides helper text and teaching lines (KC #108, 2026-12-09: "down the road, nothing now"). Revisit with the master gardener tutorial. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
 - #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
@@ -68,3 +89,6 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #91 planting a guessed herb on the first tap of an empty pot: it would spend 40 🪙 and 10 💧 on a seed the player never chose. The first tap picks an herb; the next plants it. See D48. PM, KC can override.
 - #92 keeping the pot's price on the herb seed card under a clearer word: planting never charges for a pot, so any price there misleads. A need line instead. See D49. PM, KC can override.
 - #93 listing every coin source on the need line (and naming seed refunds): turns a one-line hint into a lookup table, and a refund undoes a purchase rather than earning. A state-aware source ("collect Pip's gift") waits for the master gardener. PM, KC can override.
+- #108 hiding the Almanac's chapter buttons when you can't afford them: hides each chapter's price, which is the choice. They say why instead. See D58. PM, KC can override.
+- #103 first-person rows in "What to build": four sentences where a scannable list was; the builder speaks in the head only. See D60. PM, KC can override.
+- #96 revealing the Meadow only at the first graduation (today's R2 M1): the Next step link would have nowhere to go the first time. See D56. PM, KC can override.
