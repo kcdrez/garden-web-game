@@ -37,6 +37,6 @@ export const lockedBuildWords = (cost: number): BuildButtonWords => ({ sub: `−
 /** The "not yet" job box in a build's details (#94): `Costs 80 🪙 · 30m` (§4a: "Costs" for a price in a details box). */
 export const jobBoxText = (cost: number, buildMs: number): string => `Costs ${cost} 🪙 · ${formatDuration(buildMs)}`;
 
-/** The job box read out: `Costs 80 coins, 30 minutes.`, and when short, `You have 28.` (its coin line is hidden). */
+/** The job box read out: `Costs 80 coins, 30 minutes.`, and when short, `You have 28.` */
 export const jobBoxSpoken = (cost: number, buildMs: number, have: number): string =>
   `Costs ${spokenCostAndTime(cost, buildMs)}.${have < cost ? ` You have ${have}.` : ''}`;

@@ -32,8 +32,8 @@ describe('seed card need lines (D36)', () => {
 
 describe('short packets stay selectable (D36)', () => {
   it('are dashed "short", selected or not', () => {
-    expect(packetClass(false, { kind: 'coins', missing: 3 })).toBe('packet short');
-    expect(packetClass(true, { kind: 'well', needs: 200, capacity: 160 })).toBe('packet selected short');
+    expect(packetClass(false, { kind: 'coins', missing: 3 })).toBe('packet short short-coins');
+    expect(packetClass(true, { kind: 'well', needs: 200, capacity: 160 })).toBe('packet selected short short-well');
     expect(packetClass(true, null)).toBe('packet selected');
   });
 

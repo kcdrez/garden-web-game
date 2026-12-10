@@ -20,6 +20,12 @@ describe('seed card (B)', () => {
     expect(r.sentence).toMatch(own ? /uses 1 of your radish seeds/ : /costs 1 Coin and/);
   });
 
+  it('a seed you own reads `−1 🫜 seed`: number, kind icon, noun (D122); spoken words unchanged', () => {
+    const r = seedRecipe({ ...s, seeds: { ...s.seeds, radish: 2 } }, PLANTS.radish, T0);
+    expect(r.plant.stickers[0]).toEqual({ kind: 'own', icon: PLANTS.radish.emoji, lead: '−1', text: 'seed' });
+    expect(r.sentence).toMatch(/Plant: uses 1 of your radish seeds and /);
+  });
+
   it('a fruit shows its drink and pick as "Regrow −5 💧 → 🪙 47 in 15m" (S1), not free', () => {
     const r = seedRecipe(s, PLANTS.strawberry, T0);
     expect(r.get.when).toBe('in 15m');
@@ -74,9 +80,9 @@ describe('seed card (B)', () => {
     expect(r.needs.some((n) => plainText(n).includes('🪙'))).toBe(false);
   });
 
-  it('a pair\'s seedling (test 2): Plant reads `−1 🌱 Pip and Moss\'s seedling`, never short on coins', () => {
+  it('a pair\'s seedling (test 2): Plant reads `−1 🫚 seedling` (its kind\'s icon, D122), never short on coins', () => {
     const r = seedRecipe({ ...s, coins: 0 }, PLANTS.hybrid, T0, { name: 'Pip and Moss', personality: 'eager', seedling: true });
-    expect(r.plant.stickers[0]).toEqual({ kind: 'own', icon: '🌱', lead: '−1', text: "Pip and Moss's seedling" });
+    expect(r.plant.stickers[0]).toEqual({ kind: 'own', icon: '🫚', lead: '−1', text: 'seedling' });
     expect(r.sentence).toMatch(/^Pip and Moss's hybrid\. Plant: uses Pip and Moss's seedling and /);
     expect(r.needs.some((n) => plainText(n).includes('🪙'))).toBe(false);
   });
@@ -104,7 +110,7 @@ describe('seed card (B)', () => {
 
   it('a line seed: her seed on Plant, her personality on the number it boosts, and in the sentence', () => {
     const generous = seedRecipe(keepingOpen, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'generous' });
-    expect(generous.plant.stickers[0]).toEqual({ kind: 'own', icon: '🎃', lead: '−1', text: "Pip's seed" });
+    expect(generous.plant.stickers[0]).toEqual({ kind: 'own', icon: '🎃', lead: '−1', text: 'seed' });
     expect(generous.get.stickers[0].text).toBe(`${Math.round(PLANTS.pumpkin.sellPrice * 1.15)} · Generous`);
     expect(generous.get.when).toBe('in 5m');
     expect(generous.sentence).toMatch(/^Pip's pumpkin\. Plant: uses 1 of Pip's seeds and .+ Generous: bigger harvest\. Generous, like Pip\. Can be kept when it's ready\.$/);

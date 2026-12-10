@@ -19,7 +19,7 @@ import { needLine, needWords, potNeedLine, potNeedWords } from './needLines';
 
 /** cost: sunken · own: a seed you have (leaf) · get: what comes out (accent) · short: not enough coins or water (dashed warning). */
 export type StickerKind = 'cost' | 'own' | 'get' | 'short';
-/** One chip: `lead` before the icon (a cost's "−1"), `text` after it (a gain's "4", "your seed", "· have 0"). */
+/** One chip: `lead` before the icon (a cost's "−1"), `text` after it (a gain's "4", "seed", "· have 0"). */
 export type Sticker = { kind: StickerKind; icon: string; lead?: string; text?: string };
 /** A line of chips and when it comes (`🪙 4 in 10s`). */
 export type RecipeRow = { stickers: Sticker[]; when: string };
@@ -59,9 +59,9 @@ export function spokenDuration(ms: number): string {
 /** "every 5m" / "every hour" for a regrow time (visible text). */
 const everyText = (ms: number) => `every ${formatDuration(ms)}`;
 
-/** The seed: one you own (`−1 🫜 your seed`), or its price (`−2 🪙`, dashed warning when you can't pay, D36). */
+/** The seed: one you own (`−1 🫜 seed`, D122), or its price (`−2 🪙`, dashed warning when you can't pay, D36). */
 function seedPart(def: PlantDef, owned: number, coinsShort: boolean): { sticker: Sticker; words: string } {
-  if (owned > 0) return { sticker: { kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text: 'your seed' }, words: `uses 1 of your ${def.name.toLowerCase()} seeds` };
+  if (owned > 0) return { sticker: { kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text: 'seed' }, words: `uses 1 of your ${def.name.toLowerCase()} seeds` };
   const kind = coinsShort ? 'short' : 'cost';
   return { sticker: { kind, icon: '🪙', lead: `${MINUS}${def.seedPrice}` }, words: `costs ${plural(def.seedPrice, 'Coin')}` };
 }
@@ -92,11 +92,11 @@ function potNeedPart(s: GameState, def: PlantDef): { lines: LinkedText[]; words:
 /** A line seed's card (step 6): whose line it is and her personality; `seedling`: a pair's seedling (test 2), `name` both parents. */
 export type LineInfo = { name: string; personality: PersonalityId; seedling?: true };
 
-/** One of her line's seeds from your pouch, `−1 🎃 Pip's seed`, or a pair's seedling, `−1 🌱 Pip and Moss's seedling`. */
+/** One of her line's seeds from your pouch, `−1 🎃 seed`, or a pair's seedling, `−1 🫚 seedling` (D122: whose is in the title). */
 function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words: string } {
-  const own = (icon: string, text: string): Sticker => ({ kind: 'own', icon, lead: `${MINUS}1`, text });
-  if (line.seedling) return { sticker: own('🌱', `${line.name}'s seedling`), words: `uses ${line.name}'s seedling` };
-  return { sticker: own(def.emoji, `${line.name}'s seed`), words: `uses 1 of ${line.name}'s seeds` };
+  const own = (text: string): Sticker => ({ kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text });
+  if (line.seedling) return { sticker: own('seedling'), words: `uses ${line.name}'s seedling` };
+  return { sticker: own('seed'), words: `uses 1 of ${line.name}'s seeds` };
 }
 
 /** "4 Coins, 2 Honey or 3 Notes": commas, and "or" before the last. */

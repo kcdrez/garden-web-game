@@ -92,9 +92,12 @@ export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing 
 export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, not the Water' : DIG_UP_NOTHING_BACK);
 export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 
-/** A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36); a gift in hand (it pops in, D62). */
+/**
+ * A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36), plus `short-coins`
+ * when it's coins, so only that price takes the warning colour (D121); a gift in hand (it pops in, D62).
+ */
 export const packetClass = (selected: boolean, short: SeedShortfall | null, gift = false): string =>
-  `packet${selected ? ' selected' : ''}${short ? ' short' : ''}${gift ? ' gift' : ''}`;
+  `packet${selected ? ' selected' : ''}${short ? ` short short-${short.kind}` : ''}${gift ? ' gift' : ''}`;
 
 /** Said after a packet's name when its kind can be kept (#137), as its keep heart shows. */
 const CAN_BE_KEPT = ', can be kept';
@@ -119,9 +122,6 @@ export const seedlingPacketLabel = (name: string, kind: string, keepable: boolea
 
 /** The kind the tray shows: the picked tab, or the first kind with seeds if that one has none yet. */
 export const trayKind = (picked: PlantKind, kinds: PlantKind[]): PlantKind => (kinds.includes(picked) ? picked : kinds[0] ?? picked);
-
-/** How far you've saved toward a price, as a CSS width (`60.0%`). */
-export const savedShare = (have: number, price: number): string => `${Math.min(100, (have / price) * 100).toFixed(1)}%`;
 
 /** Where the locked meadow sits on the bed: the columns of the area 🌱 Soil 2 opens, every row. */
 export function meadowArea(): CSSProperties {

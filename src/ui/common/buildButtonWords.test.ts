@@ -33,7 +33,7 @@ describe("a build's job box (#94)", () => {
     expect(jobBoxText(80, 30 * 60_000)).toBe('Costs 80 🪙 · 30m');
   });
 
-  it('reads out what you have only when short (the coin line is hidden)', () => {
+  it('reads out what you have only when short', () => {
     expect(jobBoxSpoken(80, 30 * 60_000, 28)).toBe('Costs 80 Coins, 30 minutes. You have 28.');
     expect(jobBoxSpoken(80, 30 * 60_000, 500)).toBe('Costs 80 Coins, 30 minutes.');
   });

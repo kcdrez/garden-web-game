@@ -608,10 +608,10 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @keyframes gift-in { from { transform: scale(.6); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .packet.gift { animation: none; } }
 /* Short (R2 "saving for", D36): unlocked but you can't plant it from the tray (coins, or a well too small).
-   Dashed, warning price; short on coins adds a coin line that fills as you save. It still selects:
+   Dashed; only a coin-short packet's price is warning (D121: no coin bar, a bar means time). It still selects:
    selected + short = primary-soft, a dashed ink edge, standing up like any selected packet. */
 .packet.short, .packet.short:hover:not(:disabled) { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
-.packet.short .price { color: var(--color-warning); }
+.packet.short-coins .price { color: var(--color-warning); }
 .packet.short.selected, .packet.short.selected:hover:not(:disabled) {
   background: var(--color-primary-soft); border: var(--outline); border-style: dashed;
 }
@@ -619,13 +619,6 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
    The raise is instant (translate isn't transitioned); a press drops it back like any sticker. */
 .packet.selected, .packet.selected:hover:not(:disabled) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
 .packet.selected:active:not(:disabled) { box-shadow: none; translate: none; }
-/* The coin line is the packet's bottom edge (#163, D88): it replaces the middle of the dashed bottom border (over its 2px,
-   14px in clears the 16px corner curve), so it can never meet the price; the sprite and price stay where every packet has them (#133). */
-.save-line {
-  position: absolute; z-index: 1; left: 14px; right: 14px; bottom: -2px; height: 4px;
-  border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden;
-}
-.save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
 .packet .price { color: var(--color-text); }
@@ -727,12 +720,10 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
 /* A box that just arrived (Care, P2) wears the New pill on its top edge. */
 .details-box:has(> .new-mark) { position: relative; }
-/* A build's "not yet" job box (#94): only while its button can't start; the price and time, plus a coin line when short. */
-.job-box { display: flex; flex-direction: column; gap: var(--space-3); padding: 10px var(--space-5); border-radius: var(--radius-md);
+/* A build's "not yet" job box (#94): only while its button can't start; the price and time, dashed warning when short (D121: no bar). */
+.job-box { display: flex; flex-direction: column; padding: 10px var(--space-5); border-radius: var(--radius-md);
   background: var(--color-surface); border: 1.5px solid var(--color-border); font-size: var(--text-md); font-weight: 800; font-variant-numeric: var(--font-num); }
 .job-box.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
-.job-box .bar.wide { margin: 0; }
-.bar.wide.save .bar-fill { background: var(--color-accent-text); }
 .details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); }
 .details-box.friend h4 { color: var(--color-text); }
 .details-box .muted { font-size: var(--text-sm); line-height: var(--leading-icon); }
