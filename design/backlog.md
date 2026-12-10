@@ -4,13 +4,13 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 
 ## Now
 - Play test 1 build: line seeds (step 6), the undo toast, toast placement B: built. Next: the test-1 fixes below, then a tester pass. [Plan](plans/2026-12-09-bplus-playable-test.md)
-- #41 Clear-plot build tile: the timer has no gap under the bar (grid rows bug). Developer.
-- #43 Empty plot tag "Plant 🥕" → "Plant" (ghost shows the plant; add an aria-label with its name). Developer.
-- #57 + #59 One tile anatomy for empty and ready plots: the ready tile's empty name row pushes its plant up and its coin pill below the plant pill. UI designer (one line in the guide), developer, with #43. [Bug](bugs.md)
-- #61 The dimmed "next" seed shows only in its own kind's tab (a veggie on the Fruits tab read as a vanishing fruit). Developer. [D39](open-questions.md)
-- #45 + #55 A seed you can't plant yet is still selectable; the card shows what's short. UI designer specs, developer builds. [D36](open-questions.md)
-- #53 A new game starts with 1 🪙, not a radish seed. Developer (golden snapshot changes). [D35](open-questions.md)
-- #54 The "needs water" callout vanishes before it can be read: longer `--dur-callout` (UI designer), wire `useCallout.ts` to it (developer).
+- ~~#41 Clear-plot build tile: the timer has no gap under the bar (grid rows bug). Developer.~~ Built 2026-12-11.
+- ~~#43 Empty plot tag "Plant 🥕" → "Plant" (ghost shows the plant; add an aria-label with its name). Developer.~~ Built 2026-12-11.
+- ~~#57 + #59 One tile anatomy for empty and ready plots: the ready tile's empty name row pushes its plant up and its coin pill below the plant pill. UI designer (one line in the guide), developer, with #43. [Bug](bugs.md)~~ Built 2026-12-11.
+- ~~#61 The dimmed "next" seed shows only in its own kind's tab (a veggie on the Fruits tab read as a vanishing fruit). Developer. [D39](open-questions.md)~~ Built 2026-12-11.
+- ~~#45 + #55 A seed you can't plant yet is still selectable; the card shows what's short. UI designer specs, developer builds. [D36](open-questions.md)~~ Built 2026-12-11.
+- ~~#53 A new game starts with 1 🪙, not a radish seed. Developer (golden snapshot changes). [D35](open-questions.md)~~ Built 2026-12-11.
+- ~~#54 The "needs water" callout vanishes before it can be read: longer `--dur-callout` (UI designer), wire `useCallout.ts` to it (developer).~~ Built 2026-12-11.
 - ~~#42 Desktop fit, options only (no build). UI designer. [Brief](briefs/2026-12-11-desktop-fit.md) · [#30](open-questions.md)~~ Done: KC picked B.
 - ~~#44 Builder visibility, mock only: the Slot chip as specced + a walking-builder skeleton. UI designer, game designer (who the walker is). [Brief](briefs/2026-12-11-builder-visibility.md) · [#31](open-questions.md)~~ Done: see Next session.
 
