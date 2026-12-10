@@ -12,8 +12,11 @@ unlock order with the Meadow last (main session agrees); the fruit "Again … in
 seeds faded with no bar (#41) plus a leftover "Sell a harvest" callout (D57, `nudges.ts`); What I can
 build padding (#106). PM triages first thing.
 
-**Still running at the end of the session:** the artist's tutorial spec (`design/ui/2026-12-10-tutorial.md`,
-mockups) and the simulator's mid-game coin runs R1–R4 (`design/sim/2026-12-09-midgame-coins.md`,
+**Tutorial spec done (artist, 2026-12-10, a284415):** `design/ui/2026-12-10-tutorial.md` with mockups;
+4 new tokens listed in the guide, not yet in `theme.css`; developer must hide `↩ Return` on the gift seed.
+The gardener's line is a placeholder for the PM. Next: the developer builds it.
+
+**Still running at the end of the session:** the simulator's mid-game coin runs R1–R4 (`design/sim/2026-12-09-midgame-coins.md`,
 `tools/progression/midgame-coins.ts`). Commit whatever they left, then check whether they finished.
 
 **The three-crop tutorial (KC, 2026-12-10; not built).** D61 (lettuce out), D62 (radish → carrot →
