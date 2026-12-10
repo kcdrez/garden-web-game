@@ -56,3 +56,40 @@ M1 k: price = max(today, k × the option's price), rounded to 10. M2 Policies: b
 5. **Every option ends by about day 30–35** (the proposal's ceiling holds). Month 2 needs a lasting want: a mechanic, KC's call.
 
 **Limits:** bots don't feel waiting or saving. The ×3 probe is one setting, untuned, and the combo was run only at k1 and k1.5.
+
+---
+## Follow-up: candidate R, runs R1–R4 (2026-12-09)
+**Source:** the proposal's "Recommendation after the sim" section 5, with KC's change (casual players running out of coins isn't needed; for casual, the builder binding is the target).
+**Reproduce:** `MC_SET=r npx tsx tools/progression/midgame-coins.ts` (~3 min); the k2 fallback: add `MC_RK2=1` (~30 s). 12 seeds, days 0–45, cheapest-first and Well-first.
+
+**Answer: R1 fails narrowly. With the designer's k2 fallback on the builder-free sinks (trees 2,400 / 6,000 / 10,000 / 12,000, study 24,000) it passes every criterion but one:** the active player's research idle time in week 1 is **+42%**, because Soil 5 waits on coins. **D26 has to reopen:** without study costs (R2), coins bind on 0–5% of days and choices end by day 13–18.
+
+### Pass check, days 7–35 (cheapest · Well-first). Days where coins / the builder bind on ≥ ½ the visits, and switches
+| run | regular: coins · builder · switches | active: coins · builder · switches | casual builder | last choice day c / r | nothing to buy before d30 | week 1 |
+|---|---|---|---|---|---|---|
+| today | 0 · 9–15% · 0 | 0 · 17–19% · 0 | 21–24% | — | 2–62% | — |
+| R1 | **7**/44% · 40/54% · 2.5/4 | 31/43% · 36/56% · 2/4 | 58–70% | **27 / 25** | 0–11% | active research **+42%** |
+| R2 (D26 kept) | **0/5%** · 44/57% · **0/0.8** | **4%** · 50/59% · **0.4/0.6** | 60–71% | **0 / 18** | **2–30%** | ok |
+| R3 (times ×2) | 32/45% · 18/34% · 3.4/2.5 | 51/50% · 20/33% · **1.8**/2.1 | 44–49% | **27 / 25** | 0–2% | active research **+42%** |
+| R4 (away, new Well) | 45/61% · 41/57% · 3.5/5.3 | 51/67% · 38/54% · 2/3.3 | 74–83% | **25** / 25–28 | 0–8% | active research **+42%** |
+| **R1 at k2** | 22/58% · 46/54% · 3/5.5 | 39/56% · 45/56% · 3/4 | 62–71% | **29–31 / 29–30** | 0% | active research **+42%** |
+| R3 at k2 | 40/49% · 21/35% · 2.7/3 | 56/65% · **11**/33% · **1.3/0** | 46–52% | 30–31 / 29–30 | 0% | active research **+42%** |
+Bold = misses its criterion. Builder idle in week 1 goes **down** 9–27% in every R run, because the long jobs keep the builder busy. Casual and regular research is unchanged. Casual coins (no longer judged) bind on 0–11% of days with cheapest-first and 22–38% with Well-first.
+
+### What else the runs show
+- **Visit split (a / b / c / d), R1 at k2, cheapest:** casual 8/47/0/44, regular 7/30/13/50, active 20/22/21/37. The mix differs by play style, as intended: casual waits on the builder, active is about 50/50, regular sits in between.
+- **Active Soil 5:** day 5 today → day 18 (R1, R3, R4) → day 20–23 (k2). That's the cost of reopening D26, together with the week-1 research idle time.
+- **R2 (D26 kept) is builder-only:** a casual player at 0% coins is fine (KC), but regular and active get 0–5% too, so builder jobs are their only limit. "Nothing to buy" on days 25–35 runs 60–100% for active and regular with Well-first.
+- **Away players and the new Well (R4):** Well 8–12 is felt now. Once owned, regular-away arrivals hold more water than the level below could on 61–93% of visits, casual-away on 43–67%, active-away only 0–22%. Full on arrival is still rare (0–23%). Without R, away players have nothing to buy on 43–78% of visits before day 30; R4 brings that to 0–8%.
+- **R3 (times ×2)** tips active players to coins: the builder binds on only 11–20% of days with cheapest-first, so ×3 (R) is the better stretch for alternating limits.
+- **Solved order:** Well-first has more coin days and more switches than cheapest-first in every R run. That's a policy difference, not an income one (see section 3 above for income).
+
+### Assumptions (added)
+M11 "Away" profiles: from day 7, no visits for 24 h from 07:00 on day 2 of each week, and for 48 h from 07:00 on days 5–6. The actual gaps are those plus the normal overnight gap. M12 "Binds on a day" = that limit (or both) on at least half the day's visits. Switches count changes in the day's dominant limit. M13 The new Well capacities are used only in R4 (and the R2-away check), as the run list says.
+
+### Options (designer and KC decide)
+1. **Recommended: R with the builder-free sinks at k2** `[PLACEHOLDER: grapes 2,400, cherry 6,000, apple 10,000, lemon 12,000; Soil 5 / Water 5 / Herbs 3 at 24,000 🪙]`, builds as in R (×3), plus the new Well capacities (R4 shows they're felt by away players). **This needs D26 reopened.**
+2. **The week-1 miss is the active player only** (research waits on coins from day ~5). It's the same mechanism as the goal, just early. Options: accept it (it's active players, after Herbs 1), or put the coin cost on Herbs 3 / Water 5 only and leave Soil 5 free, so trees aren't delayed. Untested; one run.
+3. **Don't take R2 or R3:** R2 fails every coin criterion, and R3 loses the builder limit for active players.
+
+**Limits:** the k2 run is one step past the designer's table and isn't tuned. Passes at the 15% and 2-switch lines are comfortable for regular and active (22–58% of days, 3–5.5 switches), so ±20% on prices shouldn't flip them. The last choice day (29–31) is 1–3 days above the line.

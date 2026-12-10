@@ -2,6 +2,7 @@
 // Source: design/proposals/2026-12-09-midgame-coins.md ("For the simulator", runs 1–8). Report: design/sim/2026-12-09-midgame-coins.md
 // Run: npx tsx tools/progression/midgame-coins.ts            (~4 min; MC_DAYS=45 by default, MC_SEEDS=12)
 //      MC_SET=extra …  (C on the last three levels, alone and with B; ~2.5 min) · MC_SET=time …  (probe: longer mid-game builds; ~1.5 min)
+//      MC_SET=r …  (candidate R, runs R1–R4, ~3 min) · MC_SET=r MC_RK2=1 …  (R1 / R3 with trees and study at k2, ~30 s)
 //
 // The BUILT game through src/game/ (crops, water, builds, hive, research, harvest routing, one pumpkin friend with the
 // 2 💧 drink: letItStay / fillPetal / collectGift at design pace; S1 fruit drinks via giveDrink), days 0–45, casual / regular / active, 12 seeds.
@@ -40,7 +41,8 @@ const CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'fruit' && PLANTS[id]
 const TREES: PlantId[] = ['blueberry', 'grapes', 'cherry', 'apple', 'lemon']; // M4: the strawberry is the strawberry sim's
 
 // ---------------------------------------------------------------- prices
-export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit: Partial<Record<PlantId, number>>; study: Partial<Record<ResearchId, number>>; seedShare: number | null; /** probe: build times × this on plots 10–12 and Well 8–12 */ timeScale?: number }
+export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit: Partial<Record<PlantId, number>>; study: Partial<Record<ResearchId, number>>; seedShare: number | null; /** probe: build times × this on plots 10–12 and Well 8–12 */ timeScale?: number;
+  /** candidate R: build hours for plots 10–12 and Well 8–12, and Well 8–12 capacities */ plotH?: number[]; wellH?: number[]; wellCap?: number[] }
 const BASE: Prices = {
   plots: PLOT_UNLOCKS.map((p) => p.cost),
   well: WELL_LEVELS.map((w) => w.cost),
@@ -49,7 +51,7 @@ const BASE: Prices = {
   study: {},
   seedShare: null,
 };
-const PLOT_MS0 = PLOT_UNLOCKS.map((p) => p.buildMs), WELL_MS0 = WELL_LEVELS.map((w) => w.buildMs);
+const PLOT_MS0 = PLOT_UNLOCKS.map((p) => p.buildMs), WELL_MS0 = WELL_LEVELS.map((w) => w.buildMs), CAP0 = WELL_LEVELS.map((w) => w.capacity);
 const SEED0 = Object.fromEntries(PLANT_IDS.map((id) => [id, PLANTS[id].seedPrice])) as Record<PlantId, number>;
 const POT_MS = [5 * MIN, 15 * MIN, 30 * MIN]; // D52; 30 min for every later pot
 const clone = (p: Prices): Prices => ({ ...p, plots: [...p.plots], well: [...p.well], pots: [...p.pots], fruit: { ...p.fruit }, study: { ...p.study } });
@@ -87,6 +89,9 @@ function apply(p: Prices) {
   const ts = p.timeScale ?? 1;
   PLOT_UNLOCKS.forEach((u, i) => (u.buildMs = i >= 8 ? PLOT_MS0[i] * ts : PLOT_MS0[i]));
   WELL_LEVELS.forEach((w, i) => (w.buildMs = i >= 8 ? WELL_MS0[i] * ts : WELL_MS0[i]));
+  p.plotH?.forEach((h, j) => (PLOT_UNLOCKS[8 + j].buildMs = h * HOUR));
+  p.wellH?.forEach((h, j) => (WELL_LEVELS[8 + j].buildMs = h * HOUR));
+  WELL_LEVELS.forEach((w, i) => (w.capacity = i >= 8 && p.wellCap ? p.wellCap[i - 8] : CAP0[i]));
   for (const id of PLANT_IDS) {
     const def = PLANTS[id];
     def.seedPrice = SEED0[id];
@@ -96,7 +101,8 @@ function apply(p: Prices) {
 }
 
 // ---------------------------------------------------------------- profiles
-interface Prof { name: string; times: number[] }
+/** `away` (R4): from day 7, each week one 24 h gap (day 2 of the week, from 07:00) and a 48 h weekend (days 5–6). */
+interface Prof { name: string; times: number[]; away?: boolean }
 export const PROFS: Prof[] = [
   { name: 'casual', times: [1, 13] }, // 08:00, 20:00
   { name: 'regular', times: [0, 16 / 3, 32 / 3, 16] }, // 07:00, 12:20, 17:40, 23:00
@@ -109,7 +115,8 @@ function rng(seed: number) {
 function checkins(p: Prof, R: () => number): number[] {
   const out: number[] = [];
   for (let d = 0; d < DAYS; d++) for (const h of p.times) out.push(Math.max(0, (d * 24 + h) * HOUR + (d || h ? (R() * 2 - 1) * 20 * MIN : 0)));
-  return out.sort((a, b) => a - b);
+  const gone = (t: number) => { const d = Math.floor(t / D), w = Math.floor(d / 7), dw = d % 7; return !!p.away && w >= 1 && (dw === 2 || dw === 5 || dw === 6); };
+  return out.filter((t) => !gone(t)).sort((a, b) => a - b); // jitter is drawn first, so the RNG stream matches the home profile
 }
 
 // ---------------------------------------------------------------- one player
@@ -400,7 +407,7 @@ function summary(c: Cell) {
 }
 
 // ---------------------------------------------------------------- runner
-if (process.argv[1]?.endsWith('midgame-coins.ts')) {
+if (process.argv[1]?.endsWith('midgame-coins.ts') && process.env.MC_SET !== 'r') {
   const t0 = Date.now();
   const KS = [0.5, 1, 1.5, 2];
   const VARS: [string, Prices][] = [
@@ -500,6 +507,74 @@ if (process.argv[1]?.endsWith('midgame-coins.ts')) {
     for (let d = 7; d < 35; d++) { const dv = R.flatMap((r) => window(r, d, d + 1)).map(lim); const cnt = ['a', 'b', 'c', 'd'].map((k) => dv.filter((x) => x === k).length); str += 'abcd'[cnt.indexOf(Math.max(...cnt))]; }
     const sw = mean(R.map((r) => { let last = '', n = 0; for (let d = 7; d < 35; d++) { const dv = window(r, d, d + 1).map(lim).filter((x) => x === 'a' || x === 'b'); if (!dv.length) continue; const m = dv.filter((x) => x === 'a').length >= dv.length / 2 ? 'a' : 'b'; if (last && m !== last) n++; last = m; } return n; }));
     console.log(`| ${id} | ${prof.name} | ${sh('a')} | ${sh('b')} | ${sh('c')} | ${sh('d')} | ${str} | ${sw.toFixed(1)} |`);
+  }
+  console.log(`\nRuntime ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
+
+// ---------------------------------------------------------------- MC_SET=r: the designer's candidate R (proposal "Recommendation after the sim"), runs R1–R4
+export function optR(study: boolean, p = clone(BASE)): Prices {
+  p.plots[8] = 2500; p.plots[9] = 5000; p.plots[10] = 9000;
+  [2000, 4000, 8000, 14000, 22000].forEach((v, i) => (p.well[8 + i] = v));
+  p.pots = [150, 300, 500, 1500, 3000, 5000];
+  Object.assign(p.fruit, { grapes: 1800, cherry: 4500, apple: 7500, lemon: 9000 });
+  if (study) for (const id of ['soil5', 'water5', 'herbs3'] as ResearchId[]) p.study[id] = 18000;
+  return { ...p, plotH: [24, 36, 48], wellH: [36, 48, 72, 96, 120] };
+}
+if (process.argv[1]?.endsWith('midgame-coins.ts') && process.env.MC_SET === 'r') {
+  const t0 = Date.now();
+  const AWAY = PROFS.map((p) => ({ ...p, name: `${p.name}-away`, away: true }));
+  const R1 = optR(true), R2 = optR(false);
+  const R3 = { ...R1, plotH: [16, 24, 32], wellH: [24, 32, 48, 64, 80] };
+  const R4 = { ...R1, wellCap: [960, 1440, 1920, 2400, 2880] };
+  const RUNS: [string, Prices, Prof[]][] = [
+    ['today', clone(BASE), PROFS], ['R1 (R, study 🪙)', R1, PROFS], ['R2 (R−, D26 kept)', R2, PROFS], ['R3 (R, times ×2)', R3, PROFS],
+    ['today away', clone(BASE), AWAY], ['R4 (R away, new Well)', R4, AWAY], ['R2 away, new Well', { ...R2, wellCap: R4.wellCap }, AWAY],
+  ];
+  // MC_RK2=1: the designer's fallback, builder-free sinks at k2 (trees 2,400 / 6,000 / 10,000 / 12,000; study 24,000)
+  if (process.env.MC_RK2) {
+    const k2 = (p: Prices): Prices => ({ ...p, fruit: { ...p.fruit, grapes: 2400, cherry: 6000, apple: 10000, lemon: 12000 }, study: Object.fromEntries(Object.keys(p.study).map((k) => [k, 24000])) });
+    RUNS.splice(0, RUNS.length, ['today', clone(BASE), PROFS], ['R1 k2', k2(R1), PROFS], ['R3 k2', k2(R3), PROFS]);
+  }
+  const lim = (v: Run['visits'][number]) => (v.coinShort && v.timeShort ? 'c' : v.coinShort ? 'a' : v.timeShort ? 'b' : 'd');
+  /** Per seed, d7–35: share of days on which coins (a or c) / the builder (b or c) bind on at least half the visits; switches between the day's dominant limit. */
+  const days = (r: Run) => {
+    let coin = 0, build = 0, n = 0, sw = 0, last = '';
+    for (let d = 7; d < 35; d++) {
+      const v = window(r, d, d + 1).map(lim); if (!v.length) continue; n++;
+      const a = v.filter((x) => x === 'a' || x === 'c').length / v.length, b = v.filter((x) => x === 'b' || x === 'c').length / v.length;
+      if (a >= 0.5) coin++; if (b >= 0.5) build++;
+      const m = a >= 0.5 && a >= b ? 'a' : b >= 0.5 ? 'b' : '';
+      if (m) { if (last && m !== last) sw++; last = m; }
+    }
+    return { coin: coin / n, build: build / n, sw };
+  };
+  const none = (r: Run, a: number, b: number) => { const w = window(r, a, b); return w.filter((v) => v.n === 0).length / w.length; };
+  const base: Record<string, Cell> = {};
+  for (const [id, pr, profs] of RUNS) {
+    console.log(`\n## ${id}`);
+    console.log('| profile · policy | a/b/c/d visits d7–35 | days coins ≥½ · builder ≥½ | switches | last choice day | nothing to buy d7–30 · d25–35 | wk-1 idle builder · research (vs today) | active Soil 5 | finish · Well 12 | 🪙 d28 |\n|---|---|---|---|---|---|---|---|---|---|');
+    for (const prof of profs) for (const pol of ['cheapest', 'well'] as Policy[]) {
+      const c = cell(id, pr, prof, pol), x = summary(c);
+      if (id.startsWith('today') && pol === 'cheapest') base[prof.name] = c;
+      const vs = c.runs.flatMap((r) => window(r, 7, 35));
+      const sh = (k: string) => Math.round((100 * vs.filter((v) => lim(v) === k).length) / vs.length);
+      const ds = c.runs.map(days), b0 = base[prof.name] ? summary(base[prof.name]) : x;
+      const rel = (v: number, w: number) => `${v >= w ? '+' : ''}${Math.round((100 * (v - w)) / w)}%`;
+      console.log(`| ${prof.name} · ${pol} | ${sh('a')}/${sh('b')}/${sh('c')}/${sh('d')} | ${pc(mean(ds.map((d) => d.coin)))} · ${pc(mean(ds.map((d) => d.build)))} | ${mean(ds.map((d) => d.sw)).toFixed(1)} | ${x.last < 0 ? '—' : x.last} | ${pc(mean(c.runs.map((r) => none(r, 7, 30))))} · ${pc(mean(c.runs.map((r) => none(r, 25, 35))))} | ${x.bIdle.toFixed(0)} · ${x.sIdle.toFixed(0)} h (${rel(x.bIdle, b0.bIdle)} · ${rel(x.sIdle, b0.sIdle)}) | ${prof.name.startsWith('active') ? `d${dy(x.soil5)}` : ''} | ${dy(x.finish)} · ${dy(x.well12)} | ${Math.round(x.held[3] / 1000)}k |`);
+    }
+    if (id.includes('away')) {
+      console.log('\nWell felt (cheapest): full on arrival at this level · once owned, arrivals holding more than the level below could');
+      console.log(`| level | ${profs.map((p) => p.name).join(' | ')} |\n|---|---|---|---|`);
+      for (let lv = 5; lv <= 12; lv++) {
+        const cols = profs.map((p) => {
+          const R = cell(id, pr, p, 'cheapest').runs; apply(pr);
+          const below = WELL_LEVELS[lv - 1].capacity; apply(BASE);
+          const v = R.flatMap((r) => r.visits.filter((x) => x.level === lv)), own = R.flatMap((r) => r.visits.filter((x) => x.level >= lv));
+          return `${v.length ? pc(v.filter((x) => x.full).length / v.length) : '—'} · ${own.length ? pc(own.filter((x) => x.water > below).length / own.length) : '—'}`;
+        });
+        console.log(`| ${lv} | ${cols.join(' | ')} |`);
+      }
+    }
   }
   console.log(`\nRuntime ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
