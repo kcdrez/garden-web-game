@@ -28,7 +28,7 @@ describe('rest switch and "Who rests instead?"', () => {
     expect(wakeNeedsChoice(s, 1, T0 + 6)).toBe(true);
     expect(wakeNeedsChoice(s, 0, T0 + 6)).toBe(false); // not resting
     expect(wakeMother(s, 1, T0 + 6)).toEqual({ ok: false, error: 'Choose who rests instead.' });
-    expect(wakeMother(s, 1, T0 + 6, 6)).toEqual({ ok: false, error: "Only a friend who's drinking can rest instead." });
+    expect(wakeMother(s, 1, T0 + 6, 6)).toEqual({ ok: false, error: "Only someone who's drinking can rest." });
     expect(wakeMother(s, 1, T0 + 6, 1).ok).toBe(false);
     const w = ok(wakeMother(s, 1, T0 + 6, 3));
     expect(states(w, T0 + 6)).toBe('drinking drinking drinking resting drinking drinking napping');
@@ -56,7 +56,7 @@ describe('rest switch and "Who rests instead?"', () => {
     expect(canWake(s, 0, T0 + 1)).toBe(false); // drinking
     expect(wakeNeedsChoice(s, 5, T0 + 1)).toBe(true);
     expect(wakeMother(s, 5, T0 + 1)).toEqual({ ok: false, error: 'Choose who rests instead.' });
-    expect(wakeMother(s, 5, T0 + 1, 6)).toEqual({ ok: false, error: "Only a friend who's drinking can rest instead." });
+    expect(wakeMother(s, 5, T0 + 1, 6)).toEqual({ ok: false, error: "Only someone who's drinking can rest." });
     const w = ok(wakeMother(s, 5, T0 + 1, 2));
     expect(states(w, T0 + 1)).toBe('drinking drinking resting drinking drinking drinking napping');
     // Her choice sticks: later the same.

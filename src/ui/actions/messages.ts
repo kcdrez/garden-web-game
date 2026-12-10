@@ -14,8 +14,8 @@ export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', c
 export const dugUpMessage = (name: string, seedBack: boolean): string =>
   seedBack ? `Dug up the ${name} · seed back` : `Dug up the ${name}`;
 
-/** `💛 Pip stays` (Let it stay, with Undo). */
-export const stayMessage = (name: string): string => `💛 ${name} stays`;
+/** `💛 Meet Pip` (keeping a plant, with Undo; W1). */
+export const stayMessage = (name: string): string => `💛 Meet ${name}`;
 
 /** `🎓 Pip joins the Meadow` (Graduate, with Undo). */
 export const graduateMessage = (name: string): string => `🎓 ${name} joins the Meadow`;

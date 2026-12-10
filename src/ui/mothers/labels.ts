@@ -1,9 +1,8 @@
 // Words for the mother views.
 
-import { LINE_SEEDS, PERSONALITIES, PLANTS } from '../../game/content';
+import { LINE_SEEDS } from '../../game/content';
 import type { MotherState } from '../../game/drinking';
 import type { GiftStatus } from '../../game/gifts';
-import type { Mother } from '../../game/mothers';
 import type { WellMothers } from '../../game/wellMothers';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import { formatDuration } from '../format';
@@ -19,12 +18,8 @@ export const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = 
   resting: { before: 'Resting: no water, no gift. Their gift waits where it was. Nothing is lost.' },
 };
 
-/** `Eager radish`. */
-export const motherKindText = (m: Mother): string => `${PERSONALITIES[m.personality].name} ${PLANTS[m.plant].name.toLowerCase()}`;
-
-/** Under their name in their details: `Eager radish · Rooted · 😴 Napping`. */
-export const motherSubline = (m: Mother, state: MotherState): string =>
-  `${motherKindText(m)} · Rooted · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;
+/** After their kind in their details (`Eager radish` + ` · Rooted · 😴 Napping`). */
+export const rootedRest = (state: MotherState): string => ` · Rooted · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;
 
 /** Her tile's gift label while it ripens: the time left (`1h 10m`). */
 export const motherChipLabel = (gift: GiftStatus): string => (gift.kind === 'ripening' ? formatDuration(gift.remainingMs) : '');
@@ -40,9 +35,13 @@ export const whoRestsText = (drinking: number, name: string): string =>
 export const cancelWakeText = (name: string, state: MotherState): string =>
   `${name} keeps ${state === 'napping' ? 'napping' : 'resting'}`;
 
-/** Under the cups in the Meadow place. [PLACEHOLDER: R2 mockup copy] */
+/** Under the cups in the Meadow place (W1). [PLACEHOLDER: R2 mockup copy] */
 export const mothersNoteText = (w: WellMothers): string =>
-  `They drink ${w.upkeepAll} 💧/hr. Tap a friend for their gift and to rest them.`;
+  `They drink ${w.upkeepAll} 💧/hr. Tap one for their gift or to rest them.`;
+
+/** The well's More info (W1): `Everyone in the meadow: 4 💧/hr each. Napping and resting cost nothing.` */
+export const upkeepEachText = (w: WellMothers): string =>
+  `Everyone in the meadow: ${w.upkeepEach} 💧/hr each. Napping and resting cost nothing.`;
 
 /** `💧 5 of 8 drinking`. */
 export const cupsText = (w: WellMothers): string => `💧 ${w.drinking} of ${w.total} drinking`;
@@ -56,8 +55,8 @@ export function plantingShareText(w: WellMothers): string {
 /** Who drinks next: the first napping mother, the free seats, or nobody (a new mother naps). */
 export function nextToDrinkText(w: WellMothers): string {
   if (w.nextToDrink) return `Next to drink when a seat frees: ${w.nextToDrink}.`;
-  if (w.freeSeats === 0) return 'All seats taken: the next friend to put down roots naps.';
-  return `${w.freeSeats} free: the next ${w.freeSeats === 1 ? 'friend drinks' : `${w.freeSeats} drink`}.`;
+  if (w.freeSeats === 0) return 'All seats taken: the next to put down roots naps.';
+  return `${w.freeSeats} free: the next ${w.freeSeats === 1 ? 'one drinks' : `${w.freeSeats} drink`}.`;
 }
 
 /** The line seeds button: `Or take 3 🎃 seeds`, `Or take 1 🎃 seed` (only what fits), or `Pouch full`. */

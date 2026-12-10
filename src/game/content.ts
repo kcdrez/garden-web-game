@@ -459,6 +459,8 @@ export interface PersonalityDef {
   name: string;
   /** Her bonus in a few words (it applies to her line's crops, step 6). */
   perk: string;
+  /** Who they are and what they bring, under their name (W1, D50): `Loves to share · gifts a mix of 🪙 🍯 📖`. */
+  note: string;
   /** Gift odds: base weights (sum 100) for 🪙 / 🍯 / 📖. */
   odds: Record<Currency, number>;
   /**
@@ -472,8 +474,9 @@ export interface PersonalityDef {
  * from round 14b V5b with Generous ×1.15 (KC, R14 Q1, 2026-12-09)]
  */
 export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
-  eager: { name: 'Eager', perk: 'grows faster', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
-  generous: { name: 'Generous', perk: 'bigger harvest', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
+  // [PLACEHOLDER: notes from the friends-words proposal's shared set; KC picked W1 (D50)]
+  eager: { name: 'Eager', perk: 'grows faster', note: "Can't wait to grow · gifts mostly 🪙 and 🍯", odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
+  generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · gifts a mix of 🪙 🍯 📖', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 

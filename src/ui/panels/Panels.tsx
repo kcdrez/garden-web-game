@@ -24,7 +24,7 @@ export function Panels(props: ViewProps) {
     <aside className="places">
       <PlaceRail places={places} shown={place.id} actions={actions} />
       <section className="place-panel" aria-label={place.name}>
-        <h2 tabIndex={-1}><span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>{place.name}</h2>
+        <h2 tabIndex={-1}><span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>{place.title ?? place.name}</h2>
         {place.open ? <Body {...props} /> : <LockLine><LinkedLine text={lockedPlaceHint(place.id, s)} actions={actions} /></LockLine>}
       </section>
     </aside>

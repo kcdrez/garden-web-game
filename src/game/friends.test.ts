@@ -40,7 +40,7 @@ describe('let it stay', () => {
     const after = ok(letItStay(s, P, readyAt, PACE, seq(0, 0, 0.3), '  Sir  Crunch '));
     expect(after.plots[P]!.friend!.name).toBe('Sir Crunch');
     expect(after.plots[P]!.friend!.personality).toBe('eager');
-    expect(letItStay(s, P, readyAt, PACE, seq(0), '   ')).toEqual({ ok: false, error: 'Your friend needs a name.' });
+    expect(letItStay(s, P, readyAt, PACE, seq(0), '   ')).toEqual({ ok: false, error: 'They need a name.' });
   });
 
   it('suggests a name no friend has yet', () => {
@@ -51,8 +51,8 @@ describe('let it stay', () => {
   it('can be renamed any time', () => {
     const { s } = withFriend();
     expect(ok(renameFriend(s, P, 'Radi')).plots[P]!.friend!.name).toBe('Radi');
-    expect(renameFriend(s, P, ' ')).toEqual({ ok: false, error: 'Your friend needs a name.' });
-    expect(renameFriend(s, P + 1, 'Radi')).toEqual({ ok: false, error: 'No friend there.' });
+    expect(renameFriend(s, P, ' ')).toEqual({ ok: false, error: 'They need a name.' });
+    expect(renameFriend(s, P + 1, 'Radi')).toEqual({ ok: false, error: 'No one there.' });
   });
 
   it('rolls the personality 50/50', () => {

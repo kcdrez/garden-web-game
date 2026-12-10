@@ -535,6 +535,12 @@ button.plot.friend { color: var(--color-text-on-soil); }
 button.details-rename { flex: none; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none; font-size: var(--text-md); }
 button.details-rename:hover:not(:disabled) { background: none; }
 .details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+/* A kept plant's head (W1): the personality word in ink, and their note across the whole band under face and name. */
+.details-sub-word { color: var(--color-text); font-weight: 800; }
+.details-sub > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-left: var(--space-3); }
+.details-head:has(.details-head-note) { flex-wrap: wrap; row-gap: var(--space-2); }
+.details-head:has(.details-head-note) > .details-head-text { flex: 1 1 0; }
+.details-head-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
 .details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: var(--text-lg); font-weight: 800; box-shadow: none; }
 .details-body { padding: var(--space-5) 14px 0; display: flex; flex-direction: column; gap: var(--space-5); }
 .details-box {

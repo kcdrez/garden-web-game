@@ -18,7 +18,7 @@ import type { SeedsPick } from './seedsStatus';
  * `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39).
  * `pick`: the Seeds entry's status in two parts with its sentence (D47).
  */
-export type PlaceInfo = { id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick };
+export type PlaceInfo = { id: Place; name: string; emoji: string; title?: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick };
 
 /** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */
 export const giftsReadyLabel = (n: number): string => `${n} ${n === 1 ? 'gift' : 'gifts'} ready`;

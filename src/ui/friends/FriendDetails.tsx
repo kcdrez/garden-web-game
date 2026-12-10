@@ -1,3 +1,4 @@
+import { PERSONALITIES } from '../../game/content';
 import { friendStage } from '../../game/friends';
 import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent } from '../../game/gifts';
 import type { GameState } from '../../game/state';
@@ -9,7 +10,8 @@ import { PlantFace } from '../PlantFace';
 import { GiftDetailsView } from './GiftDetailsView';
 import { NextStep } from './NextStep';
 import { PetalBox } from './PetalBox';
-import { friendSubline, perkText, READY_LINE } from './labels';
+import { KindLine } from './KindLine';
+import { perkText, READY_LINE } from './labels';
 import { NextStage } from './NextStage';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
@@ -24,8 +26,8 @@ export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
   const her = { s, now, actions, index };
   return (
     <>
-      <DetailsHead tone="friend" title={friend.name} sub={friendSubline(friend, plot.plant, stage)}
-        face={<PlantFace plant={plot.plant} colour={plot.colour} stage="grown" />}
+      <DetailsHead tone="friend" title={friend.name} sub={<KindLine personality={friend.personality} plant={plot.plant} />}
+        note={PERSONALITIES[friend.personality].note} face={<PlantFace plant={plot.plant} colour={plot.colour} stage="grown" />}
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
         {stage.kind === 'ready' && <p className="say" data-role="stage" data-stage="ready">{READY_LINE}</p>}

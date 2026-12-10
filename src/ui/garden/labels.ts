@@ -48,8 +48,13 @@ export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
   sell: '',
   bees: 'Flowers can go to the 🐝 Hive for 🍯 honey.',
   notes: 'Any harvest can go into the Almanac as 📖 notes, instead of selling it.',
-  stay: 'Now you can keep one as a friend.',
+  stay: "Keep a plant instead of harvesting it. They'll get a name and bring gifts.",
 };
+
+/** The keep button (W1): `Keep this radish`. */
+export const keepLabel = (def: PlantDef): string => `Keep this ${def.name.toLowerCase()}`;
+/** Its subline (W1, the form that fits one line at 390px). */
+export const KEEP_SUBLINE = 'stays here · gets a name · brings gifts';
 
 /** A ready crop's details title: `Radish is ready`. */
 export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;

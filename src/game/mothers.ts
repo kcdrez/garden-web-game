@@ -65,7 +65,7 @@ export function graduate(state: GameState, tile: number, now: number, pace: BPlu
   const s = settle(state, now);
   const plot = s.plots[tile];
   const friend = plot?.friend;
-  if (!plot || !friend) return { ok: false, error: 'No friend there.' };
+  if (!plot || !friend) return { ok: false, error: 'No one there.' };
   if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet.` };
   const mother: Mother = {
     name: friend.name, personality: friend.personality, plant: plot.plant,
@@ -107,7 +107,7 @@ export function renameMother(s: GameState, index: number, typed: string): Result
   const mother = s.mothers?.[index];
   if (!mother) return { ok: false, error: 'No one there.' };
   const name = cleanName(typed);
-  if (!name) return { ok: false, error: 'Your friend needs a name.' };
+  if (!name) return { ok: false, error: 'They need a name.' };
   const mothers = s.mothers!.slice();
   mothers[index] = { ...mother, name };
   return { ok: true, state: { ...s, mothers } };

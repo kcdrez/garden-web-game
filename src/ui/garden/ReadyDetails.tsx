@@ -43,7 +43,7 @@ function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsPro
     <>
       {fresh.length > 0 && <p className="details-note" data-role="new-choice"><NewMark />{NEW_CHOICE_LINE[fresh[0]]}</p>}
       <TakeButtons s={s} now={now} actions={actions} index={index} plant={plant} uses={uses} fresh={fresh} />
-      {choices.includes('stay') && <LetItStayButton index={index} fresh={fresh.includes('stay')} onStay={onStay} />}
+      {choices.includes('stay') && <LetItStayButton index={index} def={PLANTS[plant]} fresh={fresh.includes('stay')} onStay={onStay} />}
       {/* A fruit plant stays after picking; digging it up frees the plot. */}
       {PLANTS[plant].kind === 'fruit' && <DigUpButton index={index} actions={actions} sub={DIG_UP_NOTHING_BACK} />}
     </>

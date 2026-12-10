@@ -15,7 +15,7 @@ export const petalFilled = (friend: Friend, petal: PetalId, now: number): boolea
 /** Why this petal can't be filled right now, or null if it can. */
 export function fillPetalBlock(s: GameState, tile: number, petal: PetalId, now: number): string | null {
   const friend = s.plots[tile]?.friend;
-  if (!friend) return 'No friend there';
+  if (!friend) return 'No one there';
   if (petalFilled(friend, petal, now)) return 'Already filled';
   if (giftStatus(s, friend, now).kind === 'ripe') return 'Collect their gift first';
   const cost = PETALS[petal].waterCost;

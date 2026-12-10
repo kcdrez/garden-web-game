@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
-import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText, lockedLandLabel, lockedLandSub } from './labels';
+import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub } from './labels';
 
 describe('empty plot tag (#43)', () => {
   it('says "Plant" (the ghost shows which); screen readers hear the name', () => {
@@ -41,5 +41,12 @@ describe('locked land details (D41, #66)', () => {
 
   it('reads its level without the emoji', () => {
     expect(lockedLandLabel('soil2')).toBe('More land, locked: opens with Soil 2. Show details.');
+  });
+});
+
+describe('the keep button (W1, no "friend" on screen)', () => {
+  it('names the plant in lower case, with a one-line subline', () => {
+    expect(keepLabel(PLANTS.radish)).toBe('Keep this radish');
+    expect(KEEP_SUBLINE).toBe('stays here · gets a name · brings gifts');
   });
 });

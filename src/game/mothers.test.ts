@@ -93,7 +93,7 @@ describe('renaming a Rooted friend (KC #27)', () => {
     const s = withMothers(2);
     const renamed = ok(renameMother(s, 1, ' Juniper '));
     expect(renamed.mothers!.map((m) => m.name)).toEqual(['M0', 'Juniper']);
-    expect(renameMother(s, 1, ' ')).toEqual({ ok: false, error: 'Your friend needs a name.' });
+    expect(renameMother(s, 1, ' ')).toEqual({ ok: false, error: 'They need a name.' });
     expect(renameMother(s, 2, 'Juniper')).toEqual({ ok: false, error: 'No one there.' });
   });
 });

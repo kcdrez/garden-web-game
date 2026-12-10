@@ -56,7 +56,7 @@ export function wakeMother(state: GameState, index: number, now: number, restIns
   if (restInstead === undefined) return { ok: false, error: 'Choose who rests instead.' };
   const other = mothers[restInstead];
   if (!other || motherStates(mothers, wellBatch(s))[restInstead] !== 'drinking') {
-    return { ok: false, error: "Only a friend who's drinking can rest instead." };
+    return { ok: false, error: "Only someone who's drinking can rest." };
   }
   // Swap places in the seat line, so she drinks where the other one did.
   mothers[index] = { ...mother, resting: false, seat: seatOf(other) };

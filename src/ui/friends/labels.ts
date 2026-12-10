@@ -1,6 +1,6 @@
 // Words and class names for the friend views.
 
-import { CURRENCIES, PERSONALITIES, PETALS, PLANTS, type Currency, type PlantId } from '../../game/content';
+import { CURRENCIES, PERSONALITIES, PETALS, type Currency } from '../../game/content';
 import type { Friend, FriendStage } from '../../game/friends';
 import type { WellMothers } from '../../game/wellMothers';
 import { CURRENCY_EMOJI } from '../format';
@@ -10,28 +10,24 @@ export const READY_LINE = '“I think I’m ready.”';
 
 /** What putting down roots means (their Next step box), name first. */
 export const nextStepText = (name: string): string =>
-  `${name} can move to the Meadow. They keep giving gifts there while they drink, and this plot frees up.`;
-
-/** Her stage in a word. */
-export const stageText = (stage: FriendStage): string => (stage.kind === 'friend' ? 'Friend' : 'Grown');
-
-/** Under her name in her details: `Eager radish · Friend`. */
-export const friendSubline = (friend: Friend, plant: PlantId, stage: FriendStage): string =>
-  `${PERSONALITIES[friend.personality].name} ${PLANTS[plant].name.toLowerCase()} · ${stageText(stage)}`;
+  `${name} can move to the meadow. They keep giving gifts there while they drink, and this plot frees up.`;
 
 /** More info's last line: `Eager: grows faster`. */
 export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk}`;
 
-/** Her next stage on the front of her details (KC #22): `Grows up in` / `12m 25s`, or null once she's ready. */
+/**
+ * The stage row on the front of their details (KC #22, W1): where they are and the next change,
+ * `🌱 Young · full-grown in` / `12m 25s`, `🌿 Grown · to the meadow in` / `4d 20h`; null once ready.
+ */
 export function nextStageRow(stage: FriendStage): { label: string; ms: number } | null {
-  if (stage.kind === 'friend') return { label: 'Grows up in', ms: stage.grownInMs };
-  if (stage.kind === 'grown') return { label: 'Ready to put down roots in', ms: stage.readyInMs };
+  if (stage.kind === 'friend') return { label: '🌱 Young · full-grown in', ms: stage.grownInMs };
+  if (stage.kind === 'grown') return { label: '🌿 Grown · to the meadow in', ms: stage.readyInMs };
   return null;
 }
 
 /** Put down roots' subline: where they go, and how many drink there now. */
 export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `to the Meadow · ${w.drinking} of ${w.total} drinking` : 'to the Meadow';
+  w ? `to the meadow · ${w.drinking} of ${w.total} drinking` : 'to the meadow';
 
 /** What the 💧 petal does, filled or not. */
 export function petalEffectText(filled: boolean): string {
