@@ -4,11 +4,12 @@ import { CURRENCIES, PERSONALITIES, PETALS, type Currency } from '../../game/con
 import type { Friend, FriendStage } from '../../game/friends';
 import type { WellMothers } from '../../game/wellMothers';
 import { withPlaceLink, type LinkedText } from '../common/links';
-import { CURRENCY_EMOJI } from '../format';
+import { CURRENCY_EMOJI, formatHalves } from '../format';
+import { awakeCountText } from '../mothers/stateWords';
 
 /** What putting down roots means (their Next step box), name first, the Meadow a place link (D56). */
 export const nextStepText = (name: string): LinkedText =>
-  withPlaceLink(`${name} can move to the `, 'mothers', '. They keep giving gifts there while they drink, and this plot frees up.');
+  withPlaceLink(`${name} can move to the `, 'mothers', ". They keep giving gifts there while they're awake, and this plot frees up.");
 
 /** More info's last line: `Eager: grows faster`. */
 export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk}`;
@@ -23,9 +24,9 @@ export function nextStageRow(stage: FriendStage): { label: string; ms: number } 
   return null;
 }
 
-/** Put down roots' subline: where they go, and how many drink there now. */
+/** Put down roots' subline: where they go, and how many are awake there now. */
 export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `to the meadow · ${w.drinking} of ${w.total} drinking` : 'to the meadow';
+  w ? `to the meadow · ${awakeCountText(w.drinking, w.total)}` : 'to the meadow';
 
 /** Under Care's row (D50): what watering does, before and after. */
 export function careEffectText(watered: boolean): string {
@@ -33,7 +34,7 @@ export function careEffectText(watered: boolean): string {
   return watered ? `Until their gift ripens: a little bigger, more ${leans}.` : `Their next gift: a little bigger and sweeter (more ${leans}).`;
 }
 
-/** The Water button's words (D50): `Water · 2 💧`, or why not (`Need 2 💧`); its label says it with their name. */
+/** The Water button's words (D50, D82): `Water · 6 💧`, or why not (`Need 6 💧`); its label says it with their name. */
 export function waterButtonWords(name: string, blocked: string | null): { text: string; label: string } {
   const cost = PETALS.water.waterCost;
   if (!blocked) return { text: `Water · ${cost} 💧`, label: `Water ${name}, costs ${cost} water` };
@@ -42,7 +43,7 @@ export function waterButtonWords(name: string, blocked: string | null): { text: 
 }
 
 /** More info's watering line (D50; never "pay 2, get 1"). */
-export const WATERING_INFO = `Watering: about +1 to the gift, and better odds of ${CURRENCY_EMOJI[PETALS.water.tilts]}.`;
+export const WATERING_INFO = `Watering: +${formatHalves(PETALS.water.portions)} portions to the gift, and better odds of ${CURRENCY_EMOJI[PETALS.water.tilts]}.`;
 
 /** Her tile's classes: stage, a ripe gift (ready ring), selected, touched by the selected pot. */
 export function friendTileClass(stage: FriendStage, ripe: boolean, selected: boolean, t: string): string {

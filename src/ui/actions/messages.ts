@@ -6,6 +6,9 @@ import { harvestValue, notesValue } from '../../game/harvest';
 import { spokenText, voiceText } from '../../game/voice';
 import { CURRENCY_EMOJI } from '../format';
 import type { Message } from '../useToast';
+import type { SeedTake } from '../../game/lineSeeds';
+import { keptText } from '../mothers/labels';
+import { STATE_EMOJI } from '../mothers/stateWords';
 import { atPlot } from '../toastPlacement';
 import { quoted, saysText } from '../voice/labels';
 
@@ -42,16 +45,19 @@ export function rootsMessage(name: string, personality: PersonalityId, plant: Pl
 export const giftMessage = (gift: GiftStatus | null, name: string): string =>
   gift?.kind === 'ripe' ? `🎁 +${gift.amount} ${CURRENCY_EMOJI[gift.currency]} from ${name}` : '';
 
-/** `+3 🎃 Pip's seeds · tap an empty plot to plant` for a tap on her ripe gift (the take picks her line, D47). */
-export const lineSeedsMessage = (emoji: string, seeds: number, name: string): string =>
-  `+${seeds} ${emoji} ${name}'s seed${seeds === 1 ? '' : 's'} · tap an empty plot to plant`;
+/**
+ * `+3 🎃 Pip's seeds · tap an empty plot to plant` for a tap on her ripe gift (the take picks her line, D47);
+ * with the rest of the gift, `+1 🎃 Pip's seed + 128 🪙 · …` (D79).
+ */
+export const lineSeedsMessage = (emoji: string, take: SeedTake, name: string): string =>
+  `+${take.seeds} ${emoji} ${name}'s seed${take.seeds === 1 ? '' : 's'}${keptText(take)} · tap an empty plot to plant`;
 
 /** `💧 Pip is watered.` (no Undo; D50). */
 export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[petal].emoji} ${name} is watered.`;
 
 /** Waking a mother; with `other`, she rests in her place. */
 export const wakeMessage = (name: string, other: string | null | undefined): string =>
-  other ? `💧 ${name} drinks; 🌙 ${other} rests.` : `💧 ${name} is awake.`;
+  other ? `${STATE_EMOJI.drinking} ${name} is awake; ${STATE_EMOJI.resting} ${other} rests.` : `${STATE_EMOJI.drinking} ${name} is awake.`;
 
 /** The gift in words: `🎁 🌻 Sunflower seed · 💧 1`, and as screen readers hear it, `a sunflower seed and 1 water`. */
 export function giftWords(): { shown: string; spoken: string } {

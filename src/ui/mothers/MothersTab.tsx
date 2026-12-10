@@ -4,7 +4,7 @@ import { CupsLine } from './CupsLine';
 import { MotherTile } from './MotherTile';
 import { mothersNoteText } from './labels';
 
-/** The Mothers place (R2 M1): who's drinking, then every mother in a 3-column grid. */
+/** The Mothers place (R2 M1): who's awake, then every mother in a 3-column grid. */
 export function MothersTab(props: ViewProps) {
   const { s, now } = props;
   if (!s.mothers?.length) return null;

@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { giftMessage, guideMessage, petalMessage, rootsMessage, stayMessage } from './messages';
+import { giftMessage, guideMessage, lineSeedsMessage, petalMessage, rootsMessage, stayMessage, wakeMessage } from './messages';
+
+describe('Meadow toasts (D78, D79)', () => {
+  it('waking says awake, never drink', () => {
+    expect(wakeMessage('Pip', 'Bean')).toBe('☀️ Pip is awake; 🌙 Bean rests.');
+    expect(wakeMessage('Pip', null)).toBe('☀️ Pip is awake.');
+  });
+
+  it('a seed take, and the rest of the gift when they don’t all fit', () => {
+    expect(lineSeedsMessage('🎃', { seeds: 3, kept: null }, 'Pip')).toBe("+3 🎃 Pip's seeds · tap an empty plot to plant");
+    const split = { seeds: 1, kept: { currency: 'coins' as const, amount: 128 } };
+    expect(lineSeedsMessage('🎃', split, 'Pip')).toBe("+1 🎃 Pip's seed + 128 🪙 · tap an empty plot to plant");
+  });
+});
 
 describe('kept plant toasts (D50, W1)', () => {
   it('keeping: 💛 Meet Pip', () => {

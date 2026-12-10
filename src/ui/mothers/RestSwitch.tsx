@@ -1,15 +1,16 @@
 import type { Mother } from '../../game/mothers';
+import { STATE_EMOJI } from './stateWords';
 
-type RestSwitchProps = { m: Mother; index: number; onDrink(i: number): void; onRest(i: number): void };
+type RestSwitchProps = { m: Mother; index: number; onWake(i: number): void; onRest(i: number): void };
 
-/** Her switch, two labelled halves: 💧 Drink (when there's a cup) | 🌙 Rest. ✓ on the chosen one. */
-export function RestSwitch({ m, index, onDrink, onRest }: RestSwitchProps) {
+/** Her switch, two labelled halves (D78): ☀️ Wake | 🌙 Rest. ✓ on the chosen one. */
+export function RestSwitch({ m, index, onWake, onRest }: RestSwitchProps) {
   return (
-    <div className="rest-switch" role="group" aria-label={`${m.name}: drink or rest`}>
+    <div className="rest-switch" role="group" aria-label={`${m.name}: wake or rest`}>
       <button className={m.resting ? '' : 'chosen'} data-action="wake-mother" data-mother={index} aria-pressed={!m.resting}
-        onClick={() => m.resting && onDrink(index)}>💧 Drink</button>
+        onClick={() => m.resting && onWake(index)}>{STATE_EMOJI.drinking} Wake</button>
       <button className={m.resting ? 'chosen rest' : ''} data-action="rest-mother" data-mother={index} aria-pressed={!!m.resting}
-        onClick={() => !m.resting && onRest(index)}>🌙 Rest</button>
+        onClick={() => !m.resting && onRest(index)}>{STATE_EMOJI.resting} Rest</button>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { cupsText } from './labels';
 /** Past this many mothers the cups line is words only. */
 const MAX_CUPS = 12;
 
-/** `💧 5 of 8 drinking` and one cup per mother: filled = drinking, dashed = not. */
+/** `☀️ 5 of 8 awake` and one cup per mother: filled = awake, dashed = not. */
 export function CupsLine({ w }: { w: WellMothers }) {
   return (
     <span className="cups-line" data-role="cups">

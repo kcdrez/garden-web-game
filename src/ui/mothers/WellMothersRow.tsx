@@ -2,11 +2,11 @@ import type { GameState } from '../../game/state';
 import { wellMothers } from '../../game/wellMothers';
 import { MoreInfo } from '../common/MoreInfo';
 import { CupsLine } from './CupsLine';
-import { nextToDrinkText, plantingShareText, upkeepEachText } from './labels';
+import { nextToWakeText, plantingShareText, upkeepEachText } from './labels';
 
 /**
  * The mothers at the well: the cups line and the water they take; "More info" shows the upkeep per
- * mother, the planting share, and who drinks or naps next.
+ * mother, the planting share, and who wakes or naps next.
  */
 export function WellMothersRow({ s, now }: { s: GameState; now: number }) {
   if (!s.mothers?.length) return null;
@@ -19,7 +19,7 @@ export function WellMothersRow({ s, now }: { s: GameState; now: number }) {
       <MoreInfo action="well-mothers-details" role="well-mothers-details">
         <span>{upkeepEachText(w)}</span>
         <span>{plantingShareText(w)}</span>
-        <span>{nextToDrinkText(w)}</span>
+        <span>{nextToWakeText(w)}</span>
       </MoreInfo>
     </div>
   );

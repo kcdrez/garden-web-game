@@ -37,7 +37,7 @@ describe('the Meadow from the start (D56)', () => {
     expect(rail(fresh)).toEqual(['well', 'bees', 'research', 'mothers']);
     expect(meadowOf(fresh)).toMatchObject({ id: 'mothers', open: false, status: 'Opens soon' });
     expect(rail(withMothers(1))).toEqual(rail(fresh));
-    expect(meadowOf(withMothers(1))).toMatchObject({ open: true, status: '1 of 1 drink' });
+    expect(meadowOf(withMothers(1))).toMatchObject({ open: true, status: '1 of 1 awake' });
   });
 });
 

@@ -6,7 +6,8 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { MotherDetails } from './MotherDetails';
 import { MotherFace } from './MotherFace';
-import { motherChipLabel, STATE_EMOJI, STATE_TEXT } from './labels';
+import { motherChipLabel } from './labels';
+import { STATE_EMOJI, STATE_TEXT } from './stateWords';
 
 /** Her tile's classes: state, a ripe gift (ready ring), selected. */
 const tileClass = (state: MotherState, ripe: boolean, selected: boolean) =>

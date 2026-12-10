@@ -86,7 +86,7 @@ export interface MotherActions {
   takeLineSeeds(index: number): void;
   /** 🌙 Rest a mother (she stops drinking; her gift waits). */
   restMother(index: number): void;
-  /** 💧 Wake a resting mother; with every seat taken, `restInstead` rests in her place. */
+  /** ☀️ Wake a resting mother; with every seat taken, `restInstead` rests in her place. */
   wakeMother(index: number, restInstead?: number): void;
 }
 

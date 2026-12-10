@@ -4,7 +4,7 @@ import { NewMark } from '../common/NewMark';
 type KindLineProps = {
   personality: PersonalityId;
   plant: PlantId;
-  /** What follows the kind, e.g. ` · Rooted · 💧 Drinking` (a rooted plant). */
+  /** What follows the kind, e.g. ` · Rooted · ☀️ Awake` (a rooted plant). */
   rest?: string;
   /** The first time you meet this personality: a `New` pill after it (W1). */
   fresh?: boolean;

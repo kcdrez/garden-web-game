@@ -10,6 +10,7 @@ import type { GameState } from '../../game/state';
 import { waterAt, wellStatus } from '../../game/well';
 import { wellMothers } from '../../game/wellMothers';
 import { formatDuration } from '../format';
+import { awakeCountText } from '../mothers/stateWords';
 import type { Place } from '../uiState';
 import { PLACE_NAMES } from './placeNames';
 import type { SeedsPick } from './seedsStatus';
@@ -23,12 +24,12 @@ export type PlaceInfo = { id: Place; name: string; emoji: string; title?: string
 /** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */
 export const giftsReadyLabel = (n: number): string => `${n} ${n === 1 ? 'gift' : 'gifts'} ready`;
 
-/** The well: its water, and how many mothers drink (or that it's getting bigger). */
+/** The well: its water, and how many mothers are awake (or that it's getting bigger). */
 function wellLine(s: GameState, now: number): string {
   const well = wellStatus(s, now);
   if (well.kind === 'upgrading') return `Getting bigger · ${formatDuration(well.remainingMs)}`;
   const w = waterAt(s, now);
-  const mothers = s.mothers?.length ? ` · ${wellMothers(s, now).drinking} of ${s.mothers.length} drink` : '';
+  const mothers = s.mothers?.length ? ` · ${awakeCountText(wellMothers(s, now).drinking, s.mothers.length)}` : '';
   return `${Math.floor(w.amount)}/${w.capacity}${mothers}`;
 }
 
@@ -53,12 +54,12 @@ function almanacLine(s: GameState, now: number): string {
   return cur ? `Studying · ${formatDuration(cur.remainingMs)}` : 'Pick a chapter';
 }
 
-/** The Meadow (D56): shown from the start, locked until the first graduation; then how many drink, and how many gifts are ripe. */
+/** The Meadow (D56): shown from the start, locked until the first graduation; then how many are awake, and how many gifts are ripe. */
 function meadowPlace(s: GameState, now: number): PlaceInfo {
   const names = { id: 'mothers' as const, ...PLACE_NAMES.mothers };
   if (!s.mothers?.length) return { ...names, open: false, status: 'Opens soon' };
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
-  const status = `${wellMothers(s, now).drinking} of ${s.mothers.length} drink`;
+  const status = awakeCountText(wellMothers(s, now).drinking, s.mothers.length);
   return { ...names, open: true, status, gifts: ripe };
 }
 

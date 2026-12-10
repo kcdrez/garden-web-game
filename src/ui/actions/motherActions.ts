@@ -1,5 +1,5 @@
 import { PLANTS } from '../../game/content';
-import { seedsFromTap, takeLineSeeds } from '../../game/lineSeeds';
+import { seedTake, takeLineSeeds } from '../../game/lineSeeds';
 import { collectMotherGift, motherGiftStatus } from '../../game/mothers';
 import { restMother, wakeMother } from '../../game/restSwitch';
 import { gameNow } from '../../clock';
@@ -17,7 +17,8 @@ export function motherActions({ game, pace, apply, patchUi }: ActionContext): Mo
     // Seeds added to her pouch also pick her line, so the next empty plot tap plants it (D47; a full pouch adds none and changes nothing).
     takeLineSeeds: (index) => {
       const m = game.mothers?.[index];
-      const message = m ? lineSeedsMessage(PLANTS[m.plant].emoji, seedsFromTap(m), m.name) : '';
+      const take = m ? seedTake(game, m, gameNow()) : null;
+      const message = m && take ? lineSeedsMessage(PLANTS[m.plant].emoji, take, m.name) : '';
       if (m && apply((g, t) => takeLineSeeds(g, index, t, pace), message)) patchUi({ selectedLine: index, kind: PLANTS[m.plant].kind });
     },
     restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting.`),

@@ -12,7 +12,7 @@ import { VoiceLine } from '../voice/VoiceLine';
 import { MotherBody } from './MotherBody';
 import { MotherFace } from './MotherFace';
 import { WhoRests } from './WhoRests';
-import { rootedRest } from './labels';
+import { rootedRest } from './stateWords';
 import { useWakeChoice } from './useWakeChoice';
 
 type MotherDetailsProps = { s: GameState; now: number; actions: Actions; index: number };

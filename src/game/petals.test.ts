@@ -44,16 +44,16 @@ describe('the 💧 petal', () => {
     return { s: { ...s, water: { amount: water, updatedAt: at }, watering: 'open' as const }, at };
   }
 
-  it('costs 💧 2 from the well and fills for the gift on its way', () => {
+  it('costs a flat 💧 6 from the well (D82) and fills for the gift on its way', () => {
     const { s, at } = friendWithWater(12);
     const after = ok(fillPetal(s, P, 'water', at + 1000));
-    expect(after.water).toEqual({ amount: 10, updatedAt: at + 1000 });
+    expect(after.water).toEqual({ amount: 6, updatedAt: at + 1000 });
     expect(petalFilled(after.plots[P]!.friend!, 'water', at + 1000)).toBe(true);
   });
 
   it("is refused when the well is short, already filled, or there's no friend", () => {
     const { s, at } = friendWithWater(1);
-    expect(fillPetalBlock(s, P, 'water', at)).toBe('Need 2 💧');
+    expect(fillPetalBlock(s, P, 'water', at)).toBe('Need 6 💧');
     expect(fillPetal(s, P, 'water', at).ok).toBe(false);
     const full = ok(fillPetal({ ...s, water: { amount: 10, updatedAt: at } }, P, 'water', at));
     expect(fillPetalBlock(full, P, 'water', at)).toBe('Already filled');
@@ -61,7 +61,7 @@ describe('the 💧 petal', () => {
     expect(fillPetal(s, P + 1, 'water', at).ok).toBe(false);
   });
 
-  it('tilts Eager to honey: 50/60/10 of 120 → 42/50/8, label flips, +½ portion', () => {
+  it('tilts Eager to honey: 50/60/10 of 120 → 42/50/8, label flips, +1½ portions (D82)', () => {
     const { s, at } = friendWithWater(10);
     const before = s.plots[P]!.friend!;
     expect(giftLabel(oddsPercent(giftOdds(before)))).toBe('Coins & honey');
@@ -72,23 +72,23 @@ describe('the 💧 petal', () => {
     expect(giftDetails(friend)).toEqual({
       personality: 'eager',
       base: { coins: 50, honey: 40, notes: 10 },
-      petals: [{ petal: 'water', currency: 'honey', weight: 20, portions: 0.5 }],
+      petals: [{ petal: 'water', currency: 'honey', weight: 20, portions: 1.5 }],
       percent: { coins: 42, honey: 50, notes: 8 },
-      portions: { base: 7, total: 7.5 },
+      portions: { base: 7, total: 8.5 },
     });
     expect(giftDetails(before).portions).toEqual({ base: 7, total: 7 });
     expect(giftDetails(before).percent).toEqual({ coins: 50, honey: 40, notes: 10 });
   });
 
-  it('steers the roll already drawn and grows the bundle (7.5 of 7 portions: 16 → 17.1 💧)', () => {
+  it('steers the roll already drawn and grows the bundle (8.5 of 7 portions: 16 → 19.4 🍯)', () => {
     // Roll 0.45: coins on Eager (< 0.5), honey once the petal moves the line to 50/120 ≈ 0.417.
     const { s, at } = friendWithWater(10, 0, 0.45);
     const plain = giftStatus(s, s.plots[P]!.friend!, at + GIFT_MS);
     expect(plain).toEqual({ kind: 'ripe', currency: 'coins', amount: 192 });
     const filled = ok(fillPetal(s, P, 'water', at + 1000));
-    expect(giftStatus(filled, filled.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'honey', amount: 17 });
+    expect(giftStatus(filled, filled.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'honey', amount: 19 });
     const coinsRoll = ok(fillPetal(friendWithWater(10, 0, 0.1).s, P, 'water', at));
-    expect(giftStatus(coinsRoll, coinsRoll.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 206 }); // 17.14 × 12
+    expect(giftStatus(coinsRoll, coinsRoll.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 233 }); // 192 × 8.5 / 7
   });
 
   it('clears when the gift ripens: the ripe gift keeps it, the next one starts empty', () => {
@@ -99,7 +99,7 @@ describe('the 💧 petal', () => {
     expect(petalFilled(friend, 'water', at + GIFT_MS)).toBe(false);
     expect(fillPetalBlock(filled, P, 'water', at + GIFT_MS)).toBe('Collect their gift first');
     const collected = ok(collectGift(filled, P, at + GIFT_MS, PACE, seq(0.1)));
-    expect(collected.coins).toBe(filled.coins + 206);
+    expect(collected.coins).toBe(filled.coins + 233);
     const next = collected.plots[P]!.friend!;
     expect(petalFilled(next, 'water', at + GIFT_MS)).toBe(false);
     expect(giftDetails(next).portions.total).toBe(7);

@@ -4,7 +4,7 @@ import { shiftColour } from './colour';
 import { letItStay } from './friends';
 import { harvest } from './harvest';
 import { lineGrowMs, lineSellPrice } from './lineBonus';
-import { linesWithSeeds, plantLineSeed, seedsFromTap, takeLineSeeds } from './lineSeeds';
+import { keptShare, linesWithSeeds, plantLineSeed, seedsFromTap, seedTake, takeLineSeeds } from './lineSeeds';
 import { collectMotherGift } from './mothers';
 import { removePlant, tileStatus } from './plots';
 import type { GameState } from './state';
@@ -40,13 +40,60 @@ describe('the tap: her gift or seeds of her line', () => {
     expect(ok(takeLineSeeds(garden('eager', 4), 0, RIPE, PACE)).mothers![0].seeds).toBe(LINE_SEEDS.pouch);
     const full = garden('eager', LINE_SEEDS.pouch);
     expect(seedsFromTap(full.mothers![0])).toBe(0);
+    expect(seedTake(full, full.mothers![0], RIPE)).toEqual({ seeds: 0, kept: null });
     expect(takeLineSeeds(full, 0, RIPE, PACE)).toEqual({ ok: false, error: "Pip's pouch is full." });
     expect(collectMotherGift(full, 0, RIPE, PACE).ok).toBe(true);
+  });
+
+  it('a full take keeps none of the gift; nothing to take while it ripens', () => {
+    const s = garden();
+    expect(seedTake(s, s.mothers![0], RIPE)).toEqual({ seeds: 3, kept: null });
+    expect(seedTake(s, s.mothers![0], RIPE - 1)).toBeNull();
   });
 
   it('lists only lines with seeds', () => {
     expect(linesWithSeeds(garden())).toEqual([]);
     expect(linesWithSeeds(garden('eager', 2))).toEqual([0]);
+  });
+});
+
+describe('a take that doesn’t fit the pouch splits the gift (D79)', () => {
+  it('each seed costs a third: 192 🪙 with 1 free slot keeps 128, with 2 keeps 64', () => {
+    expect(keptShare(192, 1)).toBe(128);
+    expect(keptShare(192, 2)).toBe(64);
+  });
+
+  it('the kept share rounds up: 16 🍯 with 1 free slot keeps 11, with 2 keeps 6', () => {
+    expect(keptShare(16, 1)).toBe(11);
+    expect(keptShare(16, 2)).toBe(6);
+  });
+
+  it('odd sizes round up and never fall below 1', () => {
+    expect(keptShare(7, 1)).toBe(5);
+    expect(keptShare(5, 2)).toBe(2);
+    expect(keptShare(1, 2)).toBe(1);
+    expect(keptShare(1, 1)).toBe(1);
+  });
+
+  it('a full take or no take keeps nothing', () => {
+    expect(keptShare(192, LINE_SEEDS.perTap)).toBe(0);
+    expect(keptShare(192, 0)).toBe(0);
+  });
+
+  it('with 1 free slot: 1 seed to the pouch, 128 of her 192 🪙 to you, and her next gift starts', () => {
+    const s = garden('eager', 4);
+    expect(seedTake(s, s.mothers![0], RIPE)).toEqual({ seeds: 1, kept: { currency: 'coins', amount: 128 } });
+    const after = ok(takeLineSeeds(s, 0, RIPE, PACE, seq(0.3)));
+    expect(after.mothers![0].seeds).toBe(LINE_SEEDS.pouch);
+    expect(after.coins).toBe(s.coins + 128);
+    expect([after.honey, after.notes]).toEqual([s.honey, s.notes]);
+    expect(after.mothers![0].gift).toEqual({ startedAt: RIPE, ms: GIFT_MS, roll: 0.3 });
+  });
+
+  it('with 2 free slots: 2 seeds and 64 🪙', () => {
+    const s = garden('eager', 3);
+    const after = ok(takeLineSeeds(s, 0, RIPE, PACE));
+    expect([after.mothers![0].seeds, after.coins]).toEqual([LINE_SEEDS.pouch, s.coins + 64]);
   });
 });
 

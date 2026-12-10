@@ -27,7 +27,7 @@ export function CareBox({ s, now, actions, index, friend }: CareBoxProps) {
   );
 }
 
-/** `Water · 2 💧`, or disabled with why (`Need 2 💧`); read as a sentence with their name. */
+/** `Water · 6 💧`, or disabled with why (`Need 6 💧`); read as a sentence with their name. */
 function WaterButton({ name, blocked, onWater, index }: { name: string; blocked: string | null; onWater(): void; index: number }) {
   const words = waterButtonWords(name, blocked);
   return (

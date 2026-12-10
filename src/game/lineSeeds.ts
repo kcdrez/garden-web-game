@@ -7,7 +7,7 @@
 import { LINE_SEEDS, type BPlusPace } from './content';
 import { rollColour, shiftColour, type Rng } from './colour';
 import type { Plot } from './growth';
-import { newGift } from './gifts';
+import { newGift, type GiftContents } from './gifts';
 import { motherGiftStatus, nextMotherGift, type Mother } from './mothers';
 import { sow } from './plots';
 import type { GameState, Result } from './state';
@@ -31,19 +31,43 @@ function withPouch(s: GameState, index: number, seeds: number): GameState {
 }
 
 /**
+ * The share of her gift kept with a partial take (D79): each seed costs a third of the gift, so the
+ * seeds that didn't fit leave their share in it. Rounds up, never below 1 (rounding never takes from
+ * the player); 0 for a full take or none.
+ */
+export function keptShare(amount: number, seeds: number): number {
+  const missing = LINE_SEEDS.perTap - seeds;
+  if (seeds === 0 || missing <= 0) return 0;
+  return Math.max(1, Math.ceil((amount * missing) / LINE_SEEDS.perTap));
+}
+
+/** What a tap on her ripe gift takes now: the seeds that fit, and the rest of the gift (or null). */
+export type SeedTake = { seeds: number; kept: GiftContents | null };
+
+/** Her seed take as of `now` (D79), or null while her gift ripens. */
+export function seedTake(s: GameState, mother: Mother, now: number): SeedTake | null {
+  const gift = motherGiftStatus(s, mother, now);
+  if (gift.kind !== 'ripe') return null;
+  const seeds = seedsFromTap(mother);
+  const amount = keptShare(gift.amount, seeds);
+  return { seeds, kept: amount > 0 ? { currency: gift.currency, amount } : null };
+}
+
+/**
  * Take seeds of her line instead of her ripe gift: her pouch fills by `seedsFromTap` (only what
- * fits) and her next gift starts now. Refused while her gift ripens or when her pouch is full
- * (the gift then stays: nothing is lost).
+ * fits), the rest of the gift comes with them (D79), and her next gift starts now. Refused while
+ * her gift ripens or when her pouch is full (the gift then stays: nothing is lost).
  */
 export function takeLineSeeds(state: GameState, index: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const mother = s.mothers?.[index];
   if (!mother) return { ok: false, error: 'No one there.' };
-  if (motherGiftStatus(s, mother, now).kind !== 'ripe') return { ok: false, error: 'This gift is still ripening.' };
-  const seeds = seedsFromTap(mother);
-  if (seeds === 0) return { ok: false, error: `${mother.name}'s pouch is full.` };
-  const next = { ...mother, seeds: pouchOf(mother) + seeds, gift: newGift(now, pace, rng) };
-  return { ok: true, state: nextMotherGift(s, index, next, now) };
+  const take = seedTake(s, mother, now);
+  if (!take) return { ok: false, error: 'This gift is still ripening.' };
+  if (take.seeds === 0) return { ok: false, error: `${mother.name}'s pouch is full.` };
+  const paid = take.kept ? { ...s, [take.kept.currency]: s[take.kept.currency] + take.kept.amount } : s;
+  const next = { ...mother, seeds: pouchOf(mother) + take.seeds, gift: newGift(now, pace, rng) };
+  return { ok: true, state: nextMotherGift(paid, index, next, now) };
 }
 
 /** A new crop of her line, planted at `now`: her kind, her personality, her colour shifted a little. */

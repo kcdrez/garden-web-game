@@ -557,9 +557,10 @@ export interface PetalDef {
   waterCost: number;
 }
 export const PETALS: Record<PetalId, PetalDef> = {
-  // [PLACEHOLDER: +20 to 🍯 (proposal), +½ portion (round 14b, V5b) and 💧 2 to fill (watering sim
-  // 2026-12-11, designer agreed: 5 → 2 breaks even for every profile)]
-  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 0.5, waterCost: 2 },
+  // [PLACEHOLDER: +20 to 🍯 (proposal); flat 6 💧 for +1½ portions for test 2 (D82, F1; care sim
+  // 2026-12-10: the only point in the not-solved band for every profile at day 14). It doesn't scale
+  // with the well; after test 2, F2 adds a second care.]
+  water: { emoji: '💧', name: 'drink', tilts: 'honey', weight: 20, portions: 1.5, waterCost: 6 },
 };
 export const PETAL_IDS = Object.keys(PETALS) as PetalId[];
 

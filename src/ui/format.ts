@@ -20,3 +20,6 @@ export function herbText(def: PlantDef): string {
 }
 
 export const CURRENCY_EMOJI: Record<Currency, string> = { coins: '🪙', honey: '🍯', notes: '📖' };
+
+/** A count in halves as said aloud: 1.5 → `1½`, 0.5 → `½`, 2 → `2`. */
+export const formatHalves = (n: number): string => (Number.isInteger(n) ? `${n}` : `${Math.floor(n) || ''}½`);
