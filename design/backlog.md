@@ -6,6 +6,8 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - Play test 1 build: line seeds (step 6), the undo toast, toast placement B: built. Next: the test-1 fixes below, then a tester pass. [Plan](plans/2026-12-09-bplus-playable-test.md)
 - #41 Clear-plot build tile: the timer has no gap under the bar (grid rows bug). Developer.
 - #43 Empty plot tag "Plant 🥕" → "Plant" (ghost shows the plant; add an aria-label with its name). Developer.
+- #57 + #59 One tile anatomy for empty and ready plots: the ready tile's empty name row pushes its plant up and its coin pill below the plant pill. UI designer (one line in the guide), developer, with #43. [Bug](bugs.md)
+- #61 The dimmed "next" seed shows only in its own kind's tab (a veggie on the Fruits tab read as a vanishing fruit). Developer. [D39](open-questions.md)
 - #45 + #55 A seed you can't plant yet is still selectable; the card shows what's short. UI designer specs, developer builds. [D36](open-questions.md)
 - #53 A new game starts with 1 🪙, not a radish seed. Developer (golden snapshot changes). [D35](open-questions.md)
 - #54 The "needs water" callout vanishes before it can be read: longer `--dur-callout` (UI designer), wire `useCallout.ts` to it (developer).
@@ -24,6 +26,8 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #48 Plot hover lightens the edge, which reads as fading: rethink hover vs rest. UI designer.
 - #47 Popover pointer: little ink stubs where it meets the popover's outline. Developer, UI designer eyeballs.
 - #56 A plain "🥕 Veggies" label from the start that becomes kind tabs when a second kind arrives. UI designer.
+- #60 Dig up a fruit plant: findable without adding a tap to the pick. UI designer (how), developer. [D38](open-questions.md)
+- #58 Plant colours keep clear of the soil (pumpkin's range contains the soil colour; line seeds drift darker). UI designer (minimum contrast), game designer (ranges). Before test 2's hybrids. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Stretch
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
@@ -32,3 +36,4 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 
 ## Rejected
 - #55 as written (refuse to select a seed when water is short): water refills by itself, so the refusal would be for a reason that goes away, and it hides the seed's info. Replaced by D36 (select it, show what's short). PM, KC can override.
+- #60's obvious fix (a ready fruit always opens its details): adds a tap to every pick for a rare action. See D38. PM, KC can override.

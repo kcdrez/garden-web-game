@@ -46,12 +46,19 @@ Everything is committed and pushed to `main` (except where noted below).
 
 **KC feedback batch 5 (2026-12-11, on the test 1 build d2b98eb):** #40–#56, triaged by the PM in
 `design/ui/2026-12-09-kc-feedback-l3.md`; buckets in [backlog.md](backlog.md). New: D35 (start
-with 1 🪙, KC), D36 and D37 (PM, KC can override), questions #30–#32. Batch 6 is coming (#57 on).
+with 1 🪙, KC), D36 and D37 (PM, KC can override), questions #30–#32. D35–D37 await KC's
+confirmation.
+
+**KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
+picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
+can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
+seed). Next session: #58 (plant colours clear of the soil) and #60 (Dig up on fruits).
 
 **Next, in order**
 1. ~~Toast placement B~~ built (cc21519), style guide synced (d2b98eb).
 2. **Test-1 friction fixes (Now, small):** UI designer specs D36's short seed card and the callout
-   time (#54); developer builds #41, #43, D35 (#53), D36 (#45/#55), #54; UI designer spot-checks.
+   time (#54) and one tile anatomy for empty and ready plots (#57/#59); developer builds #41, #43
+   with #57/#59, D35 (#53), D36 (#45/#55), #54, D39 (#61); UI designer spot-checks.
    In parallel, design only: UI designer on #30 (desktop fit) and #31 (builder mock).
 3. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
    step 2 so it tests the flow KC will play.
@@ -365,6 +372,22 @@ with 1 🪙, KC), D36 and D37 (PM, KC can override), questions #30–#32. Batch 
   confirmation rule (no confirm only for undoable actions). It also shows the builder at the moment
   it matters (#31). Cost: two taps instead of one, a few times per session. Rejected: one tap
   everywhere with a callout when short (keeps the unconfirmed spend).
+- **D38: a ready fruit still picks in one tap; Dig up must be findable without costing the pick a
+  tap (PM decision, KC can override, 2026-12-11; KC feedback #60).** Fact: Dig up exists in a
+  fruit's details while it grows or regrows, and in a ready fruit's details, but a ready fruit with
+  one place to go is picked by the tap, so those details never open; KC found no way. Picking is
+  the fruit's everyday action and digging it up is rare, so the pick keeps its one tap. The UI
+  designer chooses how Dig up is found from a fruit plant (for example, the tag on a regrowing fruit
+  says it can be opened, or picking a fruit the first time shows a one-line note), and it must not
+  add a tap to the pick. Rejected: a ready fruit always opens its details (a tap added to every
+  pick, forever, for a rare action); long-press (hidden, and not a pattern used anywhere else).
+- **D39: the dimmed "next" seed shows only in its own kind's tab (PM decision, KC can override,
+  2026-12-11; KC feedback #61).** Rails 1B shows one "next" seed as a goal, chosen across all kinds
+  but drawn in whatever tab is open, so a veggie (potato, 268 🪙) sat on the Fruits tab and read as
+  a fruit, then vanished when revealed. The rule stays one next seed; it only shows in its kind's
+  tab. Rejected: one next seed per tab (up to four goals in the tray, against rails 1B's single
+  goal; the game designer can propose it if a tab without a goal feels empty in play); leave it
+  (KC read it as a fruit disappearing, a bug).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

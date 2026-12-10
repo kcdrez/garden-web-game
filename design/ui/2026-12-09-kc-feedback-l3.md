@@ -155,6 +155,27 @@ PM triage (buckets live in [backlog.md](../backlog.md); decisions D35–D37 and 
 | 55 | Selecting a seed without enough water should error like coins | Disagree with the literal ask, agree with the intent. Water refills by itself, so blocking the pick is wrong, and with #45 coins won't block it either. Instead the seed card shows what's short ("need 2 more 💧 · next +5 in 1m") on select; the plot tap still nudges. Merged into D36 | polish (flow) | ui-designer, developer | Now (with #45) |
 | 56 | Kind filter should exist from the start | Partly disagree: one tab with nothing to switch to is a dead control (and rails 1B chose to grow the tray). Middle path for the UI designer: a plain "🥕 Veggies" label from the start (no outline, not a button) that becomes tabs, with a "New" on 🌸 Flowers, when the second kind arrives | polish | ui-designer | Next session |
 
-## Batch 6 (pending)
+## Batch 6 (2026-12-11, same test 1 build)
 
-KC said more feedback is coming. Numbering continues at #57.
+KC, verbatim:
+
+> - plant ready for harvest doesnt feel vertically centered
+> - sometimes a veggie color will match the plot bg color. okay? the outline exists so its not invisible but just a flag if we care
+> - the pill for collecting coin on a veggie and the pill for planting it should be in the same location. the coin collection is too low
+> - no way to dig up a strawberry
+> - bug: whatever the second fruit is disappears when i get over the 268 coins
+
+PM triage (buckets in [backlog.md](../backlog.md), bugs in [bugs.md](../bugs.md), D38–D39 in
+[open-questions.md](../open-questions.md)):
+
+| # | Point | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|
+| 57 | Ready plant doesn't feel vertically centred | Agree, and it's the same cause as #59. A ready tile keeps the growing tile's three rows (`1fr 22px 32px`, `style.css:183`) but leaves the name row empty (`ReadyPlot.tsx:31`), so a blank 22px (18px on phone) sits between the plant and its tag: the plant rides high, the tag low | bug (layout) | ui-designer (one tile anatomy), developer | Now (with #43) |
+| 58 | A veggie's colour can match the plot's soil | Yes, we care, and it isn't rare luck: soil `#7A4E2E` is about hue 25°, saturation 62, brightness 48, which sits inside pumpkin's own range (hue 8–48, sat 60–85, brightness 45–75, `content.ts:424`). Line seeds can drift down to brightness 25, darker than soil. Pushback on "the outline covers it": the outline keeps it legible, but a plant's colour is what makes it *yours* (B+); a friend that blends into the dirt loses that. Numbers first, no new art: keep every plant colour a set distance from the soil colours (UI designer names the minimum; game designer moves the placeholder ranges and line bounds). Already on the UI designer's list ("colour contrast for pumpkins"). Before test 2's hybrids widen the colours | polish (art/numbers) | ui-designer (contrast rule), game-designer (ranges) | Next session |
+| 59 | Coin pill on a ready veggie sits lower than the plant pill on an empty plot | Agree, same root as #57: the empty plot uses two rows (`1fr auto`, `style.css:204`), the ready plot three with an empty middle. One anatomy for both: plant, then the pill in the same slot. Scope note: growing tiles keep name + bar + time; "same place" is for empty and ready, where the pill is the tap's promise | bug (layout) | ui-designer, developer | Now (with #43) |
+| 60 | No way to dig up a strawberry | Partly agree: a path exists, but not where KC looked. Dig up is in a fruit's details while it grows or regrows (`GrowingDetails.tsx:30`) and in a ready fruit's details (`ReadyDetails.tsx:47`), but a ready strawberry has only one place to go (sell), so one tap picks it and the details never open (`ReadyPlot.tsx:19-23`, `oneTapUse` in `harvestChoices.ts:36`). Today: pick it, then tap it again while it regrows. Pushback on the obvious fix (always ask on a ready fruit): that adds a tap to every pick, forever, for a rare action. See D38 | bug (flow) | ui-designer (how it's found), developer | Next session |
+| 61 | The second fruit vanishes past 268 🪙 | Not a fruit: it's the dimmed **potato** "next" packet. Potato's seed costs 268 (`content.ts:165`, 1070 / 4). The one "next" seed is picked across all kinds (`seedReveal.ts:30-33`) and drawn in whichever tab is open (`SeedBar.tsx:20,30`), so on the Fruits tab it sits beside 🍓 and reads as a fruit. At 268 the potato is revealed into Veggies and, with no Almanac seeds unlocked, there is no next seed at all, so the packet just goes. Checked with the rules: next = potato at 100 and 267 🪙, null at 268 (it is the next seed from 68 🪙, when strawberry appears). See D39 | bug | developer | Now |
+
+Side note from #61: with no Almanac levels, the "next seed" goal runs out at 268 🪙 everywhere.
+That's fine by rails 1B (later seeds come from the Almanac), but the empty slot may feel like a
+loss; watch for it in play.
