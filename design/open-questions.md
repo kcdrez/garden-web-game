@@ -2812,3 +2812,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     then options. Simon's water-rhythm run (D177 item 1) and #82 (D177 item 2) feed it. Core direction (the core loop),
     so KC decides. Story B's build (D176) waits on it. [Proposal](proposals/2026-12-10-core-loop.md) (in progress) ·
     [brief](briefs/2026-12-10-core-loop.md)
+    - **2026-12-10, KC on Part 1:** the target ladder is "good in theory", with one change: **several ladders, offset.**
+      KC: "i think there needs to be multiple wait lengths. so crops follow that track, research follows that track
+      but on a different point, building same thing but at a different stage." **The water rule is confirmed:** "good in
+      principle. go for it" (water may set the pace, never stop the garden; narrows D15). New idea for the tutorial:
+      "i wonder if plot 1 is something you unlock as the first initial action. so they all start with rocks and plot 1
+      is like 3s just to show how it works?" Desire folds both into the proposal; Simon checks.
