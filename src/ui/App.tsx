@@ -34,7 +34,7 @@ import { useToast } from './useToast';
 
 export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
-  const { game, s, now, apply, mark, give, reset, replace, tick } = useGame(say, sayUndo);
+  const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), loadPlace())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
@@ -63,7 +63,7 @@ export function App() {
     setPace(p);
     savePace(p);
   };
-  const dev = devActions({ pace, reset, replace, patchUi, say, forgetSplash: splash.forget });
+  const dev = devActions({ pace, reset, replace, edit, patchUi, say, forgetSplash: splash.forget });
 
   return (
     <>
@@ -78,7 +78,8 @@ export function App() {
         <Panels s={s} now={now} pace={pace} ui={ui} actions={actions} />
       </main>
 
-      <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={dev.startOver} onJump={dev.jumpTo} onClock={tick} />
+      <DevPanel pace={pace} research={s.research} onPace={changePace} onGive={give} onLearn={dev.learn} onReset={dev.startOver}
+        onJump={dev.jumpTo} onClock={tick} />
       <Toast toast={toast} onDismiss={dismiss} />
       <Callout shown={nudge.shown} onClose={nudge.hide} onHold={nudge.hold} />
     </>

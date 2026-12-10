@@ -1,22 +1,25 @@
-// Dev actions that replace the whole garden (Reset, Jump to): the dev panel's dialog asked first.
+// Dev actions: ones that replace the whole garden (Reset, Jump to; the dev panel's dialog asked first),
+// and Learn (D117), which keeps it.
 
-import type { BPlusPace } from '../../game/content';
+import type { BPlusPace, ChapterId } from '../../game/content';
 import type { GameState } from '../../game/state';
 import type { UiState } from '../uiState';
 import type { Say } from '../useToast';
+import { devLearn } from './devLearn';
 import { buildPreset, type Preset } from './presets';
 
 type DevContext = {
   pace: BPlusPace;
   reset(): void;
   replace(build: (now: number) => GameState): void;
+  edit(run: (g: GameState, now: number) => GameState): void;
   patchUi(p: Partial<UiState>): void;
   say: Say;
   /** The well's splash forgets the old garden's water (the new water isn't a batch). */
   forgetSplash(): void;
 };
 
-export function devActions({ pace, reset, replace, patchUi, say, forgetSplash }: DevContext) {
+export function devActions({ pace, reset, replace, edit, patchUi, say, forgetSplash }: DevContext) {
   /** The UI lets go of the old garden's picks. */
   const freshUi = (message: string) => {
     forgetSplash();
@@ -37,5 +40,6 @@ export function devActions({ pace, reset, replace, patchUi, say, forgetSplash }:
       }
       freshUi(`Jumped to ${preset.label}`);
     },
+    learn: (chapter: ChapterId) => edit((g, now) => devLearn(g, chapter, now)),
   };
 }

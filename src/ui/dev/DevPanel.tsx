@@ -1,10 +1,13 @@
-import { useState } from 'react';
-import { BPLUS_PACE_CHOICES, type BPlusPace, type BPlusTimer } from '../../game/content';
+import { useCallback, useRef, useState } from 'react';
+import { BPLUS_PACE_CHOICES, type BPlusPace, type BPlusTimer, type ChapterId } from '../../game/content';
+import type { ResearchState } from '../../game/research';
 import { getSpeed, setSpeed, skip } from '../../clock';
 import { loadDevOpen, saveDevOpen } from '../../storage';
 import { JumpRow } from './JumpRow';
+import { LearnRow } from './LearnRow';
 import type { Preset } from './presets';
 import { ResetDialog } from './ResetDialog';
+import { useOutsideClose } from './useOutsideClose';
 
 const SPEEDS = [1, 60, 600];
 const SKIPS = [[10_000, '10s'], [60_000, '1m'], [5 * 60_000, '5m'], [60 * 60_000, '1h'], [24 * 60 * 60_000, '1d']] as const;
@@ -15,22 +18,30 @@ export type DevGift = Partial<Record<'coins' | 'honey' | 'notes', number>>;
 
 type DevProps = {
   pace: BPlusPace;
+  research: ResearchState;
   onPace(pace: BPlusPace): void;
   onGive(gift: DevGift): void;
+  onLearn(chapter: ChapterId): void;
   onReset(): void;
   onJump(preset: Preset): void;
   /** The game clock moved (speed or skip): redraw now. */
   onClock(): void;
 };
 
-/** The dev widget (bottom corner): clock speed and skips, B+ test pace, give, jump to a preset, reset. */
-export function DevPanel({ pace, onPace, onGive, onReset, onJump, onClock }: DevProps) {
+/**
+ * The dev widget (bottom corner): clock speed and skips, B+ test pace, give, learn a level, jump to a preset,
+ * reset. A tap outside or Escape closes it (D116).
+ */
+export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJump, onClock }: DevProps) {
   const [open, setOpen] = useState(loadDevOpen);
   const [speed, setSpeedUi] = useState(getSpeed);
-  const toggle = () => {
-    saveDevOpen(!open);
-    setOpen(!open);
-  };
+  const panel = useRef<HTMLDivElement>(null);
+  const show = useCallback((next: boolean) => {
+    saveDevOpen(next);
+    setOpen(next);
+  }, []);
+  const close = useCallback(() => show(false), [show]);
+  useOutsideClose(panel, open, close);
   const changeSpeed = (x: number) => {
     setSpeed(x);
     setSpeedUi(getSpeed());
@@ -46,19 +57,20 @@ export function DevPanel({ pace, onPace, onGive, onReset, onJump, onClock }: Dev
     setSpeedUi(getSpeed());
   };
   return (
-    <div className={`dev${open ? ' open' : ''}`}>
+    <div ref={panel} className={`dev${open ? ' open' : ''}`}>
       {open && (
         <>
           <SpeedRow speed={speed} onSpeed={changeSpeed} />
           <SkipRow onClock={onClock} />
           {PACE_TIMERS.map(([timer, label]) => <PaceRow key={timer} timer={timer} label={label} pace={pace} onPace={onPace} />)}
           <GiveRow onGive={onGive} />
+          <LearnRow research={research} onLearn={onLearn} />
           <JumpRow onJump={jump} />
         </>
       )}
       <div className="dev-foot">
         {open && <ResetDialog onReset={reset} />}
-        <button className="dev-toggle" data-action="dev-toggle" onClick={toggle}>🛠️ Dev {open ? '▾' : '▴'}</button>
+        <button className="dev-toggle" data-action="dev-toggle" onClick={() => show(!open)}>🛠️ Dev {open ? '▾' : '▴'}</button>
       </div>
     </div>
   );

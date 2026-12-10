@@ -67,6 +67,13 @@ export function useGame(say: Say, sayUndo: SayUndo) {
   const give = ({ coins = 0, honey = 0, notes = 0 }: DevGift) =>
     change({ ...game, coins: game.coins + coins, honey: game.honey + honey, notes: game.notes + notes });
 
+  /** Dev: change the garden by `run` now (Learn), with no toast. */
+  const edit = (run: (g: GameState, now: number) => GameState) => {
+    const t = gameNow();
+    change(run(game, t));
+    setNow(t);
+  };
+
   /** Dev: replace the save with `build`'s game, on a fresh 1× clock (Reset, Jump to; a dialog asked first). */
   const replace = (build: (now: number) => GameState) => {
     resetClock();
@@ -82,5 +89,5 @@ export function useGame(say: Say, sayUndo: SayUndo) {
     replace(loadGame);
   };
 
-  return { game, s, now, apply, mark, give, reset, replace, tick: () => setNow(gameNow()) };
+  return { game, s, now, apply, mark, give, edit, reset, replace, tick: () => setNow(gameNow()) };
 }
