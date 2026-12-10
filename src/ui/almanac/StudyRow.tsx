@@ -46,13 +46,17 @@ export function StudyRow({ s, row, research, actions }: StudyRowProps) {
 const ResultText = ({ line }: { line: ResultLine }) => (
   <>
     {line.meaning && <span className="study-meaning">{line.meaning}</span>}
+    {line.spoken && <span className="sr-only">{line.spoken}</span>}
     <ResultPair line={line} />
   </>
 );
 
-/** The result line itself, clamped to 3 lines (the meaning above it is prose and wraps freely, like the seed lines). */
+/**
+ * The result line itself, clamped to 3 lines (the meaning above it is prose and wraps freely, like the seed lines).
+ * Hidden from screen readers when the line has its own spoken words (J4).
+ */
 const ResultPair = ({ line }: { line: ResultLine }) => (
-  <span className="study-result">
+  <span className="study-result" aria-hidden={line.spoken ? true : undefined}>
     <IconText text={line.lead} />
     {line.pair && <span className="nums">{line.pair.from} → <b>{line.pair.to}</b>{line.pair.unit && <IconText text={line.pair.unit} />}</span>}
   </span>

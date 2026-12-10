@@ -20,4 +20,4 @@ export const CARD_KEEP_LOCK_WORDS = `${CARD_KEEP_LOCK}${KEEP_LEVELS_WORDS}.`;
 export const keepHintText = (sold: string): string => `${sold} · To keep one, learn`;
 
 /** Under the Soil 1 and Water 1 rows while neither is learned: shown after the drawn keep heart, and spoken. */
-export const ALSO_OPENS = { before: 'Also: ', shown: 'Keep a plant · 📖 Notes', spoken: 'Also opens keeping a plant, and Notes.' };
+export const ALSO_OPENS = { before: 'Also: ', keep: 'Keep a plant', notes: '📖 Notes', spoken: 'Also opens keeping a plant, and Notes.' };

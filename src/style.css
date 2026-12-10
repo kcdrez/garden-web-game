@@ -1528,6 +1528,7 @@ button.book-toggle, button.book-toggle:is(:hover, :active):not(:disabled, .block
 /* The keep heart on its disc, before `Keep a plant` (j1). */
 .study-also .keep-mark-disc { margin-right: var(--space-2); vertical-align: middle; }
 .nums { white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 .nums b { color: var(--color-primary-pressed); font-weight: 800; }
 .study-text .bar.wide { margin: var(--space-3) 0 0; background: var(--color-surface-sunken); }
 .book-learned {

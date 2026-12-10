@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { IconText } from '../common/IconText';
 import type { SeedLines } from './seedLines';
 
@@ -12,7 +13,9 @@ export const SeedBlock = ({ seed }: { seed: SeedLines }) => (
   </span>
 );
 
-/** `Plant −95 🪙 −30 💧`: the label word, then the seed card's numbers. */
-const SeedLine = ({ label, text }: { label: string; text: string }) => (
-  <span className="study-seed-line" aria-hidden="true"><b>{label}</b> <IconText text={text} /></span>
+/** `Plant −95 🪙 −30 💧`: the label word, then the seed card's numbers, each tag kept whole (J1). */
+const SeedLine = ({ label, text }: { label: string; text: string[] }) => (
+  <span className="study-seed-line" aria-hidden="true">
+    <b>{label}</b>{text.map((tag, i) => <Fragment key={i}> <span className="nums"><IconText text={tag} /></span></Fragment>)}
+  </span>
 );

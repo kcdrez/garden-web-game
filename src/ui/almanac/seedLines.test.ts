@@ -11,15 +11,19 @@ describe('a level that opens a seed shows its seed card lines (j2)', () => {
   it('Soil 1: corn, named as the level says it, with the card’s numbers (costs number first, gains icon first)', () => {
     const corn = PLANTS.corn;
     expect(levelSeedLines(s, 'soil1')).toEqual([{
-      key: 'corn', name: '🌽 Corn', plant: `−${corn.seedPrice} 🪙 −${corn.waterCost} 💧`, get: `🪙 ${corn.sellPrice} in 2h`, regrow: undefined,
+      key: 'corn', name: '🌽 Corn', plant: [`−${corn.seedPrice} 🪙`, `−${corn.waterCost} 💧`], get: [`🪙 ${corn.sellPrice}`, 'in 2h'], regrow: undefined,
       spoken: `Corn. Plant: costs ${corn.seedPrice} Coins and ${corn.waterCost} Water. Get ${corn.sellPrice} Coins in 2 hours.`,
     }]);
   });
 
   it('a flower gets its honey, a fruit its regrow; once notes are open, Get offers them', () => {
-    expect(levelSeedLines(s, 'water2')[0].get).toMatch(/^🪙 \d+ or 🍯 \d+ in /);
-    expect(levelSeedLines(s, 'soil3')[0].regrow).toMatch(/^−\d+ 💧 → 🪙 \d+ in 30m$/);
-    expect(levelSeedLines(learned, 'water2')[0].get).toMatch(/ or 📖 \d+ in /);
+    expect(levelSeedLines(s, 'water2')[0].get.join(' ')).toMatch(/^🪙 \d+ or 🍯 \d+ in /);
+    expect(levelSeedLines(s, 'soil3')[0].regrow?.join(' ')).toMatch(/^−\d+ 💧 → 🪙 \d+ in 30m$/);
+    expect(levelSeedLines(learned, 'water2')[0].get.join(' ')).toMatch(/ or 📖 \d+ in /);
+  });
+
+  it('each tag is its own piece, so a number never splits from its icon (J1)', () => {
+    expect(levelSeedLines(s, 'soil3')[0].regrow).toEqual([expect.stringMatching(/^−\d+ 💧$/), '→', expect.stringMatching(/^🪙 \d+$/), 'in 30m']);
   });
 
   it('two seeds: a block each, by name, the cherry first; a level with no seed has none', () => {

@@ -5,6 +5,7 @@ describe('a 🐝 Bees row’s result line (D131), without the study time (W8)', 
   it('Busy wings names the sunflower’s hive time, before → after', () => {
     expect(knobNextLine('busyWings', 0)).toEqual({
       meaning: 'Bees make honey quicker from every flower.', lead: '🌻 Sunflower: ', pair: { from: '1m', to: '48s', unit: '' },
+      spoken: 'A sunflower: 1 minute now, 48 seconds after.',
     });
     expect(knobNextLine('busyWings', 1).pair).toEqual({ from: '48s', to: '46s', unit: '' });
     expect(knobNextLine('busyWings', 14).pair).toEqual({ from: '25s', to: '24s', unit: '' });
@@ -19,6 +20,8 @@ describe('a 🐝 Bees row’s result line (D131), without the study time (W8)', 
 
   it('a knob at its max says what it does now', () => {
     expect(knobDoneLine('richComb', 14)).toEqual({ lead: '🍯 From every flower: +75%' });
-    expect(knobDoneLine('busyWings', 15)).toEqual({ meaning: 'Bees make honey quicker from every flower.', lead: '🌻 Sunflower: 24s' });
+    expect(knobDoneLine('busyWings', 15)).toEqual({
+      meaning: 'Bees make honey quicker from every flower.', lead: '🌻 Sunflower: 24s', spoken: 'A sunflower: 24 seconds.',
+    });
   });
 });

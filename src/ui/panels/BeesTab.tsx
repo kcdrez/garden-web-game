@@ -23,7 +23,7 @@ export function BeesTab({ s, now, actions }: ViewProps) {
       return (
         <>
           <Row><span className="stack">Beehive <Upgrading progress={hive.progress} remainingMs={hive.remainingMs} /></span></Row>
-          <Hive s={s} queue={hive.queue} capacity={hive.capacity} nextHoneyInMs={null} />
+          <Hive s={s} queue={hive.queue} capacity={hive.capacity} building nextHoneyInMs={null} />
         </>
       );
     case 'built':
@@ -36,15 +36,15 @@ export function BeesTab({ s, now, actions }: ViewProps) {
   }
 }
 
-type HiveProps = { s: GameState; queue: PlantId[]; capacity: number; nextHoneyInMs: number | null };
+type HiveProps = { s: GameState; queue: PlantId[]; capacity: number; building?: boolean; nextHoneyInMs: number | null };
 
 /** One slot per flower the hive holds; the first is being turned into honey (none while the hive is being built, D174). */
-function Hive({ s, queue, capacity, nextHoneyInMs }: HiveProps) {
+function Hive({ s, queue, capacity, building = false, nextHoneyInMs }: HiveProps) {
   return (
     <div className={`hive${queue.length ? '' : ' idle'}`}>
       <span className="hive-icon">🐝</span>
       {Array.from({ length: capacity }, (_, i) => (
-        <HiveSlot key={i} s={s} index={i} flower={queue[i]} working={i === 0 && nextHoneyInMs !== null} nextHoneyInMs={nextHoneyInMs} />
+        <HiveSlot key={i} s={s} index={i} flower={queue[i]} building={building} nextHoneyInMs={nextHoneyInMs} />
       ))}
     </div>
   );
