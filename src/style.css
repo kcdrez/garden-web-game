@@ -339,6 +339,31 @@ div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .plot.locked.later > * { opacity: .55; }
 .plot-icon.rock { font-size: calc(var(--icon-plot-glyph) * .65); }
 button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); }
+/* A rocky plot (#164 / D110, look A): untilled soil (no furrows, unlike an empty plot) with pebbles all over, each with a
+   soil-dark under-edge; they scale with the tile. One background stack, so a reskin is one image. The fenced land stays green. */
+.plot.locked.clear {
+  --pebble: calc(var(--icon-plot) * .1);
+  border: 2px dashed var(--color-soil-dark);
+  background:
+    radial-gradient(ellipse calc(var(--pebble) * 1.2) calc(var(--pebble) * .9) at 16% 18%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * 1.2) calc(var(--pebble) * .9) at 16% calc(18% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .8) calc(var(--pebble) * .6) at 84% 14%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .8) calc(var(--pebble) * .6) at 84% calc(14% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse var(--pebble) calc(var(--pebble) * .75) at 78% 52%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse var(--pebble) calc(var(--pebble) * .75) at 78% calc(52% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .7) calc(var(--pebble) * .52) at 22% 58%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .7) calc(var(--pebble) * .52) at 22% calc(58% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .8) calc(var(--pebble) * .6) at 40% 8%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .8) calc(var(--pebble) * .6) at 40% calc(8% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .6) calc(var(--pebble) * .45) at 62% 30%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .6) calc(var(--pebble) * .45) at 62% calc(30% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .5) calc(var(--pebble) * .38) at 90% 36%, var(--color-pebble) 92%, transparent),
+    radial-gradient(ellipse calc(var(--pebble) * .5) calc(var(--pebble) * .38) at 90% calc(36% + var(--pebble) * .3), var(--color-soil-dark) 92%, transparent),
+    var(--color-soil-empty);
+}
+/* Its plot shadow, but never over the selected halo (this selector would outrank .plot.selected). */
+.plot.locked.clear:not(.selected) { box-shadow: var(--shadow-plot); }
+button.plot.locked.clear:hover:not(:disabled) { background-color: var(--color-soil-empty); filter: brightness(1.05); }
 .tag.dash { border-style: dashed; }
 /* A plot to clear's tag switches on the tile's own width (#69): the cost alone (`−40 🪙`) on a narrow tile,
    `Clear · 40 🪙` from 126px of content (the widest, `Clear · 1800 🪙` at 14px, is 125px). A raw value:
