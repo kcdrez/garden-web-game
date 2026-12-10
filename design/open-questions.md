@@ -1252,6 +1252,12 @@ batch (Next session); pots stay instant until #37 is decided.
   [brief](briefs/2026-12-10-phone-tab-bar.md). The build goes after test 2 merges and after the glossary batch, before
   D29 slice 1. Reason: test 2 should play on the layout KC knows, and a shell change would collide with both merges.
   Size: medium-large. Rejected: building it before test 2 (delays the hatch, collides with its merge).
+- **D120: phones and tablets get a bottom tab bar: A "Rooms" with C's raised Garden button in the centre (KC,
+  2026-12-10; #62, #180).** KC: "A with the raised garden in the center from c. minor concern with that is when/if
+  we add another one a scroll horizontal will be weird." Five slots, Garden raised in the middle; each tab swaps
+  the whole screen; desktop unchanged (D47). **No horizontal scroll, ever:** a sixth place takes a `More` slot
+  (the artist's plan), keeping the bar symmetric. Built after the glossary batch, before D29 slice 1 (D119).
+  [Proposal](ui/2026-12-10-phone-tabs.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
