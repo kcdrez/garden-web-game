@@ -21,9 +21,10 @@ import type { SeedsPick } from './seedsStatus';
  * `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39).
  * `pick`: the Seeds entry's status in two parts with its sentence (D47).
  * `seedling`: an unmet seedling waits in the Meadow's clearing; its chip wins over ripe gifts (hatch spec §3).
+ * `ready`: the Garden tab's `✓ Ready` and `✓ Gift` pips on the bed (D120).
  */
 export type PlaceInfo = {
-  id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick; seedling?: boolean;
+  id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick; seedling?: boolean; ready?: number;
 };
 
 /** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */

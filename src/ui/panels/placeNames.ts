@@ -8,3 +8,6 @@ export const PLACE_NAMES: Record<Place, { name: string; emoji: string }> = {
   bees: { name: 'Hive', emoji: '🐝' },
   research: { name: 'Almanac', emoji: '📖' },
 };
+
+/** Below 1200px the Seeds place is the Garden tab, home (D120): the bed with the seed tray under it. */
+export const GARDEN_TAB_NAME = { name: 'Garden', emoji: '🌼' };
