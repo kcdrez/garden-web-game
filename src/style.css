@@ -1626,6 +1626,11 @@ button.callout-go:hover:not(:disabled, .blocked) { background: var(--color-accen
 .dev.open { padding: var(--space-4); }
 /* Phones and tablets: --space-4 above the tab bar (D120). */
 @media (max-width: 1199px) { .dev { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-4)); } }
+.play-timer { /* playtest builds only (npm run play): where the dev panel sits in dev */
+  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 35; margin: 0;
+  font-size: var(--text-xs); color: var(--color-text-muted); pointer-events: none;
+}
+@media (max-width: 1199px) { .play-timer { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-2)); } }
 .dev-toggle { border: none; background: none; box-shadow: none; font-weight: 800; }
 /* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
 .dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }

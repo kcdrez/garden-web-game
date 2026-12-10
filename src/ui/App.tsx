@@ -28,6 +28,7 @@ import { devActions } from './dev/devActions';
 import { BuilderChip } from './header/BuilderChip';
 import { ResearcherChip } from './header/ResearcherChip';
 import { GardenName } from './header/GardenName';
+import { playedFor } from '../game/playTime';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
 import { useTopBarHeight } from './header/useTopBarHeight';
@@ -94,6 +95,7 @@ export function App() {
       <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} />
       {!desktop && <TabBar s={s} now={now} ui={ui} actions={actions} />}
 
+      {!DEV_TOOLS && <p className="play-timer" aria-hidden="true">Playing for {playedFor(s, now)}</p>}
       {DEV_TOOLS && (
         <DevPanel pace={pace} research={s.research} onPace={changePace} onGive={give} onLearn={dev.learn} onReset={dev.startOver}
           onJump={dev.jumpTo} onClock={tick} />
