@@ -979,6 +979,14 @@ batch (Next session); pots stay instant until #37 is decided.
   trees 2,400–12,000 🪙, Soil 5 / Water 5 / Herbs 3 at 24,000 🪙) are `[PLACEHOLDER: until the balance run]`.
   Next: a simulator run to find the costs, including the variant that leaves Soil 5 coin-free to avoid the
   active player's week-1 research stall (+42%).
+- **D81: the Meadow is one fenced meadow with C's lively feel (KC, 2026-12-10; #49, #120).** The artist's B
+  (one grass field in the panel, picket fence, plants on soil mounds with name pills, no card boxes, a sunny
+  clearing for test 2's hatch), borrowing C's liveliness (sky band, more flowers, fuller art) without C's scene
+  swap. Marks on dark discs (M1, #121). [Proposal](ui/2026-12-10-meadow-lift.md).
+- **D82: care is flat 6 💧 for +1½ portions in test 2; after test 2, a second care (F2) (KC, 2026-12-10; #46,
+  #125).** F1 for test 2 (two numbers, no new rule). After test 2: F2, "🥕 Share a harvest" leaning the gift to 📖,
+  one care per gift (water or share). Rejected for now: F3 (care grows the plant, not the gift); C1/C2 (no point
+  passed the sim's band, [care sim](sim/2026-12-10-care.md)).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
