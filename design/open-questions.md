@@ -24,9 +24,9 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
 6. Play test 2026-12-10, phase 2 (triaged 2026-12-10, [backlog](backlog.md)): bugs #187 / #188 go to the developer's
    next batch; the PM's five calls are #83 ([brief](briefs/2026-12-10-playtest-phase2.md)). **KC answered the
    designer's and the artist's options (2026-12-10):** D147–D151, all as recommended except one rest state (D148, its
-   word open as #84), the Nursery is the clearing (D149), and the herb's Snip (D150, its value open as #85, sim
-   running). Bugs #189 (desktop sticky offset) and #190 (pot tap targets) are fixed in the working tree. Still for KC:
-   #83 (a)–(d) and the rest of (e); KC asked for (a)'s reasoning (in the brief). Low-priority chore: the code cleanup
+   word `Resting`, D153), the Nursery is the clearing (D149), and the herb's Snip (D150, its value open as #85, sim
+   running). Bugs #189 (desktop sticky offset) and #190 (pot tap targets) are fixed in the working tree. The PM's calls
+   #83 are all accepted (D154). Low-priority chore: the code cleanup
    of "mother" and other old words (D152, Stretch).
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
@@ -1527,7 +1527,7 @@ batch (Next session); pots stay instant until #37 is decided.
   amends D78 and D114).** A plant is awake or not. The Well's case and the player's rest become one state, with the
   reason as a subline (`… until the Well has room`, and they wake on their own; otherwise until you wake them). 😴 and
   "napping" go; D50's nap line becomes the line for the Well's case. No rule change: both already pause the gift and
-  drink nothing. **The word is open (#84):** KC asked "call it dormant anyways or keep resting?". The build can start
+  drink nothing. **The word is `Resting` (D153).** Was open (#84): KC asked "call it dormant anyways or keep resting?". The build can start
   on today's word, since it's one string. Rejected: A, two words (`Dormant` for the Well, `Resting` for the player)
   and B, `Napping` · `Tucked in`: both keep two states for one effect, which is the blur KC noticed.
   [Proposal §2](proposals/2026-12-10-phase2-friends-herbs.md)
@@ -1567,6 +1567,15 @@ batch (Next session); pots stay instant until #37 is decided.
   `garden.tab` value `mothers` are stored in players' browsers, so either a save migration renames them or they keep
   their stored names behind a renamed type. Rejected: doing it now (no player-facing gain while the phase-2 batch
   waits, and it touches ~100 files).
+- **D153: the merged rest state is called `Resting` (KC decision, 2026-12-10; answers #84).** KC: "keep resting".
+  `Dormant` rejected: dormancy is never chosen, but players rest plants themselves. The Well's case keeps its subline
+  (D148).
+- **D154: the PM's phase-2 calls, all as recommended (KC decision, 2026-12-10; answers #83).** KC: "everything else is
+  good", after reading (a)'s reasoning. (a) keep the researcher chip as is; a free researcher says `Pick a chapter in
+  the Almanac`. (b) tapping away from a name field cancels; only ✓, Enter or Done save (amends D98). (c) moving a plant
+  to the Meadow goes there, the newcomer glowing; on desktop the garden stays in view. (d) a capital after every ` · `;
+  alternatives say "or", never "and"; "or" lists drop the commas (`192 🪙 or 16 🍯 or 16 📖`). (e) the brief's words
+  (Notes line, label colons, Dig up, the herb note), with the artist's one-line forms where KC's words don't fit.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2172,7 +2181,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the simulator's lever runs leave the Well alone so the two aren't tuned against each other; C′ gets its own run
     once those land. [Intended path §4](proposals/2026-12-10-intended-path.md) ·
     [sim](sim/2026-12-10-well-and-unlock-timing.md)
-83. **Play test 2026-12-10, phase 2: the PM's five calls (2026-12-10), for KC.** (a) Researcher chip jumps, builder
+83. ~~**Play test 2026-12-10, phase 2: the PM's five calls (2026-12-10), for KC.**~~ Decided: D154. (a) Researcher chip jumps, builder
     chip opens a list. PM recommends keeping it: both go to their work, and the Almanac is the researcher's list. (b) Tapping
     away from a name field: PM recommends cancel (amends D98; phones have no cancel today). (c) Moving a plant to the
     Meadow: PM recommends going there, the newcomer glowing. (d) Copy rules: a capital after every ` · ` (PM reads
@@ -2183,7 +2192,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     **Update (2026-12-10):** e′ (herb Undo) and (e)'s Dig up line are decided by D150 (KC's words; the herb pot note
     follows `Snip`). KC asked for the reasoning behind (a); it's in the brief's (a), "KC asked". (a)–(d) and the rest
     of (e) are still open.
-84. **The one rest state's word: `Resting` or `Dormant`? (KC, 2026-12-10; after D148), for KC.** KC: "call it
+84. ~~**The one rest state's word: `Resting` or `Dormant`? (KC, 2026-12-10; after D148), for KC.**~~ Decided: D153. KC: "call it
     dormant anyways or keep resting?" Designer's view: `Resting` (warm, already the switch's word, D89); `Dormant`
     is planty but colder, and close to "dead" for some players, and fits best when it's the Well's doing, which is now
     only a subline. KC is answering. One string either way; the D148 build doesn't wait on it.

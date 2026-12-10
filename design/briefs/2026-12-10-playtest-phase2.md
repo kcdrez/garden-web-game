@@ -1,7 +1,7 @@
 # Brief: playtest phase 2, the PM's items (chips, renaming, moving to the Meadow, copy rules)
 
 **Date:** 2026-12-10 · **For:** KC (the decisions below), then the artist (style-guide wording) and the developer
-**Status:** Draft (PM), waiting on KC's calls in the table at the end. **Update 2026-12-10:** e′ (herb Undo) and (e)'s Dig up
+**Status:** Approved (KC, 2026-12-10: "everything else is good", D154). **Update 2026-12-10:** e′ (herb Undo) and (e)'s Dig up
 line are decided by D150 (KC's words; the herb pot note follows `Snip`, artist's final words). KC asked for (a)'s
 reasoning (below). (a)–(d) and the rest of (e) are still open
 **Links:** [playtest 2026-12-10, phase 2](../playtest-2026-12-10.md) · [backlog](../backlog.md) · [bugs](../bugs.md) ·
