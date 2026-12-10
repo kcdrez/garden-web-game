@@ -27,7 +27,7 @@ Everything is committed and pushed to `main` (except where noted below).
   KC hasn't picked B or C yet.
 
 **Next, in order**
-1. KC picks a seed-card option (B or C, both now with minus signs on costs).
+1. Build seed card **B** (KC picked it 2026-12-10), with a minus on every cost.
 2. **Step 6: line seeds.** Tap a Rooted friend for seeds; the pouch holds 5. Crops carry the
    personality bonus (Generous ×1.15, Eager ×0.85, Sweet/Curious/Thrifty ×1.30 on their family).
 3. Undo toast instead of confirm boxes. Then a tester pass. Then **play test 1**.

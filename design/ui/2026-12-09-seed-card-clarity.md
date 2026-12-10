@@ -209,4 +209,7 @@ that could confuse.
     render (render environment), not a design change.
 
 ## Decision
-Pending.
+**B, Plant / Get, with a minus on every cost (KC, 2026-12-10).** KC: "B. C is too busy."
+Open from KC on the same day: does the water need to say "−1 water per hour"? Answer: no plant
+drinks over time. Seed water is paid once, at planting (fruit and herb repicks are free); only
+Rooted friends in the Meadow drink per hour. Wording to make "once" clear is still to settle at build.
