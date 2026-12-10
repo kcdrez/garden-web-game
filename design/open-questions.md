@@ -6,6 +6,17 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 14 (2026-12-10, laptop, a89a852): triaged as #127–#135** (end of
+`design/ui/2026-12-09-kc-feedback-l3.md`). New: D83 (a fruit's pick pours its drink in the same tap; designer
+confirms first), D84 (Seeds rail drops the price), D85 (`Send flowers`), D86 (a busy builder chip glows its job),
+D87 (dev presets), D88 (a twice-reported fix closes only with a screenshot KC has seen); questions #53 (**for KC**:
+which part of What I can build isn't centred) and #54 (writing rules, artist).
+- **Easy wins (developer, Now):** #131, #134 now; #132 and #130's presets right after the D78/D79/D82 merge
+  (`places.ts` overlap; the Meadow preset needs D78/D79). Exact changes in the feedback log's build list.
+- **Artist, after Meadow B's spec:** one-liners #128 (👷 at button height) and #133 (the short packet's bar on the
+  bottom edge), then #54's rules and audit. **Game designer:** D83's quick confirm (with the artist on the 💧 words).
+- **For KC:** #53.
+
 **Play test 1 is over (KC, 2026-12-10, D69):** "meadow is good. Needs some tweaking but worth continuing."
 The tutorial (D61–D66) is built (13620e7) and spot-checked with no must-fix (e0f0211); batch 12's #111–#114b
 and #113 are built (13620e7, a88efed, ab62e7f). The [plan](plans/2026-12-09-bplus-playable-test.md) is updated.
@@ -992,6 +1003,47 @@ batch (Next session); pots stay instant until #37 is decided.
   #125).** F1 for test 2 (two numbers, no new rule). After test 2: F2, "🥕 Share a harvest" leaning the gift to 📖,
   one care per gift (water or share). Rejected for now: F3 (care grows the plant, not the gift); C1/C2 (no point
   passed the sim's band, [care sim](sim/2026-12-10-care.md)).
+- **D83: a fruit's pick pours its drink in the same tap (PM decision, KC can override, 2026-12-10; KC feedback
+  #127, amends D54).** KC: "Watering berries requires an action now? why? … You can't just harvest and walk away."
+  The drink per berry stays (D54's S1: without it a pick costs no water and spare plots fill with free fruit, for
+  all six fruits; the sim found no number that fixes that). What goes is the second tap: when the well has the
+  drink, the pick takes it and the next fruit starts at once. When it doesn't, the plant waits as today and its
+  tap gives the drink later (`WaitingDetails`, unchanged). The pick shows its `−N 💧` up front, so nothing is
+  spent unseen. Reason: the designer flagged the one-tap version as "a PM/UX call" in the S1 proposal and nobody
+  made it; the sim's bots pour every time they can, so the separate tap is a chore, not a choice, and it hurts most
+  on long fruit (cherry 2h, apple 4h, lemon 8h regrow). **Before the build:** the game designer confirms or pushes
+  back in one pass (is there a reason to keep a "pick only"?), and the artist words how a one-tap pick shows its
+  💧 (the ready tile's tag and the harvest buttons). No sim: the bots already play this way. Rejected: reverting
+  S1 (the free-fill problem returns); **the plant drinks on its own whenever the well has water** (walk-away even
+  when short, but it spends water you may have saved for a crop, unseen; a passive drain); **a season of drinks
+  paid at planting** (the designer's bold alternative to weigh: fewer taps, but a bigger number to judge up front);
+  S3, one of each fruit for life (a D29 question, KC's call; kept in mind there).
+  [Proposal](proposals/2026-12-11-first-hour-crops.md) · [sim](sim/2026-12-11-strawberry-drink.md).
+- **D84: the Seeds rail entry drops the price (PM decision, KC can override, 2026-12-10; KC feedback #131, amends
+  D47's status line).** KC: "I don't think the seeds category button needs the cost listed." A seed you can pay for
+  shows its name alone (`🫜 Radish`). The details that say a plot tap won't plant stay (`need 3 🪙`, `well too
+  small`, `need a 🪴 pot`), and so does `3 left` (free seeds). Reason: the line answers "what does a plot tap plant";
+  the price is on the card beside it. Rejected: dropping every detail (on desktop, with another place open, the rail
+  is the only spot that says why a tap does nothing).
+- **D85: the Hive's rail line says `Send flowers` (PM decision, KC can override, 2026-12-10; KC feedback #132).**
+  `Send it flowers` is 98.6px in a 96px line on desktop; `Send flowers` is 85.9px and fits. Rejected: a wider rail
+  (it's D47's desktop fit; one string isn't worth moving the layout).
+- **D86: a busy builder chip's tap glows its job (PM decision, KC can override, 2026-12-10; KC feedback #134,
+  amends D45).** The tap still goes to the job, and now glows its target once (the plot tile, the pot, or the
+  place's title) every time, even when it's already on screen. Reason: on desktop a plot being cleared is already in
+  view, so the tap did nothing visible. Rejected: making the busy chip not a button (D45: a busy tap opens its job,
+  and a dead control in the bar's most visible spot is worse than one that points).
+- **D87: dev presets to skip ahead (PM decision, KC can override, 2026-12-10; KC feedback #130).** A `Jump to` row
+  in the dev panel with five presets (`After tutorial`, `Hive + Almanac`, `Kept friend`, `First rooted`, `Meadow
+  (mixed)`), each replacing the save after a confirm. Built from the real rules where they exist, so they stay
+  valid. Built right after the D78/D79/D82 merge (the Meadow preset needs those states). Rejected: a state editor or
+  custom saved presets (a tool project, not what KC needs to feel test 2). [Build list](ui/2026-12-09-kc-feedback-l3.md)
+- **D88: a fix KC has reported twice closes only with a screenshot KC has seen (PM decision, KC can override,
+  2026-12-10; KC feedback #129).** When KC raises the same thing a second time: (1) the triage says plainly whether
+  it was built yet; (2) before anyone specs it, the PM confirms with KC *what* looks wrong if the words are open to
+  more than one reading; (3) the fix is checked by measuring that exact thing on a screenshot, and the after
+  screenshot goes to KC with the build. Reason: #106 → #115 → #129 was fixed for what we could measure, not for
+  what KC sees.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1392,3 +1444,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     power line seeds can't give, e.g. a showy look); lettuce's parent (designer's lean: radish → lettuce, broccoli
     moves down the radish line; simulator checks the veg reorder); Boxes' late prices beside #38's candidate R
     (with #38's next run; the hold check itself is in Run 1, D77). [Proposal §5](proposals/2026-12-10-d29-slice-1.md).
+
+53. **What I can build: which part isn't centred? (PM, 2026-12-10, KC feedback #129), KC.** KC: "Builder what can I
+    build > plot still not visually centered. I brought this up many times now." Measured on a89a852: the plot
+    row's text sits 15.5px below its hairline and 15px above the bottom edge, and the cost is centred to the pixel
+    (Chromium and WebKit; 390, 1280, 1440; with and without Soil 2). **Ask KC:** is it (a) the cost sitting between
+    the two lines and not level with `🪨 A plot`, (b) the 🪨 beside `A plot`, (c) on desktop, the popover hanging to
+    the right of the builder chip and not centred under it, or something else (a screenshot with a circle)? Then the
+    artist specs it and D88 applies. History: #106, #115, built 2ac0dab ([feedback log](ui/2026-12-09-kc-feedback-l3.md)).
+54. **Capitalisation and punctuation rules (KC, 2026-12-10, feedback #135), artist.** KC: "Buttons sentence case or
+    camel case? Helper text sentence or all lowercase? Use periods or none at all?" **Ask:** a short table in style
+    guide §4a for each kind of text (buttons, titles, tabs, chips, row labels, helper text and sublines, callouts,
+    lock lines, toasts, need lines, a plant's words, screen-reader labels), then an audit list (file:line → fix)
+    for one developer batch after the D78/D79/D82 merge. PM leans, not decisions: sentence case everywhere; proper
+    names keep their capital; no full stop on labels and phrases; a full stop only on full sentences; the toast's
+    lower-case hint after ` · ` justified or dropped. The artist decides (KC can override).

@@ -490,3 +490,93 @@ questions #45–#49 in [open-questions.md](../open-questions.md)).
 Pattern worth naming: #117, #122 and #116 are all about **seeing a change happen in place**. Undo puts you back where
 you were. A switch changes words in a line that doesn't move. A flower's arrival shows on the Hive's entry, and
 nothing navigates for you.
+
+## Batch 14 (KC, 2026-12-10, laptop, on main a89a852; triaged by the PM below as #127–#135)
+
+KC, verbatim:
+
+> 1. Watering berries requires an action now? why? That doesn't seem great for long berries. You can't just harvest and walk away.
+> 2. Clear plot pop over builder icon larger basically full height of the button
+> 3. Builder what can I build > plot still not visually centered. I brought this up many times now. Why missed?
+> 4. Need dev tools to skip ahead so I don't have to go through the tutorial every time I want to test a rooted, meadow, or other stages of the game
+> 5. I don't think the seeds category button needs the cost listed
+> 6. Any way we can get the hive "send it flowers" on one line? Either wider width or shorter text.
+> 7. Seed progress bar just on the bottom part like the water and others so it doesn't push the icon upwards
+> 8. When builder is building, it's still a button with a click state but does nothing so it's kinda odd. Nit
+> 9. Artist define capitalization and punctuation and similar rules and run an audit. Buttons sentence case or camel case? Helper text sentence or all lowercase? Use periods or none at all? Etc.
+
+PM triage (2026-12-10; checked in the code and in the browser on main b6a4263, whose `src/` is a89a852's plus new Meadow tokens in `theme.css` only;
+my own Vite on another port, Chromium and WebKit, 390×844, 1280×800 and 1440×900). Buckets in
+[backlog.md](../backlog.md), D83–D88 and questions #53–#54 in [open-questions.md](../open-questions.md).
+**Overlap with the developer's worktree** (D78 / D79 / D82): it edits `src/ui/panels/places.ts` (the Well's rail
+line), so #132 lands after that merge. #130's Meadow preset needs D78's states and D79's pouch, so it also waits for
+the merge. Nothing else here touches the worktree's files or the artist's Meadow B spec.
+
+| # | KC # | Point | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|
+| 127 | 1 | Fruit needs a second tap (the drink) after every pick; with long fruit you can't pick and walk away | **Why it's there:** D54 (KC delegated the strawberry fix to the designer and the sim, 2026-12-09). Before it, a berry pick cost no water, so once your water ran out every spare plot filled with strawberries for free and out-earned the crops 2–4×. The sim tried numbers (slower regrow, pricier seed, cheaper picks) and none fixed it. So S1 made each berry cost a drink, like a crop costs water. That's sound, and **I'd keep it**: removing it brings the free-fill problem back for all six fruits. **The second tap is the part that's wrong, and it was never a decision.** The designer's proposal says "One tap could do both if there's water; that's a PM/UX call", and nobody made the call (my miss). The sim's bots pour the drink every time the well has it, so the separate tap isn't a choice, only a chore. KC is right that with a cherry (2h regrow), apple (4h) or lemon (8h), "pick and walk away" leaves the plant idle for hours. **PM call:** keep the drink and remove the tap: the pick pours it when the well has enough; when it doesn't, the plant waits as today. Designer confirms and gives the alternatives below; artist words how a one-tap pick shows its `−5 💧`. See D83 | mechanic (friction) | game designer (confirm), artist (words), then developer | Now (design, quick) |
+| 128 | 2 | 👷 on the Clear plot button: much bigger, about the button's full height | Agree. Today it's a text-size emoji in front of `Clear plot`, above the cost line, so it reads as decoration and not as "the builder does this" (KC's #73 point, D46). The same `BuildButton` serves the Well, the Hive and pots, so the change applies to all four and stays consistent. **Artist:** one line in the guide's "Build button (👷)" row: 👷 at about the button's inner height, to the left of both lines. Then the developer | look | artist (one-line spec), then developer | Now (quick) |
+| 129 | 3 | What I can build › plot still not visually centred; "Why missed?" | **Straight answer below the table.** Short version: it was reported twice as "padding" (#106, #115), queued behind two branches, then built in 2ac0dab, which you played. I measured that build and the plot row is centred to half a pixel, so the thing you see is probably not the thing we fixed, and nobody asked you. **No fix built blind a third time:** a question for KC (#53), and the fix is closed only with a measured screenshot you have seen (D88) | bug (layout) | PM → KC, then artist + developer | Now (KC first) |
+| 130 | 4 | Dev tools to skip ahead past the tutorial to a rooted plant, the Meadow, other stages | Agree, and it's overdue: every Meadow tweak (D78, D79, D81, D82) and test 2 needs these states, and today the only way is to play there. **Scope (thin):** a `Jump to` row in the open dev panel with five presets: `After tutorial`, `Hive + Almanac`, `Kept friend`, `First rooted`, `Meadow (mixed)`. Each replaces the save after a confirm, like Reset. Not a state editor. Exact list in the build list. See D87 | tooling | developer | Now, right after the D78/D79/D82 merge |
+| 131 | 5 | The Seeds rail entry doesn't need the cost | Agree, **in part**. The line's job (D47) is "what a plot tap plants". The price is on the card beside it and in the coin count, so it's noise. **Pushback:** keep the details that say a plot tap *won't* plant (`need 3 🪙`, `well too small`, `need a 🪴 pot`) and `3 left` (free seeds from a gift or a line). Those are reasons and counts, not costs. Only the plain `−1 🪙` goes, and the entry shows `🫜 Radish` on one line. See D84 | copy | developer; artist strikes the `−2 🪙` example from the guide row | Now (easy win) |
+| 132 | 6 | Hive `Send it flowers` on one line: wider or shorter? | **Shorter.** The rail's width is D47's desktop fit, and widening it moves the whole desktop layout for one string. Measured at 14px: `Send it flowers` is 98.6px in a 96px line (1280 and 1440), and `Send flowers` is 85.9px, which fits with 10px to spare. Same instruction, same voice. Moved out of Stretch. See D85 | copy | developer | Now (easy win, after the worktree merge: same file) |
+| 133 | 7 | The coin-short seed packet's bar pushes the sprite up; put it on the bottom edge like the water bar | Agree, and measured: a short packet's sprite sits 5px higher than its neighbours' (3.2px from the top vs 8.2px), because #98's fix lifted the sprite and price to clear the bar. KC's way moves the bar instead: a thin bar on the packet's bottom edge, inside the dashed border (as the water chip's bar is), with the sprite and price where every packet has them. **Artist:** one line in the guide's packet row (bar height, inset from the dashed edge, colours unchanged). Then the developer | look | artist (one-line spec), then developer | Now (quick) |
+| 134 | 8 | A busy builder chip looks pressable but does nothing | Agree, and reproduced: at 1440, with the builder clearing a plot, a tap scrolls to that plot, which is already in view, so nothing visibly happens. On phone (Well growing) it scrolls to the Well panel, which you can see. **Pushback on making it not a button:** D45 says a busy tap opens its job, and the chip should still go somewhere. The fix is that it always shows you where: the tap glows its job's target once (the plot tile, the pot, or the place's title), the same glow a link landing gives (#51), even when it's already on screen. See D86 | bug (feedback) | developer; artist spot-checks | Now (easy win) |
+| 135 | 9 | Artist: capitalisation and punctuation rules, then an audit | Agree. §4a has the cost and word rules but none for case or full stops, and it shows: the guide itself has `Need 3 more 🪙` (no stop), the Meadow lock line with a stop, and toast hints in lower case. (KC's "camel case" here means Title Case, `Clear Plot`.) **Artist:** a short table in §4a, then an audit of every player-facing string (a list of file:line → fix), which becomes one developer batch. PM leans for the artist to weigh (not decisions): sentence case everywhere, never Title Case or all lower case; proper names keep their capital (Well, Hive, Almanac, Meadow, a plant's name); no full stop on anything that's a label or a phrase (buttons, titles, chips, rows, tags, toasts, need lines); a full stop only where there's a full sentence (helper text, callouts, lock lines, a plant's words); and the toast's lower-case hint after ` · ` either justified or dropped. See #54 | copy (rules + audit) | artist, then developer | Now (rules and audit, after Meadow B's spec); the fixes after the worktree merges |
+
+### #129: why it was missed (straight answer for KC)
+
+You raised it **twice before**, and this is the third time:
+1. **#106 (batch 11, 2026-12-09):** "What to build padding gets weird when soil 2 is unlocked for the plots." Triaged
+   as a real bug (the cost wrapped to a second line, so rows were uneven), owner artist then developer, "Now, after the
+   pot merge".
+2. **#115 (batch 12, 2026-12-10):** "Padding on what the builder can make gets wonky when there's extra text like
+   'room for one more plant'." Triaged as "same as #106, artist speccing now". Nothing had been built yet.
+3. **Spec and build:** the artist's spec (0601a47, §3): every row is two lines with the cost centred on the right.
+   Built in 2ac0dab, artist spot-check in a89a852: "every row is two lines, 66–67px tall, with the cost centred".
+   That's the build you played for this batch.
+
+**Why it didn't land:**
+- **Between #106 and #115, it simply hadn't been built.** It waited behind the pot branch and then the tutorial.
+  When you raised it again, I logged it as "same as #106" and didn't tell you it was still queued. From your side
+  that reads as "ignored". That's on me.
+- **When it did ship, we fixed what we could measure, not what you see.** The check measured boxes (row heights,
+  padding) and passed. Nobody showed you the after-screenshot or asked whether it was what you meant, and your word
+  changed from "padding" to "not visually centred", which is a sign it's something else.
+- **I measured it again today, on the ink and not the boxes.** In the plot row, the text sits 15.5px below the
+  hairline and 15px above the bottom edge, and the cost is centred to the pixel, in Chromium and WebKit, at 390,
+  1280 and 1440, with and without Soil 2, rich and coin-short. So I can't see what you're seeing yet, and I won't
+  have anyone build a third fix on a guess.
+
+**What I need (question #53):** which part looks off? My three candidates: (a) the cost on the right sits between
+the two lines and not level with `🪨 A plot`; (b) the 🪨 next to `A plot`; (c) on desktop, the popover hangs to the
+right of the builder chip and isn't centred under it. Or a screenshot with a circle. **Then** the artist specs it, the
+developer builds it, and it's closed only when a measured screenshot of that exact thing has gone back to you (D88).
+
+**Build list (developer, Now; one commit, or one per item):**
+- **#131 / D84:** `src/ui/panels/seedsStatus.ts` `seedDetail`: the last fallback (a seed you can pay for and don't
+  hold) returns no detail, and its sentence drops the price (`Picked: radish.`). The entry renders line 2 only when
+  there's a detail. The other details are unchanged: `well too small`, `need N 🪙`, `need a 🪴 pot`, `N left`, and a
+  line's `N left`. Update `seedsStatus.test.ts`. Check at 1440: radish picked with coins → `🫜 Radish` alone; pumpkin
+  short → `🎃 Pumpkin` / `need 3 🪙`.
+- **#132 / D85:** `src/ui/panels/places.ts:45`: `'Send it flowers'` → `'Send flowers'`. **After the worktree merges**
+  (same file). Check at 1280 and 1440: one line.
+- **#134 / D86:** `src/ui/actions/builderActions.ts` `openBuilderTarget`: after bringing the target into view, glow it
+  once with the glow a link landing uses (`common/reveal`: the plot tile, the pot, or the place's title via the
+  #51 path), on every tap, even if it's already on screen. Check at 1440: builder clearing a plot, tap the chip, the
+  plot glows; Well growing with the Well panel open, the Well title glows. Phone: same, after the scroll.
+- **#130 / D87 (after the worktree merges):** a `Jump to` row in `DevPanel` (open state only), its presets in a
+  dev-only module under `src/ui/dev/`. Each replaces the save after a confirm (as Reset does) and sets the clock
+  to 1×:
+  - `After tutorial`: first pumpkin in, the gift given, plots 3–4 open, about 100 🪙 and half a well.
+  - `Hive + Almanac`: Hive built with a flower brewing, the Almanac open, Soil 1 done (notes open, Let it stay
+    showing), some honey and notes.
+  - `Kept friend`: one named friend on the bed, a stage short of rooting, plus a ready crop.
+  - `First rooted`: one rooted plant, the Meadow just opened, a gift on the way.
+  - `Meadow (mixed)`: five rooted plants in D78's three states, one gift ripe, one pouch at 4 of 5 (D79), and a
+    well big enough to run them.
+  Build them with the real rules where they exist (harvest, Let it stay, the stage rules) so they stay valid when
+  rules change. Don't import `src/game/testing.ts` into the app; if builders need sharing, raise the refactor. One
+  test: each preset passes `migrateSave` and `settle` and has what its name says. Out of scope: a state editor,
+  saving your own presets, sliders.
+- **#127 / D83, #128, #133:** once the designer and artist lines are in (not before).

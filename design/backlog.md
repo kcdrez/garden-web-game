@@ -8,6 +8,13 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
 - **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
 - **KC batch 13 easy wins** (#118 / D71 cursor, #119 notes on the seed card, #122 / D73 state line stays put, #124 rename Cancel). Developer; artist spot-checks #119 and #124 at 390. [Build list](ui/2026-12-09-kc-feedback-l3.md)
+- **KC batch 14** (#127–#135, [feedback log](ui/2026-12-09-kc-feedback-l3.md)):
+  - Easy wins, developer: #131 Seeds rail drops the price ([D84](open-questions.md)) · #134 busy builder chip glows its job ([D86](open-questions.md)) · after the D78/D79/D82 merge: #132 `Send flowers` ([D85](open-questions.md), same `places.ts`).
+  - #130 Dev presets `Jump to` (five presets), developer, right after the D78/D79/D82 merge. Small-medium. [D87](open-questions.md)
+  - #129 What I can build "not centred": **KC first** ([#53](open-questions.md)), then artist + developer, closed with a screenshot KC sees ([D88](open-questions.md)).
+  - #127 A fruit's pick pours its drink: game designer confirms, artist words the 💧, then developer. [D83](open-questions.md)
+  - Artist one-liners, after Meadow B's spec: #128 👷 at the build button's height · #133 coin-short packet bar on the bottom edge. Then developer.
+  - #135 Capitalisation and punctuation rules + audit: artist ([#54](open-questions.md)); the fixes as one developer batch after the merge.
 - **Ready for the developer** (specced or approved, not built):
   - #56 A plain `🥕 Veggies` label that becomes the kind tabs, plus the phone wrap fix. **First:** the tutorial's gift now lands on the wrapped tabs (artist follow-up 1). [Spec](ui/2026-12-11-polish-batch.md)
   - Spec batch (0601a47): #94 build details say each fact once ([#40](open-questions.md)), #101 / #90 / #91 pots answer with a details popover ([D48](open-questions.md)), #106 / #115 even What I can build rows, #99 / #114a one look for a coin-short seed ([#41](open-questions.md)). [Spec](ui/2026-12-10-spec-batch.md)
@@ -47,7 +54,6 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - #80 Moderation for anything players name or make, once others can see it. PM scopes it then. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - "I've played before" setting that hides helper text (KC #108: "down the road, nothing now"). [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Background animals, emoji only, no mechanics (KC, 2026-12-10): one animal passes every 2–4 min; CSS overlay, clicks pass through, off with reduced motion. Artist specs, developer builds. [Idea #4](progression/endgame-ideas.md)
-- Desktop: the Hive rail status "Send it flowers" wraps to two lines in the 200px rail (artist, seen in passing). Leave for the rail's next pass.
 
 ## Rejected
 - #60 Dig up a fruit plant (was Stretch): solved by S1 (d0dd4bc). After every pick a fruit waits for its drink, and tapping it then opens its details with Dig up (`WaitingDetails`). PM, KC can override.
@@ -72,6 +78,12 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - #116 opening the Hive when a flower goes there, or a Hive link in the toast (KC's two ideas): pulls you out of the bed mid-harvest / a second control in a short toast that holds Undo. The rail entry shows the arrival instead. See D72. PM, KC can override.
 - #117 closing details on Undo: Undo already returns you to the screen you were on (the ready crop's choices, after Let it stay). No change. See D74. PM, KC can override.
 - #113 "every 15m" on the fruit row (KC's suggestion): the regrow starts only after each drink, so it isn't true; a label that names the regrow instead. PM, KC can override.
+- Reverting the fruit drink (S1) after KC's #127: the free-fill problem returns for all six fruits. Only the second tap goes (D83). PM, KC can override.
+- A fruit that drinks on its own whenever the well has water (#127): spends water saved for a crop, unseen. See D83. PM, KC can override.
+- #132 a wider desktop rail for `Send it flowers`: moves D47's layout for one string; shorter words instead. See D85. PM, KC can override.
+- #134 a busy builder chip that can't be pressed: a dead control in the bar's most visible spot; it glows its job instead. See D86. PM, KC can override.
+- #131 dropping every Seeds rail detail: on desktop the rail is the only place that says why a plot tap won't plant. Only the price goes. See D84. PM, KC can override.
+- #130 a dev state editor or saved custom presets: a tool project, not what KC needs to feel test 2. See D87. PM, KC can override.
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git.
