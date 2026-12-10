@@ -1270,6 +1270,17 @@ batch (Next session); pots stay instant until #37 is decided.
   the whole screen; desktop unchanged (D47). **No horizontal scroll, ever:** a sixth place takes a `More` slot
   (the artist's plan), keeping the bar symmetric. Built after the glossary batch, before D29 slice 1 (D119).
   [Proposal](ui/2026-12-10-phone-tabs.md).
+  - **Addendum: the developer's four build calls (PM decision, KC can override, 2026-12-10; main 11d1aeb).**
+    (1) **The Meadow gets `New` when it first opens**, confirmed: it's a place opening like the other three, and the
+    badge table only left it out because it listed the Meadow's own badges; a hatched seedling's `New` and the gift
+    count take over after the first visit. (2) **`New` lasts for the session, like the rail's glow**, confirmed: one
+    rule on both layouts, nothing new to save. If KC misses an opening in play because of a reload, the glow and the
+    badge move to the save together, not the badge alone. (3) **A dev preset jump counts as opened**, confirmed: dev
+    only, and it's how KC and the tester get to see the badge at all. (4) **The phone's Garden reuses the `seeds`
+    place id, remembered on phones**, confirmed: one place, one id, so seed and kind links need no phone case;
+    desktop still opens on Seeds (D47 unchanged). Rejected: a separate `garden` id (two names for the same room, and
+    every link needs a branch). The tab-navigation e2e steps (there's no `e2e/` yet) are written in the tester's first
+    full pass, after the artist's spot-check, not now: the tester runs once per finished feature.
 - **D121: the coin-short packet drops its coin bar; a bar means time (PM decision, KC can override, 2026-12-10; KC
   feedback #181).** KC: "I'm concerned it'll be interpreted as a timer bar like basically all the others. Not sure if
   its really needed." Agreed: every other bar and ring is time passing; this one fills on harvests. Short of Coins is
