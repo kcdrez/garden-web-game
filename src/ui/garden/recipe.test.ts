@@ -17,7 +17,7 @@ describe('seed card (B)', () => {
     const own = s.seeds.radish > 0;
     expect(r.plant.stickers.every((st) => st.lead?.startsWith('−'))).toBe(true);
     expect(r.get.stickers.every((st) => st.lead === undefined)).toBe(true);
-    expect(r.sentence).toMatch(own ? /uses 1 of your radish seeds/ : /costs 1 coin and/);
+    expect(r.sentence).toMatch(own ? /uses 1 of your radish seeds/ : /costs 1 Coin and/);
   });
 
   it('a fruit shows its drink and pick as "Regrow −5 💧 → 🪙 47 in 15m" (S1), not free', () => {
@@ -28,7 +28,7 @@ describe('seed card (B)', () => {
       when: 'in 15m',
       note: 'Plant once, pick again and again',
     });
-    expect(r.sentence).toMatch(/ Plant once, pick again and again\. Regrow, after each pick: give it 5 water to get 47 coins in 15 minutes\./);
+    expect(r.sentence).toMatch(/ Plant once, pick again and again\. Regrow, after each pick: give it 5 Water to get 47 Coins in 15 minutes\./);
     expect(r.sentence).not.toMatch(/no extra cost/);
   });
 
@@ -46,7 +46,7 @@ describe('seed card (B)', () => {
     expect(r.needs).toHaveLength(2);
     expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙`);
     expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
-    expect(r.sentence).toMatch(/ Short: need \d+ more coins?\. Short: need \d+ more water; the Well is filling\.$/);
+    expect(r.sentence).toMatch(/ Short: need \d+ more Coins?\. Short: need \d+ more Water; the Well is filling\.$/);
   });
 
   it('once notes are open (Soil 1), the Get row shows 📖 after the honey (#119)', () => {
@@ -54,15 +54,15 @@ describe('seed card (B)', () => {
     const radish = seedRecipe(studied, PLANTS.radish, T0);
     const notes = notesValue('radish');
     expect(radish.get.stickers.at(-1)).toEqual({ kind: 'get', icon: '📖', text: `${notes}` });
-    expect(radish.sentence).toMatch(new RegExp(`Get ${PLANTS.radish.sellPrice} coins? or ${notes} notes? in `));
+    expect(radish.sentence).toMatch(new RegExp(`Get ${PLANTS.radish.sellPrice} Coins? or ${notes} Notes? in `));
     const flower = seedRecipe(studied, PLANTS.sunflower, T0);
     expect(flower.get.stickers.map((st) => st.icon)).toEqual(['🪙', '🍯', '📖']);
-    expect(flower.sentence).toMatch(/Get 6 coins, 2 honey or 1 note in /);
+    expect(flower.sentence).toMatch(/Get 6 Coins, 2 Honey or 1 Note in /);
   });
 
   it('a fresh game shows no 📖 on the Get row', () => {
     expect(seedRecipe(s, PLANTS.radish, T0).get.stickers.map((st) => st.icon)).toEqual(['🪙']);
-    expect(seedRecipe(s, PLANTS.sunflower, T0).sentence).toMatch(/Get 6 coins or 2 honey in /);
+    expect(seedRecipe(s, PLANTS.sunflower, T0).sentence).toMatch(/Get 6 Coins or 2 Honey in /);
   });
 
   it('a seed you can plant has no need lines', () => {

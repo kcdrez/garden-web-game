@@ -37,7 +37,7 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
 
   it('not owned and short on coins: the missing amount, as on the seed card', () => {
     const s = { ...newGame(T0), coins: PLANTS.pumpkin.seedPrice - 3 };
-    expect(pickSeed(s, 'pumpkin')).toEqual({ plant: '🎃 Pumpkin', detail: 'Need 3 🪙', words: 'Picked: Pumpkin, need 3 more coins.' });
+    expect(pickSeed(s, 'pumpkin')).toEqual({ plant: '🎃 Pumpkin', detail: 'Need 3 🪙', words: 'Picked: Pumpkin, need 3 more Coins.' });
   });
 
   it('an herb with no empty pot needs one', () => {

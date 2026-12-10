@@ -63,7 +63,7 @@ export function takeLineSeeds(state: GameState, index: number, now: number, pace
   const mother = s.mothers?.[index];
   if (!mother) return { ok: false, error: 'No one there' };
   const take = seedTake(s, mother, now);
-  if (!take) return { ok: false, error: 'This gift is still ripening' };
+  if (!take) return { ok: false, error: 'This gift is still growing' };
   if (take.seeds === 0) return { ok: false, error: `${mother.name}'s pouch is full` };
   const paid = take.kept ? { ...s, [take.kept.currency]: s[take.kept.currency] + take.kept.amount } : s;
   const next = { ...mother, seeds: pouchOf(mother) + take.seeds, gift: newGift(now, pace, rng) };

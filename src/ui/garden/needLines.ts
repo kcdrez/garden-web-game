@@ -9,13 +9,13 @@ import { formatDuration } from '../format';
 const nextBatch = (nextInMs: number | null, batch: number): string =>
   nextInMs === null ? 'the Well is filling' : `next +${batch} in ${formatDuration(nextInMs)}`;
 
-/** `coin` or `coins` for `n` of them. */
-const coinWord = (n: number): string => (n === 1 ? 'coin' : 'coins');
+/** `Coin` or `Coins` for `n` of them (a name, D106 R1). */
+const coinWord = (n: number): string => (n === 1 ? 'Coin' : 'Coins');
 
-/** `12 coins`, `1 coin` (screen-reader words). */
+/** `12 Coins`, `1 Coin` (screen-reader words). */
 export const coinCount = (n: number): string => `${n} ${coinWord(n)}`;
 
-/** `3 more coins`, `1 more coin` (screen-reader words). */
+/** `3 more Coins`, `1 more Coin` (screen-reader words). */
 export const moreCoins = (n: number): string => `${n} more ${coinWord(n)}`;
 
 /**
@@ -50,7 +50,7 @@ export function needWords(short: PlantShortfall): string {
     case 'coins':
       return `Short: need ${moreCoins(short.missing)}.`;
     case 'water':
-      return `Short: need ${short.missing} more water; the Well is filling.`;
+      return `Short: need ${short.missing} more Water; the Well is filling.`;
     case 'well':
       return `Short: your Well holds ${short.capacity}; make it bigger at the Well.`;
   }

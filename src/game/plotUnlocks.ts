@@ -76,6 +76,6 @@ export function unlockPlot(state: GameState, now: number, index = firstUnlockabl
   if (nextPlotHeld(s)) return { ok: false, error: HELD_BY_TUTORIAL };
   if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours' };
   if (!areaOpen(s, index)) return { ok: false, error: `Study ${researchName('soil2')} to open this part of the garden` };
-  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins' };
+  if (s.coins < next.cost) return { ok: false, error: 'Not enough Coins' };
   return guardBuild({ ...s, coins: s.coins - next.cost, plotBuild: { index, startedAt: now } }, now);
 }

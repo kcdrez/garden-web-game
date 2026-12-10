@@ -48,7 +48,7 @@ export function plantHerb(state: GameState, corner: number, plantId: PlantId, no
   if (!pot) return { ok: false, error: 'Place a pot there first' };
   if (pot.herb) return { ok: false, error: 'That pot already has an herb' };
   const info = waterFor(s.water, s.well, now, tankBatch(s));
-  if (info.amount < def.waterCost) return { ok: false, error: `Not enough water (needs ${def.waterCost})` };
+  if (info.amount < def.waterCost) return { ok: false, error: `Need ${def.waterCost} 💧` };
   if (s.seeds[plantId] < 1) {
     const bought = buySeed(s, plantId, now);
     if (!bought.ok) return bought;

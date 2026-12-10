@@ -79,7 +79,7 @@ function buildError(s: GameState, corner: number, cost: number): string | null {
   if (!cornerFree(s, corner)) return 'There is already a pot there';
   if (!cornerHasOpenPlot(s, corner)) return 'A pot needs an open plot beside it';
   if (isBuilding(s)) return SLOT_BUSY;
-  return s.coins < cost ? 'Not enough coins' : null;
+  return s.coins < cost ? 'Not enough Coins' : null;
 }
 
 /** Book the builder to make a pot at this corner (D52). Can't be undone (D16). */

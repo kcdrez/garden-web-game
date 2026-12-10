@@ -106,13 +106,14 @@ export function giftStatus(s: GameState, giver: Giver, now: number): GiftStatus 
   return { kind: 'ripe', ...giftContents(s, giver) };
 }
 
-const CURRENCY_WORDS: Record<Currency, string> = { coins: 'coins', honey: 'honey', notes: 'notes' };
+/** The currencies are names, capitalised mid-sentence too (D106 R1). */
+const CURRENCY_WORDS: Record<Currency, string> = { coins: 'Coins', honey: 'Honey', notes: 'Notes' };
 
 /**
  * A glance label for her odds while a gift ripens (proposal "Layered disclosure"). Takes the
  * rounded percentages, sorted high to low as A ≥ B ≥ C (ties in the order 🪙, 🍯, 📖); the first
  * rule that fits wins. Short, capitalised forms (friends-words shared set, the D50 mocks): `Mostly
- * honey`, `Coins and honey`, `Mixed`, `Mixed, more honey`; when the top two are nearly even (A − B ≤ 5)
+ * Honey`, `Coins and Honey`, `Mixed`, `Mixed, more Honey`; when the top two are nearly even (A − B ≤ 5)
  * it's plain `Mixed`. [PLACEHOLDER: thresholds 60 / 15 / 12 / 5 from the proposal; A − C 15 → 12 so
  * Generous flips with margin when watered (watering sim 2026-12-11, designer agreed)]
  */
@@ -121,12 +122,20 @@ export function giftLabel(percent: Record<Currency, number>): string {
   const [a, b, c] = CURRENCIES.slice().sort((x, y) => percent[y] - percent[x]);
   const [A, B, C] = [percent[a], percent[b], percent[c]];
   if (A >= 60) return `Mostly ${CURRENCY_WORDS[a]}`;
-  if (C <= 15) return `${capitalise(CURRENCY_WORDS[a])} and ${CURRENCY_WORDS[b]}`;
+  if (C <= 15) return `${CURRENCY_WORDS[a]} and ${CURRENCY_WORDS[b]}`;
   if (A - C <= 12 || A - B <= 5) return 'Mixed';
   return `Mixed, more ${CURRENCY_WORDS[a]}`;
 }
 
-const capitalise = (word: string): string => word[0].toUpperCase() + word.slice(1);
+/**
+ * The currencies a gift leans to, high to low (D113, the chip's icons): one at ≥ 60%, two when the third is
+ * ≤ 15%, else all three. Ties in the order 🪙, 🍯, 📖.
+ */
+export function giftLeaning(percent: Record<Currency, number>): Currency[] {
+  const order = CURRENCIES.slice().sort((x, y) => percent[y] - percent[x]);
+  if (percent[order[0]] >= 60) return order.slice(0, 1);
+  return percent[order[2]] <= 15 ? order.slice(0, 2) : order;
+}
 
 export interface GiftDetails {
   personality: PersonalityId;
@@ -158,6 +167,6 @@ export function giftDetails(s: GameState, giver: Giver): GiftDetails {
  */
 export function takeGift(s: GameState, giver: Giver, now: number, pace: BPlusPace, rng: Rng) {
   const status = giftStatus(s, giver, now);
-  if (status.kind !== 'ripe') return { ok: false as const, error: 'This gift is still ripening' };
+  if (status.kind !== 'ripe') return { ok: false as const, error: 'This gift is still growing' };
   return { ok: true as const, wallet: { [status.currency]: s[status.currency] + status.amount }, gift: newGift(now, pace, rng) };
 }

@@ -89,9 +89,9 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   const plot = s.plots[tile];
   if (!friendsUnlocked(s)) return { ok: false, error: 'You can keep a plant once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac' };
   if (!plot) return { ok: false, error: 'Nothing planted there' };
-  if (plot.friend) return { ok: false, error: "They're already staying" };
-  if (!canBeKept(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name.toLowerCase()} can't stay yet` };
-  if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay' };
+  if (plot.friend) return { ok: false, error: 'Already kept' };
+  if (!canBeKept(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name.toLowerCase()} can't be kept yet` };
+  if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can be kept' };
   const roll = rng ?? plotRng(plot, tile);
   const name = typed === undefined ? suggestName(s, roll) : cleanName(typed);
   if (!name) return { ok: false, error: 'They need a name' };

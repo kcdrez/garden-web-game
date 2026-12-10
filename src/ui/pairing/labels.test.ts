@@ -24,8 +24,8 @@ describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)'
 
   it('while the bee works: the state line, the switch, the gift, the spot', () => {
     expect(pairingNote('Awake', ['Pip', 'Moss'], 40_000)).toBe('Awake · a bee is pollinating Pip and Moss · 40s');
-    expect(plainText(rootedStateNote('drinking', 1, view))).toBe('Awake · a bee is pollinating Pip and Moss · 40s');
-    expect(plainText(rootedStateNote('drinking', 1, null))).toMatch(/^Awake: 1 💧\/hr/);
+    expect(plainText(rootedStateNote('drinking', 5, view)!)).toBe('Awake · a bee is pollinating Pip and Moss · 40s');
+    expect(rootedStateNote('drinking', 5, null)).toBeNull();
     expect(pollinatingText(40_000)).toBe('Pollinating · 40s');
     expect(pollenChipText(40_000)).toBe('🐝 40s');
     expect(giftPause('drinking', true)).toBe('pairing');

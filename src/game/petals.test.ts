@@ -69,11 +69,11 @@ describe('the 💧 petal', () => {
   it('tilts Eager to honey: 50/60/10 of 120 → 42/50/8, label flips, +1½ portions (D82)', () => {
     const { s, at } = friendWithWater(10);
     const before = s.plots[P]!.friend!;
-    expect(giftLabel(oddsPercent(giftOdds(before)))).toBe('Coins and honey');
+    expect(giftLabel(oddsPercent(giftOdds(before)))).toBe('Coins and Honey');
     const friend = ok(fillPetal(s, P, 'water', at)).plots[P]!.friend!;
     expect(giftOdds(friend)).toEqual({ coins: 50, honey: 60, notes: 10 });
     expect(oddsPercent(giftOdds(friend))).toEqual({ coins: 42, honey: 50, notes: 8 });
-    expect(giftLabel(oddsPercent(giftOdds(friend)))).toBe('Honey and coins');
+    expect(giftLabel(oddsPercent(giftOdds(friend)))).toBe('Honey and Coins');
     expect(giftDetails(s, friend)).toEqual({
       personality: 'eager',
       base: { coins: 50, honey: 40, notes: 10 },
@@ -138,7 +138,7 @@ describe('care turned off (D95)', () => {
     expect(ok(collectGift(s, P, at + GIFT_MS, PACE, seq(0.1))).watering).toBe('open');
   });
 
-  it('leaves the gift at its base size: 192 coins, not 233', () => {
+  it('leaves the gift at its base size: 192 Coins, not 233', () => {
     CARE.enabled = false;
     const { s, at } = withFriend('radish', 0, 0.1);
     expect(giftStatus(s, s.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 192 });

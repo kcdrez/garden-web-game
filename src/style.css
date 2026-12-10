@@ -750,8 +750,6 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .job-cost.short { color: var(--color-warning); }
 .job-none { margin: 0; padding: var(--space-5) 0; }
 .details-note { margin: 0; padding: var(--space-4) 10px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); }
-/* A rooted plant's state line (D73): two lines tall, so Drink ↔ Rest changes words and never moves the gift box. */
-.details-note.state-note { min-height: calc(2lh + 2 * var(--space-4) + 3px); }
 /* A kept plant's voice (D50): rose-edged speech bubbles under their face, the first with a tail up to it.
    Not a control: no ink outline, no lift. A new line rises in with a halo that fades over the last 400ms. */
 .voice-lines { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }
@@ -1093,13 +1091,19 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 .cup.off { background: transparent; border: 1.5px dashed var(--color-border-strong); }
 
 /* ---------- Her details: rest switch, who rests instead ---------- */
-.rest-switch { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.rest-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+/* Each half (#160 A): disc and word, and under them a fixed subline that says what it does. */
 .rest-switch button {
-  position: relative; height: var(--control-h); display: flex; align-items: center; justify-content: center; gap: 5px;
-  border: var(--border-control); box-shadow: none; font-weight: 800;
+  position: relative; height: auto; min-height: var(--control-h-primary); padding: var(--space-3);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.15;
+  border: var(--border-control); box-shadow: none;
 }
+.rest-switch .switch-head { display: inline-flex; align-items: center; gap: 5px; font-size: var(--text-md); font-weight: 800; }
+.rest-switch small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; white-space: nowrap; color: var(--color-text-muted); }
+@media (max-width: 339px) { .rest-switch small { white-space: normal; } }
 .rest-switch button.chosen { background: var(--color-awake-soft); border: var(--outline); box-shadow: var(--lift-sm); }
 .rest-switch button.chosen.rest { background: var(--color-rest-soft); color: var(--color-rest); }
+.rest-switch button.chosen.rest small { color: var(--color-rest); }
 .rest-switch button.chosen::after {
   content: '✓'; position: absolute; top: -9px; right: -7px; width: 22px; height: 22px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
@@ -1123,9 +1127,6 @@ button.sub.pollinate:disabled small { color: var(--color-disabled-text); }
 .who-rests-grid.partners button { height: auto; min-height: 96px; padding: var(--space-3) var(--space-1); }
 .who-rests-grid.partners small { line-height: 1.2; text-align: center; }
 /* ---------- 8. A pollinating plant's switch: the Resting half is disabled and says why (`Pollinating · 40s`) ---------- */
-.rest-switch:has(button:disabled) button { height: auto; min-height: var(--control-h-primary); }
-.rest-switch button:disabled { flex-direction: column; gap: 0; line-height: 1.15; }
-.rest-switch button:disabled > span { display: inline-flex; align-items: center; gap: 5px; }
 .rest-switch button:disabled small { color: var(--color-disabled-text); }
 
 /* ---------- Place rail + place panel (R2: sunken rail, paper panel) ---------- */

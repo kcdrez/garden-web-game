@@ -13,7 +13,7 @@ describe('pot words (D52)', () => {
 
   it('the ＋ corners', () => {
     expect(SET_DOWN_SPOT).toEqual({ tip: 'Set down a pot', label: 'Set down a pot here' });
-    expect(makePotSpot(150)).toEqual({ tip: 'Make a pot here · −150 🪙', label: 'Make a pot here, 150 coins, uses the builder' });
+    expect(makePotSpot(150)).toEqual({ tip: 'Make a pot here · −150 🪙', label: 'Make a pot here, 150 Coins, uses the builder' });
   });
 
   it('a pot being made', () => {
@@ -52,7 +52,7 @@ describe("a pot's details and its name (#101)", () => {
   });
 
   it('dig up says what comes back', () => {
-    expect(potDigUpSub(true)).toBe('The seed comes back, not the water');
+    expect(potDigUpSub(true)).toBe('The seed comes back, not the Water');
     expect(potDigUpSub(false)).toBe('Frees the pot · nothing comes back');
   });
 });

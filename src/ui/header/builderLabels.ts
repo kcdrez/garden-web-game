@@ -21,7 +21,7 @@ export type BuilderWords = { title: string; sub: string; short: string; label: s
 /** What the chip says for this job, and the sentence a screen reader hears instead. */
 export function builderWords(job: BuilderJob): BuilderWords {
   if (job.kind === 'free') {
-    return { title: 'Builder free', sub: 'See what to build', short: 'Free', label: 'Builder free. See what to build.' };
+    return { title: 'Builder free', sub: 'What should I build?', short: 'Free', label: 'Builder free. What should I build?' };
   }
   const title = BUSY_TITLE[job.kind];
   const time = formatDuration(job.remainingMs);
@@ -37,7 +37,7 @@ const JOB: Record<BuildJob['kind'], { link: string; spoken: string }> = {
 };
 
 /** The row's muted "what" for jobs whose words don't change. */
-const WHAT: Record<Exclude<BuildJob['kind'], 'well'>, string> = { hive: 'Bees make 🍯', plot: 'Room for one more plant', pot: 'A home for an herb' };
+const WHAT: Record<Exclude<BuildJob['kind'], 'well'>, string> = { hive: 'Bees make 🍯 Honey', plot: 'One more plot to plant', pot: 'A home for an herb' };
 
 /** The row's muted "what": the well's next size, or what the hive, a plot or a pot gives you. */
 const jobWhat = (job: BuildJob): string => (job.kind === 'well' ? `→ ${job.capacity} 💧` : WHAT[job.kind]);

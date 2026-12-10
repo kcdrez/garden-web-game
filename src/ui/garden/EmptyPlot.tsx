@@ -18,7 +18,7 @@ export function EmptyPlot({ s, now, ui, actions, index, t }: ViewProps & { index
   return (
     <button className={`plot empty${t}`} data-action="plant" data-plot={index} aria-label={emptyPlotLabel(def, chivesWater)}
       onClick={(e) => actions.plant(index, e.currentTarget)}>
-      {chives && <HelperMark>{[<HerbBadge key="chives" herb={chives.herb} tip="less water" />]}</HelperMark>}
+      {chives && <HelperMark>{[<HerbBadge key="chives" herb={chives.herb} tip="less Water" />]}</HelperMark>}
       {tag && <span className="plot-icon ghost" aria-hidden="true">{def.emoji}</span>}
       {tag && <span className="tag">{tag}</span>}
     </button>

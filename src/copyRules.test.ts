@@ -1,5 +1,6 @@
 // Guard for the copy rules (style guide §4a): an error or toast never ends with a full stop or says `!`,
-// and starts with a capital when it starts with a word. A cheap scan of the source, not a parser: it reads
+// and starts with a capital when it starts with a word. And the glossary (D106, D107): no word it retired,
+// and the currencies and Water are names after a number. A cheap scan of the source, not a parser: it reads
 // one-line string literals after `error:`, `return`, `?` or `:` in the rules, and the first argument of `say(`.
 
 import { describe, expect, it } from 'vitest';
@@ -30,6 +31,27 @@ function copyBreak(text: string): string | null {
 
 const breaks = (texts: string[]): string[] => texts.filter((t) => copyBreak(t) !== null);
 
+/** Every source the player reads: the rules, the UI, and the plants' and gardener's words (R1 is spelling, not voice). */
+const CONTENT = import.meta.glob<string>(['./game/content.ts', './game/voice.ts'], { query: '?raw', import: 'default', eager: true });
+const ALL_TEXT = messages({ ...RULES, ...UI, ...CONTENT }, new RegExp(LITERAL, 'g'))
+  // Class names (`gift-chip ripening`, `cup${…}`) aren't words the player reads.
+  .filter((t) => !/\b[a-z]+-[a-z]+\b/.test(t) && t.replace(/\$\{[^}]*\}/g, '').includes(' '));
+
+/** Words the glossary retired (D106 R1, R2, R5; D107), and what to say instead. */
+const RETIRED: [RegExp, string][] = [
+  [/\bcups?\b/, 'the Well has water for N awake'],
+  [/put down roots|grown roots/i, 'Move to the Meadow'],
+  [/\bcrops?\b/, 'plant or harvest'],
+  [/\bripen(s|ing)\b/, 'a gift grows'],
+  [/(\d|\}|more|enough|of) (coins?|honey|notes?|water)\b/, 'Coins, Honey, Notes, Water are names'],
+];
+
+/** Which retired word a text uses, or null. */
+function glossaryMiss(text: string): string | null {
+  const hit = RETIRED.find(([pattern]) => pattern.test(text));
+  return hit ? `${text} → ${hit[1]}` : null;
+}
+
 describe('copy rules for errors and toasts (§4a)', () => {
   it('finds the rule messages it guards', () => {
     expect(messages(RULES, RULE_MESSAGE)).toContain('The Hive is full');
@@ -44,10 +66,25 @@ describe('copy rules for errors and toasts (§4a)', () => {
     expect(breaks(messages(UI, SAID))).toEqual([]);
   });
 
+  it('no player-facing string uses a word the glossary retired (D106, D107)', () => {
+    expect(ALL_TEXT.length).toBeGreaterThan(300);
+    expect(ALL_TEXT.map(glossaryMiss).filter(Boolean)).toEqual([]);
+  });
+
+  it('the glossary guard catches the old words', () => {
+    expect(glossaryMiss('All 5 cups are taken')).not.toBeNull();
+    expect(glossaryMiss('🌳 Put down roots')).not.toBeNull();
+    expect(glossaryMiss('Each crop needs some')).not.toBeNull();
+    expect(glossaryMiss('This gift is still ripening')).not.toBeNull();
+    expect(glossaryMiss('need 3 more coins')).not.toBeNull();
+    expect(glossaryMiss('Not enough honey')).not.toBeNull();
+    expect(glossaryMiss('need 3 more Coins')).toBeNull();
+  });
+
   it('catches a drifting string', () => {
-    expect(copyBreak('Not enough coins.')).not.toBeNull();
+    expect(copyBreak('Not enough Coins.')).not.toBeNull();
     expect(copyBreak('Keep it!')).not.toBeNull();
     expect(copyBreak('not enough coins')).not.toBeNull();
-    expect(copyBreak('Not enough coins')).toBeNull();
+    expect(copyBreak('Not enough Coins')).toBeNull();
   });
 });

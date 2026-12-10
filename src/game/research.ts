@@ -75,8 +75,8 @@ export function startResearch(state: GameState, id: ResearchId, now: number): Re
     const missing = def.after.filter((a) => !hasResearched(s, a)).map(researchName);
     return { ok: false, error: `Study ${missing.join(' and ')} first` };
   }
-  if (s.honey < def.cost) return { ok: false, error: 'Not enough honey' };
-  if (s.notes < def.notes) return { ok: false, error: 'Not enough notes' };
+  if (s.honey < def.cost) return { ok: false, error: 'Not enough Honey' };
+  if (s.notes < def.notes) return { ok: false, error: 'Not enough Notes' };
   const research = { ...s.research, current: { id, startedAt: now } };
   return { ok: true, state: { ...s, honey: s.honey - def.cost, notes: s.notes - def.notes, research } };
 }

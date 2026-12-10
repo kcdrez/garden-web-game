@@ -59,9 +59,9 @@ export function buySeed(state: GameState, plantId: PlantId, now: number): Result
   if (!seedUnlocked(s, plantId)) return { ok: false, error: lockedSeedError(plantId) };
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {
-    return { ok: false, error: `${def.name} needs ${def.waterCost} water; your Well only holds ${capacity}` };
+    return { ok: false, error: `${def.name} needs ${def.waterCost} 💧; your Well holds ${capacity}` };
   }
-  if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough coins' };
+  if (s.coins < def.seedPrice) return { ok: false, error: 'Not enough Coins' };
   return {
     ok: true,
     state: { ...s, coins: s.coins - def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] + 1 } },

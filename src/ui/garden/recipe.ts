@@ -63,7 +63,7 @@ const everyText = (ms: number) => `every ${formatDuration(ms)}`;
 function seedPart(def: PlantDef, owned: number, coinsShort: boolean): { sticker: Sticker; words: string } {
   if (owned > 0) return { sticker: { kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text: 'your seed' }, words: `uses 1 of your ${def.name.toLowerCase()} seeds` };
   const kind = coinsShort ? 'short' : 'cost';
-  return { sticker: { kind, icon: '🪙', lead: `${MINUS}${def.seedPrice}` }, words: `costs ${plural(def.seedPrice, 'coin')}` };
+  return { sticker: { kind, icon: '🪙', lead: `${MINUS}${def.seedPrice}` }, words: `costs ${plural(def.seedPrice, 'Coin')}` };
 }
 
 /** Its water; dashed warning when you're short or the well can't hold it (the need line says which, D36). */
@@ -72,9 +72,9 @@ function waterPart(def: PlantDef, have: number, capacity: number): { sticker: St
   const base = { icon: '💧', lead: `${MINUS}${cost}` };
   // Short: the dashed chip alone (the water pill shows what you have; KC 2026-12-10). A well too
   // small is said once, by its need line.
-  if (cost > capacity) return { sticker: { ...base, kind: 'short' }, words: `${cost} water` };
-  if (cost > have) return { sticker: { ...base, kind: 'short' }, words: `${cost} water; you have ${have}` };
-  return { sticker: { ...base, kind: 'cost' }, words: `${cost} water` };
+  if (cost > capacity) return { sticker: { ...base, kind: 'short' }, words: `${cost} Water` };
+  if (cost > have) return { sticker: { ...base, kind: 'short' }, words: `${cost} Water; you have ${have}` };
+  return { sticker: { ...base, kind: 'cost' }, words: `${cost} Water` };
 }
 
 /** What it's short of (D36): the visible need lines and the words they add to the sentence. */
@@ -99,7 +99,7 @@ function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words:
   return { sticker: own(def.emoji, `${line.name}'s seed`), words: `uses 1 of ${line.name}'s seeds` };
 }
 
-/** "4 coins, 2 honey or 3 notes": commas, and "or" before the last. */
+/** "4 Coins, 2 Honey or 3 Notes": commas, and "or" before the last. */
 const orList = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`);
 
 /** What comes back and when; a line's personality tags the number it boosts (`🪙 21 · Generous`, `in 2m 33s · Eager`). Notes once open (#119). */
@@ -109,14 +109,14 @@ function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
   const p = personality ? PERSONALITIES[personality] : undefined;
   const tag = (boosts: number | undefined) => (p && boosts !== undefined ? ` · ${p.name}` : '');
   const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}${tag(p?.bonus.value)}` }];
-  const gains = [plural(coins, 'coin')];
+  const gains = [plural(coins, 'Coin')];
   if (isFlower(def.id) && def.honey) {
     stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
-    gains.push(`${def.honey} honey`);
+    gains.push(`${def.honey} Honey`);
   }
   if (notes) {
     stickers.push({ kind: 'get', icon: '📖', text: `${notesValue(def.id)}` });
-    gains.push(plural(notesValue(def.id), 'note'));
+    gains.push(plural(notesValue(def.id), 'Note'));
   }
   // Herbs pick again for no more water: say "free" (KC, 2026-12-10). A fruit's repick has its own "Regrow" row (S1, #113).
   const free = def.regrowMs && !def.drinkWater;
@@ -133,7 +133,7 @@ function againPart(def: PlantDef): { row: RecipeRow & { note: string }; words: s
     { kind: 'cost', icon: '💧', lead: `${MINUS}${def.drinkWater}` },
     { kind: 'get', icon: '🪙', text: `${def.sellPrice}` },
   ];
-  const words = ` ${REGROW_NOTE}. Regrow, after each pick: give it ${def.drinkWater} water to get ${plural(def.sellPrice, 'coin')} in ${spokenDuration(def.regrowMs)}.`;
+  const words = ` ${REGROW_NOTE}. Regrow, after each pick: give it ${def.drinkWater} Water to get ${plural(def.sellPrice, 'Coin')} in ${spokenDuration(def.regrowMs)}.`;
   return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}`, note: REGROW_NOTE }, words };
 }
 

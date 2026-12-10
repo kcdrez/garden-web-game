@@ -14,8 +14,8 @@ export function formatDuration(ms: number): string {
 export function herbText(def: PlantDef): string {
   const h = def.helps ?? {};
   if (h.faster) return `nearby plots grow ${h.faster}× faster`;
-  if (h.water) return `planting nearby takes ${h.water === 0.5 ? 'half' : `${h.water}×`} the water`;
-  if (h.honey) return `nearby flowers give ${h.honey}× honey`;
+  if (h.water) return `planting nearby takes ${h.water === 0.5 ? 'half' : `${h.water}×`} the Water`;
+  if (h.honey) return `nearby flowers give ${h.honey}× Honey`;
   return '';
 }
 

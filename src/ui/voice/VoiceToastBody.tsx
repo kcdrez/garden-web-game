@@ -4,7 +4,7 @@ import { IconText } from '../common/IconText';
 
 /**
  * The voice toast's body (D50, putting down roots): their face in a rose circle, their line, and
- * the plain words under it. Screen readers hear one sentence: "Pip says: … Pip put down roots in the meadow."
+ * the plain words under it. Screen readers hear one sentence: "Pip says: … Pip moved to the Meadow."
  */
 export const VoiceToastBody = ({ text, voice }: { text: string; voice: ToastVoice }) => (
   <>

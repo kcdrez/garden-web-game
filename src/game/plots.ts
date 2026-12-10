@@ -74,9 +74,9 @@ export function sow(s: GameState, plotIndex: number, plot: Plot, now: number): R
   const info = waterFor(s.water, s.well, now, tankBatch(s));
   const water = waterCostAt(s, plotIndex, plot.plant, now);
   if (water > info.capacity) {
-    return { ok: false, error: `${def.name} needs ${water} water; your Well only holds ${info.capacity}` };
+    return { ok: false, error: `${def.name} needs ${water} 💧; your Well holds ${info.capacity}` };
   }
-  if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water})` };
+  if (info.amount < water) return { ok: false, error: `Need ${water} 💧` };
   const plots = s.plots.slice();
   plots[plotIndex] = plot;
   return { ok: true, state: { ...s, water: rebaseWater(info, now, info.amount - water), plots } };
@@ -104,7 +104,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const s = settle(state, now);
   const plot = s.plots[plotIndex];
   if (!plot) return { ok: false, error: 'Nothing planted there' };
-  if (plot.friend) return { ok: false, error: "They're staying here" };
+  if (plot.friend) return { ok: false, error: 'Kept plants stay' };
   const ready = tileStatus(s, plotIndex, now).kind === 'ready';
   const fruit = PLANTS[plot.plant].kind === 'fruit';
   if (ready && !fruit) return { ok: false, error: "It's ready: harvest it instead" };
@@ -115,6 +115,6 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   plots[plotIndex] = null;
   const emptied = { ...s, plots };
   const after = seedBack ? returnSeed(emptied, plot) : emptied;
-  if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you earn coins for seeds" };
+  if (isStuck(after, now)) return { ok: false, error: "Leave it: it's how you earn Coins for seeds" };
   return { ok: true, state: after };
 }

@@ -31,7 +31,7 @@ describe('the tap: her gift or seeds of her line', () => {
   });
 
   it('is refused while her gift ripens', () => {
-    expect(takeLineSeeds(garden(), 0, RIPE - 1, PACE)).toEqual({ ok: false, error: 'This gift is still ripening' });
+    expect(takeLineSeeds(garden(), 0, RIPE - 1, PACE)).toEqual({ ok: false, error: 'This gift is still growing' });
     expect(takeLineSeeds(garden(), 1, RIPE, PACE)).toEqual({ ok: false, error: 'No one there' });
   });
 

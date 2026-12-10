@@ -21,12 +21,12 @@ describe('a chapter button says why it can’t start (D58)', () => {
 
   it('short on honey: how much more, honey first', () => {
     expect(def.cost).toBeGreaterThan(2);
-    expect(studyShortWords(withPurse(2, 0), def)).toEqual({ sub: `Need ${def.cost - 2} more 🍯`, spoken: `need ${def.cost - 2} more honey` });
+    expect(studyShortWords(withPurse(2, 0), def)).toEqual({ sub: `Need ${def.cost - 2} more 🍯`, spoken: `need ${def.cost - 2} more Honey` });
   });
 
-  it('enough honey, short on notes: how many more notes', () => {
+  it('enough honey, short on notes: how many more Notes', () => {
     expect(def.notes).toBeGreaterThan(1);
-    expect(studyShortWords(withPurse(def.cost, def.notes - 1), def)).toEqual({ sub: 'Need 1 more 📖', spoken: 'need 1 more note' });
+    expect(studyShortWords(withPurse(def.cost, def.notes - 1), def)).toEqual({ sub: 'Need 1 more 📖', spoken: 'need 1 more Note' });
   });
 
   it('nothing when you have both', () => {
@@ -41,7 +41,7 @@ describe('the Almanac’s honey line (D58)', () => {
 
   it('links the Hive while no open chapter is affordable', () => {
     const line = hint(opened([], 0))!;
-    expect(plainText(line)).toBe('Chapters cost 🍯 honey from the 🐝 Hive.');
+    expect(plainText(line)).toBe('Chapters cost 🍯 Honey from the 🐝 Hive.');
     expect(line.link).toEqual({ to: 'place', place: 'bees' });
   });
 
@@ -56,10 +56,10 @@ describe('the Almanac’s honey line (D58)', () => {
 
 describe('the built Hive’s line (#107)', () => {
   it('says what bees do and how to give them flowers, linking the flowers once seen', () => {
-    expect(plainText(hiveBuiltText(fresh))).toBe('Bees turn flowers into 🍯: when you harvest one, choose Hive.');
+    expect(plainText(hiveBuiltText(fresh))).toBe('Bees turn flowers into 🍯 Honey: when you harvest one, choose Hive.');
     expect(hiveBuiltText(fresh).link).toBeUndefined();
     const seen = { ...fresh, seedsSeen: [...fresh.seedsSeen, 'sunflower' as const] };
     expect(hiveBuiltText(seen).link).toEqual({ to: 'kind', kind: 'flower' });
-    expect(plainText(hiveBuiltText(seen))).toBe('Bees turn flowers into 🍯: when you harvest one, choose Hive.');
+    expect(plainText(hiveBuiltText(seen))).toBe('Bees turn flowers into 🍯 Honey: when you harvest one, choose Hive.');
   });
 });

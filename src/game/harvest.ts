@@ -31,7 +31,7 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
 function takeHarvest(s: GameState, plotIndex: number, now: number, use: HarvestUse): Result {
   const status = tileStatus(s, plotIndex, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there' };
-  if (s.plots[plotIndex]!.friend) return { ok: false, error: "They're staying here" };
+  if (s.plots[plotIndex]!.friend) return { ok: false, error: 'Kept plants stay' };
   const picked = pickPlot(s, plotIndex, status.plant, now);
   if (use === 'sell') return { ok: true, state: { ...picked, coins: picked.coins + plotSellValue(s.plots[plotIndex]!) } };
   if (use === 'notes') return toNotes(picked, status.plant, now);

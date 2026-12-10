@@ -10,7 +10,7 @@ type CurrencyItemProps = { currency: Currency; amount: number; pulse: number | n
  */
 export const CurrencyItem = ({ currency, amount, pulse, onTap }: CurrencyItemProps) => (
   <button key={pulse ?? 'rest'} className={`res${pulse ? ' pulse' : ''}`} data-action="currency" data-currency={currency}
-    aria-label={`${amount} ${CURRENCY_WORD[currency].toLowerCase()}`} onClick={(e) => onTap(e.currentTarget)}>
+    aria-label={`${amount} ${CURRENCY_WORD[currency]}`} onClick={(e) => onTap(e.currentTarget)}>
     <span className="res-icon" aria-hidden="true">{CURRENCY_EMOJI[currency]}</span>
     <span className="res-num">{amount}</span>
     <small className="res-word">{CURRENCY_WORD[currency]}</small>

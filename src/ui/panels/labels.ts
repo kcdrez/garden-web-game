@@ -40,13 +40,13 @@ export function canStudy(s: GameState, def: ResearchDef, status: ResearchItemSta
 
 /**
  * Why an open level's button can't start for lack of honey or notes (D58), honey first:
- * `Need 12 more 🍯` and what a screen reader hears (`need 12 more honey`); null when you have both.
+ * `Need 12 more 🍯` and what a screen reader hears (`need 12 more Honey`); null when you have both.
  */
 export function studyShortWords(s: GameState, def: ResearchDef): { sub: string; spoken: string } | null {
-  if (s.honey < def.cost) return { sub: `Need ${def.cost - s.honey} more 🍯`, spoken: `need ${def.cost - s.honey} more honey` };
+  if (s.honey < def.cost) return { sub: `Need ${def.cost - s.honey} more 🍯`, spoken: `need ${def.cost - s.honey} more Honey` };
   if (s.notes < def.notes) {
     const n = def.notes - s.notes;
-    return { sub: `Need ${n} more 📖`, spoken: `need ${n} more note${n === 1 ? '' : 's'}` };
+    return { sub: `Need ${n} more 📖`, spoken: `need ${n} more Note${n === 1 ? '' : 's'}` };
   }
   return null;
 }
@@ -55,16 +55,16 @@ export function studyShortWords(s: GameState, def: ResearchDef): { sub: string; 
 export function honeyHint(s: GameState, research: ResearchView): LinkedText | null {
   const open = research.items.filter((i) => i.status === 'available').map((i) => RESEARCH[i.id]);
   if (!open.length || open.some((def) => canAfford(s, def))) return null;
-  return withPlaceLink('Chapters cost 🍯 honey from the ', 'bees', '.');
+  return withPlaceLink('Chapters cost 🍯 Honey from the ', 'bees', '.');
 }
 
-/** The Hive before it's built: `Bees turn [flowers] into 🍯 · 10m`, "flowers" linking the Flowers seeds once there are some (D40, #64). */
+/** The Hive before it's built: `Bees turn [flowers] into 🍯 Honey · 10m`, "flowers" linking the Flowers seeds once there are some (D40, #64). */
 export const hiveNoteText = (s: GameState, buildMs: number): LinkedText =>
-  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ` into 🍯 · ${formatDuration(buildMs)}`);
+  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ` into 🍯 Honey · ${formatDuration(buildMs)}`);
 
-/** The built Hive's line under its slots (#107): `Bees turn [flowers] into 🍯: when you harvest one, choose Hive.` */
+/** The built Hive's line under its slots (#107): `Bees turn [flowers] into 🍯 Honey: when you harvest one, choose Hive.` */
 export const hiveBuiltText = (s: GameState): LinkedText =>
-  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ' into 🍯: when you harvest one, choose Hive.');
+  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ' into 🍯 Honey: when you harvest one, choose Hive.');
 
 /** What screen readers hear when the first bloom opens the Hive (D65): `A bee found your sunflower. The Hive can be built now.` */
 export const HIVE_OPEN_NEWS = `A bee found your ${PLANTS[HIVE.opensWithBloom].name.toLowerCase()}. The Hive can be built now.`;

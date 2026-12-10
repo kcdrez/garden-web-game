@@ -105,6 +105,6 @@ export function upgradeWell(state: GameState, now: number): Result {
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   const next = WELL_LEVELS[s.well.level + 1];
   if (!next) return { ok: false, error: 'The Well is fully upgraded' };
-  if (s.coins < next.cost) return { ok: false, error: 'Not enough coins' };
+  if (s.coins < next.cost) return { ok: false, error: 'Not enough Coins' };
   return guardBuild({ ...s, coins: s.coins - next.cost, well: { ...s.well, upgradeStartedAt: now } }, now);
 }

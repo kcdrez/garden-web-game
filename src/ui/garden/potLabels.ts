@@ -18,7 +18,7 @@ export const SET_DOWN_SPOT: SpotWords = { tip: 'Set down a pot', label: 'Set dow
 /** A ＋ corner with no pot waiting: it opens Make a pot here, at this price. */
 export const makePotSpot = (cost: number): SpotWords => ({
   tip: `Make a pot here · −${cost} 🪙`,
-  label: `Make a pot here, ${cost} coins, uses the builder`,
+  label: `Make a pot here, ${cost} Coins, uses the builder`,
 });
 
 /** A ＋ corner's build details head (#94): the thing, not the verb; the builder's row says the same (D60). */

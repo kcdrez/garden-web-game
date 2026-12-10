@@ -27,7 +27,7 @@ describe('links in plain text (D40)', () => {
   it('the Hive note links "flowers" when it can, and reads the same either way (#64)', () => {
     expect(hiveNoteText(fresh, 600_000).link).toBeUndefined();
     expect(hiveNoteText(withFlowers, 600_000).link).toEqual({ to: 'kind', kind: 'flower' });
-    expect(plainText(hiveNoteText(fresh, 600_000))).toBe('Bees turn flowers into 🍯 · 10m');
-    expect(plainText(hiveNoteText(withFlowers, 600_000))).toBe('Bees turn flowers into 🍯 · 10m');
+    expect(plainText(hiveNoteText(fresh, 600_000))).toBe('Bees turn flowers into 🍯 Honey · 10m');
+    expect(plainText(hiveNoteText(withFlowers, 600_000))).toBe('Bees turn flowers into 🍯 Honey · 10m');
   });
 });

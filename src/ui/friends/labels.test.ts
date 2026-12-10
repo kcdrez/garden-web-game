@@ -6,15 +6,15 @@ import { careEffectText, giftSizeText, graduateSubline, nextStageRow, nextStepTe
 describe('the Care box (P2, D50)', () => {
   it('says what watering does, before and after', () => {
     expect(careEffectText(false)).toBe('Their next gift: bigger and sweeter (more 🍯).');
-    expect(careEffectText(true)).toBe('Until their gift ripens: bigger, more 🍯.');
+    expect(careEffectText(true)).toBe('Until their gift is ripe: bigger, more 🍯.');
   });
 
   it('the Water button costs 6 💧 (D82) and is read with their name', () => {
-    expect(waterButtonWords('Pip', null)).toEqual({ text: 'Water · 6 💧', label: 'Water Pip, costs 6 water' });
+    expect(waterButtonWords('Pip', null)).toEqual({ text: 'Water · 6 💧', label: 'Water Pip, costs 6 Water' });
   });
 
   it('a blocked button says why, in words', () => {
-    expect(waterButtonWords('Pip', 'Need 6 💧')).toEqual({ text: 'Need 6 💧', label: 'Water Pip: need 6 water' });
+    expect(waterButtonWords('Pip', 'Need 6 💧')).toEqual({ text: 'Need 6 💧', label: 'Water Pip: need 6 Water' });
     expect(waterButtonWords('Pip', 'Collect their gift first').label).toBe('Water Pip: collect their gift first');
   });
 
@@ -34,17 +34,17 @@ describe('a kept plant’s stage row (W1: Young → Grown → Rooted)', () => {
   });
 });
 
-describe('putting down roots (W1)', () => {
-  it('says "the meadow", never "friend"', () => {
-    expect(graduateSubline(null)).toBe('To the Meadow');
-    expect(graduateSubline({ drinking: 5, total: 8 } as WellMothers)).toBe('To the Meadow · 5 of 8 awake');
+describe('moving to the Meadow (W1, D107)', () => {
+  it('says how many are awake there, or what it frees; never "friend"', () => {
+    expect(graduateSubline(null)).toBe('This plot frees up');
+    expect(graduateSubline({ drinking: 5, total: 8 } as WellMothers)).toBe('5 of 8 awake there');
     expect(plainText(nextStepText('Pip'))).not.toMatch(/friend/i);
   });
 
   it('Next step links the Meadow (D56)', () => {
     const text = nextStepText('Pip');
     expect(text.link).toEqual({ to: 'place', place: 'mothers' });
-    expect(plainText(text)).toBe("Pip can move to the 🌳 Meadow. They keep giving gifts there while they're awake, and this plot frees up.");
+    expect(plainText(text)).toBe("Pip can move to the 🌳 Meadow. There they bring gifts while they're awake, and this plot frees up.");
   });
 });
 

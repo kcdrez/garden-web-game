@@ -4,7 +4,7 @@ import { builderWords, jobWords } from './builderLabels';
 describe('the builder chip words (#44)', () => {
   it('says the builder is free', () => {
     expect(builderWords({ kind: 'free' })).toEqual({
-      title: 'Builder free', sub: 'See what to build', short: 'Free', label: 'Builder free. See what to build.',
+      title: 'Builder free', sub: 'What should I build?', short: 'Free', label: 'Builder free. What should I build?',
     });
   });
 
@@ -26,24 +26,24 @@ describe('"What to build" rows (D45)', () => {
 
   it('show the link, what it does, and the cost with its time', () => {
     expect(jobWords(well, 100)).toEqual({
-      link: '🪣 Well', what: '→ 240 💧', right: '−60 🪙 · 40m', short: false, label: 'Go to Well, make it bigger, 60 coins, 40 minutes',
+      link: '🪣 Well', what: '→ 240 💧', right: '−60 🪙 · 40m', short: false, label: 'Go to Well, make it bigger, 60 Coins, 40 minutes',
     });
     expect(jobWords({ kind: 'plot', cost: 40, buildMs: 10 * 60_000, index: 3 }, 40)).toMatchObject({
-      what: 'Room for one more plant', label: 'Go to the next plot to clear, 40 coins, 10 minutes',
+      what: 'One more plot to plant', label: 'Go to the next plot to clear, 40 Coins, 10 minutes',
     });
   });
 
-  it('a pot (D52): link, what, cost and time, or how many more coins', () => {
+  it('a pot (D52): link, what, cost and time, or how many more Coins', () => {
     const pot = { kind: 'pot', cost: 150, buildMs: 5 * 60_000, corner: 6 } as const;
     expect(jobWords(pot, 200)).toEqual({
       link: '🪴 A pot', what: 'A home for an herb', right: '−150 🪙 · 5m', short: false,
-      label: 'Go to a free corner, make a pot, 150 coins, 5 minutes',
+      label: 'Go to a free corner, make a pot, 150 Coins, 5 minutes',
     });
-    expect(jobWords(pot, 112)).toMatchObject({ right: 'Need 38 more 🪙', short: true, label: 'Go to a free corner, make a pot, need 38 more coins' });
+    expect(jobWords(pot, 112)).toMatchObject({ right: 'Need 38 more 🪙', short: true, label: 'Go to a free corner, make a pot, need 38 more Coins' });
   });
 
-  it('say how many more coins when you are short', () => {
+  it('say how many more Coins when you are short', () => {
     const hive = jobWords({ kind: 'hive', cost: 120, buildMs: 10 * 60_000 }, 48);
-    expect(hive).toMatchObject({ link: '🐝 Hive', what: 'Bees make 🍯', right: 'Need 72 more 🪙', short: true, label: 'Go to Hive, need 72 more coins' });
+    expect(hive).toMatchObject({ link: '🐝 Hive', what: 'Bees make 🍯 Honey', right: 'Need 72 more 🪙', short: true, label: 'Go to Hive, need 72 more Coins' });
   });
 });

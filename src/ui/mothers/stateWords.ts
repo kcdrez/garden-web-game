@@ -11,5 +11,5 @@ export const STATE_WORD: Record<MotherState, string> = { drinking: 'Awake', napp
 /** A Meadow spot's state mid-sentence in its screen-reader label: `awake`, `napping`, `resting` (the spot shows STATE_WORD, #135). */
 export const spotWord = (state: MotherState): string => STATE_WORD[state].toLowerCase();
 
-/** `5 of 8 awake` (the rail, the cups, put down roots). */
+/** `5 of 8 awake` (the rail, the awake drops, Move to the Meadow). */
 export const awakeCountText = (awake: number, total: number): string => `${awake} of ${total} awake`;

@@ -8,7 +8,7 @@ import { T0, ok, pastTutorial, rich, withSeed } from './testing';
 const tooBigBuyable = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity && p.unlock === 'start');
 
 describe('seeds', () => {
-  it('sells radish seeds for 1 coin', () => {
+  it('sells radish seeds for 1 Coin', () => {
     expect(PLANTS.radish.seedPrice).toBe(1);
     const bought = ok(buySeed(newGame(T0), 'radish', T0));
     expect(bought.seeds.radish).toBe(1);

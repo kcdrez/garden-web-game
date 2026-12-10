@@ -12,8 +12,8 @@ export type BuildButtonWords = { sub: string; spoken: string; canStart: boolean 
 /** A build's price and time, minus first (§4a): `−60 🪙 · 2m` (the button and the builder's rows say it the same way). */
 export const costAndTime = (cost: number, buildMs: number): string => `−${cost} 🪙 · ${formatDuration(buildMs)}`;
 
-/** The same, read out: `60 coins, 2 minutes`. */
-export const spokenCostAndTime = (cost: number, buildMs: number): string => `${cost} coins, ${spokenDuration(buildMs)}`;
+/** The same, read out: `60 Coins, 2 minutes`. */
+export const spokenCostAndTime = (cost: number, buildMs: number): string => `${cost} Coins, ${spokenDuration(buildMs)}`;
 
 /**
  * Short of coins wins (you can act on it; busy resolves itself): `Need 88 more 🪙`; then
@@ -24,7 +24,7 @@ export function buildButtonWords(short: number, busyMs: number | null, cost: num
   if (short > 0) return { sub: `Need ${short} more 🪙`, spoken: `need ${moreCoins(short)}`, canStart: false };
   if (busyMs !== null) return { sub: `Builder busy · ${formatDuration(busyMs)}`, spoken: `builder busy, ${spokenDuration(busyMs)}`, canStart: false };
   if (buildMs !== undefined) return { sub: costAndTime(cost, buildMs), spoken: spokenCostAndTime(cost, buildMs), canStart: true };
-  return { sub: `−${cost} 🪙`, spoken: `−${cost} coins`, canStart: true };
+  return { sub: `−${cost} 🪙`, spoken: `−${cost} Coins`, canStart: true };
 }
 
 /** The button's words for this game: how many coins short, and how long the builder is busy. */
@@ -32,7 +32,7 @@ export const buildWordsFor = (s: GameState, now: number, cost: number, buildMs?:
   buildButtonWords(Math.max(0, cost - s.coins), builderFreeInMs(s, now), cost, buildMs);
 
 /** A build that isn't open yet (the Hive after the tutorial, D65): its price shown, the button disabled; the lock line says why. */
-export const lockedBuildWords = (cost: number): BuildButtonWords => ({ sub: `−${cost} 🪙`, spoken: `${cost} coins. Locked.`, canStart: false });
+export const lockedBuildWords = (cost: number): BuildButtonWords => ({ sub: `−${cost} 🪙`, spoken: `${cost} Coins. Locked.`, canStart: false });
 
 /** The "not yet" job box in a build's details (#94): `Costs 80 🪙 · 30m` (§4a: "Costs" for a price in a details box). */
 export const jobBoxText = (cost: number, buildMs: number): string => `Costs ${cost} 🪙 · ${formatDuration(buildMs)}`;

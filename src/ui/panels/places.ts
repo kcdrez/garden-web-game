@@ -23,7 +23,7 @@ import type { SeedsPick } from './seedsStatus';
  * `seedling`: an unmet seedling waits in the Meadow's clearing; its chip wins over ripe gifts (hatch spec §3).
  */
 export type PlaceInfo = {
-  id: Place; name: string; emoji: string; title?: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick; seedling?: boolean;
+  id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick; seedling?: boolean;
 };
 
 /** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */
@@ -47,7 +47,7 @@ function hiveLine(hive: HiveStatus): string {
     case 'building':
       return `Building · ${formatDuration(hive.remainingMs)}`;
     case 'built':
-      return hive.nextHoneyInMs === null ? 'Send flowers' : `Honey in ${formatDuration(hive.nextHoneyInMs)}`;
+      return hive.nextHoneyInMs === null ? 'No flowers yet' : `Honey in ${formatDuration(hive.nextHoneyInMs)}`;
   }
 }
 
@@ -95,7 +95,7 @@ export const shownPlace = (places: PlaceInfo[], chosen: Place): PlaceInfo => pla
  * flower whose bloom opens it (its seed in the tray once it's there, D40, D65); the Meadow says what it is and what opens it, no link (D68).
  */
 export function lockedPlaceHint(place: Place, s: GameState): LinkedText {
-  if (place === 'mothers') return { before: "A home for plants you keep, once they've grown roots." };
+  if (place === 'mothers') return { before: "A home for plants you keep, once they're ready to move." };
   if (place === 'research') return withPlaceLink('Opens when your ', 'bees', ' is built.');
   return linkIfThere(s, 'Opens when your first ', { to: 'seed', plant: HIVE.opensWithBloom, lower: true }, ' blooms.');
 }

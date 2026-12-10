@@ -12,19 +12,31 @@ import type { GiftPause } from '../gifts/labels';
 import { pairingNote } from '../pairing/labels';
 import type { PairingView } from '../pairing/pairingView';
 
-/** What napping or resting means; napping links the Well, since a bigger one wakes them (#51). */
-const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
-  napping: withPlaceLink('Napping: the ', 'well', ' is short, so the newest arrivals nap. They wake on their own when a cup frees. Nothing is lost.'),
-  resting: { before: 'Resting: no water, no gift. Their gift waits where it was. Nothing is lost.' },
-};
+/** What napping means, with the Well's link, since a bigger one wakes them (#51); `seats`: water for that many awake (D106 R5). */
+export const nappingNote = (seats: number): LinkedText =>
+  withPlaceLink('Napping: the ', 'well', ` has water for ${seats} awake, so the newest arrivals nap. They wake on their own when there's water for them. Nothing is lost.`);
 
-/** What her state means, always in her details (D73); awake says what she costs (`upkeep` 💧/hr). */
-export const stateNote = (state: MotherState, upkeep: number): LinkedText =>
-  state === 'drinking' ? { before: `${STATE_WORD.drinking}: ${upkeep} 💧/hr from your Well. Their gift keeps growing.` } : STATE_NOTE[state];
+/**
+ * Their state box (D114): while the bee works, `Awake · a bee is pollinating Pip and Moss · 40s`; napping says
+ * why; awake and resting have none (the switch's sublines say it, #160).
+ */
+export function rootedStateNote(state: MotherState, seats: number, pairing: PairingView | null): LinkedText | null {
+  if (pairing) return { before: pairingNote(STATE_WORD.drinking, pairing.them, pairing.remainingMs) };
+  return state === 'napping' ? nappingNote(seats) : null;
+}
 
-/** Their state line: while the bee works, `Awake · a bee is pollinating Pip and Moss · 40s` in the same place (D73). */
-export const rootedStateNote = (state: MotherState, upkeep: number, pairing: PairingView | null): LinkedText =>
-  pairing ? { before: pairingNote(STATE_WORD.drinking, pairing.them, pairing.remainingMs) } : stateNote(state, upkeep);
+/** The switch's two halves (the rules call awake `drinking`). */
+export type SwitchState = Exclude<MotherState, 'napping'>;
+
+/** The switch halves' fixed sublines (#160 A): what each choice costs and does to the gift, and their screen-reader words. */
+export const switchSublines = (upkeep: number): Record<SwitchState, { shown: string; spoken: string }> => ({
+  drinking: { shown: `${upkeep} 💧/hr · gift grows`, spoken: `${STATE_WORD.drinking}, ${upkeep} Water an hour, gift grows` },
+  resting: { shown: 'No Water · gift waits', spoken: `${STATE_WORD.resting}, no Water, gift waits` },
+});
+
+/** A switch half's classes: the chosen one, and the chosen Resting half's dusk. */
+export const switchHalfClass = (state: SwitchState, chosen: boolean): string =>
+  !chosen ? '' : state === 'resting' ? 'chosen rest' : 'chosen';
 
 /** Why their gift waits, if it does: pairing (they're awake, test 2), napping or resting. */
 export function giftPause(state: MotherState, pairing: boolean): GiftPause | undefined {
@@ -40,11 +52,11 @@ export const whoRestsGiftText = (gift: GiftStatus): string => (gift.kind === 'ri
 
 /** "Who rests instead?": why, for `name`. */
 export const whoRestsText = (awake: number, name: string): string =>
-  `All ${awake} cups are taken. Pick one to rest so ${name} can wake. Your pick sticks.`;
+  `The Well has water for ${awake} awake. Pick one to rest so ${name} can wake. Your pick sticks.`;
 
-/** Cancel's subline: she stays as she is. */
+/** Cancel's subline: they stay as they are. */
 export const cancelWakeText = (name: string, state: MotherState): string =>
-  `${name} keeps ${state === 'napping' ? 'napping' : 'resting'}`;
+  `${name} goes on ${state === 'napping' ? 'napping' : 'resting'}`;
 
 /** Under the cups in the Meadow place (W1; artist's wording call). [PLACEHOLDER: words, game designer] */
 export const mothersNoteText = (w: WellMothers): string =>
@@ -57,15 +69,15 @@ export const upkeepEachText = (w: WellMothers): string =>
 /** Planting's share of the well's flow, and so how many mothers can be awake. */
 export function plantingShareText(w: WellMothers): string {
   const share = `${w.plantingShare * 100}% of the flow (${w.flow * w.plantingShare} of ${w.flow} 💧/hr)`;
-  return `Planting always keeps ${share}, so ${w.seats} can be awake.`;
+  return `Planting always gets ${share}, so ${w.seats} can be awake.`;
 }
 
-/** Who wakes next: the first napping mother, the free cups, or nobody (a new mother naps). */
+/** Who wakes next: the first napping plant, water for more awake, or none (the next to move naps). D107's words. */
 export function nextToWakeText(w: WellMothers): string {
-  if (w.nextToDrink) return `Next to wake when a cup frees: ${w.nextToDrink}.`;
-  if (w.freeSeats === 0) return 'All cups taken: the next to put down roots naps.';
-  if (w.freeSeats === 1) return '1 cup free: the next to put down roots is awake.';
-  return `${w.freeSeats} cups free: the next ${w.freeSeats} to put down roots are awake.`;
+  if (w.nextToDrink) return `Next to wake when there's water: ${w.nextToDrink}.`;
+  if (w.freeSeats === 0) return 'No water for more awake: the next to move to the Meadow naps.';
+  if (w.freeSeats === 1) return 'Water for 1 more awake: the next to move to the Meadow is awake.';
+  return `Water for ${w.freeSeats} more awake: the next ${w.freeSeats} to move to the Meadow are awake.`;
 }
 
 /** `1 🎃 seed`, `3 🎃 seeds`. */

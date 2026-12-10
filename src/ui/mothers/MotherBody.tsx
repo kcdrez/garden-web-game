@@ -3,12 +3,14 @@ import { upkeepOf, type MotherState } from '../../game/drinking';
 import { giftDetails, giftLabel, giftOdds, oddsPercent } from '../../game/gifts';
 import { motherGiftStatus, type Mother } from '../../game/mothers';
 import type { GameState } from '../../game/state';
+import { wellMothers } from '../../game/wellMothers';
 import type { Actions } from '../actions/types';
 import type { LinkedText } from '../common/links';
 import { LinkedLine } from '../common/LinkedLine';
 import { MoreInfo } from '../common/MoreInfo';
 import { GiftDetailsView } from '../friends/GiftDetailsView';
 import { GiftBox } from '../gifts/GiftBox';
+import { giftIcons } from '../gifts/labels';
 import { PairButton } from '../pairing/PairButton';
 import { LineSeedsButton } from './LineSeedsButton';
 import { RestSwitch } from './RestSwitch';
@@ -28,14 +30,16 @@ type MotherBodyProps = {
   onPair(): void;
 };
 
-/** A mother's details: her Wake | Rest switch, what her state means, her gift, Wake, 🐝 Pollinate (awake only), More info. */
+/** A rooted plant's details: their Awake | Resting switch, the state box (napping, pollinating), their gift, Wake, 🐝 Pollinate (awake only), More info. */
 export function MotherBody({ s, m, index, state, now, pace, actions, canWake, onWake, pairing, onPair }: MotherBodyProps) {
   const pausedBy = giftPause(state, !!pairing);
+  const note = rootedStateNote(state, wellMothers(s, now).seats, pairing);
+  const percent = oddsPercent(giftOdds(m));
   return (
     <>
-      <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} pairingLeftMs={pairing?.remainingMs ?? null} />
-      <StateNote state={state} text={rootedStateNote(state, upkeepOf(m), pairing)} actions={actions} />
-      <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
+      <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} upkeep={upkeepOf(m)} pairingLeftMs={pairing?.remainingMs ?? null} />
+      {note && <StateNote state={state} text={note} actions={actions} />}
+      <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftIcons(percent)} spoken={giftLabel(percent)} pausedBy={pausedBy}
         onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
         instead={<LineSeedsButton s={s} m={m} index={index} now={now} onTake={actions.takeLineSeeds} />} />
       {state === 'napping' && canWake && (
@@ -49,7 +53,7 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
   );
 }
 
-/** What her state means, with its link (napping: the Well). Held at two lines so Wake ↔ Rest never moves the gift (D73). */
+/** Their state box (D114): napping, with its link to the Well, or a bee at work. */
 const StateNote = ({ state, text, actions }: { state: MotherState; text: LinkedText; actions: Actions }) => (
   <p className="details-note state-note" data-role="mother-state"><StateMark state={state} size="inline" /><LinkedLine text={text} actions={actions} /></p>
 );

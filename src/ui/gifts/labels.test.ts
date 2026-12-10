@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { giftWhenText } from './labels';
+import { giftIcons, giftWhenText } from './labels';
+
+describe("the ripening chip's icons (D113)", () => {
+  it('Eager 🪙 🍯, Generous 🪙 🍯 📖', () => {
+    expect(giftIcons({ coins: 50, honey: 40, notes: 10 })).toBe('🪙 🍯');
+    expect(giftIcons({ coins: 34, honey: 33, notes: 33 })).toBe('🪙 🍯 📖');
+  });
+});
 
 describe('the gift box beside a ripening chip', () => {
   const ripening = { kind: 'ripening' as const, remainingMs: 70 * 60_000, progress: 0.5 };

@@ -30,11 +30,11 @@ describe('kept plant toasts (D50, W1)', () => {
 
   it('putting down roots speaks in their voice, read as one sentence', () => {
     expect(rootsMessage('Pip', 'generous', 'radish')).toEqual({
-      text: '🌳 Pip put down roots in the Meadow',
+      text: '🌳 Pip moved to the Meadow',
       voice: {
         face: '🫜',
         line: '“So much room. Thank you for all of it.”',
-        said: 'Pip says: So much room. Thank you for all of it. Pip put down roots in the Meadow.',
+        said: 'Pip says: So much room. Thank you for all of it. Pip moved to the Meadow.',
       },
     });
   });
@@ -52,7 +52,7 @@ describe("the master gardener's word (tutorial, D62)", () => {
       voice: {
         face: '🧑‍🌾',
         line: "“Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive.”",
-        said: "The master gardener says: Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive. Gift: a sunflower seed and 1 water.",
+        said: "The master gardener says: Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive. Gift: a sunflower seed and 1 Water.",
       },
       guide: true,
       anchor: { at: 'plot', index: 5 },

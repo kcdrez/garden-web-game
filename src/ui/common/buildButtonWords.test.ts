@@ -3,11 +3,11 @@ import { buildButtonWords, costAndTime, jobBoxSpoken, jobBoxText, lockedBuildWor
 
 describe('the 👷 build button (D46)', () => {
   it('shows its cost minus first when it can start', () => {
-    expect(buildButtonWords(0, null, 40)).toEqual({ sub: '−40 🪙', spoken: '−40 coins', canStart: true });
+    expect(buildButtonWords(0, null, 40)).toEqual({ sub: '−40 🪙', spoken: '−40 Coins', canStart: true });
   });
 
   it("in a build's details, the time joins the cost on the subline (#94)", () => {
-    expect(buildButtonWords(0, null, 80, 30 * 60_000)).toEqual({ sub: '−80 🪙 · 30m', spoken: '80 coins, 30 minutes', canStart: true });
+    expect(buildButtonWords(0, null, 80, 30 * 60_000)).toEqual({ sub: '−80 🪙 · 30m', spoken: '80 Coins, 30 minutes', canStart: true });
   });
 
   it('says the builder is busy, and for how long', () => {
@@ -16,11 +16,11 @@ describe('the 👷 build button (D46)', () => {
   });
 
   it('a build not open yet shows its price, disabled (the Hive after the tutorial, D65)', () => {
-    expect(lockedBuildWords(90)).toEqual({ sub: '−90 🪙', spoken: '90 coins. Locked.', canStart: false });
+    expect(lockedBuildWords(90)).toEqual({ sub: '−90 🪙', spoken: '90 Coins. Locked.', canStart: false });
   });
 
   it('short of coins wins over busy', () => {
-    expect(buildButtonWords(88, 12 * 60_000, 120)).toEqual({ sub: 'Need 88 more 🪙', spoken: 'need 88 more coins', canStart: false });
+    expect(buildButtonWords(88, 12 * 60_000, 120)).toEqual({ sub: 'Need 88 more 🪙', spoken: 'need 88 more Coins', canStart: false });
   });
 
   it("the builder's rows say the price and time the same way", () => {
@@ -34,7 +34,7 @@ describe("a build's job box (#94)", () => {
   });
 
   it('reads out what you have only when short (the coin line is hidden)', () => {
-    expect(jobBoxSpoken(80, 30 * 60_000, 28)).toBe('Costs 80 coins, 30 minutes. You have 28.');
-    expect(jobBoxSpoken(80, 30 * 60_000, 500)).toBe('Costs 80 coins, 30 minutes.');
+    expect(jobBoxSpoken(80, 30 * 60_000, 28)).toBe('Costs 80 Coins, 30 minutes. You have 28.');
+    expect(jobBoxSpoken(80, 30 * 60_000, 500)).toBe('Costs 80 Coins, 30 minutes.');
   });
 });

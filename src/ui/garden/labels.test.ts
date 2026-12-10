@@ -30,10 +30,10 @@ describe('a fruit waiting for its drink (S1)', () => {
   it('screen readers hear what it is and what it costs', () => {
     const what = drinkRowText(PLANTS.strawberry);
     expect(what).toBe('Water the strawberry');
-    expect(drinkButtonLabel(what, 5, false)).toBe('Water the strawberry, costs 5 water');
-    expect(drinkButtonLabel(what, 5, true)).toBe('Water the strawberry: need 5 water');
-    expect(waitingPlotLabel(PLANTS.strawberry, 5, false)).toBe('Water the strawberry, 5 water');
-    expect(waitingPlotLabel(PLANTS.strawberry, 5, true)).toBe('Strawberry, waiting for a drink: need 5 water');
+    expect(drinkButtonLabel(what, 5, false)).toBe('Water the strawberry, costs 5 Water');
+    expect(drinkButtonLabel(what, 5, true)).toBe('Water the strawberry: need 5 Water');
+    expect(waitingPlotLabel(PLANTS.strawberry, 5, false)).toBe('Water the strawberry, 5 Water');
+    expect(waitingPlotLabel(PLANTS.strawberry, 5, true)).toBe('Strawberry, waiting for a drink: need 5 Water');
   });
 
   it('says what the drink brings, with no math', () => {
@@ -49,7 +49,7 @@ describe('empty plot tag (#43)', () => {
 
   it("adds chives' water", () => {
     expect(emptyTagText(PLANTS.carrot, 3)).toBe('Plant · 3 💧');
-    expect(emptyPlotLabel(PLANTS.carrot, 3)).toBe('Plant carrot, 3 water');
+    expect(emptyPlotLabel(PLANTS.carrot, 3)).toBe('Plant carrot, 3 Water');
   });
 
   it('says nothing for an herb (herbs go in pots)', () => {
@@ -60,7 +60,7 @@ describe('empty plot tag (#43)', () => {
 
 describe('clear plot tag (F2, #69)', () => {
   it('has words and a cost form, never a 🔨', () => {
-    expect(clearTagText(40)).toEqual({ long: 'Clear · 40 🪙', short: '−40 🪙' });
+    expect(clearTagText(40)).toEqual({ long: 'Clear · −40 🪙', short: '−40 🪙' });
   });
 
   it('every cost fits the 126px switch: at most 4 digits (a 5-digit cost moves the number)', () => {
@@ -68,14 +68,14 @@ describe('clear plot tag (F2, #69)', () => {
   });
 
   it('is read out in full words', () => {
-    expect(clearTileLabel(40, false)).toBe('Clear this plot, 40 coins');
-    expect(clearTileLabel(40, true)).toBe('Clear this plot, 40 coins, builder busy');
+    expect(clearTileLabel(40, false)).toBe('Clear this plot, 40 Coins');
+    expect(clearTileLabel(40, true)).toBe('Clear this plot, 40 Coins, builder busy');
   });
 });
 
 describe('locked land details (D41, #66)', () => {
   it('counts the plots the fenced land adds', () => {
-    expect(lockedLandSub()).toBe('6 more plots for the bed');
+    expect(lockedLandSub()).toBe('6 more plots for your garden');
   });
 
   it('reads its level without the emoji', () => {

@@ -25,11 +25,11 @@ describe('planting and growing', () => {
     expect(plant({ ...two, water: { amount: 0, updatedAt: T0 } }, 0, 'sunflower', T0).ok).toBe(false);
   });
 
-  it.skipIf(!tooBig)('explains when a seed needs more water than the well can hold', () => {
+  it.skipIf(!tooBig)('explains when a seed needs more water than the Well can hold', () => {
     const s: GameState = { ...newGame(T0), seeds: { ...newGame(T0).seeds, [tooBig!.id]: 1 } };
     const r = plant(s, P, tooBig!.id, T0);
     expect(r.ok).toBe(false);
-    expect(!r.ok && r.error).toMatch(/only holds/);
+    expect(!r.ok && r.error).toMatch(/💧; your Well holds/);
   });
 });
 

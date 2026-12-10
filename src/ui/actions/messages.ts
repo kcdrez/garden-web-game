@@ -12,9 +12,9 @@ import { STATE_EMOJI } from '../mothers/stateWords';
 import { atPlot } from '../toastPlacement';
 import { quoted, saysText } from '../voice/labels';
 
-/** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 → 🐝`. `coins`: what it sold for, if not the kind's price (a Generous line). */
+/** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 Sunflower to the 🐝 Hive`. `coins`: what it sold for, if not the kind's price (a Generous line). */
 export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', coins = harvestValue(plant)): string {
-  if (use === 'bees') return `${PLANTS[plant].emoji} → 🐝`;
+  if (use === 'bees') return `${PLANTS[plant].emoji} ${PLANTS[plant].name} to the 🐝 Hive`;
   return use === 'notes' ? `+${notesValue(plant)} 📖` : `+${coins} 🪙`;
 }
 
@@ -32,11 +32,11 @@ export const dugUpMessage = (name: string, seedBack: boolean): string =>
 export const stayMessage = (name: string): string => `💛 Meet ${name}`;
 
 /**
- * Putting down roots, in their voice (the voice toast, D50, with Undo): `“So much room. Thank you for
- * all of it.”` over `🌳 Pip put down roots in the Meadow`.
+ * Moving to the Meadow, in their voice (the voice toast, D50, with Undo): `“So much room. Thank you for
+ * all of it.”` over `🌳 Pip moved to the Meadow` (D107).
  */
 export function rootsMessage(name: string, personality: PersonalityId, plant: PlantId): Message {
-  const what = `${name} put down roots in the Meadow`;
+  const what = `${name} moved to the Meadow`;
   const said = `${saysText(name, spokenText('roots', personality, name))} ${what}.`;
   return { text: `🌳 ${what}`, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name)), said } };
 }
@@ -59,11 +59,11 @@ export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[
 export const wakeMessage = (name: string, other: string | null | undefined): string =>
   other ? `${STATE_EMOJI.drinking} ${name} is awake · ${STATE_EMOJI.resting} ${other} is resting` : `${STATE_EMOJI.drinking} ${name} is awake`;
 
-/** The gift in words: `🎁 🌻 Sunflower seed · 💧 1`, and as screen readers hear it, `a sunflower seed and 1 water`. */
+/** The gift in words: `🎁 🌻 Sunflower seed · 💧 1`, and as screen readers hear it, `a sunflower seed and 1 Water`. */
 export function giftWords(): { shown: string; spoken: string } {
   const { seed, water } = TUTORIAL.gift;
   const def = PLANTS[seed];
-  return { shown: `🎁 ${def.emoji} ${def.name} seed · 💧 ${water}`, spoken: `a ${def.name.toLowerCase()} seed and ${water} water` };
+  return { shown: `🎁 ${def.emoji} ${def.name} seed · 💧 ${water}`, spoken: `a ${def.name.toLowerCase()} seed and ${water} Water` };
 }
 
 /**

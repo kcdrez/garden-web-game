@@ -369,7 +369,7 @@ const NONE = [0, 0, 0, 0, 0];
 
 export const RESEARCH: Record<ResearchId, ResearchDef> = {
   bees1: level('bees', 1, '🪻 Lavender and 🍀 clover', { honey: BEE_HONEY, notes: NONE }),
-  bees2: level('bees', 2, '🏠 Roomy hive: holds 10 flowers', { honey: BEE_HONEY, notes: NONE }),
+  bees2: level('bees', 2, '🏠 Roomy Hive: holds 10 flowers', { honey: BEE_HONEY, notes: NONE }),
   bees3: level('bees', 3, '🐝 Busy bees: a third faster', { honey: BEE_HONEY, notes: NONE }),
   bees4: level('bees', 4, '🌹 Rose and 🌷 tulip', { honey: BEE_HONEY, notes: NONE }),
   bees5: level('bees', 5, '🏠 +1 room in the Hive', { honey: BEE_HONEY, notes: NONE }),
@@ -526,8 +526,8 @@ export interface PersonalityDef {
  */
 export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
   // [PLACEHOLDER: notes from the friends-words proposal's shared set; KC picked W1 (D50)]
-  eager: { name: 'Eager', perk: 'grows faster', note: "Can't wait to grow · gifts mostly 🪙 and 🍯", odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
-  generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · gifts a mix of 🪙 🍯 📖', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
+  eager: { name: 'Eager', perk: 'grows faster', note: "Can't wait to grow · gifts mostly Coins and Honey", odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
+  generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 
@@ -540,7 +540,7 @@ export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 export type VoiceLineId = 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched';
 export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!' },
-  intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! I mostly bring coins and honey.' },
+  intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! I mostly bring Coins and Honey.' },
   firstGift: { generous: 'That one’s for you. There’s more on the way.', eager: 'I made that! Already starting the next one!' },
   watered: { generous: 'Ahh, thank you. My next gift will be sweeter.', eager: 'Ooh, cold! Next gift’s going to be sweet!' },
   grown: { generous: 'Look how tall I’ve grown.', eager: 'Look! Look how big I got!' },

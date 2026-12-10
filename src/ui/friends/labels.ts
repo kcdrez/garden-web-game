@@ -9,9 +9,9 @@ import { withPlaceLink, type LinkedText } from '../common/links';
 import { CURRENCY_EMOJI, formatHalves } from '../format';
 import { awakeCountText } from '../mothers/stateWords';
 
-/** What putting down roots means (their Next step box), name first, the Meadow a place link (D56). */
+/** What moving to the Meadow means (their Next step box), name first, the Meadow a place link (D56). */
 export const nextStepText = (name: string): LinkedText =>
-  withPlaceLink(`${name} can move to the `, 'mothers', ". They keep giving gifts there while they're awake, and this plot frees up.");
+  withPlaceLink(`${name} can move to the `, 'mothers', ". There they bring gifts while they're awake, and this plot frees up.");
 
 /** A line plant's personality and where it came from (#63): `Generous, like Maple`. */
 export const likeParentText = (personality: PersonalityId, parent: string): string => `${PERSONALITIES[personality].name}, like ${parent}`;
@@ -33,21 +33,21 @@ export function nextStageRow(stage: FriendStage): { label: string; ms: number } 
   return null;
 }
 
-/** Put down roots' subline: where they go, and how many are awake there now. */
+/** Move to the Meadow's subline (D107): how many are awake there now, or, with no Meadow yet, what it frees. */
 export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `To the Meadow · ${awakeCountText(w.drinking, w.total)}` : 'To the Meadow';
+  w ? `${awakeCountText(w.drinking, w.total)} there` : 'This plot frees up';
 
 /** Under Care's row (D50): what watering does, before and after. */
 export function careEffectText(watered: boolean): string {
   const leans = CURRENCY_EMOJI[PETALS.water.tilts];
-  return watered ? `Until their gift ripens: bigger, more ${leans}.` : `Their next gift: bigger and sweeter (more ${leans}).`;
+  return watered ? `Until their gift is ripe: bigger, more ${leans}.` : `Their next gift: bigger and sweeter (more ${leans}).`;
 }
 
 /** The Water button's words (D50, D82): `Water · 6 💧`, or why not (`Need 6 💧`); its label says it with their name. */
 export function waterButtonWords(name: string, blocked: string | null): { text: string; label: string } {
   const cost = PETALS.water.waterCost;
-  if (!blocked) return { text: `Water · ${cost} 💧`, label: `Water ${name}, costs ${cost} water` };
-  const reason = blocked.replace('💧', 'water');
+  if (!blocked) return { text: `Water · ${cost} 💧`, label: `Water ${name}, costs ${cost} Water` };
+  const reason = blocked.replace('💧', 'Water');
   return { text: blocked, label: `Water ${name}: ${reason[0].toLowerCase()}${reason.slice(1)}` };
 }
 

@@ -31,7 +31,7 @@ export function friendActions({ game, pace, apply, mark, patchUi }: ActionContex
     graduate: (plot) => {
       const p = game.plots[plot];
       if (!p?.friend) return;
-      // They appear in the Meadow place on the rail (it appears with the first one to put down roots). Undo instead of asking.
+      // They appear in the Meadow place on the rail (it opens with the first one to move there). Undo instead of asking.
       // The voice toast says their roots line, so it's heard: their Meadow details show it without replaying it.
       const message = rootsMessage(p.friend.name, p.friend.personality, p.plant);
       if (!apply((g, t) => graduate(g, plot, t, pace), message, atPlot(plot))) return;

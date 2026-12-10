@@ -25,7 +25,7 @@ describe('build guard', () => {
     const s: GameState = { ...base, coins: PLOT_UNLOCKS[0].cost, seeds: { ...base.seeds, radish: 0 } };
     const r = unlockPlot(s, T0);
     expect(r.ok).toBe(false);
-    expect(!r.ok && r.error).toMatch(/Keep enough coins/);
+    expect(!r.ok && r.error).toMatch(/Save enough Coins/);
   });
 
   it('allows the same unlock when something is growing', () => {
@@ -33,7 +33,7 @@ describe('build guard', () => {
     expect(unlockPlot({ ...base, coins: PLOT_UNLOCKS[0].cost }, T0).ok).toBe(true);
   });
 
-  it('always offers a seed that costs 1 coin and fits the starting well', () => {
+  it('always offers a seed that costs 1 Coin and fits the starting well', () => {
     expect(Object.values(PLANTS).some((p) => p.seedPrice === 1 && p.waterCost <= L0.capacity)).toBe(true);
   });
 });

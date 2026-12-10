@@ -120,7 +120,7 @@ export function buildHive(state: GameState, now: number): Result {
   if (st.kind === 'locked') return { ok: false, error: HIVE_LOCKED };
   if (st.kind !== 'available') return { ok: false, error: 'The Hive is already built' };
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
-  if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough coins' };
+  if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough Coins' };
   return guardBuild({ ...s, coins: s.coins - HIVE.cost, hive: { ...s.hive, buildStartedAt: now } }, now);
 }
 

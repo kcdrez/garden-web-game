@@ -13,10 +13,10 @@ export const HerbBadge = ({ herb, tip }: { herb: PlantId; tip: string }) => (
 export const HelperMark = ({ children }: { children: ReactNode[] }) =>
   children.some(Boolean) ? <span className="helper">{children}</span> : null;
 
-/** Mint next to a flower: more honey (shown on the plot and in the honey button). */
+/** Mint next to a flower: more Honey (shown on the plot and in the honey button). */
 export function mintBadge(s: GameState, index: number, plant: PlantId, now: number) {
   const mint = isFlower(plant) ? herbHelp(s, index, now, 'honey') : null;
-  return mint ? <HerbBadge key="mint" herb={mint.herb} tip="more honey" /> : null;
+  return mint ? <HerbBadge key="mint" herb={mint.herb} tip="more Honey" /> : null;
 }
 
 /** Basil next to a growing plot, once fully grown: it grows faster. */

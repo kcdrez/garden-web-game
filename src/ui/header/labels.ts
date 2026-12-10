@@ -5,6 +5,7 @@ import type { Currency } from '../../game/content';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
 import type { CalloutInfo } from '../callout/useCallout';
 import { wellShortcut } from '../actions/nudges';
+import { PLACE_NAMES } from '../panels/placeNames';
 
 /** Everything in the top bar: water and the three currencies. */
 export type Resource = 'water' | Currency;
@@ -17,16 +18,20 @@ export const CURRENCY_WORD: Record<Currency, string> = { coins: 'Coins', honey: 
 const CURRENCY_HELP: Record<Currency, string> = {
   coins: 'For seeds, plots and upgrades.',
   honey: 'Bees make it from flowers. Spend it in the Almanac.',
-  notes: 'Put a harvest in the Almanac instead of selling it. For research.',
+  notes: 'You get them from harvests. Spend them in the Almanac.',
 };
 
-/** Currencies spent in the Almanac: their callout gets its shortcut once it's open (#51). */
-const SPENT_IN_ALMANAC: Currency[] = ['honey', 'notes'];
+/**
+ * Where a currency's callout shortcut goes (D109): the place that makes it (Honey → Hive), else the place
+ * that uses it (Notes → Almanac). Coins have none.
+ */
+export const CURRENCY_PLACE: Partial<Record<Currency, 'bees' | 'research'>> = { honey: 'bees', notes: 'research' };
 
-/** Tapping a currency: `🍯 Honey · 14` and what it's for; honey and notes add `Almanac ›` when `goAlmanac` is given. */
-export function currencyCallout(c: Currency, amount: number, goAlmanac?: () => void): CalloutInfo {
+/** Tapping a currency: `🍯 Honey · 14` and what it's for; with `go` (its place is open), `Hive ›` or `Almanac ›`. */
+export function currencyCallout(c: Currency, amount: number, go?: () => void): CalloutInfo {
   const info = { title: `${CURRENCY_EMOJI[c]} ${CURRENCY_WORD[c]} · ${amount}`, sub: CURRENCY_HELP[c] };
-  return goAlmanac && SPENT_IN_ALMANAC.includes(c) ? { ...info, go: { label: 'Almanac ›', onGo: goAlmanac } } : info;
+  const place = CURRENCY_PLACE[c];
+  return go && place ? { ...info, go: { label: `${PLACE_NAMES[place].name} ›`, onGo: go } } : info;
 }
 
 /** Water's word line: the next batch (`+5 in 14m`), or `Full`. */
@@ -36,5 +41,5 @@ export const nextBatchText = (nextInMs: number | null, amount: number): string =
 /** Tapping the water: `💧 Water · 78 / 160`, when the next batch comes, and `Well ›` (where you make it bigger, #51). */
 export function waterCallout(amount: number, capacity: number, nextInMs: number | null, batch: number, goWell: () => void): CalloutInfo {
   const next = nextInMs === null ? 'The Well is full.' : `${batch} more come in ${formatDuration(nextInMs)}.`;
-  return { title: `💧 Water · ${amount} / ${capacity}`, sub: `Each crop needs some. ${next}`, go: wellShortcut(goWell) };
+  return { title: `💧 Water · ${amount} / ${capacity}`, sub: `For planting and watering. ${next}`, go: wellShortcut(goWell) };
 }

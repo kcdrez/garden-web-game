@@ -16,10 +16,10 @@ export function emptyTagText(def: PlantDef, chivesWater: number | null): string 
   return `Plant${chivesWater === null ? '' : ` · ${chivesWater} 💧`}`;
 }
 
-/** An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 water`. */
+/** An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 Water`. */
 export function emptyPlotLabel(def: PlantDef, chivesWater: number | null): string | undefined {
   if (def.kind === 'herb') return undefined;
-  return `Plant ${def.name.toLowerCase()}${chivesWater === null ? '' : `, ${chivesWater} water`}`;
+  return `Plant ${def.name.toLowerCase()}${chivesWater === null ? '' : `, ${chivesWater} Water`}`;
 }
 
 /** A fruit plant between fruits (regrowing, or waiting for its drink). */
@@ -40,13 +40,13 @@ export const drinkButtonText = (cost: number, short: boolean): string => (short 
 /** The drink row's words: `Water the strawberry` (the Care box's `Water Pip`). */
 export const drinkRowText = (def: PlantDef): string => `Water the ${def.name.toLowerCase()}`;
 
-/** The drink button, read out: `Water the strawberry, costs 5 water` / `Water the strawberry: need 5 water`. */
+/** The drink button, read out: `Water the strawberry, costs 5 Water` / `Water the strawberry: need 5 Water`. */
 export const drinkButtonLabel = (what: string, cost: number, short: boolean): string =>
-  short ? `${what}: need ${cost} water` : `${what}, costs ${cost} water`;
+  short ? `${what}: need ${cost} Water` : `${what}, costs ${cost} Water`;
 
-/** A waiting fruit's tile, read out as what the tap does: `Water the strawberry, 5 water`; short: `Strawberry, waiting for a drink: need 5 water`. */
+/** A waiting fruit's tile, read out as what the tap does: `Water the strawberry, 5 Water`; short: `Strawberry, waiting for a drink: need 5 Water`. */
 export const waitingPlotLabel = (def: PlantDef, cost: number, short: boolean): string =>
-  short ? `${def.name}, waiting for a drink: need ${cost} water` : `${drinkRowText(def)}, ${cost} water`;
+  short ? `${def.name}, waiting for a drink: need ${cost} Water` : `${drinkRowText(def)}, ${cost} Water`;
 
 /** Under a waiting fruit's name in its details. [PLACEHOLDER: words] */
 export const WAITING_SUBLINE = 'Picked · waiting for a drink';
@@ -72,8 +72,8 @@ export const TAKE_LABEL: Record<HarvestUse, string> = { sell: 'Sell', bees: 'Hiv
 /** The one guide line when a plot first has a new choice; the New pill goes before it (#77, D44). No links: you're mid-harvest. */
 export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
   sell: '',
-  bees: 'Flowers can go to the 🐝 Hive for 🍯 honey.',
-  notes: 'Any harvest can go into the Almanac as 📖 notes, instead of selling it.',
+  bees: 'Flowers can go to the 🐝 Hive for 🍯 Honey.',
+  notes: 'Any harvest can go into the Almanac as 📖 Notes, instead of selling it.',
   stay: "Keep a plant instead of harvesting it. They'll get a name and bring gifts.",
 };
 
@@ -89,7 +89,7 @@ export const readyTitle = (def: PlantDef): string => `${def.name} is ready`;
 export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing · 🌿 basil next to it helps' : 'Growing');
 
 /** Dig up's subline: what comes back (KC, 2026-12-08, option B). */
-export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, not the water' : DIG_UP_NOTHING_BACK);
+export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, not the Water' : DIG_UP_NOTHING_BACK);
 export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 
 /** A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36); a gift in hand (it pops in, D62). */
@@ -100,8 +100,8 @@ export const packetClass = (selected: boolean, short: SeedShortfall | null, gift
 const CAN_BE_KEPT = ', can be kept';
 
 /**
- * A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`,
- * `Radish, 1 coin, can be kept` (`keepable`: its keep heart shows, D103).
+ * A packet's name for screen readers, with what it's short of: `Turnip, 12 Coins, need 3 more Coins`,
+ * `Radish, 1 Coin, can be kept` (`keepable`: its keep heart shows, D103).
  */
 export function packetLabel(def: PlantDef, short: SeedShortfall | null, keepable: boolean): string {
   const base = `${def.name}, ${coinCount(def.seedPrice)}${keepable ? CAN_BE_KEPT : ''}`;
@@ -130,10 +130,10 @@ export function meadowArea(): CSSProperties {
   return { gridColumn: `${cols[0] + 1} / ${cols[cols.length - 1] + 2}`, gridRow: `1 / span ${rows}` };
 }
 
-/** How many plots the fenced land adds (the tiles outside area 0): `6 more plots for the bed`. */
+/** How many plots the fenced land adds (the tiles outside area 0): `6 more plots for your garden` (#167). */
 export function lockedLandSub(): string {
   const n = Array.from({ length: GARDEN.size }, (_, i) => i).filter((i) => GARDEN.areaOf(i) !== 0).length;
-  return `${n} more plot${n === 1 ? '' : 's'} for the bed`;
+  return `${n} more plot${n === 1 ? '' : 's'} for your garden`;
 }
 
 /** The fenced land's name for screen readers: `More land, locked: opens with Soil 2. Show details.` */
@@ -143,17 +143,17 @@ export function lockedLandLabel(id: ResearchId): string {
 }
 
 /**
- * A plot to clear's tag, both forms (#69): `Clear · 500 🪙` and the cost alone, `−500 🪙`; the tile's
+ * A plot to clear's tag, both forms (#69), minus first (D112): `Clear · −500 🪙` and the cost alone, `−500 🪙`; the tile's
  * width picks one (CSS container query). No 🔨: busy shows in the builder chip and the details.
  */
-export const clearTagText = (cost: number): { long: string; short: string } => ({ long: `Clear · ${cost} 🪙`, short: `−${cost} 🪙` });
+export const clearTagText = (cost: number): { long: string; short: string } => ({ long: `Clear · −${cost} 🪙`, short: `−${cost} 🪙` });
 
-/** A plot to clear's details head (#94): the thing, not the verb; the builder's row says the same (D60). */
-export const ROCKY_PLOT = { face: '🪨', title: 'Rocky plot', sub: 'Room for one more plant' };
+/** A plot to clear's details head (#94): the thing, and what clearing gives (#168); the builder's row says what the job is. */
+export const ROCKY_PLOT = { face: '🪨', title: 'Rocky plot', sub: 'Clear it to plant here' };
 
 /** A plot to clear, read out in full words whatever the tag shows (and, unlike the tag, that the builder is busy). */
 export const clearTileLabel = (cost: number, busy: boolean): string =>
-  `Clear this plot, ${cost} coins${busy ? ', builder busy' : ''}`;
+  `Clear this plot, ${cost} Coins${busy ? ', builder busy' : ''}`;
 
 /** A held plot's tag (D64): `After 🎃`, the plant that ends the tutorial. */
 export const HELD_PLOT_TAG = `After ${PLANTS[TUTORIAL.endsWith].emoji}`;

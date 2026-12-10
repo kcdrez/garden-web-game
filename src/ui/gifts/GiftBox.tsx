@@ -8,7 +8,9 @@ import { IconText } from '../common/IconText';
 
 type GiftBoxProps = {
   gift: GiftStatus;
+  /** The chip's glance label, `🪙 🍯` (D113), and its words for screen readers, `Coins and Honey`. */
   label: string;
+  spoken: string;
   /** Whose gift it is (the box title, name first). */
   name: string;
   /** A rooted plant whose gift waits: why (napping, resting, pairing). */
@@ -26,7 +28,7 @@ type GiftBoxProps = {
  * "Pip's gift" in their details: the chip, when it's ripe and its bar; once it's ripe, only Collect
  * with what's inside (KC #29: the gift shows once, on the button), and for a mother, her seeds instead.
  */
-export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead, flip }: GiftBoxProps) {
+export function GiftBox({ gift, label, spoken, name, pausedBy, onCollect, data, instead, flip }: GiftBoxProps) {
   return (
     <DetailsBox title={`${name}'s gift`} role="gift">
       {gift.kind === 'ripe' ? (
@@ -37,7 +39,7 @@ export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead,
       ) : (
         <>
           <div className="details-row">
-            <GiftChip gift={gift} label={label} paused={!!pausedBy} flip={flip} />
+            <GiftChip gift={gift} label={label} spoken={spoken} paused={!!pausedBy} flip={flip} />
             <span className="muted num">{giftWhenText(gift, pausedBy)}</span>
           </div>
           <Bar progress={gift.progress} cls="wide gift" />

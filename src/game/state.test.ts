@@ -8,7 +8,7 @@ import { waterAt } from './well';
 const L0 = WELL_LEVELS[0];
 
 describe('starting state', () => {
-  it('starts with one plot, the starting water and 1 coin for a radish, no seed in hand (D35)', () => {
+  it('starts with one plot, the starting water and 1 Coin for a radish, no seed in hand (D35)', () => {
     const s = newGame(T0);
     expect(s.plots).toHaveLength(GARDEN.size);
     expect(s.owned.filter(Boolean)).toHaveLength(START.plots);

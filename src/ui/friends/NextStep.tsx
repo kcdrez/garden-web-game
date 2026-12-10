@@ -6,7 +6,7 @@ import { DetailsBox } from '../details/DetailsBox';
 import { GraduateButton } from './GraduateButton';
 import { graduateSubline, nextStepText } from './labels';
 
-/** A ready friend's next step: what putting down roots means, and 🌳 Put down roots. */
+/** A ready friend's next step: what moving to the Meadow means, and 🌳 Move to the Meadow. */
 export function NextStep({ s, now, actions, index }: { s: GameState; now: number; actions: Actions; index: number }) {
   return (
     <DetailsBox title="Next step" role="next-step">
