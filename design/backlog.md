@@ -5,6 +5,7 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
+**Checked 2026-12-10 (PM, main 825dc53):** nothing built since 2cee15d (docs and D174 only); D175 adds j below.
 **Corrected 2026-12-10 (PM, main 2cee15d).** Steps a–g of the play build batch are built (23a3845, 743cd89) and moved
 to **Done**. #89 and the Hive wait are decided as [D174](open-questions.md) (team pick under KC's delegation; KC
 reviews at the next playtest). KC now reviews at the end or when a build is ready to test; the PM makes the team's
@@ -17,12 +18,27 @@ calls in between.
      Before the build starts, nothing changes. [Proposal](proposals/2026-12-10-dry-well.md)
    - i. **Option E** ([D174](open-questions.md) items 1–2): the gardener's tutorial gift water 1 → 16 💧, start water
      24 → 30 💧 (changes D18; flagged for KC's review). Numbers in `content.ts`.
-2. **Arthur's spot-check fixes** for b–g (his check is running), plus a look at h's Hive slot.
-3. **Manny's second pass** (D172): the batch's changed flows, h and i's first session, the bugs waiting on him
+   - h also drops the 🍯 icon from the flower's harvest button: it says where the flower goes, not a payout
+     ([D175](open-questions.md) item 5; Arthur picks the label).
+2. **Arthur's spot-check fixes** for b–g (his check is running), plus a look at h's Hive slot, and words for j.
+3. **j. Second-batch fixes** ([D175](open-questions.md); PM call, KC can override), Devin after Arthur's words:
+   - j1. **Let it stay's lock line**: the ready popover says it opens with Soil 1 or Water 1, and those rows name it
+     (KC couldn't find the Meadow). Item 2.
+   - j2. **Corn's unlock shows what corn is** (time, water, coins), and the knob's `🌻 Sunflower in the Hive: 1m → 48s`
+     says what it means. Item 4.
+   - j3. **Undo on planting** (seed, coins and water back until anything else changes; amends D16 for that window).
+     Item 8.
+4. **Manny's second pass** (D172): the batch's changed flows, h and i's first session, the bugs waiting on him
    ([bugs.md](bugs.md) "Built, waiting on the tester's second pass": #187, #188, #189, #41, #54, #47, #57/#59, #61, #69,
-   #72, #76 with a non-herb case, #78, #83), plus rooting and the Meadow. Not in it: pairing (#88 / slice 2), the Well
+   #72, #76 with a non-herb case, #78, #83), plus h, i and j, rooting and the Meadow. Not in it: pairing (#88 / slice 2), the Well
    upgrades (#82 reopens them), herb-only #190 and #92. Then the PM triages.
-4. **Rebuild the play build for KC** on a fresh save (E changes the first session), and KC plays.
+5. **Rebuild the play build for KC** on a fresh save (E changes the first session), and KC plays. The main session
+   gives the play build its own browser tab title (KC's note, D175 item 9).
+
+**Design lane, goals first ([D175](open-questions.md) item 1, [brief](briefs/2026-12-10-goals-and-ramp.md), #90):**
+Desire writes the targets (wait ladder per player type, how often a new goal appears, gardener vs discovery); Simon
+measures today's ladder and E's. Then #88 goes to KC with the rebuild as one decision, with an objective list as an
+option inside it.
 
 **In parallel, not blocking (Simon):** D174's confirm run: E 16 / start 30 **with** the sunflower pick, D171 check 1,
 and why the pick took the stay-and-tap player's dry-and-idle visits from 8–9 of 16 to 0 (unexplained; nobody relies
@@ -37,10 +53,11 @@ on it until checked).
 
 **Waiting on KC:**
 - **Review at the next playtest:** [D174](open-questions.md) (option E and the sunflower to the Hive; start water 24 → 30
-  changes KC's D18), with D170–D173.
+  changes KC's D18), [D175](open-questions.md) (Undo on planting amends D16), with D170–D173.
 - **Real-time play** on the play build (D166, option D): notes on every "what's this?" and every chore. PM triages
-  them (now vs punt) as they come. Phase 4 is triaged ([D170](open-questions.md)).
-- **[#88](open-questions.md): the story proposal is in** ([proposal](proposals/2026-12-10-story-progression.md), recommends
+  them (now vs punt) as they come. Phase 4 is triaged ([D170](open-questions.md), second batch [D175](open-questions.md)).
+- **[#88](open-questions.md) with [#90](open-questions.md), one decision, with the rebuild** (KC's "no new goals"
+  note is the evidence). The story proposal is in ([proposal](proposals/2026-12-10-story-progression.md), recommends
   story B, act 1 as the next playtest). Core direction; reopens D26, D32, D76, D160, D29's seeding and the built
   seeding code, and Grown's job (story B's trick vs the Grown stage proposal's G2).
 - D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a
@@ -61,6 +78,12 @@ on it until checked).
   later day-1 visits fitting a long crop only ~70% of the time (T9), and T2 fails in every option: a 5 💧 batch
   against the onion's 14 (KC's peas, same cause). Desire proposes (C′, dry-well option B with a D171 fix, or the batch
   size), Simon scores T2 / T9 and D171. After KC plays E, so the play read comes first. PM, KC can override.
+- **Upgrade homes: water batches as a Well upgrade, an early faster Well, the Bees knobs as a Hive upgrade** (KC,
+  playtest phase 4 second batch; punted, [D175](open-questions.md) item 3). Fits D21 but moves the Well's ladder and
+  the Almanac chapters, both open: batches go into #82's pass, the Bees knobs into #88's. Comes back with #82, after
+  KC plays E. Game designer, simulator.
+- **Plot location means nothing** (KC; no change, [D175](open-questions.md) item 7). Nothing uses adjacency while
+  herbs are hidden. Comes back with herbs or any neighbour effect; then the plot picker nudges. Game designer, artist.
 - **The chapter mark in error toasts** (spec places 9–15: `research.ts`, `seeds.ts`, `plotUnlocks.ts`, `boxes.ts`,
   `friends.ts`, `potBuilds.ts`; PM call, KC can override, [D173](open-questions.md) item 3). Punted: rule strings
   for brief, mostly hard-to-reach toasts, and #88 / #89 may reword them. Comes back after the play build, or sooner if
@@ -77,7 +100,8 @@ on it until checked).
 - **Simon's 📖 cost lever for Soil 4 / Water 4** (the 📖 pile for kinds-first players; punted, [D171](open-questions.md)).
   Story B makes notes come only from gifts, which reshapes the pile. Comes back if KC passes on story B. Simulator.
 - **A casual player's full hive before Boxes** (cheapest order: full from day 2, Boxes ~day 12; accepted cost of
-  [D171](open-questions.md)). Comes back if KC or a sim finds the full hive reads as waste, not a goal. Game designer,
+  [D171](open-questions.md)). KC's "bee boxes seem pointless early" (D175 item 6) was on the pre-gate build; the
+  rebuild has D171's gate. Comes back if KC or a sim finds the full hive reads as waste, not a goal. Game designer,
   simulator (the research order is the real lever).
 - **The 5-tab desktop fit** (Veggies, Flowers, Fruits, Herbs, Hybrids on the desktop seed panel; PM call, D167, KC can
   override). Moot while herbs are hidden: at most four tabs show. Comes back when herbs return or any fifth tab
@@ -94,7 +118,7 @@ on it until checked).
 - Seedling discard button (playtest phase 3; punted, D155): nothing is lost by waiting, and D29 slice 2 reshapes what seedlings are for. Comes back with slice 2's design, or if an unwanted seedling ever blocks play. (Was "with #186's design"; #186 is built, 8532bdb, PM 2026-12-10.) Game designer. [Brief](briefs/2026-12-10-playtest-phase3.md)
 - Words explained in More info (Eager / Rooted / Awake; playtest phase 3; punted, D155): the kind shows in full (dd83c3e), Eager's perk line ships in the phase-2 batch (D147 item 1), Awake / Resting is on the switch. Comes back if KC still stalls on a word after playing the phase-2 build. [Brief](briefs/2026-12-10-playtest-phase3.md)
 - A "keep resting" pin for a plant resting for the Well (phase-2 build note; punted, [D161](open-questions.md) item 1): they wake on their own when there's room, and the swap covers choosing someone else. Comes back if KC wants to pick who gets the next free seat; then tiny (the rules' `resting` flag exists). Developer.
-- Browser tab title `Place · Garden name` (playtest 2026-12-10; approved, [D142](open-questions.md), KC can override; [brief §d](briefs/2026-12-10-playtest-consistency.md)). Artist sets the exact format, then developer, tiny, next to `usePlaceHash`.
+- Browser tab title `Place · Garden name` (a plain play-build title is being set now by the main session, D175 item 9; playtest 2026-12-10; approved, [D142](open-questions.md), KC can override; [brief §d](briefs/2026-12-10-playtest-consistency.md)). Artist sets the exact format, then developer, tiny, next to `usePlaceHash`.
 - ~~Step 7, Grown influence~~: dropped (D136). "Raised by Pip" family badges are liked; colour drift waits on the colour analysis.
 - **Alpha launch** (KC, 2026-12-10): free static hosting, client-side only, two waves (friends and family, then LinkedIn). The tutorial is built and played; starts when KC answers #65–#68; then small (deploy, `?dev` flag, feedback link, alpha notice) plus analytics (medium). Next session, PM, KC can override ([D125](open-questions.md)). [Brief](briefs/2026-12-10-alpha-launch.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)

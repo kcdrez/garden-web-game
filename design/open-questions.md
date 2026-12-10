@@ -2,7 +2,7 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 2cee15d)
+## ▶ Pick up here (2026-12-10, PM, main 825dc53)
 
 The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 2cee15d):** the batch's steps a–g are
 built: Manny's bugs (23a3845) and Arthur's spec plus D171's gates (743cd89). #89 is decided as D174 (team pick).
@@ -10,7 +10,7 @@ Earlier: D172, the save age and Arthur's spec (3002881, 1f080e5, 66ff886); D169'
 
 **How KC works now (2026-12-10):** "do whatever the group thinks best. so much iteration ill just review at the end or
 when its ready to test". The PM makes the team's calls (logged, KC can override) and brings KC only core direction,
-monetization or a real disagreement. KC reviews D170–D174 at the next playtest.
+monetization or a real disagreement. KC reviews D170–D175 at the next playtest.
 
 **Built (on main):** everything in the backlog's Done, most recently 743cd89 (phase-4 batch, steps b–g).
 
@@ -19,21 +19,27 @@ monetization or a real disagreement. KC reviews D170–D174 at the next playtest
 **What's first next (PM calls, KC can override):**
 1. **Devin, in build now:** h, the sunflower goes to the Hive once it's started (D174 item 3), and i, option E: gift
    water 16, start water 30 (D174 items 1–2).
-2. **Arthur's spot-check fixes** (his check of b–g is running), then of h's Hive slot.
-3. **Manny's second pass** (D172's list plus h and i), then the PM triages.
-4. **Rebuild the play build for KC** (a fresh save: E changes the first session).
-In parallel: Simon's D174 confirm run (E 16 / start 30 with the pick; the tapper's 0/16 explained). Not blocking.
+   **Added by D175 (2026-12-10, at 825dc53):** the flower button's 🍯 icon goes with h; batch j (j1 the Let it stay
+   lock line, j2 corn's and the knob's words, j3 Undo on planting) comes after Arthur's fixes, before Manny's pass.
+2. **Arthur's spot-check fixes** (his check of b–g is running), then of h's Hive slot, and words for j1–j3.
+3. **Devin builds j**, then **Manny's second pass** (D172's list plus h, i and j), then the PM triages.
+4. **Rebuild the play build for KC** (a fresh save: E changes the first session). The main session sets the tab title.
+In parallel: Simon's D174 confirm run (E 16 / start 30 with the pick; the tapper's 0/16 explained), then #90's wait
+ladder. Desire: #90's targets (goals first). Not blocking.
 
-**For KC's review at the next playtest (not blocking):** D174 changes D18's start water 24 → 30; D170–D174 overall.
+**For KC's review at the next playtest (not blocking):** D174 changes D18's start water 24 → 30; D175 item 8 amends
+D16 (Undo on planting); D170–D175 overall.
 
 **Waiting on KC:**
 - Feel, from the real-time play (D), and of E on the rebuilt play build.
-- **#88: the story proposal is in** (recommends story B, act 1 as the next playtest). Core direction; it reopens D26,
+- **#88 with #90, one decision, put to KC with the rebuild** (D175 item 1; question in #90). The story proposal
+  recommends story B, act 1 as the next playtest. Core direction; it reopens D26,
   D32, D76, D160, D29's seeding and the built seeding code, and Grown's job (story B's trick vs G2's first seeds).
 - Still open from before: Grown stage, colour, endless garden (history below, items 1–3); alpha #65–#68, parked by KC;
   the D88 looks on main (#174, #181, #185).
 
-**Design lane:** #82 the Well's ladder and batch size (reopened by D174; Next session, after KC plays E), #55 care,
+**Design lane:** #90 goals and the ramp (Desire's targets, Simon's ladder; brief 2026-12-10-goals-and-ramp), #82 the
+Well's ladder and batch size (reopened by D174, now with KC's "batches on the Well"; after KC plays E), #55 care,
 D29 slice 2's questions (#50, #52, #86, Heirloom vs line seeds, lettuce's parent), #87 when the second hybrid is scoped.
 
 ### Pick-up notes at 66ff886 (history; superseded by the note above)
@@ -2005,6 +2011,40 @@ batch (Next session); pots stay instant until #37 is decided.
   targets, trickle play); D, the well waters planted crops (treats the "no" tap, not the missing fit). The tapper
   stays a watch item: D19 says a player who only plants quick crops runs dry, as long as a long crop truly fit.
   [Proposal](proposals/2026-12-10-dry-well.md) · [sim](sim/2026-12-10-dry-well.md) · [brief](briefs/2026-12-10-dry-well.md)
+- **D175: playtest phase 4, second batch (and the Meadow note), triaged (PM call, KC can override, 2026-12-10).**
+  [Playtest](playtest-2026-12-10.md) phase 4. KC's play build stays frozen; "Now" items join the D174 rebuild as
+  batch j, after h / i and Arthur's spot-check fixes, before Manny's second pass (so he checks them).
+  1. **No new goals, the flat ramp, the objective list, gardener vs discovery: goals first, then #88 goes to KC as
+     one decision.** The biggest note, and core direction: it is the problem story B (#88) claims to solve. Desire
+     writes the targets first (KC's #89 rule): the wait ladder per player type, how often a new goal appears, which
+     goals the gardener states and which are discovered. Simon measures today's ladder and E's (gaps between
+     meaningful actions over two hours). Then #88 goes to KC with the rebuild, framed by this evidence, with the
+     objective list as one option inside it, not a separate build. [Brief](briefs/2026-12-10-goals-and-ramp.md),
+     question #90. Rejected: an objective list built now (a new system the gardener (D5, D12) and story B would
+     reshape); putting #88 to KC today (no targets to judge it by, and KC hasn't felt E).
+  2. **The Meadow route is invisible: Now (j1), cheap.** A real "I'm lost": Let it stay opens with Soil 1 or Water 1
+     (`notesOpen`) and nothing says so. One line where KC looked: the ready popover shows a muted lock line for Let it
+     stay until it opens, and the Soil 1 / Water 1 rows name it as what they open. Arthur words it (D140's lock
+     pattern), Devin builds. If story B changes the condition, only the line's words change.
+  3. **Batches as a Well upgrade, Bees knobs as a Hive upgrade, an early faster Well: punt into #82 and #88.** Fits
+     D21 (buildings make numbers go up), but it moves Almanac chapters and the Well's ladder, both open. Desire takes
+     "the batch size lives on the Well" as an option in #82's pass, and "the Bees knobs live on the Hive" into #88's
+     pass. Comes back with #82 (after KC plays E).
+  4. **Unclear unlock and effect words: Now (j2).** Corn's unlock shows what corn is (time, water, coins, as its seed
+     card does), and the knob's `🌻 Sunflower in the Hive: 1m → 48s` says what it means in words (Arthur's rule #54;
+     Desire confirms the meaning). Stable under #88: rows keep their format.
+  5. **The 🍯 icon on the flower's harvest button: Now, folded into h** (Devin is changing that button for D174 item
+     3). The button says where the flower goes (the Hive), not a payout; Arthur picks the label.
+  6. **Bee boxes pointless early: no change.** D171's gate (Boxes after Soil 3 and Water 2, 743cd89) is built after
+     KC's play build, so KC sees it on the rebuild. Simon's casual full-hive item stays in Next session.
+  7. **Plot location has no meaning: no change, punt.** Nothing depends on adjacency while herbs are hidden (D167).
+     Comes back with herbs or any neighbour effect (D29 slice 2): then the plot picker must nudge.
+  8. **No water refund for a misplaced seed: Now (j3), small. Planting gets Undo**, like harvest and dig up (D31):
+     the toast's Undo gives back seed, coins and water, only until anything else changes. Amends D16 for that window
+     only; D16's reason against a full refund (free plot-holding, water undo) doesn't apply to a seconds-long Undo.
+     Arthur says whether the toast shows on every plant. Rejected: refunding water on any dig-up (D16, KC's).
+  9. **A browser tab title for the play build:** the main session is doing it now. D142's full `Place · Garden name`
+     stays Next session.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2618,6 +2658,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       levels raise the flow; it failed D171 check 1 and may be a solved pick, so it needs its own fix), and the batch
       size itself (D27's Water lore lever). Next session: Desire proposes, Simon scores T2 / T9 and D171, after KC's
       next playtest of E. Core loop numbers (D18, D27), so KC sees the pick at review.
+    - **2026-12-10, KC's input (D175 item 3):** "Water bigger batches feels like it should be a well upgrade no
+      research" and "maybe well needs an early upgrade to speed up water rate". Desire includes "the batch size lives
+      on the Well (a building upgrade, not Water lore)" as an option.
 83. ~~**Play test 2026-12-10, phase 2: the PM's five calls (2026-12-10), for KC.**~~ Decided: D154. (a) Researcher chip jumps, builder
     chip opens a list. PM recommends keeping it: both go to their work, and the Almanac is the researcher's list. (b) Tapping
     away from a name field: PM recommends cancel (amends D98; phones have no cancel today). (c) Moving a plant to the
@@ -2667,6 +2710,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     and its gate), D29's seed track by seeding, and slice 1's built seeding code; and it clashes with the Grown stage
     proposal's G2 (first seeds at Grown), so Grown's job is one choice. B-1 touches only D26 and D32. B item 6 waits
     on this (D169).
+    **2026-12-10 (D175 item 1):** KC's second-batch note ("no new goals", the flat ramp) is the evidence for this call.
+    It goes to KC as one decision with the D174 rebuild, once #90's targets are in; the objective list is an option
+    inside it. Desire's pass also takes "the Bees knobs live on the Hive" (KC's note).
 89. ~~**The dry well: what does a player do when the water's gone and they still want to play? (KC, 2026-12-10;
     playtest phase 4, D170 item 1), game designer and simulator, then KC.**~~ → decided, see D174 (team pick under
     KC's delegation; KC reviews at the next playtest). KC: "I have money but no water and nothing
@@ -2683,3 +2729,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       player who keeps tapping short crops and runs dry is the game pacing them (D19), not a failure, as long as a long
       crop really fit; T1/T2 target players who plant long when it fits, plus the new T9 "fit" target. Desire now
       recommends option E (the gardener's tutorial gift water, ~16 💧); Simon is running it. The fix is still KC's pick.
+90. **Goals and the gradual ramp: what is the player's next goal, who tells them, and how do the waits grow? (KC,
+    2026-12-10; playtest phase 4 second batch, D175 item 1), game designer and simulator, then KC with #88.** KC: "stuck
+    just doing the same thing over and over waiting for more water and no new goals have been set up or described to
+    me"; the waits should ramp "1s, 5s, 30s, 1m, 2m, 5m" until the player chooses to leave, where today it's "do a
+    bunch of stuff, then you're done for a while"; maybe an objective list; a line between the master gardener
+    explaining and discovery. Desire writes the targets first, Simon measures today's ladder and E's, then #88 goes to
+    KC as one decision with this as its test. [Brief](briefs/2026-12-10-goals-and-ramp.md)
+    **The question for KC (with the rebuild, once the targets are in):** "Your 'no new goals' note is what story B is
+    for. Do we build story B act 1 next (each new system arrives through a friend, the gardener names the goal and
+    leaves the how to discover), or keep today's systems and add only an objective list?"
