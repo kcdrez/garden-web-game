@@ -43,7 +43,7 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     const s = herbal();
     const pots = s.pots.slice();
     pots[6] = { herb: null };
-    expect(pickSeed({ ...s, pots }, 'basil').detail).toBe(`−${PLANTS.basil.seedPrice} 🪙`);
+    expect(pickSeed({ ...s, pots }, 'basil').detail).toBe('');
   });
 
   it('owned: how many are left, even when coins are short', () => {
@@ -51,12 +51,9 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     expect(pickSeed(s, 'radish')).toEqual({ plant: '🫜 Radish', detail: '3 left', words: 'Picked: Radish, 3 left.' });
   });
 
-  it('not owned and you can pay: the price each', () => {
+  it('not owned and you can pay: the name alone, no price (D84)', () => {
     const s = { ...newGame(T0), coins: 100 };
-    expect(pickSeed(s, 'lettuce')).toEqual({
-      plant: `${PLANTS.lettuce.emoji} Lettuce`, detail: `−${PLANTS.lettuce.seedPrice} 🪙`,
-      words: `Picked: Lettuce, ${PLANTS.lettuce.seedPrice} coins each.`,
-    });
-    expect(pickSeed(s, 'radish').words).toBe('Picked: Radish, 1 coin each.');
+    expect(pickSeed(s, 'lettuce')).toEqual({ plant: `${PLANTS.lettuce.emoji} Lettuce`, detail: '', words: 'Picked: Lettuce.' });
+    expect(pickSeed(s, 'radish').words).toBe('Picked: Radish.');
   });
 });
