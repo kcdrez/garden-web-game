@@ -52,6 +52,7 @@ spot-check is now item 1.)*
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
 
 ## Stretch
+- **Bird animation for going to seed** (KC, [D162](open-questions.md): "eventually id like a bird animation like the bee polinating. can wait on it though"). Birds visit the seed head and leave the new seed, like the bee's route (#186). Artist, then developer.
 - **A `researcher` agent (KC, 2026-12-10: "add it to the todo list, don't build it").** One agent, two jobs, folding in the alpha brief's `player-insights` idea ([#71](open-questions.md)):
   - **Outside: prior art.** On request, or as an optional step before the game designer proposes a new system. Searches the web (the game designer has no web tools, so its "Resembles / Different" notes are from memory) and writes a short note in `design/research/`: who already does this and how, what players say about it, what to borrow or avoid, and whether we're too close to an existing game. First candidates: the research tree, terrain zones (endgame idea #1).
   - **Inside: players.** Starts with the alpha: owns the analytics event list, reads the data, triages written feedback into the backlog for the PM, compares real pacing with the simulator's. Before the alpha, maybe a short survey or interview script for the friends-and-family wave.

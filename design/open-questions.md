@@ -1739,6 +1739,13 @@ batch (Next session); pots stay instant until #37 is decided.
      awake to pollinate with`. One thing for the artist's spot-check: in `pairing.ts` that line fires only when there's
      no other pairable plant *at all*, awake or not (resting partners show in the list, blocked), so "awake" may be the
      wrong word there. The artist checks it and words it (e.g. `No one to pollinate with yet`).
+- **D162: going to seed is told as birds bringing a seed (KC decision, 2026-12-10; answers the seeding-words
+  proposal).** KC: "i like birds idea". Birds visit the ripe seed head and leave a seed of a new kind, yours for good;
+  nothing transforms ([proposal](proposals/2026-12-10-seeding-words.md)). The artist finalises the strings for the
+  phase-3 batch (D159 item 5, D160 item 6). Text only for now; a bird animation like the bee's (#186) is Stretch
+  (KC: "eventually id like a bird animation like the bee polinating. can wait on it though"). KC also checked that
+  Soil 2 isn't easy to miss: for a new garden, going to seed is the only way to get 🪻 lavender and 🍀 clover (old
+  saves that learned Bees 1 keep them, D131), and every player studies Soil 2 for plots 7–12.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
