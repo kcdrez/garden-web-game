@@ -48,11 +48,11 @@ describe('kept plant toasts (D50, W1)', () => {
 describe("the master gardener's word (tutorial, D62)", () => {
   it('their line over the gift, at the plot the pumpkin left, read as one sentence', () => {
     expect(guideMessage(5)).toEqual({
-      text: '🎁 🌻 Sunflower seed · 💧 1',
+      text: '🎁 🌻 Sunflower seed · 💧 16',
       voice: {
         face: '🧑‍🌾',
         line: "“Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive.”",
-        said: "The master gardener says: Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive. Gift: a sunflower seed and 1 Water.",
+        said: "The master gardener says: Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive. Gift: a sunflower seed and 16 Water.",
       },
       guide: true,
       anchor: { at: 'plot', index: 5 },

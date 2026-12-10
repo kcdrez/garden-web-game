@@ -20,7 +20,7 @@ export const tutorialHoldsSeed = (s: GameState, id: PlantId): boolean => !tutori
 export const harvestEndsTutorial = (s: GameState, plot: number): boolean =>
   !tutorialDone(s) && s.plots[plot]?.plant === TUTORIAL.endsWith;
 
-/** The gardener's gift at the tutorial's end: a seed in hand (a gift, so no Return) and a splash of water. */
+/** The gardener's gift at the tutorial's end: a seed in hand (a gift, so no Return) and an onion's worth of water (D174). */
 export function giveTutorialGift(s: GameState, now: number): GameState {
   const { seed, water } = TUTORIAL.gift;
   const info = waterFor(s.water, s.well, now, tankBatch(s));

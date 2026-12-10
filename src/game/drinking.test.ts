@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BPLUS_PACE, MOTHERS, RESEARCH, WELL_BATCHES, WELL_LEVELS } from './content';
+import { BPLUS_PACE, MOTHERS, RESEARCH, START, WELL_BATCHES, WELL_LEVELS } from './content';
 import { drinkingUpkeep, flowPerHour, giftClock, motherStates, plantingBatch, seatsFor, syncPauses } from './drinking';
 import { collectMotherGift, motherGiftStatus } from './mothers';
 import { newGame, type GameState } from './state';
@@ -74,9 +74,9 @@ describe('water: upkeep comes off each batch, planting keeps at least ¾', () =>
   });
 
   it('the tank fills with the reduced batches over time (fractional inside)', () => {
-    expect(waterAt(withMothers(0), T0 + HOUR).amount).toBe(24 + 4 * 5);
-    expect(waterAt(withMothers(2), T0 + 15 * MIN).amount).toBe(24 + 4.5);
-    expect(waterAt(withMothers(7), T0 + HOUR).amount).toBe(24 + 4 * 3.75);
+    expect(waterAt(withMothers(0), T0 + HOUR).amount).toBe(START.water + 4 * 5);
+    expect(waterAt(withMothers(2), T0 + 15 * MIN).amount).toBe(START.water + 4.5);
+    expect(waterAt(withMothers(7), T0 + HOUR).amount).toBe(START.water + 4 * 3.75);
   });
 
   it('nothing declines: a full well stays full, and no batch means no change', () => {
@@ -84,15 +84,15 @@ describe('water: upkeep comes off each batch, planting keeps at least ¾', () =>
     const cap = WELL_LEVELS[0].capacity;
     const full = { ...s, water: { amount: cap, updatedAt: T0 } };
     expect(waterAt(full, T0 + 10 * HOUR).amount).toBe(cap);
-    expect(waterAt(s, T0 + 15 * MIN - 1).amount).toBe(24);
+    expect(waterAt(s, T0 + 15 * MIN - 1).amount).toBe(START.water);
   });
 
   it('a change of drinkers counts earlier batches with the old ones (water is recorded first)', () => {
     // 5 drink for 2 batches (3.75 each); then all rest: later batches are whole again.
     let s = withMothers(5);
     for (let i = 0; i < 5; i++) s = ok(restMother(s, i, T0 + 30 * MIN + i));
-    expect(waterAt(s, T0 + 30 * MIN + 10).amount).toBe(24 + 2 * 3.75);
-    expect(waterAt(s, T0 + HOUR).amount).toBe(24 + 2 * 3.75 + 2 * 5);
+    expect(waterAt(s, T0 + 30 * MIN + 10).amount).toBe(START.water + 2 * 3.75);
+    expect(waterAt(s, T0 + HOUR).amount).toBe(START.water + 2 * 3.75 + 2 * 5);
   });
 });
 
@@ -200,9 +200,9 @@ describe('Water lore changes the seats', () => {
 
   it('water before it finishes counts at the old rate, after at the new one', () => {
     const { s, doneAt } = researching(7);
-    expect(waterAt(s, doneAt).amount).toBe(24 + 4 * 3.75);
+    expect(waterAt(s, doneAt).amount).toBe(START.water + 4 * 3.75);
     // New: +12 every 30 min counted from then; 6 drink at 1/hr → 12 − 3 = 9 a batch.
-    expect(waterAt(s, doneAt + 30 * MIN - 1).amount).toBe(39);
-    expect(waterAt(s, doneAt + 30 * MIN).amount).toBe(39 + 9);
+    expect(waterAt(s, doneAt + 30 * MIN - 1).amount).toBe(START.water + 15);
+    expect(waterAt(s, doneAt + 30 * MIN).amount).toBe(START.water + 15 + 9);
   });
 });

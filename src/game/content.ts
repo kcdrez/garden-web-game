@@ -559,8 +559,8 @@ export const TUTORIAL = {
   endsWith: 'pumpkin' as PlantId,
   /** Plots you can have during it (D64: plot 2 stays open, plots 3–4 are held). */
   plots: 2,
-  /** The gardener's gift: one seed and some water. [PLACEHOLDER: 1 💧, sim-tested (D62)] */
-  gift: { seed: 'sunflower' as PlantId, water: 1 },
+  /** The gardener's gift: one seed and some water: an onion's worth, so the first free choice can be slow (D174, option E). */
+  gift: { seed: 'sunflower' as PlantId, water: 16 },
   /** The master gardener (🧑‍🌾, distinct from the 👷 builder) and their one line. [PLACEHOLDER: copy, PM to confirm; judged in play] */
   gardener: { face: '🧑‍🌾', line: "Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive." },
 };
@@ -568,8 +568,11 @@ export const TUTORIAL = {
 export const START = {
   /** One coin, enough for the 1-coin radish; no seed in hand (D35, KC 2026-12-11). */
   coins: 1,
-  /** Starting water; the well can hold more (its capacity) and refills over time. */
-  water: 24,
+  /**
+   * Starting water; the well can hold more (its capacity) and refills over time. 24 → 30 (D174): one more tutorial
+   * pumpkin, so the onion and the Hive both fit in the first session.
+   */
+  water: 30,
   plots: 1,
 };
 

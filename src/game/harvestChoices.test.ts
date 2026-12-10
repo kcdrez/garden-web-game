@@ -14,11 +14,12 @@ describe('harvest choices', () => {
     expect(oneTapUse(s, P, T0)).toBe('sell');
   });
 
-  it('a ready flower asks until the hive is built: it can wait in bloom for the bees (D65)', () => {
+  it('a ready flower asks until the hive is started (D65); from its build the bees can take it (D174)', () => {
     const s = ripe(newGame(T0), T0, 'sunflower');
     expect(harvestChoices(s, P, T0)).toEqual(['sell']);
     expect(oneTapUse(s, P, T0)).toBeNull();
     const building = { ...s, hive: { ...s.hive, buildStartedAt: T0 } };
+    expect(harvestChoices(building, P, T0)).toEqual(['sell', 'bees']);
     expect(oneTapUse(building, P, T0)).toBeNull();
     const built = { ...s, hive: { ...s.hive, built: true } };
     expect(harvestChoices(built, P, T0)).toEqual(['sell', 'bees']);

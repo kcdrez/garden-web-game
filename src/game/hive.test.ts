@@ -45,12 +45,29 @@ describe('beehive', () => {
     expect(beeTile(building, T0 + HIVE.buildMs)).toBeNull();
   });
 
-  it('until it is built, a flower can wait in bloom for it; veggies never do', () => {
+  it('until it is started, a flower can wait in bloom for it; veggies never do', () => {
     const s = newGame(T0);
     expect(waitsForHive(s, 'sunflower')).toBe(true);
     expect(waitsForHive(s, 'carrot')).toBe(false);
-    expect(waitsForHive(built(), 'sunflower')).toBe(true); // still building
+    expect(waitsForHive(built(), 'sunflower')).toBe(false); // building: the bees can take it (D174)
     expect(waitsForHive(settle(built(), ready), 'sunflower')).toBe(false);
+  });
+
+  it('takes a bloom once its build has started; its honey starts when the build is done (D174)', () => {
+    expect(toBees(withPumpkin(rich(newGame(T0))), 1, T0).ok).toBe(false); // not started: it waits (D65)
+    const s = ok(toBees(built(), 1, T0 + 1));
+    expect(s.plots[P]).toBeNull(); // the plot is free
+    expect(s.hive.since).toBe(ready);
+    expect(hiveStatus(s, T0 + 2)).toMatchObject({ kind: 'building', queue: ['sunflower'], capacity: HIVE.capacity });
+    expect(settle(s, ready + SUN_MS - 1).honey).toBe(0);
+    expect(settle(s, ready + SUN_MS).honey).toBe(PLANTS.sunflower.honey);
+    expect(hiveStatus(s, ready + 1)).toMatchObject({ kind: 'built', nextHoneyInMs: SUN_MS - 1 });
+  });
+
+  it('a second flower given while it is built queues behind the first, which keeps the build-done start', () => {
+    const s = ok(toBees(ok(toBees(built(), 1, T0 + 1)), 1, T0 + 2));
+    expect(s.hive.queue).toEqual(['sunflower', 'sunflower']);
+    expect(settle(s, ready + 2 * SUN_MS).honey).toBe(2 * PLANTS.sunflower.honey!);
   });
 
   it('builds with the shared builder once open', () => {

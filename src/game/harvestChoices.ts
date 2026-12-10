@@ -1,12 +1,13 @@
 // Where a ready crop can go, and when a tap just does it (early-game rails 3A).
 // One choice is one tap; with more (including 💛 Let it stay), the plot asks (D24: no "Harvest to" in test 1).
-// A flower always asks until the hive is built: it can wait in bloom for the bees (D65).
+// A flower always asks until the hive is started: it can wait in bloom for the bees (D65); from the start of its build
+// the bees can take it (D174).
 // Choices the player hasn't been shown yet are "new" until they act on them.
 // Pure rules: `now` comes in as an argument.
 
 import { canBefriend } from './friends';
 import type { HarvestUse } from './harvest';
-import { hiveHasRoom, isFlower, waitsForHive } from './hive';
+import { hiveHasRoom, hiveTakesFlowers, isFlower, waitsForHive } from './hive';
 import { tileStatus } from './plots';
 import { notesOpen } from './research';
 import { canGoToSeed } from './seeding';
@@ -20,7 +21,7 @@ export const isHarvestUse = (c: HarvestChoice): c is HarvestUse => c !== 'seed' 
 
 /** Where harvests can go in this garden, as they unlock. */
 function harvestUses(s: GameState): HarvestUse[] {
-  return ['sell', ...(s.hive.built ? (['bees'] as const) : []), ...(notesOpen(s) ? (['notes'] as const) : [])];
+  return ['sell', ...(hiveTakesFlowers(s) ? (['bees'] as const) : []), ...(notesOpen(s) ? (['notes'] as const) : [])];
 }
 
 /**
