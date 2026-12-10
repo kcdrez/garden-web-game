@@ -685,6 +685,7 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
   .place { background: none; border: 2px solid transparent; box-shadow: none; }
   .place:hover:not(:disabled) { background: var(--color-bg); }
   .place.current, .place.current:hover:not(:disabled) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+  .place.current:focus-visible { box-shadow: var(--focus-ring); } /* the current entry's lift hid the ring (Seeds is the first stop, D47) */
   section.place-panel { border: none; border-left: 1.5px solid var(--color-border); border-radius: 0; padding: 20px; }
 }
 
