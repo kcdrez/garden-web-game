@@ -138,6 +138,112 @@ it touches peas, so D27 makes it KC's call.
 5. *(For the day-1+ stages, diagnostic only)* light variant sells 0.7 → 0.6. How much of each
    row's solved pick is the variant itself?
 
+## Follow-up 2026-12-11: the strawberry fix and the hive price
+**Source:** [first-hour Option A re-check](../sim/2026-12-11-first-hour-option-a.md).
+**Keep from A:** onion `[14 💧]`, lettuce `[7]`, carrot `[20]`. Every rung gets played and nothing
+dies.
+
+**Why numbers can't fix the strawberry.** The KISS rule asks for tested numbers before a rule
+change, and the sim tested them: regrow 5 → 15 min, then 1 h; seed 68 → 100; pick prices down to
+the break-even point. None of them work. The strawberry stays 2–4× on day 1 for 5- and 30-min
+checkers until a pick sells for about 12 🪙 (−75%), and at that price it's gutted. The cause is a
+rule, not a number: **a pick uses no water, and once water runs out, a spare plot costs nothing to
+fill.** I was wrong that a slower regrow would fix it: for anyone who checks every 15 min or less
+often, it only made each pick bigger. Note that this isn't just a strawberry problem. Every later
+fruit (blueberry, grapes, cherry, apple, lemon) uses the same `fruit()` rule, so it will fill spare
+plots the same way. A fix at the rule level fixes all six at once.
+
+### S1: A drink for every berry (recommended)
+- **Identity:** the fruit that stays: no seed and no replanting, but each new berry needs a drink.
+- **How it plays:** you plant once (seed + water, as now). After each pick, the plant waits, green
+  and happy, until you water it. Then the next berry starts on its regrow timer. It's the same tap
+  and the same 💧 chip as planting a seed. Rule for every fruit: a drink costs about half the
+  water of its regrow row `[PLACEHOLDER: 0.5]`, which puts a pick level with a normal crop per 💧
+  once the crop's seed is counted (a crop earns about ¾ of its price per 💧 after the seed). That
+  makes the strawberry `[6 💧]` per berry at `[47 🪙]`, the sim's own number. Keep the 15-min
+  regrow ("patient"). Optional, and it helps the hive trap: seed `[68 → 34]`, the crop rule (a
+  quarter of the row's price), so the strawberry is no longer the priciest start seed (melon 60,
+  onion 42).
+- **The choice it creates:** per 💧 it ties with the crops. Per plot-minute it loses to a pumpkin.
+  It costs no coins after the first seed and no replanting. It's the pick for when coins are tight
+  or you want fewer taps, and the wrong pick when plots are tight. A spare plot with a strawberry
+  in it earns nothing unless you spend water, so the free fill is gone.
+- **What the player feels:** caring for a friend who gives back: "give the strawberry a drink, and
+  there'll be a berry when I'm back." It fits the friends' 2 💧 watering that's already built.
+- **Not punishment:** a plant waiting for its drink never droops, shrinks or loses anything. It
+  waits the way an empty plot waits. How the "ready for a drink" cue looks is the artist's call;
+  it must not read as thirsty or sad.
+- **Phase:** early (minute 30+), then every later fruit keeps it. Replayability: a light one, a
+  water-for-coins choice that never solves itself.
+- **Pros:** fixes the cause, not the symptom, for all six fruits. Reuses watering (no new resource,
+  screen or building). No math: the card shows "💧6 → 🍓47" as crops do. Respects D29 (start kind,
+  root of the fruit line) and D34 (sunflower × strawberry still has a parent). Fits D27: water
+  binds at every stage.
+- **Cons:** it's a rule change (allowed here, since the numbers were tested). Risk: the strawberry
+  becomes "cute but never best". If the sim says nobody plants it, lower the drink to `[5 💧]`
+  (a number, test first). More taps for fruit players (pick, then water). One tap could do both
+  if there's water; that's a PM/UX call.
+- **Resembles:** crops that need watering every day in Stardew Valley and Harvest Moon. The
+  difference: missing a drink costs nothing; the plant just waits, and the water is a choice, not
+  a chore.
+- **Size:** small (a fruit rule plus one number per fruit).
+
+### S2: The berry bed (the sim's (b), weighed honestly)
+- **Identity:** strawberries live in their own little bed by the path, not in your plots.
+- **How it plays:** a strip of `[2]` fruit spots that are open from the start and separate from
+  plots. Picks stay water-free. Later, more spots as a knob on an existing building (D29: knobs,
+  not forks). Trees would need their own spots (an orchard) when Soil opens them.
+- **What the player feels:** pride in a permanent corner of the garden that's always there.
+- **Phase:** early to end; a little collection as later fruits arrive.
+- **Pros:** strong "stays" identity; fruit stops competing with crops; the cap is easy to read
+  ("🍓 2 of 2").
+- **Cons:** inside the cap it's **solved**: always fill the bed. It's a flat bonus, not a choice,
+  against KC's "choices over passive effects". The free coins still need their own pick-price
+  tuning so that 2 spots don't double day 1. A new place in the garden (layout and art). Each later
+  fruit needs spots of its own. Doesn't fix the hive trap.
+- **Resembles:** Stardew's fruit trees (their own permanent spot). Ours differs only in where the
+  spots are, which I don't think is enough.
+- **Size:** medium.
+
+### S3 (bold): One of each fruit, a friend for life
+- **Identity:** breaks the assumption S1 and S2 share, that fruit is a crop you buy in numbers. You
+  grow **one** strawberry, and it's your companion.
+- **How it plays:** each fruit kind can be planted once per garden (the packet shows "🍓 planted");
+  if you remove it, you can replant it. Its picks stay water-free, and the plant grows into its
+  D29 track (its Trick and Heirloom steps make *that plant* better), so it feels like a long-term
+  friend. Later fruits make a small collection of singles: one blueberry bush, one grapevine, one
+  cherry tree. Could arrive as the master gardener's gift (D6) instead of a 68 🪙 seed, which
+  removes the hive trap.
+- **What the player feels:** "that's *my* strawberry." It's the purest version of plants as
+  friends. Anticipation for each new fruit friend.
+- **Phase:** early to end; replayability through which fruits you've gathered.
+- **Pros:** strongest identity and emotion; one plant can't fill spare plots; no water math.
+- **Cons:** it's still free coins, so it's a passive must-have (a bonus, not a choice), and the pick
+  price needs a cap-style tune. "Only one" can read as an arbitrary rule. It overlaps with the
+  plant-friends system (mothers and named friends) and could blur what makes a friend special. It
+  touches the D29 track, so it's KC's call.
+- **Resembles:** the single special perennial of some idle and cozy games (Viridi's one pot of
+  succulents). The difference is that it's one plant per *kind*, inside a full crop garden.
+- **Size:** medium.
+
+### Recommendation
+**S1.** It's the smallest rule change that removes the cause, it fixes every future fruit at once,
+and it turns fruit into a real water-for-coins choice instead of a free fill. Ask the sim to check:
+(1) drink `[6 💧]` (and `[5]`): is the strawberry planted by at least one profile and best for
+none on day 1? (2) Is regrow 15 min or 5 min better with a drink? (3) With seed `[34]`, does KC's
+priciest-seed policy build the hive on time? S3 is the one I'd keep in mind for the D29 slice: its
+feeling is lovely, but as a balance fix it only bounds the problem. I'd drop S2.
+
+**Hive: lower it to `[95 🪙]`.** A player who climbs the ladder well shouldn't get the hive 4 minutes
+*later* for it; that's the faster climb being punished by a cliff. 5% off the price is the smallest
+fix and uses no new system. Caveat: a price tuned to one policy's coin count is fragile. If the sim
+finds another policy landing just short of 95, use `[90]` for some slack. Accepting the 4 minutes is
+OK as a fallback (a second pumpkin isn't a hardship), but it teaches "don't climb", and that's the
+opposite of the rails.
+
+**Pushback:** the hive trap (KC's priciest-seed play buying a strawberry with the hive money) is
+partly a rails and UX question for the PM, but S1's seed `[34]` takes away most of it for free.
+
 ## Discussion
 (KC's pushback and replies go here.)
 
