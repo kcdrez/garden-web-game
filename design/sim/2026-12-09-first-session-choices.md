@@ -68,3 +68,26 @@ Hive first: hive done → notes open (sittings in between): stayer 0:25 → 1:47
 - **Watch "pumpkins only"** in the next crop-mix stage. It's the pick that's always near the top for frequent players.
 
 **Limits:** bots don't feel the 8-minute gift stall, the moment of a bee arriving, or boredom. They only show when things happen and what they're worth.
+
+## 2026-12-10: D64, only plot 2 open during the tutorial (PM check)
+**Question:** with plots 3–4 closed until the first 🎃 is harvested (only plot 2, 10 🪙, open), does the plots-first stall go away, when do players finish the tutorial and the hive, and does T3's fork still pass?
+**Answer:** yes, the stall is gone for every profile, with or without `TUT_GREEDY=1`: the pumpkin goes in at 2:04, so the tutorial and hive times match the rails. T3 still passes: at day 1 the best plan leads the next by 4% at most.
+Setup: D63 peas (2 min · 3 💧 · 28 🪙 · seed 7), lettuce out (D61), gift 🌻 with 1 💧, tank 24, hive 90 🪙 / 10 min. Option `T-p2` against the control `T-b` (plots 2–4 open).
+
+| profile | 🎃 planted, plots first (T-b → T-p2) | greedy (T-b → T-p2) | tutorial ends | hive done |
+|---|---|---|---|---|
+| stays 2 h | 0:45 → **0:02** | 3:00 → **0:02** | 0:07 | 0:17 |
+| every 5 min | 0:45 → **0:02** | never → **0:02** | 0:10 | 0:20 |
+| every 30 min | 1:00 → **0:02** | 1:00 → **0:02** | 0:30 | 0:40 |
+| 10 min, back later | 1:11 → **0:02** | 1:11 → **0:02** | 0:07 | 0:17 |
+| hourly | 2:00 → **0:02** | 2:00 → **0:02** | 1:00 | 1:10 |
+| regular (3 h) | 6:00 → **0:02** | 6:00 → **0:02** | 3:00 | 3:10 |
+| casual | never → **0:02** | never → **0:02** | 8:00 | 8:10 |
+Tutorial and hive times are for honey first after the tutorial, and they're the same for rails, spam (🎃 at 1:43) and plots first. The rails end the tutorial with **134 🪙** instead of 104, because the coins no longer go on plots 3–4.
+
+**T3 fork (day 1, best vs next):** stays 2 h: pumpkins only +1% · every 5 min: pumpkins +4% · every 30 min: pumpkins +4% · 10 min, back later: KC's ladder +0% · hourly: pumpkins +2% · regular: hive first +0% · casual: plots first +0%. **Pass** (T-b had a top lead of 9%). Policies within 15% at day 1: 7/7/7/3/7/4/3.
+- **Hive first vs plots first** at day 1: hive first is ahead by 6% (stays), 3% (5 min), 2% (30 min), 3% (hourly) and 6% (regular). For the casual player plots first is ahead by 73% (one visit after the tutorial, as before). The regular player flips from plots +4% to hive +6%.
+- **Side effect: the ladder's flow trap eases for some players.** KC's ladder (priciest seed) still has the hive's coins when the bloom arrives. The 10-min-then-later player now gets the hive at 0:17 instead of 7:10, and the ladder is best for them at day 1. The regular player on the ladder still gets it at 6:10, so showing the hive coming is still needed.
+- **Watch "pumpkins only":** it's best at day 1 for 4 of 7 profiles (by 1–4%), the same as under T-b.
+
+**Assumption:** "only plot 2" means at most 2 plots owned until the first 🎃 is harvested. After that, plots 3–4 open on the normal unlock rules. Run: `GIFT_WATER=1 npx tsx tools/firsthour.ts tutorial T-p2`, and add `TUT_GREEDY=1` for the greedy run (about 2 s each).

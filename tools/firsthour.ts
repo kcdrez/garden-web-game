@@ -8,7 +8,7 @@
 //      DRINK=4 HIVE_COST=94 DAY=1 npx tsx tools/firsthour.ts S1-d5-s34   (sensitivity overrides)
 //      npx tsx tools/firsthour.ts fork        (first-session choices: door policies on every option, day 1, ~5 s)
 //      npx tsx tools/firsthour.ts fork A3      (options whose id starts with A3; ROLLOUTS=1 adds crop-pick rollouts)
-//      npx tsx tools/firsthour.ts tutorial    (Revision 1 runs T1–T5, ~5 s; `tutorial T-b` one option; TANK=36, GIFT_WATER=1, TUT_GREEDY=1)
+//      npx tsx tools/firsthour.ts tutorial    (Revision 1 runs T1–T5, ~5 s; `tutorial T-b` one option, `tutorial T-p2` D64 only plot 2; TANK=36, GIFT_WATER=1, TUT_GREEDY=1)
 // Report: design/sim/2026-12-11-first-hour-crops.md; option A re-check: design/sim/2026-12-11-first-hour-option-a.md;
 //         S1 drink per berry: design/sim/2026-12-11-strawberry-drink.md
 //         first-session choices (fork mode): design/sim/2026-12-09-first-session-choices.md
@@ -38,7 +38,8 @@ const SEC = 1_000, MIN = 60 * SEC;
 // The hive opens when the first sunflower is ready (its bloom), emulated by counting the bloom as a sunflower harvested.
 const TUTORIAL_SEEDS: PlantId[] = ['radish', 'carrot', 'pumpkin'];
 type TutPolicy = 'rails' | 'spam' | 'plots';
-const TUT = { on: false, lettuceOut: false, pol: 'rails' as TutPolicy };
+// maxOwned (D64): plots owned during the tutorial; 4 = plots 2–4 open, 2 = only plot 2 (plots 3–4 open after the 🎃).
+const TUT = { on: false, lettuceOut: false, pol: 'rails' as TutPolicy, maxOwned: 4 };
 const tutorialDone = (s: GameState) => s.harvested.pumpkin > 0;
 function seedUnlocked(s: GameState, id: PlantId): boolean {
   if (!builtUnlocked(s, id)) return false;
@@ -224,7 +225,7 @@ function chooseTutorial(pol: Policy, p: Profile, s: GameState, now: number, _o: 
   if (!tutorialDone(s)) {
     const pumpkinGrowing = s.plots.some((pl) => pl?.plant === 'pumpkin');
     if (TUT.pol === 'spam') return !pumpkinGrowing && opts.includes('pumpkin') ? 'pumpkin' : opts.includes('radish') ? 'radish' : null;
-    if (TUT.pol === 'plots' && s.owned.filter(Boolean).length < 4)
+    if (TUT.pol === 'plots' && s.owned.filter(Boolean).length < TUT.maxOwned)
       return opts.filter((id) => id !== 'pumpkin').sort((a, b) => PLANTS[b].seedPrice - PLANTS[a].seedPrice)[0] ?? null;
     if (pumpkinGrowing) return opts.filter((id) => id !== 'pumpkin').sort((a, b) => PLANTS[b].seedPrice - PLANTS[a].seedPrice)[0] ?? null;
     // The rails' next seed is the pumpkin: once it's affordable, wait for its water (TUT_GREEDY=1: plant what fits instead).
@@ -317,7 +318,7 @@ function step(sim: Sim, p: Profile, pol: Policy, o: Opts, onDecide?: (sim: Sim, 
   if (TUT.on && !tutorialDone(s)) {
     // Revision 1 tutorial: only plots 2–4 (quick builds); "plots first" buys them before planting.
     const pb = plotBuildStatus(s, now);
-    const quick = pb.kind === 'idle' && pb.next && pb.next.buildMs < MIN && s.coins >= pb.next.cost;
+    const quick = pb.kind === 'idle' && pb.next && pb.next.buildMs < MIN && s.coins >= pb.next.cost && s.owned.filter(Boolean).length < TUT.maxOwned;
     if (quick && TUT.pol === 'plots') {
       const r = unlockPlot(s, now);
       if (r.ok) { sim.s = r.state; sim.builds += pb.next!.cost; return true; }
@@ -347,7 +348,7 @@ function step(sim: Sim, p: Profile, pol: Policy, o: Opts, onDecide?: (sim: Sim, 
   if (TUT.on && !tutorialDone(s)) {
     // Revision 1 tutorial: leftover coins buy plots 2–4 (quick builds) only.
     const pb = plotBuildStatus(s, now);
-    if (pb.kind === 'idle' && pb.next && pb.next.buildMs < MIN && s.coins >= pb.next.cost) {
+    if (pb.kind === 'idle' && pb.next && pb.next.buildMs < MIN && s.coins >= pb.next.cost && s.owned.filter(Boolean).length < TUT.maxOwned) {
       const r = unlockPlot(s, now);
       if (r.ok) { sim.s = r.state; sim.builds += pb.next.cost; return true; }
     }
@@ -707,10 +708,12 @@ function forkRollouts(p: Profile, pol: Policy) {
 }
 
 // ---------------------------------------------------------------- Revision 1 runs T1–T5 (`tutorial` mode)
-type TutOption = { id: string; what: string; hiveCost?: number; hiveBuildMin?: number; tank?: number; lettuceOut?: boolean };
+type TutOption = { id: string; what: string; hiveCost?: number; hiveBuildMin?: number; tank?: number; lettuceOut?: boolean; tutPlots?: number };
 const TUT_OPTIONS: TutOption[] = [
   { id: 'T', what: 'Revision 1 as written: tutorial 🫜🥕🎃, gift 🌻, hive on its bloom, 90 🪙 / 10 min, peas 2 min, tank 24, lettuce (a)' },
   { id: 'T-b', what: 'as T, lettuce out of the starting seeds (b)', lettuceOut: true },
+  // D64 (PM, 2026-12-10): lettuce out (D61), only plot 2 open in the tutorial; run with GIFT_WATER=1 (D63).
+  { id: 'T-p2', what: 'D64: as T-b, only plot 2 (10 🪙) open until the first 🎃 is harvested', lettuceOut: true, tutPlots: 2 },
   { id: 'T-60', what: 'as T, hive 60 🪙 / 10 min', hiveCost: 60 },
   { id: 'T-5m', what: 'as T, hive 90 🪙 / 5 min', hiveBuildMin: 5 },
   { id: 'T-tank28', what: 'as T, starting tank 28', tank: 28 },
@@ -724,7 +727,7 @@ function runTutorial(opt: TutOption) {
   HIVE.cost = opt.hiveCost ?? HIVE_COST;
   HIVE.buildMs = (opt.hiveBuildMin ?? HIVE_BUILD / MIN) * MIN;
   START.water = process.env.TANK ? Number(process.env.TANK) : opt.tank ?? START_WATER; // TANK=36: sensitivity
-  TUT.on = true; TUT.lettuceOut = !!opt.lettuceOut;
+  TUT.on = true; TUT.lettuceOut = !!opt.lettuceOut; TUT.maxOwned = opt.tutPlots ?? 4;
   console.log(`\n=== ${opt.id}: ${opt.what} ===`);
   // T1/T2: each tutorial policy, then honey first after it.
   console.log('T1/T2 tutorial (then honey first): profile tutPolicy | 🎃 planted · tutorial end (gift) · 🪙/💧 then · stall (🎃 affordable, short of 💧) · gift planted · bloom · hive done');
