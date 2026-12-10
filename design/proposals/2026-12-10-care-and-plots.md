@@ -268,6 +268,82 @@ prices before times. If (3) beats (2) on "noticed" without delaying the Hive, ta
 
 ---
 
+## Follow-up to #55: permanent care (KC, 2026-12-10)
+
+*Input for KC's thinking, not a pick.* KC liked C's hue nudge and asked whether care could also make a plant
+**permanently stronger**, with real-world cares as the identity: music or singing, fertiliser, weeding and pests.
+That was the original design's spirit (a petal, a bigger harvest), and it fits "doing something nice to your plant".
+
+### The risks, plainly
+- **Stacking compounds.** A care that improves *every* future gift pays back more the earlier you do it. A plant that
+  stays for weeks, or forever as a mother, pays back any price, so "care early, always" becomes the solved pick.
+- **Kept plants overtake plots.** A friend earns 0.46 / 0.51 / 0.62× a crop plot with no care. Uncapped permanent care
+  crosses round 12's 1.0× line, and then keeping becomes a must, not a choice.
+- **The honey shortcut (#32).** Any bigger gift holds honey at the personality's odds, so permanent size means
+  permanent Meadow honey without flowers.
+- **Caring for everything.** If care is cheap and permanent, every plant gets every care, and it turns into a chore
+  list instead of a choice.
+
+**The way through:** cap it, and make the choice *which*, not *whether*. If every plant gets a few cares in their life
+anyway, the decision is what each plant becomes.
+
+### R1: care rings, one per stage, each a different trait (recommended for KC to weigh)
+- **Identity:** three times in a plant's life you pick how to care for them, and it shapes what kind of friend they
+  are for good.
+- **How it plays:** a plant earns one **care ring** at each stage: Friend, Grown, Rooted. That makes 3 in their life,
+  and the rings show on their card. Each ring is one of three cares, each growing a different trait:
+  - 🎵 **singing**: their gifts come sooner `[PLACEHOLDER: every 10 h, not 12 h]`. Good if you visit often.
+  - 🌱 **fertiliser**: each gift is bigger, shown as `+24 🪙, or +2 🍯, or +2 📖`. Good if you visit once a day. A gift
+    holds while it waits, so a faster gift is worth nothing to a daily player.
+  - 🐛 **weeding**: more line seeds `[PLACEHOLDER: +1 seed per take, or a bigger pouch]`. Good if you breed and plant
+    their line.
+  A ring costs **one gift**: that cycle they put their energy into growing, so no gift comes (`Pip will skip this
+  gift to grow`). That cost scales by itself, because gifts follow the Well. It also makes timing a choice: "not now,
+  I need that honey."
+- **Feels:** "Pip's a singer, Bean's well fed." Pride, and three meaningful moments in a plant's life rather than a
+  button on every visit.
+- **Fixes the risks:** the cap ends compounding at 3. The sim sizes the rings so a fully ringed plant stays under 0.9×
+  a plot. No ring touches the odds, so there's no honey tilt, but fertiliser and singing still add honey at the
+  personality's odds, which the sim watches. "Care for everything" is fine here: it's three moments per plant, and each
+  plant took weeks of a plot.
+- **The honest weak spot:** *whether* to fill a ring is close to always yes (a single skipped gift buys a lasting
+  trait). The choice lives in *which* trait and *when*. It works in the bed and the Meadow alike, since the Rooted ring
+  is earned in the Meadow.
+- **With C's hue nudge:** they're separate verbs. The nudge stays the free, everyday care, once per gift. Rings are the
+  rare, big cares. Keep looks and traits apart, so nobody has to pick a trait they don't want to get a colour they do.
+- **Size:** medium. **Needs a sim:** ring sizes against the 0.9× line, payback per profile (is singing ever right for
+  a daily player?), and the honey share.
+
+### R2: one coming-of-age care (the stage-up between Grown and Rooted)
+- **Identity:** before they put down roots, you choose what they'll be good at for life.
+- **How it plays:** R1's three cares, but only **one**, chosen as the step from Grown to Rooted (it replaces the plain
+  "move to the Meadow"). It's free, because it's a milestone, not a purchase. C's hue nudge covers every visit before
+  and after it.
+- **Feels:** a graduation. "What will Pip grow up to be?"
+- **Pros:** the simplest version. With no stacking there's nothing to compound, and the power is easy to cap. The trait
+  shows mostly in the Meadow, where KC felt care disappeared.
+- **Cons:** a young plant's only verb is the hue nudge until then. And it's one choice per plant, not a recurring one.
+- **With C:** the hue nudge is the daily care; this is the one big one.
+- **Size:** small to medium. **Sim:** short (one trait's size against the 0.9× line, and the honey share).
+
+### R3: health that grows with every care (KC's idea, uncapped in spirit)
+- **Identity:** every care (a song, a feed, a weeding) makes them a little healthier, and healthy plants give more.
+- **How it plays:** each care, once per gift, fills a visible **health** bar. It never drops. Each step makes every
+  future gift a little bigger. To keep it from running away, the bar has an end `[PLACEHOLDER: 10 steps]`.
+- **Pushback:** it's R1 with ten small identical steps instead of three different ones, so it has no "which": every
+  care is the same "yes". Payback is guaranteed, so it's the most solved of the three. It also adds the most honey,
+  and it makes caring for every plant on every visit the best play: the chore list. I'd only take it if the steps are
+  free and tiny, and then it's close to the "duh" KC started with.
+- **With C:** the nudge could ride on the same tap (a song softens, a feed deepens), but then looks and power are tied
+  together.
+- **Size:** small. **Sim:** yes (cap and step size against 0.9×; honey share).
+
+### Where I land (input only)
+**C's hue nudge plus R1's rings** gives care both halves KC is after. Every gift there's a free care that changes how
+they look. Three times in their life there's a care that changes what they're like, chosen by trait. R2 is the smaller
+version of the same idea if R1 feels like too much. R3 is the literal ask, and I think it brings back the solved pick.
+Whatever KC leans toward, the simulator should size it before it's built, and none of it needs to hold up test 2.
+
 ## Questions for KC
 1. **#55, what care is for:** C (care shapes who they become; my pick), A (one wish per gift; if care should touch the
    gift), or B (surprise or ask; small)?
@@ -276,7 +352,13 @@ prices before times. If (3) beats (2) on "noticed" without delaying the Hive, ta
    simulator against today's?
 
 ## Discussion
-*(KC's pushback and replies go here.)*
+**KC (2026-12-10, on #55):** "c is best of them but id like to see if theres a mechanical value we can do in addition
+or instead still but i also like the control of the hue nudge via care. id like to think about this for a minute. if
+we call it care, it means youre doing something nice to your plant. playing music/singing, fertilizer, removing
+weeds/pests are all real world cares. in real world, they will be healthier and eventually have more better bigger
+harvests. that was the original design somewhat. what if care makes them permanently stronger? like a care action
+means this and all future gifts are better/different?"
+**Designer:** see "Follow-up to #55: permanent care" above (R1–R3, offered as input while KC thinks).
 
 ## Decision
 Pending.
