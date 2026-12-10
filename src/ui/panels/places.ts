@@ -43,7 +43,7 @@ function hiveLine(hive: HiveStatus): string {
     case 'building':
       return `Building · ${formatDuration(hive.remainingMs)}`;
     case 'built':
-      return hive.nextHoneyInMs === null ? 'Send it flowers' : `Honey in ${formatDuration(hive.nextHoneyInMs)}`;
+      return hive.nextHoneyInMs === null ? 'Send flowers' : `Honey in ${formatDuration(hive.nextHoneyInMs)}`;
   }
 }
 
