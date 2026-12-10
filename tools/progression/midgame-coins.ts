@@ -1,0 +1,505 @@
+// Mid-game coins (#38, D53): do coins stay a choice past two weeks? Options A / B / C × scale k, plus the seed-share control.
+// Source: design/proposals/2026-12-09-midgame-coins.md ("For the simulator", runs 1–8). Report: design/sim/2026-12-09-midgame-coins.md
+// Run: npx tsx tools/progression/midgame-coins.ts            (~4 min; MC_DAYS=45 by default, MC_SEEDS=12)
+//      MC_SET=extra …  (C on the last three levels, alone and with B; ~2.5 min) · MC_SET=time …  (probe: longer mid-game builds; ~1.5 min)
+//
+// The BUILT game through src/game/ (crops, water, builds, hive, research, harvest routing, one pumpkin friend with the
+// 2 💧 drink: letItStay / fillPetal / collectGift at design pace; S1 fruit drinks via giveDrink), days 0–45, casual / regular / active, 12 seeds.
+// Modelled in this tool (not built yet): D52's pots (free first pot with 🌿 Herbs 1; 150 → 1,200, 5/15/30 min builder
+// jobs, as tools/progression/pots.ts), and option C's coin cost on Almanac levels. Prices are set per variant by
+// mutating the imported content tables in this process only (src/ is untouched). Deterministic (seeded).
+// Buy policies (how the bot spends coins after planting): cheapest / well / plants; each saves for the first open
+// buy it can't take yet (see `buy`). Assumptions M1.. are listed in the report.
+
+import { HIVE, HOUR, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, WELL_LEVELS, BPLUS_PACE, type PlantId, type ResearchId } from '../../src/game/content';
+import { newGame, type GameState } from '../../src/game/state';
+import { settle } from '../../src/game/settle';
+import { tileStatus, buyAndPlant } from '../../src/game/plots';
+import { harvest, notesValue } from '../../src/game/harvest';
+import { researchStatus, startResearch, almanacOpen, hasResearched } from '../../src/game/research';
+import { buildHive, hiveStatus, hiveCapacity } from '../../src/game/hive';
+import { upgradeWell, waterAt, wellStatus } from '../../src/game/well';
+import { plotBuildStatus, freePlots, unlockPlot } from '../../src/game/plotUnlocks';
+import { isBuilding } from '../../src/game/buildSlot';
+import { seedUnlocked } from '../../src/game/seeds';
+import { isStuck } from '../../src/game/stuck';
+import { plantHerb } from '../../src/game/pots';
+import { CORNERS, cornerTiles } from '../../src/game/corners';
+import { letItStay, friendsUnlocked, collectGift } from '../../src/game/friends';
+import { fillPetal } from '../../src/game/petals';
+import { giftStatus } from '../../src/game/gifts';
+import { giveDrink } from '../../src/game/fruitDrink';
+
+const MIN = 60_000, D = 24 * HOUR;
+const DAYS = Number(process.env.MC_DAYS ?? 45), NSEEDS = Number(process.env.MC_SEEDS ?? 12);
+/** M10: what a 💧 earns in a crop after its seed (potato 10.0, corn 9.5, melon 9.0 🪙 per 💧), to price a fruit's drink. */
+const WATER_COINS = 9.5;
+const EARLY = 1000, THINK = 2_000, IDLE = 60_000, CAP = 30 * MIN;
+const PACE = { ...BPLUS_PACE, friendStages: 1, gifts: 1, pairing: 1, motherUpkeep: 1 }; // design time (M8)
+const CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'fruit' && PLANTS[id].kind !== 'herb');
+const TREES: PlantId[] = ['blueberry', 'grapes', 'cherry', 'apple', 'lemon']; // M4: the strawberry is the strawberry sim's
+
+// ---------------------------------------------------------------- prices
+export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit: Partial<Record<PlantId, number>>; study: Partial<Record<ResearchId, number>>; seedShare: number | null; /** probe: build times × this on plots 10–12 and Well 8–12 */ timeScale?: number }
+const BASE: Prices = {
+  plots: PLOT_UNLOCKS.map((p) => p.cost),
+  well: WELL_LEVELS.map((w) => w.cost),
+  pots: [150, 300, 500, 800, 1200], // D52: price of pot n+1 when you own n (the free pot is pot 1); the last repeats (cap)
+  fruit: Object.fromEntries(TREES.map((f) => [f, PLANTS[f].seedPrice])),
+  study: {},
+  seedShare: null,
+};
+const PLOT_MS0 = PLOT_UNLOCKS.map((p) => p.buildMs), WELL_MS0 = WELL_LEVELS.map((w) => w.buildMs);
+const SEED0 = Object.fromEntries(PLANT_IDS.map((id) => [id, PLANTS[id].seedPrice])) as Record<PlantId, number>;
+const POT_MS = [5 * MIN, 15 * MIN, 30 * MIN]; // D52; 30 min for every later pot
+const clone = (p: Prices): Prices => ({ ...p, plots: [...p.plots], well: [...p.well], pots: [...p.pots], fruit: { ...p.fruit }, study: { ...p.study } });
+/** M1: k scales the option's raised price; never below today's price; rounded to 10. */
+const sc = (k: number, raised: number, now: number) => Math.max(now, Math.round((k * raised) / 10) * 10);
+
+export function optA(k: number, p = clone(BASE)): Prices {
+  [3000, 6000, 12000, 24000, 45000].forEach((v, i) => (p.well[8 + i] = sc(k, v, BASE.well[8 + i])));
+  return p;
+}
+export function optB(k: number, p = clone(BASE)): Prices {
+  [2500, 5000, 9000].forEach((v, i) => (p.plots[8 + i] = sc(k, v, BASE.plots[8 + i]))); // plots 10/11/12
+  [2000, 4000, 8000, 14000, 22000].forEach((v, i) => (p.well[8 + i] = sc(k, v, BASE.well[8 + i])));
+  p.pots = [150, 300, 500, sc(k, 1500, 800), sc(k, 3000, 1200), sc(k, 5000, 1200)]; // pots 5 / 6 / 7+
+  const f: [PlantId, number][] = [['grapes', 1200], ['cherry', 3000], ['apple', 5000], ['lemon', 6000]];
+  for (const [id, v] of f) p.fruit[id] = sc(k, v, BASE.fruit[id]!);
+  return p;
+}
+export function optC(k: number, p = clone(BASE)): Prices {
+  const t: [ResearchId[], number][] = [[['soil3', 'water3'], 2000], [['soil4', 'water4', 'herbs2'], 7000], [['soil5', 'water5', 'herbs3'], 18000]];
+  for (const [ids, v] of t) for (const id of ids) p.study[id] = sc(k, v, 0);
+  return p;
+}
+/** The designer's fallback (proposal, "Why not C, yet"): C's coin costs on Soil 5 / Water 5 / Herbs 3 only. */
+export function optCLate(k: number, p = clone(BASE)): Prices {
+  for (const id of ['soil5', 'water5', 'herbs3'] as ResearchId[]) p.study[id] = sc(k, 18000, 0);
+  return p;
+}
+export const seed35 = (p = clone(BASE)): Prices => ({ ...p, seedShare: 0.35 });
+
+/** Write a variant's prices into the content tables (this process only). */
+function apply(p: Prices) {
+  p.plots.forEach((c, i) => (PLOT_UNLOCKS[i].cost = c));
+  p.well.forEach((c, i) => (WELL_LEVELS[i].cost = c));
+  const ts = p.timeScale ?? 1;
+  PLOT_UNLOCKS.forEach((u, i) => (u.buildMs = i >= 8 ? PLOT_MS0[i] * ts : PLOT_MS0[i]));
+  WELL_LEVELS.forEach((w, i) => (w.buildMs = i >= 8 ? WELL_MS0[i] * ts : WELL_MS0[i]));
+  for (const id of PLANT_IDS) {
+    const def = PLANTS[id];
+    def.seedPrice = SEED0[id];
+    if (p.seedShare !== null && def.kind === 'veggie' && id !== 'radish') def.seedPrice = Math.max(1, Math.round(def.sellPrice * p.seedShare));
+  }
+  for (const f of TREES) PLANTS[f].seedPrice = p.fruit[f]!;
+}
+
+// ---------------------------------------------------------------- profiles
+interface Prof { name: string; times: number[] }
+export const PROFS: Prof[] = [
+  { name: 'casual', times: [1, 13] }, // 08:00, 20:00
+  { name: 'regular', times: [0, 16 / 3, 32 / 3, 16] }, // 07:00, 12:20, 17:40, 23:00
+  { name: 'active', times: Array.from({ length: 17 }, (_, i) => i) }, // hourly 07:00–23:00
+];
+function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function checkins(p: Prof, R: () => number): number[] {
+  const out: number[] = [];
+  for (let d = 0; d < DAYS; d++) for (const h of p.times) out.push(Math.max(0, (d * 24 + h) * HOUR + (d || h ? (R() * 2 - 1) * 20 * MIN : 0)));
+  return out.sort((a, b) => a - b);
+}
+
+// ---------------------------------------------------------------- one player
+export type Policy = 'cheapest' | 'well' | 'plants';
+type Sink = 'plot' | 'well' | 'pot' | 'tree' | 'study';
+interface Cand { sink: Sink; price: number; ok: boolean; id?: PlantId | ResearchId }
+export interface Run {
+  visits: { t: number; n: number; sum: number; min: number; purse: number; level: number; full: boolean; water: number; freeAfter: number; coinShort: boolean; timeShort: boolean }[];
+  builder: { t: number; ms: number }[]; study: { t: number; ms: number }[];
+  buys: { t: number; sink: Sink; price: number; id?: string }[];
+  harvests: { t: number; use: 'sell' | 'bees' | 'notes'; we: number; fruit: boolean }[];
+  plotsAt: { t: number; crop: number }[]; // crop plots (owned − trees − the friend) at each check-in end
+  trees: { id: PlantId; tile: number; t: number; seed: number; earned: number; drunk: number; paidAt: number | null; netPaidAt: number | null }[];
+  loop: { t: number; we: number; coins: number }[];
+  at: Partial<Record<string, number>>; // milestones: herbs1, soil5, plots12, well12, studyAll
+}
+
+export function play(prices: Prices, prof: Prof, policy: Policy, seed: number): Run {
+  apply(prices);
+  const R = rng(seed * 7919 + prof.times.length * 31);
+  let s: GameState = newGame(0);
+  const run: Run = { visits: [], builder: [], study: [], buys: [], harvests: [], trees: [], loop: [], at: {}, plotsAt: [] };
+  let sold = 0, spentH = 0, spentN = 0, friendTile = -1;
+  let potJob: { corner: number; doneAt: number } | null = null;
+  /** D52 (modelled): the pot job is done, the pot sits on its corner. */
+  const finishPot = (now: number) => {
+    const job = potJob as { corner: number; doneAt: number } | null;
+    if (!job || now < job.doneAt) return;
+    const pots = s.pots.slice(); pots[job.corner] = { herb: null }; s = { ...s, pots }; potJob = null;
+  };
+  const builderBusy = (st: GameState, now: number) => isBuilding(st) || (potJob !== null && now < potJob.doneAt);
+  const coinCost = (id: ResearchId) => prices.study[id] ?? 0;
+  const goal = (st: GameState, now: number) => {
+    const open = researchStatus(st, now).items.filter((i) => i.status === 'available').map((i) => RESEARCH[i.id]);
+    return open.sort((a, b) => a.cost + a.notes + coinCost(a.id) / 12 - (b.cost + b.notes + coinCost(b.id) / 12))[0] ?? null;
+  };
+  const queued = (st: GameState) => st.hive.queue.reduce((n, q) => n + (PLANTS[q].honey ?? 0), 0);
+  const nextCorner = (st: GameState): number | null => {
+    const covered = new Set<number>();
+    st.pots.forEach((p, c) => { if (p) cornerTiles(c).forEach((t) => covered.add(t)); });
+    if (potJob) cornerTiles(potJob.corner).forEach((t) => covered.add(t));
+    let best: { c: number; n: number } | null = null;
+    for (let c = 0; c < CORNERS; c++) {
+      if (st.pots[c] || potJob?.corner === c) continue;
+      const n = cornerTiles(c).filter((t) => st.owned[t] && !covered.has(t)).length;
+      if (n >= 2 && (!best || n > best.n)) best = { c, n };
+    }
+    return best ? best.c : null;
+  };
+  const potsOwned = (st: GameState) => st.pots.filter(Boolean).length + (potJob ? 1 : 0);
+  const potPrice = (n: number) => prices.pots[Math.min(n - 1, prices.pots.length - 1)];
+  const owned = (st: GameState) => st.owned.filter(Boolean).length;
+  const planted = new Set<PlantId>();
+  const stuckBot = (st: GameState, now: number) => isStuck({ ...st, pots: st.pots.map(() => null), plots: st.plots.map((p) => (p?.friend ? null : p)) }, now);
+
+  /** Every coin buy open now (the "for sale" list), with whether it can be taken this moment. */
+  const candidates = (st: GameState, now: number): Cand[] => {
+    const out: Cand[] = [];
+    const pb = plotBuildStatus(st, now), ws = wellStatus(st, now), busy = builderBusy(st, now);
+    const nPlot = owned(st) - 1 + (pb.kind === 'building' ? 1 : 0);
+    if (nPlot < PLOT_UNLOCKS.length && (owned(st) + (pb.kind === 'building' ? 1 : 0) < 6 || hasResearched(st, 'soil2')))
+      out.push({ sink: 'plot', price: PLOT_UNLOCKS[nPlot].cost, ok: !busy && pb.kind === 'idle' && !!pb.next });
+    const lv = st.well.level + 1 + (ws.kind === 'upgrading' ? 1 : 0);
+    if (lv < WELL_LEVELS.length) out.push({ sink: 'well', price: WELL_LEVELS[lv].cost, ok: !busy && ws.kind === 'idle' });
+    if (hasResearched(st, 'herbs1') && potsOwned(st) > 0 && nextCorner(st) !== null) out.push({ sink: 'pot', price: potPrice(potsOwned(st)), ok: !busy });
+    const free = freePlots(st).length, w = waterAt(st, now).amount;
+    for (const f of TREES) if (seedUnlocked(st, f) && !planted.has(f)) out.push({ sink: 'tree', id: f, price: PLANTS[f].seedPrice, ok: free > 0 && w >= PLANTS[f].waterCost });
+    if (Object.keys(prices.study).length) {
+      for (const it of researchStatus(st, now).items) {
+        const c = coinCost(it.id);
+        if (it.status !== 'available' || !c) continue;
+        out.push({ sink: 'study', id: it.id, price: c, ok: almanacOpen(st) && !st.research.current && st.honey >= RESEARCH[it.id].cost && st.notes >= RESEARCH[it.id].notes });
+      }
+    }
+    return out;
+  };
+  // M2: the early ladder (≤ 1,000 🪙) is bought cheapest-first by every policy; the policy orders the dearer buys
+  const slotFree = (c: Cand) => (c.sink === 'tree' ? true : c.sink === 'study' ? !s.research.current : c.ok); // builder jobs: ok = the builder is free
+  const rank = (c: Cand) => (c.price <= EARLY ? -1 : policy === 'well' ? (c.sink === 'well' ? 0 : 1) : policy === 'plants' ? (c.sink === 'tree' || c.sink === 'plot' ? 0 : 1) : 0);
+  /** Buy the first open buy in policy order that's free to take and affordable after saving for the ones ahead of it. */
+  const buy = (now: number): boolean => {
+    const cands = candidates(s, now).sort((a, b) => rank(a) - rank(b) || a.price - b.price);
+    let reserve = 0;
+    for (const c of cands) {
+      if (c.ok && s.coins - reserve >= c.price) {
+        let r: ReturnType<typeof unlockPlot> | null = null, ms = 0;
+        if (c.sink === 'plot') { const pb = plotBuildStatus(s, now); r = unlockPlot(s, now); ms = pb.kind === 'idle' && pb.next ? pb.next.buildMs : 0; }
+        else if (c.sink === 'well') { r = upgradeWell(s, now); ms = WELL_LEVELS[s.well.level + 1].buildMs; }
+        else if (c.sink === 'pot') {
+          const corner = nextCorner(s)!, n = potsOwned(s);
+          s = { ...s, coins: s.coins - c.price };
+          ms = POT_MS[Math.min(n - 1, POT_MS.length - 1)];
+          potJob = { corner, doneAt: now + ms };
+          run.builder.push({ t: now, ms }); run.buys.push({ t: now, sink: 'pot', price: c.price });
+          return true;
+        } else if (c.sink === 'tree') {
+          const tile = freePlots(s)[0];
+          r = buyAndPlant(s, tile, c.id as PlantId, now, R);
+          if (r.ok && !stuckBot(r.state, now)) { planted.add(c.id as PlantId); run.trees.push({ id: c.id as PlantId, tile, t: now, seed: c.price, earned: 0, drunk: 0, paidAt: null, netPaidAt: null }); }
+        } else {
+          const id = c.id as ResearchId, st = startResearch(s, id, now);
+          r = st.ok ? { ok: true, state: { ...st.state, coins: st.state.coins - c.price } } : st;
+          if (r.ok) { spentH += RESEARCH[id].cost; spentN += RESEARCH[id].notes; run.study.push({ t: now, ms: RESEARCH[id].durationMs }); }
+        }
+        if (r && r.ok && !stuckBot(r.state, now)) {
+          s = r.state;
+          if (c.sink === 'plot' || c.sink === 'well') run.builder.push({ t: now, ms });
+          run.buys.push({ t: now, sink: c.sink, price: c.price, id: c.id });
+          return true;
+        }
+      }
+      reserve += c.price;
+    }
+    return false;
+  };
+
+  const step = (now: number, nextAt: number): boolean => {
+    s = settle(s, now);
+    finishPot(now);
+    if (run.at.herbs1 === undefined && hasResearched(s, 'herbs1')) {
+      run.at.herbs1 = now;
+      const c = nextCorner(s); // D52: the free first pot, already built
+      if (c !== null && potsOwned(s) === 0) { const pots = s.pots.slice(); pots[c] = { herb: null }; s = { ...s, pots }; }
+    }
+    if (run.at.soil5 === undefined && hasResearched(s, 'soil5')) run.at.soil5 = now;
+    if (run.at.plots12 === undefined && owned(s) === 12) run.at.plots12 = now;
+    if (run.at.well12 === undefined && s.well.level === 12) run.at.well12 = now;
+    if (run.at.studyAll === undefined && s.research.done.length === Object.keys(RESEARCH).length) run.at.studyAll = now;
+    const horizon = Math.max(10_000, nextAt - now);
+    // 0. the friend (M8): collect a ripe gift, give the 2 💧 drink, befriend the first ready pumpkin once friends open
+    if (friendTile >= 0) {
+      const f = s.plots[friendTile]!.friend!;
+      if (giftStatus(s, f, now).kind === 'ripe') { const r = collectGift(s, friendTile, now, PACE, R); if (r.ok) { s = r.state; return true; } }
+      if (!(f.gift.petals ?? []).length) { const r = fillPetal(s, friendTile, 'water', now); if (r.ok) { s = r.state; return true; } }
+    } else if (friendsUnlocked(s) && s.hive.built) {
+      const t = s.plots.findIndex((p, i) => p && p.plant === 'pumpkin' && tileStatus(s, i, now).kind === 'ready');
+      if (t >= 0) { const r = letItStay(s, t, now, PACE, R); if (r.ok && !stuckBot(r.state, now)) { s = r.state; friendTile = t; return true; } }
+    }
+    // 1. harvest: bees while honey is short for the next level, notes while notes are short, else sell (pots.ts bot)
+    const g = goal(s, now);
+    const gn = researchStatus(s, now).items.filter((i) => i.status === 'available' && RESEARCH[i.id].notes > 0).map((i) => RESEARCH[i.id]).sort((a, b) => a.notes - b.notes)[0];
+    const honeyNeed = g ? g.cost - s.honey - queued(s) : 0, notesNeed = gn ? gn.notes - s.notes : 0;
+    const pb = plotBuildStatus(s, now), ws = wellStatus(s, now);
+    const nextBuild = Math.min(pb.kind === 'idle' && pb.next ? pb.next.cost : Infinity, ws.kind === 'idle' && ws.next ? ws.next.cost : Infinity);
+    const reserve = nextBuild <= 300 ? nextBuild : 100;
+    for (let i = 0; i < s.plots.length; i++) {
+      const p = s.plots[i];
+      if (!p || p.friend || tileStatus(s, i, now).kind !== 'ready') continue;
+      const def = PLANTS[p.plant];
+      const tries: ('bees' | 'notes' | 'sell')[] = [];
+      if (def.honey !== undefined && honeyNeed > 0 && s.hive.built) tries.push('bees');
+      if (notesNeed > 0 && almanacOpen(s) && s.coins >= reserve) tries.push('notes');
+      tries.push('sell');
+      for (const use of tries) {
+        const r = harvest(s, i, now, use);
+        if (!r.ok || (use !== 'sell' && stuckBot(r.state, now))) continue;
+        s = r.state;
+        if (use === 'sell') sold += def.sellPrice;
+        run.harvests.push({ t: now, use, we: use === 'sell' ? def.sellPrice / 12 : use === 'notes' ? notesValue(p.plant) : def.honey ?? 0, fruit: def.kind === 'fruit' });
+        const tree = def.kind === 'fruit' ? run.trees.find((x) => x.tile === i) : undefined;
+        if (tree) { tree.earned += use === 'sell' ? def.sellPrice : use === 'notes' ? 12 * notesValue(p.plant) : 0; if (tree.paidAt === null && tree.earned >= tree.seed) tree.paidAt = now; if (tree.netPaidAt === null && tree.earned - WATER_COINS * tree.drunk >= tree.seed) tree.netPaidAt = now; }
+        return true;
+      }
+    }
+    // 1b. S1 (built, D54): a picked fruit plant waits for its drink; the bot gives it first (M9)
+    for (let i = 0; i < s.plots.length; i++) {
+      if (!s.plots[i]?.awaitingDrink) continue;
+      const r = giveDrink(s, i, now);
+      if (r.ok) { const tr = run.trees.find((x) => x.tile === i); if (tr) tr.drunk += PLANTS[s.plots[i]!.plant].drinkWater ?? 0; s = r.state; return true; }
+    }
+    // 2. research (levels with no coin cost; coin-cost levels are bought in step 6)
+    if (g && !s.research.current && !coinCost(g.id)) {
+      const r = startResearch(s, g.id, now);
+      if (r.ok) { s = r.state; spentH += g.cost; spentN += g.notes; run.study.push({ t: now, ms: g.durationMs }); return true; }
+    }
+    // 3. basil into an empty pot
+    for (let c = 0; c < CORNERS; c++) {
+      if (!s.pots[c] || s.pots[c]!.herb) continue;
+      const r = plantHerb(s, c, 'basil', now);
+      if (r.ok) { s = r.state; return true; }
+    }
+    // 4. the hive
+    if (s.hive.buildStartedAt === null && !s.hive.built && !builderBusy(s, now)) {
+      const r = buildHive(s, now);
+      if (r.ok && !stuckBot(r.state, now)) { s = r.state; run.builder.push({ t: now, ms: HIVE.buildMs }); return true; }
+    }
+    // 5. plant (tools/sim.ts's smart player; a pumpkin first for the hive and the friend)
+    const free = freePlots(s);
+    if (free.length) {
+      const w = waterAt(s, now);
+      const ok = (id: PlantId) => seedUnlocked(s, id) && PLANTS[id].waterCost <= w.amount && (s.seeds[id] > 0 || s.coins >= PLANTS[id].seedPrice);
+      const fits = CROPS.filter((id) => ok(id) && PLANTS[id].growMs <= horizon);
+      const growingFlowers = s.plots.filter((p) => p && PLANTS[p.plant].honey !== undefined).length;
+      const hiveRoom = s.hive.built ? hiveCapacity(s) - s.hive.queue.length - growingFlowers : 0;
+      let pick: PlantId | undefined;
+      const wantPumpkin = s.harvested.pumpkin < 1 || (friendTile < 0 && friendsUnlocked(s) && s.hive.built);
+      if (wantPumpkin && ok('pumpkin') && !s.plots.some((p) => p && p.plant === 'pumpkin' && !p.friend)) pick = 'pumpkin';
+      if (!pick && honeyNeed > 0 && hiveRoom > 0) pick = fits.filter((id) => PLANTS[id].honey).sort((a, b) => PLANTS[b].honey! / PLANTS[b].waterCost - PLANTS[a].honey! / PLANTS[a].waterCost)[0];
+      if (!pick) {
+        const per = w.amount / free.length, profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
+        const roomy = fits.filter((id) => PLANTS[id].waterCost <= per && !PLANTS[id].honey);
+        pick = roomy.length ? roomy.sort((a, b) => profit(b) - profit(a))[0] : fits.filter((id) => !PLANTS[id].honey).sort((a, b) => profit(b) / PLANTS[b].waterCost - profit(a) / PLANTS[a].waterCost)[0];
+      }
+      // M3: keep one plot free for a tree the bot is saving for
+      const treeWanted = candidates(s, now).some((c) => c.sink === 'tree');
+      if (pick && !(treeWanted && free.length === 1)) { const r = buyAndPlant(s, free[0], pick, now, R); if (r.ok) { s = r.state; return true; } }
+    }
+    // 6. coin buys, by policy
+    return buy(now);
+  };
+  const nextEvent = (now: number): number => {
+    const ts: number[] = [];
+    s.plots.forEach((p, i) => { if (p && !p.friend) { const st = tileStatus(s, i, now); if (st.kind === 'growing') ts.push(now + st.remainingMs); } });
+    const w = waterAt(s, now); if (w.nextInMs !== null) ts.push(now + w.nextInMs);
+    const hs = hiveStatus(s, now); if (hs.kind === 'built' && hs.nextHoneyInMs !== null) ts.push(now + hs.nextHoneyInMs); if (hs.kind === 'building') ts.push(now + hs.remainingMs);
+    const pb = plotBuildStatus(s, now); if (pb.kind === 'building') ts.push(now + pb.remainingMs);
+    const wl = wellStatus(s, now); if (wl.kind === 'upgrading') ts.push(now + wl.remainingMs);
+    const rs = researchStatus(s, now); if (rs.current) ts.push(now + rs.current.remainingMs);
+    if (potJob) ts.push(potJob.doneAt);
+    return ts.length ? Math.min(...ts) : Infinity;
+  };
+  const times = checkins(prof, R);
+  for (let k = 0; k < times.length; k++) {
+    let now = Math.max(times[k], run.loop.length ? run.loop[run.loop.length - 1].t : 0);
+    const nextAt = times[k + 1] ?? now + 12 * HOUR, start = now;
+    // arrival: what's for sale vs the purse (coins + what the ready harvests would sell for), and is the well full?
+    s = settle(s, now);
+    finishPot(now);
+    const cands = candidates(s, now), w = waterAt(s, now);
+    const ready = s.plots.reduce((n, p, i) => n + (p && !p.friend && tileStatus(s, i, now).kind === 'ready' ? PLANTS[p.plant].sellPrice : 0), 0);
+    const visit = { t: now, n: cands.length, sum: cands.reduce((a, c) => a + c.price, 0), min: cands.length ? Math.min(...cands.map((c) => c.price)) : 0, purse: s.coins + ready, level: s.well.level, full: w.amount >= w.capacity, water: w.amount, freeAfter: 0,
+      // KC's limit measure (2026-12-09): coins short = an open buy whose slot is free costs more than the purse;
+      // time short = a builder job (or a coin-priced study) is affordable but its slot is busy
+      coinShort: cands.some((c) => slotFree(c) && c.price > s.coins + ready),
+      timeShort: cands.some((c) => !slotFree(c) && c.price <= s.coins + ready) };
+    while (now - start < CAP) {
+      if (step(now, nextAt)) { now += THINK; continue; }
+      const t = Math.max(now + 1_000, nextEvent(now));
+      if (t - now > IDLE) break;
+      now = t;
+    }
+    const st = settle(s, now);
+    visit.freeAfter = freePlots(st).length;
+    run.visits.push(visit);
+    run.plotsAt.push({ t: now, crop: owned(st) - st.plots.filter((p) => p && (p.friend || PLANTS[p.plant].kind === 'fruit')).length });
+    run.loop.push({ t: now, we: sold / 12 + st.honey + spentH + st.notes + spentN, coins: st.coins });
+  }
+  apply(BASE);
+  return run;
+}
+
+// ---------------------------------------------------------------- measures
+const med = (xs: number[]) => { const a = xs.filter(Number.isFinite).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : NaN; };
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN);
+const pc = (x: number) => (Number.isFinite(x) ? `${Math.round(100 * x)}%` : '—');
+const dy = (t: number | undefined | null) => (t === undefined || t === null || !Number.isFinite(t) ? '—' : (t / D).toFixed(1));
+const at = (r: Run, t: number) => [...r.loop].reverse().find((x) => x.t <= t) ?? { t: 0, we: 0, coins: 0 };
+/** "Coins are a choice" (proposal run 2): ≥ 2 buys open and the purse can't cover them all. `strict`: and it covers at least one. */
+const isChoice = (v: Run['visits'][number], strict = false) => v.n >= 2 && v.purse < v.sum && (!strict || v.purse >= v.min);
+const window = (r: Run, a: number, b: number) => r.visits.filter((v) => v.t >= a * D && v.t < b * D);
+const choiceShare = (r: Run, a: number, b: number, strict = false) => { const w = window(r, a, b); return w.length ? w.filter((v) => isChoice(v, strict)).length / w.length : NaN; };
+/** The last day on which at least half the check-ins were a coin choice. */
+const lastChoiceDay = (r: Run) => { let last = -1; for (let d = 0; d < DAYS; d++) if (choiceShare(r, d, d + 1) >= 0.5) last = d; return last; };
+const lastBuy = (r: Run) => (r.buys.length ? r.buys[r.buys.length - 1].t : NaN);
+/** Idle hours of a slot in days 0–7 (one job at a time, so busy = the sum of clipped jobs). */
+const idleH = (jobs: { t: number; ms: number }[]) => (7 * D - jobs.reduce((n, j) => n + Math.max(0, Math.min(j.t + j.ms, 7 * D) - Math.min(j.t, 7 * D)), 0)) / HOUR;
+
+export interface Cell { id: string; prof: string; policy: Policy; runs: Run[] }
+const SEEDS = Array.from({ length: NSEEDS }, (_, i) => i + 1);
+const cell = (id: string, p: Prices, prof: Prof, policy: Policy): Cell => ({ id, prof: prof.name, policy, runs: SEEDS.map((sd) => play(p, prof, policy, sd)) });
+
+function summary(c: Cell) {
+  const R = c.runs;
+  return {
+    choice: mean(R.map((r) => choiceShare(r, 14, 28))), strict: mean(R.map((r) => choiceShare(r, 14, 28, true))),
+    last: med(R.map(lastChoiceDay)), finish: med(R.map(lastBuy)),
+    plots12: med(R.map((r) => r.at.plots12 ?? Infinity)), well12: med(R.map((r) => r.at.well12 ?? Infinity)),
+    herbs1: med(R.map((r) => r.at.herbs1 ?? Infinity)), soil5: med(R.map((r) => r.at.soil5 ?? Infinity)), studyAll: med(R.map((r) => r.at.studyAll ?? Infinity)),
+    tree1: med(R.map((r) => r.trees[0]?.t ?? Infinity)), trees28: mean(R.map((r) => r.trees.filter((x) => x.t < 28 * D).length)),
+    held: [7, 14, 21, 28, 35].map((d) => med(R.map((r) => at(r, d * D).coins))),
+    we28: mean(R.map((r) => at(r, 28 * D).we)),
+    bIdle: mean(R.map((r) => idleH(r.builder))), sIdle: mean(R.map((r) => idleH(r.study))),
+    route: (['sell', 'bees', 'notes'] as const).map((u) => { const h = R.flatMap((r) => r.harvests.filter((x) => x.t >= 14 * D && x.t < 28 * D)); return h.length ? h.filter((x) => x.use === u).length / h.length : NaN; }),
+    free: mean(R.flatMap((r) => window(r, 14, 28).map((v) => v.freeAfter))),
+    // M5: what a crop plot earns a day on d14–28 (non-fruit harvests ÷ mean crop plots), in 🪙 at 12 per 💧-eq
+    cropPlotDay: mean(R.map((r) => { const h = r.harvests.filter((x) => !x.fruit && x.t >= 14 * D && x.t < 28 * D); const pl = mean(r.plotsAt.filter((x) => x.t >= 14 * D && x.t < 28 * D).map((x) => x.crop)); return (12 * h.reduce((a, x) => a + x.we, 0)) / pl / 14; })),
+  };
+}
+
+// ---------------------------------------------------------------- runner
+if (process.argv[1]?.endsWith('midgame-coins.ts')) {
+  const t0 = Date.now();
+  const KS = [0.5, 1, 1.5, 2];
+  const VARS: [string, Prices][] = [
+    ['today', clone(BASE)],
+    ...KS.map((k) => [`A k${k}`, optA(k)] as [string, Prices]),
+    ...KS.map((k) => [`B k${k}`, optB(k)] as [string, Prices]),
+    ...KS.map((k) => [`C k${k}`, optC(k)] as [string, Prices]),
+    ['seeds 35%', seed35()],
+    ['B k1 + seeds 35%', seed35(optB(1))],
+  ];
+  // MC_SET=extra: the designer's fallback, C on the last three levels only, alone and on top of B; ±20% around the pick
+  if (process.env.MC_SET === 'extra') VARS.splice(0, VARS.length,
+    ['today', clone(BASE)],
+    ['C-late k1', optCLate(1)], ['C-late k1.5', optCLate(1.5)],
+    ['B k1 + C-late k1', optCLate(1, optB(1))], ['B k1.5 + C-late k1', optCLate(1, optB(1.5))],
+    ['B k1 + C-late k1.5', optCLate(1.5, optB(1))], ['B k1.5 + C-late k1.5', optCLate(1.5, optB(1.5))],
+    ['C k1.2', optC(1.2)], ['C k1.8', optC(1.8)],
+  );
+  // MC_SET=time: a probe for KC's limit goal (not in the proposal): the same prices with longer mid-game builds
+  if (process.env.MC_SET === 'time') VARS.splice(0, VARS.length,
+    ['B k1 + C-late k1', optCLate(1, optB(1))],
+    ['… builds ×2', { ...optCLate(1, optB(1)), timeScale: 2 }], ['… builds ×3', { ...optCLate(1, optB(1)), timeScale: 3 }],
+    ['B k1 builds ×3', { ...optB(1), timeScale: 3 }], ['today builds ×3', { ...clone(BASE), timeScale: 3 }],
+  );
+  const POLS: Policy[] = ['cheapest', 'well', 'plants'];
+  const only = process.env.MC_ONLY; // e.g. MC_ONLY='B k1' for a quick look
+  const cells: Cell[] = [];
+  for (const [id, p] of VARS) if (!only || id === only) for (const prof of PROFS) for (const pol of POLS) cells.push(cell(id, p, prof, pol));
+  const get = (id: string, prof: string, pol: Policy) => cells.find((c) => c.id === id && c.prof === prof && c.policy === pol)!;
+  const S = new Map(cells.map((c) => [c, summary(c)]));
+
+  console.log(`# Mid-game coins, built game d0–${DAYS}, ${NSEEDS} seeds (medians unless "mean")\n`);
+  console.log('## 1–2. Coins are a choice (cheapest-first): share of d14–28 check-ins with ≥2 buys open and not all affordable (strict: and ≥1 affordable) · last day ≥50% · finish (last coin buy) · plots 12 · Well 12 · 🪙 held d7/14/21/28/35');
+  for (const prof of PROFS) {
+    console.log(`\n### ${prof.name}\n| variant | choice d14–28 (strict) | last choice day | finish | plots 12 | Well 12 | 🪙 held d7/14/21/28/35 | trees by d28 |\n|---|---|---|---|---|---|---|---|`);
+    for (const [id] of VARS) {
+      if (only && id !== only) continue;
+      const x = S.get(get(id, prof.name, 'cheapest'))!;
+      console.log(`| ${id} | ${pc(x.choice)} (${pc(x.strict)}) | ${x.last < 0 ? '—' : x.last} | ${dy(x.finish)} | ${dy(x.plots12)} | ${dy(x.well12)} | ${x.held.map((h) => (h >= 1000 ? `${(h / 1000).toFixed(1)}k` : Math.round(h))).join(' / ')} | ${x.trees28.toFixed(1)} |`);
+    }
+  }
+  console.log('\n## 3. Solved order: loop income by d28 (💧-eq, mean) per policy, and the choice share, per policy');
+  console.log('| variant | profile | cheapest | well first | plants first | spread | choice d14–28 c / w / p |\n|---|---|---|---|---|---|---|');
+  for (const [id] of VARS) for (const prof of PROFS) {
+    if (only && id !== only) continue;
+    const xs = POLS.map((pol) => S.get(get(id, prof.name, pol))!);
+    const ws = xs.map((x) => x.we28), best = Math.max(...ws), worst = Math.min(...ws);
+    console.log(`| ${id} | ${prof.name} | ${ws.map((w) => Math.round(w)).join(' | ')} | ${pc(best / worst - 1)} (${POLS[ws.indexOf(best)]}) | ${xs.map((x) => pc(x.choice)).join(' / ')} |`);
+  }
+  console.log('\n## 4. First week (cheapest): builder · research idle hours d0–7 (mean, of 168) · Herbs 1 · first tree · Soil 5 · all study');
+  console.log('| variant | casual | regular | active |\n|---|---|---|---|');
+  for (const [id] of VARS) {
+    if (only && id !== only) continue;
+    console.log(`| ${id} | ${PROFS.map((p) => { const x = S.get(get(id, p.name, 'cheapest'))!; return `${x.bIdle.toFixed(0)} · ${x.sIdle.toFixed(0)} h · d${dy(x.herbs1)} · d${dy(x.tree1)} · d${dy(x.soil5)} · d${dy(x.studyAll)}`; }).join(' | ')} |`);
+  }
+  console.log('\n## 5. Well felt (cheapest, d0–45): full on arrival while at this level (n arrivals) · level L "felt": arrivals, once you own L, holding more water than level L−1 could (it saved water)');
+  for (const id of ['today', 'A k1', 'B k1', 'C k1'].filter((x) => VARS.some(([v]) => v === x))) {
+    if (only && id !== only) continue;
+    console.log(`\n${id}:\n| level (cap) | ${PROFS.map((p) => p.name).join(' | ')} |\n|---|---|---|---|`);
+    for (let lv = 1; lv <= 12; lv++) {
+      const cols = PROFS.map((p) => {
+        const R = get(id, p.name, 'cheapest').runs;
+        const v = R.flatMap((r) => r.visits.filter((x) => x.level === lv)), own = R.flatMap((r) => r.visits.filter((x) => x.level >= lv));
+        const felt = own.length ? own.filter((x) => x.water > WELL_LEVELS[lv - 1].capacity).length / own.length : NaN;
+        return `${v.length ? pc(v.filter((x) => x.full).length / v.length) : '—'} (${v.length}) · ${pc(felt)}`;
+      });
+      console.log(`| ${lv} (${WELL_LEVELS[lv].capacity}) | ${cols.join(' | ')} |`);
+    }
+  }
+  console.log('\n## 6. Trees (cheapest): planted (of seeds) · median day planted · days to repay its seed (picks sold, or notes at 12 🪙) · free plots after a visit d14–28');
+  for (const id of ['today', 'B k0.5', 'B k1', 'B k1.5', 'B k2'].filter((x) => VARS.some(([v]) => v === x))) {
+    if (only && id !== only) continue;
+    for (const prof of PROFS) {
+      const c = get(id, prof.name, 'cheapest');
+      const cols = TREES.map((f) => { const ts = c.runs.flatMap((r) => r.trees.filter((x) => x.id === f)); if (!ts.length) return `${f} —`; return `${f} ${ts.length}/${NSEEDS} d${dy(med(ts.map((x) => x.t)))} pay ${dy(med(ts.map((x) => (x.paidAt === null ? Infinity : x.paidAt - x.t))))} (net of drinks ${dy(med(ts.map((x) => (x.netPaidAt === null ? Infinity : x.netPaidAt - x.t))))})`; });
+      const x = S.get(c)!;
+      const net = TREES.map((f) => { const ts = c.runs.flatMap((r) => r.trees.filter((y) => y.id === f && y.t < 30 * D)); if (!ts.length) return null; const perDay = mean(ts.map((y) => y.earned / Math.max(1, (DAYS * D - y.t) / D))); return `${f} ${Math.round(perDay)}/day → ${perDay > x.cropPlotDay ? (ts[0].seed / (perDay - x.cropPlotDay)).toFixed(1) : '∞'} d`; }).filter(Boolean);
+      console.log(`- ${id} ${prof.name}: ${cols.join(' · ')} · free plots ${x.free.toFixed(1)} · a crop plot earns ${Math.round(x.cropPlotDay)} 🪙/day · net of the crop it displaces: ${net.join(', ')}`);
+    }
+  }
+  console.log('\n## 7. Harvest routing d14–28 (cheapest): 🪙 / 🍯 / 📖');
+  console.log('| variant | casual | regular | active |\n|---|---|---|---|');
+  for (const [id] of VARS) {
+    if (only && id !== only) continue;
+    console.log(`| ${id} | ${PROFS.map((p) => S.get(get(id, p.name, 'cheapest'))!.route.map(pc).join(' / ')).join(' | ')} |`);
+  }
+  console.log('\n## 8. Which limit (KC 2026-12-09), d7–35, cheapest: (a) coins only · (b) builder only · (c) both · (d) neither — share of visits; then each day\'s majority (a/b/c/d, d7→d35) and a↔b switches');
+  const lim = (v: Run['visits'][number]) => (v.coinShort && v.timeShort ? 'c' : v.coinShort ? 'a' : v.timeShort ? 'b' : 'd');
+  console.log('| variant | profile | a coins | b builder | c both | d neither | days d7–35 | switches a↔b |\n|---|---|---|---|---|---|---|---|');
+  for (const [id] of VARS) for (const prof of PROFS) {
+    if (only && id !== only) continue;
+    const R = get(id, prof.name, 'cheapest').runs;
+    const vs = R.flatMap((r) => window(r, 7, 35));
+    const sh = (k: string) => pc(vs.filter((v) => lim(v) === k).length / vs.length);
+    // the day string from the median seed path: per day, the most common limit across all seeds' visits that day
+    let str = '';
+    for (let d = 7; d < 35; d++) { const dv = R.flatMap((r) => window(r, d, d + 1)).map(lim); const cnt = ['a', 'b', 'c', 'd'].map((k) => dv.filter((x) => x === k).length); str += 'abcd'[cnt.indexOf(Math.max(...cnt))]; }
+    const sw = mean(R.map((r) => { let last = '', n = 0; for (let d = 7; d < 35; d++) { const dv = window(r, d, d + 1).map(lim).filter((x) => x === 'a' || x === 'b'); if (!dv.length) continue; const m = dv.filter((x) => x === 'a').length >= dv.length / 2 ? 'a' : 'b'; if (last && m !== last) n++; last = m; } return n; }));
+    console.log(`| ${id} | ${prof.name} | ${sh('a')} | ${sh('b')} | ${sh('c')} | ${sh('d')} | ${str} | ${sw.toFixed(1)} |`);
+  }
+  console.log(`\nRuntime ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
