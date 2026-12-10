@@ -14,7 +14,8 @@ Everything is committed and pushed to `main` (except where noted below).
   The developer builds; the UI designer specs the loose-pot spot first.
 - **In progress:** the strawberry sim (D54: S1, a drink per berry, and the hive at 95 🪙; builds
   without another KC call if the sim supports it) and the mid-game coins question (D53, #38:
-  designer proposes sink prices, simulator tests them; numbers first).
+  designer proposes sink prices, simulator tests them; numbers first). Target (KC, 2026-12-09):
+  after week 1 coins and builder time both bind and alternate by play style; horizon about day 30–35.
 - **Waiting on KC's feel from play:** speaking plants A and the free pot, once built.
 
 **Where things stand**
@@ -287,6 +288,11 @@ batch (Next session); pots stay instant until #37 is decided.
     for honey (research), a second progress track for active players. Links #17.
   - Soft no for this iteration, may revisit later: **tending** (growing crops ask for care for a
     bonus) and **hauling water by hand** (bucket with a cooldown).
+  - **Amended (KC decision, 2026-12-09):** "time, not coins" holds for week 1 only. After week 1,
+    coins and builder time both bind and take turns, and play style decides which is scarcer. KC: "i
+    want both coins and builder time to be a limiter after week 1. both need to be resources to
+    manage... like in ogame you ebb and flow between needing more time and needing more resources."
+    The simulator measures this on the mid-game coin options (D53).
 - **D20: beehive track (B), first design** (KC, 2026-12-08). Keep the tuning numbers as they are
   and add the track.
   - **Basket returns, for flowers only:** a harvested flower can be sold or given to the bees
@@ -636,6 +642,10 @@ batch (Next session); pots stay instant until #37 is decided.
   **existing** sinks (plots, Well levels, pots, seeds, the Hive), and the simulator tests them,
   before any new mechanic is proposed. In progress. Rejected for now: a new coin sink or mechanic
   first (only if the numbers can't do it).
+  - **Target and horizon (KC decision, 2026-12-09):** the best option is the one where, after week
+    1, coins and builder time both bind and alternate, differently per play style (D19 amended).
+    Price-only changes keep coin choices alive to about day 30–35; past that needs new content, to
+    revisit when content is added. This marks how far today's content reaches, not an end of the game.
 - **D54: the strawberry fix is delegated: S1 and the hive at 95 🪙 if the sim supports them (KC
   decision, 2026-12-09; question #32).** KC: "if the designer and/or sim say so." **S1:** a fruit
   plant needs a drink of water before each new berry (one rule for every fruit, since all six use
