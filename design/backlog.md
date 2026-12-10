@@ -22,6 +22,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #29 Hash URL per place (routing b). Developer. [Plan](plans/2026-12-09-routing.md)
 - #46 Clearing a plot always opens its details first. Developer. [D37](open-questions.md)
 - #50 + #51 Almanac lock line drops ": every chapter costs honey"; "beehive" becomes a link; UI designer audits all copy for place/level names that should link. UI designer, developer.
+- Polish batch additions from KC batch 7 (build with #50/#51): #62 the Almanac states only its own gate from the start (`🔒 Opens when your [🐝 Hive] is built.`, [#33](open-questions.md)); #64 links for anything you can go and get, first mention only, starting with the Hive's "flowers" ([D40](open-questions.md)); #66 the locked meadow opens a details popover, not a callout ([D41](open-questions.md)); #69 the short clear tag (`−10 🪙`) switches on tile width, so 1280px desktop stops showing "Clear…" (extends F2). #65 is #50 again (already removed there). UI designer, developer. [Polish batch](ui/2026-12-11-polish-batch.md)
+- #63 Where each kind's new seeds come from: one tappable ghost per kind, its card links to the source. Game designer, then UI designer; build waits on D42's sources. [#34](open-questions.md)
+- #67 Researcher chip like the builder chip; "Studying …" leaves the Almanac's top. UI designer (phone placement), game designer (who). [#35](open-questions.md)
+- #68 / D42 Write the D29 slice brief once play test 1 ends (Almanac v2 is a placeholder; Roomy hive → Hive knob, lavender → seed track). PM, game designer reconciles the seed track with B+. [D42](open-questions.md)
 - #40 Selected seed packet's halo reads as a stray edge (and is 4px vs the guide's 3px). UI designer.
 - #48 Plot hover lightens the edge, which reads as fading: rethink hover vs rest. UI designer.
 - #47 Popover pointer: little ink stubs where it meets the popover's outline. Developer, UI designer eyeballs.
@@ -35,5 +39,7 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
 
 ## Rejected
+- #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
+- Patching Almanac v2 to drop Roomy hive and lavender before the D29 slice (#68): a rebuild of the same chapters on a guess. See D42. PM, KC can override.
 - #55 as written (refuse to select a seed when water is short): water refills by itself, so the refusal would be for a reason that goes away, and it hides the seed's info. Replaced by D36 (select it, show what's short). PM, KC can override.
 - #60's obvious fix (a ready fruit always opens its details): adds a tap to every pick for a rare action. See D38. PM, KC can override.

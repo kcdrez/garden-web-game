@@ -66,6 +66,14 @@ picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
 seed). Next session: #58 (plant colours clear of the soil) and #60 (Dig up on fruits).
 
+**KC feedback batch 7 (2026-12-11, build 48281ed):** #62–#69 (#69 is a PM review find), triaged in
+`design/ui/2026-12-09-kc-feedback-l3.md`. New: D40 (links for anything you can go and get, first
+mention only), D41 (taps on the bed open details; callouts only for failed taps), D42 (Almanac v2 is a
+known placeholder until the D29 slice; KC's #68 memory is right), all PM, KC can override. Questions
+#33 (Almanac lock line, GD + UI), #34 (where each kind's seeds come from, GD then UI), #35 (researcher
+chip, UI + GD). #62, #64, #65, #66, #69 fold into the polish batch
+(`design/ui/2026-12-11-polish-batch.md`).
+
 **Next, in order**
 1. ~~Toast placement B~~ built (cc21519), style guide synced (d2b98eb).
 2. **Test-1 friction fixes (Now, small):** UI designer specs D36's short seed card and the callout
@@ -400,6 +408,35 @@ seed). Next session: #58 (plant colours clear of the soil) and #60 (Dig up on fr
   tab. Rejected: one next seed per tab (up to four goals in the tray, against rails 1B's single
   goal; the game designer can propose it if a tab without a goal feels empty in play); leave it
   (KC read it as a fruit disappearing, a bug).
+- **D40: links name anything you can go and get or use, first mention only (PM decision, KC can
+  override, 2026-12-11; KC feedback #64).** Widens the polish batch's #51 rule (place and level
+  names) to mechanic nouns with a place behind them: flowers → the 🌸 Flowers seeds, 🍯 → Hive,
+  📖 → Almanac, 💧 → Well. Kept limits: on-screen text only (panels, details, seed card), never
+  inside a button, toast or tile; callouts use their shortcut button. New limit: only the first
+  mention in a block is a link. First case: the Hive's "Bees turn flowers into 🍯", with "flowers"
+  opening the flower seeds. UI designer extends the audit in `design/ui/2026-12-11-polish-batch.md`.
+  Rejected: "virtually every mechanic text" as a link (KC's literal ask): a paragraph of underlines
+  stops meaning "tap me", and words with nowhere to go (coins) would be dead links.
+- **D41: tapping anything on the bed opens its details popover; callouts are for failed taps only
+  (PM decision, KC can override, 2026-12-11; KC feedback #66).** The locked meadow (🌱 Soil 2) fires a
+  callout that looks like the Undo toast, while the 🪨 plot beside it opens details (D37). The
+  meadow gets details: what it opens (plots 7–12) and `🔒 needs [🌱 Soil 2]` as a link. Callouts
+  stay for taps that didn't work (can't afford, well short). UI designer specs it in the polish
+  batch and lists any other tap that still answers with a callout. Rejected: keep the callout and
+  restyle it (two answers to "what is this?" on the same bed).
+- **D42: Almanac v2 stays in the build as a known placeholder until the D29 slice (PM decision, KC
+  can override, 2026-12-11; KC feedback #68).** Fact: D29 (KC, 2026-12-09) moved Roomy hive to a Hive
+  building knob (Boxes), Busy bees to a research % knob (Busy wings), and every new plant to a
+  parent's Relative step on the seed track (lavender from sunflower); research opens categories,
+  never single plants. The build still runs v2 (D26): 🐝 Bees 1 gives lavender and clover, Bees 2
+  Roomy hive, Bees 3 Busy bees. D29 was approved "build after the UI pass"; B+ plant friends took
+  the slot, and the gap was only noted in `research.md`'s banner. So: (1) v2's unlock list is
+  `[PLACEHOLDER: Almanac v2 contents, superseded by D29, not built]`; (2) Almanac polish until then
+  touches only what survives D29 (the lock line, links, the researcher chip, the research slot),
+  not v2's chapter contents; (3) the PM writes the D29 slice brief once play test 1 ends, with the
+  game designer reconciling the seed track with B+ (Let it stay, line seeds), and sequences it
+  against test 2 then. Rejected: build D29 now (big, and it would land in the middle of test 1);
+  patch v2 to drop Roomy hive and lavender (a third rebuild of the same chapters, on a guess).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -552,7 +589,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 22. ~~Basket vs. selling straight away~~ → decided, see D24. Originally: **Basket vs. selling straight away is confusing (KC, 2026-12-08).** Flowers go to the basket,
     veggies sell on harvest; even KC wondered "where'd my coins go?" after harvesting a flower.
     Rethink the harvest UX. Circle back after KC tries step 3.
-24. **The Almanac's direction: inspired by OGame, not an OGame reskin (KC, 2026-12-08).** After the
+24. ~~**The Almanac's direction: inspired by OGame, not an OGame reskin (KC, 2026-12-08).**~~ → decided, see D29 (build status: D42). Originally: After the
     v3 draft (levels as prerequisites for separately built upgrades, cross-chapter requirements),
     KC: "are we just building an ogame reskin? … ogame was supposed to be an inspiration, not a
     definition." Claude's honest read: real-time timers and one builder slot are deliberate
@@ -632,3 +669,27 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     review as a new "first hour" stage ([brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
     Open for KC: is a ladder where early crops retire acceptable in the first hour, as long as they
     come back as a choice later (friends, line seeds, notes)?
+33. **The Almanac's lock line should be the same from the start (KC feedback #62, 2026-12-11), for
+    the game designer and UI designer together.** Bug: before the hive unlocks, the Almanac shows the
+    Hive's condition (first 🎃 harvest), then switches to its own (Hive built). PM lean: each place
+    states only its own gate, from minute one; the chain lives in a link (`🔒 Opens when your
+    [🐝 Hive] is built.`, the polish batch's #50/#51 line). **Game designer:** is one hop (Almanac →
+    Hive's own pumpkin line) clear enough, or must the Almanac name the pumpkin too? **UI designer:** does a
+    locked Hive panel reached by that link read as the next step (its pumpkin line, the build row)?
+    Answer in the polish batch.
+34. **How a player learns where each kind's new seeds come from (KC feedback #63, 2026-12-11), game
+    designer first, then UI designer.** Coins reveal veggies (and sunflower, strawberry), but nothing
+    shows research-locked seeds: `nextSeed` skips them, and a kind with nothing seen has no tab. PM
+    lean: a tappable ghost packet whose seed card says where it comes from as a link (`🔒 from
+    [🐝 Bees 1]`), one ghost per kind at most (KC #4: no overwhelming locked list). **Game
+    designer:** (a) one ghost per kind, or keep D39's one goal overall; (b) which seeds may be a
+    ghost (coin-, research-, later seed-track-locked); (c) how a kind with no seeds yet (fruit, herbs)
+    is announced, given #56's tabs; (d) word the source so it works for D29's Relative steps too.
+    **UI designer:** the ghost's look next to the dimmed "next" packet and the D36 short packet, and
+    the card's source line. Not built until D42's direction is clear on sources.
+35. **A researcher chip like the builder chip (KC feedback #67, 2026-12-11), UI designer and game
+    designer.** The "Studying …" row at the top of the Almanac moves into a chip in the bar (same
+    frame as the builder chip: asleep when free, studying when busy). **UI designer:** where it goes
+    on phone (the style guide says the bar has no room left), and what the Almanac shows instead.
+    **Game designer:** who studies: the master gardener (D5; research.md's "lessons from the master
+    gardener") or a new character, and can that wait for the guide (an emoji placeholder, as 👷)?
