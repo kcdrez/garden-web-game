@@ -264,7 +264,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
 | **Almanac ribbon, selected** | primary bg, white text | | | | |
 | **Milestone vine** | one leaf per level: filled primary leaves, dashed empty leaves, goal medallion (accent-soft, dashed accent-text) + a text line "3 more to 🫐 Fruit bushes" | | | | |
-| **Toast** | ink bg, white text, pill 52h, above the dock; **Undo** = accent button 44h; 4s; error = error bg | | | | |
+| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; 4s; error = error bg. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
 | **Sheet** (phone) | paper, outline on top edge, radius-xl top, grabber, display title + ✕ 44; scrim; tab bar stays | | | focus to title on open, back to opener on close; Esc closes | |
 | **Panel** (Yard bottom half) | paper, outline top edge, radius-xl top; not a sheet (no scrim), part of the screen | | | | |
 | **Dialog** | Only for irreversible *and* costly actions (Reset game). Centered paper card, outline, title, one sentence, Cancel (secondary) + action (danger). Never native `confirm()`. | | | focus trapped | |

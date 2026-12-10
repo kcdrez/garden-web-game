@@ -123,4 +123,14 @@ Notes for the developer:
 C rejected (KC, 2026-12-10): "I'd rather not permanent white space for one occasional toast."
 A also fails (covers the plot just acted on). Remaining: B (just under the acted-on plot), or a new
 option with no reserved space and no jump, e.g. Undo shown on the plot or pot itself for 4 s.
-Pending..
+
+**B (KC, 2026-12-11), for now, to be judged in play.** Built in cc21519: on phones (max-width 759px)
+an Undo toast sits 8px under the plot or pot it belongs to, flips above if there's no room, centred
+on it and clamped 8px from the screen edges, avoiding an open details popover; if neither side fits,
+bottom centre. Tablet/desktop and toasts with no Undo stay at bottom centre.
+Rejected: A (covers the plot just acted on), C (KC: permanent white space for an occasional toast).
+
+Open notes for KC to judge in play:
+- If the player scrolls during the toast's 4 s, it can slide over the sticky top bar.
+- It covers the next row of plots for 4 s.
+- 760–1199px screens (tablet, small laptop) keep the bottom-centre spot.
