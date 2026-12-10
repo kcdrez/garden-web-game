@@ -1393,7 +1393,7 @@ button.req-link {
 .link-words .link-text { text-decoration: underline; text-underline-offset: 3px; }
 .link-words > * + * { margin-left: var(--space-2); }
 /* The hover colour hugs the words, not the 44px hit area (#104). */
-button.req-link:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); background-clip: content-box; }
+@media (hover: hover) { button.req-link:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); background-clip: content-box; } }
 button.req-link:active:not(:disabled, .blocked) { transform: none; }
 /* A link in plain text (#51, D40): the same look; its hit area is 44px tall without pushing lines apart. */
 button.go-link { padding-block: 11px; margin-block: -11px; }
@@ -1424,7 +1424,15 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 .book.locked { background: var(--color-surface-sunken); border: 2px dashed var(--color-border-strong); box-shadow: none; }
 .book.locked .book-disc { border-style: dashed; background: transparent; filter: grayscale(.8); }
 /* A link pointed here (R2 #16, spec §5): the ring around the card, once. */
-.book.glow { animation: glow var(--dur-pulse) ease-out; }
+.book.glow { animation: book-glow var(--dur-pulse) var(--ease-out); }
+/* Ring only, no fill; the card keeps its lift (spot-check S3). The shared glow stays for packets, tabs and titles. */
+@keyframes book-glow {
+  0%, 60% { box-shadow: 0 0 0 3px var(--color-accent), var(--lift-sm); }
+  100% { box-shadow: 0 0 0 3px transparent, var(--lift-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes book-glow { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent), var(--lift-sm); } 100% { box-shadow: var(--lift-sm); } }
+}
 /* The spine: the toggle's ::after covers the whole head; the lock line's links sit above it. */
 .book-head {
   position: relative; display: grid; grid-template-columns: var(--book-disc) minmax(0, 1fr) 20px; column-gap: var(--space-5);
@@ -1460,6 +1468,8 @@ button.book-toggle, button.book-toggle:is(:hover, :active):not(:disabled, .block
 .book-goal.lock { color: var(--color-text); }
 .book-goal.live { color: var(--color-text); font-variant-numeric: var(--font-num); }
 .book-goal .req-link { position: relative; z-index: 1; }
+/* The lock line drops its ellipsis so the link keeps its 44px hit area (spot-check S2). */
+.book-goal.lock { overflow: visible; }
 .chev { justify-self: end; font-size: 18px; color: var(--color-text); transition: transform var(--dur-base) var(--ease-out); }
 .book.open .chev { transform: rotate(90deg); }
 .book-progress { position: absolute; left: 0; right: 0; bottom: 0; height: var(--book-progress-h); background: var(--color-surface-sunken); }
@@ -1483,7 +1493,7 @@ button.book-toggle, button.book-toggle:is(:hover, :active):not(:disabled, .block
 .study-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .study-result {
   font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: var(--leading-icon);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
 .nums { white-space: nowrap; }
 .nums b { color: var(--color-primary-pressed); font-weight: 800; }
