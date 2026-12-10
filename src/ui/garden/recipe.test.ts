@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
 import { newGame } from '../../game/state';
+import { notesValue } from '../../game/harvest';
 import { setDownPot } from '../../game/loosePots';
 import { herbal, ok, T0 } from '../../game/testing';
 import { plainText } from '../common/links';
@@ -43,6 +44,22 @@ describe('seed card (B)', () => {
     expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙`);
     expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
     expect(r.sentence).toMatch(/ Short: need \d+ more coins?\. Short: need \d+ more water; the well is filling\.$/);
+  });
+
+  it('once notes are open (Soil 1), the Get row shows 📖 after the honey (#119)', () => {
+    const studied = { ...s, research: { done: ['soil1' as const], current: null } };
+    const radish = seedRecipe(studied, PLANTS.radish, T0);
+    const notes = notesValue('radish');
+    expect(radish.get.stickers.at(-1)).toEqual({ kind: 'get', icon: '📖', text: `${notes}` });
+    expect(radish.sentence).toMatch(new RegExp(`Get ${PLANTS.radish.sellPrice} coins? or ${notes} notes? in `));
+    const flower = seedRecipe(studied, PLANTS.sunflower, T0);
+    expect(flower.get.stickers.map((st) => st.icon)).toEqual(['🪙', '🍯', '📖']);
+    expect(flower.sentence).toMatch(/Get 6 coins, 2 honey or 1 note in /);
+  });
+
+  it('a fresh game shows no 📖 on the Get row', () => {
+    expect(seedRecipe(s, PLANTS.radish, T0).get.stickers.map((st) => st.icon)).toEqual(['🪙']);
+    expect(seedRecipe(s, PLANTS.sunflower, T0).sentence).toMatch(/Get 6 coins or 2 honey in /);
   });
 
   it('a seed you can plant has no need lines', () => {

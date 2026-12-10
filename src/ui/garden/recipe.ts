@@ -2,10 +2,12 @@
 // each cost with a minus, and a "Get" line with what comes back and when. An herb adds "Helps".
 
 import { PERSONALITIES, type PersonalityId, type PlantDef } from '../../game/content';
+import { notesValue } from '../../game/harvest';
 import { isFlower } from '../../game/hive';
 import { lineGrowMs, lineSellPrice } from '../../game/lineBonus';
 import type { PlantShortfall } from '../../game/plots';
 import { hasEmptyPot } from '../../game/pots';
+import { notesOpen } from '../../game/research';
 import { seedNeeds } from '../../game/seedNeeds';
 import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
@@ -86,24 +88,31 @@ const lineSeedPart = (def: PlantDef, name: string): { sticker: Sticker; words: s
   words: `uses 1 of ${name}'s seeds`,
 });
 
-/** What comes back and when; a line's personality tags the number it boosts (`🪙 21 · Generous`, `in 2m 33s · Eager`). */
-function getPart(def: PlantDef, personality?: PersonalityId) {
+/** "4 coins, 2 honey or 3 notes": commas, and "or" before the last. */
+const orList = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`);
+
+/** What comes back and when; a line's personality tags the number it boosts (`🪙 21 · Generous`, `in 2m 33s · Eager`). Notes once open (#119). */
+function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
   const coins = lineSellPrice(def.id, personality);
   const growMs = lineGrowMs(def.id, personality);
   const p = personality ? PERSONALITIES[personality] : undefined;
   const tag = (boosts: number | undefined) => (p && boosts !== undefined ? ` · ${p.name}` : '');
   const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}${tag(p?.bonus.value)}` }];
-  let words = plural(coins, 'coin');
+  const gains = [plural(coins, 'coin')];
   if (isFlower(def.id) && def.honey) {
     stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
-    words += ` or ${def.honey} honey`;
+    gains.push(`${def.honey} honey`);
+  }
+  if (notes) {
+    stickers.push({ kind: 'get', icon: '📖', text: `${notesValue(def.id)}` });
+    gains.push(plural(notesValue(def.id), 'note'));
   }
   // Herbs pick again for no more water: say "free" (KC, 2026-12-10). A fruit's repick has its own "Regrow" row (S1, #113).
   const free = def.regrowMs && !def.drinkWater;
   const when = `in ${formatDuration(growMs)}` + (free ? `, then ${everyText(def.regrowMs!)}, free` : '') + tag(p?.bonus.growTime);
   const whenWords = `in ${spokenDuration(growMs)}` + (free ? `, then every ${spokenDuration(def.regrowMs!)} at no extra cost` : '');
   const perk = p ? ` ${p.name}: ${p.perk}.` : '';
-  return { stickers, when, words: `Get ${words} ${whenWords}.${perk}` };
+  return { stickers, when, words: `Get ${orList(gains)} ${whenWords}.${perk}` };
 }
 
 /** A fruit's repick (S1): `−5 💧 → 🪙 47 in 15m`, after each pick. No math: one drink, one pick. */
@@ -123,7 +132,7 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const short = seedNeeds(s, def.id, now, !!line);
   const seed = line ? lineSeedPart(def, line.name) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
-  const get = getPart(def, line?.personality);
+  const get = getPart(def, notesOpen(s), line?.personality);
   const again = againPart(def);
   const helps = def.kind === 'herb' ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);
