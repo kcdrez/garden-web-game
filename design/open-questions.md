@@ -2,7 +2,7 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (end of session, 2026-12-09 evening)
+## ▶ Pick up here (updated 2026-12-10)
 
 Everything is committed and pushed to `main` (except where noted below).
 
@@ -20,20 +20,14 @@ Everything is committed and pushed to `main` (except where noted below).
   - Early-game rails, and keep the Wake button.
   - The Harvest-to mode was dropped (D24 note).
 
-**In progress when the session ended (check, then re-run if unfinished)**
-1. **Round 16 currency timing sim** (simulator): when notes open and the honey path through the
-   Meadow.
-   - Report due at `design/sim/2026-12-09-bplus-currency-timing.md`.
-   - Its script `tools/progression/bplus-currency.ts` may be uncommitted or partial.
-   - Then relay the R16 questions to KC: N1 (Harvest-to-notes and Let it stay open at the first Soil
-     or Water level), H0, H1 (flowers pay better), the fallbacks H2/H3, and the designer's Q4.
-   - The PM should judge H0's cost (about 12 h later first friend for casual players).
-2. **Seed card clarity** (UI designer): done. Proposal in
-   `design/ui/2026-12-09-seed-card-clarity.md` (mockups in `design/ui/mockups/seed-card-*`).
-   Three options; the UI designer recommends B, "Plant / Get" on two lines. KC to pick.
+**Done 2026-12-10**
+- R16 sim ran (`design/sim/2026-12-09-bplus-currency-timing.md`); KC approved the recommendation
+  for test 1 and it is built (D32).
+- Seed card: KC reviewed B and C mockups and asked for a minus on every cost (done in the mockups).
+  KC hasn't picked B or C yet.
 
 **Next, in order**
-1. KC picks a seed-card option. KC answers R16.
+1. KC picks a seed-card option (B or C, both now with minus signs on costs).
 2. **Step 6: line seeds.** Tap a Rooted friend for seeds; the pouch holds 5. Crops carry the
    personality bonus (Generous ×1.15, Eager ×0.85, Sweet/Curious/Thrifty ×1.30 on their family).
 3. Undo toast instead of confirm boxes. Then a tester pass. Then **play test 1**.
@@ -291,6 +285,12 @@ Everything is committed and pushed to `main` (except where noted below).
   shadcn), which fight the D30 look; a tooltip library (hover-only clashes with touch-first);
   libraries for buttons, inputs, tabs and switches (native HTML plus our CSS already covers them);
   Base UI (equal, but Radix is the one mapped). See `design/plans/2026-12-09-ui-libraries.md` (PM review).
+- **D32: currency timing (R16), test-1 settings (KC, 2026-12-10).** 📖 notes and 💛 Let it stay open
+  when the first 🌱 Soil or 💧 Water level is learned, not when the hive is built (N1 + H0). Soil 1
+  and Water 1 take `[1 h]`. Sunflower gives `[2]` 🍯. KC: "I'll need to play it to see"; casual
+  players probably leave the bees after about a minute, so H2b (half honey gifts) is the fallback.
+  Not built: H1b, H2a, H3. Watch: sunflower vs lavender (a possible solved pick), first-friend
+  delay. Sim: `design/sim/2026-12-09-bplus-currency-timing.md`; proposal round 16.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
