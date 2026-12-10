@@ -85,6 +85,7 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
 - #80 Moderation for anything players name or make (friend names, garden name, pictures), once others can see it (neighbourhoods, shared links). PM scopes it then. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - "I've played before" setting that hides helper text and teaching lines (KC #108, 2026-12-09: "down the road, nothing now"). Revisit with the master gardener tutorial. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- Background animals, emoji only, no mechanics (KC, 2026-12-10): every few minutes (about 2–4 min) one animal passes the garden, e.g. 🐎 trotting across the grass, 🦋 or 🐝 drifting by; 🐇 🐦 🐌. Just for fun. Small: one overlay on the scene that clicks pass through, CSS only, off with reduced motion; no rules or save changes. Artist specs which animals, paths and timing; developer builds. Pond fish and desert snakes wait for those zones; full art is late stage. [Idea #4](progression/endgame-ideas.md)
 
 ## Rejected
 - #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
