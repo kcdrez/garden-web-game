@@ -116,6 +116,17 @@ Rejected: reset (the prototype's usual habit) because it throws away the plots t
 - **Desktop for now;** no phone preview needed.
 - **Before step 0: the D30 theme layer** (KC chose option A): `src/theme.css` from `design/ui/style-guide.md`, and today's stylesheet pointed at it, so B+ UI is built on the theme. The full D30 layout pass waits until after test 1.
 
+## Step 6 details (KC, 2026-12-10)
+1. **The tap:** when a mother's gift is ripe, the player picks the gift **or** 3 seeds of her line;
+   either way her next gift starts. A choice, never a roll.
+2. **Numbers:** Eager ×0.85 grow time, Generous ×1.15 value (R14, already in `content.ts`), not
+   the ×0.8 / ×1.25 above. Only Eager and Generous exist in test 1.
+3. **Free seed drops in gifts:** not in test 1. The tap is the only source.
+4. **Showing them:** a line's seeds sit in the seed tray with her face and "3 left"; the pouch holds
+   `[5]` per line. Seed card B: Plant reads `−1 🎃 Pip's seed`; Get shows her boosted number with
+   her personality (e.g. "🪙 21 · Generous", "in 2m 33s · Eager"). UI designer spot-checks.
+5. **Save:** bump the version and start fresh (no migration).
+
 ## To fix later (KC, 2026-12-09)
 - Step 1 colour: pumpkins look muddy on brown soil and the darkest shades near the soil colour
   (raise the brightness floor or lighten the soil); sprouts barely show their colour (tiny bulb).
