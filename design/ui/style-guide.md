@@ -288,7 +288,7 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   `--garden-name-w` 300px (760px+: the top bar's name slot, the same at rest and while renaming; #58, D98) ·
   `--garden-tag-max-w` 55% (phones: the hanging garden-name tag) · `--field-ok` 32px (the ✓ disc inside a rename field).
 - **Meadow field (D81), phone / ≥1200px:** `--meadow-mound-w` 78 / 96 · `--meadow-mound-h` 18 / 20 · `--meadow-sky-h`
-  56 / 68 · `--meadow-hill-h` 22 / 26 · `--meadow-clearing-h` 46 / 52 · `--meadow-stagger` 14 / 18 (§4 "Meadow field").
+  56 / 68 · `--meadow-hill-h` 22 / 26 · `--meadow-clearing-h` 46 / 52 (§4 "Meadow field"; `--meadow-stagger` retired by D100).
   `--mother-w/h` and `--icon-face` were retired on 2026-12-10 (the field is built).
 - **Nudge (R2):** `--nudge-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning)`: paper gap like the
   focus ring, amber-brown instead of blue, always with a callout, so the two never mix up.
@@ -617,7 +617,7 @@ warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows
   test 2's hatch); the **spots**; a 22px flower **verge**. Everything but the spots is `aria-hidden`, no outline.
 - **Dot flower** (the only meadow flower): 11px, accent centre, surface or friend-soft petals, no outline. Not emoji: 🌼 🌷 are seeds.
 - **Spot (button):** 3 columns, gap 10px 4px, the whole spot is the hit area (102×162 on a 390 phone, 108×180 desktop).
-  Middle column gets `--meadow-stagger` extra top padding. Inside: art box (`--meadow-mound-w` wide; mound `--color-soil`,
+  Every spot starts on the same line (D100: no stagger). Inside: art box (`--meadow-mound-w` wide; mound `--color-soil`,
   hair ink edge, lit top `inset 0 3px 0 --color-soil-empty`; sprite `--meadow-art`; a two-flower tuft at the mound's
   side, mirrored on even spots), name pill (`.ribbon`), word (`--text-xs` 800 ink; `--text-sm` ≥1200), gift chip 26px.
   | State | Look |

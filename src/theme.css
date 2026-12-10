@@ -115,7 +115,6 @@
   --meadow-sky-h: 56px;        /* sky band, hill included */
   --meadow-hill-h: 22px;       /* the hill's rise; the fence stands on it */
   --meadow-clearing-h: 46px;   /* the sunny clearing (test 2's hatch) */
-  --meadow-stagger: 14px;      /* extra top padding on the middle column's spots */
   /* State marks (M1, #141): ☀️ / 😴 / 🌙 on a disc. A spot shows only 😴 / 🌙; beside a word all three have one. */
   --mark: 32px;  --mark-glyph: 20px;                /* on a Meadow spot */
   --mark-inline: 28px; --mark-inline-glyph: 20px;   /* beside a word: same box for ☀️ and 🌙, so nothing jumps */
@@ -247,7 +246,7 @@
     --gap-tray: 6px;    /* 5 packets across the 360px panel content */
     --text-tile: var(--text-md);
     --meadow-art: 80px; --meadow-mound-w: 96px; --meadow-mound-h: 20px;
-    --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-h: 52px; --meadow-stagger: 18px;
+    --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-h: 52px;
     --mark: 36px; --mark-glyph: 24px;
     --mark-corner: 34px; --mark-corner-glyph: 24px;
   }
