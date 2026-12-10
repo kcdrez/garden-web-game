@@ -3,8 +3,9 @@
 import type { BuilderJob } from '../common/builder';
 import { costAndTime, spokenCostAndTime } from '../common/buildButtonWords';
 import type { BuildJob } from '../common/buildJobs';
-import { formatDuration } from '../format';
+import { formatDuration, formatShortDuration } from '../format';
 import { moreCoins } from '../garden/needLines';
+import type { HelperWords } from './HelperChip';
 
 type BusyKind = Exclude<BuilderJob['kind'], 'free'>;
 
@@ -15,17 +16,14 @@ const BUSY_TITLE: Record<BusyKind, string> = {
   pot: 'Making a pot',
 };
 
-/** The chip's words: a title and subline (760px+) and the phone tag's one word or time. */
-export type BuilderWords = { title: string; sub: string; short: string; label: string };
-
 /** What the chip says for this job, and the sentence a screen reader hears instead. */
-export function builderWords(job: BuilderJob): BuilderWords {
+export function builderWords(job: BuilderJob): HelperWords {
   if (job.kind === 'free') {
     return { title: 'Builder free', sub: 'What should I build?', short: 'Free', label: 'Builder free. What should I build?' };
   }
   const title = BUSY_TITLE[job.kind];
   const time = formatDuration(job.remainingMs);
-  return { title, sub: `${time} left`, short: time, label: `Builder busy: ${title}, ${time} left.` };
+  return { title, sub: `${time} left`, short: formatShortDuration(job.remainingMs), label: `Builder busy: ${title}, ${time} left.` };
 }
 
 /** A "What to build" row's link words and what a screen reader hears first (D45). */

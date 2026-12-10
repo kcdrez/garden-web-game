@@ -7,6 +7,8 @@ import { chapterDoneText, chapterProgress, missingLevels, nextLevelText } from '
 import { MissingLevels } from './MissingLevels';
 import { StudyButton } from './StudyButton';
 import { IconText } from '../common/IconText';
+import { Bar } from '../common/Bar';
+import { formatDuration } from '../format';
 
 type ChapterRowProps = { s: GameState; chapter: ChapterId; research: ResearchView; actions: Actions; glow: boolean };
 
@@ -29,6 +31,7 @@ export function ChapterRow({ s, chapter, research, actions, glow }: ChapterRowPr
     <Row cls={`${status === 'locked' ? 'locked' : ''}${glowCls}`.trim()} tip={learned || undefined}>
       <span className="stack">{title}
         <span className="muted">{status === 'locked' && <MissingLevels ids={missingLevels(s, def)} actions={actions} />}<IconText text={nextLevelText(def)} /></span>
+        {status === 'researching' && research.current && <StudyingLine current={research.current} />}
       </span>
       {status === 'researching'
         ? <span className="muted">Studying</span>
@@ -36,3 +39,8 @@ export function ChapterRow({ s, chapter, research, actions, glow }: ChapterRowPr
     </Row>
   );
 }
+
+/** Under the studied chapter's text (#67): its progress bar and time left. */
+const StudyingLine = ({ current }: { current: NonNullable<ResearchView['current']> }) => (
+  <><Bar progress={current.progress} cls="wide" /><span className="muted num">📖 {formatDuration(current.remainingMs)}</span></>
+);

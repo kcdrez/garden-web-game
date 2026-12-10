@@ -108,6 +108,7 @@
   --builder-tag-h: 34px;    /* the phone tag hanging from the top bar */
   --builder-tag-clear: 24px; /* extra scene padding on phones, so the hanging tags (builder, garden name) end above the bed and never cover a pip (D92, #58); was 12px */
   --garden-tag-max-w: 55%;   /* phones: the garden name's tag hanging from the bar's left ledge (#58, D98) */
+  --garden-tag-max-w-two: 38%; /* phones, once the researcher tag hangs too (#67): the name tag stops short of both helper tags at 360px. [PLACEHOLDER: developer's fit, artist to confirm] */
   /* The Meadow field (D81): phone and tablet; the 1200px block has desktop's. */
   --meadow-art: 64px;          /* a rooted plant's sprite slot; the art fills it */
   --meadow-mound-w: 78px;      /* soil mound under it (never wider than the spot − 8px) */

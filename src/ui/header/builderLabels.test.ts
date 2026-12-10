@@ -13,6 +13,7 @@ describe('the builder chip words (#44)', () => {
     expect(words).toEqual({
       title: 'Well getting bigger', sub: '29m left', short: '29m', label: 'Builder busy: Well getting bigger, 29m left.',
     });
+    expect(builderWords({ kind: 'well', remainingMs: (29 * 60 + 30) * 1000, progress: 0.4 })).toMatchObject({ sub: '29m 30s left', short: '29m' });
     expect(builderWords({ kind: 'plot', index: 3, remainingMs: 60_000, progress: 0 }).title).toBe('Clearing a plot');
     expect(builderWords({ kind: 'hive', remainingMs: 60_000, progress: 0 }).title).toBe('Building the Hive');
     expect(builderWords({ kind: 'pot', corner: 6, remainingMs: 4 * 60_000, progress: 0.2 })).toEqual({

@@ -23,6 +23,7 @@ import { linkedPlace, usePlaceHash } from './panels/usePlaceHash';
 import { DevPanel } from './dev/DevPanel';
 import { devActions } from './dev/devActions';
 import { BuilderChip } from './header/BuilderChip';
+import { ResearcherChip } from './header/ResearcherChip';
 import { GardenName } from './header/GardenName';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
@@ -71,7 +72,10 @@ export function App() {
       <header className="top">
         <GardenName name={s.gardenName} actions={actions} />
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} actions={actions} />
-        <BuilderChip s={s} now={now} actions={actions} />
+        <div className="helpers">
+          <ResearcherChip s={s} now={now} actions={actions} />
+          <BuilderChip s={s} now={now} actions={actions} />
+        </div>
       </header>
 
       <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} />

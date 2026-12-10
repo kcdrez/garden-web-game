@@ -10,6 +10,12 @@ export function formatDuration(ms: number): string {
   return `${sec}s`;
 }
 
+/** A time for a phone tag (helper chips, #44 / #67): no seconds once it's a minute or more ("9m", "1h 12m", "40s"). */
+export function formatShortDuration(ms: number): string {
+  const s = Math.ceil(ms / 1000);
+  return s < 3600 && s >= 60 ? `${Math.floor(s / 60)}m` : formatDuration(ms);
+}
+
 /** What an herb does, in a few words (seed info and badges). */
 export function herbText(def: PlantDef): string {
   const h = def.helps ?? {};
