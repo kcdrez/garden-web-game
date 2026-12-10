@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
 import {
-  clearTagText, clearTileLabel, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, emptyPlotLabel, emptyTagText,
-  KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitingPlotLabel,
+  clearTagText, clearTileLabel, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, drinkTagText, emptyPlotLabel,
+  emptyTagText, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitingPlotLabel,
 } from './labels';
 
 describe('a fruit waiting for its drink (S1)', () => {
-  it('tags and buttons read as the Care box: `Water · 5 💧`, or `Need 5 💧` when short', () => {
+  it('the tile tags its cost with a real minus; the button reads as the Care box, or `Need 5 💧` when short', () => {
+    expect(drinkTagText(5)).toBe('−5 💧');
     expect(drinkButtonText(5, false)).toBe('Water · 5 💧');
     expect(drinkButtonText(5, true)).toBe('Need 5 💧');
   });
@@ -16,11 +17,12 @@ describe('a fruit waiting for its drink (S1)', () => {
     expect(what).toBe('Water the strawberry');
     expect(drinkButtonLabel(what, 5, false)).toBe('Water the strawberry, costs 5 water');
     expect(drinkButtonLabel(what, 5, true)).toBe('Water the strawberry: need 5 water');
-    expect(waitingPlotLabel(PLANTS.strawberry, 5)).toBe('Strawberry, waiting for a drink, 5 water');
+    expect(waitingPlotLabel(PLANTS.strawberry, 5, false)).toBe('Water the strawberry, 5 water');
+    expect(waitingPlotLabel(PLANTS.strawberry, 5, true)).toBe('Strawberry, waiting for a drink: need 5 water');
   });
 
   it('says what the drink brings, with no math', () => {
-    expect(drinkEffectText(PLANTS.strawberry)).toBe('Its next 🍓: 🪙 47 in 15m.');
+    expect(drinkEffectText(PLANTS.strawberry)).toBe('Next pick: 🪙 47 in 15m.');
   });
 });
 

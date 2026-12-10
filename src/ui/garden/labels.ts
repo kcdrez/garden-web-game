@@ -29,11 +29,11 @@ export function growingIcon(def: PlantDef, picks: number | undefined, progress: 
   return progress < 0.5 ? '🌱' : '🌿';
 }
 
-/** A waiting fruit's tag and its drink button (as the Care box's `Water · 2 💧`, S1). */
-export const drinkTagText = (cost: number): string => `Water · ${cost} 💧`;
+/** A waiting fruit's tag: the drink's cost, `−5 💧` (U+2212; the mirror of a ready tile's `+4 🪙`), at every size. */
+export const drinkTagText = (cost: number): string => `−${cost} 💧`;
 
 /** The drink button: `Water · 5 💧`, or disabled `Need 5 💧` when the well hasn't got it (Care box pattern). */
-export const drinkButtonText = (cost: number, short: boolean): string => (short ? `Need ${cost} 💧` : drinkTagText(cost));
+export const drinkButtonText = (cost: number, short: boolean): string => (short ? `Need ${cost} 💧` : `Water · ${cost} 💧`);
 
 /** The drink row's words: `Water the strawberry` (the Care box's `Water Pip`). */
 export const drinkRowText = (def: PlantDef): string => `Water the ${def.name.toLowerCase()}`;
@@ -42,15 +42,19 @@ export const drinkRowText = (def: PlantDef): string => `Water the ${def.name.toL
 export const drinkButtonLabel = (what: string, cost: number, short: boolean): string =>
   short ? `${what}: need ${cost} water` : `${what}, costs ${cost} water`;
 
-/** A waiting fruit, read out: `Strawberry, waiting for a drink, 5 water`. [PLACEHOLDER: words] */
-export const waitingPlotLabel = (def: PlantDef, cost: number): string => `${def.name}, waiting for a drink, ${cost} water`;
+/** A waiting fruit's tile, read out as what the tap does: `Water the strawberry, 5 water`; short: `Strawberry, waiting for a drink: need 5 water`. */
+export const waitingPlotLabel = (def: PlantDef, cost: number, short: boolean): string =>
+  short ? `${def.name}, waiting for a drink: need ${cost} water` : `${drinkRowText(def)}, ${cost} water`;
 
 /** Under a waiting fruit's name in its details. [PLACEHOLDER: words] */
 export const WAITING_SUBLINE = 'Picked · waiting for a drink';
 
-/** What the drink brings, under the drink row: `Its next 🍓: 🪙 47 in 15m.` [PLACEHOLDER: words] */
+/**
+ * What the drink brings, under the drink row: `Next pick: 🪙 47 in 15m.` No emoji before the colon: its side
+ * bearing left a gap there.
+ */
 export const drinkEffectText = (def: PlantDef): string =>
-  `Its next ${def.emoji}: 🪙 ${def.sellPrice} in ${formatDuration(def.regrowMs ?? def.growMs)}.`;
+  `Next pick: 🪙 ${def.sellPrice} in ${formatDuration(def.regrowMs ?? def.growMs)}.`;
 
 /** A pot's state in words: `fully grown, helping 2 plots` or `growing · helps in 5m`. */
 export function potStateText(full: boolean, helping: number, msToFull: number): string {

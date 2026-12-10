@@ -26,7 +26,7 @@ export function WaitingPlot({ s, now, ui, actions, index, t }: ViewProps & { ind
   };
   const tile = (
     <button className={`plot waiting${open ? ' selected' : ''}${t}`} data-action="plot-details" data-plot={index}
-      data-tap={canDrink ? 'drink' : 'ask'} aria-label={waitingPlotLabel(def, cost)} onClick={onTap}>
+      data-tap={canDrink ? 'drink' : 'ask'} aria-label={waitingPlotLabel(def, cost, !canDrink)} onClick={onTap}>
       <span className="plot-icon"><PlantFace plant={def.id} colour={plot.colour} stage="grown" fallback={FRUIT_PLANT_ICON} /></span>
       <span className="tag">{drinkTagText(cost)}</span>
     </button>
