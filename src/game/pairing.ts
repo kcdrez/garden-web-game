@@ -4,7 +4,7 @@
 // `pace` and the `rng` come in as arguments; the seedling is rolled when the pairing starts and stored, so
 // `settle` (which has no rng) can open it at the stored end time.
 
-import { PAIRING, PLANTS, type BPlusPace, type PlantId } from './content';
+import { PAIR_VERB, PAIRING, PLANTS, type BPlusPace, type PlantId } from './content';
 import type { Rng } from './colour';
 import { rollSeedling, type Seedling } from './hatch';
 import { changeMothers, syncMothers, type Mother } from './mothers';
@@ -24,7 +24,7 @@ export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
 export const canPairKind = (plant: PlantId): boolean => PAIRING.kinds.includes(plant);
 
-/** Does this rooted plant's details offer 🌸 Pair at all? Not while they pair, and never for a hybrid. */
+/** Does this rooted plant's details offer 🐝 Pollinate at all? Not while a bee is at them, and never for a hybrid. */
 export function offersPair(s: GameState, index: number): boolean {
   const m = s.mothers?.[index];
   return !!m && !m.pairing && canPairKind(m.plant);
@@ -42,11 +42,11 @@ export function pairBlock(state: GameState, index: number, now: number): string 
   const s = settle(state, now);
   const m = s.mothers?.[index];
   if (!m) return 'No one there';
-  if (m.pairing) return `${m.name} is pairing`;
-  if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't pair yet`;
+  if (m.pairing) return `A bee is ${PAIR_VERB.ing} ${m.name}`;
+  if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
   if (s.clearing) return 'The clearing is busy';
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
-  return pairPartners(s, index, now).length ? null : 'No one awake to pair with';
+  return pairPartners(s, index, now).length ? null : `No one awake to ${PAIR_VERB.base} with`;
 }
 
 /** A parent as the pairing starts: pairing, and saying so. */
@@ -70,7 +70,8 @@ export function startPairing(state: GameState, index: number, partner: number, n
   const s = settle(state, now);
   const block = pairBlock(s, index, now);
   if (block) return { ok: false, error: block };
-  if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${s.mothers![index].name} can't pair with them now` };
+  const name = s.mothers![index].name;
+  if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${name} can't be ${PAIR_VERB.done} with them now` };
   const parents: [number, number] = [index, partner];
   const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: pairingMs(pace), seedling: rollSeedling(s.mothers!, parents, rng) };
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));

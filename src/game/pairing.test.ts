@@ -29,7 +29,7 @@ describe('who can pair', () => {
 
   it('says no one is awake to pair with when the list would be empty', () => {
     const s = ok(restMother(withPairs(2), 1, T0 + 1));
-    expect(pairBlock(s, 0, T0 + 1)).toBe('No one awake to pair with');
+    expect(pairBlock(s, 0, T0 + 1)).toBe('No one awake to pollinate with');
   });
 
   it('a rooted hybrid has no Pair (and isn\'t a partner); one already pairing shows none', () => {
@@ -47,7 +47,7 @@ describe('who can pair', () => {
   });
 
   it('refuses a partner who can\'t pair', () => {
-    expect(startPairing(withPairs(), 0, 0, T0, PACE)).toEqual({ ok: false, error: "M0 can't pair with them now" });
+    expect(startPairing(withPairs(), 0, 0, T0, PACE)).toEqual({ ok: false, error: "M0 can't be pollinated with them now" });
     expect(startPairing(withPairs(), 0, 9, T0, PACE).ok).toBe(false);
   });
 });
@@ -93,12 +93,12 @@ describe('pairing', () => {
 
   it('can\'t be set to resting, and isn\'t offered in Who rests instead?', () => {
     const s = settle(paired(withPairs(7)), T0 + 20);
-    expect(restMother(s, 0, T0 + 20)).toEqual({ ok: false, error: 'M0 is pairing' });
+    expect(restMother(s, 0, T0 + 20)).toEqual({ ok: false, error: 'A bee is pollinating M0' });
     const sts = motherStatesAt(s, T0 + 20);
     expect(canRestInstead(s, sts, 0)).toBe(false);
     expect(canRestInstead(s, sts, 2)).toBe(true);
     expect(wakeNeedsChoice(s, 6, T0 + 20)).toBe(true);
-    expect(wakeMother(s, 6, T0 + 20, 1)).toEqual({ ok: false, error: 'M1 is pairing' });
+    expect(wakeMother(s, 6, T0 + 20, 1)).toEqual({ ok: false, error: 'A bee is pollinating M1' });
     expect(ok(wakeMother(s, 6, T0 + 20, 2)).mothers![2].resting).toBe(true);
   });
 });

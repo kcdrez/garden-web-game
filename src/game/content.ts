@@ -548,7 +548,8 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   roots: { generous: 'So much room. Thank you for all of it.', eager: 'Look at all this space! Roots, go!' },
   napping: { generous: 'A nap in the sun. Your gift is safe with me.', eager: 'A nap in the sun. Your gift is safe with me.' },
   // Test 2's pairing and hatch (plan Step 8 §3). [PLACEHOLDER: the developer's stand-in until the game designer writes them]
-  paired: { generous: 'Let’s make something together.', eager: 'Ooh, a seed! I can’t wait to see it!' },
+  // [PLACEHOLDER: designer] D111: a bee visits them now (the spec's example line).
+  paired: { generous: 'A bee! It tickles.', eager: 'A bee! Wait and see!' },
   hatched: { generous: 'Look what we made. Be gentle with them.', eager: 'It opened! Look, look!' },
 };
 
@@ -654,6 +655,12 @@ export const LINE_SEEDS = {
  * Test 2: two awake rooted plants pair; the Meadow's clearing holds their seed; when it opens, a seedling stands
  * there (plan 2026-12-09, Step 8 refresh; D104). All [PLACEHOLDER: plan Step 8 §7, test pace].
  */
+/**
+ * The pairing's one verb on screen (D111: a bee pollinates them), in every form a line needs, so a rename is one place:
+ * the button, the picker, the toast, the state line, the chips, the rail and the reasons it can't start.
+ */
+export const PAIR_VERB = { base: 'pollinate', ing: 'pollinating', done: 'pollinated' } as const;
+
 export const PAIRING = {
   /** Kinds that can pair (a rooted hybrid can't: level 2 is out of test 2). */
   kinds: ['radish', 'pumpkin'] as PlantId[],
