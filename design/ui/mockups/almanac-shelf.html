@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- Almanac shelf build spec (2026-12-10): today's four chapters (Bees with its two knobs, Soil, Water, Herbs) on
+     layout B (D132, D144 item 6). Tokens from src/theme.css only, plus the four proposed ones defined below (marked).
+     Open with ?view=free|studying|locked|short|states and &dev=phone|desktop. Render: almanac-shelf-render.cjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  /* PROPOSED tokens (not yet in src/theme.css; see the spec's "Theme variables") */
+  :root {
+    --book-disc: 44px; --book-disc-glyph: 24px;
+    --study-w: 128px;
+    --book-progress-h: 4px;
+    --color-herb-soft: #E5EBCB;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); font-family: var(--font-ui); color: var(--color-text); }
+  .top { position: sticky; top: 0; z-index: 2; height: 56px; background: var(--color-surface); border-bottom: var(--outline);
+    display: flex; align-items: center; gap: 14px; padding: 0 12px; font-weight: 800; font-size: var(--text-num); }
+  .top .chip { margin-left: auto; font-size: var(--text-sm); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: 4px 8px; }
+  .top .chip.busy { border-style: solid; border-color: var(--color-outline); background: var(--color-surface); }
+  .tabbar { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: var(--color-surface); border-top: var(--outline);
+    display: flex; justify-content: space-around; align-items: center; font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); }
+  .tabbar .cur { color: var(--color-text); }
+  .panel { padding: 16px 16px 88px; }
+  .desk { display: grid; grid-template-columns: 1fr var(--rail-w) var(--panel-w); min-height: 100vh; }
+  .desk .garden { background: var(--color-grass); display: flex; align-items: center; justify-content: center; color: var(--color-text-on-soil); font-weight: 800; font-size: 22px; }
+  .desk .rail { background: var(--color-surface-sunken); border-left: var(--outline); padding: 20px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .desk .rail div { min-height: 64px; border-radius: var(--radius-lg); padding: 8px; font-weight: 800; }
+  .desk .rail .cur { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+  .desk .rail small { display: block; font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 700; }
+  .desk .panel { padding: 20px; border-left: 1.5px solid var(--color-border); }
+  h2 { display: flex; align-items: center; gap: var(--space-5); margin: 0 0 14px; font-family: var(--font-display); font-size: var(--text-title); line-height: var(--leading-title); }
+  h2 .pi { width: 52px; height: 52px; border-radius: 50%; border: var(--outline); background: var(--color-primary-soft); display: flex; align-items: center; justify-content: center; font-size: 30px; font-family: var(--font-ui); }
+  .about { margin: 0 0 var(--space-5); font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: var(--leading-icon); }
+  .hint { margin: calc(-1 * var(--space-2)) 0 var(--space-5); font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: var(--leading-icon); }
+  .link { color: var(--color-primary-pressed); font-weight: 800; position: relative; z-index: 1; }
+  .link .t { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---- The shelf ---- */
+  .shelf { display: flex; flex-direction: column; gap: var(--space-4); }
+  .book { position: relative; background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm); overflow: hidden; }
+  .book.locked { background: var(--color-surface-sunken); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+  .book.glow { box-shadow: 0 0 0 3px var(--color-accent); }
+  .head { position: relative; display: grid; grid-template-columns: var(--book-disc) minmax(0, 1fr) 20px; column-gap: var(--space-5);
+    align-items: center; min-height: 64px; padding: var(--space-4) var(--space-5); }
+  .head::after { content: ''; position: absolute; inset: 0; } /* the toggle covers the head; a link sits above it */
+  .book.focus .head { box-shadow: inset 0 0 0 3px var(--color-focus); border-radius: 14px; }
+  .disc { width: var(--book-disc); height: var(--book-disc); border-radius: 50%; border: var(--border-hair, 1.5px solid var(--color-outline));
+    display: flex; align-items: center; justify-content: center; font-size: var(--book-disc-glyph); line-height: 1; }
+  .t-bees { background: var(--color-accent-soft); } .t-soil { background: var(--color-primary-soft); }
+  .t-water { background: var(--color-water-soft); } .t-herbs { background: var(--color-herb-soft); }
+  .locked .disc { border-style: dashed; background: transparent; filter: grayscale(.8); }
+  .name { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+  .name b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .lv { flex: none; font-size: var(--text-xs); font-weight: 800; line-height: 18px; padding: 0 var(--space-3); border-radius: var(--radius-pill);
+    background: var(--color-surface-sunken); border: 1.5px solid var(--color-outline); font-variant-numeric: var(--font-num); white-space: nowrap; }
+  .sub { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: var(--leading-icon);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub.lock { color: var(--color-text); }
+  .sub.live { color: var(--color-text); font-variant-numeric: var(--font-num); }
+  .chev { font-size: 18px; color: var(--color-text); justify-self: end; transition: transform var(--dur-base) var(--ease-out); }
+  .open .chev { transform: rotate(90deg); }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: var(--book-progress-h); background: var(--color-surface-sunken); }
+  .progress i { display: block; height: 100%; background: var(--color-primary); }
+  .body { border-top: 1.5px dashed var(--color-border); }
+
+  /* ---- Rows inside an open book ---- */
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center;
+    min-height: 68px; padding: var(--space-4) var(--space-5); border-bottom: 1.5px dashed var(--color-border); }
+  .row:last-child { border-bottom: none; }
+  .row .title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-md); font-weight: 800; line-height: 1.3; }
+  .row .title span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .result { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: var(--leading-icon);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .nums { white-space: nowrap; }
+  .nums b { color: var(--color-primary-pressed); }
+  .row.studying { background: var(--color-active-knob); box-shadow: inset 3px 0 0 0 var(--color-primary); }
+  .bar { height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-sunken); overflow: hidden; margin-top: var(--space-3); }
+  .bar i { display: block; height: 100%; background: var(--color-primary); }
+  .learned { padding: var(--space-3) var(--space-5) var(--space-4); font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: var(--leading-icon); border-top: 1.5px dashed var(--color-border); }
+
+  /* The study button: price (minus) over time, like 👷 Build's two lines */
+  .study { min-width: var(--study-w); min-height: var(--control-h-primary); padding: var(--space-2); border-radius: var(--radius-sticker);
+    border: var(--outline); background: var(--color-surface); box-shadow: var(--lift-sm); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; white-space: nowrap; font-variant-numeric: var(--font-num); }
+  .study .p { font-size: var(--text-md); font-weight: 800; line-height: 1.25; }
+  .study .s { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); line-height: 1.25; }
+  .study.blocked { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+  .study.blocked .p { color: var(--color-disabled-text); }
+  .study.blocked .s { color: var(--color-text-muted); } /* the reason / time stays readable: 5.1:1 */
+  .study.hover { background: var(--color-surface-sunken); }
+  .study.pressed { transform: translateY(var(--space-1)); box-shadow: none; }
+  .study.focus { box-shadow: var(--lift-sm), var(--focus-ring); }
+  .study.nudge { box-shadow: var(--nudge-ring); }
+  .status { min-width: var(--study-w); min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .status .p { font-size: var(--text-md); font-weight: 800; font-variant-numeric: var(--font-num); }
+  .status .s { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
+  .done { font-size: var(--text-sm); font-weight: 800; color: var(--color-success); }
+
+  /* states board */
+  .board { display: grid; grid-template-columns: repeat(2, 360px); gap: 20px; padding: 16px; }
+  .board h3 { font-size: var(--text-sm); margin: 0 0 6px; color: var(--color-text-muted); }
+  .cell { background: var(--color-bg); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btns figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--color-text-muted); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const view = q.get('view') || 'free';
+const dev = q.get('dev') || 'phone';
+
+const link = (ic, t) => `<span class="link"><span>${ic}</span> <span class="t">${t}</span></span>`;
+const study = (p, s, cls = '') => `<div class="study ${cls}"><span class="p">${p}</span><span class="s">${s}</span></div>`;
+const statusBox = (t) => `<div class="status"><span class="p">📖 ${t}</span><span class="s">Studying</span></div>`;
+const row = (name, lv, result, right, cls = '', extra = '') =>
+  `<div class="row ${cls}"><div><div class="title"><span>${name}</span>${lv ? `<span class="lv">${lv}</span>` : ''}</div><div class="result">${result}</div>${extra}</div>${right}</div>`;
+
+function head(ch, opts) {
+  const { open, sub, subCls = '', lv, progress } = opts;
+  return `<div class="head"><span class="disc t-${ch.id}">${ch.emoji}</span>
+    <span style="min-width:0"><span class="name"><b>${ch.name}</b><span class="lv">Lv ${lv}</span></span><div class="sub ${subCls}">${sub}</div></span>
+    <span class="chev">▸</span>${progress != null ? `<span class="progress"><i style="width:${progress}%"></i></span>` : ''}</div>`;
+}
+function book(ch, opts) {
+  const cls = ['book', opts.open && 'open', opts.locked && 'locked', opts.glow && 'glow', opts.focus && 'focus'].filter(Boolean).join(' ');
+  return `<section class="${cls}">${head(ch, opts)}${opts.open ? `<div class="body">${opts.body}</div>` : ''}</section>`;
+}
+const C = {
+  bees: { id: 'bees', name: 'Bees', emoji: '🐝' }, soil: { id: 'soil', name: 'Soil', emoji: '🌱' },
+  water: { id: 'water', name: 'Water', emoji: '💧' }, herbs: { id: 'herbs', name: 'Herbs', emoji: '🌿' },
+};
+const busy = '<span class="nums">1m → <b>48s</b></span>';
+const comb = '<span class="nums">2 → <b>3</b> 🍯</span>';
+const beesBody = (studying) =>
+  row('Busy wings 1', '', `🌻 Sunflower in the Hive: ${busy}`,
+      studying ? statusBox('9m 59s') : study('−10 🍯', '15m'),
+      studying ? 'studying' : '', studying ? '<div class="bar"><i style="width:34%"></i></div>' : '') +
+  row('Rich comb 1', '', `🌻 Sunflower makes ${comb}`, study('−10 🍯', '15m', studying ? 'blocked' : ''));
+const soilSub = 'Next: 🌱 Bigger garden';
+const waterSub = 'Next: 💧 Bigger batches';
+const herbsLock = `🔒 Needs ${link('🌱', 'Soil 2')}`;
+
+function shelf() {
+  if (view === 'free') return [
+    book(C.bees, { open: true, lv: 0, sub: 'Busy wings · Rich comb', body: beesBody(false) }),
+    book(C.soil, { lv: 1, sub: soilSub }),
+    book(C.water, { lv: 0, sub: waterSub }),
+    book(C.herbs, { lv: 0, locked: true, sub: herbsLock, subCls: 'lock' }),
+  ];
+  if (view === 'studying') return [
+    book(C.bees, { open: true, lv: 0, sub: '📖 Busy wings 1 · 9m', subCls: 'live', progress: 34, body: beesBody(true) }),
+    book(C.soil, { lv: 1, sub: soilSub }),
+    book(C.water, { lv: 0, sub: waterSub }),
+    book(C.herbs, { lv: 0, locked: true, sub: herbsLock, subCls: 'lock' }),
+  ];
+  if (view === 'locked') return [
+    book(C.bees, { lv: 0, sub: '📖 Busy wings 1 · 9m', subCls: 'live', progress: 34 }),
+    book(C.soil, { lv: 1, sub: soilSub }),
+    book(C.water, { lv: 0, sub: waterSub }),
+    book(C.herbs, { open: true, glow: false, lv: 0, locked: true, sub: herbsLock, subCls: 'lock',
+      body: row('Herbs 1', '', '🪴 Your first herb pot and 🌿 basil', study('−40 🍯 −60 📖', '2h', 'blocked')) }),
+  ];
+  if (view === 'short') return [
+    book(C.bees, { lv: 0, sub: 'Busy wings · Rich comb' }),
+    book(C.soil, { open: true, glow: true, lv: 1, sub: soilSub,
+      body: row('Soil 2', '', '🌱 Bigger garden: plots 7–12', study('−5 🍯 −4 📖', 'Need 3 more 📖', 'blocked')) +
+            '<div class="learned">Learned: 🌽 Corn</div>' }),
+    book(C.water, { lv: 0, sub: waterSub }),
+    book(C.herbs, { lv: 0, locked: true, sub: herbsLock, subCls: 'lock' }),
+  ];
+  return [];
+}
+
+function panel() {
+  const hint = view === 'short' ? `<p class="hint">Chapters cost 🍯 Honey from the ${link('🐝', 'Hive')}.</p>` : '';
+  return `<h2><span class="pi">📖</span>Almanac</h2>
+    <p class="about">Study here and your garden grows: more land, busier bees, new seeds.</p>${hint}
+    <div class="shelf">${shelf().join('')}</div>`;
+}
+
+function statesBoard() {
+  const fig = (html, cap) => `<figure>${html}<span>${cap}</span></figure>`;
+  return `<div class="board">
+  <div class="cell"><h3>Study button: every state</h3><div class="btns">
+    ${fig(study('−10 🍯', '15m'), 'can study')}
+    ${fig(study('−10 🍯', '15m', 'hover'), 'hover')}
+    ${fig(study('−10 🍯', '15m', 'pressed'), 'pressed')}
+    ${fig(study('−10 🍯', '15m', 'focus'), 'focus')}
+    ${fig(study('−5 🍯 −4 📖', 'Need 3 more 📖', 'blocked'), 'short (D58)')}
+    ${fig(study('−10 🍯', '22m', 'blocked'), 'researcher busy')}
+    ${fig(study('−40 🍯 −60 📖', '2h', 'blocked'), 'locked level')}
+    ${fig(study('−10 🍯', 'Need 12 more 🍯', 'blocked nudge'), 'blocked tap: nudge')}
+    ${fig(statusBox('9m 59s'), 'being studied (not a button)')}
+    ${fig(study('−200 🍯 −400 📖', '12h'), 'widest price today')}
+  </div></div>
+  <div class="cell"><h3>Spines: closed, studying, locked, done, focus, glow</h3><div class="shelf">
+    ${book(C.soil, { lv: 1, sub: soilSub })}
+    ${book(C.bees, { lv: 3, sub: '📖 Rich comb 2 · 1h 6m', subCls: 'live', progress: 62 })}
+    ${book(C.herbs, { lv: 0, locked: true, sub: herbsLock, subCls: 'lock' })}
+    ${book(C.water, { lv: 5, sub: 'All learned' })}
+    ${book(C.herbs, { lv: 3, sub: 'More coming later' })}
+    ${book(C.water, { lv: 2, focus: true, sub: `🔒 Needs ${link('🌱', 'Soil 4')}`, subCls: 'lock' })}
+    ${book(C.herbs, { lv: 0, sub: 'Next: 🪴 Your first herb pot and 🌿 basil' })}
+    ${book(C.soil, { lv: 3, glow: true, sub: 'Next: 🍇 Grapevines' })}
+  </div></div>
+  <div class="cell"><h3>Rows: knob at max, done chapter row</h3><div class="book open" style="position:relative"><div class="body" style="border-top:none">
+    ${row('Rich comb', 'Lv 14', '🍯 From every flower: +75%', '<span class="done">✓ All learned</span>')}
+    ${row('Rich comb 2', '', '🍯 From every flower: <span class="nums">+50% → <b>+52%</b></span>', study('−14 🍯', '22m'))}
+    ${row('Busy wings 3', '', `🌻 Sunflower in the Hive: <span class="nums">46s → <b>44s</b></span>`, study('−20 🍯', '32m'))}
+  </div></div></div>
+  </div>`;
+}
+
+const root = document.getElementById('root');
+if (view === 'states') root.innerHTML = statesBoard();
+else if (dev === 'desktop') {
+  root.innerHTML = `<div class="top" style="position:static"><span>💧 78/160</span><span>🪙 107</span><span>🍯 ${view === 'short' ? 1 : 20}</span><span>📖 ${view === 'short' ? 1 : 15}</span>
+    <span class="chip ${view === 'free' || view === 'short' ? '' : 'busy'}">🧑‍🌾 ${view === 'free' || view === 'short' ? 'Free to study' : 'Studying 🐝 Busy wings 1 · 9m'}</span><span class="chip">👷 Free</span></div>
+    <div class="desk"><div class="garden">garden (unchanged)</div>
+    <div class="rail"><div>🌱 Seeds<small>🫜 Radish</small></div><div>🪣 Well<small>78 of 160</small></div><div>🐝 Hive<small>Honey in 2m</small></div>
+    <div class="cur">📖 Almanac<small>${view === 'free' || view === 'short' ? 'Pick a chapter' : 'Studying · 9m 59s'}</small></div><div>🌳 Meadow<small>Opens soon</small></div></div>
+    <div class="panel">${panel()}</div></div>`;
+} else {
+  root.innerHTML = `<div class="top"><span>💧78</span><span>🍯${view === 'short' ? 1 : 20}</span><span>📖${view === 'short' ? 1 : 15}</span>
+    <span class="chip ${view === 'free' || view === 'short' ? '' : 'busy'}">🧑‍🌾 ${view === 'free' || view === 'short' ? 'Free' : '9m'}</span></div>
+    <div class="panel">${panel()}</div>
+    <nav class="tabbar"><span>Well</span><span>Hive</span><span>Garden</span><span class="cur">📖 Almanac</span><span>Meadow</span></nav>`;
+}
+</script>
+</body>
+</html>
