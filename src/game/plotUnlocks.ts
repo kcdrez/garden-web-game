@@ -26,7 +26,7 @@ export const freePlots = (s: GameState) => s.plots.flatMap((p, i) => (p === null
 export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
 
 /** The first locked tile you could unlock, or -1. */
-const firstUnlockable = (s: GameState) => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
+export const firstUnlockable = (s: GameState): number => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
 
 export function plotBuildDoneAt(state: GameState): number | null {
   const next = nextPlot(state);

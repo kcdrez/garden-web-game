@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { GARDEN, HIVE } from '../../game/content';
+import { newGame } from '../../game/state';
+import { ok, rich, T0 } from '../../game/testing';
+import { upgradeWell } from '../../game/well';
+import { buildJobs } from './buildJobs';
+
+const fresh = () => newGame(T0);
+const hiveReady = () => ({ ...fresh(), harvested: { ...fresh().harvested, [HIVE.unlockAfterHarvesting]: 1 } });
+
+describe('"What to build" jobs (D45)', () => {
+  it('lists the well and the next plot from the start, short of coins or not', () => {
+    const jobs = buildJobs(fresh(), T0);
+    expect(jobs.map((j) => j.kind)).toEqual(['well', 'plot']);
+    expect(jobs[1]).toMatchObject({ kind: 'plot', index: expect.any(Number) });
+  });
+
+  it('adds the hive once it can be built, always in the order Well, Hive, plot', () => {
+    expect(buildJobs(hiveReady(), T0).map((j) => j.kind)).toEqual(['well', 'hive', 'plot']);
+  });
+
+  it('drops the well while it is growing', () => {
+    const s = ok(upgradeWell(rich(fresh()), T0));
+    expect(buildJobs(s, T0 + 1000).map((j) => j.kind)).not.toContain('well');
+  });
+
+  it('drops the plot once every open plot is yours', () => {
+    const s = { ...fresh(), owned: Array.from({ length: GARDEN.size }, (_, i) => GARDEN.areaOf(i) === 0) };
+    expect(buildJobs(s, T0).map((j) => j.kind)).toEqual(['well']);
+  });
+});

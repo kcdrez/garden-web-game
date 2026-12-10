@@ -89,6 +89,8 @@ export interface PanelActions {
 export interface BuilderActions {
   /** The builder chip (#44): open the place being built (or to build), or bring the plot being cleared into view. */
   openBuilderTarget(target: BuilderTarget): void;
+  /** "What to build"'s plot link (D45): bring that plot into view and open its clear details; short of coins pulses them. */
+  openClearPlot(index: number, coinsShort: boolean): void;
 }
 
 export interface LinkActions {

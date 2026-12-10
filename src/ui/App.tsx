@@ -64,7 +64,7 @@ export function App() {
       <header className="top">
         <GardenName name={s.gardenName} actions={actions} />
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} actions={actions} />
-        <BuilderChip s={s} now={now} onOpen={actions.openBuilderTarget} />
+        <BuilderChip s={s} now={now} actions={actions} />
       </header>
 
       <main>

@@ -11,8 +11,19 @@ type DetailsPopoverProps = {
   trigger: ReactElement;
   /** Which side to open on when there's room (it flips when there isn't). */
   side?: 'left' | 'right';
+  /** `bar`: under a top-bar control (D45), right-aligned on phone, left-aligned on desktop. */
+  under?: 'tile' | 'bar';
   children: ReactNode;
 };
+
+type Placement = Pick<Popover.PopoverContentProps, 'side' | 'align' | 'sideOffset' | 'alignOffset'>;
+
+/** Beside a tile on desktop (its pointer below the header, #47); under it on phone. */
+const besideTile = (phone: boolean, side: 'left' | 'right'): Placement =>
+  phone ? { side: 'bottom', align: 'center', sideOffset: 8, alignOffset: 0 } : { side, align: 'start', sideOffset: 16, alignOffset: tokenPx('--pop-align-offset') };
+
+/** Under a top-bar control: its right edge on phone (the hanging tag sits at the right), its left on desktop. */
+const underBar = (phone: boolean): Placement => ({ side: 'bottom', align: phone ? 'end' : 'start', sideOffset: 8, alignOffset: 0 });
 
 /** On open, focus goes to the title (style guide §4), not the first button. */
 function focusTitle(e: Event) {
@@ -34,14 +45,14 @@ function returnFocusIfLost(e: Event) {
  * one and opens that one in the same tap. Esc or ✕ closes it and focus returns to the tile.
  * Phone: the same popover, under the tile (no room beside it) and kept inside the screen.
  */
-export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', children }: DetailsPopoverProps) {
+export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', under = 'tile', children }: DetailsPopoverProps) {
   const phone = useMediaQuery(PHONE);
+  const placement = under === 'bar' ? underBar(phone) : besideTile(phone, side);
   return (
     <Popover.Root open={open} onOpenChange={onOpenChange} modal={false}>
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content className="details-pop" side={phone ? 'bottom' : side} align={phone ? 'center' : 'start'}
-          sideOffset={phone ? 8 : 16} alignOffset={phone ? 0 : tokenPx('--pop-align-offset')}
+        <Popover.Content className="details-pop" {...placement}
           collisionPadding={8} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost}>
           {children}
           <DetailsPointer />

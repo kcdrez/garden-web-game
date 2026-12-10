@@ -30,11 +30,11 @@ export function builderFreeInMs(s: GameState, now: number): number | null {
   return job.kind === 'free' ? null : job.remainingMs;
 }
 
-/** A tap on the builder chip: busy opens the job; free opens the Hive if it's ready to build, else the Well. */
-export function builderTarget(s: GameState, now: number): BuilderTarget {
+/** A tap on the busy builder chip opens its job; null while it's free (the chip opens "What to build" then, D45). */
+export function builderTarget(s: GameState, now: number): BuilderTarget | null {
   const job = builderJob(s, now);
   if (job.kind === 'plot') return { at: 'plot', index: job.index };
   if (job.kind === 'well') return { at: 'place', place: 'well' };
-  if (job.kind === 'hive' || hiveStatus(s, now).kind === 'available') return { at: 'place', place: 'bees' };
-  return { at: 'place', place: 'well' };
+  if (job.kind === 'hive') return { at: 'place', place: 'bees' };
+  return null;
 }

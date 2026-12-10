@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { builderWords } from './builderLabels';
+import { builderWords, jobWords } from './builderLabels';
 
 describe('the builder chip words (#44)', () => {
   it('says the builder is free', () => {
     expect(builderWords({ kind: 'free' })).toEqual({
-      title: 'Builder free', sub: 'Tap to see what to build', short: 'free', label: 'Builder free. Open what you can build.',
+      title: 'Builder free', sub: 'See what to build', short: 'free', label: 'Builder free. See what to build.',
     });
   });
 
@@ -15,5 +15,21 @@ describe('the builder chip words (#44)', () => {
     });
     expect(builderWords({ kind: 'plot', index: 3, remainingMs: 60_000, progress: 0 }).title).toBe('Clearing a plot');
     expect(builderWords({ kind: 'hive', remainingMs: 60_000, progress: 0 }).title).toBe('Building the hive');
+  });
+});
+
+describe('"What to build" rows (D45)', () => {
+  const well = { kind: 'well', cost: 60, buildMs: 40 * 60_000, capacity: 240 } as const;
+
+  it('show the link, what it does, and the cost with its time', () => {
+    expect(jobWords(well, 100)).toEqual({
+      link: '🪣 Well', what: '→ 240 💧', right: '−60 🪙 · 40m', short: false, label: 'Go to Well, make it bigger, 60 coins, 40 minutes',
+    });
+    expect(jobWords({ kind: 'plot', cost: 40, buildMs: 10 * 60_000, index: 3 }, 40).label).toBe('Go to the next plot to clear, 40 coins, 10 minutes');
+  });
+
+  it('say how many more coins when you are short', () => {
+    const hive = jobWords({ kind: 'hive', cost: 120, buildMs: 10 * 60_000 }, 48);
+    expect(hive).toMatchObject({ link: '🐝 Hive', what: 'bees make 🍯', right: 'Need 72 more 🪙', short: true, label: 'Go to Hive, need 72 more coins' });
   });
 });

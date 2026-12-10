@@ -11,15 +11,12 @@ const fresh = () => rich(newGame(T0));
 const hiveReady = () => ({ ...fresh(), harvested: { ...fresh().harvested, [HIVE.unlockAfterHarvesting]: 1 } });
 
 describe('the builder chip (#44)', () => {
-  it('is free with nothing building, and opens the Well', () => {
+  it('is free with nothing building, and has no job to open (it opens "What to build", D45)', () => {
     const s = fresh();
     expect(builderJob(s, T0)).toEqual({ kind: 'free' });
     expect(builderFreeInMs(s, T0)).toBeNull();
-    expect(builderTarget(s, T0)).toEqual({ at: 'place', place: 'well' });
-  });
-
-  it('opens the Hive when free and the hive is ready to build', () => {
-    expect(builderTarget(hiveReady(), T0)).toEqual({ at: 'place', place: 'bees' });
+    expect(builderTarget(s, T0)).toBeNull();
+    expect(builderTarget(hiveReady(), T0)).toBeNull();
   });
 
   it('is busy on the well upgrade, and opens the Well', () => {
