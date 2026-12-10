@@ -1094,6 +1094,20 @@ batch (Next session); pots stay instant until #37 is decided.
 - **D96: speaking in the garden comes back next session, Meadow first (KC, 2026-12-10; #57, D51 option B).**
   KC: "yes". A thin slice in the Meadow field (D81), where a bubble sits on open grass; the bed follows if it
   works there.
+- **D97: care becomes care rings (R1), with C's hue nudge (KC, 2026-12-10; #55).** KC: "for care: r1" (after "c is
+  best of them … i also like the control of the hue nudge via care"). A plant earns one ring at each stage (Friend,
+  Grown, Rooted); each ring is a real-world care that grows one trait for good (singing: gifts sooner; fertiliser:
+  bigger gifts; weeding: more line seeds); a ring costs one gift. The hue nudge stays a separate free care once per
+  gift. Ring sizes `[PLACEHOLDER: until the simulator's R1 run: a fully ringed plant stays under 0.9× a plot]`.
+  Watering as care (D82) is retired; care stays hidden for test 2 (D95). [Proposal](proposals/2026-12-10-care-and-plots.md).
+- **D98: rename edits in place (R1) (KC, 2026-12-10; #58, #145).** The name becomes the field at the same spot and
+  size; Enter/Done saves, Esc cancels. KC: "the check button appears near the x button that closes the popover so
+  its a little weird. not sure a fix or if it even matters" → the artist settles the ✓ / ✕ placement before the
+  build. [Spec](ui/2026-12-10-batch15.md).
+- **D99: one plot ladder (KC, 2026-12-10; #56, #136).** KC: "use the designers numbers". Plots 2–12: 10s / 1m / 3m /
+  10m / 30m / 1h / 2h / 4h / 8h / 12h / 16h at 10 / 25 / 45 / 70 / 110 / 180 / 300 / 500 / 800 / 1,200 / 1,800 🪙.
+  Accepted costs: plot 5 lands on the first return, not session 1; plots-first players get the Hive ~45 min later.
+  [Sim](sim/2026-12-10-plot-ladder.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
