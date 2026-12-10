@@ -225,4 +225,20 @@ she'd rather a sign tap truly unpick the seed, it looks the same as above and co
   pick are the two calls for Paige.
 
 ## Decision
-Pending (D170 is Paige's call; the two flags in §5 and §6 go back to her).
+**Approved with two changes (Paige, 2026-12-10; PM call, KC can override; D173 in
+[the decision log](../open-questions.md)).** §1, §3 and §4 as written.
+1. **§5 Fruits: yes, the Fruits sign does the same as Veggies.** One next seed, always on its kind's sign; a lone dimmed
+   🍓 packet would break the rule KC asked for. Same look, same words, as in §5's table.
+2. **§6: neither as offered. The sign on unpicks the packet's look (as specced), the pick is remembered, but a tap on
+   an empty plot while the sign is on doesn't plant: it turns the sign off and brings the picked packet's green and
+   card back.** The next plot tap plants. Why: the remembered pick saves a tap, but on a phone it would spend water
+   and coins on a seed nothing on screen shows (D23: state shown). A true unpick needs a "no seed picked" state the
+   tray has never had (`selectedSeed` always holds a seed). This costs the same one tap as a true unpick, only after
+   peeking at the sign, and adds no new state. Same rule on desktop (one rule, though the rail names the pick).
+   Rock, ready and growing plot taps work as now.
+3. **§2: split.** In the next play build: places 1–8 and 16 (the lines KC reads in the Almanac, lock lines, cards,
+   callouts, the study toast and the researcher chip; 16 lands with D171's gates). **Next session:** places 9–15, the
+   error toasts whose words are baked in the game rules (`research.ts`, `seeds.ts`, `plotUnlocks.ts`, `boxes.ts`,
+   `friends.ts`, `potBuilds.ts`): a refactor of rule strings for brief toasts that are mostly hard to reach (the
+   controls are locked or open details first), and #88 / #89 may reword the notes, keeping and Boxes gates. Until then
+   the test "`researchName` reaches no screen" exempts error toasts. Comes back sooner if KC hits one in play.

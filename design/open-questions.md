@@ -2,25 +2,24 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main ddd3700)
+## ▶ Pick up here (2026-12-10, PM, main 66ff886)
 
-The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 6900cde):** D169's order (F1–F6, the
-shelf and B spot-check, Simon's rerun) is all built or done: F1–F6 (4ae9f7d), the spot-check (e3085ad) and its S1–S3
-fixes (0eeb0c8), the calendar rerun (8149894). The Bees / Boxes pick is decided (D171). Phase 4 is triaged (D170).
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 66ff886):** Manny's pass is triaged
+(D172, 3002881), the play build shows the save's age (1f080e5), and Arthur's phase-4 spec is in (66ff886) and decided
+(D173). Earlier: D169's order is all built or done (4ae9f7d, e3085ad, 0eeb0c8, 8149894); D171 decided; D170 triaged.
 
 **Built (on main):** everything in the backlog's Done, most recently B part 1 (c5e89da), F1–F6 and S1–S3.
 
 **KC is playing (D166, option D):** a fresh real-time save on the play build (port 4173) from c5e89da. Frozen: rebuild
 only for a bug that breaks the playtest; nothing from phase 4 qualifies (D170).
 
-**What's first next (D170, D171; PM calls, KC can override):**
-*(Correction, PM 2026-12-10 at ddd3700: Manny's first pass is done and triaged, D172.)*
-1. **The next play build batch:** Manny's bugs #193, #195, #197, #194 and phase-4 bugs #198, #199 (D172), D170 items
-   4, 6, 7, 9 (Arthur specs them now), D171's gates, and D170 item 2's Hive fix once Desire picks it.
-2. **Manny's second pass** after the batch and Arthur's spot-check: changed flows, the unverified fixes, rooting and
-   the Meadow (D172).
-3. In parallel, design only: **#89 the dry well** (Desire's options, Simon's numbers, then KC), and Desire's pick for
-   the 10-minute Hive wait (D170 item 2).
+**What's first next (D170–D173; PM calls, KC can override):**
+1. **The next play build batch**, in the backlog's build order: (a) Manny's bugs #193, #195, #197, #194, in build
+   now; then Arthur's spec (D173): the researcher badge, #199, the water glint, the Veggies and Fruits signs with #198,
+   the chapter mark (screen places only); D171's gates; the Hive wait fix and the dry-well fix once KC picks them.
+2. **Arthur's spot-check, then Manny's second pass:** changed flows, the unverified fixes, rooting and the Meadow (D172).
+3. In parallel, design only: **#89 the dry well** (Desire's proposal in progress, Simon's numbers, then KC), and
+   Desire's pick for the 10-minute Hive wait (D170 item 2).
 B item 6 (harvest choice) is paused until KC decides #88 (D169 item 2).
 
 **Waiting on KC:**
@@ -1950,6 +1949,23 @@ batch (Next session); pots stay instant until #37 is decided.
   Rejected: closing the list unverified (none is fully moot: only #190 and #92 sit behind the herbs flag, and #88
   reshapes none of them outright); a second pass before the batch (it would run twice on the same screens).
   [Bugs](bugs.md)
+- **D173: Arthur's phase-4 visual spec approved, with three PM calls (PM call, KC can override, 2026-12-10; D170
+  items 4–9, #198, #199).** §1 (researcher badge class), §3 (water line glint) and §4 (#199: the desktop rail's Seeds
+  status line height, not a phone issue) as written.
+  1. **The Fruits sign takes over the next coin seed too**, when `nextSeed` is a fruit (🍓 Strawberry). One next seed,
+     always on its kind's sign. Rejected: leaving the one dimmed 🍓 packet in Fruits (breaks the rule KC asked for in
+     D170 item 9).
+  2. **One green (#198): the sign on drops the packet's highlight; the pick is remembered, but an empty-plot tap while
+     the sign is on doesn't plant.** It turns the sign off and brings the pick's green and card back; the next tap
+     plants. Same on desktop. Rejected: planting the remembered, unseen pick (Arthur's default: saves a tap, but on a
+     phone it spends water and coins on a seed nothing shows, against D23's state shown); a true unpick (needs a "no
+     seed picked" tray state that doesn't exist today, for the same one-tap cost).
+  3. **The chapter mark is split.** Next play build: the 9 screen places (spec table 1–8 and 16, the last with D171's
+     Boxes lock line). Next session: places 9–15, error toasts whose words are baked into game-rule strings in six
+     files; brief, mostly hard to reach, and #88 / #89 may reword them. Rejected: all 16 now (grows a visual fix into
+     a rules refactor ahead of a playtest); dropping the toasts from the rule for good (a bare 💧 Water 2 would stay
+     where KC's confusion started). Comes back sooner if KC hits one in play.
+  [Spec](ui/2026-12-10-phase4-visual.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

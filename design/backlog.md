@@ -5,35 +5,38 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Corrected 2026-12-10 (PM, main ddd3700).** Manny's first full pass is done (ddd3700: `npm run e2e`, 19 flows plus
-axe; bugs #193–#197, triaged in [bugs.md](bugs.md)), so the pass moved to **Done** and the batch is first.
+**Corrected 2026-12-10 (PM, main 66ff886).** Since ddd3700: D172's triage (3002881), the play build's save age
+(1f080e5) and Arthur's phase-4 spec (66ff886) are on main and moved to **Done**. The spec is decided (D173), so the
+batch below is in build order. Step a is in the working tree (not committed).
 
-**Earlier correction 2026-12-10 (PM, main 6900cde).** D169's items 1–3 and the simulator's rerun are done (F1–F6 4ae9f7d; the
-shelf and B spot-check e3085ad, its S1–S3 fixes 0eeb0c8; calendar rerun 8149894) and moved to **Done**. The Bees /
-Boxes pick is decided ([D171](open-questions.md)). KC's phase-4 notes are triaged ([D170](open-questions.md)). KC's
+**Earlier corrections (ddd3700, 6900cde):** Manny's first pass, D169's items 1–3 and the calendar rerun are done. KC's
 play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the playtest.
 
-**Build order (D170, D171; PM calls, KC can override):**
-1. **The next play build batch** (developer, first in Now), in this order:
-   - a. Manny's bugs (PM triage 2026-12-10, KC can override): [#193](bugs.md) focus back to the plot after each
-     action, [#195](bugs.md) focus rings on rock / ready plots, packets, go-to-seed and the current tab,
-     [#197](bugs.md) the guarded Clear plot button shows the blocked look, [#194](bugs.md) no lift on a locked book's
-     glow. Manny's expected-fail tests flip to pass. (#196 punted to Next session.)
-   - b. Phase-4 bugs: [#198](bugs.md) one green selected highlight across seed packets and the More sign (D170 item 5;
-     build with d, same tray); [#199](bugs.md) Seeds button emoji cut off (item 8; artist checks at 360 / 390).
-   - c. Phase-4 looks, artist first (can spec now): the researcher book icon centred (item 4); Almanac references
-     use the chapter's circle badge, not a bare 💧 / 🐝, every chapter audited (item 6); the Water nav fill gets the
-     other fills' sheen (item 7).
-   - d. **The Veggies sign takes over the next coin seed** (faded on its face, a `Next:` line with the price); the
-     dimmed coin packet goes. Amends D39. Artist reuses the Flowers sign's look (D170 item 9).
-   - e. **D171's gates:** `boxes: ['soil3', 'water2']`, `richComb: ['soil4']` (Busy wings first, as built). Simon
-     reruns check 1 first only if #89 changes Water 1 / Water 2. [Proposal](proposals/2026-12-10-bees-boxes-timing.md)
-   - f. **The Hive wait fix** (D170 item 2), once Desire picks it.
-   - g. **The dry-well fix** (#89), if KC has picked it; otherwise the batch ships without it and it gets its own build.
-   Then the artist spot-checks.
+**Build order (D170–D173; PM calls, KC can override):**
+1. **The next play build batch** (Devin), in this order:
+   - a. **In build now.** Manny's bugs [#193](bugs.md) focus back to the plot after each action, [#195](bugs.md)
+     focus rings, [#197](bugs.md) the guarded Clear plot button's blocked look, [#194](bugs.md) no lift on a locked
+     book's glow. Manny's expected-fail tests flip to pass.
+   - b. Arthur §1: the researcher's 📖 badge class `book` → `page`; scope the shelf card to `.shelf > .book`. Tiny.
+     [Spec](ui/2026-12-10-phase4-visual.md)
+   - c. Arthur §4 = [#199](bugs.md): the desktop rail's Seeds status line gets `--leading-icon` (the cause is its
+     1.2 line height at ≥1200px, not the phone). CSS only.
+   - d. Arthur §3: the water line in the top bar joins the shared fill glint; still when full; keyed per batch.
+   - e. Arthur §5 + §6 = [#198](bugs.md), one tray change: the dimmed next coin packet goes; the Veggies **and Fruits**
+     signs show it faded with a `Next:` line; one green at a time, and an empty-plot tap while the sign is on brings
+     the pick back instead of planting ([D173](open-questions.md) items 1–2). Checks #61.
+   - f. Arthur §2, the chapter mark, **screen places only** (spec table 1–8): `ChapterMark` and the lines KC reads.
+     Error toasts 9–15 are Next session ([D173](open-questions.md) item 3). Medium-small.
+   - g. **D171's gates:** `boxes: ['soil3', 'water2']`, `richComb: ['soil4']`, with the Boxes lock line using the
+     chapter mark (spec place 16). Simon reruns check 1 first only if #89 changes Water 1 / Water 2.
+     [Proposal](proposals/2026-12-10-bees-boxes-timing.md)
+   - h. **The Hive wait fix** (D170 item 2), once Desire's pick is decided.
+   - i. **The dry-well fix** (#89), once KC picks it ([proposal in progress](proposals/2026-12-10-dry-well.md)). If
+     it isn't picked when h is done, the batch ships without it and it gets its own build.
+   Then Arthur spot-checks (#195's rings, the signs, the one green, the chapter mark at 360 / 390 / 1280).
 2. **Manny's second pass** (after 1 and the spot-check; PM decision, KC can override, 2026-12-10): the batch's changed
    flows, the bugs still waiting on him ([bugs.md](bugs.md) "Built, waiting on the tester's second pass": #187, #188,
-   #189, #41, #54, #47, #57/#59, #61 via d, #69, #72, #76 with a non-herb case, #78, #83), plus rooting and the Meadow.
+   #189, #41, #54, #47, #57/#59, #61 via e, #69, #72, #76 with a non-herb case, #78, #83), plus rooting and the Meadow.
    Not in it: pairing (#88 / slice 2 reshape it), the Well upgrades (#89 may reopen them), herb-only #190 and #92
    (parked until herbs return). Then the PM triages, and the play build is rebuilt when KC starts the next playtest.
 
@@ -42,7 +45,7 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
   minutes per profile and the first-hour planting mix, then KC. The strongest phase-4 signal. [#89](open-questions.md)
 - **The sunflower and the 10-minute Hive** (D170 item 2): Desire picks numbers (the Hive's build time) or letting
   the bloom go to the Hive while it's built; Simon checks D64's first session if a time changes. Small.
-- Artist: specs for D170 items 4, 6, 7 and 9 (above, 2c–2d).
+- ~~Artist: specs for D170 items 4, 6, 7 and 9~~: in (66ff886), decided D173.
 
 **Paused until KC decides #88:**
 - **B item 4/6, the repeated harvest choice.** Story option B (notes only from gifts) removes the notes route, most of
@@ -74,6 +77,10 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 - ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun (8149894).
 
 ## Next session
+- **The chapter mark in error toasts** (spec places 9–15: `research.ts`, `seeds.ts`, `plotUnlocks.ts`, `boxes.ts`,
+  `friends.ts`, `potBuilds.ts`; PM call, KC can override, [D173](open-questions.md) item 3). Punted: rule strings
+  for brief, mostly hard-to-reach toasts, and #88 / #89 may reword them. Comes back after the play build, or sooner if
+  KC hits one. Developer chooses structured errors or a UI mapping. [Spec](ui/2026-12-10-phase4-visual.md) §2
 - **[#196](bugs.md) accessibility labels sweep** (currency labels contain the visible text, `1 Coin`, no emoji in
   labels, tabs / friends / ready plots named; PM call, KC can override, 2026-12-10). Punted: no screen-reader players
   before alpha, and D170 item 6 and #88 move the labels it touches. Comes back before alpha wave 1. Developer, artist
@@ -201,6 +208,9 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~Arthur's phase-4 visual spec (D170 items 4–9)~~ (66ff886); decided D173
+- ~~The play build shows how long the save has been going (playtest notes)~~ (1f080e5)
+- ~~D172 triage of the first pass; bugs #198, #199 logged~~ (3002881)
 - ~~**Tester: first full pass** (D70, D169 item 3f): `npm run e2e`, 19 flows plus axe~~ (ddd3700); bugs #193–#197 triaged, #62 and #191 verified Fixed
 - ~~KC's phase-4 playtest notes recorded~~ (6900cde); triaged D170
 - ~~**D138 calendar rerun after B part 1, plus the Bees / Boxes gate checks**~~ (8149894); decided D171
