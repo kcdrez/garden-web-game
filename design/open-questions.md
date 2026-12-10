@@ -2,37 +2,33 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 8705373)
+## ▶ Pick up here (2026-12-10, PM, main 2a59174)
 
-The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 8705373):** the order below this note
-used to say the Almanac shelf, then D165, then the tester. The shelf (dd820e8) and the Hybrids tab (eedc46d) are
-built; the phase-3 spot-check is written (3ea953a); KC decided the density review (D166). The old order is in the
-history notes below.
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 2a59174):** the order below used to
+start with B part 1; it's built (c5e89da), and the story proposal for #88 is in (c234798). D169 sets the order now.
 
-**Built (on main):** everything listed in the backlog's Done, most recently the phase-3 batch (ebc5f1e), the More
-sign's "all done" rule (dec0200), the Almanac shelf (dd820e8), the Hybrids tab (eedc46d) and `npm run play`, a build
-with no dev tools on port 4173 for KC's real-time play (8705373).
+**Built (on main):** everything in the backlog's Done, most recently `npm run play` (8705373) and B part 1: herbs
+behind a flag, going to seed gives lavender only, the Bees / Boxes gate hook (c5e89da).
 
-**KC is playing (D166, option D):** a real-time save on the play build. Every "what's this?" and every chore is the
-note we want.
+**KC is playing (D166, option D):** a fresh real-time save on the play build (port 4173) from c5e89da. Frozen: rebuild
+only for a bug that hurts the playtest; no day-1 timing change reaches it (D169 item 4).
 
-**What's first next (D167; PM calls, KC can override):**
-1. **B, part 1** (developer, small): herbs behind a flag, going to seed gives lavender only (clover off), a gate hook
-   for the Bees knobs and 📦 Boxes. [Brief](briefs/2026-12-10-density-trim-b.md)
-2. **Phase-3 fixes F1–F6** (developer, artist adds F5's token). F7 waits. [Fix list](ui/2026-12-10-phase3-spotcheck.md)
-3. **Artist spot-check** of the Almanac shelf (never spot-checked) and B's screens; must-fixes only.
-4. **Tester's first full pass** (never run).
-In parallel (design lane): the designer picks the first Bees knob and when the second and Boxes open (quick; then
-one line for the developer), proposes options for the repeated harvest choice (B item 4, with the artist), and
-proposes C (#88). The simulator reruns D138's calendar after part 1.
+**What's first next (D169; PM calls, KC can override):**
+1. **Phase-3 fixes F1–F6** (developer, in build; artist adds F5's token). [Fix list](ui/2026-12-10-phase3-spotcheck.md)
+2. In parallel now: Simon's D138 calendar rerun (herbs and clover off); Arthur's Almanac shelf spot-check; the
+   designer's Bees knob / Boxes pick (builds with the next playtest build, not now).
+3. After F1–F6: Arthur checks B's screens; must-fixes only.
+4. **Manny's first full pass** (may set up `e2e/` early; the pass runs once on the finished build; days 1–10).
+B item 6 (harvest choice) is paused until KC decides #88 (D169 item 2).
 
 **Waiting on KC:**
 - Feel, from the real-time play (D).
-- C (#88), when the designer's proposal is in: core direction.
+- **#88: the story proposal is in** (recommends story B, act 1 as the next playtest). Core direction; it reopens D26,
+  D32, D76, D160, D29's seeding and the built seeding code, and Grown's job (story B's trick vs G2's first seeds).
 - Still open from before: Grown stage, colour, endless garden (history below, items 1–3); alpha #65–#68 and the Well
   #82, both parked by KC; the D88 looks on main (#174, #181, #185).
 
-**Design lane:** #88 C, B item 4 (harvest choice), #55 care, D29 slice 2's questions (#50, #52, #86, Heirloom vs line
+**Design lane:** the Bees knob / Boxes pick (D169 item 1), #55 care, D29 slice 2's questions (#50, #52, #86, Heirloom vs line
 seeds, lettuce's parent), #87 when the second hybrid is scoped.
 
 ### Pick-up notes at dec0200 (history; superseded by the note above)
@@ -1848,6 +1844,43 @@ batch (Next session); pots stay instant until #37 is decided.
   7. **Re-sim:** one D138 calendar rerun after part 1 (herbs out of the research order removes a honey sink, so
      kinds may land earlier and refill day 1). It doesn't block the build. #85 and #82 don't rerun now.
   [Brief](briefs/2026-12-10-density-trim-b.md)
+- **D168: B part 1's three edge cases, as built (PM call, KC can override, 2026-12-10; the developer's questions on
+  c5e89da).** KC's play save is fresh from c5e89da, so none of these reach KC's test; they cover older saves only.
+  1. **Old saves keep their pots and herbs visible and working.** They stay on the bed and keep helping; the player
+     can pick up a pot, dig up an herb or set down a waiting pot, but can't snip, plant herbs or see herb seeds. Why:
+     hiding something a player owns reads as losing it (the no-punishment promise), and every allowed action is a way
+     *out*, so nothing new grows from it. Rejected: hiding old pots (things vanishing from your garden); keeping snip
+     on (it's the herb loop the flag turns off, and #85 says it's worth ~0).
+  2. **The three refusal lines** ("Herb pots are closed for now", "Herbs are closed for now", "That chapter is closed
+     for now") are rule-layer guards; the UI never offers the action, so no player sees them. No artist check. If one
+     ever shows on screen, it's a bug, and the artist words it then. Rejected: an artist pass now (wording text no one
+     reads, in an area C may rework).
+  3. **An old save mid-study on an Herbs level:** it finishes; the researcher chip points to a shelf book that isn't
+     there. Won't fix for now (bug #192): old dev saves only, harmless, and gone once herbs return. Comes back if
+     herbs stay hidden past slice 2 or a real player save hits it. Rejected: a fix now (code for a state no live save
+     is in).
+- **D169: what waits for #88, and this session's order (PM call, KC can override, 2026-12-10; amends D167 item 4).**
+  1. **B item 5 (the first Bees knob, and when the second and 📦 Boxes open): the designer picks now; it builds with
+     the next playtest build, not this session.** It survives #88 either way: the story proposal keeps the second-knob
+     trim and says counts (knobs, Boxes) stay at play speed, not on story beats. But it's day-1 timing, KC's save is
+     frozen on c5e89da, and building it now would change what the tester covers and what Simon simulates mid-run.
+     Rejected: building it now (nothing KC can feel; shifts day 1 under every other check); waiting on #88 (the pick
+     holds under every option).
+  2. **B item 6 (the repeated harvest choice): paused until KC decides #88.** Story option B (notes only from friends'
+     gifts) removes the notes route from the harvest choice, which is most of what item 6 would fix. The designer
+     doesn't draw options until #88 is decided. Comes back as is if KC picks story A, C or neither. Rejected: going
+     ahead (designing a screen the recommended option deletes). D167's note "C changes when systems arrive, not how a
+     harvest is routed" no longer holds under story B.
+  3. **Order for the rest of the session:** (a) F1–F6, in build. In parallel, none touching KC's play build (port
+     4173) or the dev server (5173): (b) Simon's D138 calendar rerun with herbs and clover off (tools only, can start
+     now); (c) Arthur's spot-check of the Almanac shelf (can start now; F1–F6 don't touch it); (d) the designer's knob
+     pick (item 1). Then (e) Arthur checks B's screens (the shelf without Herbs, the Flowers sign after lavender)
+     once F1–F6 land, since F3/F4 change the seeding words on those screens; (f) Manny's first full pass, after (a),
+     (c) and (e) and any must-fixes. Manny may set up `e2e/` (config, a fresh-save helper, own port) early, but the
+     pass and its bug list run once, on the finished build. Weight days 1–10; herbs and clover are off by flag, so
+     herb and clover flows are out of the pass (old-save cases per item 1 above only).
+  4. **The play build stays frozen.** F1–F6 are UI fixes; if `npm run play` is ever rebuilt for a bug KC hits, they
+     may ride along, but no day-1 timing change (item 1) does until KC starts the next playtest.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2496,3 +2529,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Almanac, 📖 notes, the first friend; D26, D32, D62, D160) re-space, what fast players do while they wait, and what
     the hidden herbs and clover come back as. Each new mechanic names its day per player type and what it competes
     with (D167 item 6). Core direction, so KC decides. Big if taken whole; a full re-sim. [Review §6 C](reviews/2026-12-10-mechanic-density.md)
+    **Proposal in (2026-12-10, c234798):** [story progression](proposals/2026-12-10-story-progression.md). The designer
+    recommends story option B, "a garden that grows from friends" (📖 notes only from friends' gifts, a friend's first
+    gift is a related seed in place of going to seed, Grown gives a trick), shipped in halves, act 1 (B-1, medium) as
+    KC's next playtest. Taking it reopens D26 (Almanac with the Hive), D32 (Let it stay), D76 and D160 (going to seed
+    and its gate), D29's seed track by seeding, and slice 1's built seeding code; and it clashes with the Grown stage
+    proposal's G2 (first seeds at Grown), so Grown's job is one choice. B-1 touches only D26 and D32. B item 6 waits
+    on this (D169).
