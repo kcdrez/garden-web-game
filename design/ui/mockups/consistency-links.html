@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Consistency audit item 5 (2026-12-10): links that start with an icon. Render: consistency-render.cjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--color-bg); font-family: var(--font-ui); color: var(--color-text); width: 390px; }
+  h1 { font-family: var(--font-display); font-size: 22px; margin: 0 0 8px; }
+  h2 { font-family: var(--font-display); font-size: 17px; margin: 16px 0 4px; }
+  .box { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 700; line-height: 1.9; }
+  .ic { font-size: 20px; line-height: 0; vertical-align: -0.18em; }
+  .muted { color: var(--color-text-muted); }
+  .l { color: var(--color-primary-pressed); font-weight: 800; }
+  .today { text-decoration: underline; text-underline-offset: 3px; }
+  .a { text-decoration: none; } .a .t { text-decoration: underline; text-underline-offset: 3px; }
+  .b { text-decoration: none; } .b::after { content: ' ›'; font-weight: 800; }
+  .c { text-decoration: none; padding: 1px 8px 1px 4px; border-radius: 999px; background: var(--color-primary-soft); border: 1.5px solid var(--color-primary); }
+  .row { display: flex; justify-content: space-between; align-items: center; } .row small { font-weight: 700; }
+  p.note { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+</style>
+</head>
+<body>
+<h1>Links with an icon</h1>
+
+<h2>Today</h2>
+<div class="box">
+  <div class="row"><span class="l today"><span class="ic">🪣</span> Well</span><small>−60 🪙 · 2m</small></div>
+  <div>🔒 Opens with <span class="l today"><span class="ic">🌱</span> Soil 2</span></div>
+  <div class="muted">Chapters cost honey from the <span class="l today"><span class="ic">🐝</span> Hive</span>.</div>
+</div>
+<p class="note">The underline runs under the emoji and the space after it.</p>
+
+<h2>A · Underline the words only (recommended)</h2>
+<div class="box">
+  <div class="row"><span class="l a"><span class="ic">🪣</span> <span class="t">Well</span></span><small>−60 🪙 · 2m</small></div>
+  <div>🔒 Opens with <span class="l a"><span class="ic">🌱</span> <span class="t">Soil 2</span></span></div>
+  <div class="muted">Chapters cost honey from the <span class="l a"><span class="ic">🐝</span> <span class="t">Hive</span></span>.</div>
+</div>
+<p class="note">Same colour, weight and hover; the icon sits outside the underline. Still reads as a link anywhere.</p>
+
+<h2>B · No underline, a chevron after</h2>
+<div class="box">
+  <div class="row"><span class="l b"><span class="ic">🪣</span> Well</span><small>−60 🪙 · 2m</small></div>
+  <div>🔒 Opens with <span class="l b"><span class="ic">🌱</span> Soil 2</span></div>
+  <div class="muted">Chapters cost honey from the <span class="l b"><span class="ic">🐝</span> Hive</span>.</div>
+</div>
+<p class="note">Clean, but green bold text alone is colour-only in a sentence; the › is small. Chevrons already mean "opens a list" in More info ▸.</p>
+
+<h2>C · Link as a soft chip</h2>
+<div class="box">
+  <div class="row"><span class="l c"><span class="ic">🪣</span> Well</span><small>−60 🪙 · 2m</small></div>
+  <div>🔒 Opens with <span class="l c"><span class="ic">🌱</span> Soil 2</span></div>
+  <div class="muted">Chapters cost honey from the <span class="l c"><span class="ic">🐝</span> Hive</span>.</div>
+</div>
+<p class="note">Very tappable, but a chip in a sentence reads as a button or a tag, and the garden already has many pills (item 2).</p>
+</body>
+</html>

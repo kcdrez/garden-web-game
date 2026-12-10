@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Consistency audit item 6 (2026-12-10): the Almanac, three layouts. Same state in each: Hive + Almanac preset
+     (Bees knobs Lv 0, Soil Lv 1 short of notes, Water Lv 0, Herbs locked behind Soil 2). Render: consistency-render.cjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #d9cdb8; font-family: var(--font-ui); color: var(--color-text); display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .frame { width: 390px; min-height: 760px; background: var(--color-bg); border: 2px solid var(--color-outline); border-radius: 24px; padding: 16px; }
+  .frame > .label { font-size: 12px; font-weight: 800; color: var(--color-text-muted); margin-bottom: 6px; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--font-display); font-size: 30px; line-height: 1; }
+  .disc { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--color-outline); background: var(--color-primary-soft); display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; }
+  .disc.sm { width: 36px; height: 36px; font-size: 20px; border-width: 1.5px; }
+  .disc.locked { border-style: dashed; background: transparent; filter: grayscale(.8); }
+  .muted { color: var(--color-text-muted); font-size: 13px; font-weight: 700; }
+  .hint { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--color-text-muted); }
+  a { color: var(--color-primary-pressed); font-weight: 800; text-decoration: none; }
+  a .t { text-decoration: underline; text-underline-offset: 3px; }
+  .study { flex: none; min-width: 84px; min-height: 48px; padding: 4px 10px; border-radius: 14px; border: 2px solid var(--color-outline); background: var(--color-surface);
+    box-shadow: 0 2px 0 var(--color-outline); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; line-height: 1.15; white-space: nowrap; }
+  .study small { font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+  .study.off { background: var(--color-disabled-bg); color: var(--color-disabled-text); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+  .study.off small { color: var(--color-disabled-text); }
+  /* A: tidy list */
+  .a-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1.5px dashed var(--color-border); }
+  .a-row .t1 { font-weight: 800; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .a-row .t1 .lv { font-size: 12px; font-weight: 800; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--color-surface-sunken); border: 1.5px solid var(--color-outline); vertical-align: 2px; }
+  .a-row .t2 { font-size: 13px; font-weight: 700; color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .a-group { margin: 8px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-muted); }
+  .a-row.locked .t1 { color: var(--color-text-muted); }
+  /* B: shelf (accordion) */
+  .book { border: 2px solid var(--color-outline); border-radius: 16px; background: var(--color-surface); margin-bottom: 10px; overflow: hidden; }
+  .book.closed { box-shadow: 0 2px 0 var(--color-outline); }
+  .book.locked { border-style: dashed; background: var(--color-surface-sunken); box-shadow: none; }
+  .spine { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; min-height: 64px; }
+  .spine .n { font-weight: 800; font-size: 17px; } .spine .s { font-size: 13px; font-weight: 700; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvl { font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1; text-align: right; } .lvl small { display: block; font-family: var(--font-ui); font-size: 11px; color: var(--color-text-muted); }
+  .chev { font-size: 18px; color: var(--color-text-muted); }
+  .pill { font-size: 12px; font-weight: 800; padding: 0 8px; line-height: 20px; border-radius: 999px; border: 1.5px solid var(--color-outline); background: var(--color-accent); white-space: nowrap; }
+  .pages { border-top: 1.5px dashed var(--color-border); padding: 4px 12px 10px; background: var(--color-bg); }
+  .knob { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1.5px dashed var(--color-border); }
+  .knob:last-child { border-bottom: 0; }
+  .knob .n { font-weight: 800; font-size: 15px; } .knob .r { font-size: 13px; font-weight: 700; color: var(--color-text-muted); }
+  .knob .r b { color: var(--color-text); }
+  /* C: covers -> page */
+  .covers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cover { position: relative; min-height: 128px; border: 2px solid var(--color-outline); border-radius: 8px 16px 16px 8px; background: var(--color-surface); box-shadow: 0 3px 0 var(--color-outline);
+    padding: 12px 10px 10px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .cover::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; border-right: 1.5px solid var(--color-outline); border-radius: 6px 0 0 6px; background: var(--tint); }
+  .cover .e { font-size: 30px; line-height: 1; } .cover .n { font-family: var(--font-display); font-size: 20px; font-weight: 800; line-height: 1; }
+  .cover .lv { font-size: 13px; font-weight: 800; color: var(--color-text-muted); }
+  .cover .state { margin-top: auto; align-self: flex-start; }
+  .chip { font-size: 12px; font-weight: 800; line-height: 20px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--color-outline); background: var(--color-primary-soft); white-space: nowrap; }
+  .chip.wait { background: var(--color-surface-sunken); border-style: dashed; }
+  .cover.locked { border-style: dashed; box-shadow: none; background: var(--color-surface-sunken); }
+  .cover.locked .e { filter: grayscale(.8); opacity: .7; }
+  .back { font-weight: 800; color: var(--color-primary-pressed); font-size: 15px; margin: 2px 0 8px; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+  .page-head { display: flex; align-items: center; gap: 12px; padding: 12px; border: 2px solid var(--color-outline); border-radius: 16px; background: var(--color-primary-soft); margin-bottom: 8px; }
+  .page-head .n { font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1; } .beads { display: flex; gap: 4px; margin-top: 6px; } .beads i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--color-outline); background: var(--color-primary); } .beads i.o { background: var(--color-surface); border-style: dashed; }
+  .divider { height: 0; border-top: 2px dashed var(--color-border-strong); margin: 18px 0 12px; }
+</style>
+</head>
+<body>
+
+<!-- ============ A: tidy list ============ -->
+<section class="frame" id="opt-a">
+  <div class="label">A · Tidy list (small)</div>
+  <h2><span class="disc">📖</span>Almanac</h2>
+  <div class="a-row"><span class="disc sm" style="background:var(--color-accent-soft)">🐝</span>
+    <span><div class="t1">Busy wings <span class="lv">Lv 0</span></div><div class="t2">🌻 in the Hive 1m → 48s</div></span>
+    <button class="study">−10 🍯<small>15m</small></button></div>
+  <div class="a-row"><span class="disc sm" style="background:var(--color-accent-soft)">🐝</span>
+    <span><div class="t1">Rich comb <span class="lv">Lv 0</span></div><div class="t2">🌻 makes 2 → 3 🍯</div></span>
+    <button class="study">−10 🍯<small>15m</small></button></div>
+  <div class="a-row"><span class="disc sm">🌱</span>
+    <span><div class="t1">Soil <span class="lv">Lv 1</span></div><div class="t2">Bigger garden: plots 7–12</div></span>
+    <button class="study off">−15 🍯 −20 📖<small>Need 5 more 📖</small></button></div>
+  <div class="a-row"><span class="disc sm" style="background:var(--color-water-soft)">💧</span>
+    <span><div class="t1">Water <span class="lv">Lv 0</span></div><div class="t2">Bigger batches: +12 every 30m</div></span>
+    <button class="study">−5 🍯<small>1h</small></button></div>
+  <div class="a-row locked"><span class="disc sm locked">🌿</span>
+    <span><div class="t1">Herbs <span class="lv">Lv 0</span></div><div class="t2">🔒 Opens with <a><span class="t">Soil 2</span></a></div></span>
+    <button class="study off">−40 🍯 −60 📖<small>2h</small></button></div>
+  <p class="hint" style="margin-top:12px">Every row: disc · name + level · one result line · the button (price over time, like 👷 Build). Same height, no orphan "· 15m" lines.</p>
+</section>
+
+<!-- ============ B: shelf ============ -->
+<section class="frame" id="opt-b">
+  <div class="label">B · The shelf: one book open (medium; research-tree option B)</div>
+  <h2><span class="disc">📖</span>Almanac</h2>
+  <div class="book">
+    <div class="spine"><span class="disc" style="background:var(--color-accent-soft)">🐝</span>
+      <span style="min-width:0"><div class="n">Bees</div><div class="s">Your Hive, faster and richer</div></span><span class="lvl">0<small>Lv</small></span><span class="chev">▾</span></div>
+    <div class="pages">
+      <div class="knob"><span><div class="n">Busy wings · Lv 0</div><div class="r">🌻 in the Hive <b>1m → 48s</b></div></span><button class="study">−10 🍯<small>15m</small></button></div>
+      <div class="knob"><span><div class="n">Rich comb · Lv 0</div><div class="r">🌻 makes <b>2 → 3 🍯</b></div></span><button class="study">−10 🍯<small>15m</small></button></div>
+    </div>
+  </div>
+  <div class="book closed"><div class="spine"><span class="disc">🌱</span>
+    <span style="min-width:0"><div class="n">Soil</div><div class="s">Next: bigger garden · need 5 📖</div></span><span class="lvl">1<small>Lv</small></span><span class="chev">▸</span></div></div>
+  <div class="book closed"><div class="spine"><span class="disc" style="background:var(--color-water-soft)">💧</span>
+    <span style="min-width:0"><div class="n">Water</div><div class="s">Next: bigger batches</div></span><span class="lvl">0<small>Lv</small></span><span class="chev">▸</span></div></div>
+  <div class="book locked"><div class="spine"><span class="disc locked">🌿</span>
+    <span style="min-width:0"><div class="n" style="color:var(--color-text-muted)">Herbs</div><div class="s">🔒 Opens with Soil 2</div></span><span></span><span></span></div></div>
+  <p class="hint" style="margin-top:12px">Closed books: level + one goal line. Tap a spine to open it (the open one closes). Studying adds a <span class="pill">📖 9m</span> on its spine.</p>
+</section>
+
+<!-- ============ C: covers -> chapter page ============ -->
+<section class="frame" id="opt-c">
+  <div class="label">C · Book covers, tap through to a chapter page (bold, medium-big)</div>
+  <h2><span class="disc">📖</span>Almanac</h2>
+  <div class="covers">
+    <div class="cover" style="--tint:var(--color-accent)"><span class="e">🐝</span><span class="n">Bees</span><span class="lv">Lv 0</span><span class="state chip">Can study</span></div>
+    <div class="cover" style="--tint:var(--color-primary)"><span class="e">🌱</span><span class="n">Soil</span><span class="lv">Lv 1</span><span class="state chip wait">Need 5 📖</span></div>
+    <div class="cover" style="--tint:var(--color-water)"><span class="e">💧</span><span class="n">Water</span><span class="lv">Lv 0</span><span class="state chip">Can study</span></div>
+    <div class="cover locked" style="--tint:var(--color-border-strong)"><span class="e">🌿</span><span class="n">Herbs</span><span class="lv">🔒 Soil 2</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="label">…after tapping Bees:</div>
+  <span class="back">‹ Almanac</span>
+  <div class="page-head"><span class="disc" style="background:var(--color-accent-soft)">🐝</span><span><div class="n">Bees · Lv 0</div><div class="beads"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></span></div>
+  <div class="knob"><span><div class="n">Busy wings · Lv 0</div><div class="r">🌻 in the Hive <b>1m → 48s</b></div></span><button class="study">−10 🍯<small>15m</small></button></div>
+  <div class="knob"><span><div class="n">Rich comb · Lv 0</div><div class="r">🌻 makes <b>2 → 3 🍯</b></div></span><button class="study">−10 🍯<small>15m</small></button></div>
+</section>
+</body>
+</html>
