@@ -46,8 +46,13 @@ Everything is committed and pushed to `main` (except where noted below).
 
 **KC feedback batch 5 (2026-12-11, on the test 1 build d2b98eb):** #40–#56, triaged by the PM in
 `design/ui/2026-12-09-kc-feedback-l3.md`; buckets in [backlog.md](backlog.md). New: D35 (start
-with 1 🪙, KC), D36 and D37 (PM, KC can override), questions #30–#32. D35–D37 await KC's
-confirmation.
+with 1 🪙, KC), D36 and D37 (PM, KC can override), questions #30–#32. D35–D37 settled by KC 2026-12-11.
+
+**KC's answers (2026-12-11):** D35 was KC's own idea (no confirm needed). D36 stands for now; KC
+will think on it more. D37 yes. D38 yes, one tap; KC found Dig up, so #60 drops to Stretch (PM
+may still send it to the UI designer). D39 stands (not disputed). #58: narrow only the *random*
+colour ranges (wild plants, the personality roll); colours a player deliberately breeds for
+(line seeds, hybrid blends) must stay reachable, even close to the soil.
 
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC

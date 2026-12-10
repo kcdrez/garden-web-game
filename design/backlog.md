@@ -26,10 +26,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #48 Plot hover lightens the edge, which reads as fading: rethink hover vs rest. UI designer.
 - #47 Popover pointer: little ink stubs where it meets the popover's outline. Developer, UI designer eyeballs.
 - #56 A plain "🥕 Veggies" label from the start that becomes kind tabs when a second kind arrives. UI designer.
-- #60 Dig up a fruit plant: findable without adding a tap to the pick. UI designer (how), developer. [D38](open-questions.md)
-- #58 Plant colours keep clear of the soil (pumpkin's range contains the soil colour; line seeds drift darker). UI designer (minimum contrast), game designer (ranges). Before test 2's hybrids. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- #58 Random plant colours keep clear of the soil (pumpkin's range contains the soil colour); colours a player breeds for on purpose stay reachable (KC, 2026-12-11). UI designer (minimum contrast), game designer (ranges). Before test 2's hybrids. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Stretch
+- #60 Dig up a fruit plant: findable without adding a tap to the pick. KC found today's path, so low priority; UI designer only if the PM still thinks it's worth it. [D38](open-questions.md)
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
 - #44 The walking builder NPC, if KC likes the mock. [Brief](briefs/2026-12-11-builder-visibility.md)
 - #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
