@@ -797,14 +797,15 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 }
 .meadow-spot.ripe.napping .spot-art::after { box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 4.5px var(--color-outline); }
 
-/* ---------- Sleep marks (M1): 😴 / 🌙 on a dark disc wherever they sit ---------- */
-.sleep-mark {
+/* ---------- State marks (M1, #141): ☀️ / 😴 / 🌙 on a disc; a spot shows only 😴 / 🌙 ---------- */
+.state-mark {
   display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; border: var(--border-hair); line-height: 1;
 }
-.sleep-mark.napping { background: var(--color-nap); }
-.sleep-mark.resting { background: var(--color-rest); }
-.sleep-mark.spot { position: absolute; z-index: 3; top: 0; left: 0; width: var(--mark); height: var(--mark); font-size: var(--mark-glyph); }
-.sleep-mark.inline {
+.state-mark.drinking { background: var(--color-day); }
+.state-mark.napping { background: var(--color-nap); }
+.state-mark.resting { background: var(--color-rest); }
+.state-mark.spot { position: absolute; z-index: 3; top: 0; left: 0; width: var(--mark); height: var(--mark); font-size: var(--mark-glyph); }
+.state-mark.inline {
   width: var(--mark-inline); height: var(--mark-inline); font-size: var(--mark-inline-glyph); vertical-align: middle; margin-right: 3px;
 }
 /* The seed button's pouch subline: the after number, as a knob's "→ 185 💧". */

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
 import { plainText } from '../common/links';
-import { cupsText, lineSeedsButtonText, mothersNoteText, nextToWakeText, plantingShareText, pouchLine, spotLabel, stateNote, upkeepEachText, whoRestsText } from './labels';
-import { spotWord } from './stateWords';
+import { lineSeedsButtonText, mothersNoteText, nextToWakeText, plantingShareText, pouchLine, spotLabel, stateNote, upkeepEachText, whoRestsText } from './labels';
+import { awakeCountText, spotWord } from './stateWords';
 
 const w = (extra: Partial<WellMothers>) => ({ nextToDrink: null, freeSeats: 0, upkeepAll: 6, upkeepEach: 4, ...extra }) as WellMothers;
 
@@ -44,7 +44,7 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
   });
 
   it('the cups and "Who rests instead?" say awake and wake, never drink (D78)', () => {
-    expect(cupsText(w({ drinking: 5, total: 8 }))).toBe('☀️ 5 of 8 awake');
+    expect(awakeCountText(5, 8)).toBe('5 of 8 awake');
     expect(whoRestsText(5, 'Pip')).toBe('All 5 cups are taken. Pick one to rest so Pip can wake. Your pick sticks.');
   });
 });

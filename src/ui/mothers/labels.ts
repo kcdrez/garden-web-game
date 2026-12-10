@@ -7,7 +7,7 @@ import type { WellMothers } from '../../game/wellMothers';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import type { SeedTake } from '../../game/lineSeeds';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
-import { awakeCountText, spotWord, STATE_EMOJI, STATE_WORD } from './stateWords';
+import { spotWord, STATE_WORD } from './stateWords';
 
 /** What napping or resting means; napping links the Well, since a bigger one wakes them (#51). */
 const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
@@ -40,9 +40,6 @@ export const mothersNoteText = (w: WellMothers): string =>
 /** The well's More info (W1): `Everyone awake in the Meadow: 4 💧/hr each. Napping and resting cost nothing.` */
 export const upkeepEachText = (w: WellMothers): string =>
   `Everyone awake in the Meadow: ${w.upkeepEach} 💧/hr each. Napping and resting cost nothing.`;
-
-/** `☀️ 5 of 8 awake`. */
-export const cupsText = (w: WellMothers): string => `${STATE_EMOJI.drinking} ${awakeCountText(w.drinking, w.total)}`;
 
 /** Planting's share of the well's flow, and so how many mothers can be awake. */
 export function plantingShareText(w: WellMothers): string {
