@@ -1,11 +1,176 @@
 # A phone tab bar instead of scrolling (#180, open question #62)
 
-**Date:** 2026-12-10 · **By:** artist · **For:** KC (whether to change D47 for phones is KC's, #62) · **Build:** after test 2 and
-the glossary batch, before D29 slice 1 (D119).
+**Date:** 2026-12-10 · **By:** artist · **Decided:** D120 (KC, 2026-12-10): **A "Rooms" with C's raised Garden button in
+the centre.** · **Build:** after the glossary batch, before D29 slice 1 (D119).
 **Brief:** [2026-12-10-phone-tab-bar.md](../briefs/2026-12-10-phone-tab-bar.md) · **Feedback:** [#180](2026-12-09-kc-feedback-l3.md)
-**Mockups:** the live build (main 9191fc7, test 2 merged) with [tabs.css](mockups/tabs.css) and a tab bar injected by
-[tabs-render.cjs](mockups/tabs-render.cjs). Phone 390×844 first, then 360×740 and a tablet at 820. Badges in the mocks are
-placed by hand.
+**Mockups:** the live build (main, test 2 merged) with [tabs.css](mockups/tabs.css) and a tab bar injected by
+[tabs-render.cjs](mockups/tabs-render.cjs). Badges in the mocks are placed by hand.
+
+## Build spec (D120)
+
+| Garden (home, current) | Meadow, the Garden badge on the raised button | Well |
+|---|---|---|
+| ![final garden](mockups/tabs-final-garden-390.png) | ![final meadow](mockups/tabs-final-meadow-390.png) | ![final well](mockups/tabs-final-well-390.png) |
+
+360×740: [garden](mockups/tabs-final-garden-360.png) · [meadow](mockups/tabs-final-meadow-360.png) · first minutes (Hive,
+Almanac and Meadow still locked): [early](mockups/tabs-final-early-390.png) · tablet: [820](mockups/tabs-final-tablet-820.png) ·
+a sixth room (`More`, future): [more](mockups/tabs-final-more-390.png)
+
+### Order: 🪣 Well · 🐝 Hive · 🌼 Garden (raised) · 📖 Almanac · 🌳 Meadow
+- **Garden in the centre:** it's home and the most-used tab by far, since every check-in starts and ends there. The
+  centre is the one slot both thumbs reach easily, and the raised disc makes it findable without reading.
+- **Left to right is still unlock order** (Well, Hive, Almanac, Meadow; D67), the same as the desktop rail, so a player
+  who uses both learns one sequence. The Meadow stays last, which keeps D67's reason: the farthest-off place doesn't sit
+  next to home as if it were next.
+- **Thumb reach:** for a right thumb (most players) the stretch is the bottom-left corner. That's the **Well**, the
+  least-visited room: its number is in the top bar, and Make bigger is also reachable from the builder tag. The
+  **Meadow**, visited every check-in for gifts, sits in the bottom-right corner, an easy reach for a right thumb. Hive
+  and Almanac sit either side of home. Left-handers get the mirror: the Meadow corner is the stretch, but it's one
+  corner tap, not a scroll.
+- Rejected: Well · Hive · Garden · Meadow · Almanac (the Meadow next to home). It's slightly better reach, but it breaks
+  unlock order and D67, and for a new player a locked tab would sit beside home for days.
+
+### The bar
+- `<nav class="tabbar" aria-label="Places">`, fixed at the bottom, on phones and tablets (< 1200px). Height
+  `--tabbar-h` (64) + `env(safe-area-inset-bottom)`, which needs `viewport-fit=cover` in `index.html`'s viewport meta.
+  Background `--color-surface`, top edge `--outline`, horizontal padding `--space-2`.
+- **Five slots, always. It never scrolls sideways** and never adds a sixth slot (see "A sixth room").
+- **A side tab** (`button.tab`, `flex: 1`, about 70px at 360 and 78 at 390, 56px tall inside the bar, so ≥ 44×44): the
+  `--tab-icon` 36px tinted disc (`.tint-well`, `-bees`, `-research`, `-mothers`, the rail's tints) with a `--border-hair`
+  ink edge, glyph `--tab-icon-glyph` 22; under it the name, `--text-xs` 800, `--color-text-muted`.
+  - **Current:** `--color-primary-soft` background, `--outline` edge, `--radius-lg`, `--lift-sm`, name in `--color-text`,
+    `aria-current="page"`. That's a sticker, so it's never colour alone.
+  - **Hover** (`@media (hover: hover)`): `--color-surface-sunken` background. **Pressed:** `translateY(var(--press-depth))`
+    with no lift (`--dur-fast`). **Focus:** `--focus-ring` on the tab.
+  - **Locked** (the rail's "later"): a dashed disc, `grayscale(.8)`, transparent fill, muted name. It still opens, to its
+    lock line. Screen readers hear "Meadow, opens later".
+- **The raised Garden button** (`button.tab.home`):
+  - Slot `--tab-home-slot` (76px) wide. The disc is `--tab-home` 60px, glyph 🌼 at `--tab-home-glyph` 32, `--outline`
+    and `--lift`, and it rises `--tab-home-rise` (16px) above the bar's top edge. The label "Garden" sits under it, inside
+    the bar.
+  - **Tap target:** the whole slot, 76 wide by 80 tall (the bar plus the rise), which is above 44×44. The part of the
+    disc above the bar is part of the button.
+  - **Away** (another room open): `--color-accent-soft` fill, raised with `--lift`, muted label.
+  - **Current:** **pressed in**. The disc drops by `--press-depth` and loses its lift, the fill becomes
+    `--color-primary-soft`, the label goes to `--color-text` 800, and it gets `aria-current="page"`. Current is shown by
+    shape and shadow, not colour alone. There's no pill behind it, since the disc is the sticker.
+  - **Badge while away:** the same pip as the other tabs, on the disc's top-right (`top: -14px`, `left: calc(50% + 14px)`).
+    Hidden while the Garden is current, because the bed is on screen.
+  - **Focus:** `--focus-ring` drawn on the disc (round), not on the slot.
+  - **Safe area:** the disc rises *up* from the bar, so the home indicator never sits under it. The label sits above
+    `env(safe-area-inset-bottom)`. Pages pad their bottom by `--tabbar-h + --tab-home-rise + safe area`, so nothing ends
+    under the disc. Toasts, callouts and the dev widget clear the same height.
+- **Badges** (`.tab-badge`): `--tab-badge-h` 20px, `--color-accent` fill, `--border-hair` ink, `--radius-pill`,
+  `--text-xs` 800 tabular text, overlapping the disc's top-right. Text only: `✓ N` or `New`, never an emoji (the
+  builder-badge exception to the 20px inline-icon rule). Badges only for things **ready for you**:
+  | Tab | Badge | Source | Screen reader (added to the tab's name) |
+  |---|---|---|---|
+  | Garden | `✓ N`: ready plots plus ripe `✓ Gift` pips on the bed; only while away | the bed's ready count | ", 2 ready" |
+  | Meadow | `New` when a seedling has hatched (wins), else `✓ N` ripe gifts | `PlaceInfo.seedling`, `.gifts` | ", new seedling" / ", 1 gift ready" |
+  | Well, Hive, Almanac | `New` once, when the place opens, until first visited | the open-glow trigger (D65) | ", new" |
+  No red dots, no "you could…" counts. A place that opens on screen also gets the rail's one accent glow (`open-glow`) on
+  its tab.
+- **Dropped status lines on phones:** `80/160`, `Send flowers`, `Pick a chapter`, `Honey in 3m`, `5 of 7 awake`. Each one is
+  in its room's first lines. Desktop's rail keeps them.
+
+### Rooms
+- **Garden:** the bed and the Seeds dock, exactly as today. The 2×2 place grid is gone on phones. It scrolls a little if
+  the tray is tall; the bed never scrolls under the bar.
+- **Well, Hive, Almanac, Meadow:** the place panel alone, full width under the top bar (the top bar and its hanging tags
+  stay on every tab). The scene is not rendered (or `hidden`) while a room is open.
+- **The switch is instant**, with no slide, as the rail is today. It scrolls to the top on open. Tapping the current tab
+  again scrolls its room to the top. Reduced motion: nothing changes, since there's no motion.
+- **Remembered tab** (phone and tablet): restore the last tab on load, as the place is remembered today; no saved tab =
+  Garden. With #29 routing: no hash = Garden, `#well`, `#hive`, `#almanac`, `#meadow`.
+- **The hatch:** the live 1.6s opening plays only if the Meadow tab is current when the seed opens (test 2's in-view
+  rule). Otherwise the Meadow tab shows `New`, and the room greets you with the smaller come-back beat.
+
+### A sixth room: `More` (specified now, built only when a sixth room exists)
+- **The bar never scrolls horizontally and never grows past five slots** (KC's concern, D120). Land (the D29 Field) is
+  part of the Garden room. Neighbours are other gardens, reached from the garden-name tag, not a room. So a sixth slot
+  is needed only for a sixth *room*.
+- **When it comes, `More` takes the far-left slot**, the Well's (the least-visited room, the hardest thumb reach).
+  Nothing else moves, so muscle memory survives and the bar stays symmetric: two tabs, home, two tabs.
+- **The `More` tab:** a disc with `⋯` (text, 800, `--color-text`) on `--color-surface-sunken`, label "More". Its badge
+  rolls up its rooms' badges (`✓ N` summed, or `New`). It's current (`aria-current`) while its sheet is open or one of
+  its rooms is open.
+- **What it opens:** a paper sheet above the bar (`--color-bg`, `--outline` without the bottom edge,
+  `--radius-xl` top corners), over a `--color-scrim`. The title is `More places` (`--text-lg`). It lists the rooms as the
+  **rail's rows** (`.place`: tinted icon, name, and the live status line, which returns here because there's room),
+  full width, in unlock order, the Well first. Tap a row to open that room and close the sheet. A tap on the scrim, Esc,
+  or the `More` tab again closes it. Focus moves to the first row and returns to `More` on close. Radix Dialog (modal,
+  non-alert), so it's an `aria-modal` dialog labelled "More places". Motion: it rises `--space-4` with a fade over
+  `--dur-base` `--ease-out`; with reduced motion it only fades.
+- **Taps:** a room in More = 2 (More, row). The four bar rooms stay at 1.
+
+### Everything that moves with it
+- **Place links and shortcuts** (D40 links, `Hive ›`, `Well ›`, Next step's `🌳 Meadow`, the builder tag's job jumps)
+  switch tabs and keep their target glow. A link to a room inside `More` opens that room directly (More shows as current).
+- **Toasts:** the bottom toast sits `--space-4` above the bar and the rise. The Undo toast stays at its plot (placement
+  B), clamped so it never overlaps the bar.
+- **Callouts:** clamped above the bar the same way.
+- **Details popovers:** unchanged, anchored at the tile or spot, with bottom collision padding = the bar + the rise +
+  the safe area. They sit above the bar (z 40 over the bar's 30). Switching tabs closes any open popover.
+- **Dev widget:** bottom right, `--space-4` above the bar.
+
+### Tablet (760–1199px)
+The same bar and rooms in the 600px column. Each slot is at most `--tab-max-w` (120px) wide, Garden's included, and the
+five are centred, so the bar doesn't stretch across a wide screen. The disc keeps its phone size.
+
+### Desktop (≥1200px)
+Unchanged (D47): the rail, the Seeds place, the bed always on screen. No tab bar.
+
+### Tap counts (from the Garden)
+| Loop | Today | D120 |
+|---|---|---|
+| Harvest 3 and replant 3 | 6 | 6 |
+| Harvest one to the Hive | 2 | 2 |
+| Open the Well, Make bigger | 2 + scroll | 2 |
+| Study in the Almanac | 2 + scroll | 2 |
+| Take a Meadow gift | 3 + scroll | 3 |
+| Pollinate | 4 + scroll | 4 |
+| Meet the seedling, take it, plant it | 4 + 2 scrolls | 5 |
+| Back to the bed | scroll up | 1 (the raised button) |
+| A room inside `More` (future) | — | 2 |
+Hidden to get there: the other rooms' status lines (in their rooms) and the bed while a room is open (the Garden badge
+stands in).
+
+### Accessibility
+- Tabs are ≥ 70×56, and the Garden slot is 76×80.
+- Contrast: muted name on surface 6.2:1; badge text on accent 8.5:1; current name (text) on primary-soft ≥ 12:1; the
+  ink edges are the UI shapes.
+- Current is never colour alone: the sticker on side tabs, pressed-in on Garden, and `aria-current` on both.
+- Tab names read as "Meadow, 1 gift ready" and "Hive, opens later".
+- The bar is buttons in a `nav`, which become links once #29 routing lands.
+
+### Tokens (in `src/theme.css`, guide §3)
+`--tabbar-h` 64 · `--tab-icon` 36 / `--tab-icon-glyph` 22 · `--tab-badge-h` 20 · `--tab-home` 60 / `--tab-home-glyph` 32 ·
+`--tab-home-rise` 16 · `--tab-home-slot` 76 · `--tab-max-w` 120 (tablet). Everything else is existing tokens. The mock CSS in
+[tabs.css](mockups/tabs.css) (the `.optF` rules, the bar, `.more-sheet`) is a starting point, not a drop-in: the mock hides
+the rail with CSS, while the build shouldn't render it below 1200px.
+
+### Files and components (developer; for the PM's sizing)
+- **New:** `src/ui/panels/TabBar.tsx` (the nav, five `Tab`s, Garden as `home`), `src/ui/panels/Tab.tsx` (disc, name,
+  badge, `aria-current`, label), a pure `src/ui/panels/tabBadges.ts` (+ test: badge per tab from `placeList` and the bed's
+  ready count). Later, with a sixth room: `MoreSheet.tsx` and a `tabSlots` rule (five rooms or fewer = as listed; six or
+  more = More in slot 1).
+- **Shell:** `src/ui/App.tsx` (render `TabBar` below 1200px; show the scene only on Garden), `src/ui/panels/Panels.tsx`
+  (no rail below 1200px; the panel is the room), `PlaceRail.tsx` and `PlaceEntry.tsx` (desktop only now; the More sheet
+  reuses `PlaceEntry`), `places.ts` (order and `open` reused for the tabs), `uiState.ts`, `seedsPlace.ts` and
+  `usePlaceForWidth.ts` (a Garden value for phones: the phone's "no room open"; the developer picks whether it reuses
+  `seeds` and raises it to the PM if it's a refactor), `src/storage.ts` (the remembered tab).
+- **Links and focus:** `src/ui/actions/linkActions.ts` and `panelActions.ts` (a link switches tabs, then scrolls to the top),
+  `src/ui/panels/useGlowScroll.ts` (the scroll target is now the room top, not the panel below the bed).
+- **Overlays:** `src/ui/useToastPlacement.ts` / `toastPlacement.ts` (clamp above the bar), `src/ui/callout/Callout.tsx`
+  (clamp), `src/ui/details/DetailsPopover.tsx` (bottom collision padding; close on tab switch), the dev widget's position.
+- **Markup and CSS:** `index.html` (`viewport-fit=cover`), `src/style.css` (a new "Tab bar" section; remove the phone
+  rail's 2×2 grid and its card styles below 1200px; body bottom padding; toast, dev and scroll-margin offsets).
+- **Tests:** unit tests for `tabBadges`; the tester's e2e (`e2e/`) navigation steps change from "scroll and tap a card"
+  to "tap a tab".
+
+---
+
+# History: the proposal KC chose from (the build spec above wins where they differ, e.g. the order and the badge on the raised button)
 
 ## The question
 KC: "For mobile, I'm not sure if the scrolling nature is the right solution. Many mobile apps have a toolbar on the bottom
@@ -173,4 +338,9 @@ badges have no emoji, only `✓`, digits and `New`.
 - PM brief (2026-12-10): asked for a pick on tablets and on what to do with the status lines. Both are answered above.
 
 ## Decision
-Pending (KC, #62).
+**D120 (KC, 2026-12-10):** "A with the raised garden in the center from c. minor concern with that is when/if we add another
+one a scroll horizontal will be weird." Taken: A's rooms, C's raised Garden button. KC's concern is answered by the `More`
+slot (the bar never scrolls). Spec above.
+**Rejected:** B "Bed stays" (it shrinks every plant to keep the bed visible, and the Meadow's clearing falls below the
+fold). C's sheets over the garden (the 64px peek costs space on every room without showing the pips, it feels half
+modal, and it breaks unlock order). Only C's raised button was kept.

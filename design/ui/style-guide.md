@@ -32,6 +32,9 @@
 > "who rests" faces; the kept-plant tile's gift moves to a top-right corner mark (#138/#146 A, `--mark-corner*`); a 💛
 > keep mark on the packets of kinds that can stay (#137, `--mark-packet*`, `--gap-tray-row`); the seed card's note line
 > (`.ledger-note`: Regrow #148, keep #137). **Rename in place** (#58 R1, KC D98): the name becomes the field where it is, ✓ inside the field, the popover's ✕ hidden while renaming, tapping away saves, Esc cancels; on phones the garden's name is a tag hanging from the bar's left ledge (`--garden-name-w`, `--garden-tag-max-w`, `--field-ok`; `--builder-tag-clear` 24).
+> **Phone tab bar (D120, KC 2026-12-10):** phones and tablets switch rooms with a bottom bar, 🪣 Well · 🐝 Hive · 🌼 Garden
+> (raised, centre) · 📖 Almanac · 🌳 Meadow; each tab swaps the whole screen; it never scrolls sideways (a sixth room takes `More`).
+> §3 `--tab*` tokens, §4 "Tab bar", §7, §8. Build spec: [2026-12-10-phone-tabs.md](2026-12-10-phone-tabs.md#build-spec-d120). Built after the glossary batch.
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -310,6 +313,9 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   and chip gap 5px, chip heights 38/34, the phone gift chip 22h, rail badge line 20px). Proposed names when
   they're tokenised: `--color-grass-dot-light/-dark`, `--color-fence-slat`, `--color-track-on-soil`,
   `--shadow-soil`, `--shadow-toast`, `--chip-h` / `--chip-h-phone`. The text-field style is also still to define.
+- **Tab bar (D120; phones and tablets):** `--tabbar-h` 64 (+ safe area) · `--tab-icon` 36 / `--tab-icon-glyph` 22 · `--tab-badge-h`
+  20 · the raised Garden button `--tab-home` 60 / `--tab-home-glyph` 32, rising `--tab-home-rise` 16 above the bar, in a
+  `--tab-home-slot` 76px slot · `--tab-max-w` 120 (tablet: each slot at most this, the five centred).
 - **Focus:** `--focus-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-focus)`. The paper gap
   keeps it visible on grass, soil and ink alike.
 
@@ -345,6 +351,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Seed card** (seed-card clarity **B**, built 2026-12-10; replaces the R2 recipe strip) | see "Seed card" under this table | | | | |
 | **Build details** (clear a plot, make a pot; #94 / #40, 2026-12-10, [spec batch](2026-12-10-spec-batch.md) §1) | Each fact once: the head names the thing (🪨 `Rocky plot` / `Room for one more plant`; 🪴 `Herb pot` / `A home for an herb`). **Can start:** only the button, `👷 Clear plot` / `−80 🪙 · 30m` (328×52; the popover is 161px). **Can't:** a **job box** above it (`.job-box`: 10px × `--space-5`, `--radius-md`, `--text-md` 800) with `Costs 80 🪙 · 30m`, warning-soft + 1.5px dashed warning + an 8px coin line when short, plain surface + border when the builder is busy; the disabled button says why (`Need 52 more 🪙` wins over `Builder busy · 12m`). No builder row, no "you have" | | press | ring | the job box + the reason on the button |
 | **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it. Opening (any entry, built 2026-12-10): an instant swap to the open look plus one accent glow the first time the open entry is on screen (§4 "Tutorial", Hive rail entry opening) | | | | |
+| **Tab bar** (D120; < 1200px) | `nav.tabbar` fixed at the bottom, `--tabbar-h` + safe area, surface, `--outline` top edge. Five slots, never scrolling: Well · Hive · **Garden (raised)** · Almanac · Meadow. **Side tab:** `--tab-icon` tinted disc (rail tints) with a hairline, `--text-xs` 800 muted name. **Garden:** a `--tab-home` disc (🌼) with `--outline` + `--lift`, rising `--tab-home-rise` above the bar; the whole 76×80 slot is the target. **Badge:** `--tab-badge-h` accent pip, hairline, `✓ N` or `New` (text only), only for things ready for you (Garden: ready plots while away; Meadow: `New` seedling, else ripe gifts; others: `New` once when opened). **Locked:** the rail's "later" look; still opens to its lock line. **More** (only with a sixth room): `⋯` disc in the Well's slot, opens a `More places` sheet of rail rows. Spec: [phone tabs](2026-12-10-phone-tabs.md#build-spec-d120) | surface-sunken (side tabs) | side: `translateY(--press-depth)`, no lift | `--focus-ring` (on the disc for Garden) | **Current:** side tab = primary-soft sticker (`--outline`, `--radius-lg`, `--lift-sm`), name in text colour; Garden = pressed in (drops `--press-depth`, no lift, primary-soft fill). Both `aria-current="page"`. Away, Garden's disc is accent-soft and raised |
 | **Meadow rail place** (R2 M1; "Meadow" per the neutral-language call) | 🌳 friend-soft icon (was 💛; D50: 💛 now means "keep", so the place reads the same in the rail and its heading `🌳 The meadow`), "Meadow", status "5 of 8 awake" (D78). **Always on the rail** (D56, KC #3 2026-12-09): until the first plant puts down roots it wears the **Rail entry, later** look (dashed icon circle, muted name, "Opens soon") and its panel shows the lock line `🔒 A home for plants you keep, once they've grown roots.` (D68, 2026-12-10; no link, its own gate only, #62). **Rail order is unlock order, the Meadow last** (D67, 2026-12-10; amends D56's second slot, which made the farthest-off place read as next): the phone rail is a 2×2 grid (Well, Hive / Almanac, Meadow) from the first minute; desktop shows Seeds, Well, Hive, Almanac, Meadow. It stays last when it opens. Next step's "🌳 Meadow" is a place link (D40) that opens it, locked or not. Ripe gifts (#39 option A, KC 2026-12-10, built): a 22px ripe-gift chip "🎁 N ready" (`.gift-chip.ripe.place-gifts`) replaces the status line inside the entry, so it never overlaps a neighbour; screen readers hear "N gifts ready". See [2026-12-10-meadow-gift-pip.md](2026-12-10-meadow-gift-pip.md). The panel holds the cups line, the note and the Meadow field (§4 "Meadow field", D81) | | | | |
 | **Seeds rail entry** (desktop ≥1200px only; D47, KC 2026-12-11) | first in the rail; 🌱 on primary-soft (`tint-seeds`, same value as the Almanac's; the icon and name tell them apart), name "Seeds"; the status line is **what a plot tap plants**: `🫜 Radish` / `3 left`, `🫜 Radish` alone (a seed you can pay for: no price, the card beside it has it; D84), `🎃 Pumpkin` / `Need 3 🪙`, `🎃 Pumpkin` / `Well too small`, `🌿 Basil` / `Need a 🪴 pot`, `Pip's 🎃` / `3 left` (line 1 / line 2; details start with a capital, §4a) (full table and screen-reader sentences: [desktop-fit, "Seeds status line"](2026-12-11-desktop-fit.md#seeds-status-line-what-a-plot-tap-plants)). Plant part on line 1, the detail (`.pick-detail`, `display: block`, no break inside) on line 2, **with no leading `· `**: the line break is the separator (#97, 2026-12-09). No locked or build state | as Place rail entry | press | ring | never |
 | **Seeds panel** (desktop ≥1200px; D47) | the place panel with title "🌱 Seeds" and the phone dock's parts in the same order: kind tabs (one row, full width, each tab `flex: 1`, `--text-sm` 800, padding 0 `--space-3`; a 5th kind wraps), packets 66×76 with `--gap-tray` 6px (5 across), then the **seed card**: name left + ↩ Return right on row 1, the ledger full width under them, 38px chips, a 1.5px dashed border-color line above it. No dock sticker frame (the panel is the paper). When the tray is taller than the window, the card **sticks to the window bottom** (`position: sticky; bottom: 0`, `--color-bg` behind it) | packets/tabs as their own rows | | | |
@@ -737,10 +744,10 @@ is Stretch, not a substitute.
 | Honey / Bees (harvest) | 🍯 | "honey" / "to the bees" |
 | Notes | 📖 | "notes" |
 | Go to seed / seeding | 🌾 | "go to seed" / "going to seed" |
-| Almanac (tab) | 📖 | "Almanac" |
-| Yard (tab) | 🏡 | "Yard" |
-| Garden (tab) | 🌱 | "Garden" |
-| Shop (tab) | 🛒 | "Shop" |
+| Almanac (tab and place) | 📖 | "Almanac" |
+| Garden (tab, D120; the raised centre button) | 🌼 (the garden-name tag's flower; 🌱 stays Seeds and seedlings) | "Garden" + its badge ("Garden, 2 ready") |
+| More (tab, only with a sixth room, D120) | ⋯ (text) | "More" |
+| ~~Yard / Shop (tabs)~~ | ~~🏡 / 🛒~~ | retired: Option D's tabs were never built; D120's bar replaces them |
 | Well (place) | 🪣 | "well" |
 | Beds (place) | 🌱 | "beds" |
 | Hive (place) / bees | 🐝 | "hive" |
@@ -872,27 +879,23 @@ All loops stop under `prefers-reduced-motion: reduce`. Nothing flashes more than
 Scenery never animates on its own (no swaying grass) except the ready bob.
 
 ## 7. Layout
-**Phone (< 760px), mobile first; designed at 390×844.** Ground = grass on Garden and Yard; paper on Almanac and Shop.
-1. **Top bar** (sticky, every screen): 4 currency items (water wider, fill line), and the **Builder
-   chip** as a tag hanging from the bar's bottom-right ledge (§4 "Builder chip"; the scene sits 12px
-   lower for it). A research chip, if it comes, needs its own design pass (no room left in the bar).
-2. **Garden screen:** the wooden raised bed, always 4 columns, sits under the top bar; locked
-   land is a fenced meadow with one signpost (the whole sign is a 44px+ link to the Almanac).
-   Herb pots on bed corners. When the field outgrows the screen, the scene scrolls; the dock stays.
-3. **Dock** (fixed, floating sticker card above the tab bar, thumb zone): the seed tray (kind picker +
-   packets; they wrap, never scroll sideways: layout pass L3), then the seed card. The "Harvest to" bar was
-   removed (D24 note, KC 2026-12-09): each ready plot is tapped on its own.
-4. **Tab bar** (fixed): 🌱 Garden · 🏡 Yard · 📖 Almanac · 🛒 Shop.
-5. **Yard tab:** top ~40% is the illustrated scene: places (🪣 Well · 🌱 Beds · 🐝 Hive, more as
-   they're built) on grass with paths. Places are a tablist; the selected place's panel fills
-   the bottom ~55% (status + knob cards), so buttons sit in thumb reach. The scene is the picker:
-   no extra tap compared with segments.
-6. **Almanac tab:** title, chapter art (96px slot) in the top area, then ribbons, then the page
-   (vine + knob cards) anchored to the bottom, in thumb reach.
-7. **Plot sheet:** tap a growing plot (or "Plot details"): paper sheet over the garden.
+**Phone (< 760px), mobile first; designed at 390×844 and 360×740 (D120, 2026-12-10).**
+1. **Top bar** (sticky, every room): 4 currency items (water wider, fill line), the garden-name tag hanging from its left
+   ledge and the **Builder chip** tag from its right ledge (§4 "Builder chip").
+2. **Tab bar** (fixed, bottom; §4 "Tab bar"): 🪣 Well · 🐝 Hive · 🌼 **Garden** (raised, centre) · 📖 Almanac · 🌳 Meadow.
+   Left to right is unlock order (D67) with home in the middle. It never scrolls sideways; a sixth room takes `More` in
+   the Well's slot. Pages pad their bottom by the bar + `--tab-home-rise` + the safe area.
+3. **Garden room:** the wooden raised bed (always 4 columns; locked land a fenced meadow with one signpost; herb pots on
+   bed corners), then the Seeds dock (tray: kind picker + packets that wrap, never scroll sideways; then the seed card).
+   The room scrolls a little if the tray is tall.
+4. **Well / Hive / Almanac / Meadow rooms:** the place panel alone, full width under the top bar. The phone's 2×2 place
+   grid and its status lines are gone (each status is in its room's first lines). The switch is instant and opens at
+   the top; tapping the current tab again scrolls to the top. The last tab is remembered.
+5. **Details popovers** stay anchored at the tile or spot, above the bar, and close on a tab switch. **Toasts and
+   callouts** sit above the bar; the Undo toast stays at its plot, clamped above it.
 
 **Where the slice lives:**
-- **Building knobs:** Yard tab → tap a place → knob cards. Hive flower slots sit above the Hive knobs.
+- **Building knobs:** phone: the place's tab → knob cards (D120); desktop: the rail. Hive flower slots sit above the Hive knobs.
 - **Research knobs:** Almanac → chapter ribbon → vine + knob cards. Results name a real plant of yours.
 - **Go to seed:** a ready plot's own choices → **🌾 Let it go to seed**;
   also shown (disabled until ready) in the plot sheet. Not in "Harvest to".
@@ -924,8 +927,8 @@ popover beside the tile.
 - Kind chips and seed packets **wrap** (no sideways scrolling anywhere).
 - Developer spec (tokens, CSS, behaviour, checklist): [desktop-fit, "For the developer (B)"](2026-12-11-desktop-fit.md#for-the-developer-b).
 
-**Tablet (760–1199px):** phone layout (dock under the bed, no Seeds entry), max content width 600px,
-centred on grass; the Builder chip sits in the top bar after the currencies, as on desktop. Unchanged by B.
+**Tablet (760–1199px):** the phone's rooms and tab bar (D120), content max width 600px, centred on grass; each tab slot
+at most `--tab-max-w` (120px), the five centred. The Builder chip sits in the top bar after the currencies, as on desktop.
 
 ## 8. Tap counts (check-in)
 Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one upgrade.
@@ -939,6 +942,10 @@ Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one
 
 One-off pick or go to seed: 2 taps (plot → choice). Hidden one tap away: plot details, dig up,
 go to seed, shop, other places' knobs, other seed kinds.
+**Phone tab bar (D120):** a room is 1 tap from anywhere (was a 300–700px scroll), and back to the bed is 1 (the raised
+Garden button). Well + Make bigger = 2 · a study = 2 · a Meadow gift = 3 · pollinate = 4 · meet, take and plant a seedling = 5
+(one more than the old scroll layout: the Garden tab). A room inside `More` (future) = 2. Hidden: the rooms' status lines
+(in each room) and the bed while a room is open (the Garden badge stands in).
 **Desktop (B, D47):** the same 8. Replanting the *same* seed after a knob is 0 extra (a plot tap plants the
 pick whatever place is open); changing seed while a place is open is +1 (the Seeds entry). Hidden to get
 there: the tray and seed card while a place is open; the Seeds status line keeps the pick in view.

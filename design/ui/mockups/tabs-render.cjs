@@ -13,11 +13,22 @@ const TABS = {
   B: [['garden', '🌱', 'Seeds'], ['well', '🪣', 'Well'], ['bees', '🐝', 'Hive'], ['research', '📖', 'Almanac'], ['mothers', '🌳', 'Meadow']],
   C: [['well', '🪣', 'Well'], ['bees', '🐝', 'Hive'], ['garden', '🌼', 'Garden'], ['research', '📖', 'Almanac'], ['mothers', '🌳', 'Meadow']],
 };
+// Final (D120): A's rooms, C's raised Garden in the centre. M: the same bar once a sixth room exists (More takes the Well's slot).
+TABS.F = TABS.C;
+TABS.M = [['more', '⋯', 'More'], ...TABS.C.slice(1)];
 const RAIL = { well: 'Well', bees: 'Hive', research: 'Almanac', mothers: 'Meadow' };
 
 // [file, option, preset, current tab, badges {tab: text}, viewport]
 const PHONE = { width: 390, height: 844 }, SMALL = { width: 360, height: 740 }, TABLET = { width: 820, height: 1180 };
 const SHOTS = [
+  ['tabs-final-garden-390', 'F', 'Meadow (mixed)', 'garden', { mothers: '✓ 1' }, PHONE],
+  ['tabs-final-meadow-390', 'F', 'Seedling hatched', 'mothers', { garden: '✓ 2' }, PHONE],
+  ['tabs-final-well-390', 'F', 'Meadow (mixed)', 'well', { garden: '✓ 1', mothers: '✓ 1' }, PHONE],
+  ['tabs-final-early-390', 'F', 'After tutorial', 'garden', {}, PHONE],
+  ['tabs-final-garden-360', 'F', 'Meadow (mixed)', 'garden', { mothers: '✓ 1' }, SMALL],
+  ['tabs-final-meadow-360', 'F', 'Seedling hatched', 'mothers', { garden: '✓ 2' }, SMALL],
+  ['tabs-final-tablet-820', 'F', 'Seedling hatched', 'mothers', { garden: '✓ 2' }, TABLET],
+  ['tabs-final-more-390', 'M', 'Meadow (mixed)', 'more', { mothers: '✓ 1' }, PHONE],
   ['tabs-a-garden-390', 'A', 'Meadow (mixed)', 'garden', { mothers: '✓ 1' }, PHONE],
   ['tabs-a-meadow-390', 'A', 'Seedling hatched', 'mothers', { garden: '✓ 2' }, PHONE],
   ['tabs-a-well-390', 'A', 'Meadow (mixed)', 'well', { garden: '✓ 1', mothers: '✓ 1' }, PHONE],
@@ -43,7 +54,7 @@ const SHOTS = [
     await p.click('[data-action$="-confirm"]');
     await p.waitForTimeout(500);
     await p.click('[data-action="dev-toggle"]');
-    if (current !== 'garden') await p.locator('.rail button.place', { hasText: RAIL[current] }).first().click();
+    if (RAIL[current]) await p.locator('.rail button.place', { hasText: RAIL[current] }).first().click();
     await p.evaluate(() => { document.querySelector('.toast-viewport')?.remove(); document.querySelector('.dev')?.remove(); });
     await p.mouse.move(1, 1);
     await p.addStyleTag({ content: CSS });
@@ -51,17 +62,24 @@ const SHOTS = [
     const later = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.rail .place')]
       .map((el) => [el.querySelector('.place-name')?.textContent, el.classList.contains('later')])));
     await p.evaluate(({ opt, current, badges, tabs, later, RAIL }) => {
-      document.body.classList.add(`opt${opt}`, current === 'garden' ? (opt === 'B' ? 'on-seeds' : 'on-garden') : 'on-place');
+      document.body.classList.add(`opt${opt === 'M' ? 'F' : opt}`, current === 'garden' || current === 'more' ? (opt === 'B' ? 'on-seeds' : 'on-garden') : 'on-place');
       const bar = document.createElement('nav');
       bar.className = 'tabbar';
       bar.setAttribute('aria-label', 'Places');
       bar.innerHTML = tabs.map(([id, emoji, name]) => {
-        const cls = ['tab', opt === 'C' && id === 'garden' ? 'home' : '', later[RAIL[id]] ? 'later' : ''].join(' ');
+        const cls = ['tab', 'CFM'.includes(opt) && id === 'garden' ? 'home' : '', id === 'more' ? 'more' : '', later[RAIL[id]] ? 'later' : ''].join(' ');
         const badge = badges[id] ? `<span class="tab-badge">${badges[id]}</span>` : '';
         const cur = id === current ? ' aria-current="page"' : '';
         return `<button class="${cls}"${cur}><span class="tab-icon tint-${id}" aria-hidden="true">${emoji}</span>${name}${badge}</button>`;
       }).join('');
       document.body.appendChild(bar);
+      if (opt === 'M') {
+        // A made-up sixth room for the mock: [PLACEHOLDER: no sixth room is planned yet].
+        const row = (emoji, tint, name, status) => `<button class="place"><span class="place-icon ${tint}" aria-hidden="true">${emoji}</span><span class="place-name">${name}</span><span class="place-status">${status}</span></button>`;
+        document.body.insertAdjacentHTML('beforeend', `<div class="more-scrim"></div><section class="more-sheet" aria-label="More places"><h2>More places</h2>`
+          + row('🪣', 'tint-well', 'Well', '80/160') + row('🧺', 'tint-bees', 'Market', 'Opens soon') + '</section>');
+        document.querySelector('.more-sheet .place:last-child').classList.add('later');
+      }
       if (opt === 'C' && current !== 'garden') {
         const g = document.createElement('span'); g.className = 'sheet-grip';
         document.querySelector('aside.places').prepend(g);

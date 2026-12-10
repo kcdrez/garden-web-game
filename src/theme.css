@@ -172,6 +172,14 @@
   --garden-name-w: 300px;   /* 760px+: the garden name's slot in the top bar, the same while renaming (#58 R1, D98) */
   --field-ok: 32px;         /* the ✓ disc inside a rename field's right edge (44px hit area; D98) */
   --gap-tray-row: 14px;     /* between rows of seed packets: room for the 💛 mark's overhang (#137) */
+  /* Phone and tablet tab bar (D120, #180; design/ui/2026-12-10-phone-tabs.md). Desktop (1200px+) keeps the rail. */
+  --tabbar-h: 64px;         /* the bar, without the iPhone safe area (env(safe-area-inset-bottom) is added under it) */
+  --tab-icon: 36px; --tab-icon-glyph: 22px; /* a room's tinted icon disc */
+  --tab-badge-h: 20px;      /* the ✓ N / New pip on a tab */
+  --tab-home: 60px; --tab-home-glyph: 32px; /* the raised Garden button in the centre slot */
+  --tab-home-rise: 16px;    /* how far the Garden disc rises above the bar's top edge (pages pad for it) */
+  --tab-home-slot: 76px;    /* the centre slot's width on phones */
+  --tab-max-w: 120px;       /* tablet: a slot's width, the five centred */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;
