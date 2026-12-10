@@ -42,12 +42,14 @@ function seedPart(def: PlantDef, owned: number): { sticker: Sticker; words: stri
   return { sticker: { kind: 'cost', icon: '🪙', lead: `${MINUS}${def.seedPrice}` }, words: `costs ${plural(def.seedPrice, 'coin')}` };
 }
 
-/** Its water; dashed warning when the well is short (`· have 8`) or too small (`· well 8`). */
+/** Its water; dashed warning when you're short, plus `· well too small` when the well can't hold it. */
 function waterPart(def: PlantDef, have: number, capacity: number): { sticker: Sticker; words: string } {
   const cost = def.waterCost;
   const base = { icon: '💧', lead: `${MINUS}${cost}` };
-  if (cost > capacity) return { sticker: { ...base, kind: 'short', text: `· well ${capacity}` }, words: `${cost} water; your well holds ${capacity}` };
-  if (cost > have) return { sticker: { ...base, kind: 'short', text: `· have ${have}` }, words: `${cost} water; you have ${have}` };
+  // Short: the dashed chip alone (the water pill shows what you have; KC 2026-12-10). A well too
+  // small for the plant gets words, because waiting won't fix it.
+  if (cost > capacity) return { sticker: { ...base, kind: 'short', text: '· well too small' }, words: `${cost} water; your well holds ${capacity}` };
+  if (cost > have) return { sticker: { ...base, kind: 'short' }, words: `${cost} water; you have ${have}` };
   return { sticker: { ...base, kind: 'cost' }, words: `${cost} water` };
 }
 
