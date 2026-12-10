@@ -98,3 +98,16 @@ export function withMothers(n: number, extra: (i: number) => Partial<Mother> = (
 
 /** Each mother's state as of `at`, in one string (`drinking napping …`). */
 export const states = (s: GameState, at: number) => motherStatesAt(s, at).join(' ');
+
+// Test 2: pairing and the hatch
+
+export const PINK_RADISH = { hue: 330, saturation: 70, brightness: 60 };
+export const YELLOW_PUMPKIN = { hue: 48, saturation: 80, brightness: 85 };
+/** Pairing at test pace: one gift's length (12 h ÷ 720). */
+export const PAIRING_MS = 60_000;
+
+/** `n` awake rooted plants (5 seats at the starting well): even indexes pink radishes, odd yellow pumpkins; plenty of water. */
+export function withPairs(n = 5): GameState {
+  const s = withMothers(n, (i) => (i % 2 ? { plant: 'pumpkin', colour: YELLOW_PUMPKIN } : { colour: PINK_RADISH }));
+  return { ...s, water: { amount: 150, updatedAt: T0 } };
+}

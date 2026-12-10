@@ -36,10 +36,11 @@ export function friendVoice(plot: Pick<Plot, 'plant'>, friend: Friend, now: numb
   return latest([{ moment: said.line, at: said.at }, ...[grown, ready].filter((e) => e.at <= now)]);
 }
 
-/** A rooted plant's line: napping while they nap (since their gift paused), else putting down roots. */
+/** A rooted plant's line: napping while they nap (since their gift paused), else putting down roots or their pairing's latest. */
 export function motherVoice(mother: Mother, state: MotherState): VoiceEvent {
   if (state === 'napping') return { moment: 'napping', at: mother.pausedAt ?? mother.graduatedAt };
-  return { moment: 'roots', at: mother.graduatedAt };
+  const roots: VoiceEvent = { moment: 'roots', at: mother.graduatedAt };
+  return mother.said ? latest([roots, { moment: mother.said.line, at: mother.said.at }]) : roots;
 }
 
 /** Is this line new to the player (said after the newest one they've seen)? */

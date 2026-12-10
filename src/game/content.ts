@@ -18,12 +18,16 @@ export type PlantId =
   | 'corn' | 'waterLily' | 'broccoli' | 'eggplant' | 'potato' | 'nightJasmine' | 'garlic'
   | 'sweetPotato' | 'giantPumpkin'
   | 'strawberry' | 'blueberry' | 'grapes' | 'cherry' | 'apple' | 'lemon'
-  | 'basil' | 'chives' | 'mint';
+  | 'basil' | 'chives' | 'mint'
+  | 'hybrid';
 
 export type PlantKind = 'veggie' | 'flower' | 'fruit' | 'herb';
 
-/** What unlocks a seed: free from the start, an Almanac level, or a later Almanac level ('almanac', not built yet). */
-export type Unlock = 'start' | ResearchId | 'almanac';
+/**
+ * What unlocks a seed: free from the start, an Almanac level, a later Almanac level ('almanac', not built yet),
+ * or only a pairing in the Meadow ('pairing': never in the shop, test 2).
+ */
+export type Unlock = 'start' | ResearchId | 'almanac' | 'pairing';
 
 export interface PlantDef {
   id: PlantId;
@@ -152,6 +156,8 @@ function herb(id: PlantId, name: string, emoji: string, d: { growMs: number; reg
   return { id, name, emoji, kind: 'herb', unlock, growMs: d.growMs, regrowMs: d.regrowMs, waterCost: d.water, seedPrice: d.seed, sellPrice: d.sells, helps: d.helps };
 }
 
+const PUMPKIN = crop('pumpkin', 'Pumpkin', '🎃', 5 * MINUTE, 'normal');
+
 // Listed in rough unlock order. All placeholders (design/plants.md).
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
@@ -168,7 +174,7 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   // hive 45s → 20s: the stay-and-watch flower (3 🍯/min while you wait vs sunflower's 2) [PLACEHOLDER: test 1, KC 2026-12-10].
   clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 20 * SECOND }, 'bees1'),
   lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'bees1'),
-  pumpkin: crop('pumpkin', 'Pumpkin', '🎃', 5 * MINUTE, 'normal'),
+  pumpkin: PUMPKIN,
   beans: crop('beans', 'Beans', '🫘', 2 * MINUTE, 'thirsty', 'almanac'),
   marigold: flower('marigold', 'Marigold', '🌼', { growMs: 5 * MINUTE, water: 4, sells: 30, seed: 8, honey: 4, hiveMs: 5 * MINUTE }, 'almanac'),
   tomato: crop('tomato', 'Tomato', '🍅', 15 * MINUTE, 'normal', 'almanac'),
@@ -203,6 +209,9 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbs1'),
   chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbs2'),
   mint: herb('mint', 'Mint', '🍃', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { honey: 1.5 } }, 'herbs3'),
+  // Test 2: a radish × pumpkin pairing's seedling grows into this, sideways, not better: a pumpkin's value in a
+  // minute, for twice a pumpkin's water. Never in the shop. [PLACEHOLDER: name, emoji and numbers (plan, Step 8 §4, §7)]
+  hybrid: crop('hybrid', 'Hybrid', '🫚', 1 * MINUTE, 'normal', 'pairing', { sells: PUMPKIN.sellPrice, water: 2 * PUMPKIN.waterCost }),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -528,7 +537,7 @@ export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
  * UI adds them). [PLACEHOLDER: the game designer's V2 script, the 13 essential lines plus the
  * softer napping line (KC, 2026-12-11)]
  */
-export type VoiceLineId = 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping';
+export type VoiceLineId = 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched';
 export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!' },
   intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! I mostly bring coins and honey.' },
@@ -538,6 +547,9 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   ready: { generous: 'I think I’m ready.', eager: 'I think I’m ready.' },
   roots: { generous: 'So much room. Thank you for all of it.', eager: 'Look at all this space! Roots, go!' },
   napping: { generous: 'A nap in the sun. Your gift is safe with me.', eager: 'A nap in the sun. Your gift is safe with me.' },
+  // Test 2's pairing and hatch (plan Step 8 §3). [PLACEHOLDER: the developer's stand-in until the game designer writes them]
+  paired: { generous: 'Let’s make something together.', eager: 'Ooh, a seed! I can’t wait to see it!' },
+  hatched: { generous: 'Look what we made. Be gentle with them.', eager: 'It opened! Look, look!' },
 };
 
 /**
@@ -571,8 +583,8 @@ export const PETAL_IDS = Object.keys(PETALS) as PetalId[];
 export const CARE = { enabled: false };
 
 export const FRIENDS = {
-  /** Kinds that can be asked to stay (test 1). */
-  kinds: ['radish', 'pumpkin'] as PlantId[],
+  /** Kinds that can be asked to stay (test 1; test 2 adds the hybrid, D105). */
+  kinds: ['radish', 'pumpkin', 'hybrid'] as PlantId[],
   /** [PLACEHOLDER: 12 h of design time; paced by BPLUS_PACE.gifts] */
   giftMs: 12 * HOUR,
   /** [PLACEHOLDER: 7 portions, + PETALS[…].portions per filled petal (round 14b, V5b: `7 + ½ per petal`)] */
@@ -586,11 +598,12 @@ export const FRIENDS = {
   /**
    * Design time from asking her to stay until she's Grown, and until "I think I'm ready" (step 4).
    * Paced by BPLUS_PACE.friendStages and stored on her when she stays.
-   * [PLACEHOLDER: radish ~2⅓ d → 7 d, pumpkin 7 d → 21 d (plan §4)]
+   * [PLACEHOLDER: radish ~2⅓ d → 7 d, pumpkin 7 d → 21 d (plan §4); the hybrid a radish's (plan Step 8 §7, D105)]
    */
   stages: {
     radish: { grownMs: 56 * HOUR, readyMs: 7 * 24 * HOUR },
     pumpkin: { grownMs: 7 * 24 * HOUR, readyMs: 21 * 24 * HOUR },
+    hybrid: { grownMs: 56 * HOUR, readyMs: 7 * 24 * HOUR },
   } as Partial<Record<PlantId, { grownMs: number; readyMs: number }>>,
   /**
    * Suggested names (the player names each friend; one of these is prefilled). Object, food and
@@ -635,4 +648,25 @@ export const LINE_SEEDS = {
    * leaves the colour band. [PLACEHOLDER: brightness 25–90 is the plan's band; saturation 0–100]
    */
   bounds: { saturation: [0, 100] as [number, number], brightness: [25, 90] as [number, number] },
+};
+
+/**
+ * Test 2: two awake rooted plants pair; the Meadow's clearing holds their seed; when it opens, a seedling stands
+ * there (plan 2026-12-09, Step 8 refresh; D104). All [PLACEHOLDER: plan Step 8 §7, test pace].
+ */
+export const PAIRING = {
+  /** Kinds that can pair (a rooted hybrid can't: level 2 is out of test 2). */
+  kinds: ['radish', 'pumpkin'] as PlantId[],
+  /** One gift's length of design time; paced by BPLUS_PACE.pairing (÷720: 1 min). */
+  ms: 12 * HOUR,
+  /** What a radish × pumpkin makes; a same-kind pair makes its own kind. */
+  hybrid: 'hybrid' as PlantId,
+  /** Seedlings waiting in the seed tray; past this one waits in the clearing. */
+  trayCap: 3,
+  /** The blend: hue the parents' midpoint ± this many degrees, saturation and brightness their average ± these. */
+  blend: { hue: 4, saturation: 3, brightness: 3 },
+  /** "A bit of both": its colour is within this ΔE of being as near one parent as the other. */
+  bothWithin: 3,
+  /** 1 in this many seedlings gets any personality; the rest take one parent's, 50/50. */
+  anyPersonalityOneIn: 5,
 };

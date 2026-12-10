@@ -28,17 +28,19 @@ export const mothersShare = (batch: WellBatch) => (1 - MOTHERS.plantingShare) * 
 export const upkeepOf = (m: Mother) => m.upkeep ?? MOTHERS.upkeepPerHour;
 /** Her place in the seat line: lower drinks first; by default the oldest graduate. */
 export const seatOf = (m: Mother) => m.seat ?? m.graduatedAt;
+/** Who comes first in the seat line: a pairing plant (test 2: they keep their cups), then by seat. */
+const lineOrder = (x: Mother, y: Mother) => Number(!x.pairing) - Number(!y.pairing) || seatOf(x) - seatOf(y);
 /** How many mothers at this upkeep fit in the mothers' share. */
 export const seatsFor = (batch: WellBatch, upkeep: number) => Math.floor(mothersShare(batch) / upkeep + EPS);
 
 /**
  * Who drinks: awake mothers in seat order while their upkeep fits the mothers' share. The line
  * stops at the first who doesn't fit, so the newest nap first and wake on their own when a seat
- * frees. (Pairing, test 2: a mother pairing must never auto-nap; she'd go first in this line.)
+ * frees. A pairing plant goes first in this line, so they never auto-nap (test 2).
  */
 export function motherStates(mothers: Mother[], batch: WellBatch): MotherState[] {
   const states: MotherState[] = mothers.map((m) => (m.resting ? 'resting' : 'napping'));
-  const line = mothers.flatMap((m, i) => (m.resting ? [] : [i])).sort((a, b) => seatOf(mothers[a]) - seatOf(mothers[b]) || a - b);
+  const line = mothers.flatMap((m, i) => (m.resting ? [] : [i])).sort((a, b) => lineOrder(mothers[a], mothers[b]) || a - b);
   const share = mothersShare(batch);
   let used = 0;
   for (const i of line) {
@@ -63,15 +65,15 @@ export function plantingBatch(batch: WellBatch, mothers: Mother[] = []): WellBat
 }
 
 /**
- * Pause or resume gifts to match who drinks, as of `at`: a mother who stopped drinking pauses
- * (`pausedAt`); one who drinks again resumes, her gift's start moved on by the pause. Returns the
- * same array if nothing changed.
+ * Pause or resume gifts to match who drinks, as of `at`: a mother who stopped drinking (or is
+ * pairing: both skip a gift, test 2) pauses (`pausedAt`); one who drinks again resumes, her gift's
+ * start moved on by the pause. Returns the same array if nothing changed.
  */
 export function syncPauses(mothers: Mother[], batch: WellBatch, at: number): Mother[] {
   const states = motherStates(mothers, batch);
   let changed = false;
   const next = mothers.map((m, i) => {
-    const drinks = states[i] === 'drinking';
+    const drinks = states[i] === 'drinking' && !m.pairing;
     if (drinks && m.pausedAt !== undefined) {
       changed = true;
       const { pausedAt, ...rest } = m;
@@ -86,5 +88,5 @@ export function syncPauses(mothers: Mother[], batch: WellBatch, at: number): Mot
   return changed ? next : mothers;
 }
 
-/** The time her gift has reached: `now` while she drinks, frozen at the pause otherwise. */
+/** The time her gift has reached: `now` while she drinks, frozen at the pause otherwise (napping, resting, pairing). */
 export const giftClock = (m: Mother, now: number) => (m.pausedAt === undefined ? now : Math.min(now, m.pausedAt));

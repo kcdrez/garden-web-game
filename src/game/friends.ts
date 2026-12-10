@@ -11,6 +11,7 @@ import {
   type PlantId,
 } from './content';
 import type { Rng } from './colour';
+import { plotPersonality } from './lineBonus';
 import { pacedMs } from './pace';
 import { newGift, takeGift, type Gift } from './gifts';
 import type { Plot } from './growth';
@@ -85,9 +86,9 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay' };
   const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);
   if (!name) return { ok: false, error: 'They need a name' };
-  // A line crop keeps her mother's personality (step 6); the draw still happens, so the rolls after it don't move.
+  // A line or seedling crop keeps its personality (step 6, test 2); the draw still happens, so the rolls after it don't move.
   const rolled: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
-  const personality = plot.line?.personality ?? rolled;
+  const personality = plotPersonality(plot) ?? rolled;
   const stages = designStages(plot.plant);
   const friend: Friend = {
     name, personality, since: now, gift: newGift(now, pace, rng),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GARDEN, PLANT_COLOURS, SOIL_CLEARANCE, type ColourRange, type PlantId } from './content';
-import { rollColour, wrapHue, type Rng } from './colour';
+import { blendColour, clearOfSoil, midHue, rollColour, wrapHue, type Rng } from './colour';
 import { colourDistance, hexToRgb, plantRgb } from './colourDistance';
 import { newGame, type GameState } from './state';
 import { T0, ok, withSeed } from './testing';
@@ -124,5 +124,44 @@ describe('planting stores the colour on the plot', () => {
     const s0: GameState = { ...newGame(T0), coins: 10_000 };
     const s = ok(buyAndPlant(s0, P, 'carrot', T0, LOW));
     expect(s.plots[P]!.colour).toBeUndefined();
+  });
+});
+
+describe('blendColour (test 2: a pair\'s seedling)', () => {
+  const MID = fixed(0.5); // 0.5 is no shift: −4 + floor(0.5 × 9) = 0
+  const a = { hue: 350, saturation: 70, brightness: 60 };
+  const b = { hue: 30, saturation: 80, brightness: 80 };
+
+  it('takes the hue midpoint the short way round, and the average saturation and brightness', () => {
+    expect(blendColour(a, b, MID)).toEqual({ hue: 10, saturation: 75, brightness: 70 });
+    expect(blendColour(b, a, MID).hue).toBe(10);
+    expect(midHue(100, 140, MID)).toBe(120);
+  });
+
+  it('shifts each part by up to ± 4° hue and ± 3 saturation and brightness', () => {
+    expect(blendColour(a, b, LOW)).toEqual({ hue: 6, saturation: 72, brightness: 67 });
+    expect(blendColour(a, b, HIGH)).toEqual({ hue: 14, saturation: 78, brightness: 73 });
+  });
+
+  it('goes either way round for opposite hues, 50/50', () => {
+    expect(midHue(0, 180, fixed(0.2))).toBe(90);
+    expect(midHue(0, 180, fixed(0.7))).toBe(-90);
+    expect(blendColour({ ...a, hue: 0 }, { ...b, hue: 180 }, fixed(0.7)).hue).toBe(wrapHue(-90 + 2)); // 0.7 → +2°
+  });
+
+  it('stays inside the brightness band', () => {
+    const bright = { hue: 40, saturation: 60, brightness: 90 };
+    expect(blendColour(bright, bright, HIGH).brightness).toBe(90);
+  });
+
+  it('raises a colour that lands on the soil until it clears ΔE 15', () => {
+    const soilish = { hue: 25, saturation: 62, brightness: 48 }; // the soil itself
+    const soil = hexToRgb(SOIL_CLEARANCE.soil);
+    expect(colourDistance(plantRgb(soilish), soil)).toBeLessThan(SOIL_CLEARANCE.minDeltaE);
+    const blended = blendColour(soilish, soilish, MID);
+    expect(blended.brightness).toBeGreaterThan(48);
+    expect(colourDistance(plantRgb(blended), soil)).toBeGreaterThanOrEqual(SOIL_CLEARANCE.minDeltaE);
+    const clear = { hue: 345, saturation: 70, brightness: 70 };
+    expect(clearOfSoil(clear)).toBe(clear); // already clear: unchanged
   });
 });

@@ -1,0 +1,99 @@
+// Test 2's pairing (plan 2026-12-09, Step 8 refresh; D104): two awake rooted plants pair, the Meadow's clearing
+// holds their seed, and when the pairing ends it has opened into a seedling. Both skip a gift: their gift clocks
+// stop while they pair (a ripe gift stays ripe and takeable). One pairing at a time. Pure rules: `now`, the B+
+// `pace` and the `rng` come in as arguments; the seedling is rolled when the pairing starts and stored, so
+// `settle` (which has no rng) can open it at the stored end time.
+
+import { PAIRING, PLANTS, type BPlusPace, type PlantId } from './content';
+import type { Rng } from './colour';
+import { rollSeedling, type Seedling } from './hatch';
+import { changeMothers, syncMothers, type Mother } from './mothers';
+import { pacedMs } from './pace';
+import type { GameState, Result } from './state';
+import { settle } from './settle';
+import { motherStatesAt } from './wellMothers';
+
+/** The Meadow's clearing: a pair's closed seed until its time is up, then their seedling, waiting to be taken. */
+export type Clearing =
+  | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling }
+  | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true };
+
+/** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
+export const canPairKind = (plant: PlantId): boolean => PAIRING.kinds.includes(plant);
+
+/** Does this rooted plant's details offer 🌸 Pair at all? Not while they pair, and never for a hybrid. */
+export function offersPair(s: GameState, index: number): boolean {
+  const m = s.mothers?.[index];
+  return !!m && !m.pairing && canPairKind(m.plant);
+}
+
+/** The awake rooted plants `index` could pair with now (any pairing kind, the same one too). */
+export function pairPartners(state: GameState, index: number, now: number): number[] {
+  const s = settle(state, now);
+  const states = motherStatesAt(s, now);
+  return (s.mothers ?? []).flatMap((m, i) => (i !== index && states[i] === 'drinking' && canPairKind(m.plant) ? [i] : []));
+}
+
+/** Why `index` can't start a pairing now, or null: the clearing busy, them not awake, or no one awake to pair with. */
+export function pairBlock(state: GameState, index: number, now: number): string | null {
+  const s = settle(state, now);
+  const m = s.mothers?.[index];
+  if (!m) return 'No one there';
+  if (m.pairing) return `${m.name} is pairing`;
+  if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't pair yet`;
+  if (s.clearing) return 'The clearing is busy';
+  if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
+  return pairPartners(s, index, now).length ? null : 'No one awake to pair with';
+}
+
+/** A parent as the pairing starts: pairing, and saying so. */
+const startsPairing = (m: Mother, at: number): Mother => ({ ...m, pairing: true, said: { line: 'paired', at } });
+
+/** A parent as the pairing ends: no longer pairing, and their seed has hatched. */
+function endsPairing(m: Mother, at: number): Mother {
+  const { pairing: _, ...rest } = m;
+  return { ...rest, said: { line: 'hatched', at } };
+}
+
+/** A copy of the mothers with both parents changed by `change`. */
+const withParents = (mothers: Mother[], parents: number[], change: (m: Mother) => Mother): Mother[] =>
+  mothers.map((m, i) => (parents.includes(i) ? change(m) : m));
+
+/**
+ * Pair `index` with `partner`: their seedling is rolled now, the clearing holds the seed for one gift's
+ * (paced) time, and both their gifts pause from now.
+ */
+export function startPairing(state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
+  const s = settle(state, now);
+  const block = pairBlock(s, index, now);
+  if (block) return { ok: false, error: block };
+  if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${s.mothers![index].name} can't pair with them now` };
+  const parents: [number, number] = [index, partner];
+  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: pacedMs(PAIRING.ms, pace, 'pairing'), seedling: rollSeedling(s.mothers!, parents, rng) };
+  const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
+  return { ok: true, state: changeMothers({ ...s, clearing }, now, mothers) };
+}
+
+/** When the pairing in the clearing ends, or null if there's none. */
+export const pairingEndsAt = (s: GameState): number | null =>
+  s.clearing?.stage === 'pairing' ? s.clearing.startedAt + s.clearing.ms : null;
+
+/**
+ * For `settle`: the pairing ends at its stored time. Both gifts resume from then and the seed has opened: the
+ * seedling stands in the clearing, new until seen. The same object if nothing changed.
+ */
+export function closePairing(s: GameState, now: number): GameState {
+  const end = pairingEndsAt(s);
+  if (end === null || now < end) return s;
+  const { seedling } = s.clearing!;
+  const mothers = withParents(s.mothers!, seedling.parents, (m) => endsPairing(m, end));
+  return syncMothers({ ...s, mothers, clearing: { stage: 'hatched', hatchedAt: end, seedling } }, end);
+}
+
+/** Who `index` is pairing with, and the time left, or null when they aren't pairing. */
+export function pairingOf(s: GameState, index: number, now: number): { partner: number; remainingMs: number } | null {
+  const end = pairingEndsAt(s);
+  const parents = s.clearing?.seedling.parents;
+  if (end === null || !parents?.includes(index)) return null;
+  return { partner: parents[0] === index ? parents[1] : parents[0], remainingMs: Math.max(0, end - now) };
+}

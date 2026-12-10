@@ -40,6 +40,10 @@ export interface Mother {
   seeds?: number;
   /** When the newest line the player has seen was said (D50, see voice.ts). Missing: none seen in the meadow. */
   heard?: number;
+  /** Test 2: pairing in the clearing (see pairing.ts). They stay awake, first in the seat line, and their gift pauses. */
+  pairing?: true;
+  /** Test 2: their latest line from a pairing (paired, or their seed hatched), and when. Missing: none. */
+  said?: { line: 'paired' | 'hatched'; at: number };
 }
 
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */

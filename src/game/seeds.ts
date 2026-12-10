@@ -11,13 +11,14 @@ import { HELD_BY_TUTORIAL, tutorialHoldsSeed } from './tutorial';
 export function seedUnlocked(s: GameState, id: PlantId): boolean {
   const u = PLANTS[id].unlock;
   if (u === 'start') return !tutorialHoldsSeed(s, id);
-  return u !== 'almanac' && hasResearched(s, u);
+  return u !== 'almanac' && u !== 'pairing' && hasResearched(s, u);
 }
 
-/** Why this seed can't be bought yet: held by the tutorial, a later chapter, or research to do. */
+/** Why this seed can't be bought yet: held by the tutorial, a later chapter, research to do, or only a pairing makes it. */
 function lockedSeedError(id: PlantId): string {
   const { unlock } = PLANTS[id];
   if (unlock === 'start') return HELD_BY_TUTORIAL;
+  if (unlock === 'pairing') return 'Only a pairing in the Meadow makes this one';
   return unlock === 'almanac' ? 'Coming in a later Almanac chapter' : `Study ${researchName(unlock as ResearchId)} first`;
 }
 

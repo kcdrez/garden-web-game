@@ -7,7 +7,9 @@ import { CORNERS } from './corners';
 import type { Plot } from './growth';
 import type { HarvestChoice } from './harvestChoices';
 import type { HiveState } from './hive';
+import type { Seedling } from './hatch';
 import type { Mother } from './mothers';
+import type { Clearing } from './pairing';
 import type { Watering } from './petals';
 import type { PlotBuild } from './plotUnlocks';
 import type { PotBuild } from './potBuilds';
@@ -16,7 +18,7 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 22;
+  version: 23;
   /** The player's name for their garden (the header; neighbors later). */
   gardenName: string;
   coins: number;
@@ -52,6 +54,10 @@ export interface GameState {
   mothers?: Mother[];
   /** P2 (D50): whether watering has opened, and been used. Missing means not open yet. */
   watering?: Watering;
+  /** Test 2: the Meadow's clearing: a pair's seed, then their seedling until it's taken; null when empty. */
+  clearing: Clearing | null;
+  /** Test 2: pairs' seedlings in the seed tray, in the order they were taken. */
+  seedlings: Seedling[];
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -64,7 +70,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 22,
+    version: 23,
     gardenName: GARDEN.defaultName,
     coins: START.coins,
     honey: 0,
@@ -84,5 +90,7 @@ export function newGame(now: number): GameState {
     potBuild: null,
     seedsSeen: [],
     choicesSeen: ['sell'],
+    clearing: null,
+    seedlings: [],
   };
 }

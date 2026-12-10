@@ -1,5 +1,5 @@
-// B+ line crops (plan 2026-12-09, step 6): a crop grown from a mother's line seed carries her
-// personality, and her personality's bonus applies to it (PERSONALITIES[…].bonus).
+// B+ line crops (plan 2026-12-09, step 6): a crop grown from a mother's line seed (or, test 2, a pair's
+// seedling) carries a personality, and its bonus applies to it (PERSONALITIES[…].bonus).
 // Pure rules: no time, no randomness.
 
 import { PERSONALITIES, PLANTS, type PersonalityId, type PlantId } from './content';
@@ -9,6 +9,10 @@ export interface PlotLine {
   mother: number;
   personality: PersonalityId;
 }
+
+/** A crop's personality, if it has one: from her line, or from its seedling (test 2). */
+export const plotPersonality = (plot: { line?: PlotLine; hatch?: { personality: PersonalityId } }): PersonalityId | undefined =>
+  plot.line?.personality ?? plot.hatch?.personality;
 
 /** This kind's grow time for a crop of this personality's line (Eager: ×0.85), or plain without one. */
 export function lineGrowMs(plant: PlantId, personality?: PersonalityId): number {

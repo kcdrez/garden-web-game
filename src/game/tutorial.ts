@@ -10,7 +10,7 @@ import { rebaseWater, tankBatch, waterFor } from './well';
 export const HELD_BY_TUTORIAL = `Opens when your first ${PLANTS[TUTORIAL.endsWith].emoji} ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in`;
 
 /** Is the tutorial over: the first pumpkin harvested, or (an older save) a Hive built or being built? */
-export const tutorialDone = (s: GameState): boolean =>
+export const tutorialDone = (s: Pick<GameState, 'harvested' | 'hive'>): boolean =>
   s.harvested[TUTORIAL.endsWith] > 0 || s.hive.built || s.hive.buildStartedAt !== null;
 
 /** Is this seed held until the tutorial ends (D62: only its three seeds are open during it)? */

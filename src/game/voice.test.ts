@@ -91,9 +91,10 @@ describe('which bubbles show', () => {
 });
 
 describe('the words', () => {
-  it('has every line for every personality (13 essential + napping)', () => {
+  it('has every line for every personality (13 essential + napping + test 2\'s paired and hatched)', () => {
     for (const lines of Object.values(VOICE)) for (const p of PERSONALITY_IDS) expect(lines[p]).toBeTruthy();
-    const distinct = new Set(Object.entries(VOICE).filter(([id]) => id !== 'napping').flatMap(([, l]) => Object.values(l)));
+    const pairing = ['napping', 'paired', 'hatched'];
+    const distinct = new Set(Object.entries(VOICE).filter(([id]) => !pairing.includes(id)).flatMap(([, l]) => Object.values(l)));
     expect(distinct.size).toBe(13);
   });
 

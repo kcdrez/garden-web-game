@@ -5,7 +5,7 @@ import { PLANTS, type PlantId } from './content';
 import type { Plot } from './growth';
 import { pourIfWater } from './fruitDrink';
 import { honeyAt } from './herbs';
-import { lineSellPrice } from './lineBonus';
+import { lineSellPrice, plotPersonality } from './lineBonus';
 import { queueFlower } from './hive';
 import { tileStatus } from './plots';
 import { notesOpen, NOTES_LOCKED } from './research';
@@ -82,4 +82,4 @@ export function harvestValue(plantId: PlantId): number {
 }
 
 /** Coins this plot's harvest sells for: a line crop gets her personality's bonus (Generous). */
-export const plotSellValue = (plot: Plot): number => lineSellPrice(plot.plant, plot.line?.personality);
+export const plotSellValue = (plot: Plot): number => lineSellPrice(plot.plant, plotPersonality(plot));

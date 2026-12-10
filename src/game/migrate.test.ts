@@ -2,12 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { migrateSave } from './migrate';
 import { nextPot } from './potBuilds';
 import { newGame, type GameState } from './state';
-import { T0, herbal, pastTutorial } from './testing';
+import { T0, herbal, pastTutorial, withPairs } from './testing';
 import { tutorialDone } from './tutorial';
 
-/** A v21 save: today's shape without the tutorial's fields (gift seeds, the hive's `unlocked`). */
+/** A v22 save: today's shape without test 2's clearing and seedlings, and no hybrid in the counts. */
+function v22(s: GameState) {
+  const { clearing: _c, seedlings: _s, seeds: { hybrid: _h, ...seeds }, harvested: { hybrid: _hh, ...harvested }, ...rest } = s;
+  return { ...rest, seeds, harvested, version: 22 };
+}
+
+/** A v21 save: v22 without the tutorial's fields (gift seeds, the hive's `unlocked`). */
 function v21(s: GameState) {
-  const { giftSeeds: _g, hive: { unlocked: _u, ...hive }, ...rest } = s;
+  const { giftSeeds: _g, hive: { unlocked: _u, ...hive }, ...rest } = v22(s);
   return { ...rest, hive, version: 21 };
 }
 
@@ -30,7 +36,7 @@ describe('save migration', () => {
     pots[6] = { herb: null };
     pots[7] = { herb: { plant: 'basil', plantedAt: T0 } };
     const s = migrateSave(v20({ ...herbal(), pots }))!;
-    expect(s).toMatchObject({ version: 22, loosePots: 0, potBuild: null });
+    expect(s).toMatchObject({ version: 23, loosePots: 0, potBuild: null });
     expect(nextPot(s)).toEqual({ cost: 300, buildMs: 15 * 60_000 });
   });
 
@@ -44,7 +50,7 @@ describe('save migration v21 → v22 (the tutorial, D61–D65)', () => {
   it('a save past the first pumpkin is past the tutorial, with no gift, and its hive stays open', () => {
     const old = { ...pastTutorial(newGame(T0)), seedsSeen: ['radish', 'lettuce', 'sunflower', 'peas'] } as GameState;
     const s = migrateSave(v21(old))!;
-    expect(s).toMatchObject({ version: 22, giftSeeds: [], hive: { unlocked: true } });
+    expect(s).toMatchObject({ version: 23, giftSeeds: [], hive: { unlocked: true } });
     expect(tutorialDone(s)).toBe(true);
     expect(s.seedsSeen).toEqual(['radish', 'sunflower', 'peas']); // lettuce left the starting seeds
   });
@@ -60,5 +66,19 @@ describe('save migration v21 → v22 (the tutorial, D61–D65)', () => {
     const s = migrateSave(v21(old))!;
     expect(s.seedsSeen).toEqual(['radish', 'carrot', 'peas']);
     expect(s.hive.unlocked).toBe(false);
+  });
+});
+
+describe('save migration v22 → v23 (test 2, D105: the Meadow carries over)', () => {
+  it('keeps the Meadow and the garden, with an empty clearing, no seedlings and the hybrid counted at 0', () => {
+    const meadow = withPairs(7);
+    const s = migrateSave(v22(meadow))!;
+    expect(s).toEqual(meadow);
+    expect(s).toMatchObject({ version: 23, clearing: null, seedlings: [] });
+    expect([s.seeds.hybrid, s.harvested.hybrid]).toEqual([0, 0]);
+  });
+
+  it('older saves come through v22 → v23 too', () => {
+    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 23, clearing: null, seedlings: [] });
   });
 });

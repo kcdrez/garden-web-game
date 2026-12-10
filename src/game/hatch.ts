@@ -1,0 +1,56 @@
+// Test 2's hatch (plan 2026-12-09, Step 8 refresh; D104): what two rooted plants' seed opens into, its kind,
+// colour and personality, and which parent it takes after. Pure rules: the `rng` comes in as an argument.
+
+import { PAIRING, PERSONALITY_IDS, type PersonalityId, type PlantId } from './content';
+import { blendColour, rollColour, type PlantColour, type Rng } from './colour';
+import { colourDistance, plantRgb } from './colourDistance';
+import type { Mother } from './mothers';
+
+/** A pair's seedling: what it grows into, its own colour and personality, and its parents (indexes in the Meadow). */
+export interface Seedling {
+  plant: PlantId;
+  colour: PlantColour;
+  personality: PersonalityId;
+  parents: [number, number];
+}
+
+/** What a pair makes: a same-kind pair its own kind, a radish × pumpkin the hybrid. */
+export const seedlingKind = (a: PlantId, b: PlantId): PlantId => (a === b ? a : PAIRING.hybrid);
+
+/** Is this the two-tone hybrid? (Its art shows the finish; nothing else is stored for it.) */
+export const isHybrid = (plant: PlantId): boolean => plant === PAIRING.hybrid;
+
+/** One parent's personality, 50/50; 1 in PAIRING.anyPersonalityOneIn, any personality. */
+export function rollPersonality(a: PersonalityId, b: PersonalityId, rng: Rng): PersonalityId {
+  if (rng() < 1 / PAIRING.anyPersonalityOneIn) return PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
+  return rng() < 0.5 ? a : b;
+}
+
+/** A parent's colour (one rooted before colours has none: their kind's roll stands in). */
+const parentColour = (m: Mother, rng: Rng): PlantColour => m.colour ?? rollColour(m.plant, rng)!;
+
+/** The seedling two rooted plants (`parents`: their indexes) make, rolled once. */
+export function rollSeedling(mothers: Mother[], parents: [number, number], rng: Rng): Seedling {
+  const [a, b] = parents.map((i) => mothers[i]);
+  return {
+    plant: seedlingKind(a.plant, b.plant),
+    colour: blendColour(parentColour(a, rng), parentColour(b, rng), rng),
+    personality: rollPersonality(a.personality, b.personality, rng),
+    parents,
+  };
+}
+
+/** Who a seedling takes after: the parent its colour is nearer (by colourDistance), or both. */
+export type TakesAfter = { kind: 'parent'; index: number } | { kind: 'both' };
+
+/** Nearer one parent by more than PAIRING.bothWithin ΔE takes after them; otherwise "a bit of both". */
+export function takesAfter(seedling: Seedling, mothers: Mother[]): TakesAfter {
+  const [a, b] = seedling.parents;
+  const [colourA, colourB] = [mothers[a]?.colour, mothers[b]?.colour];
+  if (!colourA || !colourB) return { kind: 'both' };
+  const own = plantRgb(seedling.colour);
+  const toA = colourDistance(own, plantRgb(colourA));
+  const toB = colourDistance(own, plantRgb(colourB));
+  if (Math.abs(toA - toB) <= PAIRING.bothWithin) return { kind: 'both' };
+  return { kind: 'parent', index: toA < toB ? a : b };
+}

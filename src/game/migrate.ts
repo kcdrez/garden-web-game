@@ -5,7 +5,8 @@ import type { HiveState } from './hive';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
-type SaveV21 = Omit<GameState, 'version' | 'giftSeeds' | 'hive'> & { version: 21; hive: Omit<HiveState, 'unlocked'> };
+type SaveV22 = Omit<GameState, 'version' | 'clearing' | 'seedlings'> & { version: 22 };
+type SaveV21 = Omit<SaveV22, 'version' | 'giftSeeds' | 'hive'> & { version: 21; hive: Omit<HiveState, 'unlocked'> };
 type SaveV20 = Omit<SaveV21, 'version' | 'loosePots' | 'potBuild'> & { version: 20 };
 
 /**
@@ -19,7 +20,7 @@ function fromV20(s: SaveV20): SaveV21 {
 }
 
 /** The seeds a save keeps showing: lettuce left the starting seeds (D61); mid-tutorial, only its seeds (D62). Seeds in hand stay. */
-function keptSeeds(s: GameState): GameState['seedsSeen'] {
+function keptSeeds(s: SaveV22): GameState['seedsSeen'] {
   const done = tutorialDone(s);
   return s.seedsSeen.filter((id) => s.seeds[id] > 0 || (id !== 'lettuce' && (done || TUTORIAL.seeds.includes(id))));
 }
@@ -28,17 +29,29 @@ function keptSeeds(s: GameState): GameState['seedsSeen'] {
  * v21 → v22 (the three-crop tutorial, D61–D65): no gift seeds yet. A save past the first pumpkin had
  * the hive open under the old rule, so it stays open; the rest wait for a sunflower's bloom.
  */
-function fromV21(old: SaveV21): GameState {
-  const s: GameState = {
+function fromV21(old: SaveV21): SaveV22 {
+  const s: SaveV22 = {
     ...old, version: 22, giftSeeds: [], hive: { ...old.hive, unlocked: old.harvested[TUTORIAL.endsWith] > 0 },
   };
   return { ...s, seedsSeen: keptSeeds(s) };
 }
 
+/**
+ * v22 → v23 (test 2, pairing and the hatch; D105: the Meadow carries over, no wipe): an empty clearing, no
+ * seedlings, and the hybrid in the seed and harvest counts.
+ */
+function fromV22(old: SaveV22): GameState {
+  return {
+    ...old, version: 23, clearing: null, seedlings: [],
+    seeds: { ...old.seeds, hybrid: 0 }, harvested: { ...old.harvested, hybrid: 0 },
+  };
+}
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 22) return raw as GameState;
-  if (raw.version === 21) return fromV21(raw as SaveV21);
-  if (raw.version === 20) return fromV21(fromV20(raw as SaveV20));
+  if (raw.version === 23) return raw as GameState;
+  if (raw.version === 22) return fromV22(raw as SaveV22);
+  if (raw.version === 21) return fromV22(fromV21(raw as SaveV21));
+  if (raw.version === 20) return fromV22(fromV21(fromV20(raw as SaveV20)));
   return null;
 }

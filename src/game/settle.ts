@@ -1,5 +1,5 @@
 // Settling: apply every timer that has finished as of `now` (plot, hive and pot builds, research, the
-// hive's honey, the well upgrade), in order, keep the mothers' gift pauses in step, and remember
+// hive's honey, the well upgrade, a pairing in the Meadow), in order, keep the mothers' gift pauses in step, and remember
 // the seeds now in reach and whether a sunflower has bloomed (the hive opens).
 //
 // Import cycle (SRP refactor plan, decision 1 A): feature files (well.ts, hive.ts, …) import
@@ -9,6 +9,7 @@
 import { finishHiveBuild, runHive, unlockHive } from './hive';
 import { givePotGift } from './loosePots';
 import { syncMothers } from './mothers';
+import { closePairing } from './pairing';
 import { finishPlotBuild } from './plotUnlocks';
 import { finishPotBuild } from './potBuilds';
 import { finishResearch, researchDoneAt } from './research';
@@ -34,7 +35,7 @@ function settleResearch(state: GameState, now: number): GameState {
 export function settle(state: GameState, now: number): GameState {
   let s = finishPotBuild(finishHiveBuild(finishPlotBuild(state, now), now), now);
   s = runHive(settleResearch(s, now), now);
-  s = finishWellUpgrade(s, now);
+  s = closePairing(finishWellUpgrade(s, now), now);
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers
   // from before step 5 (they had no pauses): treated as drinking until now.
   return revealSeeds(unlockHive(syncMothers(s, now), now));

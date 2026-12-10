@@ -5,6 +5,7 @@ import { PLANTS, type PlantId } from './content';
 import { rollColour, type Rng } from './colour';
 import { plotStatus, seedComesBack, type Plot } from './growth';
 import { giveSeedBack } from './lineSeeds';
+import { giveSeedlingBack } from './seedlings';
 import { plotBoost, waterCostAt } from './herbs';
 import { buySeed, seedCoinsShort, takeSeed, type SeedShortfall } from './seeds';
 import { afterOk, type GameState, type Result } from './state';
@@ -94,6 +95,10 @@ export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantI
   return plant(bought.state, plotIndex, plantId, now, rng);
 }
 
+/** A dug-up plot's seed back where it came from: a seedling to the tray (test 2), else as `giveSeedBack`. */
+const returnSeed = (s: GameState, plot: Plot): GameState =>
+  plot.hatch ? giveSeedlingBack(s, plot, plot.hatch) : giveSeedBack(s, plot);
+
 /** Dig up a fruit plant to free its plot. Nothing comes back (it can't be undone). */
 export function removePlant(state: GameState, plotIndex: number, now: number): Result {
   const s = settle(state, now);
@@ -109,7 +114,7 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const plots = s.plots.slice();
   plots[plotIndex] = null;
   const emptied = { ...s, plots };
-  const after = seedBack ? giveSeedBack(emptied, plot) : emptied;
+  const after = seedBack ? returnSeed(emptied, plot) : emptied;
   if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you earn coins for seeds" };
   return { ok: true, state: after };
 }
