@@ -9,6 +9,9 @@
 > **Layout pass R2 applied (KC, 2026-12-09: "that mockup looks much better"):** Scale 2 sizes, grass +
 > wooden bed, currency items without pills, Mothers as a rail place (M1), recipe strip (S1), and the
 > "can't yet" states. Source: [2026-12-09-layout-pass-r2.md](2026-12-09-layout-pass-r2.md), mockups `mockups/r2-*`.
+> **Synced with the build 2026-12-10:** the recipe strip is replaced by **seed card B** (§4 "Seed card",
+> [2026-12-09-seed-card-clarity.md](2026-12-09-seed-card-clarity.md)); the Harvest-to bar is gone (D24 note,
+> KC 2026-12-09); the friend's name ribbon is a plain **name pill** (KC #30). New: §4a "Shared writing rules".
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -73,8 +76,8 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 ### Friends, mothers and water (layout pass L3, KC 2026-12-09)
 | Token | Hex | Use it for |
 |---|---|---|
-| `--color-friend` | `#A63D6B` | Rose: friend ribbon edge, 🎓 / 💛 buttons, gift progress line |
-| `--color-friend-soft` | `#F9DFE8` | Name ribbon, mother garden header, friend/mother details header |
+| `--color-friend` | `#A63D6B` | Rose: friend name pill edge, 🎓 / 💛 buttons, gift progress line |
+| `--color-friend-soft` | `#F9DFE8` | Name pill, mother garden header, friend/mother details header |
 | `--color-rest` | `#4D4A8C` | Dusk: the "resting" word, the chosen 🌙 half |
 | `--color-rest-soft` | `#E6E4F2` | A resting mother's card |
 | `--color-water-soft` | `#DCEAF6` | Well tint, the chosen 💧 half, a filled petal mark |
@@ -122,7 +125,7 @@ checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.pn
 | rest on rest-soft / surface / bg | 6.3 / 7.4 / 6.9 | 4.5 ✓ |
 | text / text-muted on rest-soft | 12.3 / 5.2 | 4.5 ✓ |
 | text / water / text-muted on water-soft | 12.6 / 4.7 / 5.3 | 4.5 ✓ |
-| friend-soft ribbon vs soil; friend line vs track | 5.7 / 3.8 | 3 ✓ (UI shape) |
+| friend-soft name pill vs soil; friend line vs track | 5.7 / 3.8 | 3 ✓ (UI shape) |
 | text on grass (only inside tags; for the record) | 7.7 | — |
 | accent ring vs soil / wood-dark | 3.9 / 4.5 | 3 ✓ (UI shape; plus a 2px ink outline) |
 | outline (ink) vs grass / paper | 7.7 / 13.6 | 3 ✓ |
@@ -151,7 +154,6 @@ surface. Each state has a shape and a word:
 | Going to seed | **striped** bar + 🌾 corner | "Seeding" + time |
 | Needs water | dashed blue edge + 💧 | "Needs 8 💧" |
 | Empty | furrow stripes + dashed edge | "Plant 🫜" |
-| Skipped in a harvest mode | diagonal hatch + dashed light edge, sprite greyed | "No 🍯" (mode's icon) |
 | Locked land | picket fence + dashed meadow edge + 🔒 sign | "More beds open with 🌱 Soil 2" |
 | Selected (segment, packet, place, tab) | ink outline + ✓ badge (segment, place) or raised sticker | `aria-checked` / `aria-selected` / `aria-current` |
 | Builder / research free | dashed slot chip | "🔨 Builder free" |
@@ -218,6 +220,12 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   `--panel-w` 400 · `--pop-w` 360.
 - **Nudge (R2):** `--nudge-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning)`: paper gap like the
   focus ring, amber-brown instead of blue, always with a callout, so the two never mix up.
+- **Raw values still in `src/style.css`** (open, 2026-12-10; not tokens yet): grass dots `rgb(255 255 255 / .22)`
+  and `rgb(40 70 20 / .10)`; meadow fence slats `rgb(110 69 35 / .28)`; plot bar track `rgba(0,0,0,.32)`;
+  raised-soil inset `rgba(0,0,0,.18)`; toast drop `rgba(0,0,0,.25)`; and a few px sizes (seed card row gap 6px
+  and chip gap 5px, chip heights 38/34, the phone gift chip 22h, rail badge line 20px). Proposed names when
+  they're tokenised: `--color-grass-dot-light/-dark`, `--color-fence-slat`, `--color-track-on-soil`,
+  `--shadow-soil`, `--shadow-toast`, `--chip-h` / `--chip-h-phone`. The text-field style is also still to define.
 - **Focus:** `--focus-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-focus)`. The paper gap
   keeps it visible on grass, soil and ink alike.
 
@@ -232,12 +240,9 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Secondary button** | surface bg, text, `--outline`, `--lift` | bg surface-sunken | press | ring | as primary |
 | **Danger button** (Dig up) | surface bg, error text, 2px error edge, error drop | bg error-soft | press | ring | as primary |
 | **Text link** | primary-pressed, 800, underline, 44px tall line box | — | — | ring | — |
-| **Harvest-to segment** (3 options) | surface, 2px border-strong, 46h, emoji + word | bg surface-sunken | press | ring | option hidden until unlocked (no 🔒 clutter) |
-| **Harvest-to, selected** | primary-soft, `--outline`, `--lift-sm`, ✓ badge top-right; tap again = unpick | | | | |
-| **Plot choices panel** (dock, nothing picked) | dock content swaps to: title "🌻 Sunflower is ready" + ✕; 3 take buttons (58h, emoji + word + gain); full-width **🌾 Let it go to seed** (accent-soft, 2px dashed accent-text, subline with time + next track step); "Plot details" link | | buttons press | ring; focus moves to title on open, back to the plot on close | a take the plant can't do is disabled with reason ("Hive full") |
+| **Plot choices** (a ready plot with 2+ choices; D24 note) | its details (popover beside the tile at ≥1200px; under the tile on phone): title "🌻 Sunflower is ready" + ✕; the take buttons (58h, emoji + word + gain); full-width **🌾 Let it go to seed** (accent-soft, 2px dashed accent-text, subline with time + next track step); "Plot details" link | | buttons press | ring; focus moves to title on open, back to the plot on close | a take the plant can't do is disabled with reason ("Hive full") |
 | **Plot tile** | soil, 2px soil-dark, raised-soil inset; 4 columns; 84px tall on phone | edge lightens | scale(.97) 90ms | ring | locked: fence meadow, not tiles |
-| **Plot, ready** | 3px accent ring + 2px ink, ✓ Ready pill top-right, gain chip for the picked destination (or name tag when nothing is picked) | | | | |
-| **Plot, skipped** (can't go to picked destination) | hatch, dashed light edge, greyed sprite, "No 🍯" tag; tap opens its own choices; never re-routed | | | | |
+| **Plot, ready** | 3px accent ring + 2px ink, ✓ Ready pill top-right, gain chip(s) for what it gives (`+18 🪙`; a flower adds `+1 🍯` once the hive is built). One choice: one tap harvests; 2+ choices open Plot choices | | | | |
 | **Herb pot** | pot colour, ink outline, lift-sm, on a bed corner | | press | ring | — |
 | **Seed packet** | accent-soft, 2px wood edge, 60×62, sprite + price; owned count badge | lift 1px | press | ring | dashed, disabled-bg, price in disabled-text |
 | **Seed packet, selected** | primary-soft, `--outline`, lift-sm + 3px primary-soft halo | | | | |
@@ -250,10 +255,10 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Currency item** (R2, replaces the resource pill) | no box: icon (`--icon-res`) + tabular number (`--text-num`) + a small muted word under it on desktop ("coins"); water shows `78 / 160` with the next batch as its word and a 4px fill line under the number; 52h tap target | surface-sunken tint | — | ring | **Not enough:** one pulse (`--dur-pulse`): warning-soft tint + nudge ring + warning number; reduced motion: no scale. **Tap:** a callout under it that explains the currency |
 | **Callout** (R2) | ink (toast) card, white 16/800 + 14/700 sunken subline, radius 14, pointer toward the target, optional accent shortcut button ("Almanac ›"); one at a time; stays until the next tap anywhere or `--dur-callout` 3s; `role="status"` reads the reason; the target keeps focus | | | | |
 | **Packet, saving for** (R2) | unlocked but can't pay: dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) under the price filling as you save | | tap = warning-soft bg + nudge ring + 360ms shake (reduced: none) + callout "Need 2 more 🪙"; the 🪙 pulses | | |
-| **Recipe strip** (R2, replaces the seed info sentence) | stickers with arrows: in → time → out. `[🫜 ×1 yours]` (owned: primary-soft, primary edge) or `[🪙 24]`, `[💧 6]` (in: sunken, border-strong edge) → `[⏱️ 5m]` → `[🪙 96]` (out: accent-soft, accent-text edge; flowers add `[🍯 1]`). Water short: dashed warning sticker `12 · have 8`. Phone drops the name | | | | |
+| **Seed card** (seed-card clarity **B**, built 2026-12-10; replaces the R2 recipe strip) | see "Seed card" under this table | | | | |
 | **Clear-plot details** (R2) | popover / sheet: 🪨 hero, "Clear this plot"; warning-soft dashed box "Costs 500 🪙 · you have 412" + coin line + "88 more · sell a few harvests"; "🔨 Builder takes 4h"; a disabled button that says why ("Clear plot / Need 88 more 🪙" or "Builder busy · 12m") | | | | |
 | **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it | | | | |
-| **Mothers rail place** (R2 M1) | 💛 friend-soft icon, "Mothers", status "5 of 8 drink", accent "🎁 1" badge when gifts are ripe; appears with the first graduation. The panel holds the cups line and a 3-column grid of mother tiles | | | | |
+| **Meadow rail place** (R2 M1; "Meadow" per the neutral-language call) | 💛 friend-soft icon, "Meadow", status "5 of 8 drink"; appears with the first graduation. Ripe gifts, as built: an accent "🎁 N" pill hung off the entry's top-right corner; it lands on the Well on desktop (KC #39). **Pending:** [2026-12-10-meadow-gift-pip.md](2026-12-10-meadow-gift-pip.md) (recommended: a "🎁 3 ready" chip in the status line). The panel holds the cups line and a 3-column grid of mother tiles | | | | |
 | **Badge** | pill, text-xs 800, 1.5px ink edge; count = primary/white; level = sunken/text; notification = accent/text | | | | |
 | **Seed-track stone** | 48×44 pebble; done = primary-soft + outline + ✓; next = accent-soft + outline, label in accent-text; later = dashed sunken; dotted wood-dark path between | | | | |
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
@@ -266,11 +271,34 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Progress bar** | 6px on plots, 8px in sheets, radius-pill; growth solid; seed head striped accent | | | | |
 | **Tab bar** | surface, ink top edge, 4 tabs 72h, sprite 24 + label 12; active = primary-soft + outline + primary-pressed label + `aria-current` | | | ring | locked tab: 🔒 replaces sprite |
 
+**Seed card** (seed-card clarity B, KC 2026-12-10; code: `src/ui/garden/recipe.ts`, `SeedRecipe.tsx`,
+`RecipeSticker.tsx`). The selected seed's card under the tray. It isn't a button, so it has no ink outline.
+- **Rows** (`.ledger`: a 2-column grid, label column auto, gap 6px × `--space-4`):
+  - `.ledger-lab`: the row label, display font 800, `--text-md`, line height 1: **Plant**, **Get**, **Helps** (herbs only).
+  - `.ledger-row`: the row's chips and words, wrapping, gap 5px.
+  - `.ledger-word`: connecting words, `--text-sm` 800 muted, no wrap ("or", "pot", "in 5m, then every 5m, free").
+  - `.ledger-helps`: the herb's effect (its emoji + text), `--text-sm` 700 in text colour.
+- **Plant:** the seed, then the water. A seed you own: `−1 🫜 your seed` (own chip); otherwise its price:
+  `−2 🪙` (cost chip). Water: `−6 💧`. An herb adds the word "pot" and `🪴 −10 🪙`.
+- **Get:** `🪙 4`; a flower adds "or" `🍯 1`; then the time words `in 5m`. A plant that picks again adds
+  `, then every 5m, free` (no more water).
+- **Chips** (`.st`): 38h desktop / 34h phone, `--radius-md`, 1.5px edge, `--text-md` (phone `--text-sm`), tabular
+  numbers, icon `--text-lg`. **cost:** sunken + border-strong edge · **own:** primary-soft + primary edge ·
+  **get:** accent-soft + accent-text edge · **short:** warning-soft + 1.5px **dashed** warning edge, warning text.
+- **Short on water:** the dashed amber chip only (`−12 💧`), with no "have N" (the water item in the top bar
+  shows what you have). A well too small for the plant reads `−200 💧 · well too small`, because waiting won't fix it.
+- **Name:** desktop shows it left of the rows (`.recipe-who`: emoji + display-font name); phone drops it.
+- **Screen readers:** the chips are `aria-hidden`; the whole card is one sentence in `.sr-only`, e.g.
+  "Radish. Plant: costs 2 coins and 6 water. Get 4 coins in 5 minutes." (Short water: "12 water; you have 8".
+  Repicks: "then every 5 minutes at no extra cost".)
+
+**Line seeds:** being built (2026-12-10); their UI is documented here once built. `[PLACEHOLDER: line seeds UI]`
+
 **Layout pass L3 components (KC, 2026-12-09; every state on the [component board](mockups/lp-components.png)):**
 | Component | Spec |
 |---|---|
 | **Plot tile (fixed)** | `--plot` square (150 at most, shrinks to fit) desktop / ~82×100 phone (R2): sprite slot, name line, **one** status line. Nothing inside a tile is a button; the whole tile is one tap. Corner marks: 💧 petal top-left (solid water-soft = filled, dashed = empty), ✓ Ready / ✓ Gift pill top-right, 🎓 Ready rose pill top-left (replaces the petal mark), herb helper bottom-right |
-| **Friend tile** | soil tile + rose **name ribbon** (friend-soft, 1.5px friend edge, "💛 Pip") instead of the plain name; status line = the gift chip |
+| **Friend tile** | soil tile + rose **name pill** (a plain rounded pill, KC #30; `.ribbon` in code: friend-soft, 1.5px friend edge, `--radius-pill`, "💛 Pip"; phone drops the 💛) instead of the plain name; status line = the gift chip |
 | **Gift chip** | ripening: surface, 1.5px **dashed** ink, glance label + 3px rose progress line · ripe: accent, solid ink, what's inside (`🍯 ×4`) · paused: hatched surface/sunken, muted, `⏸ 40m left` |
 | **Mother tile** | 112×132 sticker (R2), face 52: face, name, state word, gift chip; state badge top-left. Drinking: solid, 💧, water word · Napping: dashed, sunken, 😴, face slightly faded · Resting: solid, rest-soft, 🌙, rest word · Gift ripe: ready ring · Selected: ink + paper + ink halo |
 | **Cups line** | one cup per mother; filled water-fill = drinking, dashed border-strong = not; `💧 5 of 8 drinking`. Past 12 mothers, words only |
@@ -288,6 +316,14 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 `aria-disabled="true"` + the nudge. Real disabled buttons stay only inside details, where the label
 says why. The error toast is for real failures only. A requirement ("🌿 Herbs 1") is a link to the
 Almanac, and the chapter it names glows once (`--dur-pulse`).
+
+## 4a. Shared writing rules (2026-12-10)
+- **A minus on every cost.** Anything you pay shows a real minus, U+2212 `−` (never a hyphen), before the
+  number. Costs are **number first**: `−1 🪙`, `−6 💧`. Gains are **icon first**, with no sign: `🪙 4`, `🍯 1`.
+  (A ready plot's gain chip keeps its `+`: `+18 🪙`.) The sign and the order carry the meaning, not colour.
+- **Shared words** (use these, not synonyms): **Plant** (what you put in) · **Get** (what comes back) ·
+  **Helps** (an herb's effect) · **Costs** (a price in prose or a details box) · **in** (time until: "in 5m") ·
+  **then every** (a repeat: "then every 5m") · **or** (one gain or another) · **free** (costs nothing more).
 
 ## 5. Icons and art slots
 Emoji for the prototype; real art later. **Every picture sits in a fixed sprite slot** (`--icon-*`
@@ -331,7 +367,7 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Napping / resting | 😴 / 🌙 | "napping" / "resting" |
 | Water petal | 💧 | "water petal filled" / "water petal empty" |
 | Cups | filled / dashed cup | "N of M mothers drinking" |
-| Grows in (recipe strip, R2) | ⏱️ | "grows in" |
+| Grows in (R2 recipe strip; seed card B says "in 5m" instead) | ⏱️ | "grows in" |
 | Plot to clear (R2; replaces 🔒 on clear-able plots) | 🪨 | "plot to clear" |
 | Research-locked land (R2) | 🔒 | "locked" |
 | New / soon (R2) | "New" / "soon" (text) | "new" / "coming soon" |
@@ -347,7 +383,7 @@ will replace emoji one row of this table at a time.
 | Harvest pop (sprite rises + fades, gain chip flies to its pill) | 450ms | `--ease-out` | 150ms fade only |
 | Plant (sprout scales 0.6 → 1, tiny overshoot) | 250ms | `cubic-bezier(.3,1.4,.5,1)` | instant |
 | Sticker press | 90ms | ease-out | same |
-| Harvest-to pick (✓ badge pops in) | 160ms | `--ease-out` | instant |
+| ✓ badge pops in (a segment or place is picked) | 160ms | `--ease-out` | instant |
 | Dock swaps to plot choices and back | 200ms cross-fade + 8px rise | ease-out | fade only |
 | Progress bar fill | per tick | linear | same |
 | Resource pill count change | 300ms tick + 1 soft pulse | ease-out | instant |
@@ -373,10 +409,9 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 2. **Garden screen:** the wooden raised bed, always 4 columns, sits under the top bar; locked
    land is a fenced meadow with one signpost (the whole sign is a 44px+ link to the Almanac).
    Herb pots on bed corners. When the field outgrows the screen, the scene scrolls; the dock stays.
-3. **Dock** (fixed, floating sticker card above the tab bar, thumb zone): "Harvest to" +
-   3 options (🪙 Sell · 🍯 Bees · 📖 Notes; options appear as they unlock; **nothing picked on
-   arrival**), then the seed tray (kind picker + packets; they wrap, never scroll sideways: layout pass L3), then a one-line
-   seed summary. With nothing picked, tapping a ready plot swaps the dock to that plot's choices.
+3. **Dock** (fixed, floating sticker card above the tab bar, thumb zone): the seed tray (kind picker +
+   packets; they wrap, never scroll sideways: layout pass L3), then the seed card. The "Harvest to" bar was
+   removed (D24 note, KC 2026-12-09): each ready plot is tapped on its own.
 4. **Tab bar** (fixed): 🌱 Garden · 🏡 Yard · 📖 Almanac · 🛒 Shop.
 5. **Yard tab:** top ~40% is the illustrated scene: places (🪣 Well · 🌱 Beds · 🐝 Hive, more as
    they're built) on grass with paths. Places are a tablist; the selected place's panel fills
@@ -389,14 +424,14 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 **Where the slice lives:**
 - **Building knobs:** Yard tab → tap a place → knob cards. Hive flower slots sit above the Hive knobs.
 - **Research knobs:** Almanac → chapter ribbon → vine + knob cards. Results name a real plant of yours.
-- **Go to seed:** a ready plot's own choices (dock, nothing picked) → **🌾 Let it go to seed**;
+- **Go to seed:** a ready plot's own choices → **🌾 Let it go to seed**;
   also shown (disabled until ready) in the plot sheet. Not in "Harvest to".
 - **Seed track per plant:** plot sheet (3 stepping stones) and Almanac → 🌾 Seeds ribbon (a list
   of plants, each with its 3 stones).
 
 **Desktop (≥ 1200px), layout pass R2 (KC, 2026-12-09):** top bar across (sticky) · **scene** on grass
 (only the wooden bed with the dock under it, centred) · **place rail** 200px on sunken paper (Well,
-Mothers once someone graduates, Hive, Almanac, Shop; tinted icon, name, live status) · **place panel**
+Meadow once someone graduates, Hive, Almanac, Shop; tinted icon, name, live status) · **place panel**
 400px on paper. Plot and mother details open in a popover beside the tile. The page scrolls and the
 scene column is sticky; it never outgrows the window because the tile shrinks instead:
 `--plot: clamp(112px, min((100dvh - 440px) / var(--plot-rows), (100vw - 712px) / 4), 150px)`, plant slot
@@ -406,13 +441,13 @@ Kind chips and seed packets **wrap** (no sideways scrolling anywhere).
 
 ## 8. Tap counts (check-in)
 Check-in = 3 ready plots, harvest all to coins, replant the same seed, start one upgrade.
+(Updated 2026-12-10: no Harvest-to pick step since the bar was removed.)
 | Step | Option D | Today |
 |---|---|---|
-| Pick 🪙 Sell | 1 (nothing is preselected, per D24) | — |
-| Harvest 3 | 3 | 3, but 19px-tall buttons |
+| Harvest 3 | 3 (a plot with 2+ choices takes 2) | 3, but 19px-tall buttons |
 | Replant 3 | 3 (+1 to change seed) | 3, seed bar hidden off-screen on phone |
 | Start one knob | 2 (builder chip → Raise) | scroll + 1 |
-| **Total** | **9** (10 worst case) | 7 + scrolling + misses |
+| **Total** | **8** (+1 to change seed, +1 per plot with 2+ choices) | 7 + scrolling + misses |
 
 One-off pick or go to seed: 2 taps (plot → choice). Hidden one tap away: plot details, dig up,
 go to seed, shop, other places' knobs, other seed kinds.

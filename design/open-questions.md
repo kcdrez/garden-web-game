@@ -37,6 +37,7 @@ Everything is committed and pushed to `main` (except where noted below).
 - Hybrid questions (`design/proposals/2026-12-09-first-hybrids.md`), before test 2.
 
 **UI designer leftovers**
+- Line seeds UI in the style guide: `[PLACEHOLDER: line seeds UI]` until step 6 is built (2026-12-10).
 - **#39 (KC):** the Meadow gift pip on the rail overlaps the selected Well and reads as part of
   the Well. Needs a design pass (`design/ui/2026-12-09-kc-feedback-l3.md`, batch 4).
 - Dock and mockups after the Harvest-to bar was removed. The style guide still describes the bar

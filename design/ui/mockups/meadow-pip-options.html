@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow gift pip: options (2026-12-10, KC #39)</title>
+<!-- Static mockup, not game code. Tokens come straight from src/theme.css; the rail rules are copied
+     from src/style.css (place rail, 2026-12-10). Proposal: design/ui/2026-12-10-meadow-gift-pip.md
+     Open with ?opt=now|a|b|c to show one option (phone screenshots), or no query for the desktop board. -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px 14px 32px; background: var(--color-grass); color: var(--color-text); font-family: var(--font-ui); }
+h1 { font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 2px; }
+.lede { margin: 0 0 14px; font-weight: 700; font-size: var(--text-sm); }
+.tag { display: inline-block; background: var(--color-surface); border: var(--border-hair); border-radius: var(--radius-sm); padding: 2px 8px; }
+section { margin-bottom: 22px; }
+section > h2 { font-family: var(--font-display); font-size: var(--text-lg); margin: 0 0 6px; }
+.state { font-size: var(--text-xs); font-weight: 800; margin: 12px 0 6px 2px; text-transform: uppercase; letter-spacing: .04em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- The rail, as built (src/style.css) ---------- */
+.rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.place {
+  position: relative; min-height: 72px; padding: var(--space-4) 10px; text-align: left; border-radius: var(--radius-lg);
+  display: grid; grid-template-columns: 48px 1fr; gap: 0 10px; align-items: center;
+  background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm);
+}
+.place.current { background: var(--color-primary-soft); }
+.place-icon { width: 48px; height: 48px; border-radius: 50%; border: var(--border-hair); display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1; grid-row: 1 / 3; position: relative; }
+.place.later .place-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
+.place.later .place-name { color: var(--color-text-muted); }
+.place-name { align-self: end; font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
+.place-status { align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted); }
+.tint-well { background: var(--color-water-soft); }
+.tint-bees { background: var(--color-accent-soft); }
+.tint-research { background: var(--color-primary-soft); }
+.tint-mothers { background: var(--color-friend-soft); }
+
+/* Desktop column rail (≥1200px) */
+.desk .rail { display: flex; flex-direction: column; gap: var(--space-4); width: var(--rail-w); padding: 20px 10px; background: var(--color-surface-sunken); border: var(--outline); border-radius: var(--radius-lg); }
+.desk .place { background: none; border: 2px solid transparent; box-shadow: none; }
+.desk .place.current { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+
+/* NOW (as built): accent pill hung off the entry's top-right corner */
+.place-badge {
+  position: absolute; top: -9px; right: -7px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: var(--border-hair);
+  background: var(--color-accent); color: var(--color-text); font-size: var(--text-xs); line-height: 20px; font-weight: 800;
+}
+
+/* A: the status line becomes a small ripe-gift chip (the same sunflower chip as on her tile) */
+.gift-mini {
+  justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: var(--space-1); margin-top: 2px;
+  height: 22px; padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-pill); border: var(--border-hair);
+  background: var(--color-accent); color: var(--color-text); font-size: var(--text-xs); line-height: 1; font-weight: 800; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.gift-mini .i { font-size: 14px; }
+
+/* B: a count badge pinned to the Meadow's icon circle (app-icon style) */
+.icon-badge {
+  position: absolute; top: -6px; right: -9px; display: inline-flex; align-items: center; gap: 1px;
+  height: 20px; padding: 0 5px; border-radius: var(--radius-pill); border: var(--border-hair);
+  background: var(--color-accent); color: var(--color-text); font-size: var(--text-xs); line-height: 1; font-weight: 800;
+}
+.icon-badge .i { font-size: 11px; }
+
+/* C: the ready ring on the Meadow's icon + the status words turn honey */
+.place-icon.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline); }
+.place-status.ready { color: var(--color-accent-text); font-weight: 800; }
+
+/* Board layout */
+.board { display: grid; grid-template-columns: repeat(2, auto); gap: 28px; align-items: start; justify-content: start; }
+.board .col h2 { font-family: var(--font-display); font-size: var(--text-lg); margin: 0 0 4px; }
+.board .col p { margin: 0 0 8px; font-size: var(--text-sm); font-weight: 700; max-width: 220px; }
+.pair { display: flex; gap: 14px; }
+.phone-wrap { width: 362px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const opts = {
+  now: { title: 'Now (as built)', note: 'Pill hangs off the corner: on desktop it sits on the Well\'s outline.' },
+  a:   { title: 'A · Gift chip in the status line', note: 'Ripe gifts replace "3 of 3 drink" with a sunflower 🎁 chip. Recommended.' },
+  b:   { title: 'B · Badge on the Meadow icon', note: 'App-icon style count pinned to the 💛 circle, inside the entry.' },
+  c:   { title: 'C · Ready ring + honey words', note: 'The ready ring (as on a ripe mother tile) and "🎁 3 ready" in honey text.' },
+};
+const others = [
+  { id: 'bees', name: 'Hive', emoji: '🐝', status: 'Opens soon', later: true },
+  { id: 'research', name: 'Almanac', emoji: '📖', status: 'Opens soon', later: true },
+];
+function meadow(opt, n) {
+  const gift = `<span class="i" aria-hidden="true">🎁</span>`;
+  switch (opt) {
+    case 'now': return { icon: '', status: `<span class="place-status">3 of 3 drink</span>`, extra: `<span class="place-badge">🎁 ${n}</span>` };
+    case 'a':   return { icon: '', status: `<span class="gift-mini">${gift}${n} ready</span>`, extra: '' };
+    case 'b':   return { icon: `<span class="icon-badge">${gift}${n}</span>`, status: `<span class="place-status">3 of 3 drink</span>`, extra: '' };
+    case 'c':   return { icon: '', ring: true, status: `<span class="place-status ready">🎁 ${n} ready</span>`, extra: '' };
+  }
+}
+function entry(p, current) {
+  return `<button class="place${current ? ' current' : ''}${p.later ? ' later' : ''}">
+    <span class="place-icon tint-${p.id}${p.ring ? ' ready' : ''}" aria-hidden="true">${p.emoji}${p.iconExtra || ''}</span>
+    <span class="place-name">${p.name}</span>${p.statusHtml || `<span class="place-status">${p.status}</span>`}${p.extra || ''}</button>`;
+}
+function rail(opt, sel, n = 3) {
+  const m = meadow(opt, n);
+  const list = [
+    { id: 'well', name: 'Well', emoji: '🪣', status: '24/160 · 3 of 3 drink' },
+    { id: 'mothers', name: 'Meadow', emoji: '💛', statusHtml: m.status, iconExtra: m.icon, extra: m.extra, ring: m.ring },
+    ...others,
+  ];
+  return `<nav class="rail">${list.map((p) => entry(p, p.id === sel)).join('')}</nav>`;
+}
+const q = new URLSearchParams(location.search).get('opt');
+const root = document.getElementById('root');
+if (q) {
+  const o = opts[q];
+  root.innerHTML = `<section class="phone-wrap" id="shot"><h1>${o.title}</h1><p class="lede"><span class="tag">${o.note}</span></p>
+    <div class="state"><span class="tag">Well selected · 3 gifts ripe</span></div>${rail(q, 'well')}
+    <div class="state"><span class="tag">Meadow selected · 12 gifts ripe (widest)</span></div>${rail(q, 'mothers', 12)}</section>`;
+} else {
+  root.innerHTML = `<div id="shot"><h1>Meadow gift pip · desktop rail (200px)</h1><p class="lede"><span class="tag">Each option: Well selected (left), Meadow selected (right).</span></p>
+    <div class="board">${Object.entries(opts).map(([k, o]) => `<div class="col desk"><h2><span class="tag">${o.title}</span></h2>
+    <div class="pair">${rail(k, 'well')}${rail(k, 'mothers')}</div></div>`).join('')}</div></div>`;
+}
+</script>
+</body>
+</html>
