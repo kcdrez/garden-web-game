@@ -2,33 +2,34 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 2a59174)
+## ▶ Pick up here (2026-12-10, PM, main 6900cde)
 
-The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 2a59174):** the order below used to
-start with B part 1; it's built (c5e89da), and the story proposal for #88 is in (c234798). D169 sets the order now.
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 6900cde):** D169's order (F1–F6, the
+shelf and B spot-check, Simon's rerun) is all built or done: F1–F6 (4ae9f7d), the spot-check (e3085ad) and its S1–S3
+fixes (0eeb0c8), the calendar rerun (8149894). The Bees / Boxes pick is decided (D171). Phase 4 is triaged (D170).
 
-**Built (on main):** everything in the backlog's Done, most recently `npm run play` (8705373) and B part 1: herbs
-behind a flag, going to seed gives lavender only, the Bees / Boxes gate hook (c5e89da).
+**Built (on main):** everything in the backlog's Done, most recently B part 1 (c5e89da), F1–F6 and S1–S3.
 
 **KC is playing (D166, option D):** a fresh real-time save on the play build (port 4173) from c5e89da. Frozen: rebuild
-only for a bug that hurts the playtest; no day-1 timing change reaches it (D169 item 4).
+only for a bug that breaks the playtest; nothing from phase 4 qualifies (D170).
 
-**What's first next (D169; PM calls, KC can override):**
-1. **Phase-3 fixes F1–F6** (developer, in build; artist adds F5's token). [Fix list](ui/2026-12-10-phase3-spotcheck.md)
-2. In parallel now: Simon's D138 calendar rerun (herbs and clover off); Arthur's Almanac shelf spot-check; the
-   designer's Bees knob / Boxes pick (builds with the next playtest build, not now).
-3. After F1–F6: Arthur checks B's screens; must-fixes only.
-4. **Manny's first full pass** (may set up `e2e/` early; the pass runs once on the finished build; days 1–10).
+**What's first next (D170, D171; PM calls, KC can override):**
+1. **Manny's first full pass** (running; writes `bugs.md`), then the PM triages it.
+2. **The next play build batch**, after the pass: Manny's must-fix bugs, D170 items 4–9 (Arthur specs 4, 6, 7, 9 now;
+   the developer starts after the pass), D171's gates, and D170 item 2's Hive fix once Desire picks it.
+3. In parallel, design only: **#89 the dry well** (Desire's options, Simon's numbers, then KC), and Desire's pick for
+   the 10-minute Hive wait (D170 item 2).
 B item 6 (harvest choice) is paused until KC decides #88 (D169 item 2).
 
 **Waiting on KC:**
+- **#89: may the dry-well options reopen the Well's ladder (#82)?** PM recommends yes. Then KC picks the fix.
 - Feel, from the real-time play (D).
 - **#88: the story proposal is in** (recommends story B, act 1 as the next playtest). Core direction; it reopens D26,
   D32, D76, D160, D29's seeding and the built seeding code, and Grown's job (story B's trick vs G2's first seeds).
 - Still open from before: Grown stage, colour, endless garden (history below, items 1–3); alpha #65–#68 and the Well
   #82, both parked by KC; the D88 looks on main (#174, #181, #185).
 
-**Design lane:** the Bees knob / Boxes pick (D169 item 1), #55 care, D29 slice 2's questions (#50, #52, #86, Heirloom vs line
+**Design lane:** #89 the dry well and the Hive wait (D170), #55 care, D29 slice 2's questions (#50, #52, #86, Heirloom vs line
 seeds, lettuce's parent), #87 when the second hybrid is scoped.
 
 ### Pick-up notes at dec0200 (history; superseded by the note above)
@@ -1881,6 +1882,60 @@ batch (Next session); pots stay instant until #37 is decided.
      herb and clover flows are out of the pass (old-save cases per item 1 above only).
   4. **The play build stays frozen.** F1–F6 are UI fixes; if `npm run play` is ever rebuilt for a bug KC hits, they
      may ride along, but no day-1 timing change (item 1) does until KC starts the next playtest.
+- **D170: playtest phase 4 (KC's first real-time notes, ~20 min in, play build c5e89da), triaged (PM call, KC can
+  override, 2026-12-10).** [Playtest](playtest-2026-12-10.md) phase 4. None is a blocker, so the play build on 4173
+  stays frozen (D169 item 4): everything below lands in the next play build at the earliest. Checked against #88
+  (story option B keeps the tutorial, the sunflower → Hive beat and the water as they are, so only item 3 is reshaped).
+  1. **The dry well ("I have money but no water and nothing building/growing … Id probably quit"): design now, KC
+     decides.** The strongest note. Not a blocker: it's the real first hour, which is what the test is for, and a
+     mid-save change would spoil the read. **No quick number change now:** start water and the batches are KC's (D18,
+     D27), a bigger start may only move the wall later, and it shifts the calendar Simon just measured. Desire draws
+     options (one bold) and Simon measures dry-and-idle minutes per profile, then KC picks (#89).
+     [Brief](briefs/2026-12-10-dry-well.md). Survives #88.
+  2. **The sunflower and the 10-minute Hive ("feels bad harvesting it, feels bad keeping it"): next play build;
+     Desire picks the fix.** It's the first bee moment and it stacks on item 1 (builder busy, well dry, the one plot
+     held). Small: numbers (the Hive's build time) or letting the bloom go to the Hive while it's built; Desire says
+     which, Simon checks D64's first session if a time changes. Survives #88 (beat 2 is unchanged).
+  3. **"Just doing peas for a while" after the Hive: punt, no change.** KC: "unsure if good or bad". Simon reports the
+     first-hour planting mix inside item 1's runs (peas may simply be the best use of scarce water, which item 1
+     changes). Reshaped by #88: story B moves the Almanac off day 1 and leaves "Wells and Boxes for two days", which may
+     lengthen this stretch, so it's an input to KC's #88 call. Comes back if KC calls it dull in a later session.
+  4. **Researcher book icon off centre:** next play build. Artist (the fix in `theme.css` or the exact CSS), developer.
+  5. **The More sign and a seed both show the green selected highlight:** a bug, next play build. Developer; one
+     selection at a time across packets and the sign.
+  6. **Water and Bees references show a plain 💧 / 🐝 that reads as a cost:** next play build. Artist sets one rule:
+     a mention of an Almanac chapter or level (lock lines like `🔒 Needs 💧 Water 2`, goal lines, seed cards, the
+     sign's card) uses that chapter's circle badge from the shelf, never the bare resource emoji; audits every chapter
+     (KC: "i don't think the others are affected?"). Developer builds it. Stable under #88 (chapters stay).
+  7. **The Water nav fill has no sheen:** next play build. Artist confirms it should match the other fills (the D151
+     bar glint), developer.
+  8. **Seeds button emoji cut off at the bottom:** a bug, next play build. Developer; artist checks at 360 and 390.
+  9. **Potato and melon show as disabled packets before you can afford them:** next play build. As built, it's D39's
+     one dimmed "next" coin seed, which D163 / D164 deliberately left in Veggies. KC expected the sign to replace it,
+     and the Flowers sign already shows its next flower faded on its face, so: **the Veggies sign takes over the next
+     coin seed** (faded on the sign's face, a `Next: 🍈 Melon · 60 🪙` line on its card), and the dimmed coin packet
+     goes. Amends D39 (one next seed, now on the sign). Artist reuses the Flowers sign's look, developer builds.
+     Stable under #88 (coin seeds are unchanged). Rejected: keeping the dimmed packet (two "locked" things in one tab,
+     the list KC didn't want, D163); dropping it with no `Next:` line (loses the goal rails 1B gave the tray).
+  - **Who and when:** Manny's first pass is running on the current build, so items 4–9 start after it (the developer
+    doesn't change the working tree under the pass). Arthur can spec 4, 6, 7 and 9 now. Items 5 and 8 go to
+    `bugs.md` with Manny's list (the PM doesn't edit it while Manny writes it).
+- **D171: the Bees knob and 📦 Boxes gates: Desire's option A with Simon's refinement (A′) (PM call, KC can override,
+  2026-12-10; B item 5, D169 item 1).** Busy wings is the first knob (with the Hive and Almanac, as built). 📦 Boxes
+  opens when both 🫐 Soil 3 and 💧 Water 2 are learned; Rich comb opens with 🍇 Soil 4:
+  `BEES_OPENS_AFTER = { busyWings: [], boxes: ['soil3', 'water2'], richComb: ['soil4'] }`. Why: Simon's rerun found
+  Soil 3 alone lands on day 1 for 3 of 10 active seeds (kinds first); A′ gives 0 of 10 in both orders, at ~1 day's
+  cost for away players. Day 1 drops from 4 new things to 2 on a regular player's second visit. Holds under #88 (the
+  gates name Soil and Water levels, which every story option keeps). Builds with the next play build (D169 item 1).
+  **Known cost, accepted for now:** a casual player in the cheapest research order sees a full hive from day 2 and
+  gets Boxes around day 12. Watch it in play; Simon's option 3 says the real cause is the research order. **Recheck:**
+  if #89's fix changes Water 1 / Water 2's price or order, Simon reruns check 1 (Boxes off day 1) before the build.
+  Also: Herbs 1 / 2 come off D138's calendar rows while herbs are flagged off. Rejected: A (Boxes on day 1 for some
+  actives); B (both at Soil 3: three new things on one visit, and Simon found it slows Soil 4 for everyone in the
+  cheapest order); C (Rich comb waits for a story: the biggest honey cut, on a Soil 5 day that's a guess); Simon's
+  📖 cost lever for Soil 4 / Water 4 (punted: story B makes notes come only from gifts, which reshapes the 📖 pile it
+  fixes; comes back if KC passes on story B). [Proposal](proposals/2026-12-10-bees-boxes-timing.md) ·
+  [sim](sim/2026-12-10-calendar-after-b.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2536,3 +2591,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     and its gate), D29's seed track by seeding, and slice 1's built seeding code; and it clashes with the Grown stage
     proposal's G2 (first seeds at Grown), so Grown's job is one choice. B-1 touches only D26 and D32. B item 6 waits
     on this (D169).
+89. **The dry well: what does a player do when the water's gone and they still want to play? (KC, 2026-12-10;
+    playtest phase 4, D170 item 1), game designer and simulator, then KC.** KC: "I have money but no water and nothing
+    building/growing. Feels bad cuz I want to play the game but the game is literally stopping me from doing it. Id
+    probably quit if this was real." The well starts at 24 💧 (D18) and adds 5 every 15 minutes; coins can't become
+    water. Desire draws options (one bold) for ending a session on a promise, not a wall; Simon measures dry-and-idle
+    minutes per profile and the first-hour planting mix (KC's peas note). Core loop (D18, D19, D27 are KC's), so KC
+    decides. **For KC now, one question:** may the options reopen the Well's ladder (#82, parked)? PM recommends yes:
+    the Well is the water, and #82's sim already found its early levels are coin sinks that don't help the players
+    they're bought by (a bigger well doesn't refill faster, so it can't fix a dry first hour as built).
+    [Brief](briefs/2026-12-10-dry-well.md)

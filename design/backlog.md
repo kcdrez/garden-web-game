@@ -5,24 +5,37 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Corrected 2026-12-10 (PM, main 2a59174).** B part 1 is built (c5e89da) and moved to **Done**; the story proposal for
-#88 is in (c234798). Order from here: [D169](open-questions.md) (PM call, KC can override; amends D167 item 4). KC's
-play build (port 4173, from c5e89da) is frozen: nothing here changes day-1 timing on it.
+**Corrected 2026-12-10 (PM, main 6900cde).** D169's items 1–3 and the simulator's rerun are done (F1–F6 4ae9f7d; the
+shelf and B spot-check e3085ad, its S1–S3 fixes 0eeb0c8; calendar rerun 8149894) and moved to **Done**. The Bees /
+Boxes pick is decided ([D171](open-questions.md)). KC's phase-4 notes are triaged ([D170](open-questions.md)). KC's
+play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the playtest.
 
-**Build order (D169):**
-1. **Phase-3 fixes F1–F6** (developer, in build; the artist adds F5's token to `theme.css`). F7 waits (Next session).
-   [Fix list](ui/2026-12-10-phase3-spotcheck.md)
-2. **Artist spot-check, part 1: the Almanac shelf** (built dd820e8, never checked). Can run now, in parallel with
-   item 1. Must-fixes only. [Spec](ui/2026-12-10-almanac-shelf-spec.md)
-3. **Artist spot-check, part 2: B's screens** (the shelf without Herbs, the Flowers sign after lavender), after item 1
-   (F3/F4 change their seeding words). Must-fixes only.
-4. **Tester: first full pass** ([D70](open-questions.md)), after items 1–3 and their must-fixes. Never run (no `e2e/`;
-   Manny may set it up early, own port). Covers everything since the tutorial: D29 slice 1, test 2's pairing and
-   hatch, the glossary batch, the phone tab bar, #29, #67, #186, the phase-1/2/3 batches, D164's signs, the Almanac
-   shelf, D165, B part 1, and the built bugs in [bugs.md](bugs.md) (#191 included). Weight days 1–10. Herbs and clover
-   are off by flag: out of the pass, except D168's old-save cases.
-5. **B, part 2: the Bees knob / 📦 Boxes pick.** Designer picks now (survives #88 either way); the developer builds
-   it with the next playtest build, not this session (day-1 timing; KC's save is frozen). [D169](open-questions.md) item 1
+**Build order (D170, D171; PM calls, KC can override):**
+1. **Tester: first full pass** ([D70](open-questions.md), D169 item 3f), running now; Manny writes [bugs.md](bugs.md),
+   the PM triages it after. Covers everything since the tutorial, weighted to days 1–10; herbs and clover are off by
+   flag (D168's old-save cases only). The developer doesn't change the working tree until it's done.
+2. **The next play build batch** (developer, after item 1), in this order:
+   - a. Manny's must-fix bugs (PM triage first).
+   - b. Phase-4 bugs: only one green selected highlight across seed packets and the More sign (D170 item 5); Seeds
+     button emoji cut off at the bottom (item 8; artist checks at 360 / 390). To be logged in bugs.md with Manny's list.
+   - c. Phase-4 looks, artist first (can spec now): the researcher book icon centred (item 4); Almanac references
+     use the chapter's circle badge, not a bare 💧 / 🐝, every chapter audited (item 6); the Water nav fill gets the
+     other fills' sheen (item 7).
+   - d. **The Veggies sign takes over the next coin seed** (faded on its face, a `Next:` line with the price); the
+     dimmed coin packet goes. Amends D39. Artist reuses the Flowers sign's look (D170 item 9).
+   - e. **D171's gates:** `boxes: ['soil3', 'water2']`, `richComb: ['soil4']` (Busy wings first, as built). Simon
+     reruns check 1 first only if #89 changes Water 1 / Water 2. [Proposal](proposals/2026-12-10-bees-boxes-timing.md)
+   - f. **The Hive wait fix** (D170 item 2), once Desire picks it.
+   - g. **The dry-well fix** (#89), if KC has picked it; otherwise the batch ships without it and it gets its own build.
+   Then the artist spot-checks, the tester reruns the changed flows, and the play build is rebuilt when KC starts the
+   next playtest.
+
+**Design lane, now (doesn't touch the build):**
+- **#89 the dry well** ([brief](briefs/2026-12-10-dry-well.md)): Desire's options (one bold), Simon's dry-and-idle
+  minutes per profile and the first-hour planting mix, then KC. The strongest phase-4 signal. [#89](open-questions.md)
+- **The sunflower and the 10-minute Hive** (D170 item 2): Desire picks numbers (the Hive's build time) or letting
+  the bloom go to the Hive while it's built; Simon checks D64's first session if a time changes. Small.
+- Artist: specs for D170 items 4, 6, 7 and 9 (above, 2c–2d).
 
 **Paused until KC decides #88:**
 - **B item 4/6, the repeated harvest choice.** Story option B (notes only from gifts) removes the notes route, most of
@@ -32,21 +45,18 @@ play build (port 4173, from c5e89da) is frozen: nothing here changes day-1 timin
 - **Bug #88** (bugs.md numbering, not open question #88) the pot corner's hover tip vs its callout: moot while herbs are hidden (D167). Comes back with herbs. [Bug](bugs.md)
 
 **Waiting on KC:**
+- **[#89](open-questions.md): may the dry-well options reopen the Well's ladder (#82)?** PM recommends yes. Then KC
+  picks the dry-well fix from Desire's options and Simon's numbers.
 - **Real-time play** on the play build (D166, option D): notes on every "what's this?" and every chore. PM triages
-  them (now vs punt) as they come.
+  them (now vs punt) as they come. Phase 4 is triaged ([D170](open-questions.md)).
 - **[#88](open-questions.md): the story proposal is in** ([proposal](proposals/2026-12-10-story-progression.md), recommends
   story B, act 1 as the next playtest). Core direction; reopens D26, D32, D76, D160, D29's seeding and the built
   seeding code, and Grown's job (story B's trick vs the Grown stage proposal's G2).
 - D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a
   well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn"). See Next session.
-- The Well's first upgrade ([#82](open-questions.md)): parked by KC ("hold for now"). B leaves the Well as built (D167 item 2).
+- The Well's first upgrade ([#82](open-questions.md)): parked by KC ("hold for now"). B leaves the Well as built (D167 item 2). #89 asks KC whether it reopens.
 - Grown stage, colour and endless garden (in the history notes of [open-questions.md](open-questions.md)).
-
-**Simulator:**
-- **D138 calendar rerun with B's gates** (D167 item 7), can start now (B part 1 is built; D169): new things per visit on day 1, when each kind
-  lands without Herbs in the research order, the honey-order spread, no new stuck state with lavender as the only seed
-  head. Doesn't block the build.
 
 **Design lane (not blocking the build):**
 - ~~Game designer: #88 option C proposal~~: in ([proposal](proposals/2026-12-10-story-progression.md), c234798); waits on KC.
@@ -54,9 +64,17 @@ play build (port 4173, from c5e89da) is frozen: nothing here changes day-1 timin
 - Game designer: [#55](open-questions.md) what care is for (care hidden since D95; D97 waits on this).
 - Game designer: D29 slice 2's open questions (#50 the five-button popover, which B item 4 should fit; Heirloom vs
   line seeds; lettuce's parent; #52 Boxes' late prices). These now go through C's pass (#88). See Next session.
-- ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun above; the next lever waits on its result.
+- ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun (8149894).
 
 ## Next session
+- **"Just doing peas for a while" after the Hive** (playtest phase 4; punted, [D170](open-questions.md) item 3). KC:
+  "unsure if good or bad". Simon reports the first-hour planting mix inside #89's runs; story B (#88) may lengthen
+  this stretch, so it's an input to KC's #88 call. Comes back if KC calls it dull in a later session.
+- **Simon's 📖 cost lever for Soil 4 / Water 4** (the 📖 pile for kinds-first players; punted, [D171](open-questions.md)).
+  Story B makes notes come only from gifts, which reshapes the pile. Comes back if KC passes on story B. Simulator.
+- **A casual player's full hive before Boxes** (cheapest order: full from day 2, Boxes ~day 12; accepted cost of
+  [D171](open-questions.md)). Comes back if KC or a sim finds the full hive reads as waste, not a goal. Game designer,
+  simulator (the research order is the real lever).
 - **The 5-tab desktop fit** (Veggies, Flowers, Fruits, Herbs, Hybrids on the desktop seed panel; PM call, D167, KC can
   override). Moot while herbs are hidden: at most four tabs show. Comes back when herbs return or any fifth tab
   appears. Artist, then developer.
@@ -171,6 +189,12 @@ play build (port 4173, from c5e89da) is frozen: nothing here changes day-1 timin
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~KC's phase-4 playtest notes recorded~~ (6900cde); triaged D170
+- ~~**D138 calendar rerun after B part 1, plus the Bees / Boxes gate checks**~~ (8149894); decided D171
+- ~~Artist spot-check: the Almanac shelf and B's screens~~ (e3085ad) · ~~its must-fixes S1–S3 (3-line result, lock link tap area, ring-only glow) and touch-safe link hover~~ (0eeb0c8)
+- ~~Bees knob and Boxes timing proposal (B item 5)~~ (faa2e7b); decided D171
+- ~~**Phase-3 spot-check fixes F1–F6** (sign on look, sign margin, hidden emoji, link label, glyph token, toast at plot)~~ (4ae9f7d). F7 in Next session.
+- ~~D168, D169, bug #192~~ (8f3b01e) · ~~agents named~~ (2a59174)
 - ~~**B, part 1: herbs behind a flag, going to seed gives lavender only, the Bees / Boxes gate hook** (D166, D167)~~ (c5e89da). Edge cases: D168. Tester in the first pass.
 - ~~#88 story-led progression proposal~~ (c234798); waits on KC
 - ~~`npm run play`: a build with no dev tools on port 4173, for KC's real-time play~~ (8705373)
