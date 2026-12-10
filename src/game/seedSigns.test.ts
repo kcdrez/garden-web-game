@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hasSign, nextRelative } from './seedSigns';
+import { PLANT_IDS, PLANTS } from './content';
 import { newGame, type GameState } from './state';
 import { T0 } from './testing';
 
@@ -7,7 +8,15 @@ const seen = (...ids: GameState['seedsSeen']): GameState => ({ ...newGame(T0), s
 
 describe('the More … sign (D164)', () => {
   it('ends the Veggies, Flowers and Fruits tabs, not Herbs', () => {
-    expect(['veggie', 'flower', 'fruit', 'herb'].map((k) => hasSign(k as never))).toEqual([true, true, true, false]);
+    expect(['veggie', 'flower', 'fruit', 'herb'].map((k) => hasSign(seen(), k as never))).toEqual([true, true, true, false]);
+  });
+
+  it('goes once every seed of the kind you can get is in your seeds; parked plants and hybrids don\'t count', () => {
+    const all = (kind: string) => PLANT_IDS.filter((id) => PLANTS[id].kind === kind && PLANTS[id].unlock !== 'almanac' && PLANTS[id].unlock !== 'pairing');
+    expect(hasSign(seen(...all('veggie')), 'veggie')).toBe(false);
+    expect(hasSign(seen(...all('veggie').slice(1)), 'veggie')).toBe(true);
+    expect(hasSign(seen(...all('flower')), 'flower')).toBe(false);
+    expect(hasSign(seen(...all('veggie')), 'flower')).toBe(true);
   });
 
   it('names lavender once a sunflower is in your seeds, even before Soil 2 (D163)', () => {

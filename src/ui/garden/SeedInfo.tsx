@@ -20,7 +20,7 @@ type CardProps = Pick<ViewProps, 's' | 'now' | 'actions'> & { index: number };
  */
 export function SeedInfo({ s, now, ui, actions }: ViewProps) {
   const kind = trayKind(ui.kind, seenKinds(s));
-  if (ui.signOn && hasSign(kind)) return <SignInfo s={s} kind={kind} actions={actions} />;
+  if (ui.signOn && hasSign(s, kind)) return <SignInfo s={s} kind={kind} actions={actions} />;
   const seedling = activeSeedling(s, ui);
   if (seedling !== null) return <SeedlingInfo s={s} now={now} index={seedling} actions={actions} />;
   const line = activeLine(s, ui);

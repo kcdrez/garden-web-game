@@ -1,11 +1,19 @@
 // The "More …" sign at the end of a seed tab (D164, amends D163): which tabs have one, and the one next seed-track kind
 // its card names. Pure rules: no browser code.
 
-import { PLANTS, RELATIVES, SIGN_KINDS, type PlantId, type PlantKind } from './content';
+import { PLANT_IDS, PLANTS, RELATIVES, SIGN_KINDS, type PlantId, type PlantKind } from './content';
 import type { GameState } from './state';
 
-/** Does this kind's tab end with a sign? */
-export const hasSign = (kind: PlantKind): boolean => SIGN_KINDS.includes(kind);
+/** A seed a player can get in this build: not a parked later-Almanac plant, not a hybrid (pairing only). */
+const gettable = (id: PlantId): boolean => PLANTS[id].unlock !== 'almanac' && PLANTS[id].unlock !== 'pairing';
+
+/**
+ * Does this kind's tab end with a sign? Only while some seed of the kind you can get is still not in your seeds: once
+ * you have them all the sign goes, a quiet "you've found every one" (KC, 2026-12-10). Parked plants bring it back
+ * when they're built.
+ */
+export const hasSign = (s: GameState, kind: PlantKind): boolean =>
+  SIGN_KINDS.includes(kind) && PLANT_IDS.some((id) => PLANTS[id].kind === kind && gettable(id) && !s.seedsSeen.includes(id));
 
 /** A going-to-seed child not learned yet whose parent is already in your seeds (D163 item 1). */
 const nextCandidate = (s: GameState, parent: PlantId, child: PlantId): boolean =>

@@ -53,7 +53,7 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
             onSelect={actions.selectSeedling} />
         ))}
         {next && packet(next)}
-        {hasSign(kind) && <KindSign kind={kind} next={nextRelative(s, kind)} on={ui.signOn} onToggle={actions.toggleSign} />}
+        {hasSign(s, kind) && <KindSign kind={kind} next={nextRelative(s, kind)} on={ui.signOn} onToggle={actions.toggleSign} />}
       </div>
       {placePot && <PlacePotButton onPlace={actions.startPlacingPot} />}
     </div>
