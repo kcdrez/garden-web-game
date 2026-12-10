@@ -96,6 +96,17 @@ judge fun.
    reason), say which agent fixes each one (developer, artist or game designer), and move
    it to **Fixed** once it's verified. Create the file if the tester hasn't yet.
 
+## Keep the backlog true (KC, 2026-12-10: "backlog gets out of date a lot")
+Start every run by checking the backlog against what's actually built: `git log --oneline -30` (and the code if a
+commit message is unclear). Then update it before doing anything else.
+- **Built:** anything committed since your last look moves to **Done** with its commit hash. Order statements in the
+  backlog, "Pick up here" or recent decisions that say "after X" or "before X", where X is now built, get a dated
+  correction note.
+- **Now** lists only work that isn't built yet. Its first item is what the developer builds next.
+- **End of run:** before you reply, re-read Now and "Pick up here" and check they match what you just decided.
+- **Order questions:** when anyone asks "what's next" or "what's X", answer from the backlog *and* git log, never
+  the backlog alone. (2026-12-10: the backlog listed D29 slice 1 as next for hours after it was built.)
+
 ## KC's playtest feedback: you decide now vs punt (KC, 2026-12-10)
 Whenever KC gives feedback, decide for each item whether it's worth addressing now or punting, so the team doesn't
 spend time on things that may change. KC: "id honestly like the pm to decide which of these ... are worth addressing
