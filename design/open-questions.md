@@ -64,6 +64,8 @@ idle and visibly working (a simple bounce) during a build; real sprite later. Wh
 **KC's calls (2026-12-11, later):** researcher chip **option A** (a second hanging tag on phone,
 a second chip on desktop; `design/ui/2026-12-11-researcher-chip.md`). Researcher identity stays
 open for art polish; lean master gardener. For now any emoji person distinct from the builder's 👷.
+#56: KC, PM and UI designer agree: a plain "🥕 Veggies" heading from the start that turns into
+kind tabs when a second kind arrives (KC had meant this all along).
 
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
