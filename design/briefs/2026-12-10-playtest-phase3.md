@@ -182,3 +182,20 @@ reopen this is a honey price on seeding (D76's S2), and Soil 2 already needs hon
 batch.
 
 **Status:** Approved (PM, KC can override; D160). Ready to build with the batch.
+
+## Item 7: one ghost packet in Flowers (added 2026-12-10, D163)
+
+**Intent (KC, #63):** "right now flowers seems dull and seems like 'oh theres only sunflowers in this game i guess'.
+veggies just pop in so users will see it happen dynamically so i feel like veggies dont need any changes."
+
+**Who and why now:** every new player, from the first sunflower until birds bring lavender. Cheap, and the tray's
+seed-track rule won't change soon (slice 2 adds Relatives; the rule covers them).
+
+**What success feels like:** "there's more coming, and I know how to get it", never a wall of locks.
+
+**Constraints and out of scope:** one ghost per kind, seed-track children only (lavender, then clover); no
+research-locked ghosts, no new tabs for fruit or herbs, no change to Veggies; no bird animation (Stretch, D162). If
+it grows past the tray rule and the card line, it splits off and ships right after the batch. Rules in
+[D163](../open-questions.md).
+
+**Status:** Approved (PM, KC can override; D163). Artist words and look, then developer, with the batch.

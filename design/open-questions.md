@@ -2,7 +2,7 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main dc5244e)
+## ▶ Pick up here (2026-12-10, PM, main 8891355)
 
 **Correction (PM, 2026-12-10):** the previous notes here and the backlog still showed D29 slice 1 as next to build. It
 was already on main (steps 1–6, 3360813 … 7e026e7; artist spot-check a236da9, fixes 6c7aab7), merged with the branch
@@ -20,11 +20,12 @@ numbers (d88284f), the phase-2 batch (dc5244e; D147–D151, D153, D154, notes in
 1. The artist spot-checks the phase-2 batch (dc5244e), incl. D161 item 2's `No one awake to pollinate with` wording.
    *(Correction, PM 2026-12-10: was "finish the phase-2 batch"; it's built.)*
 2. The phase-3 batch (D155's four items; D159 item 5, going to seed's words read as a discovery; D160 item 6, going
-   to seed opens with 🌱 Soil 2, not the first honey; tiny to small).
+   to seed opens with 🌱 Soil 2, not the first honey; D162 birds wording; D163 item 7, one ghost packet in Flowers
+   for the next seed-track flower, 🪻 lavender; tiny to small).
 3. The tester's first full pass. It has **never run** (no `e2e/`), so D29 slice 1 hasn't had its tester pass either.
    Runs alongside the next feature's build.
-4. **Next feature: the Almanac shelf** (D132, D144 item 6; medium). A short artist build spec first (today's four
-   chapters on layout B), then the developer.
+4. **Next feature: the Almanac shelf** (D132, D144 item 6; medium). *(Correction, PM 2026-12-10: the artist's build
+   spec is done, 1daf09d, [spec](ui/2026-12-10-almanac-shelf-spec.md); next is the developer.)*
 
 **Waiting on KC (from play):**
 - **Play slice 1 on purpose:** going to seed (🪻 lavender, 🍀 clover), 📦 Boxes, the Bees knobs. KC's first note on it
@@ -1746,6 +1747,39 @@ batch (Next session); pots stay instant until #37 is decided.
   (KC: "eventually id like a bird animation like the bee polinating. can wait on it though"). KC also checked that
   Soil 2 isn't easy to miss: for a new garden, going to seed is the only way to get 🪻 lavender and 🍀 clover (old
   saves that learned Bees 1 keep them, D131), and every player studies Soil 2 for plots 7–12.
+- **D163: Flowers shows one ghost packet for the next seed-track flower, in the phase-3 batch (PM call, KC can
+  override, 2026-12-10; answers #34 for seed-track seeds; KC feedback #63).** KC, in play: "right now flowers seems
+  dull and seems like 'oh theres only sunflowers in this game i guess'. veggies just pop in so users will see it
+  happen dynamically so i feel like veggies dont need any changes." Takes the game designer's option A
+  ([proposal, #34](proposals/2026-12-11-lock-lines-seed-sources-researcher.md)), narrowed to the seed track; (a)–(c)
+  were already answered there, so no new design pass.
+  1. **Which seeds can be a ghost:** only a seed-track child (`RELATIVES`) whose parent is already in your seeds and
+     that you haven't learned yet. Today that's 🪻 lavender (parent 🌻 sunflower) and 🍀 clover (parent 🫛 peas), both
+     Flowers. It shows **before** Soil 2 opens going to seed: the early tray is exactly where KC felt "only
+     sunflowers", and the card names the gate. Never a ghost: coin seeds (they're D39's priced "next" packet, so
+     veggies are untouched, as KC asked), research-locked flowers (marigold, tulip, rose…), hybrids (D34: hatching stays
+     a surprise), and a child whose parent you don't have yet (two steps away).
+  2. **How many:** at most one ghost per kind. If two qualify, an authored order picks: 🪻 lavender before 🍀 clover,
+     so clover shows only once lavender is learned (and you have peas). One locked thing at a time, never a list
+     (KC #4).
+  3. **When it goes:** the moment birds bring the seed (the child is learned), the ghost becomes a real packet with
+     the usual New line; the next qualifying ghost, if any, takes its place. When none qualifies, the tab shows no
+     ghost ("you have them all", for now).
+  4. **What it does:** tappable; it selects like any seed (D36) and the seed card says where it comes from, with
+     links to the parent and the gate, in D162's birds wording, e.g. `🐦 Birds bring it when [🌻 Sunflower] goes to
+     seed · after [🌱 Soil 2]` (side-by-side requirements, so #33's one-hop rule holds). It can't be planted. The
+     artist finalises the words and the ghost's look next to the dimmed "next" packet and the D36 short packet
+     (shows the plant faded, not a "?"); the developer adds the selection rule in the tray, the card line and
+     tests.
+  5. **Timing:** item 7 of the phase-3 batch, last: it touches the same seeding words (D159, D162) and the Soil 2
+     gate (D160), so the artist words them together once. If it grows past the rule plus the card line, it splits
+     off and ships right after the batch, before the Almanac shelf.
+  Rejected: clover as a second Flowers ghost at once (two locks in one tab is the start of the list KC didn't want,
+  and clover comes from a veggie, a second idea to read); research-locked flowers as ghosts now (D29 slice 2 moves
+  where research sources sit, D42, so their source lines would change soon; they come back with slice 2's design);
+  showing the ghost only after Soil 2 (misses KC's complaint, which is the early tray); option C's parent line alone
+  (the going-to-seed button already says it at the plant; KC's note is about the tray); ghosts in Veggies (KC: coins
+  reveal them as they come).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1989,8 +2023,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Hive's own pumpkin line) clear enough, or must the Almanac name the pumpkin too? **UI designer:** does a
     locked Hive panel reached by that link read as the next step (its pumpkin line, the build row)?
     Answer in the polish batch.
-34. **How a player learns where each kind's new seeds come from (KC feedback #63, 2026-12-11), game
-    designer first, then UI designer.** Coins reveal veggies (and sunflower, strawberry), but nothing
+34. ~~**How a player learns where each kind's new seeds come from (KC feedback #63, 2026-12-11), game
+    designer first, then UI designer.**~~ → decided for seed-track seeds, see D163 (2026-12-10); research-locked
+    ghosts and kinds with no seeds yet come back with D29 slice 2's design. Coins reveal veggies (and sunflower, strawberry), but nothing
     shows research-locked seeds: `nextSeed` skips them, and a kind with nothing seen has no tab. PM
     lean: a tappable ghost packet whose seed card says where it comes from as a link (`🔒 from
     [🐝 Bees 1]`), one ghost per kind at most (KC #4: no overwhelming locked list). **Game
