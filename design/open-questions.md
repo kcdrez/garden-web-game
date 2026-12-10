@@ -2,30 +2,29 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 8891355)
+## ▶ Pick up here (2026-12-10, PM, main dec0200)
 
-**Correction (PM, 2026-12-10):** the previous notes here and the backlog still showed D29 slice 1 as next to build. It
-was already on main (steps 1–6, 3360813 … 7e026e7; artist spot-check a236da9, fixes 6c7aab7), merged with the branch
-before the phase-1 batch, so KC's play test today ran on a build that had it. The branch `claude/focused-wright-wx1os2`
-is merged. D145, D155 and D157 carry dated correction notes. The [backlog](backlog.md) is the live list.
+**Correction (PM, 2026-12-10, at dec0200):** the order below said the phase-2 spot-check and the phase-3 batch were
+next. Both are built: the spot-check's fixes in ded2dfc, the phase-3 batch with D164's signs and #191 in ebc5f1e, and
+the More sign's "all done" rule in dec0200. The Almanac shelf is in build (uncommitted in the working tree).
+*(Earlier correction, at 8891355: D29 slice 1 was already on main; D145, D155 and D157 carry dated notes.)* The
+[backlog](backlog.md) is the live list.
 
 **Built (on main):** D29 slice 1 (D131), the tutorial follow-ups (3239c63), #29 hash URLs (dfa7dc4), #67 the
 researcher chip (a00976e, 5f4c48d), #186 the bee between rooted parents (8532bdb), the phase-1 playtest batch with
 D146 (5e0d019), bugs #187–#190 (a813d70, dd83c3e), D156 real time by default (2a55cc2), D157 the hybrid at D129's
-numbers (d88284f), the phase-2 batch (dc5244e; D147–D151, D153, D154, notes in D161). Commits in the backlog's Done.
+numbers (d88284f), the phase-2 batch (dc5244e; notes in D161) and its spot-check fixes (ded2dfc), the phase-3 batch
+with D159, D160, D162, D164 and #191 (ebc5f1e), the More sign going once a tab is complete (dec0200). Commits in the
+backlog's Done.
 
-**In build:** nothing. The artist's phase-2 spot-check is next.
+**In build:** the Almanac shelf (D132, D144 item 6; developer, working tree).
 
-**What's first next (D158, PM call, KC can override):**
-1. The artist spot-checks the phase-2 batch (dc5244e), incl. D161 item 2's `No one awake to pollinate with` wording.
-   *(Correction, PM 2026-12-10: was "finish the phase-2 batch"; it's built.)*
-2. The phase-3 batch (D155's four items; D159 item 5, going to seed's words read as a discovery; D160 item 6, going
-   to seed opens with 🌱 Soil 2, not the first honey; D162 birds wording; D163 item 7, one ghost packet in Flowers
-   for the next seed-track flower, 🪻 lavender; tiny to small).
+**What's first next (D158 as corrected, D165; PM calls, KC can override):**
+1. Finish the Almanac shelf; artist spot-checks it. The artist also spot-checks the phase-3 batch (ebc5f1e), which
+   has no spot-check on record.
+2. **D165: a Hybrids seed tab** (small). Radish × pumpkin moves out of Veggies; the tab shows once you own a hybrid;
+   rule kind unchanged; the artist names it.
 3. The tester's first full pass. It has **never run** (no `e2e/`), so D29 slice 1 hasn't had its tester pass either.
-   Runs alongside the next feature's build.
-4. **Next feature: the Almanac shelf** (D132, D144 item 6; medium). *(Correction, PM 2026-12-10: the artist's build
-   spec is done, 1daf09d, [spec](ui/2026-12-10-almanac-shelf-spec.md); next is the developer.)*
 
 **Waiting on KC (from play):**
 - **Play slice 1 on purpose:** going to seed (🪻 lavender, 🍀 clover), 📦 Boxes, the Bees knobs. KC's first note on it
@@ -1790,6 +1789,26 @@ batch (Next session); pots stay instant until #37 is decided.
   ghost packet becomes this sign. Rejected: A (generic, no names), C (a description line per tab). Fruits' and
   research flowers' `Next:` lines, a Herbs sign and a seed-track view wait for D29 slice 2. Builds in the phase-3 batch
   (item 7); the artist sets the look and words.
+- **D165: hybrids get their own seed tab, which appears once you have one (PM call, KC can override, 2026-12-10;
+  KC's play note).** KC: "i wonder if hybrids get their own section not into veggies? are we planning on having
+  flowers go to meadow and can make hybrids? if so then maybe they just go into their own category like they are".
+  Yes on both: pumpkin × sunflower is planned for test 3 (sunflower keepable, so flowers go to the Meadow), and D34's
+  plan is about 16 hybrids across kinds (veg × veg 8, veg × fruit 4, veg × flower 3, flower × fruit 1). Decided:
+  1. **A separate Hybrids tab** after the kind tabs, shown only once you own a hybrid seed (like `seenKinds`). Radish
+     × pumpkin moves there from Veggies. It avoids filing a cross-kind plant under one parent, and it keeps hybrids
+     feeling later-game and special (D157).
+  2. **The tab is where you find it, not what it does.** A hybrid keeps its own rule kind (radish × pumpkin stays
+     `kind: 'veggie'`); the tab comes from it being a hybrid (`unlock: 'pairing'`), not from a new kind. The rules that
+     read kind today (the Hive takes flowers, fruit regrows, herbs go in pots) are untouched. Which rule kind each
+     later hybrid gets is the game designer's call when that hybrid is scoped ([#87](#open-added-by-claude-2026-12-08)).
+  3. **No "More …" sign on the tab** (dec0200's rule already skips hybrids): hybrids come from pairing, and the
+     garden's pairing hints are their signpost.
+  4. **Name:** "Hybrids" or a cozier word, the artist's call at build time.
+  - **Timing: Now, small,** after the Almanac shelf (in build). Cheap, the seed tabs are settled since D164, and KC
+    meets the hybrid in play. It goes before the tester's first pass so the pass covers it.
+  - **Rejected:** keep hybrids in their first parent's tab (a cross-kind plant would sit in the wrong place, and
+    which parent is "first" is arbitrary); show a hybrid in both parents' tabs (the same packet twice, two places to
+    look); wait for the second hybrid (KC sees the question now, and it's a tab plus a filter either way).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2423,3 +2442,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     cross-pollination by visiting bees, or seeds traded with a neighbour later? Options with a recommendation; keep
     the unlock order's pacing or flag what moves. Input: the simulator's
     [seeding choice](sim/2026-12-10-seeding-choice.md) run.
+87. **Does a hybrid's rules ever follow a kind, and whose? (PM, 2026-12-10; D165), game designer, when the second
+    hybrid is scoped (pumpkin × sunflower, test 3).** D165 puts every hybrid in its own tab but keeps a rule kind per
+    hybrid. Open: does a flower-ish hybrid go to the Hive, does a fruit-ish one regrow, can one be an herb in a pot?
+    Rule kind = the parent whose behaviour it carries (first-hybrids option B), a fixed kind per pair, or a new
+    hybrid kind with its own rules? Not blocking D165's build: radish × pumpkin behaves as a veggie either way.
