@@ -13,7 +13,7 @@ export function LinePacket({ m, index, selected, onSelect }: LinePacketProps) {
   return (
     <button className={`${packetClass(selected, null)} line`} data-action="select-line" data-mother={index} aria-pressed={selected}
       aria-label={linePacketLabel(m.name, PLANTS[m.plant].name, left)} onClick={() => onSelect(index)}>
-      <KeepMark />
+      <KeepMark size="packet" />
       <span className="packet-icon" aria-hidden="true"><PlantFace plant={m.plant} colour={m.colour} stage="grown" /></span>
       <span className="price" aria-hidden="true">{left} left</span>
     </button>

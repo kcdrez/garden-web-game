@@ -2,7 +2,7 @@
 // each cost with a minus, and a "Get" line with what comes back and when. An herb adds "Helps".
 
 import { PERSONALITIES, type PersonalityId, type PlantDef } from '../../game/content';
-import { canBeKept } from '../../game/friends';
+import { keepingOpenFor } from '../../game/friends';
 import { notesValue } from '../../game/harvest';
 import { isFlower } from '../../game/hive';
 import { lineGrowMs, lineSellPrice } from '../../game/lineBonus';
@@ -28,7 +28,7 @@ export type Recipe = {
   /** A fruit's repick (S1): its drink → its pick, and when, with the note under it that says what that means (#148). */
   again?: RecipeRow & { note: string };
   helps?: { icon: string; text: string };
-  /** A kind that can be kept (#137): the card's last line. */
+  /** A kind that can be kept, once keeping is open (#137, D103): the card's last line, after a 💛 disc. */
   keepNote?: string;
   /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
   needs: LinkedText[];
@@ -39,8 +39,8 @@ export type Recipe = {
 const MINUS = '−';
 /** Under a fruit's Regrow row (#148): the deal's shape, not its numbers. */
 const REGROW_NOTE = 'Plant once, pick again and again';
-/** The last line on a keepable kind's card (#137). */
-const KEEP_NOTE = "💛 Can be kept when it's ready";
+/** The last line on a keepable kind's card (#137); the view puts the 💛 on its disc before it (D103). */
+const KEEP_NOTE = "Can be kept when it's ready";
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** A duration in words, for screen readers: "10 seconds", "1 hour 30 minutes". */
@@ -133,9 +133,9 @@ function againPart(def: PlantDef): { row: RecipeRow & { note: string }; words: s
   return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}`, note: REGROW_NOTE }, words };
 }
 
-/** A kind that can be kept (#137): its note, and the sentence's words for it. */
-const keepPart = (def: PlantDef): { note?: string; words: string } =>
-  canBeKept(def.id) ?{ note: KEEP_NOTE, words: " Can be kept when it's ready." } : { words: '' };
+/** A kind that can be kept, once keeping is open (#137, D103): its note, and the sentence's words for it. */
+const keepPart = (s: GameState, def: PlantDef): { note?: string; words: string } =>
+  keepingOpenFor(s, def.id) ? { note: KEEP_NOTE, words: ` ${KEEP_NOTE}.` } : { words: '' };
 /** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs an empty pot (D49). */
 export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: LineInfo): Recipe {
   const w = waterAt(s, now);
@@ -147,7 +147,7 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const helps = def.kind === 'herb' ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);
   const pot = potNeedPart(s, def);
-  const keep = keepPart(def);
+  const keep = keepPart(s, def);
   const plantWords = `${seed.words} and ${water.words}`;
   const title = line ? lineSeedTitle(def, line.name) : def.name;
   const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words + keep.words;

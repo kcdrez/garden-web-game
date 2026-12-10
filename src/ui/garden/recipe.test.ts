@@ -9,6 +9,8 @@ import { seedRecipe, spokenDuration } from './recipe';
 
 describe('seed card (B)', () => {
   const s = newGame(T0);
+  /** Keeping is open (a Soil level learned), so a keepable kind's 💛 note shows (D103). */
+  const keepingOpen = { ...s, research: { ...s.research, done: ['soil1' as const] } };
 
   it('every cost has a minus; gains do not', () => {
     const r = seedRecipe({ ...s, water: { ...s.water, amount: 100 } } as typeof s, PLANTS.radish, T0);
@@ -94,24 +96,30 @@ describe('seed card (B)', () => {
   });
 
   it('a line seed: her seed on Plant, her personality on the number it boosts, and in the sentence', () => {
-    const generous = seedRecipe(s, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'generous' });
+    const generous = seedRecipe(keepingOpen, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'generous' });
     expect(generous.plant.stickers[0]).toEqual({ kind: 'own', icon: '🎃', lead: '−1', text: "Pip's seed" });
     expect(generous.get.stickers[0].text).toBe(`${Math.round(PLANTS.pumpkin.sellPrice * 1.15)} · Generous`);
     expect(generous.get.when).toBe('in 5m');
     expect(generous.sentence).toMatch(/^Pip's pumpkin\. Plant: uses 1 of Pip's seeds and .+ Generous: bigger harvest\. Can be kept when it's ready\.$/);
 
-    const eager = seedRecipe(s, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'eager' });
+    const eager = seedRecipe(keepingOpen, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'eager' });
     expect(eager.get.stickers[0].text).toBe(`${PLANTS.pumpkin.sellPrice}`);
     expect(eager.get.when).toBe('in 4m 15s · Eager');
     expect(eager.sentence).toMatch(/in 4 minutes 15 seconds\. Eager: grows faster\. Can be kept when it's ready\.$/);
   });
 
-  it('a kind that can be kept ends its card with the 💛 note; others have none (#137)', () => {
-    const radish = seedRecipe(s, PLANTS.radish, T0);
-    expect(radish.keepNote).toBe("💛 Can be kept when it's ready");
+  it('a kind that can be kept ends its card with the keep note; others have none (#137)', () => {
+    const radish = seedRecipe(keepingOpen, PLANTS.radish, T0);
+    expect(radish.keepNote).toBe("Can be kept when it's ready");
     expect(radish.sentence).toMatch(/ Can be kept when it's ready\.$/);
-    const carrot = seedRecipe(s, PLANTS.carrot, T0);
+    const carrot = seedRecipe(keepingOpen, PLANTS.carrot, T0);
     expect(carrot.keepNote).toBeUndefined();
     expect(carrot.sentence).not.toMatch(/kept/);
+  });
+
+  it('says nothing about keeping before keeping opens (D103)', () => {
+    const radish = seedRecipe(s, PLANTS.radish, T0);
+    expect(radish.keepNote).toBeUndefined();
+    expect(radish.sentence).not.toMatch(/kept/);
   });
 });

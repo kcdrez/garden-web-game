@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FRIENDS } from './content';
-import { canBefriend, canBeKept, friendsUnlocked, friendStage, letItStay, renameFriend, suggestName } from './friends';
+import { canBefriend, canBeKept, friendsUnlocked, keepingOpenFor, friendStage, letItStay, renameFriend, suggestName } from './friends';
 import { COLOUR, GIFT_MS, P, PACE, RADISH_GROWN_MS, RADISH_READY_MS, T0, ok, seq, withFriend, withReady } from './testing';
 import { harvest } from './harvest';
 import { removePlant } from './plots';
@@ -18,6 +18,14 @@ describe('let it stay', () => {
     expect(canBeKept('radish')).toBe(true);
     expect(canBeKept('pumpkin')).toBe(true);
     expect(canBeKept('carrot')).toBe(false);
+  });
+
+  it('marks a keepable kind only once keeping is open (D103)', () => {
+    const closed = withReady('radish', false).s;
+    const open = withReady('radish', true).s;
+    expect(keepingOpenFor(closed, 'radish')).toBe(false);
+    expect(keepingOpenFor(open, 'radish')).toBe(true);
+    expect(keepingOpenFor(open, 'carrot')).toBe(false);
   });
 
   it('keeps a ready radish as a named friend with a personality, her colour, and a gift on the way', () => {

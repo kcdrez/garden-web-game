@@ -582,11 +582,17 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
 .packet .price { color: var(--color-text); }
-/* The 💛 keep mark (#137): a rose disc overhanging the top edge only, clear of the neighbour's ×N badge. */
+/* The 💛 keep mark (#137): a rose disc. On a packet it overhangs the top edge only, clear of the neighbour's ×N badge;
+   inline it sits before the seed card's keep note, the ☀️ / 🌙 disc's size (D103). */
 .keep-mark {
-  position: absolute; top: -11px; left: var(--space-1); width: var(--mark-packet); height: var(--mark-packet); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: var(--mark-packet-glyph); line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; line-height: 1;
   background: var(--color-friend); border: var(--border-hair);
+}
+.keep-mark.packet {
+  position: absolute; top: -11px; left: var(--space-1); width: var(--mark-packet); height: var(--mark-packet); font-size: var(--mark-packet-glyph);
+}
+.keep-mark.inline {
+  width: var(--mark-inline); height: var(--mark-inline); font-size: var(--mark-inline-glyph); vertical-align: middle; margin-right: 3px;
 }
 
 /* ---------- The nudge (R2 #14/#15): a "not yet" tap marks what you tapped: ring + a short shake ---------- */

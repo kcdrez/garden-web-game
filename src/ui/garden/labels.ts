@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from 'react';
 import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
-import { canBeKept } from '../../game/friends';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
@@ -99,9 +98,12 @@ export const packetClass = (selected: boolean, short: SeedShortfall | null, gift
 /** Said after a packet's name when its kind can be kept (#137), as its 💛 shows. */
 const CAN_BE_KEPT = ', can be kept';
 
-/** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`, `Radish, 1 coin, can be kept`. */
-export function packetLabel(def: PlantDef, short: SeedShortfall | null): string {
-  const base = `${def.name}, ${coinCount(def.seedPrice)}${canBeKept(def.id) ? CAN_BE_KEPT : ''}`;
+/**
+ * A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`,
+ * `Radish, 1 coin, can be kept` (`keepable`: its 💛 shows, D103).
+ */
+export function packetLabel(def: PlantDef, short: SeedShortfall | null, keepable: boolean): string {
+  const base = `${def.name}, ${coinCount(def.seedPrice)}${keepable ? CAN_BE_KEPT : ''}`;
   if (!short) return base;
   return `${base}, ${short.kind === 'coins' ? `need ${moreCoins(short.missing)}` : 'Well too small'}`;
 }

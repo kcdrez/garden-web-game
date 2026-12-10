@@ -39,13 +39,14 @@ describe('short packets stay selectable (D36)', () => {
 
   it('name the shortfall for screen readers', () => {
     const def = PLANTS.carrot;
-    expect(packetLabel(def, null)).toBe(`Carrot, ${def.seedPrice} coins`);
-    expect(packetLabel(def, { kind: 'coins', missing: 3 })).toBe(`Carrot, ${def.seedPrice} coins, need 3 more coins`);
-    expect(packetLabel(def, { kind: 'well', needs: 200, capacity: 160 })).toBe(`Carrot, ${def.seedPrice} coins, Well too small`);
+    expect(packetLabel(def, null, false)).toBe(`Carrot, ${def.seedPrice} coins`);
+    expect(packetLabel(def, { kind: 'coins', missing: 3 }, false)).toBe(`Carrot, ${def.seedPrice} coins, need 3 more coins`);
+    expect(packetLabel(def, { kind: 'well', needs: 200, capacity: 160 }, false)).toBe(`Carrot, ${def.seedPrice} coins, Well too small`);
   });
 
   it('say a kind can be kept, as its 💛 shows (#137)', () => {
-    expect(packetLabel(PLANTS.radish, null)).toBe(`Radish, ${coinCount(PLANTS.radish.seedPrice)}, can be kept`);
+    expect(packetLabel(PLANTS.radish, null, true)).toBe(`Radish, ${coinCount(PLANTS.radish.seedPrice)}, can be kept`);
+    expect(packetLabel(PLANTS.radish, null, false)).toBe(`Radish, ${coinCount(PLANTS.radish.seedPrice)}`);
     expect(linePacketLabel('Pip', 'Pumpkin', 3)).toBe("Pip's pumpkin seeds, 3 left, can be kept");
   });
 });

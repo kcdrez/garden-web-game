@@ -52,6 +52,9 @@ export const friendsUnlocked = (s: GameState) => notesOpen(s);
 /** Can a plant of this kind be kept once it's ready (test 1: radish and pumpkin)? */
 export const canBeKept = (kind: PlantId): boolean => FRIENDS.kinds.includes(kind);
 
+/** Is keeping open and this kind keepable? Only then does its 💛 show (D103: no promise before the verb opens). */
+export const keepingOpenFor = (s: GameState, kind: PlantId): boolean => friendsUnlocked(s) && canBeKept(kind);
+
 /** Can the plant on this tile be asked to stay right now? */
 export function canBefriend(s: GameState, tile: number, now: number): boolean {
   const plot = s.plots[tile];
