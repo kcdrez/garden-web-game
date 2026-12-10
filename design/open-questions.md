@@ -1143,6 +1143,13 @@ batch (Next session); pots stay instant until #37 is decided.
   new player would meet a promise for a verb they can't use. The note's 💛 uses the inline disc (`--mark-inline`) in the
   packet mark's rose. Rejected: always showing it (KC: "weird to see 'what does kept mean' to a new user"); a "coming
   later" line (more words for a thing you can't do yet).
+- **D104: test 2's seedling hatches in the Meadow's clearing, between its parents, and is planted afterwards
+  (KC, 2026-12-10; H1).** KC: "hatch between parents, but needs to be planted afterwards". The seedling goes to the
+  seed tray (`Take the seedling`) and is planted like a line seed; this replaces the B+ design's "you see it at
+  sprout". [Plan](plans/2026-12-09-bplus-playable-test.md) · [proposal](proposals/2026-12-10-test2-pairing-hatch.md).
+- **D105: a hatched plant can be kept (KC, 2026-12-10; amends D94).** KC: "yes can be kept". It uses its kind's
+  stage times. **PM-level calls taken with it (main session, KC can override):** same-kind pairs are allowed
+  (radish × radish), per the designer's lean; the save migrates (no wipe), so KC's Meadow carries into test 2.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
