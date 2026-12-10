@@ -44,6 +44,7 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
         {recipe.needs.map((need) => (
           <span key={plainText(need)} className="ledger-need"><span><LinkedLine text={need} actions={actions} wordsHidden /></span></span>
         ))}
+        {recipe.familyNote && <LedgerNote text={recipe.familyNote} />}
         {recipe.keepNote && <KeepNote text={recipe.keepNote} />}
       </div>
     </div>

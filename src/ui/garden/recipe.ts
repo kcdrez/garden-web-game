@@ -14,6 +14,7 @@ import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
 import type { LinkedText } from '../common/links';
 import { formatDuration, herbText } from '../format';
+import { likeParentText } from '../friends/labels';
 import { needLine, needWords, potNeedLine, potNeedWords } from './needLines';
 
 /** cost: sunken · own: a seed you have (leaf) · get: what comes out (accent) · short: not enough coins or water (dashed warning). */
@@ -28,6 +29,8 @@ export type Recipe = {
   /** A fruit's repick (S1): its drink → its pick, and when, with the note under it that says what that means (#148). */
   again?: RecipeRow & { note: string };
   helps?: { icon: string; text: string };
+  /** A line seed (#63): whose personality it shares, `Generous, like Pip`. */
+  familyNote?: string;
   /** A kind that can be kept, once keeping is open (#137, D103): the card's last line, after the drawn keep heart. */
   keepNote?: string;
   /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
@@ -149,12 +152,13 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const needs = needsPart(short, tankBatch(s).amount);
   const pot = potNeedPart(s, def);
   const keep = keepPart(s, def);
+  const familyNote = line && !line.seedling ? likeParentText(line.personality, line.name) : undefined;
   const plantWords = `${seed.words} and ${water.words}`;
   const title = line ? lineSeedTitle(def, line.name) : def.name;
-  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words + keep.words;
+  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words + pot.words + (familyNote ? ` ${familyNote}.` : '') + keep.words;
   const plant = { stickers: [seed.sticker, water.sticker] };
   const needLines = [...needs.lines, ...pot.lines];
-  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needLines, keepNote: keep.note, sentence };
+  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needLines, familyNote, keepNote: keep.note, sentence };
 }
 
 /** A line seed card's title: `Pip's pumpkin`. */

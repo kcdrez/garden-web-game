@@ -1,11 +1,12 @@
 // Words and small derived values for the garden views.
 
 import type { CSSProperties } from 'react';
-import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
+import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PlantKind, type PersonalityId, type ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
+import { likeParentText } from '../friends/labels';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import { coinCount, moreCoins } from './needLines';
 
@@ -109,8 +110,8 @@ export function packetLabel(def: PlantDef, short: SeedShortfall | null, keepable
 }
 
 /** A line packet's name for screen readers: `Pip's pumpkin seeds, 3 left, can be kept` (a line's kind always can). */
-export const linePacketLabel = (name: string, kind: string, left: number): string =>
-  `${name}'s ${kind.toLowerCase()} seeds, ${left} left${CAN_BE_KEPT}`;
+export const linePacketLabel = (name: string, kind: string, left: number, personality: PersonalityId): string =>
+  `${name}'s ${kind.toLowerCase()} seeds, ${left} left, ${likeParentText(personality, name)}${CAN_BE_KEPT}`;
 
 /** A seedling packet's name for screen readers (hatch spec §5): `Pip and Moss's seedling, hybrid, can be kept`. */
 export const seedlingPacketLabel = (name: string, kind: string, keepable: boolean): string =>

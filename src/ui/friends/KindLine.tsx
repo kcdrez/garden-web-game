@@ -9,12 +9,15 @@ type KindLineProps = {
   rest?: ReactNode;
   /** The first time you meet this personality: a `New` pill after it (W1). */
   fresh?: boolean;
+  /** Grown from a rooted plant's line seed: whose personality it shares (#63), `Generous radish, like Maple`. */
+  like?: string;
 };
 
 /** Under a kept plant's name (W1): `Generous radish`, the personality word in ink. */
-export const KindLine = ({ personality, plant, rest, fresh = false }: KindLineProps) => (
+export const KindLine = ({ personality, plant, rest, fresh = false, like }: KindLineProps) => (
   <>
-    <strong className="details-sub-word">{PERSONALITIES[personality].name}</strong> {PLANTS[plant].name.toLowerCase()}{rest}
+    <strong className="details-sub-word">{PERSONALITIES[personality].name}</strong> {PLANTS[plant].name.toLowerCase()}
+    {like && `, like ${like}`}{rest}
     {fresh && <NewMark />}
   </>
 );

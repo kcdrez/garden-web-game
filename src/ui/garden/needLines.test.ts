@@ -47,6 +47,6 @@ describe('short packets stay selectable (D36)', () => {
   it('say a kind can be kept, as its keep heart shows (#137)', () => {
     expect(packetLabel(PLANTS.radish, null, true)).toBe(`Radish, ${coinCount(PLANTS.radish.seedPrice)}, can be kept`);
     expect(packetLabel(PLANTS.radish, null, false)).toBe(`Radish, ${coinCount(PLANTS.radish.seedPrice)}`);
-    expect(linePacketLabel('Pip', 'Pumpkin', 3)).toBe("Pip's pumpkin seeds, 3 left, can be kept");
+    expect(linePacketLabel('Pip', 'Pumpkin', 3, 'generous')).toBe("Pip's pumpkin seeds, 3 left, Generous, like Pip, can be kept");
   });
 });

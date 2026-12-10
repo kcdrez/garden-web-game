@@ -1,7 +1,9 @@
 // Words and class names for the friend views.
 
-import { CURRENCIES, PERSONALITIES, PETALS, type Currency } from '../../game/content';
+import { CURRENCIES, PERSONALITIES, PETALS, type Currency, type PersonalityId } from '../../game/content';
 import type { Friend, FriendStage } from '../../game/friends';
+import type { Plot } from '../../game/growth';
+import type { GameState } from '../../game/state';
 import type { WellMothers } from '../../game/wellMothers';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import { CURRENCY_EMOJI, formatHalves } from '../format';
@@ -10,6 +12,13 @@ import { awakeCountText } from '../mothers/stateWords';
 /** What putting down roots means (their Next step box), name first, the Meadow a place link (D56). */
 export const nextStepText = (name: string): LinkedText =>
   withPlaceLink(`${name} can move to the `, 'mothers', ". They keep giving gifts there while they're awake, and this plot frees up.");
+
+/** A line plant's personality and where it came from (#63): `Generous, like Maple`. */
+export const likeParentText = (personality: PersonalityId, parent: string): string => `${PERSONALITIES[personality].name}, like ${parent}`;
+
+/** The rooted plant whose line seed this plot grew from (#63), or undefined (a shop seed, a seedling). */
+export const lineParentName = (s: GameState, plot: Pick<Plot, 'line'>): string | undefined =>
+  plot.line ? s.mothers?.[plot.line.mother]?.name : undefined;
 
 /** More info's last line: `Eager: grows faster`. */
 export const perkText = (friend: Friend): string => `${PERSONALITIES[friend.personality].name}: ${PERSONALITIES[friend.personality].perk}`;
