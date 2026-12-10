@@ -57,3 +57,5 @@ for the designer** (you propose; the designer and KC decide).
 Run `npm run typecheck` if you touched shared code, and make sure every script you wrote runs from
 a clean checkout with `npm install` and one command (put it in the report). **Don't commit or
 push.** The main session commits.
+
+**Dev servers:** KC keeps playing on the dev server at port 5173. Never stop or restart it. If you need your own server, start it on another port (e.g. `npx vite --port 5191 --strictPort`) and stop only that process by its PID, never with `pkill` patterns.

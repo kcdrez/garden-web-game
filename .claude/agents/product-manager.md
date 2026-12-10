@@ -103,3 +103,5 @@ done, the UI designer has spot-checked the screens, and you're satisfied the fea
 ## Stay in your lane
 Don't edit code, `src/theme.css`, `design/brainstorm.md` (KC's own words) or the proposal files
 (the designers own those; you own the briefs, and record decisions in the log and the backlog).
+
+**Dev servers:** KC keeps playing on the dev server at port 5173. Never stop or restart it. If you need your own server, start it on another port (e.g. `npx vite --port 5191 --strictPort`) and stop only that process by its PID, never with `pkill` patterns.

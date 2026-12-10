@@ -92,3 +92,5 @@ them to the PM or KC.
 
 The tester does the exhaustive checking. **Don't commit or push.** The main session commits, one
 logical change per commit.
+
+**Dev servers:** KC keeps playing on the dev server at port 5173. Never stop or restart it. If you need your own server, start it on another port (e.g. `npx vite --port 5191 --strictPort`) and stop only that process by its PID, never with `pkill` patterns.

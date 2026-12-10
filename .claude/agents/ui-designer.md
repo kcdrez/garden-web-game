@@ -102,3 +102,5 @@ differences. Keep it a quick check; the tester does the full testing.
   `design/backlog.md`.
 - Save scratch screenshots outside the repo (e.g. `/tmp`). Only mockups you want kept go in
   `design/ui/mockups/`.
+
+**Dev servers:** KC keeps playing on the dev server at port 5173. Never stop or restart it. If you need your own server, start it on another port (e.g. `npx vite --port 5191 --strictPort`) and stop only that process by its PID, never with `pkill` patterns.
