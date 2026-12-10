@@ -73,6 +73,10 @@ button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; 
 @media (prefers-reduced-motion: reduce) {
   @keyframes res-pulse { 0%, 99% { background: var(--color-warning-soft); box-shadow: var(--nudge-ring); } 100% { background: none; box-shadow: none; } }
 }
+/* Desktop: the water's word keeps one width, so the bar doesn't shift as it ticks (#72). Not on phone, where it's hidden. */
+@media (min-width: 760px) {
+  button.res.water .res-word { min-width: var(--res-water-word-w); }
+}
 /* Phones: no words under the numbers (a tap shows them); four items across one row. */
 @media (max-width: 759px) {
   header.top { padding: var(--space-2) var(--space-3); gap: 0; }
