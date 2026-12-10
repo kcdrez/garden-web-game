@@ -13,7 +13,7 @@
 // Buy policies (how the bot spends coins after planting): cheapest / well / plants; each saves for the first open
 // buy it can't take yet (see `buy`). Assumptions M1.. are listed in the report.
 
-import { HIVE, HOUR, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, WELL_LEVELS, BPLUS_PACE, type PlantId, type ResearchId } from '../../src/game/content';
+import { BOXES_LEVELS, HIVE, HOUR, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, WELL_LEVELS, BPLUS_PACE, type PlantId, type ResearchId } from '../../src/game/content';
 import { newGame, type GameState } from '../../src/game/state';
 import { settle } from '../../src/game/settle';
 import { tileStatus, buyAndPlant } from '../../src/game/plots';
@@ -32,6 +32,7 @@ import { letItStay, friendsUnlocked, collectGift } from '../../src/game/friends'
 import { fillPetal } from '../../src/game/petals';
 import { giftStatus } from '../../src/game/gifts';
 import { giveDrink } from '../../src/game/fruitDrink';
+import { startBoxes, boxesDoneAt } from '../../src/game/boxes';
 
 const MIN = 60_000, D = 24 * HOUR;
 const DAYS = Number(process.env.MC_DAYS ?? 45), NSEEDS = Number(process.env.MC_SEEDS ?? 12);
@@ -46,7 +47,13 @@ const TREES: PlantId[] = ['blueberry', 'grapes', 'cherry', 'apple', 'lemon']; //
 export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit: Partial<Record<PlantId, number>>; study: Partial<Record<ResearchId, number>>; seedShare: number | null; /** probe: build times × this on plots 10–12 and Well 8–12 */ timeScale?: number;
   /** candidate R: build hours for plots 10–12 and Well 8–12, and Well 8–12 capacities */ plotH?: number[]; wellH?: number[]; wellCap?: number[];
   /** MC_SET=price: rising study prices; the n-th coin-priced study bought costs studyRamp[n] (any level in `study`) */ studyRamp?: number[];
-  /** #56 plot ladder: build time of every plot (2–12), in ms */ plotMs?: number[] }
+  /** #56 plot ladder: build time of every plot (2–12), in ms */ plotMs?: number[];
+  /** well-options.ts: the whole Well table (start row first; may have fewer rows than today's). Replaces `well` and the time/cap knobs. */
+  wellTable?: { capacity: number; cost: number; buildMs: number }[];
+  /** well-options.ts: the bot also buys 📦 Boxes (built, D131) as one more builder job, cheapest-first like the rest. */
+  boxes?: boolean;
+  /** well-options.ts: research levels the bot studies before any other open level, in this order (default: cheapest first). */
+  studyFirst?: ResearchId[] }
 export const BASE: Prices = {
   plots: PLOT_UNLOCKS.map((p) => p.cost),
   well: WELL_LEVELS.map((w) => w.cost),
@@ -55,6 +62,7 @@ export const BASE: Prices = {
   study: {},
   seedShare: null,
 };
+const WELL0 = WELL_LEVELS.map((w) => ({ ...w }));
 const PLOT_MS0 = PLOT_UNLOCKS.map((p) => p.buildMs), WELL_MS0 = WELL_LEVELS.map((w) => w.buildMs), CAP0 = WELL_LEVELS.map((w) => w.capacity);
 const SEED0 = Object.fromEntries(PLANT_IDS.map((id) => [id, PLANTS[id].seedPrice])) as Record<PlantId, number>;
 const POT_MS = [5 * MIN, 15 * MIN, 30 * MIN]; // D52; 30 min for every later pot
@@ -88,6 +96,7 @@ export const seed35 = (p = clone(BASE)): Prices => ({ ...p, seedShare: 0.35 });
 
 /** Write a variant's prices into the content tables (this process only). */
 function apply(p: Prices) {
+  WELL_LEVELS.splice(0, WELL_LEVELS.length, ...WELL0.map((w) => ({ ...w }))); // restore today's 13 rows first
   p.plots.forEach((c, i) => (PLOT_UNLOCKS[i].cost = c));
   p.well.forEach((c, i) => (WELL_LEVELS[i].cost = c));
   const ts = p.timeScale ?? 1;
@@ -103,6 +112,7 @@ function apply(p: Prices) {
     if (p.seedShare !== null && def.kind === 'veggie' && id !== 'radish') def.seedPrice = Math.max(1, Math.round(def.sellPrice * p.seedShare));
   }
   for (const f of TREES) PLANTS[f].seedPrice = p.fruit[f]!;
+  if (p.wellTable) WELL_LEVELS.splice(0, WELL_LEVELS.length, ...p.wellTable.map((w) => ({ ...w })));
 }
 
 // ---------------------------------------------------------------- profiles
@@ -129,7 +139,7 @@ function checkins(p: Prof, R: () => number): number[] {
 /** #56: cheapestAll = the hive is one more cheapest-first buy (not built the moment it opens); plotsFirst = the next plot before any other buy, the hive included. */
 /** wellFirst (unlock-timing.ts): the next Well level first whenever it's affordable (no saving for it), else cheapest. */
 export type Policy = 'cheapest' | 'well' | 'plants' | 'cheapestAll' | 'plotsFirst' | 'wellFirst';
-type Sink = 'plot' | 'well' | 'pot' | 'tree' | 'study' | 'hive';
+type Sink = 'plot' | 'well' | 'pot' | 'tree' | 'study' | 'hive' | 'boxes';
 /** #56: what the caller sees: each arrival, each action, each leave (visit = check-in index). */
 export type Observe = (s: GameState, now: number, visit: number, ev: 'arrive' | 'act' | 'leave') => void;
 interface Cand { sink: Sink; price: number; ok: boolean; id?: PlantId | ResearchId }
@@ -162,6 +172,8 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
   const coinCost = (id: ResearchId) => (!prices.study[id] ? 0 : prices.studyRamp ? prices.studyRamp[Math.min(coinStudies, prices.studyRamp.length - 1)] : prices.study[id]!);
   const goal = (st: GameState, now: number) => {
     const open = researchStatus(st, now).items.filter((i) => i.status === 'available').map((i) => RESEARCH[i.id]);
+    const first = prices.studyFirst?.map((id) => open.find((o) => o.id === id)).find(Boolean);
+    if (first) return first;
     return open.sort((a, b) => a.cost + a.notes + coinCost(a.id) / 12 - (b.cost + b.notes + coinCost(b.id) / 12))[0] ?? null;
   };
   const queued = (st: GameState) => st.hive.queue.reduce((n, q) => n + (PLANTS[q].honey ?? 0), 0);
@@ -194,6 +206,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
     const lv = st.well.level + 1 + (ws.kind === 'upgrading' ? 1 : 0);
     if (lv < WELL_LEVELS.length) out.push({ sink: 'well', price: WELL_LEVELS[lv].cost, ok: !busy && ws.kind === 'idle' });
     if ((policy === 'cheapestAll' || policy === 'plotsFirst') && st.hive.unlocked && !st.hive.built && st.hive.buildStartedAt === null) out.push({ sink: 'hive', price: HIVE.cost, ok: !busy });
+    if (prices.boxes && st.hive.built && st.hive.boxes < BOXES_LEVELS.length && st.hive.boxesStartedAt === null) out.push({ sink: 'boxes', price: BOXES_LEVELS[st.hive.boxes].cost, ok: !busy });
     if (hasResearched(st, 'herbs1') && potsOwned(st) > 0 && nextCorner(st) !== null) out.push({ sink: 'pot', price: potPrice(potsOwned(st)), ok: !busy });
     const free = freePlots(st).length, w = waterAt(st, now).amount;
     for (const f of TREES) if (seedUnlocked(st, f) && !planted.has(f)) out.push({ sink: 'tree', id: f, price: PLANTS[f].seedPrice, ok: free > 0 && w >= PLANTS[f].waterCost });
@@ -219,6 +232,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
         if (c.sink === 'plot') { const pb = plotBuildStatus(s, now); r = unlockPlot(s, now); ms = pb.kind === 'idle' && pb.next ? pb.next.buildMs : 0; }
         else if (c.sink === 'well') { r = upgradeWell(s, now); ms = WELL_LEVELS[s.well.level + 1].buildMs; }
         else if (c.sink === 'hive') { r = buildHive(s, now); ms = HIVE.buildMs; }
+        else if (c.sink === 'boxes') { r = startBoxes(s, now); ms = BOXES_LEVELS[s.hive.boxes].buildMs; }
         else if (c.sink === 'pot') {
           const corner = nextCorner(s)!, n = potsOwned(s);
           s = { ...s, coins: s.coins - c.price };
@@ -237,7 +251,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
         }
         if (r && r.ok && !stuckBot(r.state, now)) {
           s = r.state;
-          if (c.sink === 'plot' || c.sink === 'well' || c.sink === 'hive') run.builder.push({ t: now, ms });
+          if (c.sink === 'plot' || c.sink === 'well' || c.sink === 'hive' || c.sink === 'boxes') run.builder.push({ t: now, ms });
           run.buys.push({ t: now, sink: c.sink, price: c.price, id: c.id });
           return true;
         }
@@ -354,6 +368,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
     const wl = wellStatus(s, now); if (wl.kind === 'upgrading') ts.push(now + wl.remainingMs);
     const rs = researchStatus(s, now); if (rs.current) ts.push(now + rs.current.remainingMs);
     if (potJob) ts.push(potJob.doneAt);
+    const bx = boxesDoneAt(s); if (bx !== null) ts.push(bx);
     return ts.length ? Math.min(...ts) : Infinity;
   };
   const times = checkins(prof, R);
