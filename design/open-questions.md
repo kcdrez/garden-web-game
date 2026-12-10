@@ -6,6 +6,16 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-wx1os2`, waiting on KC to merge it to `main`. The [backlog](backlog.md) is the live list; this is the summary.
 
+**Waiting on KC at session end (2026-12-10, branch ahead of main by 4 design commits, nothing running):**
+1. Grown stage ([proposal](proposals/2026-12-10-grown-stage.md)): option "First seeds" (recommended), G1, G3 or G4; then
+   the name, Mature 🌿 (recommended) or Flowering 🌼 (D136).
+2. Colour ([analysis](proposals/2026-12-10-colour-system.md)): identity or breeding goal; cosmetic or worth something;
+   how many things may change a plant's colour. Plus: blendColour avoids the soil colour vs #58, and one name for the
+   care "hue nudge" (it changes shade).
+3. Endless garden ([sim](sim/2026-12-10-endless-garden.md), D135): ×1.3 per plot only works if water grows with land;
+   designer to pick Well levels past 12 with refill vs water per fenced area, then rerun ×1.2 / ×1.25 / ×1.3.
+4. Merge the branch to main.
+
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
 **Alpha launch (KC intent, 2026-12-10): brief written; parked by KC (2026-12-10: "ignore alpha launch action steps rn").**
