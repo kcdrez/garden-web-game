@@ -4,7 +4,7 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { MakePotDetails } from './MakePotDetails';
 import { makePotSpot } from './potLabels';
-import { potPos } from './potPos';
+import { potPos, tipSide } from './potPos';
 
 /**
  * A ＋ corner with no pot waiting (D52): a tap opens "Make a pot here" beside it, short of coins or
@@ -16,7 +16,7 @@ export function MakePotCorner({ s, now, ui, actions, corner }: ViewProps & { cor
   const words = makePotSpot(cost);
   const spot = (
     <button className={`pot-spot${open ? ' selected' : ''}`} style={potPos(corner)} data-action="make-pot-details" data-corner={corner}
-      aria-label={words.label} data-tip={words.tip}>＋</button>
+      aria-label={words.label} data-tip={words.tip} data-tip-side={tipSide(corner)}>＋</button>
   );
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('corner', corner, o, s.coins < cost)} trigger={spot}>

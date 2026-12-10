@@ -171,6 +171,8 @@ section { background: var(--color-surface); border: 1.5px solid var(--color-bord
   font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700;
   background: var(--color-toast); color: var(--color-text-on-primary); pointer-events: none;
 }
+/* A tip near the left edge (the bed's left column of corners) starts at its left edge, so it stays on screen. */
+[data-tip][data-tip-side='start']:hover::after { left: 0; right: auto; }
 
 /* ---------- Buttons: every button is a secondary sticker (ink outline + hard drop); it presses down ---------- */
 button {
