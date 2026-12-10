@@ -436,7 +436,7 @@ button.plot.held:active:not(:disabled) { box-shadow: none; }
   position: absolute; top: var(--space-4); width: var(--mark-corner); height: var(--mark-corner); border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font-size: var(--mark-corner-glyph); line-height: 1;
 }
-.petal-mark { left: var(--space-4); border: 1.5px dashed var(--color-text-on-soil); filter: grayscale(1); }
+.petal-mark { left: var(--space-4); border: 1.5px dashed var(--color-text-on-soil); filter: var(--icon-waiting-filter); }
 .petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
 /* The ring fills rose with --p (0 to 1, set from the gift's progress); an ink hairline outside it. */
 .gift-mark {
@@ -444,6 +444,8 @@ button.plot.held:active:not(:disabled) { box-shadow: none; }
   background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
     conic-gradient(var(--color-friend) calc(var(--p) * 1turn), var(--color-border) 0) border-box;
 }
+/* #176: the glyph is grey while it ripens; the filter sits on the glyph so the rose ring keeps its colour. */
+.gift-glyph { filter: var(--icon-waiting-filter); }
 .gift-mark::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; border: var(--border-hair); }
 
 /* ---------- Friends on the bed: the rose name pill (a plain rounded pill, KC #30) replaces the plain name ---------- */
