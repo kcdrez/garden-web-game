@@ -36,6 +36,9 @@ const OPTIONS: { id: string; start?: number; every?: number; amount?: number; at
   { id: 'E gift 16, start 30', gift: 16, start: 30 },
   { id: 'E gift 20, start 24', gift: 20 },
   { id: 'E gift 20, start 30', gift: 20, start: 30 },
+  // #90 option B, the water rhythm (design/sim/2026-12-10-water-rhythm.md): its schedule is never more than +20 💧 ahead of
+  // today's batches, and runs at today's 20/h after; start 50 (+20 from t = 0) is an upper bound on it.
+  { id: 'E + rhythm, upper bound (gift 16, start 50)', gift: 16, start: 50 },
 ];
 
 HERBS.enabled = false;
