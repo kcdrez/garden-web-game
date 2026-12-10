@@ -57,7 +57,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
 /** More info: the gift's numbers, what watering does (once it's open), and their perk. */
 const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (
   <MoreInfo action="friend-details" role="gift-details">
-    <GiftDetailsView d={giftDetails(friend)} />
+    <GiftDetailsView d={giftDetails(s, friend)} />
     {wateringOpen(s) && <span>{WATERING_INFO}</span>}
     <span>{perkText(friend)}</span>
   </MoreInfo>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { collectGift, letItStay } from './friends';
-import { giftLabel, giftStatus, pickCurrency } from './gifts';
+import { giftLabel, giftSizes, giftStatus, pickCurrency } from './gifts';
 import { GIFT_MS, P, PACE, ok, seq, withFriend, withReady } from './testing';
 
 describe('gifts', () => {
@@ -35,6 +35,13 @@ describe('gifts', () => {
     expect(contents(0, 0.6)).toEqual({ kind: 'ripe', currency: 'honey', amount: 16 });
     expect(contents(0, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 16 });
     expect(contents(0.5, 0.95)).toEqual({ kind: 'ripe', currency: 'notes', amount: 16 });
+  });
+
+  it('show their size in each currency, as a gift would pay it (D93): 192 🪙, or 16 🍯, or 16 📖', () => {
+    const { s } = withFriend('radish', 0, 0.6);
+    expect(giftSizes(s, s.plots[P]!.friend!.gift)).toEqual({ coins: 192, honey: 16, notes: 16 });
+    const watered = { ...s, research: { done: ['water1' as const], current: null } };
+    expect(giftSizes(watered, s.plots[P]!.friend!.gift).honey).toBe(19);
   });
 
   it('are the same size for every kind', () => {

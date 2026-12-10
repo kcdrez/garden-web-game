@@ -52,3 +52,7 @@ export function friendTileClass(stage: FriendStage, ripe: boolean, selected: boo
 
 /** 🪙/🍯/📖 numbers in that order, e.g. "50/40/10". */
 export const triple = (n: Record<Currency, number>) => CURRENCIES.map((c) => n[c]).join('/');
+
+/** More info's size line (D93), in the player's own units: `Gift size: 192 🪙, or 16 🍯, or 16 📖`. */
+export const giftSizeText = (sizes: Record<Currency, number>): string =>
+  `Gift size: ${CURRENCIES.map((c) => `${sizes[c]} ${CURRENCY_EMOJI[c]}`).join(', or ')}`;

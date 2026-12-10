@@ -79,10 +79,19 @@ export interface GiftContents {
   amount: number;
 }
 
-/** What this gift holds: one currency for the whole bundle, at GIFT_PER_WATER, at least 1. */
+/** What `water` pays in one currency: at GIFT_PER_WATER, at least 1. */
+const giftAmount = (water: number, currency: Currency): number => Math.max(1, Math.round(water * GIFT_PER_WATER[currency]));
+
+/** What this gift holds: one currency for the whole bundle. */
 export function giftContents(s: GameState, giver: Giver): GiftContents {
   const currency = pickCurrency(giftOdds(giver), giver.gift.roll);
-  return { currency, amount: Math.max(1, Math.round(giftWater(s, giver.gift) * GIFT_PER_WATER[currency])) };
+  return { currency, amount: giftAmount(giftWater(s, giver.gift), currency) };
+}
+
+/** Its size in each currency, whichever it turns out to be (D93): `192 🪙, or 16 🍯, or 16 📖`. */
+export function giftSizes(s: GameState, gift: Gift): Record<Currency, number> {
+  const water = giftWater(s, gift);
+  return { coins: giftAmount(water, 'coins'), honey: giftAmount(water, 'honey'), notes: giftAmount(water, 'notes') };
 }
 
 export type GiftStatus =
@@ -123,23 +132,22 @@ export interface GiftDetails {
   personality: PersonalityId;
   /** Her personality's base weights. */
   base: Record<Currency, number>;
-  /** Each filled petal's shift: its weight on one currency, and its portions. */
-  petals: { petal: PetalId; currency: Currency; weight: number; portions: number }[];
+  /** Each filled petal's shift: its weight on one currency. */
+  petals: { petal: PetalId; currency: Currency; weight: number }[];
   /** The resulting odds, rounded (the same numbers the label reads). */
   percent: Record<Currency, number>;
-  portions: { base: number; total: number };
+  /** What it would pay in each currency (giftSizes). */
+  sizes: Record<Currency, number>;
 }
 
-/** The "more info" numbers behind her gift: base weights, each petal's shift, odds and portions. */
-export function giftDetails(friend: Giver): GiftDetails {
+/** The "more info" numbers behind her gift: base weights, each petal's shift, odds and sizes. Its size reads the garden `s`. */
+export function giftDetails(s: GameState, giver: Giver): GiftDetails {
   return {
-    personality: friend.personality,
-    base: PERSONALITIES[friend.personality].odds,
-    petals: giftPetals(friend.gift).map((p) => ({
-      petal: p, currency: PETALS[p].tilts, weight: PETALS[p].weight, portions: PETALS[p].portions,
-    })),
-    percent: oddsPercent(giftOdds(friend)),
-    portions: { base: FRIENDS.giftPortions, total: giftPortions(friend.gift) },
+    personality: giver.personality,
+    base: PERSONALITIES[giver.personality].odds,
+    petals: giftPetals(giver.gift).map((p) => ({ petal: p, currency: PETALS[p].tilts, weight: PETALS[p].weight })),
+    percent: oddsPercent(giftOdds(giver)),
+    sizes: giftSizes(s, giver.gift),
   };
 }
 

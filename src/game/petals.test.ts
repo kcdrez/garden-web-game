@@ -69,15 +69,15 @@ describe('the 💧 petal', () => {
     expect(giftOdds(friend)).toEqual({ coins: 50, honey: 60, notes: 10 });
     expect(oddsPercent(giftOdds(friend))).toEqual({ coins: 42, honey: 50, notes: 8 });
     expect(giftLabel(oddsPercent(giftOdds(friend)))).toBe('Honey and coins');
-    expect(giftDetails(friend)).toEqual({
+    expect(giftDetails(s, friend)).toEqual({
       personality: 'eager',
       base: { coins: 50, honey: 40, notes: 10 },
-      petals: [{ petal: 'water', currency: 'honey', weight: 20, portions: 1.5 }],
+      petals: [{ petal: 'water', currency: 'honey', weight: 20 }],
       percent: { coins: 42, honey: 50, notes: 8 },
-      portions: { base: 7, total: 8.5 },
+      sizes: { coins: 233, honey: 19, notes: 19 },
     });
-    expect(giftDetails(before).portions).toEqual({ base: 7, total: 7 });
-    expect(giftDetails(before).percent).toEqual({ coins: 50, honey: 40, notes: 10 });
+    expect(giftDetails(s, before).sizes).toEqual({ coins: 192, honey: 16, notes: 16 });
+    expect(giftDetails(s, before).percent).toEqual({ coins: 50, honey: 40, notes: 10 });
   });
 
   it('steers the roll already drawn and grows the bundle (8.5 of 7 portions: 16 → 19.4 🍯)', () => {
@@ -102,7 +102,7 @@ describe('the 💧 petal', () => {
     expect(collected.coins).toBe(filled.coins + 233);
     const next = collected.plots[P]!.friend!;
     expect(petalFilled(next, 'water', at + GIFT_MS)).toBe(false);
-    expect(giftDetails(next).portions.total).toBe(7);
+    expect(giftDetails(collected, next).sizes).toEqual(giftDetails(s, s.plots[P]!.friend!).sizes);
     expect(fillPetalBlock(collected, P, 'water', at + GIFT_MS)).toBeNull();
   });
 });

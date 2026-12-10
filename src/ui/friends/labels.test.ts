@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
 import { plainText } from '../common/links';
-import { careEffectText, graduateSubline, nextStageRow, nextStepText, waterButtonWords, WATERING_INFO } from './labels';
+import { careEffectText, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterButtonWords, WATERING_INFO } from './labels';
 
 describe('the Care box (P2, D50)', () => {
   it('says what watering does, before and after', () => {
@@ -45,5 +45,11 @@ describe('putting down roots (W1)', () => {
     const text = nextStepText('Pip');
     expect(text.link).toEqual({ to: 'place', place: 'mothers' });
     expect(plainText(text)).toBe("Pip can move to the 🌳 Meadow. They keep giving gifts there while they're awake, and this plot frees up.");
+  });
+});
+
+describe('More info (D93)', () => {
+  it('gives the gift size in coins, honey or notes, never portions', () => {
+    expect(giftSizeText({ coins: 192, honey: 16, notes: 16 })).toBe('Gift size: 192 🪙, or 16 🍯, or 16 📖');
   });
 });

@@ -35,7 +35,7 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
           {STATE_EMOJI.drinking} Wake {m.name} now<small>Someone else rests instead</small>
         </button>
       )}
-      <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(m)} /></MoreInfo>
+      <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(s, m)} /></MoreInfo>
     </>
   );
 }
