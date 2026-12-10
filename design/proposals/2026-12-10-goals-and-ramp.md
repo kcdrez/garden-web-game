@@ -1,10 +1,11 @@
 # Goals and the gradual ramp (#90, D175 item 1)
 
-**Date:** 2026-12-10 · **By:** Desire (game designer) · **For:** Simon (measure today's build with E against §1.5), Paige
-(scope), then KC with #88
-**Status:** Part 1 (goals) ready for Simon and KC. Part 2 is a short sketch only, to frame KC's #88 call; it is not an
-option set.
-**Links:** [brief](../briefs/2026-12-10-goals-and-ramp.md) · [playtest phase 4, second batch](../playtest-2026-12-10.md) ·
+**Date:** 2026-12-10 · **By:** Desire (game designer) · **For:** Paige (turns this into the one #88 / #90 question),
+then KC with the rebuild
+**Status:** Part 1 (goals) with three targets restated after [Simon's ramp run](../sim/2026-12-10-ramp.md) (§1.7).
+Part 2 is now a full option set scored against Part 1, plus how each sits with #88. Nothing decided.
+**Links:** [brief](../briefs/2026-12-10-goals-and-ramp.md) · [ramp sim](../sim/2026-12-10-ramp.md) ·
+[playtest phase 4, second batch](../playtest-2026-12-10.md) ·
 [#88, #90, D138, D174, D175 in open questions](../open-questions.md) · [story progression (#88)](2026-12-10-story-progression.md) ·
 [dry well (D174), its T1–T9](2026-12-10-dry-well.md) · [intended path](2026-12-10-intended-path.md)
 
@@ -205,57 +206,227 @@ and the price of the 5 m and 15 m rungs.
   #88 call, then Arthur's.
 - **Keeping the stay-and-tap player busy forever.** A player who only taps quick crops runs dry; that's D19 working, as
   long as a long choice fit (T9, R6).
-- **New content** (brief), **the Well's ladder** itself (#82), **moving Bees knobs and batches onto buildings** (#82 /
-  #88), **neighbours**.
+- **New content** (brief), **the Well's later ladder** (#82: Well levels, Water 3–5; Part 2 touches only the first
+  day's water rhythm, at the coordinator's request), **moving Bees knobs and batches onto buildings** (#82 / #88),
+  **neighbours**.
 - **The end game's ramp** (months). The targets stop at day 3 for the sim; §1.2's day ladder is direction only.
 
 ---
 
-# Part 2: How each #88 path would meet these goals (sketch only)
+## 1.7 What Simon found, and the targets restated
+[Simon's run](../sim/2026-12-10-ramp.md) on today's build with E (gift 16, start 30, the pick):
+- **The ladder climbs to about minute 17, then goes flat.** From then until Water 1 it repeats one loop: peas when the
+  batch lands, harvest 2 minutes later, wait 13. That's KC's "same thing over and over", measured.
+- **R3 passes 0 of 8 policy pairs**, and **none of 16 number-only levers fixes it** (bigger, smaller, faster, slower
+  batches; the onion's water; the gift; a 5–15 m crop at one batch). The cause is the **fixed interval**: it allows only
+  one cliff. Anyone less patient than 15 minutes leaves at the first dry moment; anyone more patient never leaves.
+  **My guess was half right:** water after minute 17 is the cause, but it's the rhythm, not the amount. More water
+  flattens the ladder instead of stretching it.
+- **D9 isn't working in session 1:** the racer (x 20) never runs dry in 6 of 8 pairs, because every 15-minute batch
+  buys a pea.
+- **Session 1 has a 42-minute stretch with nothing new** (median; worst 1.2 h), partly water, partly coins (the 90 🪙
+  Hive leaves Hive-first players broke).
+- **R6 fails everywhere,** with two gaps no batch can fill: no crop between 1.4 h and 5.6 h before Soil 1, and nothing
+  between 12 and 48 h on days 1–3.
+- **G1:** three things open without their condition on screen: 📖 notes, 💛 Let it stay, and the Meadow's route (j1
+  covers the last).
 
-**One thing first: neither path fixes the ramp on its own.** R1–R3 are about water and timers in minutes 18–60, and both
-paths leave those numbers alone. Whatever KC picks for #88, the ramp's fix is numbers (#82's early batch, the rung
-prices), tested by Simon first. #88 decides the *goals* half.
+KISS is satisfied for R3: the numbers were tried by the simulator, they failed for a stated reason (one fixed interval
+gives one cliff), and the fallback rule change is the smallest one that touches only the interval (option B below).
 
-### Story B, act 1 (B-1: 📖 from friends' gifts, the Almanac at the first gift's page, Let it stay at the first return)
-- **G1 (always a goal):** strong on the Someday horizon: a friend on screen *is* a visible future (a gift in 12 h,
-  Grown in 56 h, the Meadow in 7 d). Weak on Now: B-1 says what comes *from* friends but doesn't name the next coin or
-  water goal on day 1's later visits. It would need the gardener's one line at the first return ("some plants want
-  to stay") and lock lines (j1's pattern) to cover Now.
-- **G2 (new things):** good across days 2–7 (gifts every 12 h, a Relative, Grown). **Risk on day 1:** it moves the
-  Almanac off day 1, so a fast player's later day-1 visits have plots, Wells and coins and little new, which could
-  *lengthen* KC's "same thing over and over" stretch. Needs Simon's G2 / D1 on B-1 before KC commits.
-- **Gardener line:** fits best. Friends show, the gardener names once, discovery keeps the gifts.
-- **Size:** medium; reopens D26 and D32.
+**The targets, restated (and why each change is a correction, not a goalpost move):**
+- **R1, restated:** count only **idle waits** (nothing the player can do), and compare each one with **the longest idle
+  wait so far**. A cliff is a new longest wait more than 3× the previous longest, counted from the gift. A 2-minute
+  pea harvest before a 13-minute wait isn't a step down and back up; the player feels the 13. (Simon's suggestion.)
+- **R2, restated:** drop the 0–3 and 3–10 minute bands. The tutorial (D62) fails them by design (the 5-minute pumpkin)
+  and isn't being reopened. Bands from the gift: 10–20 m ≤ 5 m · 20–40 m ≤ 10 m · **new: 40–60 m, 10–20 m** (still
+  climbing, not stuck at one batch). The promise targets stay.
+- **R3 stays the headline, with two clarifications:**
+  - **x 1 and x 2 may leave together at the gift.** Both are "done after the tutorial" players, and the gift's onion
+    (a 1-hour promise) is the right send-off for both. x 2, 5, 10 and 20 must be distinct and in order, about 5 minutes
+    apart (±1 min: the drop schedule is a placeholder, so 4.8 vs 5 isn't a real difference).
+  - **New R3b: water ends the racer's first session within ~60–90 minutes** (D9, D15).
+  - Today still fails the restated R3 (5 and 10 merge at 17 m; the racer never leaves), so this doesn't flatter the
+    build.
+- **R4–R6, G1–G3, D1 stay as written.** R6's content gaps are flagged for Paige: **numbers first** means opening
+  existing plants earlier (corn's 2 h on coins rather than Soil 1; garlic 12 h or the giant pumpkin 24 h with a coin
+  price on day 1), not new content. Simon should test those unlock moves before anyone asks for a new crop.
+- **G1's notes gap is a one-line fix that doesn't wait for #88:** Soil 1 and Water 1's lines name 📖 notes (and through
+  them, Let it stay), using j1's pattern. If KC picks story B, only the words change.
 
-### Today's systems + an objective list
-- **G1:** direct and immediate. A short list of Now / Next / Someday covers every horizon from day 1, including the
-  Meadow route KC couldn't find.
-- **G2:** doesn't add new things; it makes existing ones visible. Today's day 2–7 content cadence stays as it is
-  (the density review's empty days 11–30 too).
-- **Gardener line:** the risk side. A list tends to say *how* and drift into quotas and to-dos (the 📖 notes route
-  already did that once). Holding it to §1.3 (named goals, no quotas, three at most) is what keeps it ours.
-- **Resembles:** quest logs in most farm games (Hay Day's tasks, Stardew's journal). Ours would differ only by the
-  three-horizon cap and no quotas; honestly, that's a thin difference.
-- **Size:** small to medium, but the gardener (D5, D12) and story B would reshape it later (D175's reason not to build
-  it now).
+---
 
-**A shape in between, for KC to weigh:** these aren't exclusive. B needs somewhere to show the Now goal, and a list
-needs a reason to exist in a garden. The Now / Next / Someday goals could live *on the things themselves* (a lock line
-on the fence, a 💛 on a ready plant, a page sticking out of a gift) rather than in a list. That's Arthur's to shape
-and the full option set's to argue, after Simon's numbers.
+# Part 2: Options for the ramp and new goals (scored against Part 1)
+
+Each option has two halves: **the ramp** (how waits grow in session 1) and **the goals** (how Now / Next / Someday are
+shown). The halves can be swapped between options; each option pairs them the way I think they fit best. All four
+keep D9, D15, D19, D27, the tutorial (D62) and E.
+
+## Option A: today's systems, tuned, plus a short goal list (the numbers-only path)
+- **Identity:** keep the 15-minute batch, tune what's around it, and add a three-line list of goals.
+- **How it plays:**
+  - *Ramp:* Simon's best number combo: the gift 16 → 20 💧, a 15-minute tomato from the start at 5 💧 / 55 🪙 (kept
+    below the onion per 💧, so E's onion still wins), batches +8 every 15 m. Plus R6's unlock moves.
+  - *Goals:* a small list, opened from the top bar: one or two Now, one Next, one Someday, never quotas, never timed
+    (§1.3). Plus the G1 line fix.
+- **Scored:** R3 ✗ (best pair 8 / 8 / 17 / 45 / ∞; 4 exits in 2 of 8 pairs). R3b ✗ (the racer never leaves). The
+  15-minute peas loop stays, so D1 ✗. G1 ✓ (the list). G2: shows the next thing but doesn't add firsts.
+- **What the player feels:** "I know what I'm aiming for." Then the hour still goes flat.
+- **Phase:** early. **Replayability:** nothing new.
+- **Pros:** smallest; no rule changes; the list is the fastest answer to "no goals have been described to me".
+- **Cons:** it doesn't fix the ramp, the half of KC's note about how the game *feels*. A list is the quest-log shape
+  and drifts toward to-dos (the 📖 notes route did once). D175 already declined building a list before #88.
+- **Size:** small (numbers) + medium (the list).
+- **Resembles:** Hay Day's task board, Stardew's journal. **Different:** the three-horizon cap and no quotas. Honestly
+  thin.
+
+## Option B: "The new well settles", plus goals shown on the garden (recommended)
+- **Identity:** a new well gives small draws often while it's young, then settles into its steady rhythm; your goals
+  are marked on the garden itself, not in a list.
+- **How it plays:**
+  - *Ramp:* from the gift on, the Well's first day runs on a **schedule whose gaps grow** instead of one fixed
+    interval. Simon's reference: +5 💧 at 9, 11, 14, 18, 24, 32, 44, 60 and 80 minutes, then the steady rhythm.
+    Batches stay batches (no trickle). They're counted from the garden's start, as today, so a player who leaves at
+    minute 9 finds all of them waiting (no loss for leaving). It's D27's "bigger and rarer" curve, started at minute 1
+    instead of at Water 1. **#82 sets the join:** the reference ends at +10 every 30 m, and Water 1 (+12 every 30 m)
+    must still be a step up.
+  - *Goals:* Now / Next / Someday marked on the things: Now on the thing itself (the Hive's spot with its price, an
+    Almanac level's goal line), Next as a lock line naming its condition (j1's pattern, the notes line), Someday as a
+    place you can see (the Meadow over the fence). The gardener speaks only for what the screen can't show (§1.4).
+    Arthur owns how all of it looks.
+- **Scored (Simon, reference schedule, sim only):** per-water and priciest leave at **9 / 21 / 26 / 46 / 82 min**, so
+  the restated R3 passes in 4 of 8 pairs and R3b passes (the racer leaves at 82 m, out of water). Session 1 ends at
+  regular 26 m, active 45 m, racer 1.3 h, close to §1.2's table. **Still failing:** saver · Hive-first and the
+  tapper, where coins make the cliff (the 90 🪙 Hive), not water. R5, R6, G2 and D1 under the schedule:
+  **[SIMON: not run yet]**. G1 ✓ by design.
+- **What the player feels:** "Things came quickly while I learned, then slower, and I left when it got long for me."
+  Each draw is a small anticipation, a little further off each time.
+- **Phase:** session 1 and day 1. **Replayability:** not itself; what it gives is that every player type finds its own
+  exit.
+- **Pros:**
+  - The only tested shape that passes R3, and it restores D9 for the racer.
+  - The smallest rule change that could: one interval becomes a short list of times. No new system, verb or screen.
+  - Independent of #88, and its goal half fits story B's "shown, not told".
+- **Cons:**
+  - It's a rule change (KISS's bar is met: 16 number levers failed for a stated reason).
+  - **Water comes less often as the first hour goes on** (about 34 💧/h falling to 20). If the "next water" timer is
+    shown plainly, it could read as the well getting worse. It needs the "settling" framing, and from day 1 on, every
+    step must be bigger per hour, never less.
+  - The drop times are Simon's placeholders; ±20% wasn't run.
+  - Goals on the garden are spread across screens, so they're harder to scan than a list. A player who wants a list
+    won't find one.
+  - It doesn't fix the coin cliff (Hive-first players broke after 90 🪙). That's a numbers question for Simon next
+    (the Hive's price, the gift's coins).
+- **Size:** small (the schedule) + medium (the goal marks; Arthur).
+- **Resembles:** mobile games' faster early energy and instant first builds. **Different:** there's no currency, nothing
+  to refill or buy, the rhythm is the same for everyone, and it exists to spread out exits, not to hook players.
+  Honest: the shape is common; the purpose isn't.
+
+## Option C: "The gardener's rounds"
+- **Identity:** on your first day the master gardener drops by with a watering can, less and less often, and then
+  leaves you to it.
+- **How it plays:**
+  - *Ramp:* the same water shape as B, carried by a person: she comes up the path at growing gaps with a can (+5 💧).
+    The well stays as built underneath (so early water is higher than B's unless the cans replace batches: numbers).
+  - *Goals:* her visit is where the Now goal is named, in at most one line, often none (a nod at the Hive's spot). She
+    fades on a visible schedule: rounds on day 1, one visit on day 2, then only at act boundaries. §1.4's fade, made
+    literal.
+- **Scored:** R3 should match B's if the cans match its drops **[SIMON: rerun with cans on top of batches]**. G1 ✓ for
+  Now, weaker for Someday.
+- **What the player feels:** warmth and being looked after; "she'll be back soon".
+- **Phase:** day 1. **Replayability:** none.
+- **Pros:** one story for both halves; anticipation has a face; the mentor's fade is something you see.
+- **Cons:** it's on the over-telling side of KC's line (she arrives every few minutes on day 1); water from a person
+  bends D18 (the Well is the water); scheduled visits read as scheduled; and it competes with story B, where the warm
+  source of everything new is a friend, not the gardener (the same con as #88's option C). More art and words.
+- **Size:** medium.
+- **Resembles:** Stardew's mayor and mail, Animal Crossing's Tom Nook check-ins. **Different:** she brings water, not
+  tasks, and she stops coming. Thin-ish.
+
+## Option D (bold): "The garden sets the pace"
+- **Breaks the assumption A–C share:** that the ramp runs on the clock.
+- **Identity:** your well's rhythm follows your garden's growth: every first you reach makes batches a step bigger and
+  rarer.
+- **How it plays:**
+  - *Ramp:* the batch starts small and quick (e.g. 3 💧 every 3 minutes) and steps up with each first you reach (D138's
+    kinds, and the first of each count): every 5, 8, 12, 15, 30 minutes, each step more water per hour, never less.
+    Water lore (D27) stops being three research jumps and becomes the garden growing up.
+  - *Goals:* the goal and the ramp are one thing: reaching the next goal is felt in the well. Goals shown on the garden,
+    as in B.
+- **Scored:** **untested**; it needs its own run. Expected: R3 depends on each player's order of firsts, so it may make
+  *more* cliffs, not fewer.
+- **What the player feels:** pride. "My garden is growing up, and so is my well."
+- **Phase:** day 1 into week 1. **Replayability:** the pace follows your own path.
+- **Pros:** joins both halves of KC's note; pacing fits the player instead of a schedule; D27 becomes continuous.
+- **Cons:**
+  - **It bends D19** (water can't reward activity): it rewards progress.
+  - **The tapper never reaches a first, so keeps the quick rhythm: trickle play (#21).** It needs a clock floor (never
+    quicker than at minute N), which turns it into B with extra steps.
+  - The player can't easily see *why* the rhythm changed (KC's visible-state rule).
+- **Size:** medium, plus a sim.
+- **Resembles:** idle and incremental games, where pace scales with your level. **Different:** progress makes water
+  rarer and bigger, not just more.
+
+## Scorecard
+| | R3 (restated) | R3b racer ends | peas loop (D1) | G1 | G2 | Rule change | Size |
+|---|---|---|---|---|---|---|---|
+| **A** numbers + list | ✗ 0/8 (best 2/8 with 4 exits) | ✗ | stays | ✓ | not run | none | S + M |
+| **B** well settles + garden marks | **4/8** (sim) | **✓ 82 m** | ends by ~min 45 (sim) | ✓ | not run | one interval → a schedule | S + M |
+| **C** gardener's rounds | ≈ B if the cans match (not run) | not run | ≈ B | ✓ Now | not run | water from a person | M |
+| **D** garden sets the pace | not run | not run | risk for tappers | ✓ | not run | rhythm by progress | M + sim |
+Saver · Hive-first and the tapper fail R3 under every option: their cliff is coins, not water.
+
+## How each sits with #88 (story B act 1)
+- **B-1 doesn't carry the ramp fix.** It changes where 📖 notes, the Almanac and Let it stay come from; it doesn't
+  touch water or minutes 17–60. If KC picks story B expecting the peas hour to go, it won't.
+- **The ramp fix is independent.** B's water schedule (or C's cans, or D's rhythm) works with or without story B. It
+  belongs in #82 (the Well), not #88.
+- **The goals half is where they meet:**
+  - **B or D with B-1: they work together.** B-1's friends supply Next and Someday on days 1–7 (a gift in 12 h, Grown in
+    56 h, the Meadow in 7 days, all visible on a plant); the garden marks supply Now. Same "shown, not told" rule.
+  - **A is the without-story-B path.** If KC picks B-1 later, the list gets reshaped (D175's reason not to build it
+    yet).
+  - **C competes with B-1:** two warm sources of everything new, a gardener and a friend.
+- **One risk if KC picks B-1:** it moves the Almanac off day 1, and Almanac levels are firsts. That would lengthen
+  session 1's 42-minute gap with nothing new and the later day-1 visits, unless the water schedule fills them. If KC
+  takes B-1, take option B with it, and Simon should score the two together (G2, D1).
+
+**For Paige's question to KC, my suggested shape:** two parts, one answer each. (1) "The first hour's water rhythm
+grows instead of repeating every 15 minutes (needed either way)." (2) "Goals are shown on the garden, with story B
+act 1 bringing friends' goals; or today's systems with a short goal list."
+
+## Recommendation
+**Option B, plus the G1 notes line now, plus Simon testing R6's unlock moves and the coin cliff in numbers.**
+- It's the only tested option that fixes the ramp, it's the smallest rule change that can, and it restores D9 for
+  the player who would otherwise play forever.
+- Its goal half answers "no goals have been set up or described to me" without a quest log. It fits story B if KC
+  takes it, and stands alone if KC doesn't.
+- A is the honest fallback if KC wants no rule change now. It answers the goals but leaves KC's ramp note unsolved,
+  and I'd say that plainly in the question. C is the warmest, but it over-tells and competes with Pip. D is the
+  interesting one, but it needs a clock floor to avoid trickle play, and with one it becomes B.
+
+**What I need from Simon next (one run):** B's schedule at ±20% on its gaps, scored on R5, R6, G2 and D1; B with B-1
+for G2 and D1; numbers for the coin cliff (the Hive's price, the gift's coins); R6's unlock moves (corn on coins, a
+12–24 h crop on day 1).
+
+*(The earlier Part 2 sketch, "story B act 1 vs today's systems + a list", is folded into the #88 section above and
+options A and B. Its one correction: I'd guessed the ramp was a numbers fix. Simon's run shows it isn't.)*
 
 ## Pushback on the question
 - **"An objective list" and "the gardener explains" are solutions to G1 only.** KC's note is half a ramp problem, and
-  the ramp's cause (I think) is water in minutes 18–60, not missing goals. I'd rather Simon prove or disprove that
-  before #88 is framed as the fix for "no new goals"; otherwise KC could pick story B expecting it to fix a feeling that
-  is partly numbers.
+  the run confirms the ramp's cause is the water *rhythm* in minutes 17–60, not missing goals. #88 shouldn't be framed
+  to KC as the fix for "same thing over and over"; it's half the fix for "no new goals".
+- **Two things still fail under every option: the coin cliff and the tapper.** Coins (the 90 🪙 Hive) make their own
+  cliff for Hive-first savers. That's numbers next, not a reason for more rules. The tapper stays reported, not
+  targeted (D19).
 - **"x is variable by player type" is the most important line in the note.** It means the target isn't one ideal
   session length but a ladder smooth enough that every x finds its own exit. R3 measures exactly that.
 - **Not every repeat is a dead stretch.** Some players *like* a calm loop of peas while they wait (KC: "unsure if good
   or bad"). The goal is that repetition is a choice with a goal in view, not the only thing left, which is why D1 is a
   report and G1 / G2 are the targets.
-- 💰 Nothing new here.
+- 💰 No new paid extras. A risk to raise in the monetization pass, not a veto: a paid faster first-day well would
+  collide with two draft principles (never in the core loop; no paying to escape pain the game made), because B's
+  schedule *is* the core loop's pacing.
 
 ## Discussion
 _(KC's pushback and replies go here.)_
