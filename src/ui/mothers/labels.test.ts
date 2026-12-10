@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
-import { mothersNoteText, nextToDrinkText, rootedRest, upkeepEachText } from './labels';
+import { plainText } from '../common/links';
+import { mothersNoteText, nextToDrinkText, rootedRest, stateNote, upkeepEachText } from './labels';
 
 const w = (extra: Partial<WellMothers>) => ({ nextToDrink: null, freeSeats: 0, upkeepAll: 6, upkeepEach: 4, ...extra }) as WellMothers;
 
@@ -18,5 +19,11 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
 
   it('a rooted plant’s subline after their kind', () => {
     expect(rootedRest('drinking')).toBe(' · Rooted · 💧 Drinking');
+  });
+
+  it('every state has a note, so the line never comes and goes (D73)', () => {
+    expect(plainText(stateNote('drinking', 1))).toBe('Drinking: 1 💧/hr from your well. Their gift keeps growing.');
+    expect(plainText(stateNote('resting', 1))).toMatch(/^Resting: /);
+    expect(plainText(stateNote('napping', 1))).toMatch(/^Napping: /);
   });
 });

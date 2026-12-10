@@ -8,7 +8,7 @@ export function GardenName({ name, actions }: { name: string; actions: Pick<Acti
   const save = (typed: string) => {
     if (actions.renameGarden(typed)) setEditing(false);
   };
-  if (editing) return <NameField initial={name} label="Garden name" confirm="Save" onSave={save} onCancel={() => setEditing(false)} role="garden-name" />;
+  if (editing) return <NameField initial={name} label="Garden name" confirm="Save" cancel="Cancel" onSave={save} onCancel={() => setEditing(false)} role="garden-name" />;
   return (
     <h1>
       <button className="garden-name" data-action="rename-garden" title="Rename your garden" onClick={() => setEditing(true)}>

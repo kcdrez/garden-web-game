@@ -44,6 +44,7 @@ button.garden-name { font: inherit; border: none; background: none; box-shadow: 
 }
 .name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; }
+.name-field button[data-action="cancel-name"] { min-height: var(--control-h); flex: none; }
 /* The garden's name in the bar keeps its field and Save side by side (the bar has room; it wraps the rest). */
 header.top .name-field { flex: none; flex-wrap: nowrap; }
 header.top .name-field input { flex: none; width: var(--field-name-w); }
@@ -184,7 +185,7 @@ button {
 button:hover:not(:disabled) { background-color: var(--color-surface-sunken); }
 button:active:not(:disabled) { transform: translateY(var(--space-1)); box-shadow: none; }
 button:disabled {
-  cursor: not-allowed; background: var(--color-disabled-bg); color: var(--color-disabled-text);
+  cursor: default; background: var(--color-disabled-bg); color: var(--color-disabled-text);
   border: 2px dashed var(--color-border-strong); box-shadow: none;
 }
 button.danger { color: var(--color-error); border-color: var(--color-error); box-shadow: 0 2px 0 var(--color-error); }
@@ -618,6 +619,8 @@ button.details-rename:hover:not(:disabled) { background: none; }
 .job-cost.short { color: var(--color-warning); }
 .job-none { margin: 0; padding: var(--space-5) 0; }
 .details-note { margin: 0; padding: var(--space-4) 10px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); }
+/* A rooted plant's state line (D73): two lines tall, so Drink ↔ Rest changes words and never moves the gift box. */
+.details-note.state-note { min-height: calc(2lh + 2 * var(--space-4) + 3px); }
 /* A kept plant's voice (D50): rose-edged speech bubbles under their face, the first with a tail up to it.
    Not a control: no ink outline, no lift. A new line rises in with a halo that fades over the last 400ms. */
 .voice-lines { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }

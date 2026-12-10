@@ -39,8 +39,8 @@ export function DetailsHead({ face, title, sub, note, tone = '', rename }: Detai
   );
 }
 
-/** The rename field: Save (or Enter) keeps a valid name; Esc leaves it as it was. */
+/** The rename field: Save (or Enter) keeps a valid name; Cancel (or Esc) leaves it as it was. */
 const RenameField = ({ name, rename, onDone }: { name: string; rename: Rename; onDone(): void }) => (
-  <NameField initial={name} label="Their name" confirm="Save" role={rename.role}
+  <NameField initial={name} label="Their name" confirm="Save" cancel="Cancel" role={rename.role}
     onSave={(typed) => rename.onRename(typed) && onDone()} onCancel={onDone} />
 );

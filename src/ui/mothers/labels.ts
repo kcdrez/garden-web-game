@@ -12,11 +12,15 @@ export const STATE_EMOJI: Record<MotherState, string> = { drinking: '💧', napp
 export const STATE_TEXT: Record<MotherState, string> = { drinking: '💧 drinking', napping: '😴 napping', resting: '🌙 resting' };
 const STATE_WORD: Record<MotherState, string> = { drinking: 'Drinking', napping: 'Napping', resting: 'Resting' };
 
-/** What her state means, in her details (not shown while she drinks); napping links the Well, since a bigger one wakes them (#51). */
-export const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
+/** What napping or resting means; napping links the Well, since a bigger one wakes them (#51). */
+const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
   napping: withPlaceLink('Napping: the ', 'well', ' is short, so the newest arrivals nap. They wake on their own when a cup frees. Nothing is lost.'),
   resting: { before: 'Resting: no water, no gift. Their gift waits where it was. Nothing is lost.' },
 };
+
+/** What her state means, always in her details (D73); drinking says what she costs (`upkeep` 💧/hr). */
+export const stateNote = (state: MotherState, upkeep: number): LinkedText =>
+  state === 'drinking' ? { before: `Drinking: ${upkeep} 💧/hr from your well. Their gift keeps growing.` } : STATE_NOTE[state];
 
 /** After their kind in their details (`Eager radish` + ` · Rooted · 😴 Napping`). */
 export const rootedRest = (state: MotherState): string => ` · Rooted · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;
