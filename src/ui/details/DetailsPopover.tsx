@@ -1,5 +1,6 @@
 import * as Popover from '@radix-ui/react-popover';
 import type { ReactElement, ReactNode } from 'react';
+import { overlayPadding } from '../common/tabBarClearance';
 import { tokenPx } from '../common/tokenPx';
 import { PHONE, useMediaQuery } from '../common/useMediaQuery';
 import { DetailsPointer } from './DetailsPointer';
@@ -48,7 +49,7 @@ function keepOpenWhileRenaming(e: KeyboardEvent) {
 /**
  * A tile's details, beside the tile (layout pass L3). Non-modal: tapping another tile closes this
  * one and opens that one in the same tap. Esc or ✕ closes it and focus returns to the tile.
- * Phone: the same popover, under the tile (no room beside it) and kept inside the screen.
+ * Phone: the same popover, under the tile (no room beside it) and kept inside the screen, above the tab bar (D120).
  */
 export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', under = 'tile', children }: DetailsPopoverProps) {
   const phone = useMediaQuery(PHONE);
@@ -58,7 +59,7 @@ export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', un
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Content className="details-pop" {...placement}
-          collisionPadding={8} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost} onEscapeKeyDown={keepOpenWhileRenaming}>
+          collisionPadding={overlayPadding()} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost} onEscapeKeyDown={keepOpenWhileRenaming}>
           {children}
           <DetailsPointer />
         </Popover.Content>

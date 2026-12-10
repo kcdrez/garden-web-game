@@ -2,6 +2,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import type { ShownCallout } from './useCallout';
 import { IconText } from '../common/IconText';
+import { overlayPadding } from '../common/tabBarClearance';
 
 /** Keep focus on the thing you tapped (the callout only explains it). */
 const keepFocus = (e: Event) => e.preventDefault();
@@ -10,7 +11,7 @@ type CalloutProps = { shown: ShownCallout | null; onClose(): void; onHold(held: 
 
 /**
  * The callout (R2): an ink card with a pointer at what you tapped. A live region beside it reads
- * the reason to screen readers; the region is always there so the change is announced.
+ * the reason to screen readers; the region is always there so the change is announced. It stays above the tab bar (D120).
  */
 export function Callout({ shown, onClose, onHold }: CalloutProps) {
   const anchor = useRef<Element | null>(null);
@@ -49,7 +50,7 @@ function CalloutCard({ shown, onClose, onHold }: CalloutProps & { shown: ShownCa
     onClose();
   };
   return (
-    <Popover.Content className="callout" side="bottom" sideOffset={10} collisionPadding={8}
+    <Popover.Content className="callout" side="bottom" sideOffset={10} collisionPadding={overlayPadding()}
       onOpenAutoFocus={keepFocus} onCloseAutoFocus={keepFocus} data-role="callout" {...holdHandlers}>
       <span className="callout-text"><IconText text={shown.title} />{shown.sub && <small><IconText text={shown.sub} /></small>}</span>
       {shown.go && <button className="callout-go" data-action="callout-go" onClick={go}>{shown.go.label}</button>}

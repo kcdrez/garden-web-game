@@ -20,7 +20,7 @@ export interface Box {
   height: number;
 }
 
-/** The part of the screen the toast may use: below the sticky top bar (`top`) to the bottom edge. */
+/** The part of the screen the toast may use: below the sticky top bar (`top`), down to `height` (the tab bar's top, D120). */
 export interface Screen {
   top: number;
   width: number;

@@ -1,4 +1,5 @@
 import { useLayoutEffect, type RefObject } from 'react';
+import { tabBarClearance } from './common/tabBarClearance';
 import { PHONE, useMediaQuery } from './common/useMediaQuery';
 import { anchorSelector, toastSpot, unionBox, type Box, type Screen, type ToastAnchor } from './toastPlacement';
 
@@ -11,10 +12,10 @@ function avoidBox(anchor: ToastAnchor): Box | null {
   return details ? unionBox(box, details.getBoundingClientRect()) : box;
 }
 
-/** The screen below the sticky top bar. */
+/** The screen between the sticky top bar and the tab bar (D120). */
 function visibleScreen(): Screen {
   const bar = document.querySelector('header.top')?.getBoundingClientRect().bottom ?? 0;
-  return { top: bar, width: document.documentElement.clientWidth, height: window.innerHeight };
+  return { top: bar, width: document.documentElement.clientWidth, height: window.innerHeight - tabBarClearance() };
 }
 
 /** Put the viewport at the anchor (in page coordinates, so it scrolls with the plot), or back at the bottom. */

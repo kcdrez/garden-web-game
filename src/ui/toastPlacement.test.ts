@@ -26,6 +26,13 @@ describe('toastSpot', () => {
     expect(toastSpot(plot(top), toast, screen)?.top).toBe(top + 80 + TOAST_GAP);
   });
 
+  it('flips above a plot near the tab bar rather than overlap it (D120: the screen ends at the bar)', () => {
+    const aboveBar = { ...screen, height: 844 - 64 - 16 };
+    const p = plot(aboveBar.height - 80 - TOAST_GAP);
+    expect(toastSpot(p, toast, screen)?.top).toBe(p.top + 80 + TOAST_GAP);
+    expect(toastSpot(p, toast, aboveBar)?.top).toBe(p.top - TOAST_GAP - toast.height);
+  });
+
   it('keeps inside the screen sideways', () => {
     expect(toastSpot(plot(100, 0), toast, screen)?.left).toBe(TOAST_GAP);
     expect(toastSpot(plot(100, 310), toast, screen)?.left).toBe(390 - TOAST_GAP - toast.width);
