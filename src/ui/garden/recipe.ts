@@ -25,7 +25,7 @@ export type Recipe = {
   /** A fruit's repick (S1): its drink → its pick, and when. */
   again?: RecipeRow;
   helps?: { icon: string; text: string };
-  /** One line per thing it's short of (D36): `Need 3 more 🪙 · sell a harvest`; a well too small links to it (#51); an herb with no empty pot (D49). */
+  /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
   needs: LinkedText[];
   /** The whole card as one sentence, for screen readers. */
   sentence: string;

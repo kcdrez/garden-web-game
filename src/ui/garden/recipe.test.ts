@@ -40,9 +40,9 @@ describe('seed card (B)', () => {
     expect(r.plant.stickers.map((st) => st.kind)).toEqual(['short', 'short']);
     expect(r.get.stickers.length).toBeGreaterThan(0);
     expect(r.needs).toHaveLength(2);
-    expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙 · sell a harvest`);
+    expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙`);
     expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
-    expect(r.sentence).toMatch(/ Short: need \d+ more coins?; sell a harvest\. Short: need \d+ more water; the well is filling\.$/);
+    expect(r.sentence).toMatch(/ Short: need \d+ more coins?\. Short: need \d+ more water; the well is filling\.$/);
   });
 
   it('a seed you can plant has no need lines', () => {

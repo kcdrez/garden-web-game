@@ -13,13 +13,13 @@ const nextBatch = (nextInMs: number | null, batch: number): string =>
 export const moreCoins = (n: number): string => `${n} more coin${n === 1 ? '' : 's'}`;
 
 /**
- * The visible line: `Need 3 more 🪙 · sell a harvest`, `Need 2 more 💧 · next +5 in 1m`, or the well
+ * The visible line: `Need 3 more 🪙`, `Need 2 more 💧 · next +5 in 1m`, or the well
  * too small with a link to it (#51). `batch`: water per batch.
  */
 export function needLine(short: PlantShortfall, batch: number): LinkedText {
   switch (short.kind) {
     case 'coins':
-      return { before: `Need ${short.missing} more 🪙 · sell a harvest` };
+      return { before: `Need ${short.missing} more 🪙` };
     case 'water':
       return { before: `Need ${short.missing} more 💧 · ${nextBatch(short.nextInMs, batch)}` };
     case 'well':
@@ -42,7 +42,7 @@ export const potNeedWords = (waiting: boolean): string =>
 export function needWords(short: PlantShortfall): string {
   switch (short.kind) {
     case 'coins':
-      return `Short: need ${moreCoins(short.missing)}; sell a harvest.`;
+      return `Short: need ${moreCoins(short.missing)}.`;
     case 'water':
       return `Short: need ${short.missing} more water; the well is filling.`;
     case 'well':

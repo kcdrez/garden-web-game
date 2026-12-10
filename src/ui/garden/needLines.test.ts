@@ -6,9 +6,9 @@ import { packetClass, packetLabel } from './labels';
 
 describe('seed card need lines (D36)', () => {
   it('coins: how many more and how to get them', () => {
-    expect(plainText(needLine({ kind: 'coins', missing: 3 }, 5))).toBe('Need 3 more 🪙 · sell a harvest');
-    expect(needWords({ kind: 'coins', missing: 3 })).toBe('Short: need 3 more coins; sell a harvest.');
-    expect(needWords({ kind: 'coins', missing: 1 })).toBe('Short: need 1 more coin; sell a harvest.');
+    expect(plainText(needLine({ kind: 'coins', missing: 3 }, 5))).toBe('Need 3 more 🪙');
+    expect(needWords({ kind: 'coins', missing: 3 })).toBe('Short: need 3 more coins.');
+    expect(needWords({ kind: 'coins', missing: 1 })).toBe('Short: need 1 more coin.');
   });
 
   it('water now: the next batch and its time, which screen readers never hear', () => {
