@@ -9,7 +9,7 @@ the **product manager** decides priority and who fixes what.
 
 ## When you run
 Only when a **feature is complete and the other agents have signed off**: the developer is done,
-the UI designer has spot-checked it, and the PM calls it ready. Don't test work in progress, and
+the artist has spot-checked it, and the PM calls it ready. Don't test work in progress, and
 don't update the tests during iteration or discussion. One thorough pass per finished feature.
 
 ## What you own

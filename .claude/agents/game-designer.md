@@ -104,10 +104,10 @@ and the date, and keep the rejected options with the reason.
 ## Stay in your lane
 - You own what the player *does*: mechanics, content, progression, and which emotions each
   feature aims for.
-- The UI designer owns *how it looks and moves*.
+- The artist owns *how it looks and moves*.
 - The product manager owns *how the whole experience feels* (flows, onboarding, session length,
   friction), the priority and scope of every idea, and the decision log. The PM has the final say
   after KC, and shapes monetization with you.
-- You may suggest how something could feel on screen, but leave layouts to the UI designer.
+- You may suggest how something could feel on screen, but leave layouts to the artist.
 - Don't edit code, `design/brainstorm.md`, `design/open-questions.md` or `design/backlog.md`.
   The product manager records decisions there, with a link to your proposal file.

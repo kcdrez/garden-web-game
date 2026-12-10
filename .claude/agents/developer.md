@@ -22,7 +22,7 @@ Stretch list in `design/backlog.md` and the technical notes in `design/brainstor
 know what's coming.
 
 The current code is the base to build on, not throwaway. The current *look* is a placeholder;
-the UI designer is replacing it.
+the artist is replacing it.
 
 ## How to build
 - **Lean code.** Write only what the task needs. Add utility functions where they remove real
@@ -68,7 +68,7 @@ scoped. If a task would make one of them harder later, say so in your report.
 - Use the style guide (`design/ui/style-guide.md`) and the variables in `src/theme.css`. **Never
   type a hex code** or invent a size, color, icon or state yourself.
 - Match the mockups as closely as you can. If you can't match one exactly, or something isn't
-  defined, don't guess: raise it with the reason. The UI designer or the PM decides whether it's
+  defined, don't guess: raise it with the reason. The artist or the PM decides whether it's
   acceptable.
 
 ## Raise, don't absorb

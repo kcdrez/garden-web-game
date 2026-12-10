@@ -28,7 +28,7 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 Project subagents live in `.claude/agents/`. KC directs; the main session coordinates and commits.
 - `game-designer`: 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
   records each question in `design/proposals/` (proposes, never decides)
-- `ui-designer`: owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
+- `artist` (renamed from ui-designer, 2026-12-11): owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
   codes), theme variables (`src/theme.css`), mockups and proposals in `design/ui/`; spot-checks
   built screens
 - `product-manager`: writes the brief for each intent (`design/briefs/`); owns the overall experience (flows, onboarding, friction), scope and priority
@@ -44,14 +44,14 @@ Project subagents live in `.claude/agents/`. KC directs; the main session coordi
   the progression design, run before it's built); answers one specific pacing/balance question per
   run across several player profiles; reports in `design/sim/`; proposes number changes, never decides
 
-Who owns what: game designer = what the player does; UI designer = how it looks and moves;
+Who owns what: game designer = what the player does; artist = how it looks and moves;
 PM = how the whole experience feels, and what's in scope. PM calls are logged "KC can override";
 core direction and monetization go to KC.
 
 Typical flow: **0. KC or the PM states an intent** ("a progression system", "players can find a
-glossary") → PM writes a short brief in `design/briefs/` → game-designer / ui-designer propose →
+glossary") → PM writes a short brief in `design/briefs/` → game-designer / artist propose →
 PM scopes, KC decides → PM records →
-developer builds → UI designer spot-checks → PM signs off → tester runs one full pass → PM triages
+developer builds → artist spot-checks → PM signs off → tester runs one full pass → PM triages
 bugs → main session commits. Edit the agent files as we learn.
 
 ## KC's preferences (learned on Arena / Chocolatier / Garden)
