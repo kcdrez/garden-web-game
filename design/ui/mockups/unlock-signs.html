@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- Unlock signs (designer's option B, unlock-signposts proposal): one row-end marker per seed tab, and its card.
+     Tokens from src/theme.css only; no new tokens. Spec: ../2026-12-10-phase3-words.md §8. -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unlock signs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  body { margin: 0; background: var(--color-bg); font-family: var(--font-ui); color: var(--color-text); }
+  .page { display: grid; gap: var(--space-6); padding: var(--space-6); grid-template-columns: 1fr; max-width: 1240px; margin: 0 auto; }
+  @media (min-width: 900px) { .page { grid-template-columns: repeat(3, 1fr); } .wide { grid-column: 1 / -1; } }
+  h1 { font: 800 var(--text-xl)/1.15 var(--font-display); margin: 0; }
+  h2 { font: 800 var(--text-md)/1.2 var(--font-display); margin: 0 0 var(--space-4); color: var(--color-text-muted); }
+  .note { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); margin: var(--space-3) 0 0; }
+  .dock { background: var(--color-surface); border: var(--outline, 2px solid var(--color-outline)); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--lift); }
+  .tabs { display: flex; gap: var(--space-2); }
+  .tab { flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; gap: var(--space-2); border-radius: var(--radius-md);
+    font-size: var(--text-sm); font-weight: 800; border: 1.5px solid var(--color-border); background: var(--color-surface-sunken); }
+  .tab.on { background: var(--color-surface); border: 2px solid var(--color-outline); }
+  .seeds { display: flex; flex-wrap: wrap; gap: 14px 6px; align-items: flex-end; padding-top: var(--space-5); }
+  .packet { width: var(--packet-w); height: var(--packet-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+    border-radius: 10px 10px 16px 16px; background: var(--color-accent-soft); border: 2px solid var(--color-wood); font-size: var(--text-sm); font-weight: 800; box-sizing: border-box; }
+  .packet .g { font-size: 30px; line-height: 1; }
+  .packet.short { background: var(--color-surface); border: 2px dashed var(--color-border-strong); }
+  .packet.short .price { color: var(--color-warning); }
+
+  /* ---- The sign: a garden row marker (look S1, recommended) ---- */
+  .sign { position: relative; flex: none; width: var(--packet-w); height: var(--packet-h); margin-left: var(--space-4); padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; background: none; border: none; box-shadow: none;
+    border-radius: var(--radius-md); cursor: pointer; font-family: var(--font-ui); }
+  .sign .board { width: 60px; box-sizing: border-box; padding: var(--space-2) 0 var(--space-3); background: var(--color-surface);
+    border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-sm); rotate: -4deg;
+    display: flex; flex-direction: column; align-items: center; font: 800 var(--text-xs)/1.25 var(--font-ui); color: var(--color-text-muted); white-space: nowrap; }
+  /* Flowers: the next flower, faded, painted on the board (D164); a marker with a picture, like a real seed-row label. */
+  .sign .pic { font-size: 22px; line-height: 1; opacity: var(--ghost-opacity); filter: grayscale(.35); margin-bottom: 1px; }
+  .sign.selected .pic { opacity: .8; }
+  .sign .stake { width: 6px; height: 20px; box-sizing: border-box; background: var(--color-surface-sunken); border: 1.5px solid var(--color-border-strong); border-top: none; border-radius: 0 0 3px 3px; }
+  .sign:hover .board { background: var(--color-surface-sunken); }
+  .sign:active .board { translate: 0 1px; }
+  .sign:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .sign.selected .board { background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); }
+  .sign.selected .stake { border-color: var(--color-outline); }
+
+  /* ---- Look S2 (not recommended): a dashed text chip ---- */
+  .chipsign { height: 44px; padding: 0 var(--space-5); margin-left: var(--space-4); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-pill);
+    background: none; font: 800 var(--text-sm) var(--font-ui); color: var(--color-text-muted); white-space: nowrap; }
+
+  /* ---- The sign's card, in the seed card's slot ---- */
+  .card { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1.5px dashed var(--color-border); display: grid; gap: var(--space-3); }
+  .card .who { display: flex; align-items: center; gap: var(--space-3); font: 800 var(--text-md)/1.2 var(--font-display); }
+  .card p { margin: 0; font-size: var(--text-sm); font-weight: 700; line-height: 1.45; }
+  .card p.next { color: var(--color-text); }
+  .card p.how { color: var(--color-text-muted); }
+  .ln { color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+  .ln i { font-style: normal; text-decoration: none; display: inline-block; margin-right: 3px; }
+  .ic { display: inline-block; font-style: normal; }
+  .src { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); margin-top: var(--space-3); }
+</style></head>
+<body><div class="page">
+  <h1 class="wide">Unlock signs: one row marker at the end of each seed tab</h1>
+
+  <section>
+    <h2>Veggies: the quietest (no Next line)</h2>
+    <div class="dock">
+      <div class="tabs"><span class="tab on">🥕 Veggies</span><span class="tab">🌸 Flowers</span><span class="tab">🍓 Fruits</span></div>
+      <div class="seeds">
+        <span class="packet"><span class="g">🫜</span>1</span>
+        <span class="packet"><span class="g">🥕</span>3</span>
+        <span class="packet short"><span class="g">🥔</span><span class="price">120</span></span>
+        <button class="sign" aria-label="More veggies: how to get them"><span class="board">More<span>veggies</span></span><span class="stake"></span></button>
+      </div>
+    </div>
+    <p class="note">The priced next seed (dashed) is the only "not yet" packet. The marker stands apart, on a stake, with no packet body.</p>
+  </section>
+
+  <section>
+    <h2>Flowers: next flower faded on the sign; picked, card open</h2>
+    <div class="dock">
+      <div class="tabs"><span class="tab">🥕 Veggies</span><span class="tab on">🌸 Flowers</span><span class="tab">🍓 Fruits</span></div>
+      <div class="seeds">
+        <span class="packet"><span class="g">🌻</span>2</span>
+        <button class="sign selected" aria-label="More flowers: next, lavender"><span class="board"><span class="pic">🪻</span>More</span><span class="stake"></span></button>
+      </div>
+      <div class="card">
+        <span class="who"><span class="ic">🌸</span>More flowers</span>
+        <p class="next">Next: 🪻 Lavender · After <span class="ln"><i>🌱</i>Soil 2</span>, let a <span class="ln"><i>🌻</i>sunflower</span> go to seed.</p>
+        <p class="how">🐦 Birds bring new flowers when a plant goes to seed. Some come from the <span class="ln"><i>📖</i>Almanac</span>.</p>
+      </div>
+    </div>
+    <p class="note">Before 🌱 Soil 2. Once it's learned the Next line drops its first clause.</p>
+  </section>
+
+  <section>
+    <h2>Fruits: how more come, no Next line</h2>
+    <div class="dock">
+      <div class="tabs"><span class="tab">🥕 Veggies</span><span class="tab">🌸 Flowers</span><span class="tab on">🍓 Fruits</span></div>
+      <div class="seeds">
+        <span class="packet"><span class="g">🍓</span>34</span>
+        <button class="sign selected" aria-label="More fruits: how to get them"><span class="board">More<span>fruits</span></span><span class="stake"></span></button>
+      </div>
+      <div class="card">
+        <span class="who"><span class="ic">🍓</span>More fruits</span>
+        <p class="how">📖 New fruits come from studying in the <span class="ln"><i>📖</i>Almanac</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>After the birds came: lavender's card, clover next on the sign</h2>
+    <div class="dock">
+      <div class="tabs"><span class="tab">🥕 Veggies</span><span class="tab on">🌸 Flowers</span><span class="tab">🍓 Fruits</span></div>
+      <div class="seeds">
+        <span class="packet"><span class="g">🌻</span>2</span>
+        <span class="packet" style="background:var(--color-primary-soft);border:2px solid var(--color-outline)"><span class="g">🪻</span>3</span>
+        <button class="sign" aria-label="More flowers: next, clover"><span class="board"><span class="pic">🍀</span>More</span><span class="stake"></span></button>
+      </div>
+      <div class="card" style="gap:var(--space-2)">
+        <span class="who"><span class="ic">🪻</span>Lavender</span>
+        <p class="how" style="color:var(--color-text)">Plant −3 🪙 −2 💧 · Get 🪙 8 or 🍯 3 in 2m</p>
+        <p class="src">🐦 Birds brought it from your <span class="ln"><i>🌻</i>sunflower</span></p>
+      </div>
+    </div>
+    <p class="note">The seed card's ledger is abbreviated here; the source line is the last note, like `Generous, like Pip`.</p>
+  </section>
+
+  <section>
+    <h2>Look S2 (not recommended): a dashed chip</h2>
+    <div class="dock">
+      <div class="tabs"><span class="tab on">🥕 Veggies</span><span class="tab">🌸 Flowers</span><span class="tab">🍓 Fruits</span></div>
+      <div class="seeds">
+        <span class="packet"><span class="g">🫜</span>1</span>
+        <span class="packet"><span class="g">🥕</span>3</span>
+        <span class="packet short"><span class="g">🥔</span><span class="price">120</span></span>
+        <button class="chipsign">More veggies ›</button>
+      </div>
+    </div>
+    <p class="note">Dashed already means "short" on a packet, so next to the priced potato it reads as a second locked thing.</p>
+  </section>
+
+  <section>
+    <h2>States of the marker</h2>
+    <div class="dock"><div class="seeds" style="padding-top:0">
+      <button class="sign"><span class="board"><span class="pic">🪻</span>More</span><span class="stake"></span></button>
+      <button class="sign" style="--x:1"><span class="board" style="background:var(--color-surface-sunken)">More<span>flowers</span></span><span class="stake"></span></button>
+      <button class="sign" style="box-shadow:var(--focus-ring)"><span class="board"><span class="pic">🪻</span>More</span><span class="stake"></span></button>
+      <button class="sign selected"><span class="board"><span class="pic">🪻</span>More</span><span class="stake"></span></button>
+    </div>
+    <p class="note">Rest · hover · focus · picked (Flowers, with the next flower). Veggies and Fruits boards read "More / veggies", "More / fruits"; Flowers with nothing next reads "More / flowers". Pressed drops the board 1px. No pop-in, no glow, nothing animates.</p></div>
+  </section>
+</div></body></html>
