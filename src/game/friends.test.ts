@@ -75,6 +75,26 @@ describe('let it stay', () => {
     expect(ok(letItStay(s, P, readyAt, PACE, seq(0, 0.5, 0))).plots[P]!.friend!.personality).toBe('generous');
   });
 
+  it('Keep → Undo → Keep meets the same personality and first gift (D115)', () => {
+    const { s, readyAt } = withReady();
+    const first = ok(letItStay(s, P, readyAt, PACE, undefined, 'Pip')).plots[P]!.friend!;
+    // Undo puts back the state before the keep; keeping again a moment later rolls nothing new.
+    const again = ok(letItStay(s, P, readyAt + 5_000, PACE, undefined, 'Pip')).plots[P]!.friend!;
+    expect(again.personality).toBe(first.personality);
+    expect(again.gift.roll).toBe(first.gift.roll);
+  });
+
+  it('two plants planted apart can roll differently (D115)', () => {
+    const { s, readyAt } = withReady();
+    const friends = Array.from({ length: 12 }, (_, i) => {
+      const plots = s.plots.slice();
+      plots[P] = { ...plots[P]!, plantedAt: T0 + i };
+      return ok(letItStay({ ...s, plots }, P, readyAt + i, PACE, undefined, 'Pip')).plots[P]!.friend!;
+    });
+    expect(new Set(friends.map((f) => f.personality)).size).toBe(2);
+    expect(new Set(friends.map((f) => f.gift.roll)).size).toBe(12);
+  });
+
   it('works for pumpkins, not for other kinds', () => {
     const pumpkin = withReady('pumpkin');
     expect(letItStay(pumpkin.s, P, pumpkin.readyAt, PACE).ok).toBe(true);

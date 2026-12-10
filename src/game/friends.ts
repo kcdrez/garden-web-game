@@ -20,6 +20,7 @@ import { tileStatus } from './plots';
 import { settle } from './settle';
 import { isStuck } from './stuck';
 import { cleanName } from './names';
+import { seededRng, seedFrom } from './seededRng';
 import { notesOpen } from './research';
 import { openWatering } from './petals';
 import type { Said } from './voice';
@@ -73,10 +74,17 @@ export function suggestName(s: GameState, rng: Rng): string {
 }
 
 /**
- * Keep a ready plant as a friend: the name the player typed (or, without one, a suggested name),
- * a personality (50/50, or her line's), and their first gift starts.
+ * The plant's own rolls (D115): seeded by when and where it was planted, so Keep → Undo → Keep
+ * meets the same personality and the same first gift.
  */
-export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random, typed?: string): Result {
+export const plotRng = (plot: Pick<Plot, 'plantedAt'>, tile: number): Rng => seededRng(seedFrom(plot.plantedAt, tile));
+
+/**
+ * Keep a ready plant as a friend: the name the player typed (or, without one, a suggested name),
+ * a personality (50/50, or her line's), and their first gift starts. The rolls come from the plant
+ * (`plotRng`) unless a test passes its own `rng`.
+ */
+export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng?: Rng, typed?: string): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
   if (!friendsUnlocked(s)) return { ok: false, error: 'You can keep a plant once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac' };
@@ -84,14 +92,15 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   if (plot.friend) return { ok: false, error: "They're already staying" };
   if (!canBeKept(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name.toLowerCase()} can't stay yet` };
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay' };
-  const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);
+  const roll = rng ?? plotRng(plot, tile);
+  const name = typed === undefined ? suggestName(s, roll) : cleanName(typed);
   if (!name) return { ok: false, error: 'They need a name' };
   // A line or seedling crop keeps its personality (step 6, test 2); the draw still happens, so the rolls after it don't move.
-  const rolled: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
+  const rolled: PersonalityId = PERSONALITY_IDS[Math.floor(roll() * PERSONALITY_IDS.length)];
   const personality = plotPersonality(plot) ?? rolled;
   const stages = designStages(plot.plant);
   const friend: Friend = {
-    name, personality, since: now, gift: newGift(now, pace, rng),
+    name, personality, since: now, gift: newGift(now, pace, roll),
     stages: { grownMs: pacedMs(stages.grownMs, pace, 'friendStages'), readyMs: pacedMs(stages.readyMs, pace, 'friendStages') },
   };
   const plots = s.plots.slice();
