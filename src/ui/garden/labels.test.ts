@@ -54,6 +54,11 @@ describe('empty plot tag (#43, D144: a pill holds a number and nothing else)', (
   it('herbs go in pots, so no label', () => {
     expect(emptyPlotLabel(PLANTS.basil, null)).toBeUndefined();
   });
+
+  it('while the sign is on, plain soil that leads back to the seeds, whatever the pick (phase 4 P2)', () => {
+    expect(emptyPlotLabel(PLANTS.radish, null, true)).toBe('Empty plot, back to your seeds');
+    expect(emptyPlotLabel(PLANTS.carrot, 3, true)).toBe('Empty plot, back to your seeds');
+  });
 });
 
 describe('clear plot tag (F2, D144 item 3)', () => {

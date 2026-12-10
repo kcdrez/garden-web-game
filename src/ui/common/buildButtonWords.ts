@@ -30,8 +30,8 @@ export function buildButtonWords(short: number, busyMs: number | null, cost: num
 }
 
 /**
- * A build the guard would refuse, since nothing could be planted after it (#191, #197): blocked, the reason on the button.
- * [PLACEHOLDER: words; Arthur checks them in the spot-check]
+ * A build the guard would refuse, since nothing could be planted after it (#191, #197): blocked, the reason on the button
+ * (words approved in the phase 4 spot-check).
  */
 export const STRANDED_WORDS: BuildButtonWords = { sub: 'Keep 🪙 for a seed', spoken: 'keep enough Coins for a seed', canStart: false };
 

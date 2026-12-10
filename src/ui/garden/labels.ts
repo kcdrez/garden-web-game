@@ -19,8 +19,12 @@ import { seedNewLine } from './seedingLabels';
  */
 export const emptyTagText = (chivesWater: number | null): string | null => (chivesWater === null ? null : `−${chivesWater} 💧`);
 
-/** An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 Water`. */
-export function emptyPlotLabel(def: PlantDef, chivesWater: number | null): string | undefined {
+/**
+ * An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 Water`. While the
+ * unlock sign is on, plain soil whose tap turns the sign off: `Empty plot, back to your seeds` (D173 item 2, phase 4 P2).
+ */
+export function emptyPlotLabel(def: PlantDef, chivesWater: number | null, signOn = false): string | undefined {
+  if (signOn) return 'Empty plot, back to your seeds';
   if (def.kind === 'herb') return undefined;
   return `Plant ${def.name.toLowerCase()}${chivesWater === null ? '' : `, ${chivesWater} Water`}`;
 }

@@ -25,7 +25,11 @@ test('one green at a time: the sign on drops the pick\'s green; an empty plot\'s
   await sign.click();
   await expect(sign).toHaveAttribute('aria-pressed', 'true');
   await expect(radish).toHaveAttribute('aria-pressed', 'false');
+  // Phase 4 P2: plain soil while the sign is on, no faded seed and no "Plant radish".
+  await expect(empty).toHaveAttribute('aria-label', 'Empty plot, back to your seeds');
+  await expect(empty.locator('.ghost')).toHaveCount(0);
   await empty.click();
+  await expect(empty).toHaveAttribute('aria-label', 'Plant radish');
   await expect(sign).toHaveAttribute('aria-pressed', 'false');
   await expect(radish).toHaveAttribute('aria-pressed', 'true');
   expect(await count(page, 'Coins')).toBe(1); // nothing planted
