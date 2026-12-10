@@ -17,6 +17,8 @@
 > **Speaking plants A (KC, 2026-12-11, D50):** a kept plant's voice lives in their details (§4 "Voice";
 > [proposal](2026-12-11-speaking-plants.md)); W1 words, no "friend" on screen (§4 "Kept plant words"); 💛 now
 > means "keep" and 🌳 is the Meadow (§5); two new tokens, `--radius-voice` and `--dur-voice-beat` (§3, §6).
+> **Fruit drink (S1, D54; spot-check 2026-12-09):** the waiting fruit tile, drink box and the seed card's **Again**
+> row (§4 "Fruit drink"). No new tokens.
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -296,7 +298,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 - **Plant:** the seed, then the water. A seed you own: `−1 🫜 your seed` (own chip); otherwise its price:
   `−2 🪙` (cost chip). Water: `−6 💧`. An herb adds the word "pot" and `🪴 −10 🪙`.
 - **Get:** `🪙 4`; a flower adds "or" `🍯 1`; then the time words `in 5m`. A plant that picks again adds
-  `, then every 5m, free` (no more water).
+  `, then every 5m, free` (no more water). A fruit instead adds an **Again** row (`−5 💧 → 🪙 47 in 15m`; §4 "Fruit drink").
 - **Chips** (`.st`): 38h desktop / 34h phone, `--radius-md`, 1.5px edge, `--text-md` (phone `--text-sm`), tabular
   numbers, icon `--text-lg`. **cost:** sunken + border-strong edge · **own:** primary-soft + primary edge ·
   **get:** accent-soft + accent-text edge · **short:** warning-soft + 1.5px **dashed** warning edge, warning text.
@@ -488,6 +490,21 @@ so it wraps to two lines in the 360px popover, which is fine in More info). Wate
 anywhere. The tile's corner mark stays the petal shape (dashed = not watered, solid water-soft = watered),
 screen-reader name `watered` / `not watered`.
 
+**Fruit drink** (S1 "a drink for every berry", D54; spot-check [2026-12-09-fruit-drink.md](2026-12-09-fruit-drink.md)).
+After each pick a fruit plant waits, content, until you water it; the drink starts its next fruit. The rule for the
+look: **waiting is calm, never thirsty.** No droop, no fade, no amber, no dashed edge, no pulse, no corner mark.
+| Part | Spec |
+|---|---|
+| **Plot, waiting** (`.plot.waiting`) | Same anatomy as an empty or ready plot (sprite, then the tag): the fruit plant's grown sprite (🌳 for now) at full colour, and a plain `.tag` reading the drink's cost, `−5 💧` (U+2212 minus; the mirror of the ready tile's `+4 🪙`), at every size. No name line, no bar, no corner mark (the petal mark belongs to kept plants). Hover / pressed / focus as any plot tile |
+| **Tap, has water** | One tap waters it: the water drops, the tile becomes the regrowing state (🌳, name, empty bar, `15m`). No toast, no Undo (as planting) |
+| **Tap, short of water** | Opens its details. No nudge, no callout, no water pulse (a pulse would say "thirsty") |
+| **Tile aria-label** | Can water: `Water the strawberry, 5 water` · short: `Strawberry, waiting for a drink: need 5 water` |
+| **Details** | Head: the sprite, the plant's name, subline `Picked · waiting for a drink`. Body: the **drink box**, then Dig up (`frees the plot · nothing comes back`) |
+| **Drink box** | The Care box (below) with one row: `💧 Water the strawberry` + secondary button `Water · 5 💧` (aria-label "Water the strawberry, costs 5 water"); short: the same button disabled, `Need 5 💧` (aria-label "Water the strawberry: need 5 water"). Under it, muted: `Its next 🍓: 🪙 47 in 15m.` (no "pay 5, get 47" maths) |
+| **Seed card, Again row** | A fruit's card adds a third row after **Get**: label **Again**, chips `−5 💧` (cost) `→` (a `.ledger-word`) `🪙 47` (get), then `in 15m`. The Get row then shows only the first fruit (`🪙 47 in 15m`, no ", then every …, free"). Herbs keep "free" and have no Again row. Screen-reader sentence adds: "Again, after each pick: give it 5 water to get 47 coins in 15 minutes." Never `🍓47` (reads as 47 strawberries) |
+Words: a plain plant is "the strawberry"; a kept plant uses their name ("Water Pip"). Every later fruit uses the
+same strings with its own name, emoji and numbers.
+
 **Line seeds:** being built (2026-12-10); their UI is documented here once built. `[PLACEHOLDER: line seeds UI]`
 
 **Layout pass L3 components (KC, 2026-12-09; every state on the [component board](mockups/lp-components.png)):**
@@ -519,7 +536,7 @@ Almanac, and the chapter it names glows once (`--dur-pulse`).
   number. Costs are **number first**: `−1 🪙`, `−6 💧`. Gains are **icon first**, with no sign: `🪙 4`, `🍯 1`.
   (A ready plot's gain chip keeps its `+`: `+18 🪙`.) The sign and the order carry the meaning, not colour.
 - **Shared words** (use these, not synonyms): **Plant** (what you put in) · **Get** (what comes back) ·
-  **Helps** (an herb's effect) · **Costs** (a price in prose or a details box) · **in** (time until: "in 5m") ·
+  **Helps** (an herb's effect) · **Again** (a fruit's drink and next pick) · **Costs** (a price in prose or a details box) · **in** (time until: "in 5m") ·
   **then every** (a repeat: "then every 5m") · **or** (one gain or another) · **free** (costs nothing more).
 - **Don't name the gesture** (D45, 2026-12-11). Say what you get ("See what to build", "More info"). Where a
   sentence needs a verb, **"tap"** is fine on every device; never "click", never "tap/click".
@@ -563,7 +580,7 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Chapters: Soil / Water / Bees / Herbs / Market / Seeds | 🌱 / 💧 / 🐝 / 🌿 / 🧺 / 🌾 | "<name> chapter" |
 | Plants | as in `content.ts` | the plant name |
 | Keep (the keep button, the name step's title and button, the `Meet Pip` toast; D50) | 💛 | "keep" (on buttons the words say it, so `aria-hidden`). Was "friend". The name pill's 💛 (desktop) is decoration for "a kept plant", `aria-hidden` |
-| The Meadow (rail place, panel heading `🌳 The meadow`, `🌳 Put down roots`, the `🌳 Ready` corner pill, the voice toast's plain line; D50) | 🌳 | "meadow" (`aria-hidden` where the words say it). Known overlap: on a plot's **sprite slot** 🌳 is a fruit plant regrowing (it's the plant there, named by the tile's label) |
+| The Meadow (rail place, panel heading `🌳 The meadow`, `🌳 Put down roots`, the `🌳 Ready` corner pill, the voice toast's plain line; D50) | 🌳 | "meadow" (`aria-hidden` where the words say it). Known overlap: on a plot's **sprite slot** 🌳 is a fruit plant regrowing or waiting for its drink (it's the plant there, named by the tile's label; real fruit-plant art removes the overlap) |
 | Graduate (retired, D50) | ~~🎓~~ | replaced by 🌳 everywhere (`🎓 Pip joins the Meadow` becomes the voice toast) |
 | Gift ripening / paused | 🎁 / ⏸ | "gift ripening" / "gift paused" |
 | Napping / resting | 😴 / 🌙 | "napping" / "resting" |
@@ -714,7 +731,9 @@ pick whatever place is open); changing seed while a place is open is +1 (the See
 there: the tray and seed card while a place is open; the Seeds status line keeps the pick in view.
 Meadow → take line seeds → plant: 2 (the take picks her line; pending the game designer).
 **Kept plants (D50):** keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`) · collect a gift = 2 · water = 2 ·
-put down roots = 2. The voice adds no taps and nothing to dismiss. Hidden one tap away: their lines (in their
+put down roots = 2. The voice adds no taps and nothing to dismiss.
+**Fruit (S1, D54):** each berry = 2 taps (pick, then the waiting tile again to water it), no dialog. Short of
+water: 1 tap opens the details that say why. Hidden one tap away: dig up and the drink's result line. Hidden one tap away: their lines (in their
 details), More info's numbers.
 
 ## Stretch (noted, not built)
