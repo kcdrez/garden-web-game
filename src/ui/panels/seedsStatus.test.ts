@@ -4,19 +4,26 @@ import { newGame, type GameState } from '../../game/state';
 import { T0, herbal, tooBig, withMothers, withSeed } from '../../game/testing';
 import { seedsPick } from './seedsStatus';
 
-const pickSeed = (s: GameState, id: keyof typeof PLANTS) => seedsPick(s, { selectedSeed: id, selectedLine: null }, T0);
+const pickSeed = (s: GameState, id: keyof typeof PLANTS) => seedsPick(s, { selectedSeed: id, picked: null }, T0);
 
 describe('the Seeds status line (D47): what a plot tap plants, first match wins', () => {
   it('a line with seeds in her pouch: her name and kind; only the sentence counts them (D91)', () => {
     const s = withMothers(1, () => ({ name: 'Pip', plant: 'pumpkin', seeds: 3 }));
-    expect(seedsPick(s, { selectedSeed: 'radish', selectedLine: 0 }, T0)).toEqual({
+    expect(seedsPick(s, { selectedSeed: 'radish', picked: { from: 'line', index: 0 } }, T0)).toEqual({
       plant: "Pip's 🎃", detail: '', words: "Picked: Pip's pumpkin, 3 left.",
+    });
+  });
+
+  it('a picked seedling (test 2): both parents and 🌱', () => {
+    const s = { ...withMothers(2, (i) => ({ name: ['Pip', 'Moss'][i] })), seedlings: [{ plant: 'hybrid' as const, colour: { hue: 9, saturation: 75, brightness: 73 }, personality: 'eager' as const, parents: [0, 1] as [number, number] }] };
+    expect(seedsPick(s, { selectedSeed: 'radish', picked: { from: 'seedling', index: 0 } }, T0)).toEqual({
+      plant: "Pip and Moss's 🌱", detail: '', words: "Picked: Pip and Moss's seedling.",
     });
   });
 
   it('a line whose pouch is empty falls back to the picked seed', () => {
     const s = withSeed(withMothers(1, () => ({ name: 'Pip', plant: 'pumpkin', seeds: 0 })));
-    expect(seedsPick(s, { selectedSeed: 'radish', selectedLine: 0 }, T0).plant).toBe('🫜 Radish');
+    expect(seedsPick(s, { selectedSeed: 'radish', picked: { from: 'line', index: 0 } }, T0).plant).toBe('🫜 Radish');
   });
 
   it('a well too small comes before coins', () => {

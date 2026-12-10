@@ -61,6 +61,30 @@ const SPRITES: Partial<Record<PlantId, { sprout: ReactElement; grown: ReactEleme
       </>
     ),
   },
+  // Test 2's hybrid: two-tone (its colour, and a paler second tone of it). [PLACEHOLDER: until the artist's hatch spec]
+  hybrid: {
+    // A round seedling between two leaves, its right half in the second tone.
+    sprout: (
+      <>
+        <SproutLeaves />
+        <ellipse className="art-body" cx="16" cy="24" rx="6" ry="4.5" />
+        <path className="art-tone" d="M16 19.5 A 6 4.5 0 0 1 16 28.5 Z" />
+      </>
+    ),
+    // A radish's tuft on a pumpkin's ribs, the ribs in two tones, and a radish's tail.
+    grown: (
+      <>
+        <g className="art-leaf">
+          <path d="M16 11 C 10 10 8 3 10 1 C 15 2 16 7 16 11 Z" />
+          <path d="M16 11 C 22 10 24 3 22 1 C 17 2 16 7 16 11 Z" />
+        </g>
+        <path className="art-body" d="M16 31 L 14.5 27 L 17.5 27 Z" />
+        <ellipse className="art-tone" cx="10" cy="19" rx="7" ry="8.5" />
+        <ellipse className="art-tone" cx="22" cy="19" rx="7" ry="8.5" />
+        <ellipse className="art-body" cx="16" cy="19" rx="6" ry="9" />
+      </>
+    ),
+  },
 };
 
 /** Whether this kind has tinted art (otherwise the plot shows its emoji). */

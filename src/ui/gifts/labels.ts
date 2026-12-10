@@ -10,9 +10,14 @@ export function giftChipText(gift: GiftStatus, label: string, paused: boolean): 
   return paused ? `⏸ ${formatDuration(gift.remainingMs)}` : `🎁 ${label}`;
 }
 
-/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Napping` (D89). */
-export function giftWhenText(gift: Extract<GiftStatus, { kind: 'ripening' }>, pausedBy?: 'napping' | 'resting'): string {
-  if (pausedBy) return `Paused · ${STATE_WORD[pausedBy]}`;
+/** Why a rooted plant's gift waits: they nap, rest, or pair (test 2: both skip a gift). */
+export type GiftPause = 'napping' | 'resting' | 'pairing';
+
+const PAUSE_WORD: Record<GiftPause, string> = { napping: STATE_WORD.napping, resting: STATE_WORD.resting, pairing: 'Pairing' };
+
+/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Napping` (D89), `Paused · Pairing`. */
+export function giftWhenText(gift: Extract<GiftStatus, { kind: 'ripening' }>, pausedBy?: GiftPause): string {
+  if (pausedBy) return `Paused · ${PAUSE_WORD[pausedBy]}`;
   return `Ripe in ${formatDuration(gift.remainingMs)}`;
 }
 

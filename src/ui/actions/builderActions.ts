@@ -14,7 +14,7 @@ export function builderActions({ game, ui, patchUi, pulse }: ActionContext): Bui
     },
     // The ＋ corners show on the Herbs kind (desktop: the kind only, the open place stays, D47).
     openMakePot: (corner, coinsShort) => {
-      patchUi({ kind: 'herb', selectedSeed: seedForKind(game, ui.selectedSeed, 'herb'), selectedLine: null });
+      patchUi({ kind: 'herb', selectedSeed: seedForKind(game, ui.selectedSeed, 'herb'), picked: null });
       openDetails(patchUi, 'corner', corner);
       scrollLater(`.pot-spot[data-corner="${corner}"]`);
       if (coinsShort) pulse('coins');

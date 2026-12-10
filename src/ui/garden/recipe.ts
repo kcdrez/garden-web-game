@@ -86,14 +86,15 @@ function potNeedPart(s: GameState, def: PlantDef): { lines: LinkedText[]; words:
   return { lines: [potNeedLine(waiting)], words: ` ${potNeedWords(waiting)}` };
 }
 
-/** A line seed's card (step 6): whose line it is and her personality. */
-export type LineInfo = { name: string; personality: PersonalityId };
+/** A line seed's card (step 6): whose line it is and her personality; `seedling`: a pair's seedling (test 2), `name` both parents. */
+export type LineInfo = { name: string; personality: PersonalityId; seedling?: true };
 
-/** One of her line's seeds from your pouch: `−1 🎃 Pip's seed`. */
-const lineSeedPart = (def: PlantDef, name: string): { sticker: Sticker; words: string } => ({
-  sticker: { kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text: `${name}'s seed` },
-  words: `uses 1 of ${name}'s seeds`,
-});
+/** One of her line's seeds from your pouch, `−1 🎃 Pip's seed`, or a pair's seedling, `−1 🌱 Pip and Moss's seedling`. */
+function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words: string } {
+  const own = (icon: string, text: string): Sticker => ({ kind: 'own', icon, lead: `${MINUS}1`, text });
+  if (line.seedling) return { sticker: own('🌱', `${line.name}'s seedling`), words: `uses ${line.name}'s seedling` };
+  return { sticker: own(def.emoji, `${line.name}'s seed`), words: `uses 1 of ${line.name}'s seeds` };
+}
 
 /** "4 coins, 2 honey or 3 notes": commas, and "or" before the last. */
 const orList = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`);
@@ -140,7 +141,7 @@ const keepPart = (s: GameState, def: PlantDef): { note?: string; words: string }
 export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: LineInfo): Recipe {
   const w = waterAt(s, now);
   const short = seedNeeds(s, def.id, now, !!line);
-  const seed = line ? lineSeedPart(def, line.name) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
+  const seed = line ? lineSeedPart(def, line) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
   const get = getPart(def, notesOpen(s), line?.personality);
   const again = againPart(def);

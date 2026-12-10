@@ -16,8 +16,8 @@ describe('plots that light up', () => {
 describe('the herb an empty pot plants (#101)', () => {
   it('is the picked seed when it is an herb and no line is picked', () => {
     const s = herbal();
-    expect(pickedHerb(s, { selectedSeed: 'basil', selectedLine: null })).toBe('basil');
-    expect(pickedHerb(s, { selectedSeed: 'radish', selectedLine: null })).toBe(null);
+    expect(pickedHerb(s, { selectedSeed: 'basil', picked: null })).toBe('basil');
+    expect(pickedHerb(s, { selectedSeed: 'radish', picked: null })).toBe(null);
   });
 
   it('with none picked, an empty pot picks the last one planted, else the first shown', () => {
@@ -28,6 +28,6 @@ describe('the herb an empty pot plants (#101)', () => {
   });
 
   it("picking a seed shows its kind's tab and drops a picked line", () => {
-    expect(seedPicked('basil')).toEqual({ kind: 'herb', selectedSeed: 'basil', selectedLine: null });
+    expect(seedPicked('basil')).toEqual({ kind: 'herb', selectedSeed: 'basil', picked: null });
   });
 });

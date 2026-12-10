@@ -5,12 +5,13 @@ import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { plantLineSeed } from '../../game/lineSeeds';
 import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall, type PlantShortfall } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
+import { plantSeedling } from '../../game/seedlings';
 import { seenSeeds } from '../../game/seedReveal';
 import { afterOk, type GameState } from '../../game/state';
 import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
 import { gameNow } from '../../clock';
 import { harvestGain } from '../garden/harvestGain';
-import { activeLine, giftPicked } from '../uiState';
+import { activeLine, activeSeedling, giftPicked } from '../uiState';
 import { dugUpMessage, guideMessage, harvestMessage } from './messages';
 import { nudgeShortfall } from './shortNudge';
 import { atPlot } from '../toastPlacement';
@@ -37,12 +38,20 @@ export function gardenActions(ctx: ActionContext): GardenActions {
     if (!short) return void apply((g, t) => plantLineSeed(g, plot, line, t), '');
     nudgeShort(at, short);
   };
+  /** Plant the picked seedling (test 2), then let go of the pick (each one is different); short of water, the plot says why. */
+  const plantPickedSeedling = (plot: number, index: number, at: Element) => {
+    const short = waterShortfall(game, plot, game.seedlings[index].plant, gameNow());
+    if (short) return nudgeShort(at, short);
+    if (apply((g, t) => plantSeedling(g, plot, index, t), '')) patchUi({ picked: null });
+  };
   return {
     // D36: any shown seed selects, even one you can't plant yet (the "next" seed too, #99); its seed card says what's short.
-    selectSeed: (id) => patchUi({ selectedSeed: id, selectedLine: null }),
-    selectLine: (index) => patchUi({ selectedLine: index }),
-    setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), selectedLine: null }),
+    selectSeed: (id) => patchUi({ selectedSeed: id, picked: null }),
+    selectLine: (index) => patchUi({ picked: { from: 'line', index } }),
+    setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), picked: null }),
     plant: (plot, at) => {
+      const seedling = activeSeedling(game, ui);
+      if (seedling !== null) return plantPickedSeedling(plot, seedling, at);
       const line = activeLine(game, ui);
       if (line !== null) return plantLine(plot, line, at);
       const short = plantShortfall(game, plot, ui.selectedSeed, gameNow());

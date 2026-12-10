@@ -36,7 +36,7 @@ export interface ActionContext {
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
 export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
-  & VoiceActions;
+  & VoiceActions & PairingActions;
 
 export interface GardenActions {
   /** Pick a seed, even one you can't get yet (D36: its seed card says what's short). */
@@ -88,6 +88,18 @@ export interface MotherActions {
   restMother(index: number): void;
   /** ☀️ Wake a resting mother; with every seat taken, `restInstead` rests in her place. */
   wakeMother(index: number, restInstead?: number): void;
+}
+
+/** Test 2: pairing and the hatch. */
+export interface PairingActions {
+  /** 🌸 Pair this rooted plant with `partner` (indexes in the Meadow), with Undo. */
+  pair(index: number, partner: number): void;
+  /** Take the seedling in the clearing to the seed tray (it's picked there). */
+  takeSeedling(): void;
+  /** The player has met the seedling in the clearing (it's no longer new). */
+  meetSeedling(): void;
+  /** Pick a seedling in the tray (its index there). */
+  selectSeedling(index: number): void;
 }
 
 export interface PanelActions {

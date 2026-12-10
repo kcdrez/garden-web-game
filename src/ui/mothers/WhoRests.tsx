@@ -1,5 +1,6 @@
 import type { MotherState } from '../../game/drinking';
 import { motherGiftStatus } from '../../game/mothers';
+import { canRestInstead } from '../../game/restSwitch';
 import type { GameState } from '../../game/state';
 import { DetailsBox } from '../details/DetailsBox';
 import { MotherFace } from './MotherFace';
@@ -7,10 +8,10 @@ import { cancelWakeText, whoRestsGiftText, whoRestsText } from './labels';
 
 type WhoRestsProps = { s: GameState; states: MotherState[]; waking: number; now: number; onPick(i: number): void; onCancel(): void };
 
-/** "Who rests instead?": a grid of the awake mothers' faces; picking one wakes `waking` in her place. */
+/** "Who rests instead?": a grid of the awake mothers' faces (not one pairing, test 2); picking one wakes `waking` in her place. */
 export function WhoRests({ s, states, waking, now, onPick, onCancel }: WhoRestsProps) {
   const mothers = s.mothers ?? [];
-  const awake = mothers.flatMap((m, i) => (states[i] === 'drinking' ? [{ m, i }] : []));
+  const awake = mothers.flatMap((m, i) => (canRestInstead(s, states, i) ? [{ m, i }] : []));
   const her = mothers[waking];
   return (
     <>

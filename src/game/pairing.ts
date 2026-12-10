@@ -18,6 +18,9 @@ export type Clearing =
   | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling }
   | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true };
 
+/** How long a pairing takes at this pace (one gift's design time ÷ BPLUS_PACE.pairing). */
+export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 'pairing');
+
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
 export const canPairKind = (plant: PlantId): boolean => PAIRING.kinds.includes(plant);
 
@@ -69,7 +72,7 @@ export function startPairing(state: GameState, index: number, partner: number, n
   if (block) return { ok: false, error: block };
   if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${s.mothers![index].name} can't pair with them now` };
   const parents: [number, number] = [index, partner];
-  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: pacedMs(PAIRING.ms, pace, 'pairing'), seedling: rollSeedling(s.mothers!, parents, rng) };
+  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: pairingMs(pace), seedling: rollSeedling(s.mothers!, parents, rng) };
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
   return { ok: true, state: changeMothers({ ...s, clearing }, now, mothers) };
 }

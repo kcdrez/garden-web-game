@@ -4,15 +4,16 @@ import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
 import { seedShortfall } from '../../game/seeds';
 import { KindLabel } from '../common/KindLabel';
 import { KindTabs } from '../common/KindTabs';
-import { activeLine } from '../uiState';
+import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { LinePacket } from './LinePacket';
 import { SeedChip } from './SeedChip';
+import { SeedlingPacket } from './SeedlingPacket';
 import { trayKind } from './labels';
 
 /**
  * Pick a seed, then tap a plot (buys one if you have none). Only seeds you've met show, then each mother's
- * line seeds while her pouch has some, then the one "next" seed as a goal (in its own kind's tab only, D39):
+ * line seeds while her pouch has some, then pairs' seedlings (test 2), then the one "next" seed as a goal (in its own kind's tab only, D39):
  * a short packet like any other, which selects (#99). Above them, the kind's name, which becomes the kind
  * tabs once a second kind has seeds (#56, rails 1B).
  */
@@ -22,8 +23,11 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const next = nextSeedIn(s, kind);
   const line = activeLine(s, ui);
   const lines = linesWithSeeds(s).filter((i) => PLANTS[s.mothers![i].plant].kind === kind);
+  const seedling = activeSeedling(s, ui);
+  const seedlings = s.seedlings.flatMap((sd, i) => (PLANTS[sd.plant].kind === kind ? [i] : []));
+  const shopPick = line === null && seedling === null;
   const packet = (id: PlantId) => (
-    <SeedChip key={id} s={s} id={id} selected={line === null && id === ui.selectedSeed} short={seedShortfall(s, id, now)} onSelect={actions.selectSeed} />
+    <SeedChip key={id} s={s} id={id} selected={shopPick && id === ui.selectedSeed} short={seedShortfall(s, id, now)} onSelect={actions.selectSeed} />
   );
   return (
     <div className="seed-row">
@@ -31,6 +35,10 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
       <div className="seeds">
         {seenSeeds(s, kind).map(packet)}
         {lines.map((i) => <LinePacket key={`line-${i}`} m={s.mothers![i]} index={i} selected={i === line} onSelect={actions.selectLine} />)}
+        {seedlings.map((i) => (
+          <SeedlingPacket key={`seedling-${i}`} s={s} seedling={s.seedlings[i]} index={i} selected={i === seedling}
+            onSelect={actions.selectSeedling} />
+        ))}
         {next && packet(next)}
       </div>
     </div>

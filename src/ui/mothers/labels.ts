@@ -8,6 +8,8 @@ import { withPlaceLink, type LinkedText } from '../common/links';
 import type { SeedTake } from '../../game/lineSeeds';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
 import { spotWord, STATE_WORD } from './stateWords';
+import type { GiftPause } from '../gifts/labels';
+import { pairingNote } from '../pairing/labels';
 
 /** What napping or resting means; napping links the Well, since a bigger one wakes them (#51). */
 const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
@@ -18,6 +20,19 @@ const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
 /** What her state means, always in her details (D73); awake says what she costs (`upkeep` 💧/hr). */
 export const stateNote = (state: MotherState, upkeep: number): LinkedText =>
   state === 'drinking' ? { before: `${STATE_WORD.drinking}: ${upkeep} 💧/hr from your Well. Their gift keeps growing.` } : STATE_NOTE[state];
+
+/** Who they're pairing with and the time left (test 2), as their details show it. */
+export type PairingView = { partner: string; remainingMs: number };
+
+/** Their state line: while they pair, `Awake · pairing with Moss · 40s` in the same place (D73); else `stateNote`. */
+export const rootedStateNote = (state: MotherState, upkeep: number, pairing: PairingView | null): LinkedText =>
+  pairing ? { before: pairingNote(STATE_WORD.drinking, pairing.partner, pairing.remainingMs) } : stateNote(state, upkeep);
+
+/** Why their gift waits, if it does: pairing (they're awake, test 2), napping or resting. */
+export function giftPause(state: MotherState, pairing: boolean): GiftPause | undefined {
+  if (pairing) return 'pairing';
+  return state === 'drinking' ? undefined : state;
+}
 
 /** Her tile's gift label while it ripens: the time left (`1h 10m`). */
 export const motherChipLabel = (gift: GiftStatus): string => (gift.kind === 'ripening' ? formatDuration(gift.remainingMs) : '');

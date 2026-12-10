@@ -1,14 +1,19 @@
 import { PLANTS } from '../../game/content';
 import { returnableSeeds } from '../../game/seeds';
+import { parentNames } from '../pairing/labels';
 import { PlantFace } from '../PlantFace';
-import { activeLine } from '../uiState';
+import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { lineSeedTitle, seedRecipe } from './recipe';
 import { ReturnSeedButton } from './ReturnSeedButton';
 import { SeedRecipe } from './SeedRecipe';
 
+type CardProps = Pick<ViewProps, 's' | 'now' | 'actions'> & { index: number };
+
 /** The selected seed under the tray: its recipe strip, and ↩ Return while you own one you bought (a gift has none; it replaces the Shop). */
 export function SeedInfo({ s, now, ui, actions }: ViewProps) {
+  const seedling = activeSeedling(s, ui);
+  if (seedling !== null) return <SeedlingInfo s={s} now={now} index={seedling} actions={actions} />;
   const line = activeLine(s, ui);
   if (line !== null) return <LineSeedInfo s={s} now={now} index={line} actions={actions} />;
   const def = PLANTS[ui.selectedSeed];
@@ -21,7 +26,7 @@ export function SeedInfo({ s, now, ui, actions }: ViewProps) {
 }
 
 /** A picked line seed's card: her face, "Pip's pumpkin", and her personality on what you get (no Return: it isn't from the shop). */
-function LineSeedInfo({ s, now, index, actions }: Pick<ViewProps, 's' | 'now' | 'actions'> & { index: number }) {
+function LineSeedInfo({ s, now, index, actions }: CardProps) {
   const m = s.mothers![index];
   const def = PLANTS[m.plant];
   const icon = <PlantFace plant={m.plant} colour={m.colour} stage="grown" />;
@@ -29,6 +34,20 @@ function LineSeedInfo({ s, now, index, actions }: Pick<ViewProps, 's' | 'now' | 
   return (
     <div className="seed-info-row">
       <SeedRecipe icon={icon} title={lineSeedTitle(def, m.name)} recipe={recipe} actions={actions} />
+    </div>
+  );
+}
+
+/** A picked seedling's card (test 2): its face, "Pip and Moss's hybrid", and its personality on what you get. */
+function SeedlingInfo({ s, now, index, actions }: CardProps) {
+  const seedling = s.seedlings[index];
+  const def = PLANTS[seedling.plant];
+  const name = parentNames(s, seedling.parents).join(' and ');
+  const icon = <PlantFace plant={seedling.plant} colour={seedling.colour} stage="sprout" />;
+  const recipe = seedRecipe(s, def, now, { name, personality: seedling.personality, seedling: true });
+  return (
+    <div className="seed-info-row">
+      <SeedRecipe icon={icon} title={lineSeedTitle(def, name)} recipe={recipe} actions={actions} />
     </div>
   );
 }

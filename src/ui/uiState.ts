@@ -7,8 +7,11 @@ import type { GameState } from '../game/state';
 /** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
 export type Place = 'seeds' | 'well' | 'mothers' | 'bees' | 'research';
 
-/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), a ＋ corner (make a pot, D52) or a pot (D48). */
-export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner' | 'pot'; index: number };
+/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), a ＋ corner (make a pot, D52), a pot (D48) or the clearing's seedling (index 0, test 2). */
+export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner' | 'pot' | 'seedling'; index: number };
+
+/** A packet picked from the tray that isn't a shop seed: a mother's line seeds, or a pair's seedling (test 2); by index. */
+export type Packet = { from: 'line' | 'seedling'; index: number };
 
 /** An Almanac chapter a requirement link pointed at: it glows once (`n` restarts the glow). */
 export type Glow = { chapter: ChapterId; n: number };
@@ -16,8 +19,8 @@ export type Glow = { chapter: ChapterId; n: number };
 /** What the player is looking at (not saved with the game; the place is remembered on its own). */
 export interface UiState {
   selectedSeed: PlantId;
-  /** A mother whose line seeds are picked instead (her index in the mother garden), or null. */
-  selectedLine: number | null;
+  /** Line seeds or a seedling picked instead of `selectedSeed`, or null. */
+  picked: Packet | null;
   /** Which kind of seed the seed tray shows (its tabs). */
   kind: PlantKind;
   /** The herb last planted in a pot this visit: an empty pot picks it again (#101), or null. */
@@ -31,7 +34,7 @@ export interface UiState {
 /** The UI on opening the game, at the remembered place. */
 export const startingUi = (place: Place): UiState => ({
   selectedSeed: 'radish',
-  selectedLine: null,
+  picked: null,
   kind: 'veggie',
   lastHerb: null,
   selected: null,
@@ -40,13 +43,13 @@ export const startingUi = (place: Place): UiState => ({
 });
 
 /** A seed in your hand: its kind's tab, and the seed picked (not a line). */
-export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: PLANTS[seed].kind, selectedSeed: seed, selectedLine: null });
+export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: PLANTS[seed].kind, selectedSeed: seed, picked: null });
 
 /** The gardener's gift lands in your hand (D62). */
 export const giftPicked = (): Partial<UiState> => seedPicked(TUTORIAL.gift.seed);
 
 /** The herb an empty pot's tap plants: the picked seed, if it's an herb and no line is picked; else null. */
-export const pickedHerb = (s: GameState, ui: Pick<UiState, 'selectedSeed' | 'selectedLine'>): PlantId | null =>
+export const pickedHerb = (s: GameState, ui: Pick<UiState, 'selectedSeed' | 'picked'>): PlantId | null =>
   activeLine(s, ui) === null && PLANTS[ui.selectedSeed].kind === 'herb' ? ui.selectedSeed : null;
 
 /** The herb an empty pot picks when none is (#101): the last one planted, else the first shown. */
@@ -62,14 +65,27 @@ export function touchedTiles(ui: Pick<UiState, 'selected'>): number[] {
   return sel && (sel.at === 'pot' || sel.at === 'corner') ? cornerTiles(sel.index) : [];
 }
 
+/** The index of the picked packet of this kind, or null. */
+const pickedIndex = (ui: Pick<UiState, 'picked'>, from: Packet['from']): number | null =>
+  ui.picked?.from === from ? ui.picked.index : null;
+
 /** The picked line, while her pouch still has seeds (then planting falls back to the picked seed). */
-export const activeLine = (s: GameState, ui: Pick<UiState, 'selectedLine'>): number | null => {
-  const m = ui.selectedLine === null ? undefined : s.mothers?.[ui.selectedLine];
-  return m && pouchOf(m) > 0 ? ui.selectedLine : null;
+export const activeLine = (s: GameState, ui: Pick<UiState, 'picked'>): number | null => {
+  const index = pickedIndex(ui, 'line');
+  const m = index === null ? undefined : s.mothers?.[index];
+  return m && pouchOf(m) > 0 ? index : null;
 };
 
-/** The kind of plant a tap on an empty plot would plant: the picked line's, else the picked seed. */
+/** The picked seedling, while it's still in the tray (test 2). */
+export const activeSeedling = (s: GameState, ui: Pick<UiState, 'picked'>): number | null => {
+  const index = pickedIndex(ui, 'seedling');
+  return index !== null && s.seedlings[index] ? index : null;
+};
+
+/** The kind of plant a tap on an empty plot would plant: the picked seedling's or line's, else the picked seed. */
 export const plantingId = (s: GameState, ui: UiState): PlantId => {
+  const seedling = activeSeedling(s, ui);
+  if (seedling !== null) return s.seedlings[seedling].plant;
   const line = activeLine(s, ui);
   return line === null ? ui.selectedSeed : s.mothers![line].plant;
 };

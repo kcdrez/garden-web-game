@@ -15,13 +15,13 @@ export function linkActions({ game, ui, patchUi }: ActionContext): LinkActions {
   /** A plant's seed (D40): its tab, and the packet selected (a "next" packet only glows); it glows once. */
   const showSeed = (plant: PlantId) => {
     const kind = PLANTS[plant].kind;
-    if (seenSeeds(game).includes(plant)) patchUi({ ...trayPlace(), kind, selectedSeed: plant, selectedLine: null });
+    if (seenSeeds(game).includes(plant)) patchUi({ ...trayPlace(), kind, selectedSeed: plant, picked: null });
     else patchUi({ ...trayPlace(), kind });
     revealLater(`.packet[data-plant="${plant}"]`, 'center', true);
   };
   /** A kind's seeds (D40): its tab, keeping or picking a seed of that kind as the tab does; the tab glows once. */
   const showKind = (kind: PlantKind) => {
-    patchUi({ ...trayPlace(), kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), selectedLine: null });
+    patchUi({ ...trayPlace(), kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), picked: null });
     revealLater(`.kind[data-kind="${kind}"]`, 'center', true);
   };
   return {

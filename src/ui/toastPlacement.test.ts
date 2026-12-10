@@ -50,5 +50,6 @@ describe('anchorSelector', () => {
   it('names the plot tile or the pot', () => {
     expect(anchorSelector({ at: 'plot', index: 3 })).toBe('.plot[data-plot="3"]');
     expect(anchorSelector({ at: 'pot', index: 2 })).toBe('.pot[data-corner="2"]');
+    expect(anchorSelector({ at: 'mother', index: 4 })).toBe('.meadow-spot[data-mother="4"]');
   });
 });

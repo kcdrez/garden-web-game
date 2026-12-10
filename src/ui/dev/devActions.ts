@@ -20,7 +20,7 @@ export function devActions({ pace, reset, replace, patchUi, say, forgetSplash }:
   /** The UI lets go of the old garden's picks. */
   const freshUi = (message: string) => {
     forgetSplash();
-    patchUi({ selectedSeed: 'radish', selectedLine: null, lastHerb: null, selected: null });
+    patchUi({ selectedSeed: 'radish', picked: null, lastHerb: null, selected: null });
     say(message);
   };
   return {

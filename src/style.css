@@ -560,6 +560,9 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* A mother's line seeds (step 6; layout pass mockup): rose like everything friend, her face, "3 left". */
 .packet.line, .packet.line:hover:not(:disabled) { background: var(--color-friend-soft); border-color: var(--color-friend); }
 .packet.line.selected, .packet.line.selected:hover:not(:disabled) { border: var(--outline); }
+/* A pair's seedling (test 2): its own colour, both parents' faces small where a price goes. */
+.packet-parents { display: flex; gap: 2px; }
+.packet-parents .plot-icon { display: flex; width: var(--icon-inline-min); height: var(--icon-inline-min); font-size: var(--icon-inline-min); line-height: 1; }
 /* The gardener's gift seed arrives in your hand (tutorial): it pops in. */
 .packet.gift { animation: gift-in var(--dur-slow) var(--ease-bounce) both; }
 @keyframes gift-in { from { transform: scale(.6); } to { transform: none; } }
@@ -803,6 +806,24 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 }
 .meadow-clearing::before { left: 12%; }
 .meadow-clearing::after { right: 12%; background: radial-gradient(circle, var(--color-accent) 0 2px, var(--color-friend-soft) 2.5px 5px, transparent 5.5px); }
+/* Test 2 in the clearing: a pair's closed seed with its time, then their seedling (a button: tap to meet it).
+   [PLACEHOLDER: plain look until the artist's hatch spec (design/ui/2026-12-10-hatch.md)] */
+.meadow-clearing { display: flex; align-items: center; justify-content: center; }
+.clearing-seed { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.seed-shape {
+  display: block; width: var(--mark-inline); height: calc(var(--mark-inline) * .65); border-radius: 50%;
+  background: var(--color-wood); border: var(--border-hair);
+}
+.clearing-time { font-size: var(--text-xs); line-height: 1; font-weight: 800; font-variant-numeric: var(--font-num); color: var(--color-text); }
+button.clearing-seedling {
+  position: relative; min-width: 44px; min-height: 44px; padding: 0 var(--space-2); background: none; border: 0; box-shadow: none;
+  border-radius: var(--radius-lg);
+}
+button.clearing-seedling:hover:not(:disabled) { background: color-mix(in srgb, var(--color-surface) 35%, transparent); }
+button.clearing-seedling.selected { box-shadow: 0 0 0 2px var(--color-outline); }
+button.clearing-seedling:focus-visible { box-shadow: var(--focus-ring); }
+.clearing-seedling .plot-icon { width: var(--icon-pick); height: var(--icon-pick); font-size: var(--icon-pick-glyph); line-height: 1; display: flex; }
+.clearing-seedling .new-mark { left: 50%; transform: translateX(-50%); }
 
 /* ---------- A spot: no card; the whole spot is the button ---------- */
 .meadow-spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 4px; align-items: start; }
@@ -910,6 +931,21 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 }
 .who-rests-grid .plot-icon { width: var(--icon-pick); height: var(--icon-pick); font-size: var(--icon-pick-glyph); }
 .who-rests-grid small { font-size: var(--text-xs); color: var(--color-text-muted); }
+/* Test 2's partner list (`Pair Pip with`): one row per partner, face, name and what they'd make. */
+.partner-list { display: flex; flex-direction: column; gap: var(--space-3); }
+button.partner-row {
+  min-height: var(--control-h-primary); display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-4);
+  text-align: left; font-weight: 800;
+}
+.partner-row .plot-icon { flex: none; width: var(--icon-pick); height: var(--icon-pick); font-size: var(--icon-pick-glyph); line-height: 1; display: flex; }
+.partner-words { display: flex; flex-direction: column; }
+.partner-words small { color: var(--color-text-muted); }
+/* A seedling's parents on its card: both faces, then `Pip × Moss`. */
+.parents-line { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-weight: 800; }
+.parents-line .plot-icon { display: inline-flex; width: var(--icon-pick); height: var(--icon-pick); font-size: var(--icon-pick-glyph); line-height: 1; }
+/* While they pair, the switch's Resting half says so under its word (test 2). */
+.rest-switch button:has(small) { height: auto; min-height: var(--control-h); flex-wrap: wrap; }
+.rest-switch button small { flex-basis: 100%; text-align: center; color: var(--color-text-muted); }
 
 /* ---------- Place rail + place panel (R2: sunken rail, paper panel) ---------- */
 aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
@@ -1161,6 +1197,8 @@ button.builder.free:focus-visible { box-shadow: var(--focus-ring); }
 .plant-art { display: block; width: 1em; height: 1em; }
 .plant-art path, .plant-art ellipse { stroke: var(--color-outline); stroke-width: 1.5; stroke-linejoin: round; }
 .plant-art .art-body { fill: var(--plant-tint); }
+/* Test 2's hybrid: the second tone is a paler mix of its own colour. [PLACEHOLDER: until the artist's hatch spec] */
+.plant-art .art-tone { fill: color-mix(in srgb, var(--plant-tint) 55%, var(--color-surface)); }
 .plant-art .art-leaf path { fill: var(--color-primary); }
 .plant-art .art-stem { fill: var(--color-wood); }
 .nowrap { white-space: nowrap; }

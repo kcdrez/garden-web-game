@@ -3,7 +3,7 @@ import type { GiftStatus } from '../../game/gifts';
 import { Bar } from '../common/Bar';
 import { DetailsBox } from '../details/DetailsBox';
 import { GiftChip } from './GiftChip';
-import { collectText, giftWhenText } from './labels';
+import { collectText, giftWhenText, type GiftPause } from './labels';
 import { IconText } from '../common/IconText';
 
 type GiftBoxProps = {
@@ -11,8 +11,8 @@ type GiftBoxProps = {
   label: string;
   /** Whose gift it is (the box title, name first). */
   name: string;
-  /** A rooted friend who isn't drinking: why their gift waits. */
-  pausedBy?: 'napping' | 'resting';
+  /** A rooted plant whose gift waits: why (napping, resting, pairing). */
+  pausedBy?: GiftPause;
   onCollect(): void;
   /** Tags the Collect button for tests and tools. */
   data: Record<string, string | number>;

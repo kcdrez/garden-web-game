@@ -1,32 +1,39 @@
+import type { BPlusPace } from '../../game/content';
 import { upkeepOf, type MotherState } from '../../game/drinking';
 import { giftDetails, giftLabel, giftOdds, oddsPercent } from '../../game/gifts';
 import { motherGiftStatus, type Mother } from '../../game/mothers';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
+import type { LinkedText } from '../common/links';
 import { LinkedLine } from '../common/LinkedLine';
 import { MoreInfo } from '../common/MoreInfo';
 import { GiftDetailsView } from '../friends/GiftDetailsView';
 import { GiftBox } from '../gifts/GiftBox';
+import { PairButton } from '../pairing/PairButton';
 import { LineSeedsButton } from './LineSeedsButton';
 import { RestSwitch } from './RestSwitch';
-import { stateNote } from './labels';
+import { giftPause, rootedStateNote, type PairingView } from './labels';
 import { StateMark } from './StateMark';
 import { STATE_EMOJI } from './stateWords';
 
 type MotherBodyProps = {
-  s: GameState; m: Mother; index: number; state: MotherState; now: number; actions: Actions;
+  s: GameState; m: Mother; index: number; state: MotherState; now: number; pace: BPlusPace; actions: Actions;
   /** Waking her is possible (a napping mother shows ☀️ Wake her now). */
   canWake: boolean;
   onWake(): void;
+  /** While they pair (test 2): with whom and the time left; else null. */
+  pairing: PairingView | null;
+  /** 🌸 Pair was tapped: the details show who they can pair with. */
+  onPair(): void;
 };
 
-/** A mother's details: her Wake | Rest switch, what her state means, her gift, Wake, More info. */
-export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }: MotherBodyProps) {
-  const pausedBy = state === 'drinking' ? undefined : state;
+/** A mother's details: her Wake | Rest switch, what her state means, her gift, Wake, 🌸 Pair, More info. */
+export function MotherBody({ s, m, index, state, now, pace, actions, canWake, onWake, pairing, onPair }: MotherBodyProps) {
+  const pausedBy = giftPause(state, !!pairing);
   return (
     <>
-      <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} />
-      <StateNote state={state} upkeep={upkeepOf(m)} actions={actions} />
+      <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} pairingLeftMs={pairing?.remainingMs ?? null} />
+      <StateNote state={state} text={rootedStateNote(state, upkeepOf(m), pairing)} actions={actions} />
       <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
         onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
         instead={<LineSeedsButton s={s} m={m} index={index} now={now} onTake={actions.takeLineSeeds} />} />
@@ -35,12 +42,13 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
           {STATE_EMOJI.drinking} Wake {m.name} now<small>Someone else rests instead</small>
         </button>
       )}
+      <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} />
       <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(s, m)} /></MoreInfo>
     </>
   );
 }
 
 /** What her state means, with its link (napping: the Well). Held at two lines so Wake ↔ Rest never moves the gift (D73). */
-const StateNote = ({ state, upkeep, actions }: { state: MotherState; upkeep: number; actions: Actions }) => (
-  <p className="details-note state-note" data-role="mother-state"><StateMark state={state} size="inline" /><LinkedLine text={stateNote(state, upkeep)} actions={actions} /></p>
+const StateNote = ({ state, text, actions }: { state: MotherState; text: LinkedText; actions: Actions }) => (
+  <p className="details-note state-note" data-role="mother-state"><StateMark state={state} size="inline" /><LinkedLine text={text} actions={actions} /></p>
 );

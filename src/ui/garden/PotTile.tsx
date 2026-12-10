@@ -15,7 +15,8 @@ const PotGlyph = ({ view }: { view: PotView }) =>
  * A pot on a corner (D48, #101): its details open beside it, as a plot's do. The tap is the pot's own
  * (`tapPot`), not the popover's toggle: an empty pot with an herb picked plants it instead of opening.
  */
-export function PotTile({ s, now, ui, actions, corner }: ViewProps & { corner: number }) {
+export function PotTile(props: ViewProps & { corner: number }) {
+  const { s, now, ui, actions, corner } = props;
   const open = isSelected(ui, 'pot', corner);
   const view = potView(s.pots[corner]!, pickedHerb(s, ui), openPlotsAround(s, corner), now);
   const tap = (e: MouseEvent<HTMLButtonElement>) => {
@@ -30,7 +31,7 @@ export function PotTile({ s, now, ui, actions, corner }: ViewProps & { corner: n
   );
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showDetails('pot', corner, o)} trigger={button}>
-      <PotDetails s={s} now={now} ui={ui} actions={actions} corner={corner} />
+      <PotDetails {...props} />
     </DetailsPopover>
   );
 }

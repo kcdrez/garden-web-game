@@ -8,7 +8,8 @@ import { seedCoinsShort } from '../../game/seeds';
 import type { GameState } from '../../game/state';
 import { waterAt } from '../../game/well';
 import { moreCoins } from '../garden/needLines';
-import { activeLine, type UiState } from '../uiState';
+import { parentNames } from '../pairing/labels';
+import { activeLine, activeSeedling, type UiState } from '../uiState';
 
 /** The plant part (`🫜 Radish`, `Pip's 🎃`), its detail (`Need 3 🪙`, shown on line 2; empty for none) and the screen-reader sentence. */
 export type SeedsPick = { plant: string; detail: string; words: string };
@@ -22,6 +23,12 @@ function linePick(s: GameState, index: number): SeedsPick {
   return { plant: `${m.name}'s ${def.emoji}`, detail: '', words: `Picked: ${m.name}'s ${def.name.toLowerCase()}, ${left} left.` };
 }
 
+/** A picked seedling (test 2): `Pip and Moss's 🌱`. */
+function seedlingPick(s: GameState, index: number): SeedsPick {
+  const parents = parentNames(s, s.seedlings[index].parents).join(' and ');
+  return { plant: `${parents}'s 🌱`, detail: '', words: `Picked: ${parents}'s seedling.` };
+}
+
 /** The detail and the sentence's end for a shop seed, first match wins (desktop-fit "Seeds status line"); one you can pay for has none (D84), nor one you own (the sentence counts them, D91). */
 function seedDetail(s: GameState, def: PlantDef, now: number): { detail: string; words: string } {
   const coins = seedCoinsShort(s, def.id);
@@ -33,8 +40,10 @@ function seedDetail(s: GameState, def: PlantDef, now: number): { detail: string;
   return { detail: '', words: '.' };
 }
 
-/** What a plot tap plants now: the picked line while her pouch has seeds, else the picked seed. */
-export function seedsPick(s: GameState, ui: Pick<UiState, 'selectedSeed' | 'selectedLine'>, now: number): SeedsPick {
+/** What a plot tap plants now: the picked seedling, the picked line while her pouch has seeds, else the picked seed. */
+export function seedsPick(s: GameState, ui: Pick<UiState, 'selectedSeed' | 'picked'>, now: number): SeedsPick {
+  const seedling = activeSeedling(s, ui);
+  if (seedling !== null) return seedlingPick(s, seedling);
   const line = activeLine(s, ui);
   if (line !== null) return linePick(s, line);
   const def = PLANTS[ui.selectedSeed];

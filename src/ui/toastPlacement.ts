@@ -1,11 +1,16 @@
 // Where the Undo toast sits on a phone (toast placement B, KC 2026-12-11): just under the plot or
 // pot you acted on, above it if there's no room. Pure: rectangles in, a spot out.
 
-/** The plot or pot an Undo toast belongs to. */
-export type ToastAnchor = { at: 'plot' | 'pot'; index: number };
+/** The plot, pot or Meadow spot an Undo toast belongs to. */
+export type ToastAnchor = { at: 'plot' | 'pot' | 'mother'; index: number };
 
 /** An Undo toast for this plot. */
 export const atPlot = (index: number): ToastAnchor => ({ at: 'plot', index });
+
+/** An Undo toast for this rooted plant's spot in the Meadow. */
+export const atMother = (index: number): ToastAnchor => ({ at: 'mother', index });
+
+const ANCHOR_SELECTORS: Record<ToastAnchor['at'], string> = { plot: '.plot[data-plot', pot: '.pot[data-corner', mother: '.meadow-spot[data-mother' };
 
 /** A rectangle on screen (viewport coordinates, px). */
 export interface Box {
@@ -27,9 +32,8 @@ export type Spot = { top: number; left: number };
 /** Space between the plot and the toast, and from the screen edges (`--space-4`, as the popover uses). */
 export const TOAST_GAP = 8;
 
-/** The tile on the page that an anchor names (plots and pots carry their index as a data attribute). */
-export const anchorSelector = ({ at, index }: ToastAnchor): string =>
-  at === 'plot' ? `.plot[data-plot="${index}"]` : `.pot[data-corner="${index}"]`;
+/** The tile on the page that an anchor names (plots, pots and Meadow spots carry their index as a data attribute). */
+export const anchorSelector = ({ at, index }: ToastAnchor): string => `${ANCHOR_SELECTORS[at]}="${index}"]`;
 
 /** The smallest box holding both (the plot and its open details, so the toast covers neither). */
 export function unionBox(a: Box, b: Box): Box {

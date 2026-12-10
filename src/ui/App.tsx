@@ -15,6 +15,7 @@ import { nameActions } from './actions/nameActions';
 import { builderActions } from './actions/builderActions';
 import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
+import { pairingActions } from './actions/pairingActions';
 import { startingUi, type UiState } from './uiState';
 import { isDesktop } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
@@ -55,7 +56,7 @@ export function App() {
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
     ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
-    ...voiceActions(ctx),
+    ...voiceActions(ctx), ...pairingActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {
@@ -73,8 +74,8 @@ export function App() {
       </header>
 
       <main>
-        <Scene s={s} now={now} ui={ui} actions={actions} />
-        <Panels s={s} now={now} ui={ui} actions={actions} />
+        <Scene s={s} now={now} pace={pace} ui={ui} actions={actions} />
+        <Panels s={s} now={now} pace={pace} ui={ui} actions={actions} />
       </main>
 
       <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={dev.startOver} onJump={dev.jumpTo} onClock={tick} />
