@@ -2,8 +2,8 @@ import { isBuilding } from '../../game/buildSlot';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
-import { ClearPlotDetails } from './ClearPlotDetails';
-import { clearTagText, clearTileLabel } from './labels';
+import { BuildDetails } from '../common/BuildDetails';
+import { clearTagText, clearTileLabel, ROCKY_PLOT } from './labels';
 
 type ClearTileProps = ViewProps & { index: number; t: string; cost: number; buildMs: number };
 
@@ -27,7 +27,8 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
   );
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('plot', index, o, short)} trigger={tile}>
-      <ClearPlotDetails s={s} now={now} actions={actions} index={index} cost={cost} buildMs={buildMs} />
+      <BuildDetails s={s} now={now} head={ROCKY_PLOT} action="unlock-plot" verb="Clear plot" plot={index} cost={cost} buildMs={buildMs}
+        onBuild={() => actions.unlockPlot(index)} />
     </DetailsPopover>
   );
 }

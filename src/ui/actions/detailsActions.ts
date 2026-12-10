@@ -1,9 +1,9 @@
 import { isSelected, type Selection } from '../uiState';
 import type { ActionContext, DetailsActions } from './types';
 
-/** Open a tile's details (closing a picked pot's card). */
+/** Open a tile's details. */
 export const openDetails = (patchUi: ActionContext['patchUi'], at: Selection['at'], index: number): void =>
-  patchUi({ selected: { at, index }, selectedPot: null });
+  patchUi({ selected: { at, index } });
 
 export function detailsActions({ ui, patchUi, pulse }: ActionContext): DetailsActions {
   const showDetails: DetailsActions['showDetails'] = (at, index, open) => {

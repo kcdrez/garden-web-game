@@ -64,7 +64,7 @@ export function App() {
   const startOver = () => {
     reset();
     splash.forget();
-    patchUi({ selectedSeed: 'radish', selectedLine: null, selectedPot: null, selected: null });
+    patchUi({ selectedSeed: 'radish', selectedLine: null, lastHerb: null, selected: null });
     say('Fresh garden!');
   };
 

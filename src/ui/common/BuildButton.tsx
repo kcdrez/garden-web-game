@@ -1,6 +1,5 @@
 import type { GameState } from '../../game/state';
-import { builderFreeInMs } from './builder';
-import { buildButtonWords, lockedBuildWords } from './buildButtonWords';
+import { buildWordsFor, lockedBuildWords } from './buildButtonWords';
 
 type BuildButtonProps = {
   s: GameState;
@@ -15,14 +14,16 @@ type BuildButtonProps = {
   plot?: number;
   /** Not open yet: shows the price, disabled (D65). */
   locked?: boolean;
+  /** How long the job takes: a build's details put it on the subline (#94); the panels say it in their row. */
+  buildMs?: number;
 };
 
 /**
  * A button that books the one builder (D46): `👷 {verb}` over its cost, or why it can't start yet
  * (`Need 88 more 🪙`, `Builder busy · 12m`) as a real disabled button. Screen readers hear "uses the builder".
  */
-export function BuildButton({ s, now, action, verb, cost, onClick, wide, plot, locked }: BuildButtonProps) {
-  const words = locked ? lockedBuildWords(cost) : buildButtonWords(Math.max(0, cost - s.coins), builderFreeInMs(s, now), cost);
+export function BuildButton({ s, now, action, verb, cost, onClick, wide, plot, locked, buildMs }: BuildButtonProps) {
+  const words = locked ? lockedBuildWords(cost) : buildWordsFor(s, now, cost, buildMs);
   return (
     <button className={`primary build${wide ? ' wide' : ''}`} data-action={action} data-plot={plot} disabled={!words.canStart} onClick={onClick}>
       <span><span className="build-who" aria-hidden="true">👷</span>{verb}<span className="sr-only">, uses the builder,</span></span>

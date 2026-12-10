@@ -1,10 +1,10 @@
 // Words on the builder chip (#44, style guide §4 "Builder chip").
 
 import type { BuilderJob } from '../common/builder';
+import { costAndTime, spokenCostAndTime } from '../common/buildButtonWords';
 import type { BuildJob } from '../common/buildJobs';
 import { formatDuration } from '../format';
 import { moreCoins } from '../garden/needLines';
-import { spokenDuration } from '../garden/recipe';
 
 type BusyKind = Exclude<BuilderJob['kind'], 'free'>;
 
@@ -49,7 +49,7 @@ export type JobWords = { link: string; what: string; right: string; short: boole
 export function jobWords(job: BuildJob, coins: number): JobWords {
   const words = JOB[job.kind];
   const missing = job.cost - coins;
-  const right = missing > 0 ? `Need ${missing} more 🪙` : `−${job.cost} 🪙 · ${formatDuration(job.buildMs)}`;
-  const spokenCost = missing > 0 ? `need ${moreCoins(missing)}` : `${job.cost} coins, ${spokenDuration(job.buildMs)}`;
+  const right = missing > 0 ? `Need ${missing} more 🪙` : costAndTime(job.cost, job.buildMs);
+  const spokenCost = missing > 0 ? `need ${moreCoins(missing)}` : spokenCostAndTime(job.cost, job.buildMs);
   return { link: words.link, what: jobWhat(job), right, short: missing > 0, label: `${words.spoken}, ${spokenCost}` };
 }

@@ -1,18 +1,20 @@
-import { PLANTS } from '../../game/content';
+import { PLANTS, type PlantId } from '../../game/content';
 import { linesWithSeeds } from '../../game/lineSeeds';
 import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
 import { seedShortfall } from '../../game/seeds';
+import { KindLabel } from '../common/KindLabel';
 import { KindTabs } from '../common/KindTabs';
 import { activeLine } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { LinePacket } from './LinePacket';
-import { NextSeedPacket } from './NextSeedPacket';
 import { SeedChip } from './SeedChip';
 import { trayKind } from './labels';
 
 /**
- * Pick a seed, then tap a plot (buys one if you have none). Only seeds you've met show, then one
- * dimmed "next" seed as a goal (in its own kind's tab only, D39), then each mother's line seeds while her pouch has some; the kind tabs show once a second kind has seeds (R2, rails 1B).
+ * Pick a seed, then tap a plot (buys one if you have none). Only seeds you've met show, then each mother's
+ * line seeds while her pouch has some, then the one "next" seed as a goal (in its own kind's tab only, D39):
+ * a short packet like any other, which selects (#99). Above them, the kind's name, which becomes the kind
+ * tabs once a second kind has seeds (#56, rails 1B).
  */
 export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const kinds = seenKinds(s);
@@ -20,15 +22,16 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const next = nextSeedIn(s, kind);
   const line = activeLine(s, ui);
   const lines = linesWithSeeds(s).filter((i) => PLANTS[s.mothers![i].plant].kind === kind);
+  const packet = (id: PlantId) => (
+    <SeedChip key={id} s={s} id={id} selected={line === null && id === ui.selectedSeed} short={seedShortfall(s, id, now)} onSelect={actions.selectSeed} />
+  );
   return (
     <div className="seed-row">
-      {kinds.length > 1 && <KindTabs kinds={kinds} shown={kind} actions={actions} />}
+      {kinds.length > 1 ? <KindTabs kinds={kinds} shown={kind} actions={actions} /> : <KindLabel kind={kind} />}
       <div className="seeds">
-        {seenSeeds(s, kind).map((id) => (
-          <SeedChip key={id} s={s} id={id} selected={line === null && id === ui.selectedSeed} short={seedShortfall(s, id, now)} onSelect={actions.selectSeed} />
-        ))}
+        {seenSeeds(s, kind).map(packet)}
         {lines.map((i) => <LinePacket key={`line-${i}`} m={s.mothers![i]} index={i} selected={i === line} onSelect={actions.selectLine} />)}
-        {next && <NextSeedPacket id={next} onTap={actions.explainNextSeed} />}
+        {next && packet(next)}
       </div>
     </div>
   );

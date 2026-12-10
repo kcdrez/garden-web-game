@@ -31,7 +31,10 @@ function bankBoosts(s: GameState, corner: number, now: number): GameState {
 }
 
 /** A pot needs an open (owned) plot beside it to help: one whose plots are all locked can't take one (KC #38). */
-export const cornerHasOpenPlot = (s: GameState, corner: number) => cornerTiles(corner).some((tile) => s.owned[tile]);
+export const cornerHasOpenPlot = (s: GameState, corner: number) => openPlotsAround(s, corner) > 0;
+
+/** How many open (owned) plots a pot on this corner helps once its herb is fully grown. */
+export const openPlotsAround = (s: GameState, corner: number): number => cornerTiles(corner).filter((tile) => s.owned[tile]).length;
 
 /** An empty pot on the bed, ready for an herb (D49). */
 export const hasEmptyPot = (s: GameState): boolean => s.pots.some((p) => p && !p.herb);

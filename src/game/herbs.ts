@@ -9,6 +9,9 @@ import type { GameState } from './state';
 /** An herb helps from this time on (when it's fully grown), until it's picked or dug up. */
 export const herbFullAt = (herb: Plot) => herb.plantedAt + growTime(herb);
 
+/** How long picking this herb now pauses its help: picking replants it (`pickHerb`), so it regrows from the start. */
+export const pickPauseMs = (herb: Plot): number => growTime({ ...herb, picks: (herb.picks ?? 0) + 1 });
+
 /** The faster-growing help a plot gets from the pots on its corners (the same herb doesn't stack). */
 export function plotBoost(s: GameState, tile: number): Boost {
   let best: Boost = null;

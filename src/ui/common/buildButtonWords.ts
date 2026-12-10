@@ -1,5 +1,7 @@
-// The 👷 build button's subline (D46, #73/#74): pure, amounts in, words out.
+// The 👷 build button's subline (D46, #73/#74, #94) and a build's "not yet" job box: pure, amounts in, words out.
 
+import type { GameState } from '../../game/state';
+import { builderFreeInMs } from './builder';
 import { moreCoins } from '../garden/needLines';
 import { spokenDuration } from '../garden/recipe';
 import { formatDuration } from '../format';
@@ -7,15 +9,34 @@ import { formatDuration } from '../format';
 /** What the button says under its verb, the same for screen readers, and whether it can start. */
 export type BuildButtonWords = { sub: string; spoken: string; canStart: boolean };
 
+/** A build's price and time, minus first (§4a): `−60 🪙 · 2m` (the button and the builder's rows say it the same way). */
+export const costAndTime = (cost: number, buildMs: number): string => `−${cost} 🪙 · ${formatDuration(buildMs)}`;
+
+/** The same, read out: `60 coins, 2 minutes`. */
+export const spokenCostAndTime = (cost: number, buildMs: number): string => `${cost} coins, ${spokenDuration(buildMs)}`;
+
 /**
  * Short of coins wins (you can act on it; busy resolves itself): `Need 88 more 🪙`; then
- * `Builder busy · 12m`; else the cost, minus first (§4a): `−40 🪙`. The time sits beside the button.
+ * `Builder busy · 12m`; else the cost, minus first (§4a): `−40 🪙`. With `buildMs` (a build's details,
+ * #94) the time goes on the subline too, `−40 🪙 · 30m`; the panels keep the time in their row.
  */
-export function buildButtonWords(short: number, busyMs: number | null, cost: number): BuildButtonWords {
+export function buildButtonWords(short: number, busyMs: number | null, cost: number, buildMs?: number): BuildButtonWords {
   if (short > 0) return { sub: `Need ${short} more 🪙`, spoken: `need ${moreCoins(short)}`, canStart: false };
   if (busyMs !== null) return { sub: `Builder busy · ${formatDuration(busyMs)}`, spoken: `builder busy, ${spokenDuration(busyMs)}`, canStart: false };
+  if (buildMs !== undefined) return { sub: costAndTime(cost, buildMs), spoken: spokenCostAndTime(cost, buildMs), canStart: true };
   return { sub: `−${cost} 🪙`, spoken: `−${cost} coins`, canStart: true };
 }
 
+/** The button's words for this game: how many coins short, and how long the builder is busy. */
+export const buildWordsFor = (s: GameState, now: number, cost: number, buildMs?: number): BuildButtonWords =>
+  buildButtonWords(Math.max(0, cost - s.coins), builderFreeInMs(s, now), cost, buildMs);
+
 /** A build that isn't open yet (the Hive after the tutorial, D65): its price shown, the button disabled; the lock line says why. */
 export const lockedBuildWords = (cost: number): BuildButtonWords => ({ sub: `−${cost} 🪙`, spoken: `${cost} coins. Locked.`, canStart: false });
+
+/** The "not yet" job box in a build's details (#94): `Costs 80 🪙 · 30m` (§4a: "Costs" for a price in a details box). */
+export const jobBoxText = (cost: number, buildMs: number): string => `Costs ${cost} 🪙 · ${formatDuration(buildMs)}`;
+
+/** The job box read out: `Costs 80 coins, 30 minutes.`, and when short, `You have 28.` (its coin line is hidden). */
+export const jobBoxSpoken = (cost: number, buildMs: number, have: number): string =>
+  `Costs ${spokenCostAndTime(cost, buildMs)}.${have < cost ? ` You have ${have}.` : ''}`;

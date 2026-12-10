@@ -17,7 +17,7 @@ export function friendActions({ game, pace, apply, mark, patchUi }: ActionContex
       const now = gameNow();
       const r = afterOk(letItStay(game, plot, now, pace, Math.random, name), (st) => markChoicesSeen(st, harvestChoices(game, plot, now)));
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
-      if (apply(() => r, friend ? stayMessage(friend.name) : '', atPlot(plot))) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
+      if (apply(() => r, friend ? stayMessage(friend.name) : '', atPlot(plot))) patchUi({ selected: { at: 'plot', index: plot } });
     },
     collectGift: (plot) => {
       const p = game.plots[plot];

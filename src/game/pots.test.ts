@@ -3,7 +3,7 @@ import { PLANTS } from './content';
 import { cornerTiles } from './corners';
 import { setDownPot } from './loosePots';
 import { buyAndPlant } from './plots';
-import { cornerHasOpenPlot, hasEmptyPot, plantHerb, removeHerb } from './pots';
+import { cornerHasOpenPlot, hasEmptyPot, openPlotsAround, plantHerb, removeHerb } from './pots';
 import { newGame } from './state';
 import { P, T0, herbal, ok } from './testing';
 
@@ -34,6 +34,8 @@ describe('herb pots (basil)', () => {
     expect(setDownPot(shut, C, T0)).toEqual({ ok: false, error: 'A pot needs an open plot beside it.' });
     const one = { ...shut, owned: shut.owned.map((o, t) => o || t === cornerTiles(C)[0]) };
     expect(cornerHasOpenPlot(one, C)).toBe(true);
+    expect(openPlotsAround(one, C)).toBe(1);
+    expect(openPlotsAround(shut, C)).toBe(0);
     expect(setDownPot(one, C, T0).ok).toBe(true);
     expect(newGame(T0).loosePots).toBe(0);
   });

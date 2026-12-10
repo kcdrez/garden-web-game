@@ -19,7 +19,7 @@ export function WaitingDetails({ s, now, actions, index }: WaitingDetailsProps) 
         face={<PlantFace plant={def.id} colour={plot.colour} stage="grown" fallback={FRUIT_PLANT_ICON} />} />
       <div className="details-body">
         <DrinkBox s={s} now={now} actions={actions} index={index} />
-        <DigUpButton index={index} actions={actions} sub={DIG_UP_NOTHING_BACK} />
+        <DigUpButton action="remove" plot={index} sub={DIG_UP_NOTHING_BACK} onDigUp={() => actions.removePlant(index)} />
       </div>
     </>
   );

@@ -446,8 +446,11 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .pot-wait { animation: none; } }
 .pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
 .pot-spot[aria-disabled='true'] { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
-.pot-info { margin: 0; font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
-  padding: var(--space-4) var(--space-5); background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); box-shadow: var(--lift-sm); }
+/* An empty pot shows the picked herb as a ghost, as an empty plot does (#43, #101). */
+.pot .ghost { opacity: .45; filter: saturate(.6); }
+/* A pot's details (#101): Pick up pot, then Dig up (danger) last, full width and stacked. */
+.pot-actions { display: flex; flex-direction: column; gap: var(--space-4); }
+.pot-actions button { width: 100%; min-height: var(--control-h-primary); box-shadow: var(--lift); }
 @media (max-width: 759px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
 
 /* ---------- The dock: seed tray + seed info, a surface sticker under the bed ---------- */
@@ -523,10 +526,6 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* The coin line clears the price (#98): 10px bottom padding lifts the sprite and price. */
 .packet:has(.save-line) { padding-bottom: 10px; }
 .save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
-/* The one "next" seed (R2 "soon" teaser): dashed, see-through, greyed sprite; the price is the goal. */
-.packet.teaser, .packet.teaser:hover:not(:disabled) { background: transparent; border: 2px dashed var(--color-border-strong); box-shadow: none; }
-.packet.teaser .packet-icon { filter: grayscale(1) brightness(.55); opacity: .55; }
-.packet.teaser .price { color: var(--color-text-muted); }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
 .packet .price { color: var(--color-text); }
@@ -545,6 +544,14 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .kind:active:not(:disabled) { transform: none; }
 .kind.selected, .kind.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
 .place-panel > .kinds { margin-bottom: var(--space-4); }
+/* One kind so far (#56): its name as plain words, the tabs row's height (44 + 2×2 padding + 2×2 border), so
+   nothing below moves when the tabs arrive. Not a button: no outline, no background. */
+.kind-label { margin: 0; min-height: 52px; display: flex; align-items: center; font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: var(--color-text); }
+/* Phone (#56): three kinds fit one row; a fourth wraps into a card, not a pill-shaped blob. */
+@media (max-width: 759px) {
+  .kind { padding: 0 10px; }
+  .kinds { border-radius: var(--radius-lg); }
+}
 
 /* ---------- Details popover (layout pass L3; Radix Popover, portalled to <body>) ---------- */
 .details-pop {
@@ -604,18 +611,26 @@ button.details-rename:hover:not(:disabled) { background: none; }
 .details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
 /* A box that just arrived (Care, P2) wears the New pill on its top edge. */
 .details-box:has(> .new-mark) { position: relative; }
-.details-box.warn { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
+/* A build's "not yet" job box (#94): only while its button can't start; the price and time, plus a coin line when short. */
+.job-box { display: flex; flex-direction: column; gap: var(--space-3); padding: 10px var(--space-5); border-radius: var(--radius-md);
+  background: var(--color-surface); border: 1.5px solid var(--color-border); font-size: var(--text-md); font-weight: 800; font-variant-numeric: var(--font-num); }
+.job-box.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
+.job-box .bar.wide { margin: 0; }
 .bar.wide.save .bar-fill { background: var(--color-accent-text); }
 .details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text-muted); }
 .details-box.friend h4 { color: var(--color-text); }
 .details-box .muted { font-size: var(--text-sm); }
 .details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-/* "What to build" (D45): up to three job rows, divided by hairlines; each wraps on a narrow phone, its cost last. */
+/* "What I can build" (D45, #106): job rows divided by hairlines. Every row is two lines: the link over its
+   words on the left, the cost centred on the right (never wraps; the left column gives way), even padding. */
 .details-box.job-rows { padding: 0 var(--space-5); gap: 0; }
-.job-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); min-height: var(--control-h); }
+.job-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); align-items: center; padding-block: var(--space-5); }
+.job-row > .go-link { grid-column: 1; grid-row: 1; justify-self: start; }
+.job-row > .job-what { grid-column: 1; grid-row: 2; }
+.job-row > .job-cost { grid-column: 2; grid-row: 1 / span 2; }
 .job-row + .job-row { border-top: 1.5px solid var(--color-border); }
 .job-what { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
-.job-cost { margin-left: auto; font-size: var(--text-sm); font-weight: 800; font-variant-numeric: var(--font-num); white-space: nowrap; }
+.job-cost { font-size: var(--text-sm); font-weight: 800; font-variant-numeric: var(--font-num); white-space: nowrap; }
 .job-cost.short { color: var(--color-warning); }
 .job-none { margin: 0; padding: var(--space-5) 0; }
 .details-note { margin: 0; padding: var(--space-4) 10px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); }
@@ -654,6 +669,8 @@ button.details-rename:hover:not(:disabled) { background: none; }
 .more-info strong { color: var(--color-text); }
 /* Take buttons (sell / bees / notes). */
 .take-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.take-buttons.two { grid-template-columns: repeat(2, 1fr); }
+.take-buttons.one { grid-template-columns: 1fr; }
 .take-buttons button { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
 .take-buttons button small { color: var(--color-text-muted); }
 /* "New" (R2): accent pill on a choice or packet that just arrived, until it's used. */

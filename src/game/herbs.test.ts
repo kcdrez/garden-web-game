@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLANT_IDS } from './content';
-import { honeyAt, waterCostAt } from './herbs';
+import { honeyAt, pickPauseMs, waterCostAt } from './herbs';
 import type { GameState } from './state';
 import { P, T0, herbal, ok } from './testing';
 import { waterAt } from './well';
@@ -75,5 +75,13 @@ describe('herb help', () => {
     const done = settle(given, ready + hiveMsFor(given, flower.id));
     expect(done.honey).toBe(s.honey + Math.ceil(flower.honey! * 1.5));
     expect(honeyAt(s, 9, flower.id, full)).toBe(flower.honey); // a plot it doesn't touch
+  });
+
+  it('picking a full herb pauses its help for its regrow time (#101)', () => {
+    const s = withHerb('chives');
+    const herb = s.pots[C]!.herb!;
+    expect(pickPauseMs(herb)).toBe(PLANTS.chives.regrowMs);
+    const picked = ok(pickHerb(s, C, T0 + PLANTS.chives.growMs, 'sell')).pots[C]!.herb!;
+    expect(pickPauseMs(picked)).toBe(PLANTS.chives.regrowMs);
   });
 });

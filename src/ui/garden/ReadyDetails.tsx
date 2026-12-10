@@ -48,7 +48,7 @@ function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsPro
       <TakeButtons s={s} now={now} actions={actions} index={index} plant={plant} uses={uses} fresh={fresh} />
       {choices.includes('stay') && <LetItStayButton index={index} def={PLANTS[plant]} fresh={fresh.includes('stay')} onStay={onStay} />}
       {/* A fruit plant stays after picking; digging it up frees the plot. */}
-      {PLANTS[plant].kind === 'fruit' && <DigUpButton index={index} actions={actions} sub={DIG_UP_NOTHING_BACK} />}
+      {PLANTS[plant].kind === 'fruit' && <DigUpButton action="remove" plot={index} sub={DIG_UP_NOTHING_BACK} onDigUp={() => actions.removePlant(index)} />}
     </>
   );
 }

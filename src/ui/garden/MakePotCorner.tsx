@@ -2,12 +2,12 @@ import { nextPot } from '../../game/potBuilds';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
-import { MakePotDetails } from './MakePotDetails';
-import { makePotSpot } from './potLabels';
+import { BuildDetails } from '../common/BuildDetails';
+import { HERB_POT, makePotSpot } from './potLabels';
 import { potPos, tipSide } from './potPos';
 
 /**
- * A ＋ corner with no pot waiting (D52): a tap opens "Make a pot here" beside it, short of coins or
+ * A ＋ corner with no pot waiting (D52): a tap opens its build details (🪴 Herb pot, #94) beside it, short of coins or
  * with the builder busy too (the button says why). While open, the ＋ is selected and its plots light up.
  */
 export function MakePotCorner({ s, now, ui, actions, corner }: ViewProps & { corner: number }) {
@@ -20,7 +20,7 @@ export function MakePotCorner({ s, now, ui, actions, corner }: ViewProps & { cor
   );
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('corner', corner, o, s.coins < cost)} trigger={spot}>
-      <MakePotDetails s={s} now={now} actions={actions} corner={corner} cost={cost} buildMs={buildMs} />
+      <BuildDetails s={s} now={now} head={HERB_POT} action="build-pot" verb="Make pot" cost={cost} buildMs={buildMs} onBuild={() => actions.buildPot(corner)} />
     </DetailsPopover>
   );
 }

@@ -1,13 +1,14 @@
 import { PLANTS, TUTORIAL, type ChapterId, type PlantId, type PlantKind } from '../game/content';
 import { cornerTiles } from '../game/corners';
 import { pouchOf } from '../game/lineSeeds';
+import { seenSeeds } from '../game/seedReveal';
 import type { GameState } from '../game/state';
 
 /** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
 export type Place = 'seeds' | 'well' | 'mothers' | 'bees' | 'research';
 
-/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), or a ＋ corner (Make a pot here, D52). */
-export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner'; index: number };
+/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), a ＋ corner (make a pot, D52) or a pot (D48). */
+export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner' | 'pot'; index: number };
 
 /** An Almanac chapter a requirement link pointed at: it glows once (`n` restarts the glow). */
 export type Glow = { chapter: ChapterId; n: number };
@@ -19,8 +20,8 @@ export interface UiState {
   selectedLine: number | null;
   /** Which kind of seed the seed tray shows (its tabs). */
   kind: PlantKind;
-  /** The herb pot you tapped (its plots light up and its buttons show under the garden), or null. */
-  selectedPot: number | null;
+  /** The herb last planted in a pot this visit: an empty pot picks it again (#101), or null. */
+  lastHerb: PlantId | null;
   /** The tile whose details are open beside it, or null. */
   selected: Selection | null;
   place: Place;
@@ -32,26 +33,33 @@ export const startingUi = (place: Place): UiState => ({
   selectedSeed: 'radish',
   selectedLine: null,
   kind: 'veggie',
-  selectedPot: null,
+  lastHerb: null,
   selected: null,
   place,
   glow: null,
 });
 
-/** The gardener's gift lands in your hand (D62): its kind's tab, and the seed already picked. */
-export const giftPicked = (): Partial<UiState> => {
-  const seed = TUTORIAL.gift.seed;
-  return { kind: PLANTS[seed].kind, selectedSeed: seed, selectedLine: null };
-};
+/** A seed in your hand: its kind's tab, and the seed picked (not a line). */
+export const seedPicked = (seed: PlantId): Partial<UiState> => ({ kind: PLANTS[seed].kind, selectedSeed: seed, selectedLine: null });
+
+/** The gardener's gift lands in your hand (D62). */
+export const giftPicked = (): Partial<UiState> => seedPicked(TUTORIAL.gift.seed);
+
+/** The herb an empty pot's tap plants: the picked seed, if it's an herb and no line is picked; else null. */
+export const pickedHerb = (s: GameState, ui: Pick<UiState, 'selectedSeed' | 'selectedLine'>): PlantId | null =>
+  activeLine(s, ui) === null && PLANTS[ui.selectedSeed].kind === 'herb' ? ui.selectedSeed : null;
+
+/** The herb an empty pot picks when none is (#101): the last one planted, else the first shown. */
+export const herbToPick = (s: GameState, ui: Pick<UiState, 'lastHerb'>): PlantId | null => ui.lastHerb ?? seenSeeds(s, 'herb')[0] ?? null;
 
 /** Are this tile's details open? */
 export const isSelected = (ui: UiState, at: Selection['at'], index: number): boolean =>
   ui.selected?.at === at && ui.selected.index === index;
 
-/** The plots that light up: those around the selected pot, or around a ＋ corner whose "Make a pot here" is open. */
-export function touchedTiles(s: GameState, ui: Pick<UiState, 'selectedPot' | 'selected'>): number[] {
-  if (ui.selectedPot !== null && s.pots[ui.selectedPot]) return cornerTiles(ui.selectedPot);
-  return ui.selected?.at === 'corner' ? cornerTiles(ui.selected.index) : [];
+/** The plots that light up: those around a pot or a ＋ corner whose details are open. */
+export function touchedTiles(ui: Pick<UiState, 'selected'>): number[] {
+  const sel = ui.selected;
+  return sel && (sel.at === 'pot' || sel.at === 'corner') ? cornerTiles(sel.index) : [];
 }
 
 /** The picked line, while her pouch still has seeds (then planting falls back to the picked seed). */

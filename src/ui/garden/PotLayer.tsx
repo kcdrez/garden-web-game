@@ -3,7 +3,7 @@ import { potBuildDoneAt } from '../../game/potBuilds';
 import type { ViewProps } from '../viewProps';
 import { cornerView } from './cornerView';
 import { MakePotCorner } from './MakePotCorner';
-import { PotButton } from './PotButton';
+import { PotTile } from './PotTile';
 import { PotMaking } from './PotMaking';
 import { PotSpot } from './PotSpot';
 
@@ -13,7 +13,7 @@ function Corner(props: ViewProps & { corner: number }) {
   const view = cornerView(s, corner, ui.kind);
   switch (view) {
     case 'pot':
-      return <PotButton corner={corner} pot={s.pots[corner]!} now={now} selected={ui.selectedPot === corner} onTap={actions.tapPot} />;
+      return <PotTile {...props} />;
     case 'making':
       return <PotMaking corner={corner} remainingMs={potBuildDoneAt(s)! - now} />;
     case 'setDown':

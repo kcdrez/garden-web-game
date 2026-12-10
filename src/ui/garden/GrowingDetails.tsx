@@ -27,7 +27,7 @@ export function GrowingDetails({ s, now, actions, index, status }: GrowingDetail
           <div className="details-row"><span>Ready in</span><span className="num">{formatDuration(status.remainingMs)}</span></div>
           <Bar progress={status.progress} cls="wide" />
         </DetailsBox>
-        <DigUpButton index={index} actions={actions} sub={digUpSubline(plotSeedComesBack(s, index, now))} />
+        <DigUpButton action="remove" plot={index} sub={digUpSubline(plotSeedComesBack(s, index, now))} onDigUp={() => actions.removePlant(index)} />
       </div>
     </>
   );

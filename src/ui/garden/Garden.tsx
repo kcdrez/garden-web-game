@@ -5,7 +5,6 @@ import type { ViewProps } from '../viewProps';
 import { Meadow } from './Meadow';
 import { DESKTOP, useMediaQuery } from '../common/useMediaQuery';
 import { Dock } from './Dock';
-import { PotInfo } from './PotInfo';
 import { LoosePotChip } from './LoosePotChip';
 import { PotLayer } from './PotLayer';
 import { Tile } from './Tile';
@@ -13,11 +12,11 @@ import { Tile } from './Tile';
 /** A tile in the fenced area (any one tells whether it's open). */
 const FENCED_TILE = Array.from({ length: GARDEN.size }, (_, i) => i).find((i) => GARDEN.areaOf(i) !== 0) ?? 0;
 
-/** The garden: the wooden bed (plots and pots), the pots waiting by it (D52), the selected pot's card, and under it the dock (seed tray and info; on desktop it's the Seeds place, D47). */
+/** The garden: the wooden bed (plots and pots), the pots waiting by it (D52), and under it the dock (seed tray and info; on desktop it's the Seeds place, D47). */
 export function Garden(props: ViewProps) {
   const { s, ui } = props;
   const desktop = useMediaQuery(DESKTOP);
-  const touched = touchedTiles(s, ui);
+  const touched = touchedTiles(ui);
   return (
     <section className="garden" aria-label="Garden">
       <div className="bed">
@@ -28,7 +27,6 @@ export function Garden(props: ViewProps) {
         </div>
       </div>
       <LoosePotChip loose={s.loosePots} onTap={props.actions.explainLoosePots} />
-      <PotInfo {...props} />
       {!desktop && <Dock {...props} />}
     </section>
   );

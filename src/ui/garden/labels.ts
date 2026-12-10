@@ -57,12 +57,6 @@ export const WAITING_SUBLINE = 'Picked · waiting for a drink';
 export const drinkEffectText = (def: PlantDef): string =>
   `Next pick: 🪙 ${def.sellPrice} in ${formatDuration(def.regrowMs ?? def.growMs)}.`;
 
-/** A pot's state in words: `fully grown, helping 2 plots` or `growing · helps in 5m`. */
-export function potStateText(full: boolean, helping: number, msToFull: number): string {
-  if (!full) return `growing · helps in ${formatDuration(msToFull)}`;
-  return `fully grown, helping ${helping} plot${helping === 1 ? '' : 's'}`;
-}
-
 /** The herb a full pot shows; a growing one is a 🌱. */
 export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS[plant].emoji : '🌱');
 
@@ -70,6 +64,9 @@ export const potIcon = (plant: PlantId, full: boolean): string => (full ? PLANTS
 export const gainText = (amount: number, use: HarvestUse): string => `+${amount} ${USE_EMOJI[use]}`;
 
 const USE_EMOJI: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', notes: '📖' };
+
+/** Where a harvest goes, by its place's name (D44: the Hive, as everywhere else); no icon, the gain under it carries the unit (D59). */
+export const TAKE_LABEL: Record<HarvestUse, string> = { sell: 'Sell', bees: 'Hive', notes: 'Notes' };
 
 /** The one guide line when a plot first has a new choice; the New pill goes before it (#77, D44). No links: you're mid-harvest. */
 export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
@@ -138,6 +135,9 @@ export function lockedLandLabel(id: ResearchId): string {
  * width picks one (CSS container query). No 🔨: busy shows in the builder chip and the details.
  */
 export const clearTagText = (cost: number): { long: string; short: string } => ({ long: `Clear · ${cost} 🪙`, short: `−${cost} 🪙` });
+
+/** A plot to clear's details head (#94): the thing, not the verb; the builder's row says the same (D60). */
+export const ROCKY_PLOT = { face: '🪨', title: 'Rocky plot', sub: 'Room for one more plant' };
 
 /** A plot to clear, read out in full words whatever the tag shows (and, unlike the tag, that the builder is busy). */
 export const clearTileLabel = (cost: number, busy: boolean): string =>

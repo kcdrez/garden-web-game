@@ -6,16 +6,13 @@ import { plantLineSeed } from '../../game/lineSeeds';
 import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall, type PlantShortfall } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { seenSeeds } from '../../game/seedReveal';
-import { seedShortfall } from '../../game/seeds';
 import { afterOk, type GameState } from '../../game/state';
 import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
-import { tankBatch } from '../../game/well';
 import { gameNow } from '../../clock';
 import { harvestGain } from '../garden/harvestGain';
 import { activeLine, giftPicked } from '../uiState';
 import { dugUpMessage, guideMessage, harvestMessage } from './messages';
-import { shortfallCallout } from './nudges';
-import { showPlace } from './panelActions';
+import { nudgeShortfall } from './shortNudge';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
 
@@ -31,12 +28,9 @@ function harvestText(game: GameState, plot: number, use: HarvestUse): string {
   return p ? harvestMessage(p.plant, use, harvestGain(game, plot, p.plant, use, gameNow())) : '';
 }
 
-export function gardenActions({ game, ui, apply, patchUi, nudge, explain }: ActionContext): GardenActions {
-  /** Say at `at` what a tap is short of, and pulse the missing currency. */
-  const nudgeShort = (at: Element, short: PlantShortfall) => {
-    const { info, resource } = shortfallCallout(short, tankBatch(game).amount, () => showPlace(patchUi, 'well'));
-    nudge(at, info, resource);
-  };
+export function gardenActions(ctx: ActionContext): GardenActions {
+  const { game, ui, apply, patchUi, explain } = ctx;
+  const nudgeShort = (at: Element, short: PlantShortfall) => nudgeShortfall(ctx, at, short);
   /** Plant one of her line's seeds; if the water isn't there yet, the plot (`at`) says why. */
   const plantLine = (plot: number, line: number, at: Element) => {
     const short = waterShortfall(game, plot, game.mothers![line].plant, gameNow());
@@ -44,12 +38,8 @@ export function gardenActions({ game, ui, apply, patchUi, nudge, explain }: Acti
     nudgeShort(at, short);
   };
   return {
-    // D36: any shown seed selects, even one you can't plant yet; its seed card says what's short.
+    // D36: any shown seed selects, even one you can't plant yet (the "next" seed too, #99); its seed card says what's short.
     selectSeed: (id) => patchUi({ selectedSeed: id, selectedLine: null }),
-    explainNextSeed: (id, at) => {
-      const short = seedShortfall(game, id, gameNow());
-      if (short) nudgeShort(at, short);
-    },
     selectLine: (index) => patchUi({ selectedLine: index }),
     setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), selectedLine: null }),
     plant: (plot, at) => {
