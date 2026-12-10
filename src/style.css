@@ -579,8 +579,12 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
    The raise is instant (translate isn't transitioned); a press drops it back like any sticker. */
 .packet.selected, .packet.selected:hover:not(:disabled) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
 .packet.selected:active:not(:disabled) { box-shadow: none; translate: none; }
-/* The coin line sits on the packet's bottom edge, inside the dashed border (#133), so the sprite and price stay where every packet has them. */
-.save-line { position: absolute; left: 8px; right: 8px; bottom: 2px; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+/* The coin line is the packet's bottom edge (#163, D88): it replaces the middle of the dashed bottom border (over its 2px,
+   14px in clears the 16px corner curve), so it can never meet the price; the sprite and price stay where every packet has them (#133). */
+.save-line {
+  position: absolute; z-index: 1; left: 14px; right: 14px; bottom: -2px; height: 4px;
+  border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden;
+}
 .save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
