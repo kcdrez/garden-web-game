@@ -6,6 +6,12 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**Alpha launch (KC intent, 2026-12-10): brief written, waiting on KC.**
+[Brief](briefs/2026-12-10-alpha-launch.md). KC decides #65 (repo is public on GitHub), #66 (the URL is
+permanent for saves), #67 (save policy), #68 (analytics), then #69–#71 (dev flag, feedback link,
+player-insights agent). PM call D125: after KC settles #65–#68, in two waves (the tutorial is built and played); backlog Next session.
+
+
 **Play test 2 is over (KC, 2026-12-10, D123):** "we can call test 2 complete at this point. nothing major." On the
 hatch: "this is fucking adorable already. good work." KC feedback batch 19 (on 9279efb) is its follow-ups, triaged as
 #181–#185, not yet committed (end of `design/ui/2026-12-09-kc-feedback-l3.md`). New: D121 (the short packet and job
@@ -1313,6 +1319,16 @@ batch (Next session); pots stay instant until #37 is decided.
     while the tab bar is built. Nothing about pairing is rebuilt until that slice.
   - Rejected: retuning test 2's numbers now and replaying (KC called the test; the numbers should be set where
     pairing sits in progression, which D29 decides); putting #64 into slice 1 (grows a slice that's already scoped).
+- **D125: the alpha launch waits for the tutorial and KC's #65–#68, then goes out in two waves (PM decision, KC can
+  override, 2026-12-10; KC's alpha intent; first drafted as D67, renumbered on merge).** Backlog: Next session, not Now. Order: (i) the
+  tutorial (D62) is built and KC has played it (done: 13620e7, test 2 over, D123), and KC has settled #65–#68; (ii) wave 1, friends and family, 1–2 weeks;
+  (iii) wave 1's fixes, the save policy (#67) and EU consent (#68) settled, then wave 2, LinkedIn.
+  Testers are told up front: single-player, one browser and device, neighbourhoods not built. Why:
+  the first ten minutes are what a stranger meets, and today's ladder is the flow KC already found
+  confusing; launching first would also put wave 1 on a save version the tutorial drops. Now stays
+  on what KC feels in play next. Rejected: launching now on the test-1 build (testers meet the old
+  first session and lose their gardens at the tutorial's save bump); one big wave (a public post
+  before the obvious bugs are found). [Brief](briefs/2026-12-10-alpha-launch.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1825,3 +1841,43 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     D29's placement of the pairing leg (D124). **For KC (optional, any time):** set the dev `Pairing` pace to 60× (12
     min) for one pollination; if that feels like come-back, it's mostly (b).
     [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+65. **Repo visibility for the alpha (2026-12-10), for KC.** GitHub reports `kcdrez/garden-web-game`
+    as public; CLAUDE.md says private. Design docs, KC's feedback log and `monetization-ideas.md`
+    are readable today, and a LinkedIn post will send people looking. Options: (a) keep public and
+    host on GitHub Pages from it; (b) make it private and publish only the built files (a second
+    public repo for Pages, or a host that deploys from private repos); (c) private, hosted on KC's
+    site. PM recommends (b) or (c). Check GitHub's plan rules for Pages on private repos at the
+    time. [Brief](briefs/2026-12-10-alpha-launch.md)
+66. **The alpha's URL (2026-12-10), for KC.** Saves live in localStorage, which belongs to the URL's
+    origin, so the first URL is permanent in practice: moving later wipes every tester's garden.
+    Options: (a) `kcdrez.github.io/garden-web-game/` (needs a Vite base path; saves tied to GitHub's
+    address); (b) a subfolder of KC's site (shares origin and storage with the rest of that site);
+    (c) a subdomain of KC's domain, served by any free host. PM recommends (c): the host behind it
+    can change without losing saves. [Brief](briefs/2026-12-10-alpha-launch.md)
+67. **Save policy for testers (2026-12-10), for KC.** Today `migrateSave` (`src/game/migrate.ts`)
+    starts fresh for saves before v20, and the tutorial adds a save version. Options: (a) every
+    save change ships with a migration from launch on (developer cost on each bump); (b) resets
+    allowed behind a visible "Alpha: your garden may reset" notice; (c) both: migrate by default,
+    reset only when a migration costs more than it's worth, announced in game ahead of time. PM
+    recommends (c), launching on the tutorial's save version. A reset brushes the no-punishment
+    promise, which is why this is KC's call. [Brief](briefs/2026-12-10-alpha-launch.md)
+68. **Analytics for the alpha (2026-12-10), for KC.** About 10 events, each tied to a question
+    (tutorial step reached and drop-off, return after a timer finishes, time between visits,
+    day 1/3/7 return, crops planted). Tools: (a) PostHog free tier (events, funnels, retention);
+    (b) Umami or Plausible (cookieless, simple, thin on funnels); (c) Google Analytics (overkill,
+    needs consent). PM recommends (a), anonymous and without personal data. LinkedIn brings EU
+    visitors, so a privacy note and possibly consent must be settled before wave 2. Pricing and
+    consent details are unverified; check at the time. [Brief](briefs/2026-12-10-alpha-launch.md)
+69. **Dev tools for testers (2026-12-10), for KC.** The dev panel (`src/ui/dev/DevPanel.tsx`: clock
+    speed and skips, pace, give, reset) shows for everyone. PM recommends showing it only with a
+    URL flag (e.g. `?dev`) and marking any save that ever used it, so analytics can leave those
+    out. Alternative: keep it visible for testers (KC: "possibly keep dev tools"), which lets them
+    skip the waits the test is meant to measure. [Brief](briefs/2026-12-10-alpha-launch.md)
+70. **A feedback channel (2026-12-10), for KC.** PM recommends one quiet "Tell us something" link
+    to a free form, in a corner, never a popup. `[PLACEHOLDER: form tool and wording not chosen]`
+    [Brief](briefs/2026-12-10-alpha-launch.md)
+71. **A `player-insights` agent (2026-12-10), for KC.** Proposed narrow scope: owns the tracking
+    plan, reads the data, writes short reports in `design/insights/`, triages written feedback
+    into the backlog and bug list for the PM, and compares real pacing with the simulator's.
+    Proposes, never decides. PM recommends creating it once wave 1 has data, not before.
+    [Brief](briefs/2026-12-10-alpha-launch.md)

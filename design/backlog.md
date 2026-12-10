@@ -40,6 +40,7 @@ Order per [D124](open-questions.md) (2026-12-10, after play test 2 ended, D123):
 - ~~**Test 2 refresh**~~ done; test 2 built and played ([D123](open-questions.md)). (PM with the game designer): step 8 only (pairing and the hatch, [#48](open-questions.md) decided) against today's Meadow and pouch; waits on KC's answer to [#55](open-questions.md) (care in or out). [Plan](plans/2026-12-09-bplus-playable-test.md)
 
 ## Next session
+- **Alpha launch** (KC, 2026-12-10): free static hosting, client-side only, two waves (friends and family, then LinkedIn). The tutorial is built and played; starts when KC answers #65–#68; then small (deploy, `?dev` flag, feedback link, alpha notice) plus analytics (medium). Next session, PM, KC can override ([D125](open-questions.md)). [Brief](briefs/2026-12-10-alpha-launch.md)
 - #67 Researcher chip, option A (KC picked A, 3fc2f09; emoji placeholder distinct from 👷, identity open, leaning master gardener). Developer, after the tutorial (same top bar; the tutorial's gardener may set the emoji). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
 - #29 Hash URL per place (routing b), approved for after play test 1. Developer. [Plan](plans/2026-12-09-routing.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
