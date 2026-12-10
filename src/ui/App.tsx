@@ -39,6 +39,9 @@ import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
 
+/** The play build (`npm run play`) has no dev tools, so a playtest can't skip time. */
+const DEV_TOOLS = import.meta.env.MODE !== 'play';
+
 export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
   const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
@@ -91,8 +94,10 @@ export function App() {
       <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} />
       {!desktop && <TabBar s={s} now={now} ui={ui} actions={actions} />}
 
-      <DevPanel pace={pace} research={s.research} onPace={changePace} onGive={give} onLearn={dev.learn} onReset={dev.startOver}
-        onJump={dev.jumpTo} onClock={tick} />
+      {DEV_TOOLS && (
+        <DevPanel pace={pace} research={s.research} onPace={changePace} onGive={give} onLearn={dev.learn} onReset={dev.startOver}
+          onJump={dev.jumpTo} onClock={tick} />
+      )}
       <Toast toast={toast} onDismiss={dismiss} />
       <Callout shown={nudge.shown} onClose={nudge.hide} onHold={nudge.hold} />
     </>
