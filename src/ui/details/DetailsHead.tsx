@@ -8,6 +8,8 @@ type Rename = { onRename(name: string): boolean; role: string };
 type DetailsHeadProps = {
   face: ReactNode;
   title: string;
+  /** The title drawn richer than its words (a seedling's `Pip × Moss`); `title` stays its name. */
+  titleNode?: ReactNode;
   sub?: ReactNode;
   /** A line across the whole head band, under face and name (a kept plant's personality, W1). */
   note?: string;
@@ -21,7 +23,7 @@ type DetailsHeadProps = {
  * across the band under them. Rose for kept plants. Renaming happens in place (#58, D98); the ✕ hides
  * meanwhile (keeping its space), so the field's ✓ is the only button there.
  */
-export function DetailsHead({ face, title, sub, note, tone = '', rename }: DetailsHeadProps) {
+export function DetailsHead({ face, title, titleNode, sub, note, tone = '', rename }: DetailsHeadProps) {
   const [renaming, setRenaming] = useState(false);
   return (
     <div className={`details-head ${tone}${renaming ? ' renaming' : ''}`}>
@@ -30,7 +32,7 @@ export function DetailsHead({ face, title, sub, note, tone = '', rename }: Detai
         {rename
           ? <EditableTitle name={title} editing={renaming} onEdit={() => setRenaming(true)} onRename={rename.onRename}
               onDone={() => setRenaming(false)} role={rename.role} />
-          : <Popover.Title className="details-title" tabIndex={-1}>{title}</Popover.Title>}
+          : <Popover.Title className="details-title" tabIndex={-1}>{titleNode ?? title}</Popover.Title>}
         {sub && <p className="details-sub">{sub}</p>}
       </div>
       <Popover.Close className="details-close" data-action="close-details" aria-label="Close" aria-hidden={renaming || undefined}>✕</Popover.Close>

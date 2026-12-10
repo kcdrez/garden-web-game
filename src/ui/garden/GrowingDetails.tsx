@@ -6,6 +6,7 @@ import type { Actions } from '../actions/types';
 import { Bar } from '../common/Bar';
 import { DetailsBox } from '../details/DetailsBox';
 import { DetailsHead } from '../details/DetailsHead';
+import { HatchSub } from '../pairing/HatchSub';
 import { formatDuration } from '../format';
 import { PlantFace } from '../PlantFace';
 import { DigUpButton } from './DigUpButton';
@@ -18,9 +19,10 @@ type GrowingDetailsProps = { s: GameState; now: number; actions: Actions; index:
 export function GrowingDetails({ s, now, actions, index, status }: GrowingDetailsProps) {
   const plot = s.plots[index];
   const def = PLANTS[status.plant];
+  const sub = plot?.hatch ? <HatchSub s={s} hatch={plot.hatch} stage="growing" /> : growingSubline(status.boosted);
   return (
     <>
-      <DetailsHead title={def.name} sub={growingSubline(status.boosted)}
+      <DetailsHead title={def.name} sub={sub}
         face={<PlantFace plant={def.id} colour={plot?.colour} stage="sprout" />} />
       <div className="details-body">
         <DetailsBox title="Growing" role="growing">

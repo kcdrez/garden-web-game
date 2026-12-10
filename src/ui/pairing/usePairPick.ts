@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Actions } from '../actions/types';
 
-/** 🌸 Pair in a rooted plant's details: the partner list shows (`picking`) until a pick pairs them or Cancel. */
+/** 🐝 Pollinate in a rooted plant's details: the partner list shows (`picking`) until a pick starts the bee, or Cancel. */
 export function usePairPick(actions: Actions, index: number) {
   const [picking, setPicking] = useState(false);
   const pick = (partner: number) => {

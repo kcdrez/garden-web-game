@@ -1,18 +1,13 @@
-import type { Clearing as ClearingState } from '../../game/pairing';
 import type { ViewProps } from '../viewProps';
-import { ClosedSeed } from './ClosedSeed';
-import { SeedlingSpot } from './SeedlingSpot';
+import { BusyClearing } from './BusyClearing';
+import { clearingView } from './clearingView';
 
 /**
- * The Meadow's sunny clearing (D81), where test 2's hatch lands: empty (decoration), a pair's closed seed with the
- * time left, or their seedling, which you tap to meet. [PLACEHOLDER: plain look until the artist's hatch spec]
+ * The Meadow's sunny clearing (D81): decoration while empty (two dot flowers); while a bee pollinates two plants, or
+ * their seedling waits to be taken, it grows into the busy clearing (test 2, hatch spec §2–3).
  */
 export function Clearing(props: ViewProps) {
-  const clearing: ClearingState | null = props.s.clearing;
-  return (
-    <div className="meadow-clearing" data-role="clearing" data-stage={clearing?.stage ?? 'empty'}>
-      {clearing?.stage === 'pairing' && <ClosedSeed s={props.s} pairing={clearing} now={props.now} />}
-      {clearing?.stage === 'hatched' && <SeedlingSpot {...props} hatched={clearing} />}
-    </div>
-  );
+  const { clearing } = props.s;
+  if (!clearing) return <div className="meadow-clearing" data-role="clearing" data-stage="empty" aria-hidden="true" />;
+  return <BusyClearing {...props} view={clearingView(props.s, clearing, props.now)} />;
 }

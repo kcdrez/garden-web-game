@@ -112,6 +112,10 @@ export function packetLabel(def: PlantDef, short: SeedShortfall | null, keepable
 export const linePacketLabel = (name: string, kind: string, left: number): string =>
   `${name}'s ${kind.toLowerCase()} seeds, ${left} left${CAN_BE_KEPT}`;
 
+/** A seedling packet's name for screen readers (hatch spec §5): `Pip and Moss's seedling, hybrid, can be kept`. */
+export const seedlingPacketLabel = (name: string, kind: string, keepable: boolean): string =>
+  `${name}, ${kind.toLowerCase()}${keepable ? CAN_BE_KEPT : ''}`;
+
 /** The kind the tray shows: the picked tab, or the first kind with seeds if that one has none yet. */
 export const trayKind = (picked: PlantKind, kinds: PlantKind[]): PlantKind => (kinds.includes(picked) ? picked : kinds[0] ?? picked);
 

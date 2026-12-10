@@ -8,6 +8,7 @@ import type { Actions } from '../actions/types';
 import { LinkedLine } from '../common/LinkedLine';
 import { NewMark } from '../common/NewMark';
 import { DetailsHead } from '../details/DetailsHead';
+import { HatchSub } from '../pairing/HatchSub';
 import { PlantFace } from '../PlantFace';
 import { DigUpButton } from './DigUpButton';
 import { LetItStayButton } from './LetItStayButton';
@@ -26,9 +27,11 @@ type ReadyDetailsProps = { s: GameState; now: number; actions: Actions; index: n
 export function ReadyDetails({ s, now, actions, index, plant }: ReadyDetailsProps) {
   const [naming, setNaming] = useState(false);
   const def = PLANTS[plant];
+  const hatch = s.plots[index]?.hatch;
+  const sub = hatch && <HatchSub s={s} hatch={hatch} stage="ready" />;
   return (
     <>
-      <DetailsHead title={readyTitle(def)} face={<PlantFace plant={plant} colour={s.plots[index]?.colour} stage="grown" />} />
+      <DetailsHead title={readyTitle(def)} sub={sub} face={<PlantFace plant={plant} colour={s.plots[index]?.colour} stage="grown" />} />
       <div className="details-body">
         {naming && <NameFriendStep s={s} onStay={(name) => actions.letItStay(index, name)} onCancel={() => setNaming(false)} />}
         {!naming && <ReadyChoices s={s} now={now} actions={actions} index={index} plant={plant} onStay={() => setNaming(true)} />}

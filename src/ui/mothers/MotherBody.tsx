@@ -12,7 +12,8 @@ import { GiftBox } from '../gifts/GiftBox';
 import { PairButton } from '../pairing/PairButton';
 import { LineSeedsButton } from './LineSeedsButton';
 import { RestSwitch } from './RestSwitch';
-import { giftPause, rootedStateNote, type PairingView } from './labels';
+import type { PairingView } from '../pairing/pairingView';
+import { giftPause, rootedStateNote } from './labels';
 import { StateMark } from './StateMark';
 import { STATE_EMOJI } from './stateWords';
 
@@ -21,13 +22,13 @@ type MotherBodyProps = {
   /** Waking her is possible (a napping mother shows ☀️ Wake her now). */
   canWake: boolean;
   onWake(): void;
-  /** While they pair (test 2): with whom and the time left; else null. */
+  /** While a bee pollinates them (test 2): both names and the time left; else null. */
   pairing: PairingView | null;
-  /** 🌸 Pair was tapped: the details show who they can pair with. */
+  /** 🐝 Pollinate was tapped: the details show who with. */
   onPair(): void;
 };
 
-/** A mother's details: her Wake | Rest switch, what her state means, her gift, Wake, 🌸 Pair, More info. */
+/** A mother's details: her Wake | Rest switch, what her state means, her gift, Wake, 🐝 Pollinate (awake only), More info. */
 export function MotherBody({ s, m, index, state, now, pace, actions, canWake, onWake, pairing, onPair }: MotherBodyProps) {
   const pausedBy = giftPause(state, !!pairing);
   return (
@@ -42,7 +43,7 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
           {STATE_EMOJI.drinking} Wake {m.name} now<small>Someone else rests instead</small>
         </button>
       )}
-      <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} />
+      {state === 'drinking' && <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} />}
       <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(s, m)} /></MoreInfo>
     </>
   );

@@ -1,38 +1,57 @@
 import { useEffect } from 'react';
+import { PERSONALITIES } from '../../game/content';
 import { takesAfter } from '../../game/hatch';
-import type { Clearing } from '../../game/pairing';
 import { seedlingTrayFull } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
 import { PlantFace } from '../PlantFace';
-import { ParentsLine } from './ParentsLine';
-import { parentNames, SEEDS_FULL, seedlingName, TAKE_SEEDLING, takesAfterText } from './labels';
+import type { ClearingView } from './clearingView';
+import { FamilyRow, type FamilySide } from './FamilyRow';
+import { opensInText, SEEDLING_WORD, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
+import { ParentsName } from './ParentsName';
+import { SeedShell } from './SeedArt';
 
-type SeedlingCardProps = { s: GameState; hatched: Extract<Clearing, { stage: 'hatched' }>; actions: Actions };
+type SeedlingCardProps = { s: GameState; view: ClearingView; actions: Actions };
+
+/** The parents as the clearing shows them, for the family row. */
+const familySides = (s: GameState, [left, right]: ClearingView['sides']): [FamilySide, FamilySide] =>
+  [{ m: s.mothers![left], index: left }, { m: s.mothers![right], index: right }];
 
 /**
- * Meeting the seedling (plan Step 8 §3): its parents' faces (`Pip × Moss`), its kind and personality, who it takes
- * after, and `Take the seedling` (disabled `Your seeds are full` with the tray full: it waits here, nothing lost).
+ * The clearing's card (hatch spec §4). Closed: `Pip × Moss`, `Opens in 40s`, the family row around the seed, no button.
+ * Open: the seedling, `Generous hybrid · Seedling`, its personality, the family row, who it takes after, and
+ * `Take the seedling` (disabled `Your seeds are full` with the tray full: it waits here, nothing lost).
  */
-export function SeedlingCard({ s, hatched, actions }: SeedlingCardProps) {
-  const { seedling } = hatched;
-  const [a, b] = parentNames(s, seedling.parents);
-  const full = seedlingTrayFull(s);
+export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
+  const { seedling } = view;
+  const closed = view.stage === 'pairing';
+  const near = closed ? null : takesAfter(seedling, s.mothers ?? []);
   const nameOf = (index: number) => s.mothers?.[index]?.name ?? '';
-  useEffect(() => actions.meetSeedling(), []);
+  const art = closed ? <SeedShell /> : <PlantFace plant={seedling.plant} colour={seedling.colour} stage="grown" />;
+  const kind = <KindLine personality={seedling.personality} plant={seedling.plant} rest={` · ${SEEDLING_WORD}`} />;
+  const child = closed ? art : <span className="plot-icon">{art}</span>;
+  useEffect(() => { if (!closed) actions.meetSeedling(); }, [closed]);
   return (
     <>
-      <DetailsHead tone="friend" title={seedlingName(a, b)} face={<PlantFace plant={seedling.plant} colour={seedling.colour} stage="sprout" />}
-        sub={<KindLine personality={seedling.personality} plant={seedling.plant} />} />
+      <DetailsHead tone="friend" title={view.names.join(' and ')} titleNode={<ParentsName names={view.names} />} face={art}
+        sub={closed ? opensInText(view.remainingMs) : kind}
+        note={closed ? undefined : PERSONALITIES[seedling.personality].note} />
       <div className="details-body">
-        <ParentsLine s={s} parents={seedling.parents} />
-        <p className="details-note" data-role="takes-after">{takesAfterText(takesAfter(seedling, s.mothers ?? []), nameOf)}</p>
-        <button className="primary wide friend" data-action="take-seedling" disabled={full} onClick={actions.takeSeedling}>
-          {full ? SEEDS_FULL : TAKE_SEEDLING}
-        </button>
+        <div>
+          <FamilyRow sides={familySides(s, view.sides)} child={child} near={near} />
+          {near && <p className="family-says" data-role="takes-after">{takesAfterText(near, nameOf)}</p>}
+        </div>
+        {!closed && <TakeButton full={seedlingTrayFull(s)} onTake={actions.takeSeedling} />}
       </div>
     </>
   );
 }
+
+/** `Take the seedling`, or disabled `Your seeds are full` · `Plant one to make room`. */
+const TakeButton = ({ full, onTake }: { full: boolean; onTake(): void }) => (
+  <button className="primary wide" data-action="take-seedling" disabled={full} onClick={onTake}>
+    {full ? <>{SEEDS_FULL}<small>{SEEDS_FULL_HINT}</small></> : TAKE_SEEDLING}
+  </button>
+);

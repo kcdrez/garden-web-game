@@ -92,7 +92,7 @@ export interface MotherActions {
 
 /** Test 2: pairing and the hatch. */
 export interface PairingActions {
-  /** 🌸 Pair this rooted plant with `partner` (indexes in the Meadow), with Undo. */
+  /** 🐝 Pollinate this rooted plant with `partner` (indexes in the Meadow), with Undo. */
   pair(index: number, partner: number): void;
   /** Take the seedling in the clearing to the seed tray (it's picked there). */
   takeSeedling(): void;

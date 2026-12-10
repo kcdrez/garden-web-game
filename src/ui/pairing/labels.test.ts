@@ -1,40 +1,58 @@
 import { describe, expect, it } from 'vitest';
 import { withMothers } from '../../game/testing';
 import { plainText } from '../common/links';
+import { seedlingPacketLabel } from '../garden/labels';
+import { giftWhenText } from '../gifts/labels';
 import { giftPause, rootedStateNote } from '../mothers/labels';
 import {
-  closedSeedLabel, makesText, pairingMessage, pairingNote, pairSubline, parentNames, parentsText, pickTitle,
-  restWhilePairingText, seedlingName, takeSeedlingMessage, takesAfterText,
+  closedClearingLabel, makesText, openClearingLabel, opensInText, pairingMessage, pairingNote, pairSubline, parentNames,
+  pickTitle, POLLINATE_LABEL, pollenChipText, pollinatingSpotLabel, pollinatingText, seedlingName, seedOpenedText,
+  takeSeedlingMessage, takesAfterText,
 } from './labels';
 
-describe('the pairing\'s words (plan Step 8 refresh)', () => {
-  it('the pair button, its list and the toast', () => {
+const view = { them: ['Pip', 'Moss'] as [string, string], remainingMs: 40_000, progress: 1 / 3 };
+
+describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)', () => {
+  it('the button, the picker and the toast', () => {
+    expect(POLLINATE_LABEL).toBe('🐝 Pollinate');
     expect(pairSubline(60_000)).toBe('Both skip a gift · 1m');
-    expect(pickTitle('Pip')).toBe('Pair Pip with');
+    expect(pickTitle('Pip')).toBe('Pollinate Pip with:');
     expect(makesText('hybrid')).toBe('Makes a hybrid');
     expect(makesText('radish')).toBe('Makes a radish');
-    expect(pairingMessage('Pip', 'Moss', 60_000)).toBe('🌸 Pip and Moss are pairing · back in 1m');
+    expect(pairingMessage('Pip', 'Moss', 60_000)).toBe('🐝 A bee is pollinating Pip and Moss · back in 1m');
   });
 
-  it('while they pair: the state line, the switch, the gift', () => {
-    expect(pairingNote('Awake', 'Moss', 40_000)).toBe('Awake · pairing with Moss · 40s');
-    expect(plainText(rootedStateNote('drinking', 1, { partner: 'Moss', remainingMs: 40_000 }))).toBe('Awake · pairing with Moss · 40s');
+  it('while the bee works: the state line, the switch, the gift, the spot', () => {
+    expect(pairingNote('Awake', ['Pip', 'Moss'], 40_000)).toBe('Awake · a bee is pollinating Pip and Moss · 40s');
+    expect(plainText(rootedStateNote('drinking', 1, view))).toBe('Awake · a bee is pollinating Pip and Moss · 40s');
     expect(plainText(rootedStateNote('drinking', 1, null))).toMatch(/^Awake: 1 💧\/hr/);
-    expect(restWhilePairingText(40_000)).toBe('Pairing · 40s');
+    expect(pollinatingText(40_000)).toBe('Pollinating · 40s');
+    expect(pollenChipText(40_000)).toBe('🐝 40s');
     expect(giftPause('drinking', true)).toBe('pairing');
     expect(giftPause('drinking', false)).toBeUndefined();
     expect(giftPause('napping', false)).toBe('napping');
+    expect(giftWhenText({ kind: 'ripening', remainingMs: 39_000, progress: 0.3 } as never, 'pairing')).toBe('Paused · Pollinating');
+    expect(pollinatingSpotLabel('awake', view)).toBe('Pip, awake, a bee is pollinating Pip and Moss, 40s left');
+    expect(pollinatingSpotLabel('awake', view, '🪙 ×16')).toBe('Pip, awake, a bee is pollinating Pip and Moss, gift 🪙 ×16');
   });
 
-  it('the seedling: its name, parents, who it takes after, and the take', () => {
+  it('the clearing: closed, opened, and what it reads', () => {
+    expect(opensInText(40_000)).toBe('Opens in 40s');
+    expect(closedClearingLabel('Pip', 'Moss', 40_000)).toBe('A bee is pollinating Pip and Moss, seed opens in 40s');
+    expect(openClearingLabel('Pip', 'Moss', true)).toBe("Pip and Moss's seedling, new");
+    expect(openClearingLabel('Pip', 'Moss', false)).toBe("Pip and Moss's seedling");
+    expect(seedOpenedText('Pip', 'Moss')).toBe("Pip and Moss's seed opened");
+  });
+
+  it('the seedling: its name, who it takes after, the take and its packet', () => {
     const s = withMothers(2, (i) => ({ name: ['Pip', 'Moss'][i] }));
     expect(parentNames(s, [1, 0])).toEqual(['Moss', 'Pip']);
     expect(seedlingName('Pip', 'Moss')).toBe("Pip and Moss's seedling");
-    expect(parentsText('Pip', 'Moss')).toBe('Pip × Moss');
     const nameOf = (i: number) => ['Pip', 'Moss'][i];
     expect(takesAfterText({ kind: 'parent', index: 0 }, nameOf)).toBe('Takes after Pip');
     expect(takesAfterText({ kind: 'both' }, nameOf)).toBe('A bit of both');
     expect(takeSeedlingMessage("Pip and Moss's seedling")).toBe("+1 🌱 Pip and Moss's seedling · tap an empty plot to plant");
-    expect(closedSeedLabel('Pip', 'Moss', 40_000)).toBe("Pip and Moss's seed, opens in 40s");
+    expect(seedlingPacketLabel("Pip and Moss's seedling", 'Hybrid', true)).toBe("Pip and Moss's seedling, hybrid, can be kept");
+    expect(seedlingPacketLabel("Pip and Moss's seedling", 'Radish', false)).toBe("Pip and Moss's seedling, radish");
   });
 });

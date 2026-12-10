@@ -10,6 +10,7 @@ import { CURRENCY_EMOJI, formatDuration } from '../format';
 import { spotWord, STATE_WORD } from './stateWords';
 import type { GiftPause } from '../gifts/labels';
 import { pairingNote } from '../pairing/labels';
+import type { PairingView } from '../pairing/pairingView';
 
 /** What napping or resting means; napping links the Well, since a bigger one wakes them (#51). */
 const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
@@ -21,12 +22,9 @@ const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
 export const stateNote = (state: MotherState, upkeep: number): LinkedText =>
   state === 'drinking' ? { before: `${STATE_WORD.drinking}: ${upkeep} 💧/hr from your Well. Their gift keeps growing.` } : STATE_NOTE[state];
 
-/** Who they're pairing with and the time left (test 2), as their details show it. */
-export type PairingView = { partner: string; remainingMs: number };
-
-/** Their state line: while they pair, `Awake · pairing with Moss · 40s` in the same place (D73); else `stateNote`. */
+/** Their state line: while the bee works, `Awake · a bee is pollinating Pip and Moss · 40s` in the same place (D73). */
 export const rootedStateNote = (state: MotherState, upkeep: number, pairing: PairingView | null): LinkedText =>
-  pairing ? { before: pairingNote(STATE_WORD.drinking, pairing.partner, pairing.remainingMs) } : stateNote(state, upkeep);
+  pairing ? { before: pairingNote(STATE_WORD.drinking, pairing.them, pairing.remainingMs) } : stateNote(state, upkeep);
 
 /** Why their gift waits, if it does: pairing (they're awake, test 2), napping or resting. */
 export function giftPause(state: MotherState, pairing: boolean): GiftPause | undefined {

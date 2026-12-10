@@ -1,6 +1,5 @@
 import { PERSONALITIES, type BPlusPace } from '../../game/content';
 import type { Mother } from '../../game/mothers';
-import { pairingOf } from '../../game/pairing';
 import { canWake } from '../../game/restSwitch';
 import type { GameState } from '../../game/state';
 import { motherVoice } from '../../game/voice';
@@ -16,7 +15,7 @@ import { MotherBody } from './MotherBody';
 import { MotherFace } from './MotherFace';
 import { WhoRests } from './WhoRests';
 import { RootedState } from './RootedState';
-import type { PairingView } from './labels';
+import { pairingView } from '../pairing/pairingView';
 import { useWakeChoice } from './useWakeChoice';
 
 type MotherDetailsProps = { s: GameState; now: number; pace: BPlusPace; actions: Actions; index: number };
@@ -27,15 +26,9 @@ export function MotherDetails(props: MotherDetailsProps) {
   return m ? <RootedDetails {...props} m={m} /> : null;
 }
 
-/** Who they're pairing with by name, and the time left, or null. */
-function pairingView(s: GameState, index: number, now: number): PairingView | null {
-  const p = pairingOf(s, index, now);
-  return p && { partner: s.mothers![p.partner].name, remainingMs: p.remainingMs };
-}
-
 /**
  * Their voice (D50) first, then their body. Waking with every cup taken asks "Who rests instead?" in its place;
- * 🌸 Pair asks who to pair with there (test 2).
+ * 🐝 Pollinate asks who with, there (test 2, D111).
  */
 function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps & { m: Mother }) {
   const states = motherStatesAt(s, now);

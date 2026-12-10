@@ -3,6 +3,7 @@
 import type { GiftStatus } from '../../game/gifts';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
 import { STATE_WORD } from '../mothers/stateWords';
+import { POLLINATING_WORD } from '../pairing/labels';
 
 /** The chip's words: `🍯 ×4` (ripe), `⏸ 40m` (paused, as in the R2 mockups), else `🎁 label`. */
 export function giftChipText(gift: GiftStatus, label: string, paused: boolean): string {
@@ -10,12 +11,12 @@ export function giftChipText(gift: GiftStatus, label: string, paused: boolean): 
   return paused ? `⏸ ${formatDuration(gift.remainingMs)}` : `🎁 ${label}`;
 }
 
-/** Why a rooted plant's gift waits: they nap, rest, or pair (test 2: both skip a gift). */
+/** Why a rooted plant's gift waits: they nap, rest, or a bee is pollinating them (test 2: both skip a gift). */
 export type GiftPause = 'napping' | 'resting' | 'pairing';
 
-const PAUSE_WORD: Record<GiftPause, string> = { napping: STATE_WORD.napping, resting: STATE_WORD.resting, pairing: 'Pairing' };
+const PAUSE_WORD: Record<GiftPause, string> = { napping: STATE_WORD.napping, resting: STATE_WORD.resting, pairing: POLLINATING_WORD };
 
-/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Napping` (D89), `Paused · Pairing`. */
+/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Napping` (D89), `Paused · Pollinating`. */
 export function giftWhenText(gift: Extract<GiftStatus, { kind: 'ripening' }>, pausedBy?: GiftPause): string {
   if (pausedBy) return `Paused · ${PAUSE_WORD[pausedBy]}`;
   return `Ripe in ${formatDuration(gift.remainingMs)}`;

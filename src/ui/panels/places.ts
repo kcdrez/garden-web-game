@@ -5,12 +5,14 @@ import { HIVE } from '../../game/content';
 import { linkIfThere, withPlaceLink, type LinkedText } from '../common/links';
 import { hiveStatus, type HiveStatus } from '../../game/hive';
 import { motherGiftStatus } from '../../game/mothers';
+import { pairingEndsAt } from '../../game/pairing';
 import { almanacOpen, researchStatus } from '../../game/research';
 import type { GameState } from '../../game/state';
 import { waterAt, wellStatus } from '../../game/well';
 import { wellMothers } from '../../game/wellMothers';
 import { formatDuration } from '../format';
 import { awakeCountText } from '../mothers/stateWords';
+import { pollinatingText } from '../pairing/labels';
 import type { Place } from '../uiState';
 import { PLACE_NAMES } from './placeNames';
 import type { SeedsPick } from './seedsStatus';
@@ -18,8 +20,11 @@ import type { SeedsPick } from './seedsStatus';
 /**
  * `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39).
  * `pick`: the Seeds entry's status in two parts with its sentence (D47).
+ * `seedling`: an unmet seedling waits in the Meadow's clearing; its chip wins over ripe gifts (hatch spec §3).
  */
-export type PlaceInfo = { id: Place; name: string; emoji: string; title?: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick };
+export type PlaceInfo = {
+  id: Place; name: string; emoji: string; title?: string; open: boolean; status: string; gifts?: number; pick?: SeedsPick; seedling?: boolean;
+};
 
 /** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */
 export const giftsReadyLabel = (n: number): string => `${n} ${n === 1 ? 'gift' : 'gifts'} ready`;
@@ -58,8 +63,15 @@ function meadowPlace(s: GameState, now: number): PlaceInfo {
   const names = { id: 'mothers' as const, ...PLACE_NAMES.mothers };
   if (!s.mothers?.length) return { ...names, open: false, status: 'Opens soon' };
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
-  const status = awakeCountText(wellMothers(s, now).drinking, s.mothers.length);
-  return { ...names, open: true, status, gifts: ripe };
+  const seedling = s.clearing?.stage === 'hatched' && !s.clearing.seen;
+  return { ...names, open: true, status: meadowLine(s, now), gifts: ripe, seedling };
+}
+
+/** The Meadow's words: `Pollinating · 40s` while a bee is at work (test 2), else how many are awake. */
+function meadowLine(s: GameState, now: number): string {
+  const ends = pairingEndsAt(s);
+  if (ends !== null) return pollinatingText(Math.max(0, ends - now));
+  return awakeCountText(wellMothers(s, now).drinking, s.mothers!.length);
 }
 
 /** The places in rail order. They all show from the start so you can see what's coming (a locked one says how to unlock it). */

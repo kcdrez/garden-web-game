@@ -1,35 +1,46 @@
-// Words for test 2's pairing and hatch (plan 2026-12-09, Step 8 refresh). Pure: names and times in, words out.
-// Plants are they/them; no "friend" or "mother" on screen. [PLACEHOLDER: words beyond the plan's, see each]
+// Words for test 2's pollinating and hatch (plan 2026-12-09, Step 8 refresh; D111; hatch spec 2026-12-10). Pure: names
+// and times in, words out. Every form of the verb comes from PAIR_VERB (one rename). A bee does the pollinating (KC):
+// the long lines say so; the short ones (`Pollinating · 40s`) don't need to. Plants are they/them.
+// [PLACEHOLDER: words the spec marks new, see each]
 
-import { PLANTS, type PlantId } from '../../game/content';
+import { PAIR_VERB, PLANTS, type PlantId } from '../../game/content';
 import type { Seedling, TakesAfter } from '../../game/hatch';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
 
-/** The pair button's label. */
-export const PAIR_LABEL = '🌸 Pair';
+/** A word as it starts a line: `Pollinate`, `Pollinating`. */
+const capital = (word: string): string => word[0].toUpperCase() + word.slice(1);
 
-/** Under 🌸 Pair: what it costs and how long, `Both skip a gift · 1m`. */
+/** The button's label: `🐝 Pollinate`. */
+export const POLLINATE_LABEL = `🐝 ${capital(PAIR_VERB.base)}`;
+
+/** Under 🐝 Pollinate: what it costs and how long, `Both skip a gift · 1m`. */
 export const pairSubline = (ms: number): string => `Both skip a gift · ${formatDuration(ms)}`;
 
-/** Over the partner list: `Pair Pip with`. */
-export const pickTitle = (name: string): string => `Pair ${name} with`;
+/** Over the partner grid: `Pollinate Pip with:` (KC asked for the colon). */
+export const pickTitle = (name: string): string => `${capital(PAIR_VERB.base)} ${name} with:`;
 
 /** Under a partner's face: what the two would make, `Makes a hybrid`, `Makes a radish`. */
 export const makesText = (plant: PlantId): string => `Makes a ${PLANTS[plant].name.toLowerCase()}`;
 
-/** The partner list's Cancel subline. [PLACEHOLDER: words, after Who rests instead?'s] */
-export const cancelPairText = (name: string): string => `${name} doesn't pair`;
+/** The bee at work, mid-sentence (KC): `a bee is pollinating Pip and Moss` (`capital` it to start a line). */
+export const beeAtWork = (a: string, b: string): string => `a bee is ${PAIR_VERB.ing} ${a} and ${b}`;
 
-/** Their state line while they pair (D73, the same place): `Awake · pairing with Moss · 40s` (☀️ on its disc before it). */
-export const pairingNote = (awake: string, partner: string, remainingMs: number): string =>
-  `${awake} · pairing with ${partner} · ${formatDuration(remainingMs)}`;
+/** Their state line while it runs (D73, the same place): `Awake · a bee is pollinating Pip and Moss · 40s`. */
+export const pairingNote = (awake: string, them: [string, string], remainingMs: number): string =>
+  `${awake} · ${beeAtWork(...them)} · ${formatDuration(remainingMs)}`;
 
-/** Under the switch's disabled Resting half while they pair: `Pairing · 40s`. */
-export const restWhilePairingText = (remainingMs: number): string => `Pairing · ${formatDuration(remainingMs)}`;
+/** Short, where a time stands alone: the switch's disabled Resting half, the rail. `Pollinating · 40s`. */
+export const pollinatingText = (remainingMs: number): string => `${capital(PAIR_VERB.ing)} · ${formatDuration(remainingMs)}`;
 
-/** The toast when a pairing starts: `🌸 Pip and Moss are pairing · back in 1m`. */
-export const pairingMessage = (a: string, b: string, ms: number): string => `🌸 ${a} and ${b} are pairing · back in ${formatDuration(ms)}`;
+/** Beside a paused gift: `Pollinating` (as `Paused · Pollinating`). [PLACEHOLDER: spec's new words] */
+export const POLLINATING_WORD = capital(PAIR_VERB.ing);
+
+/** A parent's spot chip while it runs: `🐝 40s`. [PLACEHOLDER: spec's new words] */
+export const pollenChipText = (remainingMs: number): string => `🐝 ${formatDuration(remainingMs)}`;
+
+/** The toast when it starts: `🐝 A bee is pollinating Pip and Moss · back in 1m`. */
+export const pairingMessage = (a: string, b: string, ms: number): string => `🐝 ${capital(beeAtWork(a, b))} · back in ${formatDuration(ms)}`;
 
 /** A seedling's parents' names (their indexes in the Meadow), in pairing order. */
 export const parentNames = (s: GameState, parents: Seedling['parents']): [string, string] => {
@@ -37,11 +48,8 @@ export const parentNames = (s: GameState, parents: Seedling['parents']): [string
   return [a, b];
 };
 
-/** A pair's seedling by its parents: `Pip and Moss's seedling` (the card, the tray, the toast). */
+/** A pair's seedling by its parents: `Pip and Moss's seedling` (the tray, the toast, the seed card). */
 export const seedlingName = (a: string, b: string): string => `${a} and ${b}'s seedling`;
-
-/** The seedling card's parents line: `Pip × Moss`. */
-export const parentsText = (a: string, b: string): string => `${a} × ${b}`;
 
 /** Who it takes after: `Takes after Pip`, or `A bit of both`. */
 export const takesAfterText = (t: TakesAfter, nameOf: (index: number) => string): string =>
@@ -50,16 +58,33 @@ export const takesAfterText = (t: TakesAfter, nameOf: (index: number) => string)
 /** The seedling card's button, and its words with the tray full (D79's `Pouch full`). */
 export const TAKE_SEEDLING = 'Take the seedling';
 export const SEEDS_FULL = 'Your seeds are full';
+/** Under `Your seeds are full`. [PLACEHOLDER: spec's new words] */
+export const SEEDS_FULL_HINT = 'Plant one to make room';
 
 /** The toast when it's taken: `+1 🌱 Pip and Moss's seedling · tap an empty plot to plant`. */
 export const takeSeedlingMessage = (name: string): string => `+1 🌱 ${name} · tap an empty plot to plant`;
 
-/** The closed seed in the clearing, read out: `Pip and Moss's seed, opens in 40s`. [PLACEHOLDER: words] */
-export const closedSeedLabel = (a: string, b: string, remainingMs: number): string =>
-  `${a} and ${b}'s seed, opens in ${formatDuration(remainingMs)}`;
+/** Under the closed seed, and the closed card's sub: `Opens in 40s`. [PLACEHOLDER: spec's new words] */
+export const opensInText = (remainingMs: number): string => `Opens in ${formatDuration(remainingMs)}`;
 
-/** The seedling in the clearing, read out: `New: Pip and Moss's seedling`. [PLACEHOLDER: words] */
-export const seedlingSpotLabel = (name: string, fresh: boolean): string => `${fresh ? 'New: ' : ''}${name}`;
+/** The seedling card's sub: ` · Seedling`, after `Generous hybrid`. [PLACEHOLDER: spec's new words] */
+export const SEEDLING_WORD = 'Seedling';
 
-/** A seedling packet in the tray, read out: `Pip and Moss's seedling, grows into a hybrid`. [PLACEHOLDER: words] */
-export const seedlingPacketLabel = (name: string, plant: PlantId): string => `${name}, grows into a ${PLANTS[plant].name.toLowerCase()}`;
+/** The busy clearing, read out: `A bee is pollinating Pip and Moss, seed opens in 40s`. */
+export const closedClearingLabel = (a: string, b: string, remainingMs: number): string =>
+  `${capital(beeAtWork(a, b))}, seed opens in ${formatDuration(remainingMs)}`;
+
+/** The opened clearing, read out: `Pip and Moss's seedling, new`. */
+export const openClearingLabel = (a: string, b: string, fresh: boolean): string => `${seedlingName(a, b)}${fresh ? ', new' : ''}`;
+
+/** Said once, politely, when the seed opens on screen: `Pip and Moss's seed opened`. [PLACEHOLDER: spec's new words] */
+export const seedOpenedText = (a: string, b: string): string => `${a} and ${b}'s seed opened`;
+
+/** A parent's spot while it runs, read out: `Pip, awake, a bee is pollinating Pip and Moss, 40s left`; a ripe gift
+ *  says itself instead of the time (`…, gift 🪙 ×16`). */
+export const pollinatingSpotLabel = (awake: string, pairing: { them: [string, string]; remainingMs: number }, ripe?: string): string =>
+  `${pairing.them[0]}, ${awake}, ${beeAtWork(...pairing.them)}, ${ripe ? `gift ${ripe}` : `${formatDuration(pairing.remainingMs)} left`}`;
+
+/** The rail's chip for an unmet seedling (wins over ripe gifts), and what it reads. [PLACEHOLDER: spec's new words] */
+export const SEEDLING_CHIP = '🌱 Seedling';
+export const SEEDLING_CHIP_SAYS = 'New seedling in the Meadow';
