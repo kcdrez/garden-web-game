@@ -37,8 +37,15 @@ Everything is committed and pushed to `main` (except where noted below).
    Next: KC chooses B, or asks the UI designer for a no-reserved-space option (e.g. Undo on the
    plot or pot itself for 4 s).
 
+**KC's calls (2026-12-11)**
+- Toast placement: **B** (just under the acted-on plot) for now; KC will judge it in play.
+- Line-seed defaults (below) stand for now; KC will judge them in play.
+- Hybrid questions: delegated to the game designer to work through.
+- #29 routing: **(b)**, hash URL per place, built after play test 1 as the PM recommended.
+- Older threads: parked, to come back to.
+
 **Next, in order**
-1. Toast placement: B, or a new no-reserved-space option from the UI designer (C rejected); then the developer builds it and the UI designer updates the style guide's Toast row.
+1. Toast placement B: the developer builds it; the UI designer updates the style guide's Toast row.
 2. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages).
 3. **Play test 1.** Watch for: do you queue lavender before leaving (if never, try its hive time
    4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends feel too
@@ -53,9 +60,9 @@ Everything is committed and pushed to `main` (except where noted below).
 - Placeholders: `LINE_SEEDS` (3 per tap, pouch 5, shift ±4° hue / ±3 sat and brightness,
   brightness bounded 25–90).
 
-**Waiting on KC**
-- #29 routing: a hash URL per place, after test 1.
-- Hybrid questions (`design/proposals/2026-12-09-first-hybrids.md`), before test 2.
+**Approved, queued**
+- #29 routing (b): a hash URL per place, after test 1 (KC, 2026-12-11).
+- Hybrid questions (`design/proposals/2026-12-09-first-hybrids.md`): game designer, before test 2.
 
 **UI designer leftovers**
 - Line seeds in the style guide (still `[PLACEHOLDER: line seeds UI]`), and a spot-check of the
