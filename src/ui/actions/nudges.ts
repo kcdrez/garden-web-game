@@ -7,9 +7,8 @@ import type { CalloutInfo } from '../callout/useCallout';
 import { formatDuration } from '../format';
 import type { Resource } from '../header/labels';
 
-/** `Need 2 more 🪙` and how to earn them. */
-export const coinsShortCallout = (missing: number, sub = 'Sell a harvest to earn them'): CalloutInfo =>
-  ({ title: `Need ${missing} more 🪙`, sub });
+/** `Need 2 more 🪙`: only what's short (D57). */
+export const coinsShortCallout = (missing: number): CalloutInfo => ({ title: `Need ${missing} more 🪙` });
 
 /** The shortcut to the Well (#51): where you make it bigger. */
 export const wellShortcut = (onGo: () => void): CalloutInfo['go'] => ({ label: 'Well ›', onGo });

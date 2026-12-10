@@ -15,7 +15,7 @@ describe('how long messages stay (#54)', () => {
 
   it('gives a callout with a subline or a shortcut the longer time', () => {
     expect(calloutToken({ title: 'Need 2 more 🪙' })).toBe('--dur-callout');
-    expect(calloutToken({ title: 'Need 2 more 🪙', sub: 'Sell a harvest' })).toBe('--dur-callout-long');
+    expect(calloutToken({ title: 'Need 2 more 🪙', sub: 'A subline' })).toBe('--dur-callout-long');
     expect(calloutToken({ title: 'Opens with 🌱 Soil 2', go: { label: 'Almanac ›', onGo: () => {} } })).toBe('--dur-callout-long');
   });
 
