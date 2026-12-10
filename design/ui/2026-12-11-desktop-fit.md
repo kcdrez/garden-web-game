@@ -332,3 +332,6 @@ sense." Desktop (≥1200px) only; phone and tablet keep the dock under the bed. 
 softening list (items 1–4 and 6; item 5's pot hint replaced by D48) in the batch 8 round.
 Rejected: **A** (bench beside the bed; seeds and a place aren't used together, so the seeds can have
 the panel), **C** (drawer; reverses the always-open panel, biggest build).
+
+
+**Line seeds pick their line (game designer, 2026-12-11):** yes, at every screen size: it only sets a default after the player already chose the seeds over the gift. Condition: auto-pick only when seeds were actually added to the pouch; a full pouch keeps the current selection.
