@@ -30,8 +30,10 @@ export interface ActionContext {
 export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions;
 
 export interface GardenActions {
-  /** Pick a seed; one you can't get yet answers at `at` instead. */
-  selectSeed(id: PlantId, at: Element): void;
+  /** Pick a seed, even one you can't get yet (D36: its seed card says what's short). */
+  selectSeed(id: PlantId): void;
+  /** A tap on the dimmed "next" seed: it never picks; it says at `at` what's missing. */
+  explainNextSeed(id: PlantId, at: Element): void;
   /** Pick a mother's line seeds (her index in the mother garden). */
   selectLine(index: number): void;
   setKind(kind: PlantKind): void;

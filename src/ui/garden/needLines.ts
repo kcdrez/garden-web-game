@@ -1,0 +1,36 @@
+// The seed card's need lines (D36, style guide §4 "Seed card", "Short"): one per thing a seed is
+// short of, with how to get it. Pure: shortfalls in, words out.
+
+import type { PlantShortfall } from '../../game/plots';
+import { formatDuration } from '../format';
+
+/** When more water comes: `next +5 in 1m`, or `the well is filling` if no batch is due. */
+const nextBatch = (nextInMs: number | null, batch: number): string =>
+  nextInMs === null ? 'the well is filling' : `next +${batch} in ${formatDuration(nextInMs)}`;
+
+/** `3 more coins`, `1 more coin` (screen-reader words). */
+export const moreCoins = (n: number): string => `${n} more coin${n === 1 ? '' : 's'}`;
+
+/** The visible line: `Need 3 more 🪙 · sell a harvest`, `Need 2 more 💧 · next +5 in 1m`. `batch`: water per batch. */
+export function needLine(short: PlantShortfall, batch: number): string {
+  switch (short.kind) {
+    case 'coins':
+      return `Need ${short.missing} more 🪙 · sell a harvest`;
+    case 'water':
+      return `Need ${short.missing} more 💧 · ${nextBatch(short.nextInMs, batch)}`;
+    case 'well':
+      return `Well holds ${short.capacity} · make it bigger at the Well`;
+  }
+}
+
+/** The screen-reader sentence it adds; no ticking time, so the card never re-announces. */
+export function needWords(short: PlantShortfall): string {
+  switch (short.kind) {
+    case 'coins':
+      return `Short: need ${moreCoins(short.missing)}; sell a harvest.`;
+    case 'water':
+      return `Short: need ${short.missing} more water; the well is filling.`;
+    case 'well':
+      return `Short: your well holds ${short.capacity}; make it bigger at the Well.`;
+  }
+}

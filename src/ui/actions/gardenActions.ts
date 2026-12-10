@@ -2,7 +2,7 @@ import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
 import { harvest } from '../../game/harvest';
 import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { plantLineSeed } from '../../game/lineSeeds';
-import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall } from '../../game/plots';
+import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall, type PlantShortfall } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { seenSeeds } from '../../game/seedReveal';
 import { seedShortfall } from '../../game/seeds';
@@ -23,19 +23,23 @@ function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantI
 }
 
 export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext): GardenActions {
+  /** Say at `at` what a tap is short of, and pulse the missing currency. */
+  const nudgeShort = (at: Element, short: PlantShortfall) => {
+    const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
+    nudge(at, info, resource);
+  };
   /** Plant one of her line's seeds; if the water isn't there yet, the plot (`at`) says why. */
   const plantLine = (plot: number, line: number, at: Element) => {
     const short = waterShortfall(game, plot, game.mothers![line].plant, gameNow());
     if (!short) return void apply((g, t) => plantLineSeed(g, plot, line, t), '');
-    const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
-    nudge(at, info, resource);
+    nudgeShort(at, short);
   };
   return {
-    selectSeed: (id, at) => {
+    // D36: any shown seed selects, even one you can't plant yet; its seed card says what's short.
+    selectSeed: (id) => patchUi({ selectedSeed: id, selectedLine: null }),
+    explainNextSeed: (id, at) => {
       const short = seedShortfall(game, id, gameNow());
-      if (!short) return patchUi({ selectedSeed: id, selectedLine: null });
-      const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
-      nudge(at, info, resource);
+      if (short) nudgeShort(at, short);
     },
     selectLine: (index) => patchUi({ selectedLine: index }),
     setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), selectedLine: null }),
@@ -44,8 +48,7 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       if (line !== null) return plantLine(plot, line, at);
       const short = plantShortfall(game, plot, ui.selectedSeed, gameNow());
       if (!short) return void apply((g, t) => buyAndPlant(g, plot, ui.selectedSeed, t), '');
-      const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
-      nudge(at, info, resource);
+      nudgeShort(at, short);
     },
     harvest: (plot, use) => {
       const p = game.plots[plot];

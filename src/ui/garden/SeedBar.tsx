@@ -28,7 +28,7 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
           <SeedChip key={id} s={s} id={id} selected={line === null && id === ui.selectedSeed} short={seedShortfall(s, id, now)} onSelect={actions.selectSeed} />
         ))}
         {lines.map((i) => <LinePacket key={`line-${i}`} m={s.mothers![i]} index={i} selected={i === line} onSelect={actions.selectLine} />)}
-        {next && <NextSeedPacket id={next} onTap={actions.selectSeed} />}
+        {next && <NextSeedPacket id={next} onTap={actions.explainNextSeed} />}
       </div>
     </div>
   );

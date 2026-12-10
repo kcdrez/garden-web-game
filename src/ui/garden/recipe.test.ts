@@ -22,6 +22,26 @@ describe('seed card (B)', () => {
     expect(r.sentence).toMatch(/at no extra cost/);
   });
 
+  it('a short seed keeps its full card, with a dashed coin chip and a need line per shortfall (D36)', () => {
+    const broke = { ...s, coins: 0, water: { amount: 0, updatedAt: T0 } };
+    const r = seedRecipe(broke, PLANTS.carrot, T0);
+    expect(r.plant.stickers.map((st) => st.kind)).toEqual(['short', 'short']);
+    expect(r.get.stickers.length).toBeGreaterThan(0);
+    expect(r.needs).toHaveLength(2);
+    expect(r.needs[0]).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙 · sell a harvest`);
+    expect(r.needs[1]).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
+    expect(r.sentence).toMatch(/ Short: need \d+ more coins?; sell a harvest\. Short: need \d+ more water; the well is filling\.$/);
+  });
+
+  it('a seed you can plant has no need lines', () => {
+    expect(seedRecipe(s, PLANTS.radish, T0).needs).toEqual([]);
+  });
+
+  it('a line seed is never short on coins', () => {
+    const r = seedRecipe({ ...s, coins: 0 }, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'eager' });
+    expect(r.needs.some((n) => n.includes('🪙'))).toBe(false);
+  });
+
   it('speaks durations in full', () => {
     expect(spokenDuration(10_000)).toBe('10 seconds');
     expect(spokenDuration(3_600_000)).toBe('1 hour');

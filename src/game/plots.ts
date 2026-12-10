@@ -9,7 +9,7 @@ import { plotBoost, waterCostAt } from './herbs';
 import { buySeed, seedCoinsShort, type SeedShortfall } from './seeds';
 import { afterOk, type GameState, type Result } from './state';
 import { isStuck } from './stuck';
-import { rebaseWater, tankBatch, waterFor } from './well';
+import { rebaseWater, tankBatch, waterFor, type WaterInfo } from './well';
 import { settle } from './settle';
 
 /** A plot's state, with any help from herbs around it. */
@@ -35,8 +35,11 @@ export function plantShortfall(state: GameState, plotIndex: number, plantId: Pla
 /** What planting `plantId` here is short of on water alone (the seed is in hand), or null. */
 export function waterShortfall(state: GameState, plotIndex: number, plantId: PlantId, now: number): PlantShortfall | null {
   const s = settle(state, now);
-  const info = waterFor(s.water, s.well, now, tankBatch(s));
-  const water = waterCostAt(s, plotIndex, plantId, now);
+  return waterNeed(waterFor(s.water, s.well, now, tankBatch(s)), waterCostAt(s, plotIndex, plantId, now));
+}
+
+/** What spending `water` from this well is short of: a well too small, or water not there yet; null if it's there. */
+export function waterNeed(info: WaterInfo, water: number): PlantShortfall | null {
   if (water > info.capacity) return { kind: 'well', needs: water, capacity: info.capacity };
   if (info.amount < water) return { kind: 'water', missing: Math.ceil(water - info.amount), nextInMs: info.nextInMs };
   return null;

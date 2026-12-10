@@ -4,8 +4,8 @@ import { RecipeSticker } from './RecipeSticker';
 
 /**
  * The selected seed's card (seed-card clarity B): "Plant" with each cost, "Get" with what comes
- * back and when, and for an herb "Helps". `icon` and `title`: the kind's emoji and name, or her face and
- * "Pip's pumpkin" for a line seed. Screen readers hear one sentence; the chips are hidden.
+ * back and when, for an herb "Helps", and a need line for each thing it's short of (D36). `icon`
+ * and `title`: the kind's emoji and name, or her face and "Pip's pumpkin" for a line seed. Screen readers hear one sentence; the chips are hidden.
  */
 export function SeedRecipe({ icon, title, recipe }: { icon: ReactNode; title: string; recipe: Recipe }) {
   const { plant, get, helps } = recipe;
@@ -35,6 +35,7 @@ export function SeedRecipe({ icon, title, recipe }: { icon: ReactNode; title: st
             <span className="ledger-row"><span className="ledger-helps"><span>{helps.icon}</span> {helps.text}</span></span>
           </>
         )}
+        {recipe.needs.map((need) => <span key={need} className="ledger-need">{need}</span>)}
       </div>
     </div>
   );

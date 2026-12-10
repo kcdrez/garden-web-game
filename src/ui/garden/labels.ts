@@ -6,6 +6,7 @@ import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
+import { moreCoins } from './needLines';
 
 /** An empty plot's tag: `Plant` (the ghost shows which, #43), with chives' water `· 3 💧` (herbs go in pots, so nothing). */
 export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
@@ -60,10 +61,15 @@ export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing 
 export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'the seed comes back, not the water' : DIG_UP_NOTHING_BACK);
 export const DIG_UP_NOTHING_BACK = 'frees the plot · nothing comes back';
 
-/** A packet's classes: selected; "saving for" (coins short) or dim (the well is too small). */
-export function packetClass(selected: boolean, short: SeedShortfall | null): string {
-  const state = short?.kind === 'coins' ? ' saving' : short ? ' dim' : '';
-  return `packet${selected ? ' selected' : ''}${state}`;
+/** A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36). */
+export const packetClass = (selected: boolean, short: SeedShortfall | null): string =>
+  `packet${selected ? ' selected' : ''}${short ? ' short' : ''}`;
+
+/** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`. */
+export function packetLabel(def: PlantDef, short: SeedShortfall | null): string {
+  const base = `${def.name}, ${def.seedPrice} coins`;
+  if (!short) return base;
+  return `${base}, ${short.kind === 'coins' ? `need ${moreCoins(short.missing)}` : 'well too small'}`;
 }
 
 /** A line packet's name for screen readers: `Pip's pumpkin seeds, 3 left`. */
