@@ -127,7 +127,8 @@ function checkins(p: Prof, R: () => number): number[] {
 
 // ---------------------------------------------------------------- one player
 /** #56: cheapestAll = the hive is one more cheapest-first buy (not built the moment it opens); plotsFirst = the next plot before any other buy, the hive included. */
-export type Policy = 'cheapest' | 'well' | 'plants' | 'cheapestAll' | 'plotsFirst';
+/** wellFirst (unlock-timing.ts): the next Well level first whenever it's affordable (no saving for it), else cheapest. */
+export type Policy = 'cheapest' | 'well' | 'plants' | 'cheapestAll' | 'plotsFirst' | 'wellFirst';
 type Sink = 'plot' | 'well' | 'pot' | 'tree' | 'study' | 'hive';
 /** #56: what the caller sees: each arrival, each action, each leave (visit = check-in index). */
 export type Observe = (s: GameState, now: number, visit: number, ev: 'arrive' | 'act' | 'leave') => void;
@@ -207,7 +208,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
   };
   // M2: the early ladder (≤ 1,000 🪙) is bought cheapest-first by every policy; the policy orders the dearer buys
   const slotFree = (c: Cand) => (c.sink === 'tree' ? true : c.sink === 'study' ? !s.research.current : c.ok); // builder jobs: ok = the builder is free
-  const rank = (c: Cand) => (policy === 'plotsFirst' && c.sink === 'plot' ? -2 : c.price <= EARLY ? -1 : policy === 'well' ? (c.sink === 'well' ? 0 : 1) : policy === 'plants' ? (c.sink === 'tree' || c.sink === 'plot' ? 0 : 1) : 0);
+  const rank = (c: Cand) => (policy === 'plotsFirst' && c.sink === 'plot' ? -2 : policy === 'wellFirst' && c.sink === 'well' ? -2 : c.price <= EARLY ? -1 : policy === 'well' ? (c.sink === 'well' ? 0 : 1) : policy === 'plants' ? (c.sink === 'tree' || c.sink === 'plot' ? 0 : 1) : 0);
   /** Buy the first open buy in policy order that's free to take and affordable after saving for the ones ahead of it. */
   const buy = (now: number, only?: Sink): boolean => {
     const cands = candidates(s, now).filter((c) => !only || c.sink === only).sort((a, b) => rank(a) - rank(b) || a.price - b.price);
@@ -241,7 +242,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
           return true;
         }
       }
-      reserve += c.price;
+      if (!(policy === 'wellFirst' && c.sink === 'well')) reserve += c.price; // wellFirst: take the Well when affordable, never save for it
     }
     return false;
   };
