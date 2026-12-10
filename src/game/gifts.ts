@@ -102,18 +102,22 @@ const CURRENCY_WORDS: Record<Currency, string> = { coins: 'coins', honey: 'honey
 /**
  * A glance label for her odds while a gift ripens (proposal "Layered disclosure"). Takes the
  * rounded percentages, sorted high to low as A ≥ B ≥ C (ties in the order 🪙, 🍯, 📖); the first
- * rule that fits wins. [PLACEHOLDER: thresholds 60 / 15 / 12 / 5 from the proposal; A − C 15 → 12 so
+ * rule that fits wins. Short, capitalised forms (friends-words shared set, the D50 mocks): `Mostly
+ * honey`, `Coins & honey`, `Mixed`, `Mixed, more honey`; when the top two are nearly even (A − B ≤ 5)
+ * it's plain `Mixed`. [PLACEHOLDER: thresholds 60 / 15 / 12 / 5 from the proposal; A − C 15 → 12 so
  * Generous flips with margin when watered (watering sim 2026-12-11, designer agreed)]
  */
 export function giftLabel(percent: Record<Currency, number>): string {
   // CURRENCIES is in tie order and the sort is stable.
   const [a, b, c] = CURRENCIES.slice().sort((x, y) => percent[y] - percent[x]);
   const [A, B, C] = [percent[a], percent[b], percent[c]];
-  if (A >= 60) return `mostly ${CURRENCY_WORDS[a]}`;
-  if (C <= 15) return `${CURRENCY_WORDS[a]} and ${CURRENCY_WORDS[b]}`;
-  if (A - C <= 12) return 'a bit of everything';
-  return `a bit of everything, extra ${CURRENCY_WORDS[a]}${A - B <= 5 ? ` and ${CURRENCY_WORDS[b]}` : ''}`;
+  if (A >= 60) return `Mostly ${CURRENCY_WORDS[a]}`;
+  if (C <= 15) return `${capitalise(CURRENCY_WORDS[a])} & ${CURRENCY_WORDS[b]}`;
+  if (A - C <= 12 || A - B <= 5) return 'Mixed';
+  return `Mixed, more ${CURRENCY_WORDS[a]}`;
 }
+
+const capitalise = (word: string): string => word[0].toUpperCase() + word.slice(1);
 
 export interface GiftDetails {
   personality: PersonalityId;

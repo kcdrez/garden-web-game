@@ -64,11 +64,11 @@ describe('the 💧 petal', () => {
   it('tilts Eager to honey: 50/60/10 of 120 → 42/50/8, label flips, +½ portion', () => {
     const { s, at } = friendWithWater(10);
     const before = s.plots[P]!.friend!;
-    expect(giftLabel(oddsPercent(giftOdds(before)))).toBe('coins and honey');
+    expect(giftLabel(oddsPercent(giftOdds(before)))).toBe('Coins & honey');
     const friend = ok(fillPetal(s, P, 'water', at)).plots[P]!.friend!;
     expect(giftOdds(friend)).toEqual({ coins: 50, honey: 60, notes: 10 });
     expect(oddsPercent(giftOdds(friend))).toEqual({ coins: 42, honey: 50, notes: 8 });
-    expect(giftLabel(oddsPercent(giftOdds(friend)))).toBe('honey and coins');
+    expect(giftLabel(oddsPercent(giftOdds(friend)))).toBe('Honey & coins');
     expect(giftDetails(friend)).toEqual({
       personality: 'eager',
       base: { coins: 50, honey: 40, notes: 10 },

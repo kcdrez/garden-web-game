@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { PERSONALITY_IDS, VOICE } from './content';
 import { collectGift, letItStay } from './friends';
 import { fillPetal } from './petals';
+import { newGame } from './state';
 import { GIFT_MS, P, PACE, RADISH_GROWN_MS, RADISH_READY_MS, T0, mother, ok, seq, withFriend, withMothers, withReady } from './testing';
 import {
-  firstOfPersonality, friendVoice, hearFriend, hearMother, isNewLine, motherVoice, spokenText, voiceBubbles, voiceText,
+  firstOfPersonality, friendVoice, hearFriend, hearMother, hearNewestRoots, isNewLine, motherVoice, spokenText, voiceBubbles, voiceText,
 } from './voice';
 
 /** The kept plant on the start plot and their latest line at `t`. */
@@ -60,6 +61,15 @@ describe('hearing a line', () => {
     expect(isNewLine(lineAt(heard, at), heard.plots[P]!.friend!.heard)).toBe(false);
     expect(isNewLine(lineAt(heard, at + RADISH_GROWN_MS), heard.plots[P]!.friend!.heard)).toBe(true);
     expect(hearFriend(heard, P, at - 1)).toBe(heard);
+  });
+
+  it('the voice toast hears the newest rooted plant’s roots line, so the meadow doesn’t replay it', () => {
+    const s = withMothers(2);
+    const heard = hearNewestRoots(s);
+    const newest = heard.mothers![1];
+    expect(isNewLine(motherVoice(newest, 'drinking'), newest.heard)).toBe(false);
+    expect(heard.mothers![0].heard).toBeUndefined();
+    expect(hearNewestRoots(newGame(T0))).toEqual(newGame(T0));
   });
 
   it('marks a rooted plant, and ignores tiles and indexes with no one', () => {

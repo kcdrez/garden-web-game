@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { petalMessage, rootsMessage, stayMessage } from './messages';
+import { giftMessage, petalMessage, rootsMessage, stayMessage } from './messages';
 
 describe('kept plant toasts (D50, W1)', () => {
   it('keeping: 💛 Meet Pip', () => {
     expect(stayMessage('Pip')).toBe('💛 Meet Pip');
+  });
+
+  it('a gift: 🎁 +16 🍯 from Pip (nothing while it ripens)', () => {
+    expect(giftMessage({ kind: 'ripe', currency: 'honey', amount: 16 }, 'Pip')).toBe('🎁 +16 🍯 from Pip');
+    expect(giftMessage({ kind: 'ripening', remainingMs: 5, progress: 0.5 }, 'Pip')).toBe('');
   });
 
   it('watering: 💧 Pip is watered.', () => {

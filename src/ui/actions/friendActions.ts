@@ -4,12 +4,13 @@ import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { afterOk } from '../../game/state';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
+import { hearNewestRoots } from '../../game/voice';
 import { gameNow } from '../../clock';
 import { giftMessage, petalMessage, rootsMessage, stayMessage } from './messages';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, FriendActions } from './types';
 
-export function friendActions({ game, pace, apply, patchUi }: ActionContext): FriendActions {
+export function friendActions({ game, pace, apply, mark, patchUi }: ActionContext): FriendActions {
   return {
     letItStay: (plot, name) => {
       // Acts at once with Undo (D31/#28), no "are you sure?".
@@ -31,8 +32,11 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
       const p = game.plots[plot];
       if (!p?.friend) return;
       // They appear in the Meadow place on the rail (it appears with the first one to put down roots). Undo instead of asking.
+      // The voice toast says their roots line, so it's heard: their Meadow details show it without replaying it.
       const message = rootsMessage(p.friend.name, p.friend.personality, p.plant);
-      if (apply((g, t) => graduate(g, plot, t, pace), message, atPlot(plot))) patchUi({ selected: null });
+      if (!apply((g, t) => graduate(g, plot, t, pace), message, atPlot(plot))) return;
+      mark(hearNewestRoots);
+      patchUi({ selected: null });
     },
   };
 }

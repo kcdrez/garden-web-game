@@ -30,9 +30,9 @@ export function rootsMessage(name: string, personality: PersonalityId, plant: Pl
   return { text: `🌳 ${what}`, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name)), said } };
 }
 
-/** `+5 🍯 from Rosie` for a ripe gift; nothing otherwise. */
+/** `🎁 +16 🍯 from Pip` for a ripe gift (the D50 script); nothing otherwise. */
 export const giftMessage = (gift: GiftStatus | null, name: string): string =>
-  gift?.kind === 'ripe' ? `+${gift.amount} ${CURRENCY_EMOJI[gift.currency]} from ${name}` : '';
+  gift?.kind === 'ripe' ? `🎁 +${gift.amount} ${CURRENCY_EMOJI[gift.currency]} from ${name}` : '';
 
 /** `+3 🎃 Pip's seeds · tap an empty plot to plant` for a tap on her ripe gift (the take picks her line, D47). */
 export const lineSeedsMessage = (emoji: string, seeds: number, name: string): string =>

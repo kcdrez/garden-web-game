@@ -14,7 +14,7 @@ export function NameFriendStep({ s, onStay, onCancel }: NameFriendStepProps) {
   const [suggested] = useState(() => suggestName(s, Math.random));
   return (
     <DetailsBox title="💛 What's their name?" tone="friend" role="name-friend">
-      <NameField initial={suggested} label="Friend's name" confirm="💛 Keep" onSave={onStay} onCancel={onCancel} role="friend-name" />
+      <NameField initial={suggested} label="Their name" confirm="💛 Keep" onSave={onStay} onCancel={onCancel} role="friend-name" />
     </DetailsBox>
   );
 }

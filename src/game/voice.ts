@@ -80,6 +80,12 @@ export function hearMother(s: GameState, index: number, at: number): GameState {
   return { ...s, mothers };
 }
 
+/** The voice toast just said the newest rooted plant's roots line: it's heard, so their details don't replay it. */
+export function hearNewestRoots(s: GameState): GameState {
+  const index = (s.mothers?.length ?? 0) - 1;
+  return index < 0 ? s : hearMother(s, index, s.mothers![index].graduatedAt);
+}
+
 /** Is this the first kept plant with their personality (no rooted one, and none kept before them)? Their word gets `New`. */
 export function firstOfPersonality(s: GameState, friend: Friend): boolean {
   const same = (p: { personality: PersonalityId }) => p.personality === friend.personality;
