@@ -191,6 +191,9 @@
   --tab-max-w: 120px;       /* tablet: a slot's width, the five centred */
   /* The Almanac shelf (D132, D144 item 6, D158; design/ui/2026-12-10-almanac-shelf-spec.md). */
   --book-disc: 44px; --book-disc-glyph: 24px; /* an Almanac book's chapter disc */
+  /* D170 item 6 (phase-4 visual §2): a chapter or level named in a line (`Needs (💧) Water 2`) wears its book's disc, small,
+     so it never reads as a cost. Tints are the book discs' (--color-accent-soft / primary-soft / water-soft / herb-soft). */
+  --chapter-mark: 22px; --chapter-mark-glyph: 14px;
   --book-head-h: 64px;      /* a book's head (the spine): min height, the tap target */
   --book-progress-h: 4px;   /* the studying line along a spine's bottom edge */
   --study-w: 128px;         /* the study button's min width: `Need 12 more 🍯` fits; it grows past */

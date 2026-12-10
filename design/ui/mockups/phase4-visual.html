@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Phase-4 visual fixes (D170 items 4–9). Spec: ../2026-12-10-phase4-visual.md. Tokens from src/theme.css only
+     (adds --chapter-mark / --chapter-mark-glyph). Static: emoji stand in for art. Render: phase4-visual-render.cjs -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Phase 4 visual fixes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  body { margin: 0; background: var(--color-bg); font-family: var(--font-ui); color: var(--color-text); }
+  .page { display: grid; gap: var(--space-6); padding: var(--space-6); grid-template-columns: 1fr; max-width: 1240px; margin: 0 auto; }
+  @media (min-width: 900px) { .page { grid-template-columns: repeat(2, 1fr); } .wide { grid-column: 1 / -1; } }
+  h1 { font: 800 var(--text-xl)/1.15 var(--font-display); margin: 0; }
+  h2 { font: 800 var(--text-md)/1.2 var(--font-display); margin: 0 0 var(--space-4); color: var(--color-text-muted); }
+  h3 { font: 800 var(--text-sm)/1.2 var(--font-ui); margin: var(--space-5) 0 var(--space-3); color: var(--color-text-muted); text-transform: none; }
+  .note { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); margin: var(--space-3) 0 0; line-height: var(--leading-icon); }
+  .card { background: var(--color-surface); border: 2px solid var(--color-outline); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--lift); }
+  .bad { color: #A23B2A; font-weight: 800; font-size: var(--text-xs); }
+  .good { color: var(--color-primary-text, #2F6B2A); font-weight: 800; font-size: var(--text-xs); }
+  .row { display: flex; gap: var(--space-6); align-items: flex-start; flex-wrap: wrap; }
+  .ic { font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 0; vertical-align: -0.18em; }
+  p.line { margin: 0 0 var(--space-3); font-size: var(--text-md); font-weight: 700; line-height: var(--leading-icon); }
+  p.line.sm { font-size: var(--text-sm); }
+  .muted { color: var(--color-text-muted); }
+  a.link { color: var(--color-text); text-decoration: none; }
+  a.link .w { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  /* ---- §2 The chapter mark: the book's disc, small, inline ---- */
+  .cm { display: inline-flex; align-items: center; justify-content: center; width: var(--chapter-mark); height: var(--chapter-mark);
+    border-radius: 50%; border: var(--border-hair); box-sizing: border-box; font-size: var(--chapter-mark-glyph); line-height: 1;
+    vertical-align: middle; margin: -2px var(--space-2) 0 0; }
+  .cm.bees { background: var(--color-accent-soft); } .cm.soil { background: var(--color-primary-soft); }
+  .cm.water { background: var(--color-water-soft); } .cm.herbs { background: var(--color-herb-soft); }
+  .toast { background: var(--color-toast); color: #fff; border-radius: var(--radius-pill); padding: var(--space-4) var(--space-6); font-weight: 800; font-size: var(--text-md); box-shadow: var(--shadow-toast); display: inline-block; line-height: var(--leading-icon); }
+  .toast .cm { border-color: transparent; }
+  .callout { background: var(--color-surface); border: 2px solid var(--color-outline); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); box-shadow: var(--shadow-pop); display: inline-block; }
+  .callout b { display: block; font-size: var(--text-md); line-height: var(--leading-icon); }
+  .callout small { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
+  .chip-go { display: inline-block; margin-left: var(--space-4); font-weight: 800; font-size: var(--text-sm); }
+  .book { border: 2px dashed var(--color-border-strong); background: var(--color-surface-sunken); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); display: grid; grid-template-columns: var(--book-disc) 1fr 20px; gap: var(--space-5); align-items: center; }
+  .disc { width: var(--book-disc); height: var(--book-disc); border-radius: 50%; border: 1.5px dashed var(--color-outline); display: flex; align-items: center; justify-content: center; font-size: var(--book-disc-glyph); filter: grayscale(.8); }
+  .book b { font: 800 var(--text-lg)/1.2 var(--font-display); }
+  .goal { display: block; font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-icon); white-space: nowrap; }
+  .cost { display: inline-flex; align-items: center; gap: var(--space-2); padding: 2px var(--space-4); border-radius: var(--radius-pill); background: var(--color-accent-soft); border: 1.5px solid var(--color-outline); font-weight: 800; font-size: var(--text-sm); line-height: var(--leading-tag); }
+
+  /* ---- §5 / §6 the tray and the sign ---- */
+  .seeds { display: flex; flex-wrap: wrap; gap: 14px 10px; align-items: flex-end; }
+  .packet { width: var(--packet-w); height: var(--packet-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+    border-radius: 10px 10px 16px 16px; background: var(--color-accent-soft); border: 2px solid var(--color-wood); font-size: var(--text-sm); font-weight: 800; box-sizing: border-box; box-shadow: 0 1px 0 var(--color-wood); }
+  .packet .g { font-size: 32px; line-height: 1; }
+  .packet.sel { background: var(--color-primary-soft); border: 2px solid var(--color-outline); box-shadow: var(--lift), 0 0 0 3px var(--color-primary-soft); translate: 0 -2px; }
+  .packet.short { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+  .packet.short .price { color: var(--color-warning); }
+  .sign { width: var(--packet-w); height: var(--packet-h); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .sign .board { width: 60px; box-sizing: border-box; padding: var(--space-2) 0 var(--space-3); background: var(--color-surface);
+    border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-sm); rotate: -4deg;
+    display: flex; flex-direction: column; align-items: center; font: 800 var(--text-xs)/1.25 var(--font-ui); color: var(--color-text-muted); white-space: nowrap; }
+  .sign .pic { font-size: var(--icon-next-glyph); line-height: 1; opacity: var(--ghost-opacity); filter: grayscale(.35); margin-bottom: 1px; }
+  .sign .stake { width: 6px; height: 20px; box-sizing: border-box; background: var(--color-surface-sunken); border: 1.5px solid var(--color-border-strong); border-top: none; border-radius: 0 0 3px 3px; }
+  .sign.on .board { background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); }
+  .sign.on .stake { border-color: var(--color-outline); }
+  .sign.on .pic { opacity: .8; }
+  .sign-card { border-top: 1.5px dashed var(--color-border); margin-top: var(--space-5); padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .sign-card .t { font: 800 var(--text-lg)/1.2 var(--font-display); display: flex; gap: var(--space-3); align-items: center; }
+  .sign-card p { margin: 0; font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-icon); }
+  .sign-card .how { color: var(--color-text-muted); }
+
+  /* ---- §3 water fill ---- */
+  .res { display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-5); }
+  .res .i { font-size: 30px; grid-row: span 2; }
+  .res .n { font: 800 var(--text-xl)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+  .res .n small { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .res-line { display: block; height: 4px; margin-top: 4px; border-radius: 999px; background: var(--color-border); overflow: hidden; width: 118px; }
+  .res-line > i { position: relative; display: block; height: 100%; background: var(--color-water-fill); overflow: hidden; }
+  .res-line > i.glint::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(var(--at, 90%)); }
+  .chips img { width: 100%; max-width: 300px; display: block; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+</style></head><body>
+<div class="page">
+  <div class="wide"><h1>Phase 4 visual fixes (D170)</h1><p class="note">Phone first; desktop is the same parts, wider. Red = as built, green = the fix.</p></div>
+
+  <section class="card" id="chip">
+    <h2>§1 Researcher 📖, off centre</h2>
+    <div class="row chips">
+      <div><span class="bad">Built: the shelf's <code>.book</code> card rule lands on the badge</span><img src="phase4-chip-now-390.png" alt="Researcher tag with a dark rounded box around the book" /></div>
+      <div><span class="good">Fix: the badge's own class, no box</span><img src="phase4-chip-fix-390.png" alt="Researcher tag with the book on the figure's corner" /></div>
+    </div>
+    <p class="note">Desktop (1280) has the same ring; the same rename fixes both.</p>
+  </section>
+
+  <section class="card" id="water">
+    <h2>§3 Water fill line glints like every running fill</h2>
+    <div class="row">
+      <div><span class="bad">Built: flat</span><br><span class="res"><span class="i">💧</span><span class="n">78<small> / 160</small></span><span class="res-line"><i style="width:62%"></i></span></span></div>
+      <div><span class="good">Fix: glint (frozen mid-sweep)</span><br><span class="res"><span class="i">💧</span><span class="n">78<small> / 160</small></span><span class="res-line"><i class="glint" style="width:62%;--at:110%"></i></span></span></div>
+      <div><span class="good">Full: still, no glint</span><br><span class="res"><span class="i">💧</span><span class="n">160<small> / 160</small></span><span class="res-line"><i style="width:100%"></i></span></span></div>
+    </div>
+  </section>
+
+  <section class="card wide" id="refs">
+    <h2>§2 A chapter or level named in a line wears its book's disc</h2>
+    <div class="row">
+      <div style="flex:1 1 320px">
+        <h3><span class="bad">Built</span>: the bare emoji reads like a cost</h3>
+        <p class="line">🔒 Needs <a class="link"><span class="ic">💧</span> <span class="w">Water 2</span></a></p>
+        <p class="line">Plant <span class="cost">−1 <span>💧</span></span> &nbsp;·&nbsp; Needs 💧 Water 2 <span class="muted">← which one is spent?</span></p>
+        <p class="line sm muted">You can keep a plant once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac</p>
+      </div>
+      <div style="flex:1 1 320px">
+        <h3><span class="good">Fix</span>: the chapter's disc (the same disc as its book on the shelf)</h3>
+        <p class="line">🔒 Needs <a class="link"><span class="cm water">💧</span><span class="w">Water 2</span></a></p>
+        <p class="line">Plant <span class="cost">−1 <span>💧</span></span> &nbsp;·&nbsp; Needs <span class="cm water">💧</span>Water 2</p>
+        <p class="line sm muted">You can keep a plant once you learn <span class="cm soil">🌱</span>Soil 1 or <span class="cm water">💧</span>Water 1 in the Almanac</p>
+      </div>
+    </div>
+    <h3>Every chapter, every kind of place</h3>
+    <div class="row">
+      <div style="flex:1 1 320px">
+        <div class="book"><span class="disc">💧</span><span><b>Water</b><span class="goal"><span class="ic">🔒</span> Needs <a class="link"><span class="cm soil">🌱</span><span class="w">Soil 3</span></a></span></span><span>▸</span></div>
+        <p class="note">Locked book's goal line (each level a link, 44px tall).</p>
+        <br><span class="callout"><b>Opens with <span class="cm soil">🌱</span>Soil 2</b><small>Study it in the Almanac</small><span class="chip-go">Almanac ›</span></span>
+        <p class="note">Callout on the fenced land / a locked level.</p>
+      </div>
+      <div style="flex:1 1 320px">
+        <span class="toast">Studying <span class="cm bees">🐝</span>Busy wings 3</span>
+        <p class="note">Toast (the disc keeps its tint on the dark toast; no edge).</p>
+        <br><p class="line sm">📖 From <a class="link"><span class="cm soil">🌱</span><span class="w">Soil 1</span></a> in the Almanac</p>
+        <p class="note">Seed card's source line.</p>
+        <p class="line sm">Next: 🪻 Lavender · Birds bring it when <a class="link"><span class="ic">🌻</span> <span class="w">Sunflower</span></a> goes to seed · After <a class="link"><span class="cm soil">🌱</span><span class="w">Soil 2</span></a>.</p>
+        <p class="note">Flowers sign's card. Herbs (off today): <span class="cm herbs">🌿</span>Herbs 1. Boxes (D171): 🔒 Needs <span class="cm soil">🌱</span>Soil 3 + <span class="cm water">💧</span>Water 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sign">
+    <h2>§5 The Veggies sign takes over the next coin seed</h2>
+    <h3><span class="bad">Built</span>: a dimmed potato packet and the sign</h3>
+    <div class="seeds">
+      <div class="packet"><span class="g">🧅</span><span class="price">42 🪙</span></div>
+      <div class="packet short"><span class="g">🥔</span><span class="price">268 🪙</span></div>
+      <div class="sign"><span class="board"><span>More</span><span>veggies</span></span><span class="stake"></span></div>
+    </div>
+    <h3><span class="good">Fix</span>: no packet; the sign shows the melon faded, on (tapped)</h3>
+    <div class="seeds">
+      <div class="packet"><span class="g">🧅</span><span class="price">42 🪙</span></div>
+      <div class="sign on"><span class="board"><span class="pic">🍈</span><span>More</span></span><span class="stake"></span></div>
+    </div>
+    <div class="sign-card">
+      <span class="t"><span>🥕</span>More veggies</span>
+      <p>Next: 🍈 Melon · 60 🪙</p>
+      <p class="how">🪙 New veggies show up as you earn coins.</p>
+    </div>
+    <h3>Well too small for it</h3>
+    <div class="sign-card" style="border:none;margin:0;padding:0">
+      <p>Next: 🥔 Potato · 268 🪙 · Needs a bigger <a class="link"><span class="ic">🪣</span> <span class="w">Well</span></a></p>
+    </div>
+    <h3>Every coin veggie owned (corn still to come)</h3>
+    <div class="seeds"><div class="packet"><span class="g">🥔</span><span class="price">268 🪙</span></div>
+      <div class="sign"><span class="board"><span>More</span><span>veggies</span></span><span class="stake"></span></div></div>
+    <div class="sign-card"><span class="t"><span>🥕</span>More veggies</span>
+      <p class="how">📖 New veggies come from studying in the <a class="link"><span class="ic">📖</span> <span class="w">Almanac</span></a>.</p></div>
+  </section>
+
+  <section class="card" id="select">
+    <h2>§6 One green at a time: the last tap wins</h2>
+    <h3><span class="bad">Built</span>: radish and sign both green</h3>
+    <div class="seeds">
+      <div class="packet sel"><span class="g">🫜</span><span class="price">1 🪙</span></div>
+      <div class="packet"><span class="g">🥕</span><span class="price">5 🪙</span></div>
+      <div class="sign on"><span class="board"><span class="pic">🍈</span><span>More</span></span><span class="stake"></span></div>
+    </div>
+    <h3><span class="good">Fix</span>: sign tapped → the sign is green, the radish plain</h3>
+    <div class="seeds">
+      <div class="packet"><span class="g">🫜</span><span class="price">1 🪙</span></div>
+      <div class="packet"><span class="g">🥕</span><span class="price">5 🪙</span></div>
+      <div class="sign on"><span class="board"><span class="pic">🍈</span><span>More</span></span><span class="stake"></span></div>
+    </div>
+    <h3>A packet tapped (or the sign again) → the packet is green, the sign plain</h3>
+    <div class="seeds">
+      <div class="packet sel"><span class="g">🫜</span><span class="price">1 🪙</span></div>
+      <div class="packet"><span class="g">🥕</span><span class="price">5 🪙</span></div>
+      <div class="sign"><span class="board"><span class="pic">🍈</span><span>More</span></span><span class="stake"></span></div>
+    </div>
+  </section>
+</div>
+</body></html>
