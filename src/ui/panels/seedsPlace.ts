@@ -7,8 +7,12 @@ import { PLACE_NAMES } from './placeNames';
 import type { PlaceInfo } from './places';
 import { seedsPick } from './seedsStatus';
 
-/** On load: desktop opens on Seeds whatever was remembered (D47); below 1200px the remembered tab, else the Garden. */
-export const startPlace = (desktop: boolean, remembered: Place | null): Place => (desktop ? 'seeds' : remembered ?? 'seeds');
+/**
+ * On load: the place the URL names wins (#29); without one, desktop opens on Seeds whatever was remembered (D47) and
+ * below 1200px the remembered tab, else the Garden.
+ */
+export const startPlace = (desktop: boolean, linked: Place | null, remembered: Place | null): Place =>
+  linked ?? (desktop ? 'seeds' : remembered ?? 'seeds');
 
 /** The Seeds rail entry: always open, no build state; its status is the pick. */
 export const seedsEntry = (s: GameState, ui: UiState, now: number): PlaceInfo => {

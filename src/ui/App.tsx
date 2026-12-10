@@ -7,7 +7,7 @@ import type { ActionContext, Actions } from './actions/types';
 import { friendActions } from './actions/friendActions';
 import { gardenActions } from './actions/gardenActions';
 import { motherActions } from './actions/motherActions';
-import { panelActions } from './actions/panelActions';
+import { openPlace, panelActions } from './actions/panelActions';
 import { potActions } from './actions/potActions';
 import { loosePotActions } from './actions/loosePotActions';
 import { detailsActions } from './actions/detailsActions';
@@ -19,6 +19,7 @@ import { pairingActions } from './actions/pairingActions';
 import { startingUi, type UiState } from './uiState';
 import { DESKTOP, isDesktop, useMediaQuery } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
+import { linkedPlace, usePlaceHash } from './panels/usePlaceHash';
 import { DevPanel } from './dev/DevPanel';
 import { devActions } from './dev/devActions';
 import { BuilderChip } from './header/BuilderChip';
@@ -35,11 +36,12 @@ export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
   const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
-  const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), loadPlace())));
+  const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => ({ ...u, ...p }));
   const desktop = useMediaQuery(DESKTOP);
+  usePlaceHash(ui.place, (place) => openPlace({ ui, patchUi }, place));
 
   // The clock: computed state is redrawn once a second (React only touches what changed).
   useEffect(() => {
