@@ -31,7 +31,7 @@ export const graduateSubline = (w: WellMothers | null): string =>
 /** Under Care's row (D50): what watering does, before and after. */
 export function careEffectText(watered: boolean): string {
   const leans = CURRENCY_EMOJI[PETALS.water.tilts];
-  return watered ? `Until their gift ripens: a little bigger, more ${leans}.` : `Their next gift: a little bigger and sweeter (more ${leans}).`;
+  return watered ? `Until their gift ripens: bigger, more ${leans}.` : `Their next gift: bigger and sweeter (more ${leans}).`;
 }
 
 /** The Water button's words (D50, D82): `Water · 6 💧`, or why not (`Need 6 💧`); its label says it with their name. */

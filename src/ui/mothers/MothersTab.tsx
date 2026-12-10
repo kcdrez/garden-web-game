@@ -1,14 +1,13 @@
 import { motherStatesAt, wellMothers } from '../../game/wellMothers';
 import type { ViewProps } from '../viewProps';
 import { CupsLine } from './CupsLine';
-import { MotherTile } from './MotherTile';
+import { MeadowField } from './MeadowField';
 import { mothersNoteText } from './labels';
 
-/** The Mothers place (R2 M1): who's awake, then every mother in a 3-column grid. */
+/** The Meadow place: who's awake (the cups line and note), then the fenced field (D81). */
 export function MothersTab(props: ViewProps) {
   const { s, now } = props;
   if (!s.mothers?.length) return null;
-  const states = motherStatesAt(s, now);
   const w = wellMothers(s, now);
   return (
     <>
@@ -16,9 +15,7 @@ export function MothersTab(props: ViewProps) {
         <CupsLine w={w} />
         <span className="muted">{mothersNoteText(w)}</span>
       </div>
-      <div className="mother-grid">
-        {s.mothers.map((_, i) => <MotherTile key={i} {...props} index={i} state={states[i]} />)}
-      </div>
+      <MeadowField {...props} states={motherStatesAt(s, now)} />
     </>
   );
 }

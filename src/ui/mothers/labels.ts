@@ -7,7 +7,7 @@ import type { WellMothers } from '../../game/wellMothers';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import type { SeedTake } from '../../game/lineSeeds';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
-import { awakeCountText, STATE_EMOJI, STATE_WORD } from './stateWords';
+import { awakeCountText, spotWord, STATE_EMOJI, STATE_WORD } from './stateWords';
 
 /** What napping or resting means; napping links the Well, since a bigger one wakes them (#51). */
 const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
@@ -33,9 +33,9 @@ export const whoRestsText = (awake: number, name: string): string =>
 export const cancelWakeText = (name: string, state: MotherState): string =>
   `${name} keeps ${state === 'napping' ? 'napping' : 'resting'}`;
 
-/** Under the cups in the Meadow place (W1). [PLACEHOLDER: R2 mockup copy; "drink" → "use" for D78] */
+/** Under the cups in the Meadow place (W1; artist's wording call). [PLACEHOLDER: words, game designer] */
 export const mothersNoteText = (w: WellMothers): string =>
-  `Awake, they use ${w.upkeepAll} 💧/hr. Tap one for their gift or to rest them.`;
+  `Awake plants use ${w.upkeepAll} 💧/hr in all. Tap one for their gift or to rest them.`;
 
 /** The well's More info (W1): `Everyone awake in the meadow: 4 💧/hr each. Napping and resting cost nothing.` */
 export const upkeepEachText = (w: WellMothers): string =>
@@ -54,7 +54,8 @@ export function plantingShareText(w: WellMothers): string {
 export function nextToWakeText(w: WellMothers): string {
   if (w.nextToDrink) return `Next to wake when a cup frees: ${w.nextToDrink}.`;
   if (w.freeSeats === 0) return 'All cups taken: the next to put down roots naps.';
-  return `${w.freeSeats} free: the next ${w.freeSeats === 1 ? 'one is awake' : `${w.freeSeats} are awake`}.`;
+  if (w.freeSeats === 1) return '1 cup free: the next to put down roots is awake.';
+  return `${w.freeSeats} cups free: the next ${w.freeSeats} to put down roots are awake.`;
 }
 
 /** `1 🎃 seed`, `3 🎃 seeds`. */
@@ -63,12 +64,16 @@ const seedCountText = (emoji: string, seeds: number): string => `${seeds} ${emoj
 /** The rest of the gift that comes with a partial take, `+ 128 🪙` (D79), or nothing. */
 export const keptText = (take: SeedTake): string => (take.kept ? ` + ${take.kept.amount} ${CURRENCY_EMOJI[take.kept.currency]}` : '');
 
-/** The line seeds button: `Or take 3 🎃 seeds`, `Take 1 🎃 seed + 128 🪙` (only what fits, D79), or `Pouch full`. */
-export function lineSeedsButtonText(emoji: string, take: SeedTake): string {
-  if (take.seeds === 0) return 'Pouch full';
-  const seeds = seedCountText(emoji, take.seeds);
-  return take.kept ? `Take ${seeds}${keptText(take)}` : `Or take ${seeds}`;
+/** The line seeds button: `Take 3 🎃 seeds`, `Take 1 🎃 seed + 128 🪙` (only what fits, D79), or `Pouch full`. */
+export const lineSeedsButtonText = (emoji: string, take: SeedTake): string =>
+  take.seeds === 0 ? 'Pouch full' : `Take ${seedCountText(emoji, take.seeds)}${keptText(take)}`;
+
+/** Its subline's parts: `Pip's pouch: 4 → ` + `5` (the after number) + ` of 5`; no arrow when nothing changes. */
+export function pouchLine(name: string, inPouch: number, adding: number): { before: string; after: number | null; total: string } {
+  const total = ` of ${LINE_SEEDS.pouch}`;
+  if (adding === 0) return { before: `${name}'s pouch: ${inPouch}`, after: null, total };
+  return { before: `${name}'s pouch: ${inPouch} → `, after: inPouch + adding, total };
 }
 
-/** Its subline: her line's pouch, `Pip's pouch: 2 of 5`. */
-export const lineSeedsSubline = (name: string, inPouch: number): string => `${name}'s pouch: ${inPouch} of ${LINE_SEEDS.pouch}`;
+/** A Meadow spot read aloud (D81): `Pip, awake, gift 🎁 1h 10m` (`chip`: the gift chip's words). */
+export const spotLabel = (name: string, state: MotherState, chip: string): string => `${name}, ${spotWord(state)}, gift ${chip}`;

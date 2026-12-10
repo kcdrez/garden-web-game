@@ -5,8 +5,8 @@ import { careEffectText, graduateSubline, nextStageRow, nextStepText, waterButto
 
 describe('the Care box (P2, D50)', () => {
   it('says what watering does, before and after', () => {
-    expect(careEffectText(false)).toBe('Their next gift: a little bigger and sweeter (more 🍯).');
-    expect(careEffectText(true)).toBe('Until their gift ripens: a little bigger, more 🍯.');
+    expect(careEffectText(false)).toBe('Their next gift: bigger and sweeter (more 🍯).');
+    expect(careEffectText(true)).toBe('Until their gift ripens: bigger, more 🍯.');
   });
 
   it('the Water button costs 6 💧 (D82) and is read with their name', () => {

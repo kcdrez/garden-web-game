@@ -7,12 +7,9 @@ import type { MotherState } from '../../game/drinking';
 /** Each state's emoji and word (a shape, an emoji and a word each; colour never alone). */
 export const STATE_EMOJI: Record<MotherState, string> = { drinking: '☀️', napping: '😴', resting: '🌙' };
 export const STATE_WORD: Record<MotherState, string> = { drinking: 'Awake', napping: 'Napping', resting: 'Resting' };
-export const STATE_TEXT: Record<MotherState, string> = {
-  drinking: `${STATE_EMOJI.drinking} awake`, napping: `${STATE_EMOJI.napping} napping`, resting: `${STATE_EMOJI.resting} resting`,
-};
+
+/** Under a plant in the Meadow: `awake`, `napping`, `resting` (lower case, D81). */
+export const spotWord = (state: MotherState): string => STATE_WORD[state].toLowerCase();
 
 /** `5 of 8 awake` (the rail, the cups, put down roots). */
 export const awakeCountText = (awake: number, total: number): string => `${awake} of ${total} awake`;
-
-/** After their kind in their details (`Eager radish` + ` · Rooted · ☀️ Awake`). */
-export const rootedRest = (state: MotherState): string => ` · Rooted · ${STATE_EMOJI[state]} ${STATE_WORD[state]}`;

@@ -10,6 +10,7 @@ import { GiftBox } from '../gifts/GiftBox';
 import { LineSeedsButton } from './LineSeedsButton';
 import { RestSwitch } from './RestSwitch';
 import { stateNote } from './labels';
+import { StateMark } from './StateMark';
 import { STATE_EMOJI } from './stateWords';
 
 type MotherBodyProps = {
@@ -41,5 +42,5 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
 
 /** What her state means, with its link (napping: the Well). Held at two lines so Wake ↔ Rest never moves the gift (D73). */
 const StateNote = ({ state, upkeep, actions }: { state: MotherState; upkeep: number; actions: Actions }) => (
-  <p className="details-note state-note" data-role="mother-state">{STATE_EMOJI[state]} <LinkedLine text={stateNote(state, upkeep)} actions={actions} /></p>
+  <p className="details-note state-note" data-role="mother-state"><StateMark state={state} size="inline" /><LinkedLine text={stateNote(state, upkeep)} actions={actions} /></p>
 );

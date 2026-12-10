@@ -12,7 +12,7 @@ import { VoiceLine } from '../voice/VoiceLine';
 import { MotherBody } from './MotherBody';
 import { MotherFace } from './MotherFace';
 import { WhoRests } from './WhoRests';
-import { rootedRest } from './stateWords';
+import { RootedState } from './RootedState';
 import { useWakeChoice } from './useWakeChoice';
 
 type MotherDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
@@ -32,7 +32,7 @@ function RootedDetails({ s, now, actions, index, m }: MotherDetailsProps & { m: 
   return (
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={PERSONALITIES[m.personality].note}
-        sub={<KindLine personality={m.personality} plant={m.plant} rest={rootedRest(states[index])} />}
+        sub={<KindLine personality={m.personality} plant={m.plant} rest={<RootedState state={states[index]} />} />}
         rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />
       <div className="details-body">
         <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />
