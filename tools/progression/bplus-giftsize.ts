@@ -96,8 +96,13 @@ interface Run {
   bees: number; notesHarvests: number; befriendedAt: number | null; hiveAt: number | null; flow: number[];
   /** Each watering (petal fill): when, and the well's flow per hour then. */
   waterings: { t: number; flow: number; cost?: number }[];
-  /** Each check-in's arrival: was the well full (it spilled while you were away)? */
-  arrivals: { t: number; full: boolean }[];
+  /** Each check-in's arrival: was the well full (it spilled while you were away)? pairing-leg.ts adds the water, the well's
+   *  cap, plots owned (friend plots excluded), friends, crops whose seeds are open, and the hive's room. */
+  arrivals: { t: number; full: boolean; water: number; cap: number; plots: number; friends: number; open: PlantId[]; hiveCap: number }[];
+  /** d29-run1 (2026-12-10): planting steps where 🍯 was wanted (bot's honeyNeed > 0, hive built) but the hive was full. */
+  hiveBlocks: number[];
+  /** d29-run1: hive queue length at each check-in's end. */
+  hiveLeave: number[];
 }
 /** The 💧 petal as played (watering.ts varies it; defaults = the build's round 14b numbers). */
 export interface PetalOpts {
@@ -116,7 +121,7 @@ export interface PetalOpts {
 export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, seed: number, days = 14, petal: PetalOpts = { on: true, water: 5, portions: PETAL_PORTIONS }): Run {
   const R = rng(seed * 7919 + prof.times.length * 31 + bef.length);
   let s: GameState = newGame(0);
-  const run: Run = { research: [], gifts: [], loop: [], bees: 0, notesHarvests: 0, befriendedAt: null, hiveAt: null, flow: [], waterings: [], arrivals: [] };
+  const run: Run = { research: [], gifts: [], loop: [], bees: 0, notesHarvests: 0, befriendedAt: null, hiveAt: null, flow: [], waterings: [], arrivals: [], hiveBlocks: [], hiveLeave: [] };
   let sold = 0, spentH = 0, spentN = 0, giftH = 0, giftN = 0;
   let gift: { start: number; roll: number; petal: boolean } | null = null, friendTile = -1;
   const times = checkins(prof, days, R);
@@ -225,6 +230,7 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
       if (wantKind && ok(wantKind) && !s.plots.some((p) => p && p.plant === wantKind && !p.friend)) pick = wantKind;
       // G13 (2026-12-10, build since D62): the hive opens when the first sunflower blooms, so plant one until it has
       if (!pick && !s.hive.unlocked && ok('sunflower') && !s.plots.some((p) => p && p.plant === 'sunflower')) pick = 'sunflower';
+      if (!pick && honeyNeed > 0 && s.hive.built && hiveRoom <= 0) run.hiveBlocks.push(now);
       if (!pick && honeyNeed > 0 && hiveRoom > 0) pick = fits.filter((id) => PLANTS[id].honey).sort((a, b) => PLANTS[b].honey! / PLANTS[b].waterCost - PLANTS[a].honey! / PLANTS[a].waterCost)[0];
       if (!pick) {
         const per = w.amount / free.length, profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
@@ -261,7 +267,10 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
   for (let k = 0; k < times.length; k++) {
     let now = Math.max(times[k], run.loop.length ? run.loop[run.loop.length - 1].t : 0);
     const nextAt = times[k + 1] ?? now + 12 * HOUR, start = now;
-    { const st = settle(s, now); const w = waterAt(st, now); run.arrivals.push({ t: now, full: w.amount >= w.capacity }); }
+    { const st = settle(s, now); const w = waterAt(st, now);
+      run.arrivals.push({ t: now, full: w.amount >= w.capacity, water: w.amount, cap: w.capacity,
+        plots: st.owned.filter((o, i) => o && !st.plots[i]?.friend).length, friends: st.plots.filter((p) => p?.friend).length,
+        open: CROPS.filter((id) => seedUnlocked(st, id)), hiveCap: st.hive.built ? hiveCapacity(st) : 0 }); }
     while (now - start < CAP) {
       if (step(now, nextAt)) { now += THINK; continue; }
       const t = Math.max(now + 1_000, nextEvent(now)); // an event due now that changed nothing: move on a second
@@ -270,6 +279,7 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
     }
     snap(now);
     run.flow.push(flowPerH(s));
+    run.hiveLeave.push(settle(s, now).hive.queue.length);
   }
   return run;
 }
