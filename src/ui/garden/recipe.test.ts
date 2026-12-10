@@ -43,7 +43,7 @@ describe('seed card (B)', () => {
     expect(r.needs).toHaveLength(2);
     expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙`);
     expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
-    expect(r.sentence).toMatch(/ Short: need \d+ more coins?\. Short: need \d+ more water; the well is filling\.$/);
+    expect(r.sentence).toMatch(/ Short: need \d+ more coins?\. Short: need \d+ more water; the Well is filling\.$/);
   });
 
   it('once notes are open (Soil 1), the Get row shows 📖 after the honey (#119)', () => {

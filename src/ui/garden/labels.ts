@@ -99,7 +99,7 @@ export const packetClass = (selected: boolean, short: SeedShortfall | null, gift
 export function packetLabel(def: PlantDef, short: SeedShortfall | null): string {
   const base = `${def.name}, ${def.seedPrice} coins`;
   if (!short) return base;
-  return `${base}, ${short.kind === 'coins' ? `need ${moreCoins(short.missing)}` : 'well too small'}`;
+  return `${base}, ${short.kind === 'coins' ? `need ${moreCoins(short.missing)}` : 'Well too small'}`;
 }
 
 /** A line packet's name for screen readers: `Pip's pumpkin seeds, 3 left`. */

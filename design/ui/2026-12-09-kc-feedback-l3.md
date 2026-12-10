@@ -592,3 +592,44 @@ developer builds it, and it's closed only when a measured screenshot of that exa
   Colours unchanged. Guide §4 "Packet, short" row.
 - **#135 (case and punctuation):** rules in guide §4a "Case and punctuation"; proposal and the file:line audit in
   [2026-12-10-copy-rules.md](2026-12-10-copy-rules.md) (~45 strings, one developer batch after the worktree merge).
+
+### Artist spot-check of batch 14 (2026-12-10, main 2aca752, 390×844 and 1440×900, all five Jump to presets)
+Passes:
+- **#128:** the 👷 sits in the 34×34 `--icon-build` slot left of both lines (Make bigger 156×49 at 390, no overflow).
+- **#133:** the short packet (Potato 268) measures as specced: sprite 8px from the top, price ends at 68px, the
+  coin line 68–72px on the bottom edge, inside the dash. Same at both sizes.
+- **#131 / D84:** the Seeds rail reads `🫜 Radish` alone; screen reader "Picked: Radish."
+- **#132 / D85:** `Send flowers` sits on one line (96px line at 1440, 99px at 390), every preset.
+- **#135:** applied as listed; the places read the Well, the Hive, the Meadow, and labels and toasts carry no stops
+  (`Jumped to Meadow (mixed)`).
+- **Gift chip:** `🎁 Coins and honey` is 153px wide with no clipping (131/131 text), beside `Ripe in 59s` in the
+  details at 390 and 1440. `Honey and coins` is the same length.
+
+**Must fix**
+- **#134 glow on a plot or pot:** the developer is right, and it isn't acceptable. The generic `glow` animates
+  `background` to `transparent`, so a busy plot goes from green to pale yellow, then fades to the *bed's brown*
+  (the tile looks hollowed out), then snaps back to green. On a pot it would fade the clay circle away. The glow
+  should point at the tile and leave its fill alone. Fix in `src/style.css`, next to the generic rule (it uses
+  existing tokens only; no theme change):
+  ```css
+  /* A tile that glows (D86, #51) keeps its own fill: a ring that fades, the same accent as `.touched`. */
+  .plot[data-glow], .pot[data-glow] { animation: glow-ring var(--dur-pulse) ease-out; }
+  @keyframes glow-ring {
+    0%, 60% { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+    100% { outline: 3px solid transparent; outline-offset: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes glow-ring { 0%, 99% { outline: 3px solid var(--color-accent); outline-offset: 2px; } 100% { outline: none; } }
+  }
+  ```
+  `outline` follows the pot's round corners and doesn't fight the tiles' own `box-shadow` (the ready ring, the lift).
+  `.pot-spot[data-glow]` keeps its halo. Guide §6 "Motion" gets the tile row (below).
+
+**Follow-ups (not blocking)**
+- The Well's rail line `80/160 · 5 of 7 awake` wraps to two lines (`awake` alone on line 2) at both sizes, and its
+  entry grows 72 → 73px. It reads fine, but a lone word is untidy; next layout pass: drop to `80/160 · 5/7 ☀️` or
+  let the rail say only the water when the Meadow entry already says who's awake.
+- Three screen-reader strings missed in my #135 audit still say "well" in lower case: `needLines.ts:47`
+  (`the well is filling`), `:48` (`your well holds`) and `garden/labels.ts:102` (`well too small`). Each → `Well`.
+- Check a long ripening time beside the longest gift label at 390 (`🎁 Coins and honey` + `Ripe in 23h 59m`):
+  by width it fits (~270 of ~290px), not seen in a preset.

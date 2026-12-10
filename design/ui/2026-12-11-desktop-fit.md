@@ -296,6 +296,8 @@ Not `aria-live`. Plant part and detail are two spans (`.pick-detail` doesn't bre
 | An herb with no empty pot (D49) | `🌿 Basil · need a 🪴 pot` | "Picked: Basil, needs an empty pot." |
 | Owned | `🫜 Radish · 3 left` | "Picked: Radish, 3 left." |
 | Not owned, can pay | `🫜 Radish · −2 🪙` | "Picked: Radish, 2 coins each." |
+
+**Superseded in part (2026-12-10):** D84 drops the last row's price (`🫜 Radish` alone, "Picked: Radish."), and #135 capitalises the details (`Well too small`, `Need 3 🪙`, `Need a 🪴 pot`) and the Well ("your Well is too small"). The style guide §4 "Seeds rail entry" is current.
 Short on water right now shows the normal line (as the packet does, D36: water refills by itself).
 `need N 🪙` uses the same missing amount as the card's need line. It wraps to 2 lines in the 200px
 rail (plant on line 1, detail on line 2); the entry grows to ~74px. 5 entries still fit in 650px.

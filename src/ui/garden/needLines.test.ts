@@ -14,14 +14,14 @@ describe('seed card need lines (D36)', () => {
   it('water now: the next batch and its time, which screen readers never hear', () => {
     expect(plainText(needLine({ kind: 'water', missing: 2, nextInMs: 60_000 }, 5))).toBe('Need 2 more 💧 · next +5 in 1m');
     expect(plainText(needLine({ kind: 'water', missing: 2, nextInMs: null }, 5))).toBe('Need 2 more 💧 · the Well is filling');
-    expect(needWords({ kind: 'water', missing: 2, nextInMs: 60_000 })).toBe('Short: need 2 more water; the well is filling.');
+    expect(needWords({ kind: 'water', missing: 2, nextInMs: 60_000 })).toBe('Short: need 2 more water; the Well is filling.');
   });
 
   it('a well too small: what it holds and where to grow it', () => {
     const well = { kind: 'well', needs: 200, capacity: 160 } as const;
     expect(plainText(needLine(well, 5))).toBe('Well holds 160 · make it bigger at the 🪣 Well');
     expect(needLine(well, 5).link).toEqual({ to: 'place', place: 'well' });
-    expect(needWords(well)).toBe('Short: your well holds 160; make it bigger at the Well.');
+    expect(needWords(well)).toBe('Short: your Well holds 160; make it bigger at the Well.');
   });
 });
 
@@ -36,6 +36,6 @@ describe('short packets stay selectable (D36)', () => {
     const def = PLANTS.carrot;
     expect(packetLabel(def, null)).toBe(`Carrot, ${def.seedPrice} coins`);
     expect(packetLabel(def, { kind: 'coins', missing: 3 })).toBe(`Carrot, ${def.seedPrice} coins, need 3 more coins`);
-    expect(packetLabel(def, { kind: 'well', needs: 200, capacity: 160 })).toBe(`Carrot, ${def.seedPrice} coins, well too small`);
+    expect(packetLabel(def, { kind: 'well', needs: 200, capacity: 160 })).toBe(`Carrot, ${def.seedPrice} coins, Well too small`);
   });
 });

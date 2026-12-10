@@ -44,8 +44,8 @@ export function needWords(short: PlantShortfall): string {
     case 'coins':
       return `Short: need ${moreCoins(short.missing)}.`;
     case 'water':
-      return `Short: need ${short.missing} more water; the well is filling.`;
+      return `Short: need ${short.missing} more water; the Well is filling.`;
     case 'well':
-      return `Short: your well holds ${short.capacity}; make it bigger at the Well.`;
+      return `Short: your Well holds ${short.capacity}; make it bigger at the Well.`;
   }
 }
