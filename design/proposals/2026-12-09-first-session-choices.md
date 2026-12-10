@@ -374,6 +374,63 @@ gift sunflower seed as the "you did it"; all other starting seeds held until the
 leaning toward taking it out of the starting seeds. Size: small (one unlock condition on a few
 seeds, the hive's condition, a gift, one crop row; the gardener's line and the bee are PM/artist).
 
+## After the sim (2026-12-09): hand-off, T4, lettuce
+**Sim:** [first-session choices](../sim/2026-12-09-first-session-choices.md). T1 works (the pumpkin
+pays for the hive), T3 passes (plans within 2–8%, the winner differs by profile), T4 fails.
+
+### 1. Tutorial hand-off (final)
+Revision 1 as written: the three tutorial seeds; everything else held until the first pumpkin; the
+gift sunflower; the hive opens on its **bloom**; hive 90 🪙 / 10 min; tank 24; peas 2 min · 3 💧 ·
+28 🪙 · seed 7; lettuce out (§3). Plus one change:
+- **The gift sunflower comes with 1 💧** `[PLACEHOLDER: 1 💧, sim-tested]`. The gardener hands you
+  the seed and a splash of water. The hive then lands at 0:17 instead of 0:25 for anyone who's there
+  for the harvest.
+- **Why not the gardener planting it:** the 1 💧 is a number, with no new rule (KISS), and the player
+  plants their first flower themselves. That's the caring moment we want the tutorial to end on.
+  The weak spot is honest: a player could spend that drop on a radish. With lettuce out, the radish
+  is the only other 1-💧 seed, and the gardener has just pointed at the sunflower, so I expect it to
+  be rare. **Fallback, if playtest shows it:** the gardener plants the gift in the pumpkin's plot.
+- **For the PM, not mine to settle:** plots bought during the tutorial (a 30–45 min stall), and the
+  hive's coins being spent before the hive appears. My one note: both are fixed by the screen saying
+  what's coming (the pumpkin as the "next" goal, the hive shown as "coming"), not by new numbers.
+
+### 2. T4: crops that do different jobs
+**The cause:** from minute ~4, water is the only limit for every profile, the stayer included. When
+one limit binds for everyone, one ranking (coins per 💧) decides every pick, and price is the only
+difference you can see. The values are already close (4–6 picks within 5%), so this isn't a solved
+pick in value. The crops just don't *feel* different. Close values are fine. What's missing is a
+job each card shows plainly.
+
+**The jobs, using what exists:**
+| Crop | Job | What the player sees |
+|---|---|---|
+| Sunflower | honey | bees or sell, at every harvest (D20) |
+| Carrot | **here now**: most coins per minute | ready in 45 s |
+| Peas | **back soon**: more coins for the same water, slower | 2 min, same 💧 as a carrot |
+| Pumpkin | **time away**: the most per 💧, waits for you | 5 min |
+| Notes | not a job: notes are the water drunk, the same per 💧 for every crop | — |
+
+These jobs only split by profile if **different players hit different limits.** Today everyone hits
+water. **The smallest fix is one number: the early refill rate** (Well L0). With more water per
+minute, a player who stays is limited by plots and time, so the fast carrot wins for them. A
+player who's away is still limited by the tank over the gap, so peas and the pumpkin win for them.
+Each card's job then pays off for the player it suits, with no new rule. The same lever should also
+take the edge off "pumpkins only" for frequent players, since the pumpkin is slow per plot.
+
+**Sim runs for later** (numbers only): Well L0 refill ×1.25 / ×1.5 / ×2, same profiles. Report:
+does carrot vs peas vs pumpkin split by profile; does "pumpkins only" stop leading for frequent
+players; does session 1 still end dry with timers running (D9); does Water 1 still feel worth it.
+**If no rate passes:** the set-aside "peas feed the soil" (as a D29 Trick) is the fallback, with
+the rates tried named.
+
+**Timing: T4 can wait until after the tutorial ships.** KC's complaint was the tutorial ladder, and
+the tutorial plus T3 fix that. T4 is a feel issue among close values, and it belongs with the
+crop-mix pacing stage (D27 brief). Ship the tutorial, let KC play it, then run the refill-rate check.
+
+### 3. Lettuce (for KC, one line)
+**Take lettuce out of the starting seeds (b):** it costs at most 2% for every profile, the sunflower
+carries the sell-or-bees choice alone, and lettuce can come back later with a job of its own.
+
 ## Discussion
 - **KC, 2026-12-09:** three-crop tutorial (radish, carrot, pumpkin), "you did it, next: the hive",
   the sunflower unlocks the hive (quoted in Revision 1).
@@ -381,6 +438,9 @@ seeds, the hive's condition, a gift, one crop row; the gardener's line and the b
   not its harvest (or one tap sells the flower that called the bees); lettuce likely has no job left
   (sim T4 decides); the other starting seeds, strawberry included, must be held during the tutorial;
   the straight stretch grows to ~8–10 min, which I think is fine.
+- **Designer, after the sim (2026-12-09):** hand off Revision 1 with a 1 💧 gift (the gardener
+  planting it is the fallback); lettuce (b); T4 waits for the crop-mix stage, where the first thing
+  to test is the early refill rate. See [After the sim](#after-the-sim-2026-12-09-hand-off-t4-lettuce).
 
 ## Decision
 Pending.
