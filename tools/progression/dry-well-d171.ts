@@ -4,12 +4,12 @@
 // Option B: Well 2 costs 60 🪙 and takes 20 m (a well table passed to the bot); its bigger batches start at the first
 // observed moment Well 2 is done (the bot's own event, so up to one batch early: a slight overestimate of B's water).
 // The 'upper bound' rows give the deeper well's batches from t = 0.
-// Run: npx tsx tools/progression/dry-well-d171.ts   (~1 min)
+// Run: npx tsx tools/progression/dry-well-d171.ts   (~5 s)
 
 export {};
 process.env.MC_DAYS ??= '3';
 const M = await import('./midgame-coins');
-const { HOUR, RESEARCH, HERBS, SEEDING_GIVES, BEES_OPENS_AFTER, START, WELL_BATCHES, WELL_LEVELS } = await import('../../src/game/content');
+const { HOUR, RESEARCH, HERBS, SEEDING_GIVES, BEES_OPENS_AFTER, START, WELL_BATCHES, WELL_LEVELS, TUTORIAL } = await import('../../src/game/content');
 const { boxesOpen } = await import('../../src/game/boxes');
 type GameState = import('../../src/game/state').GameState;
 type Prof = import('./midgame-coins').Prof;
@@ -22,8 +22,8 @@ const PROFS: Prof[] = [
   { name: 'regular', times: [0, 16 / 3, 32 / 3, 16], firstTutorial: true },
 ];
 const ORDER: ResearchId[] = ['soil1', 'soil2', 'soil3', 'water1', 'water2', 'water3', 'soil4', 'water4', 'soil5', 'water5'];
-const ORIG = { water: START.water, batches: WELL_BATCHES.map((b) => ({ ...b })) };
-const OPTIONS: { id: string; start?: number; every?: number; amount?: number; atWell2?: boolean }[] = [
+const ORIG = { gift: TUTORIAL.gift.water, water: START.water, batches: WELL_BATCHES.map((b) => ({ ...b })) };
+const OPTIONS: { id: string; start?: number; every?: number; amount?: number; atWell2?: boolean; gift?: number }[] = [
   { id: 'base' },
   { id: 'A-48', start: 48 },
   { id: 'A-96', start: 96 },
@@ -31,6 +31,11 @@ const OPTIONS: { id: string; start?: number; every?: number; amount?: number; at
   { id: 'B-8 (from Well 2: 60 🪙, 20 m)', amount: 1.6, atWell2: true },
   { id: 'B-8+48 (upper bound: × 1.6 batches from t = 0)', start: 48, amount: 1.6 },
   { id: 'B-10+48 (upper bound: × 2/3 intervals from t = 0)', start: 48, every: 2 / 3 },
+  // Option E: the gardener's gift water (TUTORIAL.gift.water, today 1).
+  { id: 'E gift 16, start 24', gift: 16 },
+  { id: 'E gift 16, start 30', gift: 16, start: 30 },
+  { id: 'E gift 20, start 24', gift: 20 },
+  { id: 'E gift 20, start 30', gift: 20, start: 30 },
 ];
 
 HERBS.enabled = false;
@@ -42,6 +47,7 @@ const dayOf = (t: number) => Math.floor((t + 7 * HOUR) / D) + 1;
 
 for (const o of OPTIONS) {
   START.water = o.start ?? ORIG.water;
+  TUTORIAL.gift.water = o.gift ?? ORIG.gift;
   const deepen = (on: boolean) => WELL_BATCHES.forEach((b, i) => {
     b.everyMs = Math.round(ORIG.batches[i].everyMs * (on ? o.every ?? 1 : 1));
     b.amount = Math.round(ORIG.batches[i].amount * (on ? o.amount ?? 1 : 1));

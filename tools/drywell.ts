@@ -6,12 +6,13 @@
 // Then scores Desire's options A–C against her targets T1–T8 (design/proposals/2026-12-10-dry-well.md, Part 1 §1.5).
 // Run: npx tsx tools/drywell.ts            (options × targets table, ~1 min)
 //      npx tsx tools/drywell.ts base       (one option by id: per profile and policy pair, 30- and 60-min sessions)
+//      npx tsx tools/drywell.ts E          (option E, the gift water, on §1.7's restated targets and T9; WHY=1 prints each T9 miss)
 //      npx tsx tools/drywell.ts solved     (option B: does 'Well 2 first' win day-1 income under every policy?)
 //      TRACE=active,quick,hiveFirst,base npx tsx tools/drywell.ts   (every action of one run)
 //      Sensitivity: START_WATER=40 (adds option 'startN'), HIVE_MIN=2 (the Hive's build time for every option)
 // Report: design/sim/2026-12-10-dry-well.md
 
-import { HIVE, PLANTS, PLANT_IDS, RESEARCH, START, WELL_BATCHES, WELL_LEVELS, chapterOffered, type PlantId, type ResearchId } from '../src/game/content';
+import { HIVE, PLANTS, PLANT_IDS, RESEARCH, START, TUTORIAL, WELL_BATCHES, WELL_LEVELS, chapterOffered, type PlantId, type ResearchId } from '../src/game/content';
 import { newGame, type GameState } from '../src/game/state';
 import { settle } from '../src/game/settle';
 import { harvest, type HarvestUse } from '../src/game/harvest';
@@ -71,6 +72,8 @@ interface Lever {
   well2?: { cost: number; buildMs: number; everyScale?: number; amountScale?: number };
   /** The Hive's build time, minutes (D170 item 2's number lever). */
   hiveMin?: number;
+  /** Option E: the gardener's gift water at the tutorial's end (TUTORIAL.gift.water, today 1). */
+  giftWater?: number;
   /** Desire's sunflower pick: once the Hive is being built, the waiting bloom goes to it (honey when it's done). */
   bloomToHive?: boolean;
   builds?: BuildPolicy[];
@@ -97,6 +100,12 @@ const LEVERS: Lever[] = [
   { id: 'B-8@40+48', name: 'B-8 with Well 2 at 40 🪙 + start 48', startWater: 48, well2: { cost: 40, buildMs: 20 * MIN, amountScale: 1.6 }, builds: WELL_BUILDS },
   { id: 'A-48+pick', name: 'A-48 + the bloom goes to the Hive at its start', startWater: 48, bloomToHive: true },
   { id: 'B-8+48+pick', name: 'B-8+48 + the bloom goes to the Hive at its start', startWater: 48, well2: { ...B2, amountScale: 1.6 }, bloomToHive: true, builds: WELL_BUILDS },
+  // Option E (Desire, proposal §Option E): the gift waters something slow. Run: `npx tsx tools/drywell.ts E`.
+  { id: 'E-16/24', name: 'E: gift water 16, start 24', giftWater: 16 },
+  { id: 'E-16/30', name: 'E: gift water 16, start 30', giftWater: 16, startWater: 30 },
+  { id: 'E-20/24', name: 'E: gift water 20, start 24', giftWater: 20 },
+  { id: 'E-20/30', name: 'E: gift water 20, start 30', giftWater: 20, startWater: 30 },
+  { id: 'E-16/24+pick', name: 'E-16/24 + the bloom goes to the Hive at its start', giftWater: 16, bloomToHive: true },
   // The sunflower section (T8): today's game with the Hive at 2 m, or with Desire's pick.
   { id: 'hive2', name: 'today + Hive build 2 m', hiveMin: 2 },
   { id: 'pick', name: 'today + the bloom goes to the Hive at its start', bloomToHive: true },
@@ -104,10 +113,12 @@ const LEVERS: Lever[] = [
 if (process.env.START_WATER) LEVERS.push({ id: 'startN', name: `start ${process.env.START_WATER}`, startWater: Number(process.env.START_WATER) });
 const ORIGINAL = {
   startWater: START.water, batches: WELL_BATCHES.map((b) => ({ ...b })), well2: { ...WELL_LEVELS[1] },
+  giftWater: TUTORIAL.gift.water,
   hiveMs: process.env.HIVE_MIN ? Number(process.env.HIVE_MIN) * MIN : HIVE.buildMs,
 };
 function applyLever(l: Lever) {
   START.water = l.startWater ?? ORIGINAL.startWater;
+  TUTORIAL.gift.water = l.giftWater ?? ORIGINAL.giftWater;
   WELL_BATCHES.forEach((b, i) => Object.assign(b, ORIGINAL.batches[i]));
   if (l.everyScale) WELL_BATCHES.forEach((b) => (b.everyMs = Math.round(b.everyMs * l.everyScale!)));
   if (l.batch) Object.assign(WELL_BATCHES[0], l.batch);
@@ -287,7 +298,20 @@ interface Run {
   s1Promise: number; s1EndAt: number;
   /** Day-1 income: coins from sales + 5 🪙 per 🍯 queued (D27 parity), for the solved-pick check. */
   income: number; maxCoinsDry: number;
+  /** Restated T4 (§1.7): the longest timer at session 1's natural end (after the tutorial, nothing left to do), and when. */
+  natTimer: number | null; natAt: number | null;
+  /** T9: a ≥ 1 h crop fits the water and coins in hand at the tutorial's end / at each later visit's start. */
+  fitGift: boolean | null; fitVisits: number; laterVisits: number;
+  /** Coins: coins at the tutorial's end; a ≥ 1 h crop planted in session 1; the Hive started in session 1. */
+  coinsAtGift: number | null; longInS1: boolean; hiveInS1: boolean;
 }
+const HOUR_CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'herb' && PLANTS[id].kind !== 'fruit' && PLANTS[id].growMs >= HOUR);
+/** Coins in hand counts the ready crops waiting to be sold (a visit's first taps). */
+const longFits = (s: GameState, now: number) => {
+  const w = waterAt(s, now).amount;
+  const coins = s.coins + s.plots.reduce((n, p, i) => n + (p && tileStatus(s, i, now).kind === 'ready' ? PLANTS[p.plant].sellPrice : 0), 0);
+  return HOUR_CROPS.some((id) => seedUnlocked(s, id) && PLANTS[id].waterCost <= w && (s.seeds[id] > 0 || coins >= PLANTS[id].seedPrice));
+};
 
 function longestTimer(s: GameState, now: number): number {
   const ts = [0];
@@ -307,7 +331,8 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
   let t = 0, vi = 0, here = true, deepened = false, visitBad = 0;
   const r: Run = { badS1: 0, dryS1: 0, badLater: 0, firstBad: null, firstDry: null, badDay: 0, deadAwayH: 0, visits: 1, endsBad: 0, laterEndsBad: 0,
     endsNoPromise: 0, maxVisitBad: 0, hour1: {}, day1: {}, bloomAt: null, bloomGone: null, hiveStart: null, hiveDone: null, water1At: null,
-    well2At: null, waterAtGift: null, s1Promise: 0, s1EndAt: 0, income: 0, maxCoinsDry: 0 };
+    well2At: null, waterAtGift: null, s1Promise: 0, s1EndAt: 0, income: 0, maxCoinsDry: 0,
+    natTimer: null, natAt: null, fitGift: null, fitVisits: 0, laterVisits: 0, coinsAtGift: null, longInS1: false, hiveInS1: false };
   const advance = (to: number) => {
     const wd = wellUpgradeDoneAt(s);
     if (lever.well2 && !deepened && wd !== null && s.well.level === 0 && wd <= to) {
@@ -331,7 +356,7 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
     s = settle(s, t);
     if (r.bloomAt === null && s.hive.unlocked) r.bloomAt = t;
     if (r.bloomAt !== null && r.bloomGone === null && bloomOnPlot(s, t) < 0) r.bloomGone = t;
-    if (r.waterAtGift === null && s.harvested.pumpkin > 0) r.waterAtGift = waterAt(s, t).amount;
+    if (r.waterAtGift === null && s.harvested.pumpkin > 0) { r.waterAtGift = waterAt(s, t).amount; r.coinsAtGift = s.coins; r.fitGift = longFits(s, t); }
     if (r.hiveDone === null && s.hive.built) r.hiveDone = t;
     if (r.water1At === null && hasResearched(s, 'water1')) r.water1At = t;
     if (r.well2At === null && s.well.level >= 1) r.well2At = t;
@@ -352,7 +377,8 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
       const a = act(pol, bpol, s, t, keepBloom, !!lever.well2);
       if (a) {
         s = a.s;
-        if (a.what === 'hive') r.hiveStart = t;
+        if (a.what === 'hive') { r.hiveStart = t; if (vi === 0) r.hiveInS1 = true; }
+        if (vi === 0 && a.what.startsWith('plant ') && PLANTS[a.what.slice(6) as PlantId].growMs >= HOUR) r.longInS1 = true;
         if (a.what.startsWith('harvest ')) {
           r.income += Math.max(0, s.coins - before.coins);
           if (s.hive.queue.length > before.hive.queue.length) r.income += 5 * (PLANTS[s.hive.queue[s.hive.queue.length - 1]].honey ?? 0);
@@ -365,6 +391,8 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
         advance(t + THINK);
         continue;
       }
+      // Restated T4: the first moment after the tutorial that the player has nothing to do and nothing within 2 min.
+      if (vi === 0 && r.natAt === null && tutorialDone(s) && nextEvent(s, t, false) - t > LINGER) { r.natAt = t; r.natTimer = longestTimer(s, t); }
       if (t < SESSION) { advance(Math.min(nextEvent(s, t), SESSION)); continue; }
       const wantsUntil = vi > 0 ? visits[vi] + VISIT_MIN : 0;
       if (t < wantsUntil) { advance(Math.min(nextEvent(s, t), wantsUntil)); continue; }
@@ -384,7 +412,7 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
       const nextVisit = visits[vi + 1] ?? DAY;
       const to = Math.min(nextEvent(s, t), nextVisit, DAY);
       advance(to);
-      if (t >= nextVisit && nextVisit < DAY) { vi++; here = true; r.visits++; }
+      if (t >= nextVisit && nextVisit < DAY) { vi++; here = true; r.visits++; r.laterVisits++; if (longFits(s, t)) r.fitVisits++; else if (process.env.WHY) console.log('nofit', lever.id, prof.id, pol, bpol, mmss(t), 'water', waterAt(s, t).amount, 'coins', s.coins, 'free', freePlots(s).length); }
     }
   }
   return r;
@@ -479,8 +507,46 @@ function score(lever: Lever, detail: boolean) {
   }
 }
 
+/**
+ * Option E's run (§1.7's restated targets): T1–T3 for the long-crop policies (the tapper reported), T4 at the natural end,
+ * T5, T9, Water 1, and coins (the onion and the Hive in session 1).
+ */
+function scoreE(lever: Lever) {
+  const g30 = grid(lever, 30 * MIN), g60 = grid(lever, 60 * MIN);
+  const L = (g: Cell[]) => g.filter((c) => c.pol !== 'quick'), Q = (g: Cell[]) => g.filter((c) => c.pol === 'quick');
+  const t1 = [L(g30), L(g60)].map((g) => [Math.max(...allMed(g, (r) => r.badS1)), worst(g, (r) => r.badS1)]);
+  const T1 = t1.every(([a, b]) => a === 0 && b <= 2 * MIN);
+  const t2 = [Math.max(...allMed(L(g30), (r) => r.endsNoPromise)), worst(L(g30), (r) => r.endsBad)];
+  const t3 = Math.max(...allMed(L(g30), (r) => r.maxVisitBad));
+  const nat = allMed(L(g30), (r) => r.natTimer ?? 0), natAt = median(allMed(L(g30), (r) => fin(r.natAt)));
+  const natOk = nat.filter((x) => x >= 20 * MIN).length;
+  const dryShare = allMed(g60, (r) => r.dryS1).filter((x) => x > 0).length / g60.length;
+  const firstDry = median(allMed(g60, (r) => fin(r.firstDry)));
+  const fitGift = g30.flatMap((c) => c.runs).filter((r) => r.fitGift).length, runs = g30.flatMap((c) => c.runs);
+  const fitV = runs.reduce((n, r) => n + r.fitVisits, 0), allV = runs.reduce((n, r) => n + r.laterVisits, 0);
+  const fitVByProf = PROFILES.map((p) => { const rs = g30.filter((c) => c.prof === p).flatMap((c) => c.runs); return `${p.id} ${rs.reduce((n, r) => n + r.fitVisits, 0)}/${rs.reduce((n, r) => n + r.laterVisits, 0)}`; });
+  const w1 = PROFILES.map((p) => median(g30.filter((c) => c.prof === p).map((c) => c.med((r) => fin(r.water1At)))));
+  const longS1 = L(g30).flatMap((c) => c.runs).filter((r) => r.longInS1).length, hiveS1 = L(g30).flatMap((c) => c.runs).filter((r) => r.hiveInS1).length;
+  const both = L(g30).flatMap((c) => c.runs).filter((r) => r.longInS1 && r.hiveInS1).length, nL = L(g30).flatMap((c) => c.runs).length;
+  const hiveFirstStart = median(g30.filter((c) => c.b === 'hiveFirst' && c.pol !== 'quick').map((c) => c.med((r) => fin(r.hiveStart))));
+  const pct = (x: number) => Math.round(x / MIN);
+  console.log(`\n=== ${lever.id}: ${lever.name}`);
+  console.log(`  T1 long-crop: 30m ${pct(t1[0][0])}/${pct(t1[0][1])} · 60m ${pct(t1[1][0])}/${pct(t1[1][1])} → ${yes(T1)} · tapper 30/60m ${pct(Math.max(...allMed(Q(g30), (r) => r.badS1)))}/${pct(Math.max(...allMed(Q(g60), (r) => r.badS1)))} min, active visits ending dry+idle ${median(Q(g30).filter((c) => c.prof.id === 'active').map((c) => c.med((r) => r.endsBad)))}/16`);
+  console.log(`  T2 long-crop: visits ending no promise (worst pair median) ${t2[0]}, dry+idle (worst seed) ${t2[1]} → ${yes(t2[0] === 0 && t2[1] === 0)} · T3 worst later visit ${pct(t3)} min → ${yes(t3 <= 2 * MIN)}`);
+  console.log(`  T4 natural end (long-crop, median ${mmss(orNull(natAt))}): longest timer median ${pct(median(nat))} min; pairs ≥ 20 min ${natOk}/${nat.length} → ${yes(natOk > nat.length / 2)}`);
+  console.log(`  T5 60m: pairs that run dry ${Math.round(dryShare * 100)}%, first dry ${mmss(orNull(firstDry))} → ${yes(dryShare > 0.5)} (the session still ends on water)`);
+  console.log(`  T9 a ≥ 1 h crop fits: at the tutorial's end ${fitGift}/${runs.length} runs · at later visits ${fitV}/${allV} (${fitVByProf.join(', ')}) → ${yes(fitGift === runs.length && fitV === allV)}`);
+  console.log(`  T7 Water 1 (median, active/regular/casual): ${w1.map((x) => clock(orNull(x))).join(' / ')}`);
+  console.log(`  Coins (long-crop runs): 🪙 at the tutorial's end ${median(runs.map((r) => r.coinsAtGift ?? NaN))}; ≥ 1 h crop planted in session 1 ${longS1}/${nL}, Hive started in session 1 ${hiveS1}/${nL}, both ${both}/${nL}; Hive start (hiveFirst) ${mmss(orNull(hiveFirstStart))}`);
+}
+
 const t0 = Date.now();
 const arg = process.argv[2];
+if (arg === 'E') {
+  for (const id of ['base', 'A-48', 'E-16/24', 'E-16/30', 'E-20/24', 'E-20/30', 'E-16/24+pick']) scoreE(LEVERS.find((l) => l.id === id)!);
+  console.log(`\n(${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+  process.exit(0);
+}
 if (arg === 'solved') {
   // Option B's solved-pick check: day-1 income per profile × crop policy for each builder.
   for (const id of ['B-8', 'B-10', 'B-8+48']) {
