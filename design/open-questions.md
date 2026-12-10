@@ -979,6 +979,11 @@ batch (Next session); pots stay instant until #37 is decided.
   trees 2,400–12,000 🪙, Soil 5 / Water 5 / Herbs 3 at 24,000 🪙) are `[PLACEHOLDER: until the balance run]`.
   Next: a simulator run to find the costs, including the variant that leaves Soil 5 coin-free to avoid the
   active player's week-1 research stall (+42%).
+  **Prices set (KC, 2026-12-10):** a flat **28,000 🪙** on each of Soil 5, Water 5 and Herbs 3, with trees at
+  2,400 / 6,000 / 10,000 / 12,000 🪙 `[PLACEHOLDER: until D29's research tree is built]`. KC accepts the active
+  player's week-1 research wait (about 36 h moves from days 5–7 to days 23–36; it's the coin limit arriving early,
+  for active players only). Rejected: Soil 5 coin-free (fails three other lines), rising study prices (fewer
+  switches). [Sim follow-up](sim/2026-12-09-midgame-coins.md).
 - **D81: the Meadow is one fenced meadow with C's lively feel (KC, 2026-12-10; #49, #120).** The artist's B
   (one grass field in the panel, picket fence, plants on soil mounds with name pills, no card boxes, a sunny
   clearing for test 2's hatch), borrowing C's liveliness (sky band, more flowers, fuller art) without C's scene
