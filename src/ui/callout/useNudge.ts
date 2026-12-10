@@ -6,7 +6,7 @@ import { usePulse } from './usePulse';
 export type Nudge = (target: Element, info: CalloutInfo, short?: Resource) => void;
 
 /** Replay the "not yet" shake and ring on the tapped thing (a DOM mark, so any element can take it). */
-function markNudged(target: Element) {
+export function markNudged(target: Element) {
   target.removeAttribute('data-nudged');
   void (target as HTMLElement).offsetWidth; // restart the CSS animation
   target.setAttribute('data-nudged', '');

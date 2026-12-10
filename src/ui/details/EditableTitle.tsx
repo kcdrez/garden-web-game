@@ -1,27 +1,37 @@
 import * as Popover from '@radix-ui/react-popover';
-import { useEffect, useRef } from 'react';
+import { RenameField } from '../common/RenameField';
+import { useRefocusAfter } from '../common/useRefocusAfter';
 
 type EditableTitleProps = {
   name: string;
-  /** The name is being changed (the field is on its own row below, #81): the ✏️ steps aside. */
+  /** The name is being changed: the field sits in its place (#58, D98). */
   editing: boolean;
   onEdit(): void;
-  /** Tags the ✏️ button for tests and tools. */
+  onRename(name: string): boolean;
+  onDone(): void;
+  /** Tags the name button for tests and tools. */
   role: string;
 };
 
-/** A popover title with a ✏️ pencil beside it (KC #27). While renaming, the title stays so you see what you're changing; after, focus returns to the ✏️. */
-export function EditableTitle({ name, editing, onEdit, role }: EditableTitleProps) {
-  const pencil = useRef<HTMLButtonElement>(null);
-  const wasEditing = useRef(false);
-  useEffect(() => {
-    if (wasEditing.current && !editing) pencil.current?.focus();
-    wasEditing.current = editing;
-  }, [editing]);
+/**
+ * A popover title you can rename (KC #27, #58): the name and its ✏️ are one button; tapping it turns the name
+ * into the field in the same spot. After, focus returns to the name. The dialog's own name stays the name alone.
+ */
+export function EditableTitle({ name, editing, onEdit, onRename, onDone, role }: EditableTitleProps) {
+  const button = useRefocusAfter<HTMLButtonElement>(editing);
+  if (editing) {
+    return (
+      <div className="details-title-row">
+        <RenameField initial={name} label="Their name" onSave={onRename} onDone={onDone} role={role} />
+      </div>
+    );
+  }
   return (
     <div className="details-title-row">
-      <Popover.Title className="details-title" tabIndex={-1}>{name}</Popover.Title>
-      {!editing && <button ref={pencil} className="details-rename" data-action={role} aria-label={`Rename ${name}`} onClick={onEdit}>✏️</button>}
+      <button ref={button} className="details-rename" data-action={role} aria-label={`Rename ${name}`} onClick={onEdit}>
+        <Popover.Title asChild><span className="details-title" tabIndex={-1}>{name}</span></Popover.Title>
+        <span className="details-pencil" aria-hidden="true">✏️</span>
+      </button>
     </div>
   );
 }

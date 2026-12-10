@@ -40,6 +40,11 @@ function returnFocusIfLost(e: Event) {
   if (active && active !== document.body) e.preventDefault();
 }
 
+/** Esc while renaming only cancels the rename (#58); the next Esc closes the popover. */
+function keepOpenWhileRenaming(e: KeyboardEvent) {
+  if (document.activeElement?.closest('.rename-field')) e.preventDefault();
+}
+
 /**
  * A tile's details, beside the tile (layout pass L3). Non-modal: tapping another tile closes this
  * one and opens that one in the same tap. Esc or ✕ closes it and focus returns to the tile.
@@ -53,7 +58,7 @@ export function DetailsPopover({ open, onOpenChange, trigger, side = 'right', un
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Content className="details-pop" {...placement}
-          collisionPadding={8} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost}>
+          collisionPadding={8} onOpenAutoFocus={focusTitle} onCloseAutoFocus={returnFocusIfLost} onEscapeKeyDown={keepOpenWhileRenaming}>
           {children}
           <DetailsPointer />
         </Popover.Content>

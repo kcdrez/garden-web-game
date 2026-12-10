@@ -35,10 +35,33 @@ header.top {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-4) var(--space-7); flex-wrap: wrap;
   padding: var(--space-5) var(--space-7); background: var(--color-surface); border-bottom: var(--outline);
 }
-header.top h1 { white-space: nowrap; }
-/* The garden's name: tap to rename (it reads as the title, not a button, until hovered). */
-button.garden-name { font: inherit; border: none; background: none; box-shadow: none; padding: 0 var(--space-3); min-height: 44px; }
-/* A name you type (garden, friend; text field, #81): the input wants --field-name-w (a 24-character name);
+/* The garden's name: tap to rename in place (#58, D98). 760px+: a fixed slot, the same while renaming, so the
+   currencies never move; at rest it reads as the title, not a button, until hovered. */
+header.top h1 { white-space: nowrap; flex: none; width: var(--garden-name-w); height: 48px; display: flex; align-items: center; }
+button.garden-name {
+  font: inherit; border: none; background: none; box-shadow: none; padding: 0 var(--space-3); min-height: 44px; max-width: 100%;
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.garden-name-text { overflow: hidden; text-overflow: ellipsis; }
+/* A name edited in place (#58, D98): the field where the name was, a ✓ inside its right edge. */
+.rename-field { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; height: 100%; }
+.rename-field input {
+  width: 100%; height: 100%; min-width: 0; padding: 0 calc(44px + var(--space-1)) 0 var(--space-3); font: inherit; font-weight: 800;
+  color: var(--color-text); background: var(--color-surface); border: 2px solid var(--color-focus); box-shadow: 0 0 0 1px var(--color-focus);
+  border-radius: var(--radius-sm); outline: none;
+}
+button.rename-ok {
+  position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none;
+  display: flex; align-items: center; justify-content: center;
+}
+button.rename-ok:hover:not(:disabled) { background: none; }
+button.rename-ok::before {
+  content: '✓'; width: var(--field-ok); height: var(--field-ok); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair); font-size: var(--text-md); font-weight: 800;
+}
+header.top .rename-field input { font-size: var(--text-2xl); }
+header.top h1.editing .ic { display: none; }
+/* A name you type when keeping a plant (text field, #81): the input wants --field-name-w (a 24-character name);
    where it can't have that beside its button, the button wraps under it, on the right. */
 .name-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); row-gap: var(--space-4); }
 .name-field input {
@@ -47,10 +70,6 @@ button.garden-name { font: inherit; border: none; background: none; box-shadow: 
 }
 .name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; }
-.name-field button[data-action="cancel-name"] { min-height: var(--control-h); flex: none; }
-/* The garden's name in the bar keeps its field and Save side by side (the bar has room; it wraps the rest). */
-header.top .name-field { flex: none; flex-wrap: nowrap; }
-header.top .name-field input { flex: none; width: var(--field-name-w); }
 /* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
 .resources { display: flex; align-items: center; gap: var(--space-2); }
 button.res {
@@ -88,7 +107,20 @@ button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; 
 /* Phones: no words under the numbers (a tap shows them); four items across one row. */
 @media (max-width: 759px) {
   header.top { padding: var(--space-2) var(--space-3); gap: 0; }
-  header.top h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* The garden's name: a tag hanging from the bar's left ledge, mirroring the builder's (#58, D98). */
+  header.top h1 {
+    position: absolute; left: var(--space-4); top: 100%; width: auto; height: var(--builder-tag-h); max-width: var(--garden-tag-max-w);
+    font-size: var(--text-md); line-height: 1;
+  }
+  header.top h1.editing { width: var(--garden-tag-max-w); }
+  header.top button.garden-name {
+    position: relative; min-height: 0; height: 100%; padding: 0 var(--space-4) 0 var(--space-3); background: var(--color-surface);
+    border: var(--outline); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker);
+  }
+  header.top button.garden-name:hover:not(:disabled) { background: var(--color-surface); }
+  /* 44px to tap, reaching up into the bar, never down into the bed. */
+  header.top button.garden-name::after { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 44px; }
+  header.top .rename-field input { font-size: var(--text-md); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker); }
   .resources { width: 100%; justify-content: space-between; gap: 0; }
   button.res { padding: 0 var(--space-4); column-gap: var(--space-2); min-height: var(--control-h); }
   .res-num { font-size: var(--text-lg); }
@@ -614,14 +646,20 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .details-hero { width: var(--icon-hero); height: var(--icon-hero); flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
 .details-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; }
 .details-title:focus { outline: none; }
-.details-head-text { min-width: 0; }
-/* Renaming (#81): the field takes its own row across the head, under face, name and ✕. */
-.details-head.renaming { flex-wrap: wrap; row-gap: var(--space-4); }
-.details-head.renaming > .name-field { flex: 1 1 100%; order: 9; }
-/* The name and its ✏️ (KC #27). [Not in the style guide yet: the pencil uses the ✕'s 44px hit area, borderless.] */
-.details-title-row { display: flex; align-items: center; gap: var(--space-1); }
-button.details-rename { flex: none; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none; font-size: var(--icon-inline-min); }
+.details-head-text { min-width: 0; flex: 1 1 0; }
+/* The name and its ✏️ are one button (KC #27, #58), so the focus ring wraps both. Renaming, the field takes the
+   row in place: same height, and pulled left by its padding + border so the letters don't move (D98). */
+.details-title-row { display: flex; align-items: center; height: 44px; }
+button.details-rename {
+  display: flex; align-items: center; gap: var(--space-2); min-width: 0; height: 44px; padding: 0;
+  border: none; background: none; box-shadow: none; text-align: left;
+}
 button.details-rename:hover:not(:disabled) { background: none; }
+button.details-rename .details-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.details-pencil { flex: none; font-size: var(--icon-inline-min); line-height: 1; }
+.details-title-row .rename-field { margin-left: calc(-1 * (var(--space-3) + 2px)); }
+.details-title-row .rename-field input { font-family: var(--font-display); font-size: var(--text-xl); }
+.details-head.renaming .details-close { visibility: hidden; }
 .details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
 /* A kept plant's head (W1): the personality word in ink, and their note across the whole band under face and name. */
 .details-sub-word { color: var(--color-text); font-weight: 800; }
