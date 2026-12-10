@@ -106,7 +106,8 @@
   /* Builder chip (#44): phone tag sizes; the 760px+ block below has the chip's. */
   --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 16px; /* badge was 13px (#150); the word says free/busy */
   --builder-tag-h: 34px;    /* the phone tag hanging from the top bar */
-  --builder-tag-clear: 12px; /* extra scene padding on phones, so the tag hangs over grass */
+  --builder-tag-clear: 24px; /* extra scene padding on phones, so the hanging tags (builder, garden name) end above the bed and never cover a pip (D92, #58); was 12px */
+  --garden-tag-max-w: 55%;   /* phones: the garden name's tag hanging from the bar's left ledge (#58, D98) */
   /* The Meadow field (D81): phone and tablet; the 1200px block has desktop's. */
   --meadow-art: 64px;          /* a rooted plant's sprite slot; the art fills it */
   --meadow-mound-w: 78px;      /* soil mound under it (never wider than the spot − 8px) */
@@ -158,7 +159,8 @@
   --rail-w: 200px;     /* desktop place rail */
   --res-water-word-w: 88px; /* desktop: the water's word ("+12 in 29m 59s", the widest, is 86.6px) keeps one width (#72) */
   --field-name-w: 236px;    /* a name field wants this much: a typical 24-character name + padding + border (#81) */
-  --garden-name-w: 300px;   /* 760px+: the garden name's slot in the top bar, the same while renaming (#58 R1) */
+  --garden-name-w: 300px;   /* 760px+: the garden name's slot in the top bar, the same while renaming (#58 R1, D98) */
+  --field-ok: 32px;         /* the ✓ disc inside a rename field's right edge (44px hit area; D98) */
   --gap-tray-row: 14px;     /* between rows of seed packets: room for the 💛 mark's overhang (#137) */
 
   /* ---------- 3. Radius ---------- */

@@ -31,7 +31,7 @@
 > (#141, `--color-day`); **inline icons never below 20px** (#150, `--icon-inline*`, §5) with larger marks, packets and
 > "who rests" faces; the kept-plant tile's gift moves to a top-right corner mark (#138/#146 A, `--mark-corner*`); a 💛
 > keep mark on the packets of kinds that can stay (#137, `--mark-packet*`, `--gap-tray-row`); the seed card's note line
-> (`.ledger-note`: Regrow #148, keep #137). Rename in place (#58 R1, `--garden-name-w`) is **pending KC**.
+> (`.ledger-note`: Regrow #148, keep #137). **Rename in place** (#58 R1, KC D98): the name becomes the field where it is, ✓ inside the field, the popover's ✕ hidden while renaming, tapping away saves, Esc cancels; on phones the garden's name is a tag hanging from the bar's left ledge (`--garden-name-w`, `--garden-tag-max-w`, `--field-ok`; `--builder-tag-clear` 24).
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -164,7 +164,7 @@ checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.pn
 | day disc vs awake-soft (chosen half) / surface | 5.0 / 5.4 | 3 ✓ (UI shape) |
 | 💛 (`#FFCC4D`) on the rose keep disc; rose disc vs accent-soft / primary-soft / friend-soft packet (#137) | 4.0; 4.9 / 4.8 / 4.8 | 3 ✓ |
 | tile corner marks (#138): surface gift disc vs soil; rose ring vs surface; border track vs soil; filled petal vs soil | 6.7; 5.7; 4.5; 5.8 | 3 ✓ (UI shape) |
-| rename field focus edge (`--color-focus`) vs friend-soft / surface (#58 R1, pending) | 5.3 / 6.3 | 3 ✓ |
+| rename field focus edge (`--color-focus`) vs friend-soft / surface (#58, D98) | 5.3 / 6.3 | 3 ✓ |
 | Meadow sky, clouds, hill, dot flowers vs grass | 1.2–1.9 | **n/a: decoration only**; the fence's wood-dark edges vs sky 6.8 |
 | friend-soft name pill vs soil; friend line vs track | 5.7 / 3.8 | 3 ✓ (UI shape) |
 | text on grass (only inside tags; for the record) | 7.7 | — |
@@ -283,7 +283,8 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   Seeds panel; the old 84×92 desktop size is gone) · `--gap-tray` 10px, 6px at ≥1200px (5 packets across the panel) ·
   `--control-h` 48 (every control) · `--control-h-primary` 52 (primary buttons, currency items) · `--rail-w` 200 ·
   `--panel-w` 400 · `--pop-w` 360 · `--gap-tray-row` 14px (row gap between packet rows, room for the 💛 mark, #137) ·
-  `--garden-name-w` 300px (760px+: the top bar's name slot, the same at rest and while renaming; #58 R1, **pending KC**).
+  `--garden-name-w` 300px (760px+: the top bar's name slot, the same at rest and while renaming; #58, D98) ·
+  `--garden-tag-max-w` 55% (phones: the hanging garden-name tag) · `--field-ok` 32px (the ✓ disc inside a rename field).
 - **Meadow field (D81), phone / ≥1200px:** `--meadow-mound-w` 78 / 96 · `--meadow-mound-h` 18 / 20 · `--meadow-sky-h`
   56 / 68 · `--meadow-hill-h` 22 / 26 · `--meadow-clearing-h` 46 / 52 · `--meadow-stagger` 14 / 18 (§4 "Meadow field").
   `--mother-w/h` and `--icon-face` were retired on 2026-12-10 (the field is built).
@@ -343,6 +344,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; a kept plant putting down roots uses the **voice toast** variant (§4 "Voice");  `--dur-toast` 4s; error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
 | **Sheet** (phone) | paper, outline on top edge, radius-xl top, grabber, display title + ✕ 44; scrim; tab bar stays | | | focus to title on open, back to opener on close; Esc closes | |
 | **Panel** (Yard bottom half) | paper, outline top edge, radius-xl top; not a sheet (no scrim), part of the screen | | | | |
+| **Rename field** (#58, D98) | the name itself becomes the field in place (same spot, font and height; letters don't move): surface, 2px `--color-focus` edge + 1px focus shadow, `--radius-sm`, a ✓ (`--field-ok` primary disc, 44px hit) inside its right edge. While renaming a popover's ✕ hides. Saves: Enter / Done / ✓ / tap away; Esc cancels; empty on blur = old name back, on ✓ = nudge. Phones: the garden's name hangs as a tag from the top bar's left ledge (mirror of the builder tag, `--garden-tag-max-w`) and renames the same way. Spec: [batch 15](2026-12-10-batch15.md) §#58 | | | the field's own focus edge | |
 | **Dialog** | Only for irreversible *and* costly actions (Reset game). Centered paper card, outline, title, one sentence, Cancel (secondary) + action (danger). Never native `confirm()`. | | | focus trapped | |
 | **Progress bar** | 6px on plots, 8px in sheets, radius-pill; growth solid; seed head striped accent | | | | |
 | **Tab bar** | surface, ink top edge, 4 tabs 72h, sprite 24 + label 12; active = primary-soft + outline + primary-pressed label + `aria-current` | | | ring | locked tab: 🔒 replaces sprite |
@@ -395,7 +397,7 @@ sprite slot; a real sprite (and who they are) comes later without moving anythin
 Replaces the builder half of the old Slot chip row.
 - **Where:** 760px and up: in the top bar, right after the currencies (gap `--space-7`; wraps with the bar).
   Phone (<760px): a **tag hanging from the top bar's ledge** at the right (`right: var(--space-4)`), part of
-  the sticky bar. The scene gets `--builder-tag-clear` (12px) more top padding, so at rest the tag hangs over
+  the sticky bar. The scene gets `--builder-tag-clear` (24px since #58; was 12) more top padding, so at rest the tag hangs over
   grass and the bed's rim, never a tile.
 - **Anatomy, 760px+:** a button, min height `--control-h-primary` (52), padding 0 `--space-6` `--space-2`
   `--space-3`, gap `--space-4`, `--radius-sticker`, max width 260px (the title ellipsizes). Sprite slot
@@ -445,7 +447,7 @@ Replaces the builder half of the old Slot chip row.
   busy swap is instant (no transition) in both modes.
 - **Tokens** (to add to `src/theme.css` with the build; phone values first, the 760px+ block overrides):
   `--icon-builder` 24px / **40px** ≥760 · `--icon-builder-glyph` 20px / **32px** · `--icon-builder-badge` 16px (#150; was 13) /
-  **18px** · `--builder-tag-h` 34px · `--builder-tag-clear` 12px · `--dur-builder-tap` 1.2s · `--builder-taps` 4 ·
+  **18px** · `--builder-tag-h` 34px · `--builder-tag-clear` 24px (was 12; since #58 both hanging tags end above the bed's pips) · `--dur-builder-tap` 1.2s · `--builder-taps` 4 ·
   `--builder-tap-windup` 30deg · `--builder-tap-strike` −15deg (`-15deg`) · `--builder-tap-dip` 2px. Colours,
   borders, lift and focus reuse existing tokens. The exact CSS is in the [mockup page](mockups/builder-chip.html).
 - **Code shape (developer's call):** one small component in `src/ui/header/`, fed by the existing
@@ -902,8 +904,8 @@ Meadow → take line seeds → plant: 2 (the take picks her line; pending the ga
 **Pots (D52, D48):** pick a full herb = 2 (pot, Sell) · plant an empty pot = 1 with an herb picked, 2 without (the first tap picks and opens its details) · set a waiting pot down = 1 (＋) · make a pot = 2 on the Herbs tab, 3 elsewhere · move a pot = 3
 (pot, `🪴 Pick up pot`, ＋). Hidden one tap away: the ＋ corners while no pot waits (Herbs tab only), a pot's price.
 **Kept plants (D50):** keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`) · collect a gift = 2 · water = 2 ·
-put down roots = 2. Which kinds can be kept = 0 (the packet's 💛; #137). Rename = 2 + typing (name, ✓ or Done;
-#58 R1 pending). Hidden: the ripe gift's amount (on Collect, #138). The voice adds no taps and nothing to dismiss.
+put down roots = 2. Which kinds can be kept = 0 (the packet's 💛; #137). Rename = 2 + typing (name, then ✓ / Done / tap away;
+#58, D98); the garden on phones too (its hanging tag). Hidden: the ripe gift's amount (on Collect, #138). The voice adds no taps and nothing to dismiss.
 **Fruit (S1, D54):** each berry = 2 taps (pick, then the waiting tile again to water it), no dialog. Short of
 water: 1 tap opens the details that say why. Hidden one tap away: dig up and the drink's result line. Hidden one tap away: their lines (in their
 details), More info's numbers.

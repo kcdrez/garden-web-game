@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>#58 Rename in place, final (D98): ✓ inside the field, ✕ hidden while renaming, the phone's garden tag</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); font-weight: 700; }
+  h2 { font-family: var(--font-display); font-size: var(--text-lg); margin: 16px 0 6px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  button, input { font: inherit; color: inherit; }
+  .ic { font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 1; vertical-align: -0.18em; }
+
+  /* phone frame */
+  .phone { width: 390px; height: 560px; position: relative; overflow: hidden; border: 1px solid var(--color-border-strong); background: var(--color-grass); }
+  header.top { position: relative; z-index: 30; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-3); background: var(--color-surface); border-bottom: var(--outline); }
+  .res { display: flex; align-items: center; gap: 6px; font-size: var(--text-lg); font-weight: 800; padding: 0 8px; }
+  .res i { font-style: normal; font-size: var(--icon-res-glyph); }
+  .tag-hang { position: absolute; top: 100%; height: var(--builder-tag-h); display: flex; align-items: center; gap: var(--space-2); white-space: nowrap;
+    border: var(--outline); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker); background: var(--color-surface); padding: 0 var(--space-4) 0 var(--space-3); font-weight: 800; }
+  .builder { right: var(--space-4); background: var(--color-primary-soft); border-style: dashed; border-top: none; font-size: var(--text-sm); }
+  .gname { left: var(--space-4); max-width: var(--garden-tag-max-w); font-size: var(--text-md); overflow: hidden; }
+  .gname span.t { overflow: hidden; text-overflow: ellipsis; }
+  .gname.editing { padding: 0; width: var(--garden-tag-max-w); background: none; border: none; }
+  main { padding: calc(var(--pad-scene) + var(--builder-tag-clear)) var(--pad-scene) 0; }
+  .bed { padding: var(--pad-bed); background: var(--color-wood); border: var(--outline); border-radius: 20px 22px 20px 24px; box-shadow: var(--lift), inset 0 0 0 4px var(--color-wood-dark); }
+  .plots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; grid-auto-rows: 100px; }
+  .plot { position: relative; border-radius: var(--radius-sticker); border: var(--border-plot); background: var(--color-soil); box-shadow: var(--shadow-plot); display: flex; align-items: center; justify-content: center; font-size: 46px; }
+  .plot.ripe { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline); }
+  .pip { position: absolute; top: -9px; right: 4px; padding: 0 6px; font-size: var(--text-xs); line-height: 19px; font-weight: 800; border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-accent); }
+
+  /* The rename field, one pattern everywhere: field + ✓ inside its right edge */
+  .rename { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; height: 100%; }
+  .rename input { width: 100%; height: 100%; padding: 0 calc(var(--space-1) + 44px) 0 var(--space-3); font-weight: 800;
+    background: var(--color-surface); border: 2px solid var(--color-focus); box-shadow: 0 0 0 1px var(--color-focus); border-radius: var(--radius-sm); outline: none; color: var(--color-text); }
+  .rename .ok { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; padding: 0; border: none; background: none; display: flex; align-items: center; justify-content: center; }
+  .rename .ok::before { content: '✓'; width: var(--field-ok); height: var(--field-ok); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair); font-size: var(--text-md); font-weight: 800; }
+  .gname.editing .rename input { font-size: var(--text-md); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker); padding-left: var(--space-3); }
+
+  /* Details popover */
+  .pop { position: absolute; left: 8px; width: var(--pop-w); background: var(--color-surface); border: var(--outline); border-radius: 20px; box-shadow: var(--shadow-pop); overflow: hidden; }
+  .head { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-5) 10px 14px; background: var(--color-friend-soft); border-bottom: 1.5px solid var(--color-border); flex-wrap: wrap; row-gap: var(--space-2); }
+  .hero { width: var(--icon-hero); height: var(--icon-hero); flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
+  .head-text { min-width: 0; flex: 1 1 0; }
+  .title-row { display: flex; align-items: center; height: 44px; }
+  .title-btn { display: flex; align-items: center; gap: var(--space-2); height: 44px; padding: 0; border: none; background: none; min-width: 0; }
+  .title { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pencil { font-size: var(--icon-inline-min); }
+  .head .rename { margin-left: calc(-1 * (var(--space-3) + 2px)); }
+  .head .rename input { font-family: var(--font-display); font-size: var(--text-xl); }
+  .sub { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+  .sub b { color: var(--color-text); }
+  .close { flex: none; align-self: flex-start; margin-top: 10px; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: var(--outline); background: var(--color-surface); font-size: var(--text-lg); font-weight: 800; }
+  .close.hidden { visibility: hidden; }
+  .note-line { flex: 1 1 100%; margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+  .body { padding: var(--space-5) 14px 14px; }
+  .voice { margin: 0; padding: 8px 14px; border: 2px solid var(--color-friend); border-radius: var(--radius-voice); background: var(--color-surface); }
+  .kbd { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: #D1D3D9; display: flex; align-items: flex-end; justify-content: flex-end; padding: 10px; font-size: 13px; }
+  .kbd span { background: #2F6FEB; color: #fff; padding: 8px 14px; border-radius: 6px; }
+  .cap { font-size: var(--text-xs); color: var(--color-text-muted); margin: 4px 0 0; }
+
+  /* Desktop */
+  header.desk { display: flex; align-items: center; gap: var(--space-7); height: 78px; padding: 0 var(--space-7); background: var(--color-surface); border-bottom: var(--outline); width: 1400px; max-width: 100%; }
+  header.desk .slot { width: var(--garden-name-w); flex: none; display: flex; align-items: center; height: 48px; }
+  .garden-name { font-size: var(--text-2xl); font-weight: 800; border: none; background: none; padding: 0 var(--space-3); height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  header.desk .rename input { font-size: var(--text-2xl); }
+  .deskpop { position: relative; height: 260px; }
+  .deskpop .pop { left: 0; top: 0; }
+</style>
+</head>
+<body>
+<h2>Phone 390: the garden's name hangs from the bar (rest · renaming)</h2>
+<div class="cols">
+  <div class="phone" id="ph-rest">
+    <header class="top"><span class="res"><i>💧</i>76</span><span class="res"><i>🪙</i>104</span><span class="res"><i>🍯</i>15</span><span class="res"><i>📖</i>0</span>
+      <h1 style="margin:0"><button class="tag-hang gname" id="gtag" aria-label="Rename your garden, My Garden"><span class="ic" aria-hidden="true">🌼</span><span class="t">My Garden</span></button></h1>
+      <span class="tag-hang builder">👷 free</span></header>
+    <main><div class="bed"><div class="plots"><div class="plot ripe" id="pipTile"><span class="pip" id="pip">✓ Gift</span>🫜</div><div class="plot"></div><div class="plot"></div><div class="plot"></div></div></div></main>
+  </div>
+  <div class="phone" id="ph-edit">
+    <header class="top"><span class="res"><i>💧</i>76</span><span class="res"><i>🪙</i>104</span><span class="res"><i>🍯</i>15</span><span class="res"><i>📖</i>0</span>
+      <div class="tag-hang gname editing" id="gedit"><span class="rename"><input value="My Garden" aria-label="Garden name" enterkeyhint="done" /><button class="ok" aria-label="Save name"></button></span></div>
+      <span class="tag-hang builder">👷 free</span></header>
+    <main><div class="bed"><div class="plots"><div class="plot ripe"><span class="pip">✓ Gift</span>🫜</div><div class="plot"></div><div class="plot"></div><div class="plot"></div></div></div></main>
+    <div class="kbd"><span>done</span></div>
+  </div>
+</div>
+
+<h2>Phone 390: a plant's name in its details (rest · renaming: ✓ inside the field, ✕ hidden)</h2>
+<div class="cols">
+  <div class="phone" id="pp-rest" style="height:420px">
+    <div class="pop" style="top:20px"><div class="head"><span class="hero">🫜</span>
+      <div class="head-text"><div class="title-row"><button class="title-btn" aria-label="Rename Button"><span class="title">Button</span><span class="pencil" aria-hidden="true">✏️</span></button></div><p class="sub"><b>Generous</b> radish</p></div>
+      <button class="close" aria-label="Close">✕</button><p class="note-line">Loves to share · gifts a mix of <span class="ic">🪙</span> <span class="ic">🍯</span> <span class="ic">📖</span></p></div>
+      <div class="body"><p class="voice">“Look how tall I’ve grown.”</p></div></div>
+  </div>
+  <div class="phone" id="pp-edit" style="height:420px">
+    <div class="pop" style="top:20px"><div class="head"><span class="hero">🫜</span>
+      <div class="head-text"><div class="title-row"><span class="rename"><input value="Button" aria-label="Their name" enterkeyhint="done" /><button class="ok" aria-label="Save name"></button></span></div><p class="sub"><b>Generous</b> radish</p></div>
+      <button class="close hidden" aria-hidden="true" tabindex="-1">✕</button><p class="note-line">Loves to share · gifts a mix of <span class="ic">🪙</span> <span class="ic">🍯</span> <span class="ic">📖</span></p></div>
+      <div class="body"><p class="voice">“Look how tall I’ve grown.”</p></div></div>
+    <div class="kbd"><span>done</span></div>
+  </div>
+</div>
+
+<h2>Desktop 1440: the top bar (rest · renaming) and the details (renaming)</h2>
+<div id="desk">
+  <header class="desk" id="d-rest"><div class="slot"><button class="garden-name"><span class="ic">🌼</span> My Garden</button></div><span class="res"><i>💧</i>76 / 160</span><span class="res"><i>🪙</i>104</span><span class="res"><i>🍯</i>15</span><span class="res"><i>📖</i>0</span></header>
+  <div style="height:8px"></div>
+  <header class="desk" id="d-edit"><div class="slot"><span class="rename"><input value="My Garden" aria-label="Garden name" /><button class="ok" aria-label="Save name"></button></span></div><span class="res"><i>💧</i>76 / 160</span><span class="res"><i>🪙</i>104</span><span class="res"><i>🍯</i>15</span><span class="res"><i>📖</i>0</span></header>
+  <div style="height:16px"></div>
+  <div class="deskpop"><div class="pop" id="dp-edit"><div class="head"><span class="hero">🫜</span>
+    <div class="head-text"><div class="title-row"><span class="rename"><input value="Button" aria-label="Their name" /><button class="ok" aria-label="Save name"></button></span></div><p class="sub"><b>Generous</b> radish</p></div>
+    <button class="close hidden" aria-hidden="true" tabindex="-1">✕</button><p class="note-line">Loves to share · gifts a mix of <span class="ic">🪙</span> <span class="ic">🍯</span> <span class="ic">📖</span></p></div>
+    <div class="body"><p class="voice">“Look how tall I’ve grown.”</p></div></div></div>
+</div>
+</body>
+</html>
