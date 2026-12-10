@@ -732,3 +732,69 @@ it comes back small. Detail in #55.
   ready one; the pip shows whole.
 - **After the artist's lines:** #141 (sun disc), #138 + #146 (kept-plant tile), #137 (the keepable mark), #150 (inline
   icon floor and audit), #148 (if the artist adds a line). **After KC:** #145 (rename), #151 (speech), #55 (care).
+
+## Batch 16 (KC, 2026-12-10, on main 7262492: batch 15 merged; triaged by the PM below as #153–#162)
+
+KC, verbatim:
+
+> 1. Meadow: I used the jump to meadow mixed and the meadow plants are not all lining up correctly. I can't tell why exactly but the middle column has extra padding or something
+> 2. Helper toast too fast. Like when getting a meadow gift
+> 3. 'All 5 cups are taken. Pick one to rest so Fern can wake. Your pick sticks.' Cups? First time we talk about cups
+> 4. '😴Napping: the 🪣 Well is short, so the newest arrivals nap. They wake on their own when a cup frees. Nothing is lost.' Short well? Feels awkward wording. I don't think we used short to describe the well anywhere. Should find consistent naming
+> 5. Hive: 'Give Flowers' better than send? I don't love give either but it just doesn't feel right. I'm not sending them a letter. I'm not giving them a gift. idk
+> 6. All proper nouns need to be analyzed when it means something in the game. Not flagging any of these as must fix, flagging as needs decision or consideration on rule
+>    - Keep this radish
+>    - "Any harvest can go into the Almanac as 📖 notes, instead of selling it." Capitalize notes.
+>    - Wallet in nav bar coins, honey, notes
+>    - Water nav bar text: Each crop needs some. +5 in 1m 54s. (Do we use crop anywhere else?)
+>    - <plant name>'s radish
+>    - <plant name>'s seed
+>    - Plot?
+>    - "Room for one more plant" plant capitalized?
+>    - "Each plot is cleared like the 🪨 ones." Add "…rocky ones". Nearly every where else we have both icon and the name of the thing. Should probably do an audit on that specifically too and make a consistent decision one or the other
+>    - Send flowers.
+>    - Bees turn flowers into…
+>    - Meadow button, title is "The Meadow". None others have "The…"
+>    - "Generous radish"
+>    - "🔒Locked: Opens when your first 🌻 sunflower blooms." Sunflower?
+>    - "They keep giving gifts there while they're awake, and this plot frees up." Gifts? Awake?
+>    - "ACORN'S GIFT 🎁 Coins and honey" Honey?
+>    - Cancel, <name> keeps resting. Resting?
+> 7. 'Gift odds 🪙/🍯/📖: Generous 34/33/33 → 34/33/33 %' the percent is on a new line and is funny looking
+> 8. Meadow plant: awake/resting buttons also have the helper text? Seems weird to have the icon twice, can just be 'awake button: does this' 'resting button: does that'
+> 9. '💛 Can be kept when it's ready' should probably have the red around it for consistency
+> 10. Maybe only show the yellow heart when it gets unlocked? Its weird to see 'what does kept mean' to a new user until they get to that option
+
+PM triage (2026-12-10; checked in the code and in the browser on main with the copy sweep, my own Vite on another port,
+Chromium, 390×844 and 1440×900, the `Meadow (mixed)` preset). Buckets in [backlog.md](../backlog.md), D100–D103 and
+question #59 in [open-questions.md](../open-questions.md). **"Before?"** answers D88. **Copy sweep** marks overlap with
+the full copy sweep (b1bb992…5079df3, from the [copy rules](2026-12-10-copy-rules.md) "Full sweep"): build nothing from
+this batch on those files until the sweep is merged and checked.
+
+| # | KC # | Point | Before? (D88) | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|---|
+| 153 | 1 | Meadow (mixed): the middle column doesn't line up, "extra padding or something" | New. **Not a bug: it's on purpose**, and that's the problem | **Plainly: the artist set the middle column lower on purpose** (`--meadow-stagger`, 14px phone / 18px desktop, from C's lively feel, D81) so the rows wouldn't read as a table. It's done as extra top padding on the middle spot's button, so when that plant is selected its highlight box is 18px taller with empty space on top: exactly "extra padding". On a 3-column grid, one column 14–18px low reads as a layout mistake, not as liveliness; the field's life already comes from the fence, sky, flowers and plant colours. **Drop it** (D100): every spot starts at the same line, every highlight is the same height. The other way (make it read as intentional: a different small offset on every spot, highlight hugging the plant) is a look project for a feel the field already has; the artist can bring it back next session if the field feels like a table without it | look (layout) | developer (token and one CSS rule); artist updates the guide row | Now (easy win) |
+| 154 | 2 | A helper toast (e.g. a Meadow gift) goes too fast | **Related: #54** (batch 5, "the error … goes away too fast"). That fix covered callouts (6s / 9s) and error toasts (8s); **ordinary toasts were left at 4s** (`--dur-toast`) | **Agree, and it's the same complaint one level over.** A Meadow take is `+1 🎃 Pip's seed + 11 🍯 · tap an empty plot to plant`: a result plus an instruction, in 4s, on a phone where hover doesn't pause it. Rule (D101): an ordinary toast stays 6s; one that carries a hint after ` · ` stays 9s, like a callout with a subline. Hover/focus still pause; the next toast still replaces it. Not "stays until tapped": on a busy harvest the toasts would stack up as chores. Per D88, closes when the Meadow take toast is timed on screen (visible at 8s, gone by 10s) | timing | developer (the artist adds `--dur-toast-long` to the guide §6 row on spot-check) | Now (easy win) |
+| 155 | 3 | "Cups? First time we talk about cups" | New | **Agree.** "Cup" is in five strings (who rests instead, the napping note, three "next to wake" lines) but **the picture is water drops** (the `5 of 7 awake` line draws 💧 marks), and nothing ever says what a cup is. It's an internal metaphor that leaked. Goes to the glossary (#59) as vocabulary. PM lean for the artist: drop the metaphor and say the real thing, "the Well has water for 5 awake": `The Well has water for 5 awake. Pick one to rest so Fern can wake. Your pick sticks.` | copy (vocabulary) | artist, glossary #59 | Now (with #59) |
+| 156 | 4 | "Short well" is awkward and new | New | **Agree.** "Short" is our internal word for "not enough" (`shortNudge`, need lines); the player never hears it about the Well elsewhere. Same root as #155, same fix. PM lean: `Napping: the 🪣 Well has water for 5 awake, so the newest arrivals nap. They wake on their own when there's room. Nothing is lost.` | copy (vocabulary) | artist, glossary #59 | Now (with #59) |
+| 157 | 5 | Hive's `Send flowers`: not send, not give | **Yes: #132 → D85 (`Send it flowers` → `Send flowers`, built ad05345).** D85 only shortened the words to fit the rail; nobody questioned the verb. Second report, D88 applies | **KC's instinct is right, and the reason is the verb itself, not which verb.** Every other rail line names a state (`80/160`, `Pick a chapter`, `1 gift ready`, `Honey in 3m`); this one is a command for something you can't do from there (a flower reaches the Hive from its own harvest, `Hive` button). Give / send / bring all have the same flaw. PM lean for the glossary: the state, `Waiting for flowers` (the bees wait; the other state is `Honey in 3m`). After-screenshot of the rail to KC (D88) | copy (vocabulary) | artist, glossary #59 | Now (with #59) |
+| 158 | 6 | Proper nouns and the game's vocabulary: a rule, not fixes | Related: **#135 / #54** (case and punctuation rules, built 2aca752) and the **full copy sweep** (landing now). Those set *how* to write a word; nobody decided *which* words are names | **Agree it needs a rule, and here's my pushback on the start of it.** The clean line I'd hand the artist: **one of a kind in your garden is a name** (the Well, the Hive, the Almanac, the Meadow, your garden's and your plants' names); **things you have many of are ordinary words** (plot, pot, radish, sunflower, seed, gift, coins, honey, notes) and only get a capital at the start of a line. So I'd **not** capitalise `notes` (KC's first example): it would force `Coins` and `Honey` mid-sentence too, and every line that mentions money starts shouting. Same rule answers `Keep this radish`, `Pip's radish`, `Pip's seed`, `Plot`, `Room for one more plant`, `sunflower`, `Bees turn flowers…`, `Coins and honey`. States and stages (Awake, Napping, Resting; Friend, Grown, Rooted) need the artist's call: they're shown like labels (capitalised, with their emoji) but used mid-sentence as words (`keeps resting`, `while they're awake`); PM lean: ordinary words mid-sentence. `The Meadow` title (the only place with "The"): PM lean, `Meadow` like the rest. **Vocabulary:** cups / seats (#155), short / dry (#156), crop / plant / harvest (`Each crop needs some`: "crop" appears in a few lines, "plant" in most), gift, kept / keep / stay, send (#157). **Icon + name:** PM lean, not "always both" (a `−25 🪙` tag would double), but one rule by surface: **in a sentence, both** (`the 🪨 rocky ones`, `📖 notes`); **on counts, tags and chips, the icon alone** (`−25 🪙`, `🍯 ×16`). Artist proposes the rule as a glossary in the style guide with an audit (file → fix), KC decides (#59), then one developer batch applies it | copy (rule) | artist proposes, KC decides, then developer | Now (proposal); the batch after the sweep merges. **Copy sweep:** the wallet words (`Coins` / `Honey` / `Notes`), the water line (`Each crop needs some. 5 more come in 12m.`) and the all-caps box heads (`Acorn's gift`) were just changed by the sweep; the glossary starts from the swept text |
+| 159 | 7 | `Gift odds 🪙/🍯/📖: Generous 34/33/33 → 34/33/33 %`: the % wraps alone | New | **Agree, and there's a second fault in it:** the arrow shows the same numbers on both sides. The `→` was for watering's odds shift; care is hidden for test 2 (D95), so it now shows a change that isn't one. Rule (D102): `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖`, one pair never split across lines, no base → final while nothing shifts the odds. The personality is already in the kind line (`Generous radish`). When care rings (D97) come back, their spec says how a ring shows on this line | copy (layout) | developer | Now (easy win) |
+| 160 | 8 | The Awake / Resting switch, then a box that repeats the icon and word | Related: **D73** (KC #122: a rooted plant's state line always shows) and **D89** (the switch names the state) | **Agree it doubles up**, and KC's shape is better than ours: each half of the switch says what it does, the way the harvest buttons carry a subline (`Collect` / `+16 🍯`). PM lean for the artist: `☀️ Awake` / `1 💧/hr · gift grows` and `🌙 Resting` / `No water · gift waits`, and the state box goes for those two. **Napping keeps its line**: it has no half on the switch (it happens to you), so it's the one state that needs explaining. D73's promise (you can always see what a state means) still holds, now on the switch. Check at 390 that both halves fit with sublines | look (layout) | artist (one spec), then developer | Now |
+| 161 | 9 | The `💛 Can be kept when it's ready` note's heart should have the rose disc too | New (follow-up to #137, built 61be21e) | **Agree.** The packet's 💛 sits on a rose disc (`.keep-mark`), the note's 💛 is bare, so they read as two different marks. The note's 💛 sits on the same inline disc as the ☀️ and 🌙 in lines (`--mark-inline`), in the packet mark's rose (`--color-friend`). Existing tokens only (D103) | look | developer; artist spot-checks | Now (easy win) |
+| 162 | 10 | Only show the 💛 once keeping is open | New (follow-up to #137 / D94) | **Agree.** Before Soil 1 or Water 1, a new player meets a mark and a promise ("can be kept") for a verb they can't use and haven't heard of; that's telling before showing. The 💛 marks, the note and the screen-reader words appear once keeping is open (`friendsUnlocked`, the same check the Keep action uses). D94's point (show which kinds can stay) still holds from the moment it matters (D103) | teaching | developer | Now (easy win) |
+
+### Build list (developer, Now; after the copy sweep is merged; one commit, or one per item)
+- **#153 / D100:** `src/style.css:807`: remove the `button.meadow-spot:nth-child(3n+2)` padding rule; `src/theme.css`: remove
+  `--meadow-stagger` (both sizes). Check at 390 and 1440 on `Meadow (mixed)`: every spot's top on one line per row; a
+  selected middle spot's highlight is the same height as its neighbours'.
+- **#154 / D101:** `src/theme.css`: `--dur-toast: 6s`; new `--dur-toast-long: 9s` beside it. `src/ui/messageTimes.ts`:
+  `toastToken` gives an ok toast with a hint (text containing ` · `) `--dur-toast-long`; errors stay `--dur-toast-error`;
+  the gardener's toast keeps no timer. Unit test for the three cases. Time the Meadow take toast on screen (visible at 8s).
+- **#159 / D102:** `src/ui/friends/GiftDetailsView.tsx`: the odds line reads `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖` from
+  `d.percent`; each `34% 🪙` in a no-wrap span; no base → final and no petal shifts while care is off. Check at 390.
+- **#161, #162 / D103:** `src/ui/garden/SeedChip.tsx`, `recipe.ts`, `labels.ts:104`: show `KeepMark`, `KEEP_NOTE` and the
+  screen-reader `can be kept` only when `canBeKept(id) && friendsUnlocked(game)`. The note's 💛 on an inline rose disc
+  (`--mark-inline` size, `--color-friend`, like the ☀️ / 🌙 inline discs). Check on `After tutorial` (no 💛 anywhere) and
+  `Kept friend` (💛 on radish and pumpkin, disc in the note).
+- **After the artist:** #160 (switch sublines). **After KC decides #59:** #155, #156, #157, #158 in one batch.

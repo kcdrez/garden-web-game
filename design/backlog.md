@@ -7,12 +7,11 @@ Audited against git on 2026-12-10 (PM): every item below is open; everything bui
 ## Now
 Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
 - **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
-- **KC batch 15** (#136–#152, [feedback log](ui/2026-12-09-kc-feedback-l3.md)):
-  - Easy wins, developer: #143 `☀️ Awake | 🌙 Resting` and `Paused · Resting` ([D89](open-questions.md)) · #144 gift size in 🪙/🍯/📖, screenshot to KC ([D93](open-questions.md)) · #147 Well rail water only ([D90](open-questions.md)) · #149 Seeds rail drops `N left`, screenshot to KC ([D91](open-questions.md)) · #152 pips above a selected ring ([D92](open-questions.md)).
-  - Artist, then developer: #141 ☀️ on a disc like the 🌙 (no switch jump) · #138 + #146 kept-plant tile: name pill, gift pill and 🎁 chip fit inside the tile · #137 one mark for kinds that can stay ([D94](open-questions.md)) · #150 inline-icon size floor + audit (accessibility) · #148 what Regrow means, if and where the artist decides.
-  - Game designer: #139 / #140 / #142 / #144 care reopened, question [#55](open-questions.md) (one pass; KC decides whether test 2 ships it).
-  - Game designer, then simulator: #136 one plot ladder for all 11 plots, beside the Well, pots and Hive, question [#56](open-questions.md). Design lane, not blocking test 2.
-  - KC first: #145 rename ([#58](open-questions.md)) · #151 speech in the garden ([#57](open-questions.md)).
+- **KC batch 16** (#153–#162, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Build after the copy sweep merges (shared files):
+  - Easy wins, developer: #153 Meadow drops the middle-column stagger ([D100](open-questions.md)) · #154 toasts 6s, 9s with a hint ([D101](open-questions.md)) · #159 `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖` ([D102](open-questions.md)) · #161 + #162 💛 only once keeping opens, rose disc on the card's note ([D103](open-questions.md)).
+  - Artist, then developer: #160 Awake / Resting halves carry their own sublines; the state box stays for Napping only.
+  - Artist proposes, KC decides, then one developer batch: #158 the glossary (names, vocabulary, icon + name, with an audit), with #155 cups, #156 "short" Well, #157 the Hive's `Send flowers` (second report of D85). [#59](open-questions.md)
+- **KC batch 15** (#136–#152): built and merged, see Done. Still open from it: care rings (D97) wait on the simulator's revised run; speech in the garden (D96) is Next session.
 - **Ready for the developer** (specced or approved, not built):
   - #88 Hover tip says what, the callout says why not. Artist adds the one line to the guide. [Bug](bugs.md)
   - Tutorial follow-ups 2–6 (Flowers tab fade-in, gift pop plays once, Hive glow threshold 0.6, gift seed keeps its mark after dig-up, callout double full stop). Small. [Spot-check](ui/2026-12-10-tutorial.md)
@@ -83,10 +82,14 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - A disabled `Keep` on the ready popover of kinds that can't stay (#137): a dead button on every harvest. See D94. PM, KC can override.
 - `80/160 · 5/7 ☀️` on the Well's rail (#147): still the Meadow's news on the Well's entry. See D90. PM, KC can override.
 - Verbs on every rooted-plant state (#143): a plant's state isn't a command; only `Wake Bean now` stays a verb. See D89. PM, KC can override.
+- Keeping the Meadow's middle-column stagger and making it read as intentional (#153): a look project for a feel the field already has. See D100. PM, KC can override.
+- Toasts that stay until tapped (#154): they pile up as chores on a busy harvest. See D101. PM, KC can override.
+- Showing the 💛 keep mark before keeping opens (#162): a promise for a verb a new player can't use yet. See D103. PM, KC can override.
 - A better care number (#139): the care sim found none that isn't a solved pick; #55 asks what care is for instead. PM, KC can override.
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git.
+- ~~KC batch 15: #143 / D89 (c0941e6), #144 / D93 (a567460), #147 / D90 (b115cb0), #149 / D91 (d62be20), #152 / D92 (87f0e41), care hidden D95 (93d3498), #141 (6c23e90), #138 + #146 (91a766e), #148 (649e704), #137 / D94 (61be21e), #136 / D99 plot ladder (4d4aece), #150 (6bca899), #145 / D98 rename in place (7262492)~~ · ~~full copy sweep~~ (b1bb992, c74d36c, 3fdd348, 5079df3; merging)
 - ~~#56 Veggies label → kind tabs; spec batch #94, #101, #106 / #115, #99 / #114a~~ (2ac0dab) · ~~#38 mid-game coin runs, D80 prices~~ (ddf64a3, 7679210, ee4b39f)
 - ~~KC batch 13 easy wins #118, #119, #122, #124~~ (af1b254) · ~~Meadow tweaks D78, D79, D82~~ (40b3ac0) · ~~Meadow look D81~~ (9f20a18)
 - ~~KC batch 14: #131 / D84~~ (53229b9) · ~~#134 / D86~~ (f034d1d, glow fix 58921c8) · ~~#132 / D85~~ (ad05345) · ~~#130 / D87 dev presets~~ (8b3f0b2) · ~~#127 / D83~~ (bf6d799) · ~~#128~~ (0e23560) · ~~#133~~ (318b386) · ~~#135 / #54 case and punctuation~~ (2aca752)

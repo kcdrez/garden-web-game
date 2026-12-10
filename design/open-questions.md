@@ -6,6 +6,17 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**KC feedback batch 16 (2026-12-10, on 7262492): triaged as #153–#162, not yet committed** (end of
+`design/ui/2026-12-09-kc-feedback-l3.md`). Batch 15 is built and merged (6c23e90, 91a766e, 649e704, 61be21e, 4d4aece,
+6bca899, 7262492); the full copy sweep is landing (b1bb992…5079df3). New: D100 (Meadow drops the stagger), D101 (toasts
+6s, 9s with a hint), D102 (odds as `34% 🪙 · 33% 🍯 · 33% 📖`), D103 (💛 only once keeping opens, on the rose disc);
+question #59 (the glossary).
+- **Easy wins (developer, Now, after the copy sweep merges):** #153 / D100, #154 / D101, #159 / D102, #161 + #162 /
+  D103. Exact changes in the feedback log's build list.
+- **Artist (Now):** #160 the switch halves carry their own sublines (the state box stays for Napping only); #59 the
+  glossary and its audit (#155 cups, #156 short Well, #157 the Hive's line, #158 names, vocabulary, icon + name).
+- **For KC:** #59 once the artist proposes (the PM leans are in it; the one to weigh now: `notes` stays lower case).
+
 **KC feedback batch 15 (2026-12-10, on 58921c8): triaged as #136–#152, not yet committed** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). Batch 14 is built and spot-checked (53229b9, f034d1d, ad05345, 8b3f0b2,
 bf6d799, 0e23560, 318b386, 2aca752, 58921c8). New: D89 (switch says `Awake | Resting`), D90 (Well rail is water only),
@@ -1108,6 +1119,30 @@ batch (Next session); pots stay instant until #37 is decided.
   10m / 30m / 1h / 2h / 4h / 8h / 12h / 16h at 10 / 25 / 45 / 70 / 110 / 180 / 300 / 500 / 800 / 1,200 / 1,800 🪙.
   Accepted costs: plot 5 lands on the first return, not session 1; plots-first players get the Hive ~45 min later.
   [Sim](sim/2026-12-10-plot-ladder.md).
+- **D100: the Meadow drops the middle column's stagger (PM decision, KC can override, 2026-12-10; KC feedback #153,
+  amends D81's spec).** Every spot starts on the same line; `--meadow-stagger` and its padding rule go. KC read the
+  on-purpose offset (14 / 18px, from C's lively feel) as a layout bug, and because it was padding, a selected middle
+  plant's highlight was taller with empty space on top. Rejected: making it read as intentional (a different offset on
+  every spot and a highlight that hugs the plant: a look project for a feel the fence, flowers and sky already give);
+  a smaller offset (any one-column offset on a 3-column grid reads as misaligned). The artist may bring a staggered
+  field back next session if the field reads as a table without it.
+- **D101: a toast stays long enough to read: 6s, 9s with a hint (PM decision, KC can override, 2026-12-10; KC feedback
+  #154, follows #54).** An ordinary toast stays `--dur-toast` 6s (was 4s); one that carries a hint after ` · ` (`+1 🎃
+  Pip's seed + 11 🍯 · tap an empty plot to plant`) stays `--dur-toast-long` 9s, like a callout with a subline. Errors
+  stay 8s; hover and focus still pause; the next toast still replaces it. Rejected: toasts that stay until tapped (they
+  pile up as chores on a busy harvest); a time per message (a table nobody keeps up). #54 had fixed callouts and error
+  toasts only.
+- **D102: More info's odds read `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖` (PM decision, KC can override, 2026-12-10; KC
+  feedback #159).** One percentage per currency, each pair kept on one line; no base → final while nothing shifts the
+  odds (care is hidden, D95, so the arrow showed the same numbers twice). The personality stays in the kind line. When
+  care rings (D97) come back, their spec says how a ring shows here. Rejected: keeping `Generous 34/33/33 → …` (the
+  slashes need a legend and the arrow promised a change that wasn't there).
+- **D103: the 💛 keep mark shows only once keeping is open, and the seed card's 💛 sits on the rose disc (PM decision,
+  KC can override, 2026-12-10; KC feedback #161, #162, amends D94).** The packet marks, the `💛 Can be kept when it's
+  ready` note and the screen-reader words appear once Soil 1 or Water 1 opens keeping (`friendsUnlocked`); before that a
+  new player would meet a promise for a verb they can't use. The note's 💛 uses the inline disc (`--mark-inline`) in the
+  packet mark's rose. Rejected: always showing it (KC: "weird to see 'what does kept mean' to a new user"); a "coming
+  later" line (more words for a thing you can't do yet).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1558,11 +1593,25 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     cover, which removes D51's main objection there. **PM lean:** next session, a thin B **in the Meadow first**: one
     greeting per visit, one bubble at a time, fades on its own; the bed later, if the Meadow version earns it. KC: yes,
     no, or the bed too?
-58. **Answered by KC (2026-12-10), now with the artist:** "it just jumps the ui a lot and feels disconnected. i press the pencil and something else shows up, not near my cursor or eye at all. i know this is a tricky thing to get right, ive never really seen it done well so im not sure. maybe a pop up dialog but thats intrusive but solves the issue but creates another". **Rename: which part feels clunky? (KC, 2026-12-10, feedback #145), KC, then artist.** KC: "Edit plant name ui
+58. **Decided: D98 (rename edits in place).** **Answered by KC (2026-12-10), now with the artist:** "it just jumps the ui a lot and feels disconnected. i press the pencil and something else shows up, not near my cursor or eye at all. i know this is a tricky thing to get right, ive never really seen it done well so im not sure. maybe a pop up dialog but thats intrusive but solves the issue but creates another". **Rename: which part feels clunky? (KC, 2026-12-10, feedback #145), KC, then artist.** KC: "Edit plant name ui
     feels clunky. Just me?" Rename has been touched three times (#27 pencil, #81 field width, #124 Cancel), each built,
     never looked at as a whole. Seen on 58921c8: on a phone the ✏️ adds a full-width field under the name (which still
     shows), then a Save + Cancel row, pushing the popover down ~150px; on desktop the ✏️'s focus ring sits on the name's
     last letter. **Ask KC (D88):** (a) the name shown twice, (b) everything jumping down, (c) two big buttons for a
     one-word edit, or something else? PM lean for the artist after: edit in place (the title becomes the field, same
     size, small ✓ / ✕), nothing moves; the same for the garden's name.
-
+59. **The game's glossary: which words are names, which words we use, and icon + name (KC, 2026-12-10, feedback #158,
+    with #155, #156, #157), artist proposes, KC decides.** KC: "All proper nouns need to be analyzed when it means
+    something in the game. Not flagging any of these as must fix, flagging as needs decision or consideration on
+    rule." The case rules (#135, style guide §4a) and the full copy sweep say *how* to write a word, not *which* words
+    are names or which word we use for a thing. The artist writes a short glossary in the style guide and an audit
+    (file → fix) covering: (1) **capitals**: currencies, places, stages, states, plant kinds, personalities, the Well;
+    PM lean: one of a kind in your garden is a name (the Well, the Hive, the Almanac, the Meadow, your garden's and
+    plants' names), things you have many of are ordinary words (plot, pot, radish, seed, gift, coins, honey, notes),
+    so **not** `Notes` mid-sentence; states and stages mid-sentence the artist's call (PM lean: ordinary words), and
+    `The Meadow` title → `Meadow` like the other places; (2) **vocabulary**: cups / seats (#155, PM lean: no metaphor,
+    "the Well has water for 5 awake"), short / dry (#156, same fix), crop / plant / harvest, gift, keep / kept / stay,
+    the Hive's rail line (#157, second report of D85, PM lean: the state `Waiting for flowers`, not a verb); (3) **icon
+    + name**: PM lean, both in a sentence (`the 🪨 rocky ones`), the icon alone on counts, tags and chips (`−25 🪙`),
+    with an audit. Starts from the swept text (the copy sweep has just changed the wallet words, the water line and
+    the box heads). One developer batch after KC decides; the Hive line's after-screenshot goes to KC (D88).
