@@ -1,15 +1,14 @@
-import { CHAPTER_IDS } from '../../game/content';
 import { researchStatus } from '../../game/research';
 import { LinkedLine } from '../common/LinkedLine';
 import type { ViewProps } from '../viewProps';
-import { ChapterRow } from './ChapterRow';
-import { honeyHint } from './labels';
+import { AlmanacRow } from './AlmanacRow';
+import { almanacLines, honeyHint, lineView } from './labels';
 import { useGlowScroll } from './useGlowScroll';
 
 /**
- * The Almanac (research v2): one row per chapter with its level and the next level's unlock, cost
- * and time. The choice is which chapter to raise next; one at a time. What's being studied is on the
- * researcher chip (#67) and on its chapter's row.
+ * The Almanac (research v2): one row per chapter, or per knob for 🐝 Bees (D131), with its level and the next level's
+ * line, cost and time. The choice is which to raise next; one at a time. What's being studied is on the researcher
+ * chip (#67) and on its row.
  */
 export function ResearchTab({ s, now, ui, actions }: ViewProps) {
   const research = researchStatus(s, now);
@@ -18,10 +17,11 @@ export function ResearchTab({ s, now, ui, actions }: ViewProps) {
   return (
     <div ref={glowAt}>
       {hint && <p className="muted almanac-hint"><LinkedLine text={hint} actions={actions} /></p>}
-      {CHAPTER_IDS.map((ch) => {
-        const glow = ui.glow?.chapter === ch;
+      {almanacLines().map((line) => {
+        const view = lineView(s, line);
+        const glow = ui.glow?.chapter === view.chapter;
         // A new glow remounts the row, so its one-time animation plays again.
-        return <ChapterRow key={glow ? `${ch}-${ui.glow!.n}` : ch} s={s} chapter={ch} research={research} actions={actions} glow={glow} />;
+        return <AlmanacRow key={glow ? `${view.key}-${ui.glow!.n}` : view.key} s={s} view={view} research={research} actions={actions} glow={glow} />;
       })}
     </div>
   );

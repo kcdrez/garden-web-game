@@ -33,23 +33,23 @@ export interface HiveState {
 /** Flowers can go to the bees; they're the plants that make honey. */
 export const isFlower = (id: PlantId) => PLANTS[id].honey !== undefined;
 
-/** 🐝 Busy wings: the share of each flower's hive time left at the level learned (1 before level 1). */
-const busyWingsFactor = (s: GameState): number => {
-  const level = knobLevel(s, 'busyWings');
-  return level ? 1 - BEE_KNOB_LEVELS[level - 1].busyWings / 100 : 1;
-};
+/** 🐝 Busy wings: the share of each flower's hive time left at this level (1 at level 0). */
+const busyWingsFactor = (level: number): number => (level ? 1 - BEE_KNOB_LEVELS[level - 1].busyWings / 100 : 1);
 
-/** 🐝 Rich comb: how many times the honey a flower makes at the level learned (1 before level 1). */
-const richCombFactor = (s: GameState): number => {
-  const level = knobLevel(s, 'richComb');
-  return level ? 1 + BEE_KNOB_LEVELS[level - 1].richComb! / 100 : 1;
-};
+/** 🐝 Rich comb: how many times the honey a flower makes at this level (1 at level 0). */
+const richCombFactor = (level: number): number => (level ? 1 + BEE_KNOB_LEVELS[level - 1].richComb! / 100 : 1);
+
+/** Time the bees take on one of this flower at a Busy wings level. */
+export const hiveMsAt = (id: PlantId, busyWings: number) => Math.round((PLANTS[id].hiveMs ?? 0) * busyWingsFactor(busyWings));
 
 /** Time the bees take on one of this flower, after research. */
-export const hiveMsFor = (s: GameState, id: PlantId) => Math.round((PLANTS[id].hiveMs ?? 0) * busyWingsFactor(s));
+export const hiveMsFor = (s: GameState, id: PlantId) => hiveMsAt(id, knobLevel(s, 'busyWings'));
+
+/** Honey a flower given with `honey` makes at a Rich comb level. Keeps its fraction (B2). */
+export const richCombHoney = (honey: number, richComb: number): number => honey * richCombFactor(richComb);
 
 /** Honey the bees make from a flower given with `honey` (mint's extra counted), after Rich comb. Keeps its fraction (B2). */
-export const honeyMade = (s: GameState, honey: number): number => honey * richCombFactor(s);
+export const honeyMade = (s: GameState, honey: number): number => richCombHoney(honey, knobLevel(s, 'richComb'));
 
 /** Honey the queued flower at `k` will make, after research (shown whole, D130). */
 export const queuedHoney = (s: GameState, k: number): number =>

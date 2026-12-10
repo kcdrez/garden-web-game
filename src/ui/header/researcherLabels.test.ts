@@ -14,4 +14,9 @@ describe('the researcher chip words (#67)', () => {
       title: 'Studying 🌱 Soil 2', sub: '9m 59s left', short: '9m', label: 'Studying Soil 2, 9 minutes 59 seconds left.',
     });
   });
+
+  it('names a 🐝 Bees knob level by its knob (D131)', () => {
+    const words = researcherWords({ id: 'busyWings3', remainingMs: 60_000, progress: 0.5 });
+    expect([words.title, words.label]).toEqual(['Studying 🐝 Busy wings 3', 'Studying Busy wings 3, 1 minute left.']);
+  });
 });

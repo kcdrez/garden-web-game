@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { RESEARCH, type ResearchId } from '../../game/content';
 import { researchStatus } from '../../game/research';
 import { newGame, type GameState } from '../../game/state';
-import { T0 } from '../../game/testing';
+import { T0, withKnob } from '../../game/testing';
 import { plainText } from '../common/links';
-import { hiveBuiltText, honeyHint, nextLevelText, studyShortWords } from './labels';
+import { almanacLines, canStudy, hiveBuiltText, honeyHint, lineView, nextLevelText, studyShortWords } from './labels';
 
 const fresh = newGame(T0);
 const withPurse = (honey: number, notes: number): GameState => ({ ...fresh, honey, notes });
@@ -68,5 +68,38 @@ describe('the built Hive’s line (#107)', () => {
     const seen = { ...fresh, seedsSeen: [...fresh.seedsSeen, 'sunflower' as const] };
     expect(hiveBuiltText(seen).link).toEqual({ to: 'kind', kind: 'flower' });
     expect(plainText(hiveBuiltText(seen))).toBe('Bees turn flowers into 🍯 Honey: when you harvest one, choose Hive.');
+  });
+});
+
+describe('the Almanac’s two 🐝 Bees rows (D131)', () => {
+  const knob = (s: GameState, k: 'busyWings' | 'richComb') => lineView(s, { kind: 'knob', knob: k });
+
+  it('Busy wings and Rich comb take the Bees chapter’s place, then Soil, Water, Herbs', () => {
+    expect(almanacLines().map((l) => (l.kind === 'knob' ? l.knob : l.chapter))).toEqual(['busyWings', 'richComb', 'soil', 'water', 'herbs']);
+    expect(knob(fresh, 'busyWings')).toMatchObject({ name: 'Busy wings', emoji: '🐝', level: 0, next: 'busyWings1' });
+  });
+
+  it('Busy wings’ result line names the sunflower’s hive time, then the study time', () => {
+    expect(knob(fresh, 'busyWings').nextText).toBe('🌻 Sunflower in the Hive: 1m → 48s · 15m');
+    expect(knob(withKnob(fresh, 'busyWings', 1), 'busyWings').nextText).toBe('🌻 Sunflower in the Hive: 48s → 46s · 22m');
+    expect(knob(withKnob(fresh, 'busyWings', 14), 'busyWings').nextText).toBe('🌻 Sunflower in the Hive: 25s → 24s · 36h');
+  });
+
+  it('Rich comb’s result line names the sunflower’s honey; fractions to two places, "on average" (O1)', () => {
+    expect(knob(fresh, 'richComb').nextText).toBe('🌻 Sunflower makes 2 → 3 🍯 · 15m');
+    expect(knob(withKnob(fresh, 'richComb', 1), 'richComb').nextText).toBe('🌻 Sunflower makes 3 → 3.04 🍯 on average · 22m');
+    expect(knob(withKnob(fresh, 'richComb', 13), 'richComb').nextText).toBe('🌻 Sunflower makes 3.48 → 3.5 🍯 on average · 31h 19m');
+  });
+
+  it('a knob at its max says All learned, with no next level', () => {
+    expect(knob(withKnob(fresh, 'busyWings', 15), 'busyWings')).toMatchObject({ level: 15, next: undefined, doneText: 'All learned' });
+    expect(knob(withKnob(fresh, 'richComb', 14), 'richComb')).toMatchObject({ level: 14, next: undefined, doneText: 'All learned' });
+  });
+
+  it('a knob row’s study button is off while anything is being studied, and when short', () => {
+    const rich = withPurse(1000, 0);
+    expect(canStudy(rich, RESEARCH.richComb1, 'available', false)).toBe(true);
+    expect(canStudy(rich, RESEARCH.richComb1, 'available', true)).toBe(false);
+    expect(canStudy(withPurse(9.5, 0), RESEARCH.richComb1, 'available', false)).toBe(false);
   });
 });

@@ -1,10 +1,11 @@
 // The derived words and checks the place panels show (Almanac chapters, the Hive).
 
 import {
-  CHAPTERS_WITH_MORE_LATER, HIVE, PLANTS, RESEARCH, RESEARCH_IDS,
-  type ChapterId, type ResearchDef, type ResearchId,
+  CHAPTER_IDS, CHAPTERS, CHAPTERS_WITH_MORE_LATER, HIVE, KNOB_IDS, KNOBS, PLANTS, RESEARCH, RESEARCH_IDS,
+  type ChapterId, type KnobId, type PlantId, type ResearchDef, type ResearchId,
 } from '../../game/content';
-import { hasResearched, type ResearchItemStatus, type ResearchView } from '../../game/research';
+import { hiveMsAt, richCombHoney } from '../../game/hive';
+import { hasResearched, knobLevel, type ResearchItemStatus, type ResearchView } from '../../game/research';
 import type { GameState } from '../../game/state';
 import { linkIfThere, withPlaceLink, type LinkedText } from '../common/links';
 import { formatDuration } from '../format';
@@ -15,6 +16,64 @@ export function chapterProgress(s: GameState, chapter: ChapterId) {
   const done = levels.filter((id) => hasResearched(s, id));
   const learned = done.map((id) => RESEARCH[id].unlocks).join(' · ');
   return { level: done.length, learned, next: levels.find((id) => !hasResearched(s, id)) };
+}
+
+/** One Almanac row: a chapter, or one knob of a chapter that has knobs (🐝 Bees: Busy wings, Rich comb; D131). */
+export type AlmanacLine = { kind: 'chapter'; chapter: ChapterId } | { kind: 'knob'; knob: KnobId };
+
+/** The Almanac's rows in chapter order; a chapter with knobs is one row per knob (Busy wings, Rich comb, Soil, …). */
+export const almanacLines = (): AlmanacLine[] => CHAPTER_IDS.flatMap((chapter): AlmanacLine[] => {
+  const knobs = KNOB_IDS.filter((knob) => KNOBS[knob].chapter === chapter);
+  return knobs.length ? knobs.map((knob) => ({ kind: 'knob', knob })) : [{ kind: 'chapter', chapter }];
+});
+
+/** What a row shows: its name and level, what it has taught (tooltip), the next level and its line, or its done note. */
+export interface LineView {
+  key: string; chapter: ChapterId; name: string; emoji: string; level: number;
+  learned: string; next: ResearchId | undefined; nextText: string; doneText: string;
+}
+
+/** A chapter's row: `Next: 🌽 Corn · 1h` (#109). */
+function chapterView(s: GameState, chapter: ChapterId): LineView {
+  const { level, learned, next } = chapterProgress(s, chapter);
+  const nextText = next ? nextLevelText(RESEARCH[next]) : '';
+  return { key: chapter, chapter, ...CHAPTERS[chapter], level, learned, next, nextText, doneText: chapterDoneText(chapter) };
+}
+
+/** A knob's row: its level and the next level's result line (D131); `All learned` at its max. */
+function knobView(s: GameState, knob: KnobId): LineView {
+  const level = knobLevel(s, knob);
+  const next = RESEARCH_IDS.find((id) => RESEARCH[id].knob === knob && !hasResearched(s, id));
+  const nextText = next ? knobResultText(knob, level, RESEARCH[next]) : '';
+  const { chapter, name, emoji } = KNOBS[knob];
+  return { key: knob, chapter, name, emoji, level, learned: '', next, nextText, doneText: 'All learned' };
+}
+
+export const lineView = (s: GameState, line: AlmanacLine): LineView =>
+  line.kind === 'knob' ? knobView(s, line.knob) : chapterView(s, line.chapter);
+
+/** The flower a knob's result line names (O2: always 🌻 sunflower, every player's first flower and the Hive's own). */
+const KNOB_FLOWER: PlantId = 'sunflower';
+
+/** A hive time as the table shows it, to the nearest second (`48s`, `1m`). */
+const hiveTimeText = (ms: number): string => formatDuration(Math.round(ms / 1000) * 1000);
+
+/** Honey to two places, trailing zeros dropped (O1): 3, 3.04, 3.5. */
+const honeyText = (honey: number): string => String(Math.round(honey * 100) / 100);
+
+/**
+ * A knob's next level as its result (D131): `🌻 Sunflower in the Hive: 48s → 46s · 22m`, `🌻 Sunflower makes 2 → 3 🍯
+ * · 15m`; with a fraction (B2), `… 3 → 3.04 🍯 on average · 22m` (O1).
+ */
+export function knobResultText(knob: KnobId, level: number, def: ResearchDef): string {
+  const { emoji, name, honey = 0 } = PLANTS[KNOB_FLOWER];
+  const time = formatDuration(def.durationMs);
+  if (knob === 'busyWings') {
+    return `${emoji} ${name} in the Hive: ${hiveTimeText(hiveMsAt(KNOB_FLOWER, level))} → ${hiveTimeText(hiveMsAt(KNOB_FLOWER, level + 1))} · ${time}`;
+  }
+  const [from, to] = [richCombHoney(honey, level), richCombHoney(honey, level + 1)].map(honeyText);
+  const average = from.includes('.') || to.includes('.') ? ' on average' : '';
+  return `${emoji} ${name} makes ${from} → ${to} 🍯${average} · ${time}`;
 }
 
 /** A finished chapter's note. */
