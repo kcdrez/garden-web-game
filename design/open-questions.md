@@ -62,7 +62,7 @@ Everything is committed and pushed to `main` (except where noted below).
 
 **Approved, queued**
 - #29 routing (b): a hash URL per place, after test 1 (KC, 2026-12-11).
-- Hybrid questions (`design/proposals/2026-12-09-first-hybrids.md`): game designer, before test 2.
+- Hybrids: decided, D34 (KC, 2026-12-11). Test 2 builds radish × pumpkin only.
 
 **UI designer leftovers**
 - Line seeds in the style guide (still `[PLACEHOLDER: line seeds UI]`), and a spot-check of the
@@ -325,6 +325,16 @@ Everything is committed and pushed to `main` (except where noted below).
   slot. Roles to watch in test 1: clover while you wait, sunflower all-round, lavender queued as you
   leave. Source: `design/sim/2026-12-10-sunflower-vs-lavender.md` (side find). Lavender unchanged
   (no change for test 1; if it's never queued, try its hive time 4 → 3 min first).
+- **D34: first hybrids (KC, 2026-12-11).** Source: `design/proposals/2026-12-09-first-hybrids.md`.
+  (1) About 16 hand-made hybrids `[PLACEHOLDER: count]`; every other pair makes a **colour cross**
+  (a seed of one parent's kind in the blended colour). Rejected: unlit pairs (a dead end on the
+  pairing sheet); all 45 hand-made (big, half look-alikes). (2) **Level 2+ needs a neighbour's
+  mother**: hand-made story pairs only, both gardens get the seed, level 3 needs two or more
+  neighbours; waits for neighbours (solo: the NPC neighbour may lend a mother). (3) **Veg × veg
+  hybrids carry one parent's D29 Trick onto the other**; pairs sharing a Trick make a colour cross;
+  each needs the solved-pick check. (4) **Test 2: radish × pumpkin only** `[2 min · 32 water ·
+  sells 95]`; the hatched plant can stay, using the pumpkin's gift value. Pumpkin × sunflower moves
+  to test 3.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

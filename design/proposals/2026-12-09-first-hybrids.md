@@ -222,4 +222,4 @@ KC handed over four questions before test 2. Settled where design can settle the
 4. *(Confirm only)* Test 2: radish × pumpkin alone, and the hatchling can stay, using the pumpkin's gift.
 
 ## Decision
-Pending.
+KC, 2026-12-11 (D34 in `open-questions.md`): colour cross for pairs without a hybrid (~16 hand-made); level 2+ needs a neighbour's mother; veg × veg carries one parent's Trick; test 2 is radish × pumpkin only, and the hatched plant can stay on the pumpkin's gift value.
