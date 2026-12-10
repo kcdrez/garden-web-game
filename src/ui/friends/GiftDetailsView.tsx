@@ -1,16 +1,28 @@
-import { CURRENCIES, PERSONALITIES, PETALS } from '../../game/content';
+import { Fragment } from 'react';
 import type { GiftDetails } from '../../game/gifts';
 import { IconText } from '../common/IconText';
-import { CURRENCY_EMOJI } from '../format';
-import { giftSizeText, triple } from './labels';
+import { giftSizeText, oddsPairs } from './labels';
 
-/** "More info": `Eager 50/40/10 → 💧 +20 🍯 → 42/50/8` and its size in each currency (D93). */
+/** More info's odds line (D102): `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖`, each pair kept on one line. */
+function GiftOddsLine({ percent }: { percent: GiftDetails['percent'] }) {
+  return (
+    <span>
+      Gift odds:{' '}
+      {oddsPairs(percent).map((pair, i) => (
+        <Fragment key={pair}>
+          {i > 0 && ' · '}
+          <span className="nowrap"><IconText text={pair} /></span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+/** "More info": the gift's odds (D102) and its size in each currency (D93). */
 export function GiftDetailsView({ d }: { d: GiftDetails }) {
-  const shifts = d.petals.map((p) => ` → ${PETALS[p.petal].emoji} +${p.weight} ${CURRENCY_EMOJI[p.currency]}`).join('');
-  const odds = `Gift odds ${CURRENCIES.map((c) => CURRENCY_EMOJI[c]).join('/')}: ${PERSONALITIES[d.personality].name} ${triple(d.base)}${shifts}`;
   return (
     <>
-      <span><IconText text={odds} /> → <strong>{triple(d.percent)} %</strong></span>
+      <GiftOddsLine percent={d.percent} />
       <span><IconText text={giftSizeText(d.sizes)} /></span>
     </>
   );
