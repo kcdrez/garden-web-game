@@ -2840,3 +2840,6 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       out of mats / fast research in s2, couple of mines...out of mats / fast shipyard in s3, couple mines...done / etc.
       not all tracks in ogame are like that but the first few sessions are." So each new track starts at the bottom of
       its own ladder when it joins (fast, rewarding), rather than joining at a long offset.
+    - **2026-12-10, KC confirms round 5 (verbatim):** "yea thats what i meant earlier. each new thing starts at the start
+      of the track. theyre not all linear so research will catch up and surpass plants for example but the start should
+      be fast on nearly all tracks until mid game basically or an intentional point."
