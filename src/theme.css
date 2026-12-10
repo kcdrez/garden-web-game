@@ -114,7 +114,6 @@
   --plot: 1fr;
   --plot-h: 100px;
   --plot-rows: 3;      /* rows in the bed; the desktop clamp divides by it */
-  --gap-plot: 6px;
   --pad-bed: 10px;
   --pop-w: 360px;      /* details popover (R2 mockups) */
   --mother-w: 112px;   /* mother tile (R2) */

@@ -338,12 +338,15 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
   .plot { grid-template-rows: 1fr 18px 24px; padding: var(--space-3) var(--space-1) 5px; border-radius: var(--radius-sticker); }
   .plot-label { line-height: 18px; }
   .plot-line { height: 24px; }
+  /* Growing tiles (F1): the time ends inside the tile, clear of the Ready pill on the tile below. */
+  .plot.growing { grid-template-rows: minmax(0, 1fr) 18px 20px; padding: var(--space-2) var(--space-1) 5px; }
+  .plot.growing .plot-line { height: 20px; gap: 3px; }
   .plot-time { font-size: var(--text-xs); }
   .bar { height: 6px; }
   .plot .gift-chip { height: 22px; padding: 0 var(--space-3); font-size: var(--text-xs); }
   .ribbon { font-size: var(--text-xs); line-height: 18px; padding: 0 5px; }
   .ribbon::before { content: ''; }
-  .corner-pill { top: -11px; right: var(--space-2); padding: 0 var(--space-3); line-height: 19px; }
+  .corner-pill { top: -9px; right: var(--space-2); padding: 0 var(--space-3); line-height: 19px; }
   .corner-pill.graduate { left: var(--space-2); }
   .petal-mark { width: 22px; height: 22px; top: var(--space-2); left: var(--space-2); font-size: var(--text-xs); }
   .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
