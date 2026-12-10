@@ -35,7 +35,7 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - Game designer: [#55](open-questions.md) what care is for (care hidden since D95; the revised care-rings sim b855b9d failed the no-solved-pick test, so D97 waits on this, not on another sim run).
 
 ## Next session
-- Step 7, Grown influence (Grown plants pass their personality to neighbouring plots), held after test 2 ([#48](open-questions.md)); not scheduled.
+- ~~Step 7, Grown influence~~: dropped (D136). "Raised by Pip" family badges are liked; colour drift waits on the colour analysis.
 - #186 Rooted plants stay put; the bee flies between the two to pollinate, the seed appears in the clearing without the parents (KC, 2026-12-10, [D126](open-questions.md)). Small to medium. Artist specs the bee's path and the clearing, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - **Alpha launch** (KC, 2026-12-10): free static hosting, client-side only, two waves (friends and family, then LinkedIn). The tutorial is built and played; starts when KC answers #65–#68; then small (deploy, `?dev` flag, feedback link, alpha notice) plus analytics (medium). Next session, PM, KC can override ([D125](open-questions.md)). [Brief](briefs/2026-12-10-alpha-launch.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)

@@ -1357,6 +1357,15 @@ batch (Next session); pots stay instant until #37 is decided.
   endless or near with rising costs. Confer with designer and sim." The designer proposes how land keeps growing past
   12 plots (areas, shapes, what each costs and how long it takes) and the simulator checks it against #38's coin pile-up
   and D27's slowing. Not before D29 slice 1 lands.
+- **D136: Grown influence (B+ step 7) is dropped; "raised by Pip" badges are in; colour drift waits on a colour
+  analysis (KC decision, 2026-12-10; answers #48's leftover).** KC: "Drop the grown buff idea. But I want that stage to
+  still be meaningful." "Raised by Pip is cute. Badges are fun." "Not sure about color drift though... I want the color
+  system to be analyzed before we do any more with it." So: no neighbour bonus at Grown (the sim showed +1–4% for planned
+  gardens, losses for casual and random ones, and Generous as a solved pick). Option 3's family badge and name ("raised
+  by Pip") are liked; the colour drift part is held. Open: is the Grown stage meaningful with the D97 care ring alone,
+  and is "Grown" the right name (KC: "I don't love grown"; "Mature"?). The designer answers both; the colour system gets
+  its own analysis first (what colour is for, benefits and banes, which players, which stage, how much control).
+  Proposal: [grown-influence](proposals/2026-12-10-grown-influence.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1726,7 +1735,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     gift? Or is that just part of the choice. Seems feel bad." **Ask:** KC's option and at least one simpler
     one. PM lean: never offer a short take (the button shows only when all 3 fit, otherwise `Pouch nearly
     full` with a plant-first hint): no fractions and nothing to judge.
-48. ~~**Test 2's scope: Grown influence in or out? (PM, 2026-12-10), KC.**~~ → decided 2026-12-10 (KC delegated; step 8 only), test 2 built and played, see D123. Step 7 (Grown influence) is still to be placed. Test 2 was steps 7 (Grown plants pass
+48. ~~**Test 2's scope: Grown influence in or out? (PM, 2026-12-10), KC.**~~ → decided 2026-12-10 (KC delegated; step 8 only), test 2 built and played, see D123. Step 7 (Grown influence) dropped, see D136. Test 2 was steps 7 (Grown plants pass
     their personality to neighbouring plots, pick and stick) and 8 (pairing, hybrid, hatch). PM lean: build 8
     alone and hold 7 until after test 2, because the sim found its layout payoff small (+1–4%) and the hatch is
     the feeling test 2 exists for. Keep 7 if KC felt the Grown stage was empty in test 1 (the plan's named

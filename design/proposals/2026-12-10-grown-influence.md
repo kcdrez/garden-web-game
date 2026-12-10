@@ -75,4 +75,6 @@ gives it one. The real dependency is building care rings (still behind D95's fla
 ## Discussion
 
 ## Decision
-Pending.
+KC, 2026-12-10 (D136): drop the buff (option 1). Keep the Grown stage meaningful (designer to check whether
+the care ring is enough, and whether "Grown" should be renamed). Option 3's "raised by Pip" badges are liked; its
+colour drift waits until the colour system is analysed.
