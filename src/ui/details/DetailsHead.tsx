@@ -1,6 +1,9 @@
 import * as Popover from '@radix-ui/react-popover';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { NameField } from '../common/NameField';
 import { EditableTitle } from './EditableTitle';
+
+type Rename = { onRename(name: string): boolean; role: string };
 
 type DetailsHeadProps = {
   face: ReactNode;
@@ -8,17 +11,32 @@ type DetailsHeadProps = {
   sub?: string;
   tone?: 'friend' | '';
   /** A name you can change: the title gets a ✏️ (KC #27). `role` tags it for tests and tools. */
-  rename?: { onRename(name: string): boolean; role: string };
+  rename?: Rename;
 };
 
-/** The popover's header: her face, name (✏️ to rename, if it can be) and a subline, and ✕. Rose for friends and mothers. */
-export const DetailsHead = ({ face, title, sub, tone = '', rename }: DetailsHeadProps) => (
-  <div className={`details-head ${tone}`}>
-    <span className="details-hero" aria-hidden="true">{face}</span>
-    <div className="details-head-text">
-      {rename ? <EditableTitle name={title} {...rename} /> : <Popover.Title className="details-title" tabIndex={-1}>{title}</Popover.Title>}
-      {sub && <p className="details-sub">{sub}</p>}
+/**
+ * The popover's header: her face, name (✏️ to rename, if it can be) and a subline, and ✕. Rose for
+ * friends and mothers. Renaming puts the field on its own row across the head (#81), so a name fits.
+ */
+export function DetailsHead({ face, title, sub, tone = '', rename }: DetailsHeadProps) {
+  const [renaming, setRenaming] = useState(false);
+  return (
+    <div className={`details-head ${tone}${renaming ? ' renaming' : ''}`}>
+      <span className="details-hero" aria-hidden="true">{face}</span>
+      <div className="details-head-text">
+        {rename
+          ? <EditableTitle name={title} editing={renaming} onEdit={() => setRenaming(true)} role={rename.role} />
+          : <Popover.Title className="details-title" tabIndex={-1}>{title}</Popover.Title>}
+        {sub && <p className="details-sub">{sub}</p>}
+      </div>
+      <Popover.Close className="details-close" data-action="close-details" aria-label="Close">✕</Popover.Close>
+      {rename && renaming && <RenameField name={title} rename={rename} onDone={() => setRenaming(false)} />}
     </div>
-    <Popover.Close className="details-close" data-action="close-details" aria-label="Close">✕</Popover.Close>
-  </div>
+  );
+}
+
+/** The rename field: Save (or Enter) keeps a valid name; Esc leaves it as it was. */
+const RenameField = ({ name, rename, onDone }: { name: string; rename: Rename; onDone(): void }) => (
+  <NameField initial={name} label="Friend's name" confirm="Save" role={rename.role}
+    onSave={(typed) => rename.onRename(typed) && onDone()} onCancel={onDone} />
 );

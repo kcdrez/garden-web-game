@@ -35,14 +35,15 @@ header.top {
 header.top h1 { white-space: nowrap; }
 /* The garden's name: tap to rename (it reads as the title, not a button, until hovered). */
 button.garden-name { font: inherit; border: none; background: none; box-shadow: none; padding: 0 var(--space-3); min-height: 44px; }
-/* A name you type (garden, friend). [Not in the style guide yet: a text field, built from the control tokens.] */
-.name-field { display: flex; align-items: center; gap: var(--space-4); }
+/* A name you type (garden, friend; text field, #81): the input wants --field-name-w (a 24-character name);
+   where it can't have that beside its button, the button wraps under it, on the right. */
+.name-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); row-gap: var(--space-4); }
 .name-field input {
-  min-height: var(--control-h); min-width: 0; flex: 1; padding: 0 var(--space-5); font: inherit; font-weight: 800; color: var(--color-text);
+  min-height: var(--control-h); min-width: 0; flex: 1 1 var(--field-name-w); padding: 0 var(--space-5); font: inherit; font-weight: 800; color: var(--color-text);
   background: var(--color-surface); border: var(--border-control); border-radius: var(--radius-sticker);
 }
 .name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.name-field button.primary { min-height: var(--control-h); }
+.name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; }
 /* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
 .resources { display: flex; align-items: center; gap: var(--space-2); }
 button.res {
@@ -523,7 +524,9 @@ button.plot.friend { color: var(--color-text-on-soil); }
 .details-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; }
 .details-title:focus { outline: none; }
 .details-head-text { min-width: 0; }
-.details-head-text .name-field { margin-bottom: var(--space-2); }
+/* Renaming (#81): the field takes its own row across the head, under face, name and ✕. */
+.details-head.renaming { flex-wrap: wrap; row-gap: var(--space-4); }
+.details-head.renaming > .name-field { flex: 1 1 100%; order: 9; }
 /* The name and its ✏️ (KC #27). [Not in the style guide yet: the pencil uses the ✕'s 44px hit area, borderless.] */
 .details-title-row { display: flex; align-items: center; gap: var(--space-1); }
 button.details-rename { flex: none; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none; font-size: var(--text-md); }
