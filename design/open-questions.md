@@ -54,6 +54,13 @@ may still send it to the UI designer). D39 stands (not disputed). #58: narrow on
 colour ranges (wild plants, the personality roll); colours a player deliberately breeds for
 (line seeds, hybrid blends) must stay reachable, even close to the soil.
 
+**KC's calls on the mocks (2026-12-11):** #42 desktop fit: **option B** (seeds become a place),
+over the UI designer's A; KC: you never use a place and the seeds at the same time. UI designer
+asked to list which earlier decisions B breaks and test that assumption. #44: the walking builder
+is "eventually, possibly" (Stretch). This iteration: a hybrid chip, a builder emoji asleep when
+idle and visibly working (a simple bounce) during a build; real sprite later. Who the builder is
+(probably a new character) is not decided yet.
+
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next

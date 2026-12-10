@@ -11,16 +11,16 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #45 + #55 A seed you can't plant yet is still selectable; the card shows what's short. UI designer specs, developer builds. [D36](open-questions.md)
 - #53 A new game starts with 1 🪙, not a radish seed. Developer (golden snapshot changes). [D35](open-questions.md)
 - #54 The "needs water" callout vanishes before it can be read: longer `--dur-callout` (UI designer), wire `useCallout.ts` to it (developer).
-- #42 Desktop fit, options only (no build). UI designer. [Brief](briefs/2026-12-11-desktop-fit.md) · [#30](open-questions.md)
-- #44 Builder visibility, mock only: the Slot chip as specced + a walking-builder skeleton. UI designer, game designer (who the walker is). [Brief](briefs/2026-12-11-builder-visibility.md) · [#31](open-questions.md)
+- ~~#42 Desktop fit, options only (no build). UI designer. [Brief](briefs/2026-12-11-desktop-fit.md) · [#30](open-questions.md)~~ Done: KC picked B.
+- ~~#44 Builder visibility, mock only: the Slot chip as specced + a walking-builder skeleton. UI designer, game designer (who the walker is). [Brief](briefs/2026-12-11-builder-visibility.md) · [#31](open-questions.md)~~ Done: see Next session.
 
 ## Next session
+- #42 Desktop fit, option B (seeds become a place; KC, 2026-12-11). UI designer checks what it breaks first. [Doc](ui/2026-12-11-desktop-fit.md)
+- #44 Builder chip with an emoji builder, asleep when idle, bouncing while working (KC, 2026-12-11). UI designer specs, developer builds. [Doc](ui/2026-12-11-builder-visibility.md)
 - #49 Early crops go obsolete in ~15 min: first-hour stage of the D27 crop-mix review, run first. Simulator, then game designer. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [#32](open-questions.md)
 - Crop-mix pacing review (D27): does every crop family stay a live choice, and is sunflower now the solved pick over lavender? Simulator, after play test 1. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
 - #29 Hash URL per place (routing b). Developer. [Plan](plans/2026-12-09-routing.md)
 - #46 Clearing a plot always opens its details first. Developer. [D37](open-questions.md)
-- #44 Build the top-bar Slot chip (already in the style guide), unless KC picks the walker from the mock. Developer.
-- #42 Build the desktop layout KC picks. Developer.
 - #50 + #51 Almanac lock line drops ": every chapter costs honey"; "beehive" becomes a link; UI designer audits all copy for place/level names that should link. UI designer, developer.
 - #40 Selected seed packet's halo reads as a stray edge (and is 4px vs the guide's 3px). UI designer.
 - #48 Plot hover lightens the edge, which reads as fading: rethink hover vs rest. UI designer.
@@ -31,7 +31,7 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 ## Stretch
 - #60 Dig up a fruit plant: findable without adding a tap to the pick. KC found today's path, so low priority; UI designer only if the PM still thinks it's worth it. [D38](open-questions.md)
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
-- #44 The walking builder NPC, if KC likes the mock. [Brief](briefs/2026-12-11-builder-visibility.md)
+- #44 The walking builder NPC: eventually, possibly (KC, 2026-12-11); needs a character and art. [Brief](briefs/2026-12-11-builder-visibility.md)
 - #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
 
 ## Rejected
