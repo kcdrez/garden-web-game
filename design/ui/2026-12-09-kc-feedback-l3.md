@@ -986,3 +986,13 @@ D121–D124, question #64 in [open-questions.md](../open-questions.md); buckets 
 - **Tester:** retire the #163 overlap check; add: a short packet and a short job box have no bar.
 
 **Merge:** #185 = #178 (d10ce3f) lands with the developer's batch; KC checks it on main (D88).
+
+## Batch 20 (KC, 2026-12-10, on main 4bcfe61; decided by KC in conversation as D126)
+
+- **#186 Rooted plants get up and walk to the clearing to pollinate.** KC: "plants growing roots into the meadow and
+  then pollinating they get up and move. Is this messaging weird or just part of what the charm is". Main session:
+  mostly charm (they already have faces, names and voices, and they move to the Meadow), but `Rooted` promises
+  staying put (KC's own point in D107), so the walk contradicts the stage word. Options: (1) keep the walk, rename the
+  stage (Settled, Home); (2) the bee travels between the two plants' spots and the plants stay, the seed appears in
+  the clearing; (3) both, the plants lean or wave from their spots while the bee carries pollen. **KC picked (2)** →
+  D126. Artist specs, then developer.

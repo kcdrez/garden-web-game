@@ -1329,6 +1329,15 @@ batch (Next session); pots stay instant until #37 is decided.
   on what KC feels in play next. Rejected: launching now on the test-1 build (testers meet the old
   first session and lose their gardens at the tutorial's save bump); one big wave (a public post
   before the obvious bugs are found). [Brief](briefs/2026-12-10-alpha-launch.md).
+- **D126: rooted plants stay put; the bee travels between them to pollinate (KC decision, 2026-12-10; feedback
+  #186, amends D111 and the hatch spec's clearing).** KC asked whether plants that put down roots and then get up to
+  pollinate read as weird. Picked option 2: while pollinating, both parents stay in their own Meadow spots and the bee
+  flies back and forth between them; the clearing is where the seed appears and opens (a little nursery), without the
+  parents' faces beside it. `Rooted` stays honest, and it matches "the bee does it" (D111) and real gardening.
+  Rejected: keeping the walk and renaming the stage (Settled, Home); both (plants lean or wave from their spots while
+  the bee travels), which stays possible as polish if the artist wants it. Artist specs the bee's path, the parents'
+  spots while pollinating, and the clearing without parents (reduced motion included); developer builds after.
+  [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
