@@ -85,15 +85,21 @@ const VARIANT: Record<Variant, { water: number; sells: number }> = {
   thirsty: { water: 1.5, sells: 1.3 },
 };
 
+/** One crop's own water or sell price, replacing the pattern's (the seed still follows the sell price). */
+type CropOverrides = { water?: number; sells?: number };
+
 /** A veggie from the pattern: pick its grow time (one of the BASELINE rows) and variant. */
-function crop(id: PlantId, name: string, emoji: string, growMs: number, variant: Variant, unlock: Unlock = 'start'): PlantDef {
+function crop(
+  id: PlantId, name: string, emoji: string, growMs: number, variant: Variant,
+  unlock: Unlock = 'start', overrides: CropOverrides = {},
+): PlantDef {
   const row = BASELINE.find(([ms]) => ms === growMs);
   if (!row) throw new Error(`No baseline row for ${name}'s grow time`);
   const v = VARIANT[variant];
-  const sellPrice = Math.round(row[2] * v.sells);
+  const sellPrice = overrides.sells ?? Math.round(row[2] * v.sells);
   return {
     id, name, emoji, kind: 'veggie', growMs, unlock, sellPrice,
-    waterCost: Math.max(1, Math.round(row[1] * v.water)),
+    waterCost: overrides.water ?? Math.max(1, Math.round(row[1] * v.water)),
     seedPrice: Math.max(1, Math.round(sellPrice / 4)),
   };
 }
@@ -139,10 +145,12 @@ function herb(id: PlantId, name: string, emoji: string, d: { growMs: number; reg
 export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
   radish: crop('radish', 'Radish', '🫜', 10 * SECOND, 'normal'),
-  lettuce: crop('lettuce', 'Lettuce', '🥬', 20 * SECOND, 'normal'),
+  // First-hour option A (KC, 2026-12-09; design/sim/ first-hour re-check, commit ba9264c): lettuce
+  // sells 6 → 7 and carrot 18 → 20 to split them from their twins; seeds stay 2 and 5.
+  lettuce: crop('lettuce', 'Lettuce', '🥬', 20 * SECOND, 'normal', 'start', { sells: 7 }),
   // honey 1 → 2 (R16 H1a, KC 2026-12-10): bees pay better for check-in players [PLACEHOLDER: test 1].
   sunflower: flower('sunflower', 'Sunflower', '🌻', { growMs: 20 * SECOND, water: 1, sells: 6, seed: 2, honey: 2, hiveMs: 1 * MINUTE }),
-  carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal'),
+  carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal', 'start', { sells: 20 }),
   // Peas replace strawberry in the first session (strawberry becomes a fruit later).
   peas: crop('peas', 'Peas', '🫛', 1 * MINUTE, 'light'),
   // hive 45s → 20s: the stay-and-watch flower (3 🍯/min while you wait vs sunflower's 2) [PLACEHOLDER: test 1, KC 2026-12-10].
@@ -155,7 +163,9 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   cucumber: crop('cucumber', 'Cucumber', '🥒', 15 * MINUTE, 'thirsty', 'almanac'),
   pepper: crop('pepper', 'Pepper', '🫑', 30 * MINUTE, 'light', 'almanac'),
   tulip: flower('tulip', 'Tulip', '🌷', { growMs: 30 * MINUTE, water: 8, sells: 90, seed: 22, honey: 6, hiveMs: 8 * MINUTE }, 'bees4'),
-  onion: crop('onion', 'Onion', '🧅', 1 * HOUR, 'light'),
+  // Water 10 → 14 so the onion stops being hour 1's solved pick (first-hour option A, KC 2026-12-09;
+  // design/sim/ first-hour re-check, commit ba9264c).
+  onion: crop('onion', 'Onion', '🧅', 1 * HOUR, 'light', 'start', { water: 14 }),
   melon: crop('melon', 'Melon', '🍈', 1 * HOUR, 'normal'),
   rose: flower('rose', 'Rose', '🌹', { growMs: 1 * HOUR, water: 10, sells: 150, seed: 38, honey: 8, hiveMs: 12 * MINUTE }, 'bees4'),
   corn: crop('corn', 'Corn', '🌽', 2 * HOUR, 'normal', 'soil1'),
