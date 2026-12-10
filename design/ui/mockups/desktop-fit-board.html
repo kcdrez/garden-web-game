@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Desktop fit (#42): options board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap">
+<style>
+  body{margin:0;padding:28px 32px 40px;background:#FCEFD9;color:#2A2320;font:700 15px/1.4 Nunito,system-ui,sans-serif;width:1540px}
+  h1{font:800 34px/1.1 'Baloo 2',Nunito,sans-serif;margin:0 0 4px}
+  h2{font:800 24px/1.1 'Baloo 2',Nunito,sans-serif;margin:0 0 6px}
+  .sub{color:#6B5B4E;margin:0 0 22px}
+  .row{display:grid;grid-template-columns:640px 1fr;gap:28px;align-items:start;margin-bottom:28px;padding:18px;background:#FFF8EC;border:2px solid #2A2320;border-radius:16px;box-shadow:0 3px 0 #2A2320}
+  .shot{position:relative;width:640px;border:2px solid #2A2320;border-radius:8px;overflow:hidden;line-height:0}
+  .shot img{width:100%}
+  .fold{position:absolute;left:0;right:0;border-top:3px dashed #B3412E}
+  .fold span{position:absolute;right:6px;top:4px;background:#B3412E;color:#fff;font:800 12px/1.2 Nunito;padding:2px 6px;border-radius:6px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pair .shot{width:auto}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid #2A2320;font-size:13px;font-weight:800;margin-right:6px}
+  .small{background:#D9EBC8}.medium{background:#FDE7B0}.big{background:#F9DCD3}
+  .rec{background:#2F6F3E;color:#fff}
+  ul{margin:6px 0 0;padding-left:18px} li{margin:2px 0}
+  .pro{color:#2F6F3E}.con{color:#8F5800}
+  table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{border:1.5px solid #E2CBA4;padding:3px 8px;text-align:left}
+  .cap{font-size:13px;color:#6B5B4E;margin-top:4px;line-height:1.3}
+</style></head><body>
+<h1>Desktop fit (#42): see the garden, the seeds and the seed card at once</h1>
+<p class="sub">The real build in a mid-game state (8 veggie seeds, 6 plots), 1280×650 = a 1280×720 laptop minus the browser bar. Phone layout unchanged in every option.</p>
+
+<div class="row">
+  <div><div class="shot" style="height:auto"><img src="desktop-fit-now-1280.png"><div class="fold" style="top:calc(650 / 912 * 100%)"><span>bottom of a 1280×720 window</span></div></div></div>
+  <div><h2>Now</h2>
+    <p>The page is <b>912px</b> tall in a 650px window. The seed card (Plant / Get) sits <b>~230px below the fold</b>, and the second packet row is cut. Every planting with a new seed = scroll down, read, scroll up, tap. It gets worse as seeds are unlocked (the dock grows; the tile clamp only budgets 440px for everything else).</p></div>
+</div>
+
+<div class="row">
+  <div><div class="shot"><img src="desktop-fit-a-1280.png"></div>
+    <div class="pair" style="margin-top:10px"><div><div class="shot"><img src="desktop-fit-a-1366.png"></div><div class="cap">1366×680: tile 125</div></div><div><div class="shot"><img src="desktop-fit-a-1440.png"></div><div class="cap">1440×800: tile 144</div></div></div></div>
+  <div><h2><span class="tag rec">Recommended</span>A · Potting bench beside the bed</h2>
+    <span class="tag small">small–medium · CSS only</span>
+    <p>The dock turns into a column (the "bench") left of the bed: kind tabs, packets 4 across, then the seed card with Return beside the name. The rail slims to 96px (icon, name, status stacked); the panel goes 400 → 344.</p>
+    <ul><li class="pro">No scroll at 1280×720 (page = window). Seed card ends at y 486.</li>
+    <li class="pro">Card and plots side by side: your eye and pointer move ~250px, not a scroll.</li>
+    <li class="pro">Still fits with a 4th bed row (tile height 112).</li>
+    <li class="con">Tiles are narrower at 1280: 104 wide × 120 tall (today 112 square). Labels fit; "Plant 🫜" is tight until #43 shortens it to "Plant".</li>
+    <li class="con">Rail statuses wrap to 2 lines at 96px ("Ready to / build").</li>
+    <li class="con">Many seeds (16+ in one kind) make the bench taller than the window again; the bench then scrolls on its own, the bed stays.</li></ul></div>
+</div>
+
+<div class="row">
+  <div><div class="shot"><img src="desktop-fit-b-1280.png"></div>
+    <div class="pair" style="margin-top:10px"><div><div class="shot"><img src="desktop-fit-b-1440.png"></div><div class="cap">1440×800: tile 150</div></div><div></div></div></div>
+  <div><h2>B · Seeds become a place</h2>
+    <span class="tag medium">medium · React + CSS</span>
+    <p>A "🌱 Seeds" entry tops the rail and is open by default on the garden. Its panel holds the tray and the seed card. The scene holds only the bed, so tiles get big.</p>
+    <ul><li class="pro">Biggest garden: tile 141 at 1280, 150 above.</li>
+    <li class="pro">The empty right panel finally earns its space; room for a richer card later (seed track, colours).</li>
+    <li class="con">Pointer travels ~650px from packet to plot.</li>
+    <li class="con">Open the Well and the seeds are gone: changing seed while upgrading costs +1 click each way.</li>
+    <li class="con">Desktop and phone stop matching (phone keeps the dock under the bed).</li></ul></div>
+</div>
+
+<div class="row">
+  <div><div class="shot"><img src="desktop-fit-c-closed-1280.png"></div>
+    <div class="pair" style="margin-top:10px"><div><div class="shot"><img src="desktop-fit-c-open-1280.png"></div><div class="cap">A place opened: the drawer pushes in, tiles shrink to A's size</div></div><div><div class="shot"><img src="desktop-fit-c-closed-1440.png"></div><div class="cap">1440×800, closed</div></div></div></div>
+  <div><h2>C · The garden owns the window (bold)</h2>
+    <span class="tag big">big · React + CSS + focus handling</span>
+    <p>A's bench, but the place panel is closed by default. Only the slim rail shows; picking a place opens a 360px drawer that pushes the garden over (✕ / Esc / pick it again closes).</p>
+    <ul><li class="pro">Garden at full size (tile 150) on every laptop while you plant and harvest.</li>
+    <li class="pro">Calmest screen: one thing at a time, like the phone's sheets.</li>
+    <li class="con">Undoes R2's "panel always open" (KC liked seeing the place); you lose the at-a-glance place statuses in the panel; closing the drawer is +1 click.</li>
+    <li class="con">The garden jumps size when the drawer opens (reduced motion: snaps).</li>
+    <li class="con">Most work: drawer state, focus in and back, Esc.</li></ul></div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr">
+  <div><h2>Measured (real build + each option's CSS)</h2>
+  <table><tr><th></th><th>1280×650</th><th>1366×680</th><th>1440×800</th><th>Seed card bottom (1280)</th><th>Clicks: harvest 3 + replant 3 + one knob</th></tr>
+  <tr><td>Now</td><td>page 912 · tile 112</td><td>912 · 112</td><td>936 · 120</td><td>876 (below fold)</td><td>8 + 2 scrolls per new seed</td></tr>
+  <tr><td>A bench</td><td>650 · 104×120</td><td>680 · 125</td><td>800 · 144</td><td>486</td><td>8</td></tr>
+  <tr><td>B seeds place</td><td>650 · 141</td><td>680 · 150</td><td>800 · 150</td><td>574</td><td>8 (+1 to get back to Seeds after a knob)</td></tr>
+  <tr><td>C drawer</td><td>650 · 150 (open 100)</td><td>680 · 150 (121)</td><td>800 · 150 (140)</td><td>486</td><td>8 (+1 to close the drawer)</td></tr></table></div>
+</div>
+</body></html>

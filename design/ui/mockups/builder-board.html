@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Builder visibility (#44): board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap">
+<style>
+  body{margin:0;padding:28px 32px 40px;background:#FCEFD9;color:#2A2320;font:700 15px/1.4 Nunito,system-ui,sans-serif;width:1540px}
+  h1{font:800 34px/1.1 'Baloo 2',Nunito,sans-serif;margin:0 0 4px}
+  h2{font:800 24px/1.1 'Baloo 2',Nunito,sans-serif;margin:0 0 8px}
+  .sub{color:#6B5B4E;margin:0 0 22px}
+  .card{margin-bottom:26px;padding:18px;background:#FFF8EC;border:2px solid #2A2320;border-radius:16px;box-shadow:0 3px 0 #2A2320}
+  .grid{display:grid;gap:12px;align-items:start}
+  .d4{grid-template-columns:repeat(3,1fr)} .p4{grid-template-columns:repeat(4,1fr)} .a{grid-template-columns:1fr 1fr 220px 220px}
+  figure{margin:0} img{width:100%;border:2px solid #2A2320;border-radius:8px;display:block}
+  figcaption{font-size:13px;line-height:1.3;color:#6B5B4E;margin-top:4px} figcaption b{color:#2A2320}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid #2A2320;font-size:13px;font-weight:800;margin-right:6px}
+  .small{background:#D9EBC8}.big{background:#F9DCD3}.rec{background:#2F6F3E;color:#fff}
+  ul{margin:6px 0 0;padding-left:18px} li{margin:2px 0} .pro{color:#2F6F3E}.con{color:#8F5800}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
+</style></head><body>
+<h1>Builder visibility (#44): one builder, shown</h1>
+<p class="sub">Real build, mid-game. (a) is the Slot chip the style guide already specs; (b) is a skeleton of KC's walking builder, plain shapes, no face or name (who they are is the game designer's line).</p>
+
+<div class="card"><h2><span class="tag rec">Build next</span>(a) Slot chip in the top bar <span class="tag small">small</span></h2>
+<div class="grid a">
+  <figure><img src="builder-a-desktop-free.png"><figcaption><b>Desktop, free:</b> dashed, primary-soft, "🔨 Builder free / Tap to see what to build"</figcaption></figure>
+  <figure><img src="builder-a-desktop-busy.png"><figcaption><b>Desktop, busy:</b> solid sticker, what + "29m left", 4px progress line. Tap = open that place / scroll to that plot</figcaption></figure>
+  <figure><img src="builder-a-phone-free.png"><figcaption><b>Phone, free:</b> the top bar has no room (4 currencies fill 390px), so the chip gets its own 52px row</figcaption></figure>
+  <figure><img src="builder-a-phone-busy.png"><figcaption><b>Phone, busy:</b> one line, "🔨 Clearing a plot · 29m left"</figcaption></figure>
+</div>
+<div class="cols"><ul><li class="pro">Words first: "free" vs "busy until" reads with no motion, colour or sound (dashed vs solid edge too).</li><li class="pro">Already in the guide; ~1 component. A walking builder later sits <i>inside</i> this chip, so nothing is thrown away.</li></ul>
+<ul><li class="con">Phone pays a 52px row on every screen.</li><li class="con">Doesn't by itself feel like "someone working for me"; it's a status line.</li></ul></div></div>
+
+<div class="card"><h2>(b) The walking builder, desktop <span class="tag big">big</span></h2>
+<div class="grid d4">
+  <figure><img src="builder-b-d1-free.png"><figcaption><b>1 Free:</b> sits on a little bench inside the chip, which still says "Builder free"</figcaption></figure>
+  <figure><img src="builder-b-d2-walk.png"><figcaption><b>2 Start a build:</b> hops off and walks over the grass to the plot (~1s). Seat goes dashed</figcaption></figure>
+  <figure><img src="builder-b-d3-work.png"><figcaption><b>3 Working:</b> stands at the tile, one hammer tap every 3s. Chip: "Clearing a plot · 29m left"</figcaption></figure>
+  <figure><img src="builder-b-d4-well.png"><figcaption><b>Not in the garden (Well, Hive):</b> works beside the place's rail entry, which is always on screen on desktop</figcaption></figure>
+  <figure><img src="builder-b-d5-done.png"><figcaption><b>4 Done:</b> tile pops, builder walks home and sits; chip "Builder free · Plot cleared ✓"</figcaption></figure>
+</div></div>
+
+<div class="card"><h2>(b) The walking builder, phone</h2>
+<div class="grid p4">
+  <figure><img src="builder-b-p1-free.png"><figcaption><b>1 Free:</b> sits on the top bar's ledge, legs over the grass; a small "free" tag. No extra row needed</figcaption></figure>
+  <figure><img src="builder-b-p2-work.png"><figcaption><b>2 Working, on screen:</b> walks down to the tile; the ledge keeps "🔨 29m"</figcaption></figure>
+  <figure><img src="builder-b-p3-offscreen.png"><figcaption><b>3 Target off screen:</b> walks down the edge and out; the ledge tag says "🔨 Well · 6m ↓" (tap = scroll there). Nothing pinned over the dock</figcaption></figure>
+  <figure><img src="builder-b-p4-there.png"><figcaption><b>4 Scrolled there:</b> working at the Well's entry</figcaption></figure>
+</div>
+<div class="cols"><ul><li class="pro">Warm: the wait reads as someone working for you, which is the brief's success line.</li><li class="pro">On phone the figure + ledge tag replace (a)'s extra row.</li><li class="pro">A natural home for the master gardener later, if the game designer makes them the same person.</li></ul>
+<ul><li class="con">A new character before the guide exists (identity first). Needs real art to not look cheap.</li><li class="con">Walk paths across two layouts, scroll, resize, off-screen targets, the details popover; and it must never cover a plot's Ready pill.</li><li class="con">Something always moving near the plants competes with the ready bob (hence: still while working, one tap every 3s).</li></ul></div>
+<p><b>Reduced motion:</b> no walk and no hammer. The seat empties and the builder appears at the job (120ms fade); home again the same way. The chip / ledge tag words carry everything.</p></div>
+</body></html>
