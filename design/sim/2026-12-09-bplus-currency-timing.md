@@ -84,3 +84,5 @@ Under TA2-H1a the no-flower bot draws **84–134 🍯/day from 6 radish friends 
 - **Pass:** TA2 (notes and friends open with your first Soil/Water level) fixes idle notes and locked gifts. Add a 1 h Level 1 so it really splits the hive's unlocks.
 - **Honey without flowers:** fine if players wait for their bees. If they leave fast, sunflower 2 🍯 (H1a) fixes regulars, and casuals need half-size honey gifts too (H2b).
 - **My proposal:** N1 yes · H0 yes · H1 = sunflower 2 (not a bigger hive) · H2 = ½ 🍯 per 💧 only if casuals must pass · H3 no.
+
+**Erratum (2026-12-10):** surprise 3 ("lavender loses its point") was too strong. Lavender still gives more 🍯 per hive slot (3 vs 2), which wins for the queue left while away; the bot ranked flowers by 🍯 per 💧 only. See [sunflower vs lavender](2026-12-10-sunflower-vs-lavender.md).
