@@ -418,11 +418,20 @@ export interface ColourRange {
 }
 
 export const PLANT_COLOURS: Partial<Record<PlantId, ColourRange>> = {
-  // [PLACEHOLDER: hue ~350° ± 20°, saturation 60–85, brightness 45–75 (inside the 25–90 band)]
-  radish: { hue: 350, hueSpread: 20, saturation: [60, 85], brightness: [45, 75] },
-  // [PLACEHOLDER: hue ~28° ± 20°, saturation 60–85, brightness 45–75]
-  pumpkin: { hue: 28, hueSpread: 20, saturation: [60, 85], brightness: [45, 75] },
+  // [PLACEHOLDER: hue ~345° ± 15°, saturation 60–85, brightness 45–75 (inside the 25–90 band);
+  // #58 narrowed the hue from 350 ± 20 to keep the red-brown end off the soil]
+  radish: { hue: 345, hueSpread: 15, saturation: [60, 85], brightness: [45, 75] },
+  // [PLACEHOLDER: hue ~28° ± 20°, saturation 60–85, brightness 74–90 (#58 raised it from 45–75:
+  // darker pumpkins were soil-coloured)]
+  pumpkin: { hue: 28, hueSpread: 20, saturation: [60, 85], brightness: [74, 90] },
 };
+
+/**
+ * #58: every random roll (PLANT_COLOURS, not a line seed's drift) stays at least `minDeltaE`
+ * (CIEDE2000) from the soil every tinted plant sits on, so it never reads as bare soil. `soil`
+ * mirrors --color-soil in theme.css; change both together.
+ */
+export const SOIL_CLEARANCE = { soil: '#7A4E2E', minDeltaE: 15 };
 
 // ---------- B+ plant friends (plan 2026-12-09, step 2) ----------
 

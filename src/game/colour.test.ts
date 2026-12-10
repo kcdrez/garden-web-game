@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, PLANT_COLOURS } from './content';
+import { GARDEN, PLANT_COLOURS, SOIL_CLEARANCE, type ColourRange, type PlantId } from './content';
 import { rollColour, wrapHue, type Rng } from './colour';
+import { colourDistance, hexToRgb, plantRgb } from './colourDistance';
 import { newGame, type GameState } from './state';
 import { T0, ok, withSeed } from './testing';
 import { buyAndPlant, plant } from './plots';
@@ -34,7 +35,7 @@ describe('rollColour', () => {
   it('rolls radish around its natural hue, wrapping past 359°', () => {
     const r = PLANT_COLOURS.radish!;
     expect(rollColour('radish', LOW)).toEqual({ hue: r.hue - r.hueSpread, saturation: r.saturation[0], brightness: r.brightness[0] });
-    // 350 + 20 = 370 → 10°
+    // 345 + 15 = 360 → 0°
     expect(rollColour('radish', HIGH)).toEqual({ hue: wrapHue(r.hue + r.hueSpread), saturation: r.saturation[1], brightness: r.brightness[1] });
     expect(rollColour('radish', HIGH)!.hue).toBeLessThan(r.hue);
   });
@@ -72,6 +73,36 @@ describe('rollColour', () => {
   it('is repeatable with the same seed', () => {
     const a = seeded(7), b = seeded(7);
     expect(rollColour('radish', a)).toEqual(rollColour('radish', b));
+  });
+});
+
+/** The number of whole values from min to max. */
+const count = ([min, max]: [number, number]) => max - min + 1;
+
+/** Every colour rollColour can give this kind: each roll steered to the middle of one whole value. */
+function everyRoll(id: PlantId) {
+  const range = PLANT_COLOURS[id]!;
+  const steps = [2 * range.hueSpread + 1, count(range.saturation), count(range.brightness)];
+  const rolls = [];
+  for (let h = 0; h < steps[0]!; h++)
+    for (let s = 0; s < steps[1]!; s++)
+      for (let b = 0; b < steps[2]!; b++) {
+        const picks = [(h + 0.5) / steps[0]!, (s + 0.5) / steps[1]!, (b + 0.5) / steps[2]!];
+        rolls.push(rollColour(id, () => picks.shift()!)!);
+      }
+  return rolls;
+}
+
+describe('random colours keep clear of the soil (#58)', () => {
+  const soil = hexToRgb(SOIL_CLEARANCE.soil);
+  const kinds = Object.entries(PLANT_COLOURS) as [PlantId, ColourRange][];
+
+  it.each(kinds)('every %s roll is at least ΔE 15 from soil', (id, range) => {
+    const rolls = everyRoll(id);
+    expect(new Set(rolls.map((c) => `${c.hue} ${c.saturation} ${c.brightness}`)).size)
+      .toBe((2 * range.hueSpread + 1) * count(range.saturation) * count(range.brightness));
+    const nearest = rolls.reduce((min, c) => Math.min(min, colourDistance(plantRgb(c), soil)), Infinity);
+    expect(nearest).toBeGreaterThanOrEqual(SOIL_CLEARANCE.minDeltaE);
   });
 });
 
