@@ -3,7 +3,7 @@ import { giftMessage, guideMessage, lineSeedsMessage, petalMessage, rootsMessage
 
 describe('Meadow toasts (D78, D79)', () => {
   it('waking says awake, never drink', () => {
-    expect(wakeMessage('Pip', 'Bean')).toBe('☀️ Pip is awake · 🌙 Bean rests');
+    expect(wakeMessage('Pip', 'Bean')).toBe('☀️ Pip is awake · 🌙 Bean is resting');
     expect(wakeMessage('Pip', null)).toBe('☀️ Pip is awake');
   });
 

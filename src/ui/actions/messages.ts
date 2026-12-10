@@ -57,7 +57,7 @@ export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[
 
 /** Waking a mother; with `other`, she rests in her place. */
 export const wakeMessage = (name: string, other: string | null | undefined): string =>
-  other ? `${STATE_EMOJI.drinking} ${name} is awake · ${STATE_EMOJI.resting} ${other} rests` : `${STATE_EMOJI.drinking} ${name} is awake`;
+  other ? `${STATE_EMOJI.drinking} ${name} is awake · ${STATE_EMOJI.resting} ${other} is resting` : `${STATE_EMOJI.drinking} ${name} is awake`;
 
 /** The gift in words: `🎁 🌻 Sunflower seed · 💧 1`, and as screen readers hear it, `a sunflower seed and 1 water`. */
 export function giftWords(): { shown: string; spoken: string } {

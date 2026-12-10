@@ -2,6 +2,7 @@
 
 import type { GiftStatus } from '../../game/gifts';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
+import { STATE_WORD } from '../mothers/stateWords';
 
 /** The chip's words: `🍯 ×4` (ripe), `⏸ 40m` (paused, as in the R2 mockups), else `🎁 label`. */
 export function giftChipText(gift: GiftStatus, label: string, paused: boolean): string {
@@ -9,9 +10,9 @@ export function giftChipText(gift: GiftStatus, label: string, paused: boolean): 
   return paused ? `⏸ ${formatDuration(gift.remainingMs)}` : `🎁 ${label}`;
 }
 
-/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused while they nap`. */
+/** Beside a ripening chip in their details: `Ripe in 4h 48m` or `Paused · Napping` (D89). */
 export function giftWhenText(gift: Extract<GiftStatus, { kind: 'ripening' }>, pausedBy?: 'napping' | 'resting'): string {
-  if (pausedBy) return `Paused while they ${pausedBy === 'napping' ? 'nap' : 'rest'}`;
+  if (pausedBy) return `Paused · ${STATE_WORD[pausedBy]}`;
   return `Ripe in ${formatDuration(gift.remainingMs)}`;
 }
 
