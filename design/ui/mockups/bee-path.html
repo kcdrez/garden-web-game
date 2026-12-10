@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!-- #186 / D126: rooted plants stay put, the bee flies between their spots and to the seed in the clearing.
+     Spec: ../2026-12-10-bee-path.md. Static mock (not the game), but the flight is the real proposed CSS:
+     a JS measure sets the route's custom properties once, the keyframes do the rest. Frozen with ?t=<seconds>.
+     ?vp=phone|desk · &scene=pollinating|hatched|reduced · &a=<index> &b=<index> · &route (draws the mock-only route) · &n=<spots> -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  :root { --dur-bee-trip: 10s; }
+  body { margin: 0; font-family: var(--font-ui); color: var(--color-text); background: var(--color-grass);
+    background-image: radial-gradient(rgb(40 70 20 / .10) 1.2px, transparent 1.6px); background-size: 14px 14px; }
+  .top { position: sticky; top: 0; z-index: 9; height: 56px; background: var(--color-surface); border-bottom: var(--outline); display: flex; align-items: center;
+    justify-content: space-around; font-weight: 800; font-size: var(--text-num); }
+  .sheet { margin: 14px 10px 100px; padding: 16px 14px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
+  h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: var(--text-title); display: flex; align-items: center; gap: 12px; }
+  h1 i { font-style: normal; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--color-friend-soft); border: var(--outline); font-size: 32px; }
+  .status { padding: 12px 14px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); font-weight: 700; margin-bottom: 14px; font-size: var(--text-sm); }
+  .field { position: relative; overflow: hidden; padding: 0 8px; border: var(--outline); border-radius: var(--radius-bed); box-shadow: var(--lift), inset 0 0 0 4px var(--color-grass-dark);
+    background: var(--color-grass); background-image: radial-gradient(rgb(40 70 20 / .10) 1.2px, transparent 1.6px); background-size: 14px 14px; }
+  .sky { position: relative; height: var(--meadow-sky-h); margin: 0 -8px; background: var(--color-sky); }
+  .sky::after { content: ''; position: absolute; left: -8%; right: -8%; bottom: 0; height: var(--meadow-hill-h); border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--color-grass-dark); }
+  .fence { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--meadow-hill-h) - 10px); height: 20px;
+    background: linear-gradient(var(--color-wood-dark), var(--color-wood-dark)) 0 6px / 100% 3px no-repeat, linear-gradient(var(--color-wood-dark), var(--color-wood-dark)) 0 13px / 100% 3px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 8px, var(--color-wood-dark) 8px 9px, var(--color-surface) 9px 15px, var(--color-wood-dark) 15px 16px, transparent 16px 26px); }
+  /* The clearing, a nursery: no parent faces (D126). Seed (or seedling) in the middle, the names pill and the time under it. */
+  .clearing { position: relative; width: 86%; height: var(--meadow-clearing-busy-h); margin: -6px auto 4px; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-accent-soft), transparent); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 4px; }
+  .art { position: relative; width: var(--meadow-art); height: var(--meadow-art); display: flex; align-items: flex-end; justify-content: center; }
+  .art::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -3px; height: 12px; border-radius: 50%; background: var(--color-soil); border: var(--border-hair); }
+  .seed { position: relative; z-index: 2; width: var(--hatch-seed); height: var(--hatch-seed); margin-bottom: 2px; }
+  .seed .s { fill: var(--color-wood); stroke: var(--color-outline); stroke-width: 1.6; } .seed .lit { fill: var(--color-path-edge); } .seed .seam { fill: none; stroke: var(--color-wood-dark); stroke-width: 1.3; stroke-dasharray: 2 2; }
+  .seedling { position: relative; z-index: 2; font-size: calc(var(--meadow-art) * .8); line-height: 1; margin-bottom: 2px; }
+  .flowers i { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, var(--color-accent) 0 2px, var(--color-surface) 2.5px 5px, transparent 5.5px); }
+  .under { display: flex; gap: 6px; align-items: center; }
+  .pill { padding: 0 10px; line-height: 24px; border-radius: 999px; background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); font-weight: 800; font-size: var(--text-sm); white-space: nowrap; }
+  .chip { position: relative; padding: 0 8px; line-height: 24px; border-radius: 999px; background: var(--color-surface); border: 1.5px dashed var(--color-outline); font-weight: 800; font-size: var(--text-xs); white-space: nowrap; overflow: hidden; }
+  .chip.pollen { background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); font-size: var(--text-sm); padding: 0 10px; }
+  .chip .pl { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-friend); }
+  .new { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); padding: 0 7px; line-height: 19px; border-radius: 999px; background: var(--color-accent); border: var(--border-hair); font-size: var(--text-xs); font-weight: 800; z-index: 3; }
+  .spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 4px; padding-bottom: 22px; }
+  .spot { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; }
+  .spot-art { position: relative; width: var(--meadow-mound-w); height: calc(var(--meadow-art) + 12px); display: flex; align-items: flex-end; justify-content: center; }
+  .spot-art::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--meadow-mound-h); border-radius: 50%; background: var(--color-soil); border: 2px solid var(--color-soil-dark); }
+  .face { position: relative; z-index: 1; font-size: calc(var(--meadow-art) * .86); line-height: 1; margin-bottom: 6px; transform-origin: 50% 100%; display: block; }
+  .name { padding: 0 10px; line-height: 24px; border-radius: 999px; background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); font-weight: 800; font-size: var(--text-sm); }
+  .word { font-weight: 700; font-size: var(--text-sm); color: var(--color-text-muted); }
+  /* ---- the bee: one per field, flying the measured route (the build's CSS) ---- */
+  .bee { position: absolute; z-index: 5; left: 0; top: 0; width: var(--clearing-bee); height: var(--clearing-bee); font-size: calc(var(--clearing-bee) * .9); line-height: 1;
+    display: grid; place-items: center; pointer-events: none; animation: bee-route var(--dur-bee-trip) ease-in-out infinite; }
+  .bee::after { content: ''; position: absolute; left: 40%; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); border: 1px solid var(--color-outline);
+    animation: pollen var(--dur-bee-trip) linear infinite; }
+  @keyframes bee-route {
+    0%, 24%   { transform: translate(var(--ax), var(--ay)) scaleX(var(--f1)) rotate(-14deg); }
+    32%       { transform: translate(calc((var(--ax) + var(--bx)) / 2), calc((var(--ay) + var(--by)) / 2 - 24px)) scaleX(var(--f1)); }
+    39.99%    { transform: translate(var(--bx), var(--by)) scaleX(var(--f1)) rotate(-14deg); }
+    40%, 64%  { transform: translate(var(--bx), var(--by)) scaleX(var(--f2)) rotate(-14deg); }
+    70%       { transform: translate(calc((var(--bx) + var(--sx)) / 2), calc((var(--by) + var(--sy)) / 2 - 24px)) scaleX(var(--f2)); }
+    75.99%    { transform: translate(var(--sx), var(--sy)) scaleX(var(--f2)); }
+    76%, 84%  { transform: translate(var(--sx), var(--sy)) scaleX(var(--f3)); }
+    92%       { transform: translate(calc((var(--sx) + var(--ax)) / 2), calc((var(--sy) + var(--ay)) / 2 - 24px)) scaleX(var(--f3)); }
+    100%      { transform: translate(var(--ax), var(--ay)) scaleX(var(--f1)) rotate(-14deg); }
+  }
+  /* the pollen speck: gathered on the first parent, carried to the second, left at the seed */
+  @keyframes pollen { 0%, 4% { opacity: 0; } 12%, 78% { opacity: 1; } 84%, 100% { opacity: 0; } }
+  .spot.pollinating .face { animation: sway var(--dur-bee-trip) ease-in-out infinite; }
+  .spot.pollinating.b .face { animation-delay: calc(var(--dur-bee-trip) * .4); }
+  @keyframes sway { 0%, 3%, 20%, 100% { transform: none; } 8% { transform: rotate(-3deg); } 14% { transform: rotate(2deg); } }
+  body.frozen .bee, body.frozen .bee::after, body.frozen .face { animation-play-state: paused; }
+  /* reduced motion: no flight, no sway; the bee rests still on the seed's shoulder */
+  body.reduced .bee { animation: none; transform: translate(var(--rx), var(--ry)) rotate(-14deg); }
+  body.reduced .bee::after { animation: none; opacity: 1; }
+  body.reduced .face { animation: none !important; }
+  /* mock-only route line */
+  svg.route { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: visible; }
+  .stop { position: absolute; z-index: 6; width: 20px; height: 20px; border-radius: 50%; background: var(--color-text); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; height: 76px; background: var(--color-surface); border-top: var(--outline); display: flex; justify-content: space-around; align-items: center; font-size: var(--text-xs); font-weight: 800; z-index: 9; }
+  .tabbar span { display: flex; flex-direction: column; align-items: center; gap: 2px; } .tabbar b { font-size: 26px; }
+  .tabbar .cur { background: var(--color-primary-soft); border: var(--outline); border-radius: var(--radius-lg); padding: 4px 10px; box-shadow: var(--lift-sm); }
+  .toast { position: fixed; left: 10px; right: 10px; bottom: 88px; z-index: 9; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: 26px; background: var(--color-toast); color: #fff; font-weight: 800; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-toast); }
+  .toast .u { margin-left: auto; background: var(--color-accent); color: var(--color-text); border-radius: 22px; padding: 10px 16px; }
+  .cap { position: fixed; z-index: 10; left: 10px; top: 64px; padding: 4px 10px; background: var(--color-surface); border: var(--border-hair); border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: 800; max-width: 370px; }
+  /* desktop */
+  body.desk { --meadow-art: 80px; --meadow-mound-w: 96px; --meadow-mound-h: 20px; --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-busy-h: 132px; --hatch-seed: 48px; --clearing-bee: 28px; }
+  body.desk .layout { display: grid; grid-template-columns: 1fr 320px 460px; min-height: 100vh; }
+  body.desk .garden { padding: 40px; } body.desk .bedph { height: 520px; border-radius: var(--radius-bed); background: var(--color-wood); border: var(--outline); box-shadow: var(--lift); }
+  body.desk .rail { background: var(--color-path); border-left: var(--outline); border-right: var(--outline); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  body.desk .rail div { padding: 12px 14px; background: var(--color-surface); border: var(--outline); border-radius: var(--radius-lg); font-weight: 800; box-shadow: var(--lift-sm); }
+  body.desk .rail small { display: block; color: var(--color-text-muted); font-weight: 700; }
+  body.desk .sheet { margin: 0; border: 0; border-radius: 0; min-height: 100vh; }
+</style></head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const vp = q.get('vp') || 'phone', scene = q.get('scene') || 'pollinating';
+const n = +(q.get('n') || (vp === 'phone' ? 9 : 6)), A = +(q.get('a') ?? 0), B = +(q.get('b') ?? (vp === 'phone' ? 7 : 5));
+document.body.classList.add(vp); if (scene === 'reduced') document.body.classList.add('reduced');
+const NAMES = ['Pip', 'Wren', 'Maple', 'Bean', 'Juniper', 'Hazel', 'Fern', 'Moss', 'Pebble', 'Clover'];
+const ART = ['🫜', '🫜', '🎃', '🫜', '🎃', '🎃', '🫜', '🎃', '🫜', '🎃'];
+const names = NAMES.slice(0, n); names[A] = 'Pip'; names[B] = 'Moss';
+const spot = (i) => {
+  const pol = (i === A || i === B) && scene !== 'hatched';
+  const chip = pol ? `<span class="chip pollen">🐝 1m<span class="pl" style="width:40%"></span></span>` : `<span class="chip">🎁 ${['2h', '40m', '5h', '1h'][i % 4]}</span>`;
+  return `<div class="spot ${pol ? 'pollinating' : ''} ${i === B ? 'b' : ''}" data-i="${i}"><span class="spot-art"><span class="face">${ART[i]}</span></span><span class="name">${names[i]}</span><span class="word">Awake</span>${chip}</div>`;
+};
+const SEED = `<svg class="seed" viewBox="0 0 32 32"><path class="s" d="M16 3 C 24 9 26 19 23 25 C 20 30 12 30 9 25 C 6 19 8 9 16 3 Z"/><path class="lit" d="M12 11 C 11 14 10.5 17 11 20 C 9.5 17 10 13 12 11 Z"/><path class="seam" d="M16 6 C 17.5 12 17.5 20 16 28"/></svg>`;
+const middle = scene === 'hatched'
+  ? `<span class="new">New</span><span class="art flowers">${[[-14, 30], [6, 8], [52, 2], [72, 28], [-6, 56], [66, 54]].map(([x, y]) => `<i style="left:${x}px;top:${y}px"></i>`).join('')}<span class="seedling">🫜</span></span><span class="under"><span class="pill">Pip × Moss</span></span>`
+  : `<span class="art">${SEED}</span><span class="under"><span class="pill">Pip × Moss</span><span class="chip">Opens in 1m<span class="pl" style="width:40%"></span></span></span>`;
+const field = `<div class="field"><div class="sky"><span class="fence"></span></div>
+  <div class="clearing">${middle}</div>
+  <div class="spots">${names.map((_, i) => spot(i)).join('')}</div>${scene === 'hatched' ? '' : '<span class="bee">🐝</span>'}</div>`;
+const sheet = `<div class="sheet"><h1><i>🌳</i>The Meadow</h1><div class="status">☀️ 6 of 6 awake · Tap one for their gift or to rest them.</div>${field}</div>`;
+if (vp === 'phone') {
+  document.body.insertAdjacentHTML('afterbegin', `<div class="top"><span>💧 80</span><span>🪙 132</span><span>🍯 95</span><span>📖 48</span></div>${sheet}
+   <nav class="tabbar"><span><b>🪣</b>Well</span><span><b>🐝</b>Hive</span><span><b>🌼</b>Garden</span><span><b>📖</b>Almanac</span><span class="cur"><b>🌳</b>Meadow</span></nav>`);
+} else {
+  document.body.insertAdjacentHTML('afterbegin', `<div class="layout"><div class="garden"><div class="bedph"></div></div>
+    <div class="rail"><div>🌱 Seeds<small>🫜 Radish</small></div><div>🪣 Well<small>80/160</small></div><div>🐝 Hive<small>Send flowers</small></div><div>📖 Almanac<small>Pick a chapter</small></div><div style="background:var(--color-primary-soft)">🌳 Meadow<small>Pollinating · 1m</small></div></div>
+    <div>${sheet}</div></div>`);
+}
+if (q.get('toast') !== null) document.body.insertAdjacentHTML('beforeend', `<div class="toast">🐝 A bee is pollinating Pip and Moss <span class="u">↩ Undo</span></div>`);
+if (q.get('cap')) document.body.insertAdjacentHTML('beforeend', `<div class="cap">${q.get('cap')}</div>`);
+
+/* ---- The build's measure (one small hook in the real thing): where the bee lands, relative to the field. ---- */
+function route() {
+  const f = document.querySelector('.field'), bee = document.querySelector('.bee'); if (!bee) return null;
+  const fr = f.getBoundingClientRect(), half = bee.offsetWidth / 2;
+  // lands on a spot: upper right of the art (as the resting bee on a plot); at the seed: hovering just above it
+  const land = (el) => { const r = el.getBoundingClientRect(); return [r.left - fr.left + r.width * .62 - half, r.top - fr.top - half * .4]; };
+  const a = land(document.querySelector(`.spot[data-i="${A}"] .face`)), b = land(document.querySelector(`.spot[data-i="${B}"] .face`));
+  const sr = document.querySelector('.clearing .seed').getBoundingClientRect();
+  const s = [sr.left - fr.left + sr.width / 2 - half, sr.top - fr.top - half * 1.6];
+  const r = [sr.left - fr.left + sr.width * .7 - half, sr.top - fr.top - half * .3]; // reduced motion: on the seed's shoulder
+  // the emoji faces left: mirror it when the next leg goes right
+  const face = (from, to) => (to[0] > from[0] ? -1 : 1);
+  const v = { ax: a[0], ay: a[1], bx: b[0], by: b[1], sx: s[0], sy: s[1], rx: r[0], ry: r[1] };
+  for (const [k, val] of Object.entries(v)) bee.style.setProperty('--' + k, val.toFixed(1) + 'px');
+  bee.style.setProperty('--f1', face(a, b)); bee.style.setProperty('--f2', face(b, s)); bee.style.setProperty('--f3', face(s, a));
+  return { a, b, s, half, fr };
+}
+document.fonts.ready.then(() => {
+  const R = route();
+  const t = q.get('t');
+  if (t !== null) { // freeze at t seconds into the trip
+    document.body.classList.add('frozen');
+    document.querySelectorAll('.bee, .face').forEach((e) => { e.style.animationDelay = `-${t}s`; });
+    document.querySelectorAll('.spot.pollinating.b .face').forEach((e) => { e.style.animationDelay = `calc(-${t}s + var(--dur-bee-trip) * .4)`; });
+    const sp = document.querySelector('.bee'); if (sp) sp.animate;
+    document.querySelectorAll('.bee').forEach((e) => { const st = getComputedStyle(e, '::after'); });
+  }
+  if (q.get('route') !== null && R) {
+    const f = document.querySelector('.field'), h = R.half;
+    const p = (pt) => [pt[0] + h, pt[1] + h];
+    const [a, b, s] = [p(R.a), p(R.b), p(R.s)];
+    const arc = (u, v) => `M${u[0]} ${u[1]} Q${(u[0] + v[0]) / 2} ${(u[1] + v[1]) / 2 - 48} ${v[0]} ${v[1]}`;
+    f.insertAdjacentHTML('beforeend', `<svg class="route" width="${f.clientWidth}" height="${f.clientHeight}"><g fill="none" stroke="#2A2320" stroke-width="2" stroke-dasharray="5 5" opacity=".55">
+      <path d="${arc(a, b)}"/><path d="${arc(b, s)}"/><path d="${arc(s, a)}"/></g></svg>`);
+    [[a, 1], [b, 2], [s, 3]].forEach(([pt, k]) => f.insertAdjacentHTML('beforeend', `<span class="stop" style="left:${pt[0] - 24}px;top:${pt[1] - 22}px">${k}</span>`));
+  }
+  const y = q.get('y'); if (y) scrollTo(0, +y);
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.mockReady = true; }));
+});
+</script></body></html>

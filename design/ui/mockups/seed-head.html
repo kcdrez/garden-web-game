@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- #51 / D76: the seed head on the plot (spec: ../2026-12-10-seed-head.md). Static mock, not the game.
+     ?opt=a (seed puff, recommended) | b (seed shell) · &view=bed | pop | frames · &vp=phone | desk -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-ui); color: var(--color-text); background: var(--color-grass);
+    background-image: radial-gradient(rgb(40 70 20 / .10) 1.2px, transparent 1.6px); background-size: 14px 14px; }
+  .bar-top { height: 56px; background: var(--color-surface); border-bottom: var(--outline); display: flex; align-items: center;
+    justify-content: space-around; font-weight: 800; font-size: var(--text-num); }
+  .cap { margin: 14px 12px 6px; padding: 6px 10px; background: var(--color-surface); border: var(--border-hair); border-radius: var(--radius-sm);
+    font-size: var(--text-sm); font-weight: 700; display: inline-block; }
+  .bed { margin: 8px 10px; padding: 10px; background: var(--color-wood); border: var(--outline); border-radius: var(--radius-bed);
+    box-shadow: var(--lift), inset 0 0 0 3px var(--color-wood-dark); display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 100px; gap: 8px; }
+  body.desk .bed { grid-template-columns: repeat(4, 150px); grid-auto-rows: 150px; width: max-content; margin: 24px auto; }
+  body.desk { --icon-plot: 80px; --icon-plot-glyph: 68px; --text-tile: 16px; }
+  .plot { position: relative; padding: 4px 2px 5px; display: grid; grid-template-rows: minmax(0,1fr) 18px 20px; justify-items: center; align-items: center;
+    border-radius: var(--radius-sticker); border: var(--border-plot); box-shadow: var(--shadow-plot); background: var(--color-soil);
+    color: var(--color-text-on-soil); font-size: var(--text-tile); font-weight: 800; }
+  body.desk .plot { grid-template-rows: 1fr 22px 32px; padding: 10px 8px; border-radius: var(--radius-lg); }
+  .plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 14px, var(--color-soil) 14px 18px); border-style: dashed; grid-template-rows: 1fr auto; }
+  .plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); grid-template-rows: 1fr auto; }
+  .plot.sel { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .icon { width: var(--icon-plot); height: var(--icon-plot); font-size: var(--icon-plot-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+  .lab { line-height: 18px; white-space: nowrap; }
+  .line { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .pb { width: 80%; height: 6px; border-radius: 999px; background: rgba(0,0,0,.32); overflow: hidden; }
+  .pb i { display: block; height: 100%; background: var(--color-primary-soft); border-radius: 999px; }
+  .pb.seed i { background: repeating-linear-gradient(135deg, var(--color-accent) 0 4px, var(--color-accent-soft) 4px 7px); }
+  .t { font-size: var(--text-xs); line-height: 1; }
+  body.desk .t { font-size: var(--text-sm); }
+  .tag { padding: 2px 10px; border-radius: 999px; border: var(--border-hair); background: var(--color-surface); color: var(--color-text);
+    font-size: var(--text-sm); line-height: 20px; font-weight: 800; margin-bottom: 4px; }
+  .pill { position: absolute; top: -9px; right: 4px; padding: 0 6px; line-height: 19px; border-radius: 999px; border: var(--border-hair);
+    background: var(--color-accent); color: var(--color-text); font-size: var(--text-xs); font-weight: 800; z-index: 2; }
+  /* ---- Option A: the seed puff on the bowing parent ---- */
+  .seeding-a .parent { position: absolute; left: -2%; bottom: -2px; font-size: calc(var(--icon-plot-glyph) * .64); line-height: 1;
+    transform: rotate(16deg); transform-origin: 50% 100%; }
+  .puff { position: absolute; right: -8%; top: -2%; width: calc(var(--icon-plot) * .74); height: calc(var(--icon-plot) * .74);
+    transform: scale(var(--swell)); transform-origin: 30% 90%; }
+  .puff svg { width: 100%; height: 100%; overflow: visible; }
+  .result-pill { position: absolute; top: -10px; left: 3px; z-index: 2; height: 22px; padding: 0 5px 0 4px; display: flex; align-items: center; gap: 1px;
+    border-radius: 999px; background: var(--color-accent-soft); border: 1.5px dashed var(--color-accent-text); color: var(--color-accent-text);
+    font-size: var(--text-xs); font-weight: 800; }
+  .result-pill .ic { font-size: 16px; line-height: 0; }
+  body.desk .result-pill { height: 28px; font-size: var(--text-sm); padding: 0 8px 0 6px; } body.desk .result-pill .ic { font-size: 20px; }
+  /* ---- Option B: the hatch's closed seed, swelling in a dimple, result ghost behind ---- */
+  .seeding-b .ghost { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-size: calc(var(--icon-plot-glyph) * .7); opacity: .4; filter: saturate(.6); }
+  .seeding-b .shell { position: absolute; left: 50%; bottom: 2px; width: calc(var(--icon-plot) * .62); height: calc(var(--icon-plot) * .62);
+    transform: translateX(-50%) scale(var(--swell)); transform-origin: 50% 100%; }
+  .seeding-b .dimple { position: absolute; left: 18%; right: 18%; bottom: -2px; height: 9px; border-radius: 50%; background: var(--color-soil-dark); }
+  .shell .s { fill: var(--color-wood); stroke: var(--color-outline); stroke-width: 1.6; }
+  .shell .lit { fill: var(--color-path-edge); } .shell .seam { fill: none; stroke: var(--color-wood-dark); stroke-width: 1.3; stroke-dasharray: 2 2; }
+  /* ---- popover ---- */
+  .pop { margin: 10px 10px; padding: 14px 16px 12px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop); position: relative; }
+  .pop::before { content: ''; position: absolute; top: -10px; left: 34px; width: 16px; height: 16px; background: var(--color-bg); border-left: var(--outline); border-top: var(--outline); transform: rotate(45deg); }
+  .pop h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: var(--text-xl); display: flex; align-items: center; gap: 8px; }
+  .pop h3 .x { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+  .note { font-size: var(--text-sm); font-weight: 700; margin: 0 0 14px; line-height: 1.5; }
+  .new { display: inline-block; padding: 0 7px; line-height: 19px; border-radius: 999px; background: var(--color-accent); border: var(--border-hair); font-size: var(--text-xs); font-weight: 800; margin-right: 6px; }
+  .takes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .btn { min-height: 52px; border: var(--outline); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--lift);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: var(--text-md); font-family: inherit; }
+  .btn small { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 700; }
+  .seedbtn { margin-top: 12px; width: 100%; min-height: 56px; background: var(--color-accent-soft); border: 2px dashed var(--color-accent-text); }
+  .seedbtn b { font-size: var(--text-md); } .seedbtn small { color: var(--color-accent-text); }
+  .seedbtn .ic { font-size: 22px; vertical-align: -3px; }
+  .link { text-align: center; margin-top: 10px; font-weight: 800; color: var(--color-primary-pressed); text-decoration: underline; font-size: var(--text-sm); }
+  .toast { position: relative; margin: 10px auto; width: calc(100% - 20px); min-height: 52px; padding: 8px 16px; border-radius: 26px; background: var(--color-toast); color: #fff;
+    font-weight: 800; font-size: var(--text-md); display: flex; align-items: center; box-shadow: var(--shadow-toast); }
+  /* ---- frames board ---- */
+  .frames { display: grid; grid-template-columns: repeat(5, 92px); gap: 18px 14px; padding: 16px; background: var(--color-bg); }
+  .frames .plot { width: 92px; height: 100px; }
+  .frames h4 { grid-column: 1 / -1; margin: 6px 0 0; font-size: var(--text-md); }
+  .fcap { font-size: var(--text-xs); font-weight: 700; text-align: center; margin-top: 4px; color: var(--color-text-muted); }
+  .drift { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--color-surface); border: 1px solid var(--color-outline); }
+</style></head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const opt = q.get('opt') || 'a', view = q.get('view') || 'bed', vp = q.get('vp') || 'phone';
+document.body.classList.add(vp);
+// The seed puff: a stalk and twelve seeds round a centre, each a cream oval with an ink edge (decoration only).
+const PUFF = `<svg viewBox="0 0 40 40" aria-hidden="true">
+  <path d="M4 42 C 8 32 13 25 21 18" fill="none" stroke="#2F6F3E" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="21" cy="16" r="14" fill="#FFF8EC" stroke="#2A2320" stroke-width="1.4"/>
+  ${Array.from({ length: 16 }, (_, i) => { const a = i * 22.5; return `<g transform="rotate(${a} 21 16)"><line x1="21" y1="16" x2="21" y2="5" stroke="#85570A" stroke-width="1"/><path d="M19 5 L21 3.2 L23 5" fill="none" stroke="#85570A" stroke-width="1"/></g>`; }).join('')}
+  <circle cx="21" cy="16" r="3.4" fill="#85570A" stroke="#2A2320" stroke-width="1"/></svg>`;
+const SHELL = `<svg viewBox="0 0 32 32" aria-hidden="true"><path class="s" d="M16 3 C 24 9 26 19 23 25 C 20 30 12 30 9 25 C 6 19 8 9 16 3 Z"/><path class="lit" d="M12 11 C 11 14 10.5 17 11 20 C 9.5 17 10 13 12 11 Z"/><path class="seam" d="M16 6 C 17.5 12 17.5 20 16 28"/></svg>`;
+const swell = (p) => (0.45 + 0.55 * p).toFixed(2);
+function seeding(o, parent, parentName, result, resultName, p, time, extra = '') {
+  if (o === 'a') return `<div class="plot seeding-a ${extra}"><span class="result-pill"><span>→</span><span class="ic">${result}</span></span>
+    <span class="icon"><span class="parent">${parent}</span><span class="puff" style="--swell:${swell(p)}">${PUFF}</span></span>
+    <span class="lab">${parentName}</span><span class="line"><span class="pb seed"><i style="width:${p * 100}%"></i></span><span class="t">${time}</span></span></div>`;
+  return `<div class="plot seeding-b ${extra}"><span class="icon"><span class="ghost">${result}</span><span class="dimple"></span><span class="shell" style="--swell:${swell(p)}">${SHELL}</span></span>
+    <span class="lab">${resultName}</span><span class="line"><span class="pb seed"><i style="width:${p * 100}%"></i></span><span class="t">${time}</span></span></div>`;
+}
+const growing = (ic, name, p, time) => `<div class="plot"><span class="icon">${ic}</span><span class="lab">${name}</span><span class="line"><span class="pb"><i style="width:${p * 100}%"></i></span><span class="t">${time}</span></span></div>`;
+const ready = (ic, gain, sel = '') => `<div class="plot ready ${sel}"><span class="pill">✓ Ready</span><span class="icon">${ic}</span><span class="tag">${gain}</span></div>`;
+const empty = () => `<div class="plot empty"><span class="icon" style="opacity:.45;filter:saturate(.6)">🫜</span><span class="tag">Plant</span></div>`;
+let html = `<div class="bar-top"><span>💧 80</span><span>🪙 132</span><span>🍯 6</span><span>📖 4</span></div>`;
+const label = opt === 'a' ? 'Option A · seed puff (recommended)' : 'Option B · seed shell';
+if (view === 'bed') {
+  html += `<div class="cap">${label} · sunflower 40%, peas 85%; chives (🌾) ready for comparison</div>
+  <div class="bed">${seeding(opt, '🌻', 'Sunflower', '🪻', 'Lavender', .4, '2m 24s')}${growing('🌿', 'Radish', .6, '1m')}${seeding(opt, '🫛', 'Peas', '🍀', 'Clover', .85, '18s')}${ready('🌾', '+9 🪙')}
+  ${ready('🌻', '+2 🍯')}${growing('🌱', 'Pumpkin', .2, '9m')}${empty()}${empty()}</div>`;
+  if (opt === 'a') html += `<div class="toast">🪻 Lavender is in your seeds · tap an empty plot to plant</div>`;
+} else if (view === 'pop') {
+  html += `<div class="cap">The ready sunflower's choices (D76 words)</div>
+  <div class="bed">${seeding(opt, '🫛', 'Peas', '🍀', 'Clover', .5, '1m')}${growing('🌿', 'Radish', .6, '1m')}${ready('🌻', '+2 🍯', 'sel')}${empty()}</div>
+  <div class="pop" style="margin-left:10px"><h3><span style="font-size:32px">🌻</span>Sunflower is ready<span class="x">✕</span></h3>
+  <p class="note"><span class="new">New</span>The bees have been busy. Let it go to seed for 🪻 lavender.</p>
+  <div class="takes"><div class="btn">Sell<small>+6 🪙</small></div><div class="btn">Hive<small>+2 🍯</small></div></div>
+  <div class="btn seedbtn"><b><span class="ic">🪻</span> Lavender · 4m</b><small>goes to seed · gives up this harvest</small></div>
+  <div class="link">Plot details</div></div>`;
+} else {
+  const row = (o) => [0.05, .4, .75, 1].map((p) => `<div>${seeding(o, '🌻', 'Sunflower', '🪻', 'Lavender', p, p === 1 ? '0s' : ['3m 48s', '2m 24s', '1m'][[0.05, .4, .75].indexOf(p)])}<div class="fcap">${Math.round(p * 100)}%</div></div>`).join('');
+  html = `<div class="frames"><h4>A · seed puff: swells from 45% to full size with the timer</h4>${row('a')}
+   <div><div class="plot seeding-a"><span class="icon"><span class="parent" style="opacity:.35">🌻</span>
+     <span class="drift" style="left:62%;top:4%"></span><span class="drift" style="left:80%;top:-14%;opacity:.7"></span><span class="drift" style="left:96%;top:-30%;opacity:.4"></span><span class="drift" style="left:70%;top:-24%;opacity:.55"></span></span>
+     <span class="lab">Sunflower</span><span class="line"><span class="t">done</span></span></div><div class="fcap">done: seeds drift off</div></div>
+   <h4>B · seed shell: the hatch's seed swells under the result's ghost</h4>${row('b')}<div></div></div>`;
+}
+document.body.insertAdjacentHTML('afterbegin', html);
+window.mockReady = true;
+</script></body></html>
