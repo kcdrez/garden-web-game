@@ -11,6 +11,7 @@ import { tutorialDone } from '../../game/tutorial';
 import { waterAt } from '../../game/well';
 import { motherStatesAt } from '../../game/wellMothers';
 import { pouchOf, seedTake } from '../../game/lineSeeds';
+import { pairBlock } from '../../game/pairing';
 import { buildPreset, PRESETS, type PresetId } from './presets';
 
 const NOW = 1_800_000_000_000;
@@ -79,6 +80,29 @@ describe('dev presets (D87): played with the real rules, ending now', () => {
       expect(ripe).toHaveLength(1);
       expect(pouchOf(ripe[0])).toBe(LINE_SEEDS.pouch - 1);
       expect(seedTake(s, ripe[0], NOW)!.kept).not.toBeNull();
+    });
+
+    it(`Ready to pair at ÷${pace.gifts}: 5 awake (3 radishes, 2 pumpkins, both personalities on each), one ripe radish gift, the clearing empty, two free plots`, () => {
+      const s = build('readyToPair', pace);
+      const mothers = s.mothers!;
+      expect(motherStatesAt(s, NOW)).toEqual(Array(5).fill('drinking'));
+      expect(mothers.map((m) => m.plant)).toEqual(['radish', 'pumpkin', 'radish', 'pumpkin', 'radish']);
+      for (const kind of ['radish', 'pumpkin']) {
+        expect(new Set(mothers.filter((m) => m.plant === kind).map((m) => m.personality))).toEqual(new Set(['eager', 'generous']));
+      }
+      const ripe = mothers.filter((m) => motherGiftStatus(s, m, NOW).kind === 'ripe');
+      expect(ripe.map((m) => m.plant)).toEqual(['radish']);
+      expect([mothers[0].colour!.hue, mothers[1].colour!.hue]).toEqual([330, 48]);
+      expect([s.clearing, s.seedlings]).toEqual([null, []]);
+      expect(s.owned.filter((o, i) => o && !s.plots[i])).toHaveLength(2);
+      expect(pairBlock(s, 0, NOW)).toBeNull();
+    });
+
+    it(`Seedling hatched at ÷${pace.gifts}: the pink radish and the yellow pumpkin's hybrid open in the clearing, not yet seen`, () => {
+      const s = build('seedlingHatched', pace);
+      expect(s.clearing).toMatchObject({ stage: 'hatched', seedling: { plant: 'hybrid', parents: [0, 1] } });
+      expect(s.clearing).not.toHaveProperty('seen');
+      expect(s.mothers!.some((m) => m.pairing)).toBe(false);
     });
   }
 });
