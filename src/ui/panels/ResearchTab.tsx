@@ -1,10 +1,12 @@
 import { CHAPTER_IDS, RESEARCH, researchName } from '../../game/content';
 import { researchStatus } from '../../game/research';
 import { Bar } from '../common/Bar';
+import { LinkedLine } from '../common/LinkedLine';
 import { Row } from '../common/Row';
 import { formatDuration } from '../format';
 import type { ViewProps } from '../viewProps';
 import { ChapterRow } from './ChapterRow';
+import { honeyHint } from './labels';
 import { useGlowScroll } from './useGlowScroll';
 
 /**
@@ -15,8 +17,10 @@ export function ResearchTab({ s, now, ui, actions }: ViewProps) {
   const research = researchStatus(s, now);
   const cur = research.current;
   const glowAt = useGlowScroll(ui.glow?.n);
+  const hint = honeyHint(s, research);
   return (
     <div ref={glowAt}>
+      {hint && <p className="muted almanac-hint"><LinkedLine text={hint} actions={actions} /></p>}
       {cur && (
         <Row>
           <span className="stack">Studying {researchName(cur.id)}: {RESEARCH[cur.id].unlocks}

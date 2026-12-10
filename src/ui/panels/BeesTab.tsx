@@ -6,7 +6,7 @@ import { Row } from '../common/Row';
 import { Upgrading } from '../common/Upgrading';
 import type { ViewProps } from '../viewProps';
 import { HiveSlot } from './HiveSlot';
-import { hiveNoteText } from './labels';
+import { hiveBuiltText, hiveNoteText } from './labels';
 
 /** The beehive: build it, watch it being built, then its slots. */
 export function BeesTab({ s, now, actions }: ViewProps) {
@@ -26,7 +26,12 @@ export function BeesTab({ s, now, actions }: ViewProps) {
     case 'building':
       return <Row><span className="stack">Beehive <Upgrading progress={hive.progress} remainingMs={hive.remainingMs} /></span></Row>;
     case 'built':
-      return <Hive s={s} hive={hive} />;
+      return (
+        <>
+          <Hive s={s} hive={hive} />
+          <p className="muted hive-note"><LinkedLine text={hiveBuiltText(s)} actions={actions} /></p>
+        </>
+      );
   }
 }
 
