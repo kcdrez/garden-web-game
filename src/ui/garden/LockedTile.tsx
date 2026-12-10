@@ -1,5 +1,4 @@
 import type { ResearchId } from '../../game/content';
-import { isBuilding } from '../../game/buildSlot';
 import { plotBuildStatus } from '../../game/plotUnlocks';
 import { Bar } from '../common/Bar';
 import { formatDuration } from '../format';
@@ -20,9 +19,8 @@ export function LockedTile(props: TileProps) {
     return <BuildingTile t={t} progress={plotBuild.progress} remainingMs={plotBuild.remainingMs} />;
   }
   if (plotBuild.next === null) return <NeedsResearchTile t={t} research={plotBuild.needsResearch ?? 'soil2'} onTap={actions.explainResearch} />;
-  const { cost, buildMs } = plotBuild.next;
-  if (s.coins >= cost && !isBuilding(s)) return <OpenClearTile {...props} cost={cost} />;
-  return <ClearTile {...props} cost={cost} buildMs={buildMs} />;
+  // D37: every plot to clear opens its details first (a build spends coins and the builder, and can't be undone).
+  return <ClearTile {...props} cost={plotBuild.next.cost} buildMs={plotBuild.next.buildMs} />;
 }
 
 /** The plot being built: 🛠️ and its progress (bar and time share one status line, like a growing plot). */
@@ -44,13 +42,3 @@ const NeedsResearchTile = ({ t, research, onTap }: { t: string; research: Resear
     <span className="plot-icon rock" aria-hidden="true">🔒</span>
   </button>
 );
-
-/** A plot you can clear now: one tap starts the builder. */
-function OpenClearTile({ actions, index, t, cost }: TileProps & { cost: number }) {
-  return (
-    <button className={`plot locked clear${t}`} data-action="unlock-plot" data-plot={index} onClick={() => actions.unlockPlot(index)}>
-      <span className="plot-icon rock" aria-hidden="true">🪨</span>
-      <span className="tag">Clear · {cost} 🪙</span>
-    </button>
-  );
-}

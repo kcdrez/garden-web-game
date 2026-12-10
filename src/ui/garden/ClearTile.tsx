@@ -8,8 +8,8 @@ import { clearTagText } from './labels';
 type ClearTileProps = ViewProps & { index: number; t: string; cost: number; buildMs: number };
 
 /**
- * A plot to clear that you can't clear yet (coins short or the builder busy): it looks different
- * before you tap (warning tag), and a tap opens its details with the reason (R2 #15).
+ * A plot to clear: a tap always opens its details, with the Clear button inside (D37). Short of
+ * coins it looks different before you tap (warning tag), and the details say why not (R2 #15).
  */
 export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: ClearTileProps) {
   const short = s.coins < cost;

@@ -9,8 +9,8 @@ import { clearButtonSub } from './labels';
 type ClearPlotDetailsProps = { s: GameState; now: number; actions: Actions; index: number; cost: number; buildMs: number };
 
 /**
- * A plot to clear that you can't clear yet (R2 #15): what it costs and how close you are, how long
- * the builder takes, and a button that says why not (a real disabled button: its label is the reason).
+ * A plot to clear's details (D37): what it costs and how close you are, how long the builder takes,
+ * and the Clear button. When it can't start, it's a real disabled button whose label is the reason (R2 #15).
  */
 export function ClearPlotDetails({ s, now, actions, index, cost, buildMs }: ClearPlotDetailsProps) {
   const short = Math.max(0, cost - s.coins);

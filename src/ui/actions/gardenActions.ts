@@ -65,6 +65,8 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       const seedBack = plotSeedComesBack(game, plot, gameNow());
       if (apply((g, t) => removePlant(g, plot, t), dugUpMessage(name, seedBack), atPlot(plot))) patchUi({ selected: null });
     },
-    unlockPlot: (plot) => apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot.'),
+    unlockPlot: (plot) => {
+      if (apply((g, t) => unlockPlot(g, t, plot), 'Building a new plot.')) patchUi({ selected: null });
+    },
   };
 }
