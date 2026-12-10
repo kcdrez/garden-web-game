@@ -19,3 +19,4 @@
     var(--color-soil-empty);
 }
 button.plot.locked.clear:hover:not(:disabled) { background-color: var(--color-soil-empty); filter: brightness(1.05); }
+.plot-icon.rock { font-size: var(--icon-plot-glyph); } /* #61: the centre rock at full sprite size (was × .65) */

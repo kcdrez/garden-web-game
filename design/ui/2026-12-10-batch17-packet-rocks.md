@@ -27,21 +27,27 @@ A seedling packet never has a bar (it's free), so its parent faces can't meet it
 **Tester's geometry check:** on every `.packet.short`, `save-line.top − .price.bottom ≥ 2px` (use the price's line box,
 not the `.ic` box: the emoji's inline box runs past its ink by design, line-height 0).
 
-## #165 · The keep mark: drawn, one mark everywhere (two looks for KC, question #60)
-KC: "off center in the circle … covering too much of the seed packet. Not sure smaller is the right solution". The
-emoji can't be centred in a disc (its side bearing), so **both looks draw the heart** (inline SVG, one path, below) and
-both use it everywhere: seed packets, line packets, the seedling packet and the seed card's inline note (D103).
-| | Look | Phone | Desktop | Pros | Cons |
-|---|---|---|---|---|---|
-| A | **Corner stamp:** a rose triangle filling the packet's top-left corner (`--keep-stamp` 30px, inside the border), a cream heart in it; inline: a 20px rose rounded square with the cream heart | [390](mockups/b17-keep-a-phone.png) | [1440](mockups/b17-keep-a-desktop.png) | Nothing hangs off the packet; feels like a printed seed-packet corner | The heart ends up small (KC's "not smaller"); wide sprites (🫜, 🎃) still reach into the corner; on rose packets (line, seedling) the corner merges with the border |
-| **B** (rec.) | **The heart is the mark:** a rose heart with an ink edge, no disc (`--keep-heart` 22px), sitting on the packet's top edge, centred, 70% above it like a seal; inline: the same heart at 22px | [390](mockups/b17-keep-b-phone.png) | [1440](mockups/b17-keep-b-desktop.png) | Centred by construction; the same size as today but ~40% less area (no disc); the heart reads at a glance; clear of the ×N badge (top-right) and the neighbour | Overhangs 15px above the packet (the tray row gap is 14px: fine, as today's disc) |
-**Recommendation: B.** Path (viewBox `0 0 24 22`):
-`M12 20.5 C 5.5 15.5 1.5 11.6 1.5 7.2 C 1.5 3.9 4 1.5 7.1 1.5 C 9.2 1.5 11 2.7 12 4.4 C 13 2.7 14.8 1.5 16.9 1.5 C 20 1.5 22.5 3.9 22.5 7.2 C 22.5 11.6 18.5 15.5 12 20.5 Z`.
-B: fill `--color-friend`, stroke `--color-outline` 1.6. CSS for both in [hatch-spec.css](mockups/hatch-spec.css) §9
-(scoped `[data-keep]` until KC picks; the chosen one loses the scope). `KeepMark` renders the SVG instead of the 💛; still
-`aria-hidden` (the packet label says ", can be kept"). Rose heart on an accent-soft packet 4.9:1, on surface 5.7:1, ink edge 12.7:1 (UI shape ✓).
-**Note:** the `💛 Keep this radish` button and the voice keep their emoji (a word sits beside them); the icon table says
-"drawn heart on packets and the keep note, 💛 elsewhere".
+## #165 / #60 · The keep mark: Q2, a small drawn heart in the corner (KC, 2026-12-10)
+**Decided:** KC picked **Q2**. It is the only keep mark, the same everywhere: seed packets, line packets, the seedling
+packet (D105) and the seed card's inline note (D103). Mockups: [390](mockups/b17-keep2-q2-phone.png) ·
+[1440](mockups/b17-keep2-q2-desktop.png).
+- **The heart:** drawn, not the emoji, so it centres exactly. Inline SVG, viewBox `0 0 24 22`, path
+  `M12 20.5 C 5.5 15.5 1.5 11.6 1.5 7.2 C 1.5 3.9 4 1.5 7.1 1.5 C 9.2 1.5 11 2.7 12 4.4 C 13 2.7 14.8 1.5 16.9 1.5 C 20 1.5 22.5 3.9 22.5 7.2 C 22.5 11.6 18.5 15.5 12 20.5 Z`.
+  Fill `--color-friend`, stroke `--color-outline` 1.8, round joins. No disc.
+- **On a packet:** `--keep-heart-small` (14px) wide, 13px tall, absolute at **top 4px, left 4px** inside the packet
+  (the sprite's empty corner; it never overhangs the edge or covers the sprite's middle). Above the sprite (`z-index: 1`).
+- **On the seed card's note:** the same heart at 18×17, before `Can be kept when it's ready`, `vertical-align: -3px`,
+  6px gap.
+- `KeepMark` renders the SVG in place of the 💛, still `aria-hidden` (the packet label keeps ", can be kept"; the note's
+  words say it). D103's rule is unchanged (shown once keeping opens).
+- **Retire** `--mark-packet` / `--mark-packet-glyph` and the rose-disc `.keep-mark` styles when this is built. The
+  `💛 Keep this radish` button and the voice keep their 💛 (a word sits beside them).
+- **Contrast:** the heart's ink edge vs accent-soft, friend-soft or surface is ≥ 12:1 (UI shape ✓); the rose fill vs
+  those is 4.8–5.7:1. **Colour blindness:** it is a heart shape with an ink edge, so it reads with no colour.
+- CSS: [hatch-spec.css](mockups/hatch-spec.css) §9.
+- **History:** look A (corner stamp) was not chosen. Look B (the heart on the top edge) was built, and KC found it "too
+  loud/obnoxious". Q1 (stitched rose edge) and Q3 (heart in the price row) were not chosen. Their mockups stay in
+  `mockups/` (`b17-keep-*`, `b17-keep2-q1-*`, `b17-keep2-q3-*`) for the record.
 
 ## #164 / D110 · Rocky plots: the bed's soil with rocks on it
 **Direction (D110):** not gray (it says disabled); soil, the big 🪨, scattered pebbles. The fenced More land stays green
@@ -49,10 +55,11 @@ and striped (that one *is* locked), so the two stop looking alike.
 | | Look | Phone | Desktop |
 |---|---|---|---|
 | Before | grass-dark, dashed wood edge: reads as grass, like the locked land beside it | [390](mockups/b17-rocks-before-phone.png) | [1440](mockups/b17-rocks-before-desktop.png) |
-| **A** (rec.) | **Pebbles all over:** plain untilled soil (`--color-soil-empty`, no furrows: that's how it differs from an empty plot), 7 pebbles of different sizes scattered around the big 🪨, each with a soil-dark under-edge | [390](mockups/b17-rocks-a-phone.png) | [1440](mockups/b17-rocks-a-desktop.png) |
+| **A** (KC's pick, #61) | **Pebbles all over:** plain untilled soil (`--color-soil-empty`, no furrows: that's how it differs from an empty plot), 7 pebbles of different sizes scattered around the big 🪨, each with a soil-dark under-edge | [390](mockups/b17-rocks-a-phone.png) | [1440](mockups/b17-rocks-a-desktop.png) |
 | B | **A pile:** the same soil with a darker patch under the rock and 5 pebbles heaped at its foot | [390](mockups/b17-rocks-b-phone.png) | [1440](mockups/b17-rocks-b-desktop.png) |
-**Recommendation: A**: it's KC's "covered in rocks in a fun way"; B is tidier but reads as one rock with crumbs.
-- **CSS:** [b17-rocks-a.css](mockups/b17-rocks-a.css) (one background stack on `.plot.locked.clear`, so a reskin is one
+| **A, final** | A with the **centre rock at full sprite size** (KC: "larger"): `.plot-icon.rock { font-size: var(--icon-plot-glyph); }` (was × .65), so 46px on a phone tile and about 68px at 1440. The pebbles sit around it, and the tag is untouched | [390](mockups/b17-rocks-a2-phone.png) | [1440](mockups/b17-rocks-a2-desktop.png) |
+**Decided: A with the larger rock (KC, #61).** B was not chosen (it read as one rock with crumbs).
+- **CSS:** [b17-rocks-a.css](mockups/b17-rocks-a.css), including the rock size line (one background stack on `.plot.locked.clear`, so a reskin is one
   image). Pebbles scale with the tile (`--pebble: calc(var(--icon-plot) * .1)`), so desktop's bigger tiles get bigger
   pebbles. Edge: 2px dashed `--color-soil-dark` (dashed = "not ready to plant", as before), `--shadow-plot`. Hover:
   brightness 1.05 (soil, not grass). The `Clear · 25 🪙` tag, the 🪨 and the tap behaviour are unchanged.
@@ -61,28 +68,7 @@ and striped (that one *is* locked), so the two stop looking alike.
 - **Colour blindness:** pebble (light) on soil (dark) is a value contrast; it reads in every simulation, as the soil does.
 - **Held plot (D64), building plot (🛠️) and the fenced land:** unchanged.
 
-## #165 round 2 · A quieter keep mark (KC on the built heart B, 2026-12-10)
-**KC:** "dont love it, its too loud/obnoxious being on the top of the packet. maybe just a different outline or
-something? idk just doesnt feel right". So B is out: a mark *on* the packet's edge shouts, whatever it's drawn as. Three
-quieter looks. None covers the plant picture, and each one is a shape as well as a colour. Mockups:
-| | Look | Phone | Desktop | Pros | Cons |
-|---|---|---|---|---|---|
-| **Q1** (rec.) | **Stitched rose edge:** the keepable packet's edge turns rose (`--color-friend`), and a 1.5px dashed rose **stitch** runs `--keep-stitch-inset` (3px) inside it, like a sewn seed bag. No heart on the packet. Seed card note: a tiny stitched packet (16×19) before `Can be kept when it's ready` | [390](mockups/b17-keep2-q1-phone.png) | [1440](mockups/b17-keep2-q1-desktop.png) | Exactly KC's "different outline". The quietest look that still reads across the tray at a glance. Uses the packet's own edge, so it covers nothing. The stitch (a second line) carries it without colour. Line and seedling packets already have rose edges, so the stitch is what ties every keepable packet together | The note's tiny packet means less on its own than a heart (its words say it). A short keepable packet shows a dashed grey outer edge plus the rose stitch, which still reads differently but is busier |
-| Q2 | **Small heart in the corner:** a 14px drawn heart (`--keep-heart-small`, rose with an ink edge) inside the packet's top-left corner, where the sprite leaves room. Note: the same heart inline | [390](mockups/b17-keep2-q2-phone.png) | [1440](mockups/b17-keep2-q2-desktop.png) | Keeps the 💛 meaning (the keep button, the voice); small and inside | Easy to miss across a tray; wide sprites crowd it; it's a "smaller" fix, which KC doubted |
-| Q3 | **Heart in the price row:** the same 14px heart before the number (`♥ 1 🪙`, `♥ 4 left`, before the seedling's parent faces) | [390](mockups/b17-keep2-q3-phone.png) | [1440](mockups/b17-keep2-q3-desktop.png) | It's in the line you already read | Next to a price it can read as a cost ("1 heart"). Crowds 2–3 digit prices (it would not fit a 268 🪙 kind) |
-
-**Recommendation: Q1, the stitched rose edge.** The developer should add a `.keepable` class rather than use `:has()`.
-- Packet: `border-color: var(--color-friend)`. Then `::after { inset: var(--keep-stitch-inset); border: 1.5px dashed var(--color-friend); border-radius: 6px 6px 12px 12px; }`. Selected: the outer edge goes ink (as every selected packet) and the stitch stays.
-- Line packets and seedling packets: the stitch is added to their existing rose edge (friend-soft or surface fill, unchanged).
-- Short and keepable: outer dashed `--color-border-strong` and the rose stitch.
-- Seed card note: `.keep-mark.inline` becomes the tiny stitched packet (accent-soft, 1.5px rose edge, 1px dashed rose stitch). It stays `aria-hidden` (the words say it).
-- The packet's label still ends with ", can be kept".
-- Contrast: rose edge or stitch on accent-soft is 4.9:1, on friend-soft 4.8:1, on surface 5.7:1 (UI shape ✓).
-- Colour blindness: the stitch is a second, dashed line inside the edge, and it reads with no colour at all.
-CSS: [hatch-spec.css](mockups/hatch-spec.css) §10, scoped `[data-keep="q1"]` until KC picks. Tokens: `--keep-stitch-inset`,
-`--keep-heart-small` (the latter only for Q2 and Q3). The `💛 Keep this radish` button and the voice keep their 💛.
-
 ## Discussion
 
 ## Decision
-Pending: #60 (the keep mark: B was built and KC turned it down; round 2 offers Q1–Q3, Q1 recommended) and the rocky look are KC's picks; #163 is a fix (after-screenshot above, D88).
+**KC, 2026-12-10:** #60, the keep mark is **Q2** (B was built and turned down as too loud; A, Q1 and Q3 not chosen). #61, rocky plots are **A with a larger centre rock** (B not chosen). #163 is a fix (after-screenshot above, D88).

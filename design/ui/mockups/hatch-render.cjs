@@ -57,6 +57,8 @@ async function open(page, vp, screen, extra = '', target) {
     await page.evaluate(({ vp, screen, extra }) => { const y = scrollY; history.replaceState(null, '', `?vp=${vp}&screen=${screen}${extra}&y=${y}`); }, { vp, screen, extra });
     await page.reload(); await page.waitForFunction(() => window.mockReady);
   }
+  // The bee (D111): show it mid-arc over the seed (3.2s into its 8s trip).
+  await page.evaluate(() => document.getAnimations().forEach((a) => { if (/bee-visit|bee-sway/.test(a.animationName)) { a.pause(); a.currentTime = 3200; } }));
   // Phone: a details sheet is taller than the screen; show it from its top (its pointer says which spot).
   if (vp === 'phone' && screen !== 'bed') await page.evaluate(() => { const p = document.querySelector('.mock-pop'); if (p) scrollTo(0, p.getBoundingClientRect().top + scrollY - 96); });
   await page.waitForTimeout(250);
@@ -72,6 +74,24 @@ if (require.main === module) (async () => {
     const board = await page.$('.tt-board');
     await (board || page).screenshot({ path: `${OUT}/${file}.png` });
     await page.close();
+  }
+  // The bee's trip as frames (phone), and its reduced-motion rest.
+  if (!only || 'hatch-3b-bee-frames'.includes(only)) {
+    const page = await b.newPage({ viewport: PHONE, deviceScaleFactor: 2 });
+    const frames = [];
+    for (const [t, cap] of [[1000, 'On Pip (0–30%)'], [3200, 'Over the seed'], [5200, 'On Moss (50–80%)'], [7200, 'Flying back']]) {
+      await open(page, 'phone', 'pairing', '', '.meadow-field');
+      await page.evaluate((t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }), t);
+      frames.push({ cap, src: 'data:image/png;base64,' + (await (await page.$('.meadow-clearing')).screenshot()).toString('base64') });
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, 'phone', 'pairing', '', '.meadow-field');
+    frames.push({ cap: 'Reduced motion: resting on the seed, still', src: 'data:image/png;base64,' + (await (await page.$('.meadow-clearing')).screenshot()).toString('base64') });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setContent(`<body style="margin:0;padding:12px;background:#FCEFD9;font:800 14px Nunito,system-ui;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${
+      frames.map((f) => `<figure style="margin:0"><img src="${f.src}" style="width:100%"><figcaption>${f.cap}</figcaption></figure>`).join('')}</body>`);
+    await page.setViewportSize({ width: 1000, height: 400 });
+    await page.screenshot({ path: `${OUT}/hatch-3b-bee-frames.png`, fullPage: true });
   }
   // The live hatch as a strip of frames (the clearing, paused at each time), phone size.
   if (!only || 'hatch-5-live'.includes(only)) {

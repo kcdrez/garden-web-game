@@ -116,10 +116,10 @@
   --meadow-sky-h: 56px;        /* sky band, hill included */
   --meadow-hill-h: 22px;       /* the hill's rise; the fence stands on it */
   --meadow-clearing-h: 46px;   /* the sunny clearing (test 2's hatch) */
-  /* Pairing and the hatch (test 2, D104/D105; design/ui/2026-12-10-hatch.md) */
+  /* Pollinating and the hatch (test 2, D104/D105/D111; design/ui/2026-12-10-hatch.md) */
   --meadow-clearing-busy-h: 112px; /* the clearing while it holds a seed or a seedling (parent · seed · parent) */
   --hatch-seed: 40px;          /* the closed seed in the clearing */
-  --lean-pair: 6deg;           /* a pairing plant leans toward the clearing (its spot and its face in the clearing) */
+  --clearing-bee: 24px;        /* D111: the bee that visits both parents in the clearing (28px at 1200px+) */
   --packet-parent: 20px;       /* a seedling packet's two parent faces, in the price slot */
   --family-link-near: 4px;     /* the seedling card: the line to the parent it takes after (the other is 2px dashed) */
   --two-tone-mix: 40%;         /* a hybrid's second tone: this much of its own colour, the rest --color-surface */
@@ -138,12 +138,8 @@
   --mark-corner-ring: 3px;                          /* the ripening 🎁's progress ring */
   /* The 💛 keep mark on a seed packet (#137): every size, like the packet. */
   --mark-packet: 26px; --mark-packet-glyph: 20px;
-  /* #165: the keep mark drawn (look A: corner stamp; look B: the heart as a seal). Both kept until KC picks (#60). */
-  --keep-stamp: 30px;   /* A: the rose corner, inside the packet's top-left */
-  --keep-heart: 22px;   /* B: the drawn heart's width on a packet's top edge */
-  /* #165 round 2 (KC: B too loud): quieter looks, pending KC */
-  --keep-stitch-inset: 3px;   /* Q1: the rose stitch line, this far inside the packet's edge */
-  --keep-heart-small: 14px;   /* Q2 / Q3: the small drawn heart inside the packet */
+  /* #165 / #60 (KC: Q2): the keep mark is a small drawn heart inside a packet's top-left corner; replaces --mark-packet* once built */
+  --keep-heart-small: 14px;
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;
@@ -228,6 +224,7 @@
   --dur-voice-beat: 1.2s;  /* D50: gap between the two naming beats ("named", then "who they are") */
   --dur-bee: 1.4s;              /* the bee's flight to the first bloom */
   --dur-hatch: 1.6s;            /* the hatch, live: wobble, split, rise, bloom, in one beat (test 2) */
+  --dur-bee-trip: 8s;           /* D111: one round trip of the pollinating bee (sit, fly, sit, fly back) */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;
@@ -263,7 +260,7 @@
     --text-tile: var(--text-md);
     --meadow-art: 80px; --meadow-mound-w: 96px; --meadow-mound-h: 20px;
     --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-h: 52px;
-    --meadow-clearing-busy-h: 132px; --hatch-seed: 48px;
+    --meadow-clearing-busy-h: 132px; --hatch-seed: 48px; --clearing-bee: 28px;
     --mark: 36px; --mark-glyph: 24px;
     --mark-corner: 34px; --mark-corner-glyph: 24px;
   }

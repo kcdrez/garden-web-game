@@ -81,13 +81,13 @@
     const pairing = o.pairing && (m.name === 'Pip' || m.name === 'Moss');
     const mark = m.state === 'napping' ? '<span class="state-mark spot napping" aria-hidden="true">😴</span>'
       : m.state === 'resting' ? '<span class="state-mark spot resting" aria-hidden="true">🌙</span>'
-      : pairing ? '<span class="state-mark spot pairing" aria-hidden="true">💐</span>' : '';
+      : '';
     let chip;
     if (m.ripe) chip = `<span class="gift-chip ripe"><span class="gift-chip-text">${ic(m.ripe)}</span></span>`;
-    else if (pairing) chip = `<span class="gift-chip pair"><span class="gift-chip-text">${ic('💐 ' + o.left)}</span><i class="progress-line" style="width:${o.pct}%"></i></span>`;
+    else if (pairing) chip = `<span class="gift-chip pollen"><span class="gift-chip-text">${ic('🐝 ' + o.left)}</span><i class="progress-line" style="width:${o.pct}%"></i></span>`;
     else if (m.state !== 'drinking') chip = `<span class="gift-chip paused"><span class="gift-chip-text">${ic(m.gift)}</span></span>`;
     else chip = `<span class="gift-chip ripening"><span class="gift-chip-text">${ic(m.gift)}</span><i class="progress-line" style="width:${m.p}%"></i></span>`;
-    const cls = `meadow-spot ${m.state}${m.ripe ? ' ripe' : ''}${pairing ? ' pairing' : ''}${o.sel === m.name ? ' selected' : ''}`;
+    const cls = `meadow-spot ${m.state}${m.ripe ? ' ripe' : ''}${pairing ? ' pollinating' : ''}${o.sel === m.name ? ' selected' : ''}`;
     return `<button class="${cls}" data-name="${m.name}"><span class="spot-art">${mark}${face(m.kind, m.col)}</span>
       <span class="spot-name">${m.name}</span><span class="spot-word">${{ drinking: 'Awake', napping: 'Napping', resting: 'Resting' }[m.state]}</span>${chip}</button>`;
   }
@@ -100,9 +100,9 @@
     else middle = `<span class="clearing-middle"><span class="hatch-art"><span class="hatch-flowers"><i></i><i></i><i></i><i></i><i></i><i></i></span>
         ${o.live ? seedSvg() : ''}${halfSvg('left')}${halfSvg('right')}${face(o.kind || 'hybrid', o.col || C.both, 'grown')}</span>
         <span class="spot-name">Pip <span aria-hidden="true">×</span> Moss</span></span>`;
-    const label = o.closed ? `Pip and Moss's seed, opens in ${o.left}` : `Pip and Moss's seedling${o.fresh ? ', new' : ''}`;
-    return `<button class="meadow-clearing ${o.closed ? 'pairing' : 'open'}${o.fresh ? '' : ''}${o.sel ? ' selected' : ''}" aria-label="${label}">
-      ${o.fresh ? '<em class="new-mark">New</em>' : ''}${parent(pip)}${middle}${parent(moss)}</button>`;
+    const label = o.closed ? `Pip and Moss, being pollinated, seed opens in ${o.left}` : `Pip and Moss's seedling${o.fresh ? ', new' : ''}`;
+    return `<button class="meadow-clearing ${o.closed ? 'pollinating' : 'open'}${o.fresh ? '' : ''}${o.sel ? ' selected' : ''}" aria-label="${label}">
+      ${o.fresh ? '<em class="new-mark">New</em>' : ''}${parent(pip)}${middle}${parent(moss)}${o.closed ? '<span class="clearing-bee" aria-hidden="true">🐝</span>' : ''}</button>`;
   }
   function meadow(o = {}) {
     const field = document.querySelector('.meadow-field');
@@ -149,22 +149,22 @@
   const awakeWord = '<span class="nowrap"><span class="state-mark inline drinking" aria-hidden="true">☀️</span>Awake</span>';
   const pipHead = (sub) => head({ heroHtml: face('radish', C.pip), title: 'Pip', sub: sub || `<strong class="details-sub-word">Generous</strong> radish · Rooted · ${awakeWord}`, note: 'Loves to share · gifts a mix of 🪙 🍯 📖' });
   const restSwitch = (pairing) => `<div class="rest-switch" role="group"><button class="chosen"><span class="state-mark inline drinking" aria-hidden="true">☀️</span>Awake</button>
-      ${pairing ? `<button class="with-sub" disabled><span><span class="state-mark inline resting" aria-hidden="true">🌙</span>Resting</span><small>Pairing · 40s</small></button>` : '<button><span class="state-mark inline resting" aria-hidden="true">🌙</span>Resting</button>'}</div>`;
+      ${pairing ? `<button class="with-sub" disabled><span><span class="state-mark inline resting" aria-hidden="true">🌙</span>Resting</span><small>Pollinating · 40s</small></button>` : '<button><span class="state-mark inline resting" aria-hidden="true">🌙</span>Resting</button>'}</div>`;
   const stateNote = (pairing) => `<p class="details-note state-note"><span class="state-mark inline drinking" aria-hidden="true">☀️</span><span>${pairing
-    ? 'Awake · pairing with Moss · 40s'
+    ? 'Awake · pollinating with Moss · 40s'
     : ic('Awake: 1 💧/hr from your Well. Their gift keeps growing.')}</span></p>`;
   const giftBox = (paused) => `<div class="details-box"><h4>Pip's gift</h4><div class="details-row">
       <span class="gift-chip ${paused ? 'paused' : 'ripening'}"><span class="gift-chip-text">${ic(paused ? '⏸ 39s' : '🎁 Mixed')}</span>${paused ? '' : '<i class="progress-line" style="width:35%"></i>'}</span>
-      <span class="muted num">${paused ? 'Paused · Pairing' : 'Ripe in 39s'}</span></div>
+      <span class="muted num">${paused ? 'Paused · Pollinating' : 'Ripe in 39s'}</span></div>
       <div class="bar wide gift"><div class="bar-fill" style="width:35%"></div></div></div>`;
-  const pairBtn = (why) => `<button class="sub wide pair" ${why ? 'disabled' : ''}><span>${ic('💐 Pair')}</span><small>${why || 'Both skip a gift · 1m'}</small></button>`;
+  const pairBtn = (why) => `<button class="sub wide pollinate" ${why ? 'disabled' : ''}><span>${ic('🐝 Pollinate')}</span><small>${why || 'Both skip a gift · 1m'}</small></button>`;
   const moreInfo = '<button class="text-link">More info ▸</button>';
   const voice = (t) => `<div class="voice-lines"><p class="voice">${t}</p></div>`;
 
   function pickerBody() {
     const cands = [['Moss', 'pumpkin', C.moss, 'Makes a hybrid'], ['Bean', 'radish', C.bean, 'Makes a radish'], ['Juniper', 'pumpkin', C.juniper, 'Makes a hybrid']];
-    return `${voice('“So much room. Thank you for all of it.”')}<div class="details-box friend"><h4>Pair Pip with:</h4></div>
-      <div class="who-rests-grid pair">${cands.map(([n, k, c, w]) => `<button>${face(k, c)}${n}<small>${w}</small></button>`).join('')}</div>
+    return `${voice('“So much room. Thank you for all of it.”')}<div class="details-box friend"><h4>Pollinate Pip with:</h4></div>
+      <div class="who-rests-grid partners">${cands.map(([n, k, c, w]) => `<button>${face(k, c)}${n}<small>${w}</small></button>`).join('')}</div>
       <button class="wide sub">Cancel</button>`;
   }
   function seedlingCard(o) {
@@ -228,11 +228,11 @@
     pop(a, VP === 'desk' ? 'left' : 'bottom', head({ heroHtml: face('radish', C.bean), title: 'Bean', sub: `<strong class="details-sub-word">Eager</strong> radish · Rooted · ${awakeWord}`, note: "Can't wait to grow · gifts mostly 🪙 and 🍯" }),
       restSwitch() + stateNote() + `<div class="details-box"><h4>Bean's gift</h4><div class="details-row"><span class="gift-chip ripe"><span class="gift-chip-text">${ic('🪙 ×16')}</span></span></div><button class="primary wide">Collect<small>+16 🪙</small></button></div>` + pairBtn('The clearing is busy') + moreInfo); };
   S['picker'] = () => { meadow({ sel: 'Pip' }); pop(spotEl('Pip'), VP === 'desk' ? 'left' : 'bottom', pipHead(), pickerBody()); };
-  S['pairing'] = () => { meadow({ pairing: true, left: '1m', pct: 2, clearing: { closed: true, left: '1m', pct: 2 } }); railStatus('Pairing · 1m');
-    toast(ic('💐 Pip and Moss are pairing · back in 1m'), true); };
-  S['pairing-details'] = () => { meadow({ sel: 'Pip', pairing: true, left: '40s', pct: 33, clearing: { closed: true, left: '40s', pct: 33 } }); railStatus('Pairing · 40s');
+  S['pairing'] = () => { meadow({ pairing: true, left: '1m', pct: 2, clearing: { closed: true, left: '1m', pct: 2 } }); railStatus('Pollinating · 1m');
+    toast(ic('🐝 Pip and Moss are pollinating · back in 1m'), true); };
+  S['pairing-details'] = () => { meadow({ sel: 'Pip', pairing: true, left: '40s', pct: 33, clearing: { closed: true, left: '40s', pct: 33 } }); railStatus('Pollinating · 40s');
     pop(spotEl('Pip'), VP === 'desk' ? 'left' : 'bottom', pipHead(`<strong class="details-sub-word">Generous</strong> radish · Rooted · ${awakeWord}`),
-      voice('“Moss and I are making something. Wait and see!” <small class="mock-ph">[PLACEHOLDER: paired line]</small>') + restSwitch(true) + stateNote(true) + giftBox(true) + moreInfo); };
+      voice('“A bee! It tickles. Moss, wait and see!” <small class="mock-ph">[PLACEHOLDER: the designer\'s pollinated line]</small>') + restSwitch(true) + stateNote(true) + giftBox(true) + moreInfo); };
   S['seed-card'] = () => { meadow({ pairing: true, left: '40s', pct: 33, clearing: { closed: true, left: '40s', pct: 33, sel: true } });
     const c = seedlingCard({ closed: true }); pop(document.querySelector('.meadow-clearing'), VP === 'desk' ? 'left' : 'bottom', c.h, c.body); };
   // Option B for the pairing: the two step into the clearing; their spots wait, empty.
@@ -291,8 +291,6 @@
   if (q.has('y')) { history.scrollRestoration = 'manual'; scrollTo(0, +q.get('y')); }
   (S[SCREEN] || (() => {}))();
   const HEART = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5 C 5.5 15.5 1.5 11.6 1.5 7.2 C 1.5 3.9 4 1.5 7.1 1.5 C 9.2 1.5 11 2.7 12 4.4 C 13 2.7 14.8 1.5 16.9 1.5 C 20 1.5 22.5 3.9 22.5 7.2 C 22.5 11.6 18.5 15.5 12 20.5 Z"/></svg>';
-  if (document.body.dataset.keep) document.querySelectorAll('.keep-mark').forEach((k) => { k.innerHTML = HEART; });
-  if (document.body.dataset.keep === 'q3') document.querySelectorAll('.keep-mark.packet').forEach((k) => {
-    const row = k.parentElement.querySelector('.price, .packet-parents'); if (row) row.insertAdjacentHTML('afterbegin', `<span class="keep-heart-row" aria-hidden="true">${HEART}</span>`); });
+  document.querySelectorAll('.keep-mark').forEach((k) => { k.innerHTML = HEART; }); // Q2 (#60): the drawn heart everywhere
   window.mockReady = true;
 })();
