@@ -82,14 +82,14 @@ function SkipRow({ onClock }: Pick<DevProps, 'onClock'>) {
   );
 }
 
-/** B+ test pace: each kind of B+ timer runs at design time ÷ this. */
+/** B+ test pace: each kind of B+ timer runs this many times faster than design time (shown as ×, like Speed). */
 function PaceRow({ timer, label, pace, onPace }: { timer: BPlusTimer; label: string } & Pick<DevProps, 'pace' | 'onPace'>) {
   return (
     <div className="dev-row">
       <span className="muted">{label}</span>
       {BPLUS_PACE_CHOICES.map((d) => (
         <button key={d} className={pace[timer] === d ? 'selected' : ''} data-action="pace" data-timer={timer} data-divisor={d}
-          onClick={() => onPace({ ...pace, [timer]: d })}>÷{d}</button>
+          onClick={() => onPace({ ...pace, [timer]: d })}>{d}×</button>
       ))}
     </div>
   );
