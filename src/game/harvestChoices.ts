@@ -7,7 +7,7 @@ import { canBefriend } from './friends';
 import type { HarvestUse } from './harvest';
 import { hiveHasRoom, isFlower } from './hive';
 import { tileStatus } from './plots';
-import { almanacOpen } from './research';
+import { notesOpen } from './research';
 import type { GameState } from './state';
 
 /** A ready crop's choices: a place to go (sell, bees, notes) or 💛 Let it stay. */
@@ -15,7 +15,7 @@ export type HarvestChoice = HarvestUse | 'stay';
 
 /** Where harvests can go in this garden, as they unlock. */
 function harvestUses(s: GameState): HarvestUse[] {
-  return ['sell', ...(s.hive.built ? (['bees'] as const) : []), ...(almanacOpen(s) ? (['notes'] as const) : [])];
+  return ['sell', ...(s.hive.built ? (['bees'] as const) : []), ...(notesOpen(s) ? (['notes'] as const) : [])];
 }
 
 /** This ready plot's choices, in button order: its places to go, then Let it stay. None if it isn't ready. */

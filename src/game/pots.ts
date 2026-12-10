@@ -6,7 +6,7 @@ import { CORNERS, cornerTiles } from './corners';
 import { growthAt, plotStatus, seedComesBack, type Plot } from './growth';
 import { harvestValue, notesValue } from './harvest';
 import { plotBoost } from './herbs';
-import { almanacOpen, hasResearched } from './research';
+import { hasResearched, notesOpen, NOTES_LOCKED } from './research';
 import { buySeed } from './seeds';
 import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor } from './well';
@@ -75,7 +75,7 @@ export function pickHerb(state: GameState, corner: number, now: number, use: 'se
   const s0 = settle(state, now);
   const herb = s0.pots[corner]?.herb;
   if (!herb || plotStatus(herb, now).kind !== 'ready') return { ok: false, error: 'Nothing ready to pick there.' };
-  if (use === 'notes' && !almanacOpen(s0)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
+  if (use === 'notes' && !notesOpen(s0)) return { ok: false, error: NOTES_LOCKED };
   const s = bankBoosts(s0, corner, now);
   const pots = s.pots.slice();
   pots[corner] = { herb: { plant: herb.plant, plantedAt: now, picks: (herb.picks ?? 0) + 1 } };

@@ -3,7 +3,7 @@ import { cornerTiles } from '../../game/corners';
 import { plotStatus } from '../../game/growth';
 import { harvestValue, notesValue } from '../../game/harvest';
 import { herbFullAt } from '../../game/herbs';
-import { almanacOpen } from '../../game/research';
+import { notesOpen } from '../../game/research';
 import type { ViewProps } from '../viewProps';
 import { potStateText } from './labels';
 
@@ -22,7 +22,7 @@ export function PotInfo({ s, now, ui, actions }: ViewProps) {
       <strong>{def.emoji} {def.name} pot</strong> ·{' '}
       {potStateText(full, helping, herbFullAt(pot.herb) - now)}
       {full && <button data-action="pick-herb" onClick={() => actions.pickHerb('sell')}>Pick +{harvestValue(def.id)} 🪙</button>}
-      {full && almanacOpen(s) && (
+      {full && notesOpen(s) && (
         <button data-action="pick-herb" data-use="notes" onClick={() => actions.pickHerb('notes')}>+{notesValue(def.id)} 📖</button>
       )}
       <button data-action="remove-herb" onClick={actions.removeHerb}>Dig up</button> {close}

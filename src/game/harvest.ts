@@ -5,7 +5,7 @@ import { PLANTS, type PlantId } from './content';
 import { honeyAt } from './herbs';
 import { queueFlower } from './hive';
 import { tileStatus } from './plots';
-import { almanacOpen } from './research';
+import { notesOpen, NOTES_LOCKED } from './research';
 import type { GameState, Result } from './state';
 import { isStuck } from './stuck';
 import { settle } from './settle';
@@ -40,7 +40,7 @@ function pickPlot(s: GameState, plotIndex: number, plant: PlantId, now: number):
 
 /** To the Almanac: notes worth the water it drank (KC). Coins buy seeds, so not the last ones. */
 function toNotes(picked: GameState, plant: PlantId, now: number): Result {
-  if (!almanacOpen(picked)) return { ok: false, error: 'The Almanac opens when the beehive is built.' };
+  if (!notesOpen(picked)) return { ok: false, error: NOTES_LOCKED };
   return unlessStuck({ ...picked, notes: picked.notes + notesValue(plant) }, now);
 }
 

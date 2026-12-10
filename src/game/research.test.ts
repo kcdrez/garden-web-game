@@ -8,6 +8,7 @@ import { waterAt } from './well';
 import { settle } from './settle';
 
 const SUN_MS = PLANTS.sunflower.hiveMs!;
+const SUN_HONEY = PLANTS.sunflower.honey!;
 
 describe('research', () => {
   const honeyed = (s: GameState): GameState => ({ ...s, honey: 1000, hive: { ...s.hive, built: true } });
@@ -63,14 +64,14 @@ describe('research', () => {
     };
     const s = ok(startResearch(withHive, 'bees3', T0));
     const done = T0 + RESEARCH.bees3.durationMs;
-    const oldRate = Math.floor(RESEARCH.bees3.durationMs / SUN_MS); // made before it finishes
+    const oldRate = Math.floor(RESEARCH.bees3.durationMs / SUN_MS) * SUN_HONEY; // made before it finishes
     const honeyAt = (t: number) => settle(s, t).honey;
     const base = 1000 - RESEARCH.bees3.cost;
     expect(honeyAt(done)).toBe(base + oldRate);
     // The next flower uses the new, faster rate (partial progress from before carries over).
     const carried = RESEARCH.bees3.durationMs % SUN_MS;
     const busyMs = Math.round(SUN_MS * HIVE.busyFactor);
-    expect(honeyAt(done + busyMs - carried)).toBe(base + oldRate + 1);
+    expect(honeyAt(done + busyMs - carried)).toBe(base + oldRate + SUN_HONEY);
     expect(honeyAt(done + busyMs - carried - 1)).toBe(base + oldRate);
   });
 

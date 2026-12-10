@@ -4,7 +4,8 @@ import { newGame, type GameState } from './state';
 import { P, T0, ripe, withFriend, withReady } from './testing';
 
 /** A built hive (and so the Almanac): flowers can go to the bees, anything to notes. */
-const withHive = (s: GameState): GameState => ({ ...s, hive: { ...s.hive, built: true } });
+/** The hive built and Soil 1 learned, so bees, notes and Let it stay are all open (R16). */
+const withHive = (s: GameState): GameState => ({ ...s, hive: { ...s.hive, built: true }, research: { done: ['soil1'], current: null } });
 
 describe('harvest choices', () => {
   it('before the hive, a ready crop can only be sold: one tap sells it', () => {

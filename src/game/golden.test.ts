@@ -70,9 +70,6 @@ function play() {
   step('plant sunflower', buyAndPlant(s, P, 'sunflower', now, rng()));
   wait(PLANTS.sunflower.growMs);
   step('sunflower to the bees', harvest(s, P, now, 'bees'));
-  step('plant radish for notes', buyAndPlant(s, P, 'radish', now, rng()));
-  wait(PLANTS.radish.growMs);
-  step('radish to notes', harvest(s, P, now, 'notes'));
   wait(2 * HOUR);
   step('settle the hive', settle(s, now));
   step('honey and notes for research', { ...s, honey: s.honey + 500, notes: s.notes + 500 });
@@ -80,6 +77,10 @@ function play() {
   wait(RESEARCH.bees1.durationMs);
   step('research soil1', startResearch(s, 'soil1', now));
   wait(RESEARCH.soil1.durationMs);
+  // Notes open with the first Soil or Water level (R16 N1).
+  step('plant radish for notes', buyAndPlant(s, P, 'radish', now, rng()));
+  wait(PLANTS.radish.growMs);
+  step('radish to notes', harvest(s, P, now, 'notes'));
   step('research soil2', startResearch(s, 'soil2', now));
   wait(RESEARCH.soil2.durationMs);
   step('research herbs1', startResearch(s, 'herbs1', now));

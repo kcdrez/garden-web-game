@@ -140,7 +140,8 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   // The 1-coin seed: something is always affordable (KC, 2026-12-08).
   radish: crop('radish', 'Radish', '🫜', 10 * SECOND, 'normal'),
   lettuce: crop('lettuce', 'Lettuce', '🥬', 20 * SECOND, 'normal'),
-  sunflower: flower('sunflower', 'Sunflower', '🌻', { growMs: 20 * SECOND, water: 1, sells: 6, seed: 2, honey: 1, hiveMs: 1 * MINUTE }),
+  // honey 1 → 2 (R16 H1a, KC 2026-12-10): bees pay better for check-in players [PLACEHOLDER: test 1].
+  sunflower: flower('sunflower', 'Sunflower', '🌻', { growMs: 20 * SECOND, water: 1, sells: 6, seed: 2, honey: 2, hiveMs: 1 * MINUTE }),
   carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal'),
   // Peas replace strawberry in the first session (strawberry becomes a fruit later).
   peas: crop('peas', 'Peas', '🫛', 1 * MINUTE, 'light'),
@@ -316,12 +317,12 @@ const TIMES = [5 * MINUTE, 30 * MINUTE, 2 * HOUR, 6 * HOUR, 12 * HOUR];
 const HONEY = [5, 15, 40, 90, 200];
 const NOTES = [0, 20, 60, 150, 400];
 /** One chapter level. Costs follow the level unless given (`at` shifts a chapter that starts late). */
-function level(chapter: ChapterId, n: number, unlocks: string, opts: { also?: ResearchId[]; honey?: number[]; notes?: number[]; at?: number } = {}): ResearchDef {
+function level(chapter: ChapterId, n: number, unlocks: string, opts: { also?: ResearchId[]; honey?: number[]; notes?: number[]; at?: number; durationMs?: number } = {}): ResearchDef {
   const k = n - 1 + (opts.at ?? 0);
   const prev = n > 1 ? [`${chapter}${n - 1}` as ResearchId] : [];
   return {
     id: `${chapter}${n}` as ResearchId, chapter, level: n, unlocks,
-    cost: (opts.honey ?? HONEY)[k], notes: (opts.notes ?? NOTES)[k], durationMs: TIMES[k],
+    cost: (opts.honey ?? HONEY)[k], notes: (opts.notes ?? NOTES)[k], durationMs: opts.durationMs ?? TIMES[k],
     after: [...prev, ...(opts.also ?? [])],
   };
 }
@@ -335,12 +336,14 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   bees3: level('bees', 3, '🐝 Busy bees: a third faster', { honey: BEE_HONEY, notes: NONE }),
   bees4: level('bees', 4, '🌹 Rose and 🌷 tulip', { honey: BEE_HONEY, notes: NONE }),
   bees5: level('bees', 5, '🏠 +1 room in the hive', { honey: BEE_HONEY, notes: NONE }),
-  soil1: level('soil', 1, '🌽 Corn'),
+  // Soil 1 and Water 1 take an hour, so notes and friends (which open with them) land a check-in
+  // after the hive, not in the same sitting (R16 TA2-L1, KC 2026-12-10) [PLACEHOLDER: test 1].
+  soil1: level('soil', 1, '🌽 Corn', { durationMs: HOUR }),
   soil2: level('soil', 2, `🌱 Bigger garden: plots 7–12`),
   soil3: level('soil', 3, '🫐 Blueberry bushes'),
   soil4: level('soil', 4, '🍇 Grapevines', { also: ['water2'] }),
   soil5: level('soil', 5, '🍒 Cherry and 🍎 apple trees'),
-  water1: level('water', 1, '💧 Bigger batches: +12 every 30m'),
+  water1: level('water', 1, '💧 Bigger batches: +12 every 30m', { durationMs: HOUR }),
   water2: level('water', 2, '🪷 Water lily'),
   water3: level('water', 3, '💧 Bigger batches: +30 every 1h'),
   water4: level('water', 4, '🍋 Lemon trees', { also: ['soil4'] }),

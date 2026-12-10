@@ -65,7 +65,7 @@ describe('graduating into the well', () => {
     const plots = s.plots.slice();
     const tile = s.owned.indexOf(true);
     plots[tile] = { plant: 'radish', plantedAt: at - 30_000 };
-    const withFriend = ok(letItStay({ ...s, plots, hive: { ...s.hive, built: true } }, tile, at, BPLUS_PACE, () => 0.9));
+    const withFriend = ok(letItStay({ ...s, plots, hive: { ...s.hive, built: true }, research: { done: ['soil1'], current: null } }, tile, at, BPLUS_PACE, () => 0.9));
     return { s: withFriend, tile, readyAt: at + 840_000 };
   }
 

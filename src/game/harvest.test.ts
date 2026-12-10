@@ -76,7 +76,9 @@ describe('📖 notes', () => {
   it('a harvest can go to the Almanac: notes worth the water it drank (fruit picks: a third)', () => {
     const fresh = ok(plant(rich(newGame(T0)), P, 'radish', T0));
     expect(harvest(fresh, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // no beehive yet: Almanac closed
-    const s: GameState = { ...fresh, hive: { ...fresh.hive, built: true } };
+    const hive: GameState = { ...fresh, hive: { ...fresh.hive, built: true } };
+    expect(harvest(hive, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // hive but no Soil/Water level: notes closed (R16 N1)
+    const s: GameState = { ...hive, research: { done: ['water1'], current: null } };
     const r = ok(harvest(s, P, T0 + PLANTS.radish.growMs, 'notes'));
     expect(r.notes).toBe(PLANTS.radish.waterCost);
     expect(r.coins).toBe(s.coins);

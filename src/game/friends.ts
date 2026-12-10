@@ -19,6 +19,7 @@ import { tileStatus } from './plots';
 import { settle } from './settle';
 import { isStuck } from './stuck';
 import { cleanName } from './names';
+import { notesOpen } from './research';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -35,8 +36,12 @@ export interface Friend {
   stages?: { grownMs: number; readyMs: number };
 }
 
-/** 💛 Let it stay opens once the beehive is built (B+ round 15, U1), so 🍯 and 📖 gifts mean something. */
-export const friendsUnlocked = (s: GameState) => s.hive.built;
+/**
+ * 💛 Let it stay opens with 📖 notes, once a 🌱 Soil or 💧 Water level is learned (R16 H0, KC
+ * 2026-12-10). Every player has made honey with flowers before their first friend, and both
+ * gift currencies are open before the first gift.
+ */
+export const friendsUnlocked = (s: GameState) => notesOpen(s);
 
 /** Can the plant on this tile be asked to stay right now? */
 export function canBefriend(s: GameState, tile: number, now: number): boolean {
@@ -61,7 +66,7 @@ export function suggestName(s: GameState, rng: Rng): string {
 export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random, typed?: string): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
-  if (!friendsUnlocked(s)) return { ok: false, error: 'Build the beehive first.' };
+  if (!friendsUnlocked(s)) return { ok: false, error: 'Friends can stay once you learn 🌱 Soil 1 or 💧 Water 1 in the Almanac.' };
   if (!plot) return { ok: false, error: 'Nothing planted there.' };
   if (plot.friend) return { ok: false, error: "They're already staying." };
   if (!FRIENDS.kinds.includes(plot.plant)) return { ok: false, error: `A ${PLANTS[plot.plant].name} can't stay yet.` };
