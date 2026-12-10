@@ -1,8 +1,10 @@
+import { Fragment } from 'react';
 import { researchStatus } from '../../game/research';
 import { LinkedLine } from '../common/LinkedLine';
 import type { ViewProps } from '../viewProps';
 import { AlmanacRow } from './AlmanacRow';
-import { almanacLines, honeyHint, lineView } from './labels';
+import { CHAPTERS, type ChapterId } from '../../game/content';
+import { almanacLines, groupHeadingAt, honeyHint, lineView } from './labels';
 import { useGlowScroll } from './useGlowScroll';
 
 /**
@@ -14,15 +16,27 @@ export function ResearchTab({ s, now, ui, actions }: ViewProps) {
   const research = researchStatus(s, now);
   const glowAt = useGlowScroll(ui.glow?.n);
   const hint = honeyHint(s, research);
+  const lines = almanacLines();
   return (
     <div ref={glowAt}>
       {hint && <p className="muted almanac-hint"><LinkedLine text={hint} actions={actions} /></p>}
-      {almanacLines().map((line) => {
+      {lines.map((line, i) => {
         const view = lineView(s, line);
         const glow = ui.glow?.chapter === view.chapter;
+        const heading = groupHeadingAt(lines, i);
         // A new glow remounts the row, so its one-time animation plays again.
-        return <AlmanacRow key={glow ? `${view.key}-${ui.glow!.n}` : view.key} s={s} view={view} research={research} actions={actions} glow={glow} />;
+        return (
+          <Fragment key={view.key}>
+            {heading && <GroupHeading chapter={heading} />}
+            <AlmanacRow key={glow ? `glow-${ui.glow!.n}` : 'row'} s={s} view={view} research={research} actions={actions} glow={glow} />
+          </Fragment>
+        );
       })}
     </div>
   );
 }
+
+/** A chapter with knobs heads its rows (spot-check M3): `🐝 Bees` over Busy wings and Rich comb. */
+const GroupHeading = ({ chapter }: { chapter: ChapterId }) => (
+  <h3 className="almanac-group"><span className="ic" aria-hidden="true">{CHAPTERS[chapter].emoji}</span> {CHAPTERS[chapter].name}</h3>
+);

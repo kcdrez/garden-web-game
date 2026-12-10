@@ -1295,6 +1295,9 @@ button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
 .missing-levels { display: block; }
 .row.done { opacity: 0.55; }
 .row.locked { font-size: var(--text-sm); }
+/* The Almanac's 🐝 Bees group (spot-check M3): a heading over its two knob rows, indented under it. */
+.almanac-group { margin: var(--space-4) 0 0; font-size: var(--text-lg); font-weight: 800; line-height: var(--leading-icon); }
+.row.knob { padding-left: var(--space-6); }
 .row button:not(.req-link) { min-height: var(--control-h); }
 /* A chapter's study button: its price over why it can't start (D58). */
 button.study { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -1516,8 +1519,14 @@ button.go-to-seed > .new-mark { top: -17px; }
 .seed-drift i:nth-child(odd) { --dx: 14px; }
 .seed-drift i:nth-child(even) { --dx: 30px; }
 .seed-drift i:nth-child(3n) { --dx: 22px; }
-@keyframes seed-drift { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(var(--dx), -30px); } }
-.plot.seeding.leaving :is(.seed-parent, .seed-result, .seed-puff) { animation: fade-out var(--dur-slow) var(--ease-out) both; }
+/* Opaque for the first 55% of the trip, then fade: the seeds visibly leave a puff that then empties (spot-check M1). */
+@keyframes seed-drift {
+  0% { opacity: 1; transform: none; }
+  55% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -30px); }
+}
+.plot.seeding.leaving :is(.seed-parent, .seed-result) { animation: fade-out var(--dur-slow) var(--ease-out) both; }
+.plot.seeding.leaving .seed-puff { animation: fade-out var(--dur-seed-drift) ease-in both; }
 @media (max-width: 759px) {
   .plot.seeding { grid-template-rows: minmax(0, 1fr) 18px 20px; padding: var(--space-2) var(--space-1) 5px; }
   .plot.seeding .plot-line { height: 20px; gap: 3px; }

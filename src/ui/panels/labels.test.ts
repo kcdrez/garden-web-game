@@ -4,7 +4,7 @@ import { researchStatus } from '../../game/research';
 import { newGame, type GameState } from '../../game/state';
 import { T0, withKnob } from '../../game/testing';
 import { plainText } from '../common/links';
-import { almanacLines, canStudy, hiveBuiltText, honeyHint, lineView, nextLevelText, studyShortWords } from './labels';
+import { almanacLines, canStudy, groupHeadingAt, hiveBuiltText, honeyHint, lineView, nextLevelText, studyShortWords } from './labels';
 
 const fresh = newGame(T0);
 const withPurse = (honey: number, notes: number): GameState => ({ ...fresh, honey, notes });
@@ -85,10 +85,16 @@ describe('the Almanac’s two 🐝 Bees rows (D131)', () => {
     expect(knob(withKnob(fresh, 'busyWings', 14), 'busyWings').nextText).toBe('🌻 Sunflower in the Hive: 25s → 24s · 36h');
   });
 
-  it('Rich comb’s result line names the sunflower’s honey; fractions to two places, "on average" (O1)', () => {
+  it('Rich comb’s result line: the sunflower’s whole honey at level 0, then the knob’s own percents, never a decimal (M2)', () => {
     expect(knob(fresh, 'richComb').nextText).toBe('🌻 Sunflower makes 2 → 3 🍯 · 15m');
-    expect(knob(withKnob(fresh, 'richComb', 1), 'richComb').nextText).toBe('🌻 Sunflower makes 3 → 3.04 🍯 on average · 22m');
-    expect(knob(withKnob(fresh, 'richComb', 13), 'richComb').nextText).toBe('🌻 Sunflower makes 3.48 → 3.5 🍯 on average · 31h 19m');
+    expect(knob(withKnob(fresh, 'richComb', 1), 'richComb').nextText).toBe('🍯 Honey from every flower: +50% → +52% · 22m');
+    expect(knob(withKnob(fresh, 'richComb', 13), 'richComb').nextText).toBe('🍯 Honey from every flower: +74% → +75% · 31h 19m');
+  });
+
+  it('the 🐝 Bees heading goes above the first knob row only (M3)', () => {
+    const lines = almanacLines();
+    expect(lines.map((_, i) => groupHeadingAt(lines, i))).toEqual(['bees', null, null, null, null]);
+    expect(knob(fresh, 'richComb').knob).toBe(true);
   });
 
   it('a knob at its max says All learned, with no next level', () => {
