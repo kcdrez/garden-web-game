@@ -18,7 +18,7 @@ numbers (d88284f). Commits in the backlog's Done.
 
 **What's first next (D158, PM call, KC can override):**
 1. Finish the phase-2 batch; artist spot-checks.
-2. The phase-3 batch (D155's four items; tiny to small).
+2. The phase-3 batch (D155's four items, plus D159 item 5: going to seed's words read as a discovery; tiny to small).
 3. The tester's first full pass. It has **never run** (no `e2e/`), so D29 slice 1 hasn't had its tester pass either.
    Runs alongside the next feature's build.
 4. **Next feature: the Almanac shelf** (D132, D144 item 6; medium). A short artist build spec first (today's four
@@ -42,7 +42,8 @@ numbers (d88284f). Commits in the backlog's Done.
 5. The Well's first upgrade (#82): parked by KC, waits on D138's lever runs.
 
 **Design lane:** #55 care (game designer); D29 slice 2's questions (#50, #52, Heirloom vs line seeds, lettuce's
-parent), ready for when KC has played slice 1; the next D138 lever (the 🍯 / 📖 mix), simulator.
+parent, #86 the Relative pairings and framing, D159), ready for when KC has played slice 1; the simulator's
+[seeding choice](sim/2026-12-10-seeding-choice.md) run (is going to seed a real choice against harvesting); the next D138 lever (the 🍯 / 📖 mix), simulator.
 
 ### Pick-up notes at 3ad5aba (history; superseded by the note above)
 
@@ -1683,6 +1684,28 @@ batch (Next session); pots stay instant until #37 is decided.
   (parked by KC, and it needs KC's answers to #65–#68 first; small plus medium analytics once it's unparked); **the
   browser tab title, D142** (tiny; it stays Next session, or rides along with the shelf if the artist's format is
   ready). [Mocks](ui/2026-12-10-research-tree.md) · [backlog](backlog.md)
+- **D159: going to seed reads as a discovery, now; the Relative pairings are revisited with D29 slice 2 (PM call, KC
+  can override, 2026-12-10).** KC, on slice 1's going to seed: "what is this going to seed system supposed to be
+  solving or adding? it feels weird that a sunflower is turning into a completely different flower, one which you can
+  plant later. is it intended that all items go to seed this way or only certain crops?" Main explained the seed track
+  (Relative → Trick → Heirloom, [tech tree §3](progression/tech-tree.md); every plant gets one), and KC agreed to both
+  follow-ups ("yes send both"). Two calls:
+  1. **Now (phase-3 batch, item 5; tiny):** the Relative step's words say the plant's seed head *brings* a new plant
+     to your shop, not that the plant turns into it. Covers the ready plot's button and subline, the first-time New
+     line, the start toast, the seeding plot and its details, and the done toast (all in `seedingLabels.ts`). Game
+     designer gives the fiction in a few lines, artist writes the strings, developer swaps them. Why now: a cheap
+     word change in an area whose mechanic stays (slice 2 adds steps; it doesn't remove the Relative), and it cuts
+     against the heart (plants as friends) every time it's read. [Brief, item 5](briefs/2026-12-10-playtest-phase3.md)
+  2. **Punted to D29 slice 2's design pass (Next session, game designer):** the relative_gives table gets botanical
+     families where possible (some already are: radish → broccoli, rose → apple; many aren't: sunflower → lavender,
+     lettuce → marigold, eggplant → basil), and the designer asks whether the step should be framed differently
+     (cross-pollination by visiting bees, which the New line already hints at, or seeds traded with a neighbour
+     later). Why punt: changing pairings moves which plant unlocks when, so it belongs with slice 2's scoping, not a
+     word batch. Open as #86.
+  Rejected: rewording and re-pairing together now (the re-pairing reshapes the unlock order mid-batch, and slice 2
+  may change it again); leaving the words until slice 2 (KC already stumbled on them, and the fix is cheap). Whether
+  going to seed is a real choice against harvesting is a separate simulator run,
+  [seeding choice](sim/2026-12-10-seeding-choice.md) (in progress); its answer feeds #86, not item 5.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2308,3 +2331,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     against an hour without its help on up to four plots, so snipping may be a solved "never". The simulator is
     checking it ([herb snip](sim/2026-12-10-herb-snip.md)). If it is, the fix is the snip's value (numbers), not a new
     rule (D150). The Snip rename and its Undo don't wait on this.
+86. **Which plant does each Relative come from, and how is the step framed? (KC, 2026-12-10; D159 part 2), game
+    designer, with D29 slice 2's design pass.** Revisit [tech tree §3](progression/tech-tree.md)'s relative_gives so
+    pairings are botanical families where possible (radish → broccoli and rose → apple already are; sunflower →
+    lavender, lettuce → marigold, eggplant → basil and others aren't). Also: should the fiction change, for example
+    cross-pollination by visiting bees, or seeds traded with a neighbour later? Options with a recommendation; keep
+    the unlock order's pacing or flag what moves. Input: the simulator's
+    [seeding choice](sim/2026-12-10-seeding-choice.md) run.

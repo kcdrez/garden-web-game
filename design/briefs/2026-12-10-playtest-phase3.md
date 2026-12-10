@@ -1,7 +1,8 @@
 # Brief: playtest phase 3 (Meadow, pollinating, seedlings)
 
 **Date:** 2026-12-10 · **For:** KC (answers, and PM calls to override), then the game designer, the artist and the developer
-**Status:** Approved (PM, KC can override; D155). Batch builds after D29 slice 1
+**Status:** Approved (PM, KC can override; D155). Batch builds after D29 slice 1 *(correction, PM 2026-12-10: slice 1
+was already built; the batch follows the phase-2 batch, D158)*. Item 5 (going to seed's words) added, D159
 **Links:** [playtest 2026-12-10, phase 3](../playtest-2026-12-10.md) · [backlog](../backlog.md) · related: D47, D129, D147,
 D148, D149, D153, D154, #186
 
@@ -85,3 +86,35 @@ you're in is on screen. The toast stays: `+1 🌱 Pip and Moss · tap an empty p
 panel switches. Rejected: going to Seeds with nothing picked (one more tap for no gain: you just said "take"),
 and staying put without picking it (the seedling vanishes into the tray, and the player has to find it).
 Developer, tiny (`pairingActions.ts`, one place switch).
+
+---
+
+## Item 5: going to seed reads as a discovery, not a transformation (added 2026-12-10, D159)
+
+**Intent (KC, on D29 slice 1's going to seed):** "it feels weird that a sunflower is turning into a completely
+different flower, one which you can plant later." KC agreed to reword the Relative step now ("yes send both").
+
+**Who and why now:** every player who reaches the first Relative (🪻 lavender from 🌻 sunflower, day 1). Today's words
+say the sunflower *becomes* lavender: `🪻 Lavender · 4m` with `Goes to seed · Gives up this harvest` under it, and the
+toast `Sunflower is going to seed for lavender`. That reads as a transformation, which cuts against plants as friends.
+
+**What success feels like:** "My sunflower went to seed, and in its seed head I found something new for my shop." The
+plant stays itself; what's new is a discovery it brings.
+
+**Where the words are** (all in `src/ui/garden/seedingLabels.ts`, plus `SeedingDetails.tsx`):
+- The ready plot's button and its subline (`seedButtonText`, `SEED_SUBLINE`) and its spoken label. Target shape:
+  `its seed head brings 🪻 lavender to your shop` (the artist fits it to one line at 390px; the time can stay).
+- The New line the first time it's offered (`seedNewLine`: `The bees have been busy. Let it go to seed for …`).
+- The start toast (`goneToSeedMessage`, still a `[PLACEHOLDER]`), the seeding plot's spoken label and its details box
+  (`Going to seed`, `🪻 Lavender in 2m`).
+- The done toast (`learnedRelativeMessage`: `🪻 Lavender is in your seeds · …`).
+
+**Who:** the game designer gives the fiction in a few lines (what the seed head is, and why it holds a different
+plant: the bees' visit, which the New line already hints at), then the artist writes the final strings, then the
+developer swaps them. Rides in the phase-3 batch. Tiny.
+
+**Constraints and out of scope:** words only. No change to which plant gives which (that's D159's second part, with
+D29 slice 2), no new mechanic, no new art, no numbers. Whether going to seed is a real choice against harvesting is the
+simulator's open run (`design/sim/2026-12-10-seeding-choice.md`), not this item.
+
+**Status:** Approved (PM, KC can override; D159). In design (game designer, then artist).
