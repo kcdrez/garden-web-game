@@ -2,7 +2,7 @@ import { revealLater, scrollLater } from '../common/reveal';
 import { anchorSelector, atPlot } from '../toastPlacement';
 import { openDetails } from './detailsActions';
 import { seedForKind } from './gardenActions';
-import { goToPlace, PLACE_TITLE } from './panelActions';
+import { showPlace } from './panelActions';
 import type { ActionContext, BuilderActions } from './types';
 
 export function builderActions({ game, ui, patchUi, pulse }: ActionContext): BuilderActions {
@@ -19,11 +19,11 @@ export function builderActions({ game, ui, patchUi, pulse }: ActionContext): Bui
       scrollLater(`.pot-spot[data-corner="${corner}"]`);
       if (coinsShort) pulse('coins');
     },
+    // A busy chip's tap glows its job every time, even when it's already on screen (D86).
     openBuilderTarget: (target) => {
-      if (target.at === 'plot') return revealLater(anchorSelector(target), 'center');
-      if (target.at === 'pot') return revealLater(anchorSelector({ at: 'pot', index: target.corner }), 'center');
-      goToPlace(patchUi, target.place);
-      revealLater(PLACE_TITLE, 'start');
+      if (target.at === 'plot') return revealLater(anchorSelector(target), 'center', true);
+      if (target.at === 'pot') return revealLater(anchorSelector({ at: 'pot', index: target.corner }), 'center', true);
+      showPlace(patchUi, target.place);
     },
   };
 }
