@@ -204,7 +204,7 @@ surface. Each state has a shape and a word:
 |---|---|---|
 | Ready | sunflower ring + ink outline + bob | "✓ Ready" pill + gain chip "+6 🪙" |
 | Growing | solid progress bar | name + time left |
-| Going to seed | **striped** bar + 🌾 corner | "Seeding" + time |
+| Going to seed (D76, [seed head](2026-12-10-seed-head.md) A) | **striped** bar + bowed parent + drawn seed puff + dashed `→ 🪻` pill (no emoji for the process) | parent's name + time; label "Sunflower, going to seed for lavender, 2 minutes left" |
 | Needs water | dashed blue edge + 💧 | "Needs 8 💧" |
 | Empty | furrow stripes + dashed edge | "Plant 🫜" |
 | Locked land | picket fence + dashed meadow edge + 🔒 sign | "More beds open with 🌱 Soil 2" |
@@ -331,8 +331,9 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Build button** (👷; one `BuildButton` for Clear plot, Make bigger, Build, Make pot; #128, 2026-12-10) | a primary button whose 👷 sits **left of both lines** in a `--icon-build` slot (34px, 30px glyph, every size, about 70% of the 48px inner height), `--space-4` gap; label over subline, left-aligned beside it, the pair centred in the button (grid `auto auto`, 👷 spans both rows). Measured fit: Make bigger 176×49, Clear plot 328×52, no overflow | as primary | press | ring | as primary; the 👷 stays full colour (it says who would do it), the subline says why |
 | **Danger button** (Dig up) | surface bg, error text, 2px error edge, error drop | bg error-soft | press | ring | as primary |
 | **Text link** | primary-pressed, 800, underline; hit area 44px tall via `padding-block` + equal negative `margin-block` (`.go-link`), so lines don't spread. Never takes a control's `min-height` (a link in a `.row` is text, not a button) | primary-soft fill clipped to the words (`background-clip: content-box`, #104), not the hit area | — | ring | — |
-| **Plot choices** (a ready plot with 2+ choices; D24 note) | its details (popover beside the tile at ≥1200px; under the tile on phone): title "🌻 Sunflower is ready" + ✕; the take buttons (58h, word + gain: `Sell` / `+6 🪙`, `Hive` / `+2 🍯`, `Notes` / `+1 📖`; no leading icon, the gain already carries it, D59, KC #9 2026-12-09. 👷 on builder buttons and 💛 on Keep stay: there the icon adds meaning); full-width **🌾 Let it go to seed** (accent-soft, 2px dashed accent-text, subline with time + next track step); "Plot details" link | | buttons press | ring; focus moves to title on open, back to the plot on close | a take the plant can't do is disabled with reason ("Hive full") |
+| **Plot choices** (a ready plot with 2+ choices; D24 note) | its details (popover beside the tile at ≥1200px; under the tile on phone): title "🌻 Sunflower is ready" + ✕; the take buttons (58h, word + gain: `Sell` / `+6 🪙`, `Hive` / `+2 🍯`, `Notes` / `+1 📖`; no leading icon, the gain already carries it, D59, KC #9 2026-12-09. 👷 on builder buttons and 💛 on Keep stay: there the icon adds meaning); full-width **go to seed** button, result first (D76, [seed head](2026-12-10-seed-head.md)): `🪻 Lavender · 4m` (result emoji 22px) / `goes to seed · gives up this harvest` (peas: `🍀 Clover · 2m`); 56h, accent-soft, 2px dashed accent-text, `--lift`, subline accent-text; read "Let it go to seed for lavender, 4 minutes. Gives up this harvest."; the first time, `New` + "The bees have been busy. Let it go to seed for 🪻 lavender."; "Plot details" link | | buttons press | ring; focus moves to title on open, back to the plot on close | a take the plant can't do is disabled with reason ("Hive full") |
 | **Plot tile** | soil, 2px soil-dark, raised-soil inset; 4 columns; 84px tall on phone | edge lightens | scale(.97) 90ms | ring | locked: fence meadow, not tiles |
+| **Plot, seeding** (`.plot.seeding`, D76; [seed head](2026-12-10-seed-head.md) option A) | a growing-type tile. Sprite slot: the parent at `--icon-plot-glyph` × .64, bottom-left, bowed 16° from its foot, full colour; the drawn seed puff (SVG: `--color-primary` stalk, `--color-surface` disc with 1.4px ink edge, 16 `--color-accent-text` rays with tufts, accent-text centre) top-right at `--icon-plot` × .74, `scale(.45 + .55 × progress)` from its stalk's foot. `→ 🪻` result pill top-left (accent-soft, 1.5px dashed accent-text, 22px / 28px ≥760px). Name: the parent's. Status: striped accent bar + time. Tap: details `Going to seed`, `🪻 Lavender in 2m` + striped bar, Dig up (`frees the plot · nothing comes back`). Done live: six 8px cream seeds drift up-right (`--dur-seed-drift` 900ms, 60ms apart) while the parent fades (`--dur-slow`), then the empty plot; toast `🪻 Lavender is in your seeds · tap an empty plot to plant` (at the plot on phones), the packet pops in with `New` (top-right) until tried. Come-back: empty plot, the toast once | as any plot | as any plot | ring | — |
 | **Plot, ready** | 3px accent ring + 2px ink, ✓ Ready pill top-right, gain chip(s) for what it gives (`+18 🪙`; a flower adds `+1 🍯` once the hive is built). One choice: one tap harvests; 2+ choices open Plot choices | | | | |
 | **Herb pot** | pot colour, ink outline, lift-sm, on a bed corner. An empty pot shows the picked herb as a ghost (.45 opacity, saturate .6, as an empty plot's seed). Labels: `Empty pot` / `Empty pot, plant basil` / `Basil pot, growing, helps in 39 minutes` / `Basil pot, fully grown, helping 4 plots`; `aria-expanded` while its details are open | | press | ring | — |
 | **Pot details** (D48, #101; [spec batch](2026-12-10-spec-batch.md) §2) | the details popover, never a strip under the bed. **Empty, an herb picked:** the tap plants (no popover). **Empty, none picked:** the tap picks an herb (the last planted, else the first), switches the tray to Herbs and opens 🪴 `Empty pot` / `Next tap plants 🌿 basil`, a need line if short, `🪴 Pick up pot` / `waits by the bed`. **Growing:** 🌱 `Basil` / `Helps once grown`; box Growing `Helps in 39m` + bar; Pick up; Dig up. **Full:** 🌿 `Basil` / `Helping 4 plots`; note `Picking it pauses its help for 1h.`; takes `Sell` / `+6 🪙`, `Notes` / `+3 📖` (`.take-buttons`, 2 columns); Pick up; Dig up (`the seed comes back, not the water` / `frees the pot · nothing comes back`). Pick up and Dig up are full width, 52h, stacked with an 8px gap, the danger button last. A growing or full pot never switches the tray | | buttons press | ring; focus to title, back to the pot | — |
@@ -774,7 +775,7 @@ is Stretch, not a substitute.
 | Coins / Sell | 🪙 | "coins" / "sell" |
 | Honey / Bees (harvest) | 🍯 | "honey" / "to the bees" |
 | Notes | 📖 | "notes" |
-| Go to seed / seeding | 🌾 | "go to seed" / "going to seed" |
+| Go to seed / seeding | none: drawn seed puff + `→` result pill (🌾 stays chives only, D76) | "going to seed for …" |
 | Almanac (tab and place) | 📖 | "Almanac" |
 | Garden (tab, D120; the raised centre button) | 🌼 (the garden-name tag's flower; 🌱 stays Seeds and seedlings) | "Garden" + its badge ("Garden, 2 ready") |
 | More (tab, only with a sixth room, D120) | ⋯ (text) | "More" |
@@ -838,6 +839,8 @@ will replace emoji one row of this table at a time.
 | ✓ badge pops in (a segment or place is picked) | 160ms | `--ease-out` | instant |
 | Dock swaps to plot choices and back | 200ms cross-fade + 8px rise | ease-out | fade only |
 | Progress bar fill | per tick | linear | same |
+| Seed head swell (D76) | a state, set with the timer (`scale(.45 + .55 × progress)`), no transition | — | same |
+| Seed head done, live (D76) | `--dur-seed-drift` 900ms: six seeds drift `translate(14–30px, −30px)` and fade, 60ms apart; the parent fades `--dur-slow` | `--ease-out` | no drift: the tile crossfades to empty over `--dur-base`; toast and packet `New` carry the news |
 | Resource pill count change | 300ms tick + 1 soft pulse | ease-out | instant |
 | Well batch arrives | water pill ring 600ms | ease-out | none; toast still shows |
 | Sheet open / close | 260ms / 200ms slide | `--ease-out` / ease-in | 120ms fade |
@@ -872,7 +875,7 @@ on the second beat (you can tap anything in the details at once). If the details
 is simply there next time (no animation). Closing and reopening never replays an animation.
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
-`--dur-pop` 450ms · `--dur-hatch` 1.6s (the hatch, test 2) · `--dur-bee-trip` 10s (the pollinating bee, D111, D126) · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
+`--dur-pop` 450ms · `--dur-hatch` 1.6s (the hatch, test 2) · `--dur-bee-trip` 10s (the pollinating bee, D111, D126) · `--dur-seed-drift` 900ms (a finished seed head's seeds lift off, D76) · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) · `--dur-bee` 1.4s (the bee's
 flight to the first bloom, tutorial) ·
 `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
 
@@ -935,7 +938,7 @@ Scenery never animates on its own (no swaying grass) except the ready bob.
 **Where the slice lives:**
 - **Building knobs:** phone: the place's tab → knob cards (D120); desktop: the rail. Hive flower slots sit above the Hive knobs.
 - **Research knobs:** Almanac → chapter ribbon → vine + knob cards. Results name a real plant of yours.
-- **Go to seed:** a ready plot's own choices → **🌾 Let it go to seed**;
+- **Go to seed:** a ready plot's own choices → the result-first button (`🪻 Lavender · 4m`, D76);
   also shown (disabled until ready) in the plot sheet. Not in "Harvest to".
 - **Seed track per plant:** plot sheet (3 stepping stones) and Almanac → 🌾 Seeds ribbon (a list
   of plants, each with its 3 stones).

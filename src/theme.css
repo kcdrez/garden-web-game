@@ -233,6 +233,7 @@
   --dur-bee: 1.4s;              /* the bee's flight to the first bloom */
   --dur-hatch: 1.6s;            /* the hatch, live: wobble, split, rise, bloom, in one beat (test 2) */
   --dur-bee-trip: 10s;          /* D111, D126: one trip of the pollinating bee (parent, parent, the seed, back) */
+  --dur-seed-drift: 900ms;      /* D76, seed head spec: a finished head's seeds lift off the puff (60ms apart) */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;

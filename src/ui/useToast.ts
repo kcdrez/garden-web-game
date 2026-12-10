@@ -6,9 +6,9 @@ export type ToastVoice = { face: string; line: string; said: string };
 
 /**
  * What a message says: plain words, or plain words under a kept plant's line (the voice toast). `guide`: it's the
- * master gardener's word (tutorial), with no timer, at `anchor` on phones.
+ * master gardener's word (tutorial), with no timer. `anchor`: on phones it sits at that plot (toast placement B).
  */
-export type Message = string | { text: string; voice: ToastVoice; guide?: true; anchor?: ToastAnchor };
+export type Message = string | { text: string; voice?: ToastVoice; guide?: true; anchor?: ToastAnchor };
 
 /**
  * A message at the bottom; `undo` adds an Undo button that puts things back. `anchor`: the plot or

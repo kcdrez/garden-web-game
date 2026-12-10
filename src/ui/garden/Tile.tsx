@@ -6,6 +6,9 @@ import { EmptyPlot } from './EmptyPlot';
 import { GrowingPlot } from './GrowingPlot';
 import { LockedTile } from './LockedTile';
 import { ReadyPlot } from './ReadyPlot';
+import { SeedingPlot } from './SeedingPlot';
+import { SeedLeavingTile } from './SeedLeavingTile';
+import { useSeedLeaving } from './useSeedLeaving';
 import { useBee } from './useBee';
 import { WaitingPlot } from './WaitingPlot';
 
@@ -19,18 +22,21 @@ export function Tile(props: ViewProps & { index: number; touched: boolean }) {
   return s.owned[index] ? <PlotTile {...props} t={t} bee={bee} /> : <LockedTile {...props} t={t} />;
 }
 
-/** An owned plot: a friend, or empty, a fruit waiting for its drink, growing or ready. */
+/** An owned plot: a friend, or empty (a seed head that just finished drifts off first), a fruit waiting for its drink, growing, going to seed or ready. */
 function PlotTile({ bee, ...props }: TileProps & { bee: ReturnType<typeof useBee> }) {
   const { s, now, index } = props;
-  if (s.plots[index]?.friend) return <FriendTile {...props} />;
   const status = tileStatus(s, index, now);
+  const leaving = useSeedLeaving(status, s.relatives);
+  if (s.plots[index]?.friend) return <FriendTile {...props} />;
   switch (status.kind) {
     case 'empty':
-      return <EmptyPlot {...props} />;
+      return leaving ? <SeedLeavingTile index={index} leaving={leaving} /> : <EmptyPlot {...props} />;
     case 'waiting':
       return <WaitingPlot {...props} />;
     case 'growing':
       return <GrowingPlot {...props} status={status} />;
+    case 'seeding':
+      return <SeedingPlot {...props} status={status} />;
     case 'ready':
       return <ReadyPlot {...props} plant={status.plant} bee={bee.bee} onBeeLeft={bee.left} />;
   }

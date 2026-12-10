@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PLANTS, type PlantId } from '../../game/content';
 import { harvestChoices, isHarvestUse, newChoices } from '../../game/harvestChoices';
+import { seedOffer } from '../../game/seeding';
 import { waitsForHive } from '../../game/hive';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
@@ -13,7 +14,8 @@ import { DigUpButton } from './DigUpButton';
 import { LetItStayButton } from './LetItStayButton';
 import { NameFriendStep } from './NameFriendStep';
 import { TakeButtons } from './TakeButtons';
-import { DIG_UP_NOTHING_BACK, NEW_CHOICE_LINE, readyTitle, waitForHiveText } from './labels';
+import { GoToSeedButton } from './GoToSeedButton';
+import { DIG_UP_NOTHING_BACK, newChoiceLine, readyTitle, waitForHiveText } from './labels';
 import { IconText } from '../common/IconText';
 
 type ReadyDetailsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId };
@@ -39,16 +41,21 @@ export function ReadyDetails({ s, now, actions, index, plant }: ReadyDetailsProp
   );
 }
 
-/** The choices themselves: a flower's wait for the Hive (D65), a guide line for a new one, where it can go, Let it stay, dig up (a fruit plant). */
+/**
+ * The choices themselves: a flower's wait for the Hive (D65), a guide line for a new one, where it can go, going to seed
+ * (D76), Let it stay, dig up (a fruit plant).
+ */
 function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsProps & { onStay(): void }) {
   const choices = harvestChoices(s, index, now);
   const fresh = newChoices(s, choices);
   const uses = choices.filter(isHarvestUse);
+  const child = seedOffer(s, index, now);
   return (
     <>
       {waitsForHive(s, plant) && <p className="details-note" data-role="wait-for-hive"><LinkedLine text={waitForHiveText(PLANTS[plant])} actions={actions} /></p>}
-      {fresh.length > 0 && <p className="details-note" data-role="new-choice"><NewMark /><IconText text={NEW_CHOICE_LINE[fresh[0]]} /></p>}
+      {fresh.length > 0 && <p className="details-note" data-role="new-choice"><NewMark /><IconText text={newChoiceLine(fresh[0], child)} /></p>}
       <TakeButtons s={s} now={now} actions={actions} index={index} plant={plant} uses={uses} fresh={fresh} />
+      {child && <GoToSeedButton index={index} parent={plant} child={child} fresh={fresh.includes('seed')} onSeed={() => actions.goToSeed(index)} />}
       {choices.includes('stay') && <LetItStayButton index={index} def={PLANTS[plant]} fresh={fresh.includes('stay')} onStay={onStay} />}
       {/* A fruit plant stays after picking; digging it up frees the plot. */}
       {PLANTS[plant].kind === 'fruit' && <DigUpButton action="remove" plot={index} sub={DIG_UP_NOTHING_BACK} onDigUp={() => actions.removePlant(index)} />}

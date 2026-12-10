@@ -31,6 +31,7 @@ import { Callout } from './callout/Callout';
 import { useNudge } from './callout/useNudge';
 import { Toast } from './Toast';
 import { useGame } from './useGame';
+import { useLearnedToast } from './garden/useLearnedToast';
 import { useToast } from './useToast';
 
 export function App() {
@@ -51,6 +52,7 @@ export function App() {
   }, []);
 
   const splash = useWellSplash(s, now, say);
+  useLearnedToast(game, s, say);
 
   const ctx: ActionContext = {
     game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, explain: nudge.explain, pulse: nudge.pulseResource,

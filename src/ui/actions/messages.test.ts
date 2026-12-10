@@ -41,7 +41,7 @@ describe('kept plant toasts (D50, W1)', () => {
 
   it('an Eager one says their own line', () => {
     const m = rootsMessage('Bean', 'eager', 'pumpkin');
-    expect(typeof m !== 'string' && m.voice.line).toBe('“Look at all this space! Roots, go!”');
+    expect(typeof m !== 'string' && m.voice?.line).toBe('“Look at all this space! Roots, go!”');
   });
 });
 

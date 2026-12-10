@@ -5,12 +5,14 @@ import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { plantLineSeed } from '../../game/lineSeeds';
 import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall, type PlantShortfall } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
+import { goToSeed, seedOffer } from '../../game/seeding';
 import { plantSeedling } from '../../game/seedlings';
 import { seenSeeds } from '../../game/seedReveal';
 import { afterOk, type GameState } from '../../game/state';
 import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
 import { gameNow } from '../../clock';
 import { harvestGain } from '../garden/harvestGain';
+import { goneToSeedMessage } from '../garden/seedingLabels';
 import { activeLine, activeSeedling, giftPicked } from '../uiState';
 import { dugUpMessage, guideMessage, harvestMessage } from './messages';
 import { nudgeShortfall } from './shortNudge';
@@ -69,6 +71,14 @@ export function gardenActions(ctx: ActionContext): GardenActions {
       }
       // Undo instead of asking (one tap can harvest).
       if (apply(run, harvestText(game, plot, use), atPlot(plot))) patchUi({ selected: null });
+    },
+    // Gives up the harvest, so Undo, as a harvest; the choices it showed are no longer new.
+    goToSeed: (plot) => {
+      const child = seedOffer(game, plot, gameNow());
+      if (!child) return;
+      const shown = harvestChoices(game, plot, gameNow());
+      const run = (g: GameState, t: number) => afterOk(goToSeed(g, plot, t), (st) => markChoicesSeen(st, shown));
+      if (apply(run, goneToSeedMessage(game.plots[plot]!.plant, child), atPlot(plot))) patchUi({ selected: null });
     },
     explainHeldPlot: (at) => explain(at, { title: HELD_BY_TUTORIAL }),
     // No toast, as planting: the tile turns to growing. Closes its details (else the growing tile would open its own).

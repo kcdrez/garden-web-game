@@ -4,7 +4,7 @@ import { plotStatus } from './growth';
 import { harvest } from './harvest';
 import { harvestChoices, oneTapUse } from './harvestChoices';
 import { plotSeedComesBack, removePlant, tileStatus } from './plots';
-import { canGoToSeed, goToSeed } from './seeding';
+import { canGoToSeed, goToSeed, untriedRelative } from './seeding';
 import { settle } from './settle';
 import { newGame, type GameState } from './state';
 import { P, T0, ok, pastTutorial, rich, ripe } from './testing';
@@ -105,5 +105,15 @@ describe('going to seed: the head', () => {
   it("is refused when the garden would be stuck once the head is done", () => {
     const broke = ripe({ ...honeyed(), coins: 0 }, T0);
     expect(goToSeed(broke, P, T0)).toEqual({ ok: false, error: 'Sell this one so you can buy seeds' });
+  });
+});
+
+describe('a new kind from a seed head', () => {
+  it('its packet is New until you buy, plant or harvest one', () => {
+    const s = settle(ok(goToSeed(ripe(honeyed(), T0), P, T0)), T0 + HEAD.sunflower);
+    expect(untriedRelative(s, 'lavender')).toBe(true);
+    expect(untriedRelative(s, 'clover')).toBe(false);
+    expect(untriedRelative({ ...s, seeds: { ...s.seeds, lavender: 1 } }, 'lavender')).toBe(false);
+    expect(untriedRelative(readyAt(s, P, 'lavender'), 'lavender')).toBe(false);
   });
 });

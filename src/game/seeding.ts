@@ -52,3 +52,7 @@ export function finishSeeding(s: GameState, now: number): GameState {
   const learned = done.map((d) => d.gives).filter((id, k, all) => !s.relatives.includes(id) && all.indexOf(id) === k);
   return { ...s, plots, relatives: [...s.relatives, ...learned] };
 }
+
+/** A kind learned by going to seed that you haven't tried yet (no seed in hand, none in the ground, never harvested): its packet says New. */
+export const untriedRelative = (s: GameState, id: PlantId): boolean =>
+  s.relatives.includes(id) && !s.seeds[id] && !s.harvested[id] && !s.plots.some((p) => p?.plant === id);

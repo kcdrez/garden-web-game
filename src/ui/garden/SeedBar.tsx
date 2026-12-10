@@ -1,6 +1,7 @@
 import { PLANTS, type PlantId } from '../../game/content';
 import { linesWithSeeds } from '../../game/lineSeeds';
 import { nextSeedIn, seenKinds, seenSeeds } from '../../game/seedReveal';
+import { untriedRelative } from '../../game/seeding';
 import { seedShortfall } from '../../game/seeds';
 import { KindLabel } from '../common/KindLabel';
 import { KindTabs } from '../common/KindTabs';
@@ -17,13 +18,15 @@ import { trayKind } from './labels';
  * Pick a seed, then tap a plot (buys one if you have none). Only seeds you've met show, then each mother's
  * line seeds while her pouch has some, then pairs' seedlings (test 2), then the one "next" seed as a goal (in its own kind's tab only, D39):
  * a short packet like any other, which selects (#99). Above them, the kind's name, which becomes the kind
- * tabs once a second kind has seeds (#56, rails 1B). A kind that appears, and the gift packet when it lands, show it once (tutorial §2).
+ * tabs once a second kind has seeds (#56, rails 1B). A kind that appears, and the gift packet when it lands, show it once (tutorial §2); so does a kind a seed
+ * head gives (D76), marked New until tried.
  */
 export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const kinds = seenKinds(s);
   const kind = trayKind(ui.kind, kinds);
   const freshKinds = useAddedSince(kinds);
   const giftPop = useArrivedHere(s.giftSeeds.length > 0, kind);
+  const fromSeedHead = useAddedSince(s.relatives);
   const next = nextSeedIn(s, kind);
   const line = activeLine(s, ui);
   const lines = linesWithSeeds(s).filter((i) => PLANTS[s.mothers![i].plant].kind === kind);
@@ -32,7 +35,7 @@ export function SeedBar({ s, now, ui, actions }: ViewProps) {
   const shopPick = line === null && seedling === null;
   const packet = (id: PlantId) => (
     <SeedChip key={id} s={s} id={id} selected={shopPick && id === ui.selectedSeed} short={seedShortfall(s, id, now)}
-      pop={giftPop && s.giftSeeds.includes(id)} onSelect={actions.selectSeed} />
+      pop={(giftPop && s.giftSeeds.includes(id)) || fromSeedHead.includes(id)} fresh={untriedRelative(s, id)} onSelect={actions.selectSeed} />
   );
   return (
     <div className="seed-row">

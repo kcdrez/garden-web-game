@@ -9,6 +9,7 @@ import { formatDuration } from '../format';
 import { likeParentText } from '../friends/labels';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import { coinCount, moreCoins } from './needLines';
+import { seedNewLine } from './seedingLabels';
 
 /** An empty plot's tag: `Plant` (the ghost shows which, #43), with chives' water `· 3 💧` (herbs go in pots, so nothing). */
 export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
@@ -70,13 +71,16 @@ const USE_EMOJI: Record<HarvestUse, string> = { sell: '🪙', bees: '🍯', note
 export const TAKE_LABEL: Record<HarvestUse, string> = { sell: 'Sell', bees: 'Hive', notes: 'Notes' };
 
 /** The one guide line when a plot first has a new choice; the New pill goes before it (#77, D44). No links: you're mid-harvest. */
-export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
+const NEW_CHOICE_LINE: Record<Exclude<HarvestChoice, 'seed'>, string> = {
   sell: '',
   bees: 'Flowers can go to the 🐝 Hive for 🍯 Honey.',
   notes: 'Any harvest can go into the Almanac as 📖 Notes, instead of selling it.',
-  seed: '', // [PLACEHOLDER: going to seed's New line names its child; the UI step words it]
   stay: "Keep a plant instead of harvesting it. They'll get a name and bring gifts.",
 };
+
+/** A new choice's guide line; going to seed's names the kind it gives (`child`). */
+export const newChoiceLine = (choice: HarvestChoice, child: PlantId | null): string =>
+  choice === 'seed' ? (child ? seedNewLine(child) : '') : NEW_CHOICE_LINE[choice];
 
 /** The keep button (W1): `Keep this radish`. */
 export const keepLabel = (def: PlantDef): string => `Keep this ${def.name.toLowerCase()}`;
