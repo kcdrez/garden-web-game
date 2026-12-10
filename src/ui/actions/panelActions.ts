@@ -1,4 +1,5 @@
 import { PLANTS, RESEARCH, researchName } from '../../game/content';
+import { startBoxes } from '../../game/boxes';
 import { buildHive } from '../../game/hive';
 import { almanacOpen, startResearch } from '../../game/research';
 import { sellSeed } from '../../game/seeds';
@@ -61,6 +62,7 @@ export function panelActions(ctx: ActionContext): PanelActions {
     research: (id) => apply((g, t) => startResearch(g, id, t), `Studying ${researchName(id)}`),
     buildHive: () => apply(buildHive, 'Building a beehive'),
     upgradeWell: () => apply(upgradeWell, 'Making the Well bigger'),
+    buildBoxes: () => apply(startBoxes, 'Adding a box to the Hive'),
     setPlace,
     showResearch,
     explainResearch: (id, at) => nudge(at, researchCallout(id, () => showResearch(id))),

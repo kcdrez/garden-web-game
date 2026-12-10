@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { startBoxes } from '../../game/boxes';
 import { buildHive } from '../../game/hive';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { POT } from '../../game/content';
@@ -32,6 +33,14 @@ describe('the builder chip (#44)', () => {
     const s = ok(buildHive(hiveReady(), T0));
     expect(builderJob(s, T0).kind).toBe('hive');
     expect(builderTarget(s, T0)).toEqual({ at: 'place', place: 'bees' });
+  });
+
+  it('is busy on 📦 Boxes (D131), and opens the Hive', () => {
+    const built = { ...fresh(), hive: { ...fresh().hive, unlocked: true, built: true } };
+    const s = ok(startBoxes(built, T0));
+    expect(builderJob(s, T0 + 60_000)).toMatchObject({ kind: 'boxes', remainingMs: 9 * 60_000 });
+    expect(builderTarget(s, T0)).toEqual({ at: 'place', place: 'bees' });
+    expect(builderJob(s, T0 + 10 * 60_000).kind).toBe('free');
   });
 
   it('is busy clearing a plot, and points at that plot', () => {

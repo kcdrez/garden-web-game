@@ -20,6 +20,16 @@ describe('"What to build" jobs (D45)', () => {
     expect(buildJobs(hiveReady(), T0).map((j) => j.kind)).toEqual(['well', 'hive', 'plot']);
   });
 
+  it("offers the Hive's next 📦 Boxes level in the Hive's place once it's built, not while one builds or at max", () => {
+    const built = { ...pastTutorial(fresh()), hive: { ...fresh().hive, unlocked: true, built: true } };
+    expect(buildJobs(built, T0).map((j) => j.kind)).toEqual(['well', 'boxes', 'plot']);
+    expect(buildJobs(built, T0)[1]).toEqual({ kind: 'boxes', cost: 60, buildMs: 10 * 60_000, holds: 6 });
+    const building = { ...built, hive: { ...built.hive, boxesStartedAt: T0 } };
+    expect(buildJobs(building, T0).map((j) => j.kind)).not.toContain('boxes');
+    const max = { ...built, hive: { ...built.hive, boxes: 15 } };
+    expect(buildJobs(max, T0).map((j) => j.kind)).not.toContain('boxes');
+  });
+
   it('drops the plot the tutorial holds (D64): plot 2 is open, plots 3 and 4 wait for the first pumpkin', () => {
     const two = { ...fresh(), owned: fresh().owned.map((o, i) => o || i === 4) };
     expect(buildJobs(two, T0).map((j) => j.kind)).toEqual(['well']);

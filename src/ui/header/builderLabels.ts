@@ -13,6 +13,7 @@ const BUSY_TITLE: Record<BusyKind, string> = {
   well: 'Well getting bigger',
   plot: 'Clearing a plot',
   hive: 'Building the Hive',
+  boxes: 'Adding a Hive box',
   pot: 'Making a pot',
 };
 
@@ -30,15 +31,20 @@ export function builderWords(job: BuilderJob): HelperWords {
 const JOB: Record<BuildJob['kind'], { link: string; spoken: string }> = {
   well: { link: '🪣 Well', spoken: 'Go to Well, make it bigger' },
   hive: { link: '🐝 Hive', spoken: 'Go to Hive' },
+  boxes: { link: '📦 Boxes', spoken: 'Go to Hive, add a box' },
   plot: { link: '🪨 A plot', spoken: 'Go to the next plot to clear' },
   pot: { link: '🪴 A pot', spoken: 'Go to a free corner, make a pot' },
 };
 
 /** The row's muted "what" for jobs whose words don't change. */
-const WHAT: Record<Exclude<BuildJob['kind'], 'well'>, string> = { hive: 'Bees make 🍯 Honey', plot: 'One more plot to plant', pot: 'A home for an herb' };
+const WHAT: Record<Exclude<BuildJob['kind'], 'well' | 'boxes'>, string> = { hive: 'Bees make 🍯 Honey', plot: 'One more plot to plant', pot: 'A home for an herb' };
 
-/** The row's muted "what": the well's next size, or what the hive, a plot or a pot gives you. */
-const jobWhat = (job: BuildJob): string => (job.kind === 'well' ? `→ ${job.capacity} 💧` : WHAT[job.kind]);
+/** The row's muted "what": the well's next size, the Hive's next hold, or what the hive, a plot or a pot gives you. */
+function jobWhat(job: BuildJob): string {
+  if (job.kind === 'well') return `→ ${job.capacity} 💧`;
+  if (job.kind === 'boxes') return `Hive holds → ${job.holds}`;
+  return WHAT[job.kind];
+}
 
 /** What a row says: `🪣 Well` `→ 240 💧` and `−60 🪙 · 40m`, or `Need 72 more 🪙` (`short`) when you can't pay yet. */
 export type JobWords = { link: string; what: string; right: string; short: boolean; label: string };

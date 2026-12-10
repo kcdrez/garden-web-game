@@ -109,6 +109,8 @@ export interface PanelActions {
   research(id: ResearchId): void;
   buildHive(): void;
   upgradeWell(): void;
+  /** Book the builder for the Hive's next 📦 Boxes level. */
+  buildBoxes(): void;
   setPlace(place: Place): void;
   /** Go to the Almanac and make this level's chapter glow (a requirement link, R2 #16). */
   showResearch(id: ResearchId): void;

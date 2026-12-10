@@ -16,6 +16,7 @@ describe('the builder chip words (#44)', () => {
     expect(builderWords({ kind: 'well', remainingMs: (29 * 60 + 30) * 1000, progress: 0.4 })).toMatchObject({ sub: '29m 30s left', short: '29m' });
     expect(builderWords({ kind: 'plot', index: 3, remainingMs: 60_000, progress: 0 }).title).toBe('Clearing a plot');
     expect(builderWords({ kind: 'hive', remainingMs: 60_000, progress: 0 }).title).toBe('Building the Hive');
+    expect(builderWords({ kind: 'boxes', remainingMs: 60_000, progress: 0 }).title).toBe('Adding a Hive box');
     expect(builderWords({ kind: 'pot', corner: 6, remainingMs: 4 * 60_000, progress: 0.2 })).toEqual({
       title: 'Making a pot', sub: '4m left', short: '4m', label: 'Builder busy: Making a pot, 4m left.',
     });
@@ -41,6 +42,14 @@ describe('"What to build" rows (D45)', () => {
       label: 'Go to a free corner, make a pot, 150 Coins, 5 minutes',
     });
     expect(jobWords(pot, 112)).toMatchObject({ right: 'Need 38 more 🪙', short: true, label: 'Go to a free corner, make a pot, need 38 more Coins' });
+  });
+
+  it('📦 Boxes (D131): link, the Hive\'s next hold, cost and time', () => {
+    const boxes = { kind: 'boxes', cost: 60, buildMs: 10 * 60_000, holds: 6 } as const;
+    expect(jobWords(boxes, 100)).toEqual({
+      link: '📦 Boxes', what: 'Hive holds → 6', right: '−60 🪙 · 10m', short: false,
+      label: 'Go to Hive, add a box, 60 Coins, 10 minutes',
+    });
   });
 
   it('say how many more Coins when you are short', () => {

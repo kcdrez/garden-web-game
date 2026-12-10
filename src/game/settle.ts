@@ -1,4 +1,4 @@
-// Settling: apply every timer that has finished as of `now` (plot, hive and pot builds, research, the
+// Settling: apply every timer that has finished as of `now` (plot, hive, 📦 Boxes and pot builds, research, the
 // hive's honey, the well upgrade, a pairing in the Meadow), in order, keep the mothers' gift pauses in step, and remember
 // the seeds now in reach and whether a sunflower has bloomed (the hive opens).
 //
@@ -6,6 +6,7 @@
 // `settle` from here, and `settle` uses their timers. That's safe because every import is used
 // only inside functions: never call another rules module's function at module top level.
 
+import { finishBoxes } from './boxes';
 import { finishHiveBuild, runHive, unlockHive } from './hive';
 import { givePotGift } from './loosePots';
 import { syncMothers } from './mothers';
@@ -34,7 +35,7 @@ function settleResearch(state: GameState, now: number): GameState {
 
 /** Apply every timer that has finished by `now`. Returns the same object if nothing changed. */
 export function settle(state: GameState, now: number): GameState {
-  let s = finishPotBuild(finishHiveBuild(finishPlotBuild(state, now), now), now);
+  let s = finishBoxes(finishPotBuild(finishHiveBuild(finishPlotBuild(state, now), now), now), now);
   s = runHive(settleResearch(s, now), now);
   s = closePairing(finishWellUpgrade(s, now), now);
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers

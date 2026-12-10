@@ -1,6 +1,7 @@
 // "What to build" (D45): the jobs the free builder could start, in a fixed order. Pure.
 
 import { POT, WELL_LEVELS } from '../../game/content';
+import { boxesStatus } from '../../game/boxes';
 import { hiveStatus } from '../../game/hive';
 import { firstUnlockable, nextPlotHeld, plotBuildStatus } from '../../game/plotUnlocks';
 import { bestFreeCorner, potBuildStatus } from '../../game/potBuilds';
@@ -12,6 +13,7 @@ import { wellStatus } from '../../game/well';
 export type BuildJob =
   | { kind: 'well'; cost: number; buildMs: number; capacity: number }
   | { kind: 'hive'; cost: number; buildMs: number }
+  | { kind: 'boxes'; cost: number; buildMs: number; holds: number }
   | { kind: 'plot'; cost: number; buildMs: number; index: number }
   | { kind: 'pot'; cost: number; buildMs: number; corner: number };
 
@@ -26,6 +28,13 @@ function wellJob(s: GameState, now: number): BuildJob[] {
 function hiveJob(s: GameState, now: number): BuildJob[] {
   const hive = hiveStatus(s, now);
   return hive.kind === 'available' ? [{ kind: 'hive', cost: hive.cost, buildMs: hive.buildMs }] : [];
+}
+
+/** The Hive's next 📦 Boxes level, once the Hive is built, while one is left and none is being built. */
+function boxesJob(s: GameState, now: number): BuildJob[] {
+  const boxes = boxesStatus(s, now);
+  if (boxes.kind !== 'idle' || !boxes.next) return [];
+  return [{ kind: 'boxes', cost: boxes.next.cost, buildMs: boxes.next.buildMs, holds: boxes.next.holds }];
 }
 
 /** The next plot to clear, while one can be (not every plot owned, the next one's area open, not held by the tutorial). */
@@ -46,7 +55,7 @@ function potJob(s: GameState, now: number): BuildJob[] {
 
 /**
  * Every job that can start in principle now (it exists and isn't locked; being short of coins still
- * shows it), always Well, Hive, plot, pot, so a job never changes place between visits. `s`: settled.
+ * shows it), always Well, Hive (then its 📦 Boxes once built), plot, pot, so a job never changes place between visits. `s`: settled.
  */
 export const buildJobs = (s: GameState, now: number): BuildJob[] =>
-  [...wellJob(s, now), ...hiveJob(s, now), ...plotJob(s, now), ...potJob(s, now)];
+  [...wellJob(s, now), ...hiveJob(s, now), ...boxesJob(s, now), ...plotJob(s, now), ...potJob(s, now)];
