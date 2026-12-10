@@ -29,6 +29,8 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
    #83 are all accepted (D154). Phase 3 triaged (D155, PM call): one small batch after D29 slice 1, two items
    punted. Low-priority chore: the code cleanup
    of "mother" and other old words (D152, Stretch).
+7. KC's "hybrids should be more cost, more reward" (2026-12-10): already KC's D129; the built crop goes to D129's
+   1 h · 💧 64 · 380 now, other hybrids follow when built (D157, PM call).
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
@@ -1594,6 +1596,22 @@ batch (Next session); pots stay instant until #37 is decided.
   fast". Friend stages, gifts and pollinating start at ÷1 (`PLAY_PACE`); the dev panel still offers ÷60 and ÷720, and
   a pace KC set there earlier stays saved in the browser until changed. Rule tests keep the fast ÷720 pace
   (`BPLUS_PACE`). Crops, builds, the Well and research already ran at real time (dev clock speed 1×).
+- **D157: hybrids as later-game content: already decided by D129; build D129's crop numbers now (PM call, KC can
+  override, 2026-12-10).** KC: "hybrids should be more than their origin, right? its supposed to be later game content
+  than just planting so it should be more cost and more reward. unless theres a reason not to?" No reason not to, and
+  KC already decided it: this is #64 / feedback #183 again, answered by D129 (radish × pumpkin moves up the ladder to
+  **1 h · 💧 64 · sells 380**, 4× a pumpkin's coins: best coins per hour of the hourly row, worst coins per water at
+  5.9, so still sideways), and the simulator passed it ([sim](sim/2026-12-10-pairing-leg.md): never the best plant
+  for casual or regular players, 3% of active check-ins). The gap is the build: db91734 set D34's older test-2
+  numbers (2 min · 32 · 95), which D129 superseded. **Now (developer, tiny):** the hybrid crop takes D129's numbers in
+  `content.ts` (one line and its comment, plus any test that pins 95 / 32 / 2 min); it fits today's Well (160) and
+  today's hourly row (onion, melon, corn), and at D156's real-time pace it follows a 12 h pollination, so it reads as
+  later content. The rest of D129 (kept hybrid 14 d → 28 d, S3) still waits on D29 placing the pairing leg.
+  **Punted (Next session, game designer, with D29 slice 2 / the pairing leg's placement):** the other ~15 hand-made
+  hybrids in D34's proposal are on the minutes ladder; when they're built, each gets D129's treatment (moved up to
+  where the leg sits, more cost and more reward, one clear weakness, the sim's solved-pick check). Level 2+ waits for
+  neighbours (D34 (2)). Rejected: a new designer proposal now (it would re-answer D129 with no new information).
+  [Pairing leg proposal](proposals/2026-12-10-pairing-leg.md) · [first hybrids](proposals/2026-12-09-first-hybrids.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

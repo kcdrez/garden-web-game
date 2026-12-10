@@ -210,10 +210,10 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbs1'),
   chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbs2'),
   mint: herb('mint', 'Mint', '🍃', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { honey: 1.5 } }, 'herbs3'),
-  // Test 2: a radish × pumpkin pairing's seedling grows into this, sideways, not better: a pumpkin's value in
-  // minutes, for four pumpkins' water (D34, KC: 2 min · 32 water · sells like a pumpkin). Never in the shop.
-  // [PLACEHOLDER: name and emoji (plan, Step 8 §4, §7)]
-  hybrid: crop('hybrid', 'Hybrid', '🫚', 2 * MINUTE, 'normal', 'pairing', { sells: PUMPKIN.sellPrice, water: 4 * PUMPKIN.waterCost }),
+  // Test 2: a radish × pumpkin pairing's seedling grows into this, an hourly crop worth more than either parent
+  // (D129, KC; replaces D34's 2 min · 32 water · 95): the most coins per hour of the hourly crops, the fewest per
+  // water. Never in the shop. [PLACEHOLDER: name and emoji (plan, Step 8 §4, §7)]
+  hybrid: crop('hybrid', 'Hybrid', '🫚', 1 * HOUR, 'normal', 'pairing', { sells: 380, water: 64 }),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
@@ -602,7 +602,7 @@ export interface PersonalityDef {
   name: string;
   /** Her bonus in a few words (it applies to her line's crops, step 6). */
   perk: string;
-  /** Who they are and what they bring, under their name (W1, D50): `Loves to share · gifts a mix of 🪙 🍯 📖`. */
+  /** Who they are and what they bring, under their name (W1, D50): `Loves to share · Gifts a bit of everything`. */
   note: string;
   /** Gift odds: base weights (sum 100) for 🪙 / 🍯 / 📖. */
   odds: Record<Currency, number>;
@@ -617,9 +617,10 @@ export interface PersonalityDef {
  * from round 14b V5b with Generous ×1.15 (KC, R14 Q1, 2026-12-09)]
  */
 export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
-  // [PLACEHOLDER: notes from the friends-words proposal's shared set; KC picked W1 (D50)]
-  eager: { name: 'Eager', perk: 'grows faster', note: "Can't wait to grow · gifts mostly Coins and Honey", odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
-  generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
+  // [PLACEHOLDER: notes from the friends-words proposal's shared set; KC picked W1 (D50). Eager's `Always in a hurry` is the
+  // designer's working copy for D147 item 1 (it no longer promises the plant grows faster); artist to set the final words]
+  eager: { name: 'Eager', perk: 'grows faster', note: 'Always in a hurry · Gifts mostly Coins or Honey', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
+  generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 
@@ -632,7 +633,7 @@ export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 export type VoiceLineId = 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched';
 export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!' },
-  intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! I mostly bring Coins and Honey.' },
+  intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! My gifts are mostly Coins or Honey.' },
   firstGift: { generous: 'That one’s for you. There’s more on the way.', eager: 'I made that! Already starting the next one!' },
   watered: { generous: 'Ahh, thank you. My next gift will be sweeter.', eager: 'Ooh, cold! Next gift’s going to be sweet!' },
   grown: { generous: 'Look how tall I’ve grown.', eager: 'Look! Look how big I got!' },

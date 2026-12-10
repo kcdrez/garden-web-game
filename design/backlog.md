@@ -13,6 +13,9 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 2. **#29 a hash URL per place** (routing b, KC-approved; small). One hash hook replaces `savePlace`; a place or tab switch pushes one history entry, popovers and seed picks don't. Phones and desktop share place ids (D120 addendum 4), so tabs need no special case. `App.tsx`, `storage.ts`, the tab bar. [Plan](plans/2026-12-09-routing.md)
 3. **#67 researcher chip, option A** (KC picked A, 3fc2f09; small to medium): an emoji placeholder distinct from 👷 (identity open, leaning master gardener). Top bar (`src/ui/header/`). Artist spot-checks the phone bar after (the doc is older than D120). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
 
+**KC feedback, hybrids as later content (D157, PM call, KC can override):**
+- The hybrid crop takes D129's numbers, 1 h · 💧 64 · sells 380 (db91734 used D34's superseded 2 min · 32 · 95). Developer, tiny: `content.ts` line and comment, tests that pin the old numbers. [D157](open-questions.md) · [sim](sim/2026-12-10-pairing-leg.md)
+
 **Waiting on the artist first:**
 - **#88** the pot corner's hover tip says what it is, the callout says why not (the tip hides while its callout shows). Artist adds the guide line; then developer, small (`potLabels.ts`, `PotSpot.tsx`, `MakePotCorner.tsx`, `nudges.ts`). [Bug](bugs.md)
 - ~~**#51** the seed head~~: landed ([option A](ui/2026-12-10-seed-head.md), built in slice 1; KC can swap the look).
@@ -105,6 +108,7 @@ Punted (Next session): the seedling discard button and the "More info explains E
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
 - #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
 - D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC plays slice 1. Big. [D75](open-questions.md)
+- The other hand-made hybrids move up the ladder like radish × pumpkin did in D129 (more cost, more reward, one clear weakness, sim solved-pick check). Punted (D157): only radish × pumpkin is built, and D29 slice 2 / the pairing leg's placement sets where hybrids sit. Comes back when a second hybrid is scoped. Game designer, then simulator. [First hybrids](proposals/2026-12-09-first-hybrids.md)
 - D29 slice 2 design questions: the five-button ready popover ([#50](open-questions.md), designer's default B), Heirloom vs line seeds, lettuce's parent, Boxes' late prices beside #38's R ([#52](open-questions.md)).
 - #63 Where each kind's new seeds come from (one ghost per kind, its card links to the source). Blocked on D42/D29's sources. [#34](open-questions.md)
 - #39 Pot price cap: one sim run with #38's prices. [#39](open-questions.md)
