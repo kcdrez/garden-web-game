@@ -84,6 +84,13 @@ coins buy built things everywhere else, so an instant pot is the odd exception. 
 the simulator compares rising prices, builder job times and the designer's concerns; then the game
 designer picks the best fit with KC's consistency point in mind.
 
+**KC's calls (2026-12-11, speaking plants and more):** #36 V2 speaking plants: KC loves option B
+(they speak in the garden) but it can be a stretch goal if too much; option A (voice in their
+details) is the base. Naming in two beats. The softer napping line ("A nap in the sun. Your gift is
+safe with me."). W1 wording with no "friend" on screen: yes. Watering 5 → 2 💧 (simulator): go
+ahead if the game designer agrees. Pot time: KC asks whether 2 min is flat for every pot (it seems
+negligible) or rises per pot; designer to answer.
+
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
