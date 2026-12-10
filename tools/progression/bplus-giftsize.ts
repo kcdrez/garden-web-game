@@ -92,7 +92,7 @@ const CROPS = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'fruit' && PLANTS[id]
 interface Run {
   research: { id: ResearchId; t: number }[];
   gifts: { t: number; cur: Currency; amt: number; locked: boolean; size: number }[];
-  loop: { t: number; coins: number; honey: number; notes: number; plots: number }[]; // cumulative loop income at each check-in end
+  loop: { t: number; coins: number; honey: number; notes: number; plots: number; short?: Currency | null }[]; // cumulative loop income at each check-in end
   bees: number; notesHarvests: number; befriendedAt: number | null; hiveAt: number | null; flow: number[];
   /** Each watering (petal fill): when, and the well's flow per hour then. */
   waterings: { t: number; flow: number; cost?: number }[];
@@ -250,7 +250,13 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
   };
   const snap = (t: number) => {
     const st = settle(s, t);
-    run.loop.push({ t, coins: sold, honey: st.honey + spentH - giftH, notes: st.notes + spentN - giftN, plots: st.owned.filter(Boolean).length });
+    // care-rings-revised.ts: the currency furthest from its next spend at the end of this check-in (N1's shortfalls; null: none short)
+    const g = goal(st, t), sf = (need: number, have: number) => (need > 0 ? Math.max(0, (need - have) / need) : 0);
+    const pb = plotBuildStatus(st, t), ws = wellStatus(st, t);
+    const build = Math.min(pb.kind === 'idle' && pb.next ? pb.next.cost : Infinity, ws.kind === 'idle' && ws.next ? ws.next.cost : Infinity);
+    const sh = { notes: g ? sf(g.notes, st.notes) : 0, honey: g ? sf(g.cost, st.honey + queued(st)) : 0, coins: Number.isFinite(build) ? sf(build, st.coins) : 0 };
+    const top = (['notes', 'honey', 'coins'] as Currency[]).sort((a, b) => sh[b] - sh[a])[0];
+    run.loop.push({ t, coins: sold, honey: st.honey + spentH - giftH, notes: st.notes + spentN - giftN, plots: st.owned.filter(Boolean).length, short: sh[top] > 0 ? top : null });
   };
   for (let k = 0; k < times.length; k++) {
     let now = Math.max(times[k], run.loop.length ? run.loop[run.loop.length - 1].t : 0);

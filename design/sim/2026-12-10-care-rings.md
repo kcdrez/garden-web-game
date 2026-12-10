@@ -61,3 +61,44 @@ Rings move the share by −4 to +5 points by day 14, while 🍯 still buys resea
 - **D. Weeding:** say on the ring that it only helps if you take seeds, or let it act before Rooted. Otherwise it's a trap for 4 of 5 profiles.
 
 **Limits:** bots on fixed schedules. Real players drift, which blurs surprise 1 but doesn't remove it. Nothing here says whether "Pip's a singer" feels good, or whether a per-rhythm best pick reads as identity or as a solved choice.
+
+---
+
+## Follow-up (2026-12-10): R1 revised, the confirming run
+**Source:** [R1 revised](../proposals/2026-12-10-care-and-plots.md) ("Simulator run to confirm"). **Reproduce:** `npx tsx tools/progression/care-rings-revised.ts` (~15 s).
+**Rules simulated:** 🌱 +7.5% or +10% of every gift. 🎵 +1 or +2 📖 on every gift. 🐛 only on the Rooted ring. Repeats allowed. A need-aware bot rings 🎵 when 📖 is the currency furthest from its next spend, and 🌱 otherwise.
+**Answer: the pass fails.** Fertiliser ×3 is the best plan for every profile and both personalities, except the daily player at 🎵 +2. **Eager and Generous never get different best plans.** The runner-up trails by 12–30% for regular and active players, so it isn't within ~10%. The bed (0.85 / 0.89) and the Meadow check pass.
+
+| 🌱 / 🎵 | daily | casual | regular | active | breeder |
+|---|---|---|---|---|---|
+| 7.5% / +1 | 🌱🌱🌱 −16% | 🌱🌱🌱 −19% | 🌱🌱🌱 −29% | 🌱🌱🌱 −30% | 🌱🌱🐛 −16% |
+| 7.5% / +2 | **🎵🎵🎵 −3%** | 🌱🌱🌱 −3 to −6% | 🌱🌱🌱 −29% | 🌱🌱🌱 −30% | 🌱🌱🐛 −9% |
+| 10% / +1 | 🌱🌱🌱 −19% | 🌱🌱🌱 −21% | 🌱🌱🌱 −27% | 🌱🌱🌱 −29% | 🌱🌱🐛 −20% |
+| 10% / +2 | 🌱🌱🌱 −5% | 🌱🌱🌱 −13% | 🌱🌱🌱 −27% | 🌱🌱🌱 −29% | 🌱🌱🐛 −15% |
+Each cell is the best plan and how far behind the runner-up is. Eager and Generous are the same plan in every cell (gaps within 2 points). The need-bot gets 57–100% of the best plan's gain, and only 57–72% for the regular player.
+
+**Why it fails**
+1. **📖 and 🍯 have no use once research is done**, and in the build research is all started by day 6 (active), day 19 (regular) or day 43 (casual). Rings 2 and 3 land after days 7 and 21, so singing's 📖 is mostly worth nothing. Fertiliser still grows the 🪙 share. Even with every currency at par, fertiliser still wins every cell except daily at 7.5% / +2, by 0–21% (0–5% at 7.5% / +2).
+2. **📖 is rarely the short currency.** It's short at 4–7% of check-ins in days 0–30. 🍯 is short at 56–91% for daily, casual and regular players. An Eager plant's missing 📖 is a gap nobody needs filled, so personality doesn't change the pick.
+3. **+2 📖 is 6.4% of a Rooted-era gift, not 8%.** The average gift after day 21 is 31 💧-eq (the well at 30–40/h). A fixed 📖 shrinks as the well grows. Fertiliser scales with it.
+
+**The other checks**
+- **Bed ÷ plot:** 0.85 (7.5%) / 0.89 (10%) at most, both for the active player. Both pass 0.9×.
+- **Meadow (kept plants under 40% of income):** one fully ringed Rooted plant is 4–7% of income at days 30 and 60. It takes **8 to 18 of them** to reach 40% (active 8.3, regular 10.7, casual 13.4, daily 17.1, at 10%). The Well seats up to 10 at 40/h, so **only a full Meadow of ringed plants for an active player crosses 40%.** It passes at any realistic plant count.
+- **🐛 at Rooted:** the breeder takes it (+314 vs +93 for 🌱 there). No other profile's best plan takes it. It pays back in about 2.6 days (first run, same rule).
+- **🍯 share (10% / +2), unringed → 🌱🌱🌱 / 🎵🎵🎵:** about ±2 points at day 14. At day 60, +4 to +5 points for 🌱🌱🌱 and −1 for 🎵🎵🎵. Singing does lower it, as the designer expected.
+
+**Side check: the share of a gift's full rate actually collected (days 21–60)**
+| rhythm | 8 h | 12 h | 24 h | two wait, 8 h | two wait, 12 h |
+|---|---|---|---|---|---|
+| daily | 33% | 50% | 61% | 66% | 81% |
+| 2/day (three rhythms) | 66% | 50–61% | 76% | 91% | 97–99% |
+| regular · active | 66 · 70% | 74 · 89% | 86 · 95% | 98% | 99% |
+**No single gift length stops the loss: 24 h has the same edge for the daily player.** "Two can wait" with the 12 h gift brings every rhythm of two or more check-ins a day to 97–99%. Daily goes to 81%, or 1.6 gifts a day instead of 0.99, as the designer predicted.
+
+**New assumptions:** B1 🎵 is a fixed 📖 amount, as the grid lists it, not a share of the gift. B2 "Useful" value counts 🍯 and 📖 only until the backdrop's last research level starts, because research is their only use in the build. B3 The need-bot uses N1's shortfalls at the check-in where the ring is filled. B4 Meadow share = one plant's gifts ÷ (loop income + that plant's gifts) over the week before day 30 or 60. B5 In the side check the timer stops while held gifts are full. Equal value per day is assumed, so only the share is reported. `bplus-giftsize.ts` now records the short currency per check-in (additive; the earlier scripts reproduce).
+
+**Options for the designer (you and KC decide)**
+- **A. Give 📖 a use after the Almanac** (the D29 research track). Until then, any trait paid in 📖 or 🍯 loses to fertiliser late. This is the same root cause the first care sim found for 🍯.
+- **B. Make 🎵 a share of the gift that matches 🌱** (for example +7.5% / +7.5%) so it doesn't shrink as the well grows. That gives a tie on paper, but A still decides it in play.
+- **C. Accept 🌱 as the default ring** and let 🎵 be the look-and-voice pick (identity, not value). Then the "no solved pick" bar isn't met for rings.
