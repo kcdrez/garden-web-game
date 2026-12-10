@@ -204,8 +204,15 @@ button.wide { width: 100%; }
 /* A secondary button with a subline (🪴 Pick up pot, D52): label over a muted subline, as the take buttons. */
 button.with-sub { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
 button.with-sub small { color: var(--color-text-muted); }
-/* A button that books the builder (D46): 👷 before its verb, the label's size. */
-.build-who { margin-right: var(--space-2); }
+/* A button that books the builder (D46): the 👷 left of both lines in its --icon-build slot, label over subline beside it, the pair centred (#128). */
+button.primary.build {
+  display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-4);
+  justify-content: center; align-content: center; justify-items: start; text-align: left;
+}
+.build-who {
+  grid-row: span 2; width: var(--icon-build); height: var(--icon-build); font-size: var(--icon-build-glyph); line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
 button.text-link {
   min-height: 44px; align-self: flex-start; padding: 0; border: none; background: none; box-shadow: none;
   color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;

@@ -19,14 +19,15 @@ type BuildButtonProps = {
 };
 
 /**
- * A button that books the one builder (D46): `👷 {verb}` over its cost, or why it can't start yet
+ * A button that books the one builder (D46): a 👷 left of `{verb}` over its cost (#128), or why it can't start yet
  * (`Need 88 more 🪙`, `Builder busy · 12m`) as a real disabled button. Screen readers hear "uses the builder".
  */
 export function BuildButton({ s, now, action, verb, cost, onClick, wide, plot, locked, buildMs }: BuildButtonProps) {
   const words = locked ? lockedBuildWords(cost) : buildWordsFor(s, now, cost, buildMs);
   return (
     <button className={`primary build${wide ? ' wide' : ''}`} data-action={action} data-plot={plot} disabled={!words.canStart} onClick={onClick}>
-      <span><span className="build-who" aria-hidden="true">👷</span>{verb}<span className="sr-only">, uses the builder,</span></span>
+      <span className="build-who" aria-hidden="true">👷</span>
+      <span>{verb}<span className="sr-only">, uses the builder,</span></span>
       <small aria-hidden="true">{words.sub}</small>
       <span className="sr-only">{words.spoken}</span>
     </button>
