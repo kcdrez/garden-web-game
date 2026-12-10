@@ -1484,6 +1484,12 @@ batch (Next session); pots stay instant until #37 is decided.
   Almanac's rows (two Bees knob rows), so the shelf is built once, on the final rows. The tab title (D142) stays Next
   session. While the artist writes the about lines and lock words (D139, D140), the developer starts on the items that
   need no new words.
+- **D146: Soil 2 costs 5 🍯 + 4 📖, below the first bee levels (KC decision, 2026-12-10; first D138 lever).** KC: "yes
+  do the recomendations". The sim ([spread-c-levers](sim/2026-12-10-spread-c-levers.md)) put Soil 2 on target for
+  every profile at any total under ~20 (regular d4 → d1–2, casual 2/day d7 → d2–4, once a day d13 → d4–8); ±20% doesn't
+  flip it. Built in the D145 batch. The second recommendation is a playtest note, not a build: KC records what they
+  study first and why, which settles the research order the D138 calendar assumes before later kinds are tuned. The
+  honey→📖 cost mix (bends D19 B) and longer study times on kind levels stay untested proposals.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
