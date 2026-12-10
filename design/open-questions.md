@@ -6,7 +6,9 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main`. The [backlog](backlog.md) is the live list; this is the summary.
 
-**Alpha launch (KC intent, 2026-12-10): brief written, waiting on KC.**
+**KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
+
+**Alpha launch (KC intent, 2026-12-10): brief written; parked by KC (2026-12-10: "ignore alpha launch action steps rn").**
 [Brief](briefs/2026-12-10-alpha-launch.md). KC decides #65 (repo is public on GitHub), #66 (the URL is
 permanent for saves), #67 (save policy), #68 (analytics), then #69–#71 (dev flag, feedback link,
 player-insights agent). PM call D125: after KC settles #65–#68, in two waves (the tutorial is built and played); backlog Next session.
@@ -17,7 +19,8 @@ bar (D120; 0b41d43, c338b2e, 11d1aeb, spot-check 14e904e) and D127 (3ad5aba). Co
 - **What's next (D124, D128):** D29 slice 1 is next in the build lane but waits on the simulator's Run 1 (D77) and the
   artist's seed head (#51), then the PM's build scope. Meanwhile the developer takes the ready items in backlog Now
   (tutorial follow-ups 2–6, #29 hash URLs, #67 researcher chip); the tester runs the first full pass now.
-- **For KC:** #64 (the pairing leg; designer recommends S3 and the times in the proposal), #65–#68 (alpha), and the
+  *(Update 2026-12-10: Run 1 and #51 landed, #29 and #67 are built, D131 scoped slice 1 and its step 4 is built, 354c25c.)*
+- **For KC:** ~~#64~~ (decided, D129; D130's S3 change is for KC to see), ~~#65–#68~~ (parked), and the
   D88 looks on main (#174 switch, #181 packets and job box, #185 dev panel).
 - **Design lane:** #55 care (game designer), #186 / D126 the bee's path (artist, then Next session's build).
 
@@ -140,7 +143,7 @@ seeds, with #34). KC: "merge in the easy wins right away."
   pill, Meadow rail chip).
 
 **Ready for KC**
-1. **Phone toast placement** (UI designer, done): `design/ui/2026-12-10-toast-placement.md`; start
+1. ~~**Phone toast placement**~~ → decided (KC, 2026-12-11: B), built, see commit cc21519. Originally (UI designer, done): `design/ui/2026-12-10-toast-placement.md`; start
    with `design/ui/mockups/toast-placement-board.png`. Options: A pinned under the top bar (fails:
    covers the plot just acted on), B just under the acted-on plot (needs JS, moves around), **C a
    52px seam between the bed and the dock (recommended)**, CSS-only, with the exact CSS in the doc.
@@ -249,24 +252,24 @@ batch (Next session); pots stay instant until #37 is decided.
 
 **Next, in order**
 1. ~~Toast placement B~~ built (cc21519), style guide synced (d2b98eb).
-2. **Test-1 friction fixes (Now, small):** UI designer specs D36's short seed card and the callout
+2. ~~**Test-1 friction fixes (Now, small):**~~ → built and spot-checked (b1ad522); #30 → D47, #31 built (48281ed). UI designer specs D36's short seed card and the callout
    time (#54) and one tile anatomy for empty and ready plots (#57/#59); developer builds #41, #43
    with #57/#59, D35 (#53), D36 (#45/#55), #54, D39 (#61); UI designer spot-checks.
    In parallel, design only: UI designer on #30 (desktop fit) and #31 (builder mock).
-2b. **Batch 8 (Now):** ~~developer builds D43~~ built (edbd142); tester verifies it in step 3.
+2b. ~~**Batch 8 (Now):**~~ → built (D43 edbd142; D50 speaking plants A, 7de0eeb, 6dcc2d1). ~~developer builds D43~~ built (edbd142); tester verifies it in step 3.
    #36: decided (D50, D51). UI designer adds A's spec to the style guide; then the developer
    builds W1 + stages, P2 watering, the voice bubble with its lines, the voice toast (order in
    backlog Now). Then the #49 first-hour sim (KC: now).
-2c. **#42 B (D47, Now, big):** UI designer writes B and its softening list into style guide §7 and
+2c. ~~**#42 B (D47, Now, big):**~~ → built, see commits 72f174f, 78e85a2, c7b5191. UI designer writes B and its softening list into style guide §7 and
    `theme.css`; developer builds it after the #36 words. Say so if it grows past the desktop
    layout (phone must not change).
-3. **Tester pass** (now, per D70; one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
+3. **Tester pass** (still not run as of 2026-12-10; lives in backlog Now, Tester) (now, per D70; one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
    step 2 so it tests the flow KC will play.
 4. ~~**Play test 1 continues.**~~ Ended 2026-12-10 (D69). Was watching for: do you queue lavender before leaving (if never, try its
    hive time 4 → 3 min); do you use clover while waiting; does the no-flower honey path via friends
    feel too strong (fallback H2b, half honey gifts); first-friend delay after the hive; and (#49)
    which early crops you skip.
-5. After test 1: the D27 crop-mix pacing review, now starting with the first hour (#32,
+5. ~~After test 1: the D27 crop-mix pacing review~~ → first-hour stage done (D55); the later stages are in backlog Next session (after KC plays the tutorial). Originally: After test 1: the D27 crop-mix pacing review, now starting with the first hour (#32,
    [brief](briefs/2026-12-10-crop-mix-pacing-review.md)).
 
 **Open calls for KC (from line seeds; defaults are built)**
@@ -278,7 +281,7 @@ batch (Next session); pots stay instant until #37 is decided.
   brightness bounded 25–90).
 
 **Approved, queued**
-- #29 routing (b): a hash URL per place, after test 1 (KC, 2026-12-11).
+- ~~#29 routing (b): a hash URL per place, after test 1 (KC, 2026-12-11).~~ Built (dfa7dc4).
 - Hybrids: decided, D34 (KC, 2026-12-11). Test 2 builds radish × pumpkin only.
 
 **UI designer leftovers**
@@ -1418,7 +1421,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     5:19 with the pumpkin growing and water empty. Still to judge in play. Original question: initial well capacity, refill rate, plant water costs, prices and
     grow times, well upgrade and second plot costs, tuned so D8 and D9 hold. Also decides whether
     the upgraded well arrives full.
-16. **Soft-lock safety net (found in play, 2026-12-08):** you can end up with 0 coins, nothing
+16. ~~**Soft-lock safety net (found in play, 2026-12-08):**~~ → decided 2026-12-08 (KC), see the three decisions below; resolved. Originally: you can end up with 0 coins, nothing
     growing, an empty basket and only seeds you can't plant.
     - Decided 2026-12-08: unplanted seeds can be returned to the shop at full price, any time
       ("oops, clicked too many times"). Rejected: master gardener gifts a radish (KC preferred a
@@ -1445,7 +1448,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **Cooking / combining** veggies into dishes worth more. Big system; later, if ever.
     - Rejected for now: **changing market prices** (sell now or wait). Math-heavy; pushes
       optimizing over cozy.
-18. **Leaving with nothing growing (found by `npm run dry`, 2026-12-08).** With the big tank no
+18. ~~**Leaving with nothing growing (found by `npm run dry`, 2026-12-08).**~~ → decided 2026-12-08 (KC): accept it, see below. Originally: With the big tank no
     player runs dry in the first 3 minutes, but ~78% of random eager players run dry at minute
     3–5 after spending water on quick crops, and leave with nothing growing (no reason to come
     back). The eager "newest seed" player is fine (pumpkin growing when the session ends).
@@ -1482,7 +1485,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       for the next purchase): every 30 min ≈ 46k coins earned, every hour ≈ 24k, every 3 h ≈ 26k,
       every 8 h ≈ 25k. The active edge is back, maybe too strong (~2× vs. hourly; target was
       1.3–1.5×). Sim caveat (#19) applies.
-21. **Trickle play** → KC (2026-12-08): no continuous play. Proposal: the well fills in batches
+21. ~~**Trickle play**~~ → decided, see D21's amendment (KC, 2026-12-08: no continuous play; the well fills in batches). Proposal: the well fills in batches
     (`design/water.md`). Originally: **Trickle play at fast refill (step 3 sim, 2026-12-08).** Once the well refills every 45 s, a
     player can plant a 1-water crop each time a unit arrives, so a session never "runs out" (D9).
     Options: accept it (the well still limits how much you earn); keep the fastest refill slower;
@@ -1529,7 +1532,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     after step 6? It sits right on feeling 1 (rec: yes). (c) OK to add the first runtime dependency
     besides React, for overlays only (rec: yes). See D31 and the PM review in
     `design/plans/2026-12-09-ui-libraries.md`.
-29. **Pages with their own URLs, like OGame? (KC feedback #10, 2026-12-09), for KC.** Options:
+29. ~~**Pages with their own URLs, like OGame? (KC feedback #10, 2026-12-09), for KC.**~~ → decided (KC, 2026-12-11: (b), hash URL per place), built, see commit dfa7dc4. Options:
     (a) no routing; (b) the URL follows the open place (`#/well`, `#/shop`): bookmarkable, back
     button steps between places, the garden stays on screen; (c) real separate pages (the garden
     becomes one page among several). PM rec: **(b) with a ~30-line hash hook, no router library,
@@ -1546,8 +1549,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     and in build size. Ideas to test, not a brief: the dock beside the bed instead of under it; plot
     size from the window height; the seed card inside or over the bed; a short, wide bed.
     Brief: `design/briefs/2026-12-11-desktop-fit.md`.
-31. **Showing the one builder (KC feedback #44, 2026-12-11), for the UI designer, then the game
-    designer.** KC: the builder is a single queue but the UI doesn't say so. Fact: the style guide
+31. ~~**Showing the one builder (KC feedback #44, 2026-12-11), for the UI designer, then the game
+    designer.**~~ → decided (KC, 2026-12-11: an emoji builder chip, asleep / working; the walker is Stretch), built, see commit 48281ed (later D45, D86). Who the builder is stays open for art polish. KC: the builder is a single queue but the UI doesn't say so. Fact: the style guide
     already specs a top-bar **Slot chip** ("🔨 Builder free" / "26m left", tap opens what's being
     built) that was never built. Ask: (a) a quick static mock of the slot chip as specced, as the
     cheap baseline; (b) KC's bold idea as a **skeleton**: a small builder character idles in the top
@@ -1573,8 +1576,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     come back as a choice later (friends, line seeds, notes)?
     **Partly answered (KC, 2026-12-09):** option A's numbers are built (D55); the strawberry fix S1
     and the hive at 95 🪙 are delegated to the designer and sim (D54), sim running.
-33. **The Almanac's lock line should be the same from the start (KC feedback #62, 2026-12-11), for
-    the game designer and UI designer together.** Bug: before the hive unlocks, the Almanac shows the
+33. ~~**The Almanac's lock line should be the same from the start (KC feedback #62, 2026-12-11), for
+    the game designer and UI designer together.**~~ → decided (designer's one-hop lock lines, 2701c37; spec 6a479b4), built, see commit b17784a. Bug: before the hive unlocks, the Almanac shows the
     Hive's condition (first 🎃 harvest), then switches to its own (Hive built). PM lean: each place
     states only its own gate, from minute one; the chain lives in a link (`🔒 Opens when your
     [🐝 Hive] is built.`, the polish batch's #50/#51 line). **Game designer:** is one hop (Almanac →
@@ -1593,8 +1596,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the card's source line. Not built until D42's direction is clear on sources.
     *(2026-12-09)* KC #99 (corn lit with a bar, potato greyed without one) is the same look
     question; see #41.
-35. **A researcher chip like the builder chip (KC feedback #67, 2026-12-11), UI designer and game
-    designer.** The "Studying …" row at the top of the Almanac moves into a chip in the bar (same
+35. ~~**A researcher chip like the builder chip (KC feedback #67, 2026-12-11), UI designer and game
+    designer.**~~ → decided (KC, 2026-12-11: option A), built, see commits a00976e, 5f4c48d. The researcher's identity stays open for art polish (lean master gardener, #43). The "Studying …" row at the top of the Almanac moves into a chip in the bar (same
     frame as the builder chip: asleep when free, studying when busy). **UI designer:** where it goes
     on phone (the style guide says the bar has no room left), and what the Almanac shows instead.
     **Game designer:** who studies: the master gardener (D5; research.md's "lessons from the master
@@ -1650,13 +1653,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 39. **Pot price cap (2026-12-09).** D52 caps pots at 1,200 🪙 `[PLACEHOLDER: the 12 h 🪨 plot price,
     chosen to match the plot ladder; not tested exactly, the sim ran 50 → 300 and a steeper ladder]`.
     Revisit with #38's sink prices; one sim run can confirm when active players buy each pot.
-40. **Build details say each fact once (2026-12-09, KC feedback #94), artist.** The clear-plot
+40. ~~**Build details say each fact once (2026-12-09, KC feedback #94), artist.**~~ → specced (0601a47), built, see commit 2ac0dab. The clear-plot
     details repeat the verb (title and button), the price (cost box and button) and the builder (row
     and button). The pot branch's "Make a pot here" details copy them. PM lean: the head names the
     thing, the button alone carries verb and price, the cost box shows only when short (its coin
     line is the goal), the time moves to the button's subline or the head (amends D46's "time
     beside the button"; PM can amend). Artist: one spec for both details.
-41. **One look for a coin-short seed (2026-12-09, KC feedback #99), artist with #34.** A
+41. ~~**One look for a coin-short seed (2026-12-09, KC feedback #99), artist with #34.**~~ → specced (0601a47), built, see commit 2ac0dab (amended by D121: the coin bar goes). Ghosts for research-locked seeds stay with #34. A
     research-opened seed you can't afford is a short packet with a coin line (D43, D36); the next
     seed you haven't reached is a greyed teaser with none (rails 1B, D39). Both mean "save for
     this". PM lean: same dashed look and coin line; the teaser keeps only its greyed sprite, and
@@ -1664,7 +1667,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     *(2026-12-10, PM, KC can override)* No longer waits on #34: KC hit it again (#114), and one look
     for "save for this" doesn't depend on where research-locked seeds come from. The artist specs it
     now; ghosts for research-locked seeds still wait on D29 (#63).
-42. **More thematic tutorial crops? (KC, 2026-12-10), game designer, then KC.** KC: radish,
+42. ~~**More thematic tutorial crops? (KC, 2026-12-10), game designer, then KC.**~~ → decided, see D66 (KC: A, keep radish, carrot, pumpkin); built in the tutorial, commit 13620e7. KC: radish,
     carrot and pumpkin "are fine but if theres something more thematic that would be ideal". Each
     crop must still teach its lesson (now; longer but worth more; walk away). Doesn't block the
     tutorial build (D62): the crops are data, so a swap is names, emoji and numbers in
@@ -1707,7 +1710,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     gift? Or is that just part of the choice. Seems feel bad." **Ask:** KC's option and at least one simpler
     one. PM lean: never offer a short take (the button shows only when all 3 fit, otherwise `Pouch nearly
     full` with a plant-first hint): no fractions and nothing to judge.
-48. **Test 2's scope: Grown influence in or out? (PM, 2026-12-10), KC.** Test 2 was steps 7 (Grown plants pass
+48. ~~**Test 2's scope: Grown influence in or out? (PM, 2026-12-10), KC.**~~ → decided 2026-12-10 (KC delegated; step 8 only), test 2 built and played, see D123. Step 7 (Grown influence) is still to be placed. Test 2 was steps 7 (Grown plants pass
     their personality to neighbouring plots, pick and stick) and 8 (pairing, hybrid, hatch). PM lean: build 8
     alone and hold 7 until after test 2, because the sim found its layout payoff small (+1–4%) and the hatch is
     the feeling test 2 exists for. Keep 7 if KC felt the Grown stage was empty in test 1 (the plan's named
@@ -1729,7 +1732,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     reaches five or six controls. Designer's default then: B, one `Let them stay…` door with both lengths; C as
     fallback. D (the seed track inside the Keep cycle) is recorded and recommended against by the designer and
     the PM; KC sees it only if slice 2's popover can't be fixed otherwise. [Proposal](proposals/2026-12-10-d29-slice-1.md).
-51. **The seed head on the plot, and 🌾 (PM, 2026-12-10, D76), artist.** 🌾 is chives' emoji (`content.ts`). D76
+51. ~~**The seed head on the plot, and 🌾 (PM, 2026-12-10, D76), artist.**~~ → decided: option A, the seed puff (spec a9c3c51, D131), built, see commit 354c25c. 🌾 is chives' emoji (`content.ts`). D76
     takes it off the Go to seed button (result first, no process icon). **Ask:** how a plant gone to seed looks
     on the plot while its head swells (a timer state beside growing / ready), without 🌾 or anything that reads as
     an herb. PM lean: chives keep 🌾. Before slice 1's build, not before test 2.
@@ -1821,13 +1824,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     it, clearly part of the bed and clearly different from the fenced More land; one or two looks at 390 and 1440 on
     `After tutorial`, including a selected and a cleared-in-progress 🪨 tile. After the hatch spec; built after test 2
     merges (bed tile CSS). D88: KC sees the before and after.
-62. **Decided: D120 (KC, 2026-12-10), built.** **A bottom tab bar on phones instead of scrolling? (KC, 2026-12-10, feedback #180; would change D47 for phones),
-    artist proposes, KC decides.** KC: "Many mobile apps have a toolbar on the bottom to switch between. I think id
+62. **Decided: D120 (KC, 2026-12-10), built.** ~~**A bottom tab bar on phones instead of scrolling? (KC, 2026-12-10, feedback #180; would change D47 for phones),
+    artist proposes, KC decides.**~~ → decided, see D120; built, see commits 0b41d43, c338b2e, 11d1aeb (spot-check 14e904e). KC: "Many mobile apps have a toolbar on the bottom to switch between. I think id
     prefer that over the up and down scrolling. Would that work for us?" PM: yes, it can work. It's medium-large, so
     it's designed now and built after test 2 and the glossary batch (D119). The artist brings 2–3 options at 390 and
     360: which tabs, whether the bed stays visible, what happens to the rail's status lines, tap counts against today,
     tablets. KC picks from the mock. [Brief](briefs/2026-12-10-phone-tab-bar.md)
-63. **Decided (KC, 2026-12-10): (a). A plant from a line seed shares its parent's personality, and the packet and the plant show it ("Generous, like Maple"). Test 2 stays on two personalities (Generous, Eager); KC: "a is fine for now that i understand the state". Designer's (d) (add Curious) noted for later.** **Should a plant from a line seed always share its parent's personality? (PM, 2026-12-10, KC feedback #175), KC.**
+63. **Decided (KC, 2026-12-10): (a). A plant from a line seed shares its parent's personality, and the packet and the plant show it ("Generous, like Maple"). Test 2 stays on two personalities (Generous, Eager); KC: "a is fine for now that i understand the state". Designer's (d) (add Curious) noted for later.** ~~**Should a plant from a line seed always share its parent's personality? (PM, 2026-12-10, KC feedback #175), KC.**~~ → decided (a), built, see commit aa7251f (the Undo re-roll fix: D115, 3e988e6).
     KC: "I get generous every time. ii thought it was randomly generated?" A fresh plant's personality is a real 50/50.
     A line-seed crop always takes the rooted parent's (plan step 6), so after one Generous plant roots, every keep from
     their pouch is Generous too, and with two personalities that looks fixed. (The Undo re-roll is a bug and is fixed,
@@ -1836,8 +1839,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     words); (b) a line seed passes its personality on most of the time, not always (designer sets the odds); (c) line
     crops roll fresh like any plant (the line keeps only its colour and bonus). **PM lean: (a)**, because it makes
     pollinating matter, and the fault KC hit is that nobody could see the rule, not the rule itself.
-64. **Decided (KC, 2026-12-10): the designer's recommendation, pending the simulator, see D129.** **Partly answered (KC, 2026-12-10): "i think its a test speed then": at 60× (12 min) pollinating felt like come back later, so the 12 h design time stands; the hybrid crop and hatched stages still go to the designer.** **The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
-    designer, then KC.** KC: "I feel like hybrids should take longer to grow? It's a later game feature so the same
+64. **Decided (KC, 2026-12-10): the designer's recommendation, pending the simulator, see D129.** **Partly answered (KC, 2026-12-10): "i think its a test speed then": at 60× (12 min) pollinating felt like come back later, so the 12 h design time stands; the hybrid crop and hatched stages still go to the designer.** ~~**The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
+    designer, then KC.**~~ → decided, see D129 (sim follow-ups D130, reruns done; not built until D29 places the pairing leg). KC: "I feel like hybrids should take longer to grow? It's a later game feature so the same
     pumpkin + pumpkin hybrid should be more than just a pumpkin? Same with growing/maturing. I feel like time table
     should be longer on everything for this leg of the system" and "The 1 minute pollinate feels negligible. I feel
     like it should be a wait and come back action." Today (all `[PLACEHOLDER]`): pollinating 12 h design (one gift) →
@@ -1850,42 +1853,42 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     D29's placement of the pairing leg (D124). **For KC (optional, any time):** set the dev `Pairing` pace to 60× (12
     min) for one pollination; if that feels like come-back, it's mostly (b).
     [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
-65. **Repo visibility for the alpha (2026-12-10), for KC.** GitHub reports `kcdrez/garden-web-game`
+65. **Repo visibility for the alpha (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") GitHub reports `kcdrez/garden-web-game`
     as public; CLAUDE.md says private. Design docs, KC's feedback log and `monetization-ideas.md`
     are readable today, and a LinkedIn post will send people looking. Options: (a) keep public and
     host on GitHub Pages from it; (b) make it private and publish only the built files (a second
     public repo for Pages, or a host that deploys from private repos); (c) private, hosted on KC's
     site. PM recommends (b) or (c). Check GitHub's plan rules for Pages on private repos at the
     time. [Brief](briefs/2026-12-10-alpha-launch.md)
-66. **The alpha's URL (2026-12-10), for KC.** Saves live in localStorage, which belongs to the URL's
+66. **The alpha's URL (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") Saves live in localStorage, which belongs to the URL's
     origin, so the first URL is permanent in practice: moving later wipes every tester's garden.
     Options: (a) `kcdrez.github.io/garden-web-game/` (needs a Vite base path; saves tied to GitHub's
     address); (b) a subfolder of KC's site (shares origin and storage with the rest of that site);
     (c) a subdomain of KC's domain, served by any free host. PM recommends (c): the host behind it
     can change without losing saves. [Brief](briefs/2026-12-10-alpha-launch.md)
-67. **Save policy for testers (2026-12-10), for KC.** Today `migrateSave` (`src/game/migrate.ts`)
+67. **Save policy for testers (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") Today `migrateSave` (`src/game/migrate.ts`)
     starts fresh for saves before v20, and the tutorial adds a save version. Options: (a) every
     save change ships with a migration from launch on (developer cost on each bump); (b) resets
     allowed behind a visible "Alpha: your garden may reset" notice; (c) both: migrate by default,
     reset only when a migration costs more than it's worth, announced in game ahead of time. PM
     recommends (c), launching on the tutorial's save version. A reset brushes the no-punishment
     promise, which is why this is KC's call. [Brief](briefs/2026-12-10-alpha-launch.md)
-68. **Analytics for the alpha (2026-12-10), for KC.** About 10 events, each tied to a question
+68. **Analytics for the alpha (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") About 10 events, each tied to a question
     (tutorial step reached and drop-off, return after a timer finishes, time between visits,
     day 1/3/7 return, crops planted). Tools: (a) PostHog free tier (events, funnels, retention);
     (b) Umami or Plausible (cookieless, simple, thin on funnels); (c) Google Analytics (overkill,
     needs consent). PM recommends (a), anonymous and without personal data. LinkedIn brings EU
     visitors, so a privacy note and possibly consent must be settled before wave 2. Pricing and
     consent details are unverified; check at the time. [Brief](briefs/2026-12-10-alpha-launch.md)
-69. **Dev tools for testers (2026-12-10), for KC.** The dev panel (`src/ui/dev/DevPanel.tsx`: clock
+69. **Dev tools for testers (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") The dev panel (`src/ui/dev/DevPanel.tsx`: clock
     speed and skips, pace, give, reset) shows for everyone. PM recommends showing it only with a
     URL flag (e.g. `?dev`) and marking any save that ever used it, so analytics can leave those
     out. Alternative: keep it visible for testers (KC: "possibly keep dev tools"), which lets them
     skip the waits the test is meant to measure. [Brief](briefs/2026-12-10-alpha-launch.md)
-70. **A feedback channel (2026-12-10), for KC.** PM recommends one quiet "Tell us something" link
+70. **A feedback channel (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") PM recommends one quiet "Tell us something" link
     to a free form, in a corner, never a popup. `[PLACEHOLDER: form tool and wording not chosen]`
     [Brief](briefs/2026-12-10-alpha-launch.md)
-71. **A `player-insights` agent (2026-12-10), for KC.** Proposed narrow scope: owns the tracking
+71. **A `player-insights` agent (2026-12-10), for KC.** (parked by KC, 2026-12-10: "ignore alpha launch action steps rn") Proposed narrow scope: owns the tracking
     plan, reads the data, writes short reports in `design/insights/`, triages written feedback
     into the backlog and bug list for the PM, and compares real pacing with the simulator's.
     Proposes, never decides. PM recommends creating it once wave 1 has data, not before.
