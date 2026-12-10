@@ -19,8 +19,7 @@ export function BeesTab({ s, now, actions }: ViewProps) {
       return (
         <Row>
           <span className="stack">Beehive {note}</span>
-          <BuildButton s={s} action="build-hive" cost={`${hive.cost} 🪙`} affordable={s.coins >= hive.cost}
-            onClick={actions.buildHive} />
+          <BuildButton s={s} now={now} action="build-hive" verb="Build" cost={hive.cost} onClick={actions.buildHive} />
         </Row>
       );
     }

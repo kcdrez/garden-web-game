@@ -100,13 +100,6 @@ export function lockedLandLabel(id: ResearchId): string {
   return `More land, locked: opens with ${CHAPTERS[level.chapter].name} ${level.level}. Show details.`;
 }
 
-/** The Clear plot button's subline: why not (`Need 88 more 🪙`, `Builder busy · 12m`), else its cost and time. */
-export function clearButtonSub(short: number, busyMs: number | null, cost: number, buildMs: number): string {
-  if (short > 0) return `Need ${short} more 🪙`;
-  if (busyMs !== null) return `Builder busy · ${formatDuration(busyMs)}`;
-  return `${cost} 🪙 · ${formatDuration(buildMs)}`;
-}
-
 /**
  * A plot to clear's tag, both forms (#69): `Clear · 500 🪙` and the cost alone, `−500 🪙`; the tile's
  * width picks one (CSS container query). No 🔨: busy shows in the builder chip and the details.

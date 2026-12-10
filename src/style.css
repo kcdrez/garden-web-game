@@ -194,6 +194,8 @@ button.primary.friend { background: var(--color-friend); }
 button.primary.friend:hover:not(:disabled) { background: var(--color-friend); filter: brightness(.92); }
 button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
 button.wide { width: 100%; }
+/* A button that books the builder (D46): 👷 before its verb, the label's size. */
+.build-who { margin-right: var(--space-2); }
 button.text-link {
   min-height: 44px; align-self: flex-start; padding: 0; border: none; background: none; box-shadow: none;
   color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
