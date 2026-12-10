@@ -3,7 +3,8 @@
 // per profile, and when does each stop being one? Then: which numbers-only changes give each early crop a role?
 // Run: npx tsx tools/firsthour.ts            (baseline + every option, ~1–2 min)
 //      npx tsx tools/firsthour.ts base       (one option by id; see OPTIONS)
-// Report: design/sim/2026-12-11-first-hour-crops.md
+//      DAY=1 npx tsx tools/firsthour.ts A   (day 1: a 16-hour waking day, day profiles; strawberry check)
+// Report: design/sim/2026-12-11-first-hour-crops.md; option A re-check: design/sim/2026-12-11-first-hour-option-a.md
 //
 // How it works. Each profile is a list of visits; while present the player acts every THINK_MS (harvest, research,
 // plant, build) and waits for the next event. Three named crop policies pick what to plant. "Best pick" comes from
@@ -24,7 +25,8 @@ import { seedUnlocked } from '../src/game/seeds';
 
 const SEC = 1_000, MIN = 60 * SEC;
 const HOUR1 = 60 * MIN; // the question's window: picks are reported for planting moments before this
-const END = 120 * MIN; // play on to here and value the garden then, so the hour's choices aren't judged by end effects
+const DAY = !!process.env.DAY; // day-1 mode: a 16-hour waking day (sleep not modelled: nothing is lost overnight)
+const END = DAY ? 16 * 60 * MIN : 120 * MIN; // play on to here and value the garden then, so the hour's choices aren't judged by end effects
 const THINK_MS = 2 * SEC; // one tap
 const LINGER_MS = 30 * SEC; // a short visit waits for something this close
 const DECIDE_UNTIL = HOUR1; // best-pick rollouts for planting moments in the first hour
@@ -37,13 +39,21 @@ interface Profile { id: string; name: string; visits: Visit[] }
 // A1: every first session lasts at least 5 minutes (a new player stays to see the first crops).
 const FIRST: Visit = { at: 0, until: 5 * MIN };
 const every = (gap: number) => [FIRST, ...Array.from({ length: Math.floor(END / gap) - 1 }, (_, k) => ({ at: (k + 1) * gap }))];
-export const PROFILES: Profile[] = [
+const HOUR1_PROFILES: Profile[] = [
   { id: 'stay', name: 'stays and taps', visits: [{ at: 0, until: END }] },
   { id: 'c5', name: 'checks every 5 min', visits: every(5 * MIN) },
   { id: 'c30', name: 'checks every 30 min', visits: every(30 * MIN) },
   // A2: the leaver plays 10 min, comes back an hour later for another 10 min.
   { id: 'leave', name: 'plays 10 min, leaves', visits: [{ at: 0, until: 10 * MIN }, { at: 70 * MIN, until: 80 * MIN }] },
 ];
+// Day-1 profiles (DAY=1): the two checkers the designer named, plus regular and casual. All share the 5-min first session.
+const DAY_PROFILES: Profile[] = [
+  { id: 'c5', name: 'checks every 5 min (16 h, upper bound)', visits: every(5 * MIN) },
+  { id: 'c30', name: 'checks every 30 min', visits: every(30 * MIN) },
+  { id: 'c180', name: 'regular: every 3 h (6 visits)', visits: every(180 * MIN) },
+  { id: 'casual', name: 'casual: start, +8 h', visits: [FIRST, { at: 8 * 60 * MIN }] },
+];
+export const PROFILES: Profile[] = DAY ? DAY_PROFILES : HOUR1_PROFILES;
 /** The first moment ≥ t the player is around (END if never). */
 function nextPresence(p: Profile, t: number): number {
   for (const v of p.visits) {
@@ -54,12 +64,13 @@ function nextPresence(p: Profile, t: number): number {
 }
 
 // ---------------------------------------------------------------- policies
-type Policy = 'ladder' | 'perWater' | 'saver' | 'perVisit';
+type Policy = 'ladder' | 'perWater' | 'saver' | 'perVisit' | 'berry';
 export const POLICIES: Record<Policy, string> = {
   ladder: 'newest: the priciest seed you can buy and water now (KC\'s ladder)',
   perWater: 'best 🪙 per 💧 (net of seed) among what fits the water now',
   saver: 'best 🪙 per 💧 among seeds you can afford; waits for the water if it doesn\'t fit yet',
   perVisit: 'best 🪙 per minute of plot time, counted to your next visit',
+  berry: 'saver, but one 🍓 strawberry first once it is in reach (waits for its 💧); only with fruit allowed',
 };
 const profit = (id: PlantId) => PLANTS[id].sellPrice - PLANTS[id].seedPrice;
 
@@ -107,7 +118,11 @@ function choose(pol: Policy, p: Profile, s: GameState, now: number, o: Opts): Ch
   const hiveCrop = HIVE.unlockAfterHarvesting;
   const firstHive = s.harvested[hiveCrop] < 1 && !s.plots.some((pl) => pl?.plant === hiveCrop);
   if (firstHive && opts.includes(hiveCrop)) return hiveCrop;
-  if (pol === 'saver') {
+  if (pol === 'berry' && o.fruit && !s.plots.some((pl) => pl?.plant === 'strawberry') && seedUnlocked(s, 'strawberry')) {
+    const d = PLANTS.strawberry;
+    if (s.seeds.strawberry > 0 || s.coins >= d.seedPrice) return opts.includes('strawberry') ? 'strawberry' : 'wait';
+  }
+  if (pol === 'saver' || pol === 'berry') {
     const cap = WELL_LEVELS[s.well.level].capacity;
     const buyable = PLANT_IDS.filter((id) => {
       const d = PLANTS[id];
@@ -234,18 +249,19 @@ function playOn(sim: Sim, p: Profile, pol: Policy, o: Opts, onDecide?: (sim: Sim
   return sim;
 }
 
-/** The garden's worth in 🪙 at END: coins, builds, seeds, honey (×5), crops in the ground at full price (a fruit plant at its cost). Water left counts 0. */
+/** The garden's worth in 🪙 at END: coins, builds, seeds, honey (×5), crops in the ground at full price (a fruit plant at one pick:
+ *  its seed price is sunk, so a pricier seed can't look better; this undercounts fruit in a short window, hence DAY=1). Water left counts 0. */
 const WATER_COINS = 0;
 function worth(sim: Sim): number {
   const s = settle(sim.s, END);
-  const ground = s.plots.reduce((n, pl) => n + (pl ? (PLANTS[pl.plant].kind === 'fruit' ? PLANTS[pl.plant].seedPrice + PLANTS[pl.plant].waterCost * WATER_COINS : PLANTS[pl.plant].sellPrice) : 0), 0);
+  const ground = s.plots.reduce((n, pl) => n + (pl ? PLANTS[pl.plant].sellPrice : 0), 0);
   const seeds = PLANT_IDS.reduce((n, id) => n + s.seeds[id] * PLANTS[id].seedPrice, 0);
   const queued = s.hive.queue.reduce((n, q) => n + (PLANTS[q].honey ?? 0), 0);
   return s.coins + sim.builds + seeds + ground + (sim.honeyMade + queued) * HONEY_COINS + waterAt(s, END).amount * WATER_COINS;
 }
 
 // ---------------------------------------------------------------- report helpers
-const WINDOWS = [0, 5, 15, 30, 60, 120].map((m) => m * MIN);
+const WINDOWS = (DAY ? [0, 5, 15, 30, 60, 240, 960] : [0, 5, 15, 30, 60, 120]).map((m) => m * MIN);
 const fmt = (ms: number) => `${Math.floor(ms / MIN)}:${String(Math.round((ms % MIN) / SEC)).padStart(2, '0')}`;
 const EARLY: PlantId[] = PLANT_IDS.filter((id) => PLANTS[id].unlock === 'start' || id === 'clover' || id === 'lavender');
 
@@ -260,7 +276,7 @@ function plantTable(sim: Sim): string {
 
 /** Rollouts: at each planting moment (≤ DECIDE_UNTIL) of `pol`, the choice with the best hour's worth. */
 function bestPicks(p: Profile, pol: Policy, o: Opts) {
-  const out: { t: number; best: Choice; margin: number; policyPick: Choice; ranks: [Choice, number][] }[] = [];
+  const out: { t: number; best: Choice; margin: number; policyPick: Choice; ranks: [Choice, number][]; coins: number; water: number }[] = [];
   const base = start();
   playOn(base, p, pol, o, (sim, opts) => {
     if (sim.t > DECIDE_UNTIL) return undefined;
@@ -272,16 +288,24 @@ function bestPicks(p: Profile, pol: Policy, o: Opts) {
       return [c, worth(branch)] as [Choice, number];
     }).sort((a, b) => b[1] - a[1]);
     const policyPick = choose(pol, p, sim.s, sim.t, o) ?? 'wait';
-    out.push({ t: sim.t, best: vals[0][0], margin: vals[0][1] - (vals[1]?.[1] ?? vals[0][1]), policyPick, ranks: vals });
+    const st = settle(sim.s, sim.t);
+    out.push({ t: sim.t, best: vals[0][0], margin: vals[0][1] - (vals[1]?.[1] ?? vals[0][1]), policyPick, ranks: vals, coins: st.coins, water: waterAt(st, sim.t).amount });
     return undefined;
   });
   return out;
 }
 
 // ---------------------------------------------------------------- options (numbers only)
-type Patch = Partial<Record<PlantId, Partial<Pick<(typeof PLANTS)[PlantId], 'seedPrice' | 'waterCost' | 'growMs' | 'sellPrice' | 'unlock'>>>>;
+type Patch = Partial<Record<PlantId, Partial<Pick<(typeof PLANTS)[PlantId], 'seedPrice' | 'waterCost' | 'growMs' | 'regrowMs' | 'sellPrice' | 'unlock'>>>>;
 const A: Patch = { radish: { sellPrice: 8 }, lettuce: { sellPrice: 10 }, carrot: { sellPrice: 30 }, peas: { sellPrice: 22 } };
-export const OPTIONS: { id: string; what: string; patch: Patch; startWater?: number }[] = [
+// Game designer's Option A (design/proposals/2026-12-11-first-hour-crops.md), re-check items 1–3. Strawberry regrow
+// 5 → 15 min: the pick comes from the 15-min row (135 × 0.35 = 47), per the fruit() rule in content.ts.
+const A1: Patch = { onion: { waterCost: 14 } };
+const A2: Patch = { ...A1, strawberry: { regrowMs: 15 * MIN, sellPrice: 47 } };
+const A2b: Patch = { ...A1, strawberry: { regrowMs: 15 * MIN, sellPrice: 47, seedPrice: 100 } };
+const RUNGS: Patch = { lettuce: { sellPrice: 7 }, carrot: { sellPrice: 20 } };
+type Option = { id: string; what: string; patch: Patch; startWater?: number; fruit?: 'both' | 'only' };
+export const OPTIONS: Option[] = [
   { id: 'base', what: 'as built', patch: {} },
   // A: raise the weak early crops (D27: never nerf) so net 🪙 per 💧 climbs gently instead of 3 → 8.9, and each pair
   // differs on one axis: radish faster/cheaper vs lettuce more per 💧; carrot more per planting vs peas more per 💧.
@@ -294,27 +318,35 @@ export const OPTIONS: { id: string; what: string; patch: Patch; startWater?: num
   { id: 'R', what: 'rungs: lettuce seed 2 → 1 (net 5/💧); carrot sells 18 → 20 (net 15 per planting > peas 13)', patch: { lettuce: { seedPrice: 1 }, carrot: { sellPrice: 20 } } },
   // W: not a crop number (outside the brief's list, flagged): a bigger first tank so water binds later.
   { id: 'W', what: 'start water 24 → 80 (crops as built)', patch: {}, startWater: 80 },
+  { id: 'A1', what: 'option A item 1: onion water 10 → 14', patch: A1, fruit: 'both' },
+  { id: 'A2', what: 'A1 + strawberry regrow 5 → 15 min (pick 33 → 47)', patch: A2, fruit: 'only' },
+  { id: 'A2b', what: 'A2 + strawberry seed 68 → 100', patch: A2b, fruit: 'only' },
+  { id: 'Afull', what: 'option A in full: A2 + lettuce sells 6 → 7, carrot 18 → 20', patch: { ...A2, ...RUNGS }, fruit: 'only' },
+  { id: 'Afull-b', what: 'option A in full with strawberry seed 100', patch: { ...A2b, ...RUNGS }, fruit: 'only' },
 ];
 const START_WATER = START.water;
 const ORIGINAL = Object.fromEntries(PLANT_IDS.map((id) => [id, { ...PLANTS[id] }])) as Record<PlantId, (typeof PLANTS)[PlantId]>;
 function apply(patch: Patch) {
   for (const id of PLANT_IDS) Object.assign(PLANTS[id], ORIGINAL[id], patch[id] ?? {});
+  // Sensitivity: BERRY_PICK=30 / BERRY_REGROW_MIN=60 override the strawberry's pick on top of any option.
+  if (process.env.BERRY_PICK) PLANTS.strawberry.sellPrice = Number(process.env.BERRY_PICK);
+  if (process.env.BERRY_REGROW_MIN) PLANTS.strawberry.regrowMs = Number(process.env.BERRY_REGROW_MIN) * MIN;
 }
 
-function runOption(opt: (typeof OPTIONS)[number], o: Opts, rollouts: boolean) {
+function runOption(opt: Option, o: Opts, rollouts: boolean) {
   apply(opt.patch);
   START.water = opt.startWater ?? START_WATER;
   console.log(`\n=== ${opt.id}: ${opt.what}${o.fruit ? ' (strawberry allowed)' : ''} ===`);
-  const unit = EARLY.filter((id) => PLANTS[id].kind !== 'fruit').map((id) => `${PLANTS[id].emoji} ${profit(id)}/${PLANTS[id].waterCost}💧/${PLANTS[id].growMs / SEC}s=${(profit(id) / PLANTS[id].waterCost).toFixed(1)}`).join('  ');
+  const unit = EARLY.filter((id) => PLANTS[id].kind !== 'fruit' || o.fruit).map((id) => `${PLANTS[id].emoji} ${profit(id)}/${PLANTS[id].waterCost}💧/${PLANTS[id].growMs / SEC}s=${(profit(id) / PLANTS[id].waterCost).toFixed(1)}`).join('  ');
   console.log(`net 🪙 / 💧 / grow = per 💧: ${unit}`);
   for (const p of PROFILES) {
-    const res = (Object.keys(POLICIES) as Policy[]).map((pol) => {
+    const res = (Object.keys(POLICIES) as Policy[]).filter((pol) => pol !== 'berry' || o.fruit).map((pol) => {
       const sim = playOn(start(), p, pol, o);
       return { pol, sim, w: worth(sim) };
     }).sort((a, b) => b.w - a.w);
     console.log(`\n-- ${p.name} --`);
     for (const r of res) {
-      console.log(`  ${r.pol.padEnd(8)} worth ${Math.round(r.w).toString().padStart(4)}  sold<60 ${r.sim.earned60}  🪙@60 ${r.sim.coinsAt60}  💧binds ${r.sim.waterBindsAt === null ? '—' : fmt(r.sim.waterBindsAt)}  🎃1st ${r.sim.firstPumpkinAt === null ? '—' : fmt(r.sim.firstPumpkinAt)}  hive ${r.sim.hiveAt === null ? '—' : fmt(r.sim.hiveAt)}  plantings(0-5/5-15/15-30/30-60/60-120): ${plantTable(r.sim)}`);
+      console.log(`  ${r.pol.padEnd(8)} worth ${Math.round(r.w).toString().padStart(4)}  sold<60 ${r.sim.earned60}  🪙@60 ${r.sim.coinsAt60}  💧binds ${r.sim.waterBindsAt === null ? '—' : fmt(r.sim.waterBindsAt)}  🎃1st ${r.sim.firstPumpkinAt === null ? '—' : fmt(r.sim.firstPumpkinAt)}  hive ${r.sim.hiveAt === null ? '—' : fmt(r.sim.hiveAt)}  🍓picks ${settle(r.sim.s, END).harvested.strawberry}  plantings(${WINDOWS.slice(1).map((w) => w / MIN).join('/')} min): ${plantTable(r.sim)}`);
     }
     const after5 = res[0].sim.plantings.filter((x) => x.t >= 5 * MIN && x.t < HOUR1);
     const roles = [...new Set(after5.map((x) => x.id))].map((id) => `${PLANTS[id].emoji}${after5.filter((x) => x.id === id).length}`).join(' ');
@@ -331,15 +363,19 @@ function runOption(opt: (typeof OPTIONS)[number], o: Opts, rollouts: boolean) {
     }
     const order = ['wait', ...PLANT_IDS];
     const summary = [...by.entries()].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([k, ts]) => `${k === 'wait' ? 'wait' : PLANTS[k as PlantId].emoji} ×${ts.length} (${fmt(ts[0])}–${fmt(ts[ts.length - 1])})`).join('  ');
+    // Strict wins: the crop beats every other choice by more than the tie margin.
+    const strict = new Map<string, number>();
+    for (const x of picks) { const tie = Math.max(2, 0.01 * x.ranks[0][1]); if (x.ranks.length < 2 || x.ranks[0][1] - x.ranks[1][1] > tie) strict.set(String(x.best), (strict.get(String(x.best)) ?? 0) + 1); }
+    console.log(`  strict wins: ${[...strict.entries()].map(([k, n]) => `${k === 'wait' ? 'wait' : PLANTS[k as PlantId].emoji}×${n}`).join(' ') || '—'}`);
     console.log(`  best picks at ${picks.length} planting moments before 60:00 (rollouts on ${best}, ties within 1%/2🪙): ${summary}`);
-    if (process.env.VERBOSE) for (const x of picks) console.log(`    ${fmt(x.t)} ${x.ranks.map(([c, v]) => `${c === 'wait' ? 'wait' : PLANTS[c as PlantId].emoji}${Math.round(v)}`).join(' ')}`);
+    if (process.env.VERBOSE) for (const x of picks) console.log(`    ${fmt(x.t)} 🪙${x.coins} 💧${x.water} | ${x.ranks.map(([c, v]) => `${c === 'wait' ? 'wait' : PLANTS[c as PlantId].emoji}${Math.round(v)}`).join(' ')}`);
   }
 }
 
 const only = process.argv[2];
 for (const opt of OPTIONS.filter((x) => !only || x.id === only)) {
-  runOption(opt, { fruit: false }, true);
-  if (opt.id === 'base') runOption(opt, { fruit: true }, false);
+  if (opt.fruit !== 'only') runOption(opt, { fruit: false }, true);
+  if (opt.id === 'base' || opt.fruit) runOption(opt, { fruit: true }, true);
 }
 apply({});
 START.water = START_WATER;
