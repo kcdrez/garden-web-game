@@ -481,6 +481,24 @@ export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
 export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
 
 /**
+ * A kept plant's voice (D50, speaking plants A): one line per moment and personality. `named` and
+ * `intro` are the first meeting's two beats. `{name}` is their name. Without the quote marks (the
+ * UI adds them). [PLACEHOLDER: the game designer's V2 script, the 13 essential lines plus the
+ * softer napping line (KC, 2026-12-11)]
+ */
+export type VoiceLineId = 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping';
+export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
+  named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!' },
+  intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! I mostly bring coins and honey.' },
+  firstGift: { generous: 'That one’s for you. There’s more on the way.', eager: 'I made that! Already starting the next one!' },
+  watered: { generous: 'Ahh, thank you. My next gift will be sweeter.', eager: 'Ooh, cold! Next gift’s going to be sweet!' },
+  grown: { generous: 'Look how tall I’ve grown.', eager: 'Look! Look how big I got!' },
+  ready: { generous: 'I think I’m ready.', eager: 'I think I’m ready.' },
+  roots: { generous: 'So much room. Thank you for all of it.', eager: 'Look at all this space! Roots, go!' },
+  napping: { generous: 'A nap in the sun. Your gift is safe with me.', eager: 'A nap in the sun. Your gift is safe with me.' },
+};
+
+/**
  * Petals on a friend (proposal "Gifts and petals"; test 1 has only 💧). A filled petal adds its
  * weight to one currency's gift odds and its portions to the gift, until that gift ripens.
  */

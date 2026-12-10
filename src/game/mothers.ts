@@ -38,6 +38,8 @@ export interface Mother {
   pausedAt?: number;
   /** Step 6: her line's seeds in your pouch (see lineSeeds.ts). Missing means none. */
   seeds?: number;
+  /** When the newest line the player has seen was said (D50, see voice.ts). Missing: none seen in the meadow. */
+  heard?: number;
 }
 
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */

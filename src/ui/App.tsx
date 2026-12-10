@@ -13,6 +13,7 @@ import { detailsActions } from './actions/detailsActions';
 import { nameActions } from './actions/nameActions';
 import { builderActions } from './actions/builderActions';
 import { linkActions } from './actions/linkActions';
+import { voiceActions } from './actions/voiceActions';
 import { startingUi, type UiState } from './uiState';
 import { isDesktop } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
@@ -30,7 +31,7 @@ import { useToast } from './useToast';
 
 export function App() {
   const { toast, say, sayUndo } = useToast();
-  const { game, s, now, apply, give, reset, tick } = useGame(say, sayUndo);
+  const { game, s, now, apply, mark, give, reset, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), loadPlace())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
@@ -46,10 +47,10 @@ export function App() {
 
   const splash = useWellSplash(s, now, say);
 
-  const ctx: ActionContext = { game, ui, pace, apply, patchUi, nudge: nudge.nudge, pulse: nudge.pulseResource };
+  const ctx: ActionContext = { game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, pulse: nudge.pulseResource };
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...friendActions(ctx), ...motherActions(ctx), ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx),
-    ...builderActions(ctx), ...linkActions(ctx),
+    ...builderActions(ctx), ...linkActions(ctx), ...voiceActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {

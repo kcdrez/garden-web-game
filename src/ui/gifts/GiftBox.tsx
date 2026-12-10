@@ -17,13 +17,15 @@ type GiftBoxProps = {
   data: Record<string, string | number>;
   /** Once ripe, the other thing you can take instead (a mother's line seeds, step 6). */
   instead?: ReactNode;
+  /** Watering just changed the label: the chip rings once (D50). */
+  flip?: boolean;
 };
 
 /**
  * "Pip's gift" in their details: the chip, when it's ripe and its bar; once it's ripe, only Collect
  * with what's inside (KC #29: the gift shows once, on the button), and for a mother, her seeds instead.
  */
-export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead }: GiftBoxProps) {
+export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead, flip }: GiftBoxProps) {
   return (
     <DetailsBox title={`${name}'s gift`} role="gift">
       {gift.kind === 'ripe' ? (
@@ -34,7 +36,7 @@ export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead 
       ) : (
         <>
           <div className="details-row">
-            <GiftChip gift={gift} label={label} paused={!!pausedBy} />
+            <GiftChip gift={gift} label={label} paused={!!pausedBy} flip={flip} />
             <span className="muted num">{giftWhenText(gift, pausedBy)}</span>
           </div>
           <Bar progress={gift.progress} cls="wide gift" />

@@ -1,48 +1,64 @@
 import { PERSONALITIES } from '../../game/content';
-import { friendStage } from '../../game/friends';
-import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent } from '../../game/gifts';
+import { friendStage, type Friend } from '../../game/friends';
+import { giftDetails } from '../../game/gifts';
+import type { Plot } from '../../game/growth';
 import { wateringOpen } from '../../game/petals';
 import type { GameState } from '../../game/state';
+import { firstOfPersonality, friendVoice } from '../../game/voice';
 import type { Actions } from '../actions/types';
 import { MoreInfo } from '../common/MoreInfo';
 import { DetailsHead } from '../details/DetailsHead';
-import { GiftBox } from '../gifts/GiftBox';
 import { PlantFace } from '../PlantFace';
-import { GiftDetailsView } from './GiftDetailsView';
-import { NextStep } from './NextStep';
+import { useFreshLine } from '../voice/useFreshLine';
+import { VoiceLine } from '../voice/VoiceLine';
 import { CareBox } from './CareBox';
+import { FriendGift } from './FriendGift';
+import { GiftDetailsView } from './GiftDetailsView';
 import { KindLine } from './KindLine';
-import { perkText, READY_LINE, WATERING_INFO } from './labels';
+import { perkText, WATERING_INFO } from './labels';
 import { NextStage } from './NextStage';
+import { NextStep } from './NextStep';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
-/** A kept plant's details (popover beside their plot): ✏️ their name, next stage or step, gift, Care, and More info. */
-export function FriendDetails({ s, now, actions, index }: FriendDetailsProps) {
-  const plot = s.plots[index];
-  const friend = plot?.friend;
-  if (!plot || !friend) return null;
+/** A kept plant's details (popover beside their plot), if there's one on this plot. */
+export function FriendDetails(props: FriendDetailsProps) {
+  const plot = props.s.plots[props.index];
+  return plot?.friend ? <KeptPlantDetails {...props} plot={plot} friend={plot.friend} /> : null;
+}
+
+/**
+ * ✏️ their name and who they are, their voice (D50), next step or stage, gift, Care, and More info.
+ * The first time you meet a personality, its word wears `New` while their first meeting shows.
+ */
+function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetailsProps & { plot: Plot; friend: Friend }) {
   const stage = friendStage(plot, friend, now);
-  const gift = giftStatus(s, friend, now);
+  const voice = friendVoice(plot, friend, now);
+  const fresh = useFreshLine(voice, friend.heard, (at) => actions.hearFriend(index, at));
+  const meeting = fresh && voice.moment === 'named' && firstOfPersonality(s, friend);
   const her = { s, now, actions, index };
   return (
     <>
-      <DetailsHead tone="friend" title={friend.name} sub={<KindLine personality={friend.personality} plant={plot.plant} />}
+      <DetailsHead tone="friend" title={friend.name} sub={<KindLine personality={friend.personality} plant={plot.plant} fresh={meeting} />}
         note={PERSONALITIES[friend.personality].note} face={<PlantFace plant={plot.plant} colour={plot.colour} stage="grown" />}
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
-        {stage.kind === 'ready' && <p className="say" data-role="stage" data-stage="ready">{READY_LINE}</p>}
+        <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} />
         {stage.kind === 'ready' && <NextStep {...her} />}
         <NextStage stage={stage} />
-        <GiftBox gift={gift} name={friend.name} label={giftLabel(oddsPercent(giftOdds(friend)))} onCollect={() => actions.collectGift(index)}
-          data={{ 'data-action': 'collect-gift', 'data-plot': index }} />
+        <FriendGift {...her} friend={friend} />
         <CareBox {...her} friend={friend} />
-        <MoreInfo action="friend-details" role="gift-details">
-          <GiftDetailsView d={giftDetails(friend)} />
-          {wateringOpen(s) && <span>{WATERING_INFO}</span>}
-          <span>{perkText(friend)}</span>
-        </MoreInfo>
+        <FriendMoreInfo s={s} friend={friend} />
       </div>
     </>
   );
 }
+
+/** More info: the gift's numbers, what watering does (once it's open), and their perk. */
+const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (
+  <MoreInfo action="friend-details" role="gift-details">
+    <GiftDetailsView d={giftDetails(friend)} />
+    {wateringOpen(s) && <span>{WATERING_INFO}</span>}
+    <span>{perkText(friend)}</span>
+  </MoreInfo>
+);

@@ -50,7 +50,7 @@ export function fillPetal(state: GameState, tile: number, petal: PetalId, now: n
   const friend = plot.friend!;
   const gift = { ...friend.gift, petals: [...giftPetals(friend.gift), petal] };
   const plots = s.plots.slice();
-  plots[tile] = { ...plot, friend: { ...friend, gift } };
+  plots[tile] = { ...plot, friend: { ...friend, gift, said: { line: 'watered', at: now } } };
   const water = { amount: waterAt(s, now).amount - PETALS[petal].waterCost, updatedAt: now };
   return { ok: true, state: { ...s, plots, water, watering: 'used' } };
 }

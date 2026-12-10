@@ -21,6 +21,7 @@ import { isStuck } from './stuck';
 import { cleanName } from './names';
 import { notesOpen } from './research';
 import { openWatering } from './petals';
+import type { Said } from './voice';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -35,6 +36,10 @@ export interface Friend {
    * stays. Missing on friends from before step 4: read at the default pace (see `friendStages`).
    */
   stages?: { grownMs: number; readyMs: number };
+  /** Their latest line from something you did (D50, see voice.ts). Missing: being named, at `since`. */
+  said?: Said;
+  /** When the newest line the player has seen was said (a newer one arrives with a halo). Missing: none seen. */
+  heard?: number;
 }
 
 /**
@@ -100,14 +105,18 @@ export type FriendStage =
   | { kind: 'ready' };
 
 /**
- * Her stage from `since` and her stored (paced) timings. A friend from before step 4 has none
- * stored, so hers read at the default pace. In test 1 Grown changes only her looks.
+ * Paced time from `since` until they're Grown and until they're ready. A friend from before step 4
+ * has none stored, so theirs read at the default pace.
  */
-export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): FriendStage {
-  const { grownMs, readyMs } = friend.stages ?? {
+export const stageTimes = (plot: Pick<Plot, 'plant'>, friend: Friend): { grownMs: number; readyMs: number } =>
+  friend.stages ?? {
     grownMs: pacedMs(designStages(plot.plant).grownMs, BPLUS_PACE, 'friendStages'),
     readyMs: pacedMs(designStages(plot.plant).readyMs, BPLUS_PACE, 'friendStages'),
   };
+
+/** Their stage from `since` and their stage times. In test 1 Grown changes only their looks. */
+export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): FriendStage {
+  const { grownMs, readyMs } = stageTimes(plot, friend);
   const age = now - friend.since;
   if (age < grownMs) return { kind: 'friend', grownInMs: grownMs - age };
   if (age < readyMs) return { kind: 'grown', readyInMs: readyMs - age };
@@ -125,7 +134,10 @@ export function renameFriend(s: GameState, tile: number, typed: string): Result 
   return { ok: true, state: { ...s, plots } };
 }
 
-/** Collect a friend's ripe gift into your currencies; the next one starts ripening now. Watering opens (P2). */
+/**
+ * Collect a friend's ripe gift into your currencies; the next one starts ripening now. Watering
+ * opens (P2), and after their first gift they say so (D50; a friend's first gift started at `since`).
+ */
 export function collectGift(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const plot = s.plots[tile];
@@ -133,6 +145,8 @@ export function collectGift(state: GameState, tile: number, now: number, pace: B
   const taken = takeGift(s, plot.friend, now, pace, rng);
   if (!taken.ok) return taken;
   const plots = s.plots.slice();
-  plots[tile] = { ...plot, friend: { ...plot.friend, gift: taken.gift } };
+  const first = plot.friend.gift.startedAt === plot.friend.since;
+  const said: { said?: Said } = first ? { said: { line: 'firstGift', at: now } } : {};
+  plots[tile] = { ...plot, friend: { ...plot.friend, gift: taken.gift, ...said } };
   return { ok: true, state: openWatering({ ...s, ...taken.wallet, plots }) };
 }

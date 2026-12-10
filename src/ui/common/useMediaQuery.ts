@@ -6,6 +6,9 @@ export const PHONE = '(max-width: 759px)';
 /** Desktop layout (R2, D47: Seeds is a place): from the 1200px breakpoint in style.css. */
 export const DESKTOP = '(min-width: 1200px)';
 
+/** The player asked for less motion (the style guide's "Reduced motion" column). */
+export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 /** Whether the desktop layout is on now (for code outside render, e.g. an action). */
 export const isDesktop = (): boolean => window.matchMedia(DESKTOP).matches;
 

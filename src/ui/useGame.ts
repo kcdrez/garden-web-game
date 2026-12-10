@@ -55,6 +55,14 @@ export function useGame(say: Say, sayUndo: SayUndo) {
     return r.ok;
   };
 
+  /** Save a mark that isn't a player's change (a line they've now heard, D50): no toast, and an Undo still works. */
+  const mark = (run: (g: GameState) => GameState) =>
+    setGame((g) => {
+      const next = run(g);
+      if (next !== g) saveGame(next);
+      return next;
+    });
+
   /** Dev: add coins and honey. */
   const give = ({ coins = 0, honey = 0, notes = 0 }: DevGift) =>
     change({ ...game, coins: game.coins + coins, honey: game.honey + honey, notes: game.notes + notes });
@@ -69,5 +77,5 @@ export function useGame(say: Say, sayUndo: SayUndo) {
     setNow(t);
   };
 
-  return { game, s, now, apply, give, reset, tick: () => setNow(gameNow()) };
+  return { game, s, now, apply, mark, give, reset, tick: () => setNow(gameNow()) };
 }

@@ -21,6 +21,8 @@ export interface ActionContext {
   ui: UiState;
   pace: BPlusPace;
   apply: Apply;
+  /** Save a mark that isn't the player's change (a line heard): no toast, doesn't end an Undo. */
+  mark(run: (g: GameState) => GameState): void;
   patchUi(p: Partial<UiState>): void;
   /** Answer a "not yet" tap right where it was (callout + the missing currency pulses). */
   nudge: Nudge;
@@ -29,7 +31,8 @@ export interface ActionContext {
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions;
+export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
+  & VoiceActions;
 
 export interface GardenActions {
   /** Pick a seed, even one you can't get yet (D36: its seed card says what's short). */
@@ -91,6 +94,14 @@ export interface BuilderActions {
   openBuilderTarget(target: BuilderTarget): void;
   /** "What to build"'s plot link (D45): bring that plot into view and open its clear details; short of coins pulses them. */
   openClearPlot(index: number, coinsShort: boolean): void;
+}
+
+/** A kept plant's line was shown (D50): newer lines arrive with a halo, already-seen ones don't. */
+export interface VoiceActions {
+  /** The player has seen the line said `at` by the kept plant on this plot. */
+  hearFriend(plot: number, at: number): void;
+  /** The player has seen the line said `at` by this rooted plant. */
+  hearMother(index: number, at: number): void;
 }
 
 export interface LinkActions {

@@ -5,9 +5,6 @@ import type { Friend, FriendStage } from '../../game/friends';
 import type { WellMothers } from '../../game/wellMothers';
 import { CURRENCY_EMOJI } from '../format';
 
-/** What a ready friend says. */
-export const READY_LINE = '“I think I’m ready.”';
-
 /** What putting down roots means (their Next step box), name first. */
 export const nextStepText = (name: string): string =>
   `${name} can move to the meadow. They keep giving gifts there while they drink, and this plot frees up.`;

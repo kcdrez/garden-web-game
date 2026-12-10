@@ -138,6 +138,7 @@
   --radius-xl: 24px;
   --radius-dock: 22px;
   --radius-pill: 999px;
+  --radius-voice: 16px;    /* D50: the voice bubble */
 
   /* ---------- 3. Shadow (hard, no blur: the sticker look) ---------- */
   --lift: 0 3px 0 var(--color-outline);
@@ -173,6 +174,7 @@
   --dur-callout: 6s;    /* #54: a one-line callout stays this long (or until the next tap); paused while hovered/focused */
   --dur-callout-long: 9s; /* #54: a callout with a subline or a shortcut button */
   --dur-toast-error: 8s; /* #54: an error toast (no Undo); paused while hovered/focused */
+  --dur-voice-beat: 1.2s;  /* D50: gap between the two naming beats ("named", then "who they are") */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;

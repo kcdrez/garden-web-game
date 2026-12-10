@@ -565,7 +565,28 @@ button.details-rename:hover:not(:disabled) { background: none; }
 .job-cost.short { color: var(--color-warning); }
 .job-none { margin: 0; padding: var(--space-5) 0; }
 .details-note { margin: 0; padding: var(--space-4) 10px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); }
-.say { margin: 0; padding: var(--space-3) 10px; font-style: italic; background: var(--color-surface); border: 1.5px solid var(--color-border-strong); border-radius: 12px 12px 12px 2px; }
+/* A kept plant's voice (D50): rose-edged speech bubbles under their face, the first with a tail up to it.
+   Not a control: no ink outline, no lift. A new line rises in with a halo that fades over the last 400ms. */
+.voice-lines { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }
+.voice {
+  position: relative; margin: 0; padding: var(--space-4) 14px; background: var(--color-surface); border: 2px solid var(--color-friend);
+  border-radius: var(--radius-voice); font-size: var(--text-md); line-height: 1.35; font-weight: 700; color: var(--color-text);
+}
+.voice:first-child::before, .voice:first-child::after { content: ''; position: absolute; left: 26px; width: 0; height: 0; border: 9px solid transparent; }
+.voice:first-child::before { top: -20px; border-bottom: 11px solid var(--color-friend); }
+.voice:first-child::after { top: -15.5px; border-bottom: 11px solid var(--color-surface); }
+.voice.arrive { animation: voice-in var(--dur-base) var(--ease-out), voice-halo var(--dur-pulse) var(--ease-out); }
+@keyframes voice-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes voice-halo { 0%, 66.7% { box-shadow: 0 0 0 4px var(--color-friend-soft); } 100% { box-shadow: 0 0 0 4px transparent; } }
+/* Watering changed the gift label: the chip rings once (D50; a glow, never the only sign). */
+.gift-chip[data-flip] { animation: gift-flip var(--dur-pulse) var(--ease-out); }
+@keyframes gift-flip { 0%, 66.7% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  /* No rise; the halo and the ring show for --dur-pulse and go without fading. */
+  .voice.arrive { animation: voice-halo var(--dur-pulse) linear; }
+  @keyframes voice-halo { 0%, 99% { box-shadow: 0 0 0 4px var(--color-friend-soft); } 100% { box-shadow: none; } }
+  @keyframes gift-flip { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: none; } }
+}
 .petal-filled { color: var(--color-water); font-weight: 800; }
 .more-info {
   display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: 1.5px dashed var(--color-border);
