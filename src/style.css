@@ -593,7 +593,7 @@ button.req-link:active:not(:disabled) { transform: none; }
 /* ---------- Toast (Radix Toast): ink pill above the bottom edge; Undo is an accent button ---------- */
 .toast-viewport {
   position: fixed; left: 50%; bottom: var(--space-7); z-index: 50; transform: translateX(-50%);
-  margin: 0; padding: 0; list-style: none; outline: none; max-width: calc(100vw - 2 * var(--space-4));
+  margin: 0; padding: 0; list-style: none; outline: none; width: max-content; max-width: calc(100vw - 2 * var(--space-4));
 }
 .toast {
   display: flex; align-items: center; gap: var(--space-5); min-height: 52px; padding: var(--space-1) var(--space-1) var(--space-1) 20px;

@@ -6,6 +6,7 @@ import type { DevGift } from './dev/DevPanel';
 import { clearGame, loadGame, saveGame } from '../storage';
 import type { Apply } from './actions/types';
 import type { Say, SayUndo } from './useToast';
+import { undoState, undoTicket, type UndoTicket } from './undo';
 
 /**
  * The game and the time it's drawn at. `s` is the game with finished timers applied (and saved);
@@ -26,8 +27,9 @@ export function useGame(say: Say, sayUndo: SayUndo) {
   };
 
   /** Put the game back as it was before an action, if nothing else changed since. */
-  const undoTo = (before: GameState, at: number) => () => {
-    if (changes.current !== at) return say('Too late to undo: the garden changed since.', 'error');
+  const undoTo = (ticket: UndoTicket<GameState>) => () => {
+    const before = undoState(ticket, changes.current);
+    if (!before) return say('Too late to undo: the garden changed since.', 'error');
     change(before);
     setNow(gameNow());
   };
@@ -44,7 +46,7 @@ export function useGame(say: Say, sayUndo: SayUndo) {
     const r = run(game, t);
     if (r.ok) {
       change(r.state);
-      if (undoable) sayUndo(success, undoTo(game, changes.current));
+      if (undoable) sayUndo(success, undoTo(undoTicket(game, changes.current)));
       else say(success);
     } else {
       say(r.error, 'error');

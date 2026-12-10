@@ -5,7 +5,7 @@ import { afterOk } from '../../game/state';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
 import { gameNow } from '../../clock';
-import { giftMessage, petalMessage } from './messages';
+import { giftMessage, graduateMessage, petalMessage, stayMessage } from './messages';
 import type { ActionContext, FriendActions } from './types';
 
 export function friendActions({ game, pace, apply, patchUi }: ActionContext): FriendActions {
@@ -15,7 +15,7 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
       const now = gameNow();
       const r = afterOk(letItStay(game, plot, now, pace, Math.random, name), (st) => markChoicesSeen(st, harvestChoices(game, plot, now)));
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
-      if (apply(() => r, friend ? `💛 ${friend.name} is staying!` : '', true)) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
+      if (apply(() => r, friend ? stayMessage(friend.name) : '', true)) patchUi({ selected: { at: 'plot', index: plot }, selectedPot: null });
     },
     collectGift: (plot) => {
       const p = game.plots[plot];
@@ -30,7 +30,7 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
       const name = game.plots[plot]?.friend?.name;
       if (!name) return;
       // They appear in the Meadow place on the rail (it appears with the first one to put down roots). Undo instead of asking.
-      if (apply((g, t) => graduate(g, plot, t, pace), `🌳 ${name} put down roots in the meadow.`, true)) patchUi({ selected: null });
+      if (apply((g, t) => graduate(g, plot, t, pace), graduateMessage(name), true)) patchUi({ selected: null });
     },
   };
 }

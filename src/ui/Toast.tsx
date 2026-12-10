@@ -7,9 +7,11 @@ const TOAST_MS = 4000;
 /**
  * The message at the bottom (Radix Toast: a live region, pause on hover and focus, F8 to reach it
  * by keyboard). A new message replaces the old one; an undoable action adds ↩ Undo (D31/#28).
+ * The Provider is keyed per message: Radix stops listening for "pointer/focus left" once its toast
+ * closes, so a pause left over from clicking Undo would otherwise keep every later toast open.
  */
 export const Toast = ({ toast }: { toast: ToastMessage | null }) => (
-  <RadixToast.Provider duration={TOAST_MS} swipeDirection="down" label="Garden messages">
+  <RadixToast.Provider key={toast?.id ?? 0} duration={TOAST_MS} swipeDirection="down" label="Garden messages">
     {toast && (
       <RadixToast.Root key={toast.id} className={`toast ${toast.kind}`} type={toast.kind === 'error' ? 'foreground' : 'background'}>
         <RadixToast.Description>{toast.text}</RadixToast.Description>
