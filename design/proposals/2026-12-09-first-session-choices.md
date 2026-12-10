@@ -9,6 +9,11 @@ first-hour stage ("should I plant X or Y today? has a real answer that depends o
 **Related:** D6, D8 (first-session flow), D14 (flowers and veggies play differently), D19, D20 (hive
 "on the first return"), D27 (no direct nerfs), D32 (notes open with Soil 1 / Water 1).
 
+> **Revised 2026-12-09 after KC's reply** (three-crop tutorial, the sunflower unlocks the hive). The
+> current plan is the section [Revision 1](#revision-1-2026-12-09-kcs-three-crop-tutorial) below.
+> Options A–C and the first run list are kept as the record; A's "sunflower opens the hive" survives,
+> its "hive before the pumpkin" part doesn't.
+
 ## The question
 KC, after playing main on 2026-12-09:
 > "lettuce is barely needed, and carrot/pea is barely a choice. pumpkin is the only gate so i find
@@ -185,8 +190,197 @@ Value: D27's equal value (4 🪙 = 1 📖 = 0.8 🍯), plus time to Bees 1 done 
 
 Not needed: the strawberry (D54 is built) and the light variant (later crop-mix stages).
 
+---
+
+## Revision 1 (2026-12-09): KC's three-crop tutorial
+
+**KC's direction (2026-12-09):**
+> "honestly i feel like from a ux perspective we just need 3 crops for tutorial, leading up to and
+> including pumpkin. radish to showcase 'things grow and you can sell for money'. carrot to showcase
+> 'things take longer but give bigger yield'. pumpkin 'you can walk away and thats fine'. 'yay you did
+> it! heres the next thing to learn about: the hive'. i like the idea that the sunflower unlocks the
+> hive. thats more thematic. pumpkin was kinda arbitrary. but i think should follow the above more or
+> less unless designer disagrees"
+
+I agree with the shape. It reframes KC's complaint well: the straight line was never the problem,
+the problem was that it *looked* like free play. Call it a tutorial, keep it to three lessons, and
+start the choices after it. That's D6 almost word for word ("the straight path ends when you harvest
+the 5-minute crop"). Where I disagree it's on details, below.
+
+### The flow
+| Step | What happens | The lesson |
+|---|---|---|
+| 1 | 1 🪙, no seed (D35). Radish (seed 1, 10 s, 1 💧, sells 4). | Things grow; you sell them for coins. |
+| 2 | Carrot (seed 5, 45 s, 3 💧, sells 20) once you've 5 🪙. | Longer, but worth much more. |
+| 3 | Pumpkin (seed 24, 5 min, 8 💧, sells 95) once you've 24 🪙. | You can walk away; it waits. |
+| End | First pumpkin harvested: "you did it" + **one sunflower seed as a gift**. The rest of the starting seeds open. | — |
+| Next | The sunflower **blooms** (20 s after planting): a bee comes to it, and the Hive can be built. | Flowers feed the bees. |
+
+Plots 2–4 (10, 30, 60 🪙) stay open during the tutorial: they're builds, not crops, and "spend coins
+on more garden" is part of lesson 1. Rails 1B already draws the tutorial: with only three crops
+unlocked, the dimmed "next" seed is the carrot, then the pumpkin. No new tutorial UI is needed for
+the signpost.
+
+### 1. Where lettuce, peas and the sunflower first appear
+- **Sunflower:** the tutorial's last gift. The master gardener (D5) hands you one sunflower seed as
+  the pumpkin comes in. It's in your bag, so it's revealed at once and brings the Flowers tab.
+- **The hive opens when the first sunflower blooms** (is ready), not when it's planted or harvested.
+  - Why not *harvested* (today's `unlockAfterHarvesting` field, zero code): with no hive yet, a
+    ready sunflower has one place to go, so one tap **sells the very flower that called the bees.**
+    That's the wrong first feeling.
+  - Why not *planted*: works fine (it's 20 s earlier), but "the bees came because it bloomed" is the
+    story, and the bloom is a thing the player sees.
+  - A ready flower already waits forever with no decay, so the first sunflower can sit in bloom
+    until the hive is built and be its first flower. The PM and artist decide how the garden says
+    "leave it for the bees" (a bee resting on it, say) and whether that first tap asks instead of
+    selling. Small rule change: one unlock condition (developer). If KC prefers zero code, *planted*
+    is the fallback, not *harvested*.
+- **Peas:** open at the tutorial's end, on the 2-minute row (below). They're the first new veggie
+  after the tutorial and the "back in a couple of minutes" crop.
+- **Lettuce: my pushback.** With KC's flow, lettuce has no job left. Its only identity was "the coin
+  twin of the sunflower", and the sunflower already carries that choice itself: at harvest you sell
+  it (6 🪙) or give it to the bees (D20 basket). Lettuce sells for 1 coin more. That's a
+  "which is 1 better" pick, i.e. player math for nothing. Two ways:
+  - **(a) Lettuce opens with the rest at the tutorial's end** (as built today, just later). Its
+    one niche: when the hive is full, lettuce sells for 1 more than a sunflower would.
+  - **(b) Lettuce leaves the starting seeds** and comes back later with its own identity (a D29
+    seed-track Relative, or a later stage). One fewer new seed at the busiest moment of session 1.
+  - **I lean (b), but let the sim decide** (run T4): if no policy and no profile plants lettuce
+    after the hive is built, it goes. KC tuned lettuce 6 → 7 on 2026-12-09, so this is a real fork
+    for KC, not something I'd do quietly.
+- **Everything else** that is a `start` seed today (strawberry 34, onion, melon, potato) is also
+  held until the tutorial ends. Otherwise rails 1B shows the **strawberry as the "next" seed during
+  the pumpkin's wait** (you can hold 34 🪙 then), which breaks the three-crop tutorial. After the
+  tutorial they reveal by price as now (rails 1B), not all at once.
+
+### 2. How the first real choices start right after the tutorial
+At the tutorial's end the player holds roughly the pumpkin's 95 🪙 plus change, a little water, and
+one free builder. Three choices open at once, all with existing systems:
+- **Builder: hive or more garden first.** The Hive (90 🪙, 10 min) and plot 5 (40 🪙, 10 min) both
+  fit the coins; the one builder takes one. "Bees first, or one more plot first?" That's option B's
+  fork from the first round, now in the right place.
+- **Coins: hive, strawberry or seeds.** The strawberry (34) becomes affordable in the same moment;
+  it's a plot-holder that pays on return, a rival to the hive for the pumpkin's coins.
+- **Plot: here now or back soon.** Carrot (45 s), peas (2 min) and pumpkin (5 min), with water
+  as the visible limit: a 5 💧 batch fits peas or a carrot, not a pumpkin (8). No division needed;
+  it's "does it fit?".
+- **Flower: honey or coins** starts the moment the hive is built: every ready sunflower asks
+  bees or sell (D20). Before that, sunflowers wait in bloom.
+
+Honest weak spot: the **straight stretch now runs ~8–10 minutes** (tutorial, then the obvious
+hive), longer than D6's 5. I think that's fine because KC wants the hive pointed at ("obvious but
+not forced", D7). The fork test moves accordingly: judge from the hive's build start onward, not
+from minute 3.
+
+A nice side effect: a player who leaves during the pumpkin's 5 minutes finishes the tutorial **on
+their first return**, so for them the hive is literally "the new thing on return" (D20's wording).
+A player who stays meets it in session 1 and the hive finishes while they're away. Both get an
+arrival.
+
+### 3. Numbers that change
+| What | Today | Proposed | Why |
+|---|---|---|---|
+| Tutorial seeds | all `start` seeds | radish, carrot, pumpkin | KC's three lessons |
+| Lettuce, sunflower, peas, strawberry, onion, melon, potato | `start` | open on first pumpkin harvested | one condition, the one the hive uses today |
+| Lettuce | open | (a) as above, or (b) out of the starting seeds `[PLACEHOLDER: sim T4]` | see §1 |
+| Gift | none | 1 sunflower seed at the tutorial's end | the bridge to the hive |
+| Hive unlock | first pumpkin harvested | first sunflower ready | KC; bloom, not harvest (§1) |
+| Hive cost / build | 90 🪙 / 10 min | **unchanged** (try 60 and 5 min in T3) | 95 ≥ 90: "the pumpkin pays for the hive", a comparison you can see; 10 min lands it on the first return |
+| Peas | 1 min · 2 💧 · 18 🪙 · seed 5 | **2 min · 3 💧 · 28 🪙 · seed 7** (light row) | same water as a carrot, more coins, slower: readable at a glance; a raise, no D27 nerf |
+| Starting tank | 24 💧 | 24, or `[28–30]` only if T2 finds stranding | the gift must be plantable |
+
+Option A's hive at 40 🪙 / 5 min is withdrawn: it was there to pull the hive before the pumpkin.
+
+The **water guard** is the number I'm least sure of. The pumpkin (8 💧) is now the tutorial's
+finish line, and the gift sunflower needs 1 💧 after it. A player who spends the tank on radishes
+and plots could reach 24 🪙 with fewer than 8 💧 and wait 15+ minutes for a batch to finish the
+tutorial. That's not a punishment, but it's a stall at the worst moment. Numbers first: tank size.
+
+### 4. The "you did it" moment
+Small, in the garden, from the master gardener (D5), no reward screen:
+- The first pumpkin comes in. The gardener says one line that names what you learned and hands you
+  something: *"You left it and it waited for you. That's gardening. Here, the bees will love this."*
+  One **sunflower seed** lands in your bag.
+- That's the whole beat. The gift *is* the "next thing": it points at the hive without a menu.
+- The second beat follows on its own 20 s later: the sunflower blooms, a bee finds it, the Hive
+  appears as something you can build. Surprise and delight from the garden, not from a banner.
+- PM and artist own the screen, the copy and the bee.
+- Opinion for the PM, not my lane: the pumpkin's 5 minutes is the natural, one-time place to offer
+  "tell me when it's ready" (opt-in, never nagging).
+
+**Resembles:** every farming game opens with a few guided crops (Hay Day's wheat and corn, Stardew's
+parsnips). What's ours: each crop teaches a *time* lesson (now, longer, away), and the tutorial ends
+with a gift seed whose bloom calls in the next system, rather than a level-up or quest reward. If
+the gardener's line turns into a quest log, it becomes Hay Day; keep it one line and one seed.
+
+### 5. Earlier decisions this touches
+**KC should see:**
+- **D14** ("the tutorial mixes them [flowers and veggies]"). The tutorial is now all veggies; the
+  first flower arrives at its end (~minute 7), still day 1. This is a consequence of KC's call,
+  so it's a record update, but D14 is KC's.
+- **Lettuce, option (b)** in §1 is the only real fork here for KC (after the sim).
+
+**Record updates for the PM (no question for KC):**
+- **D6:** restored almost exactly; step 4's "5 minutes, siesta" is the pumpkin.
+- **D8:** superseded (its well-upgrade step and "first choice at step 6"). D11 "first build is the
+  well upgrade" was already overtaken by D18 and stays so.
+- **D20:** "the hive unlocks on the first return" becomes "on the first sunflower's bloom, right
+  after the tutorial"; leavers still meet it on return.
+- **D29:** untouched. The sunflower as the first flower fits its seed track (lavender as its
+  Relative later).
+- **D39 / rails 1B:** no change; the "next" seed draws the tutorial path by itself once the other
+  seeds are held. Tabs appear when the gift sunflower arrives (second kind).
+- **D43:** untouched. The tutorial's end isn't research, so the opened seeds reveal by price (rails
+  1B), except the gift, which you own.
+
+### Runs for the simulator (Revision 1)
+Built-game sim (`tools/firsthour.ts`), changes patched in the sim only, as §3. Same profiles (stays
+and taps, 5-min checker, 30-min checker, plays 10 min and leaves). Value as before (D27: 4 🪙 = 1 📖 =
+0.8 🍯).
+
+- **T1, the tutorial as KC wrote it.** Policies inside the tutorial: *follow the rails* (next seed),
+  *radish spammer*, *plots first* (buys plots 2–4 before the pumpkin). Report: minute the pumpkin is
+  planted and harvested, coins and 💧 at the tutorial's end. Target: pumpkin planted by ~minute 2–3.
+- **T2, water guard.** Does any policy reach 24 🪙 with fewer than 8 💧, or finish the tutorial
+  with 0 💧 (the gift sunflower can't be planted until a batch)? If yes, try tank `[28]` and `[30]`
+  and report the smallest that fixes it, and whether session 1 still ends dry with timers running
+  (D9).
+- **T3, the post-tutorial fork.** From the tutorial's end to 30 min, 2 h and day 1. Policies:
+  *hive first*, *plot 5 first*, *strawberry first*, *pumpkins only*. Fork test: best within
+  ~10–15% of the second, and profiles prefer different ones? Hive `[90 / 10 min]` (as is), then
+  `[60 / 10 min]` and `[90 / 5 min]` only if one policy wins everywhere.
+- **T4, crop picks after the tutorial.** With peas at 2 min · 3 💧 · 28 🪙 · seed 7: per profile,
+  which of sunflower, carrot, peas, pumpkin (and lettuce) get planted in the first hour after the
+  tutorial, especially with 5 💧 batches. Does carrot vs peas split by profile? **Is lettuce planted
+  by anyone once the hive is built?** (Decides lettuce (a) or (b).)
+- **T5, R16 check.** When does the first Soil 1 / Water 1 finish (notes and friends) in this flow?
+  Still a check-in after the hive, not the same sitting?
+
+**Which runs from the first list still matter** (the one the other simulator is on now):
+- **Run 1 (baseline as built): keep.** It's the comparison for T1–T4.
+- **Run 6 (B: pumpkin key kept, plot 4 build 2 min, peas 2 min): keep, it's the closest to the new
+  flow** (the hive opens right after the pumpkin). Its "is plot 4 always right vs the hive?" answer
+  feeds T3 directly. (Its "plot 4" counts extra plots: the 40 🪙 one, which Revision 1 calls plot 5
+  counting the starting plot.) Note its plot build was 2 min; T3 uses today's 10 min.
+- **Run 4 (A3 peas row): partly.** The carrot vs peas split by profile carries over; the hive timing
+  around it doesn't. Fine to finish, but T4 is the one that counts.
+- **Runs 2, 3, 5 (A1, A2, R16 on A3) and 7 (C): no longer needed.** They test a sunflower available
+  from minute 0 and a hive before the pumpkin. Stop them if they haven't started.
+
+### Recommendation (Revision 1)
+Take KC's three-crop tutorial as written, with: the hive opening on the sunflower's **bloom**; one
+gift sunflower seed as the "you did it"; all other starting seeds held until then; peas on the
+2-minute row; hive numbers unchanged (the pumpkin pays for it). Run T1–T5. Decide lettuce after T4,
+leaning toward taking it out of the starting seeds. Size: small (one unlock condition on a few
+seeds, the hive's condition, a gift, one crop row; the gardener's line and the bee are PM/artist).
+
 ## Discussion
-(KC's pushback and replies go here.)
+- **KC, 2026-12-09:** three-crop tutorial (radish, carrot, pumpkin), "you did it, next: the hive",
+  the sunflower unlocks the hive (quoted in Revision 1).
+- **Designer, 2026-12-09:** agreed; see Revision 1. Pushback: open the hive on the sunflower's bloom,
+  not its harvest (or one tap sells the flower that called the bees); lettuce likely has no job left
+  (sim T4 decides); the other starting seeds, strawberry included, must be held during the tutorial;
+  the straight stretch grows to ~8–10 min, which I think is fine.
 
 ## Decision
 Pending.
