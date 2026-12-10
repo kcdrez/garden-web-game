@@ -67,9 +67,10 @@ export function placeList(s: GameState, now: number): PlaceInfo[] {
   const hive = hiveStatus(s, now);
   return [
     { id: 'well', ...PLACE_NAMES.well, open: true, status: wellLine(s, now) },
-    meadowPlace(s, now),
     { id: 'bees', ...PLACE_NAMES.bees, open: hive.kind !== 'locked', status: hiveLine(hive) },
     { id: 'research', ...PLACE_NAMES.research, open: almanacOpen(s), status: almanacLine(s, now) },
+    // The Meadow last (#112, D67).
+    meadowPlace(s, now),
   ];
 }
 
@@ -79,10 +80,10 @@ export const shownPlace = (places: PlaceInfo[], chosen: Place): PlaceInfo => pla
 /**
  * A locked place's lock line (#62): only its own gate, the same words from the first minute until it
  * opens; the chain lives in the link (one hop, #33). The Almanac points at the Hive; the Hive at the
- * plant whose harvest opens it (its seed in the tray, D40); the Meadow says what opens it, no link (D56).
+ * flower whose bloom opens it (its seed in the tray once it's there, D40, D65); the Meadow says what it is and what opens it, no link (D68).
  */
 export function lockedPlaceHint(place: Place, s: GameState): LinkedText {
-  if (place === 'mothers') return { before: 'Opens when a plant you keep puts down roots.' };
+  if (place === 'mothers') return { before: "A home for plants you keep, once they've grown roots." };
   if (place === 'research') return withPlaceLink('Opens when your ', 'bees', ' is built.');
-  return linkIfThere(s, 'Opens after your first ', { to: 'seed', plant: HIVE.unlockAfterHarvesting }, ' harvest.');
+  return linkIfThere(s, 'Opens when your first ', { to: 'seed', plant: HIVE.opensWithBloom, lower: true }, ' blooms.');
 }

@@ -1,4 +1,5 @@
 import { PLANTS } from '../../game/content';
+import { returnableSeeds } from '../../game/seeds';
 import { PlantFace } from '../PlantFace';
 import { activeLine } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -6,7 +7,7 @@ import { lineSeedTitle, seedRecipe } from './recipe';
 import { ReturnSeedButton } from './ReturnSeedButton';
 import { SeedRecipe } from './SeedRecipe';
 
-/** The selected seed under the tray: its recipe strip, and ↩ Return while you own one (it replaces the Shop). */
+/** The selected seed under the tray: its recipe strip, and ↩ Return while you own one you bought (a gift has none; it replaces the Shop). */
 export function SeedInfo({ s, now, ui, actions }: ViewProps) {
   const line = activeLine(s, ui);
   if (line !== null) return <LineSeedInfo s={s} now={now} index={line} actions={actions} />;
@@ -14,7 +15,7 @@ export function SeedInfo({ s, now, ui, actions }: ViewProps) {
   return (
     <div className="seed-info-row">
       <SeedRecipe icon={def.emoji} title={def.name} recipe={seedRecipe(s, def, now)} actions={actions} />
-      {s.seeds[def.id] > 0 && <ReturnSeedButton id={def.id} actions={actions} />}
+      {returnableSeeds(s, def.id) > 0 && <ReturnSeedButton id={def.id} actions={actions} />}
     </div>
   );
 }

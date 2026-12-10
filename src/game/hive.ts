@@ -1,17 +1,21 @@
-// The beehive (D20): built with the shared builder, it turns queued flowers into honey one at a
-// time, each at its own speed (computed on read up to a time). Pure rules: `now` comes in as an argument.
+// The beehive (D20): it opens when the first sunflower blooms (D62), is built with the shared
+// builder, and turns queued flowers into honey one at a time, each at its own speed (computed on
+// read up to a time). Pure rules: `now` comes in as an argument.
 
 import { HIVE, PLANTS, type PlantId } from './content';
 import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { settle } from './settle';
+import { tileStatus } from './plots';
 
 /**
  * The beehive. `queue` holds flowers in order; the first one has been turning into honey since
  * `since`. Honey made is computed on read (see `settle`).
  */
 export interface HiveState {
+  /** It can be built: a sunflower has bloomed in the garden (D62; older saves past the first pumpkin, too). */
+  unlocked: boolean;
   built: boolean;
   buildStartedAt: number | null;
   queue: PlantId[];
@@ -52,6 +56,33 @@ export function runHive(s: GameState, upTo: number): GameState {
   return { ...s, honey: s.honey + made, hive: { ...s.hive, queue, extra, since: queue.length ? since : upTo } };
 }
 
+/** Is this tile a flower in bloom (ready)? */
+const bloomingFlower = (s: GameState, tile: number, now: number): boolean => {
+  const status = tileStatus(s, tile, now);
+  return status.kind === 'ready' && isFlower(status.plant);
+};
+
+/** Is a sunflower in bloom anywhere in the garden now? */
+const sunflowerInBloom = (s: GameState, now: number): boolean =>
+  s.plots.some((p, i) => p?.plant === HIVE.opensWithBloom && bloomingFlower(s, i, now));
+
+/** Settle step: the first sunflower's bloom opens the hive (a bee finds it, D62). It stays open. */
+export function unlockHive(s: GameState, now: number): GameState {
+  if (s.hive.unlocked || !sunflowerInBloom(s, now)) return s;
+  return { ...s, hive: { ...s.hive, unlocked: true } };
+}
+
+/** The tile the bee rests on (D65): the first flower in bloom, in plot order, until the hive is built; else null. */
+export function beeTile(state: GameState, now: number): number | null {
+  const s = settle(state, now);
+  if (s.hive.built) return null;
+  const tile = s.plots.findIndex((_, i) => bloomingFlower(s, i, now));
+  return tile < 0 ? null : tile;
+}
+
+/** Until the hive is built, a ready flower can wait in bloom for it, so a tap asks instead of selling (D65). */
+export const waitsForHive = (s: GameState, plant: PlantId): boolean => isFlower(plant) && !s.hive.built;
+
 export function hiveBuildDoneAt(state: GameState): number | null {
   return state.hive.buildStartedAt === null ? null : state.hive.buildStartedAt + HIVE.buildMs;
 }
@@ -64,7 +95,7 @@ export function finishHiveBuild(s: GameState, now: number): GameState {
 }
 
 export type HiveStatus =
-  | { kind: 'locked'; unlockAfter: PlantId }
+  | { kind: 'locked'; cost: number; buildMs: number }
   | { kind: 'available'; cost: number; buildMs: number }
   | { kind: 'building'; remainingMs: number; progress: number }
   | { kind: 'built'; queue: PlantId[]; capacity: number; nextHoneyInMs: number | null };
@@ -77,14 +108,16 @@ export function hiveStatus(state: GameState, now: number): HiveStatus {
   }
   const doneAt = hiveBuildDoneAt(s);
   if (doneAt !== null) return { kind: 'building', remainingMs: doneAt - now, progress: 1 - (doneAt - now) / HIVE.buildMs };
-  if (s.harvested[HIVE.unlockAfterHarvesting] < 1) return { kind: 'locked', unlockAfter: HIVE.unlockAfterHarvesting };
-  return { kind: 'available', cost: HIVE.cost, buildMs: HIVE.buildMs };
+  return { kind: s.hive.unlocked ? 'available' : 'locked', cost: HIVE.cost, buildMs: HIVE.buildMs };
 }
+
+/** The hive's own gate (#62), as its lock line says it. */
+export const HIVE_LOCKED = `Opens when your first ${PLANTS[HIVE.opensWithBloom].emoji} ${PLANTS[HIVE.opensWithBloom].name.toLowerCase()} blooms.`;
 
 export function buildHive(state: GameState, now: number): Result {
   const s = settle(state, now);
   const st = hiveStatus(s, now);
-  if (st.kind === 'locked') return { ok: false, error: `Harvest a ${PLANTS[st.unlockAfter].name} first.` };
+  if (st.kind === 'locked') return { ok: false, error: HIVE_LOCKED };
   if (st.kind !== 'available') return { ok: false, error: 'The hive is already built.' };
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   if (s.coins < HIVE.cost) return { ok: false, error: 'Not enough coins.' };

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_LEVELS } from './content';
-import { buySeed, canGetSeed, seedCoinsShort, seedShortfall, sellSeed } from './seeds';
+import { buySeed, canGetSeed, returnableSeeds, seedCoinsShort, seedShortfall, sellSeed, takeSeed } from './seeds';
 import { newGame } from './state';
-import { T0, ok, rich, withSeed } from './testing';
+import { T0, ok, pastTutorial, rich, withSeed } from './testing';
 
 /** A plant too big for the starting well that the shop sells from the start (so the capacity check is what refuses it). */
 const tooBigBuyable = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity && p.unlock === 'start');
@@ -16,17 +16,34 @@ describe('seeds', () => {
   });
 
   it('buys seeds with coins', () => {
-    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
+    let s = ok(buySeed(rich(pastTutorial(newGame(T0))), 'sunflower', T0));
     expect(s.seeds.sunflower).toBe(1);
     expect(buySeed({ ...s, coins: 0 }, 'sunflower', T0).ok).toBe(false);
   });
 
   it('returns an unplanted seed at full price', () => {
-    let s = ok(buySeed(rich(newGame(T0)), 'sunflower', T0));
+    let s = ok(buySeed(rich(pastTutorial(newGame(T0))), 'sunflower', T0));
     s = ok(sellSeed(s, 'sunflower', T0));
     expect(s.coins).toBe(1000);
     expect(s.seeds.sunflower).toBe(0);
     expect(sellSeed(s, 'sunflower', T0).ok).toBe(false);
+  });
+});
+
+describe('gift seeds (the tutorial gift, D62)', () => {
+  const gifted = () => ({ ...withSeed(rich(pastTutorial(newGame(T0))), 'sunflower'), giftSeeds: ['sunflower' as const] });
+
+  it("can't be returned: nobody bought it", () => {
+    expect(returnableSeeds(gifted(), 'sunflower')).toBe(0);
+    expect(sellSeed(gifted(), 'sunflower', T0).ok).toBe(false);
+  });
+
+  it('a bought one beside it can; planting uses the gift first', () => {
+    const two = ok(buySeed(gifted(), 'sunflower', T0));
+    expect(returnableSeeds(two, 'sunflower')).toBe(1);
+    const planted = takeSeed(two, 'sunflower');
+    expect(planted.giftSeeds).toEqual([]);
+    expect(returnableSeeds(planted, 'sunflower')).toBe(1);
   });
 });
 

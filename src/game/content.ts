@@ -158,12 +158,13 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   radish: crop('radish', 'Radish', '🫜', 10 * SECOND, 'normal'),
   // First-hour option A (KC, 2026-12-09; design/sim/ first-hour re-check, commit ba9264c): lettuce
   // sells 6 → 7 and carrot 18 → 20 to split them from their twins; seeds stay 2 and 5.
-  lettuce: crop('lettuce', 'Lettuce', '🥬', 20 * SECOND, 'normal', 'start', { sells: 7 }),
+  // D61 (KC, 2026-12-10): lettuce leaves the starting seeds; it comes back later with a job of its own.
+  lettuce: crop('lettuce', 'Lettuce', '🥬', 20 * SECOND, 'normal', 'almanac', { sells: 7 }),
   // honey 1 → 2 (R16 H1a, KC 2026-12-10): bees pay better for check-in players [PLACEHOLDER: test 1].
   sunflower: flower('sunflower', 'Sunflower', '🌻', { growMs: 20 * SECOND, water: 1, sells: 6, seed: 2, honey: 2, hiveMs: 1 * MINUTE }),
   carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal', 'start', { sells: 20 }),
-  // Peas replace strawberry in the first session (strawberry becomes a fruit later).
-  peas: crop('peas', 'Peas', '🫛', 1 * MINUTE, 'light'),
+  // D63 (2026-12-10): the 2-minute light row (2 min · 3 💧 · 28 🪙 · seed 7): a carrot's water, more coins, slower.
+  peas: crop('peas', 'Peas', '🫛', 2 * MINUTE, 'light'),
   // hive 45s → 20s: the stay-and-watch flower (3 🍯/min while you wait vs sunflower's 2) [PLACEHOLDER: test 1, KC 2026-12-10].
   clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 20 * SECOND }, 'bees1'),
   lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'bees1'),
@@ -268,8 +269,8 @@ export const PLOT_UNLOCKS: PlotUnlock[] = [
 
 /** The beehive (D20): a workshop that turns flowers into honey, one at a time. */
 export const HIVE = {
-  /** The hive can be built once you've harvested this plant (placeholder: "on your first return"). */
-  unlockAfterHarvesting: 'pumpkin' as PlantId,
+  /** The hive can be built once this plant first blooms (is ready) in the garden (D62): a bee finds it. */
+  opensWithBloom: 'sunflower' as PlantId,
   // 100 → 90 (D54; strawberry-drink sim §3): a climber who builds before replanting gets the hive
   // no later than a saver. 95 fails by 1 🪙 to the build guard that keeps a seed's worth.
   cost: 90,
@@ -402,6 +403,23 @@ export const POT = {
   buildMs: [5 * MINUTE, 15 * MINUTE, 30 * MINUTE],
   /** Pot 2, 3, 4, 5, 6 and on: coins. [PLACEHOLDER: the cap at 1,200, the plot ladder's 12 h price] */
   costs: [150, 300, 500, 800, 1200],
+};
+
+/**
+ * The three-crop tutorial (D62, D66): radish → carrot → pumpkin. Until the first pumpkin is harvested
+ * only these seeds and the plots up to `plots` are open; that harvest ends it with the master
+ * gardener's line and gift.
+ */
+export const TUTORIAL = {
+  seeds: ['radish', 'carrot', 'pumpkin'] as PlantId[],
+  /** Its first harvest ends the tutorial. */
+  endsWith: 'pumpkin' as PlantId,
+  /** Plots you can have during it (D64: plot 2 stays open, plots 3–4 are held). */
+  plots: 2,
+  /** The gardener's gift: one seed and some water. [PLACEHOLDER: 1 💧, sim-tested (D62)] */
+  gift: { seed: 'sunflower' as PlantId, water: 1 },
+  /** The master gardener (🧑‍🌾, distinct from the 👷 builder) and their one line. [PLACEHOLDER: copy, PM to confirm; judged in play] */
+  gardener: { face: '🧑‍🌾', line: "Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive." },
 };
 
 export const START = {

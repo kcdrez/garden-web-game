@@ -67,7 +67,7 @@ describe('herb help', () => {
   it('mint: a flower next to it, once fully grown, gives the bees half again as much honey', () => {
     const flower = PLANT_IDS.map((id) => PLANTS[id]).find((d) => d.kind === 'flower' && d.unlock === 'start')!;
     const s0 = withHerb('mint');
-    const s: GameState = { ...s0, hive: { built: true, buildStartedAt: null, queue: [], since: T0 } };
+    const s: GameState = { ...s0, hive: { unlocked: true, built: true, buildStartedAt: null, queue: [], since: T0 } };
     const full = T0 + PLANTS.mint.growMs;
     const grown = ok(buyAndPlant(s, P, flower.id, full));
     const ready = full + flower.growMs;

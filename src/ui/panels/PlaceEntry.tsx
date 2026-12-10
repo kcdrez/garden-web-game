@@ -1,3 +1,6 @@
+import { useRef } from 'react';
+import { useBecameTrue } from '../common/useBecameTrue';
+import { useSeenOnce } from '../common/useSeenOnce';
 import { giftsReadyLabel, type PlaceInfo } from './places';
 import type { SeedsPick } from './seedsStatus';
 
@@ -24,12 +27,23 @@ function PlaceStatus({ place }: { place: PlaceInfo }) {
   return <span className="place-status">{place.status}</span>;
 }
 
-/** One place on the rail: tinted icon, name and live status (or its ripe gifts). One that isn't open yet is "later" (R2) but still opens, to say how to unlock it. */
-export const PlaceEntry = ({ place, current, onPick }: { place: PlaceInfo; current: boolean; onPick(): void }) => (
-  <button className={`place${current ? ' current' : ''}${place.open ? '' : ' later'}`} data-action="tab" data-tab={place.id}
-    aria-current={current ? 'page' : undefined} onClick={onPick}>
-    <span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>
-    <span className="place-name">{place.name}</span>
-    <PlaceStatus place={place} />
-  </button>
-);
+/** The entry's classes: current, "later" (not open yet), and `opening` (it just opened: one glow). */
+const entryClass = (current: boolean, open: boolean, opening: boolean): string =>
+  `place${current ? ' current' : ''}${open ? '' : ' later'}${opening ? ' opening' : ''}`;
+
+/**
+ * One place on the rail: tinted icon, name and live status (or its ripe gifts). One that isn't open yet is "later" (R2)
+ * but still opens, to say how to unlock it. When it opens on screen it glows once, the first time it's in view (D65).
+ */
+export function PlaceEntry({ place, current, onPick }: { place: PlaceInfo; current: boolean; onPick(): void }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const opening = useSeenOnce(ref, useBecameTrue(place.open));
+  return (
+    <button ref={ref} className={entryClass(current, place.open, opening)} data-action="tab" data-tab={place.id}
+      aria-current={current ? 'page' : undefined} onClick={onPick}>
+      <span className={`place-icon tint-${place.id}`} aria-hidden="true">{place.emoji}</span>
+      <span className="place-name">{place.name}</span>
+      <PlaceStatus place={place} />
+    </button>
+  );
+}

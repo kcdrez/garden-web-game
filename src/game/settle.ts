@@ -1,12 +1,12 @@
 // Settling: apply every timer that has finished as of `now` (plot, hive and pot builds, research, the
 // hive's honey, the well upgrade), in order, keep the mothers' gift pauses in step, and remember
-// the seeds now in reach.
+// the seeds now in reach and whether a sunflower has bloomed (the hive opens).
 //
 // Import cycle (SRP refactor plan, decision 1 A): feature files (well.ts, hive.ts, …) import
 // `settle` from here, and `settle` uses their timers. That's safe because every import is used
 // only inside functions: never call another rules module's function at module top level.
 
-import { finishHiveBuild, runHive } from './hive';
+import { finishHiveBuild, runHive, unlockHive } from './hive';
 import { givePotGift } from './loosePots';
 import { syncMothers } from './mothers';
 import { finishPlotBuild } from './plotUnlocks';
@@ -37,5 +37,5 @@ export function settle(state: GameState, now: number): GameState {
   s = finishWellUpgrade(s, now);
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers
   // from before step 5 (they had no pauses): treated as drinking until now.
-  return revealSeeds(syncMothers(s, now));
+  return revealSeeds(unlockHive(syncMothers(s, now), now));
 }

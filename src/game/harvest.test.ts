@@ -5,7 +5,7 @@ import { giveDrink } from './fruitDrink';
 import { harvest, notesValue } from './harvest';
 import { buyAndPlant, plant, removePlant } from './plots';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich, ripe, withSeed } from './testing';
+import { P, T0, ok, pastTutorial, rich, ripe, withSeed } from './testing';
 import { waterAt } from './well';
 
 describe('harvest', () => {
@@ -31,7 +31,7 @@ describe('harvest: sell or give to the bees', () => {
 
   it('needs a hive, and only flowers go to the bees', () => {
     expect(harvest(ripe(newGame(T0), T0), P, T0, 'bees').ok).toBe(false);
-    const hived: GameState = { ...newGame(T0), hive: { built: true, buildStartedAt: null, queue: [], since: T0 } };
+    const hived: GameState = { ...newGame(T0), hive: { unlocked: true, built: true, buildStartedAt: null, queue: [], since: T0 } };
     expect(harvest(ripe(hived, T0, 'carrot'), P, T0, 'bees').ok).toBe(false);
     expect(harvest(ripe(hived, T0), P, T0, 'bees').ok).toBe(true);
   });
@@ -39,7 +39,7 @@ describe('harvest: sell or give to the bees', () => {
 
 describe('fruit plants', () => {
   const F = PLANTS.strawberry;
-  const planted = (): GameState => ok(buyAndPlant({ ...rich(newGame(T0)), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
+  const planted = (): GameState => ok(buyAndPlant({ ...rich(pastTutorial(newGame(T0))), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
 
   it('fruits after its first wait, stays after picking, and fruits again after a drink, with no seed', () => {
     let s = planted();

@@ -307,6 +307,32 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
   .plot.clear .tag-short { display: none; }
 }
 .tag.warn { color: var(--color-warning); }
+/* A plot the tutorial holds (D64): staked-out sand, a dotted string edge, 🪧 and `after 🎃`; no shadow, no lift. */
+.plot.held { grid-template-rows: 1fr auto; background: var(--color-path); border: 2px dotted var(--color-wood-dark); box-shadow: none; color: var(--color-text); }
+button.plot.held:hover:not(:disabled) { background-color: var(--color-path); }
+button.plot.held:active:not(:disabled) { box-shadow: none; }
+.plot-icon.held-sign { font-size: calc(var(--icon-plot-glyph) * .8); }
+
+/* The bee resting on the first bloom (D65): in the sprite slot (it rides the ready bob), upper right, clear of the pills. */
+.plot.ready .plot-icon { position: relative; }
+.bee {
+  position: absolute; right: -26%; top: 12%; width: var(--icon-bee); height: var(--icon-bee);
+  display: flex; align-items: center; justify-content: center; font-size: calc(var(--icon-bee) * .9); line-height: 1; transform: rotate(-14deg);
+}
+.bee.arriving { animation: bee-in var(--dur-bee) var(--ease-out) both; }
+.bee.leaving { animation: bee-out 400ms var(--ease-out) forwards; }
+@keyframes bee-in {
+  0% { opacity: 0; transform: translate(48px, -40px) rotate(6deg); }
+  21% { opacity: 1; }
+  40% { transform: translate(20px, -30px) rotate(-6deg); }
+  70% { transform: translate(6px, -8px) rotate(4deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(-14deg); }
+}
+@keyframes bee-out { to { opacity: 0; transform: translateY(-8px) rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bee.arriving { animation: fade-in var(--dur-base) ease-out both; }
+  .bee.leaving { display: none; }
+}
 .meadow {
   position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);
   border: 2px dashed var(--color-wood-dark); border-radius: var(--radius-lg); box-shadow: none; color: var(--color-text);
@@ -319,12 +345,12 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
    tap). Owned plots get an ink ring (ready ones have it already) and lift 2px; selected wins. Land you
    don't own darkens its dashed edge to ink. */
 @media (hover: hover) {
-  button.plot:not(.selected):not(.locked):hover:not(:disabled) { box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
-  button.plot.locked:hover:not(:disabled), .meadow:hover:not(:disabled) { border-color: var(--color-outline); }
+  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled) { box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+  button.plot.locked:hover:not(:disabled), button.plot.held:hover:not(:disabled), .meadow:hover:not(:disabled) { border-color: var(--color-outline); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  button.plot:not(.selected):not(.locked):hover:not(:disabled) { translate: 0 calc(-1 * var(--space-1)); }
-  button.plot:not(.selected):not(.locked):hover:active:not(:disabled) { translate: none; }
+  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled) { translate: 0 calc(-1 * var(--space-1)); }
+  button.plot:not(.selected):not(.locked):not(.held):hover:active:not(:disabled) { translate: none; }
 }
 .meadow-icon { font-size: calc(var(--icon-plot-glyph) * .6); line-height: 1; }
 /* Its details (D41, #66): the lock line, the study time while it's studied, and a plain note. */
@@ -388,7 +414,7 @@ button.plot.friend { color: var(--color-text-on-soil); }
   .corner-pill.graduate { left: var(--space-2); }
   .petal-mark { width: 22px; height: 22px; top: var(--space-2); left: var(--space-2); font-size: var(--text-xs); }
   .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
-  .plot.locked .tag { max-width: none; padding: 1px var(--space-2); }
+  .plot.locked .tag, .plot.held .tag { max-width: none; padding: 1px var(--space-2); }
 }
 
 /* ---------- Herb pots on plot corners (38px, style guide §4) ---------- */
@@ -476,6 +502,10 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* A mother's line seeds (step 6; layout pass mockup): rose like everything friend, her face, "3 left". */
 .packet.line, .packet.line:hover:not(:disabled) { background: var(--color-friend-soft); border-color: var(--color-friend); }
 .packet.line.selected, .packet.line.selected:hover:not(:disabled) { border: var(--outline); }
+/* The gardener's gift seed arrives in your hand (tutorial): it pops in. */
+.packet.gift { animation: gift-in var(--dur-slow) var(--ease-bounce) both; }
+@keyframes gift-in { from { transform: scale(.6); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .packet.gift { animation: none; } }
 /* Short (R2 "saving for", D36): unlocked but you can't plant it from the tray (coins, or a well too small).
    Dashed, warning price; short on coins adds a coin line that fills as you save. It still selects:
    selected + short = primary-soft, a dashed ink edge, standing up like any selected packet. */
@@ -713,6 +743,10 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .place.later .place-name { color: var(--color-text-muted); }
 .place-name { align-self: end; font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
 .place-status { align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted); }
+/* A place that just opened on screen (D65, the Hive at the first bloom): one accent ring, fading over the last 400ms. */
+.place.opening { animation: open-glow var(--dur-pulse) var(--ease-out); }
+@keyframes open-glow { 0%, 67% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .place.opening { animation-timing-function: step-end; } }
 .tint-seeds { background: var(--color-primary-soft); }
 .tint-well { background: var(--color-water-soft); }
 .tint-bees { background: var(--color-accent-soft); }
@@ -846,6 +880,19 @@ button.go-link { padding-block: 10px; margin-block: -10px; }
 .voice-toast-text { display: flex; flex-direction: column; min-width: 0; }
 .voice-toast-line { font-size: var(--text-md); line-height: 1.3; font-weight: 800; }
 .voice-toast-plain { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+/* The master gardener's word (tutorial): the voice toast's box with a leaf-green edge and face ring, a ✕ in the
+   corner, no timer. It rises after the harvest pop. ≥1200px: bottom centre of the scene column, not the window. */
+.toast.guide { position: relative; align-items: flex-start; padding-right: 40px; border-color: var(--color-guide); max-width: min(440px, calc(100vw - 2 * var(--space-4))); }
+.toast.guide[data-state='open'] { animation-delay: var(--dur-pop); animation-fill-mode: backwards; }
+.toast.guide .voice-toast-face { background: var(--color-guide-soft); border-color: var(--color-guide); }
+.toast.guide .voice-toast-text { gap: var(--space-2); }
+button.guide-close {
+  position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none;
+  font-size: var(--text-md); font-weight: 800; color: var(--color-text-muted); transition: opacity var(--dur-fast);
+}
+button.guide-close:hover:not(:disabled) { background: none; color: var(--color-text); }
+button.guide-close:active:not(:disabled) { transform: none; opacity: .7; }
+@media (min-width: 1200px) { .toast-viewport:has(.toast.guide):not([data-placed]) { left: calc((100vw - var(--rail-w) - var(--panel-w)) / 2); } }
 button.toast-undo { flex: none; min-height: 44px; padding: 0 var(--space-6); border: none; border-radius: var(--radius-pill); box-shadow: none;
   background: var(--color-accent); color: var(--color-text); font-weight: 800; }
 button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
@@ -873,6 +920,7 @@ button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter
   box-shadow: var(--shadow-toast); font-size: var(--text-md); line-height: 1.3; font-weight: 800;
   animation: callout-in var(--dur-pick) var(--ease-out);
 }
+.callout-text { text-wrap: balance; }
 .callout-text small { display: block; font-size: var(--text-sm); font-weight: 700; color: var(--color-surface-sunken); }
 .callout-arrow { fill: var(--color-toast); }
 button.callout-go { flex: none; min-height: 44px; padding: 0 var(--space-5); border: none; border-radius: var(--radius-pill); box-shadow: none;

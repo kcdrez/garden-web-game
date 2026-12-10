@@ -5,14 +5,14 @@ import { plotStatus } from './growth';
 import { harvest } from './harvest';
 import { buyAndPlant } from './plots';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich } from './testing';
+import { P, T0, ok, pastTutorial, rich } from './testing';
 import { waterAt } from './well';
 
 const F = PLANTS.strawberry;
 const PICKED = T0 + F.growMs;
 /** A strawberry picked once at PICKED, with `water` left in the well. */
 const picked = (water = 100): GameState => {
-  const s = ok(buyAndPlant({ ...rich(newGame(T0)), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
+  const s = ok(buyAndPlant({ ...rich(pastTutorial(newGame(T0))), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
   const after = ok(harvest(s, P, PICKED));
   return { ...after, water: { amount: water, updatedAt: PICKED } };
 };

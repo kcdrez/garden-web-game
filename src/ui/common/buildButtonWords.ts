@@ -16,3 +16,6 @@ export function buildButtonWords(short: number, busyMs: number | null, cost: num
   if (busyMs !== null) return { sub: `Builder busy · ${formatDuration(busyMs)}`, spoken: `builder busy, ${spokenDuration(busyMs)}`, canStart: false };
   return { sub: `−${cost} 🪙`, spoken: `−${cost} coins`, canStart: true };
 }
+
+/** A build that isn't open yet (the Hive after the tutorial, D65): its price shown, the button disabled; the lock line says why. */
+export const lockedBuildWords = (cost: number): BuildButtonWords => ({ sub: `−${cost} 🪙`, spoken: `${cost} coins. Locked.`, canStart: false });

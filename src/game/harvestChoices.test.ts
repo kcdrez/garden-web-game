@@ -8,10 +8,20 @@ import { P, T0, ripe, withFriend, withReady } from './testing';
 const withHive = (s: GameState): GameState => ({ ...s, hive: { ...s.hive, built: true }, research: { done: ['soil1'], current: null } });
 
 describe('harvest choices', () => {
-  it('before the hive, a ready crop can only be sold: one tap sells it', () => {
-    const s = ripe(newGame(T0), T0, 'sunflower');
+  it('before the hive, a ready crop can only be sold: one tap sells a veggie', () => {
+    const s = ripe(newGame(T0), T0, 'carrot');
     expect(harvestChoices(s, P, T0)).toEqual(['sell']);
     expect(oneTapUse(s, P, T0)).toBe('sell');
+  });
+
+  it('a ready flower asks until the hive is built: it can wait in bloom for the bees (D65)', () => {
+    const s = ripe(newGame(T0), T0, 'sunflower');
+    expect(harvestChoices(s, P, T0)).toEqual(['sell']);
+    expect(oneTapUse(s, P, T0)).toBeNull();
+    const building = { ...s, hive: { ...s.hive, buildStartedAt: T0 } };
+    expect(oneTapUse(building, P, T0)).toBeNull();
+    const built = { ...s, hive: { ...s.hive, built: true } };
+    expect(harvestChoices(built, P, T0)).toEqual(['sell', 'bees']);
   });
 
   it('with the hive: a flower has bees and notes, a radish notes and Let it stay', () => {

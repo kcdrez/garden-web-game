@@ -4,25 +4,32 @@ import type { ToastAnchor } from './toastPlacement';
 /** A kept plant speaking in a toast (D50, putting down roots): their face, their line, and what screen readers hear. */
 export type ToastVoice = { face: string; line: string; said: string };
 
-/** What a message says: plain words, or plain words under a kept plant's line (the voice toast). */
-export type Message = string | { text: string; voice: ToastVoice };
+/**
+ * What a message says: plain words, or plain words under a kept plant's line (the voice toast). `guide`: it's the
+ * master gardener's word (tutorial), with no timer, at `anchor` on phones.
+ */
+export type Message = string | { text: string; voice: ToastVoice; guide?: true; anchor?: ToastAnchor };
 
 /**
  * A message at the bottom; `undo` adds an Undo button that puts things back. `anchor`: the plot or
  * pot it belongs to (on phones the toast sits there). `voice`: it's in a kept plant's voice.
  */
-export type Toast = { text: string; kind: 'ok' | 'error'; id: number; undo?: () => void; anchor?: ToastAnchor; voice?: ToastVoice };
+export type Toast = {
+  text: string; kind: 'ok' | 'error'; id: number; undo?: () => void; anchor?: ToastAnchor; voice?: ToastVoice; guide?: true;
+  /** It's going (its time is up, or it was dismissed): it fades out. */
+  closed?: true;
+};
 export type Say = (message: Message, kind?: Toast['kind']) => void;
 export type SayUndo = (message: Message, undo: () => void, anchor: ToastAnchor) => void;
 
 /** A message's words and voice, ready for a toast. */
-const parts = (m: Message): Pick<Toast, 'text' | 'voice'> => (typeof m === 'string' ? { text: m } : m);
+const parts = (m: Message): Pick<Toast, 'text' | 'voice' | 'guide' | 'anchor'> => (typeof m === 'string' ? { text: m } : m);
 
 /**
- * The latest message, `say` to show one, and `sayUndo` for one with Undo. Any new message ends the
- * chance to undo; empty text says nothing new but still takes an Undo toast away (something changed).
+ * The latest message, `say` to show one, `sayUndo` for one with Undo, and `dismiss` to let it go. Any new
+ * message ends the chance to undo; empty text says nothing new but still takes an Undo toast away (something changed).
  */
-export function useToast(): { toast: Toast | null; say: Say; sayUndo: SayUndo } {
+export function useToast(): { toast: Toast | null; say: Say; sayUndo: SayUndo; dismiss(): void } {
   const [toast, setToast] = useState<Toast | null>(null);
   const id = () => Date.now() + Math.random();
   const say: Say = (message, kind = 'ok') => {
@@ -31,5 +38,5 @@ export function useToast(): { toast: Toast | null; say: Say; sayUndo: SayUndo } 
     else setToast((t) => (t?.undo ? null : t));
   };
   const sayUndo: SayUndo = (message, undo, anchor) => setToast({ ...parts(message), kind: 'ok', id: id(), undo, anchor });
-  return { toast, say, sayUndo };
+  return { toast, say, sayUndo, dismiss: () => setToast((t) => (t ? { ...t, closed: true } : t)) };
 }

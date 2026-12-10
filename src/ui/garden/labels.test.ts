@@ -2,8 +2,23 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
 import {
   clearTagText, clearTileLabel, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, drinkTagText, emptyPlotLabel,
-  emptyTagText, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitingPlotLabel,
+  emptyTagText, HELD_PLOT_LABEL, HELD_PLOT_TAG, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitForHiveText,
+  waitingPlotLabel,
 } from './labels';
+import { plainText } from '../common/links';
+
+describe('the tutorial in the garden (D64, D65)', () => {
+  it('a held plot says its own gate: `after 🎃`', () => {
+    expect(HELD_PLOT_TAG).toBe('after 🎃');
+    expect(HELD_PLOT_LABEL).toBe('Plot, opens when your first pumpkin comes in');
+  });
+
+  it('a ready flower before the Hive can wait in bloom, with a link to the Hive', () => {
+    const note = waitForHiveText(PLANTS.sunflower);
+    expect(plainText(note)).toBe('This sunflower can wait in bloom until your 🐝 Hive is built.');
+    expect(note.link).toEqual({ to: 'place', place: 'bees' });
+  });
+});
 
 describe('a fruit waiting for its drink (S1)', () => {
   it('the tile tags its cost with a real minus; the button reads as the Care box, or `Need 5 💧` when short', () => {

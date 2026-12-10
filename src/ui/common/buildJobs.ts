@@ -2,7 +2,7 @@
 
 import { POT, WELL_LEVELS } from '../../game/content';
 import { hiveStatus } from '../../game/hive';
-import { firstUnlockable, plotBuildStatus } from '../../game/plotUnlocks';
+import { firstUnlockable, nextPlotHeld, plotBuildStatus } from '../../game/plotUnlocks';
 import { bestFreeCorner, potBuildStatus } from '../../game/potBuilds';
 import { hasResearched } from '../../game/research';
 import type { GameState } from '../../game/state';
@@ -28,11 +28,11 @@ function hiveJob(s: GameState, now: number): BuildJob[] {
   return hive.kind === 'available' ? [{ kind: 'hive', cost: hive.cost, buildMs: hive.buildMs }] : [];
 }
 
-/** The next plot to clear, while one can be (not every plot owned, the next one's area open). */
+/** The next plot to clear, while one can be (not every plot owned, the next one's area open, not held by the tutorial). */
 function plotJob(s: GameState, now: number): BuildJob[] {
   const plot = plotBuildStatus(s, now);
   const index = firstUnlockable(s);
-  if (plot.kind !== 'idle' || !plot.next || index < 0) return [];
+  if (plot.kind !== 'idle' || !plot.next || index < 0 || nextPlotHeld(s)) return [];
   return [{ kind: 'plot', cost: plot.next.cost, buildMs: plot.next.buildMs, index }];
 }
 

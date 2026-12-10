@@ -53,6 +53,8 @@ export interface GardenActions {
   giveDrink(plot: number): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
+  /** A tap on a plot the tutorial holds (D64): its gate, in a callout at `at`. */
+  explainHeldPlot(at: Element): void;
 }
 
 export interface PotActions {

@@ -1,11 +1,12 @@
 // Words and small derived values for the garden views.
 
 import type { CSSProperties } from 'react';
-import { CHAPTERS, GARDEN, PLANTS, RESEARCH, type PlantDef, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
+import { CHAPTERS, GARDEN, PLANTS, RESEARCH, TUTORIAL, type PlantDef, type PlantId, type PlantKind, type ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { HarvestChoice } from '../../game/harvestChoices';
 import type { SeedShortfall } from '../../game/seeds';
 import { formatDuration } from '../format';
+import { withPlaceLink, type LinkedText } from '../common/links';
 import { moreCoins } from './needLines';
 
 /** An empty plot's tag: `Plant` (the ghost shows which, #43), with chives' water `· 3 💧` (herbs go in pots, so nothing). */
@@ -93,9 +94,9 @@ export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing 
 export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'the seed comes back, not the water' : DIG_UP_NOTHING_BACK);
 export const DIG_UP_NOTHING_BACK = 'frees the plot · nothing comes back';
 
-/** A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36). */
-export const packetClass = (selected: boolean, short: SeedShortfall | null): string =>
-  `packet${selected ? ' selected' : ''}${short ? ' short' : ''}`;
+/** A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36); a gift in hand (it pops in, D62). */
+export const packetClass = (selected: boolean, short: SeedShortfall | null, gift = false): string =>
+  `packet${selected ? ' selected' : ''}${short ? ' short' : ''}${gift ? ' gift' : ''}`;
 
 /** A packet's name for screen readers, with what it's short of: `Turnip, 12 coins, need 3 more coins`. */
 export function packetLabel(def: PlantDef, short: SeedShortfall | null): string {
@@ -141,3 +142,16 @@ export const clearTagText = (cost: number): { long: string; short: string } => (
 /** A plot to clear, read out in full words whatever the tag shows (and, unlike the tag, that the builder is busy). */
 export const clearTileLabel = (cost: number, busy: boolean): string =>
   `Clear this plot, ${cost} coins${busy ? ', builder busy' : ''}`;
+
+/** A held plot's tag (D64): `after 🎃`, the plant that ends the tutorial. */
+export const HELD_PLOT_TAG = `after ${PLANTS[TUTORIAL.endsWith].emoji}`;
+
+/** A held plot, read out: `Plot, opens when your first pumpkin comes in`. */
+export const HELD_PLOT_LABEL = `Plot, opens when your first ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in`;
+
+/** The ready flower's note before the Hive is built (D65): `This sunflower can wait in bloom until your [🐝 Hive] is built.` */
+export const waitForHiveText = (def: PlantDef): LinkedText =>
+  withPlaceLink(`This ${def.name.toLowerCase()} can wait in bloom until your `, 'bees', ' is built.');
+
+/** A ready plot's words for screen readers when the bee rests on it (D65). */
+export const BEE_RESTING = 'A bee is resting on it.';

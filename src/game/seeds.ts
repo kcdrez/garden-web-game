@@ -1,15 +1,34 @@
-// Seeds: which can be bought, buying them, and returning one at full price.
+// Seeds: which can be bought, buying them, taking one from your bag, and returning one at full price.
 // Pure rules: `now` comes in as an argument.
 
 import { PLANTS, WELL_LEVELS, researchName, type PlantId, type ResearchId } from './content';
 import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
+import { HELD_BY_TUTORIAL, tutorialHoldsSeed } from './tutorial';
 
-/** Can this seed be bought yet? */
+/** Can this seed be bought yet? A starting seed waits for the tutorial's end unless it's one of its three (D62). */
 export function seedUnlocked(s: GameState, id: PlantId): boolean {
   const u = PLANTS[id].unlock;
-  return u === 'start' || (u !== 'almanac' && hasResearched(s, u));
+  if (u === 'start') return !tutorialHoldsSeed(s, id);
+  return u !== 'almanac' && hasResearched(s, u);
+}
+
+/** Why this seed can't be bought yet: held by the tutorial, a later chapter, or research to do. */
+function lockedSeedError(id: PlantId): string {
+  const { unlock } = PLANTS[id];
+  if (unlock === 'start') return HELD_BY_TUTORIAL;
+  return unlock === 'almanac' ? 'Coming in a later Almanac chapter.' : `Study ${researchName(unlock as ResearchId)} first.`;
+}
+
+/** Seeds of this kind you could return for coins: the ones you hold that weren't a gift. */
+export const returnableSeeds = (s: GameState, id: PlantId): number => s.seeds[id] - s.giftSeeds.filter((g) => g === id).length;
+
+/** Take one seed of this kind from your bag (the planting uses a gift first, so a bought one stays returnable). */
+export function takeSeed(s: GameState, id: PlantId): GameState {
+  const gift = s.giftSeeds.indexOf(id);
+  const giftSeeds = gift < 0 ? s.giftSeeds : s.giftSeeds.filter((_, i) => i !== gift);
+  return { ...s, seeds: { ...s.seeds, [id]: s.seeds[id] - 1 }, giftSeeds };
 }
 
 /** You can plant it: you own one, or can buy one and the well is big enough. */
@@ -36,10 +55,7 @@ export function seedShortfall(state: GameState, id: PlantId, now: number): SeedS
 export function buySeed(state: GameState, plantId: PlantId, now: number): Result {
   const s = settle(state, now);
   const def = PLANTS[plantId];
-  if (!seedUnlocked(s, plantId)) {
-    const later = def.unlock === 'almanac';
-    return { ok: false, error: later ? 'Coming in a later Almanac chapter.' : `Study ${researchName(def.unlock as ResearchId)} first.` };
-  }
+  if (!seedUnlocked(s, plantId)) return { ok: false, error: lockedSeedError(plantId) };
   const capacity = WELL_LEVELS[s.well.level].capacity;
   if (def.waterCost > capacity) {
     return { ok: false, error: `${def.name} needs ${def.waterCost} water; your well only holds ${capacity}.` };
@@ -56,6 +72,7 @@ export function sellSeed(state: GameState, plantId: PlantId, now: number): Resul
   const s = settle(state, now);
   const def = PLANTS[plantId];
   if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds to return.` };
+  if (returnableSeeds(s, plantId) < 1) return { ok: false, error: `That ${def.name.toLowerCase()} seed was a gift.` };
   return {
     ok: true,
     state: { ...s, coins: s.coins + def.seedPrice, seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 } },

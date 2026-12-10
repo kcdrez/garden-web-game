@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { PLANTS, type PlantId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import { harvestChoices, newChoices } from '../../game/harvestChoices';
+import { waitsForHive } from '../../game/hive';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
+import { LinkedLine } from '../common/LinkedLine';
 import { NewMark } from '../common/NewMark';
 import { DetailsHead } from '../details/DetailsHead';
 import { PlantFace } from '../PlantFace';
@@ -11,7 +13,7 @@ import { DigUpButton } from './DigUpButton';
 import { LetItStayButton } from './LetItStayButton';
 import { NameFriendStep } from './NameFriendStep';
 import { TakeButtons } from './TakeButtons';
-import { DIG_UP_NOTHING_BACK, NEW_CHOICE_LINE, readyTitle } from './labels';
+import { DIG_UP_NOTHING_BACK, NEW_CHOICE_LINE, readyTitle, waitForHiveText } from './labels';
 
 type ReadyDetailsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId };
 
@@ -34,13 +36,14 @@ export function ReadyDetails({ s, now, actions, index, plant }: ReadyDetailsProp
   );
 }
 
-/** The choices themselves: a guide line for a new one, where it can go, Let it stay, dig up (a fruit plant). */
+/** The choices themselves: a flower's wait for the Hive (D65), a guide line for a new one, where it can go, Let it stay, dig up (a fruit plant). */
 function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsProps & { onStay(): void }) {
   const choices = harvestChoices(s, index, now);
   const fresh = newChoices(s, choices);
   const uses = choices.filter((c): c is HarvestUse => c !== 'stay');
   return (
     <>
+      {waitsForHive(s, plant) && <p className="details-note" data-role="wait-for-hive"><LinkedLine text={waitForHiveText(PLANTS[plant])} actions={actions} /></p>}
       {fresh.length > 0 && <p className="details-note" data-role="new-choice"><NewMark />{NEW_CHOICE_LINE[fresh[0]]}</p>}
       <TakeButtons s={s} now={now} actions={actions} index={index} plant={plant} uses={uses} fresh={fresh} />
       {choices.includes('stay') && <LetItStayButton index={index} def={PLANTS[plant]} fresh={fresh.includes('stay')} onStay={onStay} />}

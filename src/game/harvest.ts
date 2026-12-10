@@ -8,18 +8,25 @@ import { lineSellPrice } from './lineBonus';
 import { queueFlower } from './hive';
 import { tileStatus } from './plots';
 import { notesOpen, NOTES_LOCKED } from './research';
-import type { GameState, Result } from './state';
+import { afterOk, type GameState, type Result } from './state';
 import { isStuck } from './stuck';
 import { settle } from './settle';
+import { giftIfTutorialEnds } from './tutorial';
 
 export type HarvestUse = 'sell' | 'bees' | 'notes';
 
 /**
  * Harvest a ready plot. Everything can be sold; a flower can go to the bees instead, if the hive
- * has room (choose on the plot, KC 2026-12-08; replaces the basket).
+ * has room (choose on the plot, KC 2026-12-08; replaces the basket). The first pumpkin ends the
+ * tutorial, and its gift comes in the same change (D62).
  */
 export function harvest(state: GameState, plotIndex: number, now: number, use: HarvestUse = 'sell'): Result {
   const s = settle(state, now);
+  return afterOk(takeHarvest(s, plotIndex, now, use), (after) => giftIfTutorialEnds(s, after, now));
+}
+
+/** The harvest itself, from a settled state. */
+function takeHarvest(s: GameState, plotIndex: number, now: number, use: HarvestUse): Result {
   const status = tileStatus(s, plotIndex, now);
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
   if (s.plots[plotIndex]!.friend) return { ok: false, error: "They're staying here." };

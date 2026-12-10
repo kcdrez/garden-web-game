@@ -25,6 +25,9 @@ export const seq = (...xs: number[]): Rng => {
   return () => xs[i++ % xs.length];
 };
 
+/** The same state past the tutorial (its first pumpkin harvested, D62): every starting seed and plot is open. */
+export const pastTutorial = (s: GameState): GameState => ({ ...s, harvested: { ...s.harvested, pumpkin: Math.max(1, s.harvested.pumpkin) } });
+
 /** The same state with plenty of coins. */
 export const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
 
@@ -36,7 +39,7 @@ export const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.
 
 /** Rich, with water, plots 0, 1 and 4 owned and Herb lore done (its gift pot waiting): corner 6 can take a basil pot. */
 export const herbal = (): GameState => ({
-  ...rich(newGame(T0)),
+  ...rich(pastTutorial(newGame(T0))),
   loosePots: 1,
   water: { amount: 150, updatedAt: T0 },
   owned: newGame(T0).owned.map((o, i) => o || [0, 1, 4].includes(i)),

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { GARDEN, PLOT_UNLOCKS } from './content';
-import { plotBuildStatus, unlockPlot } from './plotUnlocks';
+import { nextPlotHeld, plotBuildStatus, unlockPlot } from './plotUnlocks';
 import { buySeed } from './seeds';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich } from './testing';
+import { P, T0, ok, pastTutorial, rich } from './testing';
 import { plant } from './plots';
+import { settle } from './settle';
 
 describe('plots', () => {
   it('builds plots one at a time for coins, over build time', () => {
@@ -26,8 +27,20 @@ describe('plots', () => {
     expect(unlockPlot(rich(newGame(T0)), T0, P).ok).toBe(false); // already yours
   });
 
+  it('holds plots 3 and 4 until the first pumpkin (D64); plot 2 stays open', () => {
+    const s = rich(newGame(T0));
+    expect(nextPlotHeld(s)).toBe(false);
+    const clearing = ok(unlockPlot(s, T0, 4));
+    expect(nextPlotHeld(clearing)).toBe(true); // plot 2 being built counts
+    const two = settle(clearing, T0 + PLOT_UNLOCKS[0].buildMs);
+    const r = unlockPlot(two, T0 + PLOT_UNLOCKS[0].buildMs, 0);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toBe('Opens when your first 🎃 pumpkin comes in.');
+    expect(unlockPlot(pastTutorial(two), T0 + PLOT_UNLOCKS[0].buildMs, 0).ok).toBe(true);
+  });
+
   it('fences plots 7–12 until Soil 2', () => {
-    const s0: GameState = { ...rich(newGame(T0)), owned: Array.from({ length: GARDEN.size }, (_, i) => GARDEN.areaOf(i) === 0) };
+    const s0: GameState = { ...rich(pastTutorial(newGame(T0))), owned: Array.from({ length: GARDEN.size }, (_, i) => GARDEN.areaOf(i) === 0) };
     expect(unlockPlot(s0, T0).ok).toBe(false);
     expect(unlockPlot(rich(newGame(T0)), T0, 3).ok).toBe(false); // fenced, even with plots left in the open area
     const s1: GameState = { ...s0, research: { done: ['bees1', 'bees2', 'soil2'], current: null } };

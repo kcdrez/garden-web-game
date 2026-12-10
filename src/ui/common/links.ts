@@ -8,8 +8,8 @@ import { PLACE_NAMES } from '../panels/placeNames';
 import type { Place } from '../uiState';
 import { KIND_NAMES } from './kinds';
 
-/** Where a link goes: a place on the rail, a plant's seed in the tray, or a kind's tab of seeds. */
-export type LinkTarget = { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId } | { to: 'kind'; kind: PlantKind };
+/** Where a link goes: a place on the rail, a plant's seed in the tray (`lower`: its name mid-sentence, `🌻 sunflower`), or a kind's tab of seeds. */
+export type LinkTarget = { to: 'place'; place: Place } | { to: 'seed'; plant: PlantId; lower?: boolean } | { to: 'kind'; kind: PlantKind };
 
 /** A sentence with at most one link in it (D40: first mention only): the words around it and where it goes. */
 export type LinkedText = { before: string; link?: LinkTarget; after?: string };
@@ -23,7 +23,7 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
     }
     case 'seed': {
       const { name, emoji } = PLANTS[target.plant];
-      return { text: `${emoji} ${name}`, label: `Go to ${name} seed` };
+      return { text: `${emoji} ${target.lower ? name.toLowerCase() : name}`, label: `Go to ${name} seed` };
     }
     case 'kind': {
       const { name } = KIND_NAMES[target.kind];

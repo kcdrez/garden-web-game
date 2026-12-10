@@ -6,7 +6,7 @@ import { rollColour, type Rng } from './colour';
 import { plotStatus, seedComesBack, type Plot } from './growth';
 import { giveSeedBack } from './lineSeeds';
 import { plotBoost, waterCostAt } from './herbs';
-import { buySeed, seedCoinsShort, type SeedShortfall } from './seeds';
+import { buySeed, seedCoinsShort, takeSeed, type SeedShortfall } from './seeds';
 import { afterOk, type GameState, type Result } from './state';
 import { isStuck } from './stuck';
 import { rebaseWater, tankBatch, waterFor, type WaterInfo } from './well';
@@ -52,7 +52,7 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   if (error) return { ok: false, error };
   const colour = rollColour(plantId, rng);
   const sown = sow(s, plotIndex, colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now }, now);
-  return afterOk(sown, (st) => ({ ...st, seeds: { ...st.seeds, [plantId]: st.seeds[plantId] - 1 } }));
+  return afterOk(sown, (st) => takeSeed(st, plantId));
 }
 
 /** Why this plant can't go in this plot at all (an herb, a plot you don't own or one in use), or null. */

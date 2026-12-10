@@ -31,7 +31,7 @@ import { useGame } from './useGame';
 import { useToast } from './useToast';
 
 export function App() {
-  const { toast, say, sayUndo } = useToast();
+  const { toast, say, sayUndo, dismiss } = useToast();
   const { game, s, now, apply, mark, give, reset, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() => startingUi(startPlace(isDesktop(), loadPlace())));
@@ -82,7 +82,7 @@ export function App() {
       </main>
 
       <DevPanel pace={pace} onPace={changePace} onGive={give} onReset={startOver} onClock={tick} />
-      <Toast toast={toast} />
+      <Toast toast={toast} onDismiss={dismiss} />
       <Callout shown={nudge.shown} onClose={nudge.hide} onHold={nudge.hold} />
     </>
   );

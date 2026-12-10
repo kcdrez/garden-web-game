@@ -1,3 +1,4 @@
+import { beeTile } from '../../game/hive';
 import { tileStatus } from '../../game/plots';
 import { FriendTile } from '../friends/FriendTile';
 import type { ViewProps } from '../viewProps';
@@ -5,19 +6,21 @@ import { EmptyPlot } from './EmptyPlot';
 import { GrowingPlot } from './GrowingPlot';
 import { LockedTile } from './LockedTile';
 import { ReadyPlot } from './ReadyPlot';
+import { useBee } from './useBee';
 import { WaitingPlot } from './WaitingPlot';
 
 type TileProps = ViewProps & { index: number; t: string };
 
-/** One garden tile; `touched`: the selected pot helps it. */
+/** One garden tile; `touched`: the selected pot helps it. It keeps track of the bee (D65), which outlasts a growing → ready swap. */
 export function Tile(props: ViewProps & { index: number; touched: boolean }) {
-  const { s, index, touched } = props;
+  const { s, now, index, touched } = props;
   const t = touched ? ' touched' : '';
-  return s.owned[index] ? <PlotTile {...props} t={t} /> : <LockedTile {...props} t={t} />;
+  const bee = useBee(beeTile(s, now) === index);
+  return s.owned[index] ? <PlotTile {...props} t={t} bee={bee} /> : <LockedTile {...props} t={t} />;
 }
 
 /** An owned plot: a friend, or empty, a fruit waiting for its drink, growing or ready. */
-function PlotTile(props: TileProps) {
+function PlotTile({ bee, ...props }: TileProps & { bee: ReturnType<typeof useBee> }) {
   const { s, now, index } = props;
   if (s.plots[index]?.friend) return <FriendTile {...props} />;
   const status = tileStatus(s, index, now);
@@ -29,6 +32,6 @@ function PlotTile(props: TileProps) {
     case 'growing':
       return <GrowingPlot {...props} status={status} />;
     case 'ready':
-      return <ReadyPlot {...props} plant={status.plant} />;
+      return <ReadyPlot {...props} plant={status.plant} bee={bee.bee} onBeeLeft={bee.left} />;
   }
 }

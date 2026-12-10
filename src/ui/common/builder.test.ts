@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildHive } from '../../game/hive';
 import { unlockPlot } from '../../game/plotUnlocks';
-import { HIVE, POT } from '../../game/content';
+import { POT } from '../../game/content';
 import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
 import { herbal, ok, rich, T0 } from '../../game/testing';
@@ -9,7 +9,7 @@ import { upgradeWell } from '../../game/well';
 import { builderFreeInMs, builderJob, builderTarget } from './builder';
 
 const fresh = () => rich(newGame(T0));
-const hiveReady = () => ({ ...fresh(), harvested: { ...fresh().harvested, [HIVE.unlockAfterHarvesting]: 1 } });
+const hiveReady = () => ({ ...fresh(), hive: { ...fresh().hive, unlocked: true } });
 
 describe('the builder chip (#44)', () => {
   it('is free with nothing building, and has no job to open (it opens "What to build", D45)', () => {

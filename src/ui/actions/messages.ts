@@ -1,11 +1,12 @@
 // Toast text for the actions. Pure: names and amounts in, words out.
 
-import { PETALS, PLANTS, type PersonalityId, type PetalId, type PlantId } from '../../game/content';
+import { PETALS, PLANTS, TUTORIAL, type PersonalityId, type PetalId, type PlantId } from '../../game/content';
 import type { GiftStatus } from '../../game/gifts';
 import { harvestValue, notesValue } from '../../game/harvest';
 import { spokenText, voiceText } from '../../game/voice';
 import { CURRENCY_EMOJI } from '../format';
 import type { Message } from '../useToast';
+import { atPlot } from '../toastPlacement';
 import { quoted, saysText } from '../voice/labels';
 
 /** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 → 🐝`. `coins`: what it sold for, if not the kind's price (a Generous line). */
@@ -51,3 +52,21 @@ export const petalMessage = (petal: PetalId, name: string): string => `${PETALS[
 /** Waking a mother; with `other`, she rests in her place. */
 export const wakeMessage = (name: string, other: string | null | undefined): string =>
   other ? `💧 ${name} drinks; 🌙 ${other} rests.` : `💧 ${name} is awake.`;
+
+/** The gift in words: `🎁 🌻 Sunflower seed · 💧 1`, and as screen readers hear it, `a sunflower seed and 1 water`. */
+export function giftWords(): { shown: string; spoken: string } {
+  const { seed, water } = TUTORIAL.gift;
+  const def = PLANTS[seed];
+  return { shown: `🎁 ${def.emoji} ${def.name} seed · 💧 ${water}`, spoken: `a ${def.name.toLowerCase()} seed and ${water} water` };
+}
+
+/**
+ * The master gardener's word at the tutorial's end (D62), instead of that harvest's toast: their line over the gift,
+ * under the plot the pumpkin left (on phones). Read as one sentence: "The master gardener says: … Gift: …".
+ */
+export function guideMessage(plot: number): Message {
+  const { face, line } = TUTORIAL.gardener;
+  const gift = giftWords();
+  const said = `${saysText('The master gardener', line)} Gift: ${gift.spoken}.`;
+  return { text: gift.shown, voice: { face, line: quoted(line), said }, guide: true, anchor: atPlot(plot) };
+}

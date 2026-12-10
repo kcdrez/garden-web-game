@@ -64,16 +64,18 @@ function play() {
   step('sell radish', harvest(s, P, now));
   wait(PLOT_UNLOCKS[0].buildMs);
   step('plant pumpkin', buyAndPlant(s, P, 'pumpkin', now, rng()));
-  step('plant strawberry', buyAndPlant(s, P - 1, 'strawberry', now, rng()));
   wait(PLANTS.pumpkin.growMs);
+  // The tutorial ends with the first pumpkin (D62): the gift sunflower and 1 💧; the other seeds open.
   step('sell pumpkin', harvest(s, P, now));
+  step('plant strawberry', buyAndPlant(s, P - 1, 'strawberry', now, rng()));
+  step('plant the gift sunflower', buyAndPlant(s, P, 'sunflower', now, rng()));
+  // Its bloom opens the hive; the flower waits in bloom for it (D65).
+  wait(PLANTS.sunflower.growMs);
   step('build hive', buildHive(s, now));
-  wait(HIVE.buildMs);
+  wait(Math.max(HIVE.buildMs, PLANTS.strawberry.growMs - PLANTS.sunflower.growMs));
   step('pick strawberry', harvest(s, P - 1, now));
   step('water strawberry', giveDrink(s, P - 1, now));
   step('dig up strawberry', removePlant(s, P - 1, now));
-  step('plant sunflower', buyAndPlant(s, P, 'sunflower', now, rng()));
-  wait(PLANTS.sunflower.growMs);
   step('sunflower to the bees', harvest(s, P, now, 'bees'));
   wait(2 * HOUR);
   step('settle the hive', settle(s, now));

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, HIVE, POT } from '../../game/content';
+import { GARDEN, POT } from '../../game/content';
 import { buildPot } from '../../game/potBuilds';
 import { newGame } from '../../game/state';
-import { herbal, ok, rich, T0 } from '../../game/testing';
+import { herbal, ok, pastTutorial, rich, T0 } from '../../game/testing';
 import { upgradeWell } from '../../game/well';
 import { buildJobs } from './buildJobs';
 
 const fresh = () => newGame(T0);
-const hiveReady = () => ({ ...fresh(), harvested: { ...fresh().harvested, [HIVE.unlockAfterHarvesting]: 1 } });
+const hiveReady = () => ({ ...fresh(), hive: { ...fresh().hive, unlocked: true } });
 
 describe('"What to build" jobs (D45)', () => {
   it('lists the well and the next plot from the start, short of coins or not', () => {
@@ -18,6 +18,12 @@ describe('"What to build" jobs (D45)', () => {
 
   it('adds the hive once it can be built, always in the order Well, Hive, plot', () => {
     expect(buildJobs(hiveReady(), T0).map((j) => j.kind)).toEqual(['well', 'hive', 'plot']);
+  });
+
+  it('drops the plot the tutorial holds (D64): plot 2 is open, plots 3 and 4 wait for the first pumpkin', () => {
+    const two = { ...fresh(), owned: fresh().owned.map((o, i) => o || i === 4) };
+    expect(buildJobs(two, T0).map((j) => j.kind)).toEqual(['well']);
+    expect(buildJobs(pastTutorial(two), T0).map((j) => j.kind)).toEqual(['well', 'plot']);
   });
 
   it('drops the well while it is growing', () => {

@@ -1,4 +1,4 @@
-import type { ChapterId, PlantId, PlantKind } from '../game/content';
+import { PLANTS, TUTORIAL, type ChapterId, type PlantId, type PlantKind } from '../game/content';
 import { cornerTiles } from '../game/corners';
 import { pouchOf } from '../game/lineSeeds';
 import type { GameState } from '../game/state';
@@ -37,6 +37,12 @@ export const startingUi = (place: Place): UiState => ({
   place,
   glow: null,
 });
+
+/** The gardener's gift lands in your hand (D62): its kind's tab, and the seed already picked. */
+export const giftPicked = (): Partial<UiState> => {
+  const seed = TUTORIAL.gift.seed;
+  return { kind: PLANTS[seed].kind, selectedSeed: seed, selectedLine: null };
+};
 
 /** Are this tile's details open? */
 export const isSelected = (ui: UiState, at: Selection['at'], index: number): boolean =>

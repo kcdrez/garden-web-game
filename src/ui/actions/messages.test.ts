@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { giftMessage, petalMessage, rootsMessage, stayMessage } from './messages';
+import { giftMessage, guideMessage, petalMessage, rootsMessage, stayMessage } from './messages';
 
 describe('kept plant toasts (D50, W1)', () => {
   it('keeping: 💛 Meet Pip', () => {
@@ -29,5 +29,20 @@ describe('kept plant toasts (D50, W1)', () => {
   it('an Eager one says their own line', () => {
     const m = rootsMessage('Bean', 'eager', 'pumpkin');
     expect(typeof m !== 'string' && m.voice.line).toBe('“Look at all this space! Roots, go!”');
+  });
+});
+
+describe("the master gardener's word (tutorial, D62)", () => {
+  it('their line over the gift, at the plot the pumpkin left, read as one sentence', () => {
+    expect(guideMessage(5)).toEqual({
+      text: '🎁 🌻 Sunflower seed · 💧 1',
+      voice: {
+        face: '🧑‍🌾',
+        line: "“Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive.”",
+        said: "The master gardener says: Look at that pumpkin! The bees helped. When this blooms, they'll come looking for a hive. Gift: a sunflower seed and 1 water.",
+      },
+      guide: true,
+      anchor: { at: 'plot', index: 5 },
+    });
   });
 });

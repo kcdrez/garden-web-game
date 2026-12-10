@@ -1,21 +1,25 @@
 import type { ResearchId } from '../../game/content';
-import { plotBuildStatus } from '../../game/plotUnlocks';
+import { nextPlotHeld, plotBuildStatus } from '../../game/plotUnlocks';
 import { Bar } from '../common/Bar';
 import { formatDuration } from '../format';
 import type { ViewProps } from '../viewProps';
 import { ClearTile } from './ClearTile';
+import { HeldTile } from './HeldTile';
 
 type TileProps = ViewProps & { index: number; t: string };
 
 /**
  * A tile you don't own yet, in an open area (the fenced area is one meadow, see `Meadow`). Any of
  * them can be cleared (for herbs, where a plot is matters); they all show the next plot's price.
+ * During the tutorial, once plot 2 is yours or being cleared, the rest are held (D64).
  */
 export function LockedTile(props: TileProps) {
   const { s, now, index, t, actions } = props;
   const plotBuild = plotBuildStatus(s, now);
+  const building = plotBuild.kind === 'building' && plotBuild.index === index;
+  if (!building && nextPlotHeld(s)) return <HeldTile t={t} onTap={actions.explainHeldPlot} />;
   if (plotBuild.kind === 'building') {
-    if (plotBuild.index !== index) return <LaterTile t={t} />;
+    if (!building) return <LaterTile t={t} />;
     return <BuildingTile t={t} index={index} progress={plotBuild.progress} remainingMs={plotBuild.remainingMs} />;
   }
   if (plotBuild.next === null) return <NeedsResearchTile t={t} research={plotBuild.needsResearch ?? 'soil2'} onTap={actions.explainResearch} />;

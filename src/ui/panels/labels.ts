@@ -1,7 +1,7 @@
 // The derived words and checks the place panels show (Almanac chapters, the Hive).
 
 import {
-  CHAPTERS_WITH_MORE_LATER, RESEARCH, RESEARCH_IDS,
+  CHAPTERS_WITH_MORE_LATER, HIVE, PLANTS, RESEARCH, RESEARCH_IDS,
   type ChapterId, type ResearchDef, type ResearchId,
 } from '../../game/content';
 import { hasResearched, type ResearchItemStatus, type ResearchView } from '../../game/research';
@@ -65,3 +65,6 @@ export const hiveNoteText = (s: GameState, buildMs: number): LinkedText =>
 /** The built Hive's line under its slots (#107): `Bees turn [flowers] into 🍯: when you harvest one, choose Hive.` */
 export const hiveBuiltText = (s: GameState): LinkedText =>
   linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ' into 🍯: when you harvest one, choose Hive.');
+
+/** What screen readers hear when the first bloom opens the Hive (D65): `A bee found your sunflower. The Hive can be built now.` */
+export const HIVE_OPEN_NEWS = `A bee found your ${PLANTS[HIVE.opensWithBloom].name.toLowerCase()}. The Hive can be built now.`;

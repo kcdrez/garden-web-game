@@ -16,7 +16,7 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 21;
+  version: 22;
   /** The player's name for their garden (the header; neighbors later). */
   gardenName: string;
   coins: number;
@@ -28,6 +28,8 @@ export interface GameState {
   /** The plot being built, or null. */
   plotBuild: PlotBuild | null;
   seeds: Record<PlantId, number>;
+  /** Seeds in hand that were given, not bought (the tutorial's gift): they're never returned for coins. */
+  giftSeeds: PlantId[];
   /** How many of each plant you've ever harvested (unlocks, later a collection book). */
   harvested: Record<PlantId, number>;
   hive: HiveState;
@@ -62,7 +64,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 21,
+    version: 22,
     gardenName: GARDEN.defaultName,
     coins: START.coins,
     honey: 0,
@@ -71,8 +73,9 @@ export function newGame(now: number): GameState {
     well: { level: 0, upgradeStartedAt: null, batchesFrom: now },
     plotBuild: null,
     seeds: counts(0),
+    giftSeeds: [],
     harvested: counts(0),
-    hive: { built: false, buildStartedAt: null, queue: [], since: now },
+    hive: { unlocked: false, built: false, buildStartedAt: null, queue: [], since: now },
     research: { done: [], current: null },
     plots: Array.from({ length: GARDEN.size }, () => null),
     owned: Array.from({ length: GARDEN.size }, (_, i) => i === GARDEN.startPlot),

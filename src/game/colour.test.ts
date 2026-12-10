@@ -122,7 +122,7 @@ describe('planting stores the colour on the plot', () => {
 
   it('other kinds plant without a colour', () => {
     const s0: GameState = { ...newGame(T0), coins: 10_000 };
-    const s = ok(buyAndPlant(s0, P, 'lettuce', T0, LOW));
+    const s = ok(buyAndPlant(s0, P, 'carrot', T0, LOW));
     expect(s.plots[P]!.colour).toBeUndefined();
   });
 });

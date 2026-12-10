@@ -1,12 +1,12 @@
 import { hiveStatus, type HiveStatus } from '../../game/hive';
 import type { GameState } from '../../game/state';
-import { BuildButton } from '../common/BuildButton';
 import { LinkedLine } from '../common/LinkedLine';
 import { Row } from '../common/Row';
 import { Upgrading } from '../common/Upgrading';
 import type { ViewProps } from '../viewProps';
+import { HiveBuildRow } from './HiveBuildRow';
 import { HiveSlot } from './HiveSlot';
-import { hiveBuiltText, hiveNoteText } from './labels';
+import { hiveBuiltText } from './labels';
 
 /** The beehive: build it, watch it being built, then its slots. */
 export function BeesTab({ s, now, actions }: ViewProps) {
@@ -14,15 +14,8 @@ export function BeesTab({ s, now, actions }: ViewProps) {
   switch (hive.kind) {
     case 'locked':
       return null;
-    case 'available': {
-      const note = <span className="muted"><LinkedLine text={hiveNoteText(s, hive.buildMs)} actions={actions} /></span>;
-      return (
-        <Row>
-          <span className="stack">Beehive {note}</span>
-          <BuildButton s={s} now={now} action="build-hive" verb="Build" cost={hive.cost} onClick={actions.buildHive} />
-        </Row>
-      );
-    }
+    case 'available':
+      return <HiveBuildRow s={s} now={now} actions={actions} cost={hive.cost} buildMs={hive.buildMs} />;
     case 'building':
       return <Row><span className="stack">Beehive <Upgrading progress={hive.progress} remainingMs={hive.remainingMs} /></span></Row>;
     case 'built':

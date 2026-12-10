@@ -1,11 +1,12 @@
 // Plot unlocks: buying the next plot in an open area, built with the shared builder.
 // Pure rules: `now` comes in as an argument.
 
-import { GARDEN, PLOT_UNLOCKS, START, researchName, type ResearchId } from './content';
+import { GARDEN, PLOT_UNLOCKS, START, TUTORIAL, researchName, type ResearchId } from './content';
 import { guardBuild, isBuilding, SLOT_BUSY } from './buildSlot';
 import { hasResearched } from './research';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
+import { HELD_BY_TUTORIAL, tutorialDone } from './tutorial';
 
 /** The plot being built: which tile, since when. */
 export interface PlotBuild {
@@ -24,6 +25,13 @@ export const freePlots = (s: GameState) => s.plots.flatMap((p, i) => (p === null
 
 /** Is this tile's fenced area open to you? */
 export const areaOpen = (s: GameState, i: number) => GARDEN.areaOf(i) === 0 || hasResearched(s, 'soil2');
+
+/**
+ * Is the next plot held until the tutorial ends (D64: plot 2 stays open; plots 3 and 4 wait for the
+ * first pumpkin)? A plot being built counts as yours.
+ */
+export const nextPlotHeld = (s: GameState): boolean =>
+  !tutorialDone(s) && ownedPlots(s) + (s.plotBuild ? 1 : 0) >= TUTORIAL.plots;
 
 /** The first locked tile you could unlock, or -1. */
 export const firstUnlockable = (s: GameState): number => s.owned.findIndex((o, i) => !o && areaOpen(s, i));
@@ -65,6 +73,7 @@ export function unlockPlot(state: GameState, now: number, index = firstUnlockabl
   if (isBuilding(s)) return { ok: false, error: SLOT_BUSY };
   const next = nextPlot(s);
   if (!next || index < 0) return { ok: false, error: 'Every plot is already unlocked.' };
+  if (nextPlotHeld(s)) return { ok: false, error: HELD_BY_TUTORIAL };
   if (index >= GARDEN.size || s.owned[index]) return { ok: false, error: 'That plot is already yours.' };
   if (!areaOpen(s, index)) return { ok: false, error: `Study ${researchName('soil2')} to open this part of the garden.` };
   if (s.coins < next.cost) return { ok: false, error: 'Not enough coins.' };

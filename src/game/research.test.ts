@@ -59,7 +59,7 @@ describe('research', () => {
     const queue = Array(Math.ceil(RESEARCH.bees3.durationMs / SUN_MS) + 10).fill('sunflower'); // more than the research takes to finish
     const withHive: GameState = {
       ...honeyed(newGame(T0)),
-      hive: { built: true, buildStartedAt: null, queue, since: T0 },
+      hive: { unlocked: true, built: true, buildStartedAt: null, queue, since: T0 },
       research: { done: ['bees1', 'bees2'], current: null },
     };
     const s = ok(startResearch(withHive, 'bees3', T0));
@@ -78,7 +78,7 @@ describe('research', () => {
   it('Roomy hive raises how many flowers the hive holds', () => {
     const base: GameState = {
       ...newGame(T0),
-      hive: { built: true, buildStartedAt: null, queue: [], since: T0 },
+      hive: { unlocked: true, built: true, buildStartedAt: null, queue: [], since: T0 },
       research: { done: ['bees1', 'bees2'], current: null },
     };
     const full = ok(toBees(base, HIVE.roomyCapacity, T0));

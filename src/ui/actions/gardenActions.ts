@@ -1,6 +1,6 @@
 import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
 import { giveDrink } from '../../game/fruitDrink';
-import { harvest } from '../../game/harvest';
+import { harvest, type HarvestUse } from '../../game/harvest';
 import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { plantLineSeed } from '../../game/lineSeeds';
 import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall, type PlantShortfall } from '../../game/plots';
@@ -8,11 +8,12 @@ import { unlockPlot } from '../../game/plotUnlocks';
 import { seenSeeds } from '../../game/seedReveal';
 import { seedShortfall } from '../../game/seeds';
 import { afterOk, type GameState } from '../../game/state';
+import { HELD_BY_TUTORIAL, harvestEndsTutorial } from '../../game/tutorial';
 import { tankBatch } from '../../game/well';
 import { gameNow } from '../../clock';
 import { harvestGain } from '../garden/harvestGain';
-import { activeLine } from '../uiState';
-import { dugUpMessage, harvestMessage } from './messages';
+import { activeLine, giftPicked } from '../uiState';
+import { dugUpMessage, guideMessage, harvestMessage } from './messages';
 import { shortfallCallout } from './nudges';
 import { showPlace } from './panelActions';
 import { atPlot } from '../toastPlacement';
@@ -24,7 +25,13 @@ export function seedForKind(game: GameState, current: PlantId, kind: PlantKind):
   return seenSeeds(game, kind)[0] ?? current;
 }
 
-export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext): GardenActions {
+/** A harvest's toast: what it gave, `+4 🪙`. */
+function harvestText(game: GameState, plot: number, use: HarvestUse): string {
+  const p = game.plots[plot];
+  return p ? harvestMessage(p.plant, use, harvestGain(game, plot, p.plant, use, gameNow())) : '';
+}
+
+export function gardenActions({ game, ui, apply, patchUi, nudge, explain }: ActionContext): GardenActions {
   /** Say at `at` what a tap is short of, and pulse the missing currency. */
   const nudgeShort = (at: Element, short: PlantShortfall) => {
     const { info, resource } = shortfallCallout(short, tankBatch(game).amount, () => showPlace(patchUi, 'well'));
@@ -53,13 +60,18 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       nudgeShort(at, short);
     },
     harvest: (plot, use) => {
-      const p = game.plots[plot];
-      const gain = p ? harvestGain(game, plot, p.plant, use, gameNow()) : 0;
-      // The choices it showed are no longer new; Undo instead of asking (one tap can harvest).
+      // The choices it showed are no longer new.
       const shown = harvestChoices(game, plot, gameNow());
       const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
-      if (apply(run, p ? harvestMessage(p.plant, use, gain) : '', atPlot(plot))) patchUi({ selected: null });
+      // The first pumpkin: the gardener's word instead of its toast, no Undo, and the gift picked (D62).
+      if (harvestEndsTutorial(game, plot)) {
+        if (apply(run, guideMessage(plot))) patchUi({ selected: null, ...giftPicked() });
+        return;
+      }
+      // Undo instead of asking (one tap can harvest).
+      if (apply(run, harvestText(game, plot, use), atPlot(plot))) patchUi({ selected: null });
     },
+    explainHeldPlot: (at) => explain(at, { title: HELD_BY_TUTORIAL }),
     // No toast, as planting: the tile turns to growing. Closes its details (else the growing tile would open its own).
     giveDrink: (plot) => {
       if (apply((g, t) => giveDrink(g, plot, t), '')) patchUi({ selected: null });

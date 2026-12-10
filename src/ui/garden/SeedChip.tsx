@@ -14,7 +14,7 @@ export function SeedChip({ s, id, selected, short, onSelect }: SeedChipProps) {
   const def = PLANTS[id];
   const owned = s.seeds[id];
   return (
-    <button className={packetClass(selected, short)} data-action="select" data-plant={id} aria-pressed={selected}
+    <button className={packetClass(selected, short, s.giftSeeds.includes(id))} data-action="select" data-plant={id} aria-pressed={selected}
       aria-label={packetLabel(def, short)} onClick={() => onSelect(id)}>
       <span className="packet-icon" aria-hidden="true">{def.emoji}</span>
       <span className="price" aria-hidden="true">{def.seedPrice} 🪙</span>
