@@ -282,6 +282,8 @@ button.plot.ready:hover:not(:disabled) { border-color: var(--color-accent); }
 .plot-icon.rock { font-size: calc(var(--icon-plot-glyph) * .65); }
 button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); border-color: var(--color-outline); }
 .tag.dash { border-style: dashed; }
+/* A plot to clear's tag may use the tile's side padding so "Clear · 40 🪙" isn't cut (F2). */
+.plot.clear .tag { max-width: calc(100% + 2 * var(--space-4)); padding-inline: var(--space-4); }
 .tag.warn { color: var(--color-warning); }
 .meadow {
   position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);

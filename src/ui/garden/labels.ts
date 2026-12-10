@@ -95,5 +95,13 @@ export function clearButtonSub(short: number, busyMs: number | null, cost: numbe
   return `${cost} 🪙 · ${formatDuration(buildMs)}`;
 }
 
-/** A plot to clear's tag: `Clear · 500 🪙`, with 🔨 while the builder is busy. */
-export const clearTagText = (cost: number, busy: boolean): string => `${busy ? '🔨 ' : ''}Clear · ${cost} 🪙`;
+/**
+ * A plot to clear's tag: `Clear · 500 🪙` (desktop) or just the cost, `−500 🪙` (phone, F2: the
+ * words don't fit an 82px tile), with 🔨 while the builder is busy.
+ */
+export const clearTagText = (cost: number, busy: boolean, phone: boolean): string =>
+  `${busy ? '🔨 ' : ''}${phone ? `−${cost}` : `Clear · ${cost}`} 🪙`;
+
+/** A plot to clear, read out in full words whatever the tag shows. */
+export const clearTileLabel = (cost: number, busy: boolean): string =>
+  `Clear this plot, ${cost} coins${busy ? ', builder busy' : ''}`;

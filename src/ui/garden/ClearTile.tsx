@@ -1,9 +1,10 @@
 import { isBuilding } from '../../game/buildSlot';
+import { PHONE, useMediaQuery } from '../common/useMediaQuery';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { ClearPlotDetails } from './ClearPlotDetails';
-import { clearTagText } from './labels';
+import { clearTagText, clearTileLabel } from './labels';
 
 type ClearTileProps = ViewProps & { index: number; t: string; cost: number; buildMs: number };
 
@@ -14,10 +15,13 @@ type ClearTileProps = ViewProps & { index: number; t: string; cost: number; buil
 export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: ClearTileProps) {
   const short = s.coins < cost;
   const open = isSelected(ui, 'plot', index);
+  const busy = isBuilding(s);
+  const tag = clearTagText(cost, busy, useMediaQuery(PHONE));
   const tile = (
-    <button className={`plot locked clear${short ? ' short' : ''}${open ? ' selected' : ''}${t}`} data-action="clear-details" data-plot={index}>
+    <button className={`plot locked clear${short ? ' short' : ''}${open ? ' selected' : ''}${t}`} data-action="clear-details" data-plot={index}
+      aria-label={clearTileLabel(cost, busy)}>
       <span className="plot-icon rock" aria-hidden="true">🪨</span>
-      <span className={`tag${short ? ' warn dash' : ''}`}>{clearTagText(cost, isBuilding(s))}</span>
+      <span className={`tag${short ? ' warn dash' : ''}`}>{tag}</span>
     </button>
   );
   return (

@@ -1,9 +1,6 @@
 import { useLayoutEffect, type RefObject } from 'react';
-import { useMediaQuery } from './common/useMediaQuery';
+import { PHONE, useMediaQuery } from './common/useMediaQuery';
 import { anchorSelector, toastSpot, unionBox, type Box, type Screen, type ToastAnchor } from './toastPlacement';
-
-/** Phones (the style sheet's phone width): the Undo toast sits at the plot. Wider screens keep it at the bottom. */
-const PHONE = '(max-width: 759px)';
 
 /** The tile on screen, with its details if they're open (the toast covers neither); null if it isn't there. */
 function avoidBox(anchor: ToastAnchor): Box | null {

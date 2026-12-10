@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
-import { emptyPlotLabel, emptyTagText } from './labels';
+import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText } from './labels';
 
 describe('empty plot tag (#43)', () => {
   it('says "Plant" (the ghost shows which); screen readers hear the name', () => {
@@ -16,5 +16,21 @@ describe('empty plot tag (#43)', () => {
   it('says nothing for an herb (herbs go in pots)', () => {
     expect(emptyTagText(PLANTS.basil, null)).toBe('');
     expect(emptyPlotLabel(PLANTS.basil, null)).toBeUndefined();
+  });
+});
+
+describe('clear plot tag (F2)', () => {
+  it('reads as words on desktop and as a cost on phone', () => {
+    expect(clearTagText(40, false, false)).toBe('Clear · 40 🪙');
+    expect(clearTagText(40, false, true)).toBe('−40 🪙');
+  });
+
+  it('adds 🔨 while the builder is busy', () => {
+    expect(clearTagText(40, true, true)).toBe('🔨 −40 🪙');
+  });
+
+  it('is read out in full words', () => {
+    expect(clearTileLabel(40, false)).toBe('Clear this plot, 40 coins');
+    expect(clearTileLabel(40, true)).toBe('Clear this plot, 40 coins, builder busy');
   });
 });
