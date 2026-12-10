@@ -2,7 +2,7 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM audit at main d88284f)
+## ▶ Pick up here (2026-12-10, PM, main dc5244e)
 
 **Correction (PM, 2026-12-10):** the previous notes here and the backlog still showed D29 slice 1 as next to build. It
 was already on main (steps 1–6, 3360813 … 7e026e7; artist spot-check a236da9, fixes 6c7aab7), merged with the branch
@@ -12,21 +12,24 @@ is merged. D145, D155 and D157 carry dated correction notes. The [backlog](backl
 **Built (on main):** D29 slice 1 (D131), the tutorial follow-ups (3239c63), #29 hash URLs (dfa7dc4), #67 the
 researcher chip (a00976e, 5f4c48d), #186 the bee between rooted parents (8532bdb), the phase-1 playtest batch with
 D146 (5e0d019), bugs #187–#190 (a813d70, dd83c3e), D156 real time by default (2a55cc2), D157 the hybrid at D129's
-numbers (d88284f). Commits in the backlog's Done.
+numbers (d88284f), the phase-2 batch (dc5244e; D147–D151, D153, D154, notes in D161). Commits in the backlog's Done.
 
-**In build:** the phase-2 batch (D147–D151, D153, D154), developer, working tree.
+**In build:** nothing. The artist's phase-2 spot-check is next.
 
 **What's first next (D158, PM call, KC can override):**
-1. Finish the phase-2 batch; artist spot-checks.
-2. The phase-3 batch (D155's four items, plus D159 item 5: going to seed's words read as a discovery; tiny to small).
+1. The artist spot-checks the phase-2 batch (dc5244e), incl. D161 item 2's `No one awake to pollinate with` wording.
+   *(Correction, PM 2026-12-10: was "finish the phase-2 batch"; it's built.)*
+2. The phase-3 batch (D155's four items; D159 item 5, going to seed's words read as a discovery; D160 item 6, going
+   to seed opens with 🌱 Soil 2, not the first honey; tiny to small).
 3. The tester's first full pass. It has **never run** (no `e2e/`), so D29 slice 1 hasn't had its tester pass either.
    Runs alongside the next feature's build.
 4. **Next feature: the Almanac shelf** (D132, D144 item 6; medium). A short artist build spec first (today's four
    chapters on layout B), then the developer.
 
 **Waiting on KC (from play):**
-- **Play slice 1 on purpose:** going to seed (🪻 lavender, 🍀 clover), 📦 Boxes, the Bees knobs. No play note covers it
-  yet, and D29 slice 2 is scoped after KC has felt it (D75).
+- **Play slice 1 on purpose:** going to seed (🪻 lavender, 🍀 clover), 📦 Boxes, the Bees knobs. KC's first note on it
+  (the gate's timing) is in D160; D29 slice 2 is scoped after KC has felt the rest (D75). After the phase-3 batch:
+  whether going to seed at Soil 2 feels like its own moment.
 - After the phase-2 build: whether Eager / Rooted / Awake still stall (D155's punt), and the snip's worth (#85).
 - D88 looks on main: #174 switch, #181 packets and job box, #185 dev panel.
 
@@ -1047,7 +1050,7 @@ batch (Next session); pots stay instant until #37 is decided.
   breaks the first return (lavender days away, not minutes); the designer recommends against it and so does the
   PM, so it isn't put to KC unless KC asks (#50 stays open for slice 2). **Accepted cost, watch in play:**
   ready peas lose their one-tap sell until clover is learned (D24's rule: two choices open the popover); it ends
-  the moment the player seeds once.
+  the moment the player seeds once. *(Part 3 amended by D160, 2026-12-10: going to seed opens with 🌱 Soil 2.)*
 - **D77: Bees level 1 is felt: front-load the first level of each knob, subject to a sim run (PM decision, KC
   can override, 2026-12-10; D29, D75).** The designer found that `+5%` Rich comb rounds to nothing on a 1–3 🍯
   flower, so Bees' first study changes no number you can see, which breaks D29's "the result is a number on the
@@ -1669,7 +1672,8 @@ batch (Next session); pots stay instant until #37 is decided.
   Almanac shelf as the next feature (PM call, KC can override, 2026-12-10).** The backlog had fallen behind: D29 slice
   1 was built before the phase-1 batch, so every "before / after slice 1" in D145 and D155 is moot (corrections noted
   there). Order:
-  1. The phase-2 batch (in build), then the artist's spot-check.
+  1. The phase-2 batch (in build), then the artist's spot-check. *(Correction, PM 2026-12-10: the batch is built,
+     dc5244e; the spot-check is next.)*
   2. The phase-3 batch (D155's four items, tiny to small): cheap, decided, and item 3 needs phase 2's Resting merge.
   3. The tester's first full pass (D70), which has never run: it covers everything since the tutorial, D29 slice 1
      included. It runs alongside item 4's build, and doesn't block it.
@@ -1706,6 +1710,35 @@ batch (Next session); pots stay instant until #37 is decided.
   may change it again); leaving the words until slice 2 (KC already stumbled on them, and the fix is cheap). Whether
   going to seed is a real choice against harvesting is a separate simulator run,
   [seeding choice](sim/2026-12-10-seeding-choice.md) (in progress); its answer feeds #86, not item 5.
+- **D160: going to seed opens with 🌱 Soil 2, not the first honey (PM call, KC can override, 2026-12-10; amends D76
+  part 3).** KC, in play: "right now you get a completed sunflower and have to learn two things: honey and seeding both
+  from the same plant. id think seeding comes after honey, maybe even after research before meadow? but negotiable".
+  In the build the first return opens honey, the Almanac and going to seed together. New order, one new verb per
+  step: Hive and honey → the Almanac → 📖 notes and 💛 Let it stay (Soil 1 / Water 1) → **Soil 2: plots 7–12 and going
+  to seed** → 🪻 lavender, 🍀 clover → the Meadow. Plots 7–12 are a count, so Soil 2's return teaches one thing, and a
+  seed head's plot time pinches less at 12 plots. Regular players meet it day 1 late to day 2 (D138's ±1 day); casual
+  can be a day past the old calendar row, and the simulator checks it in the next D138 run. Build: tiny, in the
+  phase-3 batch (item 6): the gate in `seeding.ts`, the packet's lock line, Soil 2's Almanac row, tests; old saves
+  keep heads and kinds they have. The seeding-choice sim doesn't change the gate (only a honey price on seeding would,
+  and Soil 2 already needs honey). Rejected: keeping the first-honey gate (KC's complaint); after the first study
+  (usually Soil 1, so it lands with notes and Let it stay, two new things on the heart's return); after the first
+  keep (lands in the same sitting, and a player who never keeps never gets the seed track); when the Meadow opens
+  (~day 8, a week late for two early flowers); its own Almanac level (new content; Bees is knobs only, D130). D76
+  rejected a research gate because the plant track would wait on research. Here it opens the verb once, and each
+  Relative still comes from plants. [Brief, item 6](briefs/2026-12-10-playtest-phase3.md)
+- **D161: two phase-2 build notes: no "keep resting" pin; the pairing block order stands (PM call, KC can override,
+  2026-12-10; follows D148, D147 item 3, D151 item 5; built in dc5244e).**
+  1. **No pin.** With one Resting state (D148), a plant resting for the Well wakes on their own when there's room, and
+     the switch's Resting half can't keep them down (the old `resting` flag still exists in the rules, it just isn't
+     reachable from that state). That's fine: waking on their own is the kind default, and a player who'd rather wake
+     someone else taps that one's Awake and picks who rests instead (the swap, one tap more). A pin would bring back
+     the two kinds of rest D148 just merged. Comes back if KC, in play, wants to choose who gets the next free seat.
+     Then it's cheap: tapping Resting on a Well-rested plant sets the flag, and the subline changes to `until you wake
+     them`.
+  2. **Pairing's block order, logged as built:** pollinating, kind, wake, busy, then no one awake, with the line `No one
+     awake to pollinate with`. One thing for the artist's spot-check: in `pairing.ts` that line fires only when there's
+     no other pairable plant *at all*, awake or not (resting partners show in the list, blocked), so "awake" may be the
+     wrong word there. The artist checks it and words it (e.g. `No one to pollinate with yet`).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

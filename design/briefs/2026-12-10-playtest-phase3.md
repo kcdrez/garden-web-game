@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-10 · **For:** KC (answers, and PM calls to override), then the game designer, the artist and the developer
 **Status:** Approved (PM, KC can override; D155). Batch builds after D29 slice 1 *(correction, PM 2026-12-10: slice 1
-was already built; the batch follows the phase-2 batch, D158)*. Item 5 (going to seed's words) added, D159
+was already built; the batch follows the phase-2 batch, D158)*. Item 5 (going to seed's words) added, D159. Item 6 (going to seed opens with Soil 2) added, D160
 **Links:** [playtest 2026-12-10, phase 3](../playtest-2026-12-10.md) · [backlog](../backlog.md) · related: D47, D129, D147,
 D148, D149, D153, D154, #186
 
@@ -118,3 +118,67 @@ D29 slice 2), no new mechanic, no new art, no numbers. Whether going to seed is 
 simulator's open run (`design/sim/2026-12-10-seeding-choice.md`), not this item.
 
 **Status:** Approved (PM, KC can override; D159). In design (game designer, then artist).
+
+---
+
+## Item 6: going to seed opens later, with 🌱 Soil 2 (added 2026-12-10, D160)
+
+**Intent (KC, play test):** "i think the timing needs to be adjusted for when this unlocks. right now you get a
+completed sunflower and have to learn two things: honey and seeding both from the same plant. id think seeding comes
+after honey, maybe even after research before meadow? but negotiable"
+
+**Who and why now:** every player, on the first return (day 1). D76 opened going to seed at the first honey, so the
+same sunflower that teaches the Hive also offers `🪻 Lavender`, while the Almanac opens beside them. Three new things
+on one return breaks the slice 1 plan's own rule, "one new thing at a time on the first return". It's a gate change
+in a mechanic that stays, so it's cheap and won't be redone.
+
+**What the player meets today (checked in `src/game/`):**
+| when (regular player) | what opens | gate in code |
+|---|---|---|
+| sitting 1 | grow, sell, plots 2–3, the Hive (90 🪙, 10m) | gift 🌻's bloom |
+| first return | 🍯 honey (1m a 🌻), the Almanac, **going to seed** | `hive.built`; `hive.madeHoney` (`seeding.ts`) |
+| 1–3 h later | 📖 notes and 💛 Let it stay | Soil 1 or Water 1 learned (1 h study) |
+| day 1 late to day 2 | plots 7–12 | 🌱 Soil 2 (5 🍯 + 4 📖, 30m, D146) |
+| ~day 8 | the Meadow (first move) | a friend ready to move |
+
+**Options:**
+- **A. Keep D76 (first honey).** Rejected: KC's complaint, three new things on one return.
+- **B. After the first study finishes.** Most players study 🌱 Soil 1 first (5 🍯, the cheapest), so going to seed
+  would land on the same return as 📖 notes and 💛 Let it stay: two new things again, on the heart's return.
+- **C. After the first plant is kept.** Spaces the order on paper, but the seed button shows up in the same sitting
+  as the keep (radish is ready fast), and a player who never keeps never gets the seed track.
+- **D. With 🌱 Soil 2 (recommended).** The order becomes Hive and honey → the Almanac → notes and Let it stay → Soil 2:
+  a bigger garden and going to seed → 🪻 lavender, 🍀 clover → the Meadow. One new verb per step. Plots 7–12 are a
+  count, not a new thing to learn, so Soil 2's return only teaches going to seed. It also fits the cost: a seed head
+  holds a plot for twice the child's grow time, which pinches at 6 plots and doesn't at 12. It's KC's slot ("after
+  research before meadow").
+- **E. When the Meadow opens (~day 8).** A week late for two early, cheap flowers, and the seed track (done day
+  55–65) loses a week.
+- **F. Its own Almanac level.** New content, and the Bees chapter is knobs only (D130).
+
+**Call: D (PM call, KC can override; D160).** D76 rejected a research gate ("the plant track waits on research"). It
+opens the verb once; each Relative after that still comes from plants, so the cost is small, and KC asked for it.
+
+**Calendar effect:** the intended path's going to seed row (D138's kinds calendar) moves from "first return / day 1"
+to Soil 2's day: racer and active day 1, regular day 1 late to day 2 (within D138's ±1 day), casual 2/day day 2–4,
+once a day day 4–8 (from the D146 sim's "Soil 2 first" rows). Casual can be a day past the old row. The simulator
+checks it in the next D138 run. Not a reason to wait.
+
+**Seeding as a choice** ([sim](../sim/2026-12-10-seeding-choice.md), in progress): it doesn't change the gate. If
+going to seed is a one-time discovery per kind (D159's reading), the gate is only pacing. If it's a real trade
+against a harvest, a later gate with 12 plots makes it a fair one instead of a squeeze. The only result that would
+reopen this is a honey price on seeding (D76's S2), and Soil 2 already needs honey.
+
+**Build (tiny; developer, artist words):**
+- `seedOffer` opens on 🌱 Soil 2 learned instead of `hive.madeHoney` (the flag can stay; nothing else reads it).
+  A head already growing finishes, and kinds already learned stay (old saves lose nothing).
+- The packet ghost's lock line: `🔒 after 🌱 Soil 2 in the Almanac` (artist words it; was `🔒 after your first 🍯
+  honey`). Soil 2's Almanac row names it, e.g. `🌱 Bigger garden: plots 7–12 · Going to seed` (artist).
+- The first-time New line (`The bees have been busy …`) gets reworded with item 5. The game designer's fiction for item
+  5 assumes this gate.
+- Rule tests in `seeding.test.ts`. Peas keep their one-tap sell until Soil 2 (D76's accepted cost comes later).
+
+**Constraints:** no new mechanic, no numbers moved, no change to which plant gives which (#86). Rides in the phase-3
+batch.
+
+**Status:** Approved (PM, KC can override; D160). Ready to build with the batch.
