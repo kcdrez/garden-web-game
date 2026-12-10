@@ -2,36 +2,45 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 66ff886)
+## ▶ Pick up here (2026-12-10, PM, main 2cee15d)
 
-The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 66ff886):** Manny's pass is triaged
-(D172, 3002881), the play build shows the save's age (1f080e5), and Arthur's phase-4 spec is in (66ff886) and decided
-(D173). Earlier: D169's order is all built or done (4ae9f7d, e3085ad, 0eeb0c8, 8149894); D171 decided; D170 triaged.
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 2cee15d):** the batch's steps a–g are
+built: Manny's bugs (23a3845) and Arthur's spec plus D171's gates (743cd89). #89 is decided as D174 (team pick).
+Earlier: D172, the save age and Arthur's spec (3002881, 1f080e5, 66ff886); D169's order all done.
 
-**Built (on main):** everything in the backlog's Done, most recently B part 1 (c5e89da), F1–F6 and S1–S3.
+**How KC works now (2026-12-10):** "do whatever the group thinks best. so much iteration ill just review at the end or
+when its ready to test". The PM makes the team's calls (logged, KC can override) and brings KC only core direction,
+monetization or a real disagreement. KC reviews D170–D174 at the next playtest.
 
-**KC is playing (D166, option D):** a fresh real-time save on the play build (port 4173) from c5e89da. Frozen: rebuild
-only for a bug that breaks the playtest; nothing from phase 4 qualifies (D170).
+**Built (on main):** everything in the backlog's Done, most recently 743cd89 (phase-4 batch, steps b–g).
 
-**What's first next (D170–D173; PM calls, KC can override):**
-1. **The next play build batch**, in the backlog's build order: (a) Manny's bugs #193, #195, #197, #194, in build
-   now; then Arthur's spec (D173): the researcher badge, #199, the water glint, the Veggies and Fruits signs with #198,
-   the chapter mark (screen places only); D171's gates; the Hive wait fix and the dry-well fix once KC picks them.
-2. **Arthur's spot-check, then Manny's second pass:** changed flows, the unverified fixes, rooting and the Meadow (D172).
-3. In parallel, design only: **#89 the dry well** (Desire's proposal in progress, Simon's numbers, then KC), and
-   Desire's pick for the 10-minute Hive wait (D170 item 2).
-B item 6 (harvest choice) is paused until KC decides #88 (D169 item 2).
+**KC is playing (D166, option D):** the play build (port 4173) from c5e89da, frozen until the rebuild below.
+
+**What's first next (PM calls, KC can override):**
+1. **Devin, in build now:** h, the sunflower goes to the Hive once it's started (D174 item 3), and i, option E: gift
+   water 16, start water 30 (D174 items 1–2).
+2. **Arthur's spot-check fixes** (his check of b–g is running), then of h's Hive slot.
+3. **Manny's second pass** (D172's list plus h and i), then the PM triages.
+4. **Rebuild the play build for KC** (a fresh save: E changes the first session).
+In parallel: Simon's D174 confirm run (E 16 / start 30 with the pick; the tapper's 0/16 explained). Not blocking.
+
+**For KC's review at the next playtest (not blocking):** D174 changes D18's start water 24 → 30; D170–D174 overall.
 
 **Waiting on KC:**
-- **#89: may the dry-well options reopen the Well's ladder (#82)?** PM recommends yes. Then KC picks the fix.
-- Feel, from the real-time play (D).
+- Feel, from the real-time play (D), and of E on the rebuilt play build.
 - **#88: the story proposal is in** (recommends story B, act 1 as the next playtest). Core direction; it reopens D26,
   D32, D76, D160, D29's seeding and the built seeding code, and Grown's job (story B's trick vs G2's first seeds).
-- Still open from before: Grown stage, colour, endless garden (history below, items 1–3); alpha #65–#68 and the Well
-  #82, both parked by KC; the D88 looks on main (#174, #181, #185).
+- Still open from before: Grown stage, colour, endless garden (history below, items 1–3); alpha #65–#68, parked by KC;
+  the D88 looks on main (#174, #181, #185).
 
-**Design lane:** #89 the dry well and the Hive wait (D170), #55 care, D29 slice 2's questions (#50, #52, #86, Heirloom vs line
-seeds, lettuce's parent), #87 when the second hybrid is scoped.
+**Design lane:** #82 the Well's ladder and batch size (reopened by D174; Next session, after KC plays E), #55 care,
+D29 slice 2's questions (#50, #52, #86, Heirloom vs line seeds, lettuce's parent), #87 when the second hybrid is scoped.
+
+### Pick-up notes at 66ff886 (history; superseded by the note above)
+
+**What was first next then:** the play build batch a–i (a–g now built, 23a3845, 743cd89; h and i in build), Arthur's
+spot-check, Manny's second pass; #89 and the Hive wait in design (now D174). **Waiting on KC then:** whether #89 may
+reopen #82 (KC: yes).
 
 ### Pick-up notes at dec0200 (history; superseded by the note above)
 
@@ -1966,6 +1975,36 @@ batch (Next session); pots stay instant until #37 is decided.
      a rules refactor ahead of a playtest); dropping the toasts from the rule for good (a bare 💧 Water 2 would stay
      where KC's confusion started). Comes back sooner if KC hits one in play.
   [Spec](ui/2026-12-10-phase4-visual.md)
+- **D174: the dry well is option E, the gardener's gift waters something slow, plus the sunflower goes to the Hive
+  once it's started (team pick under KC's delegation; KC reviews at the next playtest; 2026-12-10; #89, D170
+  items 1–2).** KC, handing it over: "do whatever the group thinks best. so much iteration ill just review at the end or
+  when its ready to test". Desire, Simon and Paige agree on:
+  1. **The gardener's tutorial gift water 1 → 16 💧.** It lands after the tutorial, so the first free choice has an
+     onion's worth (14 💧) of water: 120/120 runs, whatever the player planted first.
+  2. **Start water 24 → 30 💧. This changes KC's D18 (24); flagged for KC's review.** D18's shape stays (one big first
+     tank, slow refill). Why 30: at 24 the tutorial ends with 134 🪙, so the onion and the new plot leave 67, short of
+     the 90 🪙 Hive; the Hive slips from 8:10 to 17:02 and a third of Hive-first players don't start it in session 1.
+     At 30 the tutorial buys one more pumpkin, and the onion and the Hive both go in by ~8:10 (Water 1 stays on the
+     same visit).
+  3. **The sunflower bloom can go to the Hive once its build has started** (D170 item 2, Desire's pick). The bee
+     carries it home: it leaves the plot, waits in the Hive's first slot shown on the build, and its honey starts when
+     the Hive is done. Before the build starts, nothing changes (D65). Passes T8 (the bloom waits 0:04). The 10-minute
+     Hive build stays: it's the builder's promise over minutes 8–18.
+  **Result (Simon, E 16 / start 30):** T1 0 / 0 dry-and-idle minutes at 30 / 60 min, T4 59 min of promise at the
+  natural end (18/18), T5 and T7 pass, D171 check 1 stays 0/10. **Not fixed (open follow-up, Next session):** later
+  day-1 visits fit a long crop only ~70% of the time (T9; about half water-short, half coin-short), and T2 fails in
+  every option, today included. The cause is the 5 💧 batch against the onion's 14 (the same cause as KC's peas); its
+  home is the Well's ladder, #82, reopened below. **Unexplained:** the pick (item 3) dropped the stay-and-tap player's
+  dry-and-idle visits from 8–9 of 16 to 0/16, and Simon couldn't say why. Nobody relies on that until it's checked; it
+  was also run at start 24, not 30. **Confirm run (Simon, in parallel with the build, not blocking):** E 16 / start 30
+  with the pick, D171 check 1 and the tapper result explained. Rejected: A-48 (start 48: works only if the tutorial
+  leaves ≥ 14 💧, a cliff the tutorial drinks into, and +24 💧 against E's +21); E 16 at start 24 (keeps D18 but
+  starts the Hive ~9 min late, behind the onion); E 20 (adds nothing, Water 1 later for some); a Hive ≤ 65 🪙 to keep
+  start 24 (not run, and it moves a price D54 set); a 2-minute Hive (the wall comes 8 min sooner); B, digging the well
+  (fails D171 check 1 and has a possible solved pick; back to #82 for the mid game); C, smaller batches (fails the
+  targets, trickle play); D, the well waters planted crops (treats the "no" tap, not the missing fit). The tapper
+  stays a watch item: D19 says a player who only plants quick crops runs dry, as long as a long crop truly fit.
+  [Proposal](proposals/2026-12-10-dry-well.md) · [sim](sim/2026-12-10-dry-well.md) · [brief](briefs/2026-12-10-dry-well.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2572,6 +2611,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the simulator's lever runs leave the Well alone so the two aren't tuned against each other; C′ gets its own run
     once those land. [Intended path §4](proposals/2026-12-10-intended-path.md) ·
     [sim](sim/2026-12-10-well-and-unlock-timing.md)
+    - **2026-12-10: no longer parked (PM call, KC can override).** KC let #89 reopen it, and D174 hands it a job: later
+      day-1 visits fit a long crop only ~70% of the time and T2 fails, because a 5 💧 batch is far from the onion's
+      14. The question is now "the Well's ladder and the batch size", for the mid game, not the first hour. Options on
+      the table: C′ (Desire's earlier pick), B from the [dry-well proposal](proposals/2026-12-10-dry-well.md) (Well
+      levels raise the flow; it failed D171 check 1 and may be a solved pick, so it needs its own fix), and the batch
+      size itself (D27's Water lore lever). Next session: Desire proposes, Simon scores T2 / T9 and D171, after KC's
+      next playtest of E. Core loop numbers (D18, D27), so KC sees the pick at review.
 83. ~~**Play test 2026-12-10, phase 2: the PM's five calls (2026-12-10), for KC.**~~ Decided: D154. (a) Researcher chip jumps, builder
     chip opens a list. PM recommends keeping it: both go to their work, and the Almanac is the researcher's list. (b) Tapping
     away from a name field: PM recommends cancel (amends D98; phones have no cancel today). (c) Moving a plant to the
@@ -2621,8 +2667,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     and its gate), D29's seed track by seeding, and slice 1's built seeding code; and it clashes with the Grown stage
     proposal's G2 (first seeds at Grown), so Grown's job is one choice. B-1 touches only D26 and D32. B item 6 waits
     on this (D169).
-89. **The dry well: what does a player do when the water's gone and they still want to play? (KC, 2026-12-10;
-    playtest phase 4, D170 item 1), game designer and simulator, then KC.** KC: "I have money but no water and nothing
+89. ~~**The dry well: what does a player do when the water's gone and they still want to play? (KC, 2026-12-10;
+    playtest phase 4, D170 item 1), game designer and simulator, then KC.**~~ → decided, see D174 (team pick under
+    KC's delegation; KC reviews at the next playtest). KC: "I have money but no water and nothing
     building/growing. Feels bad cuz I want to play the game but the game is literally stopping me from doing it. Id
     probably quit if this was real." The well starts at 24 💧 (D18) and adds 5 every 15 minutes; coins can't become
     water. Desire draws options (one bold) for ending a session on a promise, not a wall; Simon measures dry-and-idle

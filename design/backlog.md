@@ -5,47 +5,28 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Corrected 2026-12-10 (PM, main 66ff886).** Since ddd3700: D172's triage (3002881), the play build's save age
-(1f080e5) and Arthur's phase-4 spec (66ff886) are on main and moved to **Done**. The spec is decided (D173), so the
-batch below is in build order. Step a is in the working tree (not committed).
+**Corrected 2026-12-10 (PM, main 2cee15d).** Steps a–g of the play build batch are built (23a3845, 743cd89) and moved
+to **Done**. #89 and the Hive wait are decided as [D174](open-questions.md) (team pick under KC's delegation; KC
+reviews at the next playtest). KC now reviews at the end or when a build is ready to test; the PM makes the team's
+calls in between.
 
-**Earlier corrections (ddd3700, 6900cde):** Manny's first pass, D169's items 1–3 and the calendar rerun are done. KC's
-play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the playtest.
+**Build order (PM calls, KC can override):**
+1. **In build now (Devin):**
+   - h. **The sunflower goes to the Hive once its build has started** ([D174](open-questions.md) item 3): the bloom
+     leaves the plot and waits in the Hive's first slot, shown on the build; honey starts when the Hive is done.
+     Before the build starts, nothing changes. [Proposal](proposals/2026-12-10-dry-well.md)
+   - i. **Option E** ([D174](open-questions.md) items 1–2): the gardener's tutorial gift water 1 → 16 💧, start water
+     24 → 30 💧 (changes D18; flagged for KC's review). Numbers in `content.ts`.
+2. **Arthur's spot-check fixes** for b–g (his check is running), plus a look at h's Hive slot.
+3. **Manny's second pass** (D172): the batch's changed flows, h and i's first session, the bugs waiting on him
+   ([bugs.md](bugs.md) "Built, waiting on the tester's second pass": #187, #188, #189, #41, #54, #47, #57/#59, #61, #69,
+   #72, #76 with a non-herb case, #78, #83), plus rooting and the Meadow. Not in it: pairing (#88 / slice 2), the Well
+   upgrades (#82 reopens them), herb-only #190 and #92. Then the PM triages.
+4. **Rebuild the play build for KC** on a fresh save (E changes the first session), and KC plays.
 
-**Build order (D170–D173; PM calls, KC can override):**
-1. **The next play build batch** (Devin), in this order:
-   - a. **In build now.** Manny's bugs [#193](bugs.md) focus back to the plot after each action, [#195](bugs.md)
-     focus rings, [#197](bugs.md) the guarded Clear plot button's blocked look, [#194](bugs.md) no lift on a locked
-     book's glow. Manny's expected-fail tests flip to pass.
-   - b. Arthur §1: the researcher's 📖 badge class `book` → `page`; scope the shelf card to `.shelf > .book`. Tiny.
-     [Spec](ui/2026-12-10-phase4-visual.md)
-   - c. Arthur §4 = [#199](bugs.md): the desktop rail's Seeds status line gets `--leading-icon` (the cause is its
-     1.2 line height at ≥1200px, not the phone). CSS only.
-   - d. Arthur §3: the water line in the top bar joins the shared fill glint; still when full; keyed per batch.
-   - e. Arthur §5 + §6 = [#198](bugs.md), one tray change: the dimmed next coin packet goes; the Veggies **and Fruits**
-     signs show it faded with a `Next:` line; one green at a time, and an empty-plot tap while the sign is on brings
-     the pick back instead of planting ([D173](open-questions.md) items 1–2). Checks #61.
-   - f. Arthur §2, the chapter mark, **screen places only** (spec table 1–8): `ChapterMark` and the lines KC reads.
-     Error toasts 9–15 are Next session ([D173](open-questions.md) item 3). Medium-small.
-   - g. **D171's gates:** `boxes: ['soil3', 'water2']`, `richComb: ['soil4']`, with the Boxes lock line using the
-     chapter mark (spec place 16). Simon reruns check 1 first only if #89 changes Water 1 / Water 2.
-     [Proposal](proposals/2026-12-10-bees-boxes-timing.md)
-   - h. **The Hive wait fix** (D170 item 2), once Desire's pick is decided.
-   - i. **The dry-well fix** (#89), once KC picks it ([proposal in progress](proposals/2026-12-10-dry-well.md)). If
-     it isn't picked when h is done, the batch ships without it and it gets its own build.
-   Then Arthur spot-checks (#195's rings, the signs, the one green, the chapter mark at 360 / 390 / 1280).
-2. **Manny's second pass** (after 1 and the spot-check; PM decision, KC can override, 2026-12-10): the batch's changed
-   flows, the bugs still waiting on him ([bugs.md](bugs.md) "Built, waiting on the tester's second pass": #187, #188,
-   #189, #41, #54, #47, #57/#59, #61 via e, #69, #72, #76 with a non-herb case, #78, #83), plus rooting and the Meadow.
-   Not in it: pairing (#88 / slice 2 reshape it), the Well upgrades (#89 may reopen them), herb-only #190 and #92
-   (parked until herbs return). Then the PM triages, and the play build is rebuilt when KC starts the next playtest.
-
-**Design lane, now (doesn't touch the build):**
-- **#89 the dry well** ([brief](briefs/2026-12-10-dry-well.md)): Desire's options (one bold), Simon's dry-and-idle
-  minutes per profile and the first-hour planting mix, then KC. The strongest phase-4 signal. [#89](open-questions.md)
-- **The sunflower and the 10-minute Hive** (D170 item 2): Desire picks numbers (the Hive's build time) or letting
-  the bloom go to the Hive while it's built; Simon checks D64's first session if a time changes. Small.
-- ~~Artist: specs for D170 items 4, 6, 7 and 9~~: in (66ff886), decided D173.
+**In parallel, not blocking (Simon):** D174's confirm run: E 16 / start 30 **with** the sunflower pick, D171 check 1,
+and why the pick took the stay-and-tap player's dry-and-idle visits from 8–9 of 16 to 0 (unexplained; nobody relies
+on it until checked).
 
 **Paused until KC decides #88:**
 - **B item 4/6, the repeated harvest choice.** Story option B (notes only from gifts) removes the notes route, most of
@@ -55,8 +36,8 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 - **Bug #88** (bugs.md numbering, not open question #88) the pot corner's hover tip vs its callout: moot while herbs are hidden (D167). Comes back with herbs. [Bug](bugs.md)
 
 **Waiting on KC:**
-- **[#89](open-questions.md): may the dry-well options reopen the Well's ladder (#82)?** PM recommends yes. Then KC
-  picks the dry-well fix from Desire's options and Simon's numbers.
+- **Review at the next playtest:** [D174](open-questions.md) (option E and the sunflower to the Hive; start water 24 → 30
+  changes KC's D18), with D170–D173.
 - **Real-time play** on the play build (D166, option D): notes on every "what's this?" and every chore. PM triages
   them (now vs punt) as they come. Phase 4 is triaged ([D170](open-questions.md)).
 - **[#88](open-questions.md): the story proposal is in** ([proposal](proposals/2026-12-10-story-progression.md), recommends
@@ -65,7 +46,6 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 - D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a
   well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn"). See Next session.
-- The Well's first upgrade ([#82](open-questions.md)): parked by KC ("hold for now"). B leaves the Well as built (D167 item 2). #89 asks KC whether it reopens.
 - Grown stage, colour and endless garden (in the history notes of [open-questions.md](open-questions.md)).
 
 **Design lane (not blocking the build):**
@@ -77,6 +57,10 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 - ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun (8149894).
 
 ## Next session
+- **[#82](open-questions.md) the Well's ladder and the batch size (no longer parked; D174's open follow-up).** E leaves
+  later day-1 visits fitting a long crop only ~70% of the time (T9), and T2 fails in every option: a 5 💧 batch
+  against the onion's 14 (KC's peas, same cause). Desire proposes (C′, dry-well option B with a D171 fix, or the batch
+  size), Simon scores T2 / T9 and D171. After KC plays E, so the play read comes first. PM, KC can override.
 - **The chapter mark in error toasts** (spec places 9–15: `research.ts`, `seeds.ts`, `plotUnlocks.ts`, `boxes.ts`,
   `friends.ts`, `potBuilds.ts`; PM call, KC can override, [D173](open-questions.md) item 3). Punted: rule strings
   for brief, mostly hard-to-reach toasts, and #88 / #89 may reword them. Comes back after the play build, or sooner if
@@ -87,8 +71,9 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
   for words.
 - **Bug-verification of the herb-only fixes [#190, #92](bugs.md)** (parked 2026-12-10): comes back with herbs (D167).
 - **"Just doing peas for a while" after the Hive** (playtest phase 4; punted, [D170](open-questions.md) item 3). KC:
-  "unsure if good or bad". Simon reports the first-hour planting mix inside #89's runs; story B (#88) may lengthen
-  this stretch, so it's an input to KC's #88 call. Comes back if KC calls it dull in a later session.
+  "unsure if good or bad". Simon's #89 runs: peas are simply the best crop for one 5 💧 batch (no crop over 60% of
+  hour 1), so the lever is #82's batch size (above). Story B (#88) may lengthen this stretch, so it's an input to KC's
+  #88 call. Comes back if KC calls it dull in a later session.
 - **Simon's 📖 cost lever for Soil 4 / Water 4** (the 📖 pile for kinds-first players; punted, [D171](open-questions.md)).
   Story B makes notes come only from gifts, which reshapes the pile. Comes back if KC passes on story B. Simulator.
 - **A casual player's full hive before Boxes** (cheapest order: full from day 2, Boxes ~day 12; accepted cost of
@@ -208,6 +193,9 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~#89 dry well: proposal (5375ccf, 659036f), goals confirmed (0afbd2d), sims (52761f3, 2cee15d)~~; decided D174
+- ~~**Play build batch b–g:** researcher badge, #199 rail emoji, water glint, signs take the next coin seed and one green (#198, #61), chapter mark (screen places), D171's Bees and Boxes gates~~ (743cd89)
+- ~~**Play build batch a:** Manny's #193 focus back to the plot, #195 focus rings, #197 Clear plot blocked look, #194 no lift on a locked book~~ (23a3845)
 - ~~Arthur's phase-4 visual spec (D170 items 4–9)~~ (66ff886); decided D173
 - ~~The play build shows how long the save has been going (playtest notes)~~ (1f080e5)
 - ~~D172 triage of the first pass; bugs #198, #199 logged~~ (3002881)
