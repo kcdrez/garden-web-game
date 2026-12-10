@@ -1,4 +1,4 @@
-# Polish batch: spot check of the 2026-12-11 fixes, and specs for #40, #47, #48, #50/#51, #56, #58 (+ batch 7: #62, #64, #66, #69 in Part 3; batch 8: #70, #72–#75, #77, #78, #81, D45 in Part 4)
+# Polish batch: spot check of the 2026-12-11 fixes, and specs for #40, #47, #48, #50/#51, #56, #58 (+ batch 7: #62, #64, #66, #69 in Part 3; batch 8: #70, #72–#75, #77, #78, #81, D45 in Part 4; #93 in Part 5)
 
 UI designer, 2026-12-11. Source: KC batches 5–6 in [the feedback log](2026-12-09-kc-feedback-l3.md), PM
 buckets in [backlog.md](../backlog.md). The values below are exact so the developer can build from this
@@ -637,6 +637,36 @@ verb, **"tap"** is fine on every device; never "click", never "tap/click". Audit
 | `header/builderLabels.ts:20` | "Tap to see what to build" | **`See what to build`** (above) |
 | `garden/PotInfo.tsx:16` | "Empty pot · choose an herb seed, then tap the pot to plant it." | keep (needs a verb) |
 | `mothers/labels.ts:44` | "They drink 6 💧/hr. Tap a friend for their gift and to rest them." | keep (needs a verb) |
+
+---
+
+## Part 5. #93: the coins need line names more than harvests (2026-12-11)
+**KC (#93):** "Need 12 more 🪙 · sell a harvest": a harvest isn't the only way to get coins.
+**PM triage (KC can override):** one line at 390, at most two sources, named as things in the garden, no
+seed refunds (a refund undoes a purchase, and advertising it nudges un-buying seeds). Not now: a line that
+picks the source from your state ("collect Pip's gift"); revisit with the master gardener.
+
+**The words** (only the coins row of the seed card's need lines changes; `garden/needLines.ts`, case `'coins'`):
+| | Today | New |
+|---|---|---|
+| Visible (`needLine`) | `Need 12 more 🪙 · sell a harvest` | **`Need 12 more 🪙 · from harvests and gifts`** |
+| Screen reader (`needWords`) | "Short: need 12 more coins; sell a harvest." | **"Short: need 12 more coins, from harvests and gifts."** (1 coin: "Short: need 1 more coin, from harvests and gifts."; same `moreCoins` helper) |
+
+- **Why these two:** harvests (selling a crop is the default take) and gifts (most kept plants' gifts carry
+  some 🪙) are the two ways to earn coins, and both are things you can see in your garden. No refund, no
+  Shop, no verbs that assume a state ("sell", "collect"): "from" states where coins come from and stays true
+  whether or not you've kept a plant yet. Before a player has kept anyone, "gifts" is a small hint of what's
+  coming; the harvest you can do now is named first.
+- **Fits one line at 390** (measured in the build, Nunito 800 at `--text-sm`, the need line's 316px box at
+  390×844, 297px for text after padding and edge): `Need 1 more…` 273px · `Need 12 more…` 281px · `Need 128
+  more…` 289px · `Need 1280 more…` 298px (the 4-digit case touches the edge; no seed costs that today). On a
+  360px phone it wraps to two lines, which the need line already allows (min height, not a fixed height).
+- **Look:** unchanged (§4 "Seed card", "Short": warning-soft, dashed warning edge, `--text-sm` 800 warning,
+  tabular numbers). No link: harvests and gifts aren't places (D40).
+- **Other coin hints stay as they are:** the clear-plot details' "88 more · sell a few harvests" and the
+  currency callout are about a bigger sum, where selling is the real answer; revisit only if KC flags them.
+- **Guide update after approval:** the coins row of the need-line table in §4 "Seed card" gets the new
+  visible text and sentence.
 
 ---
 

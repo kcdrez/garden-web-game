@@ -200,7 +200,7 @@ face and voice over the garden for one moment.
 scene layer, a fade timer, a one-speaker queue and collision with tiles).
 
 ## Discussion
-(none yet)
+- **UI designer, 2026-12-11:** the A spec is in the [style guide](style-guide.md) (§4 "Voice", "Kept plant words", "Care box"; §5 icons; §6 motion; §8 taps). Two changes from the spec above while moving it: the voice toast uses `--shadow-toast` only (no new raw shadow), and the screen-reader line for beat 1 drops the leading name ("Pip says: I like that. Thank you."). The two tokens are listed in §6 for the developer to add to `theme.css` (that file is on a developer branch).
 
 ## Decision
 **KC decision, 2026-12-11** ([D50](../open-questions.md)): **A** is the base, with **two beats** for the first meeting, the **softer napping line** and the **W1** strings; this doc's shorter keep subline and Grown row stand.

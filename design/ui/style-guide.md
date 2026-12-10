@@ -14,6 +14,9 @@
 > KC 2026-12-09); the friend's name ribbon is a plain **name pill** (KC #30). New: §4a "Shared writing rules".
 > **KC batch 5 (2026-12-11):** short seeds stay selectable and the seed card says what's short (D36, §4 "Seed card",
 > "Short"); callout and error-toast times are longer and pause on hover/focus (#54, §6 "How long messages stay").
+> **Speaking plants A (KC, 2026-12-11, D50):** a kept plant's voice lives in their details (§4 "Voice";
+> [proposal](2026-12-11-speaking-plants.md)); W1 words, no "friend" on screen (§4 "Kept plant words"); 💛 now
+> means "keep" and 🌳 is the Meadow (§5); two new tokens, `--radius-voice` and `--dur-voice-beat` (§3, §6).
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -78,8 +81,8 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 ### Friends, mothers and water (layout pass L3, KC 2026-12-09)
 | Token | Hex | Use it for |
 |---|---|---|
-| `--color-friend` | `#A63D6B` | Rose: friend name pill edge, 🎓 / 💛 buttons, gift progress line |
-| `--color-friend-soft` | `#F9DFE8` | Name pill, mother garden header, friend/mother details header |
+| `--color-friend` | `#A63D6B` | Rose: a kept plant's name pill edge, 💛 Keep / 🌳 Put down roots buttons, gift progress line, the **voice bubble and voice toast edge** (D50) |
+| `--color-friend-soft` | `#F9DFE8` | Name pill, Meadow header, kept-plant details header, the voice bubble's arrival halo, the voice toast's face circle |
 | `--color-rest` | `#4D4A8C` | Dusk: the "resting" word, the chosen 🌙 half |
 | `--color-rest-soft` | `#E6E4F2` | A resting mother's card |
 | `--color-water-soft` | `#DCEAF6` | Well tint, the chosen 💧 half, a filled petal mark |
@@ -144,6 +147,9 @@ checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.pn
 | accent-text coin line vs border track (R2) | 4.0 | 3 ✓ (UI) |
 | border-strong dashed edge vs surface / accent-soft (R2) | 4.2 / 3.6 | 3 ✓ (UI) |
 | nudge ring (warning) vs its paper gap (R2) | 5.6 | 3 ✓ (UI); vs grass 2.9, which is why the gap is there |
+| voice bubble: text on surface; rose edge vs surface / bg (D50) | 14.6; 5.7 / 5.3 | 4.5 ✓; 3 ✓ (UI shape) |
+| voice toast: text / text-muted on surface (D50) | 14.6 / 6.2 | 4.5 ✓ |
+| gift label flip ring (accent) vs surface / friend-soft (D50) | 1.7 / 1.5 | **n/a: decoration only.** It lasts 1.2s and carries nothing: the label's words change and the chip keeps its own ink edge. Never use it as the only sign of a state |
 
 ### Colour blindness
 Simulated protanopia, deuteranopia and tritanopia (Machado 2009, full severity) on D1 and D3:
@@ -208,7 +214,9 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   Screen edge padding 10px (scene screens) / 16px (sheets) / 32px (desktop). Plot gap 8px; bed padding 10px.
 - **Radius:** `--radius-sm` 8px (badges) · `--radius-md` 12px (packets, kind picker) · `--radius-sticker` 14px
   (buttons, pills, segments, plots, tabs) · `--radius-lg` 16px (knob cards) · `--radius-bed` 20px
-  (bed, meadow) · `--radius-xl` 24px (sheet/panel top corners, dock 22px) · `--radius-pill` 999px.
+  (bed, meadow) · `--radius-xl` 24px (sheet/panel top corners, dock 22px) · `--radius-pill` 999px ·
+  `--radius-voice` 16px (the voice bubble, D50; its own token so the voice can get its own shape later without
+  touching knob cards).
   Big scenery stickers (bed, places) may use slightly uneven corners (e.g. `20px 22px 20px 24px`) for a hand-cut look.
 - **Shadow (hard, no blur — the sticker look):** `--lift` `0 3px 0 var(--color-outline)` (buttons, dock,
   bed, places, knob primary) · `--lift-sm` `0 2px 0 var(--color-outline)` (pills, chips, cards) ·
@@ -263,7 +271,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Seed card** (seed-card clarity **B**, built 2026-12-10; replaces the R2 recipe strip) | see "Seed card" under this table | | | | |
 | **Clear-plot details** (R2) | popover / sheet: 🪨 hero, "Clear this plot"; warning-soft dashed box "Costs 500 🪙 · you have 412" + coin line + "88 more · sell a few harvests"; "🔨 Builder takes 4h"; a disabled button that says why ("Clear plot / Need 88 more 🪙" or "Builder busy · 12m") | | | | |
 | **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it | | | | |
-| **Meadow rail place** (R2 M1; "Meadow" per the neutral-language call) | 💛 friend-soft icon, "Meadow", status "5 of 8 drink"; appears with the first graduation. Ripe gifts (#39 option A, KC 2026-12-10, built): a 22px ripe-gift chip "🎁 N ready" (`.gift-chip.ripe.place-gifts`) replaces the status line inside the entry, so it never overlaps a neighbour; screen readers hear "N gifts ready". See [2026-12-10-meadow-gift-pip.md](2026-12-10-meadow-gift-pip.md). The panel holds the cups line and a 3-column grid of mother tiles | | | | |
+| **Meadow rail place** (R2 M1; "Meadow" per the neutral-language call) | 🌳 friend-soft icon (was 💛; D50: 💛 now means "keep", so the place reads the same in the rail and its heading `🌳 The meadow`), "Meadow", status "5 of 8 drink"; appears with the first graduation. Ripe gifts (#39 option A, KC 2026-12-10, built): a 22px ripe-gift chip "🎁 N ready" (`.gift-chip.ripe.place-gifts`) replaces the status line inside the entry, so it never overlaps a neighbour; screen readers hear "N gifts ready". See [2026-12-10-meadow-gift-pip.md](2026-12-10-meadow-gift-pip.md). The panel holds the cups line and a 3-column grid of mother tiles | | | | |
 | **Seeds rail entry** (desktop ≥1200px only; D47, KC 2026-12-11) | first in the rail; 🌱 on primary-soft (`tint-seeds`, same value as the Almanac's; the icon and name tell them apart), name "Seeds"; the status line is **what a plot tap plants**: `🫜 Radish · 3 left`, `🫜 Radish · −2 🪙`, `🎃 Pumpkin · need 3 🪙`, `🎃 Pumpkin · well too small`, `🌿 Basil · need a 🪴 pot`, `Pip's 🎃 · 3 left` (full table and screen-reader sentences: [desktop-fit, "Seeds status line"](2026-12-11-desktop-fit.md#seeds-status-line-what-a-plot-tap-plants)). Plant part on line 1, the detail (`.pick-detail`, no break) on line 2. No locked or build state | as Place rail entry | press | ring | never |
 | **Seeds panel** (desktop ≥1200px; D47) | the place panel with title "🌱 Seeds" and the phone dock's parts in the same order: kind tabs (one row, full width, each tab `flex: 1`, `--text-sm` 800, padding 0 `--space-3`; a 5th kind wraps), packets 66×76 with `--gap-tray` 6px (5 across), then the **seed card**: name left + ↩ Return right on row 1, the ledger full width under them, 38px chips, a 1.5px dashed border-color line above it. No dock sticker frame (the panel is the paper). When the tray is taller than the window, the card **sticks to the window bottom** (`position: sticky; bottom: 0`, `--color-bg` behind it) | packets/tabs as their own rows | | | |
 | **Badge** | pill, text-xs 800, 1.5px ink edge; count = primary/white; level = sunken/text; notification = accent/text | | | | |
@@ -271,7 +279,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
 | **Almanac ribbon, selected** | primary bg, white text | | | | |
 | **Milestone vine** | one leaf per level: filled primary leaves, dashed empty leaves, goal medallion (accent-soft, dashed accent-text) + a text line "3 more to 🫐 Fruit bushes" | | | | |
-| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; `--dur-toast` 4s; error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
+| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; a kept plant putting down roots uses the **voice toast** variant (§4 "Voice");  `--dur-toast` 4s; error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
 | **Sheet** (phone) | paper, outline on top edge, radius-xl top, grabber, display title + ✕ 44; scrim; tab bar stays | | | focus to title on open, back to opener on close; Esc closes | |
 | **Panel** (Yard bottom half) | paper, outline top edge, radius-xl top; not a sheet (no scrim), part of the screen | | | | |
 | **Dialog** | Only for irreversible *and* costly actions (Reset game). Centered paper card, outline, title, one sentence, Cancel (secondary) + action (danger). Never native `confirm()`. | | | focus trapped | |
@@ -378,6 +386,108 @@ Replaces the builder half of the old Slot chip row.
   Optional later: replay the 4 taps when the tab becomes visible again (re-key the badge on `visibilitychange`).
 - **Not now (Stretch):** the walking builder, a real sprite, a name or face, a "done" moment.
 
+**Voice: a kept plant speaks** (speaking plants **A**, KC 2026-12-11, [D50](../open-questions.md);
+[proposal](2026-12-11-speaking-plants.md); board [speak-board.png](mockups/speak-board.png); script and words:
+[friends words](../proposals/2026-12-11-friends-words.md)). *A plant talking to you, never a pop-up talking at
+you.* The voice sits right under their face in their details, shows their **latest line**, and stays until the
+next moment replaces it. No timer, no blinking, no "line waiting" mark on the tile, and it never asks for
+anything. The plain label beside it always carries the mechanic, so you can skip every line and still play.
+- **One look everywhere:** the rose-edged speech bubble with a tail. It's the only rose-edged rounded box with a
+  tail, so "this is them talking" reads without colour (the tail and the curly quotes carry it).
+- **Voice bubble** (`.voice`; one component, `VoiceLine`). Not a control: no ink outline, no lift, not
+  focusable, so no hover, pressed, focus or disabled state.
+  - `--color-surface` bg, 2px `--color-friend` edge, `--radius-voice` (16px), padding `--space-4` (8px) × 14px,
+    `--text-md` 700, line height 1.35, `--color-text`, **not italic** (italics read worse; the quotes already
+    say "speech"). The curly quotes are part of the string (`“…”`).
+  - **Tail** on the top edge, pointing up at the hero face: 18px wide at the base, 11px tall, its left edge
+    26px from the bubble's left. Draw it as two CSS triangles so the 2px edge follows it:
+    `::before` (rose) `top: -20px; border: 9px solid transparent; border-bottom: 11px solid var(--color-friend)`,
+    `::after` (fill) `top: -15.5px`, same, with `border-bottom-color: var(--color-surface)`.
+  - **Two bubbles in one moment** (only the first meeting): a column (`.voice-lines`, gap 6px); the second
+    bubble has **no tail**.
+  - **Where:** the first thing in `.details-body` of a kept (Young/Grown) or rooted plant, above every box. It
+    replaces today's `.say` line (`.say` is retired; "I think I'm ready." becomes a voice line). Phone and
+    desktop are the same: it's inside the popover. It adds 50 to 70px to the popover; the popover scrolls with
+    the page as today.
+  - **Arrival** (a line that's new to the player, including full-grown the first time you open them after it
+    happened): a 4px `--color-friend-soft` halo (`box-shadow: 0 0 0 4px`) for `--dur-pulse` (1.2s), fading
+    out, then plain. A line already shown before gets no halo when the details reopen.
+- **Which line shows** (the 13 essential lines plus napping; nice-to-have lines wait, see the script):
+
+  | # | Moment | Generous | Eager | Where | Plain label beside it |
+  |---|---|---|---|---|---|
+  | 1 | Named (`💛 Keep`) | “{name}. I like that. Thank you.” | “{name}! That's me!” | bubble, beat 1 | toast `💛 Meet {name}` (Undo) |
+  | 2 | Who they are | “I love to share, so my gifts are a bit of everything.” | “I can't wait to grow! I mostly bring coins and honey.” | bubble, beat 2, `--dur-voice-beat` after beat 1 | head: `Generous radish` + `New` pill · `Loves to share · gifts a mix of 🪙 🍯 📖` |
+  | 5 | First gift collected | “That one's for you. There's more on the way.” | “I made that! Already starting the next one!” | bubble | toast `🎁 +16 🍯 from {name}`; the Care box appears with a `New` pill (P2) |
+  | 6 | Watered | “Ahh, thank you. My next gift will be sweeter.” | “Ooh, cold! Next gift's going to be sweet!” | bubble | `✓ Watered` · the gift label flips with a one-time ring (below) |
+  | 7 | Full-grown | “Look how tall I've grown.” | “Look! Look how big I got!” | bubble, the next time you open them | stage row `🌿 Grown · to the meadow in 4d 20h` |
+  | 8 | Ready for the Meadow | “I think I'm ready.” | (same) | bubble | Next step box · `🌳 Put down roots` |
+  | 9 | Put down roots | “So much room. Thank you for all of it.” | “Look at all this space! Roots, go!” | **voice toast**, then the bubble in their Meadow details | `🌳 {name} put down roots in the meadow` |
+  | 11 | Napping (shared) | “A nap in the sun. Your gift is safe with me.” | (same) | bubble in their Meadow details, while they nap | `😴 Napping` · the napping note |
+
+  Later visits show only the latest line (after the first meeting: beat 2, until a new moment replaces it).
+  While a rooted plant naps the napping line shows; when they wake, the bubble goes back to their latest line.
+- **Voice toast** (moment 9 only; the taste of option B). Same placement, times and Undo as the Undo toast
+  (§4 "Toast": phone 8px under the plot that just emptied; 760px+ bottom centre; `--dur-toast` 4s, paused on
+  hover and focus), but in their voice:
+  `--color-surface` bg, 2px `--color-friend` edge, `--radius-xl`, padding `--space-4`, gap 10px, the toast's
+  drop (`--shadow-toast`; the 2px rose edge separates it from paper and grass), max width `calc(100vw - 16px)`. Left to right: a 44px face
+  circle (`--color-friend-soft`, 1.5px `--color-friend` edge, the plant's emoji 28px, `aria-hidden`); a text
+  column with the line (`--text-md` 800, line height 1.3, `--color-text`) over the plain words
+  (`--text-sm` 700, `--color-text-muted`): `🌳 Pip put down roots in the meadow`; then `↩ Undo` (the accent
+  Undo button, 44px). It replaces the old `🎓 Pip joins the Meadow` toast.
+- **Gift label flip** (moment 6): when watering changes the gift label (`🎁 Mixed` → `🎁 Mixed, more honey`),
+  the label chip in their details gets a 3px `--color-accent` ring (`box-shadow: 0 0 0 3px`) for one
+  `--dur-pulse` (1.2s), fading out, then plain. Once per watering. It's a glow, not information (see §1).
+- **Screen readers:** the voice column is a `role="status"` region that stays mounted in the details of a kept
+  or rooted plant; a **new** line is inserted into it, so it's read once as "Pip says: I like that. Thank you."
+  (the visible “{name}.” at the start of beat 1 is dropped from the spoken sentence, which already names them).
+  Render the region empty first and add the line after, or screen readers skip it. A line already showing
+  isn't re-read when the details reopen (mount it with the old line in place). The tail and quotes are
+  `aria-hidden` decoration. The voice toast reads "Pip says: So much room. Thank you for all of it. Pip put
+  down roots in the meadow." with its Undo button as usual.
+- **Colour blindness:** the rose edge greys toward blue under protan, deutan and tritan but keeps its outline;
+  the tail and quote marks say "speech" without colour.
+- **Taps:** unchanged. Keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`), collect = 2, water = 2, put down roots
+  = 2. No line ever needs a tap to dismiss.
+
+**Kept plant words (W1, KC 2026-12-11; no "friend" on screen).** Copy only; layouts as built unless noted.
+Widths measured at 390×844 in the build's fonts.
+| Where | Text | Notes |
+|---|---|---|
+| Keep button (ready plot) | `💛 Keep this radish` (the plant's name, lower case) | rose button as built |
+| its subline | `stays here · gets a name · brings gifts` | 241px: **one line** in the button (the longer "stays in this plot…" wraps) |
+| New line (harvest choice) | `New` pill + `Keep a plant instead of harvesting it. They'll get a name and bring gifts.` | pill inline at the start, as every New line |
+| Name step | box title `💛 What's their name?` · name field · button `💛 Keep` | layout unchanged; the field's label for screen readers: "Their name" |
+| Toast after naming | `💛 Meet Pip` + `↩ Undo` | the normal Undo toast |
+| Details head | **`Pip`** ✏️ / `Generous radish` (the personality word in ink 800 inside the muted subline, + a `New` pill the first time you meet that personality) / `Loves to share · gifts a mix of 🪙 🍯 📖` | the last line: `--text-sm` 700 muted, **across the full head band** under face and name (one line at 390) |
+| Stage row | `🌱 Young · full-grown in 12m 25s` / `🌿 Grown · to the meadow in 4d 20h` | text, not a strip; both one line at 390 (225 / 244px at `--text-sm` 800). The "can move to the meadow" form wraps: don't use it |
+| Put down roots subline | `to the meadow · 5 of 8 drinking` | |
+| Meadow heading | `🌳 The meadow` | |
+| Meadow card | **`Pip`** / state word / gift chip | unchanged; no room for more at 112px |
+| Rooted details subline | `Generous radish · Rooted · 💧 Drinking` | wraps to 2 lines on a phone; fine in the head |
+| Meadow panel note | `They drink 6 💧/hr. Tap one for their gift or to rest them.` | replaces "Tap a friend for their gift and to rest them." |
+| Well row (More info) | `Everyone in the meadow: 4 💧/hr each. Napping and resting cost nothing.` · `1 free: the next one drinks.` | |
+| Errors | `No one there.` / `Only someone who's drinking can rest.` | |
+
+If the #50 polish item (capitalise the place's name) is approved, "meadow" in these strings becomes "Meadow";
+every row above still fits (a capital M adds about 3px).
+
+**Care box (watering, P2; D50 with the game designer's 2 💧, 2026-12-11).** Replaces the "Petals" box. A
+`details-box` titled `Care`, shown from the first kept plant's first gift on (with a `New` pill on the title the
+first time it appears); one row:
+| State | Row left | Row right | Under it |
+|---|---|---|---|
+| Can water | `💧 Water Pip` | secondary button `Water · 2 💧` (aria-label "Water Pip, costs 2 water") | `Their next gift: a little bigger and sweeter (more 🍯).` (muted) |
+| Short of water | `💧 Water Pip` | the same button **disabled** (§4 disabled look), label `Need 2 💧` (aria-label "Water Pip: need 2 water") | same |
+| Watered | `💧 Water Pip` | `✓ Watered` (water text, 800; not a button) | `Until their gift ripens: a little bigger, more 🍯.` |
+
+Toast after watering: `💧 Pip is watered.` (no Undo). **More info** adds the line
+`Watering: about +1 to the gift, and better odds of 🍯.` (`--text-sm` muted, as the other More info lines; 347px,
+so it wraps to two lines in the 360px popover, which is fine in More info). Watering doesn't show "pay 2, get 1"
+anywhere. The tile's corner mark stays the petal shape (dashed = not watered, solid water-soft = watered),
+screen-reader name `watered` / `not watered`.
+
 **Line seeds:** being built (2026-12-10); their UI is documented here once built. `[PLACEHOLDER: line seeds UI]`
 
 **Layout pass L3 components (KC, 2026-12-09; every state on the [component board](mockups/lp-components.png)):**
@@ -452,11 +562,13 @@ Every meaningful picture gets an `aria-label` (or visually hidden text); decorat
 | Research: Quick roots / Second picking / Keen eye | ⏩ / 🍀 / 🔍 | knob name |
 | Chapters: Soil / Water / Bees / Herbs / Market / Seeds | 🌱 / 💧 / 🐝 / 🌿 / 🧺 / 🌾 | "<name> chapter" |
 | Plants | as in `content.ts` | the plant name |
-| Friend | 💛 | "friend" |
-| Graduate | 🎓 | "graduate" |
+| Keep (the keep button, the name step's title and button, the `Meet Pip` toast; D50) | 💛 | "keep" (on buttons the words say it, so `aria-hidden`). Was "friend". The name pill's 💛 (desktop) is decoration for "a kept plant", `aria-hidden` |
+| The Meadow (rail place, panel heading `🌳 The meadow`, `🌳 Put down roots`, the `🌳 Ready` corner pill, the voice toast's plain line; D50) | 🌳 | "meadow" (`aria-hidden` where the words say it). Known overlap: on a plot's **sprite slot** 🌳 is a fruit plant regrowing (it's the plant there, named by the tile's label) |
+| Graduate (retired, D50) | ~~🎓~~ | replaced by 🌳 everywhere (`🎓 Pip joins the Meadow` becomes the voice toast) |
 | Gift ripening / paused | 🎁 / ⏸ | "gift ripening" / "gift paused" |
 | Napping / resting | 😴 / 🌙 | "napping" / "resting" |
-| Water petal | 💧 | "water petal filled" / "water petal empty" |
+| Water (a kept plant, Care box; D50) | 💧 | "water"; the tile's petal-shaped mark: "watered" / "not watered" |
+| Voice bubble (D50) | none: the tail and quotes are the "icon" | "{name} says: …" |
 | Cups | filled / dashed cup | "N of M mothers drinking" |
 | Grows in (R2 recipe strip; seed card B says "in 5m" instead) | ⏱️ | "grows in" |
 | Plot to clear (R2; replaces 🔒 on clear-able plots) | 🪨 | "plot to clear" |
@@ -489,9 +601,28 @@ will replace emoji one row of this table at a time.
 | Requirement target glow (R2 #16) | `--dur-pulse` 1.2s, once | ease-out | outline shows, no fade |
 | Builder hammer taps (#44) | `--dur-builder-tap` 1.2s × `--builder-taps` 4 (4.8s) when a build starts or the page opens; loops only while hovered/focused | ease-in-out | none: the still rest frame |
 | Builder free (#44) | still; 💤 doesn't move | — | same |
+| Voice line arrives (D50) | `--dur-base` 200ms: fade 0 → 1 + rise 6px (`translateY(6px)` → 0, up toward their face) | `--ease-out` | appears at once, no rise |
+| Voice halo (new line, D50) | 4px friend-soft halo held, then fades out over the last 400ms of `--dur-pulse` (1.2s), once | `--ease-out` | the halo shows for 1.2s and goes without fading |
+| First meeting: beat 2 (D50) | starts **`--dur-voice-beat` (1.2s) after beat 1** finishes appearing; same 200ms fade + rise; beat 1 stays | `--ease-out` | **both beats appear together**, still as two bubbles; no wait |
+| Gift label flip ring (watered, D50) | 3px accent ring for `--dur-pulse` 1.2s, fading over its last 400ms, once | `--ease-out` | the ring shows for 1.2s and goes without fading |
+| Voice toast in / out (D50) | as the toast: 200ms rise / 200ms fade | `--ease-out` | fade only |
+
+Voice rules: nothing in the voice loops or repeats; a line never moves after it has arrived; no input waits
+on the second beat (you can tap anything in the details at once). If the details close before beat 2, beat 2
+is simply there next time (no animation). Closing and reopening never replays an animation.
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
-`--dur-pop` 450ms · `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
+`--dur-pop` 450ms · `--dur-voice-beat` 1.2s (the gap between the two naming beats, D50) ·
+`--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
+
+**Tokens to add to `src/theme.css` with the speaking-plants build (D50; not in theme.css yet: a developer
+branch is changing that file, so the developer adds these two lines there):**
+```css
+  --radius-voice: 16px;    /* D50: the voice bubble */
+  --dur-voice-beat: 1.2s;  /* D50: gap between the two naming beats ("named", then "who they are") */
+```
+Everything else in the voice reuses existing tokens (`--color-friend`, `--color-friend-soft`, `--color-surface`,
+`--color-accent`, `--dur-base`, `--dur-pulse`, `--dur-toast`, `--ease-out`, `--radius-xl`, `--shadow-toast`).
 
 **How long messages stay** (#54, 2026-12-11; WCAG 2.2.1):
 | Message | Stays | Token |
@@ -582,6 +713,9 @@ go to seed, shop, other places' knobs, other seed kinds.
 pick whatever place is open); changing seed while a place is open is +1 (the Seeds entry). Hidden to get
 there: the tray and seed card while a place is open; the Seeds status line keeps the pick in view.
 Meadow → take line seeds → plant: 2 (the take picks her line; pending the game designer).
+**Kept plants (D50):** keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`) · collect a gift = 2 · water = 2 ·
+put down roots = 2. The voice adds no taps and nothing to dismiss. Hidden one tap away: their lines (in their
+details), More info's numbers.
 
 ## Stretch (noted, not built)
 - **Dark mode:** swap values under `[data-theme=dark]`; names are semantic. The ink outline
