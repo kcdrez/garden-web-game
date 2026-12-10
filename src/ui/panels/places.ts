@@ -24,13 +24,12 @@ export type PlaceInfo = { id: Place; name: string; emoji: string; title?: string
 /** What a screen reader hears for the gift chip ("3 gifts ready"); the chip itself shows "🎁 3 ready". */
 export const giftsReadyLabel = (n: number): string => `${n} ${n === 1 ? 'gift' : 'gifts'} ready`;
 
-/** The well: its water, and how many mothers are awake (or that it's getting bigger). */
+/** The well: its water, or that it's getting bigger. Who's awake is the Meadow's line (D90). */
 function wellLine(s: GameState, now: number): string {
   const well = wellStatus(s, now);
   if (well.kind === 'upgrading') return `Getting bigger · ${formatDuration(well.remainingMs)}`;
   const w = waterAt(s, now);
-  const mothers = s.mothers?.length ? ` · ${awakeCountText(wellMothers(s, now).drinking, s.mothers.length)}` : '';
-  return `${Math.floor(w.amount)}/${w.capacity}${mothers}`;
+  return `${Math.floor(w.amount)}/${w.capacity}`;
 }
 
 /** The hive: locked, to build, building, idle, or the next honey. */

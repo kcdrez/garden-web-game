@@ -39,6 +39,11 @@ describe('the Meadow from the start (D56)', () => {
     expect(rail(withMothers(1))).toEqual(rail(fresh));
     expect(meadowOf(withMothers(1))).toMatchObject({ open: true, status: '1 of 1 awake' });
   });
+
+  it('leaves who is awake to the Meadow: the Well shows only its water (D90)', () => {
+    const well = placeList(withMothers(1), T0).find((p) => p.id === 'well')!;
+    expect(well.status).toMatch(/^\d+\/\d+$/);
+  });
 });
 
 describe('lock lines (#62): one per place, its own gate, from the start', () => {
