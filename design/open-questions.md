@@ -1311,6 +1311,19 @@ batch (Next session); pots stay instant until #37 is decided.
   time. The simulator runs the proposal's three checks (hybrid crop never the best plant; leg timeline about day 8 /
   22 / 50; S3's two routes, neither winning for every profile) and the designer's fallback numbers apply if a check
   fails. Not built until D29 places the pairing leg. [Proposal](proposals/2026-12-10-pairing-leg.md)
+- **D130: the sim follow-ups to D129 and D77 Run 1 (main session as PM, best fit while KC is away, KC can
+  override, 2026-12-10).** KC delegated ("make best fit decisions"); the game designer's recommendations are taken:
+  (1) **S3, amended:** Meadow-raised seedlings grow at their kind's normal pace and give ¾ gifts from day one
+  `[PLACEHOLDER: ¾, sim rerun]` (was 1.5× stages and no gifts until Rooted; the sim found the plot route always won).
+  Intent unchanged: a reason to want this plant to stay, a split by player type rather than a solved pick. **KC should
+  see this one:** it changes text KC approved in D129. (2) **Rooted upkeep 4 → 2 💧/h** (rule: a day's drinking is at
+  most half a day's gifts), so resting every rooted plant isn't the solved pick. (3) **Bees' later levels, smaller
+  steps:** Busy wings −20% at L1 then −3% a level (cap −60% near L14–15); Rich comb +50% at L1 then +2% a level,
+  max level 14; plus B2 (honey keeps its fraction, shown whole). Rejected: max levels 6 / 11 (cuts D27's late climb).
+  (4) Drop the +34% fallback; Boxes starts at 5; round to nearest. Reruns, none blocking D29 slice 1: Run 1's
+  per-level table with the new steps; upkeep at 2 💧/h; then S3 at gift shares ½ / ⅔ / ¾ / full.
+  [Proposal](proposals/2026-12-10-sim-followups.md) · [sim](sim/2026-12-10-pairing-leg.md) ·
+  [Run 1](sim/2026-12-10-d29-run1.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
