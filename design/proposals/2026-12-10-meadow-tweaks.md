@@ -331,9 +331,76 @@ over 0.9× a plot, C2 is the answer. If neither passes, C3 is the fallback.
 
 No sim needed for #45 (words) or #47 (P2 moves no value: a seed's price is the same as today's full take).
 
+## Follow-up to #46 after the care sim (2026-12-10)
+
+**Sim:** [2026-12-10-care.md](../sim/2026-12-10-care.md). No C1 or C2 point passes my band. The three profiles
+value one watering 50–120 points apart. The need-aware bot waters like *always* for casual and regular players and
+like *never* for active players. Honey has no use once the Almanac is done (about day 14). C2 loses 30–160% of its
+cost, so it's out.
+
+**Pushback on my own test.** The band asked for one cost that is value-neutral for *every* profile. That's
+stricter than KC's rule. "No solved pick" means the best answer must depend on how you play (D18), and the sim
+shows it already does: casual and regular players should water, active players shouldn't. What's still missing
+is a reason for *one* player to say no on some visits and yes on others. That needs a second use for the water
+or a second thing to want, and the simulator is right that no number supplies either.
+
+**#32 is tied in.** At d30, one cared-for plant already gives 21–27% of all honey with no care, and 32–38% with the
+most care (+2 portions). Any option that keeps care as "water → more 🍯" deepens the path that skips flowers.
+That's another reason the long-term fix shouldn't be a bigger honey lean.
+
+**A note on "a honey sink after the Almanac":** it's a v2 problem that D29 already solves. D29's research has about
+160 levels and about 23k 🍯 (tech tree §5), against v2's 18 levels. Honey stops running out of uses once slice 2 lands,
+so we don't need a new sink. Test 2 is still v2, but it lives inside the first fortnight, so this doesn't touch it.
+
+### F1 (numbers only): ship flat `6 💧 / +1½` for test 2
+- The only point inside the band for every profile at d14 (+11 / −20 / −28). The answer differs by play style,
+  which is D18's test. 6 💧 is a cost you notice (3× today), and the bundle grows about 21% (7 → 8½ portions), which
+  you can see. It doesn't scale (+45 / +28 / −5 by d30), but test 2 ends before that matters.
+- **Feels:** less "duh" and more "worth it for me". Watch in play whether it feels like care or like a tax.
+- **Size:** small (two numbers). **#32:** about today's level; no worse than what test 1 shipped.
+
+### F2 (a rule, garden-native, C3 lite): a second care with something you already hold
+- **Identity:** water leans the gift to 🍯; **sharing a harvest** with them leans it to 📖. One care per gift.
+- **How it plays:** a kept plant's Care box offers `💧 Water · 6 💧` or `🥕 Share a harvest`. Sharing gives them a
+  ready crop from the bed (one you'd otherwise sell, send to the Hive or turn into notes); it's composted at their roots.
+  Same +1½ portions either way; only the lean differs. Both use what's already in the game (water, a harvest). No
+  compost heap, no new currency.
+- **Feels:** "What does Pip need this time?" Saying no to water now has a reason (I'm sharing a harvest instead),
+  and the answer moves with what you're short of.
+- **Pros:** it's the B+ design's own three-care plan, started early with things that already exist (D29 compost can
+  take over later). It splits care's honey, which eases #32.
+- **Cons:** a new rule; KISS allows it because the sim showed numbers can't do it. In weeks 1–2 honey is nearly
+  always short (sim §2), so water still wins most early visits; the choice really opens from about week 2. "One per
+  gift" needs a line of teaching.
+- **Resembles:** feeding a pet in many games. **Different:** you're steering what a plant gives back, not filling
+  a hunger bar, and nothing declines.
+- **Size:** small to medium.
+
+### F3 (bold): care grows the plant, not the gift
+- **Identity:** watering makes them grow up sooner. That's the most garden-true thing water does, and it answers
+  KC's "does it grow?" literally.
+- **How it plays:** watering (`6 💧`, once per gift) takes `[6 h]` of design time off their stage to Grown and to
+  Rooted. There's no lean and no extra portions; the gift is personality only.
+- **Why "no" has a reason:** rooting sooner frees the plot but takes a cup in the Meadow. With the well's cups full,
+  a plant that roots sooner naps. And a player who likes them in the bed has no reason to rush them. The answer moves
+  with the Meadow's room and your plans, not with value.
+- **Pros:** it removes care's honey entirely (the cleanest fix for #32). Watering now *shows*: they're bigger
+  sooner. It scales, because later kinds have longer stages, so the same watering matters more.
+- **Cons:** it drops the only way to steer a gift (KC chose "+½ portion per petal" in round 12, and the lean since).
+  Rushing plants into a full Meadow could feel like a trap unless the Care box says `Meadow: 0 cups free`. The
+  stage numbers need a sim against the friend-vs-plot line.
+- **Size:** small (numbers on an existing timer, plus one rule).
+
+### Recommendation
+**Test 2 ships F1** (flat `6 💧 / +1½`); it needs no new rule. **After test 2, F2**, with F3 as the bold alternative
+for KC. F2 keeps "care steers the gift", which is the B+ design, and splits the honey. F3 is the better answer if KC
+felt in test 2 that the stages, not the gifts, are what make a kept plant feel alive. Either way, the long-term fix
+is a second thing to want, not a better number.
+
 ## Questions for KC
 1. **#45:** Awake (A), Sipping (B) or no word for the normal state (C)?
-2. **#46:** run C1 and C2 as listed? (C1 is my lean, and it bends nothing KC decided. C2 reopens round 12.)
+2. **#46 (after the sim):** flat `6 💧 / +1½` for test 2; after it, F2 (a second care: share a harvest → 📖) or
+   F3 (bold: care shortens their stages instead of growing the gift)?
 3. **#47:** P2, the split gift (KC's idea), over the PM's P1?
 
 ## Discussion

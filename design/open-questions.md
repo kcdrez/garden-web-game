@@ -962,6 +962,23 @@ batch (Next session); pots stay instant until #37 is decided.
   at 3 or holds fewer, or it's a dead knob in slice 1). Only Boxes' effect on the builder numbers rides on #38's
   next run, which waits on KC's #38 / D26 answer. Rejected: B2 alone (honest but invisible per flower); B3 (study from
   the Hive's panel) for this slice: a layout change, sent to the artist with #35's researcher chip instead.
+- **D78: a rooted plant is Awake, Napping or Resting (☀️ 😴 🌙) (KC, 2026-12-10; #45, #123).** Replaces
+  "drinking" everywhere a rooted plant's state shows (switch `☀️ Wake | 🌙 Rest`, rail `5 of 8 awake`, kind line,
+  state line, toasts). "Drink" keeps one meaning: the fruit's one-off drink. Words per the designer's Set A
+  ([proposal §1](proposals/2026-12-10-meadow-tweaks.md)); marks on dark discs per the artist's M1 (#121).
+- **D79: a seed take that doesn't fit the pouch splits the gift (KC, 2026-12-10; #47, #126).** The designer's P2:
+  each seed costs a third of the gift; the seeds that fit go to the pouch and the rest of the gift comes with them
+  (`Take 1 🎃 seed + 128 🪙`). Full pouch: `Pouch full`, disabled. **Rounding (KC asked to define it; Claude's
+  call, KC can override):** the gift share you keep rounds **up**, never below 1 (cozy: rounding never takes from
+  the player; the difference is at most one coin, honey or note). Rejected: P1 seeds only when all three fit
+  (turns wanting seeds into "plant two first"); P3 choose seeds before the gift ripens (reopens KC's step 6; watch
+  in test 2 whether a big sweep feels like stop-and-decide).
+- **D80: late research levels may cost coins (KC, 2026-12-10; #38, amends D26).** KC: "yes coins on research is
+  okay. want to find the right balance of costs though." D26's "coins are for physical things" no longer holds
+  for the late levels; honey stays the research currency. The prices (candidate R's builder-free sinks at k2:
+  trees 2,400–12,000 🪙, Soil 5 / Water 5 / Herbs 3 at 24,000 🪙) are `[PLACEHOLDER: until the balance run]`.
+  Next: a simulator run to find the costs, including the variant that leaves Soil 5 coin-free to avoid the
+  active player's week-1 research stall (+42%).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
