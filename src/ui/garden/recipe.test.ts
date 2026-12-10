@@ -24,8 +24,9 @@ describe('seed card (B)', () => {
     expect(r.again).toEqual({
       stickers: [{ kind: 'cost', icon: '💧', lead: '−5' }, { kind: 'get', icon: '🪙', text: '47' }],
       when: 'in 15m',
+      note: 'Plant once, pick again and again',
     });
-    expect(r.sentence).toMatch(/Regrow, after each pick: give it 5 water to get 47 coins in 15 minutes\./);
+    expect(r.sentence).toMatch(/ Plant once, pick again and again\. Regrow, after each pick: give it 5 water to get 47 coins in 15 minutes\./);
     expect(r.sentence).not.toMatch(/no extra cost/);
   });
 

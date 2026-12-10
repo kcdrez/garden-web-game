@@ -491,6 +491,8 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .ledger-row, .ledger-item { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
 .ledger-word { font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); white-space: nowrap; }
 .ledger-helps { font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
+/* A note across the card (#148 Regrow, #137 keep). */
+.ledger-note { grid-column: 1 / -1; margin-top: 2px; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
 /* A need line (D36): one per thing the seed is short of, under the rows. Not a button (no outline). */
 .ledger-need {
   grid-column: 1 / -1; display: flex; align-items: center; min-height: 34px; padding: var(--space-2) var(--space-4);

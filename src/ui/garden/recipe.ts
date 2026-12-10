@@ -24,8 +24,8 @@ export type RecipeRow = { stickers: Sticker[]; when: string };
 export type Recipe = {
   plant: { stickers: Sticker[] };
   get: RecipeRow;
-  /** A fruit's repick (S1): its drink → its pick, and when. */
-  again?: RecipeRow;
+  /** A fruit's repick (S1): its drink → its pick, and when, with the note under it that says what that means (#148). */
+  again?: RecipeRow & { note: string };
   helps?: { icon: string; text: string };
   /** One line per thing it's short of (D36): `Need 3 more 🪙`; a well too small links to it (#51); an herb with no empty pot (D49). */
   needs: LinkedText[];
@@ -34,6 +34,8 @@ export type Recipe = {
 };
 
 const MINUS = '−';
+/** Under a fruit's Regrow row (#148): the deal's shape, not its numbers. */
+const REGROW_NOTE = 'Plant once, pick again and again';
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** A duration in words, for screen readers: "10 seconds", "1 hour 30 minutes". */
@@ -115,17 +117,16 @@ function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
   return { stickers, when, words: `Get ${orList(gains)} ${whenWords}.${perk}` };
 }
 
-/** A fruit's repick (S1): `−5 💧 → 🪙 47 in 15m`, after each pick. No math: one drink, one pick. */
-function againPart(def: PlantDef): { row: RecipeRow; words: string } | undefined {
+/** A fruit's repick (S1): `−5 💧 → 🪙 47 in 15m`, after each pick, and what that means (#148). No math: one drink, one pick. */
+function againPart(def: PlantDef): { row: RecipeRow & { note: string }; words: string } | undefined {
   if (!def.drinkWater || !def.regrowMs) return undefined;
   const stickers: Sticker[] = [
     { kind: 'cost', icon: '💧', lead: `${MINUS}${def.drinkWater}` },
     { kind: 'get', icon: '🪙', text: `${def.sellPrice}` },
   ];
-  const words = ` Regrow, after each pick: give it ${def.drinkWater} water to get ${plural(def.sellPrice, 'coin')} in ${spokenDuration(def.regrowMs)}.`;
-  return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}` }, words };
+  const words = ` ${REGROW_NOTE}. Regrow, after each pick: give it ${def.drinkWater} water to get ${plural(def.sellPrice, 'coin')} in ${spokenDuration(def.regrowMs)}.`;
+  return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}`, note: REGROW_NOTE }, words };
 }
-
 /** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs an empty pot (D49). */
 export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: LineInfo): Recipe {
   const w = waterAt(s, now);

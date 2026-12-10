@@ -47,8 +47,11 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
   );
 }
 
-/** A fruit's "Regrow" row (S1, #113): `Regrow −5 💧 → 🪙 47 in 15m`. */
-const AgainRow = ({ row }: { row: RecipeRow }) => (
+/** A line across the card, under the rows (#148, #137). Screen readers hear it in the sentence. */
+const LedgerNote = ({ text }: { text: string }) => <span className="ledger-note" aria-hidden="true">{text}</span>;
+
+/** A fruit's "Regrow" row (S1, #113): `Regrow −5 💧 → 🪙 47 in 15m`, and its note `Plant once, pick again and again` (#148). */
+const AgainRow = ({ row }: { row: RecipeRow & { note: string } }) => (
   <>
     <span className="ledger-lab" aria-hidden="true">Regrow</span>
     <span className="ledger-row" aria-hidden="true">
@@ -60,5 +63,6 @@ const AgainRow = ({ row }: { row: RecipeRow }) => (
       ))}
       <span className="ledger-word">{row.when}</span>
     </span>
+    <LedgerNote text={row.note} />
   </>
 );
