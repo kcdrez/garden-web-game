@@ -244,6 +244,61 @@ opposite of the rails.
 **Pushback:** the hive trap (KC's priciest-seed play buying a strawberry with the hive money) is
 partly a rails and UX question for the PM, but S1's seed `[34]` takes away most of it for free.
 
+## Follow-up 2026-12-10: one tap to pick and drink (#127, D83)
+**KC:** "Watering berries requires an action now? why? That doesn't seem great for long berries. You can't just
+harvest and walk away." **The PM's call (D83):** the pick pours the drink in the same tap when the well has it.
+When it doesn't, the plant waits as today.
+
+**Does it keep D54's purpose? Yes, I confirm.** S1 exists for one reason: a pick must cost water, so spare plots
+can't fill with free fruit once the well is dry. One-tap keeps that intact. The water still leaves the well every
+berry, and with a short well nothing regrows. **Is it still a real cost when it's automatic? Yes.** A cost doesn't
+have to be a tap. The `−N 💧` shows on the ready tag, it comes out of the same well your crops need, and it's what
+makes a fruit plant "the pick when coins are tight, the wrong pick when water is". **That choice was always made at
+planting** (fruit or crop in this plot), never per berry. The sim's bots pour every time they can, so the second
+tap was a chore. I flagged it as one in S1 and should have pushed for one tap then.
+
+**Two edges, neither worth a "pick only" button:**
+- A pick can pour water you meant for a crop this visit. The tag shows the `−N 💧` first, and Undo takes it back.
+- Picking a fruit you're about to dig up wastes its drink. Dig up is in the ready details, so dig up instead of
+  picking. Undo covers a slip.
+
+**KC's walk-away worry is only half fixed.** With a full well, pick and go works. With a short well (common on day 1,
+and for long fruit picked at the end of a visit), the plant still waits for you to come back and tap. That hurts
+most on cherry, apple and lemon, whose 2–8 h regrows are meant to run while you're away.
+
+### W1. D83 as it stands (recommended)
+One tap when the well has the drink. Otherwise the plant waits, and its tap pours later. **Pros:** no new rule. It
+fixes the common case, and nothing is spent unseen. **Cons:** a short well still means a return tap. **Size:** small.
+
+### W2. A short pick books its drink
+When the well is short, the pick still happens, and the drink is **booked**: the next water to arrive goes to the
+plant first, and its next berry starts then. The tile shows `💧 next batch`, and tapping it cancels the booking.
+- **Pros:** true walk-away for long fruit. It's chosen at the pick (not the passive drain the PM rejected), and you
+  can see it.
+- **Cons:** it's still water taken from a batch you might have wanted for a crop when you come back, just
+  signposted. It's a new state and a new rule. Several booked plants need an order.
+- **Size:** small to medium.
+
+### W3 (the PM's bold idea): a season of drinks paid at planting
+Plant a fruit with its next `[N]` drinks paid up front (e.g. strawberry `[6 × 5 = 30 💧]` + seed). It fruits
+`[N]` times with no further water, then waits for a new season.
+- **Pros:** the fullest walk-away. One decision, made where the fruit-or-crop choice already lives.
+- **Cons:**
+  - The number is big to judge up front (30 💧 is most of a day-1 tank). That's KC's "no math" rule bent: is 30 now
+    worth 6 berries later?
+  - It changes fruit from "the plant that stays" to "a season".
+  - Digging up mid-season strands paid water: either a refund rule, or a loss that feels like a punishment.
+  - It brings back what S1 removed for the length of a season: a paid-up plant that fills the plot with no further
+    cost while your crops go dry.
+- **Resembles:** season passes for perennial crops. **Different:** not enough, honestly.
+- **Size:** medium.
+
+### Recommendation
+**W1, D83 as the PM wrote it.** It keeps D54's cost, removes the chore, and needs no new rule (KISS). **W2 is the
+fix if long fruit still feels tied to the screen** once cherry, apple and lemon are in play. They come with Soil
+3+, not test 2, so judge it then. **I wouldn't take W3:** it trades a small tap for a big up-front number and a
+dig-up problem.
+
 ## Discussion
 (KC's pushback and replies go here.)
 
