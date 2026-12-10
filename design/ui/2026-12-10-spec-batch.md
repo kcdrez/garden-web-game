@@ -186,6 +186,78 @@ which stays).
 **Suggested order:** build after the tutorial merges. #99 and #106 are small and independent; #94 then #101 (#101's
 details reuse the popover plumbing from D37's clear details).
 
+## Spot check (2026-12-10, artist)
+Build `eef9a01` (branch `worktree-agent-a53291edbe7d0db62`, rebased on main), own server on port 5217, seeded saves,
+clock frozen, reduced motion. Checked at 390×844 and at 1440×900 (plus 1280 and 800 for the header row). Also
+checked #56 ([polish batch](2026-12-11-polish-batch.md)) and two items already on main: #124 (rename Cancel) and
+#119 (📖 in the seed card's Get row). Scratch screenshots only; nothing kept in `mockups/`.
+
+**Matches the spec:**
+- **#94:** heights are exact at both sizes: can start 161px, short 231px (job box 328×58, dashed warning, coin
+  line), busy 217px (plain box 328×44, button `Builder busy · 12m`). The button is 328×52. The subline is
+  `−150 🪙 · 1h`, and 👷 appears on the button only. Make a pot reads `Herb pot` / `A home for an herb`,
+  161px tall. Spoken labels match.
+- **#101:** an empty pot opens details at 161px, with the ghost basil in the selected pot and the sub
+  `Next tap plants 🌿 basil`. A second tap plants it and closes the details. Growing is 326px; full is 340px with
+  the pause note. ✕ is 44×44 and every button is 52–53px. Labels and `aria-expanded` match. On desktop with the
+  Well panel open, a pot tap leaves the Well panel up, and the Seeds rail line says `🌿 Basil −40`, as D47 asks.
+- **#106:** every row is two lines, 66–67px tall, with the cost centred on the right and never wrapping
+  (`Need 129 more 🪙` included). The same holds at both sizes.
+- **#99:** 🥔 potato is a `packet short` exactly like 🌽 corn: full-colour sprite, dashed edge, coin line,
+  `aria-pressed`, label "Potato, 268 coins, need 191 more coins". It selects, its card shows `Need 191 more 🪙`, and
+  a plot tap gives the title-only callout. The `.teaser` look is gone.
+- **#56:** a fresh game shows the label row at 52px, and the tabs row is 52px too, so nothing below moves. At 390,
+  three kinds fit in one 52px row. Four wrap into a 98px card with a 16px radius, as specced.
+- **#124:** the desktop header row is the 236px input, then Save (100), then Cancel (70), 422px in all, with no
+  wrap at 1280 or 1440. At 800 the bar wraps the currencies under it, which is fine. The plant rename row at 390
+  puts the field on its own row with Save and Cancel under it on the right, all 48px. Good.
+
+**Must fix before merge:**
+1. **#56: the label has no space between 🥕 and "Veggies"** (it reads `🥕Veggies`). `.kind-label` is a flex
+   box, so the trailing space inside the emoji's `aria-hidden` span gets trimmed. The tabs show the space. Fix:
+   `.kind-label { gap: var(--space-2); }` and drop the space from the span. It's one line, and it's on the very
+   first screen every new player sees.
+
+**Follow-up (not blocking):**
+2. **Hover tips show after a tap on touch.** `[data-tip]:hover::after` has no hover-capable gate. After a tap,
+   the phone run showed the pot's `Empty pot` tip and the ＋ corner's `Make a pot here · −150 🪙` tip peeking out
+   beside the popover. On desktop, the `Empty pot` tip sits next to the popover titled `Empty pot`, so it says the
+   same thing twice. Fix: gate the tips with `@media (hover: hover) and (pointer: fine)`, and hide the tip on a tile
+   whose details are open (`[aria-expanded="true"]`). This was there before this batch, but #101 makes pot taps
+   common.
+3. **The `go-link` hit area is 42px, not 44.** This spec (§3) assumed a 22px line plus 2×10px padding, but the
+   line box is 20px. Use `button.go-link { padding-block: 11px; margin-block: -11px; }` everywhere: layout doesn't
+   move, and the What I can build rows stay 66px.
+4. **#56's "New" mark and fade-in. Decision: drop the fade-in, and keep "New" only for a tab that arrives unseen.**
+   When the tutorial ends, the gift switches straight to 🌸 Flowers, selected, with the 🌻 gift packet picked and its
+   card open. That's a strong enough arrival, so no "New" mark is needed there and no fade is needed (reduced motion
+   has nothing to undo). But in the same moment, 🍓 Fruits usually arrives too (the pumpkin sale lifts coins past the
+   strawberry's 34), and it gets no announcement. Put the existing `.new-mark` pill on a tab that arrives **while
+   not shown**, and clear it when the tab is first opened. Small. The PM should scope it with the reveal work, and it
+   isn't needed for this merge.
+5. **#56 label inset (optional).** The label's word sits at the box edge, 14px left of where the selected tab
+   puts it (18px on desktop), so "Veggies" shifts right when the tabs arrive. If KC notices, give the label the
+   tab's inset (`padding-inline: 14px`, 18px on desktop). Otherwise leave it.
+6. **#119 seed card Get row (on main).** At 390, a two-digit Generous line fits on one chip row
+   (`🪙 35 · Generous` `🍯 4` `📖 4`), and only `in 20s` wraps. A three-digit line (a rose's `🪙 173 · Generous`)
+   wraps 📖 to a second line that starts with `or`, which reads cleanly. On desktop the chips are 38px in a 359px
+   column, so even a sunflower line wraps 📖. That's fine too. The one flaw is that the row label `Get` (and
+   `Plant`, when the water chip wraps on a long mother's name) centres between the two lines. Align row labels to
+   the first line (`align-self: start`, plus the chip's top offset). Small; it's seed-card clarity B's polish.
+
+**The developer's calls:**
+- **Setting a waiting pot down doesn't select it (toast with Undo only):** agree. Setting it down finishes the
+  action. Opening a popover over the bed after it would be clutter, and Undo covers a mistake. The next tap on the
+  pot plants it (with an herb picked) or opens its details, so the tap counts don't change.
+- **Sell, Notes and Dig up close the pot's details:** agree. A ready plot's take does the same, the pot itself
+  shows the new state, and Dig up's toast has Undo.
+- **"The last herb planted" lasts for this visit only:** agree for now, since basil is the only herb. Revisit
+  when a second herb arrives.
+- **#56 "New" mark and fade-in:** see follow-up 4.
+
+**Tap counts (as built):** clear a plot 2. Pick a full herb 2 (pot, then Sell). Plant into an empty pot with
+another kind picked 2; with the herb picked 1. Move a pot 3. Next seed's cost and needs 1.
+
 ## Discussion
 - 2026-12-10, artist: written from the PM's leans on #40 and #41 and D48. No real fork for KC. For the PM: record
   the D46 wording change (item 1) and confirm the greyed-sprite pushback (item 4).

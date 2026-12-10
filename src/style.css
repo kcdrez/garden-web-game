@@ -546,7 +546,7 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .place-panel > .kinds { margin-bottom: var(--space-4); }
 /* One kind so far (#56): its name as plain words, the tabs row's height (44 + 2×2 padding + 2×2 border), so
    nothing below moves when the tabs arrive. Not a button: no outline, no background. */
-.kind-label { margin: 0; min-height: 52px; display: flex; align-items: center; font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: var(--color-text); }
+.kind-label { margin: 0; min-height: 52px; display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: var(--color-text); }
 /* Phone (#56): three kinds fit one row; a fourth wraps into a card, not a pill-shaped blob. */
 @media (max-width: 759px) {
   .kind { padding: 0 10px; }
@@ -850,7 +850,7 @@ button.req-link {
 button.req-link:hover:not(:disabled) { background: var(--color-primary-soft); background-clip: content-box; }
 button.req-link:active:not(:disabled) { transform: none; }
 /* A link in plain text (#51, D40): the same look; its hit area is 44px tall without pushing lines apart. */
-button.go-link { padding-block: 10px; margin-block: -10px; }
+button.go-link { padding-block: 11px; margin-block: -11px; }
 /* Where a link (or a requirement) took you glows once (#51): a place's title, a seed packet, a kind tab. */
 [data-glow] { animation: glow var(--dur-pulse) ease-out; }
 .place-panel h2[data-glow] { border-radius: var(--radius-md); }

@@ -192,6 +192,10 @@ lozenge. On phone: `.kind` horizontal padding 14px → **10px** (a raw value, li
 not a blob. Checked: three kinds fit one 52px row at 390px. With four (🌿 Herbs), it will wrap; that's
 fine with the 16px radius.
 
+**Built and checked 2026-12-10:** see the [spec batch spot check](2026-12-10-spec-batch.md#spot-check-2026-12-10-artist).
+Must fix: the missing space in `🥕 Veggies`. The new tab's "New" mark is narrowed to a tab that arrives while not
+shown, and the fade-in is dropped.
+
 ### #58 Random plant colours keep clear of the soil
 **The measure: CIEDE2000 ΔE ≥ 15 against `--color-soil` (#7A4E2E)**, the background every tinted plant
 body sits on (growing and ready tiles, friend tiles). Not a luminance contrast ratio: a deep red radish
