@@ -15,7 +15,7 @@ which part of What I can build isn't centred) and #54 (writing rules, artist).
   (`places.ts` overlap; the Meadow preset needs D78/D79). Exact changes in the feedback log's build list.
 - **Artist, after Meadow B's spec:** one-liners #128 (👷 at button height) and #133 (the short packet's bar on the
   bottom edge), then #54's rules and audit. **Game designer:** D83's quick confirm (with the artist on the 💧 words).
-- **For KC:** #53.
+- **For KC:** nothing open (#53 closed 2026-12-10).
 
 **Play test 1 is over (KC, 2026-12-10, D69):** "meadow is good. Needs some tweaking but worth continuing."
 The tutorial (D61–D66) is built (13620e7) and spot-checked with no must-fix (e0f0211); batch 12's #111–#114b
@@ -1445,7 +1445,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     moves down the radish line; simulator checks the veg reorder); Boxes' late prices beside #38's candidate R
     (with #38's next run; the hold check itself is in Run 1, D77). [Proposal §5](proposals/2026-12-10-d29-slice-1.md).
 
-53. **What I can build: which part isn't centred? (PM, 2026-12-10, KC feedback #129), KC.** KC: "Builder what can I
+53. **Closed (KC, 2026-12-10: "it looks fine now, close it"; fixed in 2ac0dab).** ~~What I can build: which part isn't centred?~~ (PM, 2026-12-10, KC feedback #129), KC.** KC: "Builder what can I
     build > plot still not visually centered. I brought this up many times now." Measured on a89a852: the plot
     row's text sits 15.5px below its hairline and 15px above the bottom edge, and the cost is centred to the pixel
     (Chromium and WebKit; 390, 1280, 1440; with and without Soil 2). **Ask KC:** is it (a) the cost sitting between

@@ -11,7 +11,7 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - **KC batch 14** (#127–#135, [feedback log](ui/2026-12-09-kc-feedback-l3.md)):
   - Easy wins, developer: #131 Seeds rail drops the price ([D84](open-questions.md)) · #134 busy builder chip glows its job ([D86](open-questions.md)) · after the D78/D79/D82 merge: #132 `Send flowers` ([D85](open-questions.md), same `places.ts`).
   - #130 Dev presets `Jump to` (five presets), developer, right after the D78/D79/D82 merge. Small-medium. [D87](open-questions.md)
-  - #129 What I can build "not centred": **KC first** ([#53](open-questions.md)), then artist + developer, closed with a screenshot KC sees ([D88](open-questions.md)).
+  - ~~#129 What I can build "not centred"~~: closed, KC 2026-12-10 ("it looks fine now"; fixed in 2ac0dab).
   - #127 A fruit's pick pours its drink: game designer confirms, artist words the 💧, then developer. [D83](open-questions.md)
   - Artist one-liners, after Meadow B's spec: #128 👷 at the build button's height · #133 coin-short packet bar on the bottom edge. Then developer.
   - #135 Capitalisation and punctuation rules + audit: artist ([#54](open-questions.md)); the fixes as one developer batch after the merge.
