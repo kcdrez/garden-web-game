@@ -32,7 +32,7 @@ import { letItStay, friendsUnlocked, collectGift } from '../../src/game/friends'
 import { fillPetal } from '../../src/game/petals';
 import { giftStatus } from '../../src/game/gifts';
 import { giveDrink } from '../../src/game/fruitDrink';
-import { startBoxes, boxesDoneAt } from '../../src/game/boxes';
+import { startBoxes, boxesDoneAt, boxesOpen } from '../../src/game/boxes';
 
 const MIN = 60_000, D = 24 * HOUR;
 const DAYS = Number(process.env.MC_DAYS ?? 45), NSEEDS = Number(process.env.MC_SEEDS ?? 12);
@@ -213,7 +213,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
     const lv = st.well.level + 1 + (ws.kind === 'upgrading' ? 1 : 0);
     if (lv < WELL_LEVELS.length) out.push({ sink: 'well', price: WELL_LEVELS[lv].cost, ok: !busy && ws.kind === 'idle' });
     if ((policy === 'cheapestAll' || policy === 'plotsFirst') && st.hive.unlocked && !st.hive.built && st.hive.buildStartedAt === null) out.push({ sink: 'hive', price: HIVE.cost, ok: !busy });
-    if (prices.boxes && st.hive.built && st.hive.boxes < BOXES_LEVELS.length && st.hive.boxesStartedAt === null) out.push({ sink: 'boxes', price: BOXES_LEVELS[st.hive.boxes].cost, ok: !busy });
+    if (prices.boxes && boxesOpen(st) && st.hive.boxes < BOXES_LEVELS.length && st.hive.boxesStartedAt === null) out.push({ sink: 'boxes', price: BOXES_LEVELS[st.hive.boxes].cost, ok: !busy });
     if (hasResearched(st, 'herbs1') && potsOwned(st) > 0 && nextCorner(st) !== null) out.push({ sink: 'pot', price: potPrice(potsOwned(st)), ok: !busy });
     const free = freePlots(st).length, w = waterAt(st, now).amount;
     for (const f of TREES) if (seedUnlocked(st, f) && !planted.has(f)) out.push({ sink: 'tree', id: f, price: PLANTS[f].seedPrice, ok: free > 0 && w >= PLANTS[f].waterCost });
