@@ -75,7 +75,7 @@ describe('clear plot tag (F2, #69)', () => {
 
 describe('locked land details (D41, #66)', () => {
   it('counts the plots the fenced land adds', () => {
-    expect(lockedLandSub()).toBe('6 more plots for your garden');
+    expect(lockedLandSub()).toBe('Adds 6 more plots to your garden');
   });
 
   it('reads its level without the emoji', () => {
