@@ -53,7 +53,12 @@ export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit
   /** well-options.ts: the bot also buys 📦 Boxes (built, D131) as one more builder job, cheapest-first like the rest. */
   boxes?: boolean;
   /** well-options.ts: research levels the bot studies before any other open level, in this order (default: cheapest first). */
-  studyFirst?: ResearchId[] }
+  studyFirst?: ResearchId[];
+  /** spread-c-levers.ts: 🍯 / 📖 cost of research levels (sim-only overrides; content.ts untouched). Coins go in `study`. */
+  research?: Partial<Record<ResearchId, { honey?: number; notes?: number }>>;
+  /** spread-c-levers.ts, "kinds first": the study goal is the first open level in this list (a new kind of play);
+   *  while it can't be started, spare 🍯 (beyond what that level needs) goes to the cheapest bee level. */
+  kindsFirst?: ResearchId[] }
 export const BASE: Prices = {
   plots: PLOT_UNLOCKS.map((p) => p.cost),
   well: WELL_LEVELS.map((w) => w.cost),
@@ -64,6 +69,7 @@ export const BASE: Prices = {
 };
 const WELL0 = WELL_LEVELS.map((w) => ({ ...w }));
 const PLOT_MS0 = PLOT_UNLOCKS.map((p) => p.buildMs), WELL_MS0 = WELL_LEVELS.map((w) => w.buildMs), CAP0 = WELL_LEVELS.map((w) => w.capacity);
+const RESEARCH0 = Object.fromEntries(Object.values(RESEARCH).map((r) => [r.id, { cost: r.cost, notes: r.notes }])) as Record<ResearchId, { cost: number; notes: number }>;
 const SEED0 = Object.fromEntries(PLANT_IDS.map((id) => [id, PLANTS[id].seedPrice])) as Record<PlantId, number>;
 const POT_MS = [5 * MIN, 15 * MIN, 30 * MIN]; // D52; 30 min for every later pot
 const clone = (p: Prices): Prices => ({ ...p, plots: [...p.plots], well: [...p.well], pots: [...p.pots], fruit: { ...p.fruit }, study: { ...p.study } });
@@ -112,6 +118,7 @@ function apply(p: Prices) {
     if (p.seedShare !== null && def.kind === 'veggie' && id !== 'radish') def.seedPrice = Math.max(1, Math.round(def.sellPrice * p.seedShare));
   }
   for (const f of TREES) PLANTS[f].seedPrice = p.fruit[f]!;
+  for (const r of Object.values(RESEARCH)) { r.cost = p.research?.[r.id]?.honey ?? RESEARCH0[r.id].cost; r.notes = p.research?.[r.id]?.notes ?? RESEARCH0[r.id].notes; }
   if (p.wellTable) WELL_LEVELS.splice(0, WELL_LEVELS.length, ...p.wellTable.map((w) => ({ ...w })));
 }
 
@@ -172,7 +179,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
   const coinCost = (id: ResearchId) => (!prices.study[id] ? 0 : prices.studyRamp ? prices.studyRamp[Math.min(coinStudies, prices.studyRamp.length - 1)] : prices.study[id]!);
   const goal = (st: GameState, now: number) => {
     const open = researchStatus(st, now).items.filter((i) => i.status === 'available').map((i) => RESEARCH[i.id]);
-    const first = prices.studyFirst?.map((id) => open.find((o) => o.id === id)).find(Boolean);
+    const first = (prices.kindsFirst ?? prices.studyFirst)?.map((id) => open.find((o) => o.id === id)).find(Boolean);
     if (first) return first;
     return open.sort((a, b) => a.cost + a.notes + coinCost(a.id) / 12 - (b.cost + b.notes + coinCost(b.id) / 12))[0] ?? null;
   };
@@ -285,7 +292,7 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
     }
     // 1. harvest: bees while honey is short for the next level, notes while notes are short, else sell (pots.ts bot)
     const g = goal(s, now);
-    const gn = researchStatus(s, now).items.filter((i) => i.status === 'available' && RESEARCH[i.id].notes > 0).map((i) => RESEARCH[i.id]).sort((a, b) => a.notes - b.notes)[0];
+    const gn = prices.kindsFirst && g && g.notes > 0 ? g : researchStatus(s, now).items.filter((i) => i.status === 'available' && RESEARCH[i.id].notes > 0).map((i) => RESEARCH[i.id]).sort((a, b) => a.notes - b.notes)[0];
     const honeyNeed = g ? g.cost - s.honey - queued(s) : 0, notesNeed = gn ? gn.notes - s.notes : 0;
     const pb = plotBuildStatus(s, now), ws = wellStatus(s, now);
     const nextBuild = Math.min(pb.kind === 'idle' && pb.next ? pb.next.cost : Infinity, ws.kind === 'idle' && ws.next ? ws.next.cost : Infinity);
@@ -319,6 +326,14 @@ export function play(prices: Prices, prof: Prof, policy: Policy, seed: number, o
     if (g && !s.research.current && !coinCost(g.id)) {
       const r = startResearch(s, g.id, now);
       if (r.ok) { s = r.state; spentH += g.cost; spentN += g.notes; run.study.push({ t: now, ms: g.durationMs }); return true; }
+    }
+    // 2b. kinds first: while the kind can't start, spare honey goes to the cheapest bee level
+    if (prices.kindsFirst && g && !s.research.current && almanacOpen(s) && (s.honey < g.cost || s.notes < g.notes || s.coins < coinCost(g.id))) {
+      const bee = researchStatus(s, now).items.filter((i) => i.status === 'available' && RESEARCH[i.id].knob).map((i) => RESEARCH[i.id]).sort((a, b) => a.cost - b.cost)[0];
+      if (bee && bee.cost <= s.honey - g.cost) {
+        const r = startResearch(s, bee.id, now);
+        if (r.ok) { s = r.state; spentH += bee.cost; run.study.push({ t: now, ms: bee.durationMs }); return true; }
+      }
     }
     // 3. basil into an empty pot
     for (let c = 0; c < CORNERS; c++) {
