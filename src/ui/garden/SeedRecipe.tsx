@@ -47,10 +47,10 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
   );
 }
 
-/** A fruit's "Again" row (S1): `−5 💧 → 🪙 47 in 15m`. [PLACEHOLDER: the label and the arrow, artist to check] */
+/** A fruit's "Regrow" row (S1, #113): `Regrow −5 💧 → 🪙 47 in 15m`. */
 const AgainRow = ({ row }: { row: RecipeRow }) => (
   <>
-    <span className="ledger-lab" aria-hidden="true">Again</span>
+    <span className="ledger-lab" aria-hidden="true">Regrow</span>
     <span className="ledger-row" aria-hidden="true">
       {row.stickers.map((st, i) => (
         <span key={st.icon} className="ledger-item">

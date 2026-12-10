@@ -98,7 +98,7 @@ function getPart(def: PlantDef, personality?: PersonalityId) {
     stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
     words += ` or ${def.honey} honey`;
   }
-  // Herbs pick again for no more water: say "free" (KC, 2026-12-10). A fruit's repick has its own "Again" row (S1).
+  // Herbs pick again for no more water: say "free" (KC, 2026-12-10). A fruit's repick has its own "Regrow" row (S1, #113).
   const free = def.regrowMs && !def.drinkWater;
   const when = `in ${formatDuration(growMs)}` + (free ? `, then ${everyText(def.regrowMs!)}, free` : '') + tag(p?.bonus.growTime);
   const whenWords = `in ${spokenDuration(growMs)}` + (free ? `, then every ${spokenDuration(def.regrowMs!)} at no extra cost` : '');
@@ -113,7 +113,7 @@ function againPart(def: PlantDef): { row: RecipeRow; words: string } | undefined
     { kind: 'cost', icon: '💧', lead: `${MINUS}${def.drinkWater}` },
     { kind: 'get', icon: '🪙', text: `${def.sellPrice}` },
   ];
-  const words = ` Again, after each pick: give it ${def.drinkWater} water to get ${plural(def.sellPrice, 'coin')} in ${spokenDuration(def.regrowMs)}.`;
+  const words = ` Regrow, after each pick: give it ${def.drinkWater} water to get ${plural(def.sellPrice, 'coin')} in ${spokenDuration(def.regrowMs)}.`;
   return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}` }, words };
 }
 
