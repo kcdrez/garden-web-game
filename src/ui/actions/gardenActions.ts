@@ -32,7 +32,7 @@ function harvestText(game: GameState, plot: number, use: HarvestUse): string {
 }
 
 export function gardenActions(ctx: ActionContext): GardenActions {
-  const { game, ui, apply, patchUi, explain } = ctx;
+  const { game, ui, apply, patchUi, nudge } = ctx;
   const nudgeShort = (at: Element, short: PlantShortfall) => nudgeShortfall(ctx, at, short);
   /** Plant one of her line's seeds; if the water isn't there yet, the plot (`at`) says why. */
   const plantLine = (plot: number, line: number, at: Element) => {
@@ -80,7 +80,8 @@ export function gardenActions(ctx: ActionContext): GardenActions {
       const run = (g: GameState, t: number) => afterOk(goToSeed(g, plot, t), (st) => markChoicesSeen(st, shown));
       if (apply(run, goneToSeedMessage(game.plots[plot]!.plant, child), atPlot(plot))) patchUi({ selected: null });
     },
-    explainHeldPlot: (at) => explain(at, { title: HELD_BY_TUTORIAL }),
+    // Blocked like any tap that can't act (D144 item 1): the nudge and its gate; no currency to pulse.
+    explainHeldPlot: (at) => nudge(at, { title: HELD_BY_TUTORIAL }),
     // No toast, as planting: the tile turns to growing. Closes its details (else the growing tile would open its own).
     giveDrink: (plot) => {
       if (apply((g, t) => giveDrink(g, plot, t), '')) patchUi({ selected: null });

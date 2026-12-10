@@ -2,7 +2,7 @@ import type { BPlusPace, PetalId, PlantId, PlantKind, ResearchId } from '../../g
 import type { HarvestUse } from '../../game/harvest';
 import type { GameState, Result } from '../../game/state';
 import type { CalloutInfo } from '../callout/useCallout';
-import type { Nudge } from '../callout/useNudge';
+import type { Block, Nudge } from '../callout/useNudge';
 import type { BuilderTarget } from '../common/builder';
 import type { LinkTarget } from '../common/links';
 import type { Resource } from '../header/labels';
@@ -28,6 +28,8 @@ export interface ActionContext {
   patchUi(p: Partial<UiState>): void;
   /** Answer a "not yet" tap right where it was (callout + the missing currency pulses). */
   nudge: Nudge;
+  /** The same answer on a control that already says why (no callout). */
+  block: Block;
   /** Say what a thing is, in a callout at it (not a failure: nothing shakes). */
   explain(target: Element, info: CalloutInfo): void;
   /** Pulse a currency in the top bar once (you're short of it). */
@@ -36,7 +38,18 @@ export interface ActionContext {
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
 export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
-  & VoiceActions & PairingActions;
+  & VoiceActions & PairingActions & BlockedActions;
+
+/**
+ * Why a control can't act now (audit item 1 B): `why` is a callout, for a reason the control doesn't show itself;
+ * `short` is the missing currency, which pulses. `{}`: blocked, and the control already says why.
+ */
+export type Blocked = { why?: CalloutInfo; short?: Resource };
+
+/** A tap on something that can't act now always answers the same way: the shake and ring, then the reason. */
+export interface BlockedActions {
+  blockedTap(at: Element, blocked: Blocked): void;
+}
 
 export interface GardenActions {
   /** Pick a seed, even one you can't get yet (D36: its seed card says what's short). */
@@ -53,7 +66,7 @@ export interface GardenActions {
   giveDrink(plot: number): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
-  /** A tap on a plot the tutorial holds (D64): its gate, in a callout at `at`. */
+  /** A tap on a plot the tutorial holds (D64): the nudge, and its gate in a callout at `at`. */
   explainHeldPlot(at: Element): void;
 }
 

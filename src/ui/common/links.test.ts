@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../../game/state';
 import { T0 } from '../../game/testing';
-import { hiveNoteText } from '../panels/labels';
-import { canLink, linkWords, plainText } from './links';
+import { canLink, linkWords } from './links';
 
 describe('links in plain text (D40)', () => {
   const fresh = newGame(T0);
@@ -22,12 +21,5 @@ describe('links in plain text (D40)', () => {
   it('a seed links only once it is in the tray', () => {
     expect(canLink(fresh, { to: 'seed', plant: 'giantPumpkin' })).toBe(false);
     expect(canLink(withFlowers, { to: 'seed', plant: 'sunflower' })).toBe(true);
-  });
-
-  it('the Hive note links "flowers" when it can, and reads the same either way (#64)', () => {
-    expect(hiveNoteText(fresh, 600_000).link).toBeUndefined();
-    expect(hiveNoteText(withFlowers, 600_000).link).toEqual({ to: 'kind', kind: 'flower' });
-    expect(plainText(hiveNoteText(fresh, 600_000))).toBe('Bees turn flowers into 🍯 Honey · 10m');
-    expect(plainText(hiveNoteText(withFlowers, 600_000))).toBe('Bees turn flowers into 🍯 Honey · 10m');
   });
 });

@@ -93,10 +93,11 @@ export const shownPlace = (places: PlaceInfo[], chosen: Place): PlaceInfo => pla
 /**
  * A locked place's lock line (#62): only its own gate, the same words from the first minute until it
  * opens; the chain lives in the link (one hop, #33). The Almanac points at the Hive; the Hive at the
- * flower whose bloom opens it (its seed in the tray once it's there, D40, D65); the Meadow says what it is and what opens it, no link (D68).
+ * flower whose bloom opens it (its seed in the tray once it's there, D40, D65); the Meadow what opens it, no link (D68,
+ * D140: the condition first; what it's for is its about line).
  */
 export function lockedPlaceHint(place: Place, s: GameState): LinkedText {
-  if (place === 'mothers') return { before: "A home for plants you keep, once they're ready to move." };
+  if (place === 'mothers') return { before: 'Opens when a plant you keep is ready to move.' };
   if (place === 'research') return withPlaceLink('Opens when your ', 'bees', ' is built.');
   return linkIfThere(s, 'Opens when your first ', { to: 'seed', plant: HIVE.opensWithBloom, lower: true }, ' blooms.');
 }

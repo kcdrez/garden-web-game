@@ -21,15 +21,13 @@ export function ClearTile({ s, now, ui, actions, index, t, cost, buildMs }: Clea
     <button className={`plot locked clear${short ? ' short' : ''}${open ? ' selected' : ''}${t}`} data-action="clear-details" data-plot={index}
       aria-label={clearTileLabel(cost, busy)}>
       <span className="plot-icon rock" aria-hidden="true">🪨</span>
-      <span className={`tag${short ? ' warn dash' : ''}`} aria-hidden="true">
-        <span className="tag-long"><IconText text={tag.long} /></span><span className="tag-short"><IconText text={tag.short} /></span>
-      </span>
+      <span className={`tag${short ? ' warn dash' : ''}`} aria-hidden="true"><IconText text={tag} /></span>
     </button>
   );
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('plot', index, o, short)} trigger={tile}>
       <BuildDetails s={s} now={now} head={ROCKY_PLOT} action="unlock-plot" verb="Clear plot" plot={index} cost={cost} buildMs={buildMs}
-        onBuild={() => actions.unlockPlot(index)} />
+        onBuild={() => actions.unlockPlot(index)} onBlocked={actions.blockedTap} />
     </DetailsPopover>
   );
 }

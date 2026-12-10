@@ -7,7 +7,9 @@ import {
 import { hiveMsAt, richCombHoney } from '../../game/hive';
 import { hasResearched, knobLevel, type ResearchItemStatus, type ResearchView } from '../../game/research';
 import type { GameState } from '../../game/state';
-import { linkIfThere, withPlaceLink, type LinkedText } from '../common/links';
+import type { Blocked } from '../actions/types';
+import { withPlaceLink, type LinkedText } from '../common/links';
+import { researcherWords } from '../header/researcherLabels';
 import { formatDuration } from '../format';
 
 /** A chapter's levels: how many are learned, what they unlocked, and the next one (if any). */
@@ -101,9 +103,20 @@ export const researchCost = (def: ResearchDef): string => `${def.cost} 🍯${def
 /** You have the honey and notes this level costs. */
 const canAfford = (s: GameState, def: ResearchDef): boolean => s.honey >= def.cost && s.notes >= def.notes;
 
-/** You can start this level: it's open, nothing is `studying`, and you have the honey and notes. */
-export function canStudy(s: GameState, def: ResearchDef, status: ResearchItemStatus, studying: boolean): boolean {
-  return status === 'available' && !studying && canAfford(s, def);
+/**
+ * Why this level can't start (audit item 1 B), or null when it can. Locked: the row's `Needs` line says why. Something
+ * else is being studied: a callout says what and for how long (the researcher chip's words). Short: the currency pulses,
+ * and the button says how much more.
+ */
+export function studyBlocked(s: GameState, def: ResearchDef, status: ResearchItemStatus, current: ResearchView['current']): Blocked | null {
+  if (status !== 'available') return {};
+  if (current) {
+    const words = researcherWords(current);
+    return { why: { title: words.title, sub: words.sub } };
+  }
+  if (s.honey < def.cost) return { short: 'honey' };
+  if (s.notes < def.notes) return { short: 'notes' };
+  return null;
 }
 
 /**
@@ -128,14 +141,6 @@ export function honeyHint(s: GameState, research: ResearchView): LinkedText | nu
   if (!open.length || open.some((def) => canAfford(s, def))) return null;
   return withPlaceLink('Chapters cost 🍯 Honey from the ', 'bees', '.');
 }
-
-/** The Hive before it's built: `Bees turn [flowers] into 🍯 Honey · 10m`, "flowers" linking the Flowers seeds once there are some (D40, #64). */
-export const hiveNoteText = (s: GameState, buildMs: number): LinkedText =>
-  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ` into 🍯 Honey · ${formatDuration(buildMs)}`);
-
-/** The built Hive's line under its slots (#107): `Bees turn [flowers] into 🍯 Honey: when you harvest one, choose Hive.` */
-export const hiveBuiltText = (s: GameState): LinkedText =>
-  linkIfThere(s, 'Bees turn ', { to: 'kind', kind: 'flower' }, ' into 🍯 Honey: when you harvest one, choose Hive.');
 
 /** What screen readers hear when the first bloom opens the Hive (D65): `A bee found your sunflower. The Hive can be built now.` */
 export const HIVE_OPEN_NEWS = `A bee found your ${PLANTS[HIVE.opensWithBloom].name.toLowerCase()}. The Hive can be built now.`;

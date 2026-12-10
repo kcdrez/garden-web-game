@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WellMothers } from '../../game/wellMothers';
 import { plainText } from '../common/links';
-import { careEffectText, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterButtonWords, WATERING_INFO } from './labels';
+import { careEffectText, giftSizeText, graduateSubline, nextStageRow, nextStepText, waterBlocked, waterButtonWords, WATERING_INFO } from './labels';
 
 describe('the Care box (P2, D50)', () => {
   it('says what watering does, before and after', () => {
@@ -16,6 +16,12 @@ describe('the Care box (P2, D50)', () => {
   it('a blocked button says why, in words', () => {
     expect(waterButtonWords('Pip', 'Need 6 💧')).toEqual({ text: 'Need 6 💧', label: 'Water Pip: need 6 Water' });
     expect(waterButtonWords('Pip', 'Collect their gift first').label).toBe('Water Pip: collect their gift first');
+  });
+
+  it('a blocked Water button pulses the water only when water is what it lacks (audit item 1 B)', () => {
+    expect(waterBlocked(null)).toBeNull();
+    expect(waterBlocked('Need 6 💧')).toEqual({ short: 'water' });
+    expect(waterBlocked('Collect their gift first')).toEqual({});
   });
 
   it('More info never shows "pay 2, get 1"', () => {

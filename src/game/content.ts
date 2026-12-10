@@ -457,7 +457,8 @@ export const RESEARCH: Record<ResearchId, ResearchDef> = {
   // Soil 1 and Water 1 take an hour, so notes and friends (which open with them) land a check-in
   // after the hive, not in the same sitting (R16 TA2-L1, KC 2026-12-10) [PLACEHOLDER: test 1].
   soil1: level('soil', 1, '🌽 Corn', { durationMs: HOUR }),
-  soil2: level('soil', 2, `🌱 Bigger garden: plots 7–12`),
+  // Soil 2 costs less than the first bee levels (KC, 2026-12-10: was 15 🍯 + 20 📖); its time is the table's.
+  soil2: { ...level('soil', 2, `🌱 Bigger garden: plots 7–12`), cost: 5, notes: 4 },
   soil3: level('soil', 3, '🫐 Blueberry bushes'),
   soil4: level('soil', 4, '🍇 Grapevines', { also: ['water2'] }),
   soil5: level('soil', 5, '🍒 Cherry and 🍎 apple trees'),

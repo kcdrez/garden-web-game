@@ -14,10 +14,10 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     });
   });
 
-  it('a picked seedling (test 2): both parents and 🌱', () => {
+  it('a picked seedling (test 2): 🌱 first, then its name, both parents', () => {
     const s = { ...withMothers(2, (i) => ({ name: ['Pip', 'Moss'][i] })), seedlings: [{ plant: 'hybrid' as const, colour: { hue: 9, saturation: 75, brightness: 73 }, personality: 'eager' as const, parents: [0, 1] as [number, number] }] };
     expect(seedsPick(s, { selectedSeed: 'radish', picked: { from: 'seedling', index: 0 } }, T0)).toEqual({
-      plant: "Pip and Moss's 🌱", detail: '', words: "Picked: Pip and Moss's seedling.",
+      plant: '🌱 Pip × Moss', detail: '', words: "Picked: Pip and Moss's seedling.",
     });
   });
 
@@ -26,18 +26,18 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     expect(seedsPick(s, { selectedSeed: 'radish', picked: { from: 'line', index: 0 } }, T0).plant).toBe('🫜 Radish');
   });
 
-  it('a well too small comes before coins', () => {
+  it('a well too small comes before coins, said only to screen readers (D144: the rail shows the pick alone)', () => {
     if (!tooBig) return;
     const s = { ...newGame(T0), coins: 0 };
     const pick = pickSeed(s, tooBig.id);
     expect(pick.plant).toBe(`${tooBig.emoji} ${tooBig.name}`);
-    expect(pick.detail).toBe('Well too small');
+    expect(pick.detail).toBe('');
     expect(pick.words).toBe(`Picked: ${tooBig.name}; your Well is too small.`);
   });
 
-  it('not owned and short on coins: the missing amount, as on the seed card', () => {
+  it('not owned and short on coins: the name alone (D143); the sentence says the missing amount', () => {
     const s = { ...newGame(T0), coins: PLANTS.pumpkin.seedPrice - 3 };
-    expect(pickSeed(s, 'pumpkin')).toEqual({ plant: '🎃 Pumpkin', detail: 'Need 3 🪙', words: 'Picked: Pumpkin, need 3 more Coins.' });
+    expect(pickSeed(s, 'pumpkin')).toEqual({ plant: '🎃 Pumpkin', detail: '', words: 'Picked: Pumpkin, need 3 more Coins.' });
   });
 
   it('an herb with no empty pot needs one', () => {

@@ -58,9 +58,8 @@ export const whoRestsText = (awake: number, name: string): string =>
 export const cancelWakeText = (name: string, state: MotherState): string =>
   `${name} goes on ${state === 'napping' ? 'napping' : 'resting'}`;
 
-/** Under the cups in the Meadow place (W1; artist's wording call). [PLACEHOLDER: words, game designer] */
-export const mothersNoteText = (w: WellMothers): string =>
-  `Awake plants use ${w.upkeepAll} 💧/hr in all. Tap one for their gift or to rest them.`;
+/** Under the cups in the Meadow place (W1): the status alone; what the Meadow is for is its about line (D139). */
+export const mothersNoteText = (w: WellMothers): string => `Awake plants use ${w.upkeepAll} 💧/hr in all.`;
 
 /** The well's More info (W1): `Everyone awake in the Meadow: 4 💧/hr each. Napping and resting cost nothing.` */
 export const upkeepEachText = (w: WellMothers): string =>

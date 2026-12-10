@@ -22,7 +22,7 @@ export const makePotSpot = (cost: number): SpotWords => ({
 });
 
 /** A ＋ corner's build details head (#94): the thing, not the verb; the builder's row says the same (D60). */
-export const HERB_POT = { face: '🪴', title: 'Herb pot', sub: 'A home for an herb' };
+export const HERB_POT = { face: '🪴', title: 'Herb pot', sub: 'Helps the plots around it' };
 
 /** A pot being made, on hover (desktop): `Making a pot · 4m left`. */
 export const potMakingTip = (remainingMs: number): string => `Making a pot · ${formatDuration(remainingMs)} left`;

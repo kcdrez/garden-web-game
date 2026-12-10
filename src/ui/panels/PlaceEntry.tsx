@@ -22,10 +22,14 @@ const PlaceSeedling = () => (
   </span>
 );
 
-/** The Seeds entry's status (D47): the plant, then the detail (if any, D84) that never breaks inside itself; read as one sentence, not live. */
+/**
+ * The Seeds entry's status (D47): the pick on one line (cut off with `…` if it must, D144), then `Need a 🪴 pot` on its
+ * own line when that's the detail; read as one sentence, not live.
+ */
 const PickStatus = ({ pick }: { pick: SeedsPick }) => (
   <span className="place-status">
-    <span aria-hidden="true"><IconText text={pick.plant} />{pick.detail && <> <span className="pick-detail">{pick.detail}</span></>}</span>
+    <span aria-hidden="true"><span className="pick-plant"><IconText text={pick.plant} /></span>
+      {pick.detail && <span className="pick-detail"><IconText text={pick.detail} /></span>}</span>
     <span className="sr-only">{pick.words}</span>
   </span>
 );

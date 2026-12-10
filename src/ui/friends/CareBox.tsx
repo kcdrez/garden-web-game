@@ -2,8 +2,9 @@ import type { Friend } from '../../game/friends';
 import { fillPetalBlock, petalFilled, wateringNew, wateringOpen } from '../../game/petals';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
+import { BlockedButton } from '../common/BlockedButton';
 import { DetailsBox } from '../details/DetailsBox';
-import { careEffectText, waterButtonWords } from './labels';
+import { careEffectText, waterBlocked, waterButtonWords } from './labels';
 
 type CareBoxProps = { s: GameState; now: number; actions: Actions; index: number; friend: Friend };
 
@@ -20,19 +21,22 @@ export function CareBox({ s, now, actions, index, friend }: CareBoxProps) {
         <span>💧 Water {friend.name}</span>
         {watered
           ? <span className="petal-filled" data-role="petal" data-petal="water">✓ Watered</span>
-          : <WaterButton name={friend.name} blocked={fillPetalBlock(s, index, 'water', now)} onWater={() => actions.fillPetal(index, 'water')} index={index} />}
+          : <WaterButton name={friend.name} blocked={fillPetalBlock(s, index, 'water', now)} actions={actions} index={index} />}
       </div>
       <span className="muted">{careEffectText(watered)}</span>
     </DetailsBox>
   );
 }
 
-/** `Water · 6 💧`, or disabled with why (`Need 6 💧`); read as a sentence with their name. */
-function WaterButton({ name, blocked, onWater, index }: { name: string; blocked: string | null; onWater(): void; index: number }) {
+type WaterButtonProps = { name: string; blocked: string | null; actions: Actions; index: number };
+
+/** `Water · 6 💧`, or blocked with why (`Need 6 💧`); read as a sentence with their name. */
+function WaterButton({ name, blocked, actions, index }: WaterButtonProps) {
   const words = waterButtonWords(name, blocked);
   return (
-    <button data-action="fill-petal" data-petal="water" data-plot={index} disabled={!!blocked} aria-label={words.label} onClick={onWater}>
+    <BlockedButton data-action="fill-petal" data-petal="water" data-plot={index} blocked={waterBlocked(blocked)} onBlocked={actions.blockedTap}
+      aria-label={words.label} onClick={() => actions.fillPetal(index, 'water')}>
       {words.text}
-    </button>
+    </BlockedButton>
   );
 }

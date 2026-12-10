@@ -20,7 +20,8 @@ export function MakePotCorner({ s, now, ui, actions, corner }: ViewProps & { cor
   );
   return (
     <DetailsPopover open={open} onOpenChange={(o) => actions.showBuildDetails('corner', corner, o, s.coins < cost)} trigger={spot}>
-      <BuildDetails s={s} now={now} head={HERB_POT} action="build-pot" verb="Make pot" cost={cost} buildMs={buildMs} onBuild={() => actions.buildPot(corner)} />
+      <BuildDetails s={s} now={now} head={HERB_POT} action="build-pot" verb="Make pot" cost={cost} buildMs={buildMs}
+        onBuild={() => actions.buildPot(corner)} onBlocked={actions.blockedTap} />
     </DetailsPopover>
   );
 }

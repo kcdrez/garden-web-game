@@ -4,6 +4,7 @@ import { takesAfter } from '../../game/hatch';
 import { seedlingTrayFull } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
+import { BlockedButton } from '../common/BlockedButton';
 import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
 import { PlantFace } from '../PlantFace';
@@ -43,15 +44,16 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
           <FamilyRow sides={familySides(s, seedling.parents)} child={child} near={near} />
           {near && <p className="family-says" data-role="takes-after">{takesAfterText(near, nameOf)}</p>}
         </div>
-        {!closed && <TakeButton full={seedlingTrayFull(s)} onTake={actions.takeSeedling} />}
+        {!closed && <TakeButton full={seedlingTrayFull(s)} actions={actions} />}
       </div>
     </>
   );
 }
 
-/** `Take the seedling`, or disabled `Your seeds are full` · `Plant one to make room`. */
-const TakeButton = ({ full, onTake }: { full: boolean; onTake(): void }) => (
-  <button className="primary wide" data-action="take-seedling" disabled={full} onClick={onTake}>
+/** `Take the seedling`, or blocked `Your seeds are full` · `Plant one to make room`. */
+const TakeButton = ({ full, actions }: { full: boolean; actions: Actions }) => (
+  <BlockedButton className="primary wide" data-action="take-seedling" blocked={full ? {} : null} onBlocked={actions.blockedTap}
+    onClick={actions.takeSeedling}>
     {full ? <>{SEEDS_FULL}<small>{SEEDS_FULL_HINT}</small></> : TAKE_SEEDLING}
-  </button>
+  </BlockedButton>
 );

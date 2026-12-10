@@ -2,14 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
 import {
   clearTagText, clearTileLabel, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, drinkTagText, emptyPlotLabel,
-  emptyTagText, HELD_PLOT_LABEL, HELD_PLOT_TAG, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitForHiveText,
+  emptyTagText, HELD_PLOT_LABEL, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitForHiveText,
   waitingPlotLabel,
 } from './labels';
 import { plainText } from '../common/links';
 
 describe('the tutorial in the garden (D64, D65)', () => {
-  it('a held plot says its own gate: `after 🎃`', () => {
-    expect(HELD_PLOT_TAG).toBe('After 🎃');
+  it('a held plot has no tag (D144); screen readers hear its gate', () => {
     expect(HELD_PLOT_LABEL).toBe('Plot, opens when your first pumpkin comes in');
   });
 
@@ -41,29 +40,28 @@ describe('a fruit waiting for its drink (S1)', () => {
   });
 });
 
-describe('empty plot tag (#43)', () => {
-  it('says "Plant" (the ghost shows which); screen readers hear the name', () => {
-    expect(emptyTagText(PLANTS.radish, null)).toBe('Plant');
+describe('empty plot tag (#43, D144: a pill holds a number and nothing else)', () => {
+  it('has no tag (the ghost says "plant here"); screen readers hear the name', () => {
+    expect(emptyTagText(null)).toBeNull();
     expect(emptyPlotLabel(PLANTS.radish, null)).toBe('Plant radish');
   });
 
-  it("adds chives' water", () => {
-    expect(emptyTagText(PLANTS.carrot, 3)).toBe('Plant · 3 💧');
+  it("beside chives, the water it costs there, minus first", () => {
+    expect(emptyTagText(3)).toBe('−3 💧');
     expect(emptyPlotLabel(PLANTS.carrot, 3)).toBe('Plant carrot, 3 Water');
   });
 
-  it('says nothing for an herb (herbs go in pots)', () => {
-    expect(emptyTagText(PLANTS.basil, null)).toBe('');
+  it('herbs go in pots, so no label', () => {
     expect(emptyPlotLabel(PLANTS.basil, null)).toBeUndefined();
   });
 });
 
-describe('clear plot tag (F2, #69)', () => {
-  it('has words and a cost form, never a 🔨', () => {
-    expect(clearTagText(40)).toEqual({ long: 'Clear · −40 🪙', short: '−40 🪙' });
+describe('clear plot tag (F2, D144 item 3)', () => {
+  it('is the cost alone at every width, minus first, never a 🔨 or a verb', () => {
+    expect(clearTagText(40)).toBe('−40 🪙');
   });
 
-  it('every cost fits the 126px switch: at most 4 digits (a 5-digit cost moves the number)', () => {
+  it('every cost fits a 360 tile with the tight padding: at most 4 digits', () => {
     expect(Math.max(...PLOT_UNLOCKS.map((u) => u.cost))).toBeLessThan(10_000);
   });
 

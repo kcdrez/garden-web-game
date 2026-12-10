@@ -49,8 +49,8 @@ describe('the Meadow from the start (D56)', () => {
 describe('lock lines (#62): one per place, its own gate, from the start', () => {
   const fresh = newGame(T0);
 
-  it('the Meadow says what it is and what opens it, no link (D68)', () => {
-    expect(lockedPlaceHint('mothers', fresh)).toEqual({ before: "A home for plants you keep, once they're ready to move." });
+  it('the Meadow says what opens it first, no link (D68, D140)', () => {
+    expect(lockedPlaceHint('mothers', fresh)).toEqual({ before: 'Opens when a plant you keep is ready to move.' });
   });
 
   it('the Almanac points at the Hive, before and after the Hive opens', () => {

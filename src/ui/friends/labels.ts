@@ -5,6 +5,7 @@ import type { Friend, FriendStage } from '../../game/friends';
 import type { Plot } from '../../game/growth';
 import type { GameState } from '../../game/state';
 import type { WellMothers } from '../../game/wellMothers';
+import type { Blocked } from '../actions/types';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import { CURRENCY_EMOJI, formatHalves } from '../format';
 import { awakeCountText } from '../mothers/stateWords';
@@ -50,6 +51,10 @@ export function waterButtonWords(name: string, blocked: string | null): { text: 
   const reason = blocked.replace('💧', 'Water');
   return { text: blocked, label: `Water ${name}: ${reason[0].toLowerCase()}${reason.slice(1)}` };
 }
+
+/** Why Water can't be tapped (audit item 1 B): short of water pulses it; any other reason (the button says it) doesn't. */
+export const waterBlocked = (blocked: string | null): Blocked | null =>
+  blocked === null ? null : blocked === `Need ${PETALS.water.waterCost} 💧` ? { short: 'water' } : {};
 
 /** More info's watering line (D50; never "pay 2, get 1"). */
 export const WATERING_INFO = `Watering: +${formatHalves(PETALS.water.portions)} portions to the gift, and better odds of ${CURRENCY_EMOJI[PETALS.water.tilts]}.`;

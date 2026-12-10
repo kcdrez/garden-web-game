@@ -16,6 +16,7 @@ import { builderActions } from './actions/builderActions';
 import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
 import { pairingActions } from './actions/pairingActions';
+import { blockedActions } from './actions/blockedActions';
 import { startingUi, type UiState } from './uiState';
 import { DESKTOP, isDesktop, useMediaQuery } from './common/useMediaQuery';
 import { startPlace } from './panels/seedsPlace';
@@ -55,12 +56,12 @@ export function App() {
   useLearnedToast(game, s, say);
 
   const ctx: ActionContext = {
-    game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, explain: nudge.explain, pulse: nudge.pulseResource,
+    game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, block: nudge.block, explain: nudge.explain, pulse: nudge.pulseResource,
   };
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
     ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
-    ...voiceActions(ctx), ...pairingActions(ctx),
+    ...voiceActions(ctx), ...pairingActions(ctx), ...blockedActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {

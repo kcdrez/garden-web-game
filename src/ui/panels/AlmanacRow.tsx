@@ -37,7 +37,7 @@ export function AlmanacRow({ s, view, research, actions, glow }: AlmanacRowProps
       </span>
       {status === 'researching'
         ? <span className="muted">Studying</span>
-        : <StudyButton s={s} id={view.next} status={status} studying={!!research.current} actions={actions} />}
+        : <StudyButton s={s} id={view.next} status={status} current={research.current} actions={actions} />}
     </Row>
   );
 }

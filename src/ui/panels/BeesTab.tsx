@@ -1,15 +1,13 @@
 import { hiveStatus, type HiveStatus } from '../../game/hive';
 import type { GameState } from '../../game/state';
-import { LinkedLine } from '../common/LinkedLine';
 import { Row } from '../common/Row';
 import { Upgrading } from '../common/Upgrading';
 import type { ViewProps } from '../viewProps';
 import { BoxesRow } from './BoxesRow';
 import { HiveBuildRow } from './HiveBuildRow';
 import { HiveSlot } from './HiveSlot';
-import { hiveBuiltText } from './labels';
 
-/** The beehive: build it, watch it being built, then its slots and its 📦 Boxes. */
+/** The beehive: build it, watch it being built, then its slots and its 📦 Boxes (its #107 line is the about line, D139). */
 export function BeesTab({ s, now, actions }: ViewProps) {
   const hive = hiveStatus(s, now);
   switch (hive.kind) {
@@ -24,7 +22,6 @@ export function BeesTab({ s, now, actions }: ViewProps) {
         <>
           <Hive s={s} hive={hive} />
           <BoxesRow s={s} now={now} actions={actions} />
-          <p className="muted hive-note"><LinkedLine text={hiveBuiltText(s)} actions={actions} /></p>
         </>
       );
   }

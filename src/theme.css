@@ -140,6 +140,10 @@
   --icon-waiting-filter: grayscale(1);              /* #176: a mark still on its way (the ripening 🎁's glyph, the unwatered petal); colour means ready */
   /* #165 / #60 (KC: Q2): the keep mark, a small drawn heart inside a packet's top-left corner (every size, like the packet) */
   --keep-heart-small: 14px;
+  /* Tile pills and ghosts (D144): a tag's inline padding on a narrow tile, so `−1800 🪙` fits 65px at 360 (usual: 10px);
+     an empty plot's and pot's ghost sprite, which says "plant here" alone now that the `Plant` pill is gone. */
+  --tag-pad-tight: 6px;
+  --ghost-opacity: .55;
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;

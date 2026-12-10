@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { RESEARCH, type ResearchId } from '../../game/content';
+import { RESEARCH, RESEARCH_IDS, type ResearchId } from '../../game/content';
 import { researchStatus } from '../../game/research';
 import { newGame, type GameState } from '../../game/state';
 import { T0, withKnob } from '../../game/testing';
 import { plainText } from '../common/links';
-import { almanacLines, canStudy, groupHeadingAt, hiveBuiltText, honeyHint, lineView, nextLevelText, studyShortWords } from './labels';
+import { almanacLines, groupHeadingAt, honeyHint, lineView, nextLevelText, studyBlocked, studyShortWords } from './labels';
 
 const fresh = newGame(T0);
 const withPurse = (honey: number, notes: number): GameState => ({ ...fresh, honey, notes });
@@ -61,16 +61,6 @@ describe('the Almanac’s honey line (D58)', () => {
   });
 });
 
-describe('the built Hive’s line (#107)', () => {
-  it('says what bees do and how to give them flowers, linking the flowers once seen', () => {
-    expect(plainText(hiveBuiltText(fresh))).toBe('Bees turn flowers into 🍯 Honey: when you harvest one, choose Hive.');
-    expect(hiveBuiltText(fresh).link).toBeUndefined();
-    const seen = { ...fresh, seedsSeen: [...fresh.seedsSeen, 'sunflower' as const] };
-    expect(hiveBuiltText(seen).link).toEqual({ to: 'kind', kind: 'flower' });
-    expect(plainText(hiveBuiltText(seen))).toBe('Bees turn flowers into 🍯 Honey: when you harvest one, choose Hive.');
-  });
-});
-
 describe('the Almanac’s two 🐝 Bees rows (D131)', () => {
   const knob = (s: GameState, k: 'busyWings' | 'richComb') => lineView(s, { kind: 'knob', knob: k });
 
@@ -102,10 +92,17 @@ describe('the Almanac’s two 🐝 Bees rows (D131)', () => {
     expect(knob(withKnob(fresh, 'richComb', 14), 'richComb')).toMatchObject({ level: 14, next: undefined, doneText: 'All learned' });
   });
 
-  it('a knob row’s study button is off while anything is being studied, and when short', () => {
+  it('a knob row’s study button is blocked while anything is being studied (a callout says what), and when short', () => {
     const rich = withPurse(1000, 0);
-    expect(canStudy(rich, RESEARCH.richComb1, 'available', false)).toBe(true);
-    expect(canStudy(rich, RESEARCH.richComb1, 'available', true)).toBe(false);
-    expect(canStudy(withPurse(9.5, 0), RESEARCH.richComb1, 'available', false)).toBe(false);
+    const current = { id: 'soil2' as const, progress: 0.5, remainingMs: 5 * 60_000 };
+    expect(studyBlocked(rich, RESEARCH.richComb1, 'available', null)).toBeNull();
+    expect(studyBlocked(rich, RESEARCH.richComb1, 'available', current)?.why?.sub).toBe('5m left');
+    expect(studyBlocked(withPurse(9.5, 0), RESEARCH.richComb1, 'available', null)).toEqual({ short: 'honey' });
+  });
+
+  it('a locked level is blocked with no callout (its Needs line says why); short of notes pulses them', () => {
+    expect(studyBlocked(withPurse(1000, 0), RESEARCH.richComb1, 'locked', null)).toEqual({});
+    const def = RESEARCH_IDS.map((id) => RESEARCH[id]).find((d) => d.notes > 0)!;
+    expect(studyBlocked(withPurse(def.cost, 0), def, 'available', null)).toEqual({ short: 'notes' });
   });
 });

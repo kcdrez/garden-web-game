@@ -1,6 +1,8 @@
 // The 👷 build button's subline (D46, #73/#74, #94) and a build's "not yet" job box: pure, amounts in, words out.
 
 import type { GameState } from '../../game/state';
+import type { Blocked } from '../actions/types';
+import type { CalloutInfo } from '../callout/useCallout';
 import { builderFreeInMs } from './builder';
 import { moreCoins } from '../garden/needLines';
 import { spokenDuration } from '../garden/recipe';
@@ -30,6 +32,16 @@ export function buildButtonWords(short: number, busyMs: number | null, cost: num
 /** The button's words for this game: how many coins short, and how long the builder is busy. */
 export const buildWordsFor = (s: GameState, now: number, cost: number, buildMs?: number): BuildButtonWords =>
   buildButtonWords(Math.max(0, cost - s.coins), builderFreeInMs(s, now), cost, buildMs);
+
+/**
+ * Why the button can't start (audit item 1 B): not open yet, a callout says what opens it (`locked`); short of coins
+ * pulses them; busy, the subline says so.
+ */
+export function buildBlocked(words: BuildButtonWords, coinsShort: boolean, locked?: CalloutInfo): Blocked | null {
+  if (words.canStart) return null;
+  if (locked) return { why: locked };
+  return coinsShort ? { short: 'coins' } : {};
+}
 
 /** A build that isn't open yet (the Hive after the tutorial, D65): its price shown, the button disabled; the lock line says why. */
 export const lockedBuildWords = (cost: number): BuildButtonWords => ({ sub: `−${cost} 🪙`, spoken: `${cost} Coins. Locked.`, canStart: false });

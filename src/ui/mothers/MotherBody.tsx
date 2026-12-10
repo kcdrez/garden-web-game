@@ -37,17 +37,18 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
   const percent = oddsPercent(giftOdds(m));
   return (
     <>
-      <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} upkeep={upkeepOf(m)} pairingLeftMs={pairing?.remainingMs ?? null} />
+      <RestSwitch m={m} index={index} onWake={onWake} onRest={actions.restMother} onBlocked={actions.blockedTap} upkeep={upkeepOf(m)}
+        pairingLeftMs={pairing?.remainingMs ?? null} />
       {note && <StateNote state={state} text={note} actions={actions} />}
       <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftIcons(percent)} spoken={giftLabel(percent)} pausedBy={pausedBy}
         onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
-        instead={<LineSeedsButton s={s} m={m} index={index} now={now} onTake={actions.takeLineSeeds} />} />
+        instead={<LineSeedsButton s={s} m={m} index={index} now={now} actions={actions} />} />
       {state === 'napping' && canWake && (
         <button className="primary wide" data-action="wake-now" data-mother={index} onClick={onWake}>
           {STATE_EMOJI.drinking} Wake {m.name} now<small>Someone else rests instead</small>
         </button>
       )}
-      {state === 'drinking' && <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} />}
+      {state === 'drinking' && <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} onBlocked={actions.blockedTap} />}
       <MoreInfo action="mother-details" role="gift-details"><GiftDetailsView d={giftDetails(s, m)} /></MoreInfo>
     </>
   );

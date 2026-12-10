@@ -1,10 +1,10 @@
 import { researchName, type ResearchId } from '../../game/content';
 import type { Actions } from '../actions/types';
-import { IconText } from './IconText';
+import { LinkWords } from './LinkWords';
 
 /** A requirement ("🌿 Herbs 1") as a link to the Almanac; its chapter glows once there (R2 #16). */
 export const ResearchLink = ({ id, actions }: { id: ResearchId; actions: Actions }) => (
   <button className="req-link go-link" data-action="research-link" data-research={id} onClick={() => actions.showResearch(id)}>
-    <IconText text={researchName(id)} />
+    <LinkWords text={researchName(id)} />
   </button>
 );

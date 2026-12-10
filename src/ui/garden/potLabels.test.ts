@@ -29,7 +29,7 @@ describe('pot words (D52)', () => {
   });
 
   it("a ＋ corner's build details name the thing (#94)", () => {
-    expect(HERB_POT).toEqual({ face: '🪴', title: 'Herb pot', sub: 'A home for an herb' });
+    expect(HERB_POT).toEqual({ face: '🪴', title: 'Herb pot', sub: 'Helps the plots around it' });
   });
 });
 

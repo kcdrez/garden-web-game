@@ -440,3 +440,24 @@ _(none yet)_
   `Need a 🪴 pot` goes only if a tap already says it (PM call, KC can override). Item 6 is the layout D132 already
   picked for the research tree, so that question stays settled.
 - **Build order (D145, KC direction):** items 1–5 and 4b now, before D29 slice 1; item 6 after slice 1.
+- **Artist calls on the build (artist, 2026-12-10; the look is the artist's, KC or the PM can override).** Raised by
+  the developer while building D139–D141, D143, D144 items 1–5 and D146; measured in the real build at 360, 390, 1280
+  and 1440 (own server, dev presets).
+  1. **Long plant names on the Seeds rail: accept the ellipsis, keep the emoji, and win 6px.** The entry's inline
+     padding and icon gap go from 10px to `--space-4` (desktop only), so the status slot is 102px, not 96. That fits
+     `🍓 Strawberry` (100), `🍒 Cherry tree` (100), `🍋 Lemon tree` (99), `🥒 Cucumber` and `Need a 🪴 pot` (97). Four
+     late plants still cut off: `🌼 Night jasm…` (115), `🍠 Sweet pota…` (113), `🎃 Giant pump…` (121), `🫐 Blueberry…`
+     (126). The emoji stays first: it's the part that matches the ghost sprite on the bed, so a cut name still reads.
+     A seedling pick becomes `🌱 Pip × Moss` (was `Pip and Moss's 🌱`, 123px: the cut ate the 🌱, the only part that
+     said what it was). Rejected: a wider rail (every plot on the 1280 bed shrinks for four late names); shorter display
+     names (names come last, and they're placeholders); dropping the emoji (loses the match with the bed).
+  2. **Chives' `−4 💧` on an empty plot: confirmed as a cost pill.** It holds a number, it's what this tap takes, and
+     it's the price that differs from the seed card's (`−8 💧`): the only place the player sees chives' saving as a
+     number (herbs already feel weak early, #26). Ordinary empty plots stay pill-free. Fix: on phones the 🌾 mark sat on
+     the pill's end at 360; it now sits above it. Rejected: dropping it (the herb's effect would show only as a badge).
+  3. **The held plot's 🪧: full glyph size**, like the fenced land's 🔒 (the tile-pills rule: a lock is a sign on the
+     land). With the tag gone the tile had room, and the two "not yet" signs now match. Style guide fixed.
+  4. **`Need a 🪴 pot` stays as the Seeds rail's second line, the one exception.** It can't fold into one line: `🌿
+     Basil · Need a 🪴` is about 150px in a 102px slot. It now fits whole (before the 6px it showed `Need a 🪴 p…`). It
+     goes back to the PM per D144 4a: if the herb's plot-tap callout said `Need an empty 🪴 pot` (the seed card's
+     words) instead of `Herbs grow in pots on the corners`, the line could go and the rail would be one line always.

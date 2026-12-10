@@ -6,11 +6,10 @@ import { currencyCallout, nextBatchText, waterCallout } from './labels';
 const go = () => {};
 
 describe('callout shortcuts to a place (#51)', () => {
-  it('Honey goes to the Hive, Notes to the Almanac, once open; Coins never (D109)', () => {
+  it('every currency has one shortcut to where you get more, always (D141): Seeds, Hive, Almanac', () => {
+    expect(currencyCallout('coins', 3, go).go?.label).toBe('Seeds ›');
     expect(currencyCallout('honey', 3, go).go?.label).toBe('Hive ›');
     expect(currencyCallout('notes', 3, go).go?.label).toBe('Almanac ›');
-    expect(currencyCallout('coins', 3, go).go).toBeUndefined();
-    expect(currencyCallout('honey', 3).go).toBeUndefined();
   });
 
   it('water and a well too small go to the Well', () => {

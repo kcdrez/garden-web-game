@@ -11,11 +11,12 @@ import { withPlaceLink, type LinkedText } from '../common/links';
 import { coinCount, moreCoins } from './needLines';
 import { seedNewLine } from './seedingLabels';
 
-/** An empty plot's tag: `Plant` (the ghost shows which, #43), with chives' water `· 3 💧` (herbs go in pots, so nothing). */
-export function emptyTagText(def: PlantDef, chivesWater: number | null): string {
-  if (def.kind === 'herb') return '';
-  return `Plant${chivesWater === null ? '' : ` · ${chivesWater} 💧`}`;
-}
+/**
+ * An empty plot's tag (D144: a pill holds a number and nothing else): the ghost sprite says "plant here", so a tag only
+ * beside chives, the water planting costs there, `−3 💧` (minus first, §4a). A cost pill, confirmed by the artist
+ * (consistency audit, Decision, 2026-12-10).
+ */
+export const emptyTagText = (chivesWater: number | null): string | null => (chivesWater === null ? null : `−${chivesWater} 💧`);
 
 /** An empty plot's name for screen readers (the ghost is hidden): `Plant radish`, `Plant carrot, 3 Water`. */
 export function emptyPlotLabel(def: PlantDef, chivesWater: number | null): string | undefined {
@@ -148,10 +149,10 @@ export function lockedLandLabel(id: ResearchId): string {
 }
 
 /**
- * A plot to clear's tag, both forms (#69), minus first (D112): `Clear · −500 🪙` and the cost alone, `−500 🪙`; the tile's
- * width picks one (CSS container query). No 🔨: busy shows in the builder chip and the details.
+ * A plot to clear's tag: the cost alone, minus first, at every width (D144 item 3): `−500 🪙`. The rocks say "clear";
+ * the verb is on the button inside. No 🔨: busy shows in the builder chip and the details.
  */
-export const clearTagText = (cost: number): { long: string; short: string } => ({ long: `Clear · −${cost} 🪙`, short: `−${cost} 🪙` });
+export const clearTagText = (cost: number): string => `−${cost} 🪙`;
 
 /** A plot to clear's details head (#94): the thing, and what clearing gives (#168); the builder's row says what the job is. */
 export const ROCKY_PLOT = { face: '🪨', title: 'Rocky plot', sub: 'Clear it to plant here' };
@@ -159,9 +160,6 @@ export const ROCKY_PLOT = { face: '🪨', title: 'Rocky plot', sub: 'Clear it to
 /** A plot to clear, read out in full words whatever the tag shows (and, unlike the tag, that the builder is busy). */
 export const clearTileLabel = (cost: number, busy: boolean): string =>
   `Clear this plot, ${cost} Coins${busy ? ', builder busy' : ''}`;
-
-/** A held plot's tag (D64): `After 🎃`, the plant that ends the tutorial. */
-export const HELD_PLOT_TAG = `After ${PLANTS[TUTORIAL.endsWith].emoji}`;
 
 /** A held plot, read out: `Plot, opens when your first pumpkin comes in`. */
 export const HELD_PLOT_LABEL = `Plot, opens when your first ${PLANTS[TUTORIAL.endsWith].name.toLowerCase()} comes in`;

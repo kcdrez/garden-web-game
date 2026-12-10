@@ -43,7 +43,8 @@ function WellSizeRow({ s, now, actions }: { s: GameState; now: number; actions: 
       <span className="stack"><span>Size: {size} <span className="ic">💧</span></span>
         <span className="muted">→ {WELL_LEVELS[level].capacity} <span className="ic">💧</span> · {formatDuration(buildMs)}</span>
       </span>
-      <BuildButton s={s} now={now} action="upgrade-well" verb="Make bigger" cost={cost} onClick={actions.upgradeWell} />
+      <BuildButton s={s} now={now} action="upgrade-well" verb="Make bigger" cost={cost} onClick={actions.upgradeWell}
+        onBlocked={actions.blockedTap} />
     </Row>
   );
 }

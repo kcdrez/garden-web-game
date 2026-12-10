@@ -54,7 +54,7 @@ button.rename-ok {
   position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none;
   display: flex; align-items: center; justify-content: center;
 }
-button.rename-ok:hover:not(:disabled) { background: none; }
+button.rename-ok:hover:not(:disabled, .blocked) { background: none; }
 button.rename-ok::before {
   content: '✓'; width: var(--field-ok); height: var(--field-ok); border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair); font-size: var(--text-md); font-weight: 800;
@@ -77,8 +77,8 @@ button.res {
   background: none; box-shadow: none; text-align: left; color: var(--color-text);
   display: grid; grid-template-columns: var(--icon-res) auto; grid-template-rows: auto auto; column-gap: var(--space-4); align-items: center; align-content: center;
 }
-button.res:hover:not(:disabled) { background: var(--color-surface-sunken); }
-button.res:active:not(:disabled) { transform: none; }
+button.res:hover:not(:disabled, .blocked) { background: var(--color-surface-sunken); }
+button.res:active:not(:disabled, .blocked) { transform: none; }
 .res-icon { grid-row: 1 / 3; width: var(--icon-res); height: var(--icon-res); font-size: var(--icon-res-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .res-num { font-size: var(--text-num); line-height: 1.05; font-weight: 800; font-variant-numeric: var(--font-num); white-space: nowrap; }
 .res-of { font-size: var(--text-md); font-weight: 700; color: var(--color-text-muted); }
@@ -120,7 +120,7 @@ button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; 
     position: relative; min-height: 0; height: 100%; padding: 0 var(--space-4) 0 var(--space-3); background: var(--color-surface);
     border: var(--outline); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker);
   }
-  header.top button.garden-name:hover:not(:disabled) { background: var(--color-surface); }
+  header.top button.garden-name:hover:not(:disabled, .blocked) { background: var(--color-surface); }
   /* 44px to tap, reaching up into the bar, never down into the bed. */
   header.top button.garden-name::after { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 44px; }
   header.top .rename-field input { font-size: var(--text-md); border-top: none; border-radius: 0 0 var(--radius-sticker) var(--radius-sticker); }
@@ -137,9 +137,9 @@ button.res.pulse .res-num { animation: res-pulse-num var(--dur-pulse) step-end; 
 .helpers { display: flex; align-items: center; gap: var(--space-5); }
 button.helper-chip { position: relative; display: inline-flex; align-items: center; text-align: left; white-space: nowrap; color: var(--color-text); }
 button.helper-chip.free { border-style: dashed; background: var(--color-primary-soft); box-shadow: none; }
-button.helper-chip.free:hover:not(:disabled) { background: var(--color-surface-sunken); }
-button.helper-chip.busy:hover:not(:disabled) { background: var(--color-surface); }
-button.helper-chip:active:not(:disabled) { transform: translateY(var(--press-depth)); box-shadow: none; }
+button.helper-chip.free:hover:not(:disabled, .blocked) { background: var(--color-surface-sunken); }
+button.helper-chip.busy:hover:not(:disabled, .blocked) { background: var(--color-surface); }
+button.helper-chip:active:not(:disabled, .blocked) { transform: translateY(var(--press-depth)); box-shadow: none; }
 .helper-who { position: relative; flex: none; width: var(--icon-builder); height: var(--icon-builder); display: grid; place-items: center; font-size: var(--icon-builder-glyph); line-height: 1; }
 .helper-body { display: inline-block; }
 .helper-badge { position: absolute; font-size: var(--icon-builder-badge); line-height: 1; }
@@ -235,23 +235,23 @@ button {
   box-shadow: var(--lift-sm);
   transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out;
 }
-button:hover:not(:disabled) { background-color: var(--color-surface-sunken); }
-button:active:not(:disabled) { transform: translateY(var(--space-1)); box-shadow: none; }
-button:disabled {
+button:hover:not(:disabled, .blocked) { background-color: var(--color-surface-sunken); }
+button:active:not(:disabled, .blocked) { transform: translateY(var(--space-1)); box-shadow: none; }
+button:is(:disabled, .blocked) {
   cursor: default; background: var(--color-disabled-bg); color: var(--color-disabled-text);
   border: 2px dashed var(--color-border-strong); box-shadow: none;
 }
 button.danger { color: var(--color-error); border-color: var(--color-error); box-shadow: 0 2px 0 var(--color-error); }
-button.danger:hover:not(:disabled) { background: var(--color-error-soft); }
+button.danger:hover:not(:disabled, .blocked) { background: var(--color-error-soft); }
 /* Buttons with a subline (style guide §4: primary, rose, wide). */
 button.primary {
   min-height: var(--control-h-primary); min-width: 100px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--color-primary); color: var(--color-text-on-primary); box-shadow: var(--lift); font-weight: 800; line-height: 1.15;
 }
-button.primary:hover:not(:disabled) { background: var(--color-primary-pressed); }
-button.primary:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); box-shadow: none; }
+button.primary:hover:not(:disabled, .blocked) { background: var(--color-primary-pressed); }
+button.primary:is(:disabled, .blocked) { background: var(--color-disabled-bg); color: var(--color-disabled-text); box-shadow: none; }
 button.primary.friend { background: var(--color-friend); }
-button.primary.friend:hover:not(:disabled) { background: var(--color-friend); filter: brightness(.92); }
+button.primary.friend:hover:not(:disabled, .blocked) { background: var(--color-friend); filter: brightness(.92); }
 button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
 button.wide { width: 100%; }
 /* A secondary button with a subline (🪴 Pick up pot, D52): label over a muted subline, as the take buttons. */
@@ -270,7 +270,7 @@ button.text-link {
   min-height: 44px; align-self: flex-start; padding: 0; border: none; background: none; box-shadow: none;
   color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
 }
-button.text-link:hover:not(:disabled) { background: none; }
+button.text-link:hover:not(:disabled, .blocked) { background: none; }
 button.sub, button.danger.wide { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
 button.sub { box-shadow: var(--lift); }
 button.sub small, button.danger small { color: var(--color-text-muted); }
@@ -323,15 +323,15 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 .plot-line .bar { flex: none; }
 .plot-time { font-size: var(--text-sm); line-height: 1; font-variant-numeric: var(--font-num); }
 .helper { position: absolute; bottom: var(--space-2); right: var(--space-3); font-size: var(--text-md); display: flex; gap: var(--space-1); }
-/* A tag on a tile ("Plant", a ready crop's gain or name): surface sticker label, not a button. */
+/* A tile's pill holds a number and nothing else (D144): a cost on surface (`−25 🪙`), a gain in accent-soft (`+4 🪙`). */
 .tag {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-1) 10px;
   border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); color: var(--color-text);
   font-size: var(--text-sm); line-height: var(--leading-tag); font-weight: 800;
 }
-/* Dashed = "not yet" (empty). */
-/* The selected plant, faded, where you'd plant it (R2 #8, from S2). */
-.plot-icon.ghost { opacity: .45; filter: saturate(.6); }
+.tag.gain { background: var(--color-accent-soft); }
+/* The selected plant, faded, where you'd plant it (R2 #8, from S2); with no `Plant` pill it says "plant here" alone (D144). */
+.plot-icon.ghost { opacity: var(--ghost-opacity); filter: saturate(.6); }
 /* Empty and ready plots share one anatomy (#57/#59): the plant, then its tag in the same slot. */
 .plot.empty, .plot.ready, .plot.waiting { grid-template-rows: 1fr auto; }
 .plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 14px, var(--color-soil) 14px 18px); border-style: dashed; }
@@ -345,8 +345,8 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 }
 /* Plot tiles that are buttons: they keep their own fill under the pointer (no generic button hover)
    and squash a little when pressed. Hover itself is pointer-only, below (#48). */
-button.plot:hover:not(:disabled) { background-color: var(--color-soil); }
-button.plot:active:not(:disabled) { transform: scale(.97); box-shadow: var(--shadow-plot); }
+button.plot:hover:not(:disabled, .blocked) { background-color: var(--color-soil); }
+button.plot:active:not(:disabled, .blocked) { transform: scale(.97); box-shadow: var(--shadow-plot); }
 /* The plot being cleared, focused by the builder chip (#44): the same ring as a button. */
 div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
@@ -357,7 +357,7 @@ div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .plot.locked .bar-fill { background: var(--color-primary); }
 .plot.locked.later > * { opacity: .55; }
 .plot-icon.rock { font-size: var(--icon-plot-glyph); } /* #61: the centre rock at full sprite size */
-button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-dark); }
+button.plot.locked:hover:not(:disabled, .blocked) { background-color: var(--color-grass-dark); }
 /* A rocky plot (#164 / D110, look A; KC #61): untilled soil (no furrows, unlike an empty plot) with small 🪨 pebbles all
    over, scaling with the tile, around the full-size centre rock. The pebbles are one background stack of a single drawn
    emoji (no DOM nodes, nothing to tap or read); a reskin is one image. The fenced land stays green. */
@@ -378,23 +378,15 @@ button.plot.locked:hover:not(:disabled) { background-color: var(--color-grass-da
 }
 /* Its plot shadow, but never over the selected halo (this selector would outrank .plot.selected). */
 .plot.locked.clear:not(.selected) { box-shadow: var(--shadow-plot); }
-button.plot.locked.clear:hover:not(:disabled) { background-color: var(--color-soil-empty); filter: brightness(1.05); }
+button.plot.locked.clear:hover:not(:disabled, .blocked) { background-color: var(--color-soil-empty); filter: brightness(1.05); }
 .tag.dash { border-style: dashed; }
-/* A plot to clear's tag switches on the tile's own width (#69): the cost alone (`−40 🪙`) on a narrow tile,
-   `Clear · 40 🪙` from 126px of content (the widest, `Clear · 1800 🪙` at 14px, is 125px). A raw value:
-   custom properties can't be used in @container conditions. */
-.plot.clear { container: plot-tile / inline-size; }
-.plot.clear .tag-long { display: none; }
-@container plot-tile (min-width: 126px) {
-  .plot.clear .tag-long { display: inline; }
-  .plot.clear .tag-short { display: none; }
-}
 .tag.warn { color: var(--color-warning); }
-/* A plot the tutorial holds (D64): staked-out sand, a dotted string edge, 🪧 and `after 🎃`; no shadow, no lift. */
+/* A plot the tutorial holds (D64): staked-out sand, a dotted string edge and 🪧 (no tag, D144); no shadow, no lift. */
 .plot.held { grid-template-rows: 1fr auto; background: var(--color-path); border: 2px dotted var(--color-wood-dark); box-shadow: none; color: var(--color-text); }
-button.plot.held:hover:not(:disabled) { background-color: var(--color-path); }
-button.plot.held:active:not(:disabled) { box-shadow: none; }
-.plot-icon.held-sign { font-size: calc(var(--icon-plot-glyph) * .8); }
+button.plot.held:hover:not(:disabled, .blocked) { background-color: var(--color-path); }
+button.plot.held:active:not(:disabled, .blocked) { box-shadow: none; }
+/* The sign at full glyph size, like the fenced land's 🔒 (D144 item 2: a lock is a sign on the land). */
+.plot-icon.held-sign { font-size: var(--icon-plot-glyph); }
 
 /* The bee resting on the first bloom (D65): in the sprite slot (it rides the ready bob), upper right, clear of the pills. */
 .plot.ready .plot-icon { position: relative; }
@@ -421,21 +413,22 @@ button.plot.held:active:not(:disabled) { box-shadow: none; }
   border: 2px dashed var(--color-wood-dark); border-radius: var(--radius-lg); box-shadow: none; color: var(--color-text);
   background: repeating-linear-gradient(90deg, transparent 0 22px, rgb(110 69 35 / .28) 22px 26px), var(--color-grass-dark);
 }
-.meadow:hover:not(:disabled) { background-color: var(--color-grass-dark); }
-.meadow:active:not(:disabled) { transform: none; }
+.meadow:hover:not(:disabled, .blocked) { background-color: var(--color-grass-dark); }
+.meadow:active:not(:disabled, .blocked) { transform: none; }
 
 /* Hover adds, never weakens (#48), and only where there's a pointer (a phone keeps :hover on the last
    tap). Owned plots get an ink ring (ready ones have it already) and lift 2px; selected wins. Land you
    don't own darkens its dashed edge to ink. */
 @media (hover: hover) {
-  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled) { box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
-  button.plot.locked:hover:not(:disabled), button.plot.held:hover:not(:disabled), .meadow:hover:not(:disabled) { border-color: var(--color-outline); }
+  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled, .blocked) { box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+  button.plot.locked:hover:not(:disabled, .blocked), button.plot.held:hover:not(:disabled, .blocked), .meadow:hover:not(:disabled, .blocked) { border-color: var(--color-outline); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled) { translate: 0 calc(-1 * var(--space-1)); }
-  button.plot:not(.selected):not(.locked):not(.held):hover:active:not(:disabled) { translate: none; }
+  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled, .blocked) { translate: 0 calc(-1 * var(--space-1)); }
+  button.plot:not(.selected):not(.locked):not(.held):hover:active:not(:disabled, .blocked) { translate: none; }
 }
-.meadow-icon { font-size: calc(var(--icon-plot-glyph) * .6); line-height: 1; }
+/* The fenced land's sign (D144): the 🔒 at full glyph size, no pill; a tap says what opens it. */
+.meadow-icon { font-size: var(--icon-plot-glyph); line-height: 1; }
 /* Its details (D41, #66): the lock line, the study time while it's studied, and a plain note. */
 .details-body .unlock-hint { margin: 0; }
 .land-study { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -508,8 +501,11 @@ button.plot.friend { color: var(--color-text-on-soil); }
   .petal-mark, .gift-mark { top: var(--space-1); }
   .petal-mark { left: var(--space-1); }
   .gift-mark { right: var(--space-1); }
-  .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
-  .plot.locked .tag, .plot.held .tag { max-width: none; padding: 1px var(--space-2); }
+  .plot .tag { font-size: var(--text-xs); padding: 1px var(--tag-pad-tight); }
+  /* The rocky plot's cost (D144): `−1800 🪙` fits the narrow tile without clipping. */
+  .plot.locked .tag { max-width: none; }
+  /* Chives beside an empty plot (D144 item 2, artist call): the 🌾 mark sits above the `−4 💧` pill's end, not on it. */
+  .plot.empty .helper { bottom: calc(var(--space-2) + 24px); }
 }
 
 /* ---------- Herb pots on plot corners (38px, style guide §4) ---------- */
@@ -518,9 +514,9 @@ button.plot.friend { color: var(--color-text-on-soil); }
   border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph); line-height: 1;
 }
 .pot { background: var(--color-pot); border: var(--outline); box-shadow: var(--lift-sm); }
-.pot:hover:not(:disabled) { background: var(--color-pot); }
-.pot:active:not(:disabled), .pot-spot:active:not(:disabled) { transform: translate(-50%, calc(-50% + var(--space-1))); }
-.pot.full, .pot.full:hover:not(:disabled) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
+.pot:hover:not(:disabled, .blocked) { background: var(--color-pot); }
+.pot:active:not(:disabled, .blocked), .pot-spot:active:not(:disabled, .blocked) { transform: translate(-50%, calc(-50% + var(--space-1))); }
+.pot.full, .pot.full:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
 .pot.selected, .pot-spot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
 /* A pot being made (D52): sunken, dashed ink, 🛠️; not a button, no lift. */
 .pot.making, .pot.making:hover { background: var(--color-surface-sunken); border: 2px dashed var(--color-outline); box-shadow: none; }
@@ -541,7 +537,7 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
 .pot-spot[aria-disabled='true'] { background: var(--color-disabled-bg); border-color: var(--color-border-strong); color: var(--color-disabled-text); }
 /* An empty pot shows the picked herb as a ghost, as an empty plot does (#43, #101). */
-.pot .ghost { opacity: .45; filter: saturate(.6); }
+.pot .ghost { opacity: var(--ghost-opacity); filter: saturate(.6); }
 /* A pot's details (#101): Pick up pot, then Dig up (danger) last, full width and stacked. */
 .pot-actions { display: flex; flex-direction: column; gap: var(--space-4); }
 .pot-actions button { width: 100%; min-height: var(--control-h-primary); box-shadow: var(--lift); }
@@ -597,14 +593,14 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   border-radius: 10px 10px 16px 16px; background: var(--color-accent-soft); border: 2px solid var(--color-wood); box-shadow: none;
   font-size: var(--text-sm); font-weight: 800;
 }
-.packet:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
-.packet.selected, .packet.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
+.packet:hover:not(:disabled, .blocked) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
+.packet.selected, .packet.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); border: var(--outline); }
 /* A mother's line seeds (step 6; layout pass mockup): rose like everything friend, her face, "3 left". */
-.packet.line, .packet.line:hover:not(:disabled) { background: var(--color-friend-soft); border-color: var(--color-friend); }
-.packet.line.selected, .packet.line.selected:hover:not(:disabled) { border: var(--outline); }
+.packet.line, .packet.line:hover:not(:disabled, .blocked) { background: var(--color-friend-soft); border-color: var(--color-friend); }
+.packet.line.selected, .packet.line.selected:hover:not(:disabled, .blocked) { border: var(--outline); }
 /* ---------- 6. The seedling's packet in the tray ---------- */
-.packet.seedling, .packet.seedling:hover:not(:disabled) { background: var(--color-surface); border-color: var(--color-friend); }
-.packet.seedling.selected, .packet.seedling.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
+.packet.seedling, .packet.seedling:hover:not(:disabled, .blocked) { background: var(--color-surface); border-color: var(--color-friend); }
+.packet.seedling.selected, .packet.seedling.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); border: var(--outline); }
 /* A small soil mound under the sprite, so its colour reads the way it will on the bed. */
 .packet.seedling .packet-icon { position: relative; }
 .packet.seedling .packet-icon::after {
@@ -628,15 +624,15 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* Short (R2 "saving for", D36): unlocked but you can't plant it from the tray (coins, or a well too small).
    Dashed; only a coin-short packet's price is warning (D121: no coin bar, a bar means time). It still selects:
    selected + short = primary-soft, a dashed ink edge, standing up like any selected packet. */
-.packet.short, .packet.short:hover:not(:disabled) { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+.packet.short, .packet.short:hover:not(:disabled, .blocked) { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
 .packet.short-coins .price { color: var(--color-warning); }
-.packet.short.selected, .packet.short.selected:hover:not(:disabled) {
+.packet.short.selected, .packet.short.selected:hover:not(:disabled, .blocked) {
   background: var(--color-primary-soft); border: var(--outline); border-style: dashed;
 }
 /* Selected (normal, short or line; #40): no halo, the packet stands up out of the row on the full lift.
    The raise is instant (translate isn't transitioned); a press drops it back like any sticker. */
-.packet.selected, .packet.selected:hover:not(:disabled) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
-.packet.selected:active:not(:disabled) { box-shadow: none; translate: none; }
+.packet.selected, .packet.selected:hover:not(:disabled, .blocked) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
+.packet.selected:active:not(:disabled, .blocked) { box-shadow: none; translate: none; }
 .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
 .price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
 .packet .price { color: var(--color-text); }
@@ -657,13 +653,16 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .packet[data-nudged], .pot-spot[data-nudged] { background: var(--color-warning-soft); }
 @keyframes nudge-shake { 0%, 100% { translate: 0; } 20%, 60% { translate: -3px; } 40%, 80% { translate: 3px; } }
 @media (prefers-reduced-motion: reduce) { [data-nudged] { animation: none; } }
+/* A blocked button that says why on itself (audit item 1 B): no callout, so its subline flashes once in warning, as the
+   missing currency's number does. */
+button.blocked[data-nudged='flash'] small { animation: res-pulse-num var(--dur-pulse) step-end; }
 
 /* ---------- Seed kind sub-tabs ---------- */
 .kinds { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); }
 .kind { min-height: 44px; border: 2px solid transparent; border-radius: var(--radius-pill); background: transparent; box-shadow: none; padding: 0 14px; font-size: var(--text-md); font-weight: 800; }
-.kind:hover:not(:disabled) { background: var(--color-surface); }
-.kind:active:not(:disabled) { transform: none; }
-.kind.selected, .kind.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
+.kind:hover:not(:disabled, .blocked) { background: var(--color-surface); }
+.kind:active:not(:disabled, .blocked) { transform: none; }
+.kind.selected, .kind.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); border: var(--outline); }
 /* A kind that appears while the tray is on screen (the tutorial's Flowers) fades in once; reduced motion: instant. */
 .kind.fresh { animation: fade-in var(--dur-base) var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) { .kind.fresh { animation: none; } }
@@ -671,10 +670,22 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* One kind so far (#56): its name as plain words, the tabs row's height (44 + 2×2 padding + 2×2 border), so
    nothing below moves when the tabs arrive. Not a button: no outline, no background. */
 .kind-label { margin: 0; min-height: 52px; display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: var(--color-text); }
-/* Phone (#56): three kinds fit one row; a fourth wraps into a card, not a pill-shaped blob. */
+/* Phone (#56): kind tabs never wrap (D144 item 4, audit W5). With 4+ kinds the row scrolls sideways, its end faded. */
+/* With 4+ kinds the row never wraps, at every width (D144 item 4; the desktop Seeds panel is as narrow as a phone):
+   it scrolls sideways if it must. Desktop: 4px tab padding, so four kinds fit and nothing scrolls. */
+.kinds.many { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.kinds.many .kind { flex: none; white-space: nowrap; }
+@media (min-width: 1200px) { .place-panel .kinds.many .kind { flex: 1 1 auto; padding: 0 var(--space-2); } }
 @media (max-width: 759px) {
-  .kind { padding: 0 10px; }
+  .kind { padding: 0 10px; white-space: nowrap; }
   .kinds { border-radius: var(--radius-lg); }
+  /* Phones, where four kinds don't fit: the row's end fades, so the cut-off tab reads as "more this way". */
+  .kinds.many { mask-image: linear-gradient(to right, black calc(100% - var(--space-7)), transparent); }
+}
+/* Under 390px: icon + name at --text-sm, tighter, sharing the row (audit W5). */
+@media (max-width: 389px) {
+  .kinds { display: flex; }
+  .kind { flex: 1 0 auto; padding: 0 var(--space-3); font-size: var(--text-sm); }
 }
 
 /* ---------- Details popover (layout pass L3; Radix Popover, portalled to <body>) ---------- */
@@ -719,7 +730,7 @@ button.details-rename {
   display: flex; align-items: center; gap: var(--space-2); min-width: 0; height: 44px; padding: 0;
   border: none; background: none; box-shadow: none; text-align: left;
 }
-button.details-rename:hover:not(:disabled) { background: none; }
+button.details-rename:hover:not(:disabled, .blocked) { background: none; }
 button.details-rename .details-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .details-pencil { flex: none; font-size: var(--icon-inline-min); line-height: 1; }
 .details-title-row .rename-field { margin-left: calc(-1 * (var(--space-3) + 2px)); }
@@ -867,8 +878,8 @@ button.meadow-clearing {
   padding: 0 0 var(--space-3); border: 0; border-radius: 50%; box-shadow: none; color: var(--color-text);
   background: radial-gradient(closest-side, var(--color-accent-soft), transparent);
 }
-button.meadow-clearing:hover:not(:disabled) { background: radial-gradient(closest-side, var(--color-accent-soft) 70%, transparent); }
-button.meadow-clearing:active:not(:disabled) { transform: none; }
+button.meadow-clearing:hover:not(:disabled, .blocked) { background: radial-gradient(closest-side, var(--color-accent-soft) 70%, transparent); }
+button.meadow-clearing:active:not(:disabled, .blocked) { transform: none; }
 button.meadow-clearing:active .hatch-art { transform: translateY(var(--press-depth)); }
 button.meadow-clearing:focus-visible { box-shadow: var(--focus-ring); }
 button.meadow-clearing.selected { background: radial-gradient(closest-side, var(--color-accent-soft) 70%, transparent); box-shadow: 0 0 0 2px var(--color-outline); }
@@ -1029,13 +1040,13 @@ button.meadow-spot {
   position: relative; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 3px;
   padding: 6px 2px 8px; background: none; border: 0; border-radius: var(--radius-lg); box-shadow: none; color: var(--color-text);
 }
-button.meadow-spot:hover:not(:disabled) { background: none; }
-button.meadow-spot:active:not(:disabled) { transform: none; }
+button.meadow-spot:hover:not(:disabled, .blocked) { background: none; }
+button.meadow-spot:active:not(:disabled, .blocked) { transform: none; }
 button.meadow-spot:active .spot-art { transform: translateY(var(--press-depth)); transition: transform var(--dur-fast) ease-out; }
 @media (hover: hover) {
-  button.meadow-spot:not(.selected):hover:not(:disabled) { background: color-mix(in srgb, var(--color-surface) 35%, transparent); }
+  button.meadow-spot:not(.selected):hover:not(:disabled, .blocked) { background: color-mix(in srgb, var(--color-surface) 35%, transparent); }
 }
-button.meadow-spot.selected, button.meadow-spot.selected:hover:not(:disabled) {
+button.meadow-spot.selected, button.meadow-spot.selected:hover:not(:disabled, .blocked) {
   z-index: 2; background: color-mix(in srgb, var(--color-surface) 45%, transparent); box-shadow: 0 0 0 2px var(--color-outline);
 }
 button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
@@ -1138,15 +1149,15 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 /* ---------- 1. The 🐝 Pollinate button (a rooted plant's details, below the gift box) ---------- */
 /* A secondary button with a subline, rose-edged like everything friend; Collect stays the only primary. */
 button.sub.pollinate { border-color: var(--color-friend); box-shadow: 0 3px 0 var(--color-friend); }
-button.sub.pollinate:hover:not(:disabled) { background: var(--color-friend-soft); }
-button.sub.pollinate:disabled { border-color: var(--color-border-strong); box-shadow: none; }
-button.sub.pollinate:disabled small { color: var(--color-disabled-text); }
+button.sub.pollinate:hover:not(:disabled, .blocked) { background: var(--color-friend-soft); }
+button.sub.pollinate:is(:disabled, .blocked) { border-color: var(--color-border-strong); box-shadow: none; }
+button.sub.pollinate:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
 
 /* The partner picker reuses .who-rests-grid; the "Makes a …" line may wrap to two lines, so the face buttons grow. */
 .who-rests-grid.partners button { height: auto; min-height: 96px; padding: var(--space-3) var(--space-1); }
 .who-rests-grid.partners small { line-height: 1.2; text-align: center; }
 /* ---------- 8. A pollinating plant's switch: the Resting half is disabled and says why (`Pollinating · 40s`) ---------- */
-.rest-switch button:disabled small { color: var(--color-disabled-text); }
+.rest-switch button:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
 
 /* ---------- Place rail + place panel (R2: sunken rail, paper panel) ---------- */
 aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
@@ -1165,7 +1176,10 @@ aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 .place.later .place-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
 .place.later .place-name { color: var(--color-text-muted); }
 .place-name { align-self: end; font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
-.place-status { align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted); }
+.place-status {
+  align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted);
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; /* one line, never wrap (D144 item 4) */
+}
 /* A place that just opened on screen (D65, the Hive at the first bloom): one accent ring, fading over the last 400ms. */
 .place.opening { animation: open-glow var(--dur-pulse) var(--ease-out); }
 @keyframes open-glow { 0%, 67% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
@@ -1193,8 +1207,10 @@ section.place-panel { min-height: 160px; background: var(--color-bg); border: va
 @media (min-width: 1200px) {
   aside.places { grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 0; align-items: stretch; }
   .rail { display: flex; flex-direction: column; gap: var(--space-4); padding: 20px 10px; background: var(--color-surface-sunken); border-left: var(--outline); }
-  .place:hover:not(:disabled) { background: var(--color-bg); }
-  .place.current, .place.current:hover:not(:disabled) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+  /* 8px inside and beside the icon (was 10): the status slot is 102px, so `🍓 Strawberry` and `Need a 🪴 pot` fit (D144 W1). */
+  .place { padding-inline: var(--space-4); column-gap: var(--space-4); }
+  .place:hover:not(:disabled, .blocked) { background: var(--color-bg); }
+  .place.current, .place.current:hover:not(:disabled, .blocked) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
   .place.current:focus-visible { box-shadow: var(--focus-ring); } /* the current entry's lift hid the ring (Seeds is the first stop, D47) */
   section.place-panel { border: none; border-left: 1.5px solid var(--color-border); border-radius: 0; padding: 20px; }
 }
@@ -1218,11 +1234,11 @@ button.tab {
   border: 2px solid transparent; border-radius: var(--radius-lg); background: none; box-shadow: none;
   font: 800 var(--text-xs)/var(--leading-xs) var(--font-ui); color: var(--color-text-muted);
 }
-button.tab:hover:not(:disabled) { background: none; }
-@media (hover: hover) { button.tab:not(.home):hover:not(:disabled) { background: var(--color-surface-sunken); } }
-button.tab:active:not(:disabled) { transform: translateY(var(--press-depth)); box-shadow: none; }
+button.tab:hover:not(:disabled, .blocked) { background: none; }
+@media (hover: hover) { button.tab:not(.home):hover:not(:disabled, .blocked) { background: var(--color-surface-sunken); } }
+button.tab:active:not(:disabled, .blocked) { transform: translateY(var(--press-depth)); box-shadow: none; }
 /* Current (a side tab): a primary-soft sticker, never colour alone. */
-button.tab[aria-current='page']:not(.home), button.tab[aria-current='page']:not(.home):hover:not(:disabled) {
+button.tab[aria-current='page']:not(.home), button.tab[aria-current='page']:not(.home):hover:not(:disabled, .blocked) {
   background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); box-shadow: var(--lift-sm);
 }
 button.tab:focus-visible { box-shadow: var(--focus-ring); }
@@ -1280,8 +1296,8 @@ button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
   .place-panel .recipe-who { grid-column: 1; grid-row: 1; }
   .place-panel .seed-info-row > button { grid-column: 2; grid-row: 1; }
   .place-panel .ledger { grid-column: 1 / -1; grid-row: 2; }
-  /* Seeds rail status: the plant on line 1, the detail on line 2 (the break is the separator, #97); the detail never breaks inside itself. */
-  .place-status .pick-detail { display: block; white-space: nowrap; }
+  /* Seeds rail status: the pick on line 1; `Need a 🪴 pot` alone on line 2 (#97); each one line with `…` (D144). */
+  .place-status :is(.pick-plant, .pick-detail) { display: block; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* ---------- Rows in the place panels ---------- */
@@ -1305,6 +1321,12 @@ button.study { display: inline-flex; flex-direction: column; align-items: center
 .almanac-hint { margin: 0 0 var(--space-4); }
 /* A lock line (#62): 🔒 and one sentence, what opens this place; never changes while it's locked. */
 .unlock-hint { margin: var(--space-4) 0; font-size: var(--text-md); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text); }
+/* A place's about line (D139): one muted sentence, what the place is for; it may hold an emoji, and wraps (prose). */
+.place-about { margin: 0 0 var(--space-5); line-height: var(--leading-icon); }
+/* Under a lock line (D140) the pair reads as one block: condition first, then what it's for. */
+.unlock-hint + .place-about { margin-top: calc(-1 * var(--space-2)); }
+/* In a details popover (the fenced land) the body's own gap spaces it. */
+.details-body .place-about { margin: 0; }
 /* A requirement link pointed here (R2 #16): the chapter glows once. Its glow pads out past the row so the text keeps its place (KC #33). */
 .row.glow {
   animation: glow var(--dur-pulse) ease-out; border-radius: var(--radius-md);
@@ -1315,11 +1337,14 @@ button.study { display: inline-flex; flex-direction: column; align-items: center
 /* A requirement ("🌿 Herbs 1") is a link to the Almanac (R2 #16): inline in its sentence. */
 button.req-link {
   display: inline; padding: 0; border: none; border-radius: var(--radius-sm); background: none; box-shadow: none;
-  color: var(--color-primary-pressed); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+  color: var(--color-primary-pressed); font: inherit; font-weight: 800; text-decoration: none;
 }
+/* The underline goes under the words only, never under an icon or the space after it (D144 item 5): the gap is a margin. */
+.link-words .link-text { text-decoration: underline; text-underline-offset: 3px; }
+.link-words > * + * { margin-left: var(--space-2); }
 /* The hover colour hugs the words, not the 44px hit area (#104). */
-button.req-link:hover:not(:disabled) { background: var(--color-primary-soft); background-clip: content-box; }
-button.req-link:active:not(:disabled) { transform: none; }
+button.req-link:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); background-clip: content-box; }
+button.req-link:active:not(:disabled, .blocked) { transform: none; }
 /* A link in plain text (#51, D40): the same look; its hit area is 44px tall without pushing lines apart. */
 button.go-link { padding-block: 11px; margin-block: -11px; }
 /* Where a link (or a requirement) took you glows once (#51): a place's title, a seed packet, a kind tab. */
@@ -1339,7 +1364,6 @@ button.go-link { padding-block: 11px; margin-block: -11px; }
 .hive { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .hive-icon { font-size: var(--icon-ui); }
 /* The built Hive's line under its slots (#107); its gap is the lock line's. */
-.hive-note { margin: var(--space-4) 0 0; }
 .hive.idle .hive-icon { opacity: 0.35; filter: grayscale(1); }
 .slot {
   width: 48px; height: 48px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border-strong); background: var(--color-accent-soft);
@@ -1390,12 +1414,12 @@ button.guide-close {
   position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none;
   font-size: var(--text-md); font-weight: 800; color: var(--color-text-muted); transition: opacity var(--dur-fast);
 }
-button.guide-close:hover:not(:disabled) { background: none; color: var(--color-text); }
-button.guide-close:active:not(:disabled) { transform: none; opacity: .7; }
+button.guide-close:hover:not(:disabled, .blocked) { background: none; color: var(--color-text); }
+button.guide-close:active:not(:disabled, .blocked) { transform: none; opacity: .7; }
 @media (min-width: 1200px) { .toast-viewport:has(.toast.guide):not([data-placed]) { left: calc((100vw - var(--rail-w) - var(--panel-w)) / 2); } }
 button.toast-undo { flex: none; min-height: 44px; padding: 0 var(--space-6); border: none; border-radius: var(--radius-pill); box-shadow: none;
   background: var(--color-accent); color: var(--color-text); font-weight: 800; }
-button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
+button.toast-undo:hover:not(:disabled, .blocked) { background: var(--color-accent); filter: brightness(.95); }
 /* Phones (placement B, KC 2026-12-11): an Undo toast sits just under the plot or pot it belongs to
    (useToastPlacement sets top/left in page coordinates, so it scrolls with the plot). */
 .toast-viewport[data-placed] { position: absolute; bottom: auto; transform: none; }
@@ -1425,7 +1449,7 @@ button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter
 .callout-arrow { fill: var(--color-toast); }
 button.callout-go { flex: none; min-height: 44px; padding: 0 var(--space-5); border: none; border-radius: var(--radius-pill); box-shadow: none;
   background: var(--color-accent); color: var(--color-text); font-size: var(--text-sm); font-weight: 800; }
-button.callout-go:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
+button.callout-go:hover:not(:disabled, .blocked) { background: var(--color-accent); filter: brightness(.95); }
 .callout[data-side='bottom'] { --pop-from: translateY(calc(-1 * var(--space-2))); }
 .callout[data-side='top'] { --pop-from: translateY(var(--space-2)); }
 @keyframes callout-in { from { opacity: 0; transform: var(--pop-from, none); } to { opacity: 1; transform: none; } }
@@ -1455,7 +1479,7 @@ button.callout-go:hover:not(:disabled) { background: var(--color-accent); filter
 .dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
 .dev-row .muted { min-width: 40px; }
 .dev-row button { padding: var(--space-1) var(--space-4); }
-.dev-row button.selected, .dev-row button.selected:hover:not(:disabled) { background: var(--color-primary-soft); font-weight: 800; }
+.dev-row button.selected, .dev-row button.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); font-weight: 800; }
 
 /* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: overlays
    are portalled to <body>. */
@@ -1479,7 +1503,7 @@ button.go-to-seed {
   position: relative; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--color-accent-soft); border: 2px dashed var(--color-accent-text); box-shadow: var(--lift); font-weight: 800;
 }
-button.go-to-seed:hover:not(:disabled) { background: var(--color-accent-soft); filter: brightness(.97); }
+button.go-to-seed:hover:not(:disabled, .blocked) { background: var(--color-accent-soft); filter: brightness(.97); }
 button.go-to-seed .ic { font-size: 22px; line-height: 0; vertical-align: -3px; }
 button.go-to-seed small { color: var(--color-accent-text); }
 button.go-to-seed:has(.new-mark) { margin-top: var(--space-4); }

@@ -6,6 +6,7 @@ import { CURRENCY_EMOJI, formatDuration } from '../format';
 import type { CalloutInfo } from '../callout/useCallout';
 import { wellShortcut } from '../actions/nudges';
 import { PLACE_NAMES } from '../panels/placeNames';
+import type { Place } from '../uiState';
 
 /** Everything in the top bar: water and the three currencies. */
 export type Resource = 'water' | Currency;
@@ -22,16 +23,15 @@ const CURRENCY_HELP: Record<Currency, string> = {
 };
 
 /**
- * Where a currency's callout shortcut goes (D109): the place that makes it (Honey → Hive), else the place
- * that uses it (Notes → Almanac). Coins have none.
+ * Where a currency's callout shortcut goes, always shown, a locked place too (D141, amends D109): where you get more.
+ * Honey → Hive, Notes → Almanac, Coins → Seeds (planting makes coins; on phones it lands on the Garden tab).
  */
-export const CURRENCY_PLACE: Partial<Record<Currency, 'bees' | 'research'>> = { honey: 'bees', notes: 'research' };
+export const CURRENCY_PLACE: Record<Currency, Place> = { coins: 'seeds', honey: 'bees', notes: 'research' };
 
-/** Tapping a currency: `🍯 Honey · 14` and what it's for; with `go` (its place is open), `Hive ›` or `Almanac ›`. */
-export function currencyCallout(c: Currency, amount: number, go?: () => void): CalloutInfo {
+/** Tapping a currency: `🍯 Honey · 14`, what it's for, and its shortcut (`Seeds ›`, `Hive ›`, `Almanac ›`). */
+export function currencyCallout(c: Currency, amount: number, go: () => void): CalloutInfo {
   const info = { title: `${CURRENCY_EMOJI[c]} ${CURRENCY_WORD[c]} · ${amount}`, sub: CURRENCY_HELP[c] };
-  const place = CURRENCY_PLACE[c];
-  return go && place ? { ...info, go: { label: `${PLACE_NAMES[place].name} ›`, onGo: go } } : info;
+  return { ...info, go: { label: `${PLACE_NAMES[CURRENCY_PLACE[c]].name} ›`, onGo: go } };
 }
 
 /** Water's word line: the next batch (`+5 in 14m`), or `Full`. */

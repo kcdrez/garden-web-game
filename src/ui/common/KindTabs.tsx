@@ -8,10 +8,14 @@ type KindTabsProps = { kinds: PlantKind[]; fresh: PlantKind[]; shown: PlantKind;
 /** A kind tab's classes: selected, and `fresh` (it just appeared: it fades in once). */
 const kindClass = (selected: boolean, fresh: boolean): string => `kind${selected ? ' selected' : ''}${fresh ? ' fresh' : ''}`;
 
+/** From this many kinds the phone's row scrolls sideways instead of wrapping (D144 item 4, audit W5). */
+const MANY_KINDS = 4;
+
 /** The seed kinds that have seeds to show (tabs above the seed tray). A kind that appears while you watch fades in. */
 export function KindTabs({ kinds, fresh, shown, actions }: KindTabsProps) {
+  const many = kinds.length >= MANY_KINDS;
   return (
-    <span className="kinds">
+    <span className={`kinds${many ? ' many' : ''}`}>
       {kinds.map((k) => (
         <button key={k} className={kindClass(shown === k, fresh.includes(k))} data-action="kind" data-kind={k} onClick={() => actions.setKind(k)}>
           <span className="ic">{KIND_NAMES[k].emoji}</span> {KIND_NAMES[k].name}

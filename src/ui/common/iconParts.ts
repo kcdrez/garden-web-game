@@ -17,3 +17,10 @@ export function iconParts(text: string): IconPart[] {
   if (at < text.length) parts.push({ text: text.slice(at), icon: false });
   return parts;
 }
+
+/**
+ * A link's parts (audit item 5): the same split, with the spaces around each run of words dropped, so the underline
+ * never runs under an icon or the space after it (the gap becomes a margin). `"🪣 Well"` → `🪣`, `Well`.
+ */
+export const linkParts = (text: string): IconPart[] =>
+  iconParts(text).map((p) => (p.icon ? p : { ...p, text: p.text.trim() })).filter((p) => p.text !== '');

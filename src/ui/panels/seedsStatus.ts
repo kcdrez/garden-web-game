@@ -11,7 +11,7 @@ import { moreCoins } from '../garden/needLines';
 import { parentNames } from '../pairing/labels';
 import { activeLine, activeSeedling, type UiState } from '../uiState';
 
-/** The plant part (`🫜 Radish`, `Pip's 🎃`), its detail (`Need 3 🪙`, shown on line 2; empty for none) and the screen-reader sentence. */
+/** The plant part (`🫜 Radish`, `Pip's 🎃`, `🌱 Pip × Moss`), its detail (`Need a 🪴 pot`, shown on line 2; empty for none) and the screen-reader sentence. */
 export type SeedsPick = { plant: string; detail: string; words: string };
 
 
@@ -23,17 +23,25 @@ function linePick(s: GameState, index: number): SeedsPick {
   return { plant: `${m.name}'s ${def.emoji}`, detail: '', words: `Picked: ${m.name}'s ${def.name.toLowerCase()}, ${left} left.` };
 }
 
-/** A picked seedling (test 2): `Pip and Moss's 🌱`. */
+/**
+ * A picked seedling (test 2): `🌱 Pip × Moss`, the seedling's own name (hatch spec). The 🌱 goes first, so a long pair cut
+ * off with `…` in the 96px rail slot still shows what it is (artist spot-check, 2026-12-10).
+ */
 function seedlingPick(s: GameState, index: number): SeedsPick {
-  const parents = parentNames(s, s.seedlings[index].parents).join(' and ');
-  return { plant: `${parents}'s 🌱`, detail: '', words: `Picked: ${parents}'s seedling.` };
+  const [a, b] = parentNames(s, s.seedlings[index].parents);
+  return { plant: `🌱 ${a} × ${b}`, detail: '', words: `Picked: ${a} and ${b}'s seedling.` };
 }
 
-/** The detail and the sentence's end for a shop seed, first match wins (desktop-fit "Seeds status line"); one you can pay for has none (D84), nor one you own (the sentence counts them, D91). */
+/**
+ * The detail and the sentence's end for a shop seed, first match wins (desktop-fit "Seeds status line"). The rail shows
+ * the pick alone (D143, D144): a well too small and coins short are said by the plot tap and the seed card, so only the
+ * sentence keeps them. `Need a 🪴 pot` stays shown: no tap says it yet (a plot tap with an herb says "Herbs grow in
+ * pots"). One you own: the sentence counts them (D91).
+ */
 function seedDetail(s: GameState, def: PlantDef, now: number): { detail: string; words: string } {
   const coins = seedCoinsShort(s, def.id);
-  if (def.waterCost > waterAt(s, now).capacity) return { detail: 'Well too small', words: '; your Well is too small.' };
-  if (coins > 0) return { detail: `Need ${coins} 🪙`, words: `, need ${moreCoins(coins)}.` };
+  if (def.waterCost > waterAt(s, now).capacity) return { detail: '', words: '; your Well is too small.' };
+  if (coins > 0) return { detail: '', words: `, need ${moreCoins(coins)}.` };
   if (def.kind === 'herb' && !hasEmptyPot(s)) return { detail: 'Need a 🪴 pot', words: ', needs an empty pot.' };
   const owned = s.seeds[def.id];
   if (owned > 0) return { detail: '', words: `, ${owned} left.` };
