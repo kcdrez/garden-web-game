@@ -146,3 +146,54 @@ R6 under the recommendation is unchanged from today (regular 21% day 1 / 65% day
 
 **Assumptions (new):** A18 the first gift carries the Almanac's page; later gifts every 12 h. A19 Well steps = WELL_BATCHES rows 1–3 at Well 2/4/6 (or 3/5/7), Water 1/3/5 no longer grant them. A20 rocks are a 3 s clear on plot 1, and other plots' rocks are part of their build. A21 the lazy bot builds and studies only on every other visit; crops as usual. A22 "truly idle" = nothing planted, building or brewing while present. Racer lines in G2 and R3 use 3 seeds like the rest.
 **Limits:** bots can't say whether a 25 m friend feels earned, or whether 4 new things in one visit feels rich or noisy. G3 and O1 in particular need play.
+
+## Round 4 (#91): the abundant tutorial and H1
+**Question ([core-loop proposal](../proposals/2026-12-10-core-loop.md), "Targets for Simon, round 4"):** does Desire's abundant tutorial meet A1–A4, T-len, W0, R1-t and C-gift? Which water lever is the smallest that passes W0? Does H1 change R3 and G2, and does the first honey land near minute 16? With peas at 5 m, does the onion still take the gift's water? All runs are on F-g1 (water from minute 0, Hive 75, 15 🪙 in the gift, the first friend gift at 1 h) with plot 1 as rocks. **Run:** `npx tsx tools/rhythm.ts round4` (~3 min; `round4 R4-c1` for one lever, `NEWS=1` prints each tutorial timeline).
+**Answer:** the shape works: 2 plots at 0:37, 3 at 1:41, 10 new things by the gift, and ≥ 75 🪙 at the gift in 160/160 runs. **W0 fails at start 30** (greedy gets 1 pumpkin and sits dry for 2 m). **Start 40 is the smallest fix that passes**, and carrot 1 💧 also passes. **The pumpkin wait is the one miss:** 2 m with nothing new, a ×7.5 plateau step. A player who keeps a plot for quick crops doesn't hit it. **H1 doesn't change session 1.** The first honey lands at 18 m with the Hive built first, or 28 m otherwise.
+
+| Tutorial (perWater, cheapest) | start 30 (base) | carrot 1 💧 | start 40 | +5 drops in min 1–5 |
+|---|---|---|---|---|
+| W0 dry before the pumpkins: greedy · spam · patient · keep | 5 s · 0 · 7 s · 5 s ✗ | **0 · 0 · 0 · 0 ✓** | **0 · 0 · 0 · 0 ✓** | 0 · 0 · 0 · 0, but 2 m dry before the gift ✗ |
+| Pumpkins planted (greedy) · gift at | 1 · 5:00 | 3 · 4:51 | 3 · 4:51 | 2 · 4:51 |
+| 🪙 at the gift (all 160 runs ≥ 75?) | 175 ✓ | 191 ✓ (min 107) | 191 ✓ | 159 ✓ |
+
+Targets, on carrot 1 💧 or start 40 (same results). "keep" = the third plot stays on quick crops (2 pumpkins):
+| # | Target | Result |
+|---|---|---|
+| A1 | median pop gap ≤ 5 s (0–1 m), ≤ 10 s (1–3 m) | 6 s ✗ (radish 4 s + a 2 s tap; with 1 s taps it's 5 s) · 10 s ✓ (spammer 2 s) |
+| A2 | ≥ 6 harvests/min, ≥ 8/min, 25–35 by the gift | 7 ✓ · 7.5 ✗ (spammer 5.5) · 23 ✗ (keep 27–28 ✓) |
+| A3 | 2 plots by ~0:35, 3 by ~1:45 | 0:37 · 1:41 ✓ |
+| A4 | ≤ 30 s apart in minute 1, ≤ 90 s to the gift, ≥ 8 by it | 20 s ✓ · **2 m ✗** (the pumpkin wait) · 10 ✓ |
+| T-len | gift by minute 5–7 | 4:51 (9 s early); **spammer 3:41 ✗** (radish-only taps reach 20 harvests at 1:37) |
+| R1-t | plateau to plateau ≤ 4× | greedy 16 s → 2 m (**×7.5 ✗**); keep 16 s → 18 s → 24 s ✓. The 30 s plot build isn't a wait, because you keep planting during it |
+| R2 9–20 m | ≤ 5 m | 2–3 m ✓ |
+| Peas 5 m | the onion still takes the gift's water | **✗:** perWater and saver plant peas, quick plants radishes, and only priciest plants the onion (or melon) |
+
+- **H1 (R4-h1 vs R4-today, both on carrot 1 💧):** session 1 is identical (R3 2/8, R3b 2/8). Bots don't spend honey before the book, so instant honey changes nothing yet. Regular day-1 visits with a first: 100% (93% without H1). Water 2 arrives at 14 h instead of 28 h (bee studies are off the shelf, so the book goes to water and soil).
+- **R3 falls from 6/8 (F-g1) to 2/8.** Every pair except "quick" has x 1 and x 2 leaving together at minute 5 (the tutorial spends the early drops, so a 3 m dry wait follows the gift), and x 5 and x 10 together at 49 m.
+- **The first study isn't affordable on the page:** bots bank 2 🍯 (the gift sunflower). They grow flowers only once a study wants honey, and Soil 1 costs 5. The regular starts Soil 1 2.6 h after the page.
+- **Peas at 5 m (A23: the light 5 m row, 4 💧 · sells 67 · seed 17) earn 12.5 🪙 per 💧 against the onion's 9.** If peas keep today's price (3 💧 · 28 · 7, 7 per 💧), the onion wins again.
+
+**Options for Desire:** (a) start 40 (smallest W0 fix) or carrot 1 💧 (also dry-free to the gift). (b) Fill the pumpkin wait: reveal one new thing during it, or nudge "keep a plot for quick crops", which passes R1-t. (c) Reveal the pumpkin by harvests of *two* kinds (e.g. 6 carrots), so radish-only tapping doesn't end the tutorial at 3:41. (d) Price 5 m peas below the onion per 💧 (≤ ~8). (e) A1's 5 s needs a 3 s radish or faster taps; I'd judge that in play.
+
+## Round 5 (#91): each new track starts fast
+**Question (proposal "Round 5", B1–B6):** on R4-h1, which session does each track join in, does the honey bank fit the book's first burst, and does research (10 s, 1 m, 5 m, 30 m, 3 h, 15 h) cross crops by day 2–3? **Run:** `npx tsx tools/rhythm.ts round5` (~1 min).
+**Answer:** **the order breaks on price.** Well 2 (60 🪙) is affordable in session 1 for every regular, active and racer run: they hold 284–533 🪙 after the abundant tutorial. So the book and the builder don't get sessions of their own. **The book's ladder crosses crops on day 1, not day 2–3**, if honey never blocks. That's a big if: **bots bank only 2 🍯.**
+
+| Profile | Book joins (S2/S3/S4) | Well 2 affordable | Cousin seeds (friend + 13 h) | Two joins in one session | Book's 1st three steps in its session | Book's 3 h · 15 h study starts |
+|---|---|---|---|---|---|---|
+| casual | S4 (0/6/9) | S3 | S5 | 3/24 | 7/24 | not by day 3 |
+| regular | **S2 (21/24)** | **S1 (21/24) ✗** | S5 | 21/24 | 18/24 | 6.1 h · 10.2 h |
+| active | S3 (18/24) | S1 (24/24) ✗ | S15 | 24/24 | 13/24 | 3.9 h · 7.0 h |
+| racer | **S1 (21/24) ✗** | S1 | S13 | 24/24 | 24/24 | 2.1 h · 5.9 h |
+
+- **B1:** the book's 10 s / 1 m / 5 m fit in the session it joins for 18/24 regular runs. On paper, Well 2's 30 s and lavender's 2 m first steps miss "≤ 15 s".
+- **B2:** I can't score it: the first page's prices aren't written yet. With a 2 🍯 bank, any price over 2 ends the burst on its first step.
+- **B3:** fails. The racer pulls the book into session 1 (friend at 19 m + 1 h < its 1.9 h session), so "the friend's clock stops a racer" doesn't hold. The friend's next gift (cousins) lands at session 5 for regular and session 13–15 for active players, not session 4.
+- **B4:** fails as bots play: the bank is whatever flowers the player chose to grow before a goal existed.
+- **B5 (research ×5–6 vs crops ×3):** the regular's study passes the longest crop any bot grows by day 3 (8 h) at 10.2 h of play, on day 1. Casual never gets past the 30 m study by day 3 (one study per short visit).
+- **B6:** fails. Price alone would need Well 2 above ~320 🪙 for the regular (racer 533).
+
+**Options for Desire:** (a) Gate the builder's other branches on a story beat (the friend's first gift, or the second page), not price. (b) Put the first page's honey *in* the friend's gift, or price its three studies to the gift sunflower plus ~1–2 flowers, so B4 doesn't depend on banking. (c) Hold the page for the first *visit* after friend + 1 h, so the racer's session 1 can't include it. (d) Cousin seeds at friend + 6 h would land at session 4 for the regular.
+**Assumptions:** A23 5 m peas use the light row (4 💧, 67, 17). A24 the carrot shows after 6 harvests and the pumpkin after 20 (Desire's "~6", "~20"). A25 round 5's book is post hoc: it never lacks honey, it starts the next study whenever present and idle, and it is extended ×5 past 15 h. A26 Hive 2 isn't modelled (no numbers); Well 2 stands in for "the builder's branches". A27 cousin seeds = the friend's second gift (first gift + 12 h). Taps are 2 s each (THINK).
+**Limits:** whether 23 harvests in 5 minutes feels like a shower or a chore, and whether a 2 m pumpkin wait feels like rest after it, are for play.

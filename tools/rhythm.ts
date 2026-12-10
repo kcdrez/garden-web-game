@@ -8,6 +8,7 @@
 // Run: npx tsx tools/rhythm.ts              (every scheme, ~1–2 min)
 //      npx tsx tools/rhythm.ts ref          (one scheme, with gap lists and per-pair detail)
 //      npx tsx tools/rhythm.ts supply       (water delivered by hour, no play: the away comparison)
+//      npx tsx tools/rhythm.ts round4 [id] | round5   (#91 rounds 4–5: the abundant tutorial, H1, track joins)
 //      TRACE=perWater,hiveFirst,5,ref npx tsx tools/rhythm.ts   (session 1 of one patience-x bot)
 // Report: design/sim/2026-12-10-water-rhythm.md
 
@@ -82,6 +83,11 @@ interface Lever {
   friendAtHiveStart?: boolean;
   /** #91 offset tracks: every plot starts as rocks; the first action clears plot 1 (free, 3 s). */
   rocks?: boolean;
+  /** #91 round 4: the abundant tutorial (radish 4 s; carrot 20 s · 2 💧 · seed 3 · sells 12, shown after 6 harvests;
+   * pumpkin 2 m · 4 💧 · seed 10 · sells 45, shown after 20; plot 3 in it at 25 🪙 · 30 s; peas 2 m → 5 m, light). */
+  abund?: boolean;
+  /** #91 round 4 H1: honey at harvest (flowers' Hive time 0, no Boxes limit), no bee knobs on the book's shelf. */
+  h1?: boolean;
   /** 💧 Water 1's batch row (A: ablate it to test whether Water 1 still matters). */
   w1?: { everyMs: number; amount: number };
 }
@@ -139,7 +145,7 @@ if (process.env.OFFSETS) {
 }
 const ORIG_BATCH_LEVELS = [...BATCH_LEVELS];
 const ORIG = {
-  batch0: { ...WELL_BATCHES[0] }, hive: HIVE.cost, start: START.water, gift: TUTORIAL.gift.water, tutPlots: TUTORIAL.plots, plot3Ms: PLOT_UNLOCKS[1].buildMs,
+  batch0: { ...WELL_BATCHES[0] }, hive: HIVE.cost, hiveCap: HIVE.capacity, plot2Ms: PLOT_UNLOCKS[0].buildMs, start: START.water, gift: TUTORIAL.gift.water, tutPlots: TUTORIAL.plots, plot3Ms: PLOT_UNLOCKS[1].buildMs,
   plants: Object.fromEntries(PLANT_IDS.map((id) => [id, { ...PLANTS[id] }])) as Record<PlantId, (typeof PLANTS)[PlantId]>,
 };
 let LEVER: Lever = LEVERS[0];
@@ -154,6 +160,15 @@ function applyLever(l: Lever) {
   HIVE.cost = l.hiveCost ?? ORIG.hive;
   REL = schedDrops(l.sched);
   PLANT_IDS.forEach((id) => Object.assign(PLANTS[id], ORIG.plants[id]));
+  if (l.tut) { PLANTS.radish.growMs = 4 * SEC; PLANTS.carrot.growMs = 30 * SEC; PLANTS.carrot.waterCost = 2; }
+  PLOT_UNLOCKS[0].buildMs = ORIG.plot2Ms; HIVE.capacity = l.h1 ? 99 : ORIG.hiveCap;
+  if (l.abund) {
+    Object.assign(PLANTS.carrot, { growMs: 20 * SEC, waterCost: 2, seedPrice: 3, sellPrice: 12 });
+    Object.assign(PLANTS.pumpkin, { growMs: 2 * MIN, waterCost: 4, seedPrice: 10, sellPrice: 45 });
+    Object.assign(PLANTS.peas, { growMs: 5 * MIN, waterCost: 4, sellPrice: 67, seedPrice: 17 }); // A23: the 5 m row, light
+    PLOT_UNLOCKS[1].buildMs = 30 * SEC;
+  }
+  if (l.h1) PLANT_IDS.forEach((id) => { if (PLANTS[id].honey !== undefined) PLANTS[id].hiveMs = 0; });
   for (const [id, p] of Object.entries(l.plants ?? {}) as [PlantId, NonNullable<Lever['plants']>[PlantId]][]) {
     const d = PLANTS[id];
     if (p!.water !== undefined) d.waterCost = p!.water;
@@ -161,7 +176,6 @@ function applyLever(l: Lever) {
     if (p!.seed !== undefined) d.seedPrice = p!.seed;
     if (p!.start) d.unlock = 'start';
   }
-  if (l.tut) { PLANTS.radish.growMs = 4 * SEC; PLANTS.carrot.growMs = 30 * SEC; PLANTS.carrot.waterCost = 2; }
 }
 /** Story B: research waits until this time of play (the Almanac on day 2). */
 let ALMANAC_FROM = 0;
@@ -169,7 +183,8 @@ let ALMANAC_FROM = 0;
 let CUR_NOW = 0;
 /** The tutorial policy (#91 W0): greedy = the priciest seed that fits (the ramp bot's); spam = a pumpkin if it fits, else
  * a radish; patient = waits for the pumpkin's water once it can pay for its seed. */
-type TutPol = 'greedy' | 'spam' | 'patient';
+type TutPol = 'greedy' | 'spam' | 'patient' | 'keep';
+/** keep (round 4): at most two pumpkins; the third plot stays on quick crops. */
 let TUT_POL: TutPol = 'greedy';
 /** Story B's first friend: when it was offered in this run (and assumed kept), or null. */
 let FRIEND_AT: number | null = null;
@@ -246,7 +261,7 @@ const shelfOrder = (Object.keys(RESEARCH) as ResearchId[]).filter((id) => chapte
 const chapterRank: Record<string, number> = { soil: 0, water: 1, bees: 2, herbs: 3 };
 function researchGoal(s: GameState): ResearchId | null {
   if (!s.hive.built || CUR_NOW < ALMANAC_FROM) return null;
-  const open = shelfOrder.filter((id) => !hasResearched(s, id) && s.research.current?.id !== id && RESEARCH[id].after.every((a) => hasResearched(s, a)));
+  const open = shelfOrder.filter((id) => !(LEVER.h1 && RESEARCH[id].knob) && !hasResearched(s, id) && s.research.current?.id !== id && RESEARCH[id].after.every((a) => hasResearched(s, a)));
   open.sort((a, b) => RESEARCH[a].cost - RESEARCH[b].cost || chapterRank[RESEARCH[a].chapter] - chapterRank[RESEARCH[b].chapter]);
   return open[0] ?? null;
 }
@@ -259,18 +274,23 @@ function honeyWanted(s: GameState): number {
 }
 const notesWanted = (s: GameState) => { const g = researchGoal(s); return g && notesOpen(s) ? Math.max(0, RESEARCH[g].notes - s.notes) : 0; };
 
+/** Round 4: the tutorial shows the carrot after 6 harvests and the pumpkin after 20 (A24). */
+const harvestsSoFar = (s: GameState) => Object.values(s.harvested).reduce((n, k) => n + k, 0);
+const REVEAL: Partial<Record<PlantId, number>> = { carrot: 6, pumpkin: 20 };
+const revealed = (s: GameState, id: PlantId) => !LEVER.abund || tutorialDone(s) || harvestsSoFar(s) >= (REVEAL[id] ?? 0);
 function choose(pol: CropPolicy, s: GameState, water: number): PlantId | 'wait' | null {
   const cap = WELL_LEVELS[s.well.level].capacity;
   const gift = s.giftSeeds.find((id) => s.seeds[id] > 0);
   if (gift) return PLANTS[gift].waterCost <= water ? gift : 'wait';
   const have = (id: PlantId) => s.seeds[id] > 0 || s.coins >= PLANTS[id].seedPrice;
-  const afford = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'herb' && seedUnlocked(s, id) && have(id) && PLANTS[id].waterCost <= cap);
+  const afford = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'herb' && seedUnlocked(s, id) && revealed(s, id) && have(id) && PLANTS[id].waterCost <= cap);
   if (!afford.length) return null;
   const fits = afford.filter((id) => PLANTS[id].waterCost <= water);
   if (honeyWanted(s) > 0 && hiveTakesFlowers(s) && s.hive.queue.length < hiveCapacity(s) && afford.includes('sunflower')) return fits.includes('sunflower') ? 'sunflower' : 'wait';
   if (!tutorialDone(s) && TUT_POL !== 'greedy') {
     const pk = afford.includes('pumpkin');
     if (TUT_POL === 'patient' && pk) return fits.includes('pumpkin') ? 'pumpkin' : 'wait';
+    if (TUT_POL === 'keep' && s.plots.filter((p) => p?.plant === 'pumpkin').length >= 2) return fits.filter((id) => id !== 'pumpkin').sort((a, b) => PLANTS[b].seedPrice - PLANTS[a].seedPrice)[0] ?? 'wait';
     if (TUT_POL === 'spam') return pk && fits.includes('pumpkin') ? 'pumpkin' : fits.includes('radish') ? 'radish' : 'wait';
   }
   if (pol === 'priciest' || !tutorialDone(s)) return fits.sort((a, b) => PLANTS[b].seedPrice - PLANTS[a].seedPrice || PLANTS[b].sellPrice - PLANTS[a].sellPrice)[0] ?? 'wait';
@@ -389,7 +409,7 @@ function promise(s: GameState, now: number): number {
 /** Water stops the garden: a free plot and a seed the player can pay for, but no seed's water fits. */
 function waterBlocked(s: GameState, now: number): boolean {
   if (!freePlots(s).length) return false;
-  const pay = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'herb' && seedUnlocked(s, id) && (s.seeds[id] > 0 || s.coins >= PLANTS[id].seedPrice));
+  const pay = PLANT_IDS.filter((id) => PLANTS[id].kind !== 'herb' && seedUnlocked(s, id) && revealed(s, id) && (s.seeds[id] > 0 || s.coins >= PLANTS[id].seedPrice));
   const w = waterAt(s, now).amount;
   return pay.length > 0 && !pay.some((id) => PLANTS[id].waterCost <= w);
 }
@@ -472,7 +492,7 @@ function o1ok(s: GameState, now: number, away?: number): boolean {
   if (away === undefined) return all.some(([l]) => l <= 5 * MIN) && all.some(([l]) => l > 5 * MIN && l < HOUR) && all.some(([l]) => l >= HOUR);
   return all.some(([l]) => l <= 0.1 * away) && all.some(([l, r]) => l > 0.1 * away && r < away) && all.some(([, r]) => r >= away);
 }
-const SNAPS = [10 * MIN, 30 * MIN, 2 * HOUR, 16 * HOUR, 2 * DAY + 4 * HOUR];
+const SNAPS = [10 * MIN, 30 * MIN, 2 * HOUR, 16 * HOUR, DAY + 16 * HOUR, 2 * DAY + 4 * HOUR, 2 * DAY + 16 * HOUR];
 
 // ---------------------------------------------------------------- one run
 interface Visit {
@@ -494,6 +514,11 @@ interface Run {
    * O3 first timer per track; O4 present ms with the build slot / the open book empty; coins earned; firsts by day 3. */
   o1s1: [number, number]; o1later: [number, number]; snaps: Record<Track, number[]>[]; join: Partial<Record<Track, number>>;
   slotEmpty: [number, number]; bookEmpty: [number, number]; earned: number; firsts: number; firstActEnd: number;
+  /** Round 4: harvest times; the tutorial's new things; dry seconds before the gift; coins in the 10 s after the gift
+   * (incl. its 🪙); pumpkins planted in the tutorial; what the gift's water went to; first honey. Round 5: when the
+   * book opened (the page) and the honey banked then; when Well 2 was first affordable while present. */
+  harvests: number[]; news: [number, string][]; w0g: number; coinsGift: number; pumpkins: number; giftUse: string; firstHoney: number;
+  pageAt: number; honeyAtPage: number; well2At: number; s1CoinsMax: number;
 }
 const MARKS = [15, 30];
 const TRACKED: ResearchId[] = ['soil1', 'water1', 'water2', 'soil3'];
@@ -506,6 +531,21 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
   const o1s1: [number, number] = [0, 0], o1later: [number, number] = [0, 0], slotEmpty: [number, number] = [0, 0], bookEmpty: [number, number] = [0, 0];
   const snaps: Record<Track, number[]>[] = [], join: Partial<Record<Track, number>> = {};
   let earned = 0, firstActEnd = Infinity;
+  const harvests: number[] = [], news: [number, string][] = [], newsSeen = new Set<string>();
+  let s1CoinsMax = 0, w0g = 0, coinsGift = 0, pumpkins = 0, giftUse = '', firstHoney = Infinity, honeyAtPage = NaN, well2At = Infinity;
+  const addNews = (at: number, k: string) => { if (!newsSeen.has(k)) { newsSeen.add(k); news.push([at, k]); } };
+  const newsCheck = (at: number) => {
+    if (GIFT_AT !== null) return;
+    const running = s.plots.filter((p, i) => !!p && ['growing', 'ready'].includes(tileStatus(s, i, at).kind)).length;
+    if (harvestsSoFar(s) > 0) addNews(at, 'harvest');
+    if (isBuilding(s) || ownedPlots(s) > 1) addNews(at, 'builder');
+    if (running >= 2) addNews(at, 'two at once');
+    if (LEVER.abund && harvestsSoFar(s) >= REVEAL.carrot!) addNews(at, 'carrot');
+    if (ownedPlots(s) >= 3) addNews(at, 'third plot');
+    if (running >= 3) addNews(at, 'three at once');
+    if (LEVER.abund && harvestsSoFar(s) >= REVEAL.pumpkin!) addNews(at, 'pumpkin seed');
+    if (s.plots.some((p) => p?.plant === 'pumpkin')) addNews(at, 'pumpkin planted');
+  };
   const awayOf = (k: number) => (visitsAt[k + 1] !== undefined ? visitsAt[k + 1] - visitsAt[k] : null);
   let t = 0, here = true, vi = 0;
   const planted = new Set<PlantId>();
@@ -517,6 +557,11 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
   const used = [0, 0, 0];
   const learned: Run['learned'] = {};
   const noteFirsts = () => {
+    newsCheck(t);
+    if (here && vi === 0) s1CoinsMax = Math.max(s1CoinsMax, s.coins);
+    if (firstHoney === Infinity && s.honey > 0) firstHoney = t;
+    if (Number.isNaN(honeyAtPage) && t >= ALMANAC_FROM && ALMANAC_FROM > 0) honeyAtPage = s.honey;
+    if (here && well2At === Infinity && s.hive.built && (s.well.level >= 1 || s.coins >= WELL_LEVELS[1].cost)) well2At = t;
     for (const f of firstsOf(s, planted, notesUsed)) if (!seen.has(f)) { seen.add(f); if (here) cur.firsts.push([t, f]); else pendingFirsts.push(f); }
     for (const id of TRACKED) if (learned[id] === undefined && hasResearched(s, id)) learned[id] = t;
     if (learned.hive === undefined && s.hive.built) learned.hive = t;
@@ -544,7 +589,7 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
     s = settleTo(s, t, to); t = to;
     noteFirsts();
   };
-  if (LEVER.rocks) { cur.acts.push(0); cur.firsts.push([0, 'clear']); join.builds = 0; advance(3 * SEC); }
+  if (LEVER.rocks) { cur.acts.push(0); cur.firsts.push([0, 'clear']); join.builds = 0; addNews(0, 'soil'); advance(3 * SEC); }
   while (t < horizon) {
     if (here) {
       LAZY_SKIP = LAZY && vi % 2 === 1;
@@ -552,6 +597,9 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
       if (a) {
         if (a.what.startsWith('plant ')) planted.add(a.what.slice(6) as PlantId);
         if (a.what === 'plant pumpkin' && pumpkinAt === Infinity) pumpkinAt = t;
+        if (a.what === 'plant pumpkin' && GIFT_AT === null) pumpkins++;
+        if (a.what.startsWith('harvest ')) harvests.push(t);
+        if (GIFT_AT !== null && !giftUse && a.what.startsWith('plant ') && a.what !== 'plant sunflower') giftUse = a.what.slice(6);
         if (LEVER.storyB && a.what.startsWith('harvest ') && (s.hive.built || (LEVER.friendAtHiveStart && s.hive.buildStartedAt !== null))) { // story B beat 3: the first ready plant after the Hive turns toward you
           const kind = a.what.split(' ')[1] as PlantId;
           if (FRIEND_AT === null) {
@@ -566,13 +614,16 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
         if (a.s.coins > s.coins && a.what.startsWith('harvest')) earned += a.s.coins - s.coins;
         if (firstActEnd === Infinity) firstActEnd = LEVER.rocks ? 3 * SEC : t;
         s = a.s; cur.acts.push(t);
-        if (GIFT_AT === null && tutorialDone(s)) { GIFT_AT = t; s = { ...s, coins: s.coins + (LEVER.giftCoins ?? 0) }; }
+        if (GIFT_AT === null && tutorialDone(s)) { GIFT_AT = t; addNews(t, 'gift'); s = { ...s, coins: s.coins + (LEVER.giftCoins ?? 0) }; }
+        if (GIFT_AT !== null && t <= GIFT_AT + 10 * SEC) coinsGift = Math.max(coinsGift, s.coins);
+        newsCheck(t);
         if (trace) console.log(mm(t), a.what, `🪙${s.coins}`, `💧${waterAt(s, t).amount}`);
         advance(t + THINK);
         continue;
       }
       const r = stayRung(pol, bpol, s, t);
       if (pumpkinAt === Infinity && !tutorialDone(s) && freePlots(s).length && choose(pol, s, waterAt(s, t).amount) === 'wait') w0 += Math.min(r, HOUR);
+      if (!tutorialDone(s) && waterBlocked(s, t)) w0g += Math.min(r, HOUR);
       const capped = vi === 0 && t >= S1_CAP && horizon === S1_RUN;
       const bedtime = (t + r) % DAY >= 16 * HOUR || Math.floor((t + r) / DAY) > Math.floor(t / DAY); // 23:00: everyone sleeps
       if ((r <= x * MIN || (!STRICT && !tutorialDone(s))) && !capped && !bedtime && t + r < horizon) {
@@ -602,7 +653,8 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
   }
   if (here) { cur.end = t; visits.push(cur); }
   return { visits, samples, marks, giftAt: GIFT_AT ?? 0, used, learned, w0, pumpkinAt, friendAt: FRIEND_AT, friendKindAt,
-    o1s1, o1later, snaps, join, slotEmpty, bookEmpty, earned, firsts: seen.size, firstActEnd };
+    o1s1, o1later, snaps, join, slotEmpty, bookEmpty, earned, firsts: seen.size, firstActEnd,
+    harvests, news, w0g, coinsGift, pumpkins, giftUse, firstHoney, pageAt: ALMANAC_FROM, honeyAtPage, well2At, s1CoinsMax };
 }
 
 // ---------------------------------------------------------------- scoring
@@ -759,8 +811,8 @@ function supply() {
 
 // ---------------------------------------------------------------- #91 core loop: the tutorial and session 1 from second 0
 const BANDS0: [number, number, number][] = [[0, 1, 5 * SEC], [1, 3, 30 * SEC], [3, 9, 2 * MIN]];
-function bands0(run: Run) {
-  return BANDS0.map(([a, b]) => {
+function bands0(run: Run, list = BANDS0) {
+  return list.map(([a, b]) => {
     const ws: [number, number][] = [];
     for (const smp of run.samples) {
       if (smp.wait === Infinity) continue;
@@ -834,6 +886,19 @@ const CORE: Lever[] = [
   { id: 'B-0', name: 'B fallback: start 30, +4 from minute 0 at 1, 2, 3, 5, 7, 9, 11, 14, 18, 24, 32, 44, 60, 80, then +10 every 30 m', ...CORE_TUT, anchor0: true, sched: sched([1, 2, 3, 5, 7, 9, 11, 14, 18, 24, 32, 44, 60, 80], { amount: 4 }) },
 ];
 
+
+// Round 4 (Desire's abundant tutorial on F-g1 + rocks): base water (start 30, +4 at 1, 2, 3, 5 m…) and the three levers.
+const R4B = { ...B0, firstGiftH: 1, rocks: true, abund: true };
+const B0_D5E = sched(B0_OFFS, { amount: 4, amounts: B0_OFFS.map((m) => (m <= 5 ? 5 : 4)) });
+const R4: (Lever & { full?: boolean; r5?: boolean })[] = [
+  { id: 'R4', name: 'abundant tutorial, start 30, carrot 2 💧, +4 drops', ...R4B },
+  { id: 'R4-c1', name: '+ carrot 1 💧', ...R4B, plants: { carrot: { water: 1 } } },
+  { id: 'R4-s40', name: '+ start 40', ...R4B, startWater: 40 },
+  { id: 'R4-d5', name: '+ drops +5 at minutes 1–5', ...R4B, sched: B0_D5E },
+  { id: 'R4-today', name: 'abundant tutorial, carrot 1 💧, today\'s Hive (no H1), full run', ...R4B, plants: { carrot: { water: 1 } }, full: true },
+  { id: 'R4-h1', name: 'abundant tutorial, carrot 1 💧 + H1 (honey at harvest, no Boxes limit, no bee knobs on the shelf), full run', ...R4B, plants: { carrot: { water: 1 } }, h1: true, full: true, r5: true },
+];
+
 const TRACK_LEVERS: Lever[] = [
   { id: 'T-g1', name: 'Desire\'s B (F-g1: minute-0 water, Hive 75, 15 🪙 gift, first gift with the page at 1 h), plots start as rocks', ...B0, firstGiftH: 1, rocks: true },
   { id: 'T-g1-hs', name: 'T-g1 + the friend offered once the Hive build starts', ...B0, firstGiftH: 1, rocks: true, friendAtHiveStart: true },
@@ -888,11 +953,113 @@ function offsets(lever: Lever) {
   }
 }
 
+
+// ---------------------------------------------------------------- #91 round 4: the abundant tutorial and H1
+const R4_TUT: TutPol[] = ['greedy', 'spam', 'patient', 'keep'];
+/** Idle-wait records from second 0 to the gift (waits under 3 s ignored); a plateau step is a record > 4× the last. */
+function plateaus(run: Run) {
+  let longest = 0; const rec: string[] = []; let cliffs = 0;
+  for (const smp of run.samples) {
+    if (smp.t > run.giftAt || smp.wait === Infinity || smp.wait < 3 * SEC || smp.wait <= longest) continue;
+    if (longest && smp.wait > 4 * longest) cliffs++;
+    rec.push(`${short(smp.wait)}@${mm(smp.t)}`); longest = smp.wait;
+  }
+  return { rec, cliffs };
+}
+function round4(lever: Lever, full: boolean) {
+  applyLever(lever);
+  console.log(`\n### ${lever.id}: ${lever.name}`);
+  for (const tp of R4_TUT) {
+    TUT_POL = tp;
+    const r = runOne('perWater', 'cheapest', 1e9, [0], S1_RUN);
+    const h = r.harvests, stop = Math.min(r.pumpkinAt, r.giftAt);
+    const gaps = (a: number, b: number) => h.slice(1).map((x, k) => [h[k], x - h[k]]).filter(([t0, g]) => t0 >= a && t0 < b && t0 + g <= stop).map(([, g]) => g);
+    const inW = (a: number, b: number) => h.filter((x) => x >= a && x < b).length;
+    const nt = r.news.filter(([t]) => t <= r.giftAt).map(([t]) => t);
+    const maxGap = (a: number, b: number) => { const xs = [a, ...nt.filter((t) => t > a && t <= b)]; return Math.max(...xs.slice(1).map((x, k) => x - xs[k]), 0); };
+    const at = (k: string) => mm(r.news.find(([, n]) => n === k)?.[0] ?? Infinity);
+    const bd = bands0(r, [...BANDS0, [9, 20, 5 * MIN]]), pl = plateaus(r);
+    console.log(`  ${tp.padEnd(7)} gift ${mm(r.giftAt)} · W0 dry before 1st pumpkin ${short(r.w0)}, before gift ${short(r.w0g)} · pumpkins ${r.pumpkins} · 🪙 at gift ${r.coinsGift}` +
+      ` · A1 median pop gap 0–1 | 1–3 m ${short(median(gaps(0, MIN)))} | ${short(median(gaps(MIN, 3 * MIN)))} · A2 harvests 0–1 m ${inW(0, MIN)}, 1–3 m ${inW(MIN, 3 * MIN)} (${(inW(MIN, 3 * MIN) / 2).toFixed(1)}/m), by gift ${h.filter((x) => x <= r.giftAt).length}` +
+      ` · A3 2 plots ${at('two at once')}, 3 plots ${at('three at once')} · A4 ${nt.length} new by gift, worst gap 1st min ${short(maxGap(0, MIN))}, to gift ${short(maxGap(0, r.giftAt))}` +
+      ` · bands 0–1|1–3|3–9|9–20 m ${bd.map(short).join('|')} · plateau records (${pl.cliffs} > 4×) ${pl.rec.join(' ')} · gift 💧 → ${r.giftUse} · first 🍯 ${short(r.firstHoney)}`);
+    if (process.env.NEWS) console.log('     ' + r.news.map(([t, n]) => `${mm(t)} ${n}`).join(' · '));
+  }
+  // C-gift and gift water use over every crop/build policy and patience (the tutorial's rails keep everyone in it).
+  let ok = 0, n = 0; const hon: number[] = []; const uses: Record<string, number> = {}; const coins: number[] = [];
+  for (const tp of R4_TUT) for (const pol of POLS) for (const b of BUILDS) for (const x of XS) {
+    TUT_POL = tp;
+    const r = runOne(pol, b, x, [0], S1_RUN);
+    n++; coins.push(r.coinsGift); if (r.coinsGift >= 75) ok++;
+    if (x === 20 && tp === 'greedy') hon.push(runOne(pol, b, 1e9, [0], S1_RUN).firstHoney);
+    if (x === 20 && tp === 'greedy') uses[`${pol}→${r.giftUse || '—'}`] = 1;
+  }
+  TUT_POL = 'greedy';
+  coins.sort((a, b) => a - b);
+  console.log(`  C-gift ≥ 75 🪙 within 10 s of the gift: ${ok}/${n} runs (min ${coins[0]}, median ${median(coins)}) · first 🍯 (stays to 4 h; 4 crop × 2 build policies; cheapest builds plots first) median ${short(median(hon))}, range ${short(Math.min(...hon))}–${short(Math.max(...hon))} · gift water's first plant by crop policy: ${Object.keys(uses).join(', ')}`);
+  if (!full) return;
+  sessionOne(lever, false);
+  console.log('  Profiles (days 1–3; 4 crop × 2 build policies × ' + SEEDS + ' seeds):');
+  profiles(lever);
+}
+
+// ---------------------------------------------------------------- #91 round 5: each new track starts fast
+/** Desire's research ladder (round 5): ×5–6 a step; extended ×5 past 15 h (A26). */
+const BOOK_LADDER = [10 * SEC, MIN, 5 * MIN, 30 * MIN, 3 * HOUR, 15 * HOUR, 75 * HOUR];
+function round5(lever: Lever) {
+  applyLever(lever);
+  console.log(`\n### ${lever.id}: round 5 (track joins by session; book on Desire's ladder, honey assumed enough after the bank, A25)`);
+  for (const p of PROFILES.filter((z) => z.id !== 'daily')) {
+    const ses = { book: [] as number[], build: [] as number[], rel: [] as number[] };
+    let clash = 0, n = 0, order = 0, b40 = 0, b64 = 0, b3 = 0, withCrops = 0; const s1c: number[] = [], st3h: number[] = [], st15h: number[] = [];
+    const bank: number[] = [], firstThree: number[] = [], len40: string[] = [];
+    for (const pol of POLS) for (const b of BUILDS) for (let seed = 1; seed <= SEEDS; seed++) {
+      const rng = seededRng(seed * 7919 + 17);
+      const visitsAt = [0];
+      for (let d = 0; d < 3; d++) for (const h of p.perDay) { const at = d * DAY + h * HOUR + (d || h ? Math.round((rng() * 2 - 1) * 10 * MIN) : 0); if (at > 0) visitsAt.push(at); }
+      visitsAt.sort((a, c) => a - c);
+      const r = runOne(pol, b, p.x, visitsAt, HORIZON);
+      n++;
+      const sIdx = (t: number) => { const k = r.visits.findIndex((v) => v.end >= t); return k < 0 || t === Infinity ? Infinity : k + 1; };
+      const rel = r.friendAt !== null ? r.friendAt + ((lever.firstGiftH ?? 0) + 12) * HOUR : Infinity;
+      const j = { book: sIdx(r.pageAt), build: sIdx(r.well2At), rel: sIdx(rel) };
+      ses.book.push(j.book); ses.build.push(j.build); ses.rel.push(j.rel);
+      const js = [1, j.book, j.build, j.rel].filter((x) => x !== Infinity);
+      if (new Set(js).size < js.length) clash++;
+      if (j.book === 2 && j.build === 3 && j.rel === 4) order++;
+      if (!Number.isNaN(r.honeyAtPage)) bank.push(r.honeyAtPage);
+      // The book, post hoc: from the page, start the next study whenever present and none is running.
+      let idx = 0, runEnd = -1; const starts: number[] = [];
+      for (const v of r.visits) {
+        let t = Math.max(v.start, r.pageAt);
+        while (t < v.end && idx < BOOK_LADDER.length) {
+          if (runEnd <= t) { starts.push(t); runEnd = t + BOOK_LADDER[idx]; idx++; } else t = runEnd;
+        }
+      }
+      const kJoin = sIdx(r.pageAt);
+      if (starts.length >= 3 && sIdx(starts[2]) === kJoin) b3++;
+      firstThree.push(starts.length >= 3 ? starts[2] + BOOK_LADDER[2] - (starts[0] ?? 0) : Infinity);
+      const running = (at: number) => { let L = 0; starts.forEach((st, k) => { if (st <= at && st + BOOK_LADDER[k] > at) L = BOOK_LADDER[k]; }); return L; };
+      const crop = (k: number) => Math.max(0, ...(r.snaps[k]?.crops ?? [])); // the longest crop running (0 = none)
+      if (crop(4) > 0) withCrops++;
+      if (running(SNAPS[4]) > crop(4)) b40++;
+      if (running(SNAPS[6]) > crop(6)) b64++;
+      s1c.push(r.s1CoinsMax); st3h.push(starts[4] ?? Infinity); st15h.push(starts[5] ?? Infinity);
+      if (seed === 1 && pol === 'perWater' && b === 'cheapest') len40.push(`day-2 end study ${short(running(SNAPS[4]))} vs longest crop ${short(crop(4))}; day-3 end ${short(running(SNAPS[6]))} vs ${short(crop(6))}`);
+    }
+    const md = (xs: number[]) => { const m = median(xs); return m === Infinity ? '∞' : `S${m}`; };
+    const dist = (xs: number[]) => [2, 3, 4].map((k) => xs.filter((x) => x === k).length).join('/') + ` (S1 ${xs.filter((x) => x === 1).length})`;
+    bank.sort((a, b) => a - b);
+    console.log(`  ${p.id.padEnd(7)} B3 joins (median session): book ${md(ses.book)}, Well 2 affordable ${md(ses.build)}, cousin seeds ${md(ses.rel)} · book in S2/S3/S4 ${dist(ses.book)} · Well 2 ${dist(ses.build)} · two joins in one session ${clash}/${n} · exactly S2 book, S3 builder, S4 cousins ${order}/${n}`);
+    console.log(`          B4 honey banked when the book opens: min ${bank[0] ?? '—'}, p10 ${bank[Math.floor(bank.length / 10)] ?? '—'}, median ${median(bank)} · B1 book's first three steps in the joining session ${b3}/${n} · B5 study running > crops' median: day-2 end ${b40}/${n}, day-3 end ${b64}/${n} (runs with a crop running at day-2 end ${withCrops}) · book's 3 h study starts at ${short(median(st3h))}, 15 h study at ${short(median(st15h))} of play (day 1 = 0–16 h) · S1 most coins held median ${median(s1c)}, min ${Math.min(...s1c)} · e.g. ${len40.join('')}`);
+  }
+}
+
 // ---------------------------------------------------------------- main
 const t0 = Date.now();
 if (process.env.TRACE) {
   const [pol, b, x, lid] = process.env.TRACE.split(',');
-  applyLever(LEVERS.find((z) => z.id === (lid ?? 'ref'))!);
+  applyLever([...LEVERS, ...CORE, ...FOLLOW, ...R4, ...TRACK_LEVERS].find((z) => z.id === (lid ?? 'ref'))!);
   runOne(pol as CropPolicy, b as BuildPolicy, Number(x), [0], S1_RUN, true);
   process.exit(0);
 }
@@ -903,6 +1070,9 @@ if (arg === 'supply') { supply(); process.exit(0); }
 if (arg === 'tracks') { for (const l of TRACK_LEVERS.filter((z) => !process.argv[3] || z.id === process.argv[3])) offsets(l); process.exit(0); }
 // #91 follow-up: npx tsx tools/rhythm.ts follow [id]
 if (arg === 'follow') { for (const l of FOLLOW.filter((z) => !process.argv[3] || z.id === process.argv[3])) core(l); process.exit(0); }
+// #91 round 4 and 5: npx tsx tools/rhythm.ts round4 [id] | round5 [id]
+if (arg === 'round4') { for (const l of R4.filter((z) => !process.argv[3] || z.id === process.argv[3])) round4(l, !!l.full); process.exit(0); }
+if (arg === 'round5') { for (const l of R4.filter((z) => z.r5 && (!process.argv[3] || z.id === process.argv[3]))) round5(l); process.exit(0); }
 if (arg === 'core') { for (const l of CORE.filter((z) => !process.argv[3] || z.id === process.argv[3])) core(l); process.exit(0); }
 const chosen = arg ? LEVERS.filter((l) => l.id === arg) : LEVERS;
 for (const l of chosen) {
