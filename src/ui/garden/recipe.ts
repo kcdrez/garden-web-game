@@ -8,6 +8,7 @@ import type { PlantShortfall } from '../../game/plots';
 import { seedNeeds } from '../../game/seedNeeds';
 import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
+import type { LinkedText } from '../common/links';
 import { formatDuration, herbText } from '../format';
 import { needLine, needWords } from './needLines';
 
@@ -19,8 +20,8 @@ export type Recipe = {
   plant: { stickers: Sticker[]; potCost?: Sticker };
   get: { stickers: Sticker[]; when: string };
   helps?: { icon: string; text: string };
-  /** One line per thing it's short of (D36): `Need 3 more 🪙 · sell a harvest`. */
-  needs: string[];
+  /** One line per thing it's short of (D36): `Need 3 more 🪙 · sell a harvest`; a well too small links to it (#51). */
+  needs: LinkedText[];
   /** The whole card as one sentence, for screen readers. */
   sentence: string;
 };
@@ -60,7 +61,7 @@ function waterPart(def: PlantDef, have: number, capacity: number): { sticker: St
 }
 
 /** What it's short of (D36): the visible need lines and the words they add to the sentence. */
-function needsPart(needs: PlantShortfall[], batch: number): { lines: string[]; words: string } {
+function needsPart(needs: PlantShortfall[], batch: number): { lines: LinkedText[]; words: string } {
   return { lines: needs.map((n) => needLine(n, batch)), words: needs.map((n) => ` ${needWords(n)}`).join('') };
 }
 

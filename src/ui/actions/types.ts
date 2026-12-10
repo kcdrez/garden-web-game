@@ -3,6 +3,7 @@ import type { HarvestUse } from '../../game/harvest';
 import type { GameState, Result } from '../../game/state';
 import type { Nudge } from '../callout/useNudge';
 import type { BuilderTarget } from '../common/builder';
+import type { LinkTarget } from '../common/links';
 import type { Resource } from '../header/labels';
 import type { ToastAnchor } from '../toastPlacement';
 import type { Place, Selection, UiState } from '../uiState';
@@ -28,7 +29,7 @@ export interface ActionContext {
 }
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
-export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions;
+export type Actions = GardenActions & PotActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions;
 
 export interface GardenActions {
   /** Pick a seed, even one you can't get yet (D36: its seed card says what's short). */
@@ -88,6 +89,11 @@ export interface PanelActions {
 export interface BuilderActions {
   /** The builder chip (#44): open the place being built (or to build), or bring the plot being cleared into view. */
   openBuilderTarget(target: BuilderTarget): void;
+}
+
+export interface LinkActions {
+  /** A link in plain text or a callout shortcut (#51, D40): go where it points, in one tap. */
+  goTo(target: LinkTarget): void;
 }
 
 export interface NameActions {

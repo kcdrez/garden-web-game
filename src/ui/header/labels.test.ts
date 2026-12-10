@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { shortfallCallout } from '../actions/nudges';
+import { currencyCallout, waterCallout } from './labels';
+
+const go = () => {};
+
+describe('callout shortcuts to a place (#51)', () => {
+  it('honey and notes go to the Almanac once it is open; coins never', () => {
+    expect(currencyCallout('honey', 3, go).go?.label).toBe('Almanac ›');
+    expect(currencyCallout('notes', 3, go).go?.label).toBe('Almanac ›');
+    expect(currencyCallout('coins', 3, go).go).toBeUndefined();
+    expect(currencyCallout('honey', 3).go).toBeUndefined();
+  });
+
+  it('water and a well too small go to the Well', () => {
+    expect(waterCallout(24, 160, 60_000, 5, go).go?.label).toBe('Well ›');
+    expect(shortfallCallout({ kind: 'well', needs: 200, capacity: 160 }, 5, go).info.go?.label).toBe('Well ›');
+    expect(shortfallCallout({ kind: 'coins', missing: 3 }, 5, go).info.go).toBeUndefined();
+  });
+});

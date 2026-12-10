@@ -3,6 +3,7 @@ import { giftDetails, giftLabel, giftOdds, oddsPercent } from '../../game/gifts'
 import { motherGiftStatus, type Mother } from '../../game/mothers';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
+import { LinkedLine } from '../common/LinkedLine';
 import { MoreInfo } from '../common/MoreInfo';
 import { GiftDetailsView } from '../friends/GiftDetailsView';
 import { GiftBox } from '../gifts/GiftBox';
@@ -23,7 +24,7 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
   return (
     <>
       <RestSwitch m={m} index={index} onDrink={onWake} onRest={actions.restMother} />
-      {pausedBy && <p className="details-note" data-role="mother-state">{STATE_EMOJI[pausedBy]} {STATE_NOTE[pausedBy]}</p>}
+      {pausedBy && <StateNote state={pausedBy} actions={actions} />}
       <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
         onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
         instead={<LineSeedsButton m={m} index={index} onTake={actions.takeLineSeeds} />} />
@@ -36,3 +37,8 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
     </>
   );
 }
+
+/** What napping or resting means, with its link (napping: the Well). */
+const StateNote = ({ state, actions }: { state: keyof typeof STATE_NOTE; actions: Actions }) => (
+  <p className="details-note" data-role="mother-state">{STATE_EMOJI[state]} <LinkedLine text={STATE_NOTE[state]} actions={actions} /></p>
+);

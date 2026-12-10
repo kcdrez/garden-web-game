@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS } from '../../game/content';
 import { newGame } from '../../game/state';
 import { T0 } from '../../game/testing';
+import { plainText } from '../common/links';
 import { seedRecipe, spokenDuration } from './recipe';
 
 describe('seed card (B)', () => {
@@ -28,8 +29,8 @@ describe('seed card (B)', () => {
     expect(r.plant.stickers.map((st) => st.kind)).toEqual(['short', 'short']);
     expect(r.get.stickers.length).toBeGreaterThan(0);
     expect(r.needs).toHaveLength(2);
-    expect(r.needs[0]).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙 · sell a harvest`);
-    expect(r.needs[1]).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
+    expect(plainText(r.needs[0])).toBe(`Need ${PLANTS.carrot.seedPrice} more 🪙 · sell a harvest`);
+    expect(plainText(r.needs[1])).toMatch(/^Need \d+ more 💧 · next \+\d+ in /);
     expect(r.sentence).toMatch(/ Short: need \d+ more coins?; sell a harvest\. Short: need \d+ more water; the well is filling\.$/);
   });
 
@@ -39,7 +40,7 @@ describe('seed card (B)', () => {
 
   it('a line seed is never short on coins', () => {
     const r = seedRecipe({ ...s, coins: 0 }, PLANTS.pumpkin, T0, { name: 'Pip', personality: 'eager' });
-    expect(r.needs.some((n) => n.includes('🪙'))).toBe(false);
+    expect(r.needs.some((n) => plainText(n).includes('🪙'))).toBe(false);
   });
 
   it('speaks durations in full', () => {

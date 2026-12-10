@@ -13,6 +13,7 @@ import { harvestGain } from '../garden/harvestGain';
 import { activeLine } from '../uiState';
 import { dugUpMessage, harvestMessage } from './messages';
 import { shortfallCallout } from './nudges';
+import { showPlace } from './panelActions';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
 
@@ -25,7 +26,7 @@ function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantI
 export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext): GardenActions {
   /** Say at `at` what a tap is short of, and pulse the missing currency. */
   const nudgeShort = (at: Element, short: PlantShortfall) => {
-    const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
+    const { info, resource } = shortfallCallout(short, tankBatch(game).amount, () => showPlace(patchUi, 'well'));
     nudge(at, info, resource);
   };
   /** Plant one of her line's seeds; if the water isn't there yet, the plot (`at`) says why. */

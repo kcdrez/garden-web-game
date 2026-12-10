@@ -6,18 +6,21 @@ import type { CalloutInfo } from '../callout/useCallout';
 type WaterItemProps = {
   s: GameState; now: number; splashing: boolean; pulse: number | null;
   onTap(target: Element, info: CalloutInfo): void;
+  /** The callout's `Well ›` shortcut (#51). */
+  onGoWell(): void;
 };
 
 /** 💧 `78 / 160`, the next batch under it, and the fill line toward that batch (R2 #5). */
-export function WaterItem({ s, now, splashing, pulse, onTap }: WaterItemProps) {
+export function WaterItem({ s, now, splashing, pulse, onTap, onGoWell }: WaterItemProps) {
   const w = waterAt(s, now);
   const batch = wellBatch(s);
   const amount = Math.floor(w.amount);
   const progress = w.nextInMs === null ? 1 : 1 - w.nextInMs / batch.everyMs;
   const cls = `res water${splashing ? ' splash' : ''}${pulse ? ' pulse' : ''}`;
+  const callout = () => waterCallout(amount, w.capacity, w.nextInMs, batch.amount, onGoWell);
   return (
     <button key={pulse ?? 'rest'} className={cls} data-action="currency" data-currency="water"
-      aria-label={`water ${amount} of ${w.capacity}`} onClick={(e) => onTap(e.currentTarget, waterCallout(amount, w.capacity, w.nextInMs, batch.amount))}>
+      aria-label={`water ${amount} of ${w.capacity}`} onClick={(e) => onTap(e.currentTarget, callout())}>
       <span className="res-icon" aria-hidden="true">💧</span>
       <span className="res-num">{amount}<span className="res-of"> / {w.capacity}</span></span>
       <small className="res-word">

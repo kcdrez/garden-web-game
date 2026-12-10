@@ -10,7 +10,7 @@ export const READY_LINE = '“I think I’m ready.”';
 
 /** What putting down roots means (their Next step box), name first. */
 export const nextStepText = (name: string): string =>
-  `${name} can move to the meadow. They keep giving gifts there while they drink, and this plot frees up.`;
+  `${name} can move to the Meadow. They keep giving gifts there while they drink, and this plot frees up.`;
 
 /** Her stage in a word. */
 export const stageText = (stage: FriendStage): string => (stage.kind === 'friend' ? 'Friend' : 'Grown');
@@ -31,7 +31,7 @@ export function nextStageRow(stage: FriendStage): { label: string; ms: number } 
 
 /** Put down roots' subline: where they go, and how many drink there now. */
 export const graduateSubline = (w: WellMothers | null): string =>
-  w ? `to the meadow · ${w.drinking} of ${w.total} drinking` : 'to the meadow';
+  w ? `to the Meadow · ${w.drinking} of ${w.total} drinking` : 'to the Meadow';
 
 /** What the 💧 petal does, filled or not. */
 export function petalEffectText(filled: boolean): string {

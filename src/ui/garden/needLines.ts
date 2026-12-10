@@ -2,6 +2,7 @@
 // short of, with how to get it. Pure: shortfalls in, words out.
 
 import type { PlantShortfall } from '../../game/plots';
+import { withPlaceLink, type LinkedText } from '../common/links';
 import { formatDuration } from '../format';
 
 /** When more water comes: `next +5 in 1m`, or `the well is filling` if no batch is due. */
@@ -11,15 +12,18 @@ const nextBatch = (nextInMs: number | null, batch: number): string =>
 /** `3 more coins`, `1 more coin` (screen-reader words). */
 export const moreCoins = (n: number): string => `${n} more coin${n === 1 ? '' : 's'}`;
 
-/** The visible line: `Need 3 more 🪙 · sell a harvest`, `Need 2 more 💧 · next +5 in 1m`. `batch`: water per batch. */
-export function needLine(short: PlantShortfall, batch: number): string {
+/**
+ * The visible line: `Need 3 more 🪙 · sell a harvest`, `Need 2 more 💧 · next +5 in 1m`, or the well
+ * too small with a link to it (#51). `batch`: water per batch.
+ */
+export function needLine(short: PlantShortfall, batch: number): LinkedText {
   switch (short.kind) {
     case 'coins':
-      return `Need ${short.missing} more 🪙 · sell a harvest`;
+      return { before: `Need ${short.missing} more 🪙 · sell a harvest` };
     case 'water':
-      return `Need ${short.missing} more 💧 · ${nextBatch(short.nextInMs, batch)}`;
+      return { before: `Need ${short.missing} more 💧 · ${nextBatch(short.nextInMs, batch)}` };
     case 'well':
-      return `Well holds ${short.capacity} · make it bigger at the Well`;
+      return withPlaceLink(`Well holds ${short.capacity} · make it bigger at the `, 'well');
   }
 }
 

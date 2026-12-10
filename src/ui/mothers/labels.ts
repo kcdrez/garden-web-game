@@ -5,6 +5,7 @@ import type { MotherState } from '../../game/drinking';
 import type { GiftStatus } from '../../game/gifts';
 import type { Mother } from '../../game/mothers';
 import type { WellMothers } from '../../game/wellMothers';
+import { withPlaceLink, type LinkedText } from '../common/links';
 import { formatDuration } from '../format';
 
 /** Each state's emoji and word (a shape, an emoji and a word each; colour never alone). */
@@ -12,10 +13,10 @@ export const STATE_EMOJI: Record<MotherState, string> = { drinking: '💧', napp
 export const STATE_TEXT: Record<MotherState, string> = { drinking: '💧 drinking', napping: '😴 napping', resting: '🌙 resting' };
 const STATE_WORD: Record<MotherState, string> = { drinking: 'Drinking', napping: 'Napping', resting: 'Resting' };
 
-/** What her state means, in her details (not shown while she drinks). */
-export const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, string> = {
-  napping: 'Napping: the well is short, so the newest arrivals nap. They wake on their own when a cup frees. Nothing is lost.',
-  resting: 'Resting: no water, no gift. Their gift waits where it was. Nothing is lost.',
+/** What her state means, in her details (not shown while she drinks); napping links the Well, since a bigger one wakes them (#51). */
+export const STATE_NOTE: Record<Exclude<MotherState, 'drinking'>, LinkedText> = {
+  napping: withPlaceLink('Napping: the ', 'well', ' is short, so the newest arrivals nap. They wake on their own when a cup frees. Nothing is lost.'),
+  resting: { before: 'Resting: no water, no gift. Their gift waits where it was. Nothing is lost.' },
 };
 
 /** `Eager radish`. */

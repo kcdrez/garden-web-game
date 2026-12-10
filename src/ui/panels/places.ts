@@ -11,6 +11,14 @@ import { wellMothers } from '../../game/wellMothers';
 import { formatDuration } from '../format';
 import type { Place } from '../uiState';
 
+/** Each place's name and rail emoji: the rail, the panel title and every link to it (#51) use these. */
+export const PLACE_NAMES: Record<Place, { name: string; emoji: string }> = {
+  well: { name: 'Well', emoji: '🪣' },
+  mothers: { name: 'Meadow', emoji: '💛' },
+  bees: { name: 'Hive', emoji: '🐝' },
+  research: { name: 'Almanac', emoji: '📖' },
+};
+
 /** `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39). */
 export type PlaceInfo = { id: Place; name: string; emoji: string; open: boolean; status: string; gifts?: number };
 
@@ -52,17 +60,17 @@ function mothersPlace(s: GameState, now: number): PlaceInfo[] {
   if (!s.mothers?.length) return [];
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
   const status = `${wellMothers(s, now).drinking} of ${s.mothers.length} drink`;
-  return [{ id: 'mothers', name: 'Meadow', emoji: '💛', open: true, status, gifts: ripe }];
+  return [{ id: 'mothers', ...PLACE_NAMES.mothers, open: true, status, gifts: ripe }];
 }
 
 /** The places in rail order. The fixed ones show from the start so you can see what's coming (a locked one says how to unlock it); Mothers arrives with the first graduation. */
 export function placeList(s: GameState, now: number): PlaceInfo[] {
   const hive = hiveStatus(s, now);
   return [
-    { id: 'well', name: 'Well', emoji: '🪣', open: true, status: wellLine(s, now) },
+    { id: 'well', ...PLACE_NAMES.well, open: true, status: wellLine(s, now) },
     ...mothersPlace(s, now),
-    { id: 'bees', name: 'Hive', emoji: '🐝', open: hive.kind !== 'locked', status: hiveLine(hive) },
-    { id: 'research', name: 'Almanac', emoji: '📖', open: almanacOpen(s), status: almanacLine(s, now) },
+    { id: 'bees', ...PLACE_NAMES.bees, open: hive.kind !== 'locked', status: hiveLine(hive) },
+    { id: 'research', ...PLACE_NAMES.research, open: almanacOpen(s), status: almanacLine(s, now) },
   ];
 }
 

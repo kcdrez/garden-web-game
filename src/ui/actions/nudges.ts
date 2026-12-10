@@ -11,8 +11,11 @@ import type { Resource } from '../header/labels';
 export const coinsShortCallout = (missing: number, sub = 'Sell a harvest to earn them'): CalloutInfo =>
   ({ title: `Need ${missing} more 🪙`, sub });
 
-/** What a plant tap is short of, said where you tapped, and the currency to pulse. */
-export function shortfallCallout(short: PlantShortfall, batch: number): { info: CalloutInfo; resource: Resource } {
+/** The shortcut to the Well (#51): where you make it bigger. */
+export const wellShortcut = (onGo: () => void): CalloutInfo['go'] => ({ label: 'Well ›', onGo });
+
+/** What a plant tap is short of, said where you tapped, and the currency to pulse; a well too small has a shortcut to it (`goWell`). */
+export function shortfallCallout(short: PlantShortfall, batch: number, goWell: () => void): { info: CalloutInfo; resource: Resource } {
   switch (short.kind) {
     case 'coins':
       return { info: coinsShortCallout(short.missing), resource: 'coins' };
@@ -21,7 +24,10 @@ export function shortfallCallout(short: PlantShortfall, batch: number): { info: 
       return { info: { title: `The well needs ${short.missing} more 💧`, sub: `Wait for it to fill${next}` }, resource: 'water' };
     }
     case 'well':
-      return { info: { title: `Needs ${short.needs} 💧`, sub: `Your well holds ${short.capacity}: make it bigger at the Well` }, resource: 'water' };
+      return {
+        info: { title: `Needs ${short.needs} 💧`, sub: `Your well holds ${short.capacity}: make it bigger at the Well`, go: wellShortcut(goWell) },
+        resource: 'water',
+      };
   }
 }
 

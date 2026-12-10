@@ -4,6 +4,7 @@ import { startResearch } from '../../game/research';
 import { sellSeed } from '../../game/seeds';
 import { upgradeWell } from '../../game/well';
 import { savePlace } from '../../storage';
+import { revealLater } from '../common/reveal';
 import { researchCallout } from './nudges';
 import type { Place } from '../uiState';
 import type { ActionContext, PanelActions } from './types';
@@ -12,6 +13,15 @@ import type { ActionContext, PanelActions } from './types';
 export function goToPlace(patchUi: ActionContext['patchUi'], place: Place): void {
   savePlace(place);
   patchUi({ place, glow: null });
+}
+
+/** The place panel's title (focusable, `tabIndex={-1}`); its scroll margin clears the sticky top bar. */
+export const PLACE_TITLE = '.place-panel h2';
+
+/** Go to a place as a link does (#51): open it, bring its title into view with focus, and glow the title once. */
+export function showPlace(patchUi: ActionContext['patchUi'], place: Place): void {
+  goToPlace(patchUi, place);
+  revealLater(PLACE_TITLE, 'start', true);
 }
 
 export function panelActions({ ui, apply, patchUi, nudge }: ActionContext): PanelActions {
