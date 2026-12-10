@@ -31,3 +31,9 @@ export function nextSeed(s: GameState): PlantId | null {
   const waiting = PLANT_IDS.filter((id) => !s.seedsSeen.includes(id) && seedUnlocked(s, id));
   return waiting.sort((a, b) => PLANTS[a].seedPrice - PLANTS[b].seedPrice)[0] ?? null;
 }
+
+/** The "next" seed as this kind's tab shows it: only in its own kind's tab (D39), else null. */
+export function nextSeedIn(s: GameState, kind: PlantKind): PlantId | null {
+  const next = nextSeed(s);
+  return next && PLANTS[next].kind === kind ? next : null;
+}

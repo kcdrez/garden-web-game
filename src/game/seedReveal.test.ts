@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { harvest } from './harvest';
-import { nextSeed, revealSeeds, seenKinds, seenSeeds } from './seedReveal';
+import { PLANTS } from './content';
+import { nextSeed, nextSeedIn, revealSeeds, seenKinds, seenSeeds } from './seedReveal';
 import { settle } from './settle';
 import { newGame } from './state';
 import { P, T0, ok, ripe } from './testing';
@@ -37,5 +38,14 @@ describe('seeds appear as you reach them', () => {
   it('returns the same object when nothing is new', () => {
     const s = revealSeeds(newGame(T0));
     expect(revealSeeds(s)).toBe(s);
+  });
+
+  it('shows the next seed only in its own kind\'s tab (D39, KC #61)', () => {
+    // Strawberry appears at its price, so a veggie (potato) is next while the Fruits tab is open.
+    const s = revealSeeds({ ...newGame(T0), coins: PLANTS.strawberry.seedPrice });
+    expect(nextSeed(s)).toBe('potato');
+    expect(nextSeedIn(s, 'veggie')).toBe('potato');
+    expect(nextSeedIn(s, 'fruit')).toBeNull();
+    expect(nextSeedIn(s, 'flower')).toBeNull();
   });
 });
