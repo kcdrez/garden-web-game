@@ -296,8 +296,9 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   closed seed) · `--lean-pair` 6deg (a pairing plant leans toward the clearing) · `--packet-parent` 20px (a seedling
   packet's parent faces) · `--family-link-near` 4px (the seedling card's line to the parent it takes after) ·
   `--two-tone-mix` 40% (a hybrid's pale second tone: its own colour mixed into `--color-surface`).
-- **Keep mark drawn (#165, two looks pending KC, question #60):** `--keep-stamp` 30px (A: rose corner) · `--keep-heart`
-  22px (B: the heart as a seal on the packet's top edge; recommended). [Batch 17](2026-12-10-batch17-packet-rocks.md).
+- **Keep mark (#165, pending KC, question #60):** KC turned down the built B (the heart on the top edge, `--keep-heart`
+  22px) as too loud. Round 2 recommends **Q1, a stitched rose edge** (`--keep-stitch-inset` 3px). The alternatives are a
+  14px heart (`--keep-heart-small`) in the corner (Q2) or the price row (Q3). `--keep-stamp` (A) was not chosen. [Batch 17](2026-12-10-batch17-packet-rocks.md).
 - **Nudge (R2):** `--nudge-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning)`: paper gap like the
   focus ring, amber-brown instead of blue, always with a callout, so the two never mix up.
 - **Raw values still in `src/style.css`** (open, 2026-12-10; not tokens yet): grass dots `rgb(255 255 255 / .22)`
@@ -644,7 +645,7 @@ warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows
 (options pending KC: faces in the clearing, the seed opens, two-tone "Dipped"). In short:
 - **`💐 Pair`** (a rooted plant's details, below the gift box): secondary wide, rose edge and rose lift, subline
   `Both skip a gift · 1m`; disabled says why in the subline. The partner picker reuses Who rests instead?
-  (`Pair Pip with`, faces with `Makes a hybrid` / `Makes a radish`, Cancel).
+  (`Pair Pip with:`, with the verb from one constant since it may change, faces with `Makes a hybrid` / `Makes a radish`, Cancel).
 - **Pairing spot:** 💐 on a rose `--mark` disc top-left, sprite leans `--lean-pair` toward the middle, word stays
   `Awake`, chip `💐 40s` (friend-soft, solid rose edge, rose progress line); a ripe gift keeps its ripe chip.
 - **The clearing, busy** (a button): 86% × `--meadow-clearing-busy-h`, parent face · closed seed (or seedling) · parent

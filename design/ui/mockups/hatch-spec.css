@@ -191,3 +191,37 @@ button.meadow-clearing::before, button.meadow-clearing::after { display: none; }
 }
 [data-keep="b"] .keep-mark svg path { fill: var(--color-friend); stroke: var(--color-outline); stroke-width: 1.6; }
 [data-keep="b"] .keep-mark.inline { border: 0; background: none; width: 22px; height: 20px; }
+
+/* ---------- 10. Keep mark, quieter (#165 round 2: KC found B "too loud"). Three looks, scoped until KC picks ---------- */
+/* Q1 (rec.): a stitched rose edge. The packet's edge turns rose and a dashed rose stitch runs just inside it, like a sewn
+   seed bag. The stitch is the shape cue (a second line), so it isn't colour alone; nothing touches the sprite. */
+[data-keep="q1"] .packet:has(.keep-mark) { border-color: var(--color-friend); }
+[data-keep="q1"] .packet:has(.keep-mark)::after {
+  content: ''; position: absolute; inset: var(--keep-stitch-inset); border: 1.5px dashed var(--color-friend);
+  border-radius: 6px 6px 12px 12px; pointer-events: none;
+}
+[data-keep="q1"] .packet.selected:has(.keep-mark) { border-color: var(--color-outline); }
+[data-keep="q1"] .keep-mark.packet { display: none; }
+/* The seed card's note: a tiny stitched packet before the words. */
+[data-keep="q1"] .keep-mark.inline {
+  width: 16px; height: 19px; border: 1.5px solid var(--color-friend); border-radius: 3px 3px 5px 5px; background: var(--color-accent-soft);
+  position: relative; vertical-align: -4px; margin-right: 6px;
+}
+[data-keep="q1"] .keep-mark.inline::after { content: ''; position: absolute; inset: 2px; border: 1px dashed var(--color-friend); border-radius: 2px 2px 3px 3px; }
+[data-keep="q1"] .keep-mark.inline svg { display: none; }
+
+/* Q2: a small drawn heart inside the packet's top-left corner (the sprite's empty corner), ink-edged. */
+[data-keep="q2"] .keep-mark.packet {
+  top: 4px; left: 4px; width: var(--keep-heart-small); height: calc(var(--keep-heart-small) * .92); border: 0; background: none; border-radius: 0;
+}
+[data-keep="q2"] .keep-mark svg path { fill: var(--color-friend); stroke: var(--color-outline); stroke-width: 1.8; }
+[data-keep="q2"] .keep-mark.inline { border: 0; background: none; width: 18px; height: 17px; vertical-align: -3px; margin-right: 6px; }
+
+/* Q3: the heart joins the price row, before the number (`♥ 1 🪙`, `♥ 4 left`). */
+[data-keep="q3"] .keep-mark.packet { display: none; }
+[data-keep="q3"] .price .keep-heart-row, [data-keep="q3"] .packet-parents .keep-heart-row {
+  display: inline-block; width: var(--keep-heart-small); height: calc(var(--keep-heart-small) * .92); vertical-align: -1px; margin-right: 3px;
+}
+[data-keep="q3"] .keep-heart-row svg { display: block; width: 100%; height: 100%; }
+[data-keep="q3"] .keep-heart-row svg path, [data-keep="q3"] .keep-mark.inline svg path { fill: var(--color-friend); stroke: var(--color-outline); stroke-width: 1.8; }
+[data-keep="q3"] .keep-mark.inline { border: 0; background: none; width: 18px; height: 17px; vertical-align: -3px; margin-right: 6px; }

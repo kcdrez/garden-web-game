@@ -61,7 +61,28 @@ and striped (that one *is* locked), so the two stop looking alike.
 - **Colour blindness:** pebble (light) on soil (dark) is a value contrast; it reads in every simulation, as the soil does.
 - **Held plot (D64), building plot (🛠️) and the fenced land:** unchanged.
 
+## #165 round 2 · A quieter keep mark (KC on the built heart B, 2026-12-10)
+**KC:** "dont love it, its too loud/obnoxious being on the top of the packet. maybe just a different outline or
+something? idk just doesnt feel right". So B is out: a mark *on* the packet's edge shouts, whatever it's drawn as. Three
+quieter looks. None covers the plant picture, and each one is a shape as well as a colour. Mockups:
+| | Look | Phone | Desktop | Pros | Cons |
+|---|---|---|---|---|---|
+| **Q1** (rec.) | **Stitched rose edge:** the keepable packet's edge turns rose (`--color-friend`), and a 1.5px dashed rose **stitch** runs `--keep-stitch-inset` (3px) inside it, like a sewn seed bag. No heart on the packet. Seed card note: a tiny stitched packet (16×19) before `Can be kept when it's ready` | [390](mockups/b17-keep2-q1-phone.png) | [1440](mockups/b17-keep2-q1-desktop.png) | Exactly KC's "different outline". The quietest look that still reads across the tray at a glance. Uses the packet's own edge, so it covers nothing. The stitch (a second line) carries it without colour. Line and seedling packets already have rose edges, so the stitch is what ties every keepable packet together | The note's tiny packet means less on its own than a heart (its words say it). A short keepable packet shows a dashed grey outer edge plus the rose stitch, which still reads differently but is busier |
+| Q2 | **Small heart in the corner:** a 14px drawn heart (`--keep-heart-small`, rose with an ink edge) inside the packet's top-left corner, where the sprite leaves room. Note: the same heart inline | [390](mockups/b17-keep2-q2-phone.png) | [1440](mockups/b17-keep2-q2-desktop.png) | Keeps the 💛 meaning (the keep button, the voice); small and inside | Easy to miss across a tray; wide sprites crowd it; it's a "smaller" fix, which KC doubted |
+| Q3 | **Heart in the price row:** the same 14px heart before the number (`♥ 1 🪙`, `♥ 4 left`, before the seedling's parent faces) | [390](mockups/b17-keep2-q3-phone.png) | [1440](mockups/b17-keep2-q3-desktop.png) | It's in the line you already read | Next to a price it can read as a cost ("1 heart"). Crowds 2–3 digit prices (it would not fit a 268 🪙 kind) |
+
+**Recommendation: Q1, the stitched rose edge.** The developer should add a `.keepable` class rather than use `:has()`.
+- Packet: `border-color: var(--color-friend)`. Then `::after { inset: var(--keep-stitch-inset); border: 1.5px dashed var(--color-friend); border-radius: 6px 6px 12px 12px; }`. Selected: the outer edge goes ink (as every selected packet) and the stitch stays.
+- Line packets and seedling packets: the stitch is added to their existing rose edge (friend-soft or surface fill, unchanged).
+- Short and keepable: outer dashed `--color-border-strong` and the rose stitch.
+- Seed card note: `.keep-mark.inline` becomes the tiny stitched packet (accent-soft, 1.5px rose edge, 1px dashed rose stitch). It stays `aria-hidden` (the words say it).
+- The packet's label still ends with ", can be kept".
+- Contrast: rose edge or stitch on accent-soft is 4.9:1, on friend-soft 4.8:1, on surface 5.7:1 (UI shape ✓).
+- Colour blindness: the stitch is a second, dashed line inside the edge, and it reads with no colour at all.
+CSS: [hatch-spec.css](mockups/hatch-spec.css) §10, scoped `[data-keep="q1"]` until KC picks. Tokens: `--keep-stitch-inset`,
+`--keep-heart-small` (the latter only for Q2 and Q3). The `💛 Keep this radish` button and the voice keep their 💛.
+
 ## Discussion
 
 ## Decision
-Pending: #60 (A or B for the keep mark) and the rocky look are KC's picks; #163 is a fix (after-screenshot above, D88).
+Pending: #60 (the keep mark: B was built and KC turned it down; round 2 offers Q1–Q3, Q1 recommended) and the rocky look are KC's picks; #163 is a fix (after-screenshot above, D88).

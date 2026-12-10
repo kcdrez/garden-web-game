@@ -141,6 +141,9 @@
   /* #165: the keep mark drawn (look A: corner stamp; look B: the heart as a seal). Both kept until KC picks (#60). */
   --keep-stamp: 30px;   /* A: the rose corner, inside the packet's top-left */
   --keep-heart: 22px;   /* B: the drawn heart's width on a packet's top edge */
+  /* #165 round 2 (KC: B too loud): quieter looks, pending KC */
+  --keep-stitch-inset: 3px;   /* Q1: the rose stitch line, this far inside the packet's edge */
+  --keep-heart-small: 14px;   /* Q2 / Q3: the small drawn heart inside the packet */
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;

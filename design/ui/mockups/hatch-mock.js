@@ -163,7 +163,7 @@
 
   function pickerBody() {
     const cands = [['Moss', 'pumpkin', C.moss, 'Makes a hybrid'], ['Bean', 'radish', C.bean, 'Makes a radish'], ['Juniper', 'pumpkin', C.juniper, 'Makes a hybrid']];
-    return `${voice('“So much room. Thank you for all of it.”')}<div class="details-box friend"><h4>Pair Pip with</h4></div>
+    return `${voice('“So much room. Thank you for all of it.”')}<div class="details-box friend"><h4>Pair Pip with:</h4></div>
       <div class="who-rests-grid pair">${cands.map(([n, k, c, w]) => `<button>${face(k, c)}${n}<small>${w}</small></button>`).join('')}</div>
       <button class="wide sub">Cancel</button>`;
   }
@@ -292,5 +292,7 @@
   (S[SCREEN] || (() => {}))();
   const HEART = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5 C 5.5 15.5 1.5 11.6 1.5 7.2 C 1.5 3.9 4 1.5 7.1 1.5 C 9.2 1.5 11 2.7 12 4.4 C 13 2.7 14.8 1.5 16.9 1.5 C 20 1.5 22.5 3.9 22.5 7.2 C 22.5 11.6 18.5 15.5 12 20.5 Z"/></svg>';
   if (document.body.dataset.keep) document.querySelectorAll('.keep-mark').forEach((k) => { k.innerHTML = HEART; });
+  if (document.body.dataset.keep === 'q3') document.querySelectorAll('.keep-mark.packet').forEach((k) => {
+    const row = k.parentElement.querySelector('.price, .packet-parents'); if (row) row.insertAdjacentHTML('afterbegin', `<span class="keep-heart-row" aria-hidden="true">${HEART}</span>`); });
   window.mockReady = true;
 })();

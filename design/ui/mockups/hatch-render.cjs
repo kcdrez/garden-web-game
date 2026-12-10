@@ -37,6 +37,12 @@ const SHOTS = [
   ['b17-keep-b-phone', 'phone', 'keep', '&opt=b', '.seed-row'],
   ['b17-keep-a-desktop', 'desk', 'keep', '&opt=a'],
   ['b17-keep-b-desktop', 'desk', 'keep', '&opt=b'],
+  ['b17-keep2-q1-phone', 'phone', 'keep', '&opt=q1', '.seed-row'],
+  ['b17-keep2-q2-phone', 'phone', 'keep', '&opt=q2', '.seed-row'],
+  ['b17-keep2-q3-phone', 'phone', 'keep', '&opt=q3', '.seed-row'],
+  ['b17-keep2-q1-desktop', 'desk', 'keep', '&opt=q1'],
+  ['b17-keep2-q2-desktop', 'desk', 'keep', '&opt=q2'],
+  ['b17-keep2-q3-desktop', 'desk', 'keep', '&opt=q3'],
   ['hatch-9-bed-phone', 'phone', 'bed', '', 'top'],
   ['hatch-9-bed-desktop', 'desk', 'bed'],
 ];
