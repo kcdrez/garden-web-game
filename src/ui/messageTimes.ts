@@ -4,7 +4,7 @@
 import type { CalloutInfo } from './callout/useCallout';
 
 /** A theme duration token. */
-export type DurationToken = '--dur-callout' | '--dur-callout-long' | '--dur-toast' | '--dur-toast-error' | '--dur-base' | '--dur-pulse' | '--dur-voice-beat';
+export type DurationToken = '--dur-callout' | '--dur-callout-long' | '--dur-toast' | '--dur-toast-long' | '--dur-toast-error' | '--dur-base' | '--dur-pulse' | '--dur-voice-beat';
 
 /** A CSS time (`6s`, `360ms`) in ms; anything else is Infinity (stays until dismissed, so it's never lost). */
 export function parseCssTime(value: string): number {
@@ -16,8 +16,14 @@ export function parseCssTime(value: string): number {
 /** A callout's time: title only, or longer with a subline or a shortcut button. */
 export const calloutToken = (info: CalloutInfo): DurationToken => (info.sub || info.go ? '--dur-callout-long' : '--dur-callout');
 
-/** A toast's time: an error stays longer than an Undo toast. */
-export const toastToken = (kind: 'ok' | 'error'): DurationToken => (kind === 'error' ? '--dur-toast-error' : '--dur-toast');
+/** What sets an ok toast's hint apart from its news (`+1 🎃 Pip's seed · tap an empty plot to plant`). */
+const HINT_SEPARATOR = ' · ';
+
+/** A toast's time: an error stays longest; an ok toast with a hint after ` · ` longer than a plain one (D101). */
+export function toastToken(kind: 'ok' | 'error', text: string): DurationToken {
+  if (kind === 'error') return '--dur-toast-error';
+  return text.includes(HINT_SEPARATOR) ? '--dur-toast-long' : '--dur-toast';
+}
 
 /** A token's time in ms, read from the page's root style (browser only). */
 export const tokenMs = (token: DurationToken): number =>

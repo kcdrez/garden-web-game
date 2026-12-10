@@ -204,7 +204,8 @@
   --dur-slow: 260ms;
   --dur-pop: 450ms;
   --dur-bob: 2.4s;
-  --dur-toast: 4s;
+  --dur-toast: 6s;      /* D101: an ok toast; paused while hovered/focused */
+  --dur-toast-long: 9s; /* D101: an ok toast with a hint after ' · ' */
   --dur-nudge: 360ms;   /* R2: shake on a "not yet" tap (a plot; since D36 not a seed packet) */
   --dur-pulse: 1.2s;    /* R2: the missing currency pulses once; a requirement's target glows */
   --dur-callout: 6s;    /* #54: a one-line callout stays this long (or until the next tap); paused while hovered/focused */

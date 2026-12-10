@@ -343,7 +343,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
 | **Almanac ribbon, selected** | primary bg, white text | | | | |
 | **Milestone vine** | one leaf per level: filled primary leaves, dashed empty leaves, goal medallion (accent-soft, dashed accent-text) + a text line "3 more to 🫐 Fruit bushes" | | | | |
-| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; a kept plant putting down roots uses the **voice toast** variant (§4 "Voice");  `--dur-toast` 4s; error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
+| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; a kept plant putting down roots uses the **voice toast** variant (§4 "Voice");  `--dur-toast` 6s (`--dur-toast-long` 9s with a hint after ` · `, D101); error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
 | **Sheet** (phone) | paper, outline on top edge, radius-xl top, grabber, display title + ✕ 44; scrim; tab bar stays | | | focus to title on open, back to opener on close; Esc closes | |
 | **Panel** (Yard bottom half) | paper, outline top edge, radius-xl top; not a sheet (no scrim), part of the screen | | | | |
 | **Rename field** (#58, D98) | the name itself becomes the field in place (same spot, font and height; letters don't move): surface, 2px `--color-focus` edge + 1px focus shadow, `--radius-sm`, a ✓ (`--field-ok` primary disc, 44px hit) inside its right edge. While renaming a popover's ✕ hides. Saves: Enter / Done / ✓ / tap away; Esc cancels; empty on blur = old name back, on ✓ = nudge. Phones: the garden's name hangs as a tag from the top bar's left ledge (mirror of the builder tag, `--garden-tag-max-w`) and renames the same way. Spec: [batch 15](2026-12-10-batch15.md) §#58 | | | the field's own focus edge | |
@@ -500,7 +500,7 @@ anything. The plain label beside it always carries the mechanic, so you can skip
   Later visits show only the latest line (after the first meeting: beat 2, until a new moment replaces it).
   While a rooted plant naps the napping line shows; when they wake, the bubble goes back to their latest line.
 - **Voice toast** (moment 9 only; the taste of option B). Same placement, times and Undo as the Undo toast
-  (§4 "Toast": phone 8px under the plot that just emptied; 760px+ bottom centre; `--dur-toast` 4s, paused on
+  (§4 "Toast": phone 8px under the plot that just emptied; 760px+ bottom centre; `--dur-toast` 6s, paused on
   hover and focus), but in their voice:
   `--color-surface` bg, 2px `--color-friend` edge, `--radius-xl`, padding `--space-4`, gap 10px, the toast's
   drop (`--shadow-toast`; the 2px rose edge separates it from paper and grass), max width `calc(100vw - 16px)`. Left to right: a 44px face
@@ -821,7 +821,8 @@ Everything else in the voice reuses existing tokens (`--color-friend`, `--color-
 |---|---|---|
 | Callout, title only | 6s | `--dur-callout` |
 | Callout with a subline or a shortcut button | 9s | `--dur-callout-long` |
-| Toast with Undo | 4s | `--dur-toast` |
+| Toast (ok, with or without Undo) | 6s | `--dur-toast` |
+| Ok toast with a hint after ` · ` | 9s | `--dur-toast-long` |
 | Error toast | 8s | `--dur-toast-error` |
 | Gardener's word (tutorial) | until the next tap outside it, ✕ or Esc; shown once | none (no timer) |
 

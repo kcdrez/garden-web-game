@@ -19,8 +19,16 @@ describe('how long messages stay (#54)', () => {
     expect(calloutToken({ title: 'Opens with 🌱 Soil 2', go: { label: 'Almanac ›', onGo: () => {} } })).toBe('--dur-callout-long');
   });
 
-  it('gives an error toast the longer time', () => {
-    expect(toastToken('ok')).toBe('--dur-toast');
-    expect(toastToken('error')).toBe('--dur-toast-error');
+  it('gives a plain ok toast the toast time (D101)', () => {
+    expect(toastToken('ok', 'Planted 🥕 carrot')).toBe('--dur-toast');
+  });
+
+  it('gives an ok toast with a hint after · the longer time (D101)', () => {
+    expect(toastToken('ok', "+1 🎃 Pip's seed + 11 🍯 · tap an empty plot to plant")).toBe('--dur-toast-long');
+  });
+
+  it('gives an error toast the error time, hint or not', () => {
+    expect(toastToken('error', 'Need 2 more 🪙')).toBe('--dur-toast-error');
+    expect(toastToken('error', 'Need 2 more 🪙 · harvest first')).toBe('--dur-toast-error');
   });
 });
