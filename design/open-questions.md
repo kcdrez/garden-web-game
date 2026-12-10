@@ -2631,3 +2631,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the Well is the water, and #82's sim already found its early levels are coin sinks that don't help the players
     they're bought by (a bigger well doesn't refill faster, so it can't fix a dry first hour as built).
     [Brief](briefs/2026-12-10-dry-well.md)
+    - **2026-12-10, KC:** yes, the options may reopen #82. KC asked that goals be defined before solutions; Desire's
+      [proposal](proposals/2026-12-10-dry-well.md) Part 1 holds them. **KC confirmed the restated goals (§1.7):** a
+      player who keeps tapping short crops and runs dry is the game pacing them (D19), not a failure, as long as a long
+      crop really fit; T1/T2 target players who plant long when it fits, plus the new T9 "fit" target. Desire now
+      recommends option E (the gardener's tutorial gift water, ~16 💧); Simon is running it. The fix is still KC's pick.
