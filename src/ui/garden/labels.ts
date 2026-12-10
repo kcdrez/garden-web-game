@@ -94,7 +94,7 @@ export const DIG_UP_NOTHING_BACK = 'Frees the plot · nothing comes back';
 
 /**
  * A packet's classes: selected; short (coins short or the well too small: dashed, still selectable, D36), plus `short-coins`
- * when it's coins, so only that price takes the warning colour (D121); a gift in hand (it pops in, D62).
+ * when it's coins, so only that price takes the warning colour (D121); `gift` while a gift that just landed pops in (once, D62).
  */
 export const packetClass = (selected: boolean, short: SeedShortfall | null, gift = false): string =>
   `packet${selected ? ' selected' : ''}${short ? ` short short-${short.kind}` : ''}${gift ? ' gift' : ''}`;

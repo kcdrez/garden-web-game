@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import type { ShownCallout } from './useCallout';
 import { IconText } from '../common/IconText';
 import { overlayPadding } from '../common/tabBarClearance';
+import { calloutSpoken } from './spoken';
 
 /** Keep focus on the thing you tapped (the callout only explains it). */
 const keepFocus = (e: Event) => e.preventDefault();
@@ -16,7 +17,7 @@ type CalloutProps = { shown: ShownCallout | null; onClose(): void; onHold(held: 
 export function Callout({ shown, onClose, onHold }: CalloutProps) {
   const anchor = useRef<Element | null>(null);
   anchor.current = shown?.target ?? null;
-  const spoken = shown ? `${shown.title}. ${shown.sub ?? ''}` : '';
+  const spoken = shown ? calloutSpoken(shown.title, shown.sub) : '';
   return (
     <>
       <div role="status" className="sr-only">{spoken}</div>

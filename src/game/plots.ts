@@ -7,7 +7,7 @@ import { plotStatus, seedComesBack, type Plot } from './growth';
 import { giveSeedBack } from './lineSeeds';
 import { giveSeedlingBack } from './seedlings';
 import { plotBoost, waterCostAt } from './herbs';
-import { buySeed, seedCoinsShort, takeSeed, type SeedShortfall } from './seeds';
+import { buySeed, giveGiftSeed, seedCoinsShort, takeSeed, type SeedShortfall } from './seeds';
 import { afterOk, type GameState, type Result } from './state';
 import { isStuck } from './stuck';
 import { rebaseWater, tankBatch, waterFor, type WaterInfo } from './well';
@@ -52,7 +52,8 @@ export function plant(state: GameState, plotIndex: number, plantId: PlantId, now
   const error = groundError(s, plotIndex, plantId) ?? (s.seeds[plantId] < 1 ? `No ${PLANTS[plantId].name.toLowerCase()} seeds` : null);
   if (error) return { ok: false, error };
   const colour = rollColour(plantId, rng);
-  const sown = sow(s, plotIndex, colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now }, now);
+  const gift = s.giftSeeds.includes(plantId) ? { gift: true as const } : {};
+  const sown = sow(s, plotIndex, { plant: plantId, plantedAt: now, ...(colour ? { colour } : {}), ...gift }, now);
   return afterOk(sown, (st) => takeSeed(st, plantId));
 }
 
@@ -95,9 +96,11 @@ export function buyAndPlant(state: GameState, plotIndex: number, plantId: PlantI
   return plant(bought.state, plotIndex, plantId, now, rng);
 }
 
-/** A dug-up plot's seed back where it came from: a seedling to the tray (test 2), else as `giveSeedBack`. */
-const returnSeed = (s: GameState, plot: Plot): GameState =>
-  plot.hatch ? giveSeedlingBack(s, plot, plot.hatch) : giveSeedBack(s, plot);
+/** A dug-up plot's seed back where it came from: a seedling to the tray (test 2), a gift as a gift, else as `giveSeedBack`. */
+function returnSeed(s: GameState, plot: Plot): GameState {
+  if (plot.hatch) return giveSeedlingBack(s, plot, plot.hatch);
+  return plot.gift ? giveGiftSeed(s, plot.plant) : giveSeedBack(s, plot);
+}
 
 /** Dig up a fruit plant to free its plot. Nothing comes back (it can't be undone). */
 export function removePlant(state: GameState, plotIndex: number, now: number): Result {

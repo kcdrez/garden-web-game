@@ -5,7 +5,9 @@ import { buyAndPlant, plant, plantShortfall, plotSeedComesBack, removePlant } fr
 import { setDownPot } from './loosePots';
 import { plantHerb } from './pots';
 import { newGame, type GameState } from './state';
-import { P, T0, herbal, ok, rich, tooBig, withSeed } from './testing';
+import { P, T0, herbal, ok, pastTutorial, rich, tooBig, withSeed } from './testing';
+import { returnableSeeds } from './seeds';
+import { giveTutorialGift } from './tutorial';
 import { waterAt } from './well';
 
 describe('planting and growing', () => {
@@ -62,6 +64,26 @@ describe('digging up a growing plant (cancel)', () => {
   it("won't dig up a ready crop (harvest it instead)", () => {
     const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(removePlant(s, P, T0 + PLANTS.radish.growMs).ok).toBe(false);
+  });
+});
+
+describe('digging up the gift seed (tutorial, D62)', () => {
+  const gifted = () => giveTutorialGift(rich(pastTutorial(newGame(T0))), T0);
+
+  it('goes back as a gift: still no Return', () => {
+    const planted = ok(plant(gifted(), P, 'sunflower', T0));
+    expect(planted.plots[P]?.gift).toBe(true);
+    const after = ok(removePlant(planted, P, T0 + 1));
+    expect(after.seeds.sunflower).toBe(1);
+    expect(after.giftSeeds).toEqual(['sunflower']);
+    expect(returnableSeeds(after, 'sunflower')).toBe(0);
+  });
+
+  it('a bought one of the same kind comes back returnable', () => {
+    const bought = ok(plant(withSeed(rich(pastTutorial(newGame(T0))), 'sunflower'), P, 'sunflower', T0));
+    expect(bought.plots[P]?.gift).toBeUndefined();
+    const after = ok(removePlant(bought, P, T0 + 1));
+    expect(returnableSeeds(after, 'sunflower')).toBe(1);
   });
 });
 

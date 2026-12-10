@@ -5,19 +5,20 @@ import type { GameState } from '../../game/state';
 import { KeepMark } from './KeepMark';
 import { packetClass, packetLabel } from './labels';
 
-type SeedChipProps = { s: GameState; id: PlantId; selected: boolean; short: SeedShortfall | null; onSelect(id: PlantId): void };
+/** `pop`: the gift seed just landed in your hand (it pops in once, not on every return to its tab). */
+type SeedChipProps = { s: GameState; id: PlantId; selected: boolean; short: SeedShortfall | null; pop: boolean; onSelect(id: PlantId): void };
 
 /**
  * A seed packet in the tray: sprite, price, and the seeds you own as a corner badge. One you can't
  * get yet is "short" (R2 #14, D36): dashed, and when it's coins, its price in warning (no bar: a bar
  * means time, D121). It still selects like any seed; the seed card says what's short. A drawn heart marks a kind that can be kept, once keeping is open (#137, D103).
  */
-export function SeedChip({ s, id, selected, short, onSelect }: SeedChipProps) {
+export function SeedChip({ s, id, selected, short, pop, onSelect }: SeedChipProps) {
   const def = PLANTS[id];
   const owned = s.seeds[id];
   const keepable = keepingOpenFor(s, id);
   return (
-    <button className={packetClass(selected, short, s.giftSeeds.includes(id))} data-action="select" data-plant={id} aria-pressed={selected}
+    <button className={packetClass(selected, short, pop)} data-action="select" data-plant={id} aria-pressed={selected}
       aria-label={packetLabel(def, short, keepable)} onClick={() => onSelect(id)}>
       {keepable && <KeepMark size="packet" />}
       <span className="packet-icon" aria-hidden="true">{def.emoji}</span>

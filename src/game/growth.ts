@@ -26,6 +26,8 @@ export interface Plot {
   line?: PlotLine;
   /** Test 2: grown from a pair's seedling (see seedlings.ts): its personality's bonus applies. */
   hatch?: PlotHatch;
+  /** Grown from a gift seed (the tutorial's): dug up, it goes back as a gift, so it still can't be returned for coins. */
+  gift?: true;
 }
 
 /** How long this plant takes from its last planting or pick (a line or seedling crop: with its personality's bonus). */

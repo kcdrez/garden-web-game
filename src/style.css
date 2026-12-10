@@ -646,6 +646,9 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .kind:hover:not(:disabled) { background: var(--color-surface); }
 .kind:active:not(:disabled) { transform: none; }
 .kind.selected, .kind.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
+/* A kind that appears while the tray is on screen (the tutorial's Flowers) fades in once; reduced motion: instant. */
+.kind.fresh { animation: fade-in var(--dur-base) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .kind.fresh { animation: none; } }
 .place-panel > .kinds { margin-bottom: var(--space-4); }
 /* One kind so far (#56): its name as plain words, the tabs row's height (44 + 2×2 padding + 2×2 border), so
    nothing below moves when the tabs arrive. Not a button: no outline, no background. */

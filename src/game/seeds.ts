@@ -32,6 +32,10 @@ export function takeSeed(s: GameState, id: PlantId): GameState {
   return { ...s, seeds: { ...s.seeds, [id]: s.seeds[id] - 1 }, giftSeeds };
 }
 
+/** Hold a gift seed of this kind back in your bag (one with no Return). */
+export const giveGiftSeed = (s: GameState, id: PlantId): GameState =>
+  ({ ...s, seeds: { ...s.seeds, [id]: s.seeds[id] + 1 }, giftSeeds: [...s.giftSeeds, id] });
+
 /** You can plant it: you own one, or can buy one and the well is big enough. */
 export const canGetSeed = (s: GameState, id: PlantId, wellCapacity: number) =>
   s.seeds[id] > 0 || (PLANTS[id].waterCost <= wellCapacity && s.coins >= PLANTS[id].seedPrice);
