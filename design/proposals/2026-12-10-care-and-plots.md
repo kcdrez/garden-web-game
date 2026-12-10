@@ -344,6 +344,85 @@ they look. Three times in their life there's a care that changes what they're li
 version of the same idea if R1 feels like too much. R3 is the literal ask, and I think it brings back the solved pick.
 Whatever KC leans toward, the simulator should size it before it's built, and none of it needs to hold up test 2.
 
+## R1 revised after the care-rings sim (2026-12-10)
+
+**KC chose R1 with the hue nudge (D97).** The [care-rings sim](../sim/2026-12-10-care-rings.md) found four faults in
+R1 as I wrote it. The identity stays (real-world cares that make a plant stronger for good, plus the free hue nudge
+each gift). The traits change.
+
+**What the sim showed, and what follows from it**
+1. **Singing ("gifts come sooner") can't be fixed with a size.** A gift waits once it's ripe, so "sooner" only pays
+   when it moves a gift across one of your check-ins. It's worth +52% or nothing depending on a daily rhythm you can't
+   see, and ±20% on its size flips the pick. That fails "says plainly what it does". **Singing needs a different
+   trait.**
+2. **Weeding (more line seeds) is a trap** for anyone who doesn't take seeds, and seeds only come once a plant is
+   Rooted.
+3. **Three different cares and no repeats** leaves only the order to choose. Repeats with one dead and one rhythm-bound
+   trait leave each profile a solved plan (daily 🌱🌱🌱, active 🎵🎵🎵).
+4. **Rooted plants:** no useful size keeps the active player under 0.9× a plot in the Meadow. Unringed they're already
+   at 0.75×.
+
+### The revised rings (recommended)
+Three rings in a life (Friend, Grown, Rooted), each costing one gift, as before. **Repeats allowed.** Every effect is
+on every future gift, and the card says it plainly, in the units you hold:
+- 🌱 **Fertiliser: bigger gifts.** `Every gift: +19 🪙, or +2 🍯, or +2 📖 (whichever they bring)`
+  `[PLACEHOLDER: +10% of the gift; grows with the Well]`. The same as the sim's size.
+- 🎵 **Singing: they talk back, and you learn.** `Every gift also brings +2 📖` `[PLACEHOLDER: about 8% of the gift,
+  a little under fertiliser because it's certain]`. That's on top of the roll, whatever the roll gives. It's smooth
+  (the same on every gift, any rhythm), and it's the 😊 company petal's old job (📖) in a new voice.
+- 🐛 **Weeding: a stronger line.** **Offered only on the Rooted ring**, and labelled for what it does:
+  `For planting Pip's line: +1 seed each time you take seeds, and +1 room in the pouch.` Before Rooted it isn't
+  offered, so it can't be a trap. A player who never takes seeds just picks 🌱 or 🎵 there.
+
+**Why no profile has a solved pick now:** 🌱 and 🎵 are worth about the same, they don't depend on rhythm, and the
+difference is **what they bring**, which you can see. Fertiliser grows what the plant already gives. Singing adds
+notes the plant may rarely give. On an Eager plant (`gifts mostly 🪙 and 🍯`, 10% 📖), singing fills a gap. On a
+Generous plant (already a mix), fertiliser is the plain choice. The answer depends on the plant's personality and on
+what you're saving for, both visible. A player with five plants will likely ring them differently.
+**#32:** singing adds 📖, not 🍯, so a singer moves the Meadow's honey share *down*. Fertiliser adds honey only at the
+personality's odds, which the sim measured at −4 to +5 points by day 14.
+**With the hue nudge:** unchanged. It's the free care once per gift, kept apart from the rings, so looks never cost a
+trait.
+
+### Two decisions the sim asked for
+- **Repeats: yes.** Without them, everyone ends up with all three and only the order is left. With singing made
+  smooth, repeats no longer run away (🎵🎵🎵 was the 1.2–2.1× overshoot), and weeding can't repeat because it only
+  appears on one ring.
+- **Rooted plants answer to a different line (PM and KC to confirm).** Round 12's 0.9× line exists because a friend in
+  the bed takes a plot from crops. A Rooted plant doesn't: its cost is a cup of the Well's flow (upkeep), and the cups
+  are already capped by the guard share. I propose the Meadow is held to the B+ write-up's own check instead: **crops
+  stay the bigger share of income** (sim check 2), with all kept plants together under `[PLACEHOLDER: 40%]` of income
+  for every profile at days 30 and 60. The bed keeps 0.9×. The alternative is fertiliser at about +4%, which the sim
+  says reads too small (`+8 🪙, or +1 🍯`) and takes weeks to pay back. **That would turn the Rooted ring into a dud.**
+
+### Alternatives, if KC prefers
+- **R1c: keep "sooner" as singing, and let two gifts wait instead of one.** If the next gift starts ripening behind a
+  ripe one (up to 2 held), "sooner" becomes a smooth rate, and the base gift's check-in edge (below) goes away too.
+  **Cons:** a rule change, and it roughly doubles a once-a-day player's gifts (0.99 → about 2 a day), so the gift's size
+  has to come down and the plot line has to be rechecked. It's bigger than R1 revised for the same feeling.
+- **R1d: cap singing at one ring per plant** (the sim's option B) and keep "sooner". It's the smallest change, but the
+  ring it keeps is still a rhythm lottery. **I don't recommend it.**
+
+### Does the base gift's check-in edge need its own fix?
+**Not now.** A 12 h gift that waits once ripe is the same deal as a 12 h crop: a twice-a-day player gets 0.88–1.17
+gifts a day depending on their rhythm. The sim found a shorter gift only moves the edge. The difference from crops is
+that you pick a crop's length and you can't pick a gift's. But the loss is small, nobody sees it, and test 2's ÷720
+pace won't show it. With singing no longer "sooner", nothing in care leans on it. **If KC or play raises it**, numbers
+come first: an 8 h or 24 h gift at the same value per day, to see if any rhythm stops losing. "Two can wait" (R1c) is
+the rule fallback, only if no length works.
+
+### Simulator run to confirm (no rush: care stays hidden in test 2)
+`tools/progression/care-rings.ts`, days 0–60, the five profiles, Eager and Generous kept **separately** (not averaged).
+- **Grid:** 🌱 `[7.5, 10]%`; 🎵 `[+1, +2 📖 per gift]` (report as % of the gift); 🐛 on the Rooted ring only; repeats
+  allowed. Add a need-aware bot that rings toward its short currency.
+- **Report:** best plan and runner-up per profile × personality; bed ÷ plot (pass under 0.9×); the Meadow as kept
+  plants' share of all income (proposed pass under 40%, crops the bigger share); honey share at d14, d30 and d60
+  against unringed; 🐛 at Rooted: payback for the breeder, and confirm no other profile's best plan takes it.
+- **Pass:** for at least one profile, Eager and Generous have different best plans, and the runner-up is within about
+  10% for everyone (no plan 25–37% ahead, as before).
+- **Side check (if cheap):** gifts a day per rhythm for 8 / 12 / 24 h base gifts at equal value per day, and for
+  "two can wait". This is only for a later edge fix.
+
 ## Questions for KC
 1. **#55, what care is for:** C (care shapes who they become; my pick), A (one wish per gift; if care should touch the
    gift), or B (surprise or ask; small)?
@@ -361,4 +440,7 @@ means this and all future gifts are better/different?"
 **Designer:** see "Follow-up to #55: permanent care" above (R1–R3, offered as input while KC thinks).
 
 ## Decision
-Pending.
+- **#55:** R1, care rings with C's hue nudge (KC, 2026-12-10, D97). Traits revised after the
+  [care-rings sim](../sim/2026-12-10-care-rings.md) (see "R1 revised"); sizes and the Rooted line pending the
+  confirming run. Care stays hidden in test 2.
+- **#56:** Pending.
