@@ -138,28 +138,41 @@ section > p { margin: 0 0 10px; font-size: var(--text-sm); font-weight: 700; col
 </section>
 
 <!-- ======================= B ======================= -->
+<!-- KC 2026-12-10: every cost shows a minus (U+2212). Gains unchanged. Each card is read as one
+     sentence by screen readers (.sr-only); the visual strip is aria-hidden so "minus" and emoji
+     names are never spoken. -->
 <section id="b">
   <h2>B · Two lines: Plant / Get (small–medium) ★</h2>
-  <p>What you put in on top, what you get underneath. The two 🪙 numbers stack, so "1 in, 4 out" is a glance. Time is a plain word.</p>
+  <p>What you put in on top (each cost with a minus), what you get underneath. The two 🪙 numbers stack, so "1 in, 4 out" is a glance. Time is a plain word.</p>
   <div class="var">Radish, buy</div>
-  <div class="dock"><div class="who">🫜 Radish</div><div class="ledger">
-    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>1</span><span class="st"><span class="i">💧</span>1</span></span>
+  <div class="dock"><div class="who">🫜 Radish</div>
+    <p class="sr-only">Radish. Plant: costs 1 coin and 1 water. Get 4 coins in 10 seconds.</p>
+    <div class="ledger" aria-hidden="true">
+    <span class="lab">Plant</span><span class="row"><span class="st">−1 <span class="i">🪙</span></span><span class="st">−1 <span class="i">💧</span></span></span>
     <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>4</span><span class="word">in 10s</span></span></div></div>
   <div class="var">Radish, a seed you own</div>
-  <div class="dock"><div class="who">🫜 Radish</div><div class="ledger">
-    <span class="lab">Plant</span><span class="row"><span class="st own"><span class="i">🫜</span>your seed ×1</span><span class="st"><span class="i">💧</span>1</span></span>
+  <div class="dock"><div class="who">🫜 Radish</div>
+    <p class="sr-only">Radish. Plant: uses 1 of your radish seeds and costs 1 water. Get 4 coins in 10 seconds.</p>
+    <div class="ledger" aria-hidden="true">
+    <span class="lab">Plant</span><span class="row"><span class="st own">−1 <span class="i">🫜</span>your seed</span><span class="st">−1 <span class="i">💧</span></span></span>
     <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>4</span><span class="word">in 10s</span></span></div></div>
   <div class="var">Sunflower (flower), water short</div>
-  <div class="dock"><div class="who">🌻 Sunflower</div><div class="ledger">
-    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>2</span><span class="st short"><span class="i">💧</span>1 · have 0</span></span>
+  <div class="dock"><div class="who">🌻 Sunflower</div>
+    <p class="sr-only">Sunflower. Plant: costs 2 coins and 1 water; you have 0 water. Get 6 coins or 1 honey in 20 seconds.</p>
+    <div class="ledger" aria-hidden="true">
+    <span class="lab">Plant</span><span class="row"><span class="st">−2 <span class="i">🪙</span></span><span class="st short">−1 <span class="i">💧</span> · have 0</span></span>
     <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>6</span><span class="word">or</span><span class="st get"><span class="i">🍯</span>1</span><span class="word">in 20s</span></span></div></div>
   <div class="var">Strawberry (fruit, picks again)</div>
-  <div class="dock"><div class="who">🍓 Strawberry</div><div class="ledger">
-    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>68</span><span class="st"><span class="i">💧</span>12</span></span>
+  <div class="dock"><div class="who">🍓 Strawberry</div>
+    <p class="sr-only">Strawberry. Plant: costs 68 coins and 12 water. Get 33 coins in 15 minutes, then every 5 minutes.</p>
+    <div class="ledger" aria-hidden="true">
+    <span class="lab">Plant</span><span class="row"><span class="st">−68 <span class="i">🪙</span></span><span class="st">−12 <span class="i">💧</span></span></span>
     <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>33</span><span class="word">in 15m, then every 5m</span></span></div></div>
   <div class="var">Basil (herb, needs a pot)</div>
-  <div class="dock"><div class="who">🌿 Basil</div><div class="ledger">
-    <span class="lab">Plant</span><span class="row"><span class="st"><span class="i">🪙</span>40</span><span class="st"><span class="i">💧</span>10</span><span class="word">+ pot</span><span class="st"><span class="i">🪴</span>50 🪙</span></span>
+  <div class="dock"><div class="who">🌿 Basil</div>
+    <p class="sr-only">Basil. Plant: costs 40 coins and 10 water, plus a pot that costs 50 coins. Get 6 coins in 1 hour, then every hour. Helps: nearby plots grow 1.5 times faster.</p>
+    <div class="ledger" aria-hidden="true">
+    <span class="lab">Plant</span><span class="row"><span class="st">−40 <span class="i">🪙</span></span><span class="st">−10 <span class="i">💧</span></span><span class="word">pot</span><span class="st"><span class="i">🪴</span>−50 🪙</span></span>
     <span class="lab">Get</span><span class="row"><span class="st get"><span class="i">🪙</span>6</span><span class="word">in 1h, then every 1h</span></span>
     <span class="lab">Helps</span><span class="row"><span class="helps">🌿 nearby plots grow 1.5× faster</span></span></div></div>
 </section>
@@ -167,30 +180,40 @@ section > p { margin: 0 0 10px; font-size: var(--text-sm); font-weight: 700; col
 <!-- ======================= C ======================= -->
 <section id="c">
   <h2>C · The grow line (bold, medium)</h2>
-  <p>The card draws the trip: seed on the left, the grown plant (with its ready ring) on the right, the same progress track a plot uses in between.</p>
+  <p>The card draws the trip: seed on the left with its costs (each with a minus), the grown plant (with its ready ring) on the right, the same progress track a plot uses in between.</p>
   <div class="var">Radish, buy</div>
-  <div class="dock"><div class="who">🫜 Radish</div><div class="journey">
-    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st"><span class="i">🪙</span>1</span><span class="st"><span class="i">💧</span>1</span></span></div>
+  <div class="dock"><div class="who">🫜 Radish</div>
+    <p class="sr-only">Radish. Plant: costs 1 coin and 1 water. Grows in 10 seconds. Ready, sells for 4 coins.</p>
+    <div class="journey" aria-hidden="true">
+    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st">−1 <span class="i">🪙</span></span><span class="st">−1 <span class="i">💧</span></span></span></div>
     <div class="track"><span class="timepill">⏱️ 10s</span></div>
     <div class="node"><small>Ready, sells</small><span class="sprite ready">🫜</span><span class="chips"><span class="st get"><span class="i">🪙</span>4</span></span></div></div></div>
   <div class="var">Radish, a seed you own</div>
-  <div class="dock"><div class="who">🫜 Radish</div><div class="journey">
-    <div class="node"><small>Your seed ×1</small><span class="sprite" style="background:var(--color-primary-soft);border-color:var(--color-primary)">🌱</span><span class="chips"><span class="st"><span class="i">💧</span>1</span></span></div>
+  <div class="dock"><div class="who">🫜 Radish</div>
+    <p class="sr-only">Radish. Plant: uses 1 of your radish seeds and costs 1 water. Grows in 10 seconds. Ready, sells for 4 coins.</p>
+    <div class="journey" aria-hidden="true">
+    <div class="node"><small>Plant</small><span class="sprite" style="background:var(--color-primary-soft);border-color:var(--color-primary)">🌱</span><span class="chips"><span class="st own">−1 <span class="i">🫜</span>your seed</span><span class="st">−1 <span class="i">💧</span></span></span></div>
     <div class="track"><span class="timepill">⏱️ 10s</span></div>
     <div class="node"><small>Ready, sells</small><span class="sprite ready">🫜</span><span class="chips"><span class="st get"><span class="i">🪙</span>4</span></span></div></div></div>
   <div class="var">Sunflower (flower), water short</div>
-  <div class="dock"><div class="who">🌻 Sunflower</div><div class="journey">
-    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st"><span class="i">🪙</span>2</span><span class="st short"><span class="i">💧</span>1 · have 0</span></span></div>
+  <div class="dock"><div class="who">🌻 Sunflower</div>
+    <p class="sr-only">Sunflower. Plant: costs 2 coins and 1 water; you have 0 water. Grows in 20 seconds. Ready, sells for 6 coins or 1 honey.</p>
+    <div class="journey" aria-hidden="true">
+    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st">−2 <span class="i">🪙</span></span><span class="st short">−1 <span class="i">💧</span> · have 0</span></span></div>
     <div class="track"><span class="timepill">⏱️ 20s</span></div>
     <div class="node"><small>Ready, sells</small><span class="sprite ready">🌻</span><span class="chips"><span class="st get"><span class="i">🪙</span>6</span><span class="st get"><span class="i">🍯</span>1</span></span></div></div></div>
   <div class="var">Strawberry (fruit, picks again)</div>
-  <div class="dock"><div class="who">🍓 Strawberry</div><div class="journey">
-    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st"><span class="i">🪙</span>68</span><span class="st"><span class="i">💧</span>12</span></span></div>
+  <div class="dock"><div class="who">🍓 Strawberry</div>
+    <p class="sr-only">Strawberry. Plant: costs 68 coins and 12 water. Grows in 15 minutes, then every 5 minutes. Ready, sells for 33 coins.</p>
+    <div class="journey" aria-hidden="true">
+    <div class="node"><small>Plant</small><span class="sprite">🌱</span><span class="chips"><span class="st">−68 <span class="i">🪙</span></span><span class="st">−12 <span class="i">💧</span></span></span></div>
     <div class="track"><span class="timepill">⏱️ 15m</span><span class="again">🔁 then every 5m</span></div>
     <div class="node"><small>Ready, sells</small><span class="sprite ready">🍓</span><span class="chips"><span class="st get"><span class="i">🪙</span>33</span></span></div></div></div>
   <div class="var">Basil (herb, needs a pot)</div>
-  <div class="dock"><div class="who">🌿 Basil</div><div class="journey">
-    <div class="node"><small>Plant + pot</small><span class="sprite">🪴</span><span class="chips"><span class="st"><span class="i">🪙</span>40</span><span class="st"><span class="i">💧</span>10</span><span class="st"><span class="i">🪴</span>50🪙</span></span></div>
+  <div class="dock"><div class="who">🌿 Basil</div>
+    <p class="sr-only">Basil. Plant: costs 40 coins and 10 water, plus a pot that costs 50 coins. Grows in 1 hour, then every hour. Ready, sells for 6 coins. Helps: nearby plots grow 1.5 times faster.</p>
+    <div class="journey" aria-hidden="true">
+    <div class="node"><small>Plant + pot</small><span class="sprite">🪴</span><span class="chips"><span class="st">−40 <span class="i">🪙</span></span><span class="st">−10 <span class="i">💧</span></span><span class="st"><span class="i">🪴</span>−50 🪙</span></span></div>
     <div class="track"><span class="timepill">⏱️ 1h</span><span class="again">🔁 then every 1h</span></div>
     <div class="node"><small>Ready, sells</small><span class="sprite ready">🌿</span><span class="chips"><span class="st get"><span class="i">🪙</span>6</span></span></div></div>
     <p class="foot">🌿 Helps: nearby plots grow 1.5× faster</p></div>

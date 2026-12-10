@@ -145,6 +145,13 @@ candidates (each a separate small change; not part of this proposal's scope):
 A shared word list goes in the style guide once one option is approved: **Plant · Get · Helps ·
 Costs · in · then every · or**.
 
+**Shared rule: a minus on every cost** (KC, 2026-12-10). Anything you lose shows a real minus sign
+(U+2212 `−`, not a hyphen), number first, icon after: `−1 🪙`, `−1 💧`, `−50 🪙` (pot),
+`−1 🫜 your seed`. Water short keeps its suffix: `−1 💧 · have 0`. Gains keep no sign on the seed
+card (the `Get` / `Ready, sells` label and the accent tint carry them); the ready tag's `+6 🪙`
+stays as it is. Screen readers never hear "minus": the strip is `aria-hidden` and the card is read
+as one sentence with verbs ("costs 1 coin and 1 water", "uses 1 of your radish seeds").
+
 ## Accessibility check (option B)
 | Pair | Ratio | Needs |
 |---|---|---|
@@ -176,7 +183,30 @@ problem. C is lovely on desktop but gets cramped on phone and borrows the plot's
 that could confuse.
 
 ## Discussion
-- (open)
+- **KC feedback (2026-12-10)** on the B and C phone PNGs: *"Those are pretty good. I think we need
+  to have a minus sign when you lose things though."* KC hasn't picked B or C yet.
+  - **Changed (B and C only; A and "Now" left as they were):** every cost chip now shows a real
+    minus, number first: `−1 🪙`, `−1 💧`, the pot `🪴 −50 🪙`, water short `−1 💧 · have 0`.
+    Gains unchanged. The minus rule is added to the shared word list above.
+  - **Owned seed:** reads `−1 🫜 your seed` (was `🫜 your seed ×1`). Planting uses the seed up, so
+    it is a loss like the others and gets the same minus; "−1" also replaces the "×1", which
+    repeated the packet badge. In C the chip moved under the seedling with the other costs, and
+    the caption is "Plant" like the bought radish.
+  - **Basil pot:** the word before the pot chip is now "pot", not "+ pot", so a plus never sits
+    next to a minus.
+  - **No `+` variant added.** The labels (Plant / Get, Plant / Ready, sells) and the tint already
+    separate in from out, and a sign on both sides adds noise. Easy to add if KC wants to compare.
+  - **Screen readers:** each card is one `.sr-only` sentence, e.g. "Radish. Plant: costs 1 coin and
+    1 water. Get 4 coins in 10 seconds." The visual strip is `aria-hidden`, so "minus" and emoji
+    names are not read.
+  - **Side effects to know:** in B, costs are now number-first (`−1 🪙`) while gains stay icon-first
+    (`🪙 4`), so the two coin icons no longer sit in the same column; the numbers still stack. If
+    KC prefers, gains can switch to `4 🪙` to line up (my lean if B wins; not done, since gains
+    were to stay as they are). C got taller on phone: strawberry and basil costs now stack one per
+    line under the seedling (the basil card is about 210 px tall at 390 px wide).
+  - Re-rendered: [B phone](mockups/seed-card-b-phone.png), [C phone](mockups/seed-card-c-phone.png),
+    [desktop](mockups/seed-card-desktop.png). The emoji font differs a little from the first
+    render (render environment), not a design change.
 
 ## Decision
 Pending.
