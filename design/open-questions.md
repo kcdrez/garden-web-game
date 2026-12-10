@@ -1324,6 +1324,12 @@ batch (Next session); pots stay instant until #37 is decided.
   per-level table with the new steps; upkeep at 2 💧/h; then S3 at gift shares ½ / ⅔ / ¾ / full.
   [Proposal](proposals/2026-12-10-sim-followups.md) · [sim](sim/2026-12-10-pairing-leg.md) ·
   [Run 1](sim/2026-12-10-d29-run1.md)
+  - **Reruns (2026-12-10, [report](sim/2026-12-10-d130-reruns.md)):** Bees' smaller steps pass (D33's roles hold;
+    Rich comb shows in labels only at L1 and L14, otherwise in the bank). Upkeep 2 💧/h: resting every plant is no
+    longer the solved pick, but "drinking ≤ half of gifts" only holds from about day 60 / 30 / 14 (casual / regular /
+    active); back to the game designer before the Meadow's slice. S3: ¾ splits only active players; the sim proposes
+    **¾ on D29's plot ladder, ⅘ on today's**; never full (Meadow weakly solved) or ⅔ and below (plot always wins).
+    S3 ships with the slice that places pairing, so the share is set then.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
