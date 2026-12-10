@@ -564,6 +564,12 @@ export const PETALS: Record<PetalId, PetalDef> = {
 };
 export const PETAL_IDS = Object.keys(PETALS) as PetalId[];
 
+/**
+ * Care (watering a kept plant's gift, D82) is off for test 2 (D95) while #55 redesigns it. Off: no
+ * care shows, watering is refused, and a gift watered before keeps the size it earned. Tests turn it on.
+ */
+export const CARE = { enabled: false };
+
 export const FRIENDS = {
   /** Kinds that can be asked to stay (test 1). */
   kinds: ['radish', 'pumpkin'] as PlantId[],

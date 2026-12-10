@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { PERSONALITY_IDS, VOICE } from './content';
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { CARE, PERSONALITY_IDS, VOICE } from './content';
 import { collectGift, letItStay } from './friends';
 import { fillPetal } from './petals';
 import { newGame } from './state';
@@ -33,6 +33,8 @@ describe('a kept plant’s latest line (D50)', () => {
   });
 
   it('says thanks for watering; the newest moment wins, whatever it is', () => {
+    CARE.enabled = true; // care is off for test 2 (D95)
+    onTestFinished(() => { CARE.enabled = false; });
     const { s, at } = withFriend();
     const open = { ...s, water: { amount: 50, updatedAt: at }, watering: 'open' as const };
     const watered = ok(fillPetal(open, P, 'water', at + 10));

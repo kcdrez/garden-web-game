@@ -108,10 +108,10 @@ function play() {
   wait(PLANTS.radish.growMs);
   step('let it stay', letItStay(s, P, now, PACE, rng()));
   wait(MIN);
-  // Watering opens with the first gift collected (P2, D50).
+  // Watering opens with the first gift collected (P2, D50), but care is off for test 2 (D95): it's refused.
   step('collect gift', collectGift(s, P, now, PACE, rng()));
   wait(10_000);
-  step('fill petal', fillPetal(s, P, 'water', now));
+  log.push({ step: 'fill petal (care off)', now, save: JSON.stringify(fillPetal(s, P, 'water', now)), reads: reads(s, now) });
   wait(RESEARCH.water1.durationMs);
   const friend = s.plots[P]!.friend!;
   const readyIn = friendStage(s.plots[P]!, friend, now);

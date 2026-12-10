@@ -1,9 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { CARE } from './content';
 import { collectGift } from './friends';
 import { giftDetails, giftLabel, giftOdds, giftStatus, oddsPercent } from './gifts';
 import { collectMotherGift } from './mothers';
 import { fillPetal, fillPetalBlock, petalFilled, wateringNew, wateringOpen } from './petals';
 import { GIFT_MS, P, PACE, T0, ok, seq, withFriend, withMothers } from './testing';
+
+/** Care is off for test 2 (D95); these describe it as it plays when it's on. */
+beforeEach(() => { CARE.enabled = true; });
+afterEach(() => { CARE.enabled = false; });
 
 describe('watering opens with the first gift (P2, D50)', () => {
   it('is closed for the first kept plant until a gift is collected', () => {
@@ -104,5 +109,46 @@ describe('the 💧 petal', () => {
     expect(petalFilled(next, 'water', at + GIFT_MS)).toBe(false);
     expect(giftDetails(collected, next).sizes).toEqual(giftDetails(s, s.plots[P]!.friend!).sizes);
     expect(fillPetalBlock(collected, P, 'water', at + GIFT_MS)).toBeNull();
+  });
+});
+
+describe('care turned off (D95)', () => {
+  /** A friend `GIFT_MS / 2` into a gift, watered while care was on; then care is turned off. */
+  function wateredThenOff() {
+    const { s, at } = withFriend('radish', 0, 0.1);
+    const open = { ...s, water: { amount: 50, updatedAt: at }, watering: 'used' as const };
+    const watered = ok(fillPetal(open, P, 'water', at + 1000));
+    CARE.enabled = false;
+    return { s: watered, at };
+  }
+
+  it('hides care and refuses a watering, even once a gift has opened it', () => {
+    CARE.enabled = false;
+    const { s, at } = withFriend();
+    const open = { ...s, water: { amount: 50, updatedAt: at }, watering: 'open' as const };
+    expect(wateringOpen(open)).toBe(false);
+    expect(wateringNew(open)).toBe(false);
+    expect(fillPetalBlock(open, P, 'water', at)).toBe('Care is off');
+    expect(fillPetal(open, P, 'water', at)).toEqual({ ok: false, error: 'Care is off.' });
+  });
+
+  it('still opens watering in the save, so turning care on later finds it open', () => {
+    CARE.enabled = false;
+    const { s, at } = withFriend();
+    expect(ok(collectGift(s, P, at + GIFT_MS, PACE, seq(0.1))).watering).toBe('open');
+  });
+
+  it('leaves the gift at its base size: 192 coins, not 233', () => {
+    CARE.enabled = false;
+    const { s, at } = withFriend('radish', 0, 0.1);
+    expect(giftStatus(s, s.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 192 });
+  });
+
+  it('a gift watered before keeps the size it earned, but can’t be watered again', () => {
+    const { s, at } = wateredThenOff();
+    expect(giftStatus(s, s.plots[P]!.friend!, at + GIFT_MS)).toEqual({ kind: 'ripe', currency: 'coins', amount: 233 });
+    expect(fillPetal(s, P, 'water', at + 2000).ok).toBe(false);
+    const next = ok(collectGift(s, P, at + GIFT_MS, PACE, seq(0.1)));
+    expect(fillPetal(next, P, 'water', at + GIFT_MS).ok).toBe(false);
   });
 });
