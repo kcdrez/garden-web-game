@@ -4,7 +4,7 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 ## ▶ Pick up here (2026-12-10, PM audit at main 3ad5aba)
 
-Everything is committed and pushed to `main`. The [backlog](backlog.md) is the live list; this is the summary.
+Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-wx1os2`, waiting on KC to merge it to `main`. The [backlog](backlog.md) is the live list; this is the summary.
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
