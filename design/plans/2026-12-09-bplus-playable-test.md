@@ -151,3 +151,106 @@ KC: "I think in general meadow is good. Needs some tweaking but worth continuing
 - **Water stays on test 1's numbers** (decision 3: 1/hr upkeep, ¾ guard), so the D29 well can't retune test 2 mid-test.
 - **Scope question for KC (#48):** PM lean is to build step 8 (pairing and the hatch) alone and move step 7 (Grown
   influence) to after test 2, unless KC felt the Grown stage was empty in test 1.
+
+### Step 8 refresh: pairing and the hatch (game designer, 2026-12-10)
+Supersedes rows 8a/8b above and §4's "Hybrid" line. Options and the record: [proposal](../proposals/2026-12-10-test2-pairing-hatch.md).
+On screen: plants are they/them, no "friend" or "mother", copy rules §4a (sentence case, no stop on labels or toasts).
+Every number is `[PLACEHOLDER]` (table below). Two points need KC (end of this section); the build waits on the first.
+
+**The moment in one line:** two awake rooted plants pair; the clearing holds their seed; when it opens, a seedling in a
+new colour stands between them; you meet it, take it to your seeds, and plant it.
+
+**1. The pair tap** (in the rooted plant's details, below the gift box)
+- `🌸 Pair` button, subline the cost and time: `Both skip a gift · 1m`. Tap → the details show a face list (the Who rests
+  instead? pattern): `Pair Pip with`, one row per possible partner (face, name, what they'd make: `Makes a [hybrid]`).
+  Tap a face → pairing starts, details close back to the field. **3 taps from the field** (spot, Pair, face); Undo
+  (D74) covers a slip. No confirm.
+- **Who can pair:** rooted plants only, both **Awake** (☀️). Napping or resting can't start a pair: wake them first
+  (`☀️ Wake Bean now` already exists). One radish × one pumpkin (the hybrid). A rooted hybrid has no Pair button in test 2
+  (level 2 is out). **Same kind (radish × radish → a radish): PM scope call, designer lean yes** (same code path minus the
+  kind lookup; it doubles the hatches KC sees and a radish-only Meadow can pair at all; result plain, no two-tone).
+- **One pair at a time** (the clearing holds one). Pair is disabled, saying why (D71): `The clearing is busy` while a pair
+  is pairing or a seedling waits there; `No one awake to pair with` when the list would be empty. A rooted plant
+  already pairing shows no Pair button.
+
+**2. Cost and time**
+- **Both skip a gift:** while they pair, both gift clocks stop (the same pause napping uses: their gift ripens on drinking
+  time *and not pairing*). A gift already ripe stays ripe and can still be taken; the next one's clock starts when the
+  pairing ends. No coins, no water price, nothing else.
+- **They stay awake and keep their cups.** A pairing plant goes first in the seat line (never auto-naps; the note in
+  `drinking.ts`), isn't offered in Who rests instead?, and their switch's Resting half is disabled with `Pairing · 40s`.
+  Water is test 1's numbers, unchanged.
+- **Time:** one gift's length (12 h design → 1 min at ÷720, `BPLUS_PACE.pairing` already exists). The pairing ends at a
+  stored timestamp; `settle()` closes it at that time (gifts resume, the seed opens). No ticking.
+- State line while pairing (D73, the same place): `☀️ Awake · pairing with Moss · 40s`. D78's three states stay three.
+
+**3. The hatch in the clearing** (the artist specs looks and motion; these are the beats)
+- **Start:** the two lean toward the clearing; a closed seed sits in it with the time left. Toast `🌸 Pip and Moss are
+  pairing · back in 1m`. The Meadow's rail entry may say `Pairing · 1m` (artist/PM).
+- **Wait:** nothing to do. The closed seed and its time are the only change.
+- **The hatch:** when the pairing ends, the seed has opened and a seedling in its own colour (two-tone for the hybrid)
+  stands in the clearing. If the Meadow is open at that second, it opens live; if not, it's already open when the player
+  comes back (KC round 10: the surprise lands when you return), marked as new until first seen. Each parent says one line
+  (D50 voice, new ids `paired` and `hatched` per personality, the designer writes them `[PLACEHOLDER]`).
+- **Meet it:** tap the seedling → its card: both parents' faces (`Pip × Moss`), the kind, its personality, and who it takes
+  after: `Takes after Pip` (its colour is nearer Pip's by `colourDistance`) or `A bit of both` (the two distances within
+  `[3]` ΔE). One button: `Take the seedling`. Toast `+1 🌱 Pip and Moss's seedling · tap an empty plot to plant`.
+- **Colour (rolled when the seed opens, stored on the seedling, `colour.ts`):** hue = the parents' midpoint the short
+  way round (opposite hues: either way, 50/50) ± `[4]`°; saturation and brightness = the parents' average ± `[3]`, inside
+  `LINE_SEEDS.bounds`; then the `SOIL_CLEARANCE` check (if it lands within ΔE 15 of the soil, raise brightness until it
+  clears). A new `blendColour(a, b, rng)` beside `shiftColour`.
+- **Personality:** one parent's, 50/50; 1 in `[5]`, any personality.
+
+**4. Where the seedling goes** (the tray, after the line seeds)
+- `Take the seedling` moves it from the clearing to your seeds, which frees the clearing for the next pair.
+- **Pair seedlings are one packet each** (each has its own colour, so no count): the packet shows the colour, the two
+  faces, and plants like a line seed (`Plant` reads `−1 🌱 Pip and Moss's seedling`). Order in the tray: seeds, line seeds,
+  then seedlings, then the "next" seed. They sit in the kind tab of what they'll grow into.
+- **Cap: `[3]` seedlings in the tray.** With 3 waiting, the seedling stays in the clearing (whole, nothing lost) and its
+  button reads `Your seeds are full`, disabled, as D79's `Pouch full`. The clearing stays busy until there's room.
+- **Planted:** the plot stores the kind, the colour (no new shift), the personality (its bonus applies, as `lineBonus.ts`),
+  the parents, and `two-tone` for the hybrid. A dug-up seedling goes back to the tray even past the cap (nothing lost).
+- **The hybrid crop:** sideways, not better: a pumpkin's sell value, ready in `[1 min]` (real time, like every crop),
+  `[2×]` a pumpkin's water. Never in the shop. Sells like any crop; whether it can stay is KC point 2.
+
+**5. Feelings to watch** (feeling 5, split so KC can answer it)
+- **5a. Is the hatch, and its colour, a delight?** Does KC open the Meadow to see it, or only notice it later?
+- **5b. Is the pairing's wait anticipation or a chore?** (1 min at pace; try one ÷60 stretch, as with gifts.)
+- **5c. Is choosing partners a real choice?** Do they pick for colour or personality, or just any two?
+- **5d. Does "Takes after Pip" land** (do they look from seedling to parents), and does a full tray feel like a choice or a block?
+
+**6. Dev preset: `Ready to pair`** (after `Meadow (mixed)` in the Jump to row, built from the real rules)
+- Tutorial, Hive and Soil 1 done (as the others). **5 rooted, all awake** (the starting well's 5 seats): 3 radishes and 2
+  pumpkins, both personalities on each kind (set them; don't leave it to the roll), colours rolled far apart (one pumpkin at
+  the yellow end, one radish at the pink end) so a blend reads.
+- One radish with a ripe gift (to see "a ripe gift stays ripe" while pairing); the rest mid-ripening. Clearing empty, no
+  seedlings in the tray, two free plots, half a well, coins for a planting.
+- **Second preset, `Seedling hatched`** (lean yes, small): the same Meadow one pair later, seedling open in the clearing,
+  not yet seen, so the hatch can be replayed without waiting.
+
+**7. Numbers** (all `[PLACEHOLDER]`, test pace)
+| what | design | at test pace |
+|---|---|---|
+| pairing time | 12 h (one gift) | 1 min (÷720) |
+| pairs at once | 1 (the clearing) | 1 |
+| gift skipped per parent | one gift's time | 1 min |
+| seedlings per pairing | 1 | 1 |
+| seedlings in the tray | 3 | 3 |
+| hue blend | midpoint ± 4° | same |
+| saturation, brightness | average ± 3, inside 25–90 brightness | same |
+| "a bit of both" | distances within 3 ΔE | same |
+| personality | a parent's 50/50; 1 in 5 any | same |
+| hybrid crop | pumpkin's value, 1 min, 2× pumpkin water | real time |
+| hybrid as a friend (if KC says yes) | radish's stage times | ÷720 |
+
+**Save:** additive (`pairing: null`, `seedlings: []`), so a v22 → v23 migration like v21 → v22 is cheap; the developer and
+PM pick migrate or fresh.
+
+**Needs KC (two points):**
+1. **The hatch happens in the clearing when the pairing ends, not at sprout on the bed** (the B+ design's "when it
+   sprouts you see what you got"). Why: the reveal lands when you come back, next to both parents; at sprout it would come
+   seconds after planting (the hybrid grows in a minute), away from them. D81 already points here. The bold alternative,
+   the seedling never leaves the Meadow and grows up there, is in the proposal (not recommended for test 2: it drops the
+   hybrid crop).
+2. **Can a hybrid stay (💛 Let it stay)?** D94 keeps radish and pumpkin. Lean yes, with the radish's stage times: otherwise
+   the hatchling's colour and personality are sold a minute after planting, and feeling 5 ends there.
