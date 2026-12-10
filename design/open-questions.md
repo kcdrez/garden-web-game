@@ -42,8 +42,7 @@ Everything is committed and pushed to `main` (except where noted below).
 
 **UI designer leftovers**
 - Line seeds UI in the style guide: `[PLACEHOLDER: line seeds UI]` until step 6 is built (2026-12-10).
-- **#39 (KC):** the Meadow gift pip on the rail overlaps the selected Well and reads as part of
-  the Well. Needs a design pass (`design/ui/2026-12-09-kc-feedback-l3.md`, batch 4).
+- ~~#39 Meadow gift pip~~: option A built 2026-12-10.
 - Dock and mockups after the Harvest-to bar was removed. The style guide still describes the bar
   and calls the name pill a "ribbon".
 - Tokens for raw rgb and px values, and the text-field style.
