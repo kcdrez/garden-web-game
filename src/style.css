@@ -367,8 +367,9 @@ button.plot.held:active:not(:disabled) { box-shadow: none; }
 .land-note { margin: 0; }
 
 /* ---------- Corner marks on a tile (layout pass L3) ---------- */
+/* Above a neighbour's selected ring (z 2) so nothing covers a pip (D92); popovers (z 40) stay above it. */
 .corner-pill {
-  position: absolute; top: -13px; right: var(--space-4); z-index: 1; padding: 0 var(--space-4); white-space: nowrap;
+  position: absolute; top: -13px; right: var(--space-4); z-index: 3; padding: 0 var(--space-4); white-space: nowrap;
   font-size: var(--text-xs); line-height: 22px; font-weight: 800; border-radius: var(--radius-pill);
   border: var(--border-hair); background: var(--color-accent); color: var(--color-text);
 }
