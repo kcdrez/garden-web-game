@@ -1341,6 +1341,22 @@ batch (Next session); pots stay instant until #37 is decided.
   Relatives of clover and marigold there), but a save that learned them keeps them; the migration takes nothing away
   (Bees 1 → lavender and clover learned, Bees 2 / 5 → Boxes 5 / 6, Bees 3 → Busy wings 3, a Bees level in progress is
   refunded); the Almanac change is the two knob rows only. Defaults for open items are in the plan.
+- **D132: the research tree (the Almanac under D29) is layout B, the shelf (KC decision, 2026-12-10).** Every chapter
+  is a row with its level and next goal or lock line; one row opens in place to show its knob cards. Rejected: A
+  ribbons (one chapter at a time hides the choice of which to grow); C the tree (kept as a later "cover" view once
+  there's real art). Built after D29 slice 1. [Mocks](ui/2026-12-10-research-tree.md)
+- **D133: counts, not chances (KC decision, 2026-12-10).** KC: "Trickier to develop but yes I like it." No research
+  knob shows odds or a % chance: a chance becomes a count you can see, e.g. Second picking is "every 12th 🥕 carrot
+  comes double", the packet shows how many picks to go, and the plant wears a 🍀 when its next harvest is the double.
+  A rule for every future knob. [Proposal](proposals/2026-12-10-research-tree-questions.md)
+- **D134: KC accepts D130's change to S3, if the simulator and designer agree (KC, 2026-12-10).** KC: "I'm not married
+  to that idea, I just want it to be different and scale upwards to mid game." They do agree (D130 reruns): Meadow
+  seedlings at normal pace with ¾ gifts on D29's plot ladder, ⅘ on today's. The test for any later change: a Meadow
+  seedling plays differently from a plot one and stays worth having into the mid game.
+- **D135: gardens grow (near) endlessly, with rising costs (KC direction, 2026-12-10; answers #12).** KC: "Ideally
+  endless or near with rising costs. Confer with designer and sim." The designer proposes how land keeps growing past
+  12 plots (areas, shapes, what each costs and how long it takes) and the simulator checks it against #38's coin pile-up
+  and D27's slowing. Not before D29 slice 1 lands.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1365,7 +1381,7 @@ batch (Next session); pots stay instant until #37 is decided.
 10. **Tech stack (server side):** backend, database, hosting. Prototype stack decided, see D2.
 11. ~~What carries over from the board game~~ → parked (see Parked under D4–D7). Originally: **What carries over from the board game** (`kcdrez/garden-game`): plant personalities, weather
     and seasons, "plants as friends"?
-12. **How big gardens get, and how they grow (long term).** Today: a 4×3 grid in two fenced 2×3
+12. **How big gardens get, and how they grow (long term).** **KC direction (2026-12-10): near-endless with rising costs, see D135.** Today: a 4×3 grid in two fenced 2×3
     areas, the second behind Bigger garden research (see `plants.md` 4b). Questions: more areas
     after 12 plots? A cap, or endless with rising costs? Areas of other shapes, or buying
     rows/columns? Does growth come from research, coins, or both? Must keep neighbors fixed (herbs)
@@ -1409,7 +1425,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     seed; you start with one. Rejected: a special unbuyable starter (an extra special case).
     Tuning note: the radish should earn the fewest coins per water, so fast ≠ best.
     Revised 2026-12-11: start with 1 🪙 instead of the seed, see D35.
-13. **Master gardener's personal name** (shared title with the prestige rank is fine, D13).
+13. **Master gardener's personal name** (on hold until the first real art pass, KC 2026-12-10; placeholders are fine until then) (shared title with the prestige rank is fine, D13).
 14. ~~**What opens after the straight path**~~ → decided, see D62 (the gift sunflower, then the hive on its bloom; the other starting seeds by price). Originally: **What opens after the straight path** (well upgrades? something else?), the first-hour design.
 15. **First-session numbers** (first tuning pass 2026-12-08, see `src/game/content.ts` and
     `npm run sim`; KC set grow times radish 10s, sunflower 20s, carrot 45s, strawberry 60s, one 5m
@@ -1777,8 +1793,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     this isn't a vote to drop care); (c) wait for the redesign before test 2 (delays the hatch). Care is a heart verb
     and D82 is KC's, so KC decides. [Feedback log](ui/2026-12-09-kc-feedback-l3.md) · [care sim](sim/2026-12-10-care.md)
     · [proposal](proposals/2026-12-10-meadow-tweaks.md).
-56. **The plot ladder: one smooth climb for all 11 plots (KC, 2026-12-10, feedback #136), game designer, then
-    simulator.** KC: "Clear plot timings feel weird. 10s, 20s, 45s, then boom 10m 30m. Check with designer and sim for
+56. ~~**The plot ladder: one smooth climb for all 11 plots (KC, 2026-12-10, feedback #136), game designer, then
+    simulator.**~~ → built, see D99 (4d4aece). KC: "Clear plot timings feel weird. 10s, 20s, 45s, then boom 10m 30m. Check with designer and sim for
     all unlock levels." Today (`PLOT_UNLOCKS`): 5s/10 🪙 · 20s/30 · 45s/60 · **10m/40** · 30m/80 · 1h/150 · 2h/300 ·
     4h/500 · 8h/800 · 12h/1,200 · 16h/1,800. The price dips at the 10m step, and since D64 the 20s and 45s plots open
     after the tutorial, when they're too short to notice. Pots (D52) and the Well were matched to this ladder. **Ask:**
