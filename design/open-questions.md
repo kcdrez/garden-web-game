@@ -80,12 +80,23 @@ known placeholder until the D29 slice; KC's #68 memory is right), all PM, KC can
 chip, UI + GD). #62, #64, #65, #66, #69 fold into the polish batch
 (`design/ui/2026-12-11-polish-batch.md`).
 
+**KC feedback batch 8 (2026-12-11, main 6a479b4):** #70–#87, triaged in the same file. New: D43
+(research-opened seeds show at once; fixes "Herbs 1 researched, no Herbs tab", a bug from D39), D44
+(the harvest choice says Hive; its New line stays unlinked), D45 (a free builder chip lists what the
+builder can do; copy doesn't name the gesture), D46 (👷 marks anything that books the builder), all
+PM, KC can override. Question #36 (friend copy and teaching, GD + UI, one pass for #79, #82–#87).
+Now: D43 (developer) and #36 (design only). The rest folds into the polish batch (Next session).
+Names moderation (#80) waits for anything players name being visible to others (Stretch).
+
 **Next, in order**
 1. ~~Toast placement B~~ built (cc21519), style guide synced (d2b98eb).
 2. **Test-1 friction fixes (Now, small):** UI designer specs D36's short seed card and the callout
    time (#54) and one tile anatomy for empty and ready plots (#57/#59); developer builds #41, #43
    with #57/#59, D35 (#53), D36 (#45/#55), #54, D39 (#61); UI designer spot-checks.
    In parallel, design only: UI designer on #30 (desktop fit) and #31 (builder mock).
+2b. **Batch 8 (Now):** developer builds D43 (research-opened seeds revealed at once; KC can't reach
+   herbs without it). Game designer + UI designer answer #36 (friend copy and teaching) in one
+   proposal; KC picks; developer builds the words before KC plays more of test 1's friends.
 3. **Tester pass** (one full Playwright pass, `e2e/`, bugs to `design/bugs.md`; PM triages), after
    step 2 so it tests the flow KC will play.
 4. **Play test 1 continues.** Watch for: do you queue lavender before leaving (if never, try its
@@ -443,6 +454,41 @@ chip, UI + GD). #62, #64, #65, #66, #69 fold into the polish batch
   game designer reconciling the seed track with B+ (Let it stay, line seeds), and sequences it
   against test 2 then. Rejected: build D29 now (big, and it would land in the middle of test 1);
   patch v2 to drop Roomy hive and lavender (a third rebuild of the same chapters, on a guess).
+- **D43: a seed opened by research shows in the tray as soon as the research finishes (PM
+  decision, KC can override, 2026-12-11; KC feedback #76).** Bug: rails 1B reveals a seed only once
+  it's unlocked **and** you can afford it; below its price, a research-opened seed becomes the one
+  "next" seed, which D39 draws only in its own kind's tab, and a kind with no seen seed has no tab.
+  So after 🌿 Herbs 1, basil (40 🪙) and the pot corners (shown only on the Herbs tab) stay invisible
+  until you happen to hold 40 🪙; the research looks broken. Same for 🌽 corn (Soil 1), 🪷 water
+  lily (Water 2) and the Soil 3+ fruit. Rule: the research is what you paid for, so when it finishes
+  its seeds are revealed (a short packet with D36's coin line if you can't afford them yet, which
+  also brings in the kind's tab). Coin-gated start seeds keep rails 1B's reveal. Rejected: wait for
+  #34's ghosts (its option A makes coin-gated seeds "never ghosts" and keeps one coin goal overall,
+  so basil could still hide); show the "next" seed in any tab again (undoes D39, the vanishing
+  "fruit"). Developer, Now; a rule test that Herbs 1 at 0 🪙 shows the Herbs tab.
+- **D44: the harvest choice says Hive, not bees; its "New" line has no link (PM decision, KC can
+  override, 2026-12-11; KC feedback #70).** The place is "Hive" everywhere else, so the button
+  becomes `🐝 Hive` (was `🍯 Bees`; its gain stays `+1 🍯`) and the guide line names the Hive. The
+  line stays unlinked, as the polish batch's audit set: it sits in the harvest choice, and the
+  button right under it is the action; a link would send you away from the harvest to read about
+  what the button does. Rejected: a link to the Hive there (KC's suggestion; see above); keep
+  "Bees" (the only place where bees stand in for the Hive).
+- **D45: a free builder chip opens a short list of what the builder can do; copy doesn't name the
+  gesture (PM decision, KC can override, 2026-12-11; KC feedback #71).** Busy: unchanged (opens the
+  job). Free: today it opens the Hive if it can be built, else the Well, and never mentions rocks.
+  Instead it opens a small details popover (D41's pattern) with one line per kind of job available
+  now, each a D40 link: the Well's next level and price, the Hive (when it can be built), and
+  `🪨 a plot · from −N 🪙` (opens the cheapest clearable plot). At most three lines. Copy rule
+  (style guide §4a): don't name the gesture ("See what to build"); where a sentence needs a verb,
+  "tap" is fine on every device, no tap/click switching. Rejected: make the free chip not
+  tappable (a dead control in the bar's most visible spot); a full build menu screen (the jobs
+  already live in their places; three links are enough).
+- **D46: 👷 marks anything that books the builder (PM decision, KC can override, 2026-12-11; KC
+  feedback #73, #74).** Since the builder chip, 👷 is the builder and 🔨 is the hammering badge.
+  Clear-plot details lose "🔨 Builder takes" for a 👷 row, and every button that starts a build
+  (Clear plot, the Well's upgrade, the Hive) shows 👷 the same way, so "this uses the builder" is
+  learned once. UI designer specs the one pattern (with the polish batch's clear-tag change, which
+  already drops 🔨). Rejected: 👷 on the clear button only (three build buttons, three looks).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -699,3 +745,24 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     on phone (the style guide says the bar has no room left), and what the Almanac shows instead.
     **Game designer:** who studies: the master gardener (D5; research.md's "lessons from the master
     gardener") or a new character, and can that wait for the guide (an emoji placeholder, as 👷)?
+36. **A new friend's words don't teach what a friend is, does or wants (KC feedback #79, #82–#87,
+    2026-12-11), game designer and UI designer together, one pass.** KC's points: "Let it stay ·
+    becomes a friend" feels off (`LetItStayButton.tsx:8`); "💧 drink petal" (lowercase, and what is a
+    drink petal?); "🎁 a bit of everything, extra …" (lowercase, cut off, `gifts.ts:113-114`); "Grows
+    up in" (the friend's stage timer, easy to read as crop growth); the personality ("Generous: what
+    does that mean, in play and as a character?"; its perk text "bigger harvest" is also wrong, it
+    sells for more, already an open call in "Pick up here"); "Gift size: 7 portions + 0.5 💧 = 7.5"
+    (an internal unit, `GiftDetailsView.tsx:16`); petals (no idea what they do or why you'd want
+    one, `PetalBox.tsx`). **Ask:** one coherent set of words for the friend's details and the Let it
+    stay moment, 2–4 options with one bold, covering: the Let it stay button and subline; the stage
+    timer label; the personality's first appearance (when you name them) and its one-line meaning
+    in play and in character; the gift label's short form (fits the chip, capitalised); the petal's
+    name, what it's for (for the friend, not just the numbers) and its button; and More info's
+    numbers in readable words (keep the numbers layer, the B+ "glance + details" pattern; no
+    undefined units). **Game designer:** the meanings, and whether petals should hide until a
+    later step if one line can't explain them (bold option welcome). **UI designer:** where each
+    line sits and its length at 390px; what stays on the glance, what goes to More info. **Master
+    gardener (D5/D6, not designed):** may carry first-time teaching (KC named it for "Grows up in");
+    PM condition: every label must still make sense with no tutorial (returning players, a second
+    friend weeks later). Neutral language holds (they/them; KC's neutral-language rules). Names
+    stay placeholders for test 1 (KC: names last); aim for clear, not final.

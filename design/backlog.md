@@ -13,6 +13,8 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - ~~#54 The "needs water" callout vanishes before it can be read: longer `--dur-callout` (UI designer), wire `useCallout.ts` to it (developer).~~ Built 2026-12-11.
 - ~~#42 Desktop fit, options only (no build). UI designer. [Brief](briefs/2026-12-11-desktop-fit.md) · [#30](open-questions.md)~~ Done: KC picked B.
 - ~~#44 Builder visibility, mock only: the Slot chip as specced + a walking-builder skeleton. UI designer, game designer (who the walker is). [Brief](briefs/2026-12-11-builder-visibility.md) · [#31](open-questions.md)~~ Done: see Next session.
+- #76 Research-opened seeds show in the tray when the research finishes (Herbs 1 researched showed no Herbs tab or pots below 40 🪙). Developer. [D43](open-questions.md) · [Bug](bugs.md)
+- #79, #82–#87 Friend copy and teaching, one pass: Let it stay, petals, gift label, "Grows up in", personality, More info numbers. Game designer + UI designer, design only; build after KC picks. [#36](open-questions.md)
 
 ## Next session
 - #42 Desktop fit, option B (seeds become a place; KC, 2026-12-11). UI designer checks what it breaks first. [Doc](ui/2026-12-11-desktop-fit.md)
@@ -31,15 +33,21 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #47 Popover pointer: little ink stubs where it meets the popover's outline. Developer, UI designer eyeballs.
 - #56 A plain "🥕 Veggies" label from the start that becomes kind tabs when a second kind arrives. UI designer.
 - #58 Random plant colours keep clear of the soil (pumpkin's range contains the soil colour); colours a player breeds for on purpose stay reachable (KC, 2026-12-11). UI designer (minimum contrast), game designer (ranges). Before test 2's hybrids. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- Polish batch additions from KC batch 8: #70 harvest button and New line say Hive ([D44](open-questions.md)); #72 the water timer word gets a fixed width so the bar stops jumping (bug); #73 + #74 👷 marks every builder job: clear details row, Clear / Well / Hive buttons ([D46](open-questions.md)); #75 "Adds this plot to the bed"; #77 notes line "instead of selling it", and every New line uses the New pill; #78 New pill clears the button text; #81 the name field on its own row, sized for 24 characters (also the guide's text-field style). UI designer, developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- #71 A free builder chip opens a short list of what the builder can do (Well, Hive, a 🪨 plot), each a link; writing rule: don't name the gesture. UI designer, developer. [D45](open-questions.md)
 
 ## Stretch
 - #60 Dig up a fruit plant: findable without adding a tap to the pick. KC found today's path, so low priority; UI designer only if the PM still thinks it's worth it. [D38](open-questions.md)
 - Monetization pass, when KC says it's time. [Ideas](monetization-ideas.md)
 - #44 The walking builder NPC: eventually, possibly (KC, 2026-12-11); needs a character and art. [Brief](briefs/2026-12-11-builder-visibility.md)
 - #52 Revisit the "New" tags when the master gardener tutorial is designed (keep them until then).
+- #80 Moderation for anything players name or make (friend names, garden name, pictures), once others can see it (neighbourhoods, shared links). PM scopes it then. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
 - #64 as written (virtually every mechanic word a link): a paragraph of underlines stops meaning "tap me", and words with nowhere to go would be dead links. Replaced by D40 (anything with a place behind it, first mention only). PM, KC can override.
 - Patching Almanac v2 to drop Roomy hive and lavender before the D29 slice (#68): a rebuild of the same chapters on a guess. See D42. PM, KC can override.
 - #55 as written (refuse to select a seed when water is short): water refills by itself, so the refusal would be for a reason that goes away, and it hides the seed's info. Replaced by D36 (select it, show what's short). PM, KC can override.
 - #60's obvious fix (a ready fruit always opens its details): adds a tap to every pick for a rare action. See D38. PM, KC can override.
+- #70's link on the harvest choice's New line (KC's suggestion): the button under it is the action; a link would send you away from the harvest to read about it. See D44. PM, KC can override.
+- #71 alternatives: a free builder chip that can't be tapped (a dead control in the bar), or a full build menu screen (the jobs already live in their places). See D45. PM, KC can override.
+- #72 monospace for the water timer: the digits are already tabular; the jump is the text's length changing. Fixed width instead. PM, KC can override.
