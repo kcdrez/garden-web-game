@@ -100,6 +100,11 @@ the napping line, then the voice toast.
 harvests), triaged in the same file: a copy tweak for the UI designer, polish batch (Next session).
 One line, at most two sources, no seed refunds.
 
+**#37 pot time (KC, 2026-12-11, after the sim):** pots are a 👷 builder job with **rising times
+(2 → 5 → 15 → 30 min, capped) and rising costs** (a flat 50 🪙 becomes negligible). Pots must be
+removable/rebuildable or movable (herbs too) if that isn't possible already. The free first pot with
+Herbs 1 makes sense, but the simulator should confirm whether it matters.
+
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
