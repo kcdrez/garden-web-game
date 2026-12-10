@@ -174,5 +174,52 @@ None of this blocks test 2. It only needs hybrid 1, and maybe 2.
 ## Discussion
 *(KC's pushback and designer replies go here.)*
 
+### 2026-12-11 · Designer works through the open questions (delegated by KC)
+KC handed over four questions before test 2. Settled where design can settle them; the calls only KC can make are listed at the end.
+
+**Q1. Test 2 scope: settled, radish × pumpkin alone.**
+- The brief scopes test 2 to radish and pumpkin and lists "extra hybrids" as out. Test 2 asks one thing: *does a hatch feel like a surprise worth waiting for?* One hybrid answers that.
+- Pumpkin × sunflower hides a second feature (sunflower as a friend kind: colour range, SVG, timeline). It moves to test 3, and only if the hatch lands.
+- Numbers stay `[2 min · 32 water · sells 95]`.
+- **The hatchling can be asked to stay** and uses the pumpkin's gift value (Risk 1's numbers-only fix, one number). Keeping the plant you hatched is the emotional payoff the test is looking for. Blocking it would cut the test short.
+
+**Q2. How many hybrids: the real question is what a pair with no hybrid does.**
+- **A. All 45 hand-made.** **+** Every pair is a discovery. **−** About half the veg × veg pairs would be variants of each other (Risk 2). Big.
+- **B. About 16 hand-made, other pairs unlit** (my first pushback). **+** Every hybrid is sharp. **−** An unlit pair is a dead end on the pairing sheet, and "not yet" reads as a promise.
+- **C. About 16 hand-made, and every other pair makes a colour cross (recommended).** You get a seed of one parent's kind (the sheet shows `🎨 a radish or a carrot`) in the blended colour, which is already decided for hybrids. No new rule.
+  - **+** No pair is ever a dud and the sheet is never dark. `✨ ?` stays special. Collecting colours across kinds is a gentle side goal.
+  - **−** The sheet shows two kinds of result. Colour crosses are cosmetic only, so some players won't care. Small.
+  - *Resembles:* Animal Crossing's flower colour crosses. *Different:* nothing is hidden or random. The colour is a visible blend of two named mothers, and the sheet shows the outcome before you pair.
+- Suggested split for the ~16 `[PLACEHOLDER: count]`: veg × veg 8 (see Q4), veg × fruit 4, veg × flower 3, flower × fruit 1.
+- 💰 Logged: a "new pairs" pack (permanent, shown up front). The main risk is a locked pair on the pairing sheet reading as an upsell.
+
+**Q3. Depth beyond level 2.**
+- **Hand-made, not rule-made.** Rule-made level 2 (6 × 10 + 15 = 75 results built from tags) only buys coverage, and colour crosses already give that. It costs a lot:
+  - Players end up adding tags in their heads, which is player math.
+  - The best tag combo gets solved by the community.
+  - Results read as stat soup rather than plants with an identity.
+- **"A feature carries its cost" becomes a writing rule** for every hand-made hybrid. All six already follow it. It's a checklist, not a mechanic: the packet always shows the upside and the cost together.
+- **Hybrid × start kind:** a colour cross by default, the same rule as Q2. Only a few hand-made level-2 "story pairs" exist `[PLACEHOLDER: 4–6]`, with the shimmer finish.
+  - This doesn't break hybrid scarcity: pairing is slower than her own line seeds.
+- **Level 2+ is where neighbours come in (recommended).** Level 1 stays solo (B+ as built). A level-2 pairing needs one mother from a neighbour's garden. Both gardens get the seed, and nobody gives anything up. A level-3 "legendary" needs mothers from two or more neighbours.
+  - This is the brainstorm's own idea (W5, "legendary multi-step hybrids that need several neighbors"). It caps the hand-made count, and it puts warmth with neighbours into the mid-to-end game.
+  - **−** Level 2 waits until neighbours are built. Solo players would never see shimmer. Fallback: D1's NPC neighbour can lend a mother.
+  - *Resembles:* trade evolutions (Pokémon). *Different:* nothing changes hands, both players keep the result, and the hybrid carries both gardens' mothers.
+- Pushback, lightly: hybrids of hybrids (round 6) stands, but I'd keep it to a few story pairs, not a ladder of generations.
+
+**Q4. Veg × veg identity: depending on Tricks is acceptable, with one rule.**
+- **Rule: a veg × veg hybrid carries one parent's Trick onto the other parent's body.** For example, "an onion that cuts and comes again, because lettuce can." It reads in one line with no math, and it's the only way to get that plant. A start kind only ever learns its own Trick.
+- Pairs whose parents share a Trick (pumpkin × melon both `big`, onion × potato both `dry`) get no hybrid; they make a colour cross.
+- That gives about 6 Trick carriers, plus 2 numbers extremes: hurry (fast and thirsty, hybrid 1) and its opposite (slow and very light on water). That's the 8 veg × veg in Q2.
+- **The dependency is lighter than it looks.** The start veggies have 6 Tricks between them. `baby`, `big` and `dry` are only multipliers on a crop entry. Only `cut_again`, `self_sow` and `climber` need new rules, and those hybrids ship when their Trick does.
+- **Weak spot:** a multiplier Trick can make a plainly worse plant (carrot × pumpkin "baby pumpkin" earns 15 per minute against the pumpkin's 19 at the same water). Each one needs the same solved-pick check as the six before it's kept.
+- Without Tricks, the options are numbers extremes only (2 identities) or fixed personalities (passive, against KC's taste). Neither gives 8 distinct veg pairs.
+
+**Calls only KC can make** (the rest above is settled by design unless KC overrides):
+1. **A pair with no hybrid:** colour cross (recommended), unlit, or all 45 hand-made. Also the rough count: ~16.
+2. **Level 2+ needs a neighbour's mother** (recommended), with an NPC neighbour as the solo fallback. Level 2 is hand-made only, a few story pairs.
+3. **Veg × veg = carry one parent's Trick onto the other** (recommended), which accepts Tricks as a dependency for 3 of them.
+4. *(Confirm only)* Test 2: radish × pumpkin alone, and the hatchling can stay, using the pumpkin's gift.
+
 ## Decision
 Pending.
