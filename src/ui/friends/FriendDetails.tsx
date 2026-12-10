@@ -63,6 +63,6 @@ const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (
     <GiftDetailsView d={giftDetails(s, friend)} />
     {wateringOpen(s) && <span><IconText text={WATERING_INFO} /></span>}
     <PerkLine personality={friend.personality} />
-    <span>{SEEDS_LATER}</span>
+    <span className="more-info-later">{SEEDS_LATER}</span>
   </MoreInfo>
 );

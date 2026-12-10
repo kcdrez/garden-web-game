@@ -7,7 +7,7 @@ import type { GameState } from '../../game/state';
 import { PLACE_NAMES } from '../panels/placeNames';
 import type { Place } from '../uiState';
 import { KIND_NAMES } from './kinds';
-import { PLACE_A_POT } from '../garden/potLabels';
+import { PLACE_ONE } from '../garden/potLabels';
 
 /**
  * Where a link goes: a place on the rail, a plant's seed in the tray (`lower`: its name mid-sentence, `🌻 sunflower`), a
@@ -35,7 +35,7 @@ export function linkWords(target: LinkTarget): { text: string; label: string } {
       return { text: name.toLowerCase(), label: `Go to ${one} seeds` };
     }
     case 'placePot':
-      return { text: PLACE_A_POT, label: 'Place a pot' };
+      return { text: PLACE_ONE, label: 'Place a pot' };
   }
 }
 

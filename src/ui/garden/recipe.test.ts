@@ -92,12 +92,12 @@ describe('seed card (B)', () => {
     const r = seedRecipe(waiting, PLANTS.basil, T0);
     expect(r.plant.stickers.map((st) => st.icon)).toEqual(['🪙', '💧']);
     expect(r.sentence).not.toMatch(/pot that costs/);
-    expect(r.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · 🪴 Place a pot']);
+    expect(r.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · Place one']);
     expect(r.needs[0].link).toEqual({ to: 'placePot' });
     expect(r.sentence).toMatch(/ Short: need an empty pot; set the waiting one on an empty corner\.$/);
 
     const none = seedRecipe({ ...waiting, loosePots: 0 }, PLANTS.basil, T0);
-    expect(none.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · 🪴 Place a pot']);
+    expect(none.needs.map(plainText)).toEqual(['Need an empty 🪴 pot · Place one']);
     expect(none.sentence).toMatch(/the builder can make one on an empty corner\.$/);
 
     expect(seedRecipe(ok(setDownPot(waiting, 6, T0)), PLANTS.basil, T0).needs).toEqual([]);

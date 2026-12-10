@@ -53,7 +53,7 @@ export function pairBlock(state: GameState, index: number, now: number): string 
   if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
   if (s.clearing) return 'The clearing is busy';
-  return pairCandidates(s, index).length ? null : `No one awake to ${PAIR_VERB.base} with`;
+  return pairCandidates(s, index).length ? null : 'No partner in the Meadow yet';
 }
 
 /** A parent as the pairing starts: pairing, and saying so. */

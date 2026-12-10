@@ -99,10 +99,10 @@ export const growingSubline = (boosted: boolean): string => (boosted ? 'Growing 
 
 /**
  * D16's rule, said the same way on every plant and pot (D150): a plant gives its seed back until it first gives you
- * something. After that, Dig up says nothing comes back, and why. [PLACEHOLDER: the designer's working copy; artist
- * to confirm the final words]
+ * something. After that, Dig up says nothing comes back, and why. Artist's final words (2026-12-10): the reason first,
+ * in KC's comma shape; 245px of the subline's 292px at 360px.
  */
-export const DIG_UP_GIVEN = "Nothing comes back: it's already given";
+export const DIG_UP_GIVEN = 'It already gave, so nothing comes back';
 
 /** Dig up's subline on a plot or pot: the seed comes back (KC's words, D150; 272px of the button's 292px at 360px), or D16's after line. */
 export const digUpSubline = (seedBack: boolean): string => (seedBack ? 'The seed comes back, the Water does not' : DIG_UP_GIVEN);

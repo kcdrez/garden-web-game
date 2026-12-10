@@ -24,17 +24,26 @@
 > [2026-12-10-tutorial.md](2026-12-10-tutorial.md)). Four new tokens: `--color-guide`, `--color-guide-soft`, `--icon-bee`,
 > `--dur-bee` (§1, §2, §6).
 > **Meadow, lively B (KC, 2026-12-10, D81) and the state words (D78):** the Meadow is one fenced field with a sky band,
-> dot flowers and bigger art; a rooted plant is **Awake / Napping / Resting** (☀️ 😴 🌙), sleep marks on dark discs (M1).
-> §4 "Meadow field", spec [2026-12-10-meadow-lift.md](2026-12-10-meadow-lift.md). New tokens: `--color-nap`,
+> dot flowers and bigger art; a rooted plant is **Awake / Napping / Resting** (☀️ 😴 🌙; since D148 only **Awake / Resting**, ☀️ 🌙), sleep marks on dark discs (M1).
+> §4 "Meadow field", spec [2026-12-10-meadow-lift.md](2026-12-10-meadow-lift.md). New tokens: `--color-nap` (retired, D148),
 > `--color-rest-shade`, `--color-awake-soft`, `--meadow-*`, `--mark*` (§1, §2, §3). Care is `Water · 6 💧` (D82).
 > **Batch 15 (artist specs, 2026-12-10; [2026-12-10-batch15.md](2026-12-10-batch15.md)):** ☀️ gets a day disc like the 🌙
 > (#141, `--color-day`); **inline icons never below 20px** (#150, `--icon-inline*`, §5) with larger marks, packets and
 > "who rests" faces; the kept-plant tile's gift moves to a top-right corner mark (#138/#146 A, `--mark-corner*`); a 💛
 > keep mark on the packets of kinds that can stay (#137, `--mark-packet*`, `--gap-tray-row`); the seed card's note line
-> (`.ledger-note`: Regrow #148, keep #137). **Rename in place** (#58 R1, KC D98): the name becomes the field where it is, ✓ inside the field, the popover's ✕ hidden while renaming, tapping away saves, Esc cancels; on phones the garden's name is a tag hanging from the bar's left ledge (`--garden-name-w`, `--garden-tag-max-w`, `--field-ok`; `--builder-tag-clear` 24).
+> (`.ledger-note`: Regrow #148, keep #137). **Rename in place** (#58 R1, KC D98): the name becomes the field where it is, ✓ inside the field, the popover's ✕ hidden while renaming, ✓ / Enter / Done save, tapping away or Esc cancels (D154 b, amends D98); on phones the garden's name is a tag hanging from the bar's left ledge (`--garden-name-w`, `--garden-tag-max-w`, `--field-ok`; `--builder-tag-clear` 24).
 > **Phone tab bar (D120, KC 2026-12-10):** phones and tablets switch rooms with a bottom bar, 🪣 Well · 🐝 Hive · 🌼 Garden
 > (raised, centre) · 📖 Almanac · 🌳 Meadow; each tab swaps the whole screen; it never scrolls sideways (a sixth room takes `More`).
 > §3 `--tab*` tokens, §4 "Tab bar", §7, §8. Build spec: [2026-12-10-phone-tabs.md](2026-12-10-phone-tabs.md#build-spec-d120). Built after the glossary batch.
+> **Phase 2 (D147–D154, built dc5244e; spot-checked 2026-12-10):** one rest state, **Resting** 🌙, with the Well's reason
+> as a note (D148, D153; 😴, "napping" and `--color-nap` are gone). **Rose means keeping and a kept plant's own things**;
+> `🐝 Pollinate` is a plain sticker (D151). **One leading-icon slot** for every two-line button (`button.lead`, D151 item 3).
+> **One box for a pick-one step** (partners, who rests; D151 item 5). **The keep heart** is the drawn rose heart
+> everywhere, on a cream disc on rose and dark surfaces (D151 item 1). **Herb pots** have a 🪴 placing mode, a tile
+> preview and a growing ring (D147 item 6, D151 item 6). **Progress fills glint** (D151 item 7). **Desktop never scrolls
+> the page** (D151 item 4, §7). **Copy:** a capital after ` · `, `or` lists, colon labels, tapping away from a name
+> cancels (D154, §4a). The clearing is the **Nursery** (D149, §4 "Nursery sign"). New tokens: `--icon-blocked-filter`,
+> `--preview-wash`, `--dur-glint`.
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -100,12 +109,11 @@ later. Contrast ratios are WCAG 2.x, checked with the standard formula.
 ### Friends, mothers and water (layout pass L3, KC 2026-12-09)
 | Token | Hex | Use it for |
 |---|---|---|
-| `--color-friend` | `#A63D6B` | Rose: a kept plant's name pill edge, 💛 Keep / 🌳 Put down roots buttons, gift progress line, the **voice bubble and voice toast edge** (D50) |
+| `--color-friend` | `#A63D6B` | Rose: **keeping, and a kept plant's own things** (D151 item 2): the name pill edge, the keep heart, the Keep buttons (also the name step's Keep), 🌳 Move to the Meadow, the gift ring, line and progress line, the pollen chip, the **voice bubble and voice toast edge** (D50). Actions that *use* a kept plant (🐝 Pollinate, take seeds, rest) are plain stickers; their icon carries the meaning |
 | `--color-friend-soft` | `#F9DFE8` | Name pill, Meadow header, kept-plant details header, the voice bubble's arrival halo, the voice toast's face circle |
 | `--color-rest` | `#4D4A8C` | Dusk: the 🌙 resting disc, the chosen 🌙 Rest half's text |
 | `--color-rest-soft` | `#E6E4F2` | The chosen 🌙 Rest half of the switch |
 | `--color-rest-shade` | `#4D4A8C4D` | Dusk at 30%: the soft oval behind a resting plant in the Meadow (decoration only, D81) |
-| `--color-nap` | `#5A4A3E` | Warm dark brown: the 😴 napping disc (D81, M1) |
 | `--color-awake-soft` | `#FFF0C4` | Morning pale: the chosen ☀️ Awake half of the switch (D78, D89) |
 | `--color-day` | `#2E6A9E` | Day sky: the disc behind ☀️ wherever it sits beside a word (switch, subline, state note, cups line; #141). Same value as `--color-water`, its own name: it's a sky, and never appears without the ☀️ |
 | `--color-water-soft` | `#DCEAF6` | Well tint, a filled petal mark |
@@ -159,8 +167,10 @@ checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.pn
 | rest on rest-soft / surface / bg | 6.3 / 7.4 / 6.9 | 4.5 ✓ |
 | text / text-muted on rest-soft | 12.3 / 5.2 | 4.5 ✓ |
 | text / water / text-muted on water-soft | 12.6 / 4.7 / 5.3 | 4.5 ✓ |
-| 🌙 / 😴 (sampled `#F8C838`) on rest / nap disc (D81) | 5.0 / 5.4 | 3 ✓ |
-| rest / nap disc vs grass; vs surface (D81) | 3.9 / 4.2; 7.4 / 8.0 | 3 ✓ |
+| 🌙 (sampled `#F8C838`) on the rest disc (D81) | 5.0 | 3 ✓ |
+| rest disc vs grass; vs surface (D81) | 3.9; 7.4 | 3 ✓ |
+| keep heart (rose, ink edge) on surface / friend-soft; cream disc on rose (D151 item 1a) | 5.7 / 4.8; 5.7 | 3 ✓ |
+| growing-pot ring: primary vs the cream gap / the border track (D151 item 6b) | 5.7 / 3.8 | 3 ✓ |
 | text on awake-soft (chosen Wake half) | 13.6 | 4.5 ✓ |
 | text on the rest shade over grass (`#849E7F`); on a spot's hover / selected fill | 5.3; 9.8 / 10.4 | 4.5 ✓ |
 | soil mound vs grass (Meadow spot) | 3.5 | 3 ✓ (UI shape; plus the ink edge, 7.7) |
@@ -213,7 +223,9 @@ surface. Each state has a shape and a word:
 | First bloom before the Hive (D65) | 🐝 resting on the flower | tile label "A bee is resting on it"; rail `Ready to build` |
 | Selected (segment, packet, place, tab) | ink outline + ✓ badge (segment, place) or raised sticker | `aria-checked` / `aria-selected` / `aria-current` |
 | Kept plant's gift ripening / ripe (#138 A, #176) | grey 🎁 corner disc with a filling rose ring / full-colour ✓ Gift pip + ready ring | the pip's "✓ Gift" |
-| Rooted plant awake / napping / resting (D78, D81) | no mark / 😴 on a dark brown disc + tilted plant + dashed mound / 🌙 on a dusk disc | `awake` / `napping` / `resting` ([check](mockups/meadow-lively-colourblind.png)) |
+| Rooted plant awake / resting (D78, D81, D148) | no mark / 🌙 on a dusk disc + the dusk oval; the Well's case adds its note in details | `awake` / `resting` ([check](mockups/meadow-lively-colourblind.png)) |
+| A plot a pot would help (placing mode, D151 item 6) | primary-soft 2px inner edge + leaf wash + the herb's icon in the corner | the herb icon; the ＋'s label names the plots it helps |
+| A blocked pick (a resting partner, a resting plant's 🐝) | disabled-bg, dashed edge, the face or icon greyed and paled (`--icon-blocked-filter`), 🌙 disc | the subline `Wake first` / `Wake Pip first` |
 | Helper free / busy (#44 builder, #67 researcher) | dashed chip + 💤 / solid chip + 🔨 (builder) or the page-turning 📖 (researcher) + progress line; the researcher is told apart by 🧑‍🌾 + its always-on 📖 and its fixed place (left of the builder) | "Builder free" / "Well getting bigger · 29m left"; "Free to study" / "Studying 🌱 Soil 2 · 9m 59s left" (phone: "Free" / "29m") |
 
 No separate colour-blind mode is needed (stretch goal stays parked).
@@ -258,9 +270,11 @@ Scale 2 (layout pass R2, 2026-12-09): every size one step up, the plant the most
 | (retired 2026-12-10) `--icon-face` | | | Removed with the tiles; "Who rests instead?" faces use `--icon-pick` (#150) |
 | `--meadow-art` | 64px slot (phone, tablet) · 80px (≥1200px); the art fills it | | A rooted plant in the Meadow field (D81) |
 | `--mark` / `--mark-glyph` | 32 / 20px (phone) · 36 / 24px (≥1200px) (#150; were 30 / 17 · 34 / 20) | | A sleep disc on a Meadow spot |
-| `--mark-inline` / `--mark-inline-glyph` | 28 / 20px (#141/#150; were 22 / 13) | | A state disc beside a word: ☀️ day, 😴 nap, 🌙 dusk, one box for all three |
+| `--mark-inline` / `--mark-inline-glyph` | 28 / 20px (#141/#150; were 22 / 13) | | A state disc beside a word: ☀️ day, 🌙 dusk, one box for both; also the keep heart's cream disc on a rose button or the dark toast (D151 item 1a; heart 18px inside) |
 | `--mark-corner` / `--mark-corner-glyph` | 28 / 20px (phone) · 34 / 24px (≥1200px); ring `--mark-corner-ring` 3px | | A kept-plant tile's corner marks: 💧 petal (top-left), ripening 🎁 (top-right) (#138 A) |
 | `--icon-waiting-filter` | `grayscale(1)` | | #176: a mark that's still on its way is grey: the ripening 🎁's glyph (on its inner `.gift-glyph` span, never the ring) and the unwatered petal. Full colour means ready |
+| `--icon-blocked-filter` | `grayscale(1) opacity(.55)` | | D151 items 2 and 5: art on a **blocked** choice (a resting partner's face, the 🐝 on a blocked Pollinate). Paler than waiting, so dark art (a radish) never reads as a black silhouette; it sits on `--color-disabled-bg` |
+| `--preview-wash` | 16% | | D151 item 6: how much `--color-primary-soft` washes a plot a pot would help. Light on purpose: the plant must not look disabled |
 | `--mark-packet` / `--mark-packet-glyph` | 26 / 20px, every size | | The 💛 keep mark on a seed packet (#137) |
 | `--icon-place` | 52px slot | | Yard places |
 | `--icon-hero` | 56px slot | | Plot sheet title |
@@ -341,7 +355,8 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Plot, ready** | 3px accent ring + 2px ink, ✓ Ready pill top-right, gain chip(s) for what it gives (`+18 🪙`; a flower adds `+1 🍯` once the hive is built). One choice: one tap harvests; 2+ choices open Plot choices | | | | |
 | **Herb pot** | pot colour, ink outline, lift-sm, on a bed corner. An empty pot shows the picked herb as a ghost (`--ghost-opacity`, saturate .6, as an empty plot's seed). Labels: `Empty pot` / `Empty pot, plant basil` / `Basil pot, growing, helps in 39 minutes` / `Basil pot, fully grown, helping 4 plots`; `aria-expanded` while its details are open | | press | ring | — |
 | **Pot details** (D48, #101; [spec batch](2026-12-10-spec-batch.md) §2) | the details popover, never a strip under the bed. **Empty, an herb picked:** the tap plants (no popover). **Empty, none picked:** the tap picks an herb (the last planted, else the first), switches the tray to Herbs and opens 🪴 `Empty pot` / `Next tap plants 🌿 basil`, a need line if short, `🪴 Pick up pot` / `waits by the bed`. **Growing:** 🌱 `Basil` / `Helps once grown`; box Growing `Helps in 39m` + bar; Pick up; Dig up. **Full:** 🌿 `Basil` / `Helping 4 plots`; note `Picking it pauses its help for 1h.`; takes `Sell` / `+6 🪙`, `Notes` / `+3 📖` (`.take-buttons`, 2 columns); Pick up; Dig up (`The seed comes back, the Water does not`, KC's words, D150 / `Frees the pot · nothing comes back`). Pick up and Dig up are full width, 52h, stacked with an 8px gap, the danger button last. A growing or full pot never switches the tray | | buttons press | ring; focus to title, back to the pot | — |
-| **＋ corner / pot being made / pots waiting** (D52, 2026-12-09) | ＋: surface, 2px dashed primary; with a pot waiting a tap sets it down (`🪴 Pot set down` + Undo), with none it opens the **build details** with 🪴 `Herb pot` / `A home for an herb` and `👷 Make pot` (see Build details). Being made: sunken, 2px dashed ink, 🛠️, not a button. **Pots waiting** chip under the bed (`1 pot waiting`, surface pill 44h with a 28px pot circle); while it shows, ＋ corners show on every seed kind. Spec: [pot builds](2026-12-09-pot-builds.md) | chip: sunken tint | press | ring | ＋ with every plot beside it locked: as today (aria-disabled + callout) |
+| **🪴 Placing mode, ＋ corner / pot being made / pots waiting** (D52; D147 item 6, D151 item 6) | **Outside the mode the bed shows only real pots** (and one being made): no ＋, no dim corners, ever. **Entering:** `🪴 Place a pot` (Herbs tab), the waiting chip, or the herb need line's `Place one` link. **Mode bar:** primary-soft strip, 1.5px primary edge, `--radius-md`, `🪴 Place a pot · Tap a ＋` (`--text-md` 800, one line) and `Done` (secondary, 44h). Phone and tablet: above the bed. Desktop (≥1200px): **under the bed, in the waiting chip's place**, so the bed never moves and the page still fits a 720px window. While the bar shows, the waiting chip hides (its one action is the mode). Done, Esc or a tap outside the bed (the seed tray too) ends it. **＋:** only on corners touching an open plot; surface, 2px dashed primary; 38px drawn (28px on phones), 44px hit. First tap **previews**: the plots it would help get a primary-soft 2px inner edge, a `--preview-wash` leaf wash and the herb's icon (`--text-md`) bottom-right; the ＋ gets the selected ring. A second tap on it places the pot (`🪴 Pot set down` + Undo) or, with none waiting, opens the build details (🪴 `Herb pot` / `A home for an herb`, `👷 Make herb pot`, D147 item 8). **No hover tips on pots or ＋.** The preview is also a selected pot's look (no accent outline for "helps"). Being made: sunken, 2px dashed ink, 🛠️, not a button. **Pots waiting** chip under the bed: `1 🪴 pot waiting · Place` (never "pot" without 🪴), surface pill 44h with a 28px pot circle. **Growing pot:** the gift mark's conic ring in primary (`--mark-corner-ring` 3px, `--p` = growth, border track, ink hairline outside), becoming the full pot's ring. Spec: [phase 2 visual §6](2026-12-10-phase2-visual.md#6-herb-pots) | chip: sunken tint | press | ring | — (dim corners never show) |
+| **`🪴 Place a pot` button** (Herbs tab, D147 item 6) | a one-line secondary sticker (ink outline, `--lift`), 44h, padding `0 --space-6`, 🪴 inline at `--icon-inline`, left-aligned under the herb packets with `--space-4` above. On phones it sits inside the dock; on desktop inside the Seeds panel, same place | as buttons | press | ring | — |
 | **Seed packet** | accent-soft, 2px wood edge, 66×76, sprite (`--icon-packet`) + price; owned count badge top-right. **Keep mark** (#137): once keeping opens (D103: Soil 1 or Water 1), a kind that can be kept shows 💛 on a `--mark-packet` rose disc (`--color-friend`, hairline), `top: -11px; left: var(--space-1)` (overhangs up only, never into the gap); packet label adds ", can be kept"; rows use `--gap-tray-row` | lift 1px | press | ring | dashed, disabled-bg, price in disabled-text |
 | **Seed packet, selected** | primary-soft, `--outline`, lift-sm + 3px primary-soft halo | | | | |
 | **Kind picker** | surface, 2px border-strong, 56×62, sprite + "Veg ▾" | | | ring | |
@@ -371,9 +386,12 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; a kept plant putting down roots uses the **voice toast** variant (§4 "Voice");  `--dur-toast` 6s (`--dur-toast-long` 9s with a hint after ` · `, D101); error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
 | **Sheet** (phone) | paper, outline on top edge, radius-xl top, grabber, display title + ✕ 44; scrim; tab bar stays | | | focus to title on open, back to opener on close; Esc closes | |
 | **Panel** (Yard bottom half) | paper, outline top edge, radius-xl top; not a sheet (no scrim), part of the screen | | | | |
-| **Rename field** (#58, D98) | the name itself becomes the field in place (same spot, font and height; letters don't move): surface, 2px `--color-focus` edge + 1px focus shadow, `--radius-sm`, a ✓ (`--field-ok` primary disc, 44px hit) inside its right edge. While renaming a popover's ✕ hides. Saves: Enter / Done / ✓ / tap away; Esc cancels; empty on blur = old name back, on ✓ = nudge. Phones: the garden's name hangs as a tag from the top bar's left ledge (mirror of the builder tag, `--garden-tag-max-w`) and renames the same way. Spec: [batch 15](2026-12-10-batch15.md) §#58 | | | the field's own focus edge | |
+| **Rename field** (#58, D98, D154 b) | the name itself becomes the field in place (same spot, font and height; letters don't move): surface, 2px `--color-focus` edge + 1px focus shadow, `--radius-sm`, a ✓ (`--field-ok` primary disc, 44px hit) inside its right edge. While renaming a popover's ✕ hides. **Saves: ✓ / Enter / the keyboard's Done only. Tapping away or Esc cancels** (the old name comes back; a tap outside means "never mind" everywhere, and phones have no Esc). Empty on ✓ = nudge. Phones: the garden's name hangs as a tag from the top bar's left ledge (mirror of the builder tag, `--garden-tag-max-w`) and renames the same way. Spec: [batch 15](2026-12-10-batch15.md) §#58 | | | the field's own focus edge | |
 | **Dialog** | Only for irreversible *and* costly actions (Reset game). Centered paper card, outline, title, one sentence, Cancel (secondary) + action (danger). Never native `confirm()`. | | | focus trapped | |
-| **Progress bar** | 6px on plots, 8px in sheets, radius-pill; growth solid; seed head striped accent | | | | |
+| **Progress bar** | 6px on plots, 8px in sheets, radius-pill; growth solid; seed head striped accent. **Running fills look alive** (D151 item 7): the width eases 1s linear between ticks and a soft light band (white 55% → transparent, 40% of the fill) passes once per `--dur-glint`, every bar in step. Never on ready, paused (⏸) or striped seed bars | | | | |
+| **Pick-one box** (D151 item 5: `🐝 Pollinate Pip with:`, `Who rests instead?`) | one `.details-box` (surface, border edge, not rose) holds the question as its title and the face grid; Cancel under the box. Choices that can't be picked stay in the grid, **last**, blocked: disabled-bg, dashed edge, face `--icon-blocked-filter`, their 🌙 disc top-right, subline `Wake first`; a tap shakes and says `Wake Pip first`. Under 390px the box's side padding is `--space-4` so four faces fit; 5+ wrap, never sideways | | press | ring | as described |
+| **Leading-icon button** (`button.lead`, D151 item 3) | a button with a subline **and** an icon puts the icon in a `--icon-build` slot (34px, glyph 30px) spanning both lines, gap `--space-4`, the icon + words pair centred: 👷 builds, the keep heart (on its disc), 🌳 Move to the Meadow, 🐝 Pollinate, 🪴 Pick up pot. One-line buttons keep the icon inline at `--icon-inline` | | press | ring | the icon takes `--icon-blocked-filter` |
+| **Nursery sign** (D149) | where a seed opens is the **Nursery**. While the clearing is busy (a seed or a seedling), a sign pill `🌱 Nursery` sits in its top-left corner (`--space-3` in): surface, `--border-hair`, `--radius-pill`, `--text-xs` 800, line 20px, padding `0 --space-3`; the 🌱 is text-sized. The seedling card wears the same sign as an eyebrow over its title (`--space-1` below it). The empty clearing has no sign (it's scenery). Both signs are `aria-hidden`; the clearing's label starts `Nursery: ` (`Nursery: Pip and Moss's seedling, new`) and the hatch toast says `🌱 A seedling in the Nursery` | | | | — |
 | **Tab bar** | surface, ink top edge, 4 tabs 72h, sprite 24 + label 12; active = primary-soft + outline + primary-pressed label + `aria-current` | | | ring | locked tab: 🔒 replaces sprite |
 
 **Seed card** (seed-card clarity B, KC 2026-12-10; code: `src/ui/garden/recipe.ts`, `SeedRecipe.tsx`,
@@ -542,7 +560,7 @@ anything. The plain label beside it always carries the mechanic, so you can skip
   - **Arrival** (a line that's new to the player, including full-grown the first time you open them after it
     happened): a 4px `--color-friend-soft` halo (`box-shadow: 0 0 0 4px`) for `--dur-pulse` (1.2s), fading
     out, then plain. A line already shown before gets no halo when the details reopen.
-- **Which line shows** (the 13 essential lines plus napping; nice-to-have lines wait, see the script):
+- **Which line shows** (the 13 essential lines plus line 11; nice-to-have lines wait, see the script):
 
   | # | Moment | Generous | Eager | Where | Plain label beside it |
   |---|---|---|---|---|---|
@@ -553,10 +571,10 @@ anything. The plain label beside it always carries the mechanic, so you can skip
   | 7 | Full-grown | “Look how tall I've grown.” | “Look! Look how big I got!” | bubble, the next time you open them | stage row `🌿 Grown · to the meadow in 4d 20h` |
   | 8 | Ready for the Meadow | “I think I'm ready.” | (same) | bubble | Next step box · `🌳 Put down roots` |
   | 9 | Put down roots | “So much room. Thank you for all of it.” | “Look at all this space! Roots, go!” | **voice toast**, then the bubble in their Meadow details | `🌳 {name} put down roots in the meadow` |
-  | 11 | Napping (shared) | “A nap in the sun. Your gift is safe with me.” | (same) | bubble in their Meadow details, while they nap | `😴 Napping` · the napping note |
+  | 11 | Resting for the Well (shared; D148) | “A rest in the sun. Your gift is safe with me.” | (same) | bubble in their Meadow details, while the Well has no room for them | `🌙 Resting` · the Well's note |
 
   Later visits show only the latest line (after the first meeting: beat 2, until a new moment replaces it).
-  While a rooted plant naps the napping line shows; when they wake, the bubble goes back to their latest line.
+  While a rooted plant rests for the Well, line 11 shows; when they wake, the bubble goes back to their latest line.
 - **Voice toast** (moment 9 only; the taste of option B). Same placement, times and Undo as the Undo toast
   (§4 "Toast": phone 8px under the plot that just emptied; 760px+ bottom centre; `--dur-toast` 6s, paused on
   hover and focus), but in their voice:
@@ -578,23 +596,23 @@ anything. The plain label beside it always carries the mechanic, so you can skip
   down roots in the meadow." with its Undo button as usual.
 - **Colour blindness:** the rose edge greys toward blue under protan, deutan and tritan but keeps its outline;
   the tail and quote marks say "speech" without colour.
-- **Taps:** unchanged. Keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`), collect = 2, water = 2, put down roots
+- **Taps:** unchanged. Keep = 3 (plot, ♥ `Keep this radish`, ♥ `Keep`), collect = 2, water = 2, put down roots
   = 2. No line ever needs a tap to dismiss.
 
 **Kept plant words (W1, KC 2026-12-11; no "friend" on screen).** Copy only; layouts as built unless noted.
 Widths measured at 390×844 in the build's fonts.
 | Where | Text | Notes |
 |---|---|---|
-| Keep button (ready plot) | `💛 Keep this radish` (the plant's name, lower case) | rose button as built |
+| Keep button (ready plot) | ♥ `Keep this radish` / `Stays here · Gets a name · Brings gifts` (the drawn heart on its disc in the leading slot; the plant's name lower case) | rose button |
 | its subline | `stays here · gets a name · brings gifts` | 241px: **one line** in the button (the longer "stays in this plot…" wraps) |
 | New line (harvest choice) | `New` pill + `Keep a plant instead of harvesting it. They'll get a name and bring gifts.` | pill inline at the start, as every New line |
-| Name step | box title `💛 What's their name?` · name field · button `💛 Keep` | layout unchanged; the field's label for screen readers: "Their name" |
-| Toast after naming | `💛 Meet Pip` + `↩ Undo` | the normal Undo toast |
+| Name step | box title ♥ `What's their name?` (heart 18px inline) · name field · button ♥ `Keep` (**rose**, the heart on its cream disc; D151 item 1a) | the field's label for screen readers: "Their name" |
+| Toast after naming | ♥ `Meet Pip` + `↩ Undo` (the heart on its cream disc on the dark toast) | the normal Undo toast |
 | Details head | **`Pip`** ✏️ / `Generous radish` (the personality word in ink 800 inside the muted subline, + a `New` pill the first time you meet that personality) / `Loves to share · gifts a mix of 🪙 🍯 📖` | the last line: `--text-sm` 700 muted, **across the full head band** under face and name (one line at 390) |
 | Stage row | `🌱 Young · full-grown in 12m 25s` / `🌿 Grown · to the meadow in 4d 20h` | text, not a strip; both one line at 390 (225 / 244px at `--text-sm` 800). The "can move to the meadow" form wraps: don't use it |
 | Put down roots subline | `to the meadow · 5 of 8 awake` (D78) | |
 | Meadow heading | `🌳 The meadow` | |
-| Meadow spot (D81) | name pill `Pip` / `awake` · `napping` · `resting` / gift chip | 10 characters max for the word (§4 "Meadow field") |
+| Meadow spot (D81) | name pill `Pip` / `Awake` · `Resting` / gift chip | 10 characters max for the word (§4 "Meadow field") |
 | Rooted details subline | the kind alone: `Generous radish` (#188, artist call 2026-12-10). No `🌳 Rooted` (everyone in the Meadow is rooted) and no state: the Awake / Resting switch right under the head shows it (selected, ✓), and so does the spot. Works with either rest word (#84) | one line; `Generous pumpkin` (123px) fits the 190px head at 360px |
 | Growing crop subline, basil helping | `Growing · 🌿 basil helps` (159px of 190px at 360px; artist call 2026-12-10, was `… basil next to it helps`, 221px) | one line |
 | Dig up subline, seed back | `The seed comes back, the Water does not` (KC's words, D150): 272px of the button's 292px at 360px (308px from 390px) | one line |
@@ -619,7 +637,7 @@ first time it appears); one row:
 
 Toast after watering: `💧 Pip is watered.` (no Undo). **More info** adds the line
 `Watering: +1½ portions to the gift, and better odds of 🍯.` (`--text-sm` muted, as the other More info lines;
-it wraps to two lines in the 360px popover, which is fine in More info). The number lives only here; watering doesn't show "pay 6, get 1½"
+it wraps to two lines in the 360px popover, which is fine in More info). **More info's order** (D147 item 1): the gift's numbers (`Gift odds: …`, `Gift size: 192 🪙 or 16 🍯 or 16 📖`), the watering line, the perk (`Generous: plants from their seeds sell for 15% more 🪙.`), then, on a plant that isn't rooted yet, the **later line** `Their seeds come once they're in the Meadow.`: the same `--text-sm` muted prose, set apart by `--space-3` above it (`.more-info-later`), no icon, no box: it's a note about later, not a number. The number lives only here; watering doesn't show "pay 6, get 1½"
 anywhere. The tile's corner mark stays the petal shape (dashed = not watered, solid water-soft = watered),
 screen-reader name `watered` / `not watered`.
 
@@ -683,7 +701,6 @@ warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows
   | State | Look |
   |---|---|
   | Awake | no mark; solid mound |
-  | Napping | 😴 `--mark` disc (`--color-nap`) top-left of the art; mound soil-empty, dashed; sprite −12°, grayscale .35, opacity .85 |
   | Resting | 🌙 `--mark` disc (`--color-rest`); `--color-rest-shade` oval behind the art |
   | Gift ripe | mound ring 3px accent + 1.5px ink; chip ripe |
   | Hover / pressed / focus / selected | surface 35% fill / art down `--press-depth` / `--focus-ring` on the `--radius-lg` box / surface 45% + 2px ink ring |
@@ -694,8 +711,11 @@ warm line and a seed in your hand; the bloom brings the Hive. No banners, arrows
 
 **Pollinating and the hatch (test 2, D104/D105/D111; approved).** Full spec, CSS and mockups:
 [2026-12-10-hatch.md](2026-12-10-hatch.md). In short:
-- **`🐝 Pollinate`** (a rooted plant's details, below the gift box): secondary wide, rose edge and rose lift, subline
-  `Both skip a gift · 1m`; disabled says why in the subline. The partner picker reuses Who rests instead?
+- **`🐝 Pollinate`** (a rooted plant's details, below the gift box): a plain secondary sticker, wide, 🐝 in the leading
+  slot (D151 items 2–3; no rose), subline `Both skip a gift · 1m`. Blocked (D147 item 3): disabled-bg, dashed edge,
+  🐝 `--icon-blocked-filter`, subline `Wake Pip first`; with no other plant that could ever pair, `No partner in the
+  Meadow yet` (artist words, 2026-12-10; was "No one awake", wrong when the others are only resting). The partner
+  picker is the pick-one box (§4 "Pick-one box"), resting partners last and blocked. It reuses Who rests instead?
   (`Pollinate Pip with:`, with the verb from one constant, faces with `Makes a hybrid` / `Makes a radish`, Cancel).
 - **A spot being pollinated:** only its chip changes, to `🐝 40s` (friend-soft, solid rose edge, rose progress line); the
   word stays `Awake`; a ripe gift keeps its ripe chip. No disc, no lean (D111).
@@ -775,17 +795,23 @@ that starts in lower case.
 | Text | Starts with | Ends with | Examples |
 |---|---|---|---|
 | Button label, tab, title, place name, rail entry | a capital (a verb first when it acts) | nothing | `Clear plot`, `Put down roots`, `Take 3 🎃 seeds`, `What I can build`, `The Meadow` |
-| Subline (under a button, title or rail entry), chip, tag, state word, row text, need line | a capital, unless it starts with a number or a sign | nothing | `Stays here · gets a name`, `Waits by the bed`, `Gift ripe`, `Awake`, `Need 3 🪙`, `3 left`, `−80 🪙 · 30m`, `8h 59m` |
-| Toast for something that happened (gain, status) | the gain or emoji, then a capital | nothing, never `!` | `+3 🎃 Pip's seeds · tap an empty plot to plant`, `🌙 Pip is resting`, `Fresh garden` |
+| Subline (under a button, title or rail entry), chip, tag, state word, row text, need line | a capital, unless it starts with a number or a sign | nothing | `Stays here · Gets a name`, `Waits by the bed`, `Gift ripe`, `Awake`, `Need 3 🪙`, `3 left`, `−80 🪙 · 30m`, `8h 59m` |
+| Toast for something that happened (gain, status) | the gain or emoji, then a capital | nothing, never `!` | `+3 🎃 Pip's seeds · Tap an empty plot to plant`, `🌙 Pip is resting`, `Fresh garden` |
 | Error toast (a rule said no) | a capital | nothing: **no toast ends with a stop** (the error colour already says a rule said no; 2026-12-10, full sweep) | `The Hive is full`, `Not enough coins` |
 | Line in a box, note, callout sub, lock line, More info, empty state | a capital | **a full stop** when it's a sentence or a `Label: sentence.` | `Resting: no water, no gift. Their gift waits where it was.` |
 | `Label: value` row (numbers, no verb) | a capital | nothing | `Next pick: 🪙 47 in 15m`, `Size: 250 💧` |
 | A plant's or the gardener's words | their own voice | their own punctuation (`!` allowed) | `“Look at all this space! Roots, go!”` |
 | Screen-reader label | as the visible text | a full stop only between sentences | `Pip, awake, gift 🎁 1h 10m` |
 
-- **` · ` joins parts of one line**, like a soft comma: the part after it stays **lower case** (`Picked · waiting for a
-  drink`, `Costs 80 🪙 · 30m`, a toast's hint). That's why the toast hint is lower case: it isn't a new sentence.
-  The same goes for the words after a `:` in `Label: sentence.` and after a ledger label (`Get 🪙 4 in 5m`).
+- **A capital after every ` · `** (D154 d1, supersedes the old lower-case rule). Each part is its own short label:
+  `Picked · Waiting for a drink`, `Always in a hurry · Gifts mostly Coins or Honey`, `+3 🎃 Pip's seeds · Tap an empty
+  plot to plant`. A part that starts with a number or a sign keeps it (`Costs 80 🪙 · 30m`, `Holds 5 · → 6 · 10m`).
+  The words after a `:` in `Label: sentence.` and after a ledger label (`Get 🪙 4 in 5m`) stay lower case.
+- **Alternatives say `or`, between every item, with no commas, never `and`** (D154 d2–d3): `192 🪙 or 16 🍯 or 16 📖`,
+  `Gifts mostly Coins or Honey`, screen-reader `4 Coins or 2 Honey or 3 Notes`. Things you pay or get **together** use
+  the price-tag form with no word (`5 🍯 4 📖`).
+- **A label whose value sits apart on the right ends with a colon** (D154 e): `Ready in:`, `Helps in:`, `🌱 Young ·
+  Full-grown in:`, `🌿 Grown · To the Meadow in:`, like `Size: 250 💧`. The value never wraps; the label gives way.
 - **Proper names keep their capital:** your places (**Well, Hive, Almanac, Meadow, Seeds**, also mid-sentence:
   `the Well is short`, `put down roots in the Meadow`), Almanac levels (`🌱 Soil 1`), a plant's or garden's given name.
   The thing you build is still a common noun (`Build a beehive first`). Seed and plant kinds are common nouns mid-line
@@ -849,12 +875,12 @@ is Stretch, not a substitute.
 | Bees knobs in the Almanac: Busy wings / Rich comb (D131) | none on the row (the `🐝 Bees` heading carries it); result lines lead with 🌻 (hive time) / 🍯 (honey from every flower; 🌻 at Lv 0) | knob name; the researcher chip keeps `🐝 Busy wings 3` |
 | Chapters: Soil / Water / Bees / Herbs / Market / Seeds | 🌱 / 💧 / 🐝 / 🌿 / 🧺 / 🌾 | "<name> chapter" |
 | Plants | as in `content.ts` | the plant name |
-| Keep (the keep button, the name step's title and button, the `Meet Pip` toast; D50) | 💛 | "keep" (on buttons the words say it, so `aria-hidden`). Was "friend". The name pill's 💛 (desktop) is decoration for "a kept plant", `aria-hidden` |
+| Keep (the keep button, the name step's title and button, the `Meet Pip` toast, a seed packet, the seed card's line, a ready keepable tile while keeping is new; D50, #137, D151 item 1) | **the drawn rose heart with an ink edge, never 💛.** 14px on a packet's corner, 18px inline; on a rose button or the dark toast it sits on a cream `--mark-inline` disc; while keeping is new a ready keepable tile shows it top-left on a `--mark-corner` disc (heart 14px) | "keep" (`aria-hidden`; the words say it; the tile label adds ", can be kept") |
 | The Meadow (rail place, panel heading `🌳 The meadow`, `🌳 Put down roots`, the `🌳 Ready` corner pill, the voice toast's plain line; D50) | 🌳 | "meadow" (`aria-hidden` where the words say it). Known overlap: on a plot's **sprite slot** 🌳 is a fruit plant regrowing or waiting for its drink (it's the plant there, named by the tile's label; real fruit-plant art removes the overlap) |
 | Graduate (retired, D50) | ~~🎓~~ | replaced by 🌳 everywhere (`🎓 Pip joins the Meadow` becomes the voice toast) |
 | Gift ripening / paused | 🎁 / ⏸ (on a kept-plant tile: 🎁 in the top-right corner mark with its progress ring, #138) | "gift ripening" / "gift paused" (the tile mark keeps the chip's label) |
-| Awake / napping / resting (D78) | ☀️ / 😴 / 🌙, beside a word all three on a `--mark-inline` disc (day / nap / dusk; #141); on a Meadow spot only 😴 / 🌙 (§4 "Meadow field") | "awake" / "napping" / "resting"; `aria-hidden` wherever the word is shown |
-| Can be kept (a seed packet's mark and the seed card's line; #137, #60 Q2) | a drawn rose heart with an ink edge (not the emoji), 14px in the packet's top-left corner, 18px inline | none (`aria-hidden`; the packet label says ", can be kept"); the card line's words say it. The keep button and the voice keep 💛 |
+| Awake / resting (D78, D148) | ☀️ / 🌙, beside a word both on a `--mark-inline` disc (day / dusk; #141); on a Meadow spot only 🌙 (§4 "Meadow field") | "awake" / "resting"; `aria-hidden` wherever the word is shown |
+| Nursery (the clearing's sign, the seedling card, the hatch toast; D149) | 🌱 | `aria-hidden`; the word "Nursery" is always beside it |
 | Pollinate (the button, the pollen chip, the bee in the clearing, the toast; D111) | 🐝 (the same bees as the Hive) | `aria-hidden`; the words say "pollinate" / "pollinating with Moss" |
 | Closed seed / opened shell (the clearing, the seed card) | drawn (wood shell, dashed seam), no emoji | the clearing's label: "Pip and Moss's seed, opens in 40s" / "Pip and Moss's seedling, new" |
 | A pair's seedling (toast, Plant row, the rail chip `🌱 Seedling`) | 🌱 | "seedling" (shares 🌱 with Seeds: both are seeds-family) |
@@ -882,7 +908,8 @@ will replace emoji one row of this table at a time.
 | Sticker press | 90ms | ease-out | same |
 | ✓ badge pops in (a segment or place is picked) | 160ms | `--ease-out` | instant |
 | Dock swaps to plot choices and back | 200ms cross-fade + 8px rise | ease-out | fade only |
-| Progress bar fill | per tick | linear | same |
+| Progress fill, running (D151 item 7) | `width` 1s linear between ticks; a glint sweeps once per `--dur-glint` (2.4s, ease-in-out, all bars in step, never more than once a second, low contrast) | linear / ease-in-out | no glint, no easing: the fill steps once a second |
+| Growing pot ring | follows growth per tick, no glint | — | same |
 | Seed head swell (D76) | a state, set with the timer (`scale(.45 + .55 × progress)`), no transition | — | same |
 | Seed head done, live (D76) | `--dur-seed-drift` 900ms: six seeds drift `translate(14–30px, −30px)`, 60ms apart, opaque to 55% then fading; the parent and pill fade `--dur-slow`; the puff fades over `--dur-seed-drift` (ease-in), so the seeds visibly leave it | `--ease-out` (seeds), ease-in (puff) | no drift: the tile crossfades to empty over `--dur-base`; toast and packet `New` carry the news |
 | Resource pill count change | 300ms tick + 1 soft pulse | ease-out | instant |
@@ -1003,9 +1030,13 @@ popover beside the tile.
   a panel swapping under the pointer is worse than one click.
 - **Taking a mother's line seeds picks her line** (pending the game designer's nod; see the
   [desktop-fit](2026-12-11-desktop-fit.md#for-the-developer-b) behaviour list).
-- **The tile:** the page scrolls only if the Seeds tray is taller than the window (the card then sticks
-  to the window bottom); the scene column is sticky and never outgrows the window because the tile
-  shrinks instead:
+- **The page never scrolls** (D151 item 4; supersedes #189's sticky fix). `#app` is the window's height (`100dvh`,
+  overflow hidden). The top bar, the scene and the rail never move; **the place panel is the one scroll container**
+  (`overflow-y: auto`, `overscroll-behavior: contain`, `scrollbar-gutter: stable`), focusable (`tabindex="-1"`, focused
+  when a place opens) so wheel, touch and keys scroll it, and it keeps its position per place until you leave it.
+  Never nest a second scroll area inside it (a thumb trap on touch). Anything shown in the scene (the 🪴 mode bar, the
+  waiting chip) must fit the window at 1280×720: the mode bar takes the chip's slot under the bed.
+- **The tile:** the scene never outgrows the window because the tile shrinks instead:
   `--plot: clamp(112px, min((100dvh - 160px - (var(--plot-rows) - 1) * var(--gap-plot)) / var(--plot-rows), (100vw - var(--rail-w) - var(--panel-w) - 116px) / 4), 150px)`,
   plant slot `calc(var(--plot) * .53)`. Tile 121 at 1200 wide, 141 at 1280, 150 from ~1320. A 4th bed
   row means `--plot-rows: 4`, never an overflowing scene.
@@ -1040,9 +1071,10 @@ Meadow → take line seeds → plant: 2 (the take picks her line; pending the ga
 **Meadow (D81):** collect a gift = 3 from another place (rail Meadow, the spot, Collect), 2 if the Meadow is open · wake or rest = 3 / 2 the same way. Hidden to get there: the awake badge and the second 💧 on every plant (the cups line counts them).
 **Pollinating and the hatch (test 2):** pollinate = 3 (spot, `🐝 Pollinate`, face; Undo, no confirm) · the wait = 0 · meet and take = 2 with the Meadow open (clearing, `Take the seedling`), 3 from elsewhere · plant it = 1 (the packet is already picked) · so meet → planted = 3. Hidden one tap away: the partner list, the family comparison (the card).
 **Pots (D52, D48):** pick a full herb = 2 (pot, Sell) · plant an empty pot = 1 with an herb picked, 2 without (the first tap picks and opens its details) · set a waiting pot down = 1 (＋) · make a pot = 2 on the Herbs tab, 3 elsewhere · move a pot = 3
-(pot, `🪴 Pick up pot`, ＋). Hidden one tap away: the ＋ corners while no pot waits (Herbs tab only), a pot's price.
-**Kept plants (D50):** keep = 3 (plot, `💛 Keep this radish`, `💛 Keep`) · collect a gift = 2 · water = 2 ·
-put down roots = 2. Which kinds can be kept = 0 (the packet's 💛; #137). Rename = 2 + typing (name, then ✓ / Done / tap away;
+(pot, `🪴 Pick up pot`, ＋ preview, ＋). **With the placing mode (D147 item 6):** set a waiting pot down = 3 (chip, ＋
+preview, ＋ again); the extra tap buys the preview and a calm bed. Hidden one tap away: every ＋, a pot's price.
+**Kept plants (D50):** keep = 3 (plot, ♥ `Keep this radish`, ♥ `Keep`) · collect a gift = 2 · water = 2 ·
+put down roots = 2. Which kinds can be kept = 0 (the packet's heart; #137). Rename = 2 + typing (name, then ✓ / Enter / Done; tapping away cancels, D154 b;
 #58, D98); the garden on phones too (its hanging tag). Hidden: the ripe gift's amount (on Collect, #138). The voice adds no taps and nothing to dismiss.
 **Fruit (S1, D54):** each berry = 2 taps (pick, then the waiting tile again to water it), no dialog. Short of
 water: 1 tap opens the details that say why. Hidden one tap away: dig up and the drink's result line. Hidden one tap away: their lines (in their

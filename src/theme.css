@@ -48,7 +48,6 @@
   --color-water-soft: #DCEAF6;   /* Well tint, filled petal mark */
 
   /* ---------- 1. Color: the Meadow and the rooted states (D78, D81) ---------- */
-  --color-nap: #5A4A3E;          /* the 😴 napping disc */
   --color-rest-shade: #4D4A8C4D; /* dusk at 30%: the oval behind a resting plant (decoration only) */
   --color-awake-soft: #FFF0C4;   /* the chosen ☀️ Awake half */
   --color-day: #2E6A9E;          /* the ☀️ disc: a day sky behind the sun, as dusk is behind the 🌙 (#141) */
@@ -138,6 +137,8 @@
   --mark-corner: 28px; --mark-corner-glyph: 20px;
   --mark-corner-ring: 3px;                          /* the ripening 🎁's progress ring */
   --icon-waiting-filter: grayscale(1);              /* #176: a mark still on its way (the ripening 🎁's glyph, the unwatered petal); colour means ready */
+  --icon-blocked-filter: grayscale(1) opacity(.55); /* D151: a face or icon on a blocked choice (a resting partner, a resting plant's 🐝); paler than waiting so dark art never reads black */
+  --preview-wash: 16%;                              /* D151 item 6: the leaf wash on a plot a pot would help (primary-soft mixed in); light, so the plant never looks disabled */
   /* #165 / #60 (KC: Q2): the keep mark, a small drawn heart inside a packet's top-left corner (every size, like the packet) */
   --keep-heart-small: 14px;
   /* Tile pills and ghosts (D144): a tag's inline padding on a narrow tile, so `−1800 🪙` fits 65px at 360 (usual: 10px);
@@ -226,7 +227,7 @@
   --dur-slow: 260ms;
   --dur-pop: 450ms;
   --dur-bob: 2.4s;
-  --dur-glint: var(--dur-bob); /* D151 item 7: a running progress fill's glint, once per beat, every bar in step */
+  --dur-glint: var(--dur-bob); /* D151 item 7 (artist, final): a running progress fill's glint, once per 2.4s beat, every bar in step */
   --dur-toast: 6s;      /* D101: an ok toast; paused while hovered/focused */
   --dur-toast-long: 9s; /* D101: an ok toast with a hint after ' · ' */
   --dur-nudge: 360ms;   /* R2: shake on a "not yet" tap (a plot; since D36 not a seed packet) */

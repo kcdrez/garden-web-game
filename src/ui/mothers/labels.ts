@@ -17,11 +17,11 @@ export const WELL_REST_LINE = 'Resting until the Well has room';
 
 /**
  * Resting because the Well has no room (D148's line), with the Well's link, since a bigger one wakes them (#51); `seats`:
- * water for that many awake (D106 R5). [PLACEHOLDER: the sentences after D148's `Resting until the Well has room` are
- * the old napping note's, reworded by the developer; artist to confirm]
+ * water for that many awake (D106 R5). Artist's final words (2026-12-10): D148's line, then the Well's number, then
+ * that they wake by themselves and lose nothing.
  */
 export const wellRestNote = (seats: number): LinkedText =>
-  withPlaceLink('Resting until the ', 'well', ` has room: it has Water for ${seats} awake. They wake on their own when there's Water for them. Nothing is lost.`);
+  withPlaceLink('Resting until the ', 'well', ` has room. It has Water for ${seats} awake. They'll wake on their own, and nothing is lost.`);
 
 /**
  * Their state box (D114): while the bee works, `Awake · A bee is pollinating Pip and Moss · 40s`; resting because the

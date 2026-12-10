@@ -70,6 +70,9 @@ header.top h1.editing .ic { display: none; }
 }
 .name-field input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .name-field button.primary { min-height: var(--control-h); flex: none; margin-left: auto; flex-direction: row; gap: var(--space-3); }
+/* Naming a plant you keep: the Keep button is rose like every keep action (D151 item 1a: rose means keeping). */
+.name-field[data-role='friend-name'] button.primary { background: var(--color-friend); }
+.name-field[data-role='friend-name'] button.primary:hover:not(:disabled, .blocked) { background: var(--color-friend); filter: brightness(.92); }
 /* ---------- Currency items (R2 #5): icon + number + a small word, no box; they hug their width ---------- */
 .resources { display: flex; align-items: center; gap: var(--space-2); }
 button.res {
@@ -347,8 +350,8 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 .plot.previewed::after {
   content: var(--preview-icon, ''); position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
   display: flex; align-items: flex-end; justify-content: flex-end; padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm); line-height: 1;
-  box-shadow: inset 0 0 0 2px var(--color-primary-soft); background: color-mix(in srgb, var(--color-primary-soft) 28%, transparent);
+  font-size: var(--text-md); line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--color-primary-soft); background: color-mix(in srgb, var(--color-primary-soft) var(--preview-wash), transparent);
 }
 .plot.boosted .bar-fill { background: var(--color-primary-soft); }
 /* Selected (details open): ink + paper + ink halo. */
@@ -549,7 +552,12 @@ div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 }
 .pot-mode-bar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .pot-mode-bar button { min-height: 44px; padding: 0 var(--space-6); }
-/* `🪴 Place a pot` on the Herbs tab (D147 item 6). */
+/* While placing, the waiting chip steps aside: its one action is entering the mode (artist spot-check, 2026-12-10). On
+   desktop the bar takes the chip's slot under the bed instead of pushing the bed down, so the page-never-scrolls
+   layout (D151 item 4) keeps the bed's last row on a 720px-tall window. */
+section.garden:has(> .pot-mode-bar) > .pot-wait { display: none; }
+@media (min-width: 1200px) { section.garden > .pot-mode-bar { order: 1; } }
+/* `🪴 Place a pot` on the Herbs tab (D147 item 6): a one-line secondary sticker under the packets, 🪴 inline. */
 button.place-pot { align-self: flex-start; min-height: 44px; margin-top: var(--space-4); padding: 0 var(--space-6); white-space: nowrap; }
 /* Pots waiting by the bed (D52): a surface pill under the bed, an empty pot circle and the count. */
 .pot-wait {
@@ -806,6 +814,9 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .details-box.friend h4 { color: var(--color-text); }
 .details-box .muted { font-size: var(--text-sm); line-height: var(--leading-icon); }
 .details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+/* The value on the right never wraps; the label gives way (`🌿 Grown · To the Meadow in:` at 390px). */
+.details-row > strong { flex: none; white-space: nowrap; }
+.details-row > span:first-child { text-wrap: balance; }
 /* "What I can build" (D45, #106): job rows divided by hairlines. Every row is two lines: the link over its
    words on the left, the cost centred on the right (never wraps; the left column gives way), even padding. */
 .details-box.job-rows { padding: 0 var(--space-5); gap: 0; }
@@ -850,6 +861,8 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
   font-size: var(--text-sm); line-height: var(--leading-icon); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
 }
 .more-info strong { color: var(--color-text); }
+/* A line about later (`Their seeds come once they're in the Meadow.`): the same muted prose, set apart from the numbers. */
+.more-info .more-info-later { margin-top: var(--space-3); }
 /* Take buttons (sell / bees / notes). */
 .take-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
 .take-buttons.two { grid-template-columns: repeat(2, 1fr); }
@@ -1190,14 +1203,14 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
 .who-rests-grid small { font-size: var(--text-xs); color: var(--color-text-muted); }
 /* ---------- 1. The 🐝 Pollinate button: a plain sticker, 🐝 in the leading slot (D151 item 2; rose means keeping) ---------- */
 button.sub:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
-button.pollinate.blocked .lead-icon { filter: var(--icon-waiting-filter); }
+button.pollinate.blocked .lead-icon { filter: var(--icon-blocked-filter); }
 
 /* The partner picker reuses .who-rests-grid; the "Makes a …" line may wrap to two lines, so the face buttons grow. */
 .who-rests-grid.partners button { height: auto; min-height: 96px; padding: var(--space-3) var(--space-1); }
 .who-rests-grid.partners small { line-height: 1.2; text-align: center; }
 /* A resting partner (D151 item 5): last, blocked, their face greyed, the 🌙 disc in the top-right corner. */
 .who-rests-grid button { position: relative; }
-.who-rests-grid button.blocked .plot-icon { filter: var(--icon-waiting-filter); }
+.who-rests-grid button.blocked .plot-icon { filter: var(--icon-blocked-filter); }
 .who-rests-grid .state-mark { position: absolute; top: var(--space-2); right: var(--space-2); margin: 0; }
 /* The pick-one box holds its faces (D151 item 5); on the narrowest phones its padding gives way so four faces fit. */
 @media (max-width: 389px) { .details-box:is([data-role='pair-with'], [data-role='who-rests']) { padding-inline: var(--space-4); } }

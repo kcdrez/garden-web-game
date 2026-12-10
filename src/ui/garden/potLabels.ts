@@ -15,6 +15,8 @@ export const MAKE_HERB_POT = 'Make herb pot';
 /** The placing mode's bar (D151 item 6): what to do, and how to leave. */
 export const PLACING_TEXT = '🪴 Place a pot · Tap a ＋';
 export const PLACE_A_POT = '🪴 Place a pot';
+/** The herb need line's link to the placing mode, after `Need an empty 🪴 pot · ` (the 🪴 is said once). */
+export const PLACE_ONE = 'Place one';
 
 /** A ＋ corner's build details head (#94): the thing, not the verb; the builder's row says the same (D60). */
 export const HERB_POT = { face: '🪴', title: 'Herb pot', sub: 'Helps the plots around it' };
@@ -49,7 +51,7 @@ export const SNIP = 'Snip';
 
 /**
  * The snip's note: snipping replants it, so its help stops for the regrow time (the brief's (e) words with Snip, D150).
- * [PLACEHOLDER: the artist's final words for the Snip form]
+ * Artist's final words (2026-12-10): the brief's (e) sentence with Snip, unchanged.
  */
 export const snipNote = (ms: number): string => `Snip it and its help stops for ${formatDuration(ms)} while it regrows.`;
 

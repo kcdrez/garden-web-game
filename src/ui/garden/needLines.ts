@@ -34,8 +34,8 @@ export function needLine(short: PlantShortfall, batch: number): LinkedText {
 }
 
 /**
- * An herb with no empty pot on the bed (D49): `Need an empty 🪴 pot · set yours on a ＋` while one
- * waits by the bed, else `… make one on a ＋`. Not a link: a ＋ isn't a place.
+ * An herb with no empty pot on the bed (D49): `Need an empty 🪴 pot · Place one`; the link enters the 🪴 placing mode
+ * (D147 item 6). The 🪴 is said once, in the need, so the link doesn't repeat it (artist, 2026-12-10).
  */
 export const potNeedLine = (): LinkedText => ({ before: 'Need an empty 🪴 pot · ', link: { to: 'placePot' } });
 

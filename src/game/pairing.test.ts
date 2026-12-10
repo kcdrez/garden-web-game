@@ -36,7 +36,7 @@ describe('who can pair', () => {
   });
 
   it('says no one is there to pair with when there is no one else at all', () => {
-    expect(pairBlock(withPairs(1), 0, T0)).toBe('No one awake to pollinate with');
+    expect(pairBlock(withPairs(1), 0, T0)).toBe('No partner in the Meadow yet');
   });
 
   it('a plant that isn\'t awake hears "Wake … first" before the clearing being busy', () => {

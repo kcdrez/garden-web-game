@@ -99,6 +99,6 @@ describe('one-line sublines (D144, D150)', () => {
   });
 
   it('after a plant first gives something, Dig up says nothing comes back and why: D16, said once for plots and pots (D150)', () => {
-    expect(digUpSubline(false)).toBe("Nothing comes back: it's already given");
+    expect(digUpSubline(false)).toBe('It already gave, so nothing comes back');
   });
 });

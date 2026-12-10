@@ -617,8 +617,8 @@ export interface PersonalityDef {
  * from round 14b V5b with Generous ×1.15 (KC, R14 Q1, 2026-12-09)]
  */
 export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
-  // [PLACEHOLDER: notes from the friends-words proposal's shared set; KC picked W1 (D50). Eager's `Always in a hurry` is the
-  // designer's working copy for D147 item 1 (it no longer promises the plant grows faster); artist to set the final words]
+  // Notes from the friends-words proposal's shared set; KC picked W1 (D50). Eager's `Always in a hurry` (D147 item 1) is
+  // the artist's final words (2026-12-10): a temper, not a promise that the plant grows faster; More info says the perk.
   eager: { name: 'Eager', perk: 'grows faster', note: 'Always in a hurry · Gifts mostly Coins or Honey', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
   generous: { name: 'Generous', perk: 'bigger harvest', note: 'Loves to share · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
 };
@@ -639,7 +639,7 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   grown: { generous: 'Look how tall I’ve grown.', eager: 'Look! Look how big I got!' },
   ready: { generous: 'I think I’m ready.', eager: 'I think I’m ready.' },
   roots: { generous: 'So much room. Thank you for all of it.', eager: 'Look at all this space! Roots, go!' },
-  napping: { generous: 'A nap in the sun. Your gift is safe with me.', eager: 'A nap in the sun. Your gift is safe with me.' },
+  napping: { generous: 'A rest in the sun. Your gift is safe with me.', eager: 'A rest in the sun. Your gift is safe with me.' },
   // Test 2's pairing and hatch (plan Step 8 §3). [PLACEHOLDER: the developer's stand-in until the game designer writes them]
   // [PLACEHOLDER: designer] D111: a bee visits them now (the spec's example line).
   paired: { generous: 'A bee! It tickles.', eager: 'A bee! Wait and see!' },

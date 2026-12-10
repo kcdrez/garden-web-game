@@ -29,7 +29,7 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
     expect(rootedStateNote('drinking', 5, null)).toBeNull();
     expect(rootedStateNote('resting', 5, null)).toBeNull();
     expect(plainText(rootedStateNote('napping', 5, null)!)).toBe(
-      "Resting until the 🪣 Well has room: it has Water for 5 awake. They wake on their own when there's Water for them. Nothing is lost.");
+      "Resting until the 🪣 Well has room. It has Water for 5 awake. They'll wake on their own, and nothing is lost.");
     expect(WELL_REST_LINE).toBe('Resting until the Well has room');
   });
 
