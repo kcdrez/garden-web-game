@@ -1150,6 +1150,13 @@ batch (Next session); pots stay instant until #37 is decided.
 - **D105: a hatched plant can be kept (KC, 2026-12-10; amends D94).** KC: "yes can be kept". It uses its kind's
   stage times. **PM-level calls taken with it (main session, KC can override):** same-kind pairs are allowed
   (radish × radish), per the designer's lean; the save migrates (no wipe), so KC's Meadow carries into test 2.
+- **D106: the glossary (KC, 2026-12-10; #59, #155–#158, #160).** KC: "yes take all the recommendations". Rules
+  R1–R7 in [glossary](ui/2026-12-10-glossary.md): Coins, Honey, Notes and Water (the 💧 you have) are capitalised
+  mid-sentence; states are lower case mid-sentence, capitalised as labels; the Meadow's title is plain `Meadow`;
+  the Hive's idle line is `No flowers yet`; icon alone only with a number, a sentence has icon and word; "the Well
+  has water for N awake" replaces cups/short; plant and harvest, not crop; gift grows / is ripe / waits; "keep" is
+  only the 💛; "put down roots" everywhere; the Awake/Resting switch carries fixed sublines (#160, option A).
+  Applied in one developer batch after test 2's build (both touch the same files).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1607,7 +1614,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     last letter. **Ask KC (D88):** (a) the name shown twice, (b) everything jumping down, (c) two big buttons for a
     one-word edit, or something else? PM lean for the artist after: edit in place (the title becomes the field, same
     size, small ✓ / ✕), nothing moves; the same for the garden's name.
-59. **Partly decided (KC, 2026-12-10): the currencies are always capitalised, mid-sentence too (Coins, Honey, Notes). KC: "i disagree on the currencies. i think those should be capitalized even mid sentence." The rest is with the artist.** **The game's glossary: which words are names, which words we use, and icon + name (KC, 2026-12-10, feedback #158,
+59. **Decided: D106.** **Partly decided (KC, 2026-12-10): the currencies are always capitalised, mid-sentence too (Coins, Honey, Notes). KC: "i disagree on the currencies. i think those should be capitalized even mid sentence." The rest is with the artist.** **The game's glossary: which words are names, which words we use, and icon + name (KC, 2026-12-10, feedback #158,
     with #155, #156, #157), artist proposes, KC decides.** KC: "All proper nouns need to be analyzed when it means
     something in the game. Not flagging any of these as must fix, flagging as needs decision or consideration on
     rule." The case rules (#135, style guide §4a) and the full copy sweep say *how* to write a word, not *which* words
