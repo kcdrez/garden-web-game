@@ -4,6 +4,7 @@
 import { PLANTS, type PlantId } from './content';
 import type { PlantColour } from './colour';
 import type { Friend } from './friends';
+import { lineGrowMs, type PlotLine } from './lineBonus';
 
 export interface Plot {
   plant: PlantId;
@@ -18,12 +19,14 @@ export interface Plot {
   colour?: PlantColour;
   /** B+: set once the plant is asked to stay (see friends.ts). A friend can't be harvested out. */
   friend?: Friend;
+  /** B+: grown from a mother's line seed (see lineSeeds.ts): her personality's bonus applies. */
+  line?: PlotLine;
 }
 
-/** How long this plant takes from its last planting or pick. */
+/** How long this plant takes from its last planting or pick (a line crop: with her personality's bonus). */
 export const growTime = (plot: Plot) => {
   const def = PLANTS[plot.plant];
-  return plot.picks && def.regrowMs ? def.regrowMs : def.growMs;
+  return plot.picks && def.regrowMs ? def.regrowMs : lineGrowMs(plot.plant, plot.line?.personality);
 };
 
 /** Basil's help on a plot: from `from` on, it grows `factor` times as fast. */

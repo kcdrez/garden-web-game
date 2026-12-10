@@ -30,6 +30,8 @@ export type Actions = GardenActions & PotActions & FriendActions & MotherActions
 export interface GardenActions {
   /** Pick a seed; one you can't get yet answers at `at` instead. */
   selectSeed(id: PlantId, at: Element): void;
+  /** Pick a mother's line seeds (her index in the mother garden). */
+  selectLine(index: number): void;
   setKind(kind: PlantKind): void;
   /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */
   plant(plot: number, at: Element): void;
@@ -58,6 +60,8 @@ export interface FriendActions {
 export interface MotherActions {
   /** Collect a mother's ripe gift (index in the mother garden). */
   collectMotherGift(index: number): void;
+  /** Take seeds of her line instead of her ripe gift. */
+  takeLineSeeds(index: number): void;
   /** 🌙 Rest a mother (she stops drinking; her gift waits). */
   restMother(index: number): void;
   /** 💧 Wake a resting mother; with every seat taken, `restInstead` rests in her place. */

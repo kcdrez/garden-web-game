@@ -6,6 +6,7 @@ import type { Actions } from '../actions/types';
 import { MoreInfo } from '../common/MoreInfo';
 import { GiftDetailsView } from '../friends/GiftDetailsView';
 import { GiftBox } from '../gifts/GiftBox';
+import { LineSeedsButton } from './LineSeedsButton';
 import { RestSwitch } from './RestSwitch';
 import { STATE_EMOJI, STATE_NOTE } from './labels';
 
@@ -24,7 +25,8 @@ export function MotherBody({ s, m, index, state, now, actions, canWake, onWake }
       <RestSwitch m={m} index={index} onDrink={onWake} onRest={actions.restMother} />
       {pausedBy && <p className="details-note" data-role="mother-state">{STATE_EMOJI[pausedBy]} {STATE_NOTE[pausedBy]}</p>}
       <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftLabel(oddsPercent(giftOdds(m)))} pausedBy={pausedBy}
-        onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }} />
+        onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
+        instead={<LineSeedsButton m={m} index={index} onTake={actions.takeLineSeeds} />} />
       {state === 'napping' && canWake && (
         <button className="primary wide" data-action="wake-now" data-mother={index} onClick={onWake}>
           💧 Wake {m.name} now<small>someone else rests instead</small>

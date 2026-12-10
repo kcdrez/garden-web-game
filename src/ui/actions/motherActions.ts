@@ -1,7 +1,9 @@
+import { PLANTS } from '../../game/content';
+import { seedsFromTap, takeLineSeeds } from '../../game/lineSeeds';
 import { collectMotherGift, motherGiftStatus } from '../../game/mothers';
 import { restMother, wakeMother } from '../../game/restSwitch';
 import { gameNow } from '../../clock';
-import { giftMessage, wakeMessage } from './messages';
+import { giftMessage, lineSeedsMessage, wakeMessage } from './messages';
 import type { ActionContext, MotherActions } from './types';
 
 export function motherActions({ game, pace, apply }: ActionContext): MotherActions {
@@ -11,6 +13,11 @@ export function motherActions({ game, pace, apply }: ActionContext): MotherActio
       const m = game.mothers?.[index];
       const gift = m ? motherGiftStatus(game, m, gameNow()) : null;
       apply((g, t) => collectMotherGift(g, index, t, pace), giftMessage(gift, m?.name ?? ''));
+    },
+    takeLineSeeds: (index) => {
+      const m = game.mothers?.[index];
+      const message = m ? lineSeedsMessage(PLANTS[m.plant].emoji, seedsFromTap(m), m.name) : '';
+      apply((g, t) => takeLineSeeds(g, index, t, pace), message);
     },
     restMother: (index) => apply((g, t) => restMother(g, index, t), `🌙 ${nameOf(index) ?? ''} is resting.`),
     wakeMother: (index, restInstead) => {

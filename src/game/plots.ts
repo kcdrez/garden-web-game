@@ -3,10 +3,11 @@
 
 import { PLANTS, type PlantId } from './content';
 import { rollColour, type Rng } from './colour';
-import { plotStatus, seedComesBack } from './growth';
+import { plotStatus, seedComesBack, type Plot } from './growth';
+import { giveSeedBack } from './lineSeeds';
 import { plotBoost, waterCostAt } from './herbs';
 import { buySeed, seedCoinsShort, type SeedShortfall } from './seeds';
-import type { GameState, Result } from './state';
+import { afterOk, type GameState, type Result } from './state';
 import { isStuck } from './stuck';
 import { rebaseWater, tankBatch, waterFor } from './well';
 import { settle } from './settle';
@@ -28,6 +29,12 @@ export function plantShortfall(state: GameState, plotIndex: number, plantId: Pla
   const s = settle(state, now);
   const coins = seedCoinsShort(s, plantId);
   if (coins > 0) return { kind: 'coins', missing: coins };
+  return waterShortfall(s, plotIndex, plantId, now);
+}
+
+/** What planting `plantId` here is short of on water alone (the seed is in hand), or null. */
+export function waterShortfall(state: GameState, plotIndex: number, plantId: PlantId, now: number): PlantShortfall | null {
+  const s = settle(state, now);
   const info = waterFor(s.water, s.well, now, tankBatch(s));
   const water = waterCostAt(s, plotIndex, plantId, now);
   if (water > info.capacity) return { kind: 'well', needs: water, capacity: info.capacity };
@@ -38,30 +45,37 @@ export function plantShortfall(state: GameState, plotIndex: number, plantId: Pla
 /** `rng` rolls the plant's colour (see `rollColour`); tests pass a fixed one. */
 export function plant(state: GameState, plotIndex: number, plantId: PlantId, now: number, rng: Rng = Math.random): Result {
   const s = settle(state, now);
-  const def = PLANTS[plantId];
-  if (def.kind === 'herb') return { ok: false, error: 'Herbs grow in pots on the corners.' };
-  if (!s.owned[plotIndex]) return { ok: false, error: 'No such plot.' };
-  if (s.plots[plotIndex]) return { ok: false, error: 'That plot is already planted.' };
-  if (s.seeds[plantId] < 1) return { ok: false, error: `No ${def.name} seeds.` };
+  const error = groundError(s, plotIndex, plantId) ?? (s.seeds[plantId] < 1 ? `No ${PLANTS[plantId].name} seeds.` : null);
+  if (error) return { ok: false, error };
+  const colour = rollColour(plantId, rng);
+  const sown = sow(s, plotIndex, colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now }, now);
+  return afterOk(sown, (st) => ({ ...st, seeds: { ...st.seeds, [plantId]: st.seeds[plantId] - 1 } }));
+}
+
+/** Why this plant can't go in this plot at all (an herb, a plot you don't own or one in use), or null. */
+function groundError(s: GameState, plotIndex: number, plantId: PlantId): string | null {
+  if (PLANTS[plantId].kind === 'herb') return 'Herbs grow in pots on the corners.';
+  if (!s.owned[plotIndex]) return 'No such plot.';
+  return s.plots[plotIndex] ? 'That plot is already planted.' : null;
+}
+
+/**
+ * Put `plot` in the ground (planted at `now`): the plot must be yours and empty, and the well must
+ * have its water, which is spent. The seed is the caller's to take.
+ */
+export function sow(s: GameState, plotIndex: number, plot: Plot, now: number): Result {
+  const error = groundError(s, plotIndex, plot.plant);
+  if (error) return { ok: false, error };
+  const def = PLANTS[plot.plant];
   const info = waterFor(s.water, s.well, now, tankBatch(s));
-  const water = waterCostAt(s, plotIndex, plantId, now);
+  const water = waterCostAt(s, plotIndex, plot.plant, now);
   if (water > info.capacity) {
     return { ok: false, error: `${def.name} needs ${water} water; your well only holds ${info.capacity}.` };
   }
   if (info.amount < water) return { ok: false, error: `Not enough water (needs ${water}).` };
-
   const plots = s.plots.slice();
-  const colour = rollColour(plantId, rng);
-  plots[plotIndex] = colour ? { plant: plantId, plantedAt: now, colour } : { plant: plantId, plantedAt: now };
-  return {
-    ok: true,
-    state: {
-      ...s,
-      water: rebaseWater(info, now, info.amount - water),
-      seeds: { ...s.seeds, [plantId]: s.seeds[plantId] - 1 },
-      plots,
-    },
-  };
+  plots[plotIndex] = plot;
+  return { ok: true, state: { ...s, water: rebaseWater(info, now, info.amount - water), plots } };
 }
 
 /**
@@ -91,8 +105,8 @@ export function removePlant(state: GameState, plotIndex: number, now: number): R
   const seedBack = plotSeedComesBack(s, plotIndex, now);
   const plots = s.plots.slice();
   plots[plotIndex] = null;
-  const seeds = seedBack ? { ...s.seeds, [plot.plant]: s.seeds[plot.plant] + 1 } : s.seeds;
-  const after = { ...s, plots, seeds };
+  const emptied = { ...s, plots };
+  const after = seedBack ? giveSeedBack(emptied, plot) : emptied;
   if (isStuck(after, now)) return { ok: false, error: "Keep it: it's how you'll earn coins for seeds!" };
   return { ok: true, state: after };
 }

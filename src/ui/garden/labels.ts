@@ -60,6 +60,9 @@ export function packetClass(selected: boolean, short: SeedShortfall | null): str
   return `packet${selected ? ' selected' : ''}${state}`;
 }
 
+/** A line packet's name for screen readers: `Pip's pumpkin seeds, 3 left`. */
+export const linePacketLabel = (name: string, kind: string, left: number): string => `${name}'s ${kind.toLowerCase()} seeds, ${left} left`;
+
 /** The kind the tray shows: the picked tab, or the first kind with seeds if that one has none yet. */
 export const trayKind = (picked: PlantKind, kinds: PlantKind[]): PlantKind => (kinds.includes(picked) ? picked : kinds[0] ?? picked);
 

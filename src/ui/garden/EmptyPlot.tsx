@@ -1,5 +1,6 @@
 import { PLANTS } from '../../game/content';
 import { herbHelp, waterCostAt } from '../../game/herbs';
+import { plantingId } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { HelperMark, HerbBadge } from './HerbBadges';
 import { emptyTagText } from './labels';
@@ -9,7 +10,7 @@ import { emptyTagText } from './labels';
  * planting takes less water.
  */
 export function EmptyPlot({ s, now, ui, actions, index, t }: ViewProps & { index: number; t: string }) {
-  const def = PLANTS[ui.selectedSeed];
+  const def = PLANTS[plantingId(s, ui)];
   // Herbs go in pots on the corners, not in plots.
   const chives = def.kind === 'herb' ? null : herbHelp(s, index, now, 'water');
   const tag = emptyTagText(def, chives ? waterCostAt(s, index, def.id, now) : null);

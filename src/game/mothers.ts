@@ -35,6 +35,8 @@ export interface Mother {
   seat?: number;
   /** Set while she isn't drinking (napping or resting): when her gift timer paused. */
   pausedAt?: number;
+  /** Step 6: her line's seeds in your pouch (see lineSeeds.ts). Missing means none. */
+  seeds?: number;
 }
 
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
@@ -89,10 +91,15 @@ export function collectMotherGift(state: GameState, index: number, now: number, 
   if (!mother) return { ok: false, error: 'No one there.' };
   const taken = takeGift(s, mother, giftClock(mother, now), pace, rng);
   if (!taken.ok) return taken;
+  return { ok: true, state: { ...nextMotherGift(s, index, { ...mother, gift: { ...taken.gift, startedAt: now } }, now), ...taken.wallet } };
+}
+
+/** Put `mother` (with her next gift, starting now) at `index`; her gift pauses from now if she isn't drinking. */
+export function nextMotherGift(s: GameState, index: number, mother: Mother, now: number): GameState {
   const { pausedAt: _, ...rest } = mother;
   const mothers = s.mothers!.slice();
-  mothers[index] = { ...rest, gift: { ...taken.gift, startedAt: now } };
-  return { ok: true, state: { ...changeMothers(s, now, mothers), ...taken.wallet } };
+  mothers[index] = rest;
+  return changeMothers(s, now, mothers);
 }
 
 /** Rename a Rooted friend (any time; it's free, like a friend on a plot, KC #27). */

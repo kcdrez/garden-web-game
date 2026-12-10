@@ -2,7 +2,9 @@
 // Pure rules: `now` comes in as an argument.
 
 import { PLANTS, type PlantId } from './content';
+import type { Plot } from './growth';
 import { honeyAt } from './herbs';
+import { lineSellPrice } from './lineBonus';
 import { queueFlower } from './hive';
 import { tileStatus } from './plots';
 import { notesOpen, NOTES_LOCKED } from './research';
@@ -22,7 +24,7 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
   if (status.kind !== 'ready') return { ok: false, error: 'Nothing ready to harvest there.' };
   if (s.plots[plotIndex]!.friend) return { ok: false, error: "They're staying as a friend." };
   const picked = pickPlot(s, plotIndex, status.plant, now);
-  if (use === 'sell') return { ok: true, state: { ...picked, coins: picked.coins + harvestValue(status.plant) } };
+  if (use === 'sell') return { ok: true, state: { ...picked, coins: picked.coins + plotSellValue(s.plots[plotIndex]!) } };
   if (use === 'notes') return toNotes(picked, status.plant, now);
   return toBees(picked, plotIndex, status.plant, now);
 }
@@ -69,3 +71,6 @@ export function notesValue(plantId: PlantId): number {
 export function harvestValue(plantId: PlantId): number {
   return PLANTS[plantId].sellPrice;
 }
+
+/** Coins this plot's harvest sells for: a line crop gets her personality's bonus (Generous). */
+export const plotSellValue = (plot: Plot): number => lineSellPrice(plot.plant, plot.line?.personality);

@@ -14,7 +14,7 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 19;
+  version: 20;
   /** The player's name for their garden (the header; neighbors later). */
   gardenName: string;
   coins: number;
@@ -54,7 +54,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 19,
+    version: 20,
     gardenName: GARDEN.defaultName,
     coins: START.coins,
     honey: 0,

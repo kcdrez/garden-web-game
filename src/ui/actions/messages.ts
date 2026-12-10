@@ -5,10 +5,10 @@ import type { GiftStatus } from '../../game/gifts';
 import { harvestValue, notesValue } from '../../game/harvest';
 import { CURRENCY_EMOJI } from '../format';
 
-/** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 → 🐝`. */
-export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes'): string {
+/** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 → 🐝`. `coins`: what it sold for, if not the kind's price (a Generous line). */
+export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', coins = harvestValue(plant)): string {
   if (use === 'bees') return `${PLANTS[plant].emoji} → 🐝`;
-  return use === 'notes' ? `+${notesValue(plant)} 📖` : `+${harvestValue(plant)} 🪙`;
+  return use === 'notes' ? `+${notesValue(plant)} 📖` : `+${coins} 🪙`;
 }
 
 export const dugUpMessage = (name: string, seedBack: boolean): string =>
@@ -17,6 +17,10 @@ export const dugUpMessage = (name: string, seedBack: boolean): string =>
 /** `+5 🍯 from Rosie` for a ripe gift; nothing otherwise. */
 export const giftMessage = (gift: GiftStatus | null, name: string): string =>
   gift?.kind === 'ripe' ? `+${gift.amount} ${CURRENCY_EMOJI[gift.currency]} from ${name}` : '';
+
+/** `+3 🎃 Pip's seeds` for a tap on her ripe gift. */
+export const lineSeedsMessage = (emoji: string, seeds: number, name: string): string =>
+  `+${seeds} ${emoji} ${name}'s seed${seeds === 1 ? '' : 's'}`;
 
 export const petalMessage = (petal: PetalId, name: string): string =>
   `${PETALS[petal].emoji} ${name}'s ${PETALS[petal].name} petal is filled.`;

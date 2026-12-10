@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { GiftStatus } from '../../game/gifts';
 import { Bar } from '../common/Bar';
 import { DetailsBox } from '../details/DetailsBox';
@@ -14,17 +15,22 @@ type GiftBoxProps = {
   onCollect(): void;
   /** Tags the Collect button for tests and tools. */
   data: Record<string, string | number>;
+  /** Once ripe, the other thing you can take instead (a mother's line seeds, step 6). */
+  instead?: ReactNode;
 };
 
 /**
  * "Pip's gift" in their details: the chip, when it's ripe and its bar; once it's ripe, only Collect
- * with what's inside (KC #29: the gift shows once, on the button).
+ * with what's inside (KC #29: the gift shows once, on the button), and for a mother, her seeds instead.
  */
-export function GiftBox({ gift, label, name, pausedBy, onCollect, data }: GiftBoxProps) {
+export function GiftBox({ gift, label, name, pausedBy, onCollect, data, instead }: GiftBoxProps) {
   return (
     <DetailsBox title={`${name}'s gift`} role="gift">
       {gift.kind === 'ripe' ? (
-        <button className="primary wide" {...data} onClick={onCollect}>Collect<small>{collectText(gift)}</small></button>
+        <>
+          <button className="primary wide" {...data} onClick={onCollect}>Collect<small>{collectText(gift)}</small></button>
+          {instead}
+        </>
       ) : (
         <>
           <div className="details-row">

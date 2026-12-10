@@ -1,9 +1,9 @@
 // The seed card (seed-card clarity, option B; KC 2026-12-10): a "Plant" line with what you put in,
 // each cost with a minus, and a "Get" line with what comes back and when. An herb adds "Helps".
 
-import { POT, type PlantDef } from '../../game/content';
-import { harvestValue } from '../../game/harvest';
+import { PERSONALITIES, POT, type PersonalityId, type PlantDef } from '../../game/content';
 import { isFlower } from '../../game/hive';
+import { lineGrowMs, lineSellPrice } from '../../game/lineBonus';
 import type { GameState } from '../../game/state';
 import { waterAt } from '../../game/well';
 import { formatDuration, herbText } from '../format';
@@ -53,28 +53,48 @@ function waterPart(def: PlantDef, have: number, capacity: number): { sticker: St
   return { sticker: { ...base, kind: 'cost' }, words: `${cost} water` };
 }
 
-/** The selected seed's card. An herb also needs a pot on a corner. */
-export function seedRecipe(s: GameState, def: PlantDef, now: number): Recipe {
+/** A line seed's card (step 6): whose line it is and her personality. */
+export type LineInfo = { name: string; personality: PersonalityId };
+
+/** One of her line's seeds from your pouch: `−1 🎃 Pip's seed`. */
+const lineSeedPart = (def: PlantDef, name: string): { sticker: Sticker; words: string } => ({
+  sticker: { kind: 'own', icon: def.emoji, lead: `${MINUS}1`, text: `${name}'s seed` },
+  words: `uses 1 of ${name}'s seeds`,
+});
+
+/** What comes back and when; a line's personality tags the number it boosts (`🪙 21 · Generous`, `in 2m 33s · Eager`). */
+function getPart(def: PlantDef, personality?: PersonalityId) {
+  const coins = lineSellPrice(def.id, personality);
+  const growMs = lineGrowMs(def.id, personality);
+  const p = personality ? PERSONALITIES[personality] : undefined;
+  const tag = (boosts: number | undefined) => (p && boosts !== undefined ? ` · ${p.name}` : '');
+  const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}${tag(p?.bonus.value)}` }];
+  let words = plural(coins, 'coin');
+  if (isFlower(def.id) && def.honey) {
+    stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
+    words += ` or ${def.honey} honey`;
+  }
+  // Plants that pick again cost no more water: say "free" (KC, 2026-12-10).
+  const when = `in ${formatDuration(growMs)}` + (def.regrowMs ? `, then ${everyText(def.regrowMs)}, free` : '') + tag(p?.bonus.growTime);
+  const whenWords = `in ${spokenDuration(growMs)}` + (def.regrowMs ? `, then every ${spokenDuration(def.regrowMs)} at no extra cost` : '');
+  const perk = p ? ` ${p.name}: ${p.perk}.` : '';
+  return { stickers, when, words: `Get ${words} ${whenWords}.${perk}` };
+}
+
+/** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs a pot on a corner. */
+export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: LineInfo): Recipe {
   const w = waterAt(s, now);
-  const seed = seedPart(def, s.seeds[def.id]);
+  const seed = line ? lineSeedPart(def, line.name) : seedPart(def, s.seeds[def.id]);
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
   const herb = def.kind === 'herb';
   const potCost: Sticker | undefined = herb ? { kind: 'cost', icon: '🪴', text: `${MINUS}${POT.cost} 🪙` } : undefined;
-
-  const coins = harvestValue(def.id);
-  const gets: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}` }];
-  let getWords = plural(coins, 'coin');
-  if (isFlower(def.id) && def.honey) {
-    gets.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
-    getWords += ` or ${def.honey} honey`;
-  }
-  // Plants that pick again cost no more water: say "free" (KC, 2026-12-10).
-  const when = `in ${formatDuration(def.growMs)}` + (def.regrowMs ? `, then ${everyText(def.regrowMs)}, free` : '');
-  const whenWords = `in ${spokenDuration(def.growMs)}` + (def.regrowMs ? `, then every ${spokenDuration(def.regrowMs)} at no extra cost` : '');
-
+  const get = getPart(def, line?.personality);
   const helps = herb ? { icon: def.emoji, text: herbText(def) } : undefined;
   const plantWords = `${seed.words} and ${water.words}` + (herb ? `, plus a pot that costs ${plural(POT.cost, 'coin')}` : '');
-  const sentence = `${def.name}. Plant: ${plantWords}. Get ${getWords} ${whenWords}.` + (helps ? ` Helps: ${helps.text}.` : '');
-
-  return { plant: { stickers: [seed.sticker, water.sticker], potCost }, get: { stickers: gets, when }, helps, sentence };
+  const title = line ? lineSeedTitle(def, line.name) : def.name;
+  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (helps ? ` Helps: ${helps.text}.` : '');
+  return { plant: { stickers: [seed.sticker, water.sticker], potCost }, get: { stickers: get.stickers, when: get.when }, helps, sentence };
 }
+
+/** A line seed card's title: `Pip's pumpkin`. */
+export const lineSeedTitle = (def: PlantDef, name: string): string => `${name}'s ${def.name.toLowerCase()}`;

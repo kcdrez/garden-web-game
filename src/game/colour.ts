@@ -1,7 +1,7 @@
 // B+ plant colours: rolled once when a plant is planted, stored on the plot (no re-rolling on
 // read). Randomness comes in as an argument, so tests and a later server control it.
 
-import { PLANT_COLOURS, type PlantId } from './content';
+import { LINE_SEEDS, PLANT_COLOURS, type PlantId } from './content';
 
 /** Hue 0–359°, saturation and brightness 0–100, all whole numbers. */
 export interface PlantColour {
@@ -27,5 +27,21 @@ export function rollColour(plantId: PlantId, rng: Rng): PlantColour | undefined 
     hue: wrapHue(range.hue + between(rng, -range.hueSpread, range.hueSpread)),
     saturation: between(rng, ...range.saturation),
     brightness: between(rng, ...range.brightness),
+  };
+}
+
+/** Keep a number between min and max. */
+const clamp = (n: number, [min, max]: [number, number]) => Math.min(max, Math.max(min, n));
+
+/**
+ * A line seed's colour (step 6): her colour shifted a little (LINE_SEEDS.shift), each part
+ * rolled on its own, inside LINE_SEEDS.bounds.
+ */
+export function shiftColour(colour: PlantColour, rng: Rng): PlantColour {
+  const { shift, bounds } = LINE_SEEDS;
+  return {
+    hue: wrapHue(colour.hue + between(rng, -shift.hue, shift.hue)),
+    saturation: clamp(colour.saturation + between(rng, -shift.saturation, shift.saturation), bounds.saturation),
+    brightness: clamp(colour.brightness + between(rng, -shift.brightness, shift.brightness), bounds.brightness),
   };
 }

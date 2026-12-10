@@ -350,6 +350,9 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
 }
 .packet:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
 .packet.selected, .packet.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); }
+/* A mother's line seeds (step 6; layout pass mockup): rose like everything friend, her face, "3 left". */
+.packet.line, .packet.line:hover:not(:disabled) { background: var(--color-friend-soft); border-color: var(--color-friend); }
+.packet.line.selected, .packet.line.selected:hover:not(:disabled) { border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 4px var(--color-friend-soft); }
 .packet.dim, .packet.dim:hover:not(:disabled) { background: var(--color-disabled-bg); border: 2px dashed var(--color-border-strong); }
 .packet.dim .price { color: var(--color-disabled-text); }
 /* "Saving for" (R2 #14): unlocked but you can't pay yet. Dashed, warning price, a coin line that fills as you save. */

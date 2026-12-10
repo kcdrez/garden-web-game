@@ -1,13 +1,16 @@
 import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
 import { harvest } from '../../game/harvest';
 import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
-import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant } from '../../game/plots';
+import { plantLineSeed } from '../../game/lineSeeds';
+import { buyAndPlant, plantShortfall, plotSeedComesBack, removePlant, waterShortfall } from '../../game/plots';
 import { unlockPlot } from '../../game/plotUnlocks';
 import { seenSeeds } from '../../game/seedReveal';
 import { seedShortfall } from '../../game/seeds';
 import { afterOk, type GameState } from '../../game/state';
 import { tankBatch } from '../../game/well';
 import { gameNow } from '../../clock';
+import { harvestGain } from '../garden/harvestGain';
+import { activeLine } from '../uiState';
 import { dugUpMessage, harvestMessage } from './messages';
 import { shortfallCallout } from './nudges';
 import type { ActionContext, GardenActions } from './types';
@@ -19,15 +22,25 @@ function seedForKind(game: GameState, current: PlantId, kind: PlantKind): PlantI
 }
 
 export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext): GardenActions {
+  /** Plant one of her line's seeds; if the water isn't there yet, the plot (`at`) says why. */
+  const plantLine = (plot: number, line: number, at: Element) => {
+    const short = waterShortfall(game, plot, game.mothers![line].plant, gameNow());
+    if (!short) return void apply((g, t) => plantLineSeed(g, plot, line, t), '');
+    const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
+    nudge(at, info, resource);
+  };
   return {
     selectSeed: (id, at) => {
       const short = seedShortfall(game, id, gameNow());
-      if (!short) return patchUi({ selectedSeed: id });
+      if (!short) return patchUi({ selectedSeed: id, selectedLine: null });
       const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
       nudge(at, info, resource);
     },
-    setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind) }),
+    selectLine: (index) => patchUi({ selectedLine: index }),
+    setKind: (kind) => patchUi({ kind, selectedSeed: seedForKind(game, ui.selectedSeed, kind), selectedLine: null }),
     plant: (plot, at) => {
+      const line = activeLine(game, ui);
+      if (line !== null) return plantLine(plot, line, at);
       const short = plantShortfall(game, plot, ui.selectedSeed, gameNow());
       if (!short) return void apply((g, t) => buyAndPlant(g, plot, ui.selectedSeed, t), '');
       const { info, resource } = shortfallCallout(short, tankBatch(game).amount);
@@ -35,10 +48,11 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
     },
     harvest: (plot, use) => {
       const p = game.plots[plot];
+      const gain = p ? harvestGain(game, plot, p.plant, use, gameNow()) : 0;
       // The choices it showed are no longer new; Undo instead of asking (one tap can harvest).
       const shown = harvestChoices(game, plot, gameNow());
       const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
-      if (apply(run, p ? harvestMessage(p.plant, use) : '', true)) patchUi({ selected: null });
+      if (apply(run, p ? harvestMessage(p.plant, use, gain) : '', true)) patchUi({ selected: null });
     },
     removePlant: (plot) => {
       const p = game.plots[plot];

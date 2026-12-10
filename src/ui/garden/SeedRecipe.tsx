@@ -1,16 +1,17 @@
-import type { PlantDef } from '../../game/content';
+import type { ReactNode } from 'react';
 import type { Recipe } from './recipe';
 import { RecipeSticker } from './RecipeSticker';
 
 /**
  * The selected seed's card (seed-card clarity B): "Plant" with each cost, "Get" with what comes
- * back and when, and for an herb "Helps". Screen readers hear one sentence; the chips are hidden.
+ * back and when, and for an herb "Helps". `icon` and `title`: the kind's emoji and name, or her face and
+ * "Pip's pumpkin" for a line seed. Screen readers hear one sentence; the chips are hidden.
  */
-export function SeedRecipe({ def, recipe }: { def: PlantDef; recipe: Recipe }) {
+export function SeedRecipe({ icon, title, recipe }: { icon: ReactNode; title: string; recipe: Recipe }) {
   const { plant, get, helps } = recipe;
   return (
     <div className="recipe" data-role="recipe">
-      <span className="recipe-who" aria-hidden="true"><span>{def.emoji}</span>{def.name}</span>
+      <span className="recipe-who" aria-hidden="true"><span>{icon}</span>{title}</span>
       <p className="sr-only">{recipe.sentence}</p>
       <div className="ledger" aria-hidden="true">
         <span className="ledger-lab">Plant</span>

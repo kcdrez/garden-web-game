@@ -61,7 +61,7 @@ export function suggestName(s: GameState, rng: Rng): string {
 
 /**
  * Keep a ready plant as a friend: the name the player typed (or, without one, a suggested name),
- * a personality (50/50), and their first gift starts.
+ * a personality (50/50, or her line's), and their first gift starts.
  */
 export function letItStay(state: GameState, tile: number, now: number, pace: BPlusPace, rng: Rng = Math.random, typed?: string): Result {
   const s = settle(state, now);
@@ -73,7 +73,9 @@ export function letItStay(state: GameState, tile: number, now: number, pace: BPl
   if (tileStatus(s, tile, now).kind !== 'ready') return { ok: false, error: 'Only a ready plant can stay.' };
   const name = typed === undefined ? suggestName(s, rng) : cleanName(typed);
   if (!name) return { ok: false, error: 'Your friend needs a name.' };
-  const personality: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
+  // A line crop keeps her mother's personality (step 6); the draw still happens, so the rolls after it don't move.
+  const rolled: PersonalityId = PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
+  const personality = plot.line?.personality ?? rolled;
   const stages = designStages(plot.plant);
   const friend: Friend = {
     name, personality, since: now, gift: newGift(now, pace, rng),

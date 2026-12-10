@@ -1,6 +1,6 @@
 // Words for the mother views.
 
-import { PERSONALITIES, PLANTS } from '../../game/content';
+import { LINE_SEEDS, PERSONALITIES, PLANTS } from '../../game/content';
 import type { MotherState } from '../../game/drinking';
 import type { GiftStatus } from '../../game/gifts';
 import type { Mother } from '../../game/mothers';
@@ -58,3 +58,12 @@ export function nextToDrinkText(w: WellMothers): string {
   if (w.freeSeats === 0) return 'All seats taken: the next friend to put down roots naps.';
   return `${w.freeSeats} free: the next ${w.freeSeats === 1 ? 'friend drinks' : `${w.freeSeats} drink`}.`;
 }
+
+/** The line seeds button: `Or take 3 🎃 seeds`, `Or take 1 🎃 seed` (only what fits), or `Pouch full`. */
+export function lineSeedsButtonText(emoji: string, seeds: number): string {
+  if (seeds === 0) return 'Pouch full';
+  return `Or take ${seeds} ${emoji} seed${seeds === 1 ? '' : 's'}`;
+}
+
+/** Its subline: her line's pouch, `Pip's pouch: 2 of 5`. */
+export const lineSeedsSubline = (name: string, inPouch: number): string => `${name}'s pouch: ${inPouch} of ${LINE_SEEDS.pouch}`;

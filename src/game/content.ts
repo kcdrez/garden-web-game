@@ -442,8 +442,8 @@ export interface PersonalityDef {
   /** Gift odds: base weights (sum 100) for 🪙 / 🍯 / 📖. */
   odds: Record<Currency, number>;
   /**
-   * Her perk on her line's crops (plan step 6, not built yet: no rule reads these). `growTime`:
-   * they grow in this share of the time; `value`: they're worth this many times as much.
+   * Her perk on her line's crops (plan step 6, see lineBonus.ts). `growTime`: they grow in this
+   * share of the time; `value`: they sell for this many times as much.
    */
   bonus: { growTime?: number; value?: number };
 }
@@ -525,4 +525,23 @@ export const MOTHERS = {
   upkeepPerHour: 1,
   /** [PLACEHOLDER: ¾ of the flow always goes to planting (round 13)] */
   plantingShare: 0.75,
+};
+
+/**
+ * B+ line seeds (plan 2026-12-09, "Step 6 details", KC 2026-12-10): when a mother's gift is ripe,
+ * the player takes her gift or `perTap` seeds of her line. Each line's seeds sit in her pouch.
+ * A line crop carries her personality and her colour, shifted a little.
+ */
+export const LINE_SEEDS = {
+  /** [PLACEHOLDER: 3 seeds a tap (plan §4)] */
+  perTap: 3,
+  /** [PLACEHOLDER: the pouch holds 5 per line (plan §4)] */
+  pouch: 5,
+  /** [PLACEHOLDER: colour ± 4° hue, ± 3 saturation and brightness (plan §4)] */
+  shift: { hue: 4, saturation: 3, brightness: 3 },
+  /**
+   * A shifted colour stays inside these bounds, so a line can drift over generations but never
+   * leaves the colour band. [PLACEHOLDER: brightness 25–90 is the plan's band; saturation 0–100]
+   */
+  bounds: { saturation: [0, 100] as [number, number], brightness: [25, 90] as [number, number] },
 };
