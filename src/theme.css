@@ -161,9 +161,11 @@
   --dur-pop: 450ms;
   --dur-bob: 2.4s;
   --dur-toast: 4s;
-  --dur-nudge: 360ms;   /* R2: packet shake on a "not yet" tap */
+  --dur-nudge: 360ms;   /* R2: shake on a "not yet" tap (a plot; since D36 not a seed packet) */
   --dur-pulse: 1.2s;    /* R2: the missing currency pulses once; a requirement's target glows */
-  --dur-callout: 3s;    /* R2: a callout stays this long (or until the next tap) */
+  --dur-callout: 6s;    /* #54: a one-line callout stays this long (or until the next tap); paused while hovered/focused */
+  --dur-callout-long: 9s; /* #54: a callout with a subline or a shortcut button */
+  --dur-toast-error: 8s; /* #54: an error toast (no Undo); paused while hovered/focused */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;

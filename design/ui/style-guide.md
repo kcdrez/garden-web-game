@@ -12,6 +12,8 @@
 > **Synced with the build 2026-12-10:** the recipe strip is replaced by **seed card B** (§4 "Seed card",
 > [2026-12-09-seed-card-clarity.md](2026-12-09-seed-card-clarity.md)); the Harvest-to bar is gone (D24 note,
 > KC 2026-12-09); the friend's name ribbon is a plain **name pill** (KC #30). New: §4a "Shared writing rules".
+> **KC batch 5 (2026-12-11):** short seeds stay selectable and the seed card says what's short (D36, §4 "Seed card",
+> "Short"); callout and error-toast times are longer and pause on hover/focus (#54, §6 "How long messages stay").
 
 **Feel:** a picture-book garden on a sunny morning. Peach paper, a wooden raised bed on grass,
 a picket fence, ink-outlined "stickers" for everything you can touch. Cozy and a little playful,
@@ -135,6 +137,8 @@ checks: [layout pass §4](2026-12-09-layout-pass.md) and [lp-colorblind-check.pn
 | focus ring vs paper / surface / grass | 5.9 / 6.3 / 3.3 | 3 ✓ (and a 2px surface gap inside) |
 | warning / text / text-muted on warning-soft (R2) | 5.3 / 13.8 / 5.8 | 4.5 ✓ |
 | warning on surface (saving-for price) / on accent-soft (R2) | 5.6 / 4.8 | 4.5 ✓ |
+| warning on primary-soft (selected short packet's price, D36) | 4.7 | 4.5 ✓ |
+| outline (ink) dashed edge vs primary-soft (selected short packet, D36) | 12.3 | 3 ✓ (UI) |
 | white / surface-sunken (subline) on toast (callout, R2) | 15.4 / 12.1 | 4.5 ✓ |
 | text-muted on bg (currency words, rail status, R2) | 5.7 | 4.5 ✓ |
 | accent-text coin line vs border track (R2) | 4.0 | 3 ✓ (UI) |
@@ -253,8 +257,8 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Knob card, in progress** | 3px primary edge, active-knob bg, `Lv 4 → 5`, progress bar, secondary button "📖 26m / studying" | | | | |
 | **Slot chip** (top bar) | surface, outline, lift-sm, 46h, title + "26m left", 4px progress line; tap opens Yard / Almanac | | press | ring | **Free:** dashed outline, primary-soft, "🔨 Builder free / Tap to raise a knob" |
 | **Currency item** (R2, replaces the resource pill) | no box: icon (`--icon-res`) + tabular number (`--text-num`) + a small muted word under it on desktop ("coins"); water shows `78 / 160` with the next batch as its word and a 4px fill line under the number; 52h tap target | surface-sunken tint | — | ring | **Not enough:** one pulse (`--dur-pulse`): warning-soft tint + nudge ring + warning number; reduced motion: no scale. **Tap:** a callout under it that explains the currency |
-| **Callout** (R2) | ink (toast) card, white 16/800 + 14/700 sunken subline, radius 14, pointer toward the target, optional accent shortcut button ("Almanac ›"); one at a time; stays until the next tap anywhere or `--dur-callout` 3s; `role="status"` reads the reason; the target keeps focus | | | | |
-| **Packet, saving for** (R2) | unlocked but can't pay: dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) under the price filling as you save | | tap = warning-soft bg + nudge ring + 360ms shake (reduced: none) + callout "Need 2 more 🪙"; the 🪙 pulses | | |
+| **Callout** (R2) | ink (toast) card, white 16/800 + 14/700 sunken subline, radius 14, pointer toward the target, optional accent shortcut button ("Almanac ›"); one at a time; stays until the next tap anywhere, or `--dur-callout` 6s (title only) / `--dur-callout-long` 9s (with a subline or a shortcut button), paused while hovered or while its button has focus (§6 "How long messages stay"); `role="status"` reads the reason; the target keeps focus | | | | |
+| **Packet, short** (R2 "saving for"; D36, 2026-12-11) | unlocked but can't plant from the tray: **short on coins** = dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) under the price filling as you save. **Well too small** = the same dashed look without the coin line (replaces the grey `.dim`, which read as "can't tap"). **Short on water right now:** looks normal (water refills by itself; a tray flipping every minute is noise). **Selected + short:** primary-soft bg, **2px dashed ink** edge (`--outline` width and colour, dashed), the usual 4px primary-soft halo + `--lift-sm`, price stays warning, coin line stays | | tap **selects it** like any seed (no shake, no callout, no pulse; the seed card says what's short). The nudge stays on the plot tap | ring | no `aria-disabled` (it's a normal pick now); `aria-label` adds the shortfall: "Turnip, 12 coins, need 3 more coins" / "Pumpkin, 40 coins, well too small" |
 | **Seed card** (seed-card clarity **B**, built 2026-12-10; replaces the R2 recipe strip) | see "Seed card" under this table | | | | |
 | **Clear-plot details** (R2) | popover / sheet: 🪨 hero, "Clear this plot"; warning-soft dashed box "Costs 500 🪙 · you have 412" + coin line + "88 more · sell a few harvests"; "🔨 Builder takes 4h"; a disabled button that says why ("Clear plot / Need 88 more 🪙" or "Builder busy · 12m") | | | | |
 | **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it | | | | |
@@ -264,7 +268,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Almanac ribbon** (chapter) | surface, outline, bookmark notch, 46h, icon + name + level | | press | ring | not unlocked: hidden |
 | **Almanac ribbon, selected** | primary bg, white text | | | | |
 | **Milestone vine** | one leaf per level: filled primary leaves, dashed empty leaves, goal medallion (accent-soft, dashed accent-text) + a text line "3 more to 🫐 Fruit bushes" | | | | |
-| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; 4s; error = error bg. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
+| **Toast** | ink bg, white text, pill 52h; **Undo** = accent button 44h; `--dur-toast` 4s; error = error bg, `--dur-toast-error` 8s; both pause while hovered or focused. **Placement** (D: toast B, KC 2026-12-11): on phones (max-width 759px) an Undo toast sits 8px under the plot or pot it belongs to, flips above it if there's no room, is centred on it, clamped 8px from the screen edges, and avoids an open details popover; if it fits on neither side, bottom centre. Tablet/desktop (760px+) and toasts with no Undo (errors, the well, herb picking): bottom centre | | | | |
 | **Sheet** (phone) | paper, outline on top edge, radius-xl top, grabber, display title + ✕ 44; scrim; tab bar stays | | | focus to title on open, back to opener on close; Esc closes | |
 | **Panel** (Yard bottom half) | paper, outline top edge, radius-xl top; not a sheet (no scrim), part of the screen | | | | |
 | **Dialog** | Only for irreversible *and* costly actions (Reset game). Centered paper card, outline, title, one sentence, Cancel (secondary) + action (danger). Never native `confirm()`. | | | focus trapped | |
@@ -291,6 +295,20 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 - **Screen readers:** the chips are `aria-hidden`; the whole card is one sentence in `.sr-only`, e.g.
   "Radish. Plant: costs 2 coins and 6 water. Get 4 coins in 5 minutes." (Short water: "12 water; you have 8".
   Repicks: "then every 5 minutes at no extra cost".)
+- **Short** (D36, 2026-12-11): a seed that can't be planted yet still shows its full card. Two changes:
+  1. The short chip turns `.st.short` (dashed warning). That's now also the coin chip (`−12 🪙`) when you can't
+     pay, not only water. The well-too-small chip drops its words (`−200 💧`, dashed); the need line says it.
+  2. A **need line** under the rows, one per shortfall, coins first (`.ledger-need`, spans both grid columns):
+     warning-soft bg, 1.5px **dashed** warning edge, `--radius-md`, padding `--space-2` × `--space-4`, min height
+     34px, `--text-sm` 800 in warning, tabular numbers, gap 6px between lines. Not a button (no outline).
+     The dashed edge and the word "Need" carry it without colour.
+  | Short of | Need line (visible) | Screen-reader sentence adds |
+  |---|---|---|
+  | Coins | `Need 3 more 🪙 · sell a harvest` | "Short: need 3 more coins; sell a harvest." |
+  | Water now | `Need 2 more 💧 · next +5 in 1m` (time ticks with the 1s clock; if there's no next batch: `· the well is filling`) | "Short: need 2 more water; the well is filling." (no time: the sentence isn't live, so it doesn't tick) |
+  | Well too small | `Well holds 160 · make it bigger at the Well` | "Short: your well holds 160; make it bigger at the Well." |
+  A seed you own is never short on coins, but can still be short on water. No `aria-live` on the card: the
+  pick is announced by the packet's label, and a ticking time must not re-announce.
 
 **Line seeds:** being built (2026-12-10); their UI is documented here once built. `[PLACEHOLDER: line seeds UI]`
 
@@ -312,7 +330,8 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 **Undo** for 4s. Let it stay, Graduate and dig up act at once with an **Undo toast** (D31/#28,
 2026-12-09; replaces the inline two-step for dig up). Reset is the only **AlertDialog**.
 **"Can't yet" (R2):** it looks different before you tap, and every tap answers where you tapped
-(callout + the missing currency pulses). Never the HTML `disabled` attribute on those things:
+(callout + the missing currency pulses). Exception (D36): a short seed packet just selects, and its seed
+card answers; the plot tap still nudges. Never the HTML `disabled` attribute on those things:
 `aria-disabled="true"` + the nudge. Real disabled buttons stay only inside details, where the label
 says why. The error toast is for real failures only. A requirement ("🌿 Herbs 1") is a link to the
 Almanac, and the chapter it names glows once (`--dur-pulse`).
@@ -394,11 +413,26 @@ will replace emoji one row of this table at a time.
 | Details popover in | 160ms fade + 4px move from the tile | `--ease-out` | fade only |
 | Nudge shake (R2) | `--dur-nudge` 360ms, 3 × 3px | ease-out | none (ring + callout stay) |
 | Currency pulse (R2) | `--dur-pulse` 1.2s, once | `--ease-out` | ring shows, no scale |
-| Callout in (R2) | 160ms fade + 4px | `--ease-out` | fade only; stays `--dur-callout` 3s |
+| Callout in (R2) | 160ms fade + 4px | `--ease-out` | fade only; stays `--dur-callout` 6s / `--dur-callout-long` 9s |
 | Requirement target glow (R2 #16) | `--dur-pulse` 1.2s, once | ease-out | outline shows, no fade |
 
 Tokens: `--dur-fast` 90ms · `--dur-pick` 160ms · `--dur-base` 200ms · `--dur-slow` 260ms ·
 `--dur-pop` 450ms · `--ease-out` `cubic-bezier(.2,.8,.2,1)` · `--ease-bounce` `cubic-bezier(.3,1.4,.5,1)`.
+
+**How long messages stay** (#54, 2026-12-11; WCAG 2.2.1):
+| Message | Stays | Token |
+|---|---|---|
+| Callout, title only | 6s | `--dur-callout` |
+| Callout with a subline or a shortcut button | 9s | `--dur-callout-long` |
+| Toast with Undo | 4s | `--dur-toast` |
+| Error toast | 8s | `--dur-toast-error` |
+
+Rules: the timer **pauses while the pointer is over it or focus is inside it** and restarts in full when it
+leaves; a ticking time inside doesn't restart it; the next tap anywhere still closes a callout at once;
+a new message replaces the old one. `role="status"` reads it at once, so screen readers don't depend on
+the time. Why this meets 2.2.1: nothing you need lives only in a message (the seed card, the currency
+item's tap callout and details keep it), and hover/focus pauses give the extension. The times are
+reading time (about 2s to find it + 1s per 5 words), rounded up; 3s was too short for two lines.
 All loops stop under `prefers-reduced-motion: reduce`. Nothing flashes more than once a second.
 Scenery never animates on its own (no swaying grass) except the ready bob.
 
