@@ -3,7 +3,8 @@ import { harvest } from './harvest';
 import { PLANTS } from './content';
 import { nextSeed, nextSeedIn, revealSeeds, seenKinds, seenSeeds } from './seedReveal';
 import { settle } from './settle';
-import { newGame } from './state';
+import { seedShortfall } from './seeds';
+import { newGame, type GameState } from './state';
 import { P, T0, ok, ripe } from './testing';
 
 describe('seeds appear as you reach them', () => {
@@ -47,5 +48,27 @@ describe('seeds appear as you reach them', () => {
     expect(nextSeedIn(s, 'veggie')).toBe('potato');
     expect(nextSeedIn(s, 'fruit')).toBeNull();
     expect(nextSeedIn(s, 'flower')).toBeNull();
+  });
+});
+
+describe('seeds research opens show at once (D43, KC #76)', () => {
+  const researched = (done: GameState['research']['done']): GameState =>
+    settle({ ...newGame(T0), coins: 0, research: { done, current: null } }, T0);
+
+  it('Herbs 1 done at 0 🪙: basil is in the tray, short of coins, with its Herbs tab', () => {
+    const s = researched(['soil2', 'herbs1']);
+    expect(seenSeeds(s, 'herb')).toEqual(['basil']);
+    expect(seenKinds(s)).toContain('herb');
+    expect(seedShortfall(s, 'basil', T0)).toEqual({ kind: 'coins', missing: PLANTS.basil.seedPrice });
+  });
+
+  it('Soil 1 done at 0 🪙: corn is in the veggie tray', () => {
+    expect(seenSeeds(researched(['soil1']), 'veggie')).toContain('corn');
+  });
+
+  it('starting seeds still wait for their coins', () => {
+    const s = researched(['soil1']);
+    expect(s.seedsSeen).not.toContain('radish'); // 1 🪙, and this game has 0
+    expect(nextSeed(s)).toBe('radish');
   });
 });

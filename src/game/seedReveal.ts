@@ -1,6 +1,7 @@
-// Seeds appear as you reach them (early-game rails 1B, KC 2026-12-09): a seed shows once it's
-// unlocked and you've first had the coins for it (and a well that holds its water), then stays.
-// One "next" seed shows dimmed as a goal. Pure rules: no browser code.
+// Seeds appear as you reach them (early-game rails 1B, KC 2026-12-09): a starting seed shows once
+// you've first had the coins for it (and a well that holds its water), then stays. A seed research
+// opens shows as soon as the research is done, short or not (D43). One "next" seed shows dimmed as
+// a goal. Pure rules: no browser code.
 
 import { PLANTS, PLANT_IDS, WELL_LEVELS, type PlantId, type PlantKind } from './content';
 import { seedUnlocked } from './seeds';
@@ -13,9 +14,12 @@ function inReach(s: GameState, id: PlantId): boolean {
   return seedUnlocked(s, id) && s.coins >= def.seedPrice && def.waterCost <= WELL_LEVELS[s.well.level].capacity;
 }
 
-/** Remember every seed now in reach (they stay shown). The same object if none is new. */
+/** Research you've finished opened this seed (D43: it shows at once, even when you're short). */
+const openedByResearch = (s: GameState, id: PlantId): boolean => PLANTS[id].unlock !== 'start' && seedUnlocked(s, id);
+
+/** Remember every seed now in reach or opened by research (they stay shown). The same object if none is new. */
 export function revealSeeds(s: GameState): GameState {
-  const fresh = PLANT_IDS.filter((id) => !s.seedsSeen.includes(id) && inReach(s, id));
+  const fresh = PLANT_IDS.filter((id) => !s.seedsSeen.includes(id) && (inReach(s, id) || openedByResearch(s, id)));
   return fresh.length ? { ...s, seedsSeen: [...s.seedsSeen, ...fresh] } : s;
 }
 
