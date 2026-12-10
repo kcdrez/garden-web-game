@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { PLANTS, type PlantId } from '../../game/content';
-import type { HarvestUse } from '../../game/harvest';
-import { harvestChoices, newChoices } from '../../game/harvestChoices';
+import { harvestChoices, isHarvestUse, newChoices } from '../../game/harvestChoices';
 import { waitsForHive } from '../../game/hive';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
@@ -44,7 +43,7 @@ export function ReadyDetails({ s, now, actions, index, plant }: ReadyDetailsProp
 function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsProps & { onStay(): void }) {
   const choices = harvestChoices(s, index, now);
   const fresh = newChoices(s, choices);
-  const uses = choices.filter((c): c is HarvestUse => c !== 'stay');
+  const uses = choices.filter(isHarvestUse);
   return (
     <>
       {waitsForHive(s, plant) && <p className="details-note" data-role="wait-for-hive"><LinkedLine text={waitForHiveText(PLANTS[plant])} actions={actions} /></p>}

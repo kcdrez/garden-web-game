@@ -74,6 +74,7 @@ export const NEW_CHOICE_LINE: Record<HarvestChoice, string> = {
   sell: '',
   bees: 'Flowers can go to the 🐝 Hive for 🍯 Honey.',
   notes: 'Any harvest can go into the Almanac as 📖 Notes, instead of selling it.',
+  seed: '', // [PLACEHOLDER: going to seed's New line names its child; the UI step words it]
   stay: "Keep a plant instead of harvesting it. They'll get a name and bring gifts.",
 };
 

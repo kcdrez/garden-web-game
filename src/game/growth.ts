@@ -1,7 +1,7 @@
 // Growth: how far a plot (or a pot's herb) has grown by a time, counting basil's help.
 // Pure rules: `now` comes in as an argument.
 
-import { PLANTS, type PlantId } from './content';
+import { PLANTS, RELATIVES, type PlantId } from './content';
 import type { PlantColour } from './colour';
 import type { Friend } from './friends';
 import { lineGrowMs, plotPersonality, type PlotLine } from './lineBonus';
@@ -52,15 +52,31 @@ export type PlotStatus =
   | { kind: 'empty' }
   | { kind: 'waiting'; plant: PlantId }
   | { kind: 'growing'; plant: PlantId; progress: number; remainingMs: number; boosted: boolean }
-  | { kind: 'ready'; plant: PlantId };
+  | { kind: 'ready'; plant: PlantId }
+  /** Going to seed (D76): `plant` is the parent, `gives` the kind learned when the head is done. */
+  | { kind: 'seeding'; plant: PlantId; gives: PlantId; progress: number; remainingMs: number };
 
-/** Digging up gives the seed back only before the first pick and before it's ready (KC, 2026-12-08, option B). */
+/** How long this plot's seed head takes (its parent's Relative, D29 slice 1). */
+export const headMs = (plot: Plot): number => RELATIVES[plot.plant]?.headMs ?? 0;
+
+/** When this plot's seed head is done, or null if it isn't going to seed. */
+export const headDoneAt = (plot: Plot): number | null => (plot.seeding ? plot.seeding.startedAt + headMs(plot) : null);
+
+/** A plot going to seed, as of `now` (basil doesn't speed a head, O5). Settle frees the plot once it's done. */
+function seedingStatus(plot: Plot, seeding: NonNullable<Plot['seeding']>, now: number): PlotStatus {
+  const total = headMs(plot);
+  const elapsed = Math.min(total, Math.max(0, now - seeding.startedAt));
+  return { kind: 'seeding', plant: plot.plant, gives: seeding.gives, progress: total ? elapsed / total : 1, remainingMs: total - elapsed };
+}
+
+/** Digging up gives the seed back only before the first pick and before it's ready (KC, 2026-12-08, option B); a seed head gives nothing (O4). */
 export const seedComesBack = (plot: Plot, now: number, boost: Boost = null): boolean =>
-  !plot.picks && plotStatus(plot, now, boost).kind !== 'ready';
+  !plot.picks && !plot.seeding && plotStatus(plot, now, boost).kind !== 'ready';
 
 /** A plot's (or a pot's) state. Pass the boost from `plotBoost` for a plot next to basil. */
 export function plotStatus(plot: Plot | null, now: number, boost: Boost = null): PlotStatus {
   if (!plot) return { kind: 'empty' };
+  if (plot.seeding) return seedingStatus(plot, plot.seeding, now);
   if (plot.awaitingDrink) return { kind: 'waiting', plant: plot.plant };
   const growMs = growTime(plot);
   const grown = growthAt(plot, boost, now);

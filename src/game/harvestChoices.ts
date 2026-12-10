@@ -9,21 +9,29 @@ import type { HarvestUse } from './harvest';
 import { hiveHasRoom, isFlower, waitsForHive } from './hive';
 import { tileStatus } from './plots';
 import { notesOpen } from './research';
+import { canGoToSeed } from './seeding';
 import type { GameState } from './state';
 
-/** A ready crop's choices: a place to go (sell, bees, notes) or 💛 Let it stay. */
-export type HarvestChoice = HarvestUse | 'stay';
+/** A ready crop's choices: a place to go (sell, bees, notes), going to seed (D76), or 💛 Let it stay. */
+export type HarvestChoice = HarvestUse | 'seed' | 'stay';
+
+/** Is this choice a place for the harvest to go (not going to seed or Let it stay)? */
+export const isHarvestUse = (c: HarvestChoice): c is HarvestUse => c !== 'seed' && c !== 'stay';
 
 /** Where harvests can go in this garden, as they unlock. */
 function harvestUses(s: GameState): HarvestUse[] {
   return ['sell', ...(s.hive.built ? (['bees'] as const) : []), ...(notesOpen(s) ? (['notes'] as const) : [])];
 }
 
-/** This ready plot's choices, in button order: its places to go, then Let it stay. None if it isn't ready. */
+/**
+ * This ready plot's choices, in button order: its places to go, going to seed, then Let it stay. None if it isn't
+ * ready. Going to seed makes a ready peas ask (D76's accepted cost: no one-tap sell until clover is learned).
+ */
 export function harvestChoices(s: GameState, tile: number, now: number): HarvestChoice[] {
   const plot = s.plots[tile];
   if (!plot || plot.friend || tileStatus(s, tile, now).kind !== 'ready') return [];
-  const uses = harvestUses(s).filter((u) => u !== 'bees' || isFlower(plot.plant));
+  const uses: HarvestChoice[] = harvestUses(s).filter((u) => u !== 'bees' || isFlower(plot.plant));
+  if (canGoToSeed(s, tile, now)) uses.push('seed');
   return canBefriend(s, tile, now) ? [...uses, 'stay'] : uses;
 }
 
@@ -38,7 +46,7 @@ export function oneTapUse(s: GameState, tile: number, now: number): HarvestUse |
   const plot = s.plots[tile];
   if (plot && waitsForHive(s, plot.plant)) return null;
   const [only, ...rest] = harvestChoices(s, tile, now);
-  return only && only !== 'stay' && !rest.length ? only : null;
+  return only && isHarvestUse(only) && !rest.length ? only : null;
 }
 
 /** The choices here the player hasn't been shown yet (each gets a "new" mark). */
