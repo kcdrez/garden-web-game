@@ -94,13 +94,19 @@ interface Run {
   gifts: { t: number; cur: Currency; amt: number; locked: boolean; size: number }[];
   loop: { t: number; coins: number; honey: number; notes: number; plots: number }[]; // cumulative loop income at each check-in end
   bees: number; notesHarvests: number; befriendedAt: number | null; hiveAt: number | null; flow: number[];
+  /** Each watering (petal fill): when, and the well's flow per hour then. */
+  waterings: { t: number; flow: number }[];
+  /** Each check-in's arrival: was the well full (it spilled while you were away)? */
+  arrivals: { t: number; full: boolean }[];
 }
+/** The 💧 petal as played (watering.ts varies it; defaults = the build's round 14b numbers). */
+export interface PetalOpts { on: boolean; water: number; portions: number }
 
 /** One player for `days` days. */
-export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, seed: number, days = 14): Run {
+export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, seed: number, days = 14, petal: PetalOpts = { on: true, water: 5, portions: PETAL_PORTIONS }): Run {
   const R = rng(seed * 7919 + prof.times.length * 31 + bef.length);
   let s: GameState = newGame(0);
-  const run: Run = { research: [], gifts: [], loop: [], bees: 0, notesHarvests: 0, befriendedAt: null, hiveAt: null, flow: [] };
+  const run: Run = { research: [], gifts: [], loop: [], bees: 0, notesHarvests: 0, befriendedAt: null, hiveAt: null, flow: [], waterings: [], arrivals: [] };
   let sold = 0, spentH = 0, spentN = 0, giftH = 0, giftN = 0;
   let gift: { start: number; roll: number; petal: boolean } | null = null, friendTile = -1;
   const times = checkins(prof, days, R);
@@ -127,7 +133,7 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
       if (gift.petal) odds.honey += 20;
       const tot = odds.coins + odds.honey + odds.notes;
       const cur: Currency = gift.roll < odds.coins / tot ? 'coins' : gift.roll < (odds.coins + odds.honey) / tot ? 'honey' : 'notes';
-      const amt = Math.max(1, Math.round(giftAmount(v, s.plots[friendTile]!.plant, BASE_PORTIONS + (gift.petal ? PETAL_PORTIONS : 0), flowPerH(s), cur)));
+      const amt = Math.max(1, Math.round(giftAmount(v, s.plots[friendTile]!.plant, BASE_PORTIONS + (gift.petal ? petal.portions : 0), flowPerH(s), cur)));
       const locked = (cur === 'honey' && !s.hive.built) || (cur === 'notes' && !almanacOpen(s));
       run.gifts.push({ t: now, cur, amt, locked, size: giftAmount(v, s.plots[friendTile]!.plant, BASE_PORTIONS, flowPerH(s), 'coins') }); // size: base gift before currency
       s = { ...s, [cur]: s[cur] + amt };
@@ -136,9 +142,9 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
       return true;
     }
     // 2. fill her 💧 petal (5 water) once per gift (G4)
-    if (gift && !gift.petal) {
+    if (gift && !gift.petal && petal.on) {
       const w = waterAt(s, now);
-      if (w.amount >= 5) { s = { ...s, water: rebaseWater(w, now, w.amount - 5) }; gift.petal = true; return true; }
+      if (w.amount >= petal.water) { s = { ...s, water: rebaseWater(w, now, w.amount - petal.water) }; gift.petal = true; run.waterings.push({ t: now, flow: flowPerH(s) }); return true; }
     }
     // 3. befriend
     if (bef !== 'never' && friendTile < 0 && unlocked(s)) {
@@ -225,6 +231,7 @@ export function play(v: Variant, prof: Prof, bef: Befriend, rpol: ResearchPol, s
   for (let k = 0; k < times.length; k++) {
     let now = Math.max(times[k], run.loop.length ? run.loop[run.loop.length - 1].t : 0);
     const nextAt = times[k + 1] ?? now + 12 * HOUR, start = now;
+    { const st = settle(s, now); const w = waterAt(st, now); run.arrivals.push({ t: now, full: w.amount >= w.capacity }); }
     while (now - start < CAP) {
       if (step(now, nextAt)) { now += THINK; continue; }
       const t = Math.max(now + 1_000, nextEvent(now)); // an event due now that changed nothing: move on a second
