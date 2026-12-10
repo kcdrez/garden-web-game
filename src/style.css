@@ -411,7 +411,7 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
   .recipe-who { display: none; }
   .st { height: 34px; padding: 0 var(--space-4); gap: var(--space-2); font-size: var(--text-sm); }
 }
-/* Seed packet (R2 size): accent-soft with a wood edge; selected = primary-soft + ink outline + halo. */
+/* Seed packet (R2 size): accent-soft with a wood edge; selected = primary-soft + ink outline, standing up (#40). */
 .packet {
   position: relative; flex: none; width: var(--packet-w); height: var(--packet-h); padding: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
@@ -419,18 +419,22 @@ button.plot.growing:hover:not(:disabled), button.plot.ready:hover:not(:disabled)
   font-size: var(--text-sm); font-weight: 800;
 }
 .packet:hover:not(:disabled) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
-.packet.selected, .packet.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); }
+.packet.selected, .packet.selected:hover:not(:disabled) { background: var(--color-primary-soft); border: var(--outline); }
 /* A mother's line seeds (step 6; layout pass mockup): rose like everything friend, her face, "3 left". */
 .packet.line, .packet.line:hover:not(:disabled) { background: var(--color-friend-soft); border-color: var(--color-friend); }
-.packet.line.selected, .packet.line.selected:hover:not(:disabled) { border: var(--outline); box-shadow: var(--lift-sm), 0 0 0 4px var(--color-friend-soft); }
+.packet.line.selected, .packet.line.selected:hover:not(:disabled) { border: var(--outline); }
 /* Short (R2 "saving for", D36): unlocked but you can't plant it from the tray (coins, or a well too small).
    Dashed, warning price; short on coins adds a coin line that fills as you save. It still selects:
-   selected + short = primary-soft, a dashed ink edge, the usual halo and lift. */
+   selected + short = primary-soft, a dashed ink edge, standing up like any selected packet. */
 .packet.short, .packet.short:hover:not(:disabled) { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
 .packet.short .price { color: var(--color-warning); }
 .packet.short.selected, .packet.short.selected:hover:not(:disabled) {
-  background: var(--color-primary-soft); border: var(--outline); border-style: dashed; box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft);
+  background: var(--color-primary-soft); border: var(--outline); border-style: dashed;
 }
+/* Selected (normal, short or line; #40): no halo, the packet stands up out of the row on the full lift.
+   The raise is instant (translate isn't transitioned); a press drops it back like any sticker. */
+.packet.selected, .packet.selected:hover:not(:disabled) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
+.packet.selected:active:not(:disabled) { box-shadow: none; translate: none; }
 .save-line { position: absolute; left: 10px; right: 10px; bottom: 7px; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
 .save-line > i { display: block; height: 100%; background: var(--color-accent-text); }
 /* The one "next" seed (R2 "soon" teaser): dashed, see-through, greyed sprite; the price is the goal. */
