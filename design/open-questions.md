@@ -1330,6 +1330,14 @@ batch (Next session); pots stay instant until #37 is decided.
     active); back to the game designer before the Meadow's slice. S3: ¾ splits only active players; the sim proposes
     **¾ on D29's plot ladder, ⅘ on today's**; never full (Meadow weakly solved) or ⅔ and below (plot always wins).
     S3 ships with the slice that places pairing, so the share is set then.
+- **D131: D29 slice 1's build scope (PM decision, KC can override, 2026-12-10).** Plan:
+  [d29-slice-1-build](plans/2026-12-10-d29-slice-1-build.md), six commits, one save bump (v23 → v24). In: going to seed
+  (sunflower → 🪻 lavender 4m, peas → 🍀 clover 2m; opens at the first honey; the seed puff, #51 option A), 📦 Boxes
+  (holds 5, +1 a level), Bees as two knobs (Busy wings, Rich comb, D130's steps, B2), and two Bees knob rows in
+  today's Almanac (the research-tree layout waits on KC). Calls: rose and tulip are parked until slice 2 (they're
+  Relatives of clover and marigold there), but a save that learned them keeps them; the migration takes nothing away
+  (Bees 1 → lavender and clover learned, Bees 2 / 5 → Boxes 5 / 6, Bees 3 → Busy wings 3, a Bees level in progress is
+  refunded); the Almanac change is the two knob rows only. Defaults for open items are in the plan.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

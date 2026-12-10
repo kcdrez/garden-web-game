@@ -5,22 +5,23 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main 3ad5aba): the lists had fallen behind the build. The glossary batch, #181, the phone tab bar and all of batches 16–19's build lists are on main; they moved to **Done** with their commits. Everything below is open.
 
 ## Now
-Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the phone tab bar → (3) D29 slice 1. **(1) and (2) are built** (Done). D29 slice 1 is next but still in design, so until it's ready the developer takes the ready items below ([D128](open-questions.md), PM, KC can override). The tester's first full pass runs now.
+Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the phone tab bar → (3) D29 slice 1. **(1) and (2) are built** (Done). **D29 slice 1 is now ready to build** (Run 1 and #51 landed; [build plan](plans/2026-12-10-d29-slice-1-build.md), PM, KC can override). The developer finishes the small item in hand, then starts slice 1. The tester's first full pass runs now.
 
 **Developer-ready** (approved or specced, no open question), in this order:
+0. **D29 slice 1** ([build plan](plans/2026-12-10-d29-slice-1-build.md); D75–D77, D130; medium, 6 commits, one save bump v23 → v24): going to seed (sunflower → 🪻 lavender 4 m, peas → 🍀 clover 2 m, opens at the first honey, seed puff A), 📦 Boxes (holds 5, +1 a level, coins and builder), 🐝 Bees as Busy wings / Rich comb with B2, two Bees rows in today's Almanac (no new layout). Takes priority over items 1–3 once the current one is done. Artist spot-checks after steps 4 and 5; tester after all six.
 1. **Tutorial follow-ups 2–6** (small; [spot-check §Follow-up](ui/2026-12-10-tutorial.md)): the new Flowers tab fades in (`KindTabs.tsx`, `--dur-base`) · the gift packet's pop plays once, when the gift lands (`useBecameTrue`, the seed bar) · the Hive glow waits for 60% on screen (`useSeenOnce.ts`, `threshold: 0.6`; check it still applies on phones after D120's tabs) · a dug-up gift seed keeps its gift mark, no `↩ Return` (`giftSeeds` on dig-up, `src/game/`) · callout screen-reader text without a doubled stop (`Callout.tsx`; may be moot after the copy sweep 3fdd348: confirm first). None is in a commit message; the developer confirms each is still open before starting.
 2. **#29 a hash URL per place** (routing b, KC-approved; small). One hash hook replaces `savePlace`; a place or tab switch pushes one history entry, popovers and seed picks don't. Phones and desktop share place ids (D120 addendum 4), so tabs need no special case. `App.tsx`, `storage.ts`, the tab bar. [Plan](plans/2026-12-09-routing.md)
 3. **#67 researcher chip, option A** (KC picked A, 3fc2f09; small to medium): an emoji placeholder distinct from 👷 (identity open, leaning master gardener). Top bar (`src/ui/header/`). Artist spot-checks the phone bar after (the doc is older than D120). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
 
 **Waiting on the artist first:**
 - **#88** the pot corner's hover tip says what it is, the callout says why not (the tip hides while its callout shows). Artist adds the guide line; then developer, small (`potLabels.ts`, `PotSpot.tsx`, `MakePotCorner.tsx`, `nudges.ts`). [Bug](bugs.md)
-- **#51** the seed head on the plot without 🌾, and the Go to seed button's words. Blocks D29 slice 1. [#51](open-questions.md)
+- ~~**#51** the seed head~~: landed ([option A](ui/2026-12-10-seed-head.md), built in slice 1; KC can swap the look).
 
 **Waiting on the simulator:**
-- **D29 slice 1, Run 1** ([D77](open-questions.md)): Bees L1 felt (B1, B1 + B2, rounding per level, clover vs D33) and whether Boxes' 5-flower hold binds. Must land before slice 1's build.
+- ~~**D29 slice 1, Run 1**~~: landed ([Run 1](sim/2026-12-10-d29-run1.md), D130). The per-level rerun with D130's steps is in progress; it doesn't block the build (data only).
 
 **PM:**
-- **D29 slice 1: re-scope for the build** once Run 1 and #51 land ([D76](open-questions.md), [D77](open-questions.md); [proposal](proposals/2026-12-10-d29-slice-1.md)). Medium; bumps the save. Two verbs, result-first `🪻 Lavender · 4m`, opens at the first Honey, Bees L1 front-loaded.
+- ~~**D29 slice 1: re-scope for the build**~~: done, [build plan](plans/2026-12-10-d29-slice-1-build.md). To log as one decision (PM, KC can override): rose and tulip park until slice 2 (a save with Bees 4 keeps them); the migration grandfathers every Bees level; the Almanac change is two knob rows only.
 
 **Tester:**
 - **First full pass, now** ([D70](open-questions.md)): main at 3ad5aba (tutorial, test 2's pairing and hatch, the glossary batch, #181, the phone tab bar, spot-checked 14e904e). Creates `e2e/`; includes D120's tab steps, #178's checks (outside tap, Escape, Cancel in a confirm keeps it open), and that a short packet and a short job box have no bar (#163's overlap check is retired). Verifies the built bugs in [bugs.md](bugs.md). Bugs to bugs.md; PM triages.
