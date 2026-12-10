@@ -16,7 +16,6 @@ import { isStuck } from './stuck';
 import { plotBuildStatus, unlockPlot } from './plotUnlocks';
 import { buyAndPlant, removePlant, tileStatus } from './plots';
 import { harvest } from './harvest';
-import { giveDrink } from './fruitDrink';
 import { pickHerb, plantHerb, removeHerb } from './pots';
 import { pickUpPot, setDownPot } from './loosePots';
 import { buildPot, potBuildStatus } from './potBuilds';
@@ -73,8 +72,8 @@ function play() {
   wait(PLANTS.sunflower.growMs);
   step('build hive', buildHive(s, now));
   wait(Math.max(HIVE.buildMs, PLANTS.strawberry.growMs - PLANTS.sunflower.growMs));
+  // The pick pours its drink in the same tap when the well has it (D83).
   step('pick strawberry', harvest(s, P - 1, now));
-  step('water strawberry', giveDrink(s, P - 1, now));
   step('dig up strawberry', removePlant(s, P - 1, now));
   step('sunflower to the bees', harvest(s, P, now, 'bees'));
   wait(2 * HOUR);

@@ -41,26 +41,42 @@ describe('fruit plants', () => {
   const F = PLANTS.strawberry;
   const planted = (): GameState => ok(buyAndPlant({ ...rich(pastTutorial(newGame(T0))), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
 
+  /** The same state with `amount` water in the well at `at`. */
+  const withWater = (s: GameState, amount: number, at: number): GameState => ({ ...s, water: { amount, updatedAt: at } });
+
   it('fruits after its first wait, stays after picking, and fruits again after a drink, with no seed', () => {
     let s = planted();
     expect(plotStatus(s.plots[P], T0 + F.growMs - 1).kind).toBe('growing');
-    const water = waterAt(s, T0 + F.growMs).amount;
-    s = ok(harvest(s, P, T0 + F.growMs));
+    s = ok(harvest(withWater(s, 0, T0 + F.growMs), P, T0 + F.growMs));
     expect(s.coins).toBe(1000 - F.seedPrice + F.sellPrice);
     expect(s.plots[P]).toMatchObject({ plant: 'strawberry', picks: 1, awaitingDrink: true });
-    expect(waterAt(s, T0 + F.growMs).amount).toBe(water); // picking costs no water
     const drank = T0 + F.growMs + 1;
-    s = ok(giveDrink(s, P, drank));
+    s = ok(giveDrink(withWater(s, 100, drank), P, drank));
     const t2 = drank + F.regrowMs!;
     expect(plotStatus(s.plots[P], t2 - 1).kind).toBe('growing');
     s = ok(harvest(s, P, t2));
     expect(s.coins).toBe(1000 - F.seedPrice + 2 * F.sellPrice);
   });
 
+  it('a pick pours its drink in the same tap when the well has it (D83)', () => {
+    const at = T0 + F.growMs;
+    const water = waterAt(planted(), at).amount;
+    const s = ok(harvest(planted(), P, at));
+    expect(s.coins).toBe(1000 - F.seedPrice + F.sellPrice);
+    expect(s.plots[P]).toEqual({ plant: 'strawberry', plantedAt: at, picks: 1 });
+    expect(waterAt(s, at).amount).toBe(water - F.drinkWater!);
+  });
+
+  it('a pick with the well short of the drink waits for it, and costs no water (D83)', () => {
+    const at = T0 + F.growMs;
+    const s = ok(harvest(withWater(planted(), F.drinkWater! - 1, at), P, at));
+    expect(s.plots[P]).toMatchObject({ awaitingDrink: true });
+    expect(waterAt(s, at).amount).toBe(F.drinkWater! - 1);
+  });
+
   it('waits with one fruit ready (no pile-up while you are away)', () => {
-    const s = planted();
     const late = T0 + F.growMs + 10 * F.regrowMs!;
-    const after = ok(harvest(s, P, late));
+    const after = ok(harvest(withWater(planted(), 0, late), P, late));
     expect(after.coins).toBe(1000 - F.seedPrice + F.sellPrice);
     expect(plotStatus(after.plots[P], late + 1).kind).toBe('waiting');
   });

@@ -3,6 +3,7 @@
 
 import { PLANTS, type PlantId } from './content';
 import type { Plot } from './growth';
+import { pourIfWater } from './fruitDrink';
 import { honeyAt } from './herbs';
 import { lineSellPrice } from './lineBonus';
 import { queueFlower } from './hive';
@@ -18,11 +19,12 @@ export type HarvestUse = 'sell' | 'bees' | 'notes';
 /**
  * Harvest a ready plot. Everything can be sold; a flower can go to the bees instead, if the hive
  * has room (choose on the plot, KC 2026-12-08; replaces the basket). The first pumpkin ends the
- * tutorial, and its gift comes in the same change (D62).
+ * tutorial, and its gift comes in the same change (D62). A fruit's drink is poured in the same
+ * change when the well has it (D83), so one Undo reverses both.
  */
 export function harvest(state: GameState, plotIndex: number, now: number, use: HarvestUse = 'sell'): Result {
   const s = settle(state, now);
-  return afterOk(takeHarvest(s, plotIndex, now, use), (after) => giftIfTutorialEnds(s, after, now));
+  return afterOk(takeHarvest(s, plotIndex, now, use), (after) => pourIfWater(giftIfTutorialEnds(s, after, now), plotIndex, now));
 }
 
 /** The harvest itself, from a settled state. */

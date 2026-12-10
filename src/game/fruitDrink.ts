@@ -1,5 +1,6 @@
-// Fruit drinks (S1 "a drink for every berry", D54): after each pick a fruit plant waits, content,
-// until you water it; the drink starts its next fruit. Waiting costs nothing and loses nothing.
+// Fruit drinks (S1 "a drink for every berry", D54): each pick costs a fruit plant a drink, which
+// starts its next fruit. The pick pours it when the well has enough (D83); otherwise the plant
+// waits, content, until you water it. Waiting costs nothing and loses nothing.
 // Pure rules: `now` comes in as an argument.
 
 import { PLANTS } from './content';
@@ -31,4 +32,10 @@ export function giveDrink(state: GameState, plotIndex: number, now: number): Res
   const plots = s.plots.slice();
   plots[plotIndex] = { plant: plot.plant, plantedAt: now, picks: plot.picks };
   return { ok: true, state: { ...s, water: rebaseWater(info, now, info.amount - cost), plots } };
+}
+
+/** A pick's drink in the same tap (D83): poured if this plot waits for one and the well has it, else the plant waits. */
+export function pourIfWater(state: GameState, plotIndex: number, now: number): GameState {
+  const r = giveDrink(state, plotIndex, now);
+  return r.ok ? r.state : state;
 }

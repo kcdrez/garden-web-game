@@ -10,10 +10,10 @@ import { waterAt } from './well';
 
 const F = PLANTS.strawberry;
 const PICKED = T0 + F.growMs;
-/** A strawberry picked once at PICKED, with `water` left in the well. */
+/** A strawberry picked once at PICKED from a dry well (so it waits for its drink), then `water` in the well. */
 const picked = (water = 100): GameState => {
   const s = ok(buyAndPlant({ ...rich(pastTutorial(newGame(T0))), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
-  const after = ok(harvest(s, P, PICKED));
+  const after = ok(harvest({ ...s, water: { amount: 0, updatedAt: PICKED } }, P, PICKED));
   return { ...after, water: { amount: water, updatedAt: PICKED } };
 };
 
@@ -59,5 +59,27 @@ describe('fruit numbers (S1, D54)', () => {
       expect(def.drinkWater !== undefined, id).toBe(def.kind === 'fruit');
       if (def.drinkWater !== undefined) expect(def.drinkWater, id).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('one tap picks and pours (D83)', () => {
+  /** A ripe strawberry at PICKED with `water` in the well. */
+  const ready = (water: number): GameState => {
+    const s = ok(buyAndPlant({ ...rich(pastTutorial(newGame(T0))), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
+    return { ...s, water: { amount: water, updatedAt: PICKED } };
+  };
+
+  it('with enough water, the pick pours the drink and the next fruit starts', () => {
+    const s = ok(harvest(ready(20), P, PICKED));
+    expect(s.plots[P]).toEqual({ plant: 'strawberry', plantedAt: PICKED, picks: 1 });
+    expect(waterAt(s, PICKED).amount).toBe(20 - F.drinkWater!);
+  });
+
+  it('short of water, the plant waits as before and its own tap pours later', () => {
+    const s = ok(harvest(ready(F.drinkWater! - 1), P, PICKED));
+    expect(s.plots[P]).toMatchObject({ awaitingDrink: true });
+    expect(waterAt(s, PICKED).amount).toBe(F.drinkWater! - 1);
+    const later = { ...s, water: { amount: F.drinkWater!, updatedAt: PICKED + 1 } };
+    expect(ok(giveDrink(later, P, PICKED + 1)).plots[P]).toEqual({ plant: 'strawberry', plantedAt: PICKED + 1, picks: 1 });
   });
 });
