@@ -44,9 +44,12 @@ export interface PlantDef {
   hiveMs?: number;
   /**
    * Fruits only: they stay planted. `growMs` is the wait for the first fruit; after each pick the
-   * next is ready this much later, with no seed or water (KC, 2026-12-08).
+   * plant waits for a drink (`drinkWater`), then the next is ready this much later, with no seed
+   * (KC, 2026-12-08; S1 "a drink for every berry", D54).
    */
   regrowMs?: number;
+  /** Fruits only: water for the drink that starts the next fruit after a pick (S1). */
+  drinkWater?: number;
   /**
    * Herbs only: they grow in pots on plot corners and help every plot the pot touches while
    * fully grown (KC, 2026-12-08). `faster`: those plots grow this many times as fast (live).
@@ -116,20 +119,28 @@ function flower(
   };
 }
 
+/** A fruit's own numbers, replacing the rule's: thirsty (planting takes 1.5× the water), its drink, its seed. */
+type FruitOverrides = { thirsty?: boolean; drink?: number; seed?: number };
+
 /**
  * A fruit plant: plant once (seed + water, sized like a crop that grows as long as its first fruit
- * takes), then pick it again every `regrowMs`. Each pick is worth about a third of a normal crop
- * on the same timer: no seed or water per pick, but the plant holds its plot.
+ * takes), then after each pick give it a drink and it fruits again `regrowMs` later (S1, D54). Each
+ * pick is worth about a third of a normal crop on the regrow timer. The drink is half that row's
+ * water [PLACEHOLDER: later-stage sim; only the strawberry's drink is tested].
  */
-function fruit(id: PlantId, name: string, emoji: string, firstMs: number, regrowMs: number, unlock: Unlock = 'almanac', thirsty = false): PlantDef {
+function fruit(
+  id: PlantId, name: string, emoji: string, firstMs: number, regrowMs: number,
+  unlock: Unlock = 'almanac', overrides: FruitOverrides = {},
+): PlantDef {
   const first = BASELINE.find(([ms]) => ms === firstMs);
   const regrow = BASELINE.find(([ms]) => ms === regrowMs);
   if (!first || !regrow) throw new Error(`No baseline row for ${name}`);
   return {
     id, name, emoji, kind: 'fruit', unlock, growMs: firstMs, regrowMs,
-    waterCost: Math.round(first[1] * (thirsty ? 1.5 : 1)),
-    seedPrice: Math.round(first[2] / 2),
+    waterCost: Math.round(first[1] * (overrides.thirsty ? 1.5 : 1)),
+    seedPrice: overrides.seed ?? Math.round(first[2] / 2),
     sellPrice: Math.round(regrow[2] * 0.35),
+    drinkWater: overrides.drink ?? Math.round(regrow[1] / 2),
   };
 }
 
@@ -178,12 +189,15 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   sweetPotato: crop('sweetPotato', 'Sweet potato', '🍠', 12 * HOUR, 'thirsty', 'almanac'),
   giantPumpkin: crop('giantPumpkin', 'Giant pumpkin', '🏆', 24 * HOUR, 'thirsty', 'almanac'),
   // Fruits: plant once, pick again and again.
-  strawberry: fruit('strawberry', 'Strawberry', '🍓', 15 * MINUTE, 5 * MINUTE, 'start'),
+  // S1 "a drink for every berry" (D54; design/sim/2026-12-11-strawberry-drink.md): regrow 5 → 15 min
+  // (a pick sells 47), drink 5 💧 (the rule says 6, which is best for nobody; 4 is solved again),
+  // seed 68 → 34 (a quarter of the row's price, as crops) so it's no longer the hive-money trap.
+  strawberry: fruit('strawberry', 'Strawberry', '🍓', 15 * MINUTE, 15 * MINUTE, 'start', { drink: 5, seed: 34 }),
   blueberry: fruit('blueberry', 'Blueberry bush', '🫐', 2 * HOUR, 30 * MINUTE, 'soil3'),
   grapes: fruit('grapes', 'Grapevine', '🍇', 4 * HOUR, 1 * HOUR, 'soil4'),
   cherry: fruit('cherry', 'Cherry tree', '🍒', 12 * HOUR, 2 * HOUR, 'soil5'),
   apple: fruit('apple', 'Apple tree', '🍎', 24 * HOUR, 4 * HOUR, 'soil5'),
-  lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'water4', true),
+  lemon: fruit('lemon', 'Lemon tree', '🍋', 24 * HOUR, 8 * HOUR, 'water4', { thirsty: true }),
   // Herbs (pots on corners), one per Herb lore level. [PLACEHOLDER numbers and emoji]
   basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbs1'),
   chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbs2'),
@@ -256,7 +270,9 @@ export const PLOT_UNLOCKS: PlotUnlock[] = [
 export const HIVE = {
   /** The hive can be built once you've harvested this plant (placeholder: "on your first return"). */
   unlockAfterHarvesting: 'pumpkin' as PlantId,
-  cost: 100,
+  // 100 → 90 (D54; strawberry-drink sim §3): a climber who builds before replanting gets the hive
+  // no later than a saver. 95 fails by 1 🪙 to the build guard that keeps a seed's worth.
+  cost: 90,
   buildMs: 10 * MINUTE,
   /** Flowers the hive holds at once (🐝 Bees 2: roomyCapacity; 🐝 Bees 5: one more). */
   capacity: 5,

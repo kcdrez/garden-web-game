@@ -16,9 +16,13 @@ import { needLine, needWords } from './needLines';
 export type StickerKind = 'cost' | 'own' | 'get' | 'short';
 /** One chip: `lead` before the icon (a cost's "−1"), `text` after it (a gain's "4", "your seed", "· have 0"). */
 export type Sticker = { kind: StickerKind; icon: string; lead?: string; text?: string };
+/** A line of chips and when it comes (`🪙 4 in 10s`). */
+export type RecipeRow = { stickers: Sticker[]; when: string };
 export type Recipe = {
   plant: { stickers: Sticker[]; potCost?: Sticker };
-  get: { stickers: Sticker[]; when: string };
+  get: RecipeRow;
+  /** A fruit's repick (S1): its drink → its pick, and when. */
+  again?: RecipeRow;
   helps?: { icon: string; text: string };
   /** One line per thing it's short of (D36): `Need 3 more 🪙 · sell a harvest`; a well too small links to it (#51). */
   needs: LinkedText[];
@@ -86,11 +90,23 @@ function getPart(def: PlantDef, personality?: PersonalityId) {
     stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
     words += ` or ${def.honey} honey`;
   }
-  // Plants that pick again cost no more water: say "free" (KC, 2026-12-10).
-  const when = `in ${formatDuration(growMs)}` + (def.regrowMs ? `, then ${everyText(def.regrowMs)}, free` : '') + tag(p?.bonus.growTime);
-  const whenWords = `in ${spokenDuration(growMs)}` + (def.regrowMs ? `, then every ${spokenDuration(def.regrowMs)} at no extra cost` : '');
+  // Herbs pick again for no more water: say "free" (KC, 2026-12-10). A fruit's repick has its own "Again" row (S1).
+  const free = def.regrowMs && !def.drinkWater;
+  const when = `in ${formatDuration(growMs)}` + (free ? `, then ${everyText(def.regrowMs!)}, free` : '') + tag(p?.bonus.growTime);
+  const whenWords = `in ${spokenDuration(growMs)}` + (free ? `, then every ${spokenDuration(def.regrowMs!)} at no extra cost` : '');
   const perk = p ? ` ${p.name}: ${p.perk}.` : '';
   return { stickers, when, words: `Get ${words} ${whenWords}.${perk}` };
+}
+
+/** A fruit's repick (S1): `−5 💧 → 🪙 47 in 15m`, after each pick. No math: one drink, one pick. */
+function againPart(def: PlantDef): { row: RecipeRow; words: string } | undefined {
+  if (!def.drinkWater || !def.regrowMs) return undefined;
+  const stickers: Sticker[] = [
+    { kind: 'cost', icon: '💧', lead: `${MINUS}${def.drinkWater}` },
+    { kind: 'get', icon: '🪙', text: `${def.sellPrice}` },
+  ];
+  const words = ` Again, after each pick: give it ${def.drinkWater} water to get ${plural(def.sellPrice, 'coin')} in ${spokenDuration(def.regrowMs)}.`;
+  return { row: { stickers, when: `in ${formatDuration(def.regrowMs)}` }, words };
 }
 
 /** The selected seed's card: a seed of this kind, or with `line`, one of her line's seeds. An herb also needs a pot on a corner. */
@@ -102,12 +118,14 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const herb = def.kind === 'herb';
   const potCost: Sticker | undefined = herb ? { kind: 'cost', icon: '🪴', text: `${MINUS}${POT.cost} 🪙` } : undefined;
   const get = getPart(def, line?.personality);
+  const again = againPart(def);
   const helps = herb ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);
   const plantWords = `${seed.words} and ${water.words}` + (herb ? `, plus a pot that costs ${plural(POT.cost, 'coin')}` : '');
   const title = line ? lineSeedTitle(def, line.name) : def.name;
-  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (helps ? ` Helps: ${helps.text}.` : '') + needs.words;
-  return { plant: { stickers: [seed.sticker, water.sticker], potCost }, get: { stickers: get.stickers, when: get.when }, helps, needs: needs.lines, sentence };
+  const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words;
+  const plant = { stickers: [seed.sticker, water.sticker], potCost };
+  return { plant, get: { stickers: get.stickers, when: get.when }, again: again?.row, helps, needs: needs.lines, sentence };
 }
 
 /** A line seed card's title: `Pip's pumpkin`. */

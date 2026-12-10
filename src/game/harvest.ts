@@ -30,13 +30,13 @@ export function harvest(state: GameState, plotIndex: number, now: number, use: H
 }
 
 /**
- * Take the crop off its plot and count it. A fruit plant stays and starts its next fruit;
- * anything else leaves the plot empty.
+ * Take the crop off its plot and count it. A fruit plant stays and waits for a drink before its
+ * next fruit (S1, see fruitDrink.ts); anything else leaves the plot empty.
  */
 function pickPlot(s: GameState, plotIndex: number, plant: PlantId, now: number): GameState {
   const plots = s.plots.slice();
   const picks = (s.plots[plotIndex]!.picks ?? 0) + 1;
-  plots[plotIndex] = PLANTS[plant].kind === 'fruit' ? { plant, plantedAt: now, picks } : null;
+  plots[plotIndex] = PLANTS[plant].kind === 'fruit' ? { plant, plantedAt: now, picks, awaitingDrink: true } : null;
   return { ...s, plots, harvested: { ...s.harvested, [plant]: s.harvested[plant] + 1 } };
 }
 

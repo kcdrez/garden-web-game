@@ -16,6 +16,7 @@ import { isStuck } from './stuck';
 import { plotBuildStatus, unlockPlot } from './plotUnlocks';
 import { buyAndPlant, removePlant, tileStatus } from './plots';
 import { harvest } from './harvest';
+import { giveDrink } from './fruitDrink';
 import { pickHerb, placePot, plantHerb, removeHerb } from './pots';
 import { fillPetal } from './petals';
 import { giftStatus } from './gifts';
@@ -66,6 +67,7 @@ function play() {
   step('build hive', buildHive(s, now));
   wait(HIVE.buildMs);
   step('pick strawberry', harvest(s, P - 1, now));
+  step('water strawberry', giveDrink(s, P - 1, now));
   step('dig up strawberry', removePlant(s, P - 1, now));
   step('plant sunflower', buyAndPlant(s, P, 'sunflower', now, rng()));
   wait(PLANTS.sunflower.growMs);

@@ -24,6 +24,13 @@ describe('beehive', () => {
     expect(hiveStatus(s, ready).kind).toBe('built');
   });
 
+  it("the first pumpkin's sale pays for it with a seed's worth to spare (D54: 95 would be refused)", () => {
+    const sold: GameState = { ...withPumpkin(newGame(T0)), coins: PLANTS.pumpkin.sellPrice };
+    const s = ok(buildHive(sold, T0));
+    expect(s.coins).toBe(PLANTS.pumpkin.sellPrice - HIVE.cost);
+    expect(buildHive({ ...sold, coins: HIVE.cost }, T0).ok).toBe(false); // 0 🪙 left, nothing planted: stuck
+  });
+
   it('holds a few flowers and turns them into honey one at a time', () => {
     let s = ok(toBees(built(), HIVE.capacity, ready));
     expect(hiveHasRoom(s)).toBe(false);

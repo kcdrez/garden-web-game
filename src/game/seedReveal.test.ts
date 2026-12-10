@@ -42,10 +42,10 @@ describe('seeds appear as you reach them', () => {
   });
 
   it('shows the next seed only in its own kind\'s tab (D39, KC #61)', () => {
-    // Strawberry appears at its price, so a veggie (potato) is next while the Fruits tab is open.
+    // Strawberry appears at its price (34, S1), so a veggie (onion, 42) is next while the Fruits tab is open.
     const s = revealSeeds({ ...newGame(T0), coins: PLANTS.strawberry.seedPrice });
-    expect(nextSeed(s)).toBe('potato');
-    expect(nextSeedIn(s, 'veggie')).toBe('potato');
+    expect(nextSeed(s)).toBe('onion');
+    expect(nextSeedIn(s, 'veggie')).toBe('onion');
     expect(nextSeedIn(s, 'fruit')).toBeNull();
     expect(nextSeedIn(s, 'flower')).toBeNull();
   });

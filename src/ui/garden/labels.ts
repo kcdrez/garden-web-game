@@ -20,11 +20,37 @@ export function emptyPlotLabel(def: PlantDef, chivesWater: number | null): strin
   return `Plant ${def.name}${chivesWater === null ? '' : `, ${chivesWater} water`}`;
 }
 
+/** A fruit plant between fruits (regrowing, or waiting for its drink). */
+export const FRUIT_PLANT_ICON = '🌳';
+
 /** A growing plot's icon: a fruit plant regrowing is a 🌳; otherwise 🌱, then 🌿 past halfway. */
 export function growingIcon(def: PlantDef, picks: number | undefined, progress: number): string {
-  if (def.kind === 'fruit' && picks) return '🌳';
+  if (def.kind === 'fruit' && picks) return FRUIT_PLANT_ICON;
   return progress < 0.5 ? '🌱' : '🌿';
 }
+
+/** A waiting fruit's tag and its drink button (as the Care box's `Water · 2 💧`, S1). */
+export const drinkTagText = (cost: number): string => `Water · ${cost} 💧`;
+
+/** The drink button: `Water · 5 💧`, or disabled `Need 5 💧` when the well hasn't got it (Care box pattern). */
+export const drinkButtonText = (cost: number, short: boolean): string => (short ? `Need ${cost} 💧` : drinkTagText(cost));
+
+/** The drink row's words: `Water the strawberry` (the Care box's `Water Pip`). */
+export const drinkRowText = (def: PlantDef): string => `Water the ${def.name.toLowerCase()}`;
+
+/** The drink button, read out: `Water the strawberry, costs 5 water` / `Water the strawberry: need 5 water`. */
+export const drinkButtonLabel = (what: string, cost: number, short: boolean): string =>
+  short ? `${what}: need ${cost} water` : `${what}, costs ${cost} water`;
+
+/** A waiting fruit, read out: `Strawberry, waiting for a drink, 5 water`. [PLACEHOLDER: words] */
+export const waitingPlotLabel = (def: PlantDef, cost: number): string => `${def.name}, waiting for a drink, ${cost} water`;
+
+/** Under a waiting fruit's name in its details. [PLACEHOLDER: words] */
+export const WAITING_SUBLINE = 'Picked · waiting for a drink';
+
+/** What the drink brings, under the drink row: `Its next 🍓: 🪙 47 in 15m.` [PLACEHOLDER: words] */
+export const drinkEffectText = (def: PlantDef): string =>
+  `Its next ${def.emoji}: 🪙 ${def.sellPrice} in ${formatDuration(def.regrowMs ?? def.growMs)}.`;
 
 /** A pot's state in words: `fully grown, helping 2 plots` or `growing · helps in 5m`. */
 export function potStateText(full: boolean, helping: number, msToFull: number): string {

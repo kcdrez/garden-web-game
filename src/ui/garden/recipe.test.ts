@@ -16,11 +16,21 @@ describe('seed card (B)', () => {
     expect(r.sentence).toMatch(own ? /uses 1 of your radish seeds/ : /costs 1 coin and/);
   });
 
-  it('a fruit says its repicks are free', () => {
-    const fruit = Object.values(PLANTS).find((p) => p.regrowMs && p.kind !== 'herb')!;
-    const r = seedRecipe(s, fruit, T0);
+  it('a fruit shows its drink and pick as "Again: −5 💧 → 🪙 47 in 15m" (S1), not free', () => {
+    const r = seedRecipe(s, PLANTS.strawberry, T0);
+    expect(r.get.when).toBe('in 15m');
+    expect(r.again).toEqual({
+      stickers: [{ kind: 'cost', icon: '💧', lead: '−5' }, { kind: 'get', icon: '🪙', text: '47' }],
+      when: 'in 15m',
+    });
+    expect(r.sentence).toMatch(/Again, after each pick: give it 5 water to get 47 coins in 15 minutes\./);
+    expect(r.sentence).not.toMatch(/no extra cost/);
+  });
+
+  it('an herb still says its repicks are free, with no Again row', () => {
+    const r = seedRecipe(s, PLANTS.basil, T0);
     expect(r.get.when).toMatch(/then every .+, free$/);
-    expect(r.sentence).toMatch(/at no extra cost/);
+    expect(r.again).toBeUndefined();
   });
 
   it('a short seed keeps its full card, with a dashed coin chip and a need line per shortfall (D36)', () => {

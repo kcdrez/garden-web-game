@@ -46,6 +46,8 @@ export interface GardenActions {
   /** Plant the picked seed; if it can't be planted yet, the plot (`at`) says why. */
   plant(plot: number, at: Element): void;
   harvest(plot: number, use: HarvestUse): void;
+  /** Water a fruit plant waiting after a pick (S1): its next fruit starts. */
+  giveDrink(plot: number): void;
   removePlant(plot: number): void;
   unlockPlot(plot: number): void;
 }

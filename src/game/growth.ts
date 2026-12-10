@@ -8,10 +8,12 @@ import { lineGrowMs, type PlotLine } from './lineBonus';
 
 export interface Plot {
   plant: PlantId;
-  /** When it was planted, or for a fruit plant, when it was last picked. */
+  /** When it was planted, or for a fruit plant, when it was last picked (then when it had its drink). */
   plantedAt: number;
   /** Fruit plants and herbs: times picked so far (after the first, the regrow time applies). */
   picks?: number;
+  /** Fruit plants: picked, and waiting for a drink before the next fruit starts (S1, see fruitDrink.ts). */
+  awaitingDrink?: true;
   /** Basil's help banked so far: extra growing time, counted up to `boostAt` (see `growthAt`). */
   boostMs?: number;
   boostAt?: number;
@@ -41,6 +43,7 @@ export function growthAt(plot: Plot, boost: Boost, t: number): number {
 
 export type PlotStatus =
   | { kind: 'empty' }
+  | { kind: 'waiting'; plant: PlantId }
   | { kind: 'growing'; plant: PlantId; progress: number; remainingMs: number; boosted: boolean }
   | { kind: 'ready'; plant: PlantId };
 
@@ -51,6 +54,7 @@ export const seedComesBack = (plot: Plot, now: number, boost: Boost = null): boo
 /** A plot's (or a pot's) state. Pass the boost from `plotBoost` for a plot next to basil. */
 export function plotStatus(plot: Plot | null, now: number, boost: Boost = null): PlotStatus {
   if (!plot) return { kind: 'empty' };
+  if (plot.awaitingDrink) return { kind: 'waiting', plant: plot.plant };
   const growMs = growTime(plot);
   const grown = growthAt(plot, boost, now);
   if (grown >= growMs) return { kind: 'ready', plant: plot.plant };

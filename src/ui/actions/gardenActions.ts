@@ -1,4 +1,5 @@
 import { PLANTS, type PlantId, type PlantKind } from '../../game/content';
+import { giveDrink } from '../../game/fruitDrink';
 import { harvest } from '../../game/harvest';
 import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { plantLineSeed } from '../../game/lineSeeds';
@@ -58,6 +59,10 @@ export function gardenActions({ game, ui, apply, patchUi, nudge }: ActionContext
       const shown = harvestChoices(game, plot, gameNow());
       const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
       if (apply(run, p ? harvestMessage(p.plant, use, gain) : '', atPlot(plot))) patchUi({ selected: null });
+    },
+    // No toast, as planting: the tile turns to growing. Closes its details (else the growing tile would open its own).
+    giveDrink: (plot) => {
+      if (apply((g, t) => giveDrink(g, plot, t), '')) patchUi({ selected: null });
     },
     removePlant: (plot) => {
       const p = game.plots[plot];

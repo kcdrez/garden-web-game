@@ -1,6 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS } from '../../game/content';
-import { clearTagText, clearTileLabel, emptyPlotLabel, emptyTagText, KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub } from './labels';
+import {
+  clearTagText, clearTileLabel, drinkButtonLabel, drinkButtonText, drinkEffectText, drinkRowText, emptyPlotLabel, emptyTagText,
+  KEEP_SUBLINE, keepLabel, lockedLandLabel, lockedLandSub, waitingPlotLabel,
+} from './labels';
+
+describe('a fruit waiting for its drink (S1)', () => {
+  it('tags and buttons read as the Care box: `Water · 5 💧`, or `Need 5 💧` when short', () => {
+    expect(drinkButtonText(5, false)).toBe('Water · 5 💧');
+    expect(drinkButtonText(5, true)).toBe('Need 5 💧');
+  });
+
+  it('screen readers hear what it is and what it costs', () => {
+    const what = drinkRowText(PLANTS.strawberry);
+    expect(what).toBe('Water the strawberry');
+    expect(drinkButtonLabel(what, 5, false)).toBe('Water the strawberry, costs 5 water');
+    expect(drinkButtonLabel(what, 5, true)).toBe('Water the strawberry: need 5 water');
+    expect(waitingPlotLabel(PLANTS.strawberry, 5)).toBe('Strawberry, waiting for a drink, 5 water');
+  });
+
+  it('says what the drink brings, with no math', () => {
+    expect(drinkEffectText(PLANTS.strawberry)).toBe('Its next 🍓: 🪙 47 in 15m.');
+  });
+});
 
 describe('empty plot tag (#43)', () => {
   it('says "Plant" (the ghost shows which); screen readers hear the name', () => {

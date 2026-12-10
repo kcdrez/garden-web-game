@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, START } from './content';
 import { plotStatus } from './growth';
+import { giveDrink } from './fruitDrink';
 import { harvest, notesValue } from './harvest';
 import { buyAndPlant, plant, removePlant } from './plots';
 import { newGame, type GameState } from './state';
@@ -40,18 +41,20 @@ describe('fruit plants', () => {
   const F = PLANTS.strawberry;
   const planted = (): GameState => ok(buyAndPlant({ ...rich(newGame(T0)), water: { amount: 100, updatedAt: T0 } }, P, 'strawberry', T0));
 
-  it('fruits after its first wait, stays after picking, and fruits again with no seed or water', () => {
+  it('fruits after its first wait, stays after picking, and fruits again after a drink, with no seed', () => {
     let s = planted();
     expect(plotStatus(s.plots[P], T0 + F.growMs - 1).kind).toBe('growing');
+    const water = waterAt(s, T0 + F.growMs).amount;
     s = ok(harvest(s, P, T0 + F.growMs));
     expect(s.coins).toBe(1000 - F.seedPrice + F.sellPrice);
-    expect(s.plots[P]).toMatchObject({ plant: 'strawberry', picks: 1 });
-    const water = waterAt(s, T0 + F.growMs).amount;
-    const t2 = T0 + F.growMs + F.regrowMs!;
+    expect(s.plots[P]).toMatchObject({ plant: 'strawberry', picks: 1, awaitingDrink: true });
+    expect(waterAt(s, T0 + F.growMs).amount).toBe(water); // picking costs no water
+    const drank = T0 + F.growMs + 1;
+    s = ok(giveDrink(s, P, drank));
+    const t2 = drank + F.regrowMs!;
     expect(plotStatus(s.plots[P], t2 - 1).kind).toBe('growing');
     s = ok(harvest(s, P, t2));
     expect(s.coins).toBe(1000 - F.seedPrice + 2 * F.sellPrice);
-    expect(waterAt(s, t2).amount).toBeGreaterThanOrEqual(water); // picking costs no water
   });
 
   it('waits with one fruit ready (no pile-up while you are away)', () => {
@@ -59,7 +62,7 @@ describe('fruit plants', () => {
     const late = T0 + F.growMs + 10 * F.regrowMs!;
     const after = ok(harvest(s, P, late));
     expect(after.coins).toBe(1000 - F.seedPrice + F.sellPrice);
-    expect(plotStatus(after.plots[P], late + 1).kind).toBe('growing');
+    expect(plotStatus(after.plots[P], late + 1).kind).toBe('waiting');
   });
 
   it('can be dug up to free the plot, but not if that leaves you stuck', () => {

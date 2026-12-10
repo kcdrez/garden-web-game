@@ -267,7 +267,7 @@ section.garden { display: flex; flex-direction: column; align-items: stretch; ga
 /* The selected plant, faded, where you'd plant it (R2 #8, from S2). */
 .plot-icon.ghost { opacity: .45; filter: saturate(.6); }
 /* Empty and ready plots share one anatomy (#57/#59): the plant, then its tag in the same slot. */
-.plot.empty, .plot.ready { grid-template-rows: 1fr auto; }
+.plot.empty, .plot.ready, .plot.waiting { grid-template-rows: 1fr auto; }
 .plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 14px, var(--color-soil) 14px 18px); border-style: dashed; }
 .plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
 .plot.touched { outline: 3px solid var(--color-accent); outline-offset: 2px; }

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Actions } from '../actions/types';
 import { LinkedLine } from '../common/LinkedLine';
 import { plainText } from '../common/links';
-import type { Recipe } from './recipe';
+import type { Recipe, RecipeRow } from './recipe';
 import { RecipeSticker } from './RecipeSticker';
 
 /**
@@ -33,6 +33,7 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
           ))}
           <span className="ledger-word">{get.when}</span>
         </span>
+        {recipe.again && <AgainRow row={recipe.again} />}
         {helps && (
           <>
             <span className="ledger-lab" aria-hidden="true">Helps</span>
@@ -46,3 +47,19 @@ export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; 
     </div>
   );
 }
+
+/** A fruit's "Again" row (S1): `−5 💧 → 🪙 47 in 15m`. [PLACEHOLDER: the label and the arrow, artist to check] */
+const AgainRow = ({ row }: { row: RecipeRow }) => (
+  <>
+    <span className="ledger-lab" aria-hidden="true">Again</span>
+    <span className="ledger-row" aria-hidden="true">
+      {row.stickers.map((st, i) => (
+        <span key={st.icon} className="ledger-item">
+          {i > 0 && <span className="ledger-word">→</span>}
+          <RecipeSticker sticker={st} />
+        </span>
+      ))}
+      <span className="ledger-word">{row.when}</span>
+    </span>
+  </>
+);
