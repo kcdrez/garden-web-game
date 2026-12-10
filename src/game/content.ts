@@ -210,9 +210,10 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   basil: herb('basil', 'Basil', '🌿', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { faster: 1.5 } }, 'herbs1'),
   chives: herb('chives', 'Chives', '🌾', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { water: 0.5 } }, 'herbs2'),
   mint: herb('mint', 'Mint', '🍃', { growMs: 1 * HOUR, regrowMs: 1 * HOUR, water: 10, seed: 40, sells: 6, helps: { honey: 1.5 } }, 'herbs3'),
-  // Test 2: a radish × pumpkin pairing's seedling grows into this, sideways, not better: a pumpkin's value in a
-  // minute, for twice a pumpkin's water. Never in the shop. [PLACEHOLDER: name, emoji and numbers (plan, Step 8 §4, §7)]
-  hybrid: crop('hybrid', 'Hybrid', '🫚', 1 * MINUTE, 'normal', 'pairing', { sells: PUMPKIN.sellPrice, water: 2 * PUMPKIN.waterCost }),
+  // Test 2: a radish × pumpkin pairing's seedling grows into this, sideways, not better: a pumpkin's value in
+  // minutes, for four pumpkins' water (D34, KC: 2 min · 32 water · sells like a pumpkin). Never in the shop.
+  // [PLACEHOLDER: name and emoji (plan, Step 8 §4, §7)]
+  hybrid: crop('hybrid', 'Hybrid', '🫚', 2 * MINUTE, 'normal', 'pairing', { sells: PUMPKIN.sellPrice, water: 4 * PUMPKIN.waterCost }),
 };
 
 export const PLANT_IDS = Object.keys(PLANTS) as PlantId[];
