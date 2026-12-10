@@ -5,19 +5,22 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Corrected 2026-12-10 (PM, main 6900cde).** D169's items 1–3 and the simulator's rerun are done (F1–F6 4ae9f7d; the
+**Corrected 2026-12-10 (PM, main ddd3700).** Manny's first full pass is done (ddd3700: `npm run e2e`, 19 flows plus
+axe; bugs #193–#197, triaged in [bugs.md](bugs.md)), so the pass moved to **Done** and the batch is first.
+
+**Earlier correction 2026-12-10 (PM, main 6900cde).** D169's items 1–3 and the simulator's rerun are done (F1–F6 4ae9f7d; the
 shelf and B spot-check e3085ad, its S1–S3 fixes 0eeb0c8; calendar rerun 8149894) and moved to **Done**. The Bees /
 Boxes pick is decided ([D171](open-questions.md)). KC's phase-4 notes are triaged ([D170](open-questions.md)). KC's
 play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the playtest.
 
 **Build order (D170, D171; PM calls, KC can override):**
-1. **Tester: first full pass** ([D70](open-questions.md), D169 item 3f), running now; Manny writes [bugs.md](bugs.md),
-   the PM triages it after. Covers everything since the tutorial, weighted to days 1–10; herbs and clover are off by
-   flag (D168's old-save cases only). The developer doesn't change the working tree until it's done.
-2. **The next play build batch** (developer, after item 1), in this order:
-   - a. Manny's must-fix bugs (PM triage first).
-   - b. Phase-4 bugs: only one green selected highlight across seed packets and the More sign (D170 item 5); Seeds
-     button emoji cut off at the bottom (item 8; artist checks at 360 / 390). To be logged in bugs.md with Manny's list.
+1. **The next play build batch** (developer, first in Now), in this order:
+   - a. Manny's bugs (PM triage 2026-12-10, KC can override): [#193](bugs.md) focus back to the plot after each
+     action, [#195](bugs.md) focus rings on rock / ready plots, packets, go-to-seed and the current tab,
+     [#197](bugs.md) the guarded Clear plot button shows the blocked look, [#194](bugs.md) no lift on a locked book's
+     glow. Manny's expected-fail tests flip to pass. (#196 punted to Next session.)
+   - b. Phase-4 bugs: [#198](bugs.md) one green selected highlight across seed packets and the More sign (D170 item 5;
+     build with d, same tray); [#199](bugs.md) Seeds button emoji cut off (item 8; artist checks at 360 / 390).
    - c. Phase-4 looks, artist first (can spec now): the researcher book icon centred (item 4); Almanac references
      use the chapter's circle badge, not a bare 💧 / 🐝, every chapter audited (item 6); the Water nav fill gets the
      other fills' sheen (item 7).
@@ -27,8 +30,12 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
      reruns check 1 first only if #89 changes Water 1 / Water 2. [Proposal](proposals/2026-12-10-bees-boxes-timing.md)
    - f. **The Hive wait fix** (D170 item 2), once Desire picks it.
    - g. **The dry-well fix** (#89), if KC has picked it; otherwise the batch ships without it and it gets its own build.
-   Then the artist spot-checks, the tester reruns the changed flows, and the play build is rebuilt when KC starts the
-   next playtest.
+   Then the artist spot-checks.
+2. **Manny's second pass** (after 1 and the spot-check; PM decision, KC can override, 2026-12-10): the batch's changed
+   flows, the bugs still waiting on him ([bugs.md](bugs.md) "Built, waiting on the tester's second pass": #187, #188,
+   #189, #41, #54, #47, #57/#59, #61 via d, #69, #72, #76 with a non-herb case, #78, #83), plus rooting and the Meadow.
+   Not in it: pairing (#88 / slice 2 reshape it), the Well upgrades (#89 may reopen them), herb-only #190 and #92
+   (parked until herbs return). Then the PM triages, and the play build is rebuilt when KC starts the next playtest.
 
 **Design lane, now (doesn't touch the build):**
 - **#89 the dry well** ([brief](briefs/2026-12-10-dry-well.md)): Desire's options (one bold), Simon's dry-and-idle
@@ -67,6 +74,11 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 - ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun (8149894).
 
 ## Next session
+- **[#196](bugs.md) accessibility labels sweep** (currency labels contain the visible text, `1 Coin`, no emoji in
+  labels, tabs / friends / ready plots named; PM call, KC can override, 2026-12-10). Punted: no screen-reader players
+  before alpha, and D170 item 6 and #88 move the labels it touches. Comes back before alpha wave 1. Developer, artist
+  for words.
+- **Bug-verification of the herb-only fixes [#190, #92](bugs.md)** (parked 2026-12-10): comes back with herbs (D167).
 - **"Just doing peas for a while" after the Hive** (playtest phase 4; punted, [D170](open-questions.md) item 3). KC:
   "unsure if good or bad". Simon reports the first-hour planting mix inside #89's runs; story B (#88) may lengthen
   this stretch, so it's an input to KC's #88 call. Comes back if KC calls it dull in a later session.
@@ -189,6 +201,7 @@ play build (port 4173, from c5e89da) stays frozen: nothing in phase 4 breaks the
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~**Tester: first full pass** (D70, D169 item 3f): `npm run e2e`, 19 flows plus axe~~ (ddd3700); bugs #193–#197 triaged, #62 and #191 verified Fixed
 - ~~KC's phase-4 playtest notes recorded~~ (6900cde); triaged D170
 - ~~**D138 calendar rerun after B part 1, plus the Bees / Boxes gate checks**~~ (8149894); decided D171
 - ~~Artist spot-check: the Almanac shelf and B's screens~~ (e3085ad) · ~~its must-fixes S1–S3 (3-line result, lock link tap area, ring-only glow) and touch-safe link hover~~ (0eeb0c8)

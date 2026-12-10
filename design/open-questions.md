@@ -2,7 +2,7 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 6900cde)
+## ▶ Pick up here (2026-12-10, PM, main ddd3700)
 
 The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 6900cde):** D169's order (F1–F6, the
 shelf and B spot-check, Simon's rerun) is all built or done: F1–F6 (4ae9f7d), the spot-check (e3085ad) and its S1–S3
@@ -14,9 +14,11 @@ fixes (0eeb0c8), the calendar rerun (8149894). The Bees / Boxes pick is decided 
 only for a bug that breaks the playtest; nothing from phase 4 qualifies (D170).
 
 **What's first next (D170, D171; PM calls, KC can override):**
-1. **Manny's first full pass** (running; writes `bugs.md`), then the PM triages it.
-2. **The next play build batch**, after the pass: Manny's must-fix bugs, D170 items 4–9 (Arthur specs 4, 6, 7, 9 now;
-   the developer starts after the pass), D171's gates, and D170 item 2's Hive fix once Desire picks it.
+*(Correction, PM 2026-12-10 at ddd3700: Manny's first pass is done and triaged, D172.)*
+1. **The next play build batch:** Manny's bugs #193, #195, #197, #194 and phase-4 bugs #198, #199 (D172), D170 items
+   4, 6, 7, 9 (Arthur specs them now), D171's gates, and D170 item 2's Hive fix once Desire picks it.
+2. **Manny's second pass** after the batch and Arthur's spot-check: changed flows, the unverified fixes, rooting and
+   the Meadow (D172).
 3. In parallel, design only: **#89 the dry well** (Desire's options, Simon's numbers, then KC), and Desire's pick for
    the 10-minute Hive wait (D170 item 2).
 B item 6 (harvest choice) is paused until KC decides #88 (D169 item 2).
@@ -1936,6 +1938,18 @@ batch (Next session); pots stay instant until #37 is decided.
   📖 cost lever for Soil 4 / Water 4 (punted: story B makes notes come only from gifts, which reshapes the 📖 pile it
   fixes; comes back if KC passes on story B). [Proposal](proposals/2026-12-10-bees-boxes-timing.md) ·
   [sim](sim/2026-12-10-calendar-after-b.md)
+- **D172: Manny's first pass triaged, and what happens to the unverified fixes (PM call, KC can override, 2026-12-10).**
+  First pass at ddd3700 (`npm run e2e`, 19 flows plus axe). **Next play build batch (D170 item 2a), developer:** #193
+  focus back to the plot, #195 focus rings, #197 the guarded Clear plot button shows the blocked look, #194 no lift on a
+  locked book's glow: real bugs or cheap fixes in areas #88 doesn't reshape. **Punted:** #196 (labels sweep) to Next
+  session, before alpha wave 1: no screen-reader players yet, and D170 item 6 and #88 move those labels. D170's two
+  phase-4 bugs logged as #198 (one selected highlight; built with item 9's sign) and #199 (Seeds emoji cut off).
+  #62 and #191 verified, Fixed. **The unverified "Built, waiting" list gets a targeted second pass** after the batch and
+  Arthur's spot-check, with the changed flows plus rooting and the Meadow; #61 is checked through D170 item 9; #76 with
+  a non-herb case. Herb-only #190 and #92 are parked until herbs return; pairing and the Well upgrades wait on #88 / #89.
+  Rejected: closing the list unverified (none is fully moot: only #190 and #92 sit behind the herbs flag, and #88
+  reshapes none of them outright); a second pass before the batch (it would run twice on the same screens).
+  [Bugs](bugs.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
