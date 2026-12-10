@@ -580,3 +580,15 @@ developer builds it, and it's closed only when a measured screenshot of that exa
   test: each preset passes `migrateSave` and `settle` and has what its name says. Out of scope: a state editor,
   saving your own presets, sliders.
 - **#127 / D83, #128, #133:** once the designer and artist lines are in (not before).
+
+### Artist lines for #128, #133, #135 (2026-12-10)
+- **#128 (build button 👷):** the 👷 sits left of both lines in a new `--icon-build` slot (34px, 30px glyph, every
+  size), `--space-4` gap, label over subline left-aligned beside it, the pair centred (grid `auto auto`, 👷 spans both
+  rows; in `BuildButton` the 👷 moves out of the label span to be the button's first child). Mocked in the build:
+  Make bigger 176×49 and Clear plot 328×52 fit with no overflow. Guide §4 "Build button" row; token in `src/theme.css`.
+- **#133 (short packet's coin line):** the 4px line sits on the packet's bottom edge inside the dashed border
+  (`bottom: 2px`, 8px in from each side), and the packet drops #98's 10px bottom padding, so the sprite and price sit
+  where every packet has them. Mocked: sprite 8.2px from the top (was 3.2), price box ends at 67.8px, line 68–72px.
+  Colours unchanged. Guide §4 "Packet, short" row.
+- **#135 (case and punctuation):** rules in guide §4a "Case and punctuation"; proposal and the file:line audit in
+  [2026-12-10-copy-rules.md](2026-12-10-copy-rules.md) (~45 strings, one developer batch after the worktree merge).

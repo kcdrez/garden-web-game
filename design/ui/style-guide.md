@@ -235,7 +235,8 @@ Scale 2 (layout pass R2, 2026-12-09): every size one step up, the plant the most
 | `--icon-ui` | 28px slot, 24px emoji | | Buttons, segments, tabs, gift chip height |
 | `--icon-res` | 30px slot, 26px emoji (desktop) · 26 / 22 (phone) | | Currency icons |
 | `--icon-packet` | 44px slot, 38px emoji (desktop) · 36 / 32 (phone) | | Seed packet sprite |
-| `--icon-face` | 52px slot, 44px emoji | | A rooted plant's face in lists (Who rests instead?) |
+| `--icon-build` | 34px slot, 30px emoji, every size | | The 👷 on a build button (#128) |
+| (retired 2026-12-10) `--icon-face` | | | Removed with the tiles; "Who rests instead?" faces use `--icon-ui` |
 | `--meadow-art` | 64px slot (phone, tablet) · 80px (≥1200px); the art fills it | | A rooted plant in the Meadow field (D81) |
 | `--mark` / `--mark-glyph` | 30 / 17px (phone) · 34 / 20px (≥1200px) | | A sleep disc on a Meadow spot |
 | `--mark-inline` / `--mark-inline-glyph` | 22 / 13px | | A sleep disc beside a word |
@@ -264,12 +265,12 @@ Text never goes below 12px (R2); 12px is only for short badges and the currency 
   2px soil-dark · ready ring 3px accent + 2px ink · active knob 3px primary.
   **Dashed = "not yet"** (empty, locked, builder free, skipped, disabled). **Solid = here and usable.**
 - **Sizes (R2):** `--plot` tile (below) · `--packet-w/h` 66×76 everywhere (since D47 the desktop tray lives in the
-  Seeds panel; the old 84×92 desktop size is gone) · `--gap-tray` 10px, 6px at ≥1200px (5 packets across the panel) · `--mother-w/h` 112×132 ·
+  Seeds panel; the old 84×92 desktop size is gone) · `--gap-tray` 10px, 6px at ≥1200px (5 packets across the panel) ·
   `--control-h` 48 (every control) · `--control-h-primary` 52 (primary buttons, currency items) · `--rail-w` 200 ·
   `--panel-w` 400 · `--pop-w` 360.
 - **Meadow field (D81), phone / ≥1200px:** `--meadow-mound-w` 78 / 96 · `--meadow-mound-h` 18 / 20 · `--meadow-sky-h`
   56 / 68 · `--meadow-hill-h` 22 / 26 · `--meadow-clearing-h` 46 / 52 · `--meadow-stagger` 14 / 18 (§4 "Meadow field").
-  `--mother-w/h` is retired once the field is built.
+  `--mother-w/h` and `--icon-face` were retired on 2026-12-10 (the field is built).
 - **Nudge (R2):** `--nudge-ring` `0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-warning)`: paper gap like the
   focus ring, amber-brown instead of blue, always with a callout, so the two never mix up.
 - **Raw values still in `src/style.css`** (open, 2026-12-10; not tokens yet): grass dots `rgb(255 255 255 / .22)`
@@ -290,6 +291,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 |---|---|---|---|---|---|
 | **Primary button** | primary bg, white text, `--outline`, `--lift`, radius-sticker, min 46h × 92w; label + subline ("Raise / 90 🪙 · 40m") | bg primary-pressed | sticker press | ring | disabled-bg, disabled-text, 2px dashed border-strong, no lift; label says why ("📖 Busy", "Need 320 🪙") |
 | **Secondary button** | surface bg, text, `--outline`, `--lift` | bg surface-sunken | press | ring | as primary |
+| **Build button** (👷; one `BuildButton` for Clear plot, Make bigger, Build, Make pot; #128, 2026-12-10) | a primary button whose 👷 sits **left of both lines** in a `--icon-build` slot (34px, 30px glyph, every size, about 70% of the 48px inner height), `--space-4` gap; label over subline, left-aligned beside it, the pair centred in the button (grid `auto auto`, 👷 spans both rows). Measured fit: Make bigger 176×49, Clear plot 328×52, no overflow | as primary | press | ring | as primary; the 👷 stays full colour (it says who would do it), the subline says why |
 | **Danger button** (Dig up) | surface bg, error text, 2px error edge, error drop | bg error-soft | press | ring | as primary |
 | **Text link** | primary-pressed, 800, underline; hit area 44px tall via `padding-block` + equal negative `margin-block` (`.go-link`), so lines don't spread. Never takes a control's `min-height` (a link in a `.row` is text, not a button) | primary-soft fill clipped to the words (`background-clip: content-box`, #104), not the hit area | — | ring | — |
 | **Plot choices** (a ready plot with 2+ choices; D24 note) | its details (popover beside the tile at ≥1200px; under the tile on phone): title "🌻 Sunflower is ready" + ✕; the take buttons (58h, word + gain: `Sell` / `+6 🪙`, `Hive` / `+2 🍯`, `Notes` / `+1 📖`; no leading icon, the gain already carries it, D59, KC #9 2026-12-09. 👷 on builder buttons and 💛 on Keep stay: there the icon adds meaning); full-width **🌾 Let it go to seed** (accent-soft, 2px dashed accent-text, subline with time + next track step); "Plot details" link | | buttons press | ring; focus moves to title on open, back to the plot on close | a take the plant can't do is disabled with reason ("Hive full") |
@@ -308,7 +310,7 @@ Every control: **min 44×44px hit area** (pots draw at 38px with an invisible 44
 | **Slot chip** (top bar) | for the builder, see **Builder chip** below the seed card (#44, KC 2026-12-11). A research chip, when it comes, uses the same frame: surface, outline, lift-sm, title + "26m left", 4px progress line | | press | ring | **Free:** dashed outline, primary-soft |
 | **Currency item** (R2, replaces the resource pill) | no box: icon (`--icon-res`) + tabular number (`--text-num`) + a small muted word under it on desktop ("coins"); water shows `78 / 160` with the next batch as its word and a 4px fill line under the number; 52h tap target | surface-sunken tint | — | ring | **Not enough:** one pulse (`--dur-pulse`): warning-soft tint + nudge ring + warning number; reduced motion: no scale. **Tap:** a callout under it that explains the currency |
 | **Callout** (R2) | ink (toast) card, white 16/800 + 14/700 sunken subline, radius 14, pointer toward the target, optional accent shortcut button ("Almanac ›"); one at a time; stays until the next tap anywhere, or `--dur-callout` 6s (title only) / `--dur-callout-long` 9s (with a subline or a shortcut button), paused while hovered or while its button has focus (§6 "How long messages stay"); `role="status"` reads the reason; the target keeps focus | | | | |
-| **Packet, short** (R2 "saving for"; D36, 2026-12-11; #99 2026-12-10) | unlocked but can't plant from the tray, **and the one "next" seed** (rails 1B / D39; `.packet.teaser` is gone, [spec batch](2026-12-10-spec-batch.md) §4: same look, selects, full-colour sprite; a faded sprite now means only #63's ghost, which has a 🔒 badge, no price and no line): **short on coins** = dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) under the price filling as you save (#98: the packet keeps its 76px height and takes 10px bottom padding, so its sprite and price sit 5px higher than plain packets; the line is 5px off the bottom, about 2px under the price box). **Well too small** = the same dashed look without the coin line (replaces the grey `.dim`, which read as "can't tap"). **Short on water right now:** looks normal (water refills by itself; a tray flipping every minute is noise). **Selected + short:** primary-soft bg, **2px dashed ink** edge (`--outline` width and colour, dashed), the usual 4px primary-soft halo + `--lift-sm`, price stays warning, coin line stays | | tap **selects it** like any seed (no shake, no callout, no pulse; the seed card says what's short). The nudge stays on the plot tap | ring | no `aria-disabled` (it's a normal pick now); `aria-label` adds the shortfall: "Turnip, 12 coins, need 3 more coins" / "Pumpkin, 40 coins, well too small" |
+| **Packet, short** (R2 "saving for"; D36, 2026-12-11; #99 2026-12-10) | unlocked but can't plant from the tray, **and the one "next" seed** (rails 1B / D39; `.packet.teaser` is gone, [spec batch](2026-12-10-spec-batch.md) §4: same look, selects, full-colour sprite; a faded sprite now means only #63's ghost, which has a 🔒 badge, no price and no line): **short on coins** = dashed border-strong edge, surface bg, price in warning, a 4px coin line (accent-text on border track) filling as you save, **on the packet's bottom edge** (#133, 2026-12-10; replaces #98's lift): inside the dashed border, `bottom: 2px`, 8px in from each side, and **no extra padding**, so the sprite and price sit where every packet has them (measured: sprite 8.2px from the top as its neighbours, price box ends at 67.8px, line 68–72px). **Well too small** = the same dashed look without the coin line (replaces the grey `.dim`, which read as "can't tap"). **Short on water right now:** looks normal (water refills by itself; a tray flipping every minute is noise). **Selected + short:** primary-soft bg, **2px dashed ink** edge (`--outline` width and colour, dashed), the usual 4px primary-soft halo + `--lift-sm`, price stays warning, coin line stays | | tap **selects it** like any seed (no shake, no callout, no pulse; the seed card says what's short). The nudge stays on the plot tap | ring | no `aria-disabled` (it's a normal pick now); `aria-label` adds the shortfall: "Turnip, 12 coins, need 3 more coins" / "Pumpkin, 40 coins, well too small" |
 | **Seed card** (seed-card clarity **B**, built 2026-12-10; replaces the R2 recipe strip) | see "Seed card" under this table | | | | |
 | **Build details** (clear a plot, make a pot; #94 / #40, 2026-12-10, [spec batch](2026-12-10-spec-batch.md) §1) | Each fact once: the head names the thing (🪨 `Rocky plot` / `Room for one more plant`; 🪴 `Herb pot` / `A home for an herb`). **Can start:** only the button, `👷 Clear plot` / `−80 🪙 · 30m` (328×52; the popover is 161px). **Can't:** a **job box** above it (`.job-box`: 10px × `--space-5`, `--radius-md`, `--text-md` 800) with `Costs 80 🪙 · 30m`, warning-soft + 1.5px dashed warning + an 8px coin line when short, plain surface + border when the builder is busy; the disabled button says why (`Need 52 more 🪙` wins over `Builder busy · 12m`). No builder row, no "you have" | | press | ring | the job box + the reason on the button |
 | **Rail entry, later** (R2) | dashed icon circle, muted name, status "Opens soon"; still opens its panel, which says how to unlock it. Opening (any entry, built 2026-12-10): an instant swap to the open look plus one accent glow the first time the open entry is on screen (§4 "Tutorial", Hive rail entry opening) | | | | |
@@ -631,6 +633,31 @@ Almanac, and the chapter it names glows once (`--dur-pulse`).
   move to a job box above it when you can't. A coins-short callout is the title alone (`Need 3 more 🪙`, D57).
 - **Don't name the gesture** (D45, 2026-12-11). Say what you get ("See what to build", "More info"). Where a
   sentence needs a verb, **"tap"** is fine on every device; never "click", never "tap/click".
+
+### Case and punctuation (#135 / #54, 2026-12-10; [proposal and audit](2026-12-10-copy-rules.md))
+**Sentence case everywhere; a full stop only on a full sentence.** Never Title Case (`Clear Plot`), never a line
+that starts in lower case.
+
+| Text | Starts with | Ends with | Examples |
+|---|---|---|---|
+| Button label, tab, title, place name, rail entry | a capital (a verb first when it acts) | nothing | `Clear plot`, `Put down roots`, `Take 3 🎃 seeds`, `What I can build`, `The Meadow` |
+| Subline (under a button, title or rail entry), chip, tag, state word, row text, need line | a capital, unless it starts with a number or a sign | nothing | `Stays here · gets a name`, `Waits by the bed`, `Gift ripe`, `Awake`, `Need 3 🪙`, `3 left`, `−80 🪙 · 30m`, `8h 59m` |
+| Toast for something that happened (gain, status) | the gain or emoji, then a capital | nothing, never `!` | `+3 🎃 Pip's seeds · tap an empty plot to plant`, `🌙 Pip is resting`, `Fresh garden` |
+| Error toast (a rule said no) | a capital | **a full stop**: it's one sentence saying why | `The Hive is full.` |
+| Line in a box, note, callout sub, lock line, More info, empty state | a capital | **a full stop** when it's a sentence or a `Label: sentence.` | `Resting: no water, no gift. Their gift waits where it was.` |
+| `Label: value` row (numbers, no verb) | a capital | nothing | `Next pick: 🪙 47 in 15m`, `Size: 250 💧` |
+| A plant's or the gardener's words | their own voice | their own punctuation (`!` allowed) | `“Look at all this space! Roots, go!”` |
+| Screen-reader label | as the visible text | a full stop only between sentences | `Pip, awake, gift 🎁 1h 10m` |
+
+- **` · ` joins parts of one line**, like a soft comma: the part after it stays **lower case** (`Picked · waiting for a
+  drink`, `Costs 80 🪙 · 30m`, a toast's hint). That's why the toast hint is lower case: it isn't a new sentence.
+  The same goes for the words after a `:` in `Label: sentence.` and after a ledger label (`Get 🪙 4 in 5m`).
+- **Proper names keep their capital:** your places (**Well, Hive, Almanac, Meadow, Seeds**, also mid-sentence:
+  `the Well is short`, `put down roots in the Meadow`), Almanac levels (`🌱 Soil 1`), a plant's or garden's given name.
+  The thing you build is still a common noun (`Build a beehive first`). Seed and plant kinds are common nouns mid-line
+  (`your first 🌻 sunflower`) and capitalised as a label (`🌻 Sunflower`).
+- **The UI never exclaims**; only plants and the gardener do. No `&` (write `and`), no `…` except a cut-off name.
+- Lower case at the start of a line elsewhere in this guide (from before this rule) is superseded; the audit lists them.
 
 ## 5. Icons and art slots
 Emoji for the prototype; real art later. **Every picture sits in a fixed sprite slot** (`--icon-*`

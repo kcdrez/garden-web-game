@@ -4,5 +4,5 @@ import { STATE_WORD } from './stateWords';
 
 /** After their kind in their details: ` · Rooted · ☀️ Awake`, or a sleep word with its disc (` · Rooted · (🌙) Resting`). */
 export const RootedState = ({ state }: { state: MotherState }) => (
-  <> · Rooted · <StateMark state={state} size="inline" />{STATE_WORD[state]}</>
+  <> · Rooted · <span className="nowrap"><StateMark state={state} size="inline" />{STATE_WORD[state]}</span></>
 );

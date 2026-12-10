@@ -1082,3 +1082,4 @@ button.builder.free:focus-visible { box-shadow: var(--focus-ring); }
 .plant-art .art-body { fill: var(--plant-tint); }
 .plant-art .art-leaf path { fill: var(--color-primary); }
 .plant-art .art-stem { fill: var(--color-wood); }
+.nowrap { white-space: nowrap; }

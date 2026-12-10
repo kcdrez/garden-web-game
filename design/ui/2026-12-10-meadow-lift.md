@@ -289,6 +289,40 @@ use a 26px chip at `--text-xs` so it fits.
   *is* the face. All options keep it at bed size. A drawn face is reskin work.
 - The game designer's #45 renames: no layout change needed as long as each word stays ≤ 10 characters.
 
+## Spot check (2026-12-10)
+The build at 9f20a18, mid-game save with 10 rooted plants (5 awake, 2 ripe, 1 resting, 4 napping), at 390×844 and 1280×800.
+Scratch shots only (not kept).
+
+**Matches the spec:** spot sizes 102×162 (middle column 176) on the phone and 108×180 (198) at 1280; art 64 / 80px;
+sleep discs 30 / 34px on the spot, 22px inline; chips 26 / 28px, `🎁 8h 59m` fits at both sizes with no ellipsis; words
+12 / 14px; field 334×844 on the phone and 359px wide in the desktop panel. 10 plants lay out 3 + 3 + 3 + 1 at both sizes, the
+10th alone at the left, nothing shrinks. Sky, fence, dot flowers, clearing and verge as drawn in the mockups. Every spot
+state reads as specified: awake (no mark), napping (tilt, grey, dashed pale mound, 😴 disc), resting (🌙 disc, dusk oval),
+ripe (accent ring), hover, pressed, focus (paper gap + blue ring), selected (paper fill + ink ring). Discs appear on the
+spot, the 🌙 Rest half (chosen or not), the kind line and the state line; ☀️ is plain and always next to its word; the switch
+colours (awake-soft / rest-soft with dusk text) match. Spot labels read `Bramble, resting, gift ⏸ 9h`. Wording calls 1, 2,
+3b, 3c, 4 are in, and `☀️ Wake Sorrel now` now leads with ☀️. Contrast re-measured from the theme: all pairs in the table
+hold (focus ring 6.3 on paper, 3.3 on grass).
+
+**Must fix**
+1. **Kind line: the disc wraps away from its word** (phone and desktop). The details header reads `Eager radish · Rooted · 🌙`
+   on one line and `Resting` on the next, so the mark sits alone at a line end. Keep the mark and its word together: wrap
+   `<StateMark/>{word}` in one `white-space: nowrap` span (`src/ui/mothers/RootedState.tsx`; same for the state line if
+   it's ever narrower). The kind line may still wrap before the `·`.
+
+**Follow-ups (not blocking)**
+- Desktop: a top-row plant's details, opened after the panel has scrolled, ride up over the top bar (Bramble at 1280: the
+  popover's top sits at y 8, over the Builder chip). It should keep below the bar like the other popovers (collision padding
+  = the bar's height). Probably not new with the Meadow; worth a look by the tester.
+- The napping mound's fill (`--color-soil-empty`) is 2.7 : 1 on grass; the shape passes through its dashed ink edge (7.7 : 1).
+  No change; added here for the record.
+- "Who rests instead?" with no disc is **fine**: it only lists awake plants, so there's no sleep state to mark; the header
+  above already carries the 😴 disc, and Cancel's `Sorrel keeps napping` is a subline whose word says it.
+- The care total in the build's note is `5 💧/hr` (1 each) in this save; that's the numbers, not the look.
+
+**Theme clean-up:** `--mother-w`, `--mother-h` and `--icon-face` had no use in `src/` (grep, 2026-12-10); removed from
+`src/theme.css`, and the guide marks them retired ("Who rests instead?" faces use `--icon-ui`, as built).
+
 ## Decision
 **KC, 2026-12-10 (D81):** *"b with the lively feel"*: B (one fenced meadow in the panel, no scene swap), borrowing C's
 liveliness (sky band, more flowers, fuller and bigger art). Marks: **M1** (dark discs). Words: **D78** Awake / Napping /

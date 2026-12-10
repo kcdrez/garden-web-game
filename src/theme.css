@@ -96,7 +96,7 @@
   --icon-ui: 28px;    --icon-ui-glyph: 24px;
   --icon-res: 26px;   --icon-res-glyph: 22px;    /* currency icons (phone); 30 / 26 on desktop */
   --icon-packet: 36px; --icon-packet-glyph: 32px; /* seed packet sprite, every size (D47: the desktop tray is in the Seeds panel) */
-  --icon-face: 52px;  --icon-face-glyph: 44px;   /* a mother's face on her tile */
+  --icon-build: 34px; --icon-build-glyph: 30px; /* the 👷 on a build button, left of both lines (#128), every size */
   --icon-place: 52px;
   --icon-hero: 56px;
   --icon-bee: calc(var(--icon-plot) * .46); /* the resting bee: 24px on a phone tile, ~37px at a 150px desktop tile */
@@ -138,8 +138,6 @@
   --pad-bed: 10px;
   --pop-w: 360px;      /* details popover (R2 mockups) */
   --pop-align-offset: -48px; /* desktop: the popover sits this much higher, so its side pointer lands below the header (#47) */
-  --mother-w: 112px;   /* mother tile (R2) */
-  --mother-h: 132px;
   --packet-w: 66px;    /* seed packet (R2), every size (D47: the desktop tray is in the Seeds panel) */
   --packet-h: 76px;
   --gap-tray: 10px;    /* gap between seed packets; 6px on desktop (5 across the Seeds panel) */
