@@ -31,10 +31,22 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 - **[#64](open-questions.md)** the pairing leg: designer recommends pollinating 12 h, hybrid crop 1 h, a kept hybrid 14 d → 28 d, same-kind seedling S3 "Grow up here". [Proposal](proposals/2026-12-10-pairing-leg.md). Feeds D29, not slice 1.
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): see Next session.
 
+**KC play test 2026-12-10, phase 1** ([KC's notes](playtest-2026-12-10.md); triage D137, PM, KC can override). Design lane: none of it blocks D29 slice 1. Copy and UI fixes land as one batch after slice 1.
+- Disabled states: some wiggle, some do nothing; one behaviour. Artist audits ([consistency audit](ui/2026-12-10-consistency-audit.md)), then developer.
+- Garden pills: what each pill says (`Soil 2` on locked plots, `Plant` on a bed; is there a better indicator?). Artist audit, then developer.
+- One-line buttons: nothing wraps (`Need n coins` is back on the shop button; a selected strawberry wraps). Artist audit, then developer.
+- Link underlines with icons: underline only the text, or a different indicator. Artist audit, then developer.
+- `Clear · −n`: the dot looks odd; best words. Artist audit, then developer.
+- Almanac layout: "busy, and lots of whitespace", might need click-throughs. Artist proposes now; the build waits for D29 slice 1, which changes the Almanac's rows. Medium.
+- Lock lines, wallet popovers, helper text: PM [brief](briefs/2026-12-10-playtest-consistency.md), **waiting on KC** ([#72–#74](open-questions.md)). Then artist (words), developer (small batch).
+- Well upgrade (2 m): needed, or too short for an upgrade that comes after a few days? Simulator data, then game designer.
+- Intended path per player type, with target times and reasons ("Well L1 around day 3–5 because …"), so the sim has targets. Game designer + simulator; start from [target-audit](progression/target-audit.md), which covers part of it. Medium.
+
 **Design lane (not blocking the build):**
 - Game designer: [#55](open-questions.md) what care is for (care hidden since D95; the revised care-rings sim b855b9d failed the no-solved-pick test, so D97 waits on this, not on another sim run).
 
 ## Next session
+- Browser tab title `Place · Garden name` (playtest 2026-12-10; [brief §d](briefs/2026-12-10-playtest-consistency.md), [#75](open-questions.md), waiting on KC). Tiny; developer, next to `usePlaceHash`.
 - ~~Step 7, Grown influence~~: dropped (D136). "Raised by Pip" family badges are liked; colour drift waits on the colour analysis.
 - #186 Rooted plants stay put; the bee flies between the two to pollinate, the seed appears in the clearing without the parents (KC, 2026-12-10, [D126](open-questions.md)). Small to medium. Artist specs the bee's path and the clearing, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - **Alpha launch** (KC, 2026-12-10): free static hosting, client-side only, two waves (friends and family, then LinkedIn). The tutorial is built and played; starts when KC answers #65–#68; then small (deploy, `?dev` flag, feedback link, alpha notice) plus analytics (medium). Next session, PM, KC can override ([D125](open-questions.md)). [Brief](briefs/2026-12-10-alpha-launch.md)
@@ -51,6 +63,7 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
   - **Outside: prior art.** On request, or as an optional step before the game designer proposes a new system. Searches the web (the game designer has no web tools, so its "Resembles / Different" notes are from memory) and writes a short note in `design/research/`: who already does this and how, what players say about it, what to borrow or avoid, and whether we're too close to an existing game. First candidates: the research tree, terrain zones (endgame idea #1).
   - **Inside: players.** Starts with the alpha: owns the analytics event list, reads the data, triages written feedback into the backlog for the PM, compares real pacing with the simulator's. Before the alpha, maybe a short survey or interview script for the friends-and-family wave.
   - Rules: reports facts with sources, never designs or decides; not a required step in every flow. Could trial the outside job once with a general agent before writing the agent file.
+- A ready count in the browser tab title (`(2) Hive · …`): a pull signal, so it goes with web push, not before. [Brief §d](briefs/2026-12-10-playtest-consistency.md)
 - "Tell me when it's ready" (opt-in) during the tutorial pumpkin's 5 minutes. Needs web push. [Proposal](proposals/2026-12-09-first-session-choices.md)
 - Lettuce back with a job of its own (a D29 seed-track Relative or later stage). [D61](open-questions.md)
 - Speaking plants option B: they speak in the garden. KC has played A; whether it comes back (PM lean: next session, Meadow first) is [#57](open-questions.md). [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
@@ -114,6 +127,7 @@ Order per [D124](open-questions.md): (1) the glossary batch → #181 → (2) the
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~Playtest 2026-12-10: `Adds 6 more plots to your garden`~~ (3b0fc7a). [Playtest](playtest-2026-12-10.md)
 - ~~D127 `🌳 Rooted` on the rooted subline~~ (3ad5aba) · ~~D126 / #186 decided~~ (7356908; build in Next session)
 - ~~Phone tab bar, D120 (#180, #62)~~: options (de933e2), spec (0b81c44), build (0b41d43, c338b2e, 11d1aeb), artist spot-check fix (14e904e), developer's calls (2c60ca9). Tester's tab steps in the first pass.
 - ~~KC batch 19: #181 / D121 the coin bar goes, #182 / D122 `−1 🫜 seed`~~ (c81b1df) · ~~#185 = #178~~ (97f4e3a) · ~~#183 + #184 designer's pass~~ (41ac9ad; KC decides #64)

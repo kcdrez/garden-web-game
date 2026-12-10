@@ -15,6 +15,9 @@ Everything is committed; work since 3ad5aba is on branch `claude/focused-wright-
 3. Endless garden ([sim](sim/2026-12-10-endless-garden.md), D135): ×1.3 per plot only works if water grows with land;
    designer to pick Well levels past 12 with refill vs water per fenced area, then rerun ×1.2 / ×1.25 / ×1.3.
 4. Merge the branch to main.
+5. Play test 2026-12-10, phase 1 (D137): four consistency calls, #72 lock lines, #73 wallet popovers, #74 helper text
+   (the PM pushes back on the per-tab toggle), #75 tab title. [Brief](briefs/2026-12-10-playtest-consistency.md) has a
+   decisions table. The artist's audit and the designer and simulator's pacing work are running. Phase 2+ notes pending.
 
 **KC is reviewing the open questions one by one (2026-12-10).** Built or decided questions were struck through first (PM audit). Today's fresh items for KC: the research tree layout (A/B/C), "counts not chances", D130's S3 change (it amends text KC approved in D129), the artist's seed puff and the bee's route, and merging the branch.
 
@@ -1376,6 +1379,17 @@ batch (Next session); pots stay instant until #37 is decided.
   and is "Grown" the right name (KC: "I don't love grown"; "Mature"?). The designer answers both; the colour system gets
   its own analysis first (what colour is for, benefits and banes, which players, which stage, how much control).
   Proposal: [grown-influence](proposals/2026-12-10-grown-influence.md).
+- **D137: KC's play test notes, phase 1, triaged (PM decision, KC can override, 2026-12-10).** [Notes](playtest-2026-12-10.md),
+  [backlog](backlog.md) Now. All design lane. None of it blocks D29 slice 1, which stays next in the build lane. The
+  copy and UI fixes land as one small batch after slice 1. Owners: the artist audits disabled states, garden pills,
+  one-line buttons, link underlines, `Clear · −n` and the Almanac layout
+  ([audit](ui/2026-12-10-consistency-audit.md)). The Almanac build waits for slice 1, which changes its rows. The game
+  designer and simulator take the Well upgrade time and the intended path per player type (starting from
+  [target-audit](progression/target-audit.md)). The PM briefs lock lines, wallet popovers, helper text and the tab
+  title ([brief](briefs/2026-12-10-playtest-consistency.md), #72–#75, for KC). The tab title is Next session, and a
+  ready count in it goes to Stretch with web push. `Adds 6 more plots` is done (3b0fc7a). Rejected: holding slice 1
+  for the audits (they're copy and UI, and slice 1 touches different screens); building any of the brief's items
+  before KC answers (#74 pushes back on KC's own idea).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1928,3 +1942,23 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     into the backlog and bug list for the PM, and compares real pacing with the simulator's.
     Proposes, never decides. PM recommends creating it once wave 1 has data, not before.
     [Brief](briefs/2026-12-10-alpha-launch.md)
+72. **Lock lines: one pattern (KC play test 2026-12-10), for KC.** The Meadow's `A home for plants you keep, once
+    they're ready to move.` reads as info, while every other lock line says how to open. PM recommends (B): line 1 is
+    always the 🔒 condition (`Opens when …` / `Opens with …` / `Needs …`, one hop, #33), and an optional line 2 (muted,
+    one sentence) says what the place is for. Meadow: `Opens when a plant you keep is ready to move.` + `A home for the
+    plants you keep.` Alternatives: condition only (A); a preview card (C).
+    [Brief §a](briefs/2026-12-10-playtest-consistency.md)
+73. **Wallet popovers: one rule (KC play test 2026-12-10), for KC.** The Honey and Notes links weren't removed. They
+    hide while the Hive or Almanac is locked, a check carried over from #51 that nobody decided (D109's note says
+    "whenever the Hive is on the rail"). PM recommends (A): one link each, always shown, to where you get more. Water →
+    Well, Honey → Hive, Notes → Almanac, **Coins → Seeds** (amends D109's "Coins none"). Alternatives: links only to
+    open places (B); no links (C). [Brief §b](briefs/2026-12-10-playtest-consistency.md)
+74. **Helper text and "What's this?" (KC play test 2026-12-10), for KC.** PM pushes back on a toggle per tab: new
+    players don't open toggles, it's a second disclosure beside `More info ▸`, and D23 asks for state shown, not
+    explained. PM recommends (A): one always-visible "about" line per place, the same sentence as #72's line 2. "I've
+    played before" stays in Stretch. Alternatives: KC's toggle (B); tap the place's title for a popover (C).
+    [Brief §c](briefs/2026-12-10-playtest-consistency.md)
+75. **Browser tab title (KC play test 2026-12-10), for KC.** Today it's always `Garden` (`index.html`), so the back
+    history from #29 reads `Garden` five times. PM recommends (B): `Hive · Sunny Patch` (place first, because tabs cut
+    off from the right), tiny, Next session. A ready count in the title goes to Stretch with web push.
+    `[PLACEHOLDER: exact format, artist]` [Brief §d](briefs/2026-12-10-playtest-consistency.md)
