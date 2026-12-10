@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Batch 15: switch disc, kept-plant tile, keep mark, inline icons, Regrow line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="../../../src/theme.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); font-weight: 700; }
+  h1 { font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 4px; }
+  h2 { font-family: var(--font-display); font-size: var(--text-lg); margin: 24px 0 6px; }
+  h3 { font-size: var(--text-sm); margin: 12px 0 6px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  p.note { margin: 4px 0 8px; font-size: var(--text-sm); color: var(--color-text-muted); max-width: 720px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .card { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 14px; }
+  .bad { outline: 2px dashed var(--color-error); outline-offset: 4px; }
+
+  /* Inline icon rule (#150) */
+  .ic { font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 1; vertical-align: -0.18em; }
+
+  /* ---- 1. Rest switch ---- */
+  .rest-switch { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); width: 328px; }
+  .rest-switch button { position: relative; height: var(--control-h); display: flex; align-items: center; justify-content: center; gap: 5px;
+    font: inherit; font-weight: 800; font-size: var(--text-md); border-radius: var(--radius-sticker); background: var(--color-surface); color: var(--color-text); border: var(--border-control); }
+  .rest-switch button.chosen { background: var(--color-awake-soft); border: var(--outline); box-shadow: var(--lift-sm); }
+  .rest-switch button.chosen.rest { background: var(--color-rest-soft); color: var(--color-rest); }
+  .rest-switch button.chosen::after { content: '✓'; position: absolute; top: -9px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair); }
+  .state-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; border: var(--border-hair); line-height: 1; vertical-align: middle; }
+  .state-mark.inline { width: var(--mark-inline); height: var(--mark-inline); font-size: var(--mark-inline-glyph); margin-right: 3px; }
+  .state-mark.old { width: 22px; height: 22px; font-size: 13px; }
+  .state-mark.awake { background: var(--color-day); }
+  .state-mark.napping { background: var(--color-nap); }
+  .state-mark.resting { background: var(--color-rest); }
+  .sub { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); margin: 6px 0 0; }
+  .sub b { color: var(--color-text); }
+
+  /* ---- 2. Kept-plant tile ---- */
+  .bed { display: inline-flex; gap: 8px; padding: 14px 10px 10px; background: var(--color-wood); border: 2px solid var(--color-wood-dark); border-radius: var(--radius-bed); }
+  .plot { position: relative; width: 81px; height: 100px; padding: 6px 2px 5px; display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; align-items: center;
+    border-radius: var(--radius-sticker); border: var(--border-plot); box-shadow: var(--shadow-plot); background: var(--color-soil); color: var(--color-text-on-soil); font-weight: 800; font-size: var(--text-tile); }
+  .desk .plot { width: 150px; height: 150px; padding: 10px 8px; border-radius: var(--radius-lg); font-size: var(--text-md); }
+  .plot.ripe { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+  .plot-icon { width: 52px; height: 52px; font-size: 46px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .desk .plot-icon { width: 80px; height: 80px; font-size: 68px; }
+  .ribbon { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 6px; font-size: var(--text-xs); line-height: 18px; font-weight: 800; color: var(--color-text);
+    background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: var(--radius-pill); }
+  .desk .ribbon { font-size: var(--text-sm); line-height: 21px; padding: 0 10px; }
+  .pip { position: absolute; top: -9px; right: 4px; z-index: 1; padding: 0 6px; white-space: nowrap; font-size: var(--text-xs); line-height: 19px; font-weight: 800;
+    border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-accent); color: var(--color-text); }
+  .desk .pip { top: -13px; right: 8px; line-height: 22px; padding: 0 8px; }
+  .gift-chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); white-space: nowrap; font-size: var(--text-xs);
+    background: var(--color-surface); color: var(--color-text); border: 1.5px dashed var(--color-outline); }
+  .gift-chip.ripe { background: var(--color-accent); border-style: solid; }
+  .desk .gift-chip { height: 28px; font-size: var(--text-sm); padding: 0 10px; }
+  /* Option A: corner marks inside the tile */
+  .A .plot { grid-template-rows: 1fr auto; }
+  .A.desk .plot { grid-template-rows: 1fr auto; }
+  .cmark { position: absolute; top: 3px; width: var(--mark-corner); height: var(--mark-corner); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--mark-corner-glyph); line-height: 1; }
+  .desk .cmark { top: 8px; }
+  .cmark.petal { left: 3px; border: 1.5px dashed var(--color-text-on-soil); }
+  .cmark.petal i { font-style: normal; filter: grayscale(1); }
+  .cmark.petal.filled { background: var(--color-water-soft); border: var(--border-hair); }
+  .cmark.petal.filled i { filter: none; }
+  .desk .cmark.petal { left: 8px; }
+  .cmark.gift { right: 3px; border: var(--mark-corner-ring) solid transparent;
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, conic-gradient(var(--color-friend) calc(var(--p) * 1turn), var(--color-border) 0) border-box; }
+  .cmark.gift::after { content: ''; position: absolute; inset: calc(-1 * var(--mark-corner-ring) - 1.5px); border-radius: 50%; border: var(--border-hair); }
+  .desk .cmark.gift { right: 8px; }
+  /* Option B: name pill rides on the sprite, gift chip under it */
+  .B .plot { grid-template-rows: 52px 14px 22px; padding-top: 4px; row-gap: 0; }
+  .B .ribbon { position: relative; top: -6px; }
+  .B.desk .plot { grid-template-rows: 80px 18px 28px; }
+  /* Option C: the ripe gift takes the name's slot */
+  .C .plot { grid-template-rows: 1fr auto; }
+  .tag { padding: 1px 6px; border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); line-height: 18px; white-space: nowrap; }
+  .desk .tag { font-size: var(--text-sm); line-height: 22px; padding: 1px 10px; }
+  .lbl { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 6px; }
+
+  /* ---- 3. Keep mark on packets ---- */
+  .seeds { display: flex; flex-wrap: wrap; gap: var(--gap-tray-row) var(--gap-tray); width: 300px; padding-top: 12px; }
+  .packet { position: relative; width: var(--packet-w); height: var(--packet-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    border-radius: 10px 10px 16px 16px; background: var(--color-accent-soft); border: 2px solid var(--color-wood); font-size: var(--text-sm); font-weight: 800; }
+  .packet.sel { background: var(--color-primary-soft); border: var(--outline); box-shadow: var(--lift); translate: 0 -3px; }
+  .packet.line { background: var(--color-friend-soft); border-color: var(--color-friend); }
+  .packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .badge { position: absolute; top: -9px; right: -7px; padding: 0 6px; border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-primary); color: var(--color-text-on-primary); font-size: var(--text-xs); line-height: 18px; }
+  .keep { position: absolute; top: -11px; left: var(--space-1); width: var(--mark-packet); height: var(--mark-packet); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: var(--mark-packet-glyph); line-height: 1; background: var(--color-friend); border: var(--border-hair); }
+  .price { font-variant-numeric: tabular-nums; }
+
+  /* ---- Seed card (phone) ---- */
+  .recipe { width: 340px; }
+  .ledger { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; }
+  .ledger-lab { font-family: var(--font-display); font-weight: 800; font-size: var(--text-md); line-height: 1; }
+  .ledger-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .ledger-word { font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); white-space: nowrap; }
+  .st { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px; border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 800; border: 1.5px solid var(--color-border-strong); background: var(--color-surface); }
+  .st.cost { background: var(--color-surface-sunken); }
+  .st.get { background: var(--color-accent-soft); border-color: var(--color-accent-text); }
+  .st-icon { font-size: var(--icon-inline-min); line-height: 1; }
+  .ledger-note { grid-column: 1 / -1; margin: 2px 0 0; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
+
+  /* ---- 4. Inline icons ---- */
+  .row { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+  .tagx { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); font-size: var(--text-xs); line-height: 18px; font-weight: 800; }
+  .chipx { display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); border: 1.5px solid var(--color-outline); background: var(--color-accent); font-size: var(--text-xs); font-weight: 800; }
+  .chipx.new, .tagx.new { height: 26px; }
+  .tagx.new { padding: 2px 7px; }
+  .soil { background: var(--color-soil); padding: 8px; border-radius: 10px; display: inline-flex; gap: 8px; }
+  .muted { color: var(--color-text-muted); font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<h1>Batch 15: marks and icons</h1>
+<p class="note">Spec: <code>design/ui/2026-12-10-batch15.md</code>. Tokens from <code>src/theme.css</code>. Emoji are placeholders.</p>
+
+<h2 id="s141">#141 The rest switch: ☀️ on a day disc</h2>
+<div class="cols">
+  <div class="card">
+    <h3>Before (built): bare ☀️, 22px 🌙 disc</h3>
+    <div class="rest-switch bad"><button class="chosen">☀️ Awake</button><button><span class="state-mark old resting">🌙</span>Resting</button></div>
+    <p class="sub"><b>Generous</b> radish · Rooted · ☀️ Awake</p>
+    <p class="sub"><b>Generous</b> radish · Rooted · <span class="state-mark old resting">🌙</span>Resting</p>
+  </div>
+  <div class="card" id="switch-after">
+    <h3>After: one disc for both, 28px, 20px glyph</h3>
+    <div class="rest-switch"><button class="chosen"><span class="state-mark inline awake">☀️</span>Awake</button><button><span class="state-mark inline resting">🌙</span>Resting</button></div>
+    <div style="height:14px"></div>
+    <div class="rest-switch"><button><span class="state-mark inline awake">☀️</span>Awake</button><button class="chosen rest"><span class="state-mark inline resting">🌙</span>Resting</button></div>
+    <p class="sub"><b>Generous</b> radish · Rooted · <span class="state-mark inline awake">☀️</span>Awake</p>
+    <p class="sub"><b>Generous</b> radish · Rooted · <span class="state-mark inline napping">😴</span>Napping</p>
+    <p class="sub"><b>Generous</b> radish · Rooted · <span class="state-mark inline resting">🌙</span>Resting</p>
+  </div>
+</div>
+
+<h2 id="s138">#138 + #146 The kept-plant tile</h2>
+<p class="note">Phone tile 81×100 (as built at 390), desktop tile 150×150. Left to right: ripening (not watered), ripening (watered), ripe.</p>
+<div class="cols">
+  <div class="card"><h3>Built (phone): the pills overlap, 🎁 crosses the border</h3>
+    <div class="bed">
+      <div class="plot" style="grid-template-rows:1fr 18px 24px"><span class="cmark petal" style="width:22px;height:22px;font-size:12px;top:4px;left:4px"><i>💧</i></span><span class="plot-icon">🫜</span><span class="ribbon">Bean</span><span class="gift-chip" style="position:relative;top:9px">🎁</span></div>
+      <div class="plot ripe" style="grid-template-rows:52px 7px 24px"><span class="pip">✓ Gift</span><span class="plot-icon">🫜</span><span class="ribbon">Pip</span><span class="gift-chip ripe">🍯 ×16</span></div>
+    </div>
+  </div>
+  <div class="card A" id="tile-A"><h3>A (recommended): gift in the top-right corner</h3>
+    <div class="bed">
+      <div class="plot"><span class="cmark petal"><i>💧</i></span><span class="cmark gift" style="--p:.35">🎁</span><span class="plot-icon">🫜</span><span class="ribbon">Bean</span></div>
+      <div class="plot"><span class="cmark petal filled"><i>💧</i></span><span class="cmark gift" style="--p:.8">🎁</span><span class="plot-icon">🎃</span><span class="ribbon">Marigold</span></div>
+      <div class="plot ripe"><span class="pip">✓ Gift</span><span class="plot-icon">🫜</span><span class="ribbon">Pip</span></div>
+    </div>
+  </div>
+  <div class="card B" id="tile-B"><h3>B: name rides on the sprite, gift under it</h3>
+    <div class="bed">
+      <div class="plot"><span class="plot-icon">🫜</span><span class="ribbon">Bean</span><span class="gift-chip">🎁</span></div>
+      <div class="plot ripe"><span class="pip">✓ Gift</span><span class="plot-icon">🫜</span><span class="ribbon">Pip</span><span class="gift-chip ripe"><span class="ic">🍯</span>×16</span></div>
+    </div>
+  </div>
+  <div class="card C A" id="tile-C"><h3>C: ripe gift takes the name's slot</h3>
+    <div class="bed">
+      <div class="plot"><span class="cmark gift" style="--p:.35">🎁</span><span class="plot-icon">🫜</span><span class="ribbon">Bean</span></div>
+      <div class="plot ripe"><span class="pip">✓ Gift</span><span class="plot-icon">🫜</span><span class="tag">+16 <span class="ic">🍯</span></span></div>
+    </div>
+  </div>
+</div>
+<div class="cols" style="margin-top:16px">
+  <div class="card A desk" id="tile-A-desk"><h3>A on desktop (150px tiles)</h3>
+    <div class="bed">
+      <div class="plot"><span class="cmark petal"><i>💧</i></span><span class="cmark gift" style="--p:.35">🎁</span><span class="plot-icon">🫜</span><span class="ribbon">💛 Bean</span></div>
+      <div class="plot ripe"><span class="pip">✓ Gift</span><span class="plot-icon">🎃</span><span class="ribbon">💛 Marigold</span></div>
+    </div>
+  </div>
+</div>
+
+<h2 id="s137">#137 Which kinds can stay: 💛 on the packet</h2>
+<div class="cols">
+  <div class="card" id="packets"><h3>Tray (phone and desktop: packets are one size)</h3>
+    <div class="seeds">
+      <div class="packet sel"><span class="keep" aria-hidden="true">💛</span><span class="packet-icon">🫜</span><span class="price">1 <span class="ic">🪙</span></span><span class="badge">×2</span></div>
+      <div class="packet"><span class="packet-icon">🥕</span><span class="price">5 <span class="ic">🪙</span></span><span class="badge">×3</span></div>
+      <div class="packet"><span class="packet-icon">🫛</span><span class="price">7 <span class="ic">🪙</span></span></div>
+      <div class="packet"><span class="keep" aria-hidden="true">💛</span><span class="packet-icon">🎃</span><span class="price">24 <span class="ic">🪙</span></span></div>
+      <div class="packet"><span class="packet-icon">🧅</span><span class="price">42 <span class="ic">🪙</span></span></div>
+      <div class="packet line"><span class="keep" aria-hidden="true">💛</span><span class="packet-icon">🫜</span><span class="price">4 left</span></div>
+    </div>
+  </div>
+  <div class="card" id="card-keep"><h3>Its seed card says what the 💛 means</h3>
+    <div class="recipe"><div class="ledger">
+      <span class="ledger-lab">Plant</span><span class="ledger-row"><span class="st cost"><span class="st-icon">🪙</span>−1</span><span class="st cost"><span class="st-icon">💧</span>−1</span></span>
+      <span class="ledger-lab">Get</span><span class="ledger-row"><span class="st get"><span class="st-icon">🪙</span>4</span><span class="ledger-word">or</span><span class="st get"><span class="st-icon">📖</span>1</span><span class="ledger-word">in 10s</span></span>
+      <p class="ledger-note"><span class="ic">💛</span> Can be kept when it's ready</p>
+    </div></div>
+  </div>
+</div>
+
+<h2 id="s148">#148 Regrow: one line on the fruit's seed card</h2>
+<div class="cols">
+  <div class="card" id="card-regrow"><h3>Strawberry, picked</h3>
+    <div class="recipe"><div class="ledger">
+      <span class="ledger-lab">Plant</span><span class="ledger-row"><span class="st cost"><span class="st-icon">🪙</span>−60</span><span class="st cost"><span class="st-icon">💧</span>−8</span></span>
+      <span class="ledger-lab">Get</span><span class="ledger-row"><span class="st get"><span class="st-icon">🪙</span>47</span><span class="ledger-word">in 1h</span></span>
+      <span class="ledger-lab">Regrow</span><span class="ledger-row"><span class="st cost"><span class="st-icon">💧</span>−5</span><span class="ledger-word">→</span><span class="st get"><span class="st-icon">🪙</span>47</span><span class="ledger-word">in 15m</span></span>
+      <p class="ledger-note">Plant once, pick again and again</p>
+    </div></div>
+  </div>
+</div>
+
+<h2 id="s150">#150 Inline icons: never below 20px</h2>
+<div class="cols" id="inline">
+  <div class="card"><h3>Before (built)</h3>
+    <div class="soil"><span class="tagx">−30 🪙</span><span class="chipx">🍯 ×16</span><span class="tagx">+4 🪙</span></div>
+    <p class="muted">Can't wait to grow · gifts mostly 🪙 and 🍯</p>
+    <p class="muted">Need 5 more 📖 · into 🍯 · 10m</p>
+  </div>
+  <div class="card"><h3>After: max(20px, 1.4em)</h3>
+    <div class="soil"><span class="tagx new">−30 <span class="ic">🪙</span></span><span class="chipx new"><span class="ic">🍯</span>×16</span><span class="tagx new">+4 <span class="ic">🪙</span></span></div>
+    <p class="muted">Can't wait to grow · gifts mostly <span class="ic">🪙</span> and <span class="ic">🍯</span></p>
+    <p class="muted">Need 5 more <span class="ic">📖</span> · into <span class="ic">🍯</span> · 10m</p>
+  </div>
+</div>
+</body>
+</html>

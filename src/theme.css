@@ -50,7 +50,8 @@
   /* ---------- 1. Color: the Meadow and the rooted states (D78, D81) ---------- */
   --color-nap: #5A4A3E;          /* the 😴 napping disc */
   --color-rest-shade: #4D4A8C4D; /* dusk at 30%: the oval behind a resting plant (decoration only) */
-  --color-awake-soft: #FFF0C4;   /* the chosen ☀️ Wake half */
+  --color-awake-soft: #FFF0C4;   /* the chosen ☀️ Awake half */
+  --color-day: #2E6A9E;          /* the ☀️ disc: a day sky behind the sun, as dusk is behind the 🌙 (#141) */
 
   /* ---------- 1. Color: the master gardener (tutorial, 2026-12-10) ---------- */
   --color-guide: #2F6F3E;       /* the master gardener's card edge and face ring (leaf green) */
@@ -95,14 +96,15 @@
   --icon-plot: 52px;  --icon-plot-glyph: 46px;   /* phone; desktop follows the tile (below) */
   --icon-ui: 28px;    --icon-ui-glyph: 24px;
   --icon-res: 26px;   --icon-res-glyph: 22px;    /* currency icons (phone); 30 / 26 on desktop */
-  --icon-packet: 36px; --icon-packet-glyph: 32px; /* seed packet sprite, every size (D47: the desktop tray is in the Seeds panel) */
+  --icon-packet: 40px; --icon-packet-glyph: 36px; /* seed packet sprite, every size (D47); was 36/32, larger for #150 */
   --icon-build: 34px; --icon-build-glyph: 30px; /* the 👷 on a build button, left of both lines (#128), every size */
   --icon-place: 52px;
+  --icon-pick: 40px; --icon-pick-glyph: 36px;  /* a plant you pick from a grid (who rests instead); was --icon-ui 28/24 (#150) */
   --icon-hero: 56px;
   --icon-bee: calc(var(--icon-plot) * .46); /* the resting bee: 24px on a phone tile, ~37px at a 150px desktop tile */
   --icon-chapter: 96px;
   /* Builder chip (#44): phone tag sizes; the 760px+ block below has the chip's. */
-  --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 13px;
+  --icon-builder: 24px; --icon-builder-glyph: 20px; --icon-builder-badge: 16px; /* badge was 13px (#150); the word says free/busy */
   --builder-tag-h: 34px;    /* the phone tag hanging from the top bar */
   --builder-tag-clear: 12px; /* extra scene padding on phones, so the tag hangs over grass */
   /* The Meadow field (D81): phone and tablet; the 1200px block has desktop's. */
@@ -113,9 +115,18 @@
   --meadow-hill-h: 22px;       /* the hill's rise; the fence stands on it */
   --meadow-clearing-h: 46px;   /* the sunny clearing (test 2's hatch) */
   --meadow-stagger: 14px;      /* extra top padding on the middle column's spots */
-  /* Sleep marks (M1): 😴 / 🌙 on a dark disc. */
-  --mark: 30px;  --mark-glyph: 17px;                /* on a Meadow spot */
-  --mark-inline: 22px; --mark-inline-glyph: 13px;   /* beside a word */
+  /* State marks (M1, #141): ☀️ / 😴 / 🌙 on a disc. A spot shows only 😴 / 🌙; beside a word all three have one. */
+  --mark: 32px;  --mark-glyph: 20px;                /* on a Meadow spot */
+  --mark-inline: 28px; --mark-inline-glyph: 20px;   /* beside a word: same box for ☀️ and 🌙, so nothing jumps */
+  /* Inline icons (#150): an emoji inside text is never smaller than this, and a bit larger than its text.
+     Use font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 1 on the emoji's own span. */
+  --icon-inline: 1.4em;
+  --icon-inline-min: 20px;
+  /* Corner marks on a tile (#138/#146): the 💧 petal (top-left) and the ripening 🎁 (top-right), inside the tile. */
+  --mark-corner: 28px; --mark-corner-glyph: 20px;
+  --mark-corner-ring: 3px;                          /* the ripening 🎁's progress ring */
+  /* The 💛 keep mark on a seed packet (#137): every size, like the packet. */
+  --mark-packet: 26px; --mark-packet-glyph: 20px;
 
   /* ---------- 3. Spacing ---------- */
   --space-1: 2px;
@@ -147,6 +158,8 @@
   --rail-w: 200px;     /* desktop place rail */
   --res-water-word-w: 88px; /* desktop: the water's word ("+12 in 29m 59s", the widest, is 86.6px) keeps one width (#72) */
   --field-name-w: 236px;    /* a name field wants this much: a typical 24-character name + padding + border (#81) */
+  --garden-name-w: 300px;   /* 760px+: the garden name's slot in the top bar, the same while renaming (#58 R1) */
+  --gap-tray-row: 14px;     /* between rows of seed packets: room for the 💛 mark's overhang (#137) */
 
   /* ---------- 3. Radius ---------- */
   --radius-sm: 8px;
@@ -230,6 +243,7 @@
     --text-tile: var(--text-md);
     --meadow-art: 80px; --meadow-mound-w: 96px; --meadow-mound-h: 20px;
     --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-h: 52px; --meadow-stagger: 18px;
-    --mark: 34px; --mark-glyph: 20px;
+    --mark: 36px; --mark-glyph: 24px;
+    --mark-corner: 34px; --mark-corner-glyph: 24px;
   }
 }
