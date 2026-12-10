@@ -6,6 +6,18 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**Play test 2 is over (KC, 2026-12-10, D123):** "we can call test 2 complete at this point. nothing major." On the
+hatch: "this is fucking adorable already. good work." KC feedback batch 19 (on 9279efb) is its follow-ups, triaged as
+#181–#185, not yet committed (end of `design/ui/2026-12-09-kc-feedback-l3.md`). New: D121 (the short packet and job
+box drop their coin bar; a bar means time), D122 (`−1 🫜 seed`), D123 (test 2 over), D124 (what's next); question #64
+(the pairing leg's times and "more than just a pumpkin", game designer).
+- **What's next (D124):** the glossary batch (in flight; add #182 / D122) → #181 / D121 right after it merges
+  (artist's guide line first; after-screenshot to KC, D88) → the phone tab bar (D120) → D29 slice 1.
+- **#185 = #178, second report:** built in the developer's worktree (d10ce3f), not on main yet. KC checks it once the
+  batch merges (D88); the tester's #178 check runs on the merged build.
+- **Game designer (design lane, Now):** #64, as an input to D29 (not slice 1).
+- **For KC:** nothing blocking. #64 comes back as options; the optional 60× pollination check is in it.
+
 **KC feedback batch 18 (2026-12-10, on 265156c): triaged as #172–#180, not yet committed** (end of
 `design/ui/2026-12-09-kc-feedback-l3.md`). New: D112 (`Clear · −25 🪙`), D113 (the gift chip's odds as icons), D114
 (the state box stays for napping and pairing), D115 (personality is the plant's: Undo can't re-roll, a bug), D116 (dev
@@ -1258,6 +1270,38 @@ batch (Next session); pots stay instant until #37 is decided.
   the whole screen; desktop unchanged (D47). **No horizontal scroll, ever:** a sixth place takes a `More` slot
   (the artist's plan), keeping the bar symmetric. Built after the glossary batch, before D29 slice 1 (D119).
   [Proposal](ui/2026-12-10-phone-tabs.md).
+- **D121: the coin-short packet drops its coin bar; a bar means time (PM decision, KC can override, 2026-12-10; KC
+  feedback #181).** KC: "I'm concerned it'll be interpreted as a timer bar like basically all the others. Not sure if
+  its really needed." Agreed: every other bar and ring is time passing; this one fills on harvests. Short of Coins is
+  still said by the dashed edge, the price in warning colour, the seed card's `Need N more 🪙` line and the
+  screen-reader label. The warning colour now goes only on what you're short of: a well-too-small packet stays dashed
+  with its price in the normal colour (without the bar the two looked the same). The build details' job box drops its
+  coin line too (it sat under `Costs 80 🪙 · 30m`; the button says `Need 52 more 🪙`). Retires #163's fix and the
+  tester's overlap check. Rejected: keeping it (the timer read, and three position fixes: #98, #133, #163); a numeric
+  `12 / 95` on the packet (player maths, and the card says it). After-screenshot to KC (D88).
+  [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
+- **D122: a seed you own reads `−1 🫜 seed` on the seed card (PM decision, KC can override, 2026-12-10; KC feedback
+  #182).** KC: "Reads as 'minus one radish my seed?'" One pattern, number · kind icon · noun: `−1 🫜 seed`, a line seed
+  `−1 🎃 seed`, a seedling `−1 🫚 seedling` (its kind's icon, not 🌱). Whose it is stays in the card's title and the
+  personality tag. Rejected: `−1 🫜` alone (reads as the crop); keeping `Pip's` on the sticker (repeats the title).
+  Built in the glossary batch.
+- **D123: play test 2 is over (KC decision, 2026-12-10).** KC: "we can call test 2 complete at this point. nothing
+  major." Earlier in the same play, on the hatch (feeling 5a): "this is fucking adorable already. good work."
+  Pollinating and the hatch stay as built. Feeling 5b's first read is that the wait doesn't land ("The 1 minute
+  pollinate feels negligible"), which goes to the designer with KC's longer-times ask (#64). 5c and 5d weren't
+  answered and aren't chased. Follow-ups are KC feedback batch 19 (#181–#185).
+  [Plan](plans/2026-12-09-bplus-playable-test.md)
+- **D124: after test 2: the glossary batch, then the phone tab bar, then D29 slice 1; #64 feeds D29, not slice 1 (PM
+  decision, KC can override, 2026-12-10; D119, D120, D123).**
+  - **Build lane, in order:** (1) the glossary batch, in flight (D106, batches 17–19 copy, #175, #63, #178, #179,
+    #176), then #181 / D121 right after it merges; (2) the phone tab bar (D120); (3) D29 slice 1 (D76, D77; the
+    simulator's Run 1 must land before its build).
+  - **#64 (the pairing leg's times, and what a same-kind seedling is) is D29 design work.** Where pairing opens and
+    how slow it is belong together, so the designer's answer is an input to D29's placement of the pairing leg. It's
+    not in slice 1 (lavender, clover, Boxes, Bees) and doesn't block it; the designer takes it in the design lane
+    while the tab bar is built. Nothing about pairing is rebuilt until that slice.
+  - Rejected: retuning test 2's numbers now and replaying (KC called the test; the numbers should be set where
+    pairing sits in progression, which D29 decides); putting #64 into slice 1 (grows a slice that's already scoped).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1756,3 +1800,17 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     words); (b) a line seed passes its personality on most of the time, not always (designer sets the odds); (c) line
     crops roll fresh like any plant (the line keeps only its colour and bonus). **PM lean: (a)**, because it makes
     pollinating matter, and the fault KC hit is that nobody could see the rule, not the rule itself.
+64. **The pairing leg's times, and what a same-kind seedling is (KC, 2026-12-10, feedback #183, #184; D124), game
+    designer, then KC.** KC: "I feel like hybrids should take longer to grow? It's a later game feature so the same
+    pumpkin + pumpkin hybrid should be more than just a pumpkin? Same with growing/maturing. I feel like time table
+    should be longer on everything for this leg of the system" and "The 1 minute pollinate feels negligible. I feel
+    like it should be a wait and come back action." Today (all `[PLACEHOLDER]`): pollinating 12 h design (one gift) →
+    1 min at ÷720; the hybrid crop 1 min real time (faster than a pumpkin's 5m), a pumpkin's value, 2× its water; a
+    hatched plant's keep stages a radish's (56 h → 7 d); a same-kind seedling is a plain crop of its kind with its own
+    colour and personality. Two readings, PM thinks both hold: (a) the design times are too short for a later-game
+    leg; (b) ÷720 squashes any wait into "stay here". The designer: design times for pollinating, the hybrid crop and
+    a hatched plant's stages; the test pace for the next play with pairing; 2–4 options (one bold) for "more than just
+    a pumpkin", sideways where possible, no player maths. Out of scope: level-2 hybrids, new kinds, the Well. Feeds
+    D29's placement of the pairing leg (D124). **For KC (optional, any time):** set the dev `Pairing` pace to 60× (12
+    min) for one pollination; if that feels like come-back, it's mostly (b).
+    [Feedback log](ui/2026-12-09-kc-feedback-l3.md)

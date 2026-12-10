@@ -925,3 +925,64 @@ file test 2's branch changes (it merges first). **Glossary batch** = the D106 de
 
 **Artist:** #176 (the ripening 🎁 mark), then the developer after test 2 merges. #180 options and a mock per the
 [brief](../briefs/2026-12-10-phone-tab-bar.md).
+
+## Batch 19 (KC, 2026-12-10, playing test 2 on main 9279efb; triaged by the PM below as #181–#185)
+
+KC's first read of test 2: "this is fucking adorable already. good work" (recorded as feeling 5a's first read in the
+[plan](../plans/2026-12-09-bplus-playable-test.md)). Then KC ended the test: "we can call test 2 complete at this point.
+nothing major" (D123). These five are test 2's follow-ups.
+
+KC, verbatim:
+
+> 1. Seed packets progress bar, I'm concerned it'll be interpreted as a timer bar like basically all the others. Not sure if its really needed tbh unless someone disagrees
+> 2. '−1🫜your seed' feels awkward wording. Reads as 'minus one radish my seed?'
+> 3. I feel like hybrids should take longer to grow? It's a later game feature so the same pumpkin + pumpkin hybrid should be more than just a pumpkin? Same with growing/maturing. I feel like time table should be longer on everything for this leg of the system
+> 4. The 1 minute pollinate feels negligible. I feel like it should be a wait and come back action
+> 5. Dev toolbar still not closing on off click or esc
+
+PM triage (2026-12-10; checked in the code on main 9279efb and in the developer's worktree, 9225fe1). Decisions
+D121–D124, question #64 in [open-questions.md](../open-questions.md); buckets in [backlog.md](../backlog.md).
+
+| # | KC # | Point | Before? (D88) | PM read | Kind | Owner | Bucket |
+|---|---|---|---|---|---|---|---|
+| 181 | 1 | The short packet's coin bar will read as a timer; is it needed? | **Fourth time we've touched this bar:** #98, #133, #163 (each a position fix). This is the first time KC asks whether it should exist | **No, we don't need it. Agree with KC: drop it.** Every other bar and ring in the game is time passing (crops, gifts, builds, research, pairing, the Well's fill). This one fills when you *harvest*, not as time passes, so it looks like a timer and isn't one. It's also cost three fixes. What still says "short of Coins" without it: (1) the **dashed edge**, (2) the **price in warning colour** (`95 🪙` in amber next to the Coins pill: a simple comparison, no maths), (3) the seed card's **`Need 3 more 🪙`** line once you tap it, (4) the screen-reader label (`need 3 more coins`). What we lose: "how close am I" at a glance. The `Need N more 🪙` line says it exactly, one tap away. **One catch:** today "Well too small" uses the same dashed look *without* the bar, so the bar was the only thing telling the two apart. D121: the **warning colour goes only on what you're short of**. Coin-short: dashed and amber price. Well too small: dashed, price in its normal colour (the card's need line says which). **The build details' job box drops its coin line too** (it sits under `Costs 80 🪙 · 30m`, so it reads even more like a timer; the button under it already says `Need 52 more 🪙`). Rule: **a bar means time.** #163's geometry fix and the tester's overlap check retire | look | artist (one line in the guide), then developer | Now, right after the glossary batch merges (`garden/labels.ts`, `SeedChip.tsx`). After-screenshot to KC: a coin-short and a well-too-small packet side by side, and a short job box (D88) |
+| 182 | 2 | `−1 🫜 your seed` reads as "minus one radish, my seed?" | New | **Agree. "your" is the problem: the icon already reads as the noun, so the word after it has to finish the noun, not start a new phrase.** The same fault is in the line and seedling stickers: `−1 🎃 Pip's seed` ("minus one pumpkin Pip's seed") and `−1 🌱 Pip and Moss's seedling`. Whose it is is already in the card's title (`Pip's pumpkin`, `Pip and Moss's hybrid`) and the personality tag (`Generous, like Pip`, #63). D122: one pattern, number · kind icon · noun: **`−1 🫜 seed`**, **`−1 🎃 seed`** (a line seed), **`−1 🫚 seedling`** (a seedling uses its kind's icon, not 🌱). Read aloud: "minus one radish seed", "minus one hybrid seedling". Screen-reader words unchanged (`uses 1 of your radish seeds`, `uses 1 of Pip's seeds`). Rejected: `−1 🫜` alone (R6 allows it, but it reads "minus one radish", the crop, the thing KC tripped on); keeping `Pip's` on the sticker (it says the title again) | copy | developer | Glossary batch (`garden/recipe.ts`) |
+| 183 | 3 | Hybrids should take longer to grow; a pumpkin × pumpkin should be more than a pumpkin; growing and maturing longer too | New (the numbers are the plan's `[PLACEHOLDER]`s, Step 8 §7) | **Agree on the direction, and the code proves part of it.** Today: the radish × pumpkin hybrid *crop* grows in **1 real minute** (crops aren't paced), so it's faster than a pumpkin (5m); its keep stages are a radish's (56 h → 7 d design, ~5 → 14 min at test pace), the shortest there are; a same-kind seedling is a plain pumpkin crop with its own colour and personality, on a pumpkin's 5m. So the rarest thing you can grow is the quickest, and pumpkin × pumpkin gives you a pumpkin. That undersells a later-game feature. **For the game designer** (#64): longer times for the whole pairing leg, and what "more than just a pumpkin" is. Framing below | design | game designer, then KC | Design now, as an input to D29 (D124); built with the D29 slice that opens pairing, not slice 1 |
+| 184 | 4 | 1 minute of pollinating feels negligible; it should be wait-and-come-back | New. The plan's feeling **5b** ("is the pairing's wait anticipation or a chore?") was the question; this is KC's first answer to it: neither, it's nothing | **Agree it doesn't read as come-back. Two readings, and I think both are true** (#64): (a) **the design time is too short for this stage.** 12 h (one gift) makes pollinating the same length as an ordinary gift, so it isn't an event. (b) **the test pace squashes it.** ÷720 turns 12 h into 1 min; even 3 design days would be 6 min, which is still "wait here", not "come back". The pace is its own dev control (`Pairing` row: 1× / 60× / 720×). Test 2 is over (D123), so this matters for the next play that has pairing in it. An optional check for KC: set Pairing to **60×** (12 min) for one pollination. If that feels like come-back, it's mostly (b); if it still feels like a gift-length chore, it's (a). Either way the designer proposes the design times (#64), and the PM sets the test pace so pollinating lands as "go do something else" inside a play session | design + test pace | game designer (design times); PM (test pace); KC (which reading) | Design now, with #183 (D124) |
+| 185 | 5 | Dev panel still doesn't close on an outside tap or Escape | **Second report** (#178). **Plainly: it's built but not on main.** The fix is commit d10ce3f in the developer's worktree (outside tap and Escape close it and save it closed; taps inside the Reset / Jump confirm don't count). KC's dev server runs main 9279efb, which doesn't have it yet | Nothing new to decide. It arrives when the developer's batch merges. D88: #178 closes only when KC has seen it work on main. The tester's e2e check from #178 (tap the bed with the panel open → closed and the plot opened; Escape closes; Cancel in a confirm keeps it open) runs on the merged build | bug (not merged) | developer (merge); tester (check) | Now (with the batch in flight) |
+
+### #183 and #184 for the game designer (one pass, #64)
+- **The question:** what are the right design times for the pairing leg (pollinating, the hybrid crop, a hatched
+  plant's stages), and what does a same-kind seedling (pumpkin × pumpkin) give you that a shop pumpkin doesn't?
+- **KC's frame:** pairing is a later-game feature, so it should be slower and feel like more than the plants it comes
+  from. Pollinating should be "wait and come back".
+- **Facts today (all `[PLACEHOLDER]`):** pollinating 12 h design (= one gift) → 1 min at ÷720; the hybrid crop 1 min
+  **real** (not paced), a pumpkin's value, 2× its water; a hatched plant's keep stages are a radish's (56 h → 7 d); a
+  same-kind seedling is its kind's crop with its own colour and personality, nothing else.
+- **Separate the two readings:** (a) design times too short for this stage; (b) the test pace (÷720) too fast to feel
+  like leaving. Say which numbers you'd change for each, and what test pace you'd want for the next play.
+- **"More than just a pumpkin":** 2–4 options, one bold, sideways not better where you can (KC: no solved best picks;
+  no player maths). Starting points, not a list to pick from: a named variety with its own longer grow and bigger
+  harvest; it carries something of both parents beyond colour; it's always keepable and grows up differently; the
+  bold one is yours.
+- **Out of scope:** level-2 hybrids, new kinds beyond test 2's, the Well's numbers. When pairing opens in progression
+  is D29's question (D124): this pass sets the pairing leg's times and what a same-kind seedling is, and D29 places
+  the leg. It doesn't block slice 1.
+- **Check against:** D104 (the hatch in the clearing), D105 (a hatched plant can be kept, its kind's stages), the
+  no-punishment promise (a long wait must never feel like losing something; the gift pause stays the only cost).
+
+### Build list
+**Glossary batch (developer, in flight):**
+- **#182 / D122:** `src/ui/garden/recipe.ts` `seedPart`: `text: 'seed'`; `lineSeedPart`: a line seed
+  `own(def.emoji, 'seed')`, a seedling `own(def.emoji, 'seedling')` (the kind's icon, not 🌱). Spoken words unchanged.
+  Update the comments at `:21`, `:59`, `:68` and `recipe.test.ts`.
+
+**Right after the glossary batch merges (developer, small; artist's guide line first):**
+- **#181 / D121:** `src/ui/garden/SeedChip.tsx`: no `.save-line`; `src/ui/garden/labels.ts`: retire `savedShare`;
+  `packetClass` marks a coin-short packet (e.g. `short coins`) so only that one's price is warning; `src/style.css`: retire
+  `.save-line`, scope `.packet.short .price` to coin-short. `src/ui/common/JobBox.tsx`: no `Bar` (keep the dashed warning
+  box and its words). Update the SeedChip / JobBox comments. Check at 390 and 1440 on `After tutorial`: a coin-short
+  packet (amber price), a well-too-small packet (normal price), selected + short. After-screenshot to KC (D88).
+- **Tester:** retire the #163 overlap check; add: a short packet and a short job box have no bar.
+
+**Merge:** #185 = #178 (d10ce3f) lands with the developer's batch; KC checks it on main (D88).

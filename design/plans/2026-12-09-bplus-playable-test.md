@@ -1,6 +1,6 @@
 # Build plan: the smallest playable B+ "plant friends" test
 
-**Date:** 2026-12-09 · **By:** PM · **For:** KC (approve before any code) · **Status:** Test 1 built and **ended** (KC, 2026-12-10, D69); test 2 next, after the Meadow tweaks (D70)
+**Date:** 2026-12-09 · **By:** PM · **For:** KC (approve before any code) · **Status:** Test 1 built and **ended** (KC, 2026-12-10, D69); test 2 built and **ended** (KC, 2026-12-10, D123)
 **Brief:** [2026-12-09-bplus-playable-test](../briefs/2026-12-09-bplus-playable-test.md) · **Design:** [B+ write-up](../proposals/2026-12-09-plant-friends-bplus.md) ("Smallest playable test", rounds 12–13) · **Sims:** [mechanics](../sim/2026-12-09-bplus-mechanics.md), [water](../sim/2026-12-09-bplus-water.md)
 All numbers are `[PLACEHOLDER]`. KISS: nothing below is a new mechanic; where the build can't hold a design rule as written, it's a question for KC (section 7).
 
@@ -254,3 +254,22 @@ PM pick migrate or fresh.
    hybrid crop).
 2. **Can a hybrid stay (💛 Let it stay)?** D94 keeps radish and pumpkin. Lean yes, with the radish's stage times: otherwise
    the hatchling's colour and personality are sold a minute after planting, and feeling 5 ends there.
+
+## Play test 2 ended (KC, 2026-12-10; D123)
+KC: "we can call test 2 complete at this point. nothing major."
+- **Verdict:** pollinating and the hatch work as built; nothing major to fix before moving on. Test 2 was played on
+  main 9279efb at the B+ pace (÷720).
+- **Feeling 5, first reads:**
+  - **5a. Is the hatch, and its colour, a delight?** KC: "this is fucking adorable already. good work." Yes.
+  - **5b. Is the pairing's wait anticipation or a chore?** Neither: KC: "The 1 minute pollinate feels negligible. I
+    feel like it should be a wait and come back action" (#184). It isn't an event yet. With #183 ("hybrids should take
+    longer to grow … the same pumpkin + pumpkin hybrid should be more than just a pumpkin … time table should be
+    longer on everything for this leg"), this goes to the game designer as #64.
+  - **5c (a real choice of partners?) and 5d ("Takes after Pip", the full tray):** not answered by KC. Not chased:
+    KC called the test, and #64 may change the leg's shape before it's played again.
+- **Follow-ups (KC feedback batch 19, #181–#185, in the
+  [feedback log](../ui/2026-12-09-kc-feedback-l3.md)):** #181 the short packet drops its coin bar (D121); #182
+  `−1 🫜 seed` (D122); #183 and #184 the pairing leg's times and what a same-kind seedling is (#64, designer); #185 the
+  dev panel's outside tap, built but not yet on main (#178).
+- **What's next (D124):** the glossary batch (in flight) → the phone tab bar (D120) → D29 slice 1. #64 is design work
+  that feeds D29 (where and how slow the pairing leg is), not slice 1.

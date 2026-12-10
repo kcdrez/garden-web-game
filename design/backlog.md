@@ -5,7 +5,15 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git on 2026-12-10 (PM): every item below is open; everything built moved to **Done** with its commit.
 
 ## Now
-Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): easy wins and specced items → Meadow tweaks → test 2. D29 brief in parallel, design only.
+Order per [D124](open-questions.md) (2026-12-10, after play test 2 ended, D123): **(1) the glossary batch** (in flight), then #181 → **(2) the phone tab bar** ([D120](open-questions.md)) → **(3) D29 slice 1**. Design lane in parallel: #64 (feeds D29, not slice 1). D70's order (Meadow tweaks → test 2) is done.
+- **Play test 2: over** ([D123](open-questions.md); KC: "nothing major"; on the hatch: "this is fucking adorable already"). [Plan](plans/2026-12-09-bplus-playable-test.md)
+- **KC batch 19** (#181–#185, test 2's follow-ups, [feedback log](ui/2026-12-09-kc-feedback-l3.md)).
+  - Glossary batch: #182 `−1 🫜 seed`, `−1 🎃 seed`, `−1 🫚 seedling` ([D122](open-questions.md)).
+  - Right after the glossary batch merges (artist's guide line, then developer): #181 the short packet and the job box drop their coin bar; warning colour only on what you're short of ([D121](open-questions.md)); after-screenshot to KC (D88).
+  - Merge: #185 = #178, built in the developer's worktree (d10ce3f), not on main; KC checks it after the merge (D88).
+  - Game designer, design lane: #183 + #184 the pairing leg's times and what a same-kind seedling is ([#64](open-questions.md)); an input to D29, built with the slice that places pairing.
+  - Tester: retire the #163 overlap check; check a short packet and a short job box have no bar.
+- **Phone tab bar** ([D120](open-questions.md), [proposal](ui/2026-12-10-phone-tabs.md)): developer, after the glossary batch and #181.
 - **Tester: first full pass, now** ([D70](open-questions.md)). Main as of the tutorial (e0f0211 + easy wins as they land): first visit, tutorial, Hive, Almanac, Let it stay, Rooted, Meadow, line seeds, pots; D43 (#76). Bugs to [bugs.md](bugs.md); PM triages before test 2's build. Creates `e2e/`.
 - **KC batch 18** (#172–#180, [feedback log](ui/2026-12-09-kc-feedback-l3.md)).
   - Easy win, developer, now: #178 a tap outside closes the dev panel ([D116](open-questions.md)).
@@ -17,7 +25,7 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
   - Glossary batch (developer, after test 2's build): #166 `Move to the Meadow` ([D107](open-questions.md), amends D106) · #167–#170 copy ([D108](open-questions.md)) · #171 Honey's shortcut → `Hive ›` ([D109](open-questions.md)).
   - Artist, in the hatch spec's packet section: #163 the short packet's coin line over the 🪙 (third report, D88) · #165 the packet's 💛 ([#60](open-questions.md)). Build after test 2 merges.
   - Artist, after the hatch spec: #164 🪨 plots as soil with rocks ([D110](open-questions.md), [#61](open-questions.md); supersedes #95). Build after test 2 merges; after-screenshot to KC (D88).
-  - Tester: geometry check, the packet's coin line never overlaps the 🪙 (#163).
+  - ~~Tester: geometry check, the packet's coin line never overlaps the 🪙 (#163).~~ Retired: the line goes ([D121](open-questions.md)).
 - **KC batch 16** (#153–#162, [feedback log](ui/2026-12-09-kc-feedback-l3.md)). Build after the copy sweep merges (shared files):
   - Easy wins, developer: #153 Meadow drops the middle-column stagger ([D100](open-questions.md)) · #154 toasts 6s, 9s with a hint ([D101](open-questions.md)) · #159 `Gift odds: 34% 🪙 · 33% 🍯 · 33% 📖` ([D102](open-questions.md)) · #161 + #162 💛 only once keeping opens, rose disc on the card's note ([D103](open-questions.md)).
   - Artist, then developer: #160 Awake / Resting halves carry their own sublines; the state box stays for Napping only.
@@ -29,14 +37,14 @@ Order per [D70](open-questions.md) (2026-12-10, after play test 1 ended, D69): e
 - **D29 slice 1, design only: scoped** ([D76](open-questions.md), [D77](open-questions.md); [proposal](proposals/2026-12-10-d29-slice-1.md)). Two verbs, result-first `🪻 Lavender · 4m` (no 🌾), opens at the first honey, costs the harvest and plot time; Bees L1 front-loaded. Left in design:
   - Simulator Run 1: Bees L1 felt (B1, B1 + B2, rounding per level, clover vs D33) plus whether Boxes' 5-flower hold binds. Behind anything test 2 needs; must land before slice 1's build. [D77](open-questions.md)
   - Artist: the seed head on the plot without 🌾, and the button's words. [#51](open-questions.md)
-- **Test 2 refresh** (PM with the game designer): step 8 only (pairing and the hatch, [#48](open-questions.md) decided) against today's Meadow and pouch; waits on KC's answer to [#55](open-questions.md) (care in or out). [Plan](plans/2026-12-09-bplus-playable-test.md)
+- ~~**Test 2 refresh**~~ done; test 2 built and played ([D123](open-questions.md)). (PM with the game designer): step 8 only (pairing and the hatch, [#48](open-questions.md) decided) against today's Meadow and pouch; waits on KC's answer to [#55](open-questions.md) (care in or out). [Plan](plans/2026-12-09-bplus-playable-test.md)
 
 ## Next session
 - #67 Researcher chip, option A (KC picked A, 3fc2f09; emoji placeholder distinct from 👷, identity open, leaning master gardener). Developer, after the tutorial (same top bar; the tutorial's gardener may set the emoji). [Doc](ui/2026-12-11-researcher-chip.md) · [#35](open-questions.md)
 - #29 Hash URL per place (routing b), approved for after play test 1. Developer. [Plan](plans/2026-12-09-routing.md)
 - #105 Where a link lands, its glow has the same padding on every target. Artist, then developer. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 - Crop-mix pacing review (D27), the later stages, with T4 (crop jobs; first test the Well L0 refill rate) and #44 (the step down after the pumpkin). Simulator, then game designer, **after KC plays the tutorial**. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
-- **Test 2 build** (steps 7–8 or 8 alone, per #48), after the Meadow tweaks are built. Developer. [Plan](plans/2026-12-09-bplus-playable-test.md)
+- ~~**Test 2 build**~~ done, played and ended ([D123](open-questions.md)). (steps 7–8 or 8 alone, per #48), after the Meadow tweaks are built. Developer. [Plan](plans/2026-12-09-bplus-playable-test.md)
 - #116 A flower sent to the Hive: a small arrival moment on the Hive's rail entry, no navigation. Artist, then developer. [D72](open-questions.md)
 - D29 slice 1 build, after play test 2 (it bumps the save). Medium; PM re-scopes it from the designer's proposal first. [Brief](briefs/2026-12-10-d29-progression-slice.md) · [D75](open-questions.md)
 - D29 slice 2 (Soil, Water, Herbs; Field building; categories), scoped after KC plays slice 1. Big. [D75](open-questions.md)
