@@ -145,7 +145,8 @@ export const PLANTS: Record<PlantId, PlantDef> = {
   carrot: crop('carrot', 'Carrot', '🥕', 45 * SECOND, 'normal'),
   // Peas replace strawberry in the first session (strawberry becomes a fruit later).
   peas: crop('peas', 'Peas', '🫛', 1 * MINUTE, 'light'),
-  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 45 * SECOND }, 'bees1'),
+  // hive 45s → 20s: the stay-and-watch flower (3 🍯/min while you wait vs sunflower's 2) [PLACEHOLDER: test 1, KC 2026-12-10].
+  clover: flower('clover', 'Clover', '🍀', { growMs: 10 * SECOND, water: 1, sells: 3, seed: 1, honey: 1, hiveMs: 20 * SECOND }, 'bees1'),
   lavender: flower('lavender', 'Lavender', '🪻', { growMs: 2 * MINUTE, water: 2, sells: 8, seed: 3, honey: 3, hiveMs: 4 * MINUTE }, 'bees1'),
   pumpkin: crop('pumpkin', 'Pumpkin', '🎃', 5 * MINUTE, 'normal'),
   beans: crop('beans', 'Beans', '🫘', 2 * MINUTE, 'thirsty', 'almanac'),

@@ -296,6 +296,11 @@ Everything is committed and pushed to `main` (except where noted below).
   players probably leave the bees after about a minute, so H2b (half honey gifts) is the fallback.
   Not built: H1b, H2a, H3. Watch: sunflower vs lavender (a possible solved pick), first-friend
   delay. Sim: `design/sim/2026-12-09-bplus-currency-timing.md`; proposal round 16.
+- **D33: clover is the stay-and-watch flower (KC, 2026-12-10, test 1).** Clover's hive time
+  `[45 s → 20 s]`, so it makes 3 🍯/min while you wait (sunflower 2) but loses per water and per
+  slot. Roles to watch in test 1: clover while you wait, sunflower all-round, lavender queued as you
+  leave. Source: `design/sim/2026-12-10-sunflower-vs-lavender.md` (side find). Lavender unchanged
+  (no change for test 1; if it's never queued, try its hive time 4 → 3 min first).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
