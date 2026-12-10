@@ -1,18 +1,21 @@
-// Sunflower vs lavender after Bees 1 (brief 2026-12-10 crop-mix pacing review, first check; D32 watch item).
-// Question: after Bees 1, is there any player (casual / regular / active) or situation where lavender beats sunflower?
+// Sunflower vs lavender once lavender is learned (brief 2026-12-10 crop-mix pacing review, first check; D32 watch item).
+// Question: once lavender is learned, is there any player (casual / regular / active) or situation where lavender beats
+// sunflower? (Written for Bees 1; since D29 slice 1 lavender comes from a sunflower gone to seed, and the hives below
+// are 📦 Boxes 5 (holds 10, was Roomy hive) and 🐝 Busy wings 3 (−26%, was Busy bees' −25%), as the v24 migration maps them.
+// 🐝 Rich comb multiplies every flower's honey alike, so it doesn't change who wins and isn't modelled.)
 // Reproduce: npm install, then npx tsx tools/progression/sunflower-vs-lavender.ts (< 1 s; report:
 // design/sim/2026-12-10-sunflower-vs-lavender.md). Numbers are read from src/game/content.ts (as built, R16/D32);
 // variants patch copies here, nothing on disk changes. No randomness.
 //
 // Model (paper-level, one check-in at a time; assumptions S1..S6 in the report):
-// - The hive is a FIFO queue of `cap` flowers, one at a time, each `hiveMs` (× busyFactor after Bees 3) (src/game/hive.ts).
+// - The hive is a FIFO queue of `cap` flowers, one at a time, each `hiveMs` (less 🐝 Busy wings' %) (src/game/hive.ts).
 // - The player stays `linger` minutes. Whenever a slot frees they queue another ready flower; at leaving they top the
 //   queue up to `cap`. The queue left behind always finishes before the next check-in (checked below).
 // - Ready flowers are always on hand (planted at the last visit or during this one). Mint: ceil(honey × 1.5) (herbs.ts).
 // Policies: sun = sunflowers only; lav = lavender only; mix = sunflowers while here (one in the queue at a time),
 // lavender for the slots that run while you're away.
 
-import { HIVE, PLANTS, WELL_BATCHES } from '../../src/game/content';
+import { BEE_KNOB_LEVELS, HIVE, PLANTS, WELL_BATCHES } from '../../src/game/content';
 
 interface Flower { name: string; honey: number; water: number; seed: number; sells: number; growMin: number; hiveMin: number }
 const MIN = 60_000;
@@ -22,8 +25,14 @@ const f = (id: 'sunflower' | 'lavender' | 'clover'): Flower => {
 };
 const SUN = f('sunflower'), LAV = f('lavender'), CLO = f('clover');
 
-interface Hive { cap: number; busy: boolean; mint: boolean }
-const hiveMin = (fl: Flower, h: Hive) => fl.hiveMin * (h.busy ? HIVE.busyFactor : 1);
+/** `busyWings`: the 🐝 Busy wings level (0 = none). */
+interface Hive { cap: number; busyWings: number; mint: boolean }
+/** Busy bees (−25%) became 🐝 Busy wings 3 (−26%) in the v24 migration. */
+const BUSY = 3;
+/** Roomy hive (holds 10) became 📦 Boxes 5 (5 + 5) in the v24 migration. */
+const ROOMY = HIVE.capacity + 5;
+const busyFactor = (level: number) => (level ? 1 - BEE_KNOB_LEVELS[level - 1].busyWings / 100 : 1);
+const hiveMin = (fl: Flower, h: Hive) => fl.hiveMin * busyFactor(h.busyWings);
 const honeyOf = (fl: Flower, h: Hive) => (h.mint ? Math.ceil(fl.honey * 1.5) : fl.honey);
 
 /** One check-in: flowers queued in total (in session + left behind), by kind. */
@@ -67,7 +76,7 @@ function staticTable(sun: Flower, lav: Flower) {
 }
 
 function perProfile(sun: Flower, lav: Flower) {
-  const hives: [string, Hive][] = [['5 slots', { cap: HIVE.capacity, busy: false, mint: false }], ['Roomy 10', { cap: HIVE.roomyCapacity, busy: false, mint: false }], ['Roomy + Busy', { cap: HIVE.roomyCapacity, busy: true, mint: false }], ['5 slots, all mint', { cap: HIVE.capacity, busy: false, mint: true }]];
+  const hives: [string, Hive][] = [['5 slots', { cap: HIVE.capacity, busyWings: 0, mint: false }], ['Boxes 5 (10)', { cap: ROOMY, busyWings: 0, mint: false }], ['Boxes 5 + Busy wings 3', { cap: ROOMY, busyWings: BUSY, mint: false }], ['5 slots, all mint', { cap: HIVE.capacity, busyWings: 0, mint: true }]];
   // A check-in's honey doesn't depend on the profile (every queue left behind finishes inside the shortest gap, 1 h);
   // profiles differ in check-ins per day and water per gap.
   console.log('\n🍯 per check-in, sun / lav / mix (💧 used) — same for every profile');
@@ -81,12 +90,12 @@ function perProfile(sun: Flower, lav: Flower) {
     });
     console.log(`| ${hn} | ${cells.join(' | ')} |`);
   }
-  console.log('\nPer day, quick 1 min, 5 slots → Roomy: 🍯 sun / lav · share of the day\'s water (base flow, Water 1 flow)');
+  console.log('\nPer day, quick 1 min, 5 slots → Boxes 5 (10): 🍯 sun / lav · share of the day\'s water (base flow, Water 1 flow)');
   console.log('| profile | 🍯/day sun / lav | 💧 share sun / lav |\n|---|---|---|');
   const wDay = (b: (typeof WELL_BATCHES)[number], p: (typeof PROFILES)[number]) => p.perDay * Math.min(160, flow(b) * p.gapH);
   for (const p of PROFILES) {
-    const cells = [HIVE.capacity, HIVE.roomyCapacity].map((cap) => {
-      const h = { cap, busy: false, mint: false };
+    const cells = [HIVE.capacity, ROOMY].map((cap) => {
+      const h = { cap, busyWings: 0, mint: false };
       const s = checkIn('sun', 1, h, sun, lav), l = checkIn('lav', 1, h, sun, lav);
       const pct = (w: number, b: number) => Math.round((100 * w * p.perDay) / wDay(WELL_BATCHES[b], p));
       return { honey: `${s.honey * p.perDay} / ${l.honey * p.perDay}`, water: `${pct(s.water, 0)}–${pct(s.water, 1)}% / ${pct(l.water, 0)}–${pct(l.water, 1)}%` };
@@ -114,7 +123,7 @@ for (const [vn, patch] of VARIANTS) {
   staticTable(SUN, lav);
   perProfile(SUN, lav);
   const be = (h: Hive) => breakeven(SUN, lav, h);
-  console.log(`\nBreakeven linger (sun-only = lav-only): 5 slots ${be({ cap: 5, busy: false, mint: false })} min · Roomy ${be({ cap: 10, busy: false, mint: false })} min · Roomy+Busy ${be({ cap: 10, busy: true, mint: false })} min · 5 slots+mint ${be({ cap: 5, busy: false, mint: true })} min`);
+  console.log(`\nBreakeven linger (sun-only = lav-only): 5 slots ${be({ cap: 5, busyWings: 0, mint: false })} min · Boxes 5 ${be({ cap: ROOMY, busyWings: 0, mint: false })} min · Boxes 5 + Busy wings 3 ${be({ cap: ROOMY, busyWings: BUSY, mint: false })} min · 5 slots+mint ${be({ cap: 5, busyWings: 0, mint: true })} min`);
   // R16 bot check: its flower pick sorts by 🍯 per 💧, ties kept in PLANTS order (sunflower first).
   const pick = [SUN, lav].sort((a, b) => b.honey / b.water - a.honey / a.water)[0].name;
   console.log(`R16 bot's flower pick (🍯 per 💧, ties → sunflower): ${pick}`);

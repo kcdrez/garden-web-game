@@ -44,6 +44,7 @@ const RETIRED: [RegExp, string][] = [
   [/\bcrops?\b/, 'plant or harvest'],
   [/\bripen(s|ing)\b/, 'a gift grows'],
   [/(\d|\}|more|enough|of) (coins?|honey|notes?|water)\b/, 'Coins, Honey, Notes, Water are names'],
+  [/roomy hive|busy bees|\bBees [1-5]\b/i, '🐝 Busy wings, 🐝 Rich comb or 📦 Boxes (D29 slice 1)'],
 ];
 
 /** Which retired word a text uses, or null. */
@@ -78,6 +79,9 @@ describe('copy rules for errors and toasts (§4a)', () => {
     expect(glossaryMiss('This gift is still ripening')).not.toBeNull();
     expect(glossaryMiss('need 3 more coins')).not.toBeNull();
     expect(glossaryMiss('Not enough honey')).not.toBeNull();
+    expect(glossaryMiss('🏠 Roomy hive: holds 10 flowers')).not.toBeNull();
+    expect(glossaryMiss('Study 🐝 Bees 3 first')).not.toBeNull();
+    expect(glossaryMiss('🐝 Busy wings 3')).toBeNull();
     expect(glossaryMiss('need 3 more Coins')).toBeNull();
   });
 

@@ -7,6 +7,10 @@
 // Unlock triggers that differ from the build (📖 and 💛 Let it stay) are gated by the bot; every variant's triggers come
 // at or after the hive, which the build already requires. Number variants patch src/game/content.ts objects in memory for
 // one run and restore them (nothing on disk changes). Deterministic (seeded). Assumptions C1.. are listed in the report.
+// Since D29 slice 1 (v24) the old Bees 1–3 are mapped to 🐝 Busy wings 1–3 (the first three Bees levels; the bot also
+// studies Rich comb, whose L1 costs the same 10 🍯 as Busy wings 1), and Roomy hive (Bees 2) is 📦 Boxes, a builder
+// knob this bot never builds, so the hive holds `HIVE.capacity` throughout. Lavender and clover now come from going to
+// seed, which the bot doesn't do. Results differ from the Round 16 report for these reasons, not a regression.
 
 import { HIVE, HOUR, PERSONALITIES, PERSONALITY_IDS, PETALS, PLANTS, PLANT_IDS, RESEARCH, GIFT_PER_WATER, FRIENDS, type Currency, type PlantId, type ResearchId } from '../../src/game/content';
 import { newGame, type GameState } from '../../src/game/state';
@@ -25,18 +29,19 @@ import { isStuck } from '../../src/game/stuck';
 
 // ---------------------------------------------------------------- variants (Round 16 table)
 type NotesAt = 'hive' | 'n1' | 'n2';
-type FriendsAt = 'hive' | 'n1' | 'bees1';
+type FriendsAt = 'hive' | 'n1' | 'busyWings1';
 interface V { id: string; notes: NotesAt; friends: FriendsAt; c2?: boolean; patch?: () => () => void }
 const done1 = (s: GameState, ids: ResearchId[]) => ids.some((id) => s.research.done.includes(id));
 const N1: ResearchId[] = ['soil1', 'water1'], N2: ResearchId[] = ['soil2', 'water2'];
 const notesOpen = (v: V, s: GameState) => s.hive.built && (v.notes === 'hive' || done1(s, v.notes === 'n1' ? N1 : N2));
-const friendsOpen = (v: V, s: GameState) => s.hive.built && (v.friends === 'hive' || done1(s, v.friends === 'n1' ? N1 : ['bees1']));
+const friendsOpen = (v: V, s: GameState) => s.hive.built && (v.friends === 'hive' || done1(s, v.friends === 'n1' ? N1 : ['busyWings1']));
 
 /** Set object fields for one run; returns the undo. */
 function set<T extends object>(o: T, k: keyof T, val: unknown): () => void { const old = o[k]; (o as Record<keyof T, unknown>)[k] = val; return () => { (o as Record<keyof T, unknown>)[k] = old; }; }
 const all = (...fs: (() => () => void)[]) => () => { const undo = fs.map((f) => f()); return () => undo.reverse().forEach((u) => u()); };
 const sunflower = (h: number) => () => set(PLANTS.sunflower, 'honey', h);
-const hive7 = () => { const a = set(HIVE, 'capacity', 7), b = set(HIVE, 'roomyCapacity', 14); return () => { b(); a(); }; };
+/** H1b: the hive holds 7 (Round 16 also set Roomy to 14; Roomy is now 📦 Boxes, which this bot doesn't build). */
+const hive7 = () => set(HIVE, 'capacity', 7);
 const petal10 = () => set(PETALS.water, 'weight', 10);
 const honeyHalf = () => set(GIFT_PER_WATER, 'honey', 0.5);
 const noHoneyGifts = () => { const u = [...PERSONALITY_IDS.map((p) => set(PERSONALITIES[p].odds, 'honey', 0)), set(PETALS.water, 'tilts', 'notes')]; return () => u.reverse().forEach((f) => f()); };
@@ -48,7 +53,7 @@ export const VARIANTS: V[] = [
   { id: 'TA1', notes: 'n1', friends: 'hive' },
   { id: 'TA2', notes: 'n1', friends: 'n1' },
   { id: 'TA3', notes: 'n2', friends: 'n1', patch: notesCost(N2, 0) },
-  { id: 'TA4', notes: 'n1', friends: 'bees1', c2: true },
+  { id: 'TA4', notes: 'n1', friends: 'busyWings1', c2: true },
   { id: 'TA5', notes: 'hive', friends: 'hive', patch: notesCost(N1, 5) },
   { id: 'TA2-H1a', notes: 'n1', friends: 'n1', patch: sunflower(2) },
   { id: 'TA2-H1b', notes: 'n1', friends: 'n1', patch: hive7 },
@@ -124,7 +129,7 @@ function playInner(v: V, prof: Prof, bot: Bot, seed: number, rpol: ResPol, pat: 
   const notesUsable = (st: GameState, now: number) => avail(st, now).some((r) => r.notes > 0);
   const fOpen = () => bot !== 'never' && friendsOpen(v, s);
   const beesOk = () => !(bot === 'noflower' && friendsOpen(v, s)); // C5: the no-flower bot stops feeding bees once friends open
-  const trigger: ResearchId[] = v.friends === 'bees1' ? ['bees1'] : v.friends === 'n1' ? N1 : [];
+  const trigger: ResearchId[] = v.friends === 'busyWings1' ? ['busyWings1'] : v.friends === 'n1' ? N1 : [];
   const goal = (now: number) => {
     let open = avail(s, now);
     if (!open.length) return null;
@@ -288,7 +293,7 @@ function playInner(v: V, prof: Prof, bot: Bot, seed: number, rpol: ResPol, pat: 
 const doneAt = (r: Run, id: ResearchId) => { const x = r.starts.find((q) => q.id === id); return x ? x.t + RESEARCH[id].durationMs : Infinity; };
 export function unlocks(v: V, r: Run) {
   const hiveT = r.t.hive ?? Infinity;
-  const n1 = Math.min(doneAt(r, 'soil1'), doneAt(r, 'water1')), n2 = Math.min(doneAt(r, 'soil2'), doneAt(r, 'water2')), b1 = doneAt(r, 'bees1');
+  const n1 = Math.min(doneAt(r, 'soil1'), doneAt(r, 'water1')), n2 = Math.min(doneAt(r, 'soil2'), doneAt(r, 'water2')), b1 = doneAt(r, 'busyWings1');
   return {
     hive: hiveT,
     learn1: Math.min(...r.starts.map((q) => q.t + RESEARCH[q.id].durationMs)),
@@ -344,7 +349,7 @@ function idle(v: V, p: Prof, bot: Bot) {
   return { h: mean(rs.map((r) => r.idleH)), peak: mean(rs.map((r) => r.idlePeak)), coins: mean(rs.map((r) => r.idleCoins)), locked: mean(rs.map((r) => r.gifts.filter((g) => g.t <= 7 * D && g.locked).length)) };
 }
 /** 3. flowers vs none. */
-const LV: ResearchId[] = ['bees2', 'soil2', 'herbs1'];
+const LV: ResearchId[] = ['busyWings2', 'soil2', 'herbs1'];
 function flowersVsNone(v: V, p: Prof) {
   const F = SEEDS.map((sd) => get(v, p, 'flower', sd)), N = SEEDS.map((sd) => get(v, p, 'noflower', sd));
   const h = (rs: Run[], d: number) => mean(rs.map((r) => honeyBy(r, d * D)));
@@ -369,7 +374,7 @@ function r15(v: V, p: Prof) {
   return { share: mean(rows.map((r) => r.share)), ratio: mean(rows.map((r) => r.ratio)) };
 }
 /** 5. hours to 🍯-gated levels (flower bot), median. */
-const PACED: ResearchId[] = ['bees1', 'soil1', 'water1', 'bees2', 'soil2', 'water2', 'bees3', 'herbs1'];
+const PACED: ResearchId[] = ['busyWings1', 'soil1', 'water1', 'busyWings2', 'soil2', 'water2', 'busyWings3', 'herbs1'];
 const levelTimes = (v: V, p: Prof) => PACED.map((id) => median(SEEDS.map((sd) => hrs(startOf(get(v, p, 'flower', sd), id)))));
 
 if (process.argv[1]?.endsWith('bplus-currency.ts')) main();
@@ -396,8 +401,8 @@ function report() {
   console.log('| variant | flower: casual / regular / active | no-flower: casual / regular / active |\n|---|---|---|');
   const fi = (x: ReturnType<typeof idle>) => `${x.h.toFixed(0)}h·${x.peak.toFixed(0)}·${x.coins.toFixed(0)}🪙·${x.locked.toFixed(1)}`;
   for (const v of ORDER) console.log(`| ${v.id} | ${PROFS.map((p) => fi(idle(v, p, 'flower'))).join(' / ')} | ${PROFS.map((p) => fi(idle(v, p, 'noflower'))).join(' / ')} |`);
-  console.log('\n## 3. Flowers vs none: 🍯 earned d3/d7 (flower → no-flower) · hours to Bees 2 / Soil 2 / Herbs 1 started, no-flower ÷ flower · pass\n');
-  console.log('| variant | profile | 🍯 d3 | 🍯 d7 (N÷F) | flower: B2 / S2 / H1 | ratio B2 / S2 / H1 | pass (≥1.5× all, or ≤60% 🍯) | friends · levels d7–14 (no-flower) | stuck |\n|---|---|---|---|---|---|---|---|---|');
+  console.log('\n## 3. Flowers vs none: 🍯 earned d3/d7 (flower → no-flower) · hours to Busy wings 2 / Soil 2 / Herbs 1 started, no-flower ÷ flower · pass\n');
+  console.log('| variant | profile | 🍯 d3 | 🍯 d7 (N÷F) | flower: BW2 / S2 / H1 | ratio BW2 / S2 / H1 | pass (≥1.5× all, or ≤60% 🍯) | friends · levels d7–14 (no-flower) | stuck |\n|---|---|---|---|---|---|---|---|---|');
   for (const v of [...VARIANTS, ...EXTRAS, ...SENS]) for (const p of PROFS) {
     const x = flowersVsNone(v, p);
     console.log(`| ${v.id} | ${p.name} | ${x.hF[0].toFixed(0)}→${x.hN[0].toFixed(0)} | ${x.hF[1].toFixed(0)}→${x.hN[1].toFixed(0)} (${pc(x.h7)}) | ${x.tF.map(fh).join(' / ')} | ${x.ratios.map((r) => (Number.isFinite(r) ? r.toFixed(2) : '∞')).join(' / ')} | ${x.pass ? 'pass' : 'FAIL'} | ${x.friends.toFixed(1)} · ${x.lv714.toFixed(1)} | ${x.stuck} |`);

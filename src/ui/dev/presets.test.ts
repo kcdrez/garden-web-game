@@ -12,6 +12,8 @@ import { waterAt } from '../../game/well';
 import { motherStatesAt } from '../../game/wellMothers';
 import { pouchOf, seedTake } from '../../game/lineSeeds';
 import { pairBlock } from '../../game/pairing';
+import { canGoToSeed } from '../../game/seeding';
+import { GARDEN } from '../../game/content';
 import { buildPreset, PRESETS, type PresetId } from './presets';
 
 const NOW = 1_800_000_000_000;
@@ -44,6 +46,15 @@ describe('dev presets (D87): played with the real rules, ending now', () => {
     expect(s.owned.filter(Boolean)).toHaveLength(2);
     expect(s.coins).toBeGreaterThanOrEqual(90);
     expect(waterAt(s, NOW).amount).toBeGreaterThanOrEqual(80);
+  });
+
+  it('First honey made: the Hive built, honey made, no research yet, a ready sunflower that can go to seed', () => {
+    const s = build('firstHoney');
+    expect([s.hive.built, s.hive.madeHoney]).toEqual([true, true]);
+    expect(s.research.done).toEqual([]);
+    expect(s.honey).toBeGreaterThan(0);
+    expect(ready(s).map((p) => p!.plant)).toEqual(['sunflower']);
+    expect(canGoToSeed(s, GARDEN.startPlot, NOW)).toBe(true);
   });
 
   it('Hive + Almanac: the Hive built with a flower brewing, Soil 1 done, Let it stay on a ready radish, honey and notes', () => {

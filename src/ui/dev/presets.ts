@@ -11,7 +11,7 @@ import { restMother } from '../../game/restSwitch';
 import type { GameState } from '../../game/state';
 import { readyToPair, seedlingHatched } from './pairPresets';
 import { Play, playToNow } from './play';
-import { FRIEND, HALF_WELL, P, grow, hiveAndSoil, keep, root, secondPlot, stages, takeGiftsBut, tutorial } from './presetSteps';
+import { FRIEND, HALF_WELL, P, grow, hiveAndFirstHoney, hiveAndSoil, keep, root, secondPlot, stages, takeGiftsBut, tutorial } from './presetSteps';
 
 /** Rooted plants in the mixed Meadow: the fewest that show all three states at the starting well (5 seats, D78). */
 const MEADOW_SIZE = 7;
@@ -31,6 +31,13 @@ function pouchAtFour(p: Play, pace: BPlusPace): void {
 function afterTutorial(p: Play): void {
   tutorial(p);
   p.set({ coins: 100 }).water(HALF_WELL);
+}
+
+/** The first honey made (going to seed opens, D76) and a ready sunflower that offers `🪻 Lavender · 4m`. */
+function firstHoney(p: Play): void {
+  tutorial(p);
+  hiveAndFirstHoney(p);
+  grow(p.water(HALF_WELL), P, 'sunflower');
 }
 
 function hiveAlmanac(p: Play): void {
@@ -66,7 +73,7 @@ function meadowMixed(p: Play, pace: BPlusPace): void {
   p.do('rest one', (s, at) => restMother(s, RESTING, at)).water(HALF_WELL);
 }
 
-export type PresetId = 'afterTutorial' | 'hiveAlmanac' | 'keptFriend' | 'firstRooted' | 'meadowMixed' | 'readyToPair' | 'seedlingHatched';
+export type PresetId = 'afterTutorial' | 'firstHoney' | 'hiveAlmanac' | 'keptFriend' | 'firstRooted' | 'meadowMixed' | 'readyToPair' | 'seedlingHatched';
 
 export interface Preset {
   id: PresetId;
@@ -77,6 +84,7 @@ export interface Preset {
 /** The dev panel's Jump to row, in game order. */
 export const PRESETS: Preset[] = [
   { id: 'afterTutorial', label: 'After tutorial', script: afterTutorial },
+  { id: 'firstHoney', label: 'First honey made', script: firstHoney },
   { id: 'hiveAlmanac', label: 'Hive + Almanac', script: hiveAlmanac },
   { id: 'keptFriend', label: 'Kept friend', script: keptFriend },
   { id: 'firstRooted', label: 'First rooted', script: firstRooted },

@@ -43,7 +43,7 @@ describe('seeds appear as you reach them', () => {
 
   it("doesn't show a locked seed however rich", () => {
     const s = revealSeeds(pastTutorial({ ...newGame(T0), coins: 10_000 }));
-    expect(s.seedsSeen).not.toContain('lavender'); // 🐝 Bees 1
+    expect(s.seedsSeen).not.toContain('lavender'); // from a sunflower gone to seed (D76)
     expect(s.seedsSeen).not.toContain('lettuce'); // D61
     expect(seenSeeds(s, 'veggie')).toContain('potato');
     expect(nextSeed(s)).toBeNull(); // every unlocked seed is shown

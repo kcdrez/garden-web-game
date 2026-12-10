@@ -106,7 +106,7 @@ type Policy = 'ladder' | 'ladderB' | 'perWater' | 'saver' | 'perVisit' | 'berry'
 // plot-minute to the next visit). KC's ladder (priciest seed) runs alongside, with no nudge toward the hive's key crop.
 type DoorPolicy = 'honeyW' | 'honeyV' | 'coinsW' | 'coinsV' | 'mixedW' | 'mixedV' | 'berryW' | 'pumpkins';
 export const DOOR_POLICIES: Record<DoorPolicy, string> = {
-  honeyW: 'honey first: the hive\'s key crop at once, the hive before replanting and before slow plots, then Bees 1 → Soil 1 → Water 1; coin crops by 🪙/💧',
+  honeyW: 'honey first: the hive\'s key crop at once, the hive before replanting and before slow plots, then Busy wings 1 → Soil 1 → Water 1; coin crops by 🪙/💧',
   honeyV: 'honey first, coin crops by 🪙 per plot-minute to the next visit',
   coinsW: 'coins first: plots up to the fence (6) first, the key crop only once the last plot is bought, then the hive; crops by 🪙/💧',
   coinsV: 'coins first, crops by 🪙 per plot-minute to the next visit',
@@ -170,8 +170,9 @@ function honeyShort(s: GameState): number {
   return Math.max(0, goal - s.honey - queued - growing);
 }
 // A3: honey is a goal only for the first-session research (Bees 1, Soil 1, Water 1: 5 🍯 each); later steps need notes
-// or 30+ 🍯 and belong to day 1, not hour 1.
-const HOUR1_RESEARCH = ['bees1', 'soil1', 'water1'] as const;
+// or 30+ 🍯 and belong to day 1, not hour 1. Since D29 slice 1 Bees 1 is 🐝 Busy wings 1 (the first Bees level, 10 🍯);
+// lavender and clover come from going to seed, which these bots don't do, so they no longer appear in hour 1.
+const HOUR1_RESEARCH = ['busyWings1', 'soil1', 'water1'] as const;
 const RESEARCH_OPEN = (s: GameState) =>
   HOUR1_RESEARCH.filter((id) => !s.research.done.includes(id) && s.research.current?.id !== id && RESEARCH[id].after.every((a) => s.research.done.includes(a)));
 
@@ -657,7 +658,7 @@ function runFork(opt: ForkOption) {
   HIVE.buildMs = (opt.hiveBuildMin ?? HIVE_BUILD / MIN) * MIN;
   PLOT_UNLOCKS[3].buildMs = (opt.plot4BuildMin ?? PLOT4_BUILD / MIN) * MIN;
   console.log(`\n=== ${opt.id}: ${opt.what} ===`);
-  console.log('  policy   30m   2h  day1 | plots 30m/2h/day1 | hive  bees1 soil1> notes (sittings after hive) | planted 3–10 min ‖ 10–30 min');
+  console.log('  policy   30m   2h  day1 | plots 30m/2h/day1 | hive   bw1 soil1> notes (sittings after hive) | planted 3–10 min ‖ 10–30 min');
   const rows: string[] = [];
   for (const p of PROFILES) {
     const res = FORK_POLS.map((pol) => ({ pol, sim: playOn(start(), p, pol, { fruit: false }) }));
@@ -665,7 +666,7 @@ function runFork(opt: ForkOption) {
     for (const { pol, sim } of res) {
       const hiveDone = sim.hiveAt === null ? undefined : sim.hiveAt + HIVE.buildMs;
       const r = sim.researchAt;
-      const bees1 = r.bees1 === undefined ? undefined : r.bees1 + RESEARCH.bees1.durationMs;
+      const bees1 = r.busyWings1 === undefined ? undefined : r.busyWings1 + RESEARCH.busyWings1.durationMs;
       const notes = Math.min(r.soil1 === undefined ? Infinity : r.soil1 + RESEARCH.soil1.durationMs, r.water1 === undefined ? Infinity : r.water1 + RESEARCH.water1.durationMs);
       const gap = hiveDone !== undefined && Number.isFinite(notes) && notes < END ? sittingOf(p, notes) - sittingOf(p, hiveDone) : NaN;
       const crops = (a: number, b: number) => { const xs = sim.plantings.filter((x) => x.t >= a * MIN && x.t < b * MIN); return [...new Set(xs.map((x) => x.id))].map((id) => `${PLANTS[id].emoji}${xs.filter((x) => x.id === id).length}`).join(' ') || '—'; };

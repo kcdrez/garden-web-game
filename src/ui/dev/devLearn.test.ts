@@ -12,7 +12,20 @@ describe('dev Learn (D117)', () => {
     const after = devLearn(s, 'bees', T0);
     expect(after.research.done).toEqual(['busyWings1']);
     expect([after.honey, after.notes, after.coins]).toEqual([3, 1, s.coins]);
-    expect(nextLevel(after.research, 'bees')).toBe('busyWings2');
+    expect(nextLevel(after.research, 'bees')).toBe('richComb1');
+  });
+
+  it('🐝 Bees raises its two knobs in turn, the one with fewer levels first (Busy wings on a tie)', () => {
+    const learned = [1, 2, 3, 4].reduce((s) => devLearn(s, 'bees', T0), fresh()).research.done;
+    expect(learned).toEqual(['busyWings1', 'richComb1', 'busyWings2', 'richComb2']);
+  });
+
+  it('once Rich comb is all learned, 🐝 finishes Busy wings, then has nothing left', () => {
+    const richDone = Object.values(RESEARCH).filter((r) => r.knob === 'richComb').map((r) => r.id);
+    const research = { done: richDone, current: null };
+    expect(nextLevel(research, 'bees')).toBe('busyWings1');
+    const all = Object.values(RESEARCH).filter((r) => r.chapter === 'bees').map((r) => r.id);
+    expect(nextLevel({ done: all, current: null }, 'bees')).toBeNull();
   });
 
   it('learns what a level needs first: herbs1 needs soil2, and its gift pot arrives', () => {

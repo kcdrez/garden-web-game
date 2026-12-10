@@ -1,13 +1,25 @@
-// Dev Learn (D117): learn a chapter's next level now, free, with any level it needs. Keeps the garden.
+// Dev Learn (D117): learn a chapter's next level (a knob's, for 🐝 Bees) now, free, with any level it needs. Keeps the garden.
 
 import { RESEARCH, RESEARCH_IDS, type ChapterId, type ResearchId } from '../../game/content';
 import type { ResearchState } from '../../game/research';
 import { settle } from '../../game/settle';
 import type { GameState } from '../../game/state';
 
-/** This chapter's lowest level not yet learned, or null once it's all learned. */
-export const nextLevel = (research: ResearchState, chapter: ChapterId): ResearchId | null =>
-  RESEARCH_IDS.find((id) => RESEARCH[id].chapter === chapter && !research.done.includes(id)) ?? null;
+/** A level's track: its knob (🐝 Bees has two), else its chapter. */
+const track = (id: ResearchId) => RESEARCH[id].knob ?? RESEARCH[id].chapter;
+
+/** How many levels of this track are learned. */
+const learnedOn = (research: ResearchState, id: ResearchId) => research.done.filter((d) => track(d) === track(id)).length;
+
+/**
+ * The chapter's next level to learn, or null once it's all learned. A chapter with knobs raises the knob with the
+ * fewest levels learned (Busy wings on a tie), so 🐝 alternates Busy wings 1, Rich comb 1, Busy wings 2, …
+ */
+export function nextLevel(research: ResearchState, chapter: ChapterId): ResearchId | null {
+  const open = RESEARCH_IDS.filter((id) => RESEARCH[id].chapter === chapter && !research.done.includes(id));
+  const firstOfTrack = open.filter((id, i) => open.findIndex((o) => track(o) === track(id)) === i);
+  return firstOfTrack.reduce<ResearchId | null>((best, id) => (best && learnedOn(research, best) <= learnedOn(research, id) ? best : id), null);
+}
 
 /** This level and every level it needs that isn't learned yet, needs first (herbs1 → soil1, soil2, herbs1). */
 function withNeeds(id: ResearchId, done: ResearchId[]): ResearchId[] {
