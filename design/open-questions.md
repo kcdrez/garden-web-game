@@ -13,8 +13,9 @@ open at the tutorial's end), D65 (the Hive shown coming; the first bloom never s
 [Brief](briefs/2026-12-10-tutorial.md).
 - **First next:** the artist specs the gardener's moment, gift, bloom bee, first-bloom tap, Hive
   lock line + price and the held plots; then the developer builds (order in backlog Now).
-- **For KC, not blocking:** #42 tutorial crops (designer and PM: keep them, A; B if 🫜 shows as a
-  box on your phone). #43 placeholders, judged in play.
+- **Decided:** D66, KC keeps radish, carrot and pumpkin, with the gift line about bees (#42).
+  #43 placeholders, judged in play. D64 confirmed by the sim (no pumpkin stall).
+- **Later:** #44, KC's worry that seeds after the pumpkin feel like a step down (with crop-mix).
 - **Waiting on KC's feel from play:** does it read as three lessons; does the gift's 💧 go on the
   sunflower; does the bee land; do you keep the Hive's coins.
 - **Later:** T4 (crop jobs, the early refill rate) runs with the crop-mix stage, after KC has
@@ -788,6 +789,11 @@ batch (Next session); pots stay instant until #37 is decided.
   (designer's note; doesn't protect the player who plants what fits); accepting the stall (30–45 min
   at the worst moment, and never finishing for some); a bigger tank (it needs 48, which breaks D9).
   Quick check for the simulator (not blocking): T1 plots-first and `TUT_GREEDY=1` with plot 2 only.
+- **D66: the tutorial keeps radish, carrot and pumpkin (KC decision, 2026-12-10; question #42).**
+  The theme rides on the gardener's gift line: the pumpkin's flowers needed the bees, so here is a
+  sunflower to bring more. Rejected for now: lettuce in the radish's row (only if 🫜 shows as a box
+  on an older phone), the Three Sisters set. KC's open worry about the step down after the pumpkin is
+  #44.
 - **D65: the hive is shown coming before it opens, and the first bloom never sells in one tap (PM
   decision, KC can override, 2026-12-10; flow item from the sim).** The hive appears only 20 s after
   the gift is planted, so a player who replants first has spent its coins (the regular player on
@@ -1135,8 +1141,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     as a box on KC's phone or an older Android; C, the Three Sisters, set aside (45-second corn,
     and the name needs care and credit). PM agrees with A. For KC: A, or B after the emoji check.
     [Proposal](proposals/2026-12-09-first-session-choices.md#which-three-crops-2026-12-10).
+    **Decided (KC, 2026-12-10): A, keep radish, carrot, pumpkin,** with the gift line about the
+    pumpkin's flowers needing bees ("that's a fun way to do it"). See D66 and #44.
 43. **Tutorial placeholders (2026-12-10).** The gift's water `[PLACEHOLDER: 1 💧, sim-tested]`
     (D62); the gardener's gift line `[PLACEHOLDER: copy, PM and artist; see the brief]`; the
     gardener's look and emoji `[PLACEHOLDER: no master gardener exists in the build yet; distinct
-    from 👷; the researcher may lean master gardener too, #35]`; plots 3–4 held (D64), pending the
-    simulator's quick check. KC judges them in play.
+    from 👷; the researcher may lean master gardener too, #35]`; plots 3–4 held (D64): the
+    simulator's quick check confirms it removes the pumpkin stall (every profile plants it by about
+    0:02) and T3 still passes ([sim](sim/2026-12-09-first-session-choices.md)). KC judges them in play.
+44. **The step down after the pumpkin (KC, 2026-12-10), game designer, later.** KC: "pumpkin is kind
+    of an exciting thing. fits the tutorial but going from yay awesome pumpkin! to 'an onion? a
+    potato? ehh'. might just be me though." The tutorial ends on its most exciting crop, and the seeds
+    that open next (peas, strawberry, onion, melon, potato) can read as a let-down. For the designer
+    to look at with the crop-mix stage (T4 and crop jobs): what makes the first post-tutorial seeds
+    feel like a step up, not down (the gift sunflower and the bees may already carry it). Not urgent;
+    judge after KC plays the tutorial.
