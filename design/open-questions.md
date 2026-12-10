@@ -2834,3 +2834,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
         pop...harvest harvest...plant plant build...new thing! (arbitrary). we need to hook the players. make it
         rewarding fast. ogame does well too for s1"
       Not decided yet: Desire revises the package.
+    - **2026-12-10, KC on research and how a track joins (verbatim):** "another feeling is the current game research. i
+      finally get enough honey and yay gunna get a cool new thing!!....oh...in an hour...ugh. ogame has each new thing
+      start fast and rewarding. thats the pop pop dopamine theme i want to keep for s1-2 ogame: fast mines in s1...run
+      out of mats / fast research in s2, couple of mines...out of mats / fast shipyard in s3, couple mines...done / etc.
+      not all tracks in ogame are like that but the first few sessions are." So each new track starts at the bottom of
+      its own ladder when it joins (fast, rewarding), rather than joining at a long offset.
