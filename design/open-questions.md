@@ -1741,7 +1741,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     it's designed now and built after test 2 and the glossary batch (D119). The artist brings 2–3 options at 390 and
     360: which tabs, whether the bed stays visible, what happens to the rail's status lines, tap counts against today,
     tablets. KC picks from the mock. [Brief](briefs/2026-12-10-phone-tab-bar.md)
-63. **Should a plant from a line seed always share its parent's personality? (PM, 2026-12-10, KC feedback #175), KC.**
+63. **Decided (KC, 2026-12-10): (a). A plant from a line seed shares its parent's personality, and the packet and the plant show it ("Generous, like Maple"). Test 2 stays on two personalities (Generous, Eager); KC: "a is fine for now that i understand the state". Designer's (d) (add Curious) noted for later.** **Should a plant from a line seed always share its parent's personality? (PM, 2026-12-10, KC feedback #175), KC.**
     KC: "I get generous every time. ii thought it was randomly generated?" A fresh plant's personality is a real 50/50.
     A line-seed crop always takes the rooted parent's (plan step 6), so after one Generous plant roots, every keep from
     their pouch is Generous too, and with two personalities that looks fixed. (The Undo re-roll is a bug and is fixed,
