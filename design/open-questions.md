@@ -1088,6 +1088,12 @@ batch (Next session); pots stay instant until #37 is decided.
   the artist picks one mark (PM lean: a small 💛 on the packets of kinds that can stay; nothing added to the ready
   popover). Rejected: making every kind keepable before test 2 (art and numbers for ~20 kinds, ahead of the slice that
   plans it); a disabled `Keep` on other kinds' ready popovers (a dead button on every harvest, KC's batch 1 point).
+- **D95: test 2 ships without care; care hides behind a flag (KC, 2026-12-10; #55).** KC: "hide it". The gift
+  goes back to its base size; the redesign of what care is for (#55) continues with the designer. Hiding it for
+  the test isn't a vote to drop care from the game.
+- **D96: speaking in the garden comes back next session, Meadow first (KC, 2026-12-10; #57, D51 option B).**
+  KC: "yes". A thin slice in the Meadow field (D81), where a bubble sits on open grass; the bed follows if it
+  works there.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -1504,7 +1510,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     names keep their capital; no full stop on labels and phrases; a full stop only on full sentences; the toast's
     lower-case hint after ` · ` justified or dropped. The artist decides (KC can override).
 
-55. **Care, again: what is it for, and does test 2 ship it? (KC, 2026-12-10, feedback #139, #140, #142, #144; reopens
+55. **Partly answered: test 2 hides care (D95); what care is for is still open with the designer.** **Care, again: what is it for, and does test 2 ship it? (KC, 2026-12-10, feedback #139, #140, #142, #144; reopens
     #46), game designer, then KC.** KC: "6 water still feels negligible especially after a couple of well upgrades …
     Still feels like an obvious choice", "'Until their gift ripens: bigger, more 🍯.' … Sounds like guaranteed honey",
     "Care feels weird that it disappears when you go to the meadow … The whole care thing feels like a miss to me
@@ -1532,13 +1538,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     the designer proposes one ladder (time and price per step, what session each belongs to, how it sits beside the
     Well, the pots and the Hive's 10m); the simulator runs it against today's on the 5-minute, hourly, daily and
     plots-first profiles, days 0–7. Not blocking test 2. Numbers stay `[PLACEHOLDER]` until KC picks.
-57. **Speaking in the garden: bring D51's option B back? (PM, 2026-12-10, KC feedback #151), KC.** KC: "I thought we
+57. **Decided: D96 (yes, next session, Meadow first).** ~~Speaking in the garden: bring D51's option B back? (PM, 2026-12-10, KC feedback #151), KC.** KC: "I thought we
     were doing the plant text on the garden itself? Was that too hard and punted …?" D51 put B in Stretch with a
     revisit "when KC has played A"; that's now. The Meadow field (D81) has room around each plant and no harvest tiles to
     cover, which removes D51's main objection there. **PM lean:** next session, a thin B **in the Meadow first**: one
     greeting per visit, one bubble at a time, fades on its own; the bed later, if the Meadow version earns it. KC: yes,
     no, or the bed too?
-58. **Rename: which part feels clunky? (KC, 2026-12-10, feedback #145), KC, then artist.** KC: "Edit plant name ui
+58. **Answered by KC (2026-12-10), now with the artist:** "it just jumps the ui a lot and feels disconnected. i press the pencil and something else shows up, not near my cursor or eye at all. i know this is a tricky thing to get right, ive never really seen it done well so im not sure. maybe a pop up dialog but thats intrusive but solves the issue but creates another". **Rename: which part feels clunky? (KC, 2026-12-10, feedback #145), KC, then artist.** KC: "Edit plant name ui
     feels clunky. Just me?" Rename has been touched three times (#27 pencil, #81 field width, #124 Cancel), each built,
     never looked at as a whole. Seen on 58921c8: on a phone the ✏️ adds a full-width field under the name (which still
     shows), then a Save + Cancel row, pushing the popover down ~150px; on desktop the ✏️'s focus ring sits on the name's
