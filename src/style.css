@@ -374,12 +374,20 @@ button.plot.held:active:not(:disabled) { box-shadow: none; }
   border: var(--border-hair); background: var(--color-accent); color: var(--color-text);
 }
 .corner-pill.graduate { left: var(--space-4); right: auto; background: var(--color-friend); color: var(--color-text-on-primary); }
-.petal-mark {
-  position: absolute; top: var(--space-4); left: var(--space-4); width: var(--icon-ui); height: var(--icon-ui); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: var(--text-sm);
-  border: 1.5px dashed var(--color-text-on-soil); filter: grayscale(1);
+/* Discs inside the tile's top corners (#138 A): the 💧 petal top-left, the ripening 🎁 top-right. */
+.petal-mark, .gift-mark {
+  position: absolute; top: var(--space-4); width: var(--mark-corner); height: var(--mark-corner); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--mark-corner-glyph); line-height: 1;
 }
+.petal-mark { left: var(--space-4); border: 1.5px dashed var(--color-text-on-soil); filter: grayscale(1); }
 .petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
+/* The ring fills rose with --p (0 to 1, set from the gift's progress); an ink hairline outside it. */
+.gift-mark {
+  right: var(--space-4); border: var(--mark-corner-ring) solid transparent;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    conic-gradient(var(--color-friend) calc(var(--p) * 1turn), var(--color-border) 0) border-box;
+}
+.gift-mark::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; border: var(--border-hair); }
 
 /* ---------- Friends on the bed: the rose name pill (a plain rounded pill, KC #30) replaces the plain name ---------- */
 .ribbon {
@@ -387,7 +395,8 @@ button.plot.held:active:not(:disabled) { box-shadow: none; }
   font-size: var(--text-sm); line-height: 21px; font-weight: 800; color: var(--color-text);
   background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: var(--radius-pill);
 }
-.ribbon::before { content: '💛 '; font-size: var(--text-xs); }
+/* A kept plant's tile is sprite + name pill, like every other tile; its gift sits in a corner (#138 A). */
+.plot.friend { grid-template-rows: 1fr auto; }
 button.plot.friend { color: var(--color-text-on-soil); }
 /* A Friend draws a little smaller; Grown is full size (the plot sprite slot). */
 .plot.friend.stage-friend .plot-icon { font-size: calc(var(--icon-plot-glyph) * .85); }
@@ -416,12 +425,12 @@ button.plot.friend { color: var(--color-text-on-soil); }
   .plot.growing .plot-line { height: 20px; gap: 3px; }
   .plot-time { font-size: var(--text-xs); }
   .bar { height: 6px; }
-  .plot .gift-chip { height: 22px; padding: 0 var(--space-3); font-size: var(--text-xs); }
   .ribbon { font-size: var(--text-xs); line-height: 18px; padding: 0 5px; }
-  .ribbon::before { content: ''; }
   .corner-pill { top: -9px; right: var(--space-2); padding: 0 var(--space-3); line-height: 19px; }
   .corner-pill.graduate { left: var(--space-2); }
-  .petal-mark { width: 22px; height: 22px; top: var(--space-2); left: var(--space-2); font-size: var(--text-xs); }
+  .petal-mark, .gift-mark { top: var(--space-1); }
+  .petal-mark { left: var(--space-1); }
+  .gift-mark { right: var(--space-1); }
   .plot .tag { font-size: var(--text-xs); padding: 1px var(--space-3); }
   .plot.locked .tag, .plot.held .tag { max-width: none; padding: 1px var(--space-2); }
 }

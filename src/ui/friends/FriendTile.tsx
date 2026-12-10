@@ -3,7 +3,7 @@ import { giftLabel, giftOdds, giftStatus, oddsPercent } from '../../game/gifts';
 import { petalFilled, wateringOpen } from '../../game/petals';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { CornerPill, PetalMark } from '../garden/CornerMarks';
-import { GiftChip } from '../gifts/GiftChip';
+import { GiftMark } from '../gifts/GiftMark';
 import { PlantFace } from '../PlantFace';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -11,9 +11,9 @@ import { FriendDetails } from './FriendDetails';
 import { friendTileClass } from './labels';
 
 /**
- * A plant that stayed: one tap opens her details beside the plot. Her art (smaller as a Friend),
- * a rose name ribbon, and one status line (her gift chip). Corner marks: 💧 petal (once watering
- * opens) or 🌳 Ready (top-left), ✓ Gift (top-right).
+ * A plant that stayed: one tap opens their details beside the plot. Their art (smaller as a Friend) and a
+ * rose name pill. Corner marks: 💧 petal (once watering opens) or 🌳 Ready (top-left); the ripening 🎁,
+ * then ✓ Gift once ripe (top-right, #138).
  */
 export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { index: number; t: string }) {
   const plot = s.plots[index]!;
@@ -26,10 +26,9 @@ export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { inde
   const tile = (
     <button className={friendTileClass(stage, gift.kind === 'ripe', open, t)} data-action="friend" data-plot={index}>
       {stage.kind === 'ready' ? <CornerPill kind="graduate" /> : petal}
-      {gift.kind === 'ripe' && <CornerPill kind="gift" />}
+      {gift.kind === 'ripe' ? <CornerPill kind="gift" /> : <GiftMark gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} />}
       <span className="plot-icon"><PlantFace plant={plot.plant} colour={plot.colour} stage="grown" /></span>
       <span className="ribbon">{friend.name}</span>
-      <span className="plot-line"><GiftChip gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} iconOnly /></span>
     </button>
   );
   return (
