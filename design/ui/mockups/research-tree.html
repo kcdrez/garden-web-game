@@ -1,0 +1,294 @@
+<!doctype html>
+<!-- Research tree (D29) mockups: options A, B, C. Proposal: ../2026-12-10-research-tree.md.
+     Open with ?opt=A|B|C&view=1|2&dev=phone|desktop. Rendered by research-tree-render.cjs.
+     Static page: every number is a made-up day-4 state from design/progression/tech-tree.md §5. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-ui);color:var(--color-text);background:var(--color-grass);font-weight:700}
+.ic{font-size:max(var(--icon-inline-min),var(--icon-inline));line-height:0;vertical-align:-3px}
+.muted{color:var(--color-text-muted)}
+.num{font-variant-numeric:tabular-nums}
+.good{color:var(--color-primary);font-weight:800}
+h1,h2,h3{font-family:var(--font-display);margin:0}
+/* ---------- shell: phone ---------- */
+.phone{width:390px;min-height:844px;position:relative;background:var(--color-bg);padding-bottom:110px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--color-surface);border-bottom:var(--outline);display:flex;justify-content:space-around;align-items:center;height:56px;padding:0 6px}
+.cur{display:flex;align-items:center;gap:4px;font-size:var(--text-num);font-weight:800}
+.cur small{font-size:var(--text-sm);color:var(--color-text-muted)}
+.tags{position:absolute;right:8px;top:56px;display:flex;gap:6px;z-index:6}
+.tag{height:var(--builder-tag-h);display:flex;align-items:center;gap:4px;padding:0 8px 0 6px;border:var(--outline);border-top:0;border-radius:0 0 var(--radius-sticker) var(--radius-sticker);font-size:var(--text-sm);font-weight:800;position:relative;background:var(--color-surface);box-shadow:var(--lift-sm)}
+.tag.free{background:var(--color-primary-soft);border-style:dashed;box-shadow:none}
+.tag .bar{position:absolute;left:6px;right:6px;bottom:3px;height:3px;background:var(--color-border);border-radius:2px}
+.tag .bar i{display:block;height:100%;background:var(--color-primary);border-radius:2px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:var(--tabbar-h);background:var(--color-surface);border-top:var(--outline);display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:6px;z-index:5}
+.tab{display:flex;flex-direction:column;align-items:center;font-size:var(--text-xs);font-weight:800;color:var(--color-text-muted);width:68px;padding:3px 0;border-radius:var(--radius-lg)}
+.tab .d{width:var(--tab-icon);height:var(--tab-icon);border-radius:50%;display:grid;place-items:center;font-size:var(--tab-icon-glyph);border:var(--border-hair);background:var(--color-surface-sunken)}
+.tab.cur{background:var(--color-primary-soft);border:var(--outline);box-shadow:var(--lift-sm);color:var(--color-text)}
+.tab.home .d{width:var(--tab-home);height:var(--tab-home);font-size:var(--tab-home-glyph);border:var(--outline);box-shadow:var(--lift);background:var(--color-primary-soft);margin-top:calc(-1 * var(--tab-home-rise) - 10px)}
+.room{padding:46px 14px 0}
+.roomhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.roomhead h1{font-size:var(--text-2xl)}
+/* ---------- shell: desktop ---------- */
+.desk{width:1440px;height:900px;display:grid;grid-template-columns:1fr var(--rail-w) var(--panel-w);grid-template-rows:78px 1fr;background:var(--color-grass)}
+.desk .topbar{grid-column:1/-1;height:78px;justify-content:flex-start;gap:36px;padding:0 32px;position:relative}
+.chip{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px 4px 12px;border:var(--outline);border-radius:var(--radius-sticker);background:var(--color-surface);box-shadow:var(--lift-sm);position:relative}
+.chip.free{background:var(--color-primary-soft);border-style:dashed;box-shadow:none}
+.chip .t{font-size:var(--text-md);font-weight:800;line-height:1.1}.chip .s{font-size:var(--text-sm);color:var(--color-text-muted)}
+.chip .sp{font-size:32px;position:relative}
+.chip .bar{position:absolute;left:8px;right:8px;bottom:4px;height:4px;background:var(--color-border);border-radius:2px}.chip .bar i{display:block;height:100%;background:var(--color-primary)}
+.scene{display:grid;place-items:center}
+.bed{background:var(--color-wood);border:var(--outline);border-radius:var(--radius-bed);padding:14px;display:grid;grid-template-columns:repeat(4,141px);gap:12px;box-shadow:var(--lift)}
+.plot{height:141px;background:var(--color-soil);border:var(--border-plot);border-radius:var(--radius-md);display:grid;place-items:center;font-size:66px;box-shadow:var(--shadow-plot)}
+.rail{background:var(--color-surface-sunken);border-left:var(--border-hair);padding:16px 10px;display:flex;flex-direction:column;gap:8px}
+.place{display:flex;gap:10px;align-items:center;min-height:72px;padding:8px;border-radius:var(--radius-lg)}
+.place .d{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;border:var(--border-hair)}
+.place b{display:block;font-size:var(--text-lg)}.place span{font-size:var(--text-sm);color:var(--color-text-muted)}
+.place.cur{background:var(--color-surface);border:var(--outline);box-shadow:var(--lift-sm)}
+.panel{background:var(--color-bg);border-left:var(--outline);padding:20px 18px;overflow:hidden}
+/* ---------- shared research pieces ---------- */
+.newcard{border:var(--outline);border-radius:var(--radius-lg);background:var(--color-accent-soft);padding:10px 12px;margin-bottom:12px;box-shadow:var(--lift-sm);position:relative}
+.newcard .pill{position:absolute;top:-11px;left:12px;background:var(--color-accent);border:var(--border-hair);border-radius:var(--radius-pill);font-size:var(--text-xs);padding:0 8px;font-weight:800}
+.newcard h3{font-size:var(--text-lg);margin-top:2px}
+.newcard p{margin:2px 0 0;font-size:var(--text-sm);line-height:var(--leading-icon)}
+.link{color:var(--color-focus);text-decoration:underline;text-underline-offset:2px;font-weight:800}
+.knob{border:var(--outline);border-radius:var(--radius-lg);background:var(--color-surface);padding:10px 12px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.knob.studying{border:var(--border-active-knob);background:var(--color-active-knob);outline:2px solid var(--color-outline);outline-offset:-1px}
+.knob h3{flex-wrap:wrap;font-family:var(--font-ui);font-size:var(--text-md);font-weight:800;display:flex;gap:6px;align-items:center}
+.lv{white-space:nowrap;font-size:var(--text-xs);background:var(--color-surface-sunken);border:var(--border-hair);border-radius:var(--radius-pill);padding:0 7px;font-weight:800}
+.knob p{margin:0;font-size:var(--text-sm);line-height:var(--leading-icon)}
+.btn{min-width:74px;white-space:nowrap;min-height:var(--control-h);border:var(--outline);border-radius:var(--radius-md);background:var(--color-primary);color:var(--color-text-on-primary);box-shadow:var(--lift-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:var(--text-sm);padding:2px 8px;line-height:1.2}
+.btn small{font-size:var(--text-xs);font-weight:700;opacity:.95}
+.btn.off{background:var(--color-disabled-bg);color:var(--color-disabled-text);border:2px dashed var(--color-border-strong);box-shadow:none}
+.btn.time{background:var(--color-surface);color:var(--color-text);box-shadow:none}
+.pbar{grid-column:1/-1;height:8px;background:var(--color-border);border-radius:4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--color-primary)}
+.lockline{font-size:var(--text-sm);line-height:var(--leading-icon);color:var(--color-text)}
+.beads{display:flex;align-items:center;gap:3px;margin:6px 0 2px}
+.beads i{flex:1 1 0;max-width:13px;min-width:6px;aspect-ratio:1;transform:rotate(45deg);border:var(--border-hair);background:var(--color-surface);border-radius:2px}
+.beads i.on{background:var(--color-primary)}
+.beads .goal{width:34px;height:34px;border-radius:50%;border:2px dashed var(--color-outline);display:grid;place-items:center;font-size:20px;background:var(--color-surface);flex:none;margin-left:3px}
+.beads .goal.done{border-style:solid;background:var(--color-primary-soft)}
+.beads .start{width:34px;height:34px;border-radius:50%;border:var(--outline);display:grid;place-items:center;font-size:18px;background:var(--color-primary-soft);flex:none;margin-right:3px;position:relative}
+.beads .start::after{content:'✓';position:absolute;right:-6px;bottom:-4px;font-size:11px;background:var(--color-primary);color:#fff;border-radius:50%;width:16px;height:16px;display:grid;place-items:center;border:1.5px solid var(--color-outline)}
+.chhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+.chhead h2{font-size:var(--text-xl)}
+.foot{font-size:var(--text-xs);text-align:center;color:var(--color-text-muted);margin:6px 0}
+/* ---------- Option A: ribbons ---------- */
+.ribbons{display:flex;gap:6px;margin-bottom:0;position:relative;z-index:1}
+.rib{flex:1;min-height:48px;border:var(--outline);border-bottom:0;border-radius:var(--radius-md) var(--radius-md) 0 0;background:var(--color-surface);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:800;line-height:1.1;padding-top:2px}
+.rib .e{font-size:22px;line-height:1}
+.rib.sel{background:var(--color-primary);color:#fff;min-height:56px;margin-top:-8px}
+.rib.lock{background:var(--color-surface-sunken);border-style:dashed;color:var(--color-text-muted)}
+.rib .dot{width:8px;height:8px;border-radius:50%;background:var(--color-primary);border:1.5px solid var(--color-outline);display:inline-block}
+.page{border:var(--outline);border-radius:0 0 var(--radius-lg) var(--radius-lg);background:var(--color-surface-sunken);padding:10px 10px 4px}
+.page.lockpage{background:var(--color-surface)}
+/* ---------- Option B: shelf (accordion) ---------- */
+.shelf{display:flex;flex-direction:column;gap:8px}
+.book{border:var(--outline);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:var(--lift-sm);overflow:hidden}
+.spine{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px 12px 8px 8px;min-height:60px}
+.spine .d{width:44px;height:44px;border-radius:50%;border:var(--border-hair);display:grid;place-items:center;font-size:24px}
+.spine b{font-family:var(--font-display);font-size:var(--text-lg)}
+.spine .sub{font-size:var(--text-sm);color:var(--color-text-muted);line-height:var(--leading-icon)}
+.spine .right{display:flex;align-items:center;gap:6px;font-size:var(--text-sm);font-weight:800}
+.spine .chev{font-size:18px;color:var(--color-text-muted)}
+.book.open .spine{border-bottom:1.5px dashed var(--color-border-strong);background:var(--color-primary-soft)}
+.book .inner{padding:10px 10px 2px;background:var(--color-surface-sunken)}
+.book.locked{background:var(--color-surface-sunken);border-style:dashed;box-shadow:none}
+.book.locked .d{border-style:dashed;filter:grayscale(.6)}
+.lvbig{font-family:var(--font-display);font-size:var(--text-xl);line-height:1}
+.mini{display:inline-flex;gap:2px;vertical-align:middle}.mini i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--color-outline);background:var(--color-surface)}.mini i.on{background:var(--color-primary)}
+.studytag{display:inline-flex;align-items:center;gap:3px;border:var(--border-hair);border-radius:var(--radius-pill);background:var(--color-surface);padding:0 8px;font-size:var(--text-xs);font-weight:800}
+/* ---------- Option C: tree ---------- */
+.treewrap{position:relative;background:linear-gradient(var(--color-sky),var(--color-bg) 70%);border:var(--outline);border-radius:var(--radius-lg);overflow:hidden}
+.treewrap svg{display:block}
+.blabel{position:absolute;transform:translate(-50%,-50%);border:var(--outline);border-radius:var(--radius-sticker);background:var(--color-surface);padding:2px 9px;font-size:var(--text-sm);font-weight:800;white-space:nowrap;box-shadow:var(--lift-sm);display:flex;align-items:center;gap:4px}
+.blabel.lock{border-style:dashed;background:var(--color-surface-sunken);box-shadow:none;color:var(--color-text-muted)}
+.blabel.sel{background:var(--color-primary);color:#fff}
+.reader{position:absolute;font-size:30px;transform:translate(-50%,-50%)}
+.reader .tm{position:absolute;left:30px;top:2px;font-size:var(--text-xs);background:var(--color-surface);border:var(--border-hair);border-radius:var(--radius-pill);padding:0 6px;white-space:nowrap;font-weight:800}
+.sheet{border:var(--outline);border-radius:var(--radius-xl) var(--radius-xl) 0 0;background:var(--color-bg);padding:8px 12px 22px;box-shadow:var(--shadow-pop)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--color-border-strong);margin:0 auto 8px}
+.scrim{position:absolute;inset:0;background:var(--color-scrim);z-index:3}
+.sheetpos{position:absolute;left:0;right:0;bottom:var(--tabbar-h);z-index:4}
+.legend{display:flex;gap:12px;justify-content:center;font-size:var(--text-xs);color:var(--color-text-muted);margin:6px 0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const OPT = q.get('opt') || 'A', VIEW = q.get('view') || '1', DEV = q.get('dev') || 'phone';
+
+/* ---- the day-4 state (tech tree §5; D77's front-loaded Bees L1) ---- */
+const CH = [
+  { id: 'soil', e: '🌱', name: 'Soil', lv: 12, tint: 'var(--color-primary-soft)', studying: true,
+    goal: { from: '🫐', at: 12, to: '🌳', toAt: 30, toName: 'Trees', opens: '🍒 cherry, 🍎 apple and 🍋 lemon' } },
+  { id: 'bees', e: '🐝', name: 'Bees', lv: 4, tint: 'var(--color-accent-soft)', goal: null, sub: 'Your Hive, faster and richer' },
+  { id: 'water', e: '💧', name: 'Water', lv: 1, tint: 'var(--color-water-soft)',
+    goal: { from: null, at: 0, to: '🪷', toAt: 10, toName: 'Water plants', opens: '🪷 water lily' } },
+  { id: 'market', e: '🧺', name: 'Market', lv: 0, tint: 'var(--color-secondary-soft)', isNew: true, goal: null, sub: 'Better prices for coins' },
+  { id: 'herbs', e: '🌿', name: 'Herbs', locked: true, tint: 'var(--color-surface-sunken)', done: 17, need: 25 },
+];
+const SOIL_KNOBS = [
+  { e: '⏩', name: 'Quick roots', lv: 5, line: 'Your <span class="ic">🥕</span> carrot grows in <span class="num">38s</span> → <b class="good num">37s</b>', studying: true, left: '26m', p: 73 },
+  { e: '🍀', name: 'Second picking', lv: 4, line: 'Your harvests come double about <span class="num">1 in 12</span> → <b class="good num">1 in 10</b>', cost: '19 🍯 19 📖', time: '1h 6m' },
+  { e: '🔍', name: 'Keen eye', lv: 3, line: 'Your <span class="ic">🎃</span> pumpkin gives <span class="num">9</span> → <b class="good num">10 📖</b>', cost: '14 🍯 14 📖', time: '46m' },
+];
+
+function knob(k) {
+  const right = k.studying
+    ? `<div class="btn time"><span>📖 ${k.left}</span><small class="muted">studying</small></div>`
+    : `<div class="btn off"><span>${k.cost.replace(/^(\S+ \S+) (\S+ \S+)$/, '$1</span><span>$2')}</span><small>${k.time}</small></div>`;
+  return `<div class="knob ${k.studying ? 'studying' : ''}">
+    <div><h3><span class="ic">${k.e}</span>${k.name} <span class="lv">Lv ${k.lv}→${k.lv + 1}</span></h3><p>${k.line}</p></div>${right}
+    ${k.studying ? `<div class="pbar"><i style="width:${k.p}%"></i></div>` : ''}</div>`;
+}
+function beads(n, on, startIcon, goalIcon, goalDone) {
+  let s = startIcon ? `<span class="start">${startIcon}</span>` : '';
+  for (let i = 0; i < n; i++) s += `<i class="${i < on ? 'on' : ''}"></i>`;
+  return `<div class="beads">${s}<span class="goal ${goalDone ? 'done' : ''}">${goalIcon}</span></div>`;
+}
+const newCard = `<div class="newcard"><span class="pill">New</span>
+  <h3><span class="ic">🫐</span> Bushes &amp; vines are open</h3>
+  <p>From 🌱 Soil 12. Your <span class="link">🍓 Strawberry</span> can now go to seed for 🫐 blueberry.</p></div>`;
+function soilPage() {
+  const g = CH[0].goal;
+  return `<div class="chhead"><h2>🌱 Soil · level 12</h2></div>
+    ${beads(18, 0, '🫐', '🌳')}
+    <p class="lockline">🔒 <b>🌳 Trees</b> open at Soil 30 · 18 more studies here<br><span class="muted">Then 🍒 cherry, 🍎 apple and 🍋 lemon can come from their parents.</span></p>
+    <div style="height:8px"></div>
+    ${SOIL_KNOBS.map(knob).join('')}
+    <p class="foot">One study at a time. Any study here counts toward 🌳 Trees.</p>`;
+}
+const herbsLock = `<div class="chhead"><h2>🌿 Herbs</h2></div>
+  <p class="lockline">🔒 <b>Opens after 25 studies</b> in the Almanac · 8 to go</p>
+  ${beads(25, 17, null, '🌿')}
+  <p class="muted" style="font-size:var(--text-sm);margin:8px 0 4px;line-height:var(--leading-icon)">Any chapter counts. Its first study opens <b>🪴 herb pots</b>: basil, mint and friends grow in the corners of your bed and help the plots they touch.</p>`;
+
+/* ---- Option A: ribbons over one chapter page ---- */
+function optA() {
+  const sel = VIEW === '2' ? 'herbs' : 'soil';
+  const ribs = CH.map((c) => `<div class="rib ${c.id === sel ? 'sel' : ''} ${c.locked ? 'lock' : ''}">
+      <span class="e">${c.locked ? '🔒' : c.e}</span><span>${c.name} ${c.locked ? '' : c.lv}${c.studying && c.id !== sel ? ' <span class="dot"></span>' : ''}${c.isNew ? ' •' : ''}</span></div>`).join('');
+  return `${VIEW === '1' ? newCard : ''}<div class="ribbons">${ribs}</div>
+    <div class="page ${sel === 'herbs' ? 'lockpage' : ''}">${sel === 'soil' ? soilPage() : herbsLock}</div>`;
+}
+
+/* ---- Option B: the shelf, one book open ---- */
+function optB() {
+  const openId = VIEW === '2' ? 'bees' : 'soil';
+  return newCard + `<div class="shelf">` + CH.map((c) => {
+    if (c.locked) return `<div class="book locked"><div class="spine"><span class="d">${c.e}</span>
+      <div><b>${c.name}</b><div class="sub">🔒 Opens after 25 studies · 8 to go</div></div><span class="right muted">🔒</span></div></div>`;
+    const open = c.id === openId;
+    let sub = c.sub || '';
+    if (c.goal) sub = `Next: ${c.goal.to} ${c.goal.toName} at ${c.name} ${c.goal.toAt}`;
+    const right = c.studying && !open ? `<span class="studytag">🧑‍🌾📖 26m</span>` : (c.isNew ? `<span class="studytag" style="background:var(--color-accent)">New</span>` : '');
+    let inner = '';
+    if (open && c.id === 'soil') inner = `<div class="inner">${beads(18, 0, '🫐', '🌳')}
+       <p class="lockline">🔒 <b>🌳 Trees</b> at Soil 30 · 18 more studies here</p><div style="height:8px"></div>${SOIL_KNOBS.map(knob).join('')}</div>`;
+    if (open && c.id === 'bees') inner = `<div class="inner">
+       ${knob({ e: '🪽', name: 'Busy wings', lv: 2, line: 'Your <span class="ic">🌻</span> sunflower in the Hive: <span class="num">46s</span> → <b class="good num">43s</b>', cost: '20 🍯', time: '31m' })}
+       ${knob({ e: '🍯', name: 'Rich comb', lv: 2, line: 'Your <span class="ic">🌷</span> tulip gives <span class="num">9</span> → <b class="good num">10 🍯</b>', cost: '20 🍯', time: '31m' })}
+       ${knob({ e: '🌼', name: 'Pollinators', lv: 0, line: 'Veggies beside a flower: your <span class="ic">🥕</span> carrot <span class="num">38s</span> → <b class="good num">37s</b>', cost: '10 🍯', time: '1h' })}
+       <p class="foot">No big unlock in Bees: every level shows on your Hive.</p></div>`;
+    return `<div class="book ${open ? 'open' : ''}"><div class="spine"><span class="d" style="background:${c.tint}">${c.e}</span>
+      <div><b>${c.name}</b> <span class="lvbig">${c.lv}</span><div class="sub">${sub}</div></div>
+      <span class="right">${right}<span class="chev">${open ? '▴' : '▾'}</span></span></div>${inner}</div>`;
+  }).join('') + `</div><p class="foot">One study at a time · the 🧑‍🌾 gardener studies while you're away</p>`;
+}
+
+/* ---- Option C (bold): the Almanac tree ---- */
+function treeSVG(w, h) {
+  // trunk from bottom centre; five branches; leaves = levels learned; blossom = milestone
+  const cx = w / 2, base = h - 10;
+  const br = [
+    { id: 'soil', x2: cx - 120, y2: h * 0.46, lv: 12, ms: [{ at: 12, e: '🫐', done: true }, { at: 30, e: '🌳' }], cap: 45 },
+    { id: 'bees', x2: cx + 125, y2: h * 0.52, lv: 4, ms: [], cap: 40 },
+    { id: 'water', x2: cx - 95, y2: h * 0.2, lv: 1, ms: [{ at: 10, e: '🪷' }], cap: 30 },
+    { id: 'market', x2: cx + 100, y2: h * 0.24, lv: 0, ms: [], cap: 25 },
+    { id: 'herbs', x2: cx + 6, y2: h * 0.07, lv: 0, ms: [{ at: 1, e: '🪴' }], cap: 21, locked: true },
+  ];
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <ellipse cx="${cx}" cy="${base}" rx="${w * .42}" ry="16" fill="var(--color-grass)"/>
+    <path d="M${cx - 16} ${base} C ${cx - 10} ${h * .6}, ${cx - 8} ${h * .4}, ${cx} ${h * .12} C ${cx + 8} ${h * .4}, ${cx + 10} ${h * .6}, ${cx + 16} ${base} Z" fill="var(--color-wood)" stroke="var(--color-outline)" stroke-width="2"/>`;
+  const labels = [];
+  br.forEach((b, bi) => {
+    const sy = h * (0.72 - bi * 0.1);
+    const sx = cx + (b.x2 < cx ? -4 : 4);
+    const mx = (sx + b.x2) / 2, my = Math.min(sy, b.y2) - 14;
+    s += `<path d="M${sx} ${sy} Q ${mx} ${my} ${b.x2} ${b.y2}" fill="none" stroke="var(--color-wood-dark)" stroke-width="${b.locked ? 4 : 7}" stroke-linecap="round" ${b.locked ? 'stroke-dasharray="2 8"' : ''}/>`;
+    // leaves along the branch: one per level learned
+    for (let i = 0; i < b.lv; i++) {
+      const t = 0.3 + 0.65 * (i / 15);
+      const px = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * mx + t * t * b.x2;
+      const py = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * my + t * t * b.y2;
+      const up = i % 2 ? -1 : 1;
+      s += `<ellipse cx="${px}" cy="${py + up * 9}" rx="9" ry="5" transform="rotate(${up * 35} ${px} ${py + up * 9})" fill="var(--color-primary)" stroke="var(--color-outline)" stroke-width="1.2"/>`;
+    }
+    if (b.lv === 0 && !b.locked) s += `<circle cx="${b.x2}" cy="${b.y2}" r="6" fill="var(--color-primary-soft)" stroke="var(--color-outline)" stroke-width="1.5"/>`;
+    labels.push(b);
+  });
+  s += '</svg>';
+  return { s, labels };
+}
+function optC(w, h) {
+  const { s, labels } = treeSVG(w, h);
+  const pos = { soil: [0.17, 0.53], bees: [0.84, 0.6], water: [0.24, 0.27], market: [0.78, 0.31], herbs: [0.5, 0.06] };
+  let lab = '';
+  for (const b of labels) {
+    const c = CH.find((x) => x.id === b.id);
+    const [px, py] = pos[b.id];
+    const sel = VIEW === '2' && b.id === 'soil';
+    lab += `<div class="blabel ${c.locked ? 'lock' : ''} ${sel ? 'sel' : ''}" style="left:${px * 100}%;top:${py * 100}%">${c.locked ? '🔒' : c.e} ${c.name} ${c.locked ? '<span style="font-weight:700">· 8 to go</span>' : c.lv}${c.isNew ? ' <span class="pill" style="background:var(--color-accent);border-radius:99px;padding:0 6px;font-size:11px;border:1px solid #2A2320">New</span>' : ''}</div>`;
+  }
+  // milestones as blossoms/fruit on the Soil branch and Water branch
+  lab += `<div class="blabel" style="left:31%;top:43%;padding:0 5px;background:var(--color-primary-soft)">🫐 ✓</div>`;
+  lab += `<div class="blabel lock" style="left:7%;top:41%;padding:0 5px">🌳 30</div>`;
+  lab += `<div class="blabel lock" style="left:12%;top:16%;padding:0 5px">🪷 10</div>`;
+  lab += `<div class="reader" style="left:30%;top:63%">🧑‍🌾<span class="tm">📖 26m</span></div>`;
+  return `<div class="treewrap" style="height:${h}px">${s}${lab}</div>
+    <div class="legend"><span>🍃 a leaf = a study done</span><span>🫐 fruit = a new kind of plant</span><span>🔒 dashed = not yet</span></div>`;
+}
+
+/* ---- page assembly ---- */
+function body() {
+  if (OPT === 'A') return optA();
+  if (OPT === 'B') return optB();
+  return '';
+}
+const TABS = [['🪣', 'Well'], ['🐝', 'Hive'], ['🌼', 'Garden', 'home'], ['📖', 'Almanac', 'cur'], ['🌳', 'Meadow']];
+function phone() {
+  let content;
+  if (OPT === 'C') {
+    content = (VIEW === '1' ? newCard : '') + optC(362, VIEW === '1' ? 520 : 460);
+    if (VIEW === '2') content += `<div class="scrim"></div><div class="sheetpos"><div class="sheet"><div class="grab"></div>${soilPage()}</div></div>`;
+  } else content = body();
+  return `<div class="phone">
+    <div class="topbar"><span class="cur">💧 <span class="num">80</span><small>/160</small></span><span class="cur">🪙 <span class="num">1063</span></span><span class="cur">🍯 <span class="num">79</span></span><span class="cur">📖 <span class="num">38</span></span></div>
+    <div class="tags"><span class="tag">🧑‍🌾<span style="font-size:12px;margin-left:-6px;margin-top:12px">📖</span> 26m<span class="bar"><i style="width:73%"></i></span></span><span class="tag free">👷<span style="font-size:11px;margin:-14px 0 0 -6px">💤</span> free</span></div>
+    <div class="room"><div class="roomhead"><h1>📖 Almanac</h1><span class="muted" style="font-size:var(--text-sm)">17 studies</span></div>${content}</div>
+    <div class="tabbar">${TABS.map(([e, n, c]) => `<div class="tab ${c || ''}"><span class="d">${e}</span>${n}</div>`).join('')}</div></div>`;
+}
+function desktop() {
+  const plots = ['🥕', '🎃', '🌻', '🍓', '🫛', '🌷', '🥕', '🪻', '🧅', '🍈', '🥔', '🌻'];
+  let panel;
+  if (OPT === 'C') panel = newCard + optC(362, 330) + `<div style="margin-top:8px">${soilPage()}</div>`;
+  else panel = body();
+  return `<div class="desk">
+    <div class="topbar"><span class="cur" style="font-size:24px">💧 <span class="num">80</span><small>/160</small></span><span class="cur" style="font-size:24px">🪙 <span class="num">1063</span></span><span class="cur" style="font-size:24px">🍯 <span class="num">79</span></span><span class="cur" style="font-size:24px">📖 <span class="num">38</span></span>
+      <span class="chip free"><span class="sp">👷</span><span><div class="t">Builder free</div><div class="s">See what to build</div></span></span>
+      <span class="chip"><span class="sp">🧑‍🌾</span><span><div class="t">Studying ⏩ Quick roots 6</div><div class="s num">26m left</div></span><span class="bar"><i style="width:73%"></i></span></span></div>
+    <div class="scene"><div class="bed">${plots.map((p) => `<div class="plot">${p}</div>`).join('')}</div></div>
+    <div class="rail">${[['🌱', 'Seeds', '🥕 Carrot', 'var(--color-primary-soft)'], ['🪣', 'Well', '+5 in 12m', 'var(--color-water-soft)'], ['🐝', 'Hive', '2 flowers waiting', 'var(--color-accent-soft)'], ['📖', 'Almanac', 'Studying · 26m', 'var(--color-primary-soft)', 'cur'], ['🌳', 'Meadow', '5 of 8 awake', 'var(--color-friend-soft)']]
+      .map(([e, n, s, t, c]) => `<div class="place ${c || ''}"><span class="d" style="background:${t}">${e}</span><div><b>${n}</b><span>${s}</span></div></div>`).join('')}</div>
+    <div class="panel"><div class="roomhead"><h1 style="font-size:var(--text-title)">📖 Almanac</h1><span class="muted" style="font-size:var(--text-sm)">17 studies</span></div>${panel}</div></div>`;
+}
+document.getElementById('root').innerHTML = DEV === 'desktop' ? desktop() : phone();
+</script>
+</body>
+</html>
