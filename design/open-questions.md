@@ -61,6 +61,10 @@ is "eventually, possibly" (Stretch). This iteration: a hybrid chip, a builder em
 idle and visibly working (a simple bounce) during a build; real sprite later. Who the builder is
 (probably a new character) is not decided yet.
 
+**KC's calls (2026-12-11, later):** researcher chip **option A** (a second hanging tag on phone,
+a second chip on desktop; `design/ui/2026-12-11-researcher-chip.md`). Researcher identity stays
+open for art polish; lean master gardener. For now any emoji person distinct from the builder's 👷.
+
 **KC feedback batch 6 (2026-12-11):** #57–#61, triaged in the same file. New: D38 (a ready fruit
 picks in one tap, Dig up made findable) and D39 (the "next" seed only in its own tab), both PM, KC
 can override. Now: #57 + #59 (one tile anatomy for empty and ready plots, with #43) and #61 (next
