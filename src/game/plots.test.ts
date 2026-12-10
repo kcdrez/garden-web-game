@@ -4,12 +4,12 @@ import { plotStatus } from './growth';
 import { buyAndPlant, plant, plantShortfall, plotSeedComesBack, removePlant } from './plots';
 import { placePot, plantHerb } from './pots';
 import { newGame, type GameState } from './state';
-import { P, T0, herbal, ok, rich, tooBig } from './testing';
+import { P, T0, herbal, ok, rich, tooBig, withSeed } from './testing';
 import { waterAt } from './well';
 
 describe('planting and growing', () => {
   it('spends a seed and water, then grows over real time', () => {
-    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(s.seeds.radish).toBe(0);
     expect(waterAt(s, T0).amount).toBe(waterAt(newGame(T0), T0).amount - PLANTS.radish.waterCost);
     expect(plotStatus(s.plots[P], T0 + PLANTS.radish.growMs / 2)).toMatchObject({ kind: 'growing', progress: 0.5 });
@@ -17,7 +17,7 @@ describe('planting and growing', () => {
   });
 
   it('refuses occupied plots, missing seeds and missing water', () => {
-    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(plant(s, P, 'radish', T0).ok).toBe(false);
     const two = { ...s, owned: s.owned.map((o, i) => o || i === 0), seeds: { ...s.seeds, sunflower: 1 } };
     expect(plant(two, 0, 'carrot', T0).ok).toBe(false);
@@ -34,7 +34,7 @@ describe('planting and growing', () => {
 
 describe('buy and plant', () => {
   it('uses a seed you own, else buys one, and buys nothing if it cannot plant', () => {
-    const s0 = newGame(T0);
+    const s0 = withSeed(newGame(T0));
     const owned = ok(buyAndPlant(s0, P, 'radish', T0));
     expect(owned.seeds.radish).toBe(0);
     expect(owned.coins).toBe(s0.coins);
@@ -51,7 +51,7 @@ describe('buy and plant', () => {
 
 describe('digging up a growing plant (cancel)', () => {
   it('gives the seed back but not the water', () => {
-    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     const after = ok(removePlant(s, P, T0 + 1));
     expect(after.plots[P]).toBeNull();
     expect(after.seeds.radish).toBe(s.seeds.radish + 1);
@@ -59,7 +59,7 @@ describe('digging up a growing plant (cancel)', () => {
   });
 
   it("won't dig up a ready crop (harvest it instead)", () => {
-    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(removePlant(s, P, T0 + PLANTS.radish.growMs).ok).toBe(false);
   });
 });

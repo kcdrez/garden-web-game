@@ -4,12 +4,12 @@ import { plotStatus } from './growth';
 import { harvest, notesValue } from './harvest';
 import { buyAndPlant, plant, removePlant } from './plots';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich, ripe } from './testing';
+import { P, T0, ok, rich, ripe, withSeed } from './testing';
 import { waterAt } from './well';
 
 describe('harvest', () => {
   it('harvests only when ready, selling straight away', () => {
-    const s = ok(plant(newGame(T0), P, 'radish', T0));
+    const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(harvest(s, P, T0 + 1).ok).toBe(false);
     const h = ok(harvest(s, P, T0 + PLANTS.radish.growMs));
     expect(h.plots[P]).toBeNull();
@@ -74,7 +74,7 @@ describe('fruit plants', () => {
 
 describe('📖 notes', () => {
   it('a harvest can go to the Almanac: notes worth the water it drank (fruit picks: a third)', () => {
-    const fresh = ok(plant(rich(newGame(T0)), P, 'radish', T0));
+    const fresh = ok(plant(withSeed(rich(newGame(T0))), P, 'radish', T0));
     expect(harvest(fresh, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // no beehive yet: Almanac closed
     const hive: GameState = { ...fresh, hive: { ...fresh.hive, built: true } };
     expect(harvest(hive, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false); // hive but no Soil/Water level: notes closed (R16 N1)
@@ -86,7 +86,7 @@ describe('📖 notes', () => {
   });
 
   it("won't take your last way to buy seeds", () => {
-    const planted = ok(plant(newGame(T0), P, 'radish', T0));
+    const planted = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     const broke: GameState = { ...planted, coins: 0, hive: { ...planted.hive, built: true } };
     expect(harvest(broke, P, T0 + PLANTS.radish.growMs, 'notes').ok).toBe(false);
   });

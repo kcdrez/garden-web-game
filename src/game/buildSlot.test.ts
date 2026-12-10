@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS, PLOT_UNLOCKS, WELL_LEVELS } from './content';
 import { unlockPlot } from './plotUnlocks';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich } from './testing';
+import { P, T0, ok, rich, withSeed } from './testing';
 import { upgradeWell } from './well';
 import { plant } from './plots';
 
@@ -29,7 +29,7 @@ describe('build guard', () => {
   });
 
   it('allows the same unlock when something is growing', () => {
-    const base = ok(plant(newGame(T0), P, 'radish', T0));
+    const base = ok(plant(withSeed(newGame(T0)), P, 'radish', T0));
     expect(unlockPlot({ ...base, coins: PLOT_UNLOCKS[0].cost }, T0).ok).toBe(true);
   });
 

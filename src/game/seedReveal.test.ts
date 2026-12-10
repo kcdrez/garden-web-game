@@ -6,7 +6,7 @@ import { newGame } from './state';
 import { P, T0, ok, ripe } from './testing';
 
 describe('seeds appear as you reach them', () => {
-  it('starts with the radish you own, and the lettuce as the next goal', () => {
+  it('starts with the radish (1 🪙 buys it, D35), and the lettuce as the next goal', () => {
     const s = settle(newGame(T0), T0);
     expect(seenSeeds(s)).toEqual(['radish']);
     expect(seenKinds(s)).toEqual(['veggie']);
@@ -23,7 +23,7 @@ describe('seeds appear as you reach them', () => {
   });
 
   it('a harvest that pays for new seeds shows them on the next read', () => {
-    const sold = ok(harvest(ripe(newGame(T0), T0, 'radish'), P, T0)); // +4 🪙
+    const sold = ok(harvest(ripe({ ...newGame(T0), coins: 0 }, T0, 'radish'), P, T0)); // +4 🪙
     expect(seenSeeds(settle(sold, T0))).toEqual(['radish', 'lettuce', 'sunflower']);
   });
 

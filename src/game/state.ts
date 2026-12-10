@@ -62,7 +62,7 @@ export function newGame(now: number): GameState {
     water: { amount: Math.min(START.water, WELL_LEVELS[0].capacity), updatedAt: now },
     well: { level: 0, upgradeStartedAt: null, batchesFrom: now },
     plotBuild: null,
-    seeds: { ...counts(0), ...START.seeds },
+    seeds: counts(0),
     harvested: counts(0),
     hive: { built: false, buildStartedAt: null, queue: [], since: now },
     research: { done: [], current: null },

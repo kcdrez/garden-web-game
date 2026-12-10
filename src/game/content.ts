@@ -371,11 +371,11 @@ export const POT = {
 };
 
 export const START = {
-  coins: 0,
+  /** One coin, enough for the 1-coin radish; no seed in hand (D35, KC 2026-12-11). */
+  coins: 1,
   /** Starting water; the well can hold more (its capacity) and refills over time. */
   water: 24,
   plots: 1,
-  seeds: { radish: 1 } as Partial<Record<PlantId, number>>,
 };
 
 /**

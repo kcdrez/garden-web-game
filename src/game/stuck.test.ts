@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from './state';
 import { isStuck } from './stuck';
-import { P, T0, ok, withFriend } from './testing';
+import { P, T0, ok, withFriend, withSeed } from './testing';
 import { plant } from './plots';
 
 describe('stuck detection', () => {
   it('is not stuck at the start, or while anything grows', () => {
     expect(isStuck(newGame(T0), T0)).toBe(false);
-    expect(isStuck(ok(plant(newGame(T0), P, 'radish', T0)), T0)).toBe(false);
+    expect(isStuck(ok(plant(withSeed(newGame(T0)), P, 'radish', T0)), T0)).toBe(false);
   });
 
   it('is stuck with no coins, no seeds and an empty garden', () => {

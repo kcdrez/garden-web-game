@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { GARDEN, PLANT_COLOURS, START } from './content';
+import { GARDEN, PLANT_COLOURS } from './content';
 import { rollColour, wrapHue, type Rng } from './colour';
 import { newGame, type GameState } from './state';
-import { T0, ok } from './testing';
+import { T0, ok, withSeed } from './testing';
 import { buyAndPlant, plant } from './plots';
 
 /** Always returns the same number: 0 rolls each range's low end, 0.999… its high end. */
@@ -79,8 +79,7 @@ describe('planting stores the colour on the plot', () => {
   const P = GARDEN.startPlot;
 
   it('a planted radish keeps the colour it rolled', () => {
-    expect(START.seeds.radish).toBeGreaterThan(0);
-    const s = ok(plant(newGame(T0), P, 'radish', T0, LOW));
+    const s = ok(plant(withSeed(newGame(T0)), P, 'radish', T0, LOW));
     expect(s.plots[P]!.colour).toEqual(rollColour('radish', LOW));
   });
 

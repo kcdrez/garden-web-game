@@ -28,6 +28,9 @@ export const seq = (...xs: number[]): Rng => {
 /** The same state with plenty of coins. */
 export const rich = (s: GameState): GameState => ({ ...s, coins: 1000 });
 
+/** The same state with one more seed in hand (a new game has none, D35). */
+export const withSeed = (s: GameState, id: PlantId = 'radish'): GameState => ({ ...s, seeds: { ...s.seeds, [id]: s.seeds[id] + 1 } });
+
 /** A plant too big for the starting well, if the current numbers have one (capacity gate tests). */
 export const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity);
 

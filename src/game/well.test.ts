@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_BATCHES, WELL_LEVELS } from './content';
 import { newGame, type GameState } from './state';
-import { P, T0, ok, rich, tooBig } from './testing';
+import { P, T0, ok, rich, tooBig, withSeed } from './testing';
 import { upgradeWell, waterAt, wellStatus } from './well';
 import { plant } from './plots';
 
@@ -20,7 +20,7 @@ describe('well batches', () => {
   });
 
   it('keeps its own rhythm when water is spent (batches count from the start)', () => {
-    const s: GameState = { ...newGame(T0), water: { amount: 10, updatedAt: T0 } };
+    const s: GameState = { ...withSeed(newGame(T0)), water: { amount: 10, updatedAt: T0 } };
     const mid = T0 + B.everyMs / 2;
     const after = ok(plant(s, P, 'radish', mid));
     expect(waterAt(after, mid).amount).toBe(10 - PLANTS.radish.waterCost);
@@ -29,7 +29,7 @@ describe('well batches', () => {
   });
 
   it('loses batches that arrive while the well is full', () => {
-    const full: GameState = { ...newGame(T0), water: { amount: L0.capacity, updatedAt: T0 } };
+    const full: GameState = { ...withSeed(newGame(T0)), water: { amount: L0.capacity, updatedAt: T0 } };
     const now = T0 + 10 * B.everyMs + 1;
     const after = ok(plant(full, P, 'radish', now));
     expect(waterAt(after, now).amount).toBe(L0.capacity - PLANTS.radish.waterCost);

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS, WELL_LEVELS } from './content';
 import { buySeed, canGetSeed, seedCoinsShort, seedShortfall, sellSeed } from './seeds';
 import { newGame } from './state';
-import { T0, ok, rich } from './testing';
+import { T0, ok, rich, withSeed } from './testing';
 
 /** A plant too big for the starting well that the shop sells from the start (so the capacity check is what refuses it). */
 const tooBigBuyable = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity && p.unlock === 'start');
@@ -10,7 +10,9 @@ const tooBigBuyable = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVEL
 describe('seeds', () => {
   it('sells radish seeds for 1 coin', () => {
     expect(PLANTS.radish.seedPrice).toBe(1);
-    expect(ok(buySeed(rich(newGame(T0)), 'radish', T0)).seeds.radish).toBe(2);
+    const bought = ok(buySeed(newGame(T0), 'radish', T0));
+    expect(bought.seeds.radish).toBe(1);
+    expect(bought.coins).toBe(0); // a new game's 1 🪙 buys the first radish (D35)
   });
 
   it('buys seeds with coins', () => {
@@ -49,7 +51,7 @@ describe('saving for a seed', () => {
   it('counts the coins still missing, and nothing for a seed you own', () => {
     const s = { ...newGame(T0), coins: 3 };
     expect(seedCoinsShort(s, 'carrot')).toBe(PLANTS.carrot.seedPrice - 3);
-    expect(seedCoinsShort(s, 'radish')).toBe(0);
+    expect(seedCoinsShort(withSeed(s, 'carrot'), 'carrot')).toBe(0);
     expect(seedCoinsShort(rich(s), 'carrot')).toBe(0);
   });
 });
@@ -58,7 +60,7 @@ describe('seed shortfall (what a tap on a packet is missing)', () => {
   it('is coins first, nothing for a seed you own', () => {
     const s = { ...newGame(T0), coins: 3 };
     expect(seedShortfall(s, 'carrot', T0)).toEqual({ kind: 'coins', missing: PLANTS.carrot.seedPrice - 3 });
-    expect(seedShortfall(s, 'radish', T0)).toBeNull();
+    expect(seedShortfall(withSeed(s, 'carrot'), 'carrot', T0)).toBeNull();
     expect(seedShortfall(rich(s), 'carrot', T0)).toBeNull();
   });
 
