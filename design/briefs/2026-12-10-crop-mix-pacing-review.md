@@ -11,6 +11,8 @@ KC (via the pick-up notes): queue the D27 crop-mix pacing review. The game desig
 
 **Added 2026-12-11 (KC feedback #49, open question #32), run first:** the first hour. KC in play: "3 raddish then jumped to peas util i get to pumpkin then i just do like 3 pumpkins to get a surplus of coins which basically makes everything below it obsolete after like 15 minutes"; lettuce and carrot skipped. Paper check: 🪙 per 💧 radish 4, lettuce 6, carrot 6, peas 9, pumpkin ~12; 🪙 per minute per plot flat at 18–24. Which crops does each profile plant in the first hour, when does each stop, and which number changes give every early crop a role? This is play-test data, the signal this review was waiting for.
 
+**Added 2026-12-10 (T4, first-session choices), run after KC has played the tutorial (D62):** crops don't feel like different jobs after the tutorial because water binds every profile from minute ~4, so coins per 💧 decides every pick. First test: Well L0 refill ×1.25 / ×1.5 / ×2, same profiles. Report: does carrot vs peas vs pumpkin split by profile; does "pumpkins only" stop leading for frequent players; does session 1 still end dry with timers running (D9); does Water 1 still feel worth it. If no rate passes, the fallback is "peas feed the soil" as a D29 Trick, with the rates tried named. See [the proposal's "After the sim" §2](../proposals/2026-12-09-first-session-choices.md).
+
 ## Who and why now
 - Every player past the hive. D27 wants long crops to become the best use of water over time; that only works if the crop line has no dead or solved picks.
 - Three signals point at the crop mix, not at the systems around it:

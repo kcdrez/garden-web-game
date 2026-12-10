@@ -431,6 +431,76 @@ crop-mix pacing stage (D27 brief). Ship the tutorial, let KC play it, then run t
 **Take lettuce out of the starting seeds (b):** it costs at most 2% for every profile, the sunflower
 carries the sell-or-bees choice alone, and lettuce can come back later with a job of its own.
 
+## Which three crops? (2026-12-10)
+**KC (2026-12-10), after approving the tutorial:** "for later (or now if its easy), the specific
+crops in the tutorial. these are fine but if theres something more thematic that would be ideal."
+Not urgent. No new brief; same parent as above. Rule for every option: crops swap **numbers and
+roles only**; the three tutorial rows (10 s · 1 💧 · sells 4 · seed 1; 45 s · 3 💧 · 20; 5 min ·
+8 💧 · 95) stay exactly as sim-tested.
+
+**What each set must do:** read as its lesson at a glance (small and quick, longer and bigger, big
+and patient), feel like a first garden bed, and lead into the gift sunflower and the bees.
+
+### Option A: keep radish, carrot, pumpkin
+- **Identity:** the classic first bed: a red root, an orange root, a big orange gourd.
+- **How it plays:** as built. Nothing moves.
+- **What the player feels:** "I know these." Radish is every gardener's real "ready in three weeks"
+  crop, so *quick* reads true. The size climb is visible in the emoji themselves.
+- **The bee link (already there, unused):** pumpkins need bees; their big flowers are pollinated by
+  them. The gardener's gift line can say so: *"Your pumpkin's flowers needed the bees. Here's
+  something to bring more."* That makes pumpkin → sunflower → hive a story, not an arbitrary key.
+- **D29:** pumpkin already has its end point in the roster (giant pumpkin 🏆, a natural Heirloom).
+  Radish and carrot are root lines; their Relatives (beet, parsnip) can come later.
+- **Pros:** zero work; the strongest at-a-glance size climb; real-garden truth in each lesson.
+- **Cons:** "radish, carrot, pumpkin" is the most common farming-game opener (Stardew's parsnips,
+  Hay Day's wheat); ours differs in the lessons and the gift, not the crops. **One risk to check:**
+  🫜 is a new emoji (Unicode 16, 2024). On older phones it may show as an empty box, on the very
+  first plot. I can't check rendering from here.
+- **Size:** none (plus one gardener line, PM's copy).
+
+### Option B: lettuce, carrot, pumpkin ("leaves, roots, the big one")
+- **Identity:** a leaf, a root, a fruit: three kinds of plant, smallest to biggest.
+- **How it plays:** lettuce takes the radish's row and its "1-coin seed" role (D35's first tap buys
+  lettuce). The radish leaves the starting seeds and waits for a D29 slot (a carrot Relative, say).
+  Carrot and pumpkin don't move.
+- **What the player feels:** a salad bed, then soup. Baby lettuce really is the fastest thing in a
+  real garden, so *quick* still reads true; three different shapes in three lessons.
+- **Pros:** 🥬 has rendered everywhere since 2018, so no risk of an empty box on the first plot;
+  gives lettuce, which we just cut for having no job, the clearest job in the game; each lesson is
+  a different kind of plant, which hints that the garden is wide.
+- **Cons:** a green leaf is a weaker "small" than a little red radish (🥬 draws as a big head);
+  KC's own lesson wording names the radish; D35 and the copy say "radish" (text changes only).
+- **Size:** small (move one row's numbers, an unlock flag, copy).
+
+### Option C (bold): the Three Sisters, then the fourth
+- **Identity:** beans, corn and squash, the old companion bed, and the sunflower that traditionally
+  grew beside them as the "fourth sister".
+- **How it plays:** beans 🫘 take the radish's row, corn 🌽 the carrot's, pumpkin stays. Today's
+  beans (2 min, thirsty, Almanac) and corn (2 h, Soil 1) slots go to the radish and carrot, or stay
+  empty until D29. The gift sunflower then closes the set instead of arriving from nowhere.
+- **What the player feels:** the plants belong together; the tutorial is a bed of friends, which is
+  the game's heart. The breaks-an-assumption part: the three aren't picked for their lesson alone
+  but as one family, and the bees arrive through the family's fourth member.
+- **Phase / replay:** gives D29 a ready theme (companion lines later), but **no companion rule now**;
+  that would be a new mechanic, and KISS says no.
+- **Pros:** the most thematic by far; the sunflower link is real, not invented.
+- **Cons:** the biggest shuffle (four crops move rows, corn leaves Soil 1); 🫘 draws dried beans,
+  not a plant, and corn as a 45-second crop is untrue to anyone who has grown it; the story only
+  lands if the game tells it, and it's Indigenous growing knowledge, so the PM should check how we
+  name and credit it before using the name. Without the name it's just three crops.
+- **Size:** small in code, medium in care (copy, credit, re-checking the later rows that moved).
+
+### Recommendation
+**A, keep radish, carrot, pumpkin, and use the pumpkin's real need for bees in the gardener's gift
+line.** The current set is already the best at-a-glance read, and the bee line makes it thematic at
+the cost of one sentence. **Before settling, check 🫜 on KC's phone and an older Android.** If it
+shows as a box anywhere we care about, switch to **B** (lettuce takes the radish's row): a
+rendering fix with a bonus, not a theme change. C is the lovely one, but it's thematic on paper and
+untrue in the plot (45-second corn), and it moves the most for the least read.
+
+**Pushback on the question:** "more thematic" is worth one line of the gardener's copy, not a crop
+reshuffle. The crops teach; the words around them carry the theme.
+
 ## Discussion
 - **KC, 2026-12-09:** three-crop tutorial (radish, carrot, pumpkin), "you did it, next: the hive",
   the sunflower unlocks the hive (quoted in Revision 1).
@@ -441,6 +511,17 @@ carries the sell-or-bees choice alone, and lettuce can come back later with a jo
 - **Designer, after the sim (2026-12-09):** hand off Revision 1 with a 1 💧 gift (the gardener
   planting it is the fallback); lettuce (b); T4 waits for the crop-mix stage, where the first thing
   to test is the early refill rate. See [After the sim](#after-the-sim-2026-12-09-hand-off-t4-lettuce).
+- **KC, 2026-12-10:** approved the tutorial; asked whether the three crops could be more thematic
+  (not urgent).
+- **Designer, 2026-12-10:** keep radish, carrot, pumpkin (A) and tell the pumpkin's real need for
+  bees in the gift line; check that 🫜 renders, and use lettuce in its place (B) if it doesn't. See
+  [Which three crops?](#which-three-crops-2026-12-10).
 
 ## Decision
-Pending.
+**KC, 2026-12-10:** Revision 1 with the hand-off. Lettuce out of the starting seeds, option (b)
+(D61). The tutorial is veggies only, radish → carrot → pumpkin; at its end the master gardener
+gives a sunflower seed with 1 💧, and its bloom opens the hive (D62; D6 restored, D8 superseded,
+D14 amended, D20 reworded). More thematic tutorial crops are a later question (#42), not blocking.
+**PM, KC can override:** peas on the 2-minute row ship with it (D63); plots 3–4 open at the
+tutorial's end (D64); the hive is shown coming and the first bloom never sells in one tap (D65).
+T4 (refill rate) goes to the crop-mix stage. [Brief](../briefs/2026-12-10-tutorial.md).

@@ -6,6 +6,20 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 
 Everything is committed and pushed to `main` (except where noted below).
 
+**The three-crop tutorial (KC, 2026-12-10; not built).** D61 (lettuce out), D62 (radish → carrot →
+pumpkin, veggies only; the gardener's gift 🌻 + 1 💧; the Hive opens on its bloom; D6 restored, D8
+superseded, D14 amended, D20 reworded), and PM calls D63 (peas on the 2-min row), D64 (plots 3–4
+open at the tutorial's end), D65 (the Hive shown coming; the first bloom never sells in one tap).
+[Brief](briefs/2026-12-10-tutorial.md).
+- **First next:** the artist specs the gardener's moment, gift, bloom bee, first-bloom tap, Hive
+  lock line + price and the held plots; then the developer builds (order in backlog Now).
+- **For KC, not blocking:** #42 tutorial crops (designer and PM: keep them, A; B if 🫜 shows as a
+  box on your phone). #43 placeholders, judged in play.
+- **Waiting on KC's feel from play:** does it read as three lessons; does the gift's 💧 go on the
+  sunflower; does the bee land; do you keep the Hive's coins.
+- **Later:** T4 (crop jobs, the early refill rate) runs with the crop-mix stage, after KC has
+  played the tutorial.
+
 **KC feedback batch 11 (2026-12-09, main d834a25):** #94–#110, triaged in
 `design/ui/2026-12-09-kc-feedback-l3.md`. New: D56 (Meadow in the rail from the start, locked),
 D57 (KC: need lines drop "sell a harvest"; supersedes #93), D58 (Almanac buttons stay and say why,
@@ -252,6 +266,10 @@ batch (Next session); pots stay instant until #37 is decided.
   4. Master gardener: "Great work, plant this one, it takes 5 minutes. Feel free to come back after
      a siesta."
   5. The straight path ends when you harvest the 5-minute crop.
+  **Restored 2026-12-10 (KC decision, see D62):** the tutorial is this straight path again:
+  radish → carrot → pumpkin. Step 4's 5-minute crop is the pumpkin, and the path ends when the first
+  pumpkin is harvested, with the master gardener's gift (a sunflower seed). D8 no longer replaces
+  steps 4–5.
 - **D7: after the straight path,** the next step should be obvious but not forced. Possibly this is
   where well (water) upgrades open up.
 - **D8: first-session flow (replaces D6 steps 4–5), approximate minute marks, probably faster:**
@@ -263,6 +281,9 @@ batch (Next session); pots stay instant until #37 is decided.
   5. Harvest and sell.
   6. First choice: the fast seed from step 1, or a new longer one.
   A second plot unlocks early, within the first few minutes. You start with 1 plot.
+  **Superseded 2026-12-10 (KC decision, see D62):** the three-crop tutorial replaces this flow, and
+  D6 is restored. The well upgrade is no longer a tutorial step (D18 had already moved it to a
+  between-sessions goal), and the first choices open when the tutorial ends, not at step 6.
 - **D9: the session ends by running out, OGame style.** On the recommended path, water, coins and
   free plots should all run out at roughly the same point, so you leave with timers running.
 - **D10: capacity gates.** Content is visible but mechanically out of reach because a container is
@@ -272,7 +293,10 @@ batch (Next session); pots stay instant until #37 is decided.
 - **D12: master gardener speaks at fixed points only** (for now).
 - **D13: shared "Master Gardener" naming is fine** for now: the mascot is what you aspire to become.
 - **D14: flowers and veggies are both available from day 1** and play differently, with their own
-  trade-offs and value (e.g. flowers feed beehives / honey). The tutorial mixes them. Category
+  trade-offs and value (e.g. flowers feed beehives / honey). ~~The tutorial mixes them.~~
+  **Amended 2026-12-10 (KC decision, see D62):** the tutorial is veggies only (radish → carrot →
+  pumpkin); the first flower is the master gardener's gift sunflower at its end (about minute 7 for
+  a player who stays), still day 1. Both kinds are open from the tutorial's end. Category
   progression (flowers → veggies → fruit) is no longer the plan for the early game; fruit can still
   come later as a longer-term investment. Details to refine as we learn.
 - **D15: water is the main limiter early on.** The session ends mainly because the well runs dry;
@@ -315,7 +339,11 @@ batch (Next session); pots stay instant until #37 is decided.
   - **Honey funds research** with its own timer slot. Research unlocks new things, not % boosts.
     **Revised (KC, 2026-12-09):** research may also give per-level % boosts (e.g. faster growth,
     bonus-harvest chance), shown as the resulting number on the thing. See D21's revision.
-  - **The hive unlocks on the first return**, not in session 1 (it's the new thing on return).
+  - ~~**The hive unlocks on the first return**, not in session 1 (it's the new thing on return).~~
+    **Reworded 2026-12-10 (KC decision, see D62):** the hive opens **when the first sunflower
+    blooms** (is ready), right after the tutorial. A player who leaves during the pumpkin's 5 minutes
+    still meets it on their first return; a player who stays meets it in session 1, and it finishes
+    building while they're away.
 - **D21 (refill path superseded 2026-12-08: the well fills in batches, design/water.md; refill upgrades wait for Water lore):** **D21: research and upgrades split (KC, 2026-12-08).** Buildings mostly make numbers go up;
   research mostly unlocks new things ("somewhat agree"). The well gets **two upgrade paths:
   capacity and refill rate**; the rate path may cost honey as well as coins.
@@ -708,6 +736,72 @@ batch (Next session); pots stay instant until #37 is decided.
   short scannable lines: plot `room for one more plant` (was "one more to plant"), pot `a home for
   an herb` (pot branch's "one more for herbs"); Well and Hive unchanged. Rejected: first-person
   rows (four sentences where a list was).
+- **D61: lettuce leaves the starting seeds (KC decision, 2026-12-10; option (b)).** The sunflower
+  carries the sell-or-bees choice alone; lettuce was a "which is 1 better" pick (sells 1 🪙 more
+  than a sunflower). Taking it out moves the best day-1 plan by −2% to +1.5% for every profile (sim
+  T4). Lettuce can come back later with a job of its own (a D29 seed-track Relative or a later
+  stage). Supersedes D55's "lettuce sells 7" for the starting seeds. Rejected: (a), lettuce opens
+  with the rest at the tutorial's end (it was planted, but only as a 1-💧 filler; one fewer new seed
+  at the busiest moment of session 1). [Proposal](proposals/2026-12-09-first-session-choices.md) ·
+  [sim](sim/2026-12-09-first-session-choices.md).
+- **D62: the three-crop tutorial, veggies only; the sunflower's bloom opens the hive (KC decision,
+  2026-12-10; KC's direction 2026-12-09, Revision 1 and its hand-off).** KC: "radish to showcase
+  'things grow and you can sell for money'. carrot to showcase 'things take longer but give bigger
+  yield'. pumpkin 'you can walk away and thats fine'. 'yay you did it! heres the next thing to learn
+  about: the hive'. i like the idea that the sunflower unlocks the hive."
+  - **Tutorial:** radish (10 s) → carrot (45 s) → pumpkin (5 min). Only these three seeds are open;
+    every other starting seed (sunflower, peas, strawberry, onion, melon, potato) is held until the
+    first pumpkin is harvested, then reveals by price as now (rails 1B), not all at once.
+  - **The end ("you did it"):** the first pumpkin harvested. The master gardener (D5) says one line
+    and gives **one sunflower seed and 1 💧** `[PLACEHOLDER: 1 💧, sim-tested; fallback if play shows
+    the drop spent on a radish: the gardener plants the gift]`. No reward screen, no quest log.
+  - **The hive opens on the first sunflower's bloom** (ready), not its planting or harvest (a harvest
+    trigger would sell the flower that called the bees). Hive numbers unchanged: 90 🪙 / 10 min (the
+    pumpkin pays for it).
+  - Record updates: D6 restored, D8 superseded, D14 amended (the tutorial no longer mixes kinds),
+    D20 reworded (the hive opens on the bloom, not "on the first return"). D29, D39 (rails 1B) and
+    D43 untouched. Answers #14.
+  - Not blocking the build: KC said the tutorial crops "are fine but if theres something more
+    thematic that would be ideal". The game designer is looking; see #42. Built as data, so a swap
+    is a content change.
+  - Rejected: the tutorial mixing flowers and veggies (old D14; the gift is the bridge instead);
+    option A's hive before the pumpkin (40 🪙 / 5 min; withdrawn by the designer); option B, the
+    pumpkin key kept (lettuce stays dead, still one line); option C, bees arrive at 3 flowers in
+    bloom (a new rule, fallback only); a bigger tank instead of the gift's 1 💧 (tanks up to 48 still
+    end at 0 💧: players plant what they hold). [Proposal](proposals/2026-12-09-first-session-choices.md) ·
+    [sim](sim/2026-12-09-first-session-choices.md) · [brief](briefs/2026-12-10-tutorial.md).
+- **D63: peas move to the 2-minute row with the tutorial (PM decision, KC can override,
+  2026-12-10).** 1 min · 2 💧 · 18 🪙 · seed 5 → **2 min · 3 💧 · 28 🪙 · seed 7**: same water as a
+  carrot, more coins, slower. Part of the designer's hand-off. Why ship it now: the T3 fork test
+  (which passed) was run with these peas, so the tutorial without them would ship an untested mix;
+  it's a raise, so no D27 nerf. Honest limit: it doesn't make carrot vs peas a choice (T4); that
+  waits for the crop-mix stage (refill rate). Rejected: holding peas back until T4 (ships a fork
+  nobody measured).
+- **D64: plots 3 and 4 open when the tutorial ends; plot 2 stays open (PM decision, KC can override,
+  2026-12-10; flow item from the sim).** A player who buys plots 2–4 (100 🪙) before the pumpkin
+  spends the water the pumpkin needs and waits 30–45 min to plant it; one who plants whatever fits
+  meanwhile never finishes the tutorial on day 1 (5-min checker, sim T1/T2). That stall lands on
+  the tutorial's last lesson, and a signpost can't stop it: the trap is planting the water you
+  hold, which is what the game teaches. Plot 2 (10 🪙) keeps lesson 1's "spend coins on more garden".
+  Plots 3–4 show as visible but closed, with their own gate (artist specs the look). The screen also
+  points at the pumpkin as the goal (rails 1B's "next" seed already does). Rejected: a signpost only
+  (designer's note; doesn't protect the player who plants what fits); accepting the stall (30–45 min
+  at the worst moment, and never finishing for some); a bigger tank (it needs 48, which breaks D9).
+  Quick check for the simulator (not blocking): T1 plots-first and `TUT_GREEDY=1` with plot 2 only.
+- **D65: the hive is shown coming before it opens, and the first bloom never sells in one tap (PM
+  decision, KC can override, 2026-12-10; flow item from the sim).** The hive appears only 20 s after
+  the gift is planted, so a player who replants first has spent its coins (the regular player on
+  KC's ladder gets the hive at 6:10 and loses 37% of day 1, sim T3). Hive first vs plots first stays
+  a real choice (within 4%), so the screen informs; it doesn't tell you to save:
+  - The gardener's gift line names the bees and the hive.
+  - The Hive's lock line names its new gate (`Opens when your first [🌻 sunflower] blooms.`) and,
+    once the tutorial ends, the locked Hive shows what it will cost (90 🪙 · 10 min), so "my pumpkin
+    coins buy this" is a comparison you can see.
+  - Until the Hive is built, tapping a ready flower opens its details (Sell, plus a line that it can
+    wait in bloom for the bees) instead of selling at once. A ready flower already waits forever.
+  - At the bloom, a bee rests on the sunflower until the Hive is built.
+  Rejected: telling the player to save their coins (a forced pick dressed as advice; hive first is
+  not always best); a hive price discount or earlier unlock (numbers the sim says change nothing).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -777,7 +871,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Tuning note: the radish should earn the fewest coins per water, so fast ≠ best.
     Revised 2026-12-11: start with 1 🪙 instead of the seed, see D35.
 13. **Master gardener's personal name** (shared title with the prestige rank is fine, D13).
-14. **What opens after the straight path** (well upgrades? something else?), the first-hour design.
+14. ~~**What opens after the straight path**~~ → decided, see D62 (the gift sunflower, then the hive on its bloom; the other starting seeds by price). Originally: **What opens after the straight path** (well upgrades? something else?), the first-hour design.
 15. **First-session numbers** (first tuning pass 2026-12-08, see `src/game/content.ts` and
     `npm run sim`; KC set grow times radish 10s, sunflower 20s, carrot 45s, strawberry 60s, one 5m
     crop, placeholder pumpkin). Seeds the well can't hold can't be bought (shop shows "Needs a
@@ -1031,3 +1125,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     seed you haven't reached is a greyed teaser with none (rails 1B, D39). Both mean "save for
     this". PM lean: same dashed look and coin line; the teaser keeps only its greyed sprite, and
     opens its seed card when tapped, as #34 proposes for ghosts. Decide with #34, not separately.
+42. **More thematic tutorial crops? (KC, 2026-12-10), game designer, then KC.** KC: radish,
+    carrot and pumpkin "are fine but if theres something more thematic that would be ideal". Each
+    crop must still teach its lesson (now; longer but worth more; walk away). Doesn't block the
+    tutorial build (D62): the crops are data, so a swap is names, emoji and numbers in
+    `content.ts`. Identity first, names last.
+    **Designer (2026-12-10):** recommends A, keep radish, carrot, pumpkin, and carry the theme in
+    the gift line (pumpkin flowers need bees); B (lettuce takes the radish's row) only if 🫜 shows
+    as a box on KC's phone or an older Android; C, the Three Sisters, set aside (45-second corn,
+    and the name needs care and credit). PM agrees with A. For KC: A, or B after the emoji check.
+    [Proposal](proposals/2026-12-09-first-session-choices.md#which-three-crops-2026-12-10).
+43. **Tutorial placeholders (2026-12-10).** The gift's water `[PLACEHOLDER: 1 💧, sim-tested]`
+    (D62); the gardener's gift line `[PLACEHOLDER: copy, PM and artist; see the brief]`; the
+    gardener's look and emoji `[PLACEHOLDER: no master gardener exists in the build yet; distinct
+    from 👷; the researcher may lean master gardener too, #35]`; plots 3–4 held (D64), pending the
+    simulator's quick check. KC judges them in play.

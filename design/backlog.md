@@ -3,6 +3,11 @@
 Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, what KC needs to feel next), **Next session**, **Stretch**, **Rejected** (with the reason). Started 2026-12-10; earlier work is tracked in the "Pick up here" section of [open-questions.md](open-questions.md). KC feedback numbers (#40 on) point to [the KC feedback log](ui/2026-12-09-kc-feedback-l3.md).
 
 ## Now
+- **The three-crop tutorial** (KC, 2026-12-10; [D61](open-questions.md)–[D65](open-questions.md)). Small to medium. [Brief](briefs/2026-12-10-tutorial.md) · [Proposal](proposals/2026-12-09-first-session-choices.md)
+  - 1. Artist: spec the gardener's moment, the gift landing, the bloom bee, the first-bloom tap, the Hive coming (lock line + price), held plots 3–4. Can start now.
+  - 2. Developer, after the artist's spec and the work in progress: radish → carrot → pumpkin only; other starting seeds and plots 3–4 held until the first pumpkin; lettuce out; gift 🌻 + 1 💧; the Hive opens on the first bloom; peas 2 min · 3 💧 · 28 🪙 · seed 7; new save version. Then artist spot-check, PM sign-off, tester.
+  - Simulator, quick, not blocking: T1 plots-first and `TUT_GREEDY=1` with plot 2 only ([D64](open-questions.md)).
+  - Check 🫜 on KC's phone (decides tutorial crops A or B, [#42](open-questions.md)); not blocking.
 - Play test 1 build: line seeds (step 6), the undo toast, toast placement B: built. Next: the test-1 fixes below, then a tester pass. [Plan](plans/2026-12-09-bplus-playable-test.md)
 - ~~#41 Clear-plot build tile: the timer has no gap under the bar (grid rows bug). Developer.~~ Built 2026-12-11.
 - ~~#43 Empty plot tag "Plant 🥕" → "Plant" (ghost shows the plant; add an aria-label with its name). Developer.~~ Built 2026-12-11.
@@ -48,6 +53,7 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 ## Next session
 - #44 Builder chip with an emoji builder, asleep when idle, bouncing while working (KC, 2026-12-11). UI designer specs, developer builds. [Doc](ui/2026-12-11-builder-visibility.md)
 - Crop-mix pacing review (D27), the later stages (the first hour, #49, is in Now): does every crop family stay a live choice, and is sunflower now the solved pick over lavender? Simulator, after play test 1. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md)
+- T4: crops as jobs after the tutorial (here now / back soon / time away). First test: Well L0 refill ×1.25 / ×1.5 / ×2. Simulator, with the crop-mix stage, after KC has played the tutorial. [Brief](briefs/2026-12-10-crop-mix-pacing-review.md) · [Proposal](proposals/2026-12-09-first-session-choices.md)
 - #29 Hash URL per place (routing b). Developer. [Plan](plans/2026-12-09-routing.md)
 - #46 Clearing a plot always opens its details first. Developer. [D37](open-questions.md)
 - #50 + #51 Almanac lock line drops ": every chapter costs honey"; "beehive" becomes a link; UI designer audits all copy for place/level names that should link. UI designer, developer.
@@ -69,6 +75,8 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 - #99 One look for a coin-short seed (research-opened "short" vs the "next" teaser); decide with #63. Artist, game designer. [#41](open-questions.md)
 
 ## Stretch
+- "Tell me when it's ready" (opt-in) during the tutorial pumpkin's 5 minutes, the designer's idea. Needs web push. [Proposal](proposals/2026-12-09-first-session-choices.md)
+- Lettuce back with a job of its own (a D29 seed-track Relative or later stage). [D61](open-questions.md)
 - Speaking plants option B: they speak in the garden (bubble over the tile, fade timer, one-speaker queue). KC loves it; back when KC has played A and voices go unheard behind a tap, starting with one greeting per visit. [D51](open-questions.md) · [UI](ui/2026-12-11-speaking-plants.md)
 - The 17 nice-to-have voice lines (gift almost ripe, seed promise, rotation lines, later personalities). After KC hears the essential 13. [Script](proposals/2026-12-11-friends-words.md)
 - #60 Dig up a fruit plant: findable without adding a tap to the pick. KC found today's path, so low priority; UI designer only if the PM still thinks it's worth it. [D38](open-questions.md)
