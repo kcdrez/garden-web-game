@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { PLANTS } from './content';
 import { plotStatus } from './growth';
 import { buyAndPlant, plant, plantShortfall, plotSeedComesBack, removePlant } from './plots';
-import { placePot, plantHerb } from './pots';
+import { setDownPot } from './loosePots';
+import { plantHerb } from './pots';
 import { newGame, type GameState } from './state';
 import { P, T0, herbal, ok, rich, tooBig, withSeed } from './testing';
 import { waterAt } from './well';
@@ -68,7 +69,7 @@ describe('does digging up give the seed back?', () => {
   it("counts basil's help: a boosted crop that's ready gives nothing back", () => {
     // Corner 6 touches the starting plot; the basil is full from T0 + its grow time.
     const basilFull = T0 + PLANTS.basil.growMs;
-    const s = ok(plantHerb(ok(placePot(herbal(), 6, T0)), 6, 'basil', T0));
+    const s = ok(plantHerb(ok(setDownPot(herbal(), 6, T0)), 6, 'basil', T0));
     const id = 'carrot';
     const planted = ok(buyAndPlant(s, P, id, basilFull));
     // Past its boosted time but before its normal time: ready only because of the basil.

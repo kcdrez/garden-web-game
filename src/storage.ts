@@ -1,4 +1,5 @@
 import type { BPlusPace } from './game/content';
+import { migrateSave } from './game/migrate';
 import { normalizePace } from './game/pace';
 import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
@@ -14,8 +15,8 @@ export function loadGame(now: number): GameState {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const state = JSON.parse(raw) as GameState;
-      if (state.version === 20) return state; // older saves start fresh (KC, 2026-12-09 and 12-10: no migration)
+      const state = migrateSave(JSON.parse(raw));
+      if (state) return state; // saves before v20 start fresh
     }
   } catch {
     // corrupt save: start fresh

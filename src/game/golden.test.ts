@@ -3,7 +3,7 @@
 // step; a refactor that moves code must leave it byte for byte the same.
 
 import { describe, expect, it } from 'vitest';
-import { BPLUS_PACE, HIVE, PLANTS, PLOT_UNLOCKS, RESEARCH, WELL_LEVELS } from './content';
+import { BPLUS_PACE, HIVE, PLANTS, PLOT_UNLOCKS, POT, RESEARCH, WELL_LEVELS } from './content';
 import { newGame, type GameState, type Result } from './state';
 import { collectGift, friendStage, letItStay } from './friends';
 import { collectMotherGift, graduate, motherGiftStatus } from './mothers';
@@ -17,7 +17,9 @@ import { plotBuildStatus, unlockPlot } from './plotUnlocks';
 import { buyAndPlant, removePlant, tileStatus } from './plots';
 import { harvest } from './harvest';
 import { giveDrink } from './fruitDrink';
-import { pickHerb, placePot, plantHerb, removeHerb } from './pots';
+import { pickHerb, plantHerb, removeHerb } from './pots';
+import { pickUpPot, setDownPot } from './loosePots';
+import { buildPot, potBuildStatus } from './potBuilds';
 import { fillPetal } from './petals';
 import { giftStatus } from './gifts';
 import { settle } from './settle';
@@ -37,6 +39,7 @@ function reads(s: GameState, now: number) {
     hive: hiveStatus(s, now),
     research: researchStatus(s, now),
     plotBuild: plotBuildStatus(s, now),
+    potBuild: potBuildStatus(s, now),
     tiles: s.plots.map((_, i) => tileStatus(s, i, now)),
     stuck: isStuck(s, now),
     wellMothers: wellMothers(s, now),
@@ -88,7 +91,7 @@ function play() {
   step('research herbs1', startResearch(s, 'herbs1', now));
   wait(RESEARCH.herbs1.durationMs);
   step('buy and return a seed', sellSeed(ok(buySeed(s, 'lavender', now)), 'lavender', now));
-  step('place pot', placePot(s, 6, now));
+  step('set down the Herbs 1 pot', setDownPot(s, 6, now));
   step('plant basil', plantHerb(s, 6, 'basil', now));
   step('plant carrot by basil', buyAndPlant(s, P, 'carrot', now, rng()));
   wait(PLANTS.basil.growMs);
@@ -122,6 +125,10 @@ function play() {
   step('wake her', wakeMother(s, 0, now));
   wait(3 * HOUR);
   step('final settle', settle(s, now));
+  step('build a pot', buildPot(s, 7, now));
+  step('pick up the first pot', pickUpPot(s, 6, now));
+  wait(POT.buildMs[0]);
+  step('pot built', settle(s, now));
   return log;
 }
 

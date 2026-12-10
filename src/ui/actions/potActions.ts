@@ -1,17 +1,18 @@
-import { PLANTS, POT } from '../../game/content';
+import { PLANTS } from '../../game/content';
 import { seedComesBack } from '../../game/growth';
-import { cornerHasOpenPlot, pickHerb, placePot, plantHerb, removeHerb } from '../../game/pots';
+import { pickUpPot, setDownPot } from '../../game/loosePots';
+import { cornerHasOpenPlot, pickHerb, plantHerb, removeHerb } from '../../game/pots';
 import { gameNow } from '../../clock';
 import { dugUpMessage, harvestMessage } from './messages';
-import { coinsShortCallout, potNeedsPlotCallout } from './nudges';
+import { noLoosePotCallout, potNeedsPlotCallout } from './nudges';
 import type { ActionContext, PotActions } from './types';
 
 export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): PotActions {
   return {
     placePot: (corner, at) => {
       if (!cornerHasOpenPlot(game, corner)) return nudge(at, potNeedsPlotCallout);
-      if (game.coins < POT.cost) return nudge(at, coinsShortCallout(POT.cost - game.coins, `A pot costs ${POT.cost} 🪙`), 'coins');
-      if (apply((g, t) => placePot(g, corner, t), 'Placed a pot.')) patchUi({ selectedPot: corner });
+      if (game.loosePots < 1) return nudge(at, noLoosePotCallout);
+      if (apply((g, t) => setDownPot(g, corner, t), 'Set down a pot.', { at: 'pot', index: corner })) patchUi({ selectedPot: corner });
     },
     tapPot: (corner) => {
       const pot = game.pots[corner];
@@ -32,6 +33,11 @@ export function potActions({ game, ui, apply, patchUi, nudge }: ActionContext): 
       if (corner === null || !herb) return;
       const name = PLANTS[herb.plant].name;
       apply((g, t) => removeHerb(g, corner, t), dugUpMessage(name, seedComesBack(herb, gameNow())), { at: 'pot', index: corner });
+    },
+    pickUpPot: () => {
+      const corner = ui.selectedPot;
+      if (corner === null) return;
+      if (apply((g, t) => pickUpPot(g, corner, t), 'The pot waits by the bed.', { at: 'pot', index: corner })) patchUi({ selectedPot: null });
     },
     closePot: () => patchUi({ selectedPot: null }),
   };

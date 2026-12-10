@@ -1,10 +1,11 @@
 // The seed card (seed-card clarity, option B; KC 2026-12-10): a "Plant" line with what you put in,
 // each cost with a minus, and a "Get" line with what comes back and when. An herb adds "Helps".
 
-import { PERSONALITIES, POT, type PersonalityId, type PlantDef } from '../../game/content';
+import { PERSONALITIES, type PersonalityId, type PlantDef } from '../../game/content';
 import { isFlower } from '../../game/hive';
 import { lineGrowMs, lineSellPrice } from '../../game/lineBonus';
 import type { PlantShortfall } from '../../game/plots';
+import { nextPot } from '../../game/potBuilds';
 import { seedNeeds } from '../../game/seedNeeds';
 import type { GameState } from '../../game/state';
 import { tankBatch, waterAt } from '../../game/well';
@@ -116,12 +117,13 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const seed = line ? lineSeedPart(def, line.name) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
   const herb = def.kind === 'herb';
-  const potCost: Sticker | undefined = herb ? { kind: 'cost', icon: '🪴', text: `${MINUS}${POT.cost} 🪙` } : undefined;
+  const potPrice = nextPot(s).cost;
+  const potCost: Sticker | undefined = herb ? { kind: 'cost', icon: '🪴', text: `${MINUS}${potPrice} 🪙` } : undefined;
   const get = getPart(def, line?.personality);
   const again = againPart(def);
   const helps = herb ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);
-  const plantWords = `${seed.words} and ${water.words}` + (herb ? `, plus a pot that costs ${plural(POT.cost, 'coin')}` : '');
+  const plantWords = `${seed.words} and ${water.words}` + (herb ? `, plus a pot that costs ${plural(potPrice, 'coin')}` : '');
   const title = line ? lineSeedTitle(def, line.name) : def.name;
   const sentence = `${title}. Plant: ${plantWords}. ${get.words}` + (again?.words ?? '') + (helps ? ` Helps: ${helps.text}.` : '') + needs.words;
   const plant = { stickers: [seed.sticker, water.sticker], potCost };

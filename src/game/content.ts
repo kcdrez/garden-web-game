@@ -390,10 +390,18 @@ export const BATCH_LEVELS: ResearchId[] = ['water1', 'water3', 'water5'];
 /** Names the player types (their garden, their friends). [PLACEHOLDER: 24 characters] */
 export const NAMES = { maxLength: 24 };
 
-/** Herb pots sit on plot corners (KC, 2026-12-08): research opens them, coins place one. */
+/**
+ * Herb pots (D52, KC 2026-12-09): the builder makes them, you set them down on plot corners.
+ * Pot 1 is a gift with 🌿 Herbs 1 (already built, loose); every pot after is a 👷 job. The ladder
+ * counts the pots you own (placed or loose); the last step repeats.
+ */
 export const POT = {
-  /** [PLACEHOLDER] Coins to place a pot. */
-  cost: 50,
+  /** The research that gives the first pot. */
+  giftWith: 'herbs1' as ResearchId,
+  /** Pot 2, 3, 4 and on: the builder's time. */
+  buildMs: [5 * MINUTE, 15 * MINUTE, 30 * MINUTE],
+  /** Pot 2, 3, 4, 5, 6 and on: coins. [PLACEHOLDER: the cap at 1,200, the plot ladder's 12 h price] */
+  costs: [150, 300, 500, 800, 1200],
 };
 
 export const START = {

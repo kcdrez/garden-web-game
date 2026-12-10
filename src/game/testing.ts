@@ -34,9 +34,10 @@ export const withSeed = (s: GameState, id: PlantId = 'radish'): GameState => ({ 
 /** A plant too big for the starting well, if the current numbers have one (capacity gate tests). */
 export const tooBig: PlantDef | undefined = Object.values(PLANTS).find((p) => p.waterCost > WELL_LEVELS[0].capacity);
 
-/** Rich, with water, plots 0, 1 and 4 owned and Herb lore done: corner 6 can take a basil pot. */
+/** Rich, with water, plots 0, 1 and 4 owned and Herb lore done (its gift pot waiting): corner 6 can take a basil pot. */
 export const herbal = (): GameState => ({
   ...rich(newGame(T0)),
+  loosePots: 1,
   water: { amount: 150, updatedAt: T0 },
   owned: newGame(T0).owned.map((o, i) => o || [0, 1, 4].includes(i)),
   research: { done: ['bees1', 'bees2', 'soil2', 'herbs1'], current: null },

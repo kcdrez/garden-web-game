@@ -53,10 +53,13 @@ export interface GardenActions {
 }
 
 export interface PotActions {
+  /** Set a loose pot down on this ＋ corner (D52); with none waiting or no open plot beside it, `at` says why. */
   placePot(corner: number, at: Element): void;
   tapPot(corner: number): void;
   pickHerb(use: 'sell' | 'notes'): void;
   removeHerb(): void;
+  /** Pick the selected pot up: it waits by the bed (an herb in it is dug up first). */
+  pickUpPot(): void;
   closePot(): void;
 }
 

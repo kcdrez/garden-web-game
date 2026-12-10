@@ -37,3 +37,6 @@ export const researchCallout = (id: ResearchId, onGo: () => void): CalloutInfo =
 
 /** A corner whose plots are all locked can't take a pot (KC #38). */
 export const potNeedsPlotCallout: CalloutInfo = { title: 'No open plot beside it', sub: 'A pot helps the plots around it: open one first' };
+
+/** A ＋ corner tapped with no loose pot (D52). [PLACEHOLDER: until the ＋ corner's build details are specced] */
+export const noLoosePotCallout: CalloutInfo = { title: 'No pot waiting', sub: 'Pick one up from the bed, or have the 👷 builder make one' };

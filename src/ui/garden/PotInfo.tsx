@@ -13,7 +13,8 @@ export function PotInfo({ s, now, ui, actions }: ViewProps) {
   const pot = s.pots[ui.selectedPot];
   if (!pot) return null;
   const close = <button data-action="close-pot" title="Close" onClick={actions.closePot}>✕</button>;
-  if (!pot.herb) return <p className="pot-info">Empty pot · choose an herb seed, then tap the pot to plant it. {close}</p>;
+  const pickUp = <button data-action="pick-up-pot" onClick={actions.pickUpPot}>Pick up</button>;
+  if (!pot.herb) return <p className="pot-info">Empty pot · choose an herb seed, then tap the pot to plant it. {pickUp} {close}</p>;
   const def = PLANTS[pot.herb.plant];
   const full = plotStatus(pot.herb, now).kind === 'ready';
   const helping = cornerTiles(ui.selectedPot).filter((t) => s.owned[t]).length;
@@ -25,7 +26,7 @@ export function PotInfo({ s, now, ui, actions }: ViewProps) {
       {full && notesOpen(s) && (
         <button data-action="pick-herb" data-use="notes" onClick={() => actions.pickHerb('notes')}>+{notesValue(def.id)} 📖</button>
       )}
-      <button data-action="remove-herb" onClick={actions.removeHerb}>Dig up</button> {close}
+      <button data-action="remove-herb" onClick={actions.removeHerb}>Dig up</button> {pickUp} {close}
     </p>
   );
 }

@@ -7,7 +7,8 @@ import { waterAt } from './well';
 import { hiveMsFor } from './hive';
 import { buyAndPlant, tileStatus } from './plots';
 import { harvest } from './harvest';
-import { pickHerb, placePot, plantHerb } from './pots';
+import { setDownPot } from './loosePots';
+import { pickHerb, plantHerb } from './pots';
 import { settle } from './settle';
 
 describe('herb help', () => {
@@ -18,11 +19,11 @@ describe('herb help', () => {
   const crop = PLANT_IDS.map((id) => PLANTS[id]).find((d) => d.kind === 'veggie' && d.unlock === 'start' && d.growMs >= 20 * 60_000 && d.growMs <= 60 * 60_000)!;
   const withHerb = (herb: 'chives' | 'mint') => {
     const base = { ...herbal(), research: { done: ['bees1', 'bees2', 'soil2', 'herbs1', 'herbs2', 'herbs3'] as GameState['research']['done'], current: null } };
-    return ok(plantHerb(ok(placePot(base, C, T0)), C, herb, T0));
+    return ok(plantHerb(ok(setDownPot(base, C, T0)), C, herb, T0));
   };
 
   it('speeds up the plots it touches once fully grown, and not before', () => {
-    const s = ok(plantHerb(ok(placePot(herbal(), C, T0)), C, 'basil', T0));
+    const s = ok(plantHerb(ok(setDownPot(herbal(), C, T0)), C, 'basil', T0));
     const full = T0 + B.growMs;
     // Planted next to a growing basil: normal speed until the basil is full, then faster.
     const early = ok(buyAndPlant(s, 0, crop.id, T0));
@@ -40,7 +41,7 @@ describe('herb help', () => {
   });
 
   it('picking pays a little and pauses the help until it grows back (help so far is kept)', () => {
-    const s = ok(plantHerb(ok(placePot(herbal(), C, T0)), C, 'basil', T0));
+    const s = ok(plantHerb(ok(setDownPot(herbal(), C, T0)), C, 'basil', T0));
     const full = T0 + B.growMs;
     const planted = ok(buyAndPlant(s, P, crop.id, full));
     const x = Math.round(crop.growMs / 6); // grows 1.5 × x by the time we pick

@@ -1,4 +1,4 @@
-// Settling: apply every timer that has finished as of `now` (plot and hive builds, research, the
+// Settling: apply every timer that has finished as of `now` (plot, hive and pot builds, research, the
 // hive's honey, the well upgrade), in order, keep the mothers' gift pauses in step, and remember
 // the seeds now in reach.
 //
@@ -7,8 +7,10 @@
 // only inside functions: never call another rules module's function at module top level.
 
 import { finishHiveBuild, runHive } from './hive';
+import { givePotGift } from './loosePots';
 import { syncMothers } from './mothers';
 import { finishPlotBuild } from './plotUnlocks';
+import { finishPotBuild } from './potBuilds';
 import { finishResearch, researchDoneAt } from './research';
 import { revealSeeds } from './seedReveal';
 import type { GameState } from './state';
@@ -22,14 +24,15 @@ function settleResearch(state: GameState, now: number): GameState {
   const doneAt = researchDoneAt(state);
   if (doneAt === null || now < doneAt) return state;
   let s = runHive(state, doneAt);
-  s = finishResearch(startBatchesFor(s, s.research.current!.id, doneAt));
+  const learned = s.research.current!.id;
+  s = givePotGift(finishResearch(startBatchesFor(s, learned, doneAt)), learned);
   // A bigger flow opens seats: napping mothers wake (and their gifts resume) from that moment.
   return syncMothers(s, doneAt);
 }
 
 /** Apply every timer that has finished by `now`. Returns the same object if nothing changed. */
 export function settle(state: GameState, now: number): GameState {
-  let s = finishHiveBuild(finishPlotBuild(state, now), now);
+  let s = finishPotBuild(finishHiveBuild(finishPlotBuild(state, now), now), now);
   s = runHive(settleResearch(s, now), now);
   s = finishWellUpgrade(s, now);
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers

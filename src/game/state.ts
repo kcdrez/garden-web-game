@@ -10,12 +10,13 @@ import type { HiveState } from './hive';
 import type { Mother } from './mothers';
 import type { Watering } from './petals';
 import type { PlotBuild } from './plotUnlocks';
+import type { PotBuild } from './potBuilds';
 import type { Pot } from './pots';
 import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 20;
+  version: 21;
   /** The player's name for their garden (the header; neighbors later). */
   gardenName: string;
   coins: number;
@@ -37,6 +38,10 @@ export interface GameState {
   owned: boolean[];
   /** One entry per plot corner (see `cornerTiles`): a pot, or null for none. */
   pots: (Pot | null)[];
+  /** Pots you own that wait by the bed, not on a corner (D52). They hold nothing. */
+  loosePots: number;
+  /** The pot the builder is making at a corner, or null. */
+  potBuild: PotBuild | null;
   /** Seeds you've met (they show in the seed tray; see seedReveal.ts), in the order they appeared. */
   seedsSeen: PlantId[];
   /** Harvest choices the player has been shown (others get a "new" mark; see harvestChoices.ts). */
@@ -57,7 +62,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 20,
+    version: 21,
     gardenName: GARDEN.defaultName,
     coins: START.coins,
     honey: 0,
@@ -72,6 +77,8 @@ export function newGame(now: number): GameState {
     plots: Array.from({ length: GARDEN.size }, () => null),
     owned: Array.from({ length: GARDEN.size }, (_, i) => i === GARDEN.startPlot),
     pots: Array.from({ length: CORNERS }, () => null),
+    loosePots: 0,
+    potBuild: null,
     seedsSeen: [],
     choicesSeen: ['sell'],
   };

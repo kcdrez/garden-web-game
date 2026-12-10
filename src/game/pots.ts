@@ -1,12 +1,13 @@
-// Herb pots on plot corners (KC, 2026-12-08): place a pot, plant, pick and dig up its herb.
+// Herbs in pots on plot corners (KC, 2026-12-08): plant, pick and dig up an herb. Making pots is
+// potBuilds.ts; setting them down and picking them up is loosePots.ts.
 // A pot change first banks the basil help its plots got so far. Pure rules: `now` comes in as an argument.
 
-import { PLANTS, POT, researchName, type PlantId } from './content';
-import { CORNERS, cornerTiles } from './corners';
+import { PLANTS, type PlantId } from './content';
+import { cornerTiles } from './corners';
 import { growthAt, plotStatus, seedComesBack, type Plot } from './growth';
 import { harvestValue, notesValue } from './harvest';
 import { plotBoost } from './herbs';
-import { hasResearched, notesOpen, NOTES_LOCKED } from './research';
+import { notesOpen, NOTES_LOCKED } from './research';
 import { buySeed } from './seeds';
 import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor } from './well';
@@ -31,18 +32,6 @@ function bankBoosts(s: GameState, corner: number, now: number): GameState {
 
 /** A pot needs an open (owned) plot beside it to help: one whose plots are all locked can't take one (KC #38). */
 export const cornerHasOpenPlot = (s: GameState, corner: number) => cornerTiles(corner).some((tile) => s.owned[tile]);
-
-export function placePot(state: GameState, corner: number, now: number): Result {
-  const s = settle(state, now);
-  if (!hasResearched(s, 'herbs1')) return { ok: false, error: `Study ${researchName('herbs1')} first.` };
-  if (corner < 0 || corner >= CORNERS) return { ok: false, error: 'No such corner.' };
-  if (s.pots[corner]) return { ok: false, error: 'There is already a pot there.' };
-  if (!cornerHasOpenPlot(s, corner)) return { ok: false, error: 'A pot needs an open plot beside it.' };
-  if (s.coins < POT.cost) return { ok: false, error: 'Not enough coins.' };
-  const pots = s.pots.slice();
-  pots[corner] = { herb: null };
-  return { ok: true, state: { ...s, coins: s.coins - POT.cost, pots } };
-}
 
 /** Plant an herb in a pot: uses a seed you own, or buys one (like the seed bar on plots). */
 export function plantHerb(state: GameState, corner: number, plantId: PlantId, now: number): Result {
