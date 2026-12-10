@@ -5,7 +5,7 @@
 // - Plants are listed in unlock order. Faster plants earn fewer coins per water, so fast ≠ best.
 // - Water is the main limiter: the first session drains one big tank (slow refill).
 // - Early seeds are gated by price; a seed you can't fit in the well can't be bought (later tiers).
-// - Plot unlocks are the quick early builds (OGame-style 5s, 20s, ...). Well upgrades keep your
+// - Plot unlocks are the quick early builds (10s, 1m, 3m, ...; D99). Well upgrades keep your
 //   water and refill progress; they matter between sessions.
 
 const SECOND = 1_000;
@@ -252,14 +252,14 @@ export interface PlotUnlock {
   buildMs: number;
 }
 
-/** Each extra plot, in unlock order. */
+/** Each extra plot, in unlock order: plots 2–12, one ladder (D99, the designer's numbers; sim #56). */
 export const PLOT_UNLOCKS: PlotUnlock[] = [
-  { cost: 10, buildMs: 5 * SECOND },
-  { cost: 30, buildMs: 20 * SECOND },
-  { cost: 60, buildMs: 45 * SECOND },
-  { cost: 40, buildMs: 10 * MINUTE },
-  { cost: 80, buildMs: 30 * MINUTE },
-  { cost: 150, buildMs: 1 * HOUR },
+  { cost: 10, buildMs: 10 * SECOND },
+  { cost: 25, buildMs: 1 * MINUTE },
+  { cost: 45, buildMs: 3 * MINUTE },
+  { cost: 70, buildMs: 10 * MINUTE },
+  { cost: 110, buildMs: 30 * MINUTE },
+  { cost: 180, buildMs: 1 * HOUR },
   { cost: 300, buildMs: 2 * HOUR },
   { cost: 500, buildMs: 4 * HOUR },
   { cost: 800, buildMs: 8 * HOUR },

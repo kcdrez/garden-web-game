@@ -15,7 +15,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 5000,
+          "buildMs": 10000,
           "cost": 10,
         },
       },
@@ -189,7 +189,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "index": 4,
         "kind": "building",
         "progress": 0,
-        "remainingMs": 5000,
+        "remainingMs": 10000,
       },
       "potBuild": {
         "kind": "idle",
@@ -360,8 +360,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -517,7 +517,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
     "step": "sell radish",
   },
   {
-    "now": 1015000,
+    "now": 1020000,
     "reads": {
       "hive": {
         "buildMs": 600000,
@@ -529,8 +529,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -663,7 +663,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 15,
         "capacity": 160,
-        "nextInMs": 885000,
+        "nextInMs": 880000,
       },
       "well": {
         "kind": "idle",
@@ -686,11 +686,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2969,"honey":0,"notes":0,"water":{"amount":15,"updatedAt":1015000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"pumpkin","plantedAt":1015000,"colour":{"hue":12,"saturation":78,"brightness":79}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2969,"honey":0,"notes":0,"water":{"amount":15,"updatedAt":1020000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"pumpkin","plantedAt":1020000,"colour":{"hue":12,"saturation":78,"brightness":79}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin"],"choicesSeen":["sell"]}",
     "step": "plant pumpkin",
   },
   {
-    "now": 1315000,
+    "now": 1320000,
     "reads": {
       "hive": {
         "buildMs": 600000,
@@ -702,8 +702,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -832,7 +832,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 16,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -855,11 +855,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3064,"honey":0,"notes":0,"water":{"amount":16,"updatedAt":1315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":["sunflower"],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3064,"honey":0,"notes":0,"water":{"amount":16,"updatedAt":1320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":["sunflower"],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin"],"choicesSeen":["sell"]}",
     "step": "sell pumpkin",
   },
   {
-    "now": 1315000,
+    "now": 1320000,
     "reads": {
       "hive": {
         "buildMs": 600000,
@@ -871,8 +871,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -1005,7 +1005,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 4,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -1028,11 +1028,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3030,"honey":0,"notes":0,"water":{"amount":4,"updatedAt":1315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":["sunflower"],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1315000},null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3030,"honey":0,"notes":0,"water":{"amount":4,"updatedAt":1320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":["sunflower"],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1320000},null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "plant strawberry",
   },
   {
-    "now": 1315000,
+    "now": 1320000,
     "reads": {
       "hive": {
         "buildMs": 600000,
@@ -1044,8 +1044,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -1182,7 +1182,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 3,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -1205,11 +1205,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3030,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1315000},{"plant":"sunflower","plantedAt":1315000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3030,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":false,"built":false,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1320000},{"plant":"sunflower","plantedAt":1320000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "plant the gift sunflower",
   },
   {
-    "now": 1335000,
+    "now": 1340000,
     "reads": {
       "hive": {
         "kind": "building",
@@ -1221,8 +1221,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -1356,7 +1356,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 3,
         "capacity": 160,
-        "nextInMs": 565000,
+        "nextInMs": 560000,
       },
       "well": {
         "kind": "idle",
@@ -1379,11 +1379,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2940,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":false,"buildStartedAt":1335000,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1315000},{"plant":"sunflower","plantedAt":1315000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2940,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":1320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":false,"buildStartedAt":1340000,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":1320000},{"plant":"sunflower","plantedAt":1320000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "build hive",
   },
   {
-    "now": 2215000,
+    "now": 2220000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -1396,8 +1396,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -1531,7 +1531,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 3,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -1554,11 +1554,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":2215000,"picks":1},{"plant":"sunflower","plantedAt":1315000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,{"plant":"strawberry","plantedAt":2220000,"picks":1},{"plant":"sunflower","plantedAt":1320000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "pick strawberry",
   },
   {
-    "now": 2215000,
+    "now": 2220000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -1571,8 +1571,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -1702,7 +1702,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 3,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -1725,11 +1725,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"sunflower","plantedAt":1315000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":1000000},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,{"plant":"sunflower","plantedAt":1320000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "dig up strawberry",
   },
   {
-    "now": 2215000,
+    "now": 2220000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -1744,8 +1744,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -1874,7 +1874,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 3,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -1897,11 +1897,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":["sunflower"],"since":2215000,"extra":[0]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":0,"notes":0,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":["sunflower"],"since":2220000,"extra":[0]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "sunflower to the bees",
   },
   {
-    "now": 9415000,
+    "now": 9420000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -1914,8 +1914,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -2044,7 +2044,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 43,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -2067,11 +2067,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":2,"notes":0,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":2,"notes":0,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "settle the hive",
   },
   {
-    "now": 9415000,
+    "now": 9420000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -2084,8 +2084,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -2214,7 +2214,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 43,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -2237,11 +2237,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":502,"notes":500,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":502,"notes":500,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":[],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "honey and notes for research",
   },
   {
-    "now": 9415000,
+    "now": 9420000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -2254,8 +2254,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -2388,7 +2388,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 43,
         "capacity": 160,
-        "nextInMs": 585000,
+        "nextInMs": 580000,
       },
       "well": {
         "kind": "idle",
@@ -2411,11 +2411,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":497,"notes":500,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":[],"current":{"id":"bees1","startedAt":9415000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":497,"notes":500,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":[],"current":{"id":"bees1","startedAt":9420000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry"],"choicesSeen":["sell"]}",
     "step": "research bees1",
   },
   {
-    "now": 9715000,
+    "now": 9720000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -2428,8 +2428,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -2562,7 +2562,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 43,
         "capacity": 160,
-        "nextInMs": 285000,
+        "nextInMs": 280000,
       },
       "well": {
         "kind": "idle",
@@ -2585,11 +2585,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":492,"notes":500,"water":{"amount":3,"updatedAt":2215000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1"],"current":{"id":"soil1","startedAt":9715000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2987,"honey":492,"notes":500,"water":{"amount":3,"updatedAt":2220000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1"],"current":{"id":"soil1","startedAt":9720000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender"],"choicesSeen":["sell"]}",
     "step": "research soil1",
   },
   {
-    "now": 13315000,
+    "now": 13320000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -2602,8 +2602,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -2736,7 +2736,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 62,
         "capacity": 160,
-        "nextInMs": 285000,
+        "nextInMs": 280000,
       },
       "well": {
         "kind": "idle",
@@ -2759,11 +2759,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":492,"notes":500,"water":{"amount":62,"updatedAt":13315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":13315000,"colour":{"hue":333,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":492,"notes":500,"water":{"amount":62,"updatedAt":13320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":1,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":13320000,"colour":{"hue":333,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
     "step": "plant radish for notes",
   },
   {
-    "now": 13325000,
+    "now": 13330000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -2776,8 +2776,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -2906,7 +2906,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 62,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -2929,11 +2929,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":492,"notes":501,"water":{"amount":62,"updatedAt":13315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":492,"notes":501,"water":{"amount":62,"updatedAt":13320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
     "step": "radish to notes",
   },
   {
-    "now": 13325000,
+    "now": 13330000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -2946,8 +2946,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -3080,7 +3080,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 62,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -3103,11 +3103,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":477,"notes":481,"water":{"amount":62,"updatedAt":13315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1"],"current":{"id":"soil2","startedAt":13325000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":477,"notes":481,"water":{"amount":62,"updatedAt":13320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1"],"current":{"id":"soil2","startedAt":13330000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
     "step": "research soil2",
   },
   {
-    "now": 15125000,
+    "now": 15130000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -3120,8 +3120,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -3254,7 +3254,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 72,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -3277,11 +3277,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":437,"notes":421,"water":{"amount":62,"updatedAt":13315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2"],"current":{"id":"herbs1","startedAt":15125000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":437,"notes":421,"water":{"amount":62,"updatedAt":13320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2"],"current":{"id":"herbs1","startedAt":15130000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn"],"choicesSeen":["sell"]}",
     "step": "research herbs1",
   },
   {
-    "now": 22325000,
+    "now": 22330000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -3294,8 +3294,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -3424,7 +3424,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 112,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -3447,11 +3447,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":437,"notes":421,"water":{"amount":62,"updatedAt":13315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":1,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":437,"notes":421,"water":{"amount":62,"updatedAt":13320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":1,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "buy and return a seed",
   },
   {
-    "now": 22325000,
+    "now": 22330000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -3464,8 +3464,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -3594,7 +3594,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 112,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -3617,11 +3617,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":437,"notes":421,"water":{"amount":62,"updatedAt":13315000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2986,"honey":437,"notes":421,"water":{"amount":62,"updatedAt":13320000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "set down the Herbs 1 pot",
   },
   {
-    "now": 22325000,
+    "now": 22330000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -3634,8 +3634,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -3764,7 +3764,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 102,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -3787,11 +3787,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2946,"honey":437,"notes":421,"water":{"amount":102,"updatedAt":22325000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22325000}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2946,"honey":437,"notes":421,"water":{"amount":102,"updatedAt":22330000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22330000}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "plant basil",
   },
   {
-    "now": 22325000,
+    "now": 22330000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -3804,8 +3804,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -3938,7 +3938,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 99,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -3961,11 +3961,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2941,"honey":437,"notes":421,"water":{"amount":99,"updatedAt":22325000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"carrot","plantedAt":22325000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22325000}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2941,"honey":437,"notes":421,"water":{"amount":99,"updatedAt":22330000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"carrot","plantedAt":22330000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22330000}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "plant carrot by basil",
   },
   {
-    "now": 25925000,
+    "now": 25930000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -3978,8 +3978,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -4108,7 +4108,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 119,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -4131,11 +4131,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2961,"honey":437,"notes":421,"water":{"amount":99,"updatedAt":22325000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22325000}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2961,"honey":437,"notes":421,"water":{"amount":99,"updatedAt":22330000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":22330000}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "sell carrot",
   },
   {
-    "now": 25925000,
+    "now": 25930000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -4148,8 +4148,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -4278,7 +4278,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 119,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -4301,11 +4301,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2961,"honey":437,"notes":424,"water":{"amount":99,"updatedAt":22325000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":25925000,"picks":1}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2961,"honey":437,"notes":424,"water":{"amount":99,"updatedAt":22330000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":25930000,"picks":1}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "pick basil",
   },
   {
-    "now": 25925000,
+    "now": 25930000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -4318,8 +4318,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -4452,7 +4452,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 118,
         "capacity": 160,
-        "nextInMs": 275000,
+        "nextInMs": 270000,
       },
       "well": {
         "kind": "idle",
@@ -4475,11 +4475,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2960,"honey":437,"notes":424,"water":{"amount":118,"updatedAt":25925000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":25925000,"colour":{"hue":333,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":25925000,"picks":1}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2960,"honey":437,"notes":424,"water":{"amount":118,"updatedAt":25930000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":25930000,"colour":{"hue":333,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":{"plant":"basil","plantedAt":25930000,"picks":1}},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "plant radish by basil",
   },
   {
-    "now": 25985000,
+    "now": 25990000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -4492,8 +4492,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -4623,7 +4623,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 118,
         "capacity": 160,
-        "nextInMs": 215000,
+        "nextInMs": 210000,
       },
       "well": {
         "kind": "idle",
@@ -4646,11 +4646,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2960,"honey":437,"notes":424,"water":{"amount":118,"updatedAt":25925000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":25925000,"colour":{"hue":333,"saturation":78,"brightness":55},"boostMs":0,"boostAt":25985000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2960,"honey":437,"notes":424,"water":{"amount":118,"updatedAt":25930000},"well":{"level":0,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":25930000,"colour":{"hue":333,"saturation":78,"brightness":55},"boostMs":0,"boostAt":25990000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "dig up basil",
   },
   {
-    "now": 25985000,
+    "now": 25990000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -4663,8 +4663,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -4794,7 +4794,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 118,
         "capacity": 160,
-        "nextInMs": 215000,
+        "nextInMs": 210000,
       },
       "well": {
         "kind": "upgrading",
@@ -4814,11 +4814,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2900,"honey":437,"notes":424,"water":{"amount":118,"updatedAt":25925000},"well":{"level":0,"upgradeStartedAt":25985000,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":25925000,"colour":{"hue":333,"saturation":78,"brightness":55},"boostMs":0,"boostAt":25985000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2900,"honey":437,"notes":424,"water":{"amount":118,"updatedAt":25930000},"well":{"level":0,"upgradeStartedAt":25990000,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":2,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":null},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":25930000,"colour":{"hue":333,"saturation":78,"brightness":55},"boostMs":0,"boostAt":25990000},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "upgrade well",
   },
   {
-    "now": 25985000,
+    "now": 25990000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -4831,8 +4831,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -4965,7 +4965,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 118,
         "capacity": 160,
-        "nextInMs": 215000,
+        "nextInMs": 210000,
       },
       "well": {
         "kind": "upgrading",
@@ -4985,11 +4985,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2904,"honey":432,"notes":424,"water":{"amount":118,"updatedAt":25925000},"well":{"level":0,"upgradeStartedAt":25985000,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25985000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2904,"honey":432,"notes":424,"water":{"amount":118,"updatedAt":25930000},"well":{"level":0,"upgradeStartedAt":25990000,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25990000}},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "sell radish, research water1",
   },
   {
-    "now": 26105000,
+    "now": 26110000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -5002,8 +5002,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -5140,7 +5140,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 117,
         "capacity": 200,
-        "nextInMs": 95000,
+        "nextInMs": 90000,
       },
       "well": {
         "kind": "idle",
@@ -5163,11 +5163,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":432,"notes":424,"water":{"amount":117,"updatedAt":26105000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25985000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":26105000,"colour":{"hue":333,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":432,"notes":424,"water":{"amount":117,"updatedAt":26110000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25990000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":26110000,"colour":{"hue":333,"saturation":78,"brightness":55}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "plant radish to keep",
   },
   {
-    "now": 26115000,
+    "now": 26120000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -5180,8 +5180,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -5315,7 +5315,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 117,
         "capacity": 200,
-        "nextInMs": 85000,
+        "nextInMs": 80000,
       },
       "well": {
         "kind": "idle",
@@ -5338,11 +5338,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":432,"notes":424,"water":{"amount":117,"updatedAt":26105000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25985000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":26105000,"colour":{"hue":333,"saturation":78,"brightness":55},"friend":{"name":"Acorn","personality":"generous","since":26115000,"gift":{"startedAt":26115000,"ms":60000,"roll":0.35},"stages":{"grownMs":280000,"readyMs":840000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":432,"notes":424,"water":{"amount":117,"updatedAt":26110000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25990000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":26110000,"colour":{"hue":333,"saturation":78,"brightness":55},"friend":{"name":"Acorn","personality":"generous","since":26120000,"gift":{"startedAt":26120000,"ms":60000,"roll":0.35},"stages":{"grownMs":280000,"readyMs":840000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"]}",
     "step": "let it stay",
   },
   {
-    "now": 26175000,
+    "now": 26180000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -5355,8 +5355,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -5490,7 +5490,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 117,
         "capacity": 200,
-        "nextInMs": 25000,
+        "nextInMs": 20000,
       },
       "well": {
         "kind": "idle",
@@ -5513,11 +5513,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":448,"notes":424,"water":{"amount":117,"updatedAt":26105000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25985000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":26105000,"colour":{"hue":333,"saturation":78,"brightness":55},"friend":{"name":"Acorn","personality":"generous","since":26115000,"gift":{"startedAt":26175000,"ms":60000,"roll":0.1},"stages":{"grownMs":280000,"readyMs":840000},"said":{"line":"firstGift","at":26175000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open"}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":448,"notes":424,"water":{"amount":117,"updatedAt":26110000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":1000000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1"],"current":{"id":"water1","startedAt":25990000}},"plots":[null,null,null,null,null,{"plant":"radish","plantedAt":26110000,"colour":{"hue":333,"saturation":78,"brightness":55},"friend":{"name":"Acorn","personality":"generous","since":26120000,"gift":{"startedAt":26180000,"ms":60000,"roll":0.1},"stages":{"grownMs":280000,"readyMs":840000},"said":{"line":"firstGift","at":26180000}}},null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open"}",
     "step": "collect gift",
   },
   {
-    "now": 26185000,
+    "now": 26190000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -5530,8 +5530,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -5665,7 +5665,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "water": {
         "amount": 117,
         "capacity": 200,
-        "nextInMs": 15000,
+        "nextInMs": 10000,
       },
       "well": {
         "kind": "idle",
@@ -5692,7 +5692,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
     "step": "fill petal (care off)",
   },
   {
-    "now": 29785000,
+    "now": 29790000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -5705,8 +5705,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -5863,7 +5863,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
     "step": "gift before graduating",
   },
   {
-    "now": 29785000,
+    "now": 29790000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -5884,8 +5884,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -6037,11 +6037,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":29785000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":26175000,"ms":60000,"roll":0.1},"upkeep":1}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2903,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":29790000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":26180000,"ms":60000,"roll":0.1},"upkeep":1}]}",
     "step": "graduate",
   },
   {
-    "now": 29845000,
+    "now": 29850000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -6062,8 +6062,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -6215,11 +6215,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":29845000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":29845000,"ms":60000,"roll":0.1},"upkeep":1}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":29850000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":29850000,"ms":60000,"roll":0.1},"upkeep":1}]}",
     "step": "collect mother gift",
   },
   {
-    "now": 29845000,
+    "now": 29850000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -6240,8 +6240,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -6393,11 +6393,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":29845000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":29845000,"ms":60000,"roll":0.1},"upkeep":1,"resting":true,"pausedAt":29845000}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":29850000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":29850000,"ms":60000,"roll":0.1},"upkeep":1,"resting":true,"pausedAt":29850000}]}",
     "step": "rest her",
   },
   {
-    "now": 30445000,
+    "now": 30450000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -6418,8 +6418,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -6575,7 +6575,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
     "step": "wake needs a choice?",
   },
   {
-    "now": 30445000,
+    "now": 30450000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -6596,8 +6596,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -6749,11 +6749,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30445000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":30445000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30450000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":30450000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
     "step": "wake her",
   },
   {
-    "now": 41245000,
+    "now": 41250000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -6774,8 +6774,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -6927,11 +6927,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30445000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":30445000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":3133,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30450000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":30450000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
     "step": "final settle",
   },
   {
-    "now": 41245000,
+    "now": 41250000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -6952,8 +6952,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -7104,11 +7104,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2983,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30445000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":{"corner":7,"startedAt":41245000,"buildMs":300000},"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":30445000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2983,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30450000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":0,"potBuild":{"corner":7,"startedAt":41250000,"buildMs":300000},"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":30450000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
     "step": "build a pot",
   },
   {
-    "now": 41245000,
+    "now": 41250000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -7129,8 +7129,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -7281,11 +7281,11 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2983,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30445000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":1,"potBuild":{"corner":7,"startedAt":41245000,"buildMs":300000},"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":30445000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2983,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30450000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":1,"potBuild":{"corner":7,"startedAt":41250000,"buildMs":300000},"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":30450000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
     "step": "pick up the first pot",
   },
   {
-    "now": 41545000,
+    "now": 41550000,
     "reads": {
       "hive": {
         "capacity": 5,
@@ -7306,8 +7306,8 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
       "plotBuild": {
         "kind": "idle",
         "next": {
-          "buildMs": 20000,
-          "cost": 30,
+          "buildMs": 60000,
+          "cost": 25,
         },
       },
       "potBuild": {
@@ -7459,7 +7459,7 @@ exports[`golden play-through > matches the snapshot step by step 1`] = `
         "upkeepEach": 1,
       },
     },
-    "save": "{"version":22,"gardenName":"My Garden","coins":2983,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30445000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29585000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9415000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":1,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26115000,"graduatedAt":29785000,"gift":{"startedAt":30445000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
+    "save": "{"version":22,"gardenName":"My Garden","coins":2983,"honey":448,"notes":424,"water":{"amount":137,"updatedAt":30450000},"well":{"level":1,"upgradeStartedAt":null,"batchesFrom":29590000},"plotBuild":null,"seeds":{"radish":0,"lettuce":0,"sunflower":0,"carrot":0,"peas":0,"clover":0,"lavender":0,"pumpkin":0,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":0,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":0,"chives":0,"mint":0},"giftSeeds":[],"harvested":{"radish":3,"lettuce":0,"sunflower":1,"carrot":1,"peas":0,"clover":0,"lavender":0,"pumpkin":1,"beans":0,"marigold":0,"tomato":0,"cucumber":0,"pepper":0,"tulip":0,"onion":0,"melon":0,"rose":0,"corn":0,"waterLily":0,"broccoli":0,"eggplant":0,"potato":0,"nightJasmine":0,"garlic":0,"sweetPotato":0,"giantPumpkin":0,"strawberry":1,"blueberry":0,"grapes":0,"cherry":0,"apple":0,"lemon":0,"basil":1,"chives":0,"mint":0},"hive":{"unlocked":true,"built":true,"buildStartedAt":null,"queue":[],"since":9420000,"extra":[]},"research":{"done":["bees1","soil1","soil2","herbs1","water1"],"current":null},"plots":[null,null,null,null,null,null,null,null,null,null,null,null],"owned":[false,false,false,false,true,true,false,false,false,false,false,false],"pots":[null,null,null,null,null,null,null,{"herb":null},null,null,null,null,null,null,null,null,null,null,null,null],"loosePots":1,"potBuild":null,"seedsSeen":["radish","carrot","pumpkin","sunflower","peas","onion","melon","potato","strawberry","clover","lavender","corn","basil"],"choicesSeen":["sell"],"watering":"open","mothers":[{"name":"Acorn","personality":"generous","plant":"radish","colour":{"hue":333,"saturation":78,"brightness":55},"since":26120000,"graduatedAt":29790000,"gift":{"startedAt":30450000,"ms":60000,"roll":0.1},"upkeep":1,"resting":false}]}",
     "step": "pot built",
   },
 ]
