@@ -11,7 +11,7 @@
 //      TRACE=perWater,hiveFirst,5,ref npx tsx tools/rhythm.ts   (session 1 of one patience-x bot)
 // Report: design/sim/2026-12-10-water-rhythm.md
 
-import { FRIENDS, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, START, TUTORIAL, WELL_BATCHES, WELL_LEVELS, HIVE, chapterOffered, type PlantId, type ResearchId } from '../src/game/content';
+import { BATCH_LEVELS, FRIENDS, PLANTS, PLANT_IDS, PLOT_UNLOCKS, RESEARCH, START, TUTORIAL, WELL_BATCHES, WELL_LEVELS, HIVE, chapterOffered, type PlantId, type ResearchId } from '../src/game/content';
 import { newGame, type GameState } from '../src/game/state';
 import { settle } from '../src/game/settle';
 import { harvest, type HarvestUse } from '../src/game/harvest';
@@ -57,7 +57,7 @@ const BUILDS: BuildPolicy[] = ['cheapest', 'hiveFirst'];
 // ---------------------------------------------------------------- schemes (the schedule + sim-only number patches)
 /** A drop schedule: +amount 💧 at each offset (minutes after the gift), then +thenAmount every thenEvery minutes,
  * until 💧 Water 1 lands (its own batches then take over, as built). No schedule = today's +5 every 15 m from 0:00. */
-interface Sched { offsets: number[]; amount: number; thenEvery: number; thenAmount: number }
+interface Sched { offsets: number[]; amount: number; thenEvery: number; thenAmount: number; /** per-drop sizes (override `amount`) */ amounts?: number[] }
 interface Lever {
   id: string; name: string;
   sched?: Sched;
@@ -71,6 +71,17 @@ interface Lever {
   anchor0?: boolean;
   /** Story B (D176): the Almanac opens on day 2; the first ready plant after the Hive is built is offered as a friend. */
   storyB?: boolean;
+  /** #91 follow-up: the friend's first gift (it carries the Almanac's page) lands this many hours after keeping;
+   * later gifts every 12 h. Unset: the Almanac opens on day 2 (story B as written). */
+  firstGiftH?: number;
+  /** Story B's friend, but the Almanac stays on day 1 (Desire's way out 2). */
+  almanacDay1?: boolean;
+  /** #82 sketch: water's batch steps come with these Well levels (0-based: 1 = Well 2) instead of 💧 Water 1 / 3 / 5. */
+  wellSteps?: number[];
+  /** The friend is offered at the first ready plant after the Hive build *starts* (not finishes). */
+  friendAtHiveStart?: boolean;
+  /** #91 offset tracks: every plot starts as rocks; the first action clears plot 1 (free, 3 s). */
+  rocks?: boolean;
   /** 💧 Water 1's batch row (A: ablate it to test whether Water 1 still matters). */
   w1?: { everyMs: number; amount: number };
 }
@@ -126,6 +137,7 @@ if (process.env.OFFSETS) {
   LEVERS.push({ id: 'cand', name: `candidate: +${process.env.AMOUNT ?? 5} at gift +${process.env.OFFSETS} m, then +${ta} every ${te} m`,
     sched: { offsets: process.env.OFFSETS.split(',').map(Number), amount: Number(process.env.AMOUNT ?? 5), thenEvery: te, thenAmount: ta } });
 }
+const ORIG_BATCH_LEVELS = [...BATCH_LEVELS];
 const ORIG = {
   batch0: { ...WELL_BATCHES[0] }, hive: HIVE.cost, start: START.water, gift: TUTORIAL.gift.water, tutPlots: TUTORIAL.plots, plot3Ms: PLOT_UNLOCKS[1].buildMs,
   plants: Object.fromEntries(PLANT_IDS.map((id) => [id, { ...PLANTS[id] }])) as Record<PlantId, (typeof PLANTS)[PlantId]>,
@@ -136,7 +148,7 @@ function applyLever(l: Lever) {
   Object.assign(WELL_BATCHES[0], ORIG.batch0, l.batch0 ?? {});
   START.water = l.startWater ?? ORIG.start; TUTORIAL.gift.water = l.giftWater ?? ORIG.gift;
   TUTORIAL.plots = l.tut ? 3 : ORIG.tutPlots; PLOT_UNLOCKS[1].buildMs = l.tut ? 90 * SEC : ORIG.plot3Ms;
-  ALMANAC_FROM = l.storyB ? DAY : 0;
+  BATCH_LEVELS.splice(0, BATCH_LEVELS.length, ...(l.wellSteps ? [] : ORIG_BATCH_LEVELS));
   if (l.sched) Object.assign(WELL_BATCHES[0], { everyMs: 1000 * DAY, amount: 0 });
   Object.assign(WELL_BATCHES[1], W1_ROW, l.w1 ?? {});
   HIVE.cost = l.hiveCost ?? ORIG.hive;
@@ -164,7 +176,7 @@ let FRIEND_AT: number | null = null;
 /** The schedule's drops (ms after the gift, 💧) up to the horizon. */
 function schedDrops(sc: Sched | undefined): [number, number][] {
   if (!sc) return [];
-  const out: [number, number][] = sc.offsets.map((m) => [m * MIN, sc.amount]);
+  const out: [number, number][] = sc.offsets.map((m, k) => [m * MIN, sc.amounts?.[k] ?? sc.amount]);
   const last = sc.offsets[sc.offsets.length - 1];
   for (let m = last + sc.thenEvery; m * MIN <= HORIZON; m += sc.thenEvery) out.push([m * MIN, sc.thenAmount]);
   return out;
@@ -180,20 +192,48 @@ function settleTo(s: GameState, from: number, to: number): GameState {
     const w = waterAt(s, at);
     s = { ...s, water: rebaseWater(w, at, Math.min(w.capacity, w.amount + 5)) };
   }
+  // The well-step sketch (#82): note when each step's Well level lands (its build's end is fixed once started).
+  if (LEVER.wellSteps) {
+    const done = wellUpgradeDoneAt(s);
+    const k = LEVER.wellSteps.indexOf(s.well.level + 1);
+    if (done !== null && done <= to && k >= 0 && STEP_AT[k] === undefined) STEP_AT[k] = done;
+  }
+  const ev: [number, number][] = [];
   const anchor = LEVER.anchor0 ? 0 : GIFT_AT;
+  const firstStep = LEVER.wellSteps ? STEP_AT[0] ?? Infinity : Infinity;
   if (anchor !== null) for (const [rel, amt] of REL) {
     const at = anchor + rel;
     if (at <= from) continue;
     if (at > to) break;
+    if (at < firstStep) ev.push([at, amt]);
+  }
+  ev.push(...stepDrops(from, to));
+  ev.sort((a, b) => a[0] - b[0]);
+  for (const [at, amt] of ev) {
     s = settle(s, at);
-    if (hasResearched(s, 'water1')) continue;
+    if (!LEVER.wellSteps && hasResearched(s, 'water1')) continue;
     const w = waterAt(s, at);
     s = { ...s, water: rebaseWater(w, at, Math.min(w.capacity, w.amount + amt)) };
   }
   return settle(s, to);
 }
+/** When each well step landed in this run (#82 sketch). */
+let STEP_AT: number[] = [];
+/** The well steps' batches in (from, to]: step k gives WELL_BATCHES[k + 1] from STEP_AT[k] until the next step. */
+function stepDrops(from: number, to: number): [number, number][] {
+  const out: [number, number][] = [];
+  STEP_AT.forEach((t0, k) => {
+    if (t0 === undefined) return;
+    const end = STEP_AT[k + 1] ?? Infinity, b = WELL_BATCHES[k + 1];
+    for (let at = t0 + Math.max(1, Math.ceil((from - t0) / b.everyMs)) * b.everyMs; at <= to && at < end; at += b.everyMs) if (at > from) out.push([at, b.amount]);
+  });
+  return out;
+}
 const nextDrop = (now: number) => {
+  const st = stepDrops(now, now + 3 * HOUR)[0];
+  if (st) return st[0];
   const anchor = LEVER.anchor0 ? 0 : GIFT_AT;
+  if (LEVER.wellSteps && STEP_AT[0] !== undefined) return null;
   if (anchor === null) return LEVER.sched ? (Math.floor(now / (15 * MIN)) + 1) * 15 * MIN : null;
   for (const [rel] of REL) if (anchor + rel > now) return anchor + rel;
   return null;
@@ -242,7 +282,10 @@ function choose(pol: CropPolicy, s: GameState, water: number): PlantId | 'wait' 
 }
 
 type Act = { s: GameState; what: string } | null;
+/** O4: a player who doesn't keep the queues full starts builds and studies only on every other visit. */
+let LAZY = false, LAZY_SKIP = false;
 function tryBuild(pol: BuildPolicy, s: GameState, now: number): Act {
+  if (LAZY_SKIP) return null;
   if (isBuilding(s)) return null;
   const hive = hiveStatus(s, now);
   const opts: { id: string; cost: number; run: () => ReturnType<typeof buildHive> }[] = [];
@@ -285,7 +328,7 @@ function act(pol: CropPolicy, bpol: BuildPolicy, s: GameState, now: number): Act
     if (ok.ok) return { s: ok.state, what: `harvest ${p.plant}${r.ok ? ` → ${use}` : ''}` };
   }
   const g = researchGoal(s);
-  if (g && !s.research.current && s.honey >= RESEARCH[g].cost && s.notes >= RESEARCH[g].notes) {
+  if (!LAZY_SKIP && g && !s.research.current && s.honey >= RESEARCH[g].cost && s.notes >= RESEARCH[g].notes) {
     const r = startResearch(s, g, now);
     if (r.ok) return { s: r.state, what: `research ${g}` };
   }
@@ -317,6 +360,7 @@ function nextEvent(s: GameState, now: number): number {
   const rd = researchDoneAt(s); if (rd !== null) ts.push(rd);
   const wn = waterAt(s, now).nextInMs; if (wn !== null) ts.push(now + wn);
   const nd = nextDrop(now); if (nd !== null) ts.push(nd);
+  if (ALMANAC_FROM > now && ALMANAC_FROM < Infinity) ts.push(ALMANAC_FROM);
   const t = Math.min(...ts.filter((x) => x > now));
   return Number.isFinite(t) ? t : now + HOUR;
 }
@@ -376,8 +420,8 @@ function sendOff(s: GameState, now: number, away: number): Fit {
   const pr = promise(s, now); running.push(pr);
   CUR_NOW = now;
   if (FRIEND_AT !== null && FRIEND_AT <= now) { // story B: the kept friend's next gift (every 12 h) and Grown (56 h) are promises
-    const gift = FRIENDS.giftMs;
-    running.push(FRIEND_AT + gift * (Math.floor((now - FRIEND_AT) / gift) + 1) - now);
+    const gift = FRIENDS.giftMs, first = FRIEND_AT + (LEVER.firstGiftH !== undefined ? LEVER.firstGiftH * HOUR : gift);
+    running.push(now < first ? first - now : first + gift * (Math.floor((now - first) / gift) + 1) - now);
     if (FRIEND_AT + 56 * HOUR > now) running.push(FRIEND_AT + 56 * HOUR - now);
   }
   if (running.some(inW)) return 'ok';
@@ -400,6 +444,36 @@ function sendOff(s: GameState, now: number, away: number): Fit {
   return 'both';
 }
 
+// ---------------------------------------------------------------- #91 offset tracks (O1–O4)
+type Track = 'crops' | 'builds' | 'hive' | 'research' | 'friends';
+const TRACKS: Track[] = ['crops', 'builds', 'hive', 'research', 'friends'];
+/** Every running timer by track: [full length, remaining] (ms). */
+function timers(s: GameState, now: number): Record<Track, [number, number][]> {
+  const out: Record<Track, [number, number][]> = { crops: [], builds: [], hive: [], research: [], friends: [] };
+  s.plots.forEach((p, i) => { if (!p) return; const st = tileStatus(s, i, now); if (st.kind === 'growing') out.crops.push([PLANTS[p.plant].growMs, st.remainingMs]); });
+  const pb = plotBuildStatus(s, now); if (pb.kind === 'building') out.builds.push([pb.progress < 1 ? pb.remainingMs / (1 - pb.progress) : pb.remainingMs, pb.remainingMs]);
+  const hv = hiveStatus(s, now);
+  if (hv.kind === 'building') out.builds.push([HIVE.buildMs, hv.remainingMs]);
+  if (hv.kind === 'built' && hv.nextHoneyInMs !== null && s.hive.queue.length) out.hive.push([PLANTS[s.hive.queue[0]].hiveMs ?? hv.nextHoneyInMs, hv.nextHoneyInMs]);
+  const wd = wellUpgradeDoneAt(s); if (wd !== null) out.builds.push([WELL_LEVELS[s.well.level + 1].buildMs, wd - now]);
+  const rd = researchDoneAt(s); if (rd !== null && s.research.current) out.research.push([RESEARCH[s.research.current.id].durationMs, rd - now]);
+  if (FRIEND_AT !== null && FRIEND_AT <= now) {
+    const gift = FRIENDS.giftMs, first = FRIEND_AT + (LEVER.firstGiftH !== undefined ? LEVER.firstGiftH * HOUR : gift);
+    if (now < first) out.friends.push([first - FRIEND_AT, first - now]);
+    else { const nx = first + gift * (Math.floor((now - first) / gift) + 1); out.friends.push([gift, nx - now]); }
+    if (FRIEND_AT + 56 * HOUR > now) out.friends.push([56 * HOUR, FRIEND_AT + 56 * HOUR - now]);
+  }
+  return out;
+}
+/** O1: short, medium and long all running. Session 1 bins by a timer's length; later visits (away given) take the
+ * short one by length (≤ 10% of the time away) and the medium and long ones by what's left (long: lasts the absence). */
+function o1ok(s: GameState, now: number, away?: number): boolean {
+  const all = TRACKS.flatMap((k) => timers(s, now)[k]);
+  if (away === undefined) return all.some(([l]) => l <= 5 * MIN) && all.some(([l]) => l > 5 * MIN && l < HOUR) && all.some(([l]) => l >= HOUR);
+  return all.some(([l]) => l <= 0.1 * away) && all.some(([l, r]) => l > 0.1 * away && r < away) && all.some(([, r]) => r >= away);
+}
+const SNAPS = [10 * MIN, 30 * MIN, 2 * HOUR, 16 * HOUR, 2 * DAY + 4 * HOUR];
+
 // ---------------------------------------------------------------- one run
 interface Visit {
   start: number; end: number; acts: number[]; firsts: [number, string][]; deadMs: number;
@@ -407,6 +481,8 @@ interface Visit {
   arrivalWater: number;
   /** #91 W1: minutes present with the garden stopped by water (dry, nothing growing or building, a seed affordable). */
   w1Ms: number;
+  /** …the same, but with a build, a study or the Hive running (KC's complaint was "nothing building"). */
+  w1BusyMs: number;
 }
 interface Run {
   visits: Visit[]; samples: { t: number; wait: number; promise: number; water: number }[]; marks: Record<number, number>;
@@ -414,20 +490,29 @@ interface Run {
   /** #91: seconds water-blocked before the first pumpkin is planted (W0), when it was planted, when the first friend was
    * offered (any kind, story B's "first ready plant after the Hive"), and the first of a keepable kind (FRIENDS.kinds). */
   w0: number; pumpkinAt: number; friendAt: number | null; friendKindAt: number | null;
+  /** O1 (present ms meeting it, present ms counted) for session 1 from minute 10, and later visits; O2 snapshots;
+   * O3 first timer per track; O4 present ms with the build slot / the open book empty; coins earned; firsts by day 3. */
+  o1s1: [number, number]; o1later: [number, number]; snaps: Record<Track, number[]>[]; join: Partial<Record<Track, number>>;
+  slotEmpty: [number, number]; bookEmpty: [number, number]; earned: number; firsts: number; firstActEnd: number;
 }
 const MARKS = [15, 30];
 const TRACKED: ResearchId[] = ['soil1', 'water1', 'water2', 'soil3'];
 
 function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[], horizon: number, trace = false): Run {
   let s = newGame(0);
-  GIFT_AT = null; FRIEND_AT = null;
+  GIFT_AT = null; FRIEND_AT = null; STEP_AT = [];
+  ALMANAC_FROM = !LEVER.storyB || LEVER.almanacDay1 ? 0 : LEVER.firstGiftH !== undefined ? Infinity : DAY;
   let friendKindAt: number | null = null, pumpkinAt = Infinity, w0 = 0;
+  const o1s1: [number, number] = [0, 0], o1later: [number, number] = [0, 0], slotEmpty: [number, number] = [0, 0], bookEmpty: [number, number] = [0, 0];
+  const snaps: Record<Track, number[]>[] = [], join: Partial<Record<Track, number>> = {};
+  let earned = 0, firstActEnd = Infinity;
+  const awayOf = (k: number) => (visitsAt[k + 1] !== undefined ? visitsAt[k + 1] - visitsAt[k] : null);
   let t = 0, here = true, vi = 0;
   const planted = new Set<PlantId>();
   let notesUsed = false;
   const seen = new Set<string>();
   const visits: Visit[] = [];
-  let cur: Visit = { start: 0, end: 0, acts: [], firsts: [], deadMs: 0, leaveRung: 0, leavePromise: 0, capped: false, fit: null, away: null, arrival: s, arrivalWater: START.water, w1Ms: 0 };
+  let cur: Visit = { start: 0, end: 0, acts: [], firsts: [], deadMs: 0, leaveRung: 0, leavePromise: 0, capped: false, fit: null, away: null, arrival: s, arrivalWater: START.water, w1Ms: 0, w1BusyMs: 0 };
   const samples: Run['samples'] = [];
   const used = [0, 0, 0];
   const learned: Run['learned'] = {};
@@ -435,32 +520,51 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
     for (const f of firstsOf(s, planted, notesUsed)) if (!seen.has(f)) { seen.add(f); if (here) cur.firsts.push([t, f]); else pendingFirsts.push(f); }
     for (const id of TRACKED) if (learned[id] === undefined && hasResearched(s, id)) learned[id] = t;
     if (learned.hive === undefined && s.hive.built) learned.hive = t;
+    if (LEVER.firstGiftH !== undefined && FRIEND_AT !== null && t >= FRIEND_AT + LEVER.firstGiftH * HOUR && !seen.has('gift1')) { seen.add('gift1'); if (here) cur.firsts.push([t, 'gift1']); else pendingFirsts.push('gift1'); }
   };
   let pendingFirsts: string[] = [];
   const marks: Record<number, number> = {};
   const advance = (to: number) => {
     for (const m of MARKS) if (t < m * MIN && m * MIN <= to && vi === 0) marks[m] = promise(settleTo(s, t, m * MIN), m * MIN);
-    if (here && !growing(s, t) && !isBuilding(s) && !s.research.current && !s.hive.queue.length) {
-      cur.deadMs += to - t;
-      if (waterBlocked(s, t)) cur.w1Ms += to - t;
+    for (const at of SNAPS) if (t < at && at <= to) { const st = settleTo(s, t, at); const tm = timers(st, at); snaps.push(Object.fromEntries(TRACKS.map((k) => [k, tm[k].map(([len]) => len)])) as Record<Track, number[]>); }
+    if (here && to > t) {
+      const dt = to - t;
+      if (vi === 0 && t >= 10 * MIN) { o1s1[1] += dt; if (o1ok(s, t)) o1s1[0] += dt; }
+      const aw = awayOf(vi);
+      if (vi > 0 && aw) { o1later[1] += dt; if (o1ok(s, t, aw)) o1later[0] += dt; }
+      slotEmpty[1] += dt; if (!isBuilding(s)) slotEmpty[0] += dt;
+      if (s.hive.built && CUR_NOW >= ALMANAC_FROM) { bookEmpty[1] += dt; if (!s.research.current) bookEmpty[0] += dt; }
+    }
+    { const tm = timers(s, t); for (const k of TRACKS) if (join[k] === undefined && tm[k].length) join[k] = t; }
+    if (here && !growing(s, t)) {
+      const busy = isBuilding(s) || !!s.research.current || s.hive.queue.length > 0;
+      if (!busy) cur.deadMs += to - t;
+      if (waterBlocked(s, t)) { if (busy) cur.w1BusyMs += to - t; else cur.w1Ms += to - t; }
     }
     s = settleTo(s, t, to); t = to;
     noteFirsts();
   };
+  if (LEVER.rocks) { cur.acts.push(0); cur.firsts.push([0, 'clear']); join.builds = 0; advance(3 * SEC); }
   while (t < horizon) {
     if (here) {
+      LAZY_SKIP = LAZY && vi % 2 === 1;
       const a = act(pol, bpol, s, t);
       if (a) {
         if (a.what.startsWith('plant ')) planted.add(a.what.slice(6) as PlantId);
         if (a.what === 'plant pumpkin' && pumpkinAt === Infinity) pumpkinAt = t;
-        if (LEVER.storyB && a.what.startsWith('harvest ') && s.hive.built) { // story B beat 3: the first ready plant after the Hive turns toward you
+        if (LEVER.storyB && a.what.startsWith('harvest ') && (s.hive.built || (LEVER.friendAtHiveStart && s.hive.buildStartedAt !== null))) { // story B beat 3: the first ready plant after the Hive turns toward you
           const kind = a.what.split(' ')[1] as PlantId;
-          if (FRIEND_AT === null) { FRIEND_AT = t; cur.firsts.push([t, 'friend']); }
+          if (FRIEND_AT === null) {
+            FRIEND_AT = t; cur.firsts.push([t, 'friend']);
+            if (LEVER.firstGiftH !== undefined && !LEVER.almanacDay1) ALMANAC_FROM = t + LEVER.firstGiftH * HOUR;
+          }
           if (friendKindAt === null && FRIENDS.kinds.includes(kind)) friendKindAt = t;
         }
         if (a.what.endsWith('→ notes')) notesUsed = true;
         const spent = waterAt(s, t).amount - waterAt(a.s, t).amount;
         if (spent > 0) used[Math.min(2, Math.floor(t / DAY))] += spent;
+        if (a.s.coins > s.coins && a.what.startsWith('harvest')) earned += a.s.coins - s.coins;
+        if (firstActEnd === Infinity) firstActEnd = LEVER.rocks ? 3 * SEC : t;
         s = a.s; cur.acts.push(t);
         if (GIFT_AT === null && tutorialDone(s)) { GIFT_AT = t; s = { ...s, coins: s.coins + (LEVER.giftCoins ?? 0) }; }
         if (trace) console.log(mm(t), a.what, `🪙${s.coins}`, `💧${waterAt(s, t).amount}`);
@@ -491,13 +595,14 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
       advance(Math.min(nextEvent(s, t), nextVisit, horizon));
       if (t >= nextVisit && nextVisit < horizon) {
         vi++; here = true;
-        cur = { start: t, end: t, acts: [], firsts: pendingFirsts.map((f) => [t, f] as [number, string]), deadMs: 0, leaveRung: 0, leavePromise: 0, capped: false, fit: null, away: null, arrival: s, arrivalWater: waterAt(s, t).amount, w1Ms: 0 };
+        cur = { start: t, end: t, acts: [], firsts: pendingFirsts.map((f) => [t, f] as [number, string]), deadMs: 0, leaveRung: 0, leavePromise: 0, capped: false, fit: null, away: null, arrival: s, arrivalWater: waterAt(s, t).amount, w1Ms: 0, w1BusyMs: 0 };
         pendingFirsts = [];
       }
     }
   }
   if (here) { cur.end = t; visits.push(cur); }
-  return { visits, samples, marks, giftAt: GIFT_AT ?? 0, used, learned, w0, pumpkinAt, friendAt: FRIEND_AT, friendKindAt };
+  return { visits, samples, marks, giftAt: GIFT_AT ?? 0, used, learned, w0, pumpkinAt, friendAt: FRIEND_AT, friendKindAt,
+    o1s1, o1later, snaps, join, slotEmpty, bookEmpty, earned, firsts: seen.size, firstActEnd };
 }
 
 // ---------------------------------------------------------------- scoring
@@ -591,7 +696,7 @@ function profiles(lever: Lever) {
   let boxesEarliest = Infinity;
   for (const p of PROFILES) {
     const agg = { s1: [] as number[], d1fit: [0, 0], d23fit: [0, 0], miss: {} as Record<string, number>, g2d1: [0, 0], g2days: [] as number[], g3: 0,
-      laterVisits: 0, s1nf: [] as number[], d1half: 0, w1: [] as number[], w1runs: 0, f1: [] as number[], f1k: [] as number[], fits: 0, wshort: 0, arrW: [] as number[], used: [[], [], []] as number[][], learned: {} as Record<string, number[]> };
+      laterVisits: 0, s1nf: [] as number[], d1half: 0, w1: [] as number[], w1runs: 0, w1b: [] as number[], w1bruns: 0, s1dens: [] as number[], f1: [] as number[], f1k: [] as number[], fits: 0, wshort: 0, arrW: [] as number[], used: [[], [], []] as number[][], learned: {} as Record<string, number[]> };
     for (const pol of POLS) for (const b of BUILDS) for (let seed = 1; seed <= SEEDS; seed++) {
       const rng = seededRng(seed * 7919 + 17);
       const visitsAt = [0];
@@ -602,6 +707,8 @@ function profiles(lever: Lever) {
       const [v0, ...later] = r.visits;
       agg.s1.push(v0.end); agg.s1nf.push(noFirst(v0, r.giftAt));
       const w1 = r.visits.reduce((n, v) => n + v.w1Ms, 0); agg.w1.push(w1); if (w1 > 0) agg.w1runs++;
+      const w1b = r.visits.reduce((n, v) => n + v.w1BusyMs, 0); agg.w1b.push(w1b); if (w1b > 0) agg.w1bruns++;
+      const s1f = v0.firsts.filter(([ft]) => ft > r.giftAt).length; agg.s1dens.push(s1f ? (v0.end - r.giftAt) / MIN / s1f : Infinity);
       agg.f1.push(r.friendAt ?? Infinity); agg.f1k.push(r.friendKindAt ?? Infinity);
       for (const v of r.visits) if (v.fit) { agg.fits++; if (v.fit === 'water' || v.fit === 'both') agg.wshort++; }
       r.used.forEach((u, d) => agg.used[d].push(u));
@@ -620,7 +727,7 @@ function profiles(lever: Lever) {
     const lt = (id: string) => { const xs = agg.learned[id]; const day1 = xs.filter((z) => z < 16 * HOUR).length; return `${short(median(xs))} (day 1 ${day1}/${xs.length})`; };
     console.log(`  ${p.id.padEnd(7)} S1 ${short(median(agg.s1))}, no-first ${short(median(agg.s1nf))} · R6 day 1 ${pct(agg.d1fit)}, days 2–3 ${pct(agg.d23fit)} (misses ${Object.entries(agg.miss).map(([k, n]) => `${k} ${n}`).join(', ') || 'none'})` +
       ` · G2 day-1 visits with a first ${pct(agg.g2d1)}, days 2–3 ${agg.g2days.filter((n) => n > 0).length}/${agg.g2days.length} · G3 >3 ${agg.g3}/${agg.laterVisits} · D1 visits mostly no-first ${Math.round((100 * agg.d1half) / agg.laterVisits)}%`);
-    console.log(`          W1 (dry and idle while present, days 1–3) runs with any ${agg.w1runs}/${agg.w1.length}, median ${short(median(agg.w1))}, worst ${short(Math.max(...agg.w1))} · F1 friend offered (any kind / a keepable kind) median ${short(median(agg.f1))} / ${short(median(agg.f1k))}, by 35 m ${agg.f1.filter((z) => z <= 35 * MIN).length}/${agg.f1.length} / ${agg.f1k.filter((z) => z <= 35 * MIN).length}/${agg.f1k.length}, in session 1 ${agg.f1.filter((z, i) => z <= agg.s1[i]).length}/${agg.f1.length} · R6 water-short ${Math.round((100 * agg.wshort) / Math.max(1, agg.fits))}% of visits`);
+    console.log(`          W1 (dry and idle while present, days 1–3) truly idle: runs with any ${agg.w1runs}/${agg.w1.length}, median ${short(median(agg.w1))}, worst ${short(Math.max(...agg.w1))}; with a build/Hive running: ${agg.w1bruns}/${agg.w1b.length}, worst ${short(Math.max(...agg.w1b))} · S1 minutes per new thing after the gift ${median(agg.s1dens).toFixed(1)} · F1 friend offered (any kind / a keepable kind) median ${short(median(agg.f1))} / ${short(median(agg.f1k))}, by 35 m ${agg.f1.filter((z) => z <= 35 * MIN).length}/${agg.f1.length} / ${agg.f1k.filter((z) => z <= 35 * MIN).length}/${agg.f1k.length}, in session 1 ${agg.f1.filter((z, i) => z <= agg.s1[i]).length}/${agg.f1.length} · R6 water-short ${Math.round((100 * agg.wshort) / Math.max(1, agg.fits))}% of visits`);
     console.log(`          💧 planted day 1/2/3 ${agg.used.map((u) => Math.round(median(u))).join('/')} · tank on arrival ${Math.round(median(agg.arrW))} · Hive ${lt('hive')} · Soil 1 ${lt('soil1')} · Water 1 ${lt('water1')} · Water 2 ${lt('water2')} · Soil 3 ${lt('soil3')}`);
   }
   console.log(`  D171 check 1: earliest 📦 Boxes open (Soil 3 and Water 2 both learned), any profile/policy/seed: ${short(boxesEarliest)} (day 1 ends at 16 h)`);
@@ -701,6 +808,22 @@ function core(lever: Lever) {
   profiles(lever);
 }
 const CORE_TUT = { tut: true, storyB: true };
+// #91 follow-up: Desire's updated B (water from minute 0, Hive 75, 15 🪙 in the gift, any ready plant keepable).
+const B0_OFFS = [1, 2, 3, 5, 7, 9, 11, 14, 18, 24, 32, 44, 60, 80];
+const B0 = { ...CORE_TUT, anchor0: true, hiveCost: 75, giftCoins: 15, sched: sched(B0_OFFS, { amount: 4 }) };
+/** +5 instead of +4 for the drops in minutes 20–60. */
+const B0_D5 = sched(B0_OFFS, { amount: 4, amounts: B0_OFFS.map((m) => (m >= 20 && m <= 60 ? 5 : 4)) });
+const FOLLOW: Lever[] = [
+  { id: 'F-B0', name: 'B from minute 0 + Hive 75 + 15 🪙 gift; Almanac on day 2 (story B as written)', ...B0 },
+  { id: 'F-day1', name: 'same, but the Almanac stays on day 1 (way out 2)', ...B0, almanacDay1: true },
+  ...[1, 2, 4].map((h) => ({ id: `F-g${h}`, name: `same, the friend's first gift (with the page) ${h} h after keeping`, ...B0, firstGiftH: h })),
+  { id: 'F-g1-well', name: 'F-g1 + water steps on the Well: +12/30 m at Well 2, +30/1 h at Well 4, +80/2 h at Well 6', ...B0, firstGiftH: 1, wellSteps: [1, 3, 5] },
+  { id: 'F-g1-well3', name: 'F-g1 + water steps on the Well: at Well 3, 5, 7', ...B0, firstGiftH: 1, wellSteps: [2, 4, 6] },
+  { id: 'F-g1-d5', name: 'F-g1 + drops +5 in minutes 20–60', ...B0, firstGiftH: 1, sched: B0_D5 },
+  { id: 'F-g1-sun0', name: 'F-g1 + sunflower 0 💧', ...B0, firstGiftH: 1, plants: { sunflower: { water: 0 } } },
+  { id: 'F-g1-d5-sun0', name: 'F-g1 + both', ...B0, firstGiftH: 1, sched: B0_D5, plants: { sunflower: { water: 0 } } },
+  { id: 'F-g1-hs', name: 'F-g1 + the friend offered once the Hive build starts', ...B0, firstGiftH: 1, friendAtHiveStart: true },
+];
 const CORE: Lever[] = [
   { id: 'today', name: 'as built (E), today\'s tutorial and Almanac' },
   { id: 'today-B', name: 'as built + story B gates (Almanac day 2, friend at the first ready plant after the Hive)', storyB: true },
@@ -710,6 +833,60 @@ const CORE: Lever[] = [
   { id: 'B-gift-40', name: 'B: retimed tutorial, start 40, the rhythm from the gift (rec)', ...CORE_TUT, startWater: 40, sched: sched(REC_OFFSETS, { amount: 4 }) },
   { id: 'B-0', name: 'B fallback: start 30, +4 from minute 0 at 1, 2, 3, 5, 7, 9, 11, 14, 18, 24, 32, 44, 60, 80, then +10 every 30 m', ...CORE_TUT, anchor0: true, sched: sched([1, 2, 3, 5, 7, 9, 11, 14, 18, 24, 32, 44, 60, 80], { amount: 4 }) },
 ];
+
+const TRACK_LEVERS: Lever[] = [
+  { id: 'T-g1', name: 'Desire\'s B (F-g1: minute-0 water, Hive 75, 15 🪙 gift, first gift with the page at 1 h), plots start as rocks', ...B0, firstGiftH: 1, rocks: true },
+  { id: 'T-g1-hs', name: 'T-g1 + the friend offered once the Hive build starts', ...B0, firstGiftH: 1, rocks: true, friendAtHiveStart: true },
+];
+function offsets(lever: Lever) {
+  applyLever(lever);
+  console.log(`\n### ${lever.id}: ${lever.name}`);
+  // O5: first action and tutorial length, from second 0 (tutorial policies as in core()).
+  for (const tp of ['greedy', 'spam'] as TutPol[]) {
+    TUT_POL = tp;
+    const r = runOne('perWater', 'cheapest', 1e9, [0], S1_RUN);
+    console.log(`  O5 ${tp.padEnd(6)} first action done at ${mm(r.firstActEnd)} · pumpkin harvested ${mm(r.giftAt)} · records to 10 m: ${ladder0(r).rec.join(' ')}`);
+  }
+  TUT_POL = 'greedy';
+  for (const p of PROFILES.filter((z) => ['regular', 'active', 'casual'].includes(z.id))) {
+    const o1s: number[] = [], o1l: number[] = [], snap: Record<Track, number[]>[] = SNAPS.map(() => ({ crops: [], builds: [], hive: [], research: [], friends: [] }));
+    let o3gap = 0, o3tracks = 0, o3research = 0, n = 0; const joins: string[] = [], s1gaps: string[] = [];
+    const slot: number[] = [], book: number[] = [], full = { earned: 0, firsts: 0 }, lazy = { earned: 0, firsts: 0 };
+    for (const pol of POLS) for (const b of BUILDS) for (let seed = 1; seed <= SEEDS; seed++) {
+      const rng = seededRng(seed * 7919 + 17);
+      const visitsAt = [0];
+      for (let d = 0; d < 3; d++) for (const h of p.perDay) { const at = d * DAY + h * HOUR + (d || h ? Math.round((rng() * 2 - 1) * 10 * MIN) : 0); if (at > 0) visitsAt.push(at); }
+      visitsAt.sort((a, c) => a - c);
+      const r = runOne(pol, b, p.x, visitsAt, HORIZON);
+      n++;
+      if (r.o1s1[1]) o1s.push(r.o1s1[0] / r.o1s1[1]);
+      if (r.o1later[1]) o1l.push(r.o1later[0] / r.o1later[1]);
+      r.snaps.forEach((sn, k) => TRACKS.forEach((tk) => snap[k][tk].push(...sn[tk])));
+      // O3, session 1 only: Hive, friend and research first timers (crops and builds at second 0 are one lesson).
+      const s1end = r.visits[0].end, j = r.join;
+      const hiveStart = r.learned.hive !== undefined ? r.learned.hive - HIVE.buildMs : Infinity; // the Hive track joins with its build
+      const ts = [hiveStart, r.friendAt ?? Infinity, j.research ?? Infinity].filter((x) => x <= s1end).sort((a, c) => a - c);
+      s1gaps.push(ts.map((x) => short(x)).join('/'));
+      if (ts.some((x, k) => k > 0 && x - ts[k - 1] < 8 * MIN)) o3gap++;
+      const fr = r.friendAt ?? Infinity;
+      if (TRACKS.filter((tk) => (j[tk] ?? Infinity) < fr && tk !== 'friends').length > 3) o3tracks++;
+      if (j.research !== undefined && j.research <= s1end && j.research - fr < 30 * MIN) o3research++;
+      if (seed === 1 && pol === 'perWater') joins.push(`${b}: ${TRACKS.map((tk) => `${tk} ${short(j[tk] ?? Infinity)}`).join(', ')}`);
+      if (r.slotEmpty[1]) slot.push(r.slotEmpty[0] / r.slotEmpty[1]);
+      if (r.bookEmpty[1]) book.push(r.bookEmpty[0] / r.bookEmpty[1]);
+      full.earned += r.earned; full.firsts += r.firsts;
+      LAZY = true; const lz = runOne(pol, b, p.x, visitsAt, HORIZON); LAZY = false;
+      lazy.earned += lz.earned; lazy.firsts += lz.firsts;
+    }
+    const pc = (xs: number[]) => (xs.length ? `${Math.round(100 * median(xs))}%` : 'n/a (gone by minute 10)');
+    const md = (xs: number[]) => (xs.length ? short(median(xs)) : '—');
+    console.log(`  ${p.id.padEnd(7)} O1 S1 from min 10 ${pc(o1s)} of present time · later visits ${pc(o1l)}`);
+    console.log(`          O2 median running length crops / builds / hive / research / friends at ${SNAPS.map(short).join(', ')}:`);
+    SNAPS.forEach((at, k) => console.log(`            ${short(at).padEnd(5)} ${TRACKS.map((tk) => `${tk} ${md(snap[k][tk])}`).join(' · ')}`));
+    console.log(`          O3 runs with two joins < 8 m apart in S1 ${o3gap}/${n} · > 3 tracks before the friend ${o3tracks}/${n} · research < 30 m after the friend in the same visit ${o3research}/${n} · S1 joins (Hive build / friend / study), per-water seed 1: ${s1gaps.filter((_, i) => i % 3 === 0).slice(2, 4).join(' | ')} · e.g. ${joins.join(' | ')}`);
+    console.log(`          O4 build slot empty ${pc(slot)} of present time, book empty (once open) ${pc(book)} · every-other-visit queues vs full by day 3: coins earned ${(100 * (lazy.earned / full.earned - 1)).toFixed(1)}%, firsts ${(100 * (lazy.firsts / full.firsts - 1)).toFixed(1)}%`);
+  }
+}
 
 // ---------------------------------------------------------------- main
 const t0 = Date.now();
@@ -722,6 +899,10 @@ if (process.env.TRACE) {
 const arg = process.argv[2];
 if (arg === 'supply') { supply(); process.exit(0); }
 // #91: npx tsx tools/rhythm.ts core [id]   (the tutorial and first hour, options A and B; ~1 min)
+// #91 offset tracks: npx tsx tools/rhythm.ts tracks [id]
+if (arg === 'tracks') { for (const l of TRACK_LEVERS.filter((z) => !process.argv[3] || z.id === process.argv[3])) offsets(l); process.exit(0); }
+// #91 follow-up: npx tsx tools/rhythm.ts follow [id]
+if (arg === 'follow') { for (const l of FOLLOW.filter((z) => !process.argv[3] || z.id === process.argv[3])) core(l); process.exit(0); }
 if (arg === 'core') { for (const l of CORE.filter((z) => !process.argv[3] || z.id === process.argv[3])) core(l); process.exit(0); }
 const chosen = arg ? LEVERS.filter((l) => l.id === arg) : LEVERS;
 for (const l of chosen) {

@@ -109,3 +109,40 @@ R6 under the recommendation is unchanged from today (regular 21% day 1 / 65% day
 
 **Pick, if the retime and story B are both built (Desire and KC decide):** B from minute 0, as above, with the +10 every 30 m tail unchanged. It was the best of these on R3b, W1, R1 and the leave windows (x 2 / 5 / 10 / 20 at 15 / 25 / 45 / 81, all inside §1.2). It never gives less water than today. If the tutorial stays as it is, keep the gift-anchored schedule from the top of this report.
 **Not modelled:** the kept friend holding a plot (story B's plot pressure), the Meadow, and Let it stay's notes. Plants are offered at the first harvest after the Hive is built (A16). The spammer and patient tutorials are mine (A17): spam = a pumpkin if it fits, else a radish; patient = wait for the pumpkin's water.
+
+## Core loop (#91) follow-up: first gift, Well steps, W1, F1, G3, offset tracks (O1–O5)
+**Question (Desire's updated [core-loop proposal](../proposals/2026-12-10-core-loop.md) and the O1–O5 offset targets):** on B with water from minute 0, Hive 75 🪙 and 15 🪙 in the gift, when should the friend's first gift come, do Well batch steps fix day-2 water, can W1 and F1 be met, and do the offset ladders hold? **Run:** `npx tsx tools/rhythm.ts follow` (~2–3 min) and `npx tsx tools/rhythm.ts tracks` (~20 s).
+**Answer:** **First gift at 1–2 h after keeping** brings day-1 visits with something new back to 97% (regular) and day-2 water to 572 💧 (today 576). **The Well steps add +34% day-2 water but take over session 1's rhythm** (R3 6 → 3/8). **The 0 💧 sunflower breaks the loop.** Offsets: O3 and O5 pass. O1 and O2 fail in session 1 and on day 3.
+
+| Lever (regular unless noted) | Day-1 later visits with a first (target ~80%) | Day-2 💧 planted | Water 1 | R3 · R3b |
+|---|---|---|---|---|
+| B, Almanac day 2 | 24% | 392 | 34.9 h | 6 · 6 |
+| B, Almanac day 1 | 90% | 576 | 7.2 h | 5 · 5 |
+| **First gift at 1 h (later at 12 h)** | **97%** (active 41%) | **572** | 11.2 h | 6 · 5 |
+| First gift at 2 h | 97% | 572 | ~11 h | 6 · 6 |
+| First gift at 4 h | 77% ✗ | 555 | 15.1 h (12/24 on day 1) | n/a |
+| 1 h + Well steps at Well 2/4/6 | 97% | **769** (active 872) | n/a | 3 · 3 |
+| 1 h + Well steps at Well 3/5/7 | n/a | 662 | n/a | 1 · 1 |
+
+- **Well steps (simple #82 sketch: batch rows 1–3 at Well levels instead of Water 1/3/5).** Well 2 is reached in session 1, so its step replaces the minute-0 schedule early. Racers then leave too soon or too late, and F1 for regular slows to 2.9 h. Fix options: keep the schedule running until minute 80 regardless of steps, or start the steps at Well 3 *and* keep the schedule.
+- **W1, split.** Truly idle (nothing growing, building or brewing): 0 for casual, daily and regular. Active 14/24 runs (worst 17 m), racer 21/24 (worst 1.5–1.9 h). Dry but with a build or the Hive running: active 24/24 (worst 1.9 h). So W1 is an active-player problem, and most of it is "waiting on a build", not empty.
+- **Bigger drops in minutes 20–60 (+5 instead of +4) don't help W1:** active truly idle 17/24 (was 14/24), same worst 17 m, and R3b falls to 2/8. Reject.
+- **Sunflower at 0 💧: reject.** Bots plant free sunflowers forever: session 1 lasts 10.7 h, R3 0/8, and day 1–3 water planted 41/0/0. A solved pick and a coin trickle.
+- **F1 (any ready plant can be kept):** regular median 32 m (12/24 by minute 35), active 25 m (24/24), casual and daily 24 h. **Offering the friend when the Hive build starts:** daily 10 m, casual 12.9 h, regular 10 m (21/24 by 35 m). But the friend and the Hive then join in the same minute in 21–24/24 runs, which fails O3. Prefer "first ready plant after the Hive is built".
+- **G3 (≤ 3 new things per visit):** daily fails (21–22 of 48 visits show > 3, because a day's worth of news lands at once). Regular 12–15/336, active 0. Session-1 density is 2.5 m (regular) to 4.9 m (active) per new thing after the gift. Desire's ~1 per 8 m is ✗ for everyone.
+- **Restated bands:** 3–9 m ≤ 5 m ✓ (greedy 3 m, spammer 5 m). 0–1 m by fastest open action: 2 s ✓. The spammer's 1–3 m is 5 m: they spend their last coin on the pumpkin seed and sit with 0 🪙.
+
+**Offset tracks (O1–O5), lever T-g1 = first gift at 1 h + plot 1 starting as rocks (3 s clear) + every plot as rocks:**
+| Target | Result |
+|---|---|
+| O5 first action 3 s, tutorial by 9 m, R1 from 0 | ✓ 3 s; pumpkin planted, tutorial done 6:53 (greedy) / 5:59 (spam) |
+| O1 short, medium and long all running from minute 10 (share of present time) | ✗ session 1: regular 33%, active 17%. Later visits: regular 94% ✓, casual 55%, active 42% |
+| O2 crops < builds < research < friends, each 2–5× | ✗ from 30 m crops ≥ builds (onion 1 h vs 10 m builds); day 3 research (1.1–2.3 h) < crops and builds (~8 h). Friends on top (12 h) ✓ |
+| O3 first timers ≥ 8 m apart, ≤ 3 tracks before the friend, research later | ✓ 0/24 joins < 8 m; Hive build ~10–20 m, friend ~25–33 m, research on a later visit. ✗ with the Hive-start friend |
+| O4 OGame risk: does keeping slots full shift coins or firsts by > 10% by day 3? | Slots empty: build regular 9%, active 25%, casual 49%; book 42–55%. A bot that only builds or studies every other visit: casual coins −7%, **firsts −16% ✗**; regular +0.7% / −5%; active −2.6% / +0.9% |
+
+- **O1 and O2 are content-length questions, not water.** Session 1 has no long timer until the Hive (and no research), and builds are shorter than mid crops. Options for Desire: (a) a first build of ~15–30 m (plot 4 or the Well) so builds sit above early crops; (b) research lengths ≥ 2× the longest crop by day 3 (today they are below); (c) accept O1 from day 2 only, as the O3-wins rule already says for session 1.
+- **O4:** only the casual player's firsts cross 10%, because they see fewer unlocks when a slot sits idle for a day. Option: let a casual player queue one build or one study ahead (a small "next up"), or accept it as the cost of checking in rarely.
+
+**Assumptions (new):** A18 the first gift carries the Almanac's page; later gifts every 12 h. A19 Well steps = WELL_BATCHES rows 1–3 at Well 2/4/6 (or 3/5/7), Water 1/3/5 no longer grant them. A20 rocks are a 3 s clear on plot 1, and other plots' rocks are part of their build. A21 the lazy bot builds and studies only on every other visit; crops as usual. A22 "truly idle" = nothing planted, building or brewing while present. Racer lines in G2 and R3 use 3 seeds like the rest.
+**Limits:** bots can't say whether a 25 m friend feels earned, or whether 4 new things in one visit feels rich or noisy. G3 and O1 in particular need play.
