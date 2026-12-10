@@ -5,7 +5,7 @@ import { afterOk } from '../../game/state';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
 import { gameNow } from '../../clock';
-import { giftMessage, graduateMessage, petalMessage, stayMessage } from './messages';
+import { giftMessage, petalMessage, rootsMessage, stayMessage } from './messages';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, FriendActions } from './types';
 
@@ -28,10 +28,11 @@ export function friendActions({ game, pace, apply, patchUi }: ActionContext): Fr
       apply((g, t) => fillPetal(g, plot, petal, t), petalMessage(petal, name));
     },
     graduate: (plot) => {
-      const name = game.plots[plot]?.friend?.name;
-      if (!name) return;
+      const p = game.plots[plot];
+      if (!p?.friend) return;
       // They appear in the Meadow place on the rail (it appears with the first one to put down roots). Undo instead of asking.
-      if (apply((g, t) => graduate(g, plot, t, pace), graduateMessage(name), atPlot(plot))) patchUi({ selected: null });
+      const message = rootsMessage(p.friend.name, p.friend.personality, p.plant);
+      if (apply((g, t) => graduate(g, plot, t, pace), message, atPlot(plot))) patchUi({ selected: null });
     },
   };
 }

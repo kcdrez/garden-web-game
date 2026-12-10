@@ -6,6 +6,7 @@ import type { BuilderTarget } from '../common/builder';
 import type { LinkTarget } from '../common/links';
 import type { Resource } from '../header/labels';
 import type { ToastAnchor } from '../toastPlacement';
+import type { Message } from '../useToast';
 import type { Place, Selection, UiState } from '../uiState';
 
 /**
@@ -13,7 +14,7 @@ import type { Place, Selection, UiState } from '../uiState';
  * toast has ↩ Undo, which restores the state from before (instead of asking first, D31/#28), and
  * belongs to that plot or pot (on phones it sits there).
  */
-export type Apply = (run: (g: GameState, t: number) => Result, success: string, undoAt?: ToastAnchor) => boolean;
+export type Apply = (run: (g: GameState, t: number) => Result, success: Message, undoAt?: ToastAnchor) => boolean;
 
 /** What every action module works with. Rebuilt each render, so it's never stale. */
 export interface ActionContext {

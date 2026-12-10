@@ -1,9 +1,12 @@
 // Toast text for the actions. Pure: names and amounts in, words out.
 
-import { PETALS, PLANTS, type PetalId, type PlantId } from '../../game/content';
+import { PETALS, PLANTS, type PersonalityId, type PetalId, type PlantId } from '../../game/content';
 import type { GiftStatus } from '../../game/gifts';
 import { harvestValue, notesValue } from '../../game/harvest';
+import { spokenText, voiceText } from '../../game/voice';
 import { CURRENCY_EMOJI } from '../format';
+import type { Message } from '../useToast';
+import { quoted, saysText } from '../voice/labels';
 
 /** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 → 🐝`. `coins`: what it sold for, if not the kind's price (a Generous line). */
 export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', coins = harvestValue(plant)): string {
@@ -17,8 +20,15 @@ export const dugUpMessage = (name: string, seedBack: boolean): string =>
 /** `💛 Meet Pip` (keeping a plant, with Undo; W1). */
 export const stayMessage = (name: string): string => `💛 Meet ${name}`;
 
-/** `🎓 Pip joins the Meadow` (Graduate, with Undo). */
-export const graduateMessage = (name: string): string => `🎓 ${name} joins the Meadow`;
+/**
+ * Putting down roots, in their voice (the voice toast, D50, with Undo): `“So much room. Thank you for
+ * all of it.”` over `🌳 Pip put down roots in the meadow`.
+ */
+export function rootsMessage(name: string, personality: PersonalityId, plant: PlantId): Message {
+  const what = `${name} put down roots in the meadow`;
+  const said = `${saysText(name, spokenText('roots', personality, name))} ${what}.`;
+  return { text: `🌳 ${what}`, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name)), said } };
+}
 
 /** `+5 🍯 from Rosie` for a ripe gift; nothing otherwise. */
 export const giftMessage = (gift: GiftStatus | null, name: string): string =>

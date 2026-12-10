@@ -801,6 +801,18 @@ button.go-link { padding-block: 10px; margin-block: -10px; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(var(--space-4)); } to { opacity: 1; transform: none; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .toast[data-state='open'] { animation-name: fade-in; } }
+/* The voice toast (D50): a kept plant putting down roots says so. Surface with a rose edge, their face in a rose circle. */
+.toast.voice {
+  gap: 10px; padding: var(--space-4); border: 2px solid var(--color-friend); border-radius: var(--radius-xl);
+  background: var(--color-surface); color: var(--color-text);
+}
+.voice-toast-face {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); font-size: var(--icon-ui); line-height: 1;
+}
+.voice-toast-text { display: flex; flex-direction: column; min-width: 0; }
+.voice-toast-line { font-size: var(--text-md); line-height: 1.3; font-weight: 800; }
+.voice-toast-plain { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; color: var(--color-text-muted); }
 button.toast-undo { flex: none; min-height: 44px; padding: 0 var(--space-6); border: none; border-radius: var(--radius-pill); box-shadow: none;
   background: var(--color-accent); color: var(--color-text); font-weight: 800; }
 button.toast-undo:hover:not(:disabled) { background: var(--color-accent); filter: brightness(.95); }
