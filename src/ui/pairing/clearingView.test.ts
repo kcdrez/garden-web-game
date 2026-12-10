@@ -2,16 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { startPairing } from '../../game/pairing';
 import { settle } from '../../game/settle';
 import { ok, PACE, PAIRING_MS, seq, T0, withPairs } from '../../game/testing';
-import { clearingSides, clearingView } from './clearingView';
+import { clearingStop, clearingView } from './clearingView';
 import { partnerOrder } from './partnerOrder';
 
 // withPairs: 0, 2, 4 radishes; 1, 3 pumpkins; all awake.
 describe('the busy clearing as the field draws it (hatch spec §2–3)', () => {
-  it('two kinds stand on the side nearer their spot; one kind keeps the first-picked on the left', () => {
-    const s = withPairs();
-    expect(clearingSides(s, [3, 0])).toEqual([0, 3]);
-    expect(clearingSides(s, [0, 3])).toEqual([0, 3]);
-    expect(clearingSides(s, [4, 2])).toEqual([4, 2]);
+  it('the bee\'s stops: the first-picked is 1, their partner 2, anyone else none; none while the clearing is empty', () => {
+    expect(clearingStop(withPairs(), 3)).toBeNull();
+    const s = ok(startPairing(withPairs(), 3, 0, T0, PACE, seq(0.5)));
+    expect([clearingStop(s, 3), clearingStop(s, 0), clearingStop(s, 1)]).toEqual([1, 2, null]);
+    const opened = settle(s, T0 + PAIRING_MS + 1);
+    expect(clearingStop(opened, 0)).toBe(2);
   });
 
   it('closed: the time left and how far along; open: fresh until met', () => {

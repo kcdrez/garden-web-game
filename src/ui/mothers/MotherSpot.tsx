@@ -4,6 +4,7 @@ import { motherGiftStatus } from '../../game/mothers';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { GiftChip } from '../gifts/GiftChip';
 import { giftChipText } from '../gifts/labels';
+import { clearingStop } from '../pairing/clearingView';
 import { pollinatingSpotLabel } from '../pairing/labels';
 import { pairingView, type PairingView } from '../pairing/pairingView';
 import { PollenChip } from '../pairing/PollenChip';
@@ -44,7 +45,8 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   const chip: SpotChip = { gift, label: motherChipLabel(gift), paused: state !== 'drinking' || !!m.pairing, pairing: pairingView(s, index, now) };
   const spot = (
     <button className={spotClass(state, !!m.pairing, gift.kind === 'ripe', open)}
-      data-action="mother" data-role="mother" data-mother={index} data-state={state} aria-label={spotSays(m.name, state, chip)}>
+      data-action="mother" data-role="mother" data-mother={index} data-state={state} data-stop={clearingStop(s, index) ?? undefined}
+      aria-label={spotSays(m.name, state, chip)}>
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
       <span className="spot-word">{STATE_WORD[state]}</span>

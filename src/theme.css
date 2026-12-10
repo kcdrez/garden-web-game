@@ -119,7 +119,7 @@
   /* Pollinating and the hatch (test 2, D104/D105/D111; design/ui/2026-12-10-hatch.md) */
   --meadow-clearing-busy-h: 112px; /* the clearing while it holds a seed or a seedling (parent · seed · parent) */
   --hatch-seed: 40px;          /* the closed seed in the clearing */
-  --clearing-bee: 24px;        /* D111: the bee that visits both parents in the clearing (28px at 1200px+) */
+  --clearing-bee: 24px;        /* D111, D126: the pollinating bee flying between the parents and the seed (28px at 1200px+) */
   --packet-parent: 20px;       /* a seedling packet's two parent faces, in the price slot */
   --family-link-near: 4px;     /* the seedling card: the line to the parent it takes after (the other is 2px dashed) */
   --two-tone-mix: 40%;         /* a hybrid's second tone: this much of its own colour, the rest --color-surface */
@@ -231,7 +231,7 @@
   --dur-voice-beat: 1.2s;  /* D50: gap between the two naming beats ("named", then "who they are") */
   --dur-bee: 1.4s;              /* the bee's flight to the first bloom */
   --dur-hatch: 1.6s;            /* the hatch, live: wobble, split, rise, bloom, in one beat (test 2) */
-  --dur-bee-trip: 8s;           /* D111: one round trip of the pollinating bee (sit, fly, sit, fly back) */
+  --dur-bee-trip: 10s;          /* D111, D126: one trip of the pollinating bee (parent, parent, the seed, back) */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-bounce: cubic-bezier(.3, 1.4, .5, 1);
   --press-depth: 3px;

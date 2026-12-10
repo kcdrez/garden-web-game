@@ -5,15 +5,21 @@ import { opensInText } from './labels';
 import { ParentsName } from './ParentsName';
 import { HatchFlowers, SeedShell, ShellHalf } from './SeedArt';
 
-type ClosedProps = { remainingMs: number; progress: number };
+type ClosedProps = { names: [string, string]; remainingMs: number; progress: number };
 
-/** The clearing's middle while the bee works: the closed seed in its dimple over `Opens in 40s` (rose progress line). */
-export const ClosedMiddle = ({ remainingMs, progress }: ClosedProps) => (
+/**
+ * The clearing's middle while the bee works (bee-path spec §4): the closed seed in its dimple over one row, the
+ * `Pip × Moss` pill and `Opens in 40s` (rose progress line).
+ */
+export const ClosedMiddle = ({ names, remainingMs, progress }: ClosedProps) => (
   <span className="clearing-middle">
     <span className="hatch-art"><SeedShell /></span>
-    <span className="gift-chip ripening" data-role="opens-in">
-      <span className="gift-chip-text">{opensInText(remainingMs)}</span>
-      <ProgressLine progress={progress} />
+    <span className="clearing-under">
+      <span className="spot-name"><ParentsName names={names} /></span>
+      <span className="gift-chip ripening" data-role="opens-in">
+        <span className="gift-chip-text">{opensInText(remainingMs)}</span>
+        <ProgressLine progress={progress} />
+      </span>
     </span>
   </span>
 );

@@ -4,7 +4,7 @@
 import type { CalloutInfo } from './callout/useCallout';
 
 /** A theme duration token. */
-export type DurationToken = '--dur-callout' | '--dur-callout-long' | '--dur-toast' | '--dur-toast-long' | '--dur-toast-error' | '--dur-base' | '--dur-pulse' | '--dur-voice-beat' | '--dur-hatch';
+export type DurationToken = '--dur-callout' | '--dur-callout-long' | '--dur-toast' | '--dur-toast-long' | '--dur-toast-error' | '--dur-base' | '--dur-pulse' | '--dur-voice-beat' | '--dur-hatch' | '--dur-slow';
 
 /** A CSS time (`6s`, `360ms`) in ms; anything else is Infinity (stays until dismissed, so it's never lost). */
 export function parseCssTime(value: string): number {

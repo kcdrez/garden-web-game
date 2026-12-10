@@ -15,8 +15,8 @@ import { SeedShell } from './SeedArt';
 
 type SeedlingCardProps = { s: GameState; view: ClearingView; actions: Actions };
 
-/** The parents as the clearing shows them, for the family row. */
-const familySides = (s: GameState, [left, right]: ClearingView['sides']): [FamilySide, FamilySide] =>
+/** The parents for the family row, first-picked on the left. */
+const familySides = (s: GameState, [left, right]: [number, number]): [FamilySide, FamilySide] =>
   [{ m: s.mothers![left], index: left }, { m: s.mothers![right], index: right }];
 
 /**
@@ -40,7 +40,7 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
         note={closed ? undefined : PERSONALITIES[seedling.personality].note} />
       <div className="details-body">
         <div>
-          <FamilyRow sides={familySides(s, view.sides)} child={child} near={near} />
+          <FamilyRow sides={familySides(s, seedling.parents)} child={child} near={near} />
           {near && <p className="family-says" data-role="takes-after">{takesAfterText(near, nameOf)}</p>}
         </div>
         {!closed && <TakeButton full={seedlingTrayFull(s)} onTake={actions.takeSeedling} />}

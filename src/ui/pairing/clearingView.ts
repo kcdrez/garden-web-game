@@ -9,8 +9,6 @@ export type ClearingView = {
   seedling: Seedling;
   /** The parents' names, in pairing order (labels, the name pill, the card). */
   names: [string, string];
-  /** Which parent stands on each side: [left, right], indexes in the Meadow. */
-  sides: [number, number];
   /** While closed: the time left and how far along (0–1). */
   remainingMs: number;
   progress: number;
@@ -19,12 +17,12 @@ export type ClearingView = {
 };
 
 /**
- * Who stands where: for two kinds, each on the side nearer their spot (the lower Meadow index is further up and left
- * in the field's grid) [PLACEHOLDER: by index, not measured spot positions]; for one kind, the first-picked on the left.
+ * A rooted plant's stop on the bee's route while the clearing holds their seed or seedling: 1 the first-picked, 2 the
+ * other (bee-path spec §1; the second's face rocks later); null if they aren't its parent.
  */
-export function clearingSides(s: GameState, [a, b]: [number, number]): [number, number] {
-  const sameKind = s.mothers![a].plant === s.mothers![b].plant;
-  return sameKind || a < b ? [a, b] : [b, a];
+export function clearingStop(s: GameState, index: number): 1 | 2 | null {
+  const at = s.clearing?.seedling.parents.indexOf(index) ?? -1;
+  return at < 0 ? null : at === 0 ? 1 : 2;
 }
 
 /** The clearing's view at `now`. */
@@ -33,7 +31,7 @@ export function clearingView(s: GameState, clearing: Clearing, now: number): Cle
   const closed = clearing.stage === 'pairing';
   const remainingMs = closed ? Math.max(0, clearing.startedAt + clearing.ms - now) : 0;
   return {
-    stage: clearing.stage, seedling, names: parentNames(s, seedling.parents), sides: clearingSides(s, seedling.parents),
+    stage: clearing.stage, seedling, names: parentNames(s, seedling.parents),
     remainingMs, progress: closed && clearing.ms > 0 ? 1 - remainingMs / clearing.ms : 1,
     fresh: clearing.stage === 'hatched' && !clearing.seen,
   };

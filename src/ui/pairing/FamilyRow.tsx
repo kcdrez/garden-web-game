@@ -7,7 +7,7 @@ import { MotherFace } from '../mothers/MotherFace';
 export type FamilySide = { m: Mother; index: number };
 
 type FamilyRowProps = {
-  /** The parents as the clearing shows them, [left, right]. */
+  /** The parents, [left, right]. */
   sides: [FamilySide, FamilySide];
   /** The seed or the seedling, between them. */
   child: ReactNode;
