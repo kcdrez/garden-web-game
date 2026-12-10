@@ -26,21 +26,22 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 
 ## Agent team (experiment, started 2026-12-09)
 Project subagents live in `.claude/agents/`. KC directs; the main session coordinates and commits.
-- `game-designer`: 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
+KC calls them by name (2026-12-10); the agent types keep their role names.
+- `game-designer` (**Desire**): 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
   records each question in `design/proposals/` (proposes, never decides)
-- `artist` (renamed from ui-designer, 2026-12-11): owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
+- `artist` (**Arthur**; renamed from ui-designer, 2026-12-11): owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
   codes), theme variables (`src/theme.css`), mockups and proposals in `design/ui/`; spot-checks
   built screens
-- `product-manager`: writes the brief for each intent (`design/briefs/`); owns the overall experience (flows, onboarding, friction), scope and priority
+- `product-manager` (**Paige** Turner): writes the brief for each intent (`design/briefs/`); owns the overall experience (flows, onboarding, friction), scope and priority
   (`design/backlog.md`: Now / Next session / Stretch / Rejected) and the decision log
   (`design/open-questions.md`); settles disagreements; final say after KC
-- `developer`: full-stack, builds approved work lean (SRP, standard naming), follows the style guide
+- `developer` (**Devin**): full-stack, builds approved work lean (SRP, standard naming), follows the style guide
   exactly, leaves room for known future features, raises tradeoffs/refactors/scope creep to the PM;
   writes unit tests, runs checks (doesn't commit)
-- `tester`: owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
+- `tester` (**Manny**): owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
   style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
   the PM to triage. Runs only once a feature is complete and signed off
-- `simulator`: owns `tools/` (sims of the built game) and `tools/progression/` (an economy model of
+- `simulator` (**Simon**): owns `tools/` (sims of the built game) and `tools/progression/` (an economy model of
   the progression design, run before it's built); answers one specific pacing/balance question per
   run across several player profiles; reports in `design/sim/`; proposes number changes, never decides
 
