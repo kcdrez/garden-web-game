@@ -1,6 +1,7 @@
-// What differs between builds (Vite's mode). `play` and `meadow` are KC's playtest builds: no dev tools, their own tab
-// title. `meadow` (`npm run meadow`, the Meadow start proof of concept) also starts a fresh save in the Meadow, pairs
-// on a short ladder in nursery spots that open as you pair, and shows the Looks slice's words. Browser edge: the rules take these as arguments.
+// What differs between builds (Vite's mode). `play`, `meadow` and `meadow-bloom` are KC's playtest builds: no dev tools,
+// their own tab title. The Meadow builds (`npm run meadow`, `npm run meadow:bloom`, and their `:dev` twins) also start a
+// fresh save in the Meadow, pair on their core's ladder, and show the Looks slice's words; `meadow-bloom` plays the bloom
+// core with its own save and clock keys. Browser edge: the rules take these as arguments.
 
 import { CORES, CURRENCIES, FIRST_FRIEND, MEADOW_START, MEADOW_VOICE, PLAY_PACE, VOICE, type BPlusPace, type Core, type Currency } from './game/content';
 import type { HarvestUse } from './game/harvest';
@@ -14,8 +15,11 @@ import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
 
 const MODE = import.meta.env.MODE;
-/** `meadow-dev` is the Meadow start with the dev panel, for feel checks (KC, 2026-12-11). */
-const MEADOW = MODE === 'meadow' || MODE === 'meadow-dev';
+/**
+ * The Meadow builds: `meadow` (the slow core) and `meadow-bloom` (the bloom core, D240), each with a `-dev` twin that has
+ * the dev panel, for feel checks (KC, 2026-12-11).
+ */
+const MEADOW = ['meadow', 'meadow-dev', 'meadow-bloom', 'meadow-bloom-dev'].includes(MODE);
 
 /**
  * The Meadow core this build plays (D239, D240; KC plays a real day on each): the bloom clock in the `meadow-bloom`
@@ -24,8 +28,11 @@ const MEADOW = MODE === 'meadow' || MODE === 'meadow-dev';
 export const CORE: Core = MODE.startsWith('meadow-bloom') ? 'bloom' : 'slow';
 const CORE_NUMBERS = CORES[CORE];
 
+/** The end of this build's save and clock keys: the bloom core keeps its own, so the two cores never share a save. */
+export const SAVE_KEY_SUFFIX = CORE === 'bloom' ? '.bloom' : '';
+
 /** The dev panel shows in dev builds only (a playtest can't skip time). */
-export const DEV_TOOLS = MODE !== 'play' && MODE !== 'meadow';
+export const DEV_TOOLS = !['play', 'meadow', 'meadow-bloom'].includes(MODE);
 
 /**
  * The dev panel's rows this build shows (P6, KC 2026-12-11: "Many dev tools are irrelevant"). The Meadow builds hide,
@@ -37,7 +44,10 @@ export const DEV_ROWS = { pace: !MEADOW, give: !MEADOW, learn: !MEADOW, jump: !M
 
 /** The tab title, so KC can tell the builds apart. */
 export const TAB_TITLE: string | null =
-  ({ play: 'Garden · Play', meadow: 'Garden · Meadow', 'meadow-dev': 'Garden · Meadow (dev)' } as Record<string, string>)[MODE] ?? null;
+  ({
+    play: 'Garden · Play', meadow: 'Garden · Meadow', 'meadow-dev': 'Garden · Meadow (dev)',
+    'meadow-bloom': 'Garden · Bloom', 'meadow-bloom-dev': 'Garden · Bloom (dev)',
+  } as Record<string, string>)[MODE] ?? null;
 
 /** The B+ pace this build plays at, from the stored one: the Meadow start's own over it (a child ready at once, no upkeep). */
 export const buildPace = (stored: BPlusPace): BPlusPace => (MEADOW ? { ...stored, ...MEADOW_START.pace } : stored);

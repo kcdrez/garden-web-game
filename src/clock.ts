@@ -3,7 +3,9 @@
 // The offset is saved so a reload doesn't send game time backwards.
 // (Later the server will be the authority on time, see design decision W6.)
 
-const KEY = 'garden.clock';
+import { SAVE_KEY_SUFFIX } from './mode';
+
+const KEY = `garden.clock${SAVE_KEY_SUFFIX}`;
 
 interface ClockState {
   /** Real time when the current speed started. */

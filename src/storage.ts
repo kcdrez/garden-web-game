@@ -1,10 +1,11 @@
+import { SAVE_KEY_SUFFIX } from './mode';
 import { CHAPTER_IDS, PLAY_PACE, type BPlusPace, type ChapterId } from './game/content';
 import { migrateSave } from './game/migrate';
 import { normalizePace } from './game/pace';
 import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
 
-const KEY = 'garden.save';
+const KEY = `garden.save${SAVE_KEY_SUFFIX}`;
 /** Dev setting, not part of the save: the B+ timer divisors (see BPLUS_PACE). */
 const PACE_KEY = 'garden.pace';
 /** UI settings, not part of the save: the open place (phones and tablets reopen on it; the Garden tab is `seeds`, D120) and whether the dev panel is open. */

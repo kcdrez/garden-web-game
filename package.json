@@ -10,6 +10,8 @@
     "play": "vite build --mode play --outDir play-dist && vite preview --outDir play-dist --port 4173 --strictPort",
     "meadow": "vite build --mode meadow --outDir meadow-dist && vite preview --outDir meadow-dist --port 4175 --strictPort --bypass-lock",
     "meadow:dev": "vite build --mode meadow-dev --outDir meadow-dev-dist && vite preview --outDir meadow-dev-dist --port 4176 --strictPort --bypass-lock",
+    "meadow:bloom": "vite build --mode meadow-bloom --outDir meadow-bloom-dist && vite preview --outDir meadow-bloom-dist --port 4177 --strictPort --bypass-lock",
+    "meadow:bloom:dev": "vite build --mode meadow-bloom-dev --outDir meadow-bloom-dev-dist && vite preview --outDir meadow-bloom-dev-dist --port 4178 --strictPort --bypass-lock",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "sim": "tsx tools/sim.ts",
