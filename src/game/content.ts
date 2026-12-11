@@ -720,8 +720,8 @@ export const PERSONALITY_IDS: PersonalityId[] = ['eager', 'generous'];
  */
 export type VoiceLineId =
   | 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched'
-  | 'sprouted' | 'leaves';
-// Spicy's lines, and `sprouted` and `leaves` (the first-friend slice's raise, R2 and S2), are Desire's draft
+  | 'sprouted';
+// Spicy's lines, and `sprouted` (the first-friend slice's S2), are Desire's draft
 // (first-friend proposal, "Draft lines") where she wrote one, else the developer's stand-in. [PLACEHOLDER: lines; names last]
 export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!', spicy: '{name}? Fine. It’s growing on me.' },
@@ -741,7 +741,6 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   hatched: { generous: 'Look what we made. Be gentle with them.', eager: 'It opened! Look, look!', spicy: 'Obviously they take after me.' },
   // S2: their first words, at sprout, before they have a name (Desire's example for spicy).
   sprouted: { generous: 'Oh, hello. Is there room in the sun for me too?', eager: 'Hi! Hi! Am I big yet?', spicy: 'Ha. Took you long enough to plant me.' },
-  leaves: { generous: 'Look, leaves. Two of them.', eager: 'LEAVES! Did you see that?', spicy: 'About time.' },
 };
 
 /**
@@ -899,16 +898,17 @@ export const MEADOW_START = {
     pattern: { kind: PatternId; colour?: { hue: number; saturation: number; brightness: number } };
   }[],
   /**
-   * The child's look shows the moment the seed opens, so this is the whole wait to see it. [PLACEHOLDER: 10 s, 30 s,
-   * 1 min, 2 min, 5 min, 10 min, then 15 min (KC, 2026-12-10 playtest: "waiting a whole hour… makes it unfun"; was
-   * 20 s, 2 min, 10 min, 1 h, then 4 h, cute-first §5)]
+   * The child's look shows the moment the seed opens, so this is the whole wait to see it. [PLACEHOLDER: Simon rechecks;
+   * 3 s, 10 s, 30 s, 1 min, 2 min, 5 min, 10 min, then 15 min (D245, KC at 1×: "too long to start"; was 10 s to 15 min,
+   * and before that 20 s, 2 min, 10 min, 1 h, then 4 h, cute-first §5)]
    */
-  pairingLadderMs: [10 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE],
+  pairingLadderMs: [3 * SECOND, 10 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE],
   /**
    * A pair's child planted in a bed sprouts in at most this long (a quicker kind keeps its own time; its personality's
-   * bonus applies); then it's raised (FIRST_FRIEND.raise). [PLACEHOLDER: 10 s (R2, D190); was 2 min to grown]
+   * bonus applies); then it's raised (FIRST_FRIEND.raise). [PLACEHOLDER: Simon rechecks; 3 s (D245); was 10 s (R2,
+   * D190), and 2 min to grown before that]
    */
-  childGrowMs: 10 * SECOND,
+  childGrowMs: 3 * SECOND,
   /**
    * Bees (B4-1, D220; were nursery spots, D183 items 3–4): 2 at the start, a 3rd after the 3rd pairing, a 4th after the
    * 10th, free and by themselves, but never more than your friends in the Meadow (D229; at least one, bees.ts); each
@@ -937,14 +937,13 @@ export const FIRST_FRIEND = {
   /** The personalities a seedling's 1-in-5 "any" roll draws from in the Meadow builds (the elders' three, D208). */
   voices: ['spicy', 'eager', 'generous'] as PersonalityId[],
   /**
-   * Raising in the cradle row (R2, D190; D225, D227): from planting, the leaves come on their own (L1) and the flower
+   * Raising in the cradle row (R2, D190; D225, D227; sprout → flower, the leaves cut, D246): from planting, the flower
    * waits for the bloom tap, at these times by how many friends you've raised so far (the last step repeats). The sprout
-   * is MEADOW_START.childGrowMs. Leaves as before (the first friend's 1 min, then 2 min). [PLACEHOLDER: D227's raise
-   * ladder, 3, 3, 3, 3, 5, 10 min; run 1 tunes it, its top is KC's rhythm call]
+   * is MEADOW_START.childGrowMs. [PLACEHOLDER: Simon rechecks; D245's raise ladder, 30 s, 1, 3, 3, 5, 10 min (was 3, 3,
+   * 3, 3, 5, 10 min); its top is KC's rhythm call]
    */
   raise: {
-    leavesMs: [1 * MINUTE, 2 * MINUTE],
-    flowerMs: [3 * MINUTE, 3 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE],
+    flowerMs: [30 * SECOND, 1 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE],
   },
   /** The pairing (all pairings, the gardener's offers included; PM call 1) whose seed comes out spotted (T2, D207). */
   spotsAtPairing: 4,

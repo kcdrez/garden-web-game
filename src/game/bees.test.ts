@@ -41,15 +41,15 @@ describe('bees (B4-1, D220; were nursery spots, D183)', () => {
     expect(pairBlock(two, 4, T0, RULES)).toBe('Every bee is out');
   });
 
-  it('the 3rd pairing brings the 3rd bee: with two out, a third is home and starts at 10 s', () => {
+  it('the 3rd pairing brings the 3rd bee: with two out, a third is home and starts at the first rung, 3 s', () => {
     const third = ok(startPairing(withPairings(2), 0, 1, T0, PACE, seq(0.5), RULES));
     expect(beeCount(third, RULES)).toBe(3);
     const fourth = ok(startPairing(third, 2, 3, T0, PACE, seq(0.5), RULES));
     expect(freeBee(fourth, RULES)).toBe(2);
-    expect(nextPairingMs(fourth, PACE, RULES)).toBe(10 * S);
+    expect(nextPairingMs(fourth, PACE, RULES)).toBe(3 * S);
   });
 
-  it('each bee climbs its own ladder, so a new bee starts at 10 s', () => {
+  it('each bee climbs its own ladder, so a new bee starts at the first rung', () => {
     let run = { s: withPairs(), at: T0 };
     const times: number[] = [];
     for (let i = 0; i < 3; i++) {
@@ -57,11 +57,11 @@ describe('bees (B4-1, D220; were nursery spots, D183)', () => {
       times.push(r.ms);
       run = r;
     }
-    // Always the first bee home: bee 0 climbs 10 s, 30 s, 1 m; bee 1 hasn't flown, so it would start at 10 s.
-    expect(times).toEqual([10 * S, 30 * S, 60 * S]);
+    // Always the first bee home: bee 0 climbs 3 s, 10 s, 30 s; bee 1 hasn't flown, so it would start at 3 s.
+    expect(times).toEqual([3 * S, 10 * S, 30 * S]);
     expect(run.s.bees).toEqual([3, 0, 0]); // every bee that has come stays (D213)
     const busy = ok(startPairing(run.s, 0, 1, run.at, PACE, seq(0.5), RULES));
-    expect(nextPairingMs(busy, PACE, RULES)).toBe(10 * S);
+    expect(nextPairingMs(busy, PACE, RULES)).toBe(3 * S);
   });
 
   it('both seeds are ready on time, each where it lies, the sooner first', () => {

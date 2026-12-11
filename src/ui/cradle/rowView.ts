@@ -11,14 +11,14 @@ type Place = { spot: number; names: [string, string]; seedling: Seedling };
 
 /**
  * One place in the row: a bee out (its ghost cell), a pod ready (`wrapped` until opened), a seed sprouting, a sprout to
- * name, a friend growing (`leaves` once they've come), or a friend ready to bloom.
+ * name, a friend growing (a sprout), or a friend ready to bloom.
  */
 export type CellView = Place & (
   | { kind: 'flying'; remainingMs: number }
   | { kind: 'pod'; wrapped: boolean }
   | { kind: 'seed'; sproutInMs: number }
   | { kind: 'name' }
-  | { kind: 'growing'; name: string; leaves: boolean; flowerInMs: number }
+  | { kind: 'growing'; name: string; flowerInMs: number }
   | { kind: 'bloom'; name: string }
 );
 
@@ -30,7 +30,7 @@ function plantedView(place: Place, cell: PlantedCell, now: number): CellView {
   }
   const stage = raiseStage(friend.raise, now);
   if (stage.kind === 'flowerDue') return { ...place, kind: 'bloom', name: friend.name };
-  return { ...place, kind: 'growing', name: friend.name, leaves: stage.kind === 'leaves', flowerInMs: friend.raise.flowerAt - now };
+  return { ...place, kind: 'growing', name: friend.name, flowerInMs: stage.flowerInMs };
 }
 
 /** Place `spot`'s view at `now`. */

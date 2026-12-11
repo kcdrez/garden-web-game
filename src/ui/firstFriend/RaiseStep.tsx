@@ -6,7 +6,7 @@ type RaiseStepProps = { raise: Raise; now: number; onBloom(): void };
 
 /**
  * A friend being raised in the cradle row (R2, D225), on their card: the wait for their next step, or the bloom tap once
- * it's due (🌸 Bloom: they join the Meadow; the leaves come on their own, L1).
+ * it's due (🌸 Bloom: they join the Meadow).
  */
 export function RaiseStep({ raise, now, onBloom }: RaiseStepProps) {
   const view = raiseView(raiseStage(raise, now));

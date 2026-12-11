@@ -3,6 +3,7 @@ import { colourName } from './colourNames';
 import { FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
 import { elderSeedBlock, offeredElders, takeElderSeed } from './elderSeeds';
 import { familyMembers, hasCrossed, type Member } from './family';
+import type { Friend } from './friends';
 import { rollPersonality } from './hatch';
 import { nearestStarter } from './lineage';
 import { meadowStart } from './meadowStart';
@@ -107,15 +108,15 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const cell = plantedIn(named, 0)!;
     expect(cell.friend!.personality).toBe('generous');
-    expect(cell.friend!.raise).toEqual({ leavesAt: cell.plantedAt + 60_000, flowerAt: cell.plantedAt + 180_000 });
+    expect(cell.friend!.raise).toEqual({ flowerAt: cell.plantedAt + 30_000 });
   });
 
-  it('the leaves come on their own (L1); the bloom waits for its tap, then they step into the Meadow and the place closes', () => {
+  it('a sprout until their flower (no leaves stage, D246); the bloom waits for its tap, then they step into the Meadow', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const friend = plantedIn(named, 0)!.friend!;
     const r = friend.raise!;
-    expect(raiseStage(r, r.leavesAt).kind).toBe('leaves');
-    expect(friendVoice({ plant: 'corn' }, friend, r.leavesAt).moment).toBe('leaves');
+    expect(raiseStage(r, r.flowerAt - 1)).toEqual({ kind: 'sprout', flowerInMs: 1 });
+    expect(friendVoice({ plant: 'corn' }, friend, r.flowerAt - 1).moment).toBe('named');
     expect(raiseStage(r, r.flowerAt + HOUR).kind).toBe('flowerDue'); // waits, even long after
     expect(bloom(named, 0, r.flowerAt - 1, pace).ok).toBe(false);
     const bloomed = ok(bloom(named, 0, r.flowerAt + HOUR, pace));
@@ -123,18 +124,23 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     expect(bloomed.nursery).toEqual([]);
   });
 
-  it('an old raise whose leaves weren\'t tapped is in flower once due (a due Leaves tap counts as done)', () => {
-    expect(raiseStage({ leavesAt: T0, flowerAt: T0 + 10 }, T0 + 10).kind).toBe('flowerDue');
+  it('an old save\'s raise with leaves times and a tapped leaves line: leaves count as done, the line is no longer said', () => {
+    const old = { leavesAt: T0 + 60_000, leavesTapped: T0 + 60_000, flowerAt: T0 + 120_000 };
+    expect(raiseStage(old, T0 + 70_000)).toEqual({ kind: 'sprout', flowerInMs: 50_000 });
+    expect(raiseStage(old, T0 + 120_000).kind).toBe('flowerDue');
+    const friend = { ...plantedIn(ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern')), 0)!.friend!, raise: old };
+    const oldSaid = { ...friend, said: { line: 'leaves', at: T0 + 60_000 } } as unknown as Friend;
+    expect(friendVoice({ plant: 'corn' }, oldSaid, T0 + 70_000).moment).toBe('named');
   });
 
-  it('the flower time follows the raise ladder by friends raised so far: 3, 3, 3, 3, 5, 10 min (D227)', () => {
+  it('the flower time follows the raise ladder by friends raised so far: 30 s, 1, 3, 3, 5, 10 min (D227, D245)', () => {
     const flowerMs = (raised: number): number => {
       const friends = Array.from({ length: raised }, () => ({ ...start.mothers![0], elder: undefined }));
       const s = { ...planted.s, mothers: [...start.mothers!, ...friends] };
       const cell = plantedIn(ok(nameInRow(s, 0, planted.at, pace, 'Wren')), 0)!;
       return (cell.friend!.raise!.flowerAt - cell.plantedAt) / 60_000;
     };
-    expect([0, 1, 2, 3, 4, 5, 9].map(flowerMs)).toEqual([3, 3, 3, 3, 5, 10, 10]);
+    expect([0, 1, 2, 3, 4, 5, 9].map(flowerMs)).toEqual([0.5, 1, 3, 3, 5, 10, 10]);
   });
 
   it('a friend named while another is still growing counts them as raised', () => {
@@ -252,7 +258,7 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
 
   it('lands at a known minute on a straight play-through at R2\'s numbers (reported to Paige)', () => {
     const { minutes } = playToFourth();
-    expect(minutes).toBeGreaterThan(3);
+    expect(minutes).toBeGreaterThan(1.5); // D245's faster opening: about 2 min
     expect(minutes).toBeLessThan(10); // PM call 1's flag: well under Desire's 15–20
   });
 

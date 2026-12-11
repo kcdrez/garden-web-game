@@ -48,7 +48,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
     <><LookLine plant={plot.plant} colour={plot.colour} pattern={plot.pattern} /><CarriesLine copies={plot.copies} />
       <LineageLines s={s} parents={plot.hatch?.parents} /></>
   );
-  const face = <PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend, now)} />;
+  const face = <PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend)} />;
   return (
     <>
       <DetailsHead tone="friend" title={friend.name} sub={<KindLine {...kind} fresh={meeting} />} lines={looks}

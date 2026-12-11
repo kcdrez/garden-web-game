@@ -22,9 +22,9 @@ function pairAndTake(s: GameState, at: number): { s: GameState; at: number } {
 }
 
 describe('the pairing ladder', () => {
-  it('the Meadow start\'s ladder: 10 s, 30 s, 1 min, 2 min, 5 min, 10 min, then 15 min from the 7th on', () => {
-    const steps = [0, 1, 2, 3, 4, 5, 6, 7, 20].map((done) => ladderStep(LADDER, done));
-    expect(steps).toEqual([10 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M, 15 * M, 15 * M]);
+  it('the Meadow start\'s ladder: 3 s, 10 s, 30 s, 1, 2, 5, 10 min, then 15 min from the 8th on (D245)', () => {
+    const steps = [0, 1, 2, 3, 4, 5, 6, 7, 8, 20].map((done) => ladderStep(LADDER, done));
+    expect(steps).toEqual([3 * S, 10 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M, 15 * M, 15 * M]);
   });
 
   it('without a ladder, the next pairing takes one gift\'s paced time, however many came before', () => {
@@ -39,13 +39,13 @@ describe('the pairing ladder', () => {
       run = pairAndTake({ ...run.s, seedlings: [] }, run.at);
       times.push(run.at - before);
     }
-    expect(times).toEqual([10 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M, 15 * M]);
+    expect(times).toEqual([3 * S, 10 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M]);
     expect(run.s.pairings).toBe(8);
   });
 
   it('a save from before the count reads as no pairings yet (the ladder starts at its first step)', () => {
     const { pairings: _, ...old } = withPairs();
-    expect(nextPairingMs({ ...old, nursery: [] }, PACE, RULES)).toBe(10 * S);
+    expect(nextPairingMs({ ...old, nursery: [] }, PACE, RULES)).toBe(3 * S);
   });
 
   it('the normal game counts pairings too, and its time is unchanged', () => {

@@ -12,8 +12,7 @@ import { needsYou, type CellView } from './rowView';
 function CellFace({ cell }: { cell: CellView }) {
   if (cell.kind === 'flying' || cell.kind === 'pod') return <SeedShell />;
   const { plant, colour, pattern } = cell.seedling;
-  const stage = cell.kind === 'bloom' ? 'grown' : cell.kind === 'growing' && cell.leaves ? 'leaves' : 'sprout';
-  return <PlantFace plant={plant} colour={colour} pattern={pattern} stage={stage} />;
+  return <PlantFace plant={plant} colour={colour} pattern={pattern} stage={cell.kind === 'bloom' ? 'grown' : 'sprout'} />;
 }
 
 /**

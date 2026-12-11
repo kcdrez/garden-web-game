@@ -30,7 +30,7 @@ const PUMPKIN_LOBES: [number, number, number, number][] = [[10, 19, 7, 9], [22, 
 /** One path as a body's only shape. */
 const onePath = (d: string): Shapes => (className) => [<path key="p" className={className} d={d} />];
 
-/** Corn's husk leaves, wrapped round the cob's foot (its leaves stage and in flower). */
+/** Corn's husk leaves, wrapped round the cob's foot (in flower). */
 const CornHusks = () => (
   <g className="art-leaf">
     <path d="M16 29 C 9 28 6.5 19 8.5 12 C 11.5 17 13.5 23 16 29 Z" />
@@ -50,8 +50,8 @@ const CornInFlower = () => (
 const cob = (cx: number, cy: number, rx: number, ry: number): Shapes => (className) =>
   [<ellipse key="cob" className={className} cx={cx} cy={cy} rx={rx} ry={ry} />];
 
-/** A body at each stage; `leaves` (the first-friend slice's raise, R2) is optional and falls back to `grown`. */
-type StagedBodies = { grown: PlantBody; sprout: PlantBody; leaves?: PlantBody };
+/** A body at each stage. */
+type StagedBodies = { grown: PlantBody; sprout: PlantBody };
 
 export const BODIES: Record<'pumpkin' | 'radish' | 'corn', StagedBodies> = {
   pumpkin: {
@@ -79,8 +79,6 @@ export const BODIES: Record<'pumpkin' | 'radish' | 'corn', StagedBodies> = {
   corn: {
     // In flower (the Meadow): the cob, husks and a tassel.
     grown: { under: <CornInFlower />, shapes: cob(16, 18, 5, 10), box: [11, 8, 21, 28], centre: [16, 18] },
-    // Leaves (raised on the bed): the same cob and husks, no tassel yet.
-    leaves: { under: <CornHusks />, shapes: cob(16, 19, 4.5, 9), box: [11.5, 10, 20.5, 28], centre: [16, 19] },
     // A small cob peeks out between two leaves.
     sprout: { under: <SproutLeaves />, shapes: cob(16, 23.5, 3.5, 5), box: [12.5, 18.5, 19.5, 28.5], centre: [16, 23.5] },
   },

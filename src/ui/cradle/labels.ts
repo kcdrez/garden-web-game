@@ -28,7 +28,7 @@ const parentsOf = (cell: CellView): string => bothNames(...cell.names);
 /** Who's in the place, under its art: the friend's name, else the parents'. */
 export const cellName = (cell: CellView): string => ('name' in cell ? cell.name : parentsOf(cell));
 
-/** A place read out (Arthur's note): `Pip and Moss's pod, ready to open`, `Wren, leaves, flower in 1m 20s`. */
+/** A place read out (Arthur's note): `Pip and Moss's pod, ready to open`, `Wren, sprout, flower in 1m 20s`. */
 export function cellLabel(cell: CellView): string {
   switch (cell.kind) {
     case 'flying':
@@ -40,7 +40,7 @@ export function cellLabel(cell: CellView): string {
     case 'name':
       return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
     case 'growing':
-      return `${cell.name}, ${cell.leaves ? 'leaves' : 'sprout'}, flower in ${formatDuration(cell.flowerInMs)}`;
+      return `${cell.name}, sprout, flower in ${formatDuration(cell.flowerInMs)}`;
     case 'bloom':
       return `${cell.name}, ready to bloom`;
   }

@@ -98,16 +98,13 @@ function tints(colour: PlantColour, pattern?: Pattern): CSSProperties {
   return style as CSSProperties;
 }
 
-/** A sprite's stage: a sprout while growing, the plant when ready; `leaves` between (a friend being raised, R2). */
-export type ArtStage = 'sprout' | 'leaves' | 'grown';
+/** A sprite's stage: a sprout while growing, the plant when ready. */
+export type ArtStage = 'sprout' | 'grown';
 
 type PlantArtProps = { plant: PlantId; colour: PlantColour; pattern?: Pattern; stage: ArtStage };
 
-/** The body for a stage: its own, or (for leaves, where a kind has none) its grown one. */
-const bodyAt = (plant: PlantId, stage: ArtStage): PlantBody | undefined => {
-  const bodies = BODIES[plant as keyof typeof BODIES];
-  return bodies && (stage === 'leaves' ? (bodies.leaves ?? bodies.grown) : bodies[stage]);
-};
+/** The body for a stage, for kinds with art. */
+const bodyAt = (plant: PlantId, stage: ArtStage): PlantBody | undefined => BODIES[plant as keyof typeof BODIES]?.[stage];
 
 /** The tinted sprite for a plant, with its pattern: a sprout while growing, the plant when ready. */
 export function PlantArt({ plant, colour, pattern, stage }: PlantArtProps) {
