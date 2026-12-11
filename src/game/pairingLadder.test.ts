@@ -23,15 +23,14 @@ function pairAndTake(s: GameState, at: number): { s: GameState; at: number } {
 }
 
 describe('the pairing ladder', () => {
-  it('the slow core\'s ladder: 3, 5, 10, 15, 30 s, 1, 2, 5, 10, 15, 30 min, 1, 2 h, then 4 h from the 14th on (D248, D250)', () => {
-    const steps = Array.from({ length: 15 }, (_, done) => ladderStep(LADDER, done));
-    expect(steps).toEqual([
-      3 * S, 5 * S, 10 * S, 15 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M, 30 * M, 1 * H, 2 * H, 4 * H, 4 * H,
-    ]);
+  it('the slow core\'s ladder: #108 A\'s opening 3, 20, 45 s, 1, 1.5, 2 min, then 5, 10, 15, 30 min, 1, 2 h, then 4 h', () => {
+    const steps = Array.from({ length: 14 }, (_, done) => ladderStep(LADDER, done));
+    expect(steps).toEqual([3 * S, 20 * S, 45 * S, 1 * M, 90 * S, 2 * M, 5 * M, 10 * M, 15 * M, 30 * M, 1 * H, 2 * H, 4 * H, 4 * H]);
   });
 
-  it('the bloom core\'s flights: 3 s, 5 s, then 10 s every time (D247, D250)', () => {
-    expect([0, 1, 2, 5, 40].map((done) => ladderStep(CORES.bloom.pairingLadderMs, done))).toEqual([3 * S, 5 * S, 10 * S, 10 * S, 10 * S]);
+  it('the bloom core\'s flights: the same opening, then 10 s every time (D247, #108 A)', () => {
+    const steps = [0, 1, 2, 3, 4, 5, 6, 40].map((done) => ladderStep(CORES.bloom.pairingLadderMs, done));
+    expect(steps).toEqual([3 * S, 20 * S, 45 * S, 1 * M, 90 * S, 2 * M, 10 * S, 10 * S]);
   });
 
   it('without a ladder, the next pairing takes one gift\'s paced time, however many came before', () => {
@@ -46,7 +45,7 @@ describe('the pairing ladder', () => {
       run = pairAndTake({ ...run.s, seedlings: [] }, run.at);
       times.push(run.at - before);
     }
-    expect(times).toEqual([3 * S, 5 * S, 10 * S, 15 * S, 30 * S, 1 * M, 2 * M, 5 * M]);
+    expect(times).toEqual([3 * S, 20 * S, 45 * S, 1 * M, 90 * S, 2 * M, 5 * M, 10 * M]);
     expect(run.s.pairings).toBe(8);
   });
 

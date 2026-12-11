@@ -9,7 +9,8 @@ import { PACE, PAIRING_MS, T0, ok, seq, withPairs } from './testing';
 import type { GameState } from './state';
 
 const S = 1_000;
-const RULES = { ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees };
+/** A two-bee start for the mechanics (the build's own schedule is tested on its own below). */
+const RULES = { ladder: CORES.slow.pairingLadderMs, bees: { start: 2, after: [3, 10] } };
 const withPairings = (pairings: number): GameState => ({ ...withPairs(), pairings });
 
 /** Pair `a` with `b` at `at` in the first free spot, wait it out, take the seedling (the tray is emptied first). */
@@ -26,11 +27,16 @@ describe('bees (B4-1, D220; were nursery spots, D183)', () => {
     expect([beeCount(withPairings(50)), pairingsToNextBee(withPairings(50))]).toEqual([1, null]);
   });
 
-  it('the Meadow start: 2 at the start, a 3rd after the 3rd pairing, a 4th after the 10th, then no more', () => {
+  it('a schedule: 2 at the start, a 3rd after the 3rd pairing, a 4th after the 10th, then no more', () => {
     const counts = [0, 2, 3, 9, 10, 40].map((n) => beeCount(withPairings(n), RULES));
     expect(counts).toEqual([2, 2, 3, 3, 4, 4]);
     const toNext = [0, 2, 3, 9, 10].map((n) => pairingsToNextBee(withPairings(n), RULES));
     expect(toNext).toEqual([3, 1, 7, 1, null]);
+  });
+
+  it('the Meadow start (#108 A): one bee until the 4th pairing\'s stowaway, a 2nd from the 5th pairing, a 3rd after the 10th', () => {
+    const meadow = { bees: MEADOW_START.bees };
+    expect([0, 4, 5, 9, 10, 40].map((n) => beeCount(withPairings(n), meadow))).toEqual([1, 1, 2, 2, 3, 3]);
   });
 
   it('two pairings run at once from the start, one bee each; a third waits for a bee', () => {
@@ -57,8 +63,8 @@ describe('bees (B4-1, D220; were nursery spots, D183)', () => {
       times.push(r.ms);
       run = r;
     }
-    // Always the first bee home: bee 0 climbs 3 s, 5 s, 10 s; bee 1 hasn't flown, so it would start at 3 s.
-    expect(times).toEqual([3 * S, 5 * S, 10 * S]);
+    // Always the first bee home: bee 0 climbs 3, 20, 45 s; bee 1 hasn't flown, so it would start at 3 s.
+    expect(times).toEqual([3 * S, 20 * S, 45 * S]);
     expect(run.s.bees).toEqual([3, 0, 0]); // every bee that has come stays (D213)
     const busy = ok(startPairing(run.s, 0, 1, run.at, PACE, seq(0.5), RULES));
     expect(nextPairingMs(busy, run.at, PACE, RULES)).toBe(3 * S);

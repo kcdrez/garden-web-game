@@ -904,12 +904,12 @@ export const MEADOW_START = {
    */
   childGrowMs: 3 * SECOND,
   /**
-   * Bees (B4-1, D220; were nursery spots, D183 items 3–4): 2 at the start, a 3rd after the 3rd pairing, a 4th after the
-   * 10th, free and by themselves, but never more than your friends in the Meadow (D229; at least one, bees.ts); each
-   * climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four
-   * starters make two pairs; a fast first unlock, then a longer one)]
+   * Bees (B4-1, D220; were nursery spots, D183 items 3–4): 1 at the start, a 2nd once the 5th pairing starts (with one
+   * bee that's the first after the 4th pairing's stowaway, #108 A), a 3rd after the 10th, free and by themselves, but
+   * never more than your friends in the Meadow (D229; at least one, bees.ts); each climbs its own ladder.
+   * [PLACEHOLDER: 1, then the 5th and 10th pairing (#108 A: one bee until the stowaway); was 2, then the 3rd and 10th]
    */
-  bees: { start: 2, after: [3, 10] },
+  bees: { start: 1, after: [5, 10] },
   /**
    * The POC's B+ pace over the play pace. `friendStages` ∞: a kept child is Grown and ready to move to the Meadow the
    * moment it's kept (D183 item 1) [PLACEHOLDER: 0; the first-friend slice sets real raising time]. `motherUpkeep` 0:
@@ -933,31 +933,36 @@ export const MEADOW_START = {
  * - `beeRestMs`: how long a bee rests after each flight, by the flights it carried before it (the last step repeats:
  *   `[0]`: never rests). Friends never rest under either core.
  */
+/**
+ * The opening both cores share (#108 option A, KC 2026-12-11: few friends early, each one noticed): each bee's first
+ * flights, and the raise's first flowers by friends raised so far. Then each core's own later steps (CORES).
+ * [PLACEHOLDER: Simon rechecks; Desire's numbers]
+ */
+const OPENING_FLIGHTS_MS = [3 * SECOND, 20 * SECOND, 45 * SECOND, 1 * MINUTE, 90 * SECOND, 2 * MINUTE];
+const OPENING_FLOWERS_MS = [5 * SECOND, 15 * SECOND, 20 * SECOND, 30 * SECOND];
+
 export const CORES = {
   /**
-   * The slow clock (D248, Simon's A; D250's opening): each bee's ladder goes on past 15 min. [PLACEHOLDER: Simon
-   * rechecks; flights 3, 5, 10, 15, 30 s, then 1, 2, 5, 10, 15, 30 min, 1, 2, then 4 h; the raise 5, 5, 10, 15, 30 s,
-   * then 1, 3, 3, 5, 10 min (D250)]
+   * The slow clock (D248, Simon's A), with #108 A's opening (each friend gets their minute): each bee's ladder goes on
+   * past 15 min. [PLACEHOLDER: Simon rechecks; flights 3, 20, 45 s, 1, 1.5, 2 min, then 5, 10, 15, 30 min, 1, 2, then
+   * 4 h; the raise 5, 15, 20, 30 s, then 1, 3, 3, 5, 10 min (#108 A over D250)]
    */
   slow: {
     pairingLadderMs: [
-      3 * SECOND, 5 * SECOND, 10 * SECOND, 15 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE,
-      15 * MINUTE, 30 * MINUTE, 1 * HOUR, 2 * HOUR, 4 * HOUR,
+      ...OPENING_FLIGHTS_MS, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE, 30 * MINUTE, 1 * HOUR, 2 * HOUR, 4 * HOUR,
     ],
-    flowerMs: [
-      5 * SECOND, 5 * SECOND, 10 * SECOND, 15 * SECOND, 30 * SECOND,
-      1 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE,
-    ],
+    flowerMs: [...OPENING_FLOWERS_MS, 1 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE],
     beeRestMs: [0],
   },
   /**
-   * The bloom clock (D247, Simon's Cbee; D250's opening): quick flights and raises, and the wait sits on the hive: each
-   * bee rests after a flight, none for its first five (a free hive start). [PLACEHOLDER: Simon rechecks; flights 3 s,
-   * 5 s, then 10 s; the raise 5, 5, 10, 15, 30 s, then 1 min; rests 0 ×5, then 1, 5, 30 min, 1 h, then 4 h (D250)]
+   * The bloom clock (D247, Simon's Cbee), with #108 A's opening: then quick flights and raises, and the wait sits on the
+   * hive: each bee rests after a flight, none for its first five (a free hive start). [PLACEHOLDER: Simon rechecks;
+   * flights 3, 20, 45 s, 1, 1.5, 2 min, then 10 s (the core's own later flight: shorter than the opening's last, the
+   * rests take over); the raise 5, 15, 20, 30 s, then 1 min; rests 0 ×5, then 1, 5, 30 min, 1 h, then 4 h (D250)]
    */
   bloom: {
-    pairingLadderMs: [3 * SECOND, 5 * SECOND, 10 * SECOND],
-    flowerMs: [5 * SECOND, 5 * SECOND, 10 * SECOND, 15 * SECOND, 30 * SECOND, 1 * MINUTE],
+    pairingLadderMs: [...OPENING_FLIGHTS_MS, 10 * SECOND],
+    flowerMs: [...OPENING_FLOWERS_MS, 1 * MINUTE],
     beeRestMs: [0, 0, 0, 0, 0, 1 * MINUTE, 5 * MINUTE, 30 * MINUTE, 1 * HOUR, 4 * HOUR],
   },
 };

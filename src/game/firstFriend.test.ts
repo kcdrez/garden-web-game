@@ -141,12 +141,12 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     return (cell.friend!.raise!.flowerAt - cell.plantedAt) / 1_000;
   };
 
-  it('the slow core: the flower by friends raised so far: 5, 5, 10, 15, 30 s, then 1, 3, 3, 5, 10 min (D227, D250)', () => {
-    expect(Array.from({ length: 11 }, (_, n) => flowerSeconds('slow')(n))).toEqual([5, 5, 10, 15, 30, 60, 180, 180, 300, 600, 600]);
+  it('the slow core: the flower by friends raised so far: 5, 15, 20, 30 s, then 1, 3, 3, 5, 10 min (D227, #108 A)', () => {
+    expect(Array.from({ length: 10 }, (_, n) => flowerSeconds('slow')(n))).toEqual([5, 15, 20, 30, 60, 180, 180, 300, 600, 600]);
   });
 
-  it('the bloom core: 5, 5, 10, 15, 30 s, then 1 min for everyone (D247, D250)', () => {
-    expect([0, 1, 2, 3, 4, 5, 9].map(flowerSeconds('bloom'))).toEqual([5, 5, 10, 15, 30, 60, 60]);
+  it('the bloom core: 5, 15, 20, 30 s, then 1 min for everyone (D247, #108 A)', () => {
+    expect([0, 1, 2, 3, 4, 9].map(flowerSeconds('bloom'))).toEqual([5, 15, 20, 30, 60, 60]);
   });
 
   it('a friend named while another is still growing counts them as raised', () => {
@@ -155,7 +155,7 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     const second = ok(takeElderSeed({ ...s, gardener: { given: [] } }, 0, planted.at, pace, seq(0.5), RULES));
     const next = plantFrom(second, 1, planted.at);
     const cell = plantedIn(ok(nameInRow(next.s, 1, next.at, pace, 'Wren')), 1)!;
-    expect(cell.friend!.raise!.flowerAt - cell.plantedAt).toBe(30_000); // 3 rooted + Fern: the 5th step
+    expect(cell.friend!.raise!.flowerAt - cell.plantedAt).toBe(60_000); // 3 rooted + Fern: the 5th step
   });
 });
 

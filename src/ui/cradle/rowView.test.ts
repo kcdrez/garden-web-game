@@ -18,7 +18,7 @@ const pod: Clearing = { stage: 'hatched', hatchedAt: T0, seedling };
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const row = (...cells: Clearing[]): GameState => cells.reduce(addSpot, { ...withPairs(), nursery: [] });
 
-/** A row of a bee out, a wrapped pod, an eager seed sprouting (×0.85), a sprout to name, a friend growing (5 raised: 1 min, D250). */
+/** A row of a bee out, a wrapped pod, an eager seed sprouting (×0.85), a sprout to name, a friend growing (5 raised: 3 min, #108 A). */
 function fullRow(): GameState {
   const planted = ok(plantInRow(row(flying, pod, pod, pod, pod), 2, T0, 10_000));
   const sprouts = ok(plantInRow(ok(plantInRow(planted, 3, T0 - 20_000, 10_000)), 4, T0 - 20_000, 10_000));
@@ -29,14 +29,14 @@ describe('the cradle row\'s views and words (D225)', () => {
   it('every place in arrival order, with its pill, never colour alone', () => {
     const cells = rowCells(fullRow(), T0);
     expect(cells.map((c) => c.kind)).toEqual(['flying', 'pod', 'seed', 'name', 'growing']);
-    expect(cells.map(cellPill)).toEqual(['🐝 40s', '🎀 Ready', '⏱ 9s', '✏️ Name', '⏱ 40s']);
+    expect(cells.map(cellPill)).toEqual(['🐝 40s', '🎀 Ready', '⏱ 9s', '✏️ Name', '⏱ 2m 40s']);
   });
 
   it('read out per Arthur\'s note', () => {
     const cells = rowCells(fullRow(), T0);
     expect(cells.map(cellLabel)).toEqual([
       'Bee out with M0 and M1, back in 40s', "M0 and M1's pod, ready to open, new", 'Seedling of M0 and M1, sprouts in 9s',
-      'Seedling of M0 and M1, sprout, ready to name', 'Wren, sprout, flower in 40s',
+      'Seedling of M0 and M1, sprout, ready to name', 'Wren, sprout, flower in 2m 40s',
     ]);
   });
 

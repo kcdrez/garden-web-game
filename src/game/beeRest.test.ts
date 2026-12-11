@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CORES, MEADOW_START } from './content';
+import { CORES } from './content';
 import { beePairings, freeBee, homeBees } from './bees';
 import { ladderStep } from './pairingLadder';
 import { nextBeeHomeAt, restEndsAt, restingBees } from './beeRest';
@@ -14,8 +14,8 @@ import type { GameState } from './state';
 const S = 1_000;
 const M = 60 * S;
 const H = 60 * M;
-/** The bloom core's flight from the 3rd on. */
-const FLIGHT = 10 * S;
+/** The bloom core's 6th flight (#108 A's opening, its last step). */
+const FLIGHT = 2 * M;
 /** The bloom and slow cores, with one bee so each flight is the same bee. */
 const BLOOM: PairingRules = { ladder: CORES.bloom.pairingLadderMs, beeRestMs: CORES.bloom.beeRestMs, bees: { start: 1, after: [] } };
 const SLOW: PairingRules = { ladder: CORES.slow.pairingLadderMs, beeRestMs: CORES.slow.beeRestMs, bees: { start: 1, after: [] } };
@@ -56,7 +56,7 @@ describe('the bloom core: each bee rests after a flight (D247, D250)', () => {
   });
 
   it('a resting bee leaves the others free: the next bee home goes', () => {
-    const two: PairingRules = { ...BLOOM, bees: MEADOW_START.bees };
+    const two: PairingRules = { ...BLOOM, bees: { start: 2, after: [] } };
     const s = { ...withPairs(), bees: [5, 0], beeRests: { 0: { from: T0 - 1, ms: 5 * M } } };
     expect(homeBees(s, T0, two)).toEqual([1]);
     const paired = ok(startPairing(s, 0, 1, T0, PACE, seq(0.5), two));
@@ -76,7 +76,7 @@ describe('the bloom core: each bee rests after a flight (D247, D250)', () => {
 describe('the slow core: bees never rest (D248)', () => {
   it('each flight follows the last at once', () => {
     const { s, left } = flyAll(SLOW, 6);
-    expect(left.slice(1).map((t, i) => t - left[i])).toEqual([3 * S, 5 * S, 10 * S, 15 * S, 30 * S]);
+    expect(left.slice(1).map((t, i) => t - left[i])).toEqual([3 * S, 20 * S, 45 * S, 1 * M, 90 * S]);
     expect(s.beeRests).toEqual({});
   });
 });
