@@ -88,6 +88,11 @@ interface Lever {
   abund?: boolean;
   /** #91 round 4 H1: honey at harvest (flowers' Hive time 0, no Boxes limit), no bee knobs on the book's shelf. */
   h1?: boolean;
+  /** #91 round 6: plot 4 (45 🪙, 1 m) clearable once a pumpkin is in; the pumpkin shows after 6 carrot harvests; the
+   * page at the first visit after friend + first gift (with a jar = the first three studies' honey); the book's
+   * studies in a fixed order on Desire's ladder at these honey prices (notes 0); Well levels gated on the friend's
+   * third gift; the friend's second gift at this many hours after keeping (third = second + 12 h). */
+  plot4Wait?: boolean; reveal2?: number; pageNextVisit?: boolean; bookPrices?: number[]; gateWell?: boolean; gift2H?: number;
   /** 💧 Water 1's batch row (A: ablate it to test whether Water 1 still matters). */
   w1?: { everyMs: number; amount: number };
 }
@@ -145,7 +150,8 @@ if (process.env.OFFSETS) {
 }
 const ORIG_BATCH_LEVELS = [...BATCH_LEVELS];
 const ORIG = {
-  batch0: { ...WELL_BATCHES[0] }, hive: HIVE.cost, hiveCap: HIVE.capacity, plot2Ms: PLOT_UNLOCKS[0].buildMs, start: START.water, gift: TUTORIAL.gift.water, tutPlots: TUTORIAL.plots, plot3Ms: PLOT_UNLOCKS[1].buildMs,
+  batch0: { ...WELL_BATCHES[0] }, hive: HIVE.cost, hiveCap: HIVE.capacity, plot2Ms: PLOT_UNLOCKS[0].buildMs, plot4Ms: PLOT_UNLOCKS[2].buildMs,
+  research: Object.fromEntries(Object.entries(RESEARCH).map(([id, d]) => [id, { cost: d.cost, notes: d.notes, durationMs: d.durationMs }])) as Record<ResearchId, { cost: number; notes: number; durationMs: number }>, start: START.water, gift: TUTORIAL.gift.water, tutPlots: TUTORIAL.plots, plot3Ms: PLOT_UNLOCKS[1].buildMs,
   plants: Object.fromEntries(PLANT_IDS.map((id) => [id, { ...PLANTS[id] }])) as Record<PlantId, (typeof PLANTS)[PlantId]>,
 };
 let LEVER: Lever = LEVERS[0];
@@ -161,7 +167,10 @@ function applyLever(l: Lever) {
   REL = schedDrops(l.sched);
   PLANT_IDS.forEach((id) => Object.assign(PLANTS[id], ORIG.plants[id]));
   if (l.tut) { PLANTS.radish.growMs = 4 * SEC; PLANTS.carrot.growMs = 30 * SEC; PLANTS.carrot.waterCost = 2; }
-  PLOT_UNLOCKS[0].buildMs = ORIG.plot2Ms; HIVE.capacity = l.h1 ? 99 : ORIG.hiveCap;
+  PLOT_UNLOCKS[0].buildMs = ORIG.plot2Ms; PLOT_UNLOCKS[2].buildMs = l.plot4Wait ? MIN : ORIG.plot4Ms;
+  (Object.keys(ORIG.research) as ResearchId[]).forEach((id) => Object.assign(RESEARCH[id], ORIG.research[id]));
+  if (l.bookPrices) BOOK_ORDER.forEach((id, k) => Object.assign(RESEARCH[id], { durationMs: bookLen(k), cost: bookPrice(l.bookPrices!, k), notes: 0 }));
+  HIVE.capacity = l.h1 ? 99 : ORIG.hiveCap;
   if (l.abund) {
     Object.assign(PLANTS.carrot, { growMs: 20 * SEC, waterCost: 2, seedPrice: 3, sellPrice: 12 });
     Object.assign(PLANTS.pumpkin, { growMs: 2 * MIN, waterCost: 4, seedPrice: 10, sellPrice: 45 });
@@ -277,7 +286,17 @@ const notesWanted = (s: GameState) => { const g = researchGoal(s); return g && n
 /** Round 4: the tutorial shows the carrot after 6 harvests and the pumpkin after 20 (A24). */
 const harvestsSoFar = (s: GameState) => Object.values(s.harvested).reduce((n, k) => n + k, 0);
 const REVEAL: Partial<Record<PlantId, number>> = { carrot: 6, pumpkin: 20 };
-const revealed = (s: GameState, id: PlantId) => !LEVER.abund || tutorialDone(s) || harvestsSoFar(s) >= (REVEAL[id] ?? 0);
+const revealed = (s: GameState, id: PlantId) => !LEVER.abund || tutorialDone(s) ||
+  (LEVER.reveal2 && id === 'pumpkin' ? s.harvested.carrot >= LEVER.reveal2 : harvestsSoFar(s) >= (REVEAL[id] ?? 0));
+/** Round 6: the book's shelf in a fixed order, on Desire's ladder (×5 past 15 h, A26), priced in honey (×3 past the list). */
+const BOOK_ORDER: ResearchId[] = ['soil1', 'water1', 'soil2', 'water2', 'soil3', 'water3', 'soil4', 'water4', 'soil5', 'water5'];
+const BOOK_LEN = [10 * SEC, MIN, 5 * MIN, 30 * MIN, 3 * HOUR, 15 * HOUR];
+const bookLen = (k: number) => (k < BOOK_LEN.length ? BOOK_LEN[k] : BOOK_LEN[BOOK_LEN.length - 1] * 5 ** (k - BOOK_LEN.length + 1));
+const bookPrice = (ps: number[], k: number) => (k < ps.length ? ps[k] : ps[ps.length - 1] * 3 ** (k - ps.length + 1));
+const jarHoney = () => (LEVER.bookPrices ? [0, 1, 2].reduce((n, k) => n + bookPrice(LEVER.bookPrices!, k), 0) : 0);
+/** Round 6: the friend's gifts, ms after keeping (first, second, third). */
+const giftAt = (k: number) => [LEVER.firstGiftH ?? 1, LEVER.gift2H ?? (LEVER.firstGiftH ?? 1) + 12, (LEVER.gift2H ?? (LEVER.firstGiftH ?? 1) + 12) + 12][k] * HOUR;
+const wellGateOpen = (now: number) => !LEVER.gateWell || (FRIEND_AT !== null && now >= FRIEND_AT + giftAt(2));
 function choose(pol: CropPolicy, s: GameState, water: number): PlantId | 'wait' | null {
   const cap = WELL_LEVELS[s.well.level].capacity;
   const gift = s.giftSeeds.find((id) => s.seeds[id] > 0);
@@ -291,6 +310,8 @@ function choose(pol: CropPolicy, s: GameState, water: number): PlantId | 'wait' 
     const pk = afford.includes('pumpkin');
     if (TUT_POL === 'patient' && pk) return fits.includes('pumpkin') ? 'pumpkin' : 'wait';
     if (TUT_POL === 'keep' && s.plots.filter((p) => p?.plant === 'pumpkin').length >= 2) return fits.filter((id) => id !== 'pumpkin').sort((a, b) => PLANTS[b].seedPrice - PLANTS[a].seedPrice)[0] ?? 'wait';
+    // Round 6 (two-kind reveal): the tapper follows the hint and taps carrots until the pumpkin shows (A29).
+    if (TUT_POL === 'spam' && LEVER.reveal2 && !pk && afford.includes('carrot')) return fits.includes('carrot') ? 'carrot' : 'wait';
     if (TUT_POL === 'spam') return pk && fits.includes('pumpkin') ? 'pumpkin' : fits.includes('radish') ? 'radish' : 'wait';
   }
   if (pol === 'priciest' || !tutorialDone(s)) return fits.sort((a, b) => PLANTS[b].seedPrice - PLANTS[a].seedPrice || PLANTS[b].sellPrice - PLANTS[a].sellPrice)[0] ?? 'wait';
@@ -313,7 +334,7 @@ function tryBuild(pol: BuildPolicy, s: GameState, now: number): Act {
   const plot = plotBuildStatus(s, now);
   if (plot.kind === 'idle' && plot.next && !nextPlotHeld(s)) opts.push({ id: 'plot', cost: plot.next.cost, run: () => unlockPlot(s, now) });
   const well = WELL_LEVELS[s.well.level + 1];
-  if (well && s.hive.built) opts.push({ id: `well${s.well.level + 2}`, cost: well.cost, run: () => upgradeWell(s, now) }); // A6
+  if (well && s.hive.built && wellGateOpen(now)) opts.push({ id: `well${s.well.level + 2}`, cost: well.cost, run: () => upgradeWell(s, now) }); // A6
   if (!opts.length) return null;
   let pick = opts.slice().sort((a, b) => a.cost - b.cost)[0];
   if (pol === 'hiveFirst' && opts.find((o) => o.id === 'hive')) pick = opts.find((o) => o.id === 'hive')!;
@@ -325,6 +346,7 @@ function tryBuild(pol: BuildPolicy, s: GameState, now: number): Act {
 /** One meaningful action the policy would take now, or null. Pure (also used by the stay-rung lookahead). */
 function act(pol: CropPolicy, bpol: BuildPolicy, s: GameState, now: number): Act {
   CUR_NOW = now;
+  if (LEVER.plot4Wait) TUTORIAL.plots = s.plots.some((p) => p?.plant === 'pumpkin') ? 4 : 3;
   for (let i = 0; i < s.plots.length; i++) {
     const p = s.plots[i];
     if (!p || p.friend) continue;
@@ -519,6 +541,7 @@ interface Run {
    * book opened (the page) and the honey banked then; when Well 2 was first affordable while present. */
   harvests: number[]; news: [number, string][]; w0g: number; coinsGift: number; pumpkins: number; giftUse: string; firstHoney: number;
   pageAt: number; honeyAtPage: number; well2At: number; s1CoinsMax: number;
+  studies: [number, ResearchId][]; burstEnd: string; s1CoinsEnd: number;
 }
 const MARKS = [15, 30];
 const TRACKED: ResearchId[] = ['soil1', 'water1', 'water2', 'soil3'];
@@ -531,6 +554,7 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
   const o1s1: [number, number] = [0, 0], o1later: [number, number] = [0, 0], slotEmpty: [number, number] = [0, 0], bookEmpty: [number, number] = [0, 0];
   const snaps: Record<Track, number[]>[] = [], join: Partial<Record<Track, number>> = {};
   let earned = 0, firstActEnd = Infinity;
+  const studies: [number, ResearchId][] = []; let burstEnd = '', s1CoinsEnd = NaN;
   const harvests: number[] = [], news: [number, string][] = [], newsSeen = new Set<string>();
   let s1CoinsMax = 0, w0g = 0, coinsGift = 0, pumpkins = 0, giftUse = '', firstHoney = Infinity, honeyAtPage = NaN, well2At = Infinity;
   const addNews = (at: number, k: string) => { if (!newsSeen.has(k)) { newsSeen.add(k); news.push([at, k]); } };
@@ -543,7 +567,8 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
     if (LEVER.abund && harvestsSoFar(s) >= REVEAL.carrot!) addNews(at, 'carrot');
     if (ownedPlots(s) >= 3) addNews(at, 'third plot');
     if (running >= 3) addNews(at, 'three at once');
-    if (LEVER.abund && harvestsSoFar(s) >= REVEAL.pumpkin!) addNews(at, 'pumpkin seed');
+    if (LEVER.abund && revealed(s, 'pumpkin')) addNews(at, 'pumpkin seed');
+    if (ownedPlots(s) >= 4 || (ownedPlots(s) >= 3 && isBuilding(s))) addNews(at, 'plot 4');
     if (s.plots.some((p) => p?.plant === 'pumpkin')) addNews(at, 'pumpkin planted');
   };
   const awayOf = (k: number) => (visitsAt[k + 1] !== undefined ? visitsAt[k + 1] - visitsAt[k] : null);
@@ -561,7 +586,7 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
     if (here && vi === 0) s1CoinsMax = Math.max(s1CoinsMax, s.coins);
     if (firstHoney === Infinity && s.honey > 0) firstHoney = t;
     if (Number.isNaN(honeyAtPage) && t >= ALMANAC_FROM && ALMANAC_FROM > 0) honeyAtPage = s.honey;
-    if (here && well2At === Infinity && s.hive.built && (s.well.level >= 1 || s.coins >= WELL_LEVELS[1].cost)) well2At = t;
+    if (here && well2At === Infinity && s.hive.built && wellGateOpen(t) && (s.well.level >= 1 || s.coins >= WELL_LEVELS[1].cost)) well2At = t;
     for (const f of firstsOf(s, planted, notesUsed)) if (!seen.has(f)) { seen.add(f); if (here) cur.firsts.push([t, f]); else pendingFirsts.push(f); }
     for (const id of TRACKED) if (learned[id] === undefined && hasResearched(s, id)) learned[id] = t;
     if (learned.hive === undefined && s.hive.built) learned.hive = t;
@@ -604,11 +629,12 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
           const kind = a.what.split(' ')[1] as PlantId;
           if (FRIEND_AT === null) {
             FRIEND_AT = t; cur.firsts.push([t, 'friend']);
-            if (LEVER.firstGiftH !== undefined && !LEVER.almanacDay1) ALMANAC_FROM = t + LEVER.firstGiftH * HOUR;
+            if (LEVER.firstGiftH !== undefined && !LEVER.almanacDay1 && !LEVER.pageNextVisit) ALMANAC_FROM = t + LEVER.firstGiftH * HOUR;
           }
           if (friendKindAt === null && FRIENDS.kinds.includes(kind)) friendKindAt = t;
         }
         if (a.what.endsWith('→ notes')) notesUsed = true;
+        if (a.what.startsWith('research ')) studies.push([t, a.what.slice(9) as ResearchId]);
         const spent = waterAt(s, t).amount - waterAt(a.s, t).amount;
         if (spent > 0) used[Math.min(2, Math.floor(t / DAY))] += spent;
         if (a.s.coins > s.coins && a.what.startsWith('harvest')) earned += a.s.coins - s.coins;
@@ -634,7 +660,9 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
         continue;
       }
       if (vi === 0) samples.push({ t, wait: r, promise: promise(s, t), water: waterAt(s, t).amount });
-      cur.end = t; cur.leaveRung = r; cur.leavePromise = promise(s, t); cur.capped = capped || (horizon !== S1_RUN && t + r >= horizon);
+      cur.end = t; cur.leaveRung = r; cur.leavePromise = promise(s, t);
+      if (vi === 0) s1CoinsEnd = s.coins;
+      if (!burstEnd && ALMANAC_FROM <= t && ALMANAC_FROM >= cur.start) { const g = researchGoal(s); burstEnd = `${s.research.current ? 'running' : 'idle'}·${g && s.honey < RESEARCH[g].cost ? 'honey' : 'other'}`; } cur.capped = capped || (horizon !== S1_RUN && t + r >= horizon);
       const next = visitsAt[vi + 1];
       if (next !== undefined && next < horizon) { cur.away = next - t; cur.fit = sendOff(s, t, next - t); cur.fitArrival = sendOff(cur.arrival, cur.start, next - cur.start); }
       if (trace) console.log(mm(t), `LEAVE (stay rung ${mm(r)}, promise ${mm(cur.leavePromise)}${cur.fit ? `, send-off ${cur.fit}` : ''})`);
@@ -646,6 +674,7 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
       advance(Math.min(nextEvent(s, t), nextVisit, horizon));
       if (t >= nextVisit && nextVisit < horizon) {
         vi++; here = true;
+        if (LEVER.pageNextVisit && FRIEND_AT !== null && ALMANAC_FROM === Infinity && t >= FRIEND_AT + giftAt(0)) { ALMANAC_FROM = t; s = { ...s, honey: s.honey + jarHoney() }; }
         cur = { start: t, end: t, acts: [], firsts: pendingFirsts.map((f) => [t, f] as [number, string]), deadMs: 0, leaveRung: 0, leavePromise: 0, capped: false, fit: null, away: null, arrival: s, arrivalWater: waterAt(s, t).amount, w1Ms: 0, w1BusyMs: 0 };
         pendingFirsts = [];
       }
@@ -654,7 +683,7 @@ function runOne(pol: CropPolicy, bpol: BuildPolicy, x: number, visitsAt: number[
   if (here) { cur.end = t; visits.push(cur); }
   return { visits, samples, marks, giftAt: GIFT_AT ?? 0, used, learned, w0, pumpkinAt, friendAt: FRIEND_AT, friendKindAt,
     o1s1, o1later, snaps, join, slotEmpty, bookEmpty, earned, firsts: seen.size, firstActEnd,
-    harvests, news, w0g, coinsGift, pumpkins, giftUse, firstHoney, pageAt: ALMANAC_FROM, honeyAtPage, well2At, s1CoinsMax };
+    harvests, news, w0g, coinsGift, pumpkins, giftUse, firstHoney, pageAt: ALMANAC_FROM, honeyAtPage, well2At, s1CoinsMax, studies, burstEnd, s1CoinsEnd };
 }
 
 // ---------------------------------------------------------------- scoring
@@ -1055,11 +1084,60 @@ function round5(lever: Lever) {
   }
 }
 
+
+// ---------------------------------------------------------------- #91 round 6: Desire's picked fixes, the confirm run
+const R6W = { ...R4B, anchor0: false, sched: rec(), startWater: 40, h1: true };
+const R6_PLANTS = { carrot: { water: 1, sells: 9 }, radish: { sells: 3 }, pumpkin: { sells: 35 }, peas: { water: 4, sells: 32, seed: 8 } };
+const r6 = (prices: number[], o: Partial<Lever> = {}): Lever => ({ id: `R6-${prices.join('/')}`, name: `round 6, book prices ${prices.join(', ')} 🍯`, ...R6W,
+  plants: R6_PLANTS, plot4Wait: true, reveal2: 6, pageNextVisit: true, gateWell: true, gift2H: 6, bookPrices: prices, ...o });
+const R6_PRICES = [2, 3, 5, 30, 90, 400];
+const R6: (Lever & { full?: boolean })[] = [
+  { id: 'R6-water', name: 'R4-h1 with carrot 1 💧, start 40, drops from the gift (rec: +4 at 1, 3, 6, 9, 14, 22, 34, 50, 70 m)', ...R6W, plants: { carrot: { water: 1 } }, full: true },
+  { ...r6(R6_PRICES), id: 'R6', full: true },
+  { ...r6(R6_PRICES), id: 'R6-s40', name: 'round 6 without the trim, carrot back at 2 💧 (start 40 alone)', plants: { peas: R6_PLANTS.peas }, full: true },
+  { ...r6(R6_PRICES), id: 'R6-s45', name: 'round 6 without the trim, carrot 2 💧, start 45', plants: { peas: R6_PLANTS.peas }, startWater: 45, full: true },
+  ...[9, 12, 15].map((c) => ({ ...r6(R6_PRICES), id: `R6-s40-c${c}`, name: `R6-s40, the pumpkin after ${c} carrots`, plants: { peas: R6_PLANTS.peas }, reveal2: c, full: c === 12 })),
+  ...[12, 15, 18].map((c) => ({ ...r6(R6_PRICES), id: `R6-c1-c${c}`, name: `round 6, no trim, carrot 1 💧 + start 40, the pumpkin after ${c} carrots`, plants: { carrot: { water: 1 }, peas: R6_PLANTS.peas }, reveal2: c, full: c === 15 })),
+  { ...r6(R6_PRICES), id: 'R6-notrim', name: 'round 6 without the sell-price trim (radish 4, carrot 12, pumpkin 45)', plants: { carrot: { water: 1 }, peas: R6_PLANTS.peas }, full: true },
+];
+function round6Book(lever: Lever, brief = false) {
+  applyLever(lever);
+  console.log(`\n### ${lever.id}: ${lever.name} · jar ${jarHoney()} 🍯 · book ${BOOK_ORDER.slice(0, 7).map((id, k) => `${short(bookLen(k))} ${bookPrice(lever.bookPrices ?? [0], k)}`).join(' · ')}`);
+  for (const p of PROFILES.filter((z) => z.id !== 'daily')) {
+    const ses = { book: [] as number[], build: [] as number[], rel: [] as number[] };
+    let clash = 0, n = 0, b1 = 0; const ends: Record<string, number> = {}; const st: number[][] = [[], [], [], [], [], []]; const cEnd: number[] = [], cMax: number[] = [];
+    for (const pol of POLS) for (const b of BUILDS) for (let seed = 1; seed <= SEEDS; seed++) {
+      const rng = seededRng(seed * 7919 + 17);
+      const visitsAt = [0];
+      for (let d = 0; d < 3; d++) for (const h of p.perDay) { const at = d * DAY + h * HOUR + (d || h ? Math.round((rng() * 2 - 1) * 10 * MIN) : 0); if (at > 0) visitsAt.push(at); }
+      visitsAt.sort((a, c) => a - c);
+      const r = runOne(pol, b, p.x, visitsAt, HORIZON);
+      n++;
+      const sIdx = (t: number) => { const k = r.visits.findIndex((v) => v.end >= t); return k < 0 || t === Infinity ? Infinity : k + 1; };
+      const rel = r.friendAt !== null ? r.friendAt + giftAt(1) : Infinity;
+      const j = { book: sIdx(r.pageAt), build: sIdx(r.well2At), rel: sIdx(rel) };
+      ses.book.push(j.book); ses.build.push(j.build); ses.rel.push(j.rel);
+      const js = [1, j.book, j.build, j.rel].filter((x) => x !== Infinity);
+      if (new Set(js).size < js.length) clash++;
+      if (r.studies.length >= 3 && sIdx(r.studies[2][0]) === j.book) b1++;
+      ends[r.burstEnd || 'never'] = (ends[r.burstEnd || 'never'] ?? 0) + 1;
+      for (let k = 0; k < 6; k++) st[k].push(r.studies[k]?.[0] ?? Infinity);
+      cEnd.push(r.s1CoinsEnd); cMax.push(r.s1CoinsMax);
+    }
+    const md = (xs: number[]) => { const m = median(xs); return m === Infinity ? '∞' : `S${m}`; };
+    const day = (ms: number) => (ms === Infinity ? '∞' : `day ${Math.floor(ms / DAY) + 1} ${short(ms % DAY)}`);
+    const line2 = `book studies 1–6 start (median): ${st.map((xs) => day(median(xs))).join(' · ')} · 15 h study on day 2–3 ${st[5].filter((x) => x >= DAY && x < 3 * DAY).length}/${n}, on day 1 ${st[5].filter((x) => x < DAY).length}`;
+    if (brief) { console.log(`  ${p.id.padEnd(7)} ${line2}`); continue; }
+    console.log(`  ${p.id.padEnd(7)} B3 joins (median session): book ${md(ses.book)}, cousins (2nd gift) ${md(ses.rel)}, Well 2 (gate + price) ${md(ses.build)} · two joins in one session ${clash}/${n} · S1 coins at leave median ${median(cEnd)} (max held ${median(cMax)})`);
+    console.log(`          B1 first three studies in the page's session ${b1}/${n} · B2 page session ends (study · what stops the next): ${Object.entries(ends).map(([k, v]) => `${k} ${v}`).join(', ')} · ${line2}`);
+  }
+}
+
 // ---------------------------------------------------------------- main
 const t0 = Date.now();
 if (process.env.TRACE) {
   const [pol, b, x, lid] = process.env.TRACE.split(',');
-  applyLever([...LEVERS, ...CORE, ...FOLLOW, ...R4, ...TRACK_LEVERS].find((z) => z.id === (lid ?? 'ref'))!);
+  applyLever([...LEVERS, ...CORE, ...FOLLOW, ...R4, ...R6, ...TRACK_LEVERS].find((z) => z.id === (lid ?? 'ref'))!);
   runOne(pol as CropPolicy, b as BuildPolicy, Number(x), [0], S1_RUN, true);
   process.exit(0);
 }
@@ -1073,6 +1151,9 @@ if (arg === 'follow') { for (const l of FOLLOW.filter((z) => !process.argv[3] ||
 // #91 round 4 and 5: npx tsx tools/rhythm.ts round4 [id] | round5 [id]
 if (arg === 'round4') { for (const l of R4.filter((z) => !process.argv[3] || z.id === process.argv[3])) round4(l, !!l.full); process.exit(0); }
 if (arg === 'round5') { for (const l of R4.filter((z) => z.r5 && (!process.argv[3] || z.id === process.argv[3]))) round5(l); process.exit(0); }
+// #91 round 6: npx tsx tools/rhythm.ts round6 [id] | book p0,p1,…  (the confirm run; a book-price trial)
+if (arg === 'round6') { for (const l of R6.filter((z) => !process.argv[3] || z.id === process.argv[3])) { round4(l, !!l.full); if (l.bookPrices) round6Book(l); } process.exit(0); }
+if (arg === 'book') { for (const ps of process.argv.slice(3)) round6Book(r6(ps.split(',').map(Number)), true); process.exit(0); }
 if (arg === 'core') { for (const l of CORE.filter((z) => !process.argv[3] || z.id === process.argv[3])) core(l); process.exit(0); }
 const chosen = arg ? LEVERS.filter((l) => l.id === arg) : LEVERS;
 for (const l of chosen) {
