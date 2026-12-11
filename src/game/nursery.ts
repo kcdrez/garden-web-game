@@ -30,17 +30,27 @@ const EMPTY_SPOT: NurserySpot = { clearing: null, pairings: 0 };
 /** Spot `i`: one never used reads as empty, with no pairings yet. */
 export const spotAt = (s: GameState, i: number): NurserySpot => s.nursery[i] ?? EMPTY_SPOT;
 
-/** How many spots are open now. */
+/**
+ * How many spots are open now: from the pairings so far, and never fewer than the spots the nursery has held open
+ * (`holdOpenSpots`), so a spot stays open when a cancel takes the count back (D213).
+ */
 export function openSpotCount(s: GameState, rules: NurseryRules = {}): number {
   if (!rules.spots) return 1;
   const done = s.pairings ?? 0;
-  return rules.spots.start + rules.spots.after.filter((n) => done >= n).length;
+  return Math.max(rules.spots.start + rules.spots.after.filter((n) => done >= n).length, s.nursery.length);
 }
 
 /** How many more pairings until the next spot opens, or null when no more will. */
 export function pairingsToNextSpot(s: GameState, rules: NurseryRules = {}): number | null {
-  const next = rules.spots?.after.find((n) => (s.pairings ?? 0) < n);
+  if (!rules.spots) return null;
+  const next = rules.spots.after[openSpotCount(s, rules) - rules.spots.start];
   return next === undefined ? null : next - (s.pairings ?? 0);
+}
+
+/** The same game with every open spot kept in the nursery, so it stays open whatever the count does later (D213). */
+export function holdOpenSpots(s: GameState, rules: NurseryRules = {}): GameState {
+  const open = openSpotCount(s, rules);
+  return open <= s.nursery.length ? s : changeSpot(s, open - 1, (spot) => spot);
 }
 
 /** Is spot `i` one that opened as the player paired (past the start's) and hasn't held a pairing yet? It wears `New`. */

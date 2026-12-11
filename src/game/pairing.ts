@@ -11,7 +11,7 @@ import { bothElders, isElder } from './family';
 import { rollSeedling, type Seedling } from './hatch';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
-import { changeSpot, freeSpot, openSpotCount, pairingSpotOf, spotAt, type NurseryRules } from './nursery';
+import { changeSpot, freeSpot, holdOpenSpots, openSpotCount, pairingSpotOf, spotAt, type NurseryRules } from './nursery';
 import { ladderStep } from './pairingLadder';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
@@ -57,11 +57,11 @@ export function offersPair(s: GameState, index: number): boolean {
 export const pairCandidates = (s: GameState, index: number): number[] =>
   (s.mothers ?? []).flatMap((m, i) => (i !== index && canPairKind(m.plant) && !bothElders(s.mothers!, index, i) ? [i] : []));
 
-/** The awake rooted plants `index` could pair with now. */
+/** The awake rooted plants `index` could pair with now: not one a bee is already with (one pairing at a time, D212). */
 export function pairPartners(state: GameState, index: number, now: number): number[] {
   const s = settle(state, now);
   const states = motherStatesAt(s, now);
-  return pairCandidates(s, index).filter((i) => states[i] === 'drinking');
+  return pairCandidates(s, index).filter((i) => states[i] === 'drinking' && !s.mothers![i].pairing);
 }
 
 /** Why a plant can't pick a partner when there's no one to pair with (an elder's own seed doesn't need one). */
@@ -96,7 +96,7 @@ function endsPairing(m: Mother, at: number): Mother {
 }
 
 /** A copy of the mothers with both parents changed by `change`. */
-const withParents = (mothers: Mother[], parents: number[], change: (m: Mother) => Mother): Mother[] =>
+export const withParents = (mothers: Mother[], parents: number[], change: (m: Mother) => Mother): Mother[] =>
   mothers.map((m, i) => (parents.includes(i) ? change(m) : m));
 
 /**
@@ -127,7 +127,7 @@ export function placeSeed(s: GameState, parents: [number, number], now: number, 
   const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: nextPairingMs(s, pace, rules), seedling };
   const placed = changeSpot(s, freeSpot(s, rules)!, (spot) => ({ clearing, pairings: spot.pairings + 1 }));
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
-  return changeMothers({ ...placed, pairings: pairing }, now, mothers);
+  return changeMothers(holdOpenSpots({ ...placed, pairings: pairing }, rules), now, mothers);
 }
 
 /** When a spot's pairing ends, or null if it isn't pairing. */

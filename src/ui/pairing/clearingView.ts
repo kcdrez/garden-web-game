@@ -17,6 +17,8 @@ export type ClearingView = {
   progress: number;
   /** Hatched and not yet met: the `New` pill and the rail's chip. */
   fresh: boolean;
+  /** Ready and not yet opened, where seeds wait wrapped (D214): the closed seed, its look still hidden. */
+  wrapped: boolean;
 };
 
 /** Busy spots with a bee at work first, so a plant's stop follows the pairing they're in over an older seedling. */
@@ -31,14 +33,15 @@ export function clearingStop(s: GameState, index: number): 1 | 2 | null {
   return at < 0 ? null : at === 0 ? 1 : 2;
 }
 
-/** Nursery spot `spot`'s view at `now`. */
-export function clearingView(s: GameState, spot: number, clearing: Clearing, now: number): ClearingView {
+/** Nursery spot `spot`'s view at `now`; `wraps`: a ready seed waits wrapped until it's opened (D214). */
+export function clearingView(s: GameState, spot: number, clearing: Clearing, now: number, wraps = false): ClearingView {
   const { seedling } = clearing;
   const closed = clearing.stage === 'pairing';
   const remainingMs = closed ? Math.max(0, clearing.startedAt + clearing.ms - now) : 0;
+  const fresh = clearing.stage === 'hatched' && !clearing.seen;
   return {
     spot, stage: clearing.stage, seedling, names: parentNames(s, seedling.parents),
     remainingMs, progress: closed && clearing.ms > 0 ? 1 - remainingMs / clearing.ms : 1,
-    fresh: clearing.stage === 'hatched' && !clearing.seen,
+    fresh, wrapped: wraps && fresh,
   };
 }

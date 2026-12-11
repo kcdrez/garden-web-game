@@ -10,7 +10,7 @@ import {
   takeSeedlingMessage, takesAfterText,
 } from './labels';
 
-const view = { them: ['Pip', 'Moss'] as [string, string], remainingMs: 40_000, progress: 1 / 3 };
+const view = { them: ['Pip', 'Moss'] as [string, string], remainingMs: 40_000, progress: 1 / 3, spot: 0 };
 
 describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)', () => {
   it('the button, the picker and the toast', () => {

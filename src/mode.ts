@@ -43,6 +43,13 @@ export const NURSERY: PairingRules = MEADOW
  */
 export const FIRST_FRIEND_SLICE = MEADOW;
 
+/**
+ * Pollination batch A (Meadow builds only): a ready seed waits wrapped in its spot until tapped open (D214), and a bee
+ * can be called back while it works (D213).
+ */
+export const WRAPPED_SEEDS = MEADOW;
+export const CALL_BEE_BACK = MEADOW;
+
 /** The lines plants say in this build: the Meadow builds' own over VOICE (no Coins or Honey). */
 export const VOICE_LINES: VoiceLines = MEADOW ? { ...VOICE, ...MEADOW_VOICE } : VOICE;
 

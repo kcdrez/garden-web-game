@@ -1,3 +1,4 @@
+import { callBeeBack } from '../../game/callBeeBack';
 import { nextPairingMs, startPairing } from '../../game/pairing';
 import { NURSERY } from '../../mode';
 import { pairingsToNextSpot, spotAt } from '../../game/nursery';
@@ -5,7 +6,7 @@ import { meetSeedling, takeSeedling } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import { tabOf } from '../../game/seedTabs';
 import { revealLater } from '../common/reveal';
-import { pairingMessage, parentNames, seedlingName, takeSeedlingMessage, withNewSpot } from '../pairing/labels';
+import { beeBackMessage, pairingMessage, parentNames, seedlingName, takeSeedlingMessage, withNewSpot } from '../pairing/labels';
 import { HOME } from '../panels/tabs';
 import { atMother } from '../toastPlacement';
 import { goToPlace } from './panelActions';
@@ -33,6 +34,13 @@ export function pairingActions(ctx: ActionContext): PairingActions {
       goToPlace(ctx, HOME);
       patchUi({ selected: null, picked: { from: 'seedling', index }, kind: tabOf(seedling.plant) });
       revealLater(`.packet[data-seedling="${index}"]`, 'center', true);
+    },
+    // Like starting one: at once with Undo, no confirm (D213); the details close back to the field.
+    callBeeBack: (spot) => {
+      const parents = spotAt(game, spot).clearing?.seedling.parents;
+      if (!parents) return;
+      const message = beeBackMessage(...parentNames(game, parents));
+      if (apply((g, t) => callBeeBack(g, spot, t), message, atMother(parents[0]))) patchUi({ selected: null });
     },
     meetSeedling: (spot) => mark((g) => meetSeedling(g, spot)),
     selectSeedling: (index) => patchUi({ picked: { from: 'seedling', index } }),

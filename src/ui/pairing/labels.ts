@@ -117,6 +117,19 @@ export const withNewSpot = (message: string): string => `${message} · 🌱 A ne
 /** The toast when a seed opens (D149). */
 export const HATCHED_MESSAGE = `🌱 A seedling in the ${NURSERY}`;
 
+/** The note when a seed is ready, wrapped (D214): no reveal, the look waits for the tap. */
+export const READY_MESSAGE = '🌱 A seed is ready to open';
+
+/** A wrapped ready seed, read out: `Pip and Moss's seed, ready to open, new` (D214). [PLACEHOLDER: words] */
+export const readyClearingLabel = (a: string, b: string): string => `${bothNames(a, b)}'s seed, ready to open, new`;
+
+/** A partner a bee is with, in the picker (D212): `with a bee, 40s`. [PLACEHOLDER: Arthur's busy look and words] */
+export const withABeeText = (remainingMs: number): string => `with a bee, ${formatDuration(remainingMs)}`;
+
+/** Calling the bee back (D213): the button, and its toast (with Undo). [PLACEHOLDER: words] */
+export const CALL_BEE_BACK_WORDS = 'Call the bee back';
+export const beeBackMessage = (a: string, b: string): string => `🐝 The bee left ${bothNames(a, b)} · Nothing lost`;
+
 /** A parent's spot while it runs, read out: `Pip, awake, a bee is pollinating Pip and Moss, 40s left`; a ripe gift
  *  says itself instead of the time (`…, gift 🪙 ×16`). */
 export const pollinatingSpotLabel = (awake: string | undefined, pairing: { them: [string, string]; remainingMs: number }, ripe?: string): string =>

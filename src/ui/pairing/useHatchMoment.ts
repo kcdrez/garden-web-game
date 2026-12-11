@@ -9,22 +9,23 @@ export type HatchMoment = 'hatching' | 'greeting' | null;
 const momentMs = (moment: Exclude<HatchMoment, null>): number => tokenMs('--dur-hatch') * (moment === 'hatching' ? 1.1 : 0.5);
 
 /**
- * `hatching` when the seed opens while the clearing is on screen; else `greeting` the first time an unmet seedling
- * comes into view. Each plays once per visit, then the class goes and the picture stays still.
+ * `hatching` when the seed opens while the clearing is on screen (`closed` turns false: time up, or a wrapped seed
+ * tapped open, D214); else `greeting` the first time an unmet seedling comes into view. Each plays once per visit, then
+ * the class goes and the picture stays still.
  */
-export function useHatchMoment(ref: RefObject<Element | null>, stage: 'pairing' | 'hatched', fresh: boolean): HatchMoment {
+export function useHatchMoment(ref: RefObject<Element | null>, closed: boolean, fresh: boolean): HatchMoment {
   const inView = useInView(ref);
   const [moment, setMoment] = useState<HatchMoment>(null);
-  const lastStage = useRef(stage);
+  const wasClosed = useRef(closed);
   const played = useRef(false);
   useEffect(() => {
-    const opened = lastStage.current === 'pairing' && stage === 'hatched';
-    lastStage.current = stage;
+    const opened = wasClosed.current && !closed;
+    wasClosed.current = closed;
     if (opened && inView) play('hatching');
-  }, [stage]);
+  }, [closed]);
   useEffect(() => {
-    if (stage === 'hatched' && fresh && inView) play('greeting');
-  }, [stage, fresh, inView]);
+    if (!closed && fresh && inView) play('greeting');
+  }, [closed, fresh, inView]);
   useEffect(() => {
     if (!moment) return;
     const t = window.setTimeout(() => setMoment(null), momentMs(moment));

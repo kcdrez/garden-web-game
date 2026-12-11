@@ -19,7 +19,8 @@ import { RestSwitch } from './RestSwitch';
 import type { PairingView } from '../pairing/pairingView';
 import { giftPause, rootedStateNote } from './labels';
 import { StateMark } from './StateMark';
-import { SHOWS } from '../../mode';
+import { CALL_BEE_BACK, SHOWS } from '../../mode';
+import { CallBeeBackButton } from '../pairing/CallBeeBackButton';
 
 type MotherBodyProps = {
   s: GameState; m: Mother; index: number; state: MotherState; now: number; pace: BPlusPace; actions: Actions;
@@ -34,7 +35,7 @@ type MotherBodyProps = {
 
 /**
  * A rooted plant's details (the switch and the gift only where this build shows them): their Awake | Resting switch, the state box (resting for the Well, pollinating), their gift,
- * 🐝 Pollinate (blocked unless awake, D147 item 3), More info.
+ * 🐝 Pollinate (blocked unless awake, D147 item 3) or, while a bee works, Call the bee back (D213), More info.
  */
 export function MotherBody({ s, m, index, state, now, pace, actions, canWake, onWake, pairing, onPair }: MotherBodyProps) {
   const pausedBy = giftPause(state, !!pairing);
@@ -49,6 +50,7 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
           upkeep={upkeepOf(m)} pairingLeftMs={pairing?.remainingMs ?? null} />
       )}
       {note && <StateNote state={state} text={note} actions={actions} />}
+      {CALL_BEE_BACK && pairing && <CallBeeBackButton spot={pairing.spot} onCall={actions.callBeeBack} />}
       {SHOWS.gifts && (
         <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftIcons(percent)} spoken={giftLabel(percent)} pausedBy={pausedBy}
           onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}

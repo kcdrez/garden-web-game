@@ -138,3 +138,14 @@ describe('the hatch: settle closes the pairing at its stored end time', () => {
     expect(colour.hue).toBe(9); // 330° → 48°, the short way round
   });
 });
+
+describe('a plant is in one pollination at a time (D212, #203)', () => {
+  const RULES = { spots: { start: 2, after: [] } };
+
+  it('a plant a bee is with is no one\'s partner, from any sheet, until the bee leaves', () => {
+    const one = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5), RULES));
+    expect(pairPartners(one, 2, T0 + 1)).toEqual([3, 4]);
+    expect(startPairing(one, 2, 0, T0 + 1, PACE, seq(0.5), RULES).ok).toBe(false);
+    expect(pairPartners(settle(one, T0 + PAIRING_MS), 2, T0 + PAIRING_MS)).toEqual([0, 1, 3, 4]);
+  });
+});

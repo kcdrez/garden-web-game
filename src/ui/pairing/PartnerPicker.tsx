@@ -6,14 +6,14 @@ import { BlockedButton } from '../common/BlockedButton';
 import { DetailsBox } from '../details/DetailsBox';
 import { MotherFace } from '../mothers/MotherFace';
 import { StateMark } from '../mothers/StateMark';
-import { makesText, pickTitle, WAKE_FIRST, wakeFirstText } from './labels';
+import { makesText, pickTitle, WAKE_FIRST, wakeFirstText, withABeeText } from './labels';
 import { partnerOrder, type PartnerSpot } from './partnerOrder';
 
 type PartnerPickerProps = { s: GameState; index: number; now: number; onPick(partner: number): void; onCancel(): void; onBlocked: Actions['blockedTap'] };
 
 /**
  * `🐝 Pollinate Pip with:` (D151 item 5): one box holds the question and the partners' faces, each with what the two
- * would make; resting partners last, blocked (D147 item 3). Cancel under the box.
+ * would make; partners a bee is with next (D212), then resting partners last, both blocked (D147 item 3). Cancel under the box.
  */
 export function PartnerPicker({ s, index, now, onPick, onCancel, onBlocked }: PartnerPickerProps) {
   const m = s.mothers![index];
@@ -33,14 +33,23 @@ export function PartnerPicker({ s, index, now, onPick, onCancel, onBlocked }: Pa
 
 type PartnerFaceProps = { parent: Mother; partner: Mother; spot: PartnerSpot; onPick(partner: number): void; onBlocked: Actions['blockedTap'] };
 
-/** A resting partner's tap: `Wake Moss first` (D144's blocked tap). */
-const restingBlock = (partner: Mother, awake: boolean): Blocked | null => (awake ? null : { why: { title: wakeFirstText(partner.name) } });
+/** A busy or resting partner's tap: `with a bee, 40s` (D212) or `Wake Moss first` (D144's blocked tap); else null. */
+function partnerBlock(partner: Mother, spot: PartnerSpot): Blocked | null {
+  if (spot.busyMs !== null) return { why: { title: withABeeText(spot.busyMs) } };
+  return spot.awake ? null : { why: { title: wakeFirstText(partner.name) } };
+}
 
-/** One possible partner: their face, name, and `Makes a hybrid` (or their own kind); resting, 🌙 and `Wake first`. */
+/** The line under a partner's name: `with a bee, 40s`, `Wake first`, or `Makes a hybrid` (or their own kind). */
+function partnerNote(parent: Mother, partner: Mother, spot: PartnerSpot): string {
+  if (spot.busyMs !== null) return withABeeText(spot.busyMs);
+  return spot.awake ? makesText(seedlingKind(parent.plant, partner.plant)) : WAKE_FIRST;
+}
+
+/** One possible partner: their face, name and note; resting, 🌙 too; busy or resting, blocked. */
 const PartnerFace = ({ parent, partner, spot, onPick, onBlocked }: PartnerFaceProps) => (
-  <BlockedButton data-action="pair-with" data-mother={spot.index} blocked={restingBlock(partner, spot.awake)} onBlocked={onBlocked}
-    onClick={() => onPick(spot.index)}>
+  <BlockedButton data-action="pair-with" data-mother={spot.index} data-busy={spot.busyMs !== null || undefined} blocked={partnerBlock(partner, spot)}
+    onBlocked={onBlocked} onClick={() => onPick(spot.index)}>
     {!spot.awake && <StateMark state="resting" size="inline" />}
-    <MotherFace m={partner} />{partner.name}<small>{spot.awake ? makesText(seedlingKind(parent.plant, partner.plant)) : WAKE_FIRST}</small>
+    <MotherFace m={partner} />{partner.name}<small>{partnerNote(parent, partner, spot)}</small>
   </BlockedButton>
 );

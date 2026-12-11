@@ -9,9 +9,9 @@ import type { RaiseStage } from '../../game/raising';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
 
-/** A spotted seed from outside waits in the nursery (the spots moment): the gardener says so as it opens. */
+/** A spotted seed from outside, opened, waits in the nursery (the spots moment): the gardener says so on the open (D214). */
 const sportWaiting = (s: GameState): boolean =>
-  s.nursery.some(({ clearing }) => clearing?.stage === 'hatched' && clearing.seedling.sport);
+  s.nursery.some(({ clearing }) => clearing?.stage === 'hatched' && clearing.seen && clearing.seedling.sport);
 
 /**
  * What the gardener says at the top of the Meadow now, or null: the spots line while that seed waits, an elder's offer,

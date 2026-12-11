@@ -58,7 +58,7 @@ describe('nursery spots (D183 items 3–4)', () => {
     }
     // Always the first free spot: spot 0 climbs 10 s, 30 s, 1 m; spot 1 hasn't been used, so it would start at 10 s.
     expect(times).toEqual([10 * S, 30 * S, 60 * S]);
-    expect(run.s.nursery.map((n) => n.pairings)).toEqual([3]);
+    expect(run.s.nursery.map((n) => n.pairings)).toEqual([3, 0, 0]); // every open spot is held (D213)
     const busy = ok(startPairing(run.s, 0, 1, run.at, PACE, seq(0.5), RULES));
     expect(nextPairingMs(busy, PACE, RULES)).toBe(10 * S);
   });
@@ -67,8 +67,8 @@ describe('nursery spots (D183 items 3–4)', () => {
     const one = ok(startPairing(withPairings(1), 0, 1, T0, PACE, seq(0.5), RULES)); // spot 0, its first step: 10 s
     const two = ok(startPairing(one, 2, 3, T0 + 5 * S, PACE, seq(0.5), RULES)); // spot 1, also 10 s
     const later = settle(two, T0 + 12 * S);
-    expect(later.nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'pairing']);
-    expect(settle(two, T0 + 15 * S).nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'hatched']);
+    expect(later.nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'pairing', undefined]);
+    expect(settle(two, T0 + 15 * S).nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'hatched', undefined]);
   });
 
   it('a spot that opened wears New until a pairing lands in it; the start\'s spots never do', () => {

@@ -1092,6 +1092,14 @@ button.meadow-clearing::before, button.meadow-clearing::after { display: none; }
 }
 @keyframes spot-fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- 3c. A ready seed, wrapped until tapped (D214) ---------- */
+/* [PLACEHOLDER: the ready look, Arthur's later] The closed seed sways now and then (the bee's sway, on the bob beat), with
+   the parents' two colours as specks at its feet (the pollen speck's size and edge). Soft: no flash, no glow. */
+.meadow-clearing.ready .hatch-art > .seed-shell { transform-origin: 50% 100%; animation: bee-sway var(--dur-bob) ease-in-out infinite; }
+.parent-dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: -3px; display: flex; justify-content: center; gap: var(--space-2); }
+.parent-dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--color-outline); background: var(--color-surface); }
+@media (prefers-reduced-motion: reduce) { .meadow-clearing.ready .hatch-art > .seed-shell { animation: none; } }
+
 /* ---------- 4. The hatch: live (the clearing is on screen when the seed opens) ---------- */
 /* One beat, --dur-hatch (1.6s). Classes added for the moment, removed after; nothing loops. */
 .meadow-clearing.hatching .seed-shell { animation: hatch-wobble calc(var(--dur-hatch) * .25) ease-in-out both, hatch-split-out calc(var(--dur-hatch) * .19) calc(var(--dur-hatch) * .25) ease-in forwards; }

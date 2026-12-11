@@ -1,5 +1,5 @@
 import { isNewSpot, spotAt } from '../../game/nursery';
-import { NURSERY } from '../../mode';
+import { NURSERY, WRAPPED_SEEDS } from '../../mode';
 import type { ViewProps } from '../viewProps';
 import { BusyClearing } from './BusyClearing';
 import { clearingView } from './clearingView';
@@ -14,7 +14,7 @@ type ClearingProps = ViewProps & { spot: number; many: boolean; arriving: boolea
  */
 export function Clearing({ spot, many, arriving, ...props }: ClearingProps) {
   const { clearing } = spotAt(props.s, spot);
-  if (clearing) return <BusyClearing {...props} view={clearingView(props.s, spot, clearing, props.now)} />;
+  if (clearing) return <BusyClearing {...props} view={clearingView(props.s, spot, clearing, props.now, WRAPPED_SEEDS)} />;
   if (many) return <FreeSpot spot={spot} fresh={isNewSpot(props.s, spot, NURSERY)} arriving={arriving} />;
   return <div className="meadow-clearing" data-role="clearing" data-spot={spot} data-stage="empty" aria-hidden="true" />;
 }

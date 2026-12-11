@@ -24,4 +24,15 @@ describe('the busy clearing as the field draws it (hatch spec §2–3)', () => {
     const met = { ...spotAt(opened, 0).clearing!, seen: true as const };
     expect(clearingView(opened, 0, met, T0 + PAIRING_MS + 1).fresh).toBe(false);
   });
+
+  it('where seeds wait wrapped (D214): ready and unopened is wrapped; opened (met) it is not; never while the bee works', () => {
+    const s = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
+    expect(clearingView(s, 0, spotAt(s, 0).clearing!, T0 + 1, true).wrapped).toBe(false);
+    const ready = settle(s, T0 + PAIRING_MS + 1);
+    const clearing = spotAt(ready, 0).clearing!;
+    expect(clearingView(ready, 0, clearing, T0 + PAIRING_MS + 1, true).wrapped).toBe(true);
+    expect(clearingView(ready, 0, clearing, T0 + PAIRING_MS + 1).wrapped).toBe(false);
+    const met = { ...clearing, seen: true } as typeof clearing;
+    expect(clearingView(ready, 0, met, T0 + PAIRING_MS + 1, true).wrapped).toBe(false);
+  });
 });

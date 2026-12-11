@@ -15,6 +15,7 @@ import { growLeaves, isUnnamedSprout, nameSprout, raiseStage } from './raising';
 import { closeHuff, isReturn, openGame, stayInGame } from './returns';
 import { plantSeedling, takeSeedling } from './seedlings';
 import { outsideColour, withSport } from './sport';
+import { settle } from './settle';
 import type { GameState } from './state';
 import { friendVoice } from './voice';
 import { ok, seq, T0 } from './testing';
@@ -259,5 +260,16 @@ describe('returns: G1\'s offers and H1\'s huff', () => {
   it('the normal game has no returns', () => {
     const normal = { ...picked, gardener: undefined };
     expect(openGame(normal, T0 + 72 * HOUR)).toBe(normal);
+  });
+});
+
+describe('an elder with a bee gives no seed until it leaves (D212)', () => {
+  it('a G1 offer waits while the elder is a partner in a pairing', () => {
+    const picked = emptyNursery(settle(ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES)), T0 + HOUR), T0 + HOUR);
+    const thimble = { ...picked.mothers![0], elder: undefined, name: 'Thimble' };
+    const friend = { ...picked, mothers: [...picked.mothers!, thimble], gardener: { given: [0], offer: 1 } };
+    expect(elderSeedBlock(friend, 1, T0 + HOUR, RULES)).toBeNull();
+    const busy = ok(startPairing(friend, 3, 1, T0 + HOUR, pace, seq(0.5), RULES));
+    expect(elderSeedBlock(busy, 1, T0 + HOUR + 1, RULES)).not.toBeNull();
   });
 });

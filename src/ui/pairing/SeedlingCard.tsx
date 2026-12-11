@@ -12,7 +12,8 @@ import { PlantFace } from '../PlantFace';
 import type { ClearingView } from './clearingView';
 import { FamilyRow, type FamilySide } from './FamilyRow';
 import { opensInText, SEEDLING_WORD, seedlingKindText, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
-import { FIRST_FRIEND_SLICE } from '../../mode';
+import { CALL_BEE_BACK, FIRST_FRIEND_SLICE } from '../../mode';
+import { CallBeeBackButton } from './CallBeeBackButton';
 import { NurserySign } from './NurserySign';
 import { ParentsName } from './ParentsName';
 import { SeedShell } from './SeedArt';
@@ -24,7 +25,7 @@ const familySides = (s: GameState, [left, right]: [number, number]): [FamilySide
   [{ m: s.mothers![left], index: left }, { m: s.mothers![right], index: right }];
 
 /**
- * The clearing's card (hatch spec §4). Closed: `Pip × Moss`, `Opens in 40s`, the family row around the seed, no button.
+ * The clearing's card (hatch spec §4). Closed: `Pip × Moss`, `Opens in 40s`, the family row around the seed, and `Call the bee back` where built (D213).
  * Open: the seedling, `Generous hybrid · Seedling`, its perk line (D155 item 2), the family row, who it takes after, and
  * `Take the seedling` (disabled `Your seeds are full` with the tray full: it waits here, nothing lost).
  */
@@ -51,6 +52,7 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
           {near && <p className="family-says" data-role="takes-after">{takesAfterText(near, nameOf)}</p>}
         </div>
         {!closed && <TakeButton full={seedlingTrayFull(s)} actions={actions} spot={view.spot} />}
+        {closed && CALL_BEE_BACK && <CallBeeBackButton spot={view.spot} onCall={actions.callBeeBack} />}
       </div>
     </>
   );
