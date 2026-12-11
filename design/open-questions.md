@@ -2,7 +2,28 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 5bbfac8)
+## ▶ Pick up here (2026-12-11, PM, at 5bbfac8, after KC's play)
+
+**Correction (PM, 2026-12-11):** KC played the first-friend slice ([verbatim](playtest-2026-12-10.md), "First-friend
+slice play"), merged and triaged (K1–K17) in the [quick check](playtests/2026-12-11-first-friend-quick-check.md). This
+replaces my note an hour earlier: the staged opening is dropped and #200 is moot (D211), and T2's count stays 4 (D210
+held). The slice is built (5bbfac8) without items 8 and 10. Arthur's spot-check and Simon's spots minute are in.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin:** the Meadow builds hide the seed shop, coins and water (D211).
+2. **Devin, small batch:** #203 (a busy plant pairs twice; rule from Desire's batch A), #201, an elder's empty More
+   info, the "Sprout" label, cancel a pollination (after batch A).
+3. **Desire, batch A** (PM calls): one pairing at a time?; cancel and the rung; tap a finished seed to open it.
+4. **Arthur:** pollinate-mode UX, cursory, no mocks.
+5. **Desire, batch B** (fork for KC): patterns, #98.
+6. **Desire, batch C** (goals first, fork for KC): direction, #97.
+
+**Waiting on KC (decisions):** #98 (after batch B's options), #97 (goals first, then options). Review of D170–D211
+at the next real playtest.
+**Waiting on KC's feel from play:** the slice after D211 and batch A; whether breeding looks is the core hook (#92);
+what the larger game is (#95). Alpha #65–#71 parked.
+
+### Pick-up notes at 5bbfac8, before KC's play (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 5bbfac8):** the first-friend slice is built (5bbfac8) on the Meadow builds, without
 item 8 (the staged opening) and item 10 (N1 Chat). Items 1, 2 and 4 of the note below are done: Paige's
@@ -2646,6 +2667,21 @@ batch (Next session); pots stay instant until #37 is decided.
   slower than 7 for fast players); 7–8 (hours for one-at-a-time players and a water squeeze); a slower first-friend
   raise (doesn't reach 10 alone and delays the ~3:00 pride beat). [Quick check](playtests/2026-12-11-first-friend-quick-check.md) ·
   [Simon](sim/2026-12-11-spots-minute.md).
+  - **2026-12-11, held (PM, after KC's play):** not built; the count stays 4. KC's notes raised inheritance ("can't
+    get more spots", "hybrids lose spots"), not the minute, and Desire's patterns batch may change how spots enter
+    (#98). The count is set with that batch.
+- **D211: the Meadow builds hide the seed shop, coins and water; paused, not removed (PM decision, KC can override,
+  2026-12-11, from KC's play notes).** KC: "Probably should remove the whole planting system. Not the garden but the
+  seeds… Maybe this is fine for placeholder and testing" and "Coins and water feel needless… water just stops me from
+  planting my hybrid I just made which feels bad". In `meadow` / `meadow-dev` only, as D178 and D185 did for honey and
+  research: no seed tray, no Coins or Water in the header, no Well tab; the bed stays for raising friends, and
+  planting a friend's seedling costs nothing. `dev` and `play` unchanged. Whether coins and water come back at all is
+  part of the direction question (#97). This drops the first-friend brief's item 8 (the staged opening: nothing left
+  to stage) and makes bug #200 moot. Rejected: removing them from the code (the direction is undecided; hiding is
+  reversible); keeping them until the direction pass (KC felt the water block, a real "feels bad" today); free water
+  only for friends (keeps a shop KC doesn't want and still crowds the start). Open for Devin: how many bed plots open,
+  and the rocks, builder and fenced land (`[PLACEHOLDER: the open plots as today; rocks, builder and land hidden]`).
+  [Quick check, KC's notes merged](playtests/2026-12-11-first-friend-quick-check.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3481,3 +3517,19 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     one offer waiting at a time, H1's line before the offer; the staged opening on the first cross's seed; corn's
     primitive tinted body (Devin, until sprites, D184); the gardener says the spots line.
     Supersedes #93's "starting kind" note and its "plain × plain → spots" (D209).
+    - **2026-12-11, PM:** D211 adds `[PLACEHOLDER: the open plots as today; rocks, builder and land hidden]`. T2's count
+      stays 4 (D210 held).
+97. **Idle-like or active: what kind of game is this becoming? (KC, 2026-12-11, first-friend slice play.)** KC:
+    "consider: is this turning from an idle game like game to an active tycoon game? What is better design for the
+    direction we're going?" and "Personality types are cute for dialogue, but shallow mechanically right now… we need
+    to reward both types of players: ones that care about personality and ones that care about mechanical min
+    maxing". Core direction, so KC decides. Desire's batch C, **goals first** (goals, targets, non-goals for KC to
+    confirm), options only after that. It also holds: the future of coins and water (D211 pauses them), the Leaves
+    step ("pointless… no choice", D190), the voices ("more refined, not the excited type"; lines that repeat), and
+    what the gardener dialogue system must do (built right after the goals; Paige: wait one round). Related: #95.
+98. **Patterns: how they pass on, and how more arrive (KC, 2026-12-11, first-friend slice play).** KC: "How to get
+    more patterns? Probably not defined yet", "Hybrids lose spots? Sad, I was looking forward to the combo. Maybe
+    something worth investing in sooner than later", "I can't get anything else to get spots… once spots appear, most
+    users will want to do that nearly exclusively". As built (D209), a spotted × plain seed takes one parent's pattern
+    50/50, and a later friend flowers in 10 minutes before it can pair. Desire's batch B, options for KC; T2's count is
+    set with it (D210 held). Folds in #94.

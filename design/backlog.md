@@ -12,23 +12,30 @@ and Simon's [spots minute](sim/2026-12-11-spots-minute.md) are written; Paige's
 (Devin builds, the quick check, Arthur's hide-build spot-check) are done; the build's cut item 8 (the staged opening)
 and N1 Chat were not built. KC is playing meadow-dev now.
 
-**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
-1. **Merge KC's notes from today's play** with the [quick check](playtests/2026-12-11-first-friend-quick-check.md);
-   Paige triages now vs punt. His notes can reorder 2–3.
-2. **Devin: a small fix batch** (Meadow builds only):
-   a. **#200** the friend seedling's plant row shows "Get 380 🪙" (a friend priced as a crop) ([bugs](bugs.md));
-   b. **#201** the elders in view at the first choice on a phone;
-   c. an elder's empty "More info" hidden (Arthur's polish 1);
-   d. the unnamed sprout's plot label "Sprout", not "Corn spro…" (Arthur's polish 3);
-   e. **T2 count 4 → 5** ([D210](open-questions.md)), unless KC's notes say spots at 4 felt right.
-3. **Devin: the staged opening** (brief item 8, cut from the build; PM call 6: the shop, builder and second bed appear
-   when the first cross's seed is planted). The slice exists for "too many choices at the start", and the open shop at
-   0:35 is the biggest gap in the walk. Small-medium. Skipped if KC's notes say the open garden didn't bother him.
-4. **Phone preview for KC:** republish "Garden (preview)" from the meadow-dev build, with a fresh-save build note.
-- Punted (PM, KC can override): corn readability (kernel lines, husks in front, lighter tassel; art is temporary until
-  the full pass, D184 and KC 2026-12-11; labels say corn everywhere; back if KC can't tell it's corn); Arthur's
-  polish 4–5 (card padding, desktop captions); #202 (screen-reader words) with the #196 sweep; the G1 offer hidden
-  behind the spots line on a return (back if KC misses an offer); N1 Chat (cut first, stays cut until KC asks).
+**Update (PM, 2026-12-11, same commit): KC's play notes are in** ([verbatim](playtest-2026-12-10.md), "First-friend
+slice play"; triage K1–K17 in the [quick check](playtests/2026-12-11-first-friend-quick-check.md)). **Correction:**
+the order below replaces the one I wrote an hour earlier. The staged opening is dropped and #200 is moot (D211). T2's
+count is held at 4 (D210 held).
+
+**Order (PM calls, KC can override; 2026-12-11):**
+1. **Devin: Meadow builds hide the seed shop, coins and water** ([D211](open-questions.md); paused, not removed;
+   friends plant free; dev/play unchanged). Small-medium; Devin says if the bed's rocks, builder or land grow it.
+2. **Devin: small fix batch:** **#203** (a busy plant pairs twice; the rule comes from Desire's batch A, likely one at
+   a time as built), **#201** (elders in view at the first choice), an elder's empty More info hidden, the "Sprout"
+   label, **cancel a pollination** once Desire's batch A sets the rung rule (PM lean: yes, nothing lost).
+3. **Desire, batch A (small, PM calls):** can a plant pollinate with more than one at once (#203); cancelling a
+   pollination (what happens to the rung); tap a finished seed to open it (K14). No KC fork unless Desire disagrees.
+4. **Arthur: pollinate-mode UX** (K13), cursory, no mocks: KC's "pick on the Meadow" against alternatives. Uses
+   batch A's rule; UI waits for the visual redesign.
+5. **Desire, batch B (fork for KC): patterns.** How patterns pass on (hybrids lose spots, K11; "can't get more
+   spots", K15), how more patterns arrive (K8), and T2's count with it. Folds in [#94](open-questions.md).
+6. **Desire, batch C (goals first, fork for KC): direction** ([#97](open-questions.md)): idle-like or active
+   (K16), rewarding personality-lovers and min-maxers (K17), the future of coins and water (K6), the Leaves step (K5),
+   and the voice and gardener dialogue design (K1, K3, K4). Goals, targets and non-goals to KC first; options only
+   after he confirms them.
+7. **Phone preview** only when KC tests on his phone.
+- Punted (PM, KC can override): corn readability (art is temporary until the full pass; back if KC can't tell it's
+  corn), Arthur's polish 4–5, #202 with the #196 sweep, the hidden G1 offer on a return, N1 Chat (cut first); K9 the Meadow's size (Stretch, the UI redo); K10 "plant it now?" (Next session).
 
 **Checked 2026-12-11 (PM, at 363e558; history, superseded above).** Since de6788d: KC's round-3 answers (b110287), D199–D203
 (811c7e3) and Desire's round 4 (363e558) are in; nothing new is built. KC answered round 4
@@ -174,6 +181,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **"Want to plant it now?" on taking a seedling, instead of jumping to the garden** (KC K10, 2026-12-11; [quick check](playtests/2026-12-11-first-friend-quick-check.md)). KC: future QOL. Comes back after D211 reshapes the garden.
+- **The gardener dialogue system** (KC K3): built right after KC confirms batch C's goals ([#97](open-questions.md)); wait, not stretch.
 - **Simon: soon, not yet** (KC, 2026-12-11, [D192](open-questions.md)). Likely question: the pace of one-at-a-time
   raising against the pairing ladder. Comes in when KC says.
 - **Actions with your friends outside breeding** (KC wants them; full design delayed, [D193](open-questions.md),
@@ -240,6 +249,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Meadow / garden visual redesign** (KC K9, 2026-12-11): the Meadow is where the fun is but is drawn smaller than the garden; "once design has become more stable". Pollinate-mode UI (K13) waits for it.
 - **Brainstorm, not a decision: G3, "a colour that remembers"** (KC, 2026-12-11: "I like G3 as later. Players can
   nudge the percents through various items or actions. Table it for now."; [D206](open-questions.md)). A visible
   keepsake of a grandparent's colour; two friends keeping the same one can throw back to it, pure; items or actions
@@ -360,7 +370,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
-- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check~~ (2026-12-11)
+- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11)
 - ~~First-friend slice rounds 2–4 (Desire)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)
 - ~~First-friend slice proposal, round 1 (Desire)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
 - ~~Hide the Awake switch, gifts, honey and research in the Meadow builds~~ (3bda3c0; D185)

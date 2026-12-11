@@ -51,3 +51,46 @@ the plum first cross was still a sprout, not yet a friend you'd raised. **PM cal
 count to 5** for the phone preview (busy ~8–12 min; one at a time ~16 play-min / ~67 min by the clock). Not 6 (it
 hits a 10-minute rung); not 7–8 (water squeeze, hours for careful players). **KC's play today wins:** if his spots at 4
 felt right, it stays 4.
+
+## Merged with KC's play (2026-12-11)
+KC's notes, verbatim: [playtest log](../playtest-2026-12-10.md), "First-friend slice play". Each item below is a PM
+call (now vs punt), KC can override. Art and cosmetic polish wait until the stage needs them (KC, 2026-12-11).
+
+| # | KC's note (short) | Call | Why |
+|---|---|---|---|
+| K1 | Elder dialogue: refined, not excited; each a bit different | **Punt** → Desire, the voice pass (batch C) | Placeholder lines, "names last"; the voices get rewritten with the dialogue design, not line by line now |
+| K2 | Remove the seeds / planting system (not the garden) | **Now (Meadow builds only):** hide the seed shop, coins and water, paused not removed (D211) | Subtraction, cheap, reversible (as D178/D185 did for honey and research); it is the "too many choices" problem |
+| K3 | Gardener dialogue system: now or wait? | **Wait one round** → after batch C's goals | Paige's answer below |
+| K4 | Dialogue repeats ("that's mine, that is" 3–4 times) | **Punt** → Desire, batch C | KC: fine for the POC; variety rules belong with the dialogue design |
+| K5 | The Leaves step feels pointless (a tap with no choice) | **Punt build** → Desire, batch C (give it a choice or cut it) | R2 is KC's call (D190); the fix depends on idle vs active |
+| K6 | Coins and water feel needless; water blocks planting a hybrid | **Now:** gone from the Meadow builds with K2 (D211) | Real friction KC felt; their future goes to batch C |
+| K7 | Can't cancel a pollination | **Answer below**; rule → Desire batch A | Not decided anywhere: an oversight |
+| K8 | How to get more patterns? | **Next (design now)** → Desire batch B | Not designed yet; the hook KC wants next |
+| K9 | The Meadow is smaller than the garden | **Stretch** (UI redo once the design settles) | KC's own timing; hiding the shop (K2) shrinks the garden meanwhile |
+| K10 | Taking a seedling jumps to the garden; "plant it now?" | **Punt** (Next session, QOL) | KC: not needed now; K2 changes the garden anyway |
+| K11 | Hybrids lose spots | **Next (design now)** → Desire batch B | As built, a spotted × plain seed takes one parent's pattern 50/50 (D209), after a 10-minute raise; that is a design question, not a bug |
+| K12 | Bug: a busy plant can be picked from another plant's sheet and pairs twice | **Now**, bug #203, rule from Desire batch A | The Looks brief's rule is one pairing at a time (as built), so the fix is likely small |
+| K13 | "Pollinate mode": pick partners on the Meadow, not in a list | **UX only, now** → Arthur, cursory, no mocks | KC: UX can be explored now, UI waits for the redesign |
+| K14 | Tap a finished seed to open it (a present) | **Design now** → Desire batch A (+ Arthur's UX note) | Small, feel-first, sits in the same pollination flow |
+| K15 | Can't get more spots; players will chase spots | **Next (design now)** → Desire batch B | Same as K8 and K11 |
+| K16 | Idle-like or active tycoon? | **Fork for KC** → Desire batch C, goals first | Core direction (#97) |
+| K17 | Personalities shallow mechanically; reward both personality-lovers and min-maxers | **Fork for KC** → Desire batch C | Same question as K16, seen from the player types |
+
+**Changes to the plan this morning:**
+- **The staged opening (brief item 8) is dropped:** with the shop, coins and water hidden there is nothing to stage
+  (D211).
+- **#200 ("Get 380 🪙") is moot** once coins are hidden; it closes with D211.
+- **T2's count stays at 4 for now** (D210 held): KC raised inheritance, not timing, and batch B may change how spots
+  enter. It's one constant, so it gets set with batch B.
+- Still Now: #201 (elders in view at the first choice), an elder's empty More info, the "Sprout" label.
+
+**Paige on K3 (the gardener dialogue system): wait, one round, not long.** What the system has to do depends on
+batch C. An idle game's gardener speaks on returns and long gaps. An active game's gardener walks you step by step.
+It also depends on what's left after K2. Building it now would encode a flow we're about to change. KC's on-rails
+description is the right goal; it goes into batch C's goals, and the system is built right after KC confirms them.
+Today's one bubble covers the POC.
+
+**Paige on K7 (cancelling a pollination): an oversight.** Nothing in the briefs or decisions covers it. The only way
+back is the few-second Undo toast after you start ("Undo instead of confirms"). With rungs up to 15 minutes and the
+no-punishment promise, PM lean: a pollination can be cancelled while the bee is out, nothing lost. Desire sets what
+happens to the spot's rung (batch A), then it goes in Devin's batch.

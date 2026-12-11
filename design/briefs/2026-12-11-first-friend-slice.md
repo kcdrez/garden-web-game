@@ -3,8 +3,8 @@
 **Date:** 2026-12-11 · **For:** Devin (build), Desire (the few new lines), Arthur (a glance at the corn body only; no art
 pass, D184); tester on call only
 **Status:** Approved (KC's picks D189–D209; the build order and the PM calls below are PM calls, KC can override) ·
-Built (5bbfac8, without items 8 and 10); a fix batch and the staged opening in the backlog's Now ·
-[quick check](../playtests/2026-12-11-first-friend-quick-check.md) · T2 count 5 ([D210](../open-questions.md))
+Built (5bbfac8, without items 8 and 10) · KC played it: [quick check + KC's notes](../playtests/2026-12-11-first-friend-quick-check.md) ·
+item 8 dropped, shop / coins / water hidden ([D211](../open-questions.md)) · T2 count held at 4 (D210)
 **Links:** [proposal, rounds 1–4](../proposals/2026-12-11-first-friend-slice.md) (round 4's build scope is the source) ·
 [D189–D209](../open-questions.md) · placeholders: [#96](../open-questions.md) · [KC's answers](../playtest-2026-12-10.md)
 ("first-friend slice", rounds 1–4) · parent brief: [life with your plant friends](2026-12-10-plant-friends.md) ·
