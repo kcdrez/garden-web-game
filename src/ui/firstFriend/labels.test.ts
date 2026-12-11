@@ -20,3 +20,26 @@ describe("the gardener's line", () => {
     expect(gardenerLine(withSpottedSeed(true))).toBe(FIRST_FRIEND.gardener.spots);
   });
 });
+
+describe("the gardener's hint when patterns meet (B2-1)", () => {
+  const spots = { kind: 'spots' as const, colour: { hue: 300, saturation: 60, brightness: 80 } };
+  /** Past every offer, with two spotted friends of yours in the Meadow. */
+  function twoSpotted(): GameState {
+    const s = meadowStart(T0, undefined, seq(0.5));
+    const friend = (name: string) => ({ ...s.mothers![0], elder: undefined, name, pattern: spots, parents: [0, 1] as [number, number] });
+    return { ...s, gardener: { given: [0, 1, 2] }, mothers: [...s.mothers!, friend('Thimble'), friend('Pip')] };
+  }
+
+  it('says patterns that meet never stay the same, until a seed with the next pattern exists', () => {
+    const s = twoSpotted();
+    expect(gardenerLine(s)).toBe(FIRST_FRIEND.gardener.patternsMeet.replaceAll('{pattern}', 'spots'));
+    const seedling = { plant: 'corn' as const, colour: spots.colour, pattern: { ...spots, kind: 'stripes' as const }, personality: 'spicy' as const, parents: [3, 4] as [number, number] };
+    const made = { ...s, nursery: [{ clearing: { stage: 'pairing' as const, startedAt: T0, ms: 1, seedling }, pairings: 1 }] };
+    expect(gardenerLine(made)).not.toBe(gardenerLine(s));
+  });
+
+  it('says nothing for one spotted friend, or spotted elders', () => {
+    const s = twoSpotted();
+    expect(gardenerLine({ ...s, mothers: s.mothers!.slice(0, -1) })).toBeNull();
+  });
+});

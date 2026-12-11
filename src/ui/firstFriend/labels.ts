@@ -2,9 +2,11 @@
 // huff. Pure: state and names in, words out. The lines themselves live in content.ts (FIRST_FRIEND).
 // [PLACEHOLDER: words; names last]
 
-import { FIRST_FRIEND, PLANTS, type PersonalityId, type PlantId } from '../../game/content';
+import { FIRST_FRIEND, PLANTS, type PatternId, type PersonalityId, type PlantId } from '../../game/content';
 import { firstPickMade, offeredElders } from '../../game/elderSeeds';
-import { hasCrossed, yourRooted } from '../../game/family';
+import { familyMembers, hasCrossed, yourRooted } from '../../game/family';
+import { nextPattern } from '../../game/patterns';
+import { sharedPattern } from '../pairing/sharedPattern';
 import type { RaiseStage } from '../../game/raising';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
@@ -13,9 +15,24 @@ import { formatDuration } from '../format';
 const sportWaiting = (s: GameState): boolean =>
   s.nursery.some(({ clearing }) => clearing?.stage === 'hatched' && clearing.seen && clearing.seedling.sport);
 
+/** Every pattern two of your Meadow friends share (once per pair). */
+function sharedByFriends(s: GameState): PatternId[] {
+  const friends = yourRooted(s).map((i) => s.mothers![i]);
+  return friends.flatMap((a, i) => friends.slice(i + 1).flatMap((b) => sharedPattern(a, b) ?? []));
+}
+
+/**
+ * A pattern two of your Meadow friends share while nothing in the family wears the one after it yet, or null: the
+ * gardener's hint (B2-1) lasts until that pairing's seed exists, so it's said for each pattern once.
+ */
+function meetingPattern(s: GameState): PatternId | null {
+  const family = familyMembers(s);
+  return sharedByFriends(s).find((p) => !family.some((m) => m.pattern?.kind === nextPattern(p))) ?? null;
+}
+
 /**
  * What the gardener says at the top of the Meadow now, or null: the spots line while that seed waits, an elder's offer,
- * the first choice, or your first friend's first pollination (until the first cross).
+ * the first choice, a pattern two friends share (B2-1), or your first friend's first pollination (until the first cross).
  */
 export function gardenerLine(s: GameState): string | null {
   const { gardener } = FIRST_FRIEND;
@@ -23,6 +40,8 @@ export function gardenerLine(s: GameState): string | null {
   if (!firstPickMade(s)) return gardener.pick;
   const offer = offeredElders(s)[0];
   if (offer !== undefined) return gardener.offer.replace('{elder}', s.mothers![offer].name);
+  const meeting = meetingPattern(s);
+  if (meeting) return gardener.patternsMeet.replaceAll('{pattern}', meeting);
   const first = yourRooted(s)[0];
   return first !== undefined && !hasCrossed(s) ? gardener.firstFlower.replace('{name}', s.mothers![first].name) : null;
 }

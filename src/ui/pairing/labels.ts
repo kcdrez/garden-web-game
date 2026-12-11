@@ -3,7 +3,7 @@
 // the long lines say so; the short ones (`Pollinating · 40s`) don't need to. Plants are they/them.
 // [PLACEHOLDER: words the spec marks new, see each]
 
-import { PAIR_VERB, PLANTS, type PlantId } from '../../game/content';
+import { PAIR_VERB, PLANTS, type PatternId, type PlantId } from '../../game/content';
 import type { Seedling, TakesAfter } from '../../game/hatch';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
@@ -27,6 +27,12 @@ export const wakeFirstText = (name: string): string => `Wake ${name} first`;
 
 /** Under a partner's face: what the two would make, `Makes a hybrid`, `Makes a radish`. */
 export const makesText = (plant: PlantId): string => `Makes a ${PLANTS[plant].name.toLowerCase()}`;
+
+/**
+ * A pair sharing a pattern, in the picker (B2-1, D220): honest that it won't stay that pattern, without saying what comes
+ * (`Something new, not spots`). [PLACEHOLDER: words; Arthur's look]
+ */
+export const somethingNewText = (pattern: PatternId): string => `Something new, not ${pattern}`;
 
 /** Two parents' names as words: `Pip and Moss`, or the one name for an elder's own seed (the first-friend slice). */
 export const bothNames = (a: string, b: string): string => (a === b ? a : `${a} and ${b}`);
