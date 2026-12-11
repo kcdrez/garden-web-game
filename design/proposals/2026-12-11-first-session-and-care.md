@@ -251,5 +251,64 @@ first session; tools not in the first session; care never gives speed.
 ## Discussion
 (KC's pushback and Desire's replies go here.)
 
+### Pests that slow, not pause (KC, 2026-12-11, after picking B)
+KC: "not pauses but slows down. for each pest itll slow down more and more (slightly more than linear?). weeds, grubs,
+aphids, anything else we can think of not bug related? ... each pest nudges it somewhere. concern with the latter is
+it becomes an intended min maxer to get the right color which is not desired". Tools, KC clarified, would be paid
+with game currency, not real money (Paige corrects the 💰 rows).
+
+**1. Pest kinds.** One pest at most per stage, from friend 2 on. The kind comes from that stage's list
+`[PLACEHOLDER: words and kinds]`.
+| Pest | Stage | Tending (one tap, no resource) | What stays (keepsake or fact) |
+|---|---|---|---|
+| Grubs | sprout (at the roots) | Tap the soil; a robin hops in and takes the grub | The robin drops by them now and then (keepsake) |
+| Weeds | sprout or leaves (crowding the base) | Pull it; the friend stretches out | Fact: "likes room around them", or "likes company" if they miss it |
+| Aphids | leaves | Tap; a ladybug comes and stays | The ladybug on their leaf (keepsake) |
+| Shade crowding | leaves (a taller friend's shadow) | Turn them toward the light, or leave them be | Fact: whether they lean toward the sun or the shade (ties to the shape choice) |
+| Thirst | bud (a dry spell) | Tap for the morning dew | Fact: "drinks a little at a time" or "gulps" |
+| Frost | bud (a cold evening) | Tuck a fallen leaf around them | A leaf scarf they keep (keepsake; never inherited) |
+
+**2. The slowdown.** Each untended pest makes the friend's growing tick a little slower, and each one counts a bit
+more than the last. You can see it: the pest is there and the stage moves more slowly. Nothing else changes.
+| Pests on the friend, untended | Growth runs | Each one adds |
+|---|---|---|
+| 1 | 10% slower | 10 |
+| 2 | 22% slower | 12 |
+| 3 (the cap) | 36% slower | 14 |
+`[PLACEHOLDER: Simon; his 10/25/45 is steeper]`
+- **The cap: at most 3 pests at once on a friend.** No more land while 3 are on, so a player who never tends is about a
+  third slower. Never stuck.
+- **Tending lifts that pest's slowdown at once.** Time already passed stays passed; nothing is taken back.
+- **At the bloom every pest leaves on its own** ("They wandered off"). A grown friend carries no slowdown.
+- **My guard (pushback, gently):** **pests land only while the game is open.** A friend never gathers pests while you're
+  away, so a returner never comes back to a slowed friend. It's the line between "care adds" and "neglect costs",
+  and it keeps KC's slowdown from becoming a reason to check in. (Question 1 below.)
+
+**3. Cascades, later ideas only (not in the slice).**
+- **Parent health → the child's early care (safe, with guards).** A friend who had an untended pest when they visited
+  passes it on as a story: the child's sprout arrives with "a little pale; needs extra care at the start", one extra
+  care moment. Guards against it becoming a lever: it gives **nothing better** (same keepsakes, no rarer ones, no
+  extra odds), it **never adds a slowdown** (just the moment), and it **lasts one stage**. With nothing to gain, nobody
+  farms it.
+- **A pollination pest nudges colour (no safe form in genes).** If a pest shifts the child's colour, players will use
+  pests to aim colours. KC's worry is right, and it turns care into a dye. The only safe form I see is **outside the
+  genes**: a one-off mark that is never inherited and never counts as their colour (a green freckle on a leaf, "the
+  aphid summer"). It's flavour, not a lever. I'd park even that until the look-space work (N4).
+
+**4. The slice, updated.** Everything in B's slice stays, plus:
+- two pest kinds, **aphids** (leaves; the ladybug keepsake) and **thirst** (bud; a fact), one per stage at most;
+- the slowdown at 10 / 22 / 36% with the cap of 3 (only 2 can land in the slice), lifted when tended, gone at the bloom;
+- pests land only while the game is open.
+
+Grubs, weeds, shade and frost come after KC feels the first two.
+
+**KC's question from this round:**
+1. **Can pests land while you're away?**
+   - **a. No: only while the game is open, so a returner never finds a slowed friend (recommended)**
+   - b. Yes, any time (up to the cap of 3)
+
+**Decided for you, override if you want:** a slowdown of 10 / 22 / 36% with the cap of 3; tending lifts it at once;
+pests leave at the bloom; cascades wait; colour nudges, if ever, stay outside the genes.
+
 ## Decision
 Pending.
