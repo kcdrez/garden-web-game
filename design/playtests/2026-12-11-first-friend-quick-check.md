@@ -101,3 +101,30 @@ happens to the spot's rung (batch A), then it goes in Devin's batch.
 | K18 | A bee count instead of nursery slots ("mechanically the same but more thematic") | **Design now** → Desire, batch B ([#100](../open-questions.md)); Arthur considers bees in his pollinate-mode note | It touches what batch B already reopens: the spot unlock count (shared with T2's pairings count), the per-spot ladder, and where D214's wrapped seeds wait once spots aren't the limit. D212 is unaffected: one bee per plant either way |
 | K19 | British spelling (colour, centre); KC is American | **Punt** to the text pass before players ([#99](../open-questions.md)); no change now | KC: "not worth the time" |
 | K20 | Phone and desktop layout changes wait for a full UI/UX pass, unless an action is blocked | **KC decision, D215**; applied to the backlog | Arthur's polish list stays punted; #201 is not blocking (you can scroll), so it's kept only because it's already in Devin's build; pollinate-mode stays a UX note for the redesign |
+
+## KC's play, round 2 (after 95f36ce), triaged
+KC's words: [playtest log](../playtest-2026-12-10.md), "First-friend slice play, round 2". PM calls, KC can override;
+D215 applies (UI polish waits unless an action is blocked).
+
+| # | KC's note (short) | Call | Why |
+|---|---|---|---|
+| K21 | "Spicy corn / Poppy corn" is redundant, also next to "Says what they think"; what do these mean? | **Next:** the meaning goes to Desire (#97, personalities); the labels wait for the UI/UX pass | Fixing the words before personalities mean something would be redone |
+| K22 | Mechanics feel good; timing and flow need updating; ready for Desire + Simon | **Next, after KC's batch B picks:** a timing and flow pass (Desire + Simon) | Batch B changes the pace (later flower time, count); tune once |
+| K23 | An elder could leave once their primary is made | **Design → Desire, KC fork** (#101) | Friends leaving touches the heart and the no-punishment promise |
+| K24 | How to get the other primaries? | **Answer:** G1 is built (each unpicked elder offers their seed on a return after 4 h+); folds into #101 if elders leave | The dev skip counts as time away, so +1h ×4 shows it |
+| K25 | Garden + Meadow as one place? Do harvests come back? | **KC fork** (#104), asked with K34 | The answer to "do harvests come back" settles it |
+| K26 | Bug: the "New" tag stays after taking a seedling | **Now**, #204, a one-item build | Real bug, cheap, misleads ("something's here") |
+| K27 | Surprise spots on the 5th pairing can wreck a planned solid colour | **Desire revises T2 in batch B; KC fork** | The moment must surprise without overriding a plan |
+| K28 | Two near-identical plants clutter the Meadow | **Design → Desire, KC fork** (#102) | Any answer involves letting a friend go or grouping them: heart |
+| K29 | Keeping spots feels random ("roll 10× and never get it") | **Desire revises B1; KC fork** | Batch B's B1-2 already removes the coin; KC's Punnett / dominant-recessive idea is a new option |
+| K30 | Dominant / recessive, Punnett squares: controllable but a puzzle | **Into B1's revision** | Pushback below |
+| K31 | Spots × spots → stripes was fun, but unmet expectations could disappoint | **Into B2's revision** | The hint must set honest expectations |
+| K32 | Stripe colours look random | **Answer + check** | By rule, stripes take the two parents' spot colours mixed, with a few degrees of jitter. If they looked random, the rule isn't visible, or it's a bug: Devin checks with #204 |
+| K33 | "X's great-grandchild": what defines it; a family tree? | **Design → Desire, PM call** (#103); a tree view waits for the UI/UX pass | As built, it names your nearest first-generation friend up the line (the elders are skipped), not the oldest |
+| K34 | "worth more as a working game than the previous harvesting kind" | **Confirm with KC** (#95, with #104) | Core direction: record as KC's leaning until he confirms |
+
+**Pushback on K30 (Paige):** KC's standing preference is "no player math or lookup tables where avoidable", and a
+Punnett square is exactly that. The goal under it is right: a puzzle you control. So Desire's revision should judge
+options on that goal: control without arithmetic, the outcome shown before the bee flies (as B1-2's picker does), and
+a hidden-trait twist only if it stays visible (e.g. "carries spots"). Dominant/recessive belongs in there as an option,
+scored against "no math", not adopted as Punnett squares.

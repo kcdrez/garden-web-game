@@ -2,7 +2,25 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 5bbfac8, after KC's play)
+## ▶ Pick up here (2026-12-11, PM, at 0a604ee)
+
+**Correction (PM, 2026-12-11, at 0a604ee):** items 1–4 of the note below are built or written: D211 + #201 + More info
++ Sprout label (0429a45), batch A D212–D214 (95f36ce), Arthur's pollinate-mode note (88c4a32, pick pending), Desire's
+batch B (0a604ee, pending). KC played again (round 2, triage K21–K34 in the
+[quick check](playtests/2026-12-11-first-friend-quick-check.md)); his notes send batch B back to Desire for a revision.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin:** #204, one item (the "New" tag after taking a seedling); check the stripe colour rule (K32).
+2. **Desire:** revise batch B (control without player math; honest expectations; T2 that never overrides a plan).
+3. **KC, one round, at most three forks:** revised B1 / B2 (with T2's form), and the direction check: is breeding now
+   the game, and do harvests come back (#95's leaning, #104)?
+4. **Desire + Simon:** the timing and flow pass, after KC's picks. KC plays the `meadow` build in real time meanwhile.
+5. **Desire, next round:** batch C (#97), #101, #102, #103.
+
+**Waiting on KC (decisions):** item 3's round; then #97, #101, #102. Review of D170–D215 at the next real playtest.
+**Waiting on KC's feel from play:** real timers (he has only fast-forwarded so far). Alpha #65–#71 parked.
+
+### Pick-up notes at 5bbfac8, after KC's play (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11):** KC played the first-friend slice ([verbatim](playtest-2026-12-10.md), "First-friend
 slice play"), merged and triaged (K1–K17) in the [quick check](playtests/2026-12-11-first-friend-quick-check.md). This
@@ -3534,6 +3552,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-11, KC (partial answer, D197):** "I think breeding is the first piece to a larger one but unsure what
       that larger one is." Leaning: breeding is the opening. Still open: what the larger game is. N1 Chat (D195) is
       the first small non-breeding action; Sims-style needs bars are a tabled brainstorm (backlog, Stretch).
+    - **2026-12-11, KC leaning (to confirm, not a decision):** after playing the slice with batch A: "This is solid I'm
+      liking it. I haven't played with real timers yet though only fast forwards. But I think this is worth more as a
+      working game than the previous harvesting kind." Paige asks KC to confirm in the next round, together with #104
+      (do harvests come back?), before it's recorded as a direction decision: it retires the harvest loop as the core.
 
 96. **First-friend slice placeholders (PM, 2026-12-11; D204–D209; [brief](briefs/2026-12-11-first-friend-slice.md)).**
     Filled in to keep the build moving, each `[PLACEHOLDER]` until KC plays. From Desire's round-4 build scope:
@@ -3578,3 +3600,22 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     spot does now), how new bees arrive, and where a wrapped seed waits (D214) when bees, not spots, are the limit.
     D212 holds either way (one bee per plant). PM calls it if it stays mechanically the same; KC picks if the pace or
     the limit changes. Arthur weighs visible bees in the pollinate-mode note.
+101. **Elders leaving, and the other primaries (KC, 2026-12-11, round 2).** KC: "Once a primary color is made, the
+    elder of that color isn't needed (I believe) anymore so I think it can leave the meadow?" and "How to get other
+    primaries after the first?" As built, G1 answers the second: each unpicked elder offers their own seed on a return
+    after 4 h+ (D205). Open: should elders leave, how, and does it feel like loss (the heart, no punishment)? Desire,
+    goals first; KC fork. [playtest log](playtest-2026-12-10.md), "round 2".
+102. **Identical or near-identical plants (KC, 2026-12-11, round 2).** KC: "How to handle identical or near identical
+    plants? If I have two red, or close to red, it's just making my meadow scrolling for little to no gain. Acceptable
+    or problem?" Open: grouping, letting friends go somewhere (gifting, a gardener's home), or accepting it. Any answer
+    touches letting a friend go, so KC fork; Desire, goals first. [playtest log](playtest-2026-12-10.md), "round 2".
+103. **The lineage line and a family tree (KC, 2026-12-11, round 2).** KC: "<plant>'s great grandchild text is cute, but
+    what defines it? Is it always just the oldest one? Is it planned to visually have that open a whole tree? ... And
+    can go infinite. I like the idea and prefer to keep some form of it". As built: it names the nearest of your
+    first-generation friends up the line (elders skipped), with "great-" per generation. Open: what it should name,
+    a cap on "great-", and whether a tree view comes (its UI waits for D215). Desire; PM call unless it grows. [playtest log](playtest-2026-12-10.md), "round 2".
+104. **One place or two: do harvests come back? (KC, 2026-12-11, round 2.)** KC: "Not sure if theming of garden +
+    meadow makes sense anymore. Maybe we just combine it into one since you aren't really picking harvests anymore?
+    Are harvests still planned to come back in some fashion? If yes maybe still separate, if no maybe we just have one
+    location". Core direction (with #95's leaning): KC fork, asked in the next round. D211 already hides the shop,
+    coins and water in the Meadow builds. [playtest log](playtest-2026-12-10.md), "round 2".
