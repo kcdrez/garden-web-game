@@ -6,7 +6,7 @@ import type { Seedling } from './hatch';
 import { harvest } from './harvest';
 import { startPairing } from './pairing';
 import { removePlant, tileStatus } from './plots';
-import { meetSeedling, plantSeedling, seedlingTrayFull, takeSeedling } from './seedlings';
+import { hasUnmetSeedling, meetSeedling, plantSeedling, seedlingTrayFull, takeSeedling } from './seedlings';
 import { settle } from './settle';
 import type { GameState } from './state';
 import { P, PACE, PAIRING_MS, RADISH_READY_MS, T0, ok, seq, withPairs } from './testing';
@@ -29,6 +29,12 @@ describe('taking the seedling', () => {
     expect(seedlingTrayFull(full)).toBe(true);
     expect(takeSeedling(full, HATCHED)).toEqual({ ok: false, error: 'Your seeds are full' });
     expect(takeSeedling(withPairs(), T0)).toEqual({ ok: false, error: 'No seedling in the clearing' });
+  });
+
+  it('leaves nothing new behind once taken (#204): the spot is free and no seedling waits unmet', () => {
+    const taken = ok(takeSeedling(meetSeedling(hatched()), HATCHED));
+    expect(hasUnmetSeedling(taken)).toBe(false);
+    expect(spotAt(taken, 0).clearing).toBeNull();
   });
 
   it('is new until the player meets it', () => {
