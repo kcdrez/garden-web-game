@@ -185,8 +185,8 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
 
   it('the planned child is as rolled; the stowaway is its copy wearing spots (D216)', () => {
     const { seed } = playToFourth();
-    const { pattern, sport, ...twin } = seed!.extras![0];
-    const { pattern: planned, ...child } = seed!.seedling;
+    const { pattern, copies, sport, ...twin } = seed!.extras![0];
+    const { pattern: planned, copies: _, ...child } = seed!.seedling;
     expect(planned).toEqual({ kind: 'plain' });
     expect(seed!.seedling.sport).toBeUndefined();
     expect(sport).toBe(true);

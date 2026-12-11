@@ -20,7 +20,7 @@ import type { Huff } from './returns';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 27;
+  version: 28;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -89,7 +89,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 27,
+    version: 28,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

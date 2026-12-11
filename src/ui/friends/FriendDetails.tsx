@@ -16,6 +16,7 @@ import { GiftDetailsView } from './GiftDetailsView';
 import { KindLine } from './KindLine';
 import { LineageLines } from './LineageLines';
 import { LookLine } from './LookLine';
+import { CarriesLine } from './CarriesLine';
 import { lineParentName, personalityNote, SEEDS_LATER, WATERING_INFO } from './labels';
 import { PerkLine } from './PerkLine';
 import { NextStage } from './NextStage';
@@ -45,7 +46,10 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
   const meeting = fresh && voice.moment === 'named' && firstOfPersonality(s, friend);
   const her = { s, now, actions, index };
   const kind = { personality: friend.personality, plant: plot.plant, like: lineParentName(s, plot) };
-  const looks = <><LookLine plant={plot.plant} colour={plot.colour} pattern={plot.pattern} /><LineageLines s={s} parents={plot.hatch?.parents} /></>;
+  const looks = (
+    <><LookLine plant={plot.plant} colour={plot.colour} pattern={plot.pattern} /><CarriesLine copies={plot.copies} />
+      <LineageLines s={s} parents={plot.hatch?.parents} /></>
+  );
   const face = <PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend)} />;
   return (
     <>

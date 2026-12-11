@@ -5,6 +5,8 @@
 
 import { PAIRING } from './content';
 import type { Plot } from './growth';
+import { patternTrait } from './patterns';
+import { pickFromPod } from './pod';
 import type { Seedling } from './hatch';
 import { changeSpot, spotAt } from './nursery';
 import { sow } from './plots';
@@ -29,33 +31,40 @@ export function meetSeedling(s: GameState, spot = 0): GameState {
   return changeSpot(s, spot, (n) => ({ ...n, clearing: { ...clearing, seen: true } }));
 }
 
-/** What a spot holds once its front seedling is taken: the present's next one (D216's stowaway), or nothing. */
+/**
+ * What a spot holds once its front seedling is taken (its pod's others drift off, D222): the present's next one (D216's
+ * stowaway), or nothing.
+ */
 function nextInPresent(clearing: Clearing): Clearing | null {
   const [next, ...rest] = clearing.extras ?? [];
   if (!next) return null;
-  const { extras: _, ...front } = clearing;
+  const { extras: _, pod: _p, ...front } = clearing;
   return { ...front, seedling: next, ...(rest.length ? { extras: rest } : {}) };
 }
 
 /**
- * Take spot `spot`'s hatched seedling to your seeds: the spot frees for the next pair, or shows the present's next
- * seedling (D216). Refused while the tray is full.
+ * Take spot `spot`'s hatched seedling to your seeds: seed `pick` of its pod (D221), or the one shown without a pick; the
+ * pod's others drift off. The spot frees for the next pair, or shows the present's next seedling (D216). Refused while
+ * the tray is full.
  */
-export function takeSeedling(state: GameState, now: number, spot = 0): Result {
+export function takeSeedling(state: GameState, now: number, spot = 0, pick?: number): Result {
   const s = settle(state, now);
   const clearing = spotAt(s, spot).clearing;
   if (clearing?.stage !== 'hatched') return { ok: false, error: 'No seedling in the clearing' };
   if (seedlingTrayFull(s)) return { ok: false, error: 'Your seeds are full' };
+  const taken = pickFromPod(clearing, pick);
+  if (!taken) return { ok: false, error: 'No such seed in the pod' };
   const freed = changeSpot(s, spot, (n) => ({ ...n, clearing: nextInPresent(clearing) }));
-  return { ok: true, state: { ...freed, seedlings: [...s.seedlings, clearing.seedling] } };
+  return { ok: true, state: { ...freed, seedlings: [...s.seedlings, taken] } };
 }
 
 /**
  * A seedling's crop, planted at `now`: its kind, colour (no new shift) and pattern, its personality and parents, and a
  * fixed grow time.
  */
-const seedlingCrop = ({ plant, colour, pattern, parents, personality }: Seedling, now: number, baseGrowMs?: number): Plot => ({
-  plant, plantedAt: now, colour, ...(pattern ? { pattern } : {}), hatch: { parents, personality },
+const seedlingCrop = (seedling: Seedling, now: number, baseGrowMs?: number): Plot => ({
+  plant: seedling.plant, plantedAt: now, colour: seedling.colour, ...patternTrait(seedling),
+  hatch: { parents: seedling.parents, personality: seedling.personality },
   ...(baseGrowMs === undefined ? {} : { baseGrowMs }),
 });
 
@@ -77,6 +86,6 @@ export function plantSeedling(state: GameState, plotIndex: number, index: number
 
 /** A dug-up seedling goes back to the tray, even past the cap (nothing lost). */
 export function giveSeedlingBack(s: GameState, plot: Plot, hatch: PlotHatch): GameState {
-  const seedling: Seedling = { plant: plot.plant, colour: plot.colour!, ...(plot.pattern ? { pattern: plot.pattern } : {}), ...hatch };
+  const seedling: Seedling = { plant: plot.plant, colour: plot.colour!, ...patternTrait(plot), ...hatch };
   return { ...s, seedlings: [...s.seedlings, seedling] };
 }

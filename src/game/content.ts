@@ -954,8 +954,8 @@ export const FIRST_FRIEND = {
     firstFlower: 'Your {name}’s flowered, and the bee’s buzzing about. Who should it visit?',
     offer: '{elder}’s been waiting to give you one of their own.',
     spots: 'You got spots! There must be something else pollinating nearby…',
-    /** Once, while two of your friends share a pattern no seed has gone past yet (B2-1, D220). [PLACEHOLDER: words] */
-    patternsMeet: 'Two with {pattern}… when {pattern} meet, they never stay {pattern}. I wonder what they’d make.',
+    /** Once, while two of your friends' pod would step from a pattern no seed has gone past yet (B2-1, D220, D223). [PLACEHOLDER: words] */
+    patternsMeet: 'Two with {pattern}… when {pattern} meet, one of their seeds is never {pattern}. I wonder what it’ll be.',
   },
   /** Each elder's "pick me" line, tapped at the first choice and on a later offer. [PLACEHOLDER: not yet drafted by Desire] */
   pickMe: {

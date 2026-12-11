@@ -8,6 +8,7 @@ import { colourEnd, rollColour, type Rng } from './colour';
 import { newGift } from './gifts';
 import { changeMothers, newMother, type Mother } from './mothers';
 import { pacedMs } from './pace';
+import { twoCopiesOf } from './patterns';
 import { firstUnlockable } from './plotUnlocks';
 import { newGame, type GameState } from './state';
 import { giveTutorialGift } from './tutorial';
@@ -32,7 +33,7 @@ function withBeds(s: GameState, beds: number): GameState {
 }
 
 /**
- * The gardener's elders rooted at `now`. Their gifts are staggered across one gift's time, the first ripe now and the rest
+ * The gardener's elders rooted at `now`, plain with two plain copies (D221). Their gifts are staggered across one gift's time, the first ripe now and the rest
  * ripening in turn, so there's a gift to take on the first visit and another later. [PLACEHOLDER: the stagger]
  */
 function rootedFriends(now: number, pace: BPlusPace, rng: Rng): Mother[] {
@@ -41,7 +42,7 @@ function rootedFriends(now: number, pace: BPlusPace, rng: Rng): Mother[] {
   return MEADOW_START.friends.map(({ end, colour: set, ...who }, i) => {
     const colour = set ?? (end ? colourEnd(who.plant, end) : rollColour(who.plant, rng));
     const gift = newGift(now - giftMs * (1 - i / count), pace, rng);
-    return newMother({ ...who, colour, elder: true, since: now }, gift, now, pace);
+    return newMother({ ...who, colour, copies: twoCopiesOf(who.pattern), elder: true, since: now }, gift, now, pace);
   });
 }
 

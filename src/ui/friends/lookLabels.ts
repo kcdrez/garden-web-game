@@ -3,8 +3,8 @@
 
 import type { PlantColour } from '../../game/colour';
 import { colourName } from '../../game/colourNames';
-import { PLANTS, type PlantId } from '../../game/content';
-import type { Pattern } from '../../game/patterns';
+import { PLANTS, type PatternId, type PlantId } from '../../game/content';
+import { carriedCopy, shownKind, type Pattern, type PatternCopies } from '../../game/patterns';
 
 /** A pattern in words, its colour lower case: `butter spots`, `dipped in butter`; plain says nothing. */
 export function patternWords(pattern: Pattern): string | null {
@@ -18,6 +18,32 @@ export function lookWords(plant: PlantId, colour: PlantColour, pattern?: Pattern
   const body = `${colourName(colour)} ${PLANTS[plant].name.toLowerCase()}`;
   const marks = pattern ? patternWords(pattern) : null;
   return marks ? `${body}, ${marks}` : body;
+}
+
+/** A seed or friend wearing each pattern, in a word. [PLACEHOLDER: words, D221] */
+const WEARS: Record<PatternId, string> = {
+  plain: 'plain', spots: 'spotted', stripes: 'striped', rings: 'ringed', patches: 'patched', dipped: 'dipped',
+};
+
+/**
+ * Two copies in words, lower case (D222): what shows, then what's carried. `spotted`, `plain`, `carries spots` (a plain
+ * carrier), `striped, carries spots`. [PLACEHOLDER: words]
+ */
+export function copiesWords(copies: PatternCopies): string {
+  const shown = shownKind(copies);
+  const carried = carriedCopy(copies);
+  if (!carried) return WEARS[shown];
+  return shown === 'plain' ? `carries ${carried.kind}` : `${WEARS[shown]}, carries ${carried.kind}`;
+}
+
+/**
+ * A friend's card when their copies differ (D222): `Shows plain · Carries plum spots`; null when both copies are one
+ * kind (the look line says it all). [PLACEHOLDER: words]
+ */
+export function carriesText(copies: PatternCopies): string | null {
+  const carried = carriedCopy(copies);
+  if (!carried) return null;
+  return `Shows ${shownKind(copies)} · Carries ${patternWords(carried) ?? carried.kind}`;
 }
 
 /** The lineage's first line: `Child of Bramble and Moss`, or `Child of Bramble` for an elder's own seed (PM call 8). */

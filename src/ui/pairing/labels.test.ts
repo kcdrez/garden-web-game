@@ -5,7 +5,7 @@ import { seedlingPacketLabel } from '../garden/labels';
 import { giftWhenText } from '../gifts/labels';
 import { giftPause, rootedStateNote } from '../mothers/labels';
 import {
-  closedClearingLabel, makesText, somethingNewText, NURSERY_SIGN, nurseryLabel, openClearingLabel, opensInText, pairingMessage, pairingNote, pairSubline, parentNames,
+  closedClearingLabel, makesText, NURSERY_SIGN, nurseryLabel, openClearingLabel, opensInText, pairingMessage, pairingNote, pairSubline, parentNames,
   pickTitle, POLLINATE_ICON, POLLINATE_WORD, WAKE_FIRST, wakeFirstText, pollenChipText, pollinatingSpotLabel, pollinatingText, seedlingName, HATCHED_MESSAGE,
   takeSeedlingMessage, takesAfterText,
 } from './labels';
@@ -21,7 +21,6 @@ describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)'
     expect(pickTitle('Pip')).toBe('🐝 Pollinate Pip with:');
     expect(makesText('hybrid')).toBe('Makes a hybrid');
     expect(makesText('radish')).toBe('Makes a radish');
-    expect(somethingNewText('spots')).toBe('Something new, not spots'); // a shared pattern (B2-1)
     expect(pairingMessage('Pip', 'Moss', 60_000)).toBe('🐝 A bee is pollinating Pip and Moss · Back in 1m');
   });
 

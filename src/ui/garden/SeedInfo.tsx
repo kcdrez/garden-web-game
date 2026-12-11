@@ -6,6 +6,7 @@ import { returnableSeeds } from '../../game/seeds';
 import { CHILD_GROW_MS, FIRST_FRIEND_SLICE, SHOWS } from '../../mode';
 import { bothNames, parentNames } from '../pairing/labels';
 import { LookLine } from '../friends/LookLine';
+import { CarriesLine } from '../friends/CarriesLine';
 import { PlantFace } from '../PlantFace';
 import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -66,7 +67,7 @@ function SeedlingInfo({ s, now, index, actions }: CardProps) {
   const name = bothNames(...parentNames(s, seedling.parents));
   const icon = <PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="sprout" />;
   const title = lineSeedTitle(def, name);
-  const look = <LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />;
+  const look = <><LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} /><CarriesLine copies={seedling.copies} /></>;
   if (!SHOWS.shop) return <SeedlingLookCard icon={icon} title={title} look={look} />;
   // The first-friend slice holds the voice back until sprout (S2), so no perk on the card.
   const personality = FIRST_FRIEND_SLICE ? undefined : seedling.personality;

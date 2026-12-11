@@ -9,6 +9,7 @@ import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
 import { LineageLines } from '../friends/LineageLines';
 import { LookLine } from '../friends/LookLine';
+import { CarriesLine } from '../friends/CarriesLine';
 import { PartnerPicker } from '../pairing/PartnerPicker';
 import { usePairPick } from '../pairing/usePairPick';
 import { useFreshLine } from '../voice/useFreshLine';
@@ -62,7 +63,7 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={personalityNote(m.personality, SHOWS.gifts)}
         sub={<KindLine personality={m.personality} plant={m.plant} />}
-        lines={<><LookLine plant={m.plant} colour={m.colour} pattern={m.pattern} /><LineageLines s={s} parents={m.parents} /></>}
+        lines={<><LookLine plant={m.plant} colour={m.colour} pattern={m.pattern} /><CarriesLine copies={m.copies} /><LineageLines s={s} parents={m.parents} /></>}
         rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />
       <div className="details-body">
         {line}

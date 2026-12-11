@@ -118,7 +118,8 @@ export interface PairingActions {
   /** 🐝 Pollinate this rooted plant with `partner` (indexes in the Meadow), with Undo. */
   pair(index: number, partner: number): void;
   /** Take the seedling in nursery spot `spot` to the seed tray (it's picked there). */
-  takeSeedling(spot: number): void;
+  /** `pick`: the seed of the pod to raise (D221); none, the one shown. */
+  takeSeedling(spot: number, pick?: number): void;
   /** Call the bee back from nursery spot `spot`: the pollination never happened (D213), with Undo. */
   callBeeBack(spot: number): void;
   /** The player has met the seedling in nursery spot `spot` (it's no longer new). */

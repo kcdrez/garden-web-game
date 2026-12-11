@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import type { Pattern } from '../../game/patterns';
 import { sharedPattern } from './sharedPattern';
 
 const RED = { hue: 2, saturation: 75, brightness: 80 };
+const PLAIN: Pattern = { kind: 'plain' };
+const SPOTS: Pattern = { kind: 'spots', colour: RED };
+const DIPPED: Pattern = { kind: 'dipped', colour: RED };
 
-describe('a pattern two plants share (B2-1)', () => {
-  it('is the pattern when both wear the same one, never plain', () => {
-    expect(sharedPattern({ pattern: { kind: 'spots', colour: RED } }, { pattern: { kind: 'spots', colour: RED } })).toBe('spots');
-    expect(sharedPattern({ pattern: { kind: 'spots', colour: RED } }, { pattern: { kind: 'stripes', colour: RED } })).toBeNull();
-    expect(sharedPattern({ pattern: { kind: 'plain' } }, { pattern: { kind: 'plain' } })).toBeNull();
-    expect(sharedPattern({}, { pattern: { kind: 'spots', colour: RED } })).toBeNull();
+describe('a pattern a pair\'s pod steps from (B2-1, D223)', () => {
+  it('is the pattern all four seeds would wear, never plain', () => {
+    expect(sharedPattern({ copies: [SPOTS, SPOTS] }, { copies: [SPOTS, SPOTS] })).toBe('spots');
+    expect(sharedPattern({ copies: [PLAIN, PLAIN] }, { copies: [PLAIN, PLAIN] })).toBeNull();
+    expect(sharedPattern({}, { copies: [SPOTS, SPOTS] })).toBeNull();
+  });
+
+  it('none for two carriers (their pod is mixed) or the ring\'s last (it stops)', () => {
+    expect(sharedPattern({ copies: [PLAIN, SPOTS] }, { copies: [PLAIN, SPOTS] })).toBeNull();
+    expect(sharedPattern({ copies: [DIPPED, DIPPED] }, { copies: [DIPPED, DIPPED] })).toBeNull();
   });
 });

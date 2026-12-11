@@ -6,8 +6,8 @@ import { BlockedButton } from '../common/BlockedButton';
 import { DetailsBox } from '../details/DetailsBox';
 import { MotherFace } from '../mothers/MotherFace';
 import { StateMark } from '../mothers/StateMark';
-import { makesText, pickTitle, somethingNewText, WAKE_FIRST, wakeFirstText, withABeeText } from './labels';
-import { sharedPattern } from './sharedPattern';
+import { makesText, pickTitle, WAKE_FIRST, wakeFirstText, withABeeText } from './labels';
+import { pairOutcomeText } from './podLabels';
 import { LOOKS_WORDS } from '../../mode';
 import { partnerOrder, type PartnerSpot } from './partnerOrder';
 
@@ -42,14 +42,14 @@ function partnerBlock(partner: Mother, spot: PartnerSpot): Blocked | null {
 }
 
 /**
- * The line under a partner's name: `with a bee, 40s`, `Wake first`, `Something new, not spots` for a shared pattern
- * (B2-1, the Looks slice's builds), or `Makes a hybrid` (or their own kind).
+ * The line under a partner's name: `with a bee, 40s`, `Wake first`, the pod's four seeds in the Looks slice's builds
+ * (D221: `Spotted · Carries spots · Carries spots · Plain`), or `Makes a hybrid` (or their own kind).
  */
 function partnerNote(parent: Mother, partner: Mother, spot: PartnerSpot): string {
   if (spot.busyMs !== null) return withABeeText(spot.busyMs);
   if (!spot.awake) return WAKE_FIRST;
-  const shared = LOOKS_WORDS ? sharedPattern(parent, partner) : null;
-  return shared ? somethingNewText(shared) : makesText(seedlingKind(parent.plant, partner.plant));
+  const pod = LOOKS_WORDS ? pairOutcomeText(parent, partner) : null;
+  return pod ?? makesText(seedlingKind(parent.plant, partner.plant));
 }
 
 /** One possible partner: their face, name and note; resting, 🌙 too; busy or resting, blocked. */

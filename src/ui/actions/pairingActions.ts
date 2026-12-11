@@ -26,11 +26,11 @@ export function pairingActions(ctx: ActionContext): PairingActions {
       if (apply(pair, message, atMother(index))) patchUi({ selected: null });
     },
     // Taking it goes to Seeds with its packet picked and glowing (D155 item 1, D154 c), so the next empty plot tap plants it.
-    takeSeedling: (spot) => {
+    takeSeedling: (spot, pick) => {
       const seedling = spotAt(game, spot).clearing?.seedling;
       if (!seedling) return;
       const message = takeSeedlingMessage(seedlingName(...parentNames(game, seedling.parents)));
-      if (!apply((g, t) => takeSeedling(g, t, spot), message)) return;
+      if (!apply((g, t) => takeSeedling(g, t, spot, pick), message)) return;
       const index = game.seedlings.length;
       goToPlace(ctx, HOME);
       patchUi({ selected: null, picked: { from: 'seedling', index }, kind: tabOf(seedling.plant) });

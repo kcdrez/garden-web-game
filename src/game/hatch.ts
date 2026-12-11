@@ -5,7 +5,7 @@ import { PAIRING, PERSONALITY_IDS, type PersonalityId, type PlantId } from './co
 import { blendColour, rollColour, type PlantColour, type Rng } from './colour';
 import { colourDistance, plantRgb } from './colourDistance';
 import type { Mother } from './mothers';
-import { inheritPattern, type Pattern } from './patterns';
+import { podLooks, type PatternCopies, type PatternLooks, type Pattern } from './patterns';
 
 /**
  * A pair's seedling: what it grows into, its own colour, pattern (the Looks slice; missing for a hybrid, or when a parent
@@ -15,6 +15,8 @@ export interface Seedling {
   plant: PlantId;
   colour: PlantColour;
   pattern?: Pattern;
+  /** Its two pattern copies (D221), with `pattern`. */
+  copies?: PatternCopies;
   personality: PersonalityId;
   parents: [number, number];
   /** The first-friend slice's spots moment (sport.ts): spotted from outside the garden. Missing: as rolled. */
@@ -36,29 +38,35 @@ export function rollPersonality(a: PersonalityId, b: PersonalityId, rng: Rng, vo
 /** A parent's colour (one rooted before colours has none: their kind's roll stands in). */
 const parentColour = (m: Mother, rng: Rng): PlantColour => m.colour ?? rollColour(m.plant, rng)!;
 
+/** A parent's pattern trait, or null for one without (the normal game's plants). */
+const patternOf = (m: Mother): (PatternLooks & { colour: PlantColour }) | null =>
+  (m.pattern && m.copies && m.colour ? { pattern: m.pattern, copies: m.copies, colour: m.colour } : null);
+
 /**
- * The child's pattern (D182 item 5), rolled after everything else so older rolls don't move: none for a hybrid (it
- * keeps its built two-tone) or when either parent has no pattern (the normal game's plants).
+ * The pod's four pattern looks (D221), rolled after everything else so older rolls don't move: none for a hybrid (it
+ * keeps its built two-tone) or when either parent has no pattern trait.
  */
-function childPattern(plant: PlantId, a: Mother, b: Mother, rng: Rng): { pattern?: Pattern } {
-  if (isHybrid(plant) || !a.pattern || !b.pattern || !a.colour || !b.colour) return {};
-  return { pattern: inheritPattern({ colour: a.colour, pattern: a.pattern }, { colour: b.colour, pattern: b.pattern }, rng) };
+function childPatterns(plant: PlantId, a: Mother, b: Mother, rng: Rng): PatternLooks[] {
+  const [looksA, looksB] = [patternOf(a), patternOf(b)];
+  return isHybrid(plant) || !looksA || !looksB ? [] : podLooks(looksA, looksB, rng);
 }
 
 /**
- * The seedling two rooted plants (`parents`: their indexes; the same one twice for an elder's own seed) make, rolled
- * once; `voices`: the personalities an "any" roll draws from.
+ * A pairing's pod (D221, option C): the seeds two rooted plants (`parents`: their indexes; the same one twice for an
+ * elder's own seed) make, rolled once. All share one kind, blended colour and personality (`voices`: what an "any" roll
+ * draws from); with patterns, four seeds, one per cell of the square; without, the one seed.
  */
-export function rollSeedling(mothers: Mother[], parents: [number, number], rng: Rng, voices?: readonly PersonalityId[]): Seedling {
+export function rollPod(mothers: Mother[], parents: [number, number], rng: Rng, voices?: readonly PersonalityId[]): Seedling[] {
   const [a, b] = parents.map((i) => mothers[i]);
   const plant = seedlingKind(a.plant, b.plant);
-  return {
+  const seed: Seedling = {
     plant,
     colour: blendColour(parentColour(a, rng), parentColour(b, rng), rng),
     personality: rollPersonality(a.personality, b.personality, rng, voices),
     parents,
-    ...childPattern(plant, a, b, rng),
   };
+  const looks = childPatterns(plant, a, b, rng);
+  return looks.length ? looks.map((l) => ({ ...seed, ...l })) : [seed];
 }
 
 /** Who a seedling takes after: the parent its colour is nearer (by colourDistance), or both. */

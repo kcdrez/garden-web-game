@@ -1,6 +1,6 @@
 // The spots moment (T2, D207; T2-a, the stowaway, D216; PM calls 2–3; Meadow builds only): the present from the
 // player's 4th pairing opens with the planned child, as the picker showed, and a stowaway beside it: a copy of that child
-// wearing spots in a colour from outside the garden. Nothing planned is overridden. It can't be missed: the trigger is
+// with two spots copies (D221) in a colour from outside the garden. Nothing planned is overridden. It can't be missed: the trigger is
 // "this pairing or later, while nothing in your family has a pattern" (a stowaway waiting in the nursery counts), so if
 // it never reaches your family the next present carries one. A called-back pairing never happened (D213), its stowaway
 // with it. Plain × plain stays plain otherwise (D209), so patterns enter the world only here. Pure: state in, seedlings out.
@@ -10,6 +10,7 @@ import { COLOUR_NAMES } from './content';
 import { familyMembers } from './family';
 import { seedlingsIn } from './nursery';
 import type { Seedling } from './hatch';
+import { hasPatternCopy, twoCopiesOf, type Pattern } from './patterns';
 import type { GameState } from './state';
 
 /** How far apart two hues are on the wheel, the short way round (0–180°). */
@@ -30,8 +31,8 @@ export function outsideColour(bodies: PlantColour[]): PlantColour {
   return { ...best.ref };
 }
 
-/** Does anything in your family wear a pattern yet? */
-export const familyHasPattern = (s: GameState): boolean => familyMembers(s).some((m) => !!m.pattern && m.pattern.kind !== 'plain');
+/** Does anything in your family wear or carry a pattern yet (D221: a carrier counts)? */
+export const familyHasPattern = (s: GameState): boolean => familyMembers(s).some(hasPatternCopy);
 
 /** Every body colour in the family and the Meadow's elders, and the seedling's own. */
 function bodiesAround(s: GameState, seedling: Seedling): PlantColour[] {
@@ -45,7 +46,8 @@ function bodiesAround(s: GameState, seedling: Seedling): PlantColour[] {
  */
 export function withSport(s: GameState, seedling: Seedling, pairing: number, spotsAt: number): Seedling {
   if (pairing < spotsAt || !seedling.pattern || familyHasPattern(s)) return seedling;
-  return { ...seedling, pattern: { kind: 'spots', colour: outsideColour(bodiesAround(s, seedling)) }, sport: true };
+  const spots: Pattern = { kind: 'spots', colour: outsideColour(bodiesAround(s, seedling)) };
+  return { ...seedling, pattern: spots, copies: twoCopiesOf(spots), sport: true };
 }
 
 /** The stowaways pairing number `pairing` brings beside its planned `seedling` (D216): its spotted twin, or none. */

@@ -13,7 +13,7 @@ import { rebaseWater, tankBatch, waterFor, wellBatch } from './well';
 import { settle } from './settle';
 import { cleanName } from './names';
 import { openWatering } from './petals';
-import type { Pattern } from './patterns';
+import { patternTrait, type Pattern, type PatternCopies } from './patterns';
 
 /**
  * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
@@ -27,6 +27,8 @@ export interface Mother {
   colour?: PlantColour;
   /** The Looks slice: their pattern (see patterns.ts). Missing: no pattern dial (the normal game, a hybrid). */
   pattern?: Pattern;
+  /** Their two pattern copies (D221), with `pattern`. */
+  copies?: PatternCopies;
   /** Grown from a pair's seedling: their parents (indexes in the Meadow; rooted plants never leave). Missing: none. */
   parents?: [number, number];
   /** One of the gardener's elders (the first-friend slice, family.ts): never paired with another elder. Missing: no. */
@@ -55,19 +57,19 @@ export interface Mother {
 }
 
 /** Who a newly rooted plant is: what they keep from their time on a plot (or the Meadow start's roster). */
-export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'parents' | 'elder' | 'since'>;
+export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'copies' | 'parents' | 'elder' | 'since'>;
 
 /** A plant rooted at `now` with this `gift` on the way; their upkeep is paced and stored now. */
 export function newMother(who: Rooting, gift: Gift, now: number, pace: BPlusPace): Mother {
-  const { name, personality, plant, colour, pattern, parents, elder, since } = who;
+  const { name, personality, plant, colour, parents, elder, since } = who;
   const upkeep = MOTHERS.upkeepPerHour * pace.motherUpkeep;
-  const looks = { ...(colour ? { colour } : {}), ...(pattern ? { pattern } : {}), ...(parents ? { parents } : {}), ...(elder ? { elder } : {}) };
+  const looks = { ...(colour ? { colour } : {}), ...patternTrait(who), ...(parents ? { parents } : {}), ...(elder ? { elder } : {}) };
   return { name, personality, plant, ...looks, since, graduatedAt: now, gift, upkeep };
 }
 
 /** Who a friend on this plot becomes in the Meadow: their kind, colour, pattern and parents, from the plot. */
 const rootingFrom = (plot: Plot, { name, personality, since }: Friend): Rooting =>
-  ({ name, personality, plant: plot.plant, colour: plot.colour, pattern: plot.pattern, parents: plot.hatch?.parents, since });
+  ({ name, personality, plant: plot.plant, colour: plot.colour, ...patternTrait(plot), parents: plot.hatch?.parents, since });
 
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 export function syncMothers(s: GameState, at: number): GameState {

@@ -4,13 +4,14 @@
 import type { PlantColour } from './colour';
 import type { Mother } from './mothers';
 import { seedlingsIn } from './nursery';
-import type { Pattern } from './patterns';
+import type { Pattern, PatternCopies } from './patterns';
 import type { GameState } from './state';
 
 /** One of your family wherever they are: their look, and their parents (indexes in the Meadow) when they have them. */
 export interface Member {
   colour?: PlantColour;
   pattern?: Pattern;
+  copies?: PatternCopies;
   parents?: readonly [number, number];
 }
 
@@ -26,7 +27,7 @@ export const isCross = (parents: readonly [number, number]): boolean => parents[
 /** Your family, the elders left out: rooted friends, friends and seedlings on beds, the seed tray, the nursery's seeds. */
 export function familyMembers(s: GameState): Member[] {
   const rooted = (s.mothers ?? []).filter((m) => !m.elder);
-  const onBeds = s.plots.flatMap((p) => (p?.hatch ? [{ colour: p.colour, pattern: p.pattern, parents: p.hatch.parents }] : []));
+  const onBeds = s.plots.flatMap((p) => (p?.hatch ? [{ colour: p.colour, pattern: p.pattern, copies: p.copies, parents: p.hatch.parents }] : []));
   const inNursery = s.nursery.flatMap((spot) => (spot.clearing ? seedlingsIn(spot.clearing) : []));
   return [...rooted, ...onBeds, ...s.seedlings, ...inNursery];
 }

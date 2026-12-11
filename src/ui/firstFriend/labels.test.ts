@@ -26,7 +26,7 @@ describe("the gardener's hint when patterns meet (B2-1)", () => {
   /** Past every offer, with two spotted friends of yours in the Meadow. */
   function twoSpotted(): GameState {
     const s = meadowStart(T0, undefined, seq(0.5));
-    const friend = (name: string) => ({ ...s.mothers![0], elder: undefined, name, pattern: spots, parents: [0, 1] as [number, number] });
+    const friend = (name: string) => ({ ...s.mothers![0], elder: undefined, name, pattern: spots, copies: [spots, spots] as [typeof spots, typeof spots], parents: [0, 1] as [number, number] });
     return { ...s, gardener: { given: [0, 1, 2] }, mothers: [...s.mothers!, friend('Thimble'), friend('Pip')] };
   }
 

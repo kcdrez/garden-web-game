@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ancestorText, childOfText, lookWords, patternWords } from './lookLabels';
+import { ancestorText, carriesText, childOfText, lookWords, patternWords } from './lookLabels';
 
 const PLUM = { hue: 296, saturation: 55, brightness: 45 };
 const BUTTER = { hue: 54, saturation: 35, brightness: 98 };
@@ -24,5 +24,17 @@ describe('the lineage line', () => {
     expect([1, 2, 3, 4].map((g) => ancestorText('Moss', g))).toEqual([
       null, "Moss's grandchild", "Moss's great-grandchild", "Moss's great-great-grandchild",
     ]);
+  });
+});
+
+describe('what a friend carries (D222)', () => {
+  it('copies that differ: shows the one, carries the other in its colour', () => {
+    expect(carriesText([{ kind: 'plain' }, { kind: 'spots', colour: PLUM }])).toBe('Shows plain · Carries plum spots');
+    expect(carriesText([{ kind: 'spots', colour: PLUM }, { kind: 'stripes', colour: BUTTER }])).toBe('Shows stripes · Carries plum spots');
+  });
+
+  it('two copies of one kind carry nothing to say', () => {
+    expect(carriesText([{ kind: 'spots', colour: PLUM }, { kind: 'spots', colour: BUTTER }])).toBeNull();
+    expect(carriesText([{ kind: 'plain' }, { kind: 'plain' }])).toBeNull();
   });
 });

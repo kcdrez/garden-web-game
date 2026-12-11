@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isHybrid, rollPersonality, rollSeedling, seedlingKind, takesAfter } from './hatch';
+import { isHybrid, rollPersonality, rollPod, seedlingKind, takesAfter } from './hatch';
 import { PINK_RADISH, YELLOW_PUMPKIN, mother, seq } from './testing';
 
 describe('what a pair makes', () => {
@@ -21,9 +21,9 @@ describe('what a pair makes', () => {
 
   it('rolls the kind, the blended colour and a personality, and remembers the parents', () => {
     const mothers = [mother(0, { colour: PINK_RADISH }), mother(1, { plant: 'pumpkin', colour: YELLOW_PUMPKIN, personality: 'generous' })];
-    const seedling = rollSeedling(mothers, [0, 1], seq(0.5));
+    const pod = rollPod(mothers, [0, 1], seq(0.5));
     // Hue 330 → 48 the short way: 9°; saturation (70 + 80) / 2 = 75; brightness (60 + 85) / 2 = 72.5 → 73.
-    expect(seedling).toEqual({ plant: 'hybrid', colour: { hue: 9, saturation: 75, brightness: 73 }, personality: 'generous', parents: [0, 1] });
+    expect(pod).toEqual([{ plant: 'hybrid', colour: { hue: 9, saturation: 75, brightness: 73 }, personality: 'generous', parents: [0, 1] }]);
   });
 });
 

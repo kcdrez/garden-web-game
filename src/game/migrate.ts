@@ -3,6 +3,7 @@
 import { POT, TUTORIAL, type PlantId, type ResearchId } from './content';
 import type { HiveState } from './hive';
 import type { Clearing } from './pairing';
+import { twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
@@ -12,7 +13,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV26 = Omit<GameState, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
+type SaveV27 = Omit<GameState, 'version'> & { version: 27 };
+type SaveV26 = Omit<SaveV27, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
 type SaveV25 = Omit<SaveV26, 'version'> & { version: 25 };
 type SaveV24 = Omit<SaveV25, 'version' | 'nursery'> & { version: 24; clearing: Clearing | null };
 type SaveV23 = Omit<SaveV24, 'version' | 'relatives' | 'hive' | 'research'> & {
@@ -107,21 +109,46 @@ const withBee = (clearing: ClearingV26 | null, bee: number): Clearing | null =>
  * v26 → v27 (B4-1, D220: bees): each nursery spot becomes a bee with the spot's pairing count (its ladder carries on),
  * and the spot's seed stays where it lies, carried by that bee while it's pollinating.
  */
-function fromV26({ nursery, ...old }: SaveV26): GameState {
+function fromV26({ nursery, ...old }: SaveV26): SaveV27 {
   return {
     ...old, version: 27, bees: nursery.map((n) => n.pairings), nursery: nursery.map((n, i) => ({ clearing: withBee(n.clearing, i) })),
   };
 }
 
+/** Anything wearing a pattern (a plant, a plot, a seedling) as of v28: two copies of what it wears (D221). */
+const withCopies = <T extends { pattern?: Pattern; copies?: PatternCopies }>(x: T): T =>
+  (x.pattern && !x.copies ? { ...x, copies: twoCopiesOf(x.pattern) } : x);
+
+/** A nursery seed as of v28: its seedling and any stowaways with two copies. */
+function clearingWithCopies(c: Clearing | null): Clearing | null {
+  if (!c) return c;
+  return { ...c, seedling: withCopies(c.seedling), ...(c.extras ? { extras: c.extras.map(withCopies) } : {}) };
+}
+
+/**
+ * v27 → v28 (two pattern copies, D221): a spotted plant becomes two spots copies, a plain one two plain copies, wherever
+ * they are (rooted, on a bed, in the tray, in the nursery). Plants without a pattern stay without.
+ */
+function fromV27(old: SaveV27): GameState {
+  return {
+    ...old, version: 28,
+    mothers: old.mothers?.map(withCopies),
+    plots: old.plots.map((p) => (p ? withCopies(p) : p)),
+    seedlings: old.seedlings.map(withCopies),
+    nursery: old.nursery.map((n) => ({ clearing: clearingWithCopies(n.clearing) })),
+  };
+}
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 27) return raw as GameState;
-  if (raw.version === 26) return fromV26(raw as SaveV26);
-  if (raw.version === 25) return fromV26(fromV25(raw as SaveV25));
-  if (raw.version === 24) return fromV26(fromV25(fromV24(raw as SaveV24)));
-  if (raw.version === 23) return fromV26(fromV25(fromV24(fromV23(raw as SaveV23))));
-  if (raw.version === 22) return fromV26(fromV25(fromV24(fromV23(fromV22(raw as SaveV22)))));
-  if (raw.version === 21) return fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21))))));
-  if (raw.version === 20) return fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20)))))));
+  if (raw.version === 28) return raw as GameState;
+  if (raw.version === 27) return fromV27(raw as SaveV27);
+  if (raw.version === 26) return fromV27(fromV26(raw as SaveV26));
+  if (raw.version === 25) return fromV27(fromV26(fromV25(raw as SaveV25)));
+  if (raw.version === 24) return fromV27(fromV26(fromV25(fromV24(raw as SaveV24))));
+  if (raw.version === 23) return fromV27(fromV26(fromV25(fromV24(fromV23(raw as SaveV23)))));
+  if (raw.version === 22) return fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(raw as SaveV22))))));
+  if (raw.version === 21) return fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21)))))));
+  if (raw.version === 20) return fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20))))))));
   return null;
 }

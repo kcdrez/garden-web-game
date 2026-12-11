@@ -8,7 +8,8 @@
 import { PAIR_VERB, PAIRING, PLANTS, type BPlusPace, type PersonalityId, type PlantId } from './content';
 import type { Rng } from './colour';
 import { bothElders, isElder } from './family';
-import { rollSeedling, type Seedling } from './hatch';
+import { rollPod, type Seedling } from './hatch';
+import { podSeed, type PodSeed } from './pod';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
 import { beeCount, beePairings, changeBee, freeBee } from './bees';
@@ -27,12 +28,13 @@ export type PairingRules = NurseryRules & { voices?: readonly PersonalityId[]; s
 
 /**
  * A nursery place's contents: a pair's closed seed while `bee` works (B4-1) until its time is up, then their seedling,
- * waiting to be taken. A present can hold more than one (D216's stowaway): `extras` wait behind `seedling`, taken one
- * after the other.
+ * waiting to be taken. The seed is a pod (D221, pod.ts): `seedling` is the one shown, `pod` the four to pick from when
+ * they differ. A present can hold more than one friend (D216's stowaway): `extras` wait behind it, taken one after the
+ * other.
  */
-export type Clearing = { extras?: Seedling[] } & (
-  | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling; bee: number }
-  | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true }
+export type Clearing = PodSeed & { extras?: Seedling[] } & (
+  | { stage: 'pairing'; startedAt: number; ms: number; bee: number }
+  | { stage: 'hatched'; hatchedAt: number; seen?: true }
 );
 
 /** How long a pairing takes at this pace (one gift's design time ÷ BPLUS_PACE.pairing). */
@@ -121,10 +123,10 @@ export function startPairing(
   return { ok: true, state: placeSeed(s, [index, partner], now, pace, rng, rules) };
 }
 
-/** The seed a pairing places: the planned seedling, and on the build's spots pairing its spotted stowaway (D216). */
-function newSeed(s: GameState, seedling: Seedling, pairing: number, bee: number, ms: number, now: number, rules: PairingRules): Clearing {
-  const extras = rules.spotsAt === undefined ? [] : stowaways(s, seedling, pairing, rules.spotsAt);
-  return { stage: 'pairing', startedAt: now, ms, seedling, bee, ...(extras.length ? { extras } : {}) };
+/** The seed a pairing places: its pod, and on the build's spots pairing a spotted stowaway of the shown seed (D216). */
+function newSeed(s: GameState, seed: PodSeed, pairing: number, bee: number, ms: number, now: number, rules: PairingRules): Clearing {
+  const extras = rules.spotsAt === undefined ? [] : stowaways(s, seed.seedling, pairing, rules.spotsAt);
+  return { stage: 'pairing', startedAt: now, ms, ...seed, bee, ...(extras.length ? { extras } : {}) };
 }
 
 /**
@@ -136,8 +138,8 @@ function newSeed(s: GameState, seedling: Seedling, pairing: number, bee: number,
 export function placeSeed(s: GameState, parents: [number, number], now: number, pace: BPlusPace, rng: Rng, rules: PairingRules): GameState {
   const pairing = (s.pairings ?? 0) + 1;
   const bee = freeBee(s, rules)!;
-  const seedling = rollSeedling(s.mothers!, parents, rng, rules.voices);
-  const clearing = newSeed(s, seedling, pairing, bee, nextPairingMs(s, pace, rules), now, rules);
+  const seed = podSeed(rollPod(s.mothers!, parents, rng, rules.voices));
+  const clearing = newSeed(s, seed, pairing, bee, nextPairingMs(s, pace, rules), now, rules);
   const placed = changeSpot(s, seedPlace(s), () => ({ clearing }));
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
   return changeMothers(changeBee({ ...placed, pairings: pairing }, bee, (n) => n + 1, rules), now, mothers);
@@ -155,9 +157,9 @@ export function pairingEndsAt(s: GameState): number | null {
 
 /** Spot `i`'s seed opens at `end`: both gifts resume from then, and the seedling stands there, new until seen. */
 function openSeed(s: GameState, i: number, end: number): GameState {
-  const { seedling, extras } = spotAt(s, i).clearing!;
+  const { seedling, pod, extras } = spotAt(s, i).clearing!;
   const mothers = withParents(s.mothers!, seedling.parents, (m) => endsPairing(m, end));
-  const clearing: Clearing = { stage: 'hatched', hatchedAt: end, seedling, ...(extras ? { extras } : {}) };
+  const clearing: Clearing = { stage: 'hatched', hatchedAt: end, seedling, ...(pod ? { pod } : {}), ...(extras ? { extras } : {}) };
   const opened = changeSpot({ ...s, mothers }, i, (spot) => ({ ...spot, clearing }));
   return syncMothers(opened, end);
 }
