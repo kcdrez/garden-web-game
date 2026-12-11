@@ -7,7 +7,7 @@ import type { Friend } from './friends';
 import { rollPersonality } from './hatch';
 import { nearestStarter } from './lineage';
 import { meadowStart } from './meadowStart';
-import { spotAt } from './nursery';
+import { changeSpot, spotAt } from './nursery';
 import { pairCandidates, startPairing, type PairingRules } from './pairing';
 import { bloom, nameInRow, raiseStage } from './raising';
 import { hasSprouted, letDrift, plantedIn, plantInRow } from './cradle';
@@ -229,11 +229,15 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
     expect(spotsWaiting(both)).toBe(false);
   });
 
-  it('let drift, the pod goes and its stowaway waits in the next place, still to plant (D228)', () => {
+  it('let drift, a mixed pod goes and its stowaway waits in the next place, still to plant (D228); all alike, no drift (D251)', () => {
     const { s } = playToFourth();
     const spot = newestSpot(s);
     const at = opensAt(s, spot);
-    const drifted = ok(letDrift(meetSeedling(settle(s, at), spot), spot, at));
+    const opened = meetSeedling(settle(s, at), spot);
+    expect(letDrift(opened, spot, at).ok).toBe(false); // this present's pod is all alike
+    const { seedling } = spotAt(opened, spot).clearing!;
+    const mixed = changeSpot(opened, spot, (n) => ({ clearing: { ...n.clearing!, pod: [seedling, { ...seedling, personality: 'spicy' }] } }));
+    const drifted = ok(letDrift(mixed, spot, at));
     expect(drifted.nursery).toHaveLength(s.nursery.length);
     expect(drifted.nursery.at(-1)!.clearing).toMatchObject({ stage: 'hatched', seen: true, seedling: { sport: true } });
     expect(spotsWaiting(drifted)).toBe(true);

@@ -95,9 +95,6 @@ export const restingWords = (resting: number, homeInMs: number, now: number): st
 export const nextBeeWords = (next: NextBee): string =>
   (next.kind === 'pairings' ? nextBeeText(next.pairings) : 'Another bee when your next friend blooms');
 
-/** The pod card's line for one seed (an all-alike pod, D232): raise it, or let them all drift. */
-export const RAISE_THIS_ONE = 'Tap the seed to raise them, or let them all drift.';
-
 /** The pod card's other answer (D228), and its light line (D223 item 3). */
 export const LET_DRIFT = 'Let them all drift';
 export const DRIFT_SUB = 'Off on the wind, to grow somewhere else';

@@ -17,7 +17,7 @@ function CellFace({ cell }: { cell: CellView }) {
 
 /**
  * One place in the row (D225): one button with its art, who's in it and one state pill, opening its card. An elder's gift
- * opens straight to its sprout: the tap plants it, and its card opens on the seed (D232).
+ * and an all-alike pod open straight to their sprout: the tap plants it, and its card opens on the seed (D232, D251).
  */
 export function CradleCell(props: ViewProps & { cell: CellView }) {
   const { s, ui, actions, cell } = props;

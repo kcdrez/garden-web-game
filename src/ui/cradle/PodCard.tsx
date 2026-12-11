@@ -9,14 +9,14 @@ import { ParentsName } from '../pairing/ParentsName';
 import { PodPick } from '../pairing/PodPick';
 import { seedlingKindText } from '../pairing/labels';
 import { SeedShell } from '../pairing/SeedArt';
-import { DRIFT_SUB, LET_DRIFT, RAISE_THIS_ONE } from './labels';
+import { DRIFT_SUB, LET_DRIFT } from './labels';
 import type { CellView } from './rowView';
 
 type PodCardProps = { s: GameState; cell: CellView; actions: Actions };
 
 /**
- * A ready pod's card (D221, D232): its seeds to raise one (an all-alike pod shows its one), and `Let them all drift`
- * (D228); a seed like a friend you have says so (D231). Opening it meets the pod (no longer new). The pick is the
+ * A ready mixed pod's card (D221, D251; an all-alike one opens straight to its sprout): its seeds to raise one, and
+ * `Let them all drift` (D228); a seed like a friend you have says so (D231). Opening it meets the pod (no longer new). The pick is the
  * planting (D225).
  */
 export function PodCard({ s, cell, actions }: PodCardProps) {
@@ -29,7 +29,7 @@ export function PodCard({ s, cell, actions }: PodCardProps) {
       <DetailsHead tone="friend" title={cell.names.join(' and ')} titleNode={<ParentsName names={cell.names} />} face={<SeedShell />}
         sub={seedlingKindText(cell.seedling.plant)} />
       <div className="details-body">
-        <PodPick pod={seeds} lookalikes={lookalikes} line={seeds.length > 1 ? undefined : RAISE_THIS_ONE} blocked={null} onBlocked={actions.blockedTap}
+        <PodPick pod={seeds} lookalikes={lookalikes} blocked={null} onBlocked={actions.blockedTap}
           onPick={(i) => actions.plantSeed(cell.spot, clearing.pod ? i : undefined)} />
         {canDrift(s, cell.spot) && <DriftButton onDrift={() => actions.letDrift(cell.spot)} />}
       </div>

@@ -1,8 +1,8 @@
 // The cradle row (D225, option A; Meadow builds only): the nursery and the bed are one row. A pod's pick plants the seed
 // right in its place (no beds, no tray), and a present's stowaway (D216) is planted with it in the next place (#206).
 // The seed sprouts there, is named, and is raised until it blooms into the Meadow (raising.ts). A pod can raise none:
-// its seeds drift off whole (D228), offered on its card before planting; once planted, a seed is raised (D232). The
-// elders' own seeds open straight to their sprout, with no drift (D232). Places keep arrival order (nursery.ts).
+// a mixed pod's seeds drift off whole (D228), offered on its card before planting; once planted, a seed is raised (D232).
+// The elders' own seeds and an all-alike pod open straight to their sprout, with no drift (D232, D251). Places keep arrival order (nursery.ts).
 // Pure rules: `now` comes in as an argument.
 
 import { isElder } from './family';
@@ -64,16 +64,22 @@ export function plantInRow(state: GameState, spot: number, now: number, growCapM
 /** Is this an elder's own seed (the first friend, the gardener's gifts)? It opens straight to its sprout (D232). */
 export const isElderGift = (s: GameState, { parents: [a, b] }: Seedling): boolean => a === b && isElder(s.mothers?.[a]);
 
-/** Does the ready seed in place `spot` open straight to its sprout when tapped (an elder's gift), not to its card? */
+/** Is this pod a real pick: its seeds differ (D251: an all-alike pod is no choice)? Never an elder's gift. */
+const isMixedPod = (s: GameState, clearing: Clearing): boolean => !!clearing.pod && !isElderGift(s, clearing.seedling);
+
+/**
+ * Does the ready seed in place `spot` open straight to its sprout when tapped, not to its card? An elder's gift (D232)
+ * and an all-alike pod (D251) do; only a mixed pod has a card to pick from.
+ */
 export function opensStraight(s: GameState, spot: number): boolean {
   const clearing = spotAt(s, spot).clearing;
-  return clearing?.stage === 'hatched' && isElderGift(s, clearing.seedling);
+  return clearing?.stage === 'hatched' && !isMixedPod(s, clearing);
 }
 
-/** Can place `spot`'s seeds drift off (D228, D232): a ready pod, not an elder's gift; never once planted. */
+/** Can place `spot`'s seeds drift off (D228, D251): a ready mixed pod only; never once planted. */
 export function canDrift(s: GameState, spot: number): boolean {
   const clearing = spotAt(s, spot).clearing;
-  return clearing?.stage === 'hatched' && !isElderGift(s, clearing.seedling);
+  return clearing?.stage === 'hatched' && isMixedPod(s, clearing);
 }
 
 /** Let them all drift (D228): the place closes and nothing is kept of its seeds; a present's stowaway waits at the end. */

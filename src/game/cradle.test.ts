@@ -44,7 +44,7 @@ describe('the cradle row (D225)', () => {
   });
 
   it('places keep arrival order: a new seed goes at the end, a closed place closes up', () => {
-    const s = row(hatched([plain]), flying);
+    const s = row(hatched([plain, carrier]), flying);
     expect(seedPlace(s)).toBe(2);
     expect(ok(letDrift(s, 0, T0)).nursery.map((n) => n.clearing)).toEqual([flying]);
   });
@@ -56,10 +56,10 @@ describe('the cradle row (D225)', () => {
   });
 });
 
-describe('a pod can raise none: let them all drift (D228, D232)', () => {
-  it('a ready pod, wrapped or open, all alike or not, can drift whole; a bee still out can\'t', () => {
+describe('a mixed pod can raise none: let them all drift (D228, D251)', () => {
+  it('a ready mixed pod, wrapped or open, can drift whole; an all-alike one and a bee still out can\'t', () => {
     const s = row(hatched([plain, carrier]), flying, hatched([plain, plain]));
-    expect([0, 1, 2].map((i) => canDrift(s, i))).toEqual([true, false, true]);
+    expect([0, 1, 2].map((i) => canDrift(s, i))).toEqual([true, false, false]);
     expect(ok(letDrift(s, 0, T0)).nursery).toHaveLength(2);
     expect(letDrift(s, 1, T0).ok).toBe(false);
   });
@@ -70,11 +70,13 @@ describe('a pod can raise none: let them all drift (D228, D232)', () => {
     expect(letDrift(planted, 0, T0).ok).toBe(false);
   });
 
-  it('an elder\'s own seed opens straight to its sprout, with no drift; a pod of two friends opens to its card', () => {
+  it('an elder\'s own seed and an all-alike pod open straight to their sprout, with no drift; a mixed pod opens to its card', () => {
     const elders = withPairs().mothers!.map((m) => ({ ...m, elder: true as const }));
     const gift = { ...row(hatched([{ ...plain, parents: [1, 1] }])), mothers: elders };
     expect([opensStraight(gift, 0), canDrift(gift, 0)]).toEqual([true, false]);
-    const pod = row(hatched([plain, plain]));
-    expect([opensStraight(pod, 0), canDrift(pod, 0)]).toEqual([false, true]);
+    const alike = row(hatched([plain, plain]));
+    expect([opensStraight(alike, 0), canDrift(alike, 0)]).toEqual([true, false]);
+    const mixed = row(hatched([plain, carrier]));
+    expect([opensStraight(mixed, 0), canDrift(mixed, 0)]).toEqual([false, true]);
   });
 });
