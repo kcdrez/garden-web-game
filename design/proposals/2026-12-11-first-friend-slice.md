@@ -2,9 +2,10 @@
 
 **Date:** 2026-12-11 · **By:** Desire · **For:** KC (decides the forks), Paige (scope, brief, records), Devin (builds),
 Arthur (a spot-check only; art is placeholder until sprites, D184)
-**Status:** proposal, round 3 (after KC's round-2 answers, 2026-12-11). Settled: O3 leaning, R2, P2, S2 + S3's
-greeting lines, N1 Chat as the optional cut-first item, pairing with a parent allowed. Open: the start's kinds and
-colours, the pattern unlock, how primaries stay reachable. Rounds 2 and 1 are kept below for history.
+**Status:** proposal, round 4 (after KC's round-3 answers, 2026-12-11). Settled: R2, P2, S2 + S3's greeting lines,
+N1 Chat as the optional cut-first item, pairing with a parent allowed; K4 leaning (one kind, three primaries; not
+pumpkins). Open: how O3 bends so the first friend is a primary, how the other primaries arrive, the pattern moment.
+Rounds 3, 2 and 1 are kept below for history.
 **Brief:** none yet for this slice. It comes from Paige's order in [open questions](../open-questions.md) ("What's first
 next", item 3) and the [backlog](../backlog.md) (Now, item 3). The parent brief is
 [life with your plant friends](../briefs/2026-12-10-plant-friends.md). Paige may want a short slice brief once KC picks.
@@ -13,6 +14,164 @@ next", item 3) and the [backlog](../backlog.md) (Now, item 3). The parent brief 
 [feel-test sheet](../briefs/2026-12-11-feel-test-and-waiting-picks.md) · [Looks slice brief](../briefs/2026-12-10-looks-slice.md) ·
 KC's notes: [playtest](../playtest-2026-12-10.md), "Meadow + Looks slice play" · code: `src/mode.ts`,
 `MEADOW_START` in `src/game/content.ts`, `src/game/meadowStart.ts`
+
+## Round 4 (2026-12-11), after KC's round-3 answers
+
+### For KC (round 4)
+- **Your two questions, answered straight.**
+  - *Is K1 an acceptable confusion?* No. Your disconnect worry wins: go **K4**.
+  - *Is your primary-colour concern shared?* Yes. Under O3 as drawn, the first friend is a cross of two elders, so it's
+    a blend (orange, green or purple) and you never own a primary. That's the same problem as PC2: if the cure for a
+    blended first friend is "here are all three primaries", the first pick stops mattering.
+- **So O3 has to bend.** Recommended (F2): **your first act is picking one elder, and that elder gives you a seed of
+  their own.** Your first friend is a true red, yellow or blue, and visibly theirs. **The first cross comes at ~3 min**,
+  when your friend flowers and you pick which elder the bee brings (P2, already settled). That's where the planning
+  hook lands. This is closer to O1 than O3; see item 2 for what's still ours.
+- **The other two primaries** arrive slowly, one at each later return (G1), so your pick is first and stays yours.
+- **Patterns:** a set beat, not a timer: the seed from your **4th pairing** sprouts spots, whoever its parents are,
+  with your line: "You got spots! There must be something else pollinating nearby…" Plain × plain stays plain, always.
+- **What you pick (three):** F1 / **F2** / F3; G1 / G2 / G3; T1 / **T2** / T3. Corn as the placeholder kind is my
+  suggestion, overridable without a decision.
+
+### 1. K4 vs K1: my honest call is K4
+K1's confusion is worse than I said in round 3. K1 never makes a hybrid, so "later kinds make hybrids" isn't K1 growing
+up: it's a different rule arriving later, and the same act (pick two, the bee visits) would give a different kind of
+answer depending on when you learned it. That's a disconnect you'd have to explain, and the first rule a player learns
+should never be the one you later take back. K4 keeps one truth for the slice: **a child is its parents' kind, and its
+colour comes from its parents.** Kinds and hybrids then arrive later as their own exciting unlock (KC: pumpkins saved
+for that), with a rule designed for them (#94).
+- **The placeholder kind: corn** (KC's pick for blue, and the one I'd use for all three). Red, yellow and blue corn
+  are all real, and multicoloured "glass gem" corn is real too, so a corn family that drifts into new colours is
+  believable. Corn is in the plant list; it needs adding to `PAIRING.kinds` with Meadow colours. Con: corn is
+  wind-pollinated, so the bee "helps" (whimsy, as before). `[PLACEHOLDER: kind; names last]`
+- **Round 3's K1, the carrier choice and the three-kinds start are withdrawn.** The spicy elder stays (three elders,
+  three voices: red spicy, yellow eager, blue generous `[PLACEHOLDER: voices]`).
+
+### 2. The first friend as a primary, with a choice that still matters
+**The constraint:** blends take the hue midpoint (± 4°, `PAIRING.blend`), so any cross of two different primaries is a
+secondary. A primary first friend means either the first seed isn't a cross, or the cross isn't a blend.
+
+**F1: "Takes after" (keep O3's pair, the child copies one parent's colour)**
+- **How it plays:** pick two elders as in O3, then pick which one the child takes after; it comes out that elder's
+  colour, the other parent gives only half the voice odds.
+- **Feels:** "Bramble's child, with a bit of Moss in them."
+- **Pros:** keeps O3's two-parent moment at second 1.
+- **Cons:** the very first pairing teaches the wrong rule ("a cross copies a parent"), and at minute 3 the real rule
+  (a cross blends) contradicts it. That's exactly the disconnect KC rejected K1 for. The second parent is near
+  decoration.
+- **Size:** small (a first-pairing exception).
+
+**F2 (recommended): An elder's own seed first, the first cross second**
+- **Identity:** your first friend is one elder's child, true to their colour; your first cross is that friend's.
+- **How it plays:** the gardener: "Each of my old things can set a seed on their own. Pick one, and it's yours." You tap
+  an elder, hear their voice, and pick. The bee visits that one flower (selfing, as round 3's PC2). The seed opens in
+  10 s: a red, yellow or blue a few degrees off the elder's, with a voice rolled as built (mostly the elder's, 1 in 5
+  anything). At flower (~3 min), the first pollination: you pick which elder the bee brings to *your* friend, and your
+  first blend is born, from your friend's colour, not the elders'.
+- **Feels:** "Bramble's little red one, and it's mine." Then at minute 3, "my red and the gardener's blue… purple."
+  The plan is about *your* friend.
+- **Phase / replay:** the first hour. Three openings, and each tints the whole family (a red family drifts to oranges
+  and purples; a blue one to greens and purples).
+- **Pros:** the first friend is a primary and is yours; the first rule taught (a child is like its parent) is never
+  taken back, and the second (two parents blend) builds on it; one choice at second 1, one at minute 3; built rules
+  (self-pairing, the blend); P2's minute-3 choice now carries the planning hook.
+- **Cons, honestly:** this is **closer to O1** than O3: a pick of one at the start. What keeps it ours and away from a
+  Pokémon starter: you pick a *parent*, not a creature; the elders are alive and stay; the child is visibly theirs;
+  and the voice can still surprise (S2). O3's "I made you" at second 1 is lost; it moves to minute 3. S2's voice
+  reveal is weaker on the first friend (mostly the elder's voice).
+- **Size:** small (round 3's PC2 offer moved to the start).
+
+**F3: Keep O3 as drawn, accept a blended first friend**
+- **How it plays:** round 3 under K4: two elders, a secondary first friend; primaries come later (G1–G3).
+- **Pros:** keeps "I made you" at second 1. **Cons:** KC's concern stands: the first friend is never a primary, and
+  the primaries arrive as a gift that dwarfs the first pick. **Size:** none.
+
+**Recommendation: F2.** O3 bends from "pick two parents" to "pick one parent, cross at minute 3". The two-step KC
+floated is the same thing seen from the other end.
+
+### 3. All three primaries, without killing the first choice
+**What's true under F2 already (PC1):** the elders stay, keep their colours and are always partners, so no colour is
+ever locked: a family can always cross back toward any primary. What's missing is *owning* the other two as friends.
+
+**G1 (recommended): Your pick first; the other two later, one per return**
+- **How it plays:** the elders you didn't pick each offer their own seed later, **one per return** (the first open
+  after ≥ 4 h away `[PLACEHOLDER: 4 h]`), with a gardener line: "Bramble's been waiting to give you one of their own."
+  An offer waits forever; nothing is lost by not coming back.
+- **Feels:** your pick is first and shapes your first session alone; the others arrive as news when your family is
+  already yours. Being away brings something (F5).
+- **Pros:** answers KC's PC2 worry: you get all three, but not quickly, and the first one leads; it's round 1's "saved
+  seed" idea, which KC liked, in a new place. **Cons:** a return beat to build (a last-seen time is in scope anyway, for
+  H1); a player who plays one long session waits until session 2. **Size:** small.
+
+**G2: Only one primary of your own; the elders are the rest (PC1 only)**
+- **Pros:** the first pick matters most; nothing to build. **Cons:** the other primaries are only ever partners; a pure
+  friend × friend line can't reach them. **Size:** none.
+
+**G3 (bold): PC4, a colour that remembers**
+- **How it plays:** as round 3 (a visible keepsake of a grandparent's colour; two friends keeping the same one can
+  throw back to it, pure). **Pros:** primaries return from *your* family; deep replay. **Cons:** chance, a second trait
+  to read, a new rule; it doesn't give primaries early, so it doesn't answer this question on its own. **Size:** medium.
+  I'd keep it for later, on top of G1, if families need more surprise.
+
+**Recommendation: G1, on PC1.** Linear, yes, but the first choice still leads: it's the only primary you own for
+your first session, and the colour your first cross starts from.
+
+### 4. Patterns: one set beat, with the foreshadowing line
+**The rule fix (needed whatever KC picks):** in `inheritPattern` (`src/game/patterns.ts`), two parents with the same
+pattern step along the ring, and plain counts, so plain × plain → spots, and an elder selfing (F2) would come out
+spotted. Change: **plain × plain stays plain, always** (not only until unlocked). Same non-plain pattern still steps
+(spots × spots → stripes); mixed pairs still take one parent's 50/50. Patterns then enter the world only at the moment
+below and spread by inheritance, which makes the first spotted plant precious (it's PU2's spreading, without the guest).
+
+**The moment:** the seed opens with spots, on its own colour of spot, and the gardener (or the friend): "You got spots!
+There must be something else pollinating nearby…" The spot colour is one **none of your family or the elders has**
+`[PLACEHOLDER: colour]`: a visible clue that something outside the garden came by. The pay-off is later and open: a
+neighbour's garden, a visiting guest (PU2), or the next crop unlock (pumpkins). Nothing about it can be missed.
+
+**The trigger:**
+- **T1: a set time** (the first seed that opens after ~20 min of play `[PLACEHOLDER]`). Pros: KC's "set time"; same for
+  everyone. Cons: play time needs counting; an idle player hits it with nothing to see.
+- **T2 (recommended): a set pairing, the 4th** `[PLACEHOLDER: 4th, ~15–20 min at R2's numbers]`, whoever its parents
+  are. Pros: a set beat that every player reaches at their own pace; it always lands on a seed being opened, so it's
+  seen; no clock to keep. Cons: not literally "time".
+- **T3: the first own pair (PU3, round 3).** Pros: your family caused it. Cons: a player who only pairs with elders
+  never sees it; KC leaned toward a set beat, and the line's "something else nearby" says it came from *outside*,
+  which fits T1/T2 better than "your family invented it".
+
+**Recommendation: T2, with KC's line.** The sport is the first plant in the world with a pattern, and it's yours; the
+line points beyond the garden. Real gardening: a "sport" is a spontaneous new trait, and stray pollen from a
+neighbour's patch really does bring surprises.
+
+### Thin build scope, round 4 (supersedes round 3's; Meadow builds only)
+**In, in order (cut from the bottom if it runs long):**
+1. A fresh save: three elders of one kind (`[PLACEHOLDER: corn]`), red, yellow and blue, all plain, all in flower,
+   three voices (spicy, eager, generous). The elders are the gardener's (a mark); the lineage line skips elders.
+2. The first choice (F2): the gardener's prompt; pick one elder; their own seed (a self-pairing, as built: blend of
+   their colour with itself, voice rolled as built); plant it in the one open bed.
+3. Raising stages (R2), as round 2 item 3.
+4. S2 (voice revealed at sprout, then naming) and S3's greeting, from the one parent.
+5. The first pollination when the first friend flowers: pick an elder (P2), parent allowed; "one of yours" in the
+   picker from then on.
+6. Patterns: plain × plain stays plain; the 4th pairing's seed comes out spotted, in an outside colour, with the line.
+7. G1: each unpicked elder offers their own seed, one per return after ≥ 4 h; needs the last-seen time (shared with 9).
+8. The staged opening (shop, builder, second bed once the first seed is planted).
+9. Spicy and the Meadow-build lines; last-seen time and the H1 line.
+10. *(Optional, cut first)* N1 Chat.
+
+**Checks (new or changed):**
+- A fresh save shows three elders, one kind, three primaries, no patterns, and one choice: which elder.
+- The first friend is within the blend's few degrees of its parent elder's colour, and plain.
+- Elder × elder never happens; selfing happens only through the gardener's offers (the first, then G1's two).
+- No plain × plain pairing ever makes a pattern. The 4th pairing's seed has spots; no pattern appears before it.
+- Each unpicked elder's seed is offered once, on a return, and waits until taken.
+- Round 2's timing, return and test checks stand (first friend named by ~40 s, flowers at ~3 m).
+
+**Size:** medium, smaller than round 3 (no carrier, no three kinds). Items 1–3 and 5 are the heart; cut 10, 8, then 7.
+
+**What would tell us it's wrong:** the first pick feels like a Pokémon starter after all; the first cross at minute 3
+doesn't feel like a plan; the spots line goes unnoticed or feels random; the other elders' seeds feel like chores.
+
+---
 
 ## Round 3 (2026-12-11), after KC's round-2 answers
 
@@ -758,6 +917,17 @@ non-breeding actions (N1 recommended, optional) and a list of what the build mus
 **Desire (2026-12-11):** answered in [Round 3](#round-3-2026-12-11-after-kcs-round-2-answers): K1 (the seed-carrier's
 kind) for three kinds with O3; PU3 (your family's first sport) for patterns, after finding that today's ring makes
 plain × plain spotted; PC2 (each elder's own selfed seed) on top of PC1 for primaries; blue corn suggested; #95 noted.
+
+**KC (2026-12-11), on round 3, verbatim:**
+> 1. I think we just go for k4. I'm concerned that if we cross the elders initially but not a hybrid and then later when the player does it it'll be a disconnect. If desire thinks that's acceptable confusion then k1. But I don't think we should blend the colors here. The point is to give a primary color initially. Is my concern about primary colors not shared? If we go k4, I think we save pumpkins for later exciting unlock. Fine for placeholder.
+> 2. Corn but may be irrelevant as above details
+> 3. Leaning pu2 or 3. Could be a set time and something like "there's a mutation you got spots!" Or "you got spots! There must be something else pollinating nearby..." as a foreshadowing to neighbors and/or next cropnunlocks or something.
+> 4. Pc2 removes the choice from your first one. If you get all 3 quickly, then why give a choice at all? Maybe that's okay. Tutorial is more linear. But I liked the choice as it sparks the emotional investment. Maybe pc4. Unsure on this one tbh
+
+**Desire (2026-12-11):** answered in [Round 4](#round-4-2026-12-11-after-kcs-round-3-answers): K4 (KC's disconnect
+worry wins), corn as the placeholder kind; the primary concern is shared, so O3 bends to F2 (an elder's own seed first,
+the first cross at minute 3); G1 (the other primaries one per return); patterns at a set beat (T2, the 4th pairing)
+with KC's line, and plain × plain stays plain always.
 
 ## Decision
 Pending.
