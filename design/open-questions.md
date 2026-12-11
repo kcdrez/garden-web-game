@@ -11,14 +11,14 @@ held). The slice is built (5bbfac8) without items 8 and 10. Arthur's spot-check 
 
 **What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
 1. **Devin:** the Meadow builds hide the seed shop, coins and water (D211).
-2. **Devin, small batch:** #203 (a busy plant pairs twice; rule from Desire's batch A), #201, an elder's empty More
-   info, the "Sprout" label, cancel a pollination (after batch A).
-3. **Desire, batch A** (PM calls): one pairing at a time?; cancel and the rung; tap a finished seed to open it.
-4. **Arthur:** pollinate-mode UX, cursory, no mocks.
+2. **Devin, in build:** with D211, #201, an elder's empty More info, the "Sprout" label.
+3. **Devin, next:** batch A (D212–D214, decided 2026-12-11): #203's partner check and busy shown, cancel a
+   pollination, wrapped seeds you tap open. Doesn't wait for Arthur.
+4. **Arthur:** pollinate-mode UX, cursory, no mocks (uses D212); later, the wrapped seed's ready look.
 5. **Desire, batch B** (fork for KC): patterns, #98.
 6. **Desire, batch C** (goals first, fork for KC): direction, #97.
 
-**Waiting on KC (decisions):** #98 (after batch B's options), #97 (goals first, then options). Review of D170–D211
+**Waiting on KC (decisions):** #98 (after batch B's options), #97 (goals first, then options). Review of D170–D214
 at the next real playtest.
 **Waiting on KC's feel from play:** the slice after D211 and batch A; whether breeding looks is the core hook (#92);
 what the larger game is (#95). Alpha #65–#71 parked.
@@ -2682,6 +2682,35 @@ batch (Next session); pots stay instant until #37 is decided.
   only for friends (keeps a shop KC doesn't want and still crowds the start). Open for Devin: how many bed plots open,
   and the rocks, builder and fenced land (`[PLACEHOLDER: the open plots as today; rocks, builder and land hidden]`).
   [Quick check, KC's notes merged](playtests/2026-12-11-first-friend-quick-check.md).
+- **D212: a plant is in one pollination at a time (PM decision, KC can override, 2026-12-11; Desire's batch A, A1-1).**
+  KC (#203): "can a plant pollinate with more than one at the same time? Answer will define bug fix." No. While a bee is
+  with a plant, nobody can pick them, as starter or partner, from any sheet, list or later pollinate mode; an elder
+  with a bee can't give a G1 seed until it leaves. An elder's own seed (first choice, G1) counts as their one
+  pollination. Busy plants **show as busy with the time left, not hidden** (the look is Arthur's call; a plain "with a
+  bee, 0:40" until then). The #203 fix is one partner check. Rejected: A1-2 any number at once (pairing your favourite
+  with everyone becomes the solved play; spots land even sooner); A1-3 pollen giver vs seed bearer (a new mechanic for
+  a bug fix; Desire weighs it in batch B for K17). [proposal](proposals/2026-12-11-pollination-batch-a.md)
+- **D213: a cancelled pollination never happened (PM decision, KC can override, 2026-12-11; batch A, A2-1).** KC (K7):
+  "Can't cancel a pollination once started. Intentional or oversight?" An oversight. Any time before the seed is ready,
+  from the seed's spot or either parent's sheet, one tap calls the bee back `[PLACEHOLDER: words]`, with Undo and no
+  confirm (D31/D74). The seed is gone unseen; both partners are free at once (gift clocks resume); the spot's ladder
+  rung and the total pairings count go back one; a spot already open stays open; a cancelled G1 seed goes back to
+  waiting as the offer, and a cancelled first-choice seed goes back to the choice. A cancelled spotted seed: the next
+  one carries the spots (brief, PM call 2). Rejected: A2-2 keep the rung and count (a hidden cost for changing your
+  mind, and start/cancel climbs to new spots); A2-3 redirect the bee instead (doesn't give your friend back; a ladder
+  trick). [proposal](proposals/2026-12-11-pollination-batch-a.md)
+- **D214: a ready seed waits wrapped until you tap it open (PM decision, KC can override, 2026-12-11; batch A, A3-2;
+  KC's own idea, K14).** At time-up the bee leaves and the parents are free; the seed stays closed in its spot, marked
+  ready `[PLACEHOLDER: a wiggle and the parents' two colours; Arthur's look later, art is temporary]`. One tap opens it
+  in place (look, "Takes after…", the parents' greetings for a cross, then Take), **replacing today's first tap, so no
+  extra tap**. T2's spots line plays on the open. Seeds never spoil and never nag (no growing badge, no push). **PM
+  call on Desire's open point:** no hatch reveal toast; a short "🌱 A seed is ready to open" note instead, so a player
+  on another tab knows, without spoiling the look. Return order: the huff, then the gardener's G1 offer, then the
+  seeds wait in their spots. This also fixes the quick check's friction 3 (the spots line no longer holds the
+  gardener's bubble while a seed waits). Guard rail (the "no gambling" line): keep the open soft and short; no rarity
+  flash, no suspense spin, nothing paid near it. If "ready" proves too quiet in KC's play, a gentle toast comes back.
+  Rejected: A3-1 keep auto-open (the reveal often happens offscreen); A3-3 a basket of saved presents (a new container
+  for a problem we don't have; leans toward hoarding unopened rolls). [proposal](proposals/2026-12-11-pollination-batch-a.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

@@ -20,13 +20,14 @@ count is held at 4 (D210 held).
 **Order (PM calls, KC can override; 2026-12-11):**
 1. **Devin: Meadow builds hide the seed shop, coins and water** ([D211](open-questions.md); paused, not removed;
    friends plant free; dev/play unchanged). Small-medium; Devin says if the bed's rocks, builder or land grow it.
-2. **Devin: small fix batch:** **#203** (a busy plant pairs twice; the rule comes from Desire's batch A, likely one at
-   a time as built), **#201** (elders in view at the first choice), an elder's empty More info hidden, the "Sprout"
-   label, **cancel a pollination** once Desire's batch A sets the rung rule (PM lean: yes, nothing lost).
-3. **Desire, batch A (small, PM calls):** can a plant pollinate with more than one at once (#203); cancelling a
-   pollination (what happens to the rung); tap a finished seed to open it (K14). No KC fork unless Desire disagrees.
+2. **Devin: small fix batch (in build with 1):** **#201** (elders in view at the first choice), an elder's empty
+   More info hidden, the "Sprout" label.
+3. **Devin, next: pollination batch A** ([D212–D214](open-questions.md), decided 2026-12-11,
+   [proposal](proposals/2026-12-11-pollination-batch-a.md)): **#203**, one pollination at a time, busy plants shown
+   with time left (D212); call the bee back, nothing lost (D213); wrapped seeds you tap open, the open replaces the
+   first tap, T2's line on open, a quiet "ready to open" note (D214). Small-medium together. Doesn't wait for Arthur.
 4. **Arthur: pollinate-mode UX** (K13), cursory, no mocks: KC's "pick on the Meadow" against alternatives. Uses
-   batch A's rule; UI waits for the visual redesign.
+   D212; UI waits for the visual redesign. Later, not blocking: the busy look and the wrapped seed's ready look.
 5. **Desire, batch B (fork for KC): patterns.** How patterns pass on (hybrids lose spots, K11; "can't get more
    spots", K15), how more patterns arrive (K8), and T2's count with it. Folds in [#94](open-questions.md).
 6. **Desire, batch C (goals first, fork for KC): direction** ([#97](open-questions.md)): idle-like or active
@@ -35,7 +36,7 @@ count is held at 4 (D210 held).
    after he confirms them.
 7. **Phone preview** only when KC tests on his phone.
 - Punted (PM, KC can override): corn readability (art is temporary until the full pass; back if KC can't tell it's
-  corn), Arthur's polish 4–5, #202 with the #196 sweep, the hidden G1 offer on a return, N1 Chat (cut first); K9 the Meadow's size (Stretch, the UI redo); K10 "plant it now?" (Next session).
+  corn), Arthur's polish 4–5, #202 with the #196 sweep, N1 Chat (cut first); K9 the Meadow's size (Stretch, the UI redo); K10 "plant it now?" (Next session).
 
 **Checked 2026-12-11 (PM, at 363e558; history, superseded above).** Since de6788d: KC's round-3 answers (b110287), D199–D203
 (811c7e3) and Desire's round 4 (363e558) are in; nothing new is built. KC answered round 4
@@ -370,7 +371,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
-- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11)
+- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11) · ~~Desire's pollination batch A~~ (2026-12-11; D212–D214)
 - ~~First-friend slice rounds 2–4 (Desire)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)
 - ~~First-friend slice proposal, round 1 (Desire)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
 - ~~Hide the Awake switch, gifts, honey and research in the Meadow builds~~ (3bda3c0; D185)
