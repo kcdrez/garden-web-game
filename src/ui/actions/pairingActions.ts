@@ -1,12 +1,13 @@
 import { callBeeBack } from '../../game/callBeeBack';
 import { nextPairingMs, startPairing } from '../../game/pairing';
 import { NURSERY } from '../../mode';
-import { pairingsToNextSpot, spotAt } from '../../game/nursery';
+import { pairingsToNextBee } from '../../game/bees';
+import { spotAt } from '../../game/nursery';
 import { meetSeedling, takeSeedling } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import { tabOf } from '../../game/seedTabs';
 import { revealLater } from '../common/reveal';
-import { beeBackMessage, pairingMessage, parentNames, seedlingName, takeSeedlingMessage, withNewSpot } from '../pairing/labels';
+import { beeBackMessage, pairingMessage, parentNames, seedlingName, takeSeedlingMessage, withNewBee } from '../pairing/labels';
 import { HOME } from '../panels/tabs';
 import { atMother } from '../toastPlacement';
 import { goToPlace } from './panelActions';
@@ -20,7 +21,7 @@ export function pairingActions(ctx: ActionContext): PairingActions {
     // Acts at once with Undo (D74), no confirm; the details close back to the field.
     pair: (index, partner) => {
       const said = pairingMessage(nameOf(index), nameOf(partner), nextPairingMs(game, pace, NURSERY));
-      const message = pairingsToNextSpot(game, NURSERY) === 1 ? withNewSpot(said) : said;
+      const message = pairingsToNextBee(game, NURSERY) === 1 ? withNewBee(said) : said;
       const pair = (g: GameState, t: number) => startPairing(g, index, partner, t, pace, Math.random, NURSERY);
       if (apply(pair, message, atMother(index))) patchUi({ selected: null });
     },

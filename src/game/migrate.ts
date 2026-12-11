@@ -9,7 +9,11 @@ import { tutorialDone } from './tutorial';
 /** v23's Bees chapter, five levels (D131 replaced them with two knobs). */
 type OldBeesId = 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5';
 type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId | OldBeesId; startedAt: number } | null };
-type SaveV25 = Omit<GameState, 'version'> & { version: 25 };
+/** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
+type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
+type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
+type SaveV26 = Omit<GameState, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
+type SaveV25 = Omit<SaveV26, 'version'> & { version: 25 };
 type SaveV24 = Omit<SaveV25, 'version' | 'nursery'> & { version: 24; clearing: Clearing | null };
 type SaveV23 = Omit<SaveV24, 'version' | 'relatives' | 'hive' | 'research'> & {
   version: 23; hive: Omit<HiveState, 'boxes' | 'boxesStartedAt' | 'madeHoney'>; research: ResearchV23;
@@ -93,16 +97,31 @@ function fromV24({ clearing, ...old }: SaveV24): SaveV25 {
 }
 
 /** v25 → v26 (the first-friend slice): its fields are optional and missing in older saves, so nothing changes. */
-const fromV25 = (old: SaveV25): GameState => ({ ...old, version: 26 });
+const fromV25 = (old: SaveV25): SaveV26 => ({ ...old, version: 26 });
+
+/** A v26 spot's seed under bees: a pollinating one is carried by the spot's own bee. */
+const withBee = (clearing: ClearingV26 | null, bee: number): Clearing | null =>
+  (clearing?.stage === 'pairing' ? { ...clearing, bee } : (clearing as Clearing | null));
+
+/**
+ * v26 → v27 (B4-1, D220: bees): each nursery spot becomes a bee with the spot's pairing count (its ladder carries on),
+ * and the spot's seed stays where it lies, carried by that bee while it's pollinating.
+ */
+function fromV26({ nursery, ...old }: SaveV26): GameState {
+  return {
+    ...old, version: 27, bees: nursery.map((n) => n.pairings), nursery: nursery.map((n, i) => ({ clearing: withBee(n.clearing, i) })),
+  };
+}
 
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 26) return raw as GameState;
-  if (raw.version === 25) return fromV25(raw as SaveV25);
-  if (raw.version === 24) return fromV25(fromV24(raw as SaveV24));
-  if (raw.version === 23) return fromV25(fromV24(fromV23(raw as SaveV23)));
-  if (raw.version === 22) return fromV25(fromV24(fromV23(fromV22(raw as SaveV22))));
-  if (raw.version === 21) return fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21)))));
-  if (raw.version === 20) return fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20))))));
+  if (raw.version === 27) return raw as GameState;
+  if (raw.version === 26) return fromV26(raw as SaveV26);
+  if (raw.version === 25) return fromV26(fromV25(raw as SaveV25));
+  if (raw.version === 24) return fromV26(fromV25(fromV24(raw as SaveV24)));
+  if (raw.version === 23) return fromV26(fromV25(fromV24(fromV23(raw as SaveV23))));
+  if (raw.version === 22) return fromV26(fromV25(fromV24(fromV23(fromV22(raw as SaveV22)))));
+  if (raw.version === 21) return fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21))))));
+  if (raw.version === 20) return fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20)))))));
   return null;
 }

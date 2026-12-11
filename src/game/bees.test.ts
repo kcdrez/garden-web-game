@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest';
+import { MEADOW_START } from './content';
+import { beeCount, beePairings, freeBee, pairingsToNextBee } from './bees';
+import { spotAt } from './nursery';
+import { nextPairingMs, pairBlock, startPairing } from './pairing';
+import { settle } from './settle';
+import { takeSeedling } from './seedlings';
+import { PACE, PAIRING_MS, T0, ok, seq, withPairs } from './testing';
+import type { GameState } from './state';
+
+const S = 1_000;
+const RULES = { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees };
+const withPairings = (pairings: number): GameState => ({ ...withPairs(), pairings });
+
+/** Pair `a` with `b` at `at` in the first free spot, wait it out, take the seedling (the tray is emptied first). */
+function pairAndTake(s: GameState, a: number, b: number, at: number): { s: GameState; at: number; ms: number } {
+  const paired = ok(startPairing({ ...s, seedlings: [] }, a, b, at, PACE, seq(0.5), RULES));
+  const spot = paired.nursery.findIndex((n) => n.clearing?.stage === 'pairing');
+  const clearing = spotAt(paired, spot).clearing!;
+  const end = at + (clearing.stage === 'pairing' ? clearing.ms : 0);
+  return { s: ok(takeSeedling(settle(paired, end), end, spot)), at: end, ms: end - at };
+}
+
+describe('bees (B4-1, D220; were nursery spots, D183)', () => {
+  it('the normal game has one bee, and never a next one', () => {
+    expect([beeCount(withPairings(50)), pairingsToNextBee(withPairings(50))]).toEqual([1, null]);
+  });
+
+  it('the Meadow start: 2 at the start, a 3rd after the 3rd pairing, a 4th after the 10th, then no more', () => {
+    const counts = [0, 2, 3, 9, 10, 40].map((n) => beeCount(withPairings(n), RULES));
+    expect(counts).toEqual([2, 2, 3, 3, 4, 4]);
+    const toNext = [0, 2, 3, 9, 10].map((n) => pairingsToNextBee(withPairings(n), RULES));
+    expect(toNext).toEqual([3, 1, 7, 1, null]);
+  });
+
+  it('two pairings run at once from the start, one bee each; a third waits for a bee', () => {
+    const one = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5), RULES));
+    const two = ok(startPairing(one, 2, 3, T0, PACE, seq(0.5), RULES));
+    expect(two.nursery.map((n) => n.clearing?.seedling.parents)).toEqual([[0, 1], [2, 3]]);
+    expect(freeBee(two, RULES)).toBeNull();
+    expect(pairBlock(two, 4, T0, RULES)).toBe('Every bee is out');
+  });
+
+  it('the 3rd pairing brings the 3rd bee: with two out, a third is home and starts at 10 s', () => {
+    const third = ok(startPairing(withPairings(2), 0, 1, T0, PACE, seq(0.5), RULES));
+    expect(beeCount(third, RULES)).toBe(3);
+    const fourth = ok(startPairing(third, 2, 3, T0, PACE, seq(0.5), RULES));
+    expect(freeBee(fourth, RULES)).toBe(2);
+    expect(nextPairingMs(fourth, PACE, RULES)).toBe(10 * S);
+  });
+
+  it('each bee climbs its own ladder, so a new bee starts at 10 s', () => {
+    let run = { s: withPairs(), at: T0 };
+    const times: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      const r = pairAndTake(run.s, 0, 1, run.at);
+      times.push(r.ms);
+      run = r;
+    }
+    // Always the first bee home: bee 0 climbs 10 s, 30 s, 1 m; bee 1 hasn't flown, so it would start at 10 s.
+    expect(times).toEqual([10 * S, 30 * S, 60 * S]);
+    expect(run.s.bees).toEqual([3, 0, 0]); // every bee that has come stays (D213)
+    const busy = ok(startPairing(run.s, 0, 1, run.at, PACE, seq(0.5), RULES));
+    expect(nextPairingMs(busy, PACE, RULES)).toBe(10 * S);
+  });
+
+  it('both seeds are ready on time, each where it lies, the sooner first', () => {
+    const one = ok(startPairing(withPairings(1), 0, 1, T0, PACE, seq(0.5), RULES)); // bee 0, its first step: 10 s
+    const two = ok(startPairing(one, 2, 3, T0 + 5 * S, PACE, seq(0.5), RULES)); // bee 1, also 10 s
+    expect(settle(two, T0 + 12 * S).nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'pairing']);
+    expect(settle(two, T0 + 15 * S).nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'hatched']);
+  });
+
+  it('a ready seed waits in the nursery and holds no bee: the next pairing starts, its seed lies beside it', () => {
+    const one = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5), RULES));
+    const two = ok(startPairing(one, 2, 3, T0, PACE, seq(0.5), RULES));
+    const ready = settle(two, T0 + 10 * S);
+    expect(freeBee(ready, RULES)).toBe(0);
+    const three = ok(startPairing(ready, 0, 3, T0 + 10 * S, PACE, seq(0.5), RULES));
+    expect(three.nursery.map((n) => n.clearing?.stage)).toEqual(['hatched', 'hatched', 'pairing']);
+    expect(spotAt(three, 2).clearing).toMatchObject({ bee: 0 });
+    expect(beePairings(three, 0)).toBe(2);
+  });
+
+  it('the normal game: its one bee waits with the ready seed until it is taken (as built)', () => {
+    const ready = settle(ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5))), T0 + PAIRING_MS);
+    expect(freeBee(ready)).toBeNull();
+    expect(pairBlock(ready, 2, T0 + PAIRING_MS)).toBe('The clearing is busy');
+  });
+});

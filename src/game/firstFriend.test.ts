@@ -23,7 +23,7 @@ import { ok, seq, T0 } from './testing';
 
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const RULES: PairingRules = {
-  ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing,
+  ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing,
 };
 const HOUR = 3_600_000;
 const start = meadowStart(T0, pace, seq(0.5));

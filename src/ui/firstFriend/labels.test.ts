@@ -11,7 +11,7 @@ function withSpottedSeed(seen: boolean): GameState {
   const s = meadowStart(T0, undefined, seq(0.5));
   const seedling = { plant: 'corn' as const, colour: s.mothers![0].colour!, personality: 'spicy' as const, parents: [0, 1] as [number, number], sport: true as const };
   const clearing: Clearing = { stage: 'hatched', hatchedAt: T0, seedling, ...(seen ? { seen: true as const } : {}) };
-  return { ...s, gardener: { given: [0, 1, 2] }, nursery: [{ clearing, pairings: 4 }] };
+  return { ...s, gardener: { given: [0, 1, 2] }, nursery: [{ clearing }] };
 }
 
 describe("the gardener's line", () => {
@@ -34,7 +34,7 @@ describe("the gardener's hint when patterns meet (B2-1)", () => {
     const s = twoSpotted();
     expect(gardenerLine(s)).toBe(FIRST_FRIEND.gardener.patternsMeet.replaceAll('{pattern}', 'spots'));
     const seedling = { plant: 'corn' as const, colour: spots.colour, pattern: { ...spots, kind: 'stripes' as const }, personality: 'spicy' as const, parents: [3, 4] as [number, number] };
-    const made = { ...s, nursery: [{ clearing: { stage: 'pairing' as const, startedAt: T0, ms: 1, seedling }, pairings: 1 }] };
+    const made = { ...s, nursery: [{ clearing: { stage: 'pairing' as const, startedAt: T0, ms: 1, seedling, bee: 0 } }] };
     expect(gardenerLine(made)).not.toBe(gardenerLine(s));
   });
 

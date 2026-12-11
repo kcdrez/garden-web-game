@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Clearing } from './pairing';
 import type { ResearchId } from './content';
 import { migrateSave } from './migrate';
 import { nextPot } from './potBuilds';
@@ -15,12 +16,25 @@ type OldResearch = { done?: (ResearchId | OldBees)[]; current?: { id: ResearchId
 
 /** A v24 save: today's shape with one clearing in place of the nursery's spots (D183). */
 function v24(s: GameState) {
-  const { nursery, ...rest } = s;
-  return { ...rest, clearing: nursery[0]?.clearing ?? null, version: 24 };
+  const { nursery, bees: _b, ...rest } = s;
+  return { ...rest, clearing: withoutBee(nursery[0]?.clearing ?? null), version: 24 };
 }
 
-/** The nursery a save from before spots comes out with: its one clearing as the first spot. */
-const ONE_EMPTY_SPOT = [{ clearing: null, pairings: 0 }];
+/** A seed as saved before bees (v26 and older): no bee named. */
+function withoutBee(clearing: Clearing | null) {
+  if (clearing?.stage !== 'pairing') return clearing;
+  const { bee: _, ...rest } = clearing;
+  return rest;
+}
+
+/** A v26 save: each nursery spot with its own pairing count (its ladder), no bees. */
+function v26(s: GameState) {
+  const { bees, ...rest } = s;
+  return { ...rest, version: 26, nursery: s.nursery.map((n, i) => ({ clearing: withoutBee(n.clearing), pairings: bees?.[i] ?? 0 })) };
+}
+
+/** The nursery a save from before spots comes out with: its one clearing as the first spot (and its bee, B4-1). */
+const ONE_EMPTY_SPOT = [{ clearing: null }];
 
 /** A v23 save: v24 without slice 1's fields (relatives, Boxes, madeHoney); `research` may hold the old Bees levels. */
 function v23(s: GameState, research: OldResearch = {}) {
@@ -59,7 +73,7 @@ describe('save migration', () => {
     pots[6] = { herb: null };
     pots[7] = { herb: { plant: 'basil', plantedAt: T0 } };
     const s = migrateSave(v20({ ...herbal(), pots }))!;
-    expect(s).toMatchObject({ version: 26, loosePots: 0, potBuild: null });
+    expect(s).toMatchObject({ version: 27, loosePots: 0, potBuild: null });
     expect(nextPot(s)).toEqual({ cost: 300, buildMs: 15 * 60_000 });
   });
 
@@ -73,7 +87,7 @@ describe('save migration v21 → v22 (the tutorial, D61–D65)', () => {
   it('a save past the first pumpkin is past the tutorial, with no gift, and its hive stays open', () => {
     const old = { ...pastTutorial(newGame(T0)), seedsSeen: ['radish', 'lettuce', 'sunflower', 'peas'] } as GameState;
     const s = migrateSave(v21(old))!;
-    expect(s).toMatchObject({ version: 26, giftSeeds: [], hive: { unlocked: true } });
+    expect(s).toMatchObject({ version: 27, giftSeeds: [], hive: { unlocked: true } });
     expect(tutorialDone(s)).toBe(true);
     expect(s.seedsSeen).toEqual(['radish', 'sunflower', 'peas']); // lettuce left the starting seeds
   });
@@ -96,14 +110,14 @@ describe('save migration v22 → v23 (test 2, D105: the Meadow carries over)', (
   it('keeps the Meadow and the garden, with an empty clearing, no seedlings and the hybrid counted at 0', () => {
     const meadow = withPairs(7);
     const s = migrateSave(v22(meadow))!;
-    expect(s).toEqual({ ...meadow, nursery: ONE_EMPTY_SPOT });
-    expect(s).toMatchObject({ version: 26, seedlings: [] });
+    expect(s).toEqual({ ...meadow, nursery: ONE_EMPTY_SPOT, bees: [0] });
+    expect(s).toMatchObject({ version: 27, seedlings: [] });
     expect([s.seeds.hybrid, s.harvested.hybrid]).toEqual([0, 0]);
   });
 
   it('older saves come through v22 → v23 → v24 → v25 too', () => {
-    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 26, nursery: ONE_EMPTY_SPOT, seedlings: [], relatives: [] });
-    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 26, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
+    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 27, nursery: ONE_EMPTY_SPOT, seedlings: [], relatives: [] });
+    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 27, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
   });
 });
 
@@ -116,7 +130,7 @@ describe('save migration v23 → v24 (D29 slice 1, D131: nobody loses anything)'
 
   it('a save with no Bees levels: nothing learned, no Boxes; a built Hive has made honey', () => {
     const s = migrateSave(v23(builtHive()))!;
-    expect(s).toMatchObject({ version: 26, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
+    expect(s).toMatchObject({ version: 27, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
     expect(migrateSave(v23(newGame(T0)))!.hive.madeHoney).toBe(false);
   });
 
@@ -159,12 +173,26 @@ describe('save migration v24 → v25 (the Looks slice, D183: nursery spots)', ()
   it('the one clearing becomes the first spot, and every pairing so far counts as its own (its ladder carries on)', () => {
     const paired = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
     const s = migrateSave({ ...v24(paired), pairings: 4 } as { version: number })!;
-    expect(s.version).toBe(26);
-    expect(s.nursery).toEqual([{ clearing: spotAt(paired, 0).clearing, pairings: 4 }]);
+    expect(s.version).toBe(27);
+    expect(s.nursery).toEqual([{ clearing: spotAt(paired, 0).clearing }]);
+    expect(s.bees).toEqual([4]);
     expect(s).not.toHaveProperty('clearing');
   });
 
   it('an empty clearing becomes one empty spot', () => {
     expect(migrateSave(v24(withPairs()))!.nursery).toEqual(ONE_EMPTY_SPOT);
+  });
+});
+
+describe('save migration v26 → v27 (B4-1, D220: bees)', () => {
+  it('each spot becomes a bee with its pairing count; a pollinating seed stays where it lies, carried by that bee', () => {
+    const rules = { bees: { start: 2, after: [] } };
+    const one = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5), rules));
+    const two = ok(startPairing({ ...one, bees: [3, 1] }, 2, 3, T0, PACE, seq(0.5), rules));
+    const s = migrateSave(v26(two) as { version: number })!;
+    expect(s.version).toBe(27);
+    expect(s.bees).toEqual([3, 2]); // bee 0's 3 as set, bee 1's 1 + this pairing
+    expect(s.nursery.map((n) => (n.clearing?.stage === 'pairing' ? n.clearing.bee : null))).toEqual([0, 1]);
+    expect(s.nursery[0]).not.toHaveProperty('pairings');
   });
 });

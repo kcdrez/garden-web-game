@@ -3,32 +3,34 @@ import { callBeeBack } from './callBeeBack';
 import { FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
 import { offeredElders, takeElderSeed } from './elderSeeds';
 import { meadowStart } from './meadowStart';
-import { openSpotCount, spotAt } from './nursery';
+import { beeCount } from './bees';
+import { spotAt } from './nursery';
 import { nextPairingMs, pairPartners, startPairing, type PairingRules } from './pairing';
 import { PACE, T0, ok, seq, withPairs } from './testing';
 
-const RULES: PairingRules = { ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots };
+const RULES: PairingRules = { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees };
 
 describe('calling the bee back (D213): a cancelled pollination never happened', () => {
   it('the seed is gone, both partners are free, and the spot and the total count go back one', () => {
     const s = withPairs();
     const paired = ok(startPairing(s, 0, 1, T0, PACE, seq(0.5), RULES));
     const back = ok(callBeeBack(paired, 0, T0 + 1));
-    expect(spotAt(back, 0)).toEqual({ clearing: null, pairings: 0 });
+    expect(spotAt(back, 0)).toEqual({ clearing: null });
+    expect(back.bees![0]).toBe(0); // its bee's rung goes back
     expect(back.pairings).toBe(0);
     expect(back.mothers!.some((m) => m.pairing)).toBe(false);
     expect(pairPartners(back, 0, T0 + 1)).toContain(1);
     expect(nextPairingMs(back, PACE, RULES)).toBe(nextPairingMs(s, PACE, RULES)); // the rung goes back too
   });
 
-  it('a spot already open stays open when the count goes back below its threshold', () => {
-    const third = MEADOW_START.nurserySpots.after[0];
+  it('a bee that has come stays when the count goes back below its threshold', () => {
+    const third = MEADOW_START.bees.after[0];
     const s = { ...withPairs(), pairings: third - 1 };
     const paired = ok(startPairing(s, 0, 1, T0, PACE, seq(0.5), RULES));
-    expect(openSpotCount(paired, RULES)).toBe(MEADOW_START.nurserySpots.start + 1);
+    expect(beeCount(paired, RULES)).toBe(MEADOW_START.bees.start + 1);
     const back = ok(callBeeBack(paired, 0, T0 + 1));
     expect(back.pairings).toBe(third - 1);
-    expect(openSpotCount(back, RULES)).toBe(MEADOW_START.nurserySpots.start + 1);
+    expect(beeCount(back, RULES)).toBe(MEADOW_START.bees.start + 1);
   });
 
   it('refuses a spot with no bee: empty, or a seed already ready (it is the player\'s)', () => {

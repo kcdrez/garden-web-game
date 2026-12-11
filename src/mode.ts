@@ -34,7 +34,7 @@ export const freshGame: (now: number) => GameState = MEADOW ? (now) => meadowSta
  * first-friend slice), or the normal game's one spot at one gift's time.
  */
 export const NURSERY: PairingRules = MEADOW
-  ? { ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing }
+  ? { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing }
   : {};
 
 /**

@@ -14,7 +14,7 @@ import { isElder } from '../src/game/family';
 import { growTime } from '../src/game/growth';
 import { meadowStart } from '../src/game/meadowStart';
 import { graduate } from '../src/game/mothers';
-import { freeSpot } from '../src/game/nursery';
+import { freeBee } from '../src/game/bees';
 import { pairPartners, startPairing, type PairingRules } from '../src/game/pairing';
 import { growLeaves, isUnnamedSprout, nameSprout, raiseStage } from '../src/game/raising';
 import { offeredElders, takeElderSeed } from '../src/game/elderSeeds';
@@ -35,7 +35,7 @@ const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN;
 const T0 = Date.UTC(2026, 11, 12, 8, 0); // a morning start
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const rulesFor = (spotsAt: number): PairingRules => ({
-  ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots, voices: FIRST_FRIEND.voices, spotsAt,
+  ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt,
 });
 
 // ---------------------------------------------------------------- profiles (how fast and how present) and policies
@@ -127,7 +127,7 @@ function act(s: GameState, t: number, p: Profile, policy: Policy, r: Rng, rules:
   }
   // A G1 offer, when a spot is free.
   for (const elder of offeredElders(s)) {
-    if (s.gardener!.given.length > 0 && freeSpot(s, rules) !== null) {
+    if (s.gardener!.given.length > 0 && freeBee(s, rules) !== null) {
       const next = okOr(takeElderSeed(s, elder, t, pace, r, rules));
       if (next) return [next, p.tap(r) + 5 * SEC];
     }

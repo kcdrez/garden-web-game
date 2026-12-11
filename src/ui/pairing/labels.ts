@@ -107,18 +107,19 @@ export const NURSERY_SIGN = `🌱 ${NURSERY}`;
 /** The busy clearing's label starts with where it is (the sign is hidden from screen readers): `Nursery: Pip and Moss's seedling`. */
 export const nurseryLabel = (label: string): string => `${NURSERY}: ${label}`;
 
-/** An open, empty nursery spot's pill (Looks slice spec §5). [PLACEHOLDER: words] */
-export const FREE_SPOT = 'Free';
+/** A bee at home (B4-1), on screen and read out. [PLACEHOLDER: words] */
+export const FREE_BEE = '🐝 Free';
+export const FREE_BEE_SAYS = 'A bee is free';
 
-/** The next nursery spot, not open yet: `Opens after 2 more pairings` (D183 item 3). */
-export const opensAfterText = (pairings: number): string => `Opens after ${pairings} more ${pairings === 1 ? 'pairing' : 'pairings'}`;
+/** The next bee, not come yet: `Another bee after 2 more pairings` (B4-1; was the next spot, D183 item 3). */
+export const nextBeeText = (pairings: number): string => `Another bee after ${pairings} more ${pairings === 1 ? 'pairing' : 'pairings'}`;
 
 /**
- * A pairing that opens a nursery spot says so after its own toast (one toast at a time, and it keeps its Undo):
- * `… · Back in 10s · 🌱 A new nursery spot` (D183 item 3; the copy rules drop the brief's `!`). [PLACEHOLDER: words, and
- * the moment's look, Arthur]
+ * A pairing that brings a new bee says so after its own toast (one toast at a time, and it keeps its Undo):
+ * `… · Back in 10s · 🐝 A new bee` (B4-1; was a new nursery spot, D183 item 3). [PLACEHOLDER: words, and the moment's
+ * look, Arthur]
  */
-export const withNewSpot = (message: string): string => `${message} · 🌱 A new ${NURSERY.toLowerCase()} spot`;
+export const withNewBee = (message: string): string => `${message} · 🐝 A new bee`;
 
 /** The toast when a seed opens (D149). */
 export const HATCHED_MESSAGE = `🌱 A seedling in the ${NURSERY}`;

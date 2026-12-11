@@ -11,7 +11,8 @@ import { bothElders, isElder } from './family';
 import { rollSeedling, type Seedling } from './hatch';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
-import { changeSpot, freeSpot, holdOpenSpots, openSpotCount, pairingSpotOf, spotAt, type NurseryRules } from './nursery';
+import { beeCount, beePairings, changeBee, freeBee } from './bees';
+import { changeSpot, pairingSpotOf, seedPlace, spotAt, type NurseryRules } from './nursery';
 import { ladderStep } from './pairingLadder';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
@@ -25,11 +26,12 @@ import { stowaways } from './sport';
 export type PairingRules = NurseryRules & { voices?: readonly PersonalityId[]; spotsAt?: number };
 
 /**
- * A nursery spot's contents: a pair's closed seed until its time is up, then their seedling, waiting to be taken. A
- * present can hold more than one (D216's stowaway): `extras` wait behind `seedling`, taken one after the other.
+ * A nursery place's contents: a pair's closed seed while `bee` works (B4-1) until its time is up, then their seedling,
+ * waiting to be taken. A present can hold more than one (D216's stowaway): `extras` wait behind `seedling`, taken one
+ * after the other.
  */
 export type Clearing = { extras?: Seedling[] } & (
-  | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling }
+  | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling; bee: number }
   | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true }
 );
 
@@ -37,12 +39,12 @@ export type Clearing = { extras?: Seedling[] } & (
 export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 'pairing');
 
 /**
- * How long the next pairing takes: the ladder's step for the pairings its spot has held (the first free spot, or the
- * first spot when all are busy), or without a ladder, `pairingMs`.
+ * How long the next pairing takes: the ladder's step for the pairings the bee that would go has carried (the first bee
+ * home, or the first bee when all are out), or without a ladder, `pairingMs`.
  */
 export function nextPairingMs(s: GameState, pace: BPlusPace, rules: NurseryRules = {}): number {
   if (!rules.ladder) return pairingMs(pace);
-  return ladderStep(rules.ladder, spotAt(s, freeSpot(s, rules) ?? 0).pairings);
+  return ladderStep(rules.ladder, beePairings(s, freeBee(s, rules) ?? 0));
 }
 
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
@@ -71,9 +73,9 @@ export function pairPartners(state: GameState, index: number, now: number): numb
 /** Why a plant can't pick a partner when there's no one to pair with (an elder's own seed doesn't need one). */
 export const NO_PARTNER = 'No partner in the Meadow yet';
 
-/** Every open spot busy: one spot is `the clearing` (as built), more are the nursery's spots. [PLACEHOLDER: words] */
+/** Every bee out: one is `the clearing` (as built), more are the Meadow's bees (B4-1). [PLACEHOLDER: words] */
 const busyText = (s: GameState, rules: NurseryRules): string =>
-  openSpotCount(s, rules) === 1 ? 'The clearing is busy' : 'Every nursery spot is busy';
+  beeCount(s, rules) === 1 ? 'The clearing is busy' : 'Every bee is out';
 
 /**
  * Why `index` can't pick a partner now, or null: them not awake (said first: it's the player's to fix, D147 item 3),
@@ -86,7 +88,7 @@ export function pairBlock(state: GameState, index: number, now: number, rules: N
   if (m.pairing) return `A bee is ${PAIR_VERB.ing} ${m.name}`;
   if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
-  if (freeSpot(s, rules) === null) return busyText(s, rules);
+  if (freeBee(s, rules) === null) return busyText(s, rules);
   return pairCandidates(s, index).length ? null : NO_PARTNER;
 }
 
@@ -120,23 +122,25 @@ export function startPairing(
 }
 
 /** The seed a pairing places: the planned seedling, and on the build's spots pairing its spotted stowaway (D216). */
-function newSeed(s: GameState, seedling: Seedling, pairing: number, ms: number, now: number, rules: PairingRules): Clearing {
+function newSeed(s: GameState, seedling: Seedling, pairing: number, bee: number, ms: number, now: number, rules: PairingRules): Clearing {
   const extras = rules.spotsAt === undefined ? [] : stowaways(s, seedling, pairing, rules.spotsAt);
-  return { stage: 'pairing', startedAt: now, ms, seedling, ...(extras.length ? { extras } : {}) };
+  return { stage: 'pairing', startedAt: now, ms, seedling, bee, ...(extras.length ? { extras } : {}) };
 }
 
 /**
- * The bee visits `parents` (both the same for an elder's own seed, elderSeeds.ts): their seedling is rolled now (with a
- * spotted stowaway on the build's set pairing), the first free spot holds the seed for its ladder's step, the parents
- * pause, and it counts as a pairing. The caller has checked there's a free spot and the parents are free.
+ * The first bee home visits `parents` (both the same for an elder's own seed, elderSeeds.ts): their seedling is rolled
+ * now (with a spotted stowaway on the build's set pairing), the seed lies in the nursery for the bee's ladder step, the
+ * parents pause, and it counts as a pairing, for the bee and in all. The caller has checked a bee is home and the
+ * parents are free.
  */
 export function placeSeed(s: GameState, parents: [number, number], now: number, pace: BPlusPace, rng: Rng, rules: PairingRules): GameState {
   const pairing = (s.pairings ?? 0) + 1;
+  const bee = freeBee(s, rules)!;
   const seedling = rollSeedling(s.mothers!, parents, rng, rules.voices);
-  const clearing = newSeed(s, seedling, pairing, nextPairingMs(s, pace, rules), now, rules);
-  const placed = changeSpot(s, freeSpot(s, rules)!, (spot) => ({ clearing, pairings: spot.pairings + 1 }));
+  const clearing = newSeed(s, seedling, pairing, bee, nextPairingMs(s, pace, rules), now, rules);
+  const placed = changeSpot(s, seedPlace(s), () => ({ clearing }));
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
-  return changeMothers(holdOpenSpots({ ...placed, pairings: pairing }, rules), now, mothers);
+  return changeMothers(changeBee({ ...placed, pairings: pairing }, bee, (n) => n + 1, rules), now, mothers);
 }
 
 /** When a spot's pairing ends, or null if it isn't pairing. */

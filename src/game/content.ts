@@ -910,11 +910,11 @@ export const MEADOW_START = {
    */
   childGrowMs: 10 * SECOND,
   /**
-   * Nursery spots (D183 items 3–4): 2 open at the start, a 3rd after the 3rd pairing, a 4th after the 10th, free and by
-   * themselves; each climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four starters make two
-   * pairs; a fast first unlock, then a longer one)]
+   * Bees (B4-1, D220; were nursery spots, D183 items 3–4): 2 at the start, a 3rd after the 3rd pairing, a 4th after the
+   * 10th, free and by themselves; each climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four
+   * starters make two pairs; a fast first unlock, then a longer one)]
    */
-  nurserySpots: { start: 2, after: [3, 10] },
+  bees: { start: 2, after: [3, 10] },
   /**
    * The POC's B+ pace over the play pace. `friendStages` ∞: a kept child is Grown and ready to move to the Meadow the
    * moment it's kept (D183 item 1) [PLACEHOLDER: 0; the first-friend slice sets real raising time]. `motherUpkeep` 0:

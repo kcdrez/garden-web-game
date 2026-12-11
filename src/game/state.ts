@@ -20,7 +20,7 @@ import type { Huff } from './returns';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 26;
+  version: 27;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -61,13 +61,15 @@ export interface GameState {
   /** P2 (D50): whether watering has opened, and been used. Missing means not open yet. */
   watering?: Watering;
   /**
-   * The Meadow's nursery spots (test 2's clearing; D183): each a pair's seed, then their seedling until it's taken, and
-   * its own pairing count. Spots never used are missing (read as empty, see nursery.ts).
+   * The Meadow's nursery (test 2's clearing; D183, B4-1): where each pair's seed lies, then their seedling until it's
+   * taken. Places never used are missing (read as empty, see nursery.ts).
    */
   nursery: NurserySpot[];
+  /** The bees that have come (B4-1): how many pairings each has carried, its ladder rung (bees.ts). Missing means none yet. */
+  bees?: number[];
   /** Test 2: pairs' seedlings in the seed tray, in the order they were taken. */
   seedlings: Seedling[];
-  /** Pairings started so far, in all spots (nursery spots open by it, see nursery.ts). Missing means none. */
+  /** Pairings started so far, by every bee (more bees come by it, see bees.ts). Missing means none. */
   pairings?: number;
   /** The first-friend slice (Meadow builds only): the gardener's offers of the elders' own seeds. Missing: not that start. */
   gardener?: Gardener;
@@ -87,7 +89,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 26,
+    version: 27,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

@@ -140,7 +140,7 @@ describe('the hatch: settle closes the pairing at its stored end time', () => {
 });
 
 describe('a plant is in one pollination at a time (D212, #203)', () => {
-  const RULES = { spots: { start: 2, after: [] } };
+  const RULES = { bees: { start: 2, after: [] } };
 
   it('a plant a bee is with is no one\'s partner, from any sheet, until the bee leaves', () => {
     const one = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5), RULES));

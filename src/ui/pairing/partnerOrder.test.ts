@@ -22,7 +22,7 @@ describe('the partner list (hatch spec §1, D147 item 3)', () => {
   });
 
   it('shows a partner a bee is with after the free ones, with the time left (D212, #203)', () => {
-    const s = ok(startPairing(withPairs(), 1, 2, T0, PACE, seq(0.5), { spots: { start: 2, after: [] } }));
+    const s = ok(startPairing(withPairs(), 1, 2, T0, PACE, seq(0.5), { bees: { start: 2, after: [] } }));
     expect(partnerOrder(s, 0, T0 + 1000)).toEqual([
       { index: 3, awake: true, busyMs: null }, { index: 4, awake: true, busyMs: null },
       { index: 1, awake: true, busyMs: PAIRING_MS - 1000 }, { index: 2, awake: true, busyMs: PAIRING_MS - 1000 },
