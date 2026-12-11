@@ -5,7 +5,31 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 9061f91): pick up here.** Since 04c543d: bees (B4-1, 9061f91) are built; KC picked
+**Checked 2026-12-11 (PM, at 8f43cfd): pick up here.** Since c0c8ec2, built: one place (245e675, e7ce968; D225,
+D227–D229, D232, #206) and the "looks like" mark + elder names (cea4e83; D231, D237). Designed: the earned gift
+(4912d92, Simon 91da950), the rethink (8f43cfd). KC: the bloom clock provisionally (D239), decided after a model and a
+real day on each core (D240), discovery and family first (D241), neighbours late (D242). **Correction:** the order
+below replaces the previous one; its items 1 and the "next small build" are built.
+
+**Order (PM calls, KC can override; 2026-12-11). Small builds, 1–2 items each:**
+1. **Simon: slow clock vs bloom clock, all profiles** (D240; running). Output: the bloom clock's numbers (each
+   friend's rest after pairing, pairing and raise times inside a visit), the reveal-within-the-visit check (N2), near-
+   twins by day 7 (N4), and what a returner's visit looks like on each. Pairing time by generation folds in (#107).
+2. **Devin: the bloom clock as a second Meadow core** (after 1's numbers). Two small builds:
+   a. **The rules behind a core flag:** a friend rests in real time after pairing ("blooming again tonight", the rest
+      state exists), short pairing and raise times; the slow clock unchanged. Unit tests for both.
+   b. **A second build mode** (e.g. `meadow-bloom`, its own port, tab title and **save key**), so both cores run side
+      by side without clobbering each other. Dev panel on or off to match KC's real-day play (1×, no skips).
+3. **KC plays one real day at 1× on each core**, the same day, two tabs (phone preview: two artifacts only if he plays
+   on the phone). Paige merges his notes and brings D239 back for a final pick.
+4. **Devin, small, in parallel with 1:** the earned gift once KC picks the trigger (E1 recommended; works under both
+   cores) + the trimmed Meadow dev panel (P6).
+5. **Held until the comparison:** tuning the slow clock's tops (A-rhythm, the pairing ladder top); batch C options
+   (personality effects D234, the send-off D235), #102, #103, #106; new plant kinds' unlock routes (D217 amendment).
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+- Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9.
+
+**Checked 2026-12-11 (PM, at 9061f91; history, superseded above).** Since 04c543d: bees (B4-1, 9061f91) are built; KC picked
 the pod and D1 (D221, D222); Paige's pod calls D223 (#105 settled). **Correction:** Order items 1–2 below are built or
 picked; Simon's timing pass (item 3) is running.
 
@@ -485,6 +509,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~One place: rules + UI~~ (245e675, e7ce968; D225, D227–D229, D232, #206) · ~~"looks like" mark + elder names~~ (cea4e83; D231, D237) · ~~earned gift revision + Simon's E1/E2~~ (4912d92, 91da950) · ~~rethink from play~~ (8f43cfd; D239–D242)
 - ~~Two-copy patterns and the pod, parts 1–2~~ (7867e07; D221–D224) · ~~Simon's timing run~~ (e145e2c) · ~~one-place sketch~~ (a4762ef; D225) · ~~timing/flow proposal~~ (c0c8ec2; D226–D228)
 - ~~Bees replace nursery spots, B4-1~~ (9061f91) · ~~KC's two-copy picks~~ (D221, D222; Paige D223)
 - ~~#204 + B2-1's words~~ (e6420ef) · ~~two-copy patterns proposal (Desire)~~ (fd65f77; KC picks in Now) · ~~the stowaway, D216~~ (04c543d)

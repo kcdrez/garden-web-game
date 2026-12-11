@@ -2,7 +2,50 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at e3fe8ae)
+## ▶ Pick up here (2026-12-11, PM, at 8f43cfd)
+
+**Correction (PM, 2026-12-11, at 8f43cfd):** since e3fe8ae, built: one place (245e675 rules, e7ce968 UI) and the
+"looks like" mark + elder names (cea4e83); designed: the earned-gift revision (4912d92) with Simon's E1 vs E2 (91da950)
+and Desire's [rethink from play](proposals/2026-12-11-rethink-from-play.md) (8f43cfd). KC answered the rethink:
+**the bloom clock, provisionally (D239)**, decided after a model and a real day on each core (D240); discovery and
+family lead (D241); neighbours late (D242). D233 is reworded and provisional. Items 1–2 of the note below are built.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Simon:** model the slow clock vs the bloom clock for all profiles (running); his output sets the bloom clock's
+   numbers (rest length, pairing and raise times).
+2. **Devin:** the bloom clock as a second Meadow core, switchable per build with its own save (see the backlog).
+3. **KC plays one real day at 1× on each core**, side by side (two tabs, two saves); Paige merges his notes.
+4. **Devin, small, in parallel with 1:** the earned gift (once KC picks the trigger) + the trimmed dev panel (P6).
+5. **After the comparison:** batch C options (personality effects D234, the send-off D235), #102, #103, #106; new kinds.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **The elders' gift (D238): what earns it?**
+   - **a.** A child of theirs blooms (E1; recommended: Simon shows a grandchild only spreads the gifts for slow players, so the simpler rule wins)
+   - **b.** A grandchild of theirs blooms (E2)
+   - **c.** You ask for it, in the pod, when you pair with them (E3)
+
+2. **The rethink's goals N1–N6 (replacing batch C's G1, G2 and G8): do they stand?** ([link](proposals/2026-12-11-rethink-from-play.md))
+   - **a.** Confirm as drafted (recommended; they match your answers)
+   - **b.** Change some (say which)
+
+3. **Pixel art in the late game (#106): is it the late game, and does "looks like" compare names or exact colours?**
+   - **a.** Later, with the long-game design; names for now (recommended: not blocking)
+   - **b.** Decide now
+
+Decided for you, override if you want
+
+4. **How do you play both cores for a real day?**
+   - **a.** Two Meadow builds side by side, each with its own save and tab title (slow clock as today; bloom clock new), played the same day
+   - **b.** Other options considered: a dev toggle in one save (switching mid-save muddies the feel); one core after the other (doubles the calendar)
+
+5. **Pollination time by generation (#107)?**
+   - **a.** Folded into the core comparison (D240); today's per-bee ladder until then
+   - **b.** Other options considered: by generation alone (Simon: more than doubles near-twins)
+
+**Waiting on KC's feel from play:** one real day on each core.
+
+### Pick-up notes at e3fe8ae (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at e3fe8ae):** KC answered his open questions: D233 rhythm, D234 personality, D235 a
 friend leaves only by choice, D236 one-place calls confirmed, D237 elder names, **D238 the gift is earned (overrides
@@ -156,7 +199,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D238 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D242 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3111,6 +3154,8 @@ batch (Next session); pots stay instant until #37 is decided.
   session the game is a few real decisions, then leave and look forward to coming back; the first hour stays dense
   (D227). This opens the raise ladder's top (A-rhythm) and the pairing ladder's top for Simon and Desire to tune.
   Rejected: an active game of many short timers and 30-minute-plus sessions. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
+  - **2026-12-11, reworded and provisional (D239):** under the bloom clock it reads "leave when you like; blooms are
+    why you return"; it falls if no clock wins (D240).
 - **D234: personality is a breedable trait with a visible effect (KC decision, 2026-12-11; batch C Q2, #97, K17,
   K21).** KC: "a". Who they are, plus a small visible, inherited effect that both carers and planners see. Desire's
   batch C options design the effects. Rejected: a full bred trait to plan around; voice and story only. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
@@ -3134,6 +3179,23 @@ batch (Next session); pots stay instant until #37 is decided.
   revision):** C as written lands all three primaries in the first sitting (Desire, Simon); a trigger one step further
   (e.g. a grandchild of that elder blooms) may keep a reason to come back. D230's timer is not built.
   [Proposal](proposals/2026-12-11-pod-build-notes.md) · [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
+- **D239: the core is the bloom clock, provisionally; no clock stays open (KC decision, 2026-12-11; rethink Q1).** KC:
+  "b. lets keep b for now and once i play a real time game ill see how i feel so keep c open". **The bloom clock (core
+  C in the proposal):** pairing, opening and raising happen inside the visit (seconds to a minute); the wait sits on
+  the friend, who rests in real time after pairing ("blooming again tonight") before pairing again. You come back to
+  see who's in bloom. **No clock** (core B: requests and discovery carry the weeks) stays open; **the slow clock**
+  (core A, today's build) is the comparison. Provisional until D240's real-time days. **D233 is reworded under it:**
+  "leave when you like; blooms are why you return" (it falls if no clock wins). Risk noted: a rest on each friend looks
+  like an energy system; "buy a bloom" is never sold (paying to escape a wait we made). [proposal](proposals/2026-12-11-rethink-from-play.md) · [KC's words](playtest-2026-12-10.md), "Answers to the rethink".
+- **D240: Q1 is decided after Simon models it and KC plays a real day on each (KC decision, 2026-12-11; rethink Q2).**
+  KC: "a". Simon models the slow clock vs the bloom clock for all profiles; then KC plays one day at 1× on each. The
+  pairing-time question (#107, by generation) folds into this comparison. [proposal](proposals/2026-12-11-rethink-from-play.md).
+- **D241: the long game chases discovery and family first (KC decision, 2026-12-11; rethink Q3).** KC: "open to all,
+  might be different stages. start with a as the primary and we'll see if b and c come naturally later". Lead: a deep
+  generative look-space, lineage, a collection you can show. Requests (the gardener, then neighbours) and care (needs
+  and moods) may come as later stages if they arise naturally. [proposal](proposals/2026-12-11-rethink-from-play.md).
+- **D242: neighbours stay, as the late-game destination (KC decision, 2026-12-11; rethink Q4).** KC: "a, as described
+  above". Showing off, rare stock, "something else pollinating nearby"; designed after the solo core is fun. [proposal](proposals/2026-12-11-rethink-from-play.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4033,6 +4095,6 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     pixel art in the mother garden"). Open: is it the late game; and does D231's mark compare colour names (as built)
     or exact colours. PM note: pixel art could give near-twins a purpose (a palette of close shades; #102). Later, for
     Desire with batch C; not blocking.
-107. **Pollination time by generation (P8; KC, 2026-12-11).** KC's answer wasn't clear; the main session is asking.
+107. ~~**Pollination time by generation (P8; KC, 2026-12-11).**~~ → folded into the core comparison, see D240. KC's answer wasn't clear; the main session is asking.
     Simon's run (one-place run 0–2): P8-gen alone raises near-twins by 124–178%, and P8-max barely differs from today.
     Paige recommends keeping today's per-bee ladder.
