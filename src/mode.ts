@@ -2,10 +2,11 @@
 // title. `meadow` (`npm run meadow`, the Meadow start proof of concept) also starts a fresh save in the Meadow, pairs
 // on a short ladder in nursery spots that open as you pair, and shows the Looks slice's words. Browser edge: the rules take these as arguments.
 
-import { CURRENCIES, MEADOW_START, PLAY_PACE, type BPlusPace, type Currency } from './game/content';
+import { CURRENCIES, FIRST_FRIEND, MEADOW_START, MEADOW_VOICE, PLAY_PACE, VOICE, type BPlusPace, type Currency } from './game/content';
 import type { HarvestUse } from './game/harvest';
 import { meadowStart } from './game/meadowStart';
-import type { NurseryRules } from './game/nursery';
+import type { PairingRules } from './game/pairing';
+import type { VoiceLines } from './game/voice';
 import { wakeEveryone } from './game/restSwitch';
 import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
@@ -27,8 +28,25 @@ export const buildPace = (stored: BPlusPace): BPlusPace => (MEADOW ? { ...stored
 /** A fresh save. */
 export const freshGame: (now: number) => GameState = MEADOW ? (now) => meadowStart(now, buildPace(PLAY_PACE)) : newGame;
 
-/** The nursery: the Meadow start's pairing ladder and spots that open, or the normal game's one spot at one gift's time. */
-export const NURSERY: NurseryRules = MEADOW ? { ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots } : {};
+/**
+ * The pairing rules: the Meadow start's ladder and spots that open, its three voices and the spotted 4th pairing (the
+ * first-friend slice), or the normal game's one spot at one gift's time.
+ */
+export const NURSERY: PairingRules = MEADOW
+  ? { ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing }
+  : {};
+
+/**
+ * The first-friend slice (Meadow builds only): the gardener's offers and note, raising a friend on the bed (R2) with
+ * their voice held back until sprout (S2), and returns (G1, H1).
+ */
+export const FIRST_FRIEND_SLICE = MEADOW;
+
+/** The lines plants say in this build: the Meadow builds' own over VOICE (no Coins or Honey). */
+export const VOICE_LINES: VoiceLines = MEADOW ? { ...VOICE, ...MEADOW_VOICE } : VOICE;
+
+/** A loaded save this build plays on: the Meadow builds start fresh on any save made before the slice (PM call 10). */
+export const acceptsSave = (s: GameState): boolean => !MEADOW || !!s.gardener;
 
 /** The Looks slice's words show (colour and pattern names, the lineage line): the Meadow start only (D182). */
 export const LOOKS_WORDS = MEADOW;

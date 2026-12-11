@@ -13,6 +13,7 @@ import { keptText } from '../mothers/labels';
 import { STATE_EMOJI } from '../mothers/stateWords';
 import { atPlot } from '../toastPlacement';
 import { quoted, saysText } from '../voice/labels';
+import { VOICE_LINES } from '../../mode';
 
 /** What a harvest gave: `+3 🪙`, `+2 📖`, or `🌻 Sunflower to the 🐝 Hive`. `coins`: what it sold for, if not the kind's price (a Generous line). */
 export function harvestMessage(plant: PlantId, use: 'sell' | 'bees' | 'notes', coins = harvestValue(plant)): string {
@@ -54,8 +55,8 @@ export const stayMessage = (name: string): Message => ({ text: `Meet ${name}`, k
  */
 export function rootsMessage(name: string, personality: PersonalityId, plant: PlantId): Message {
   const what = `${name} moved to the Meadow`;
-  const said = `${saysText(name, spokenText('roots', personality, name))} ${what}.`;
-  return { text: `🌳 ${what}`, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name)), said } };
+  const said = `${saysText(name, spokenText('roots', personality, name, VOICE_LINES))} ${what}.`;
+  return { text: `🌳 ${what}`, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name, VOICE_LINES)), said } };
 }
 
 /** `🎁 +16 🍯 from Pip` for a ripe gift (the D50 script); nothing otherwise. */

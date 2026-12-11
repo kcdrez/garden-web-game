@@ -103,7 +103,7 @@ function potNeedPart(s: GameState, def: PlantDef): { lines: LinkedText[]; words:
  * A line seed's card (step 6): whose line it is and her personality; `seedling`: a pair's seedling (test 2), `name` both
  * parents, `baseGrowMs` the grow time it would be planted with in place of its kind's (the Meadow start).
  */
-export type LineInfo = { name: string; personality: PersonalityId; seedling?: true; baseGrowMs?: number };
+export type LineInfo = { name: string; personality?: PersonalityId; seedling?: true; baseGrowMs?: number };
 
 /** One of her line's seeds from your pouch, `−1 🎃 seed`, or a pair's seedling, `−1 🫚 seedling` (D122: whose is in the title). */
 function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words: string } {
@@ -149,9 +149,10 @@ export function againPart(def: PlantDef): { row: RecipeRow & { note: string }; w
 
 /** A line seed's or seedling's perk (phase-3 words 2e): the note on screen, and the sentence's words (Coins, not 🪙). */
 function perkPart(line?: LineInfo): { note?: string; words: string } {
-  if (!line) return { words: '' };
+  if (!line?.personality) return { words: '' };
+  const personality = line.personality;
   const text = (coins: CoinWord) =>
-    line.seedling ? seedlingPerkText(line.personality, coins) : linePerkText(line.personality, line.name, coins);
+    line.seedling ? seedlingPerkText(personality, coins) : linePerkText(personality, line.name, coins);
   return { note: text('🪙'), words: ` ${text('Coins')}.` };
 }
 

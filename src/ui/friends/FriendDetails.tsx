@@ -1,4 +1,4 @@
-import { friendStage, type Friend } from '../../game/friends';
+import { friendStage, type Friend, type FriendStage } from '../../game/friends';
 import { giftDetails } from '../../game/gifts';
 import type { Plot } from '../../game/growth';
 import { wateringOpen } from '../../game/petals';
@@ -22,6 +22,9 @@ import { NextStage } from './NextStage';
 import { NextStep } from './NextStep';
 import { IconText } from '../common/IconText';
 import { SHOWS } from '../../mode';
+import { Greetings } from '../firstFriend/Greetings';
+import { RaiseStep } from '../firstFriend/RaiseStep';
+import { friendArtStage } from './labels';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
@@ -43,15 +46,15 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
   const her = { s, now, actions, index };
   const kind = { personality: friend.personality, plant: plot.plant, like: lineParentName(s, plot) };
   const looks = <><LookLine plant={plot.plant} colour={plot.colour} pattern={plot.pattern} /><LineageLines s={s} parents={plot.hatch?.parents} /></>;
+  const face = <PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend)} />;
   return (
     <>
       <DetailsHead tone="friend" title={friend.name} sub={<KindLine {...kind} fresh={meeting} />} lines={looks}
-        note={personalityNote(friend.personality, SHOWS.gifts)} face={<PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage="grown" />}
+        note={personalityNote(friend.personality, SHOWS.gifts)} face={face}
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
         <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} />
-        {stage.kind === 'ready' && <NextStep {...her} />}
-        <NextStage stage={stage} />
+        {friend.raise ? <RaisedSteps {...her} plot={plot} friend={friend} /> : <GrownSteps {...her} stage={stage} />}
         {SHOWS.gifts && <FriendGift {...her} friend={friend} />}
         <CareBox {...her} friend={friend} />
         <FriendMoreInfo s={s} friend={friend} />
@@ -59,6 +62,24 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
     </>
   );
 }
+
+/** A friend being raised (the first-friend slice): the parents' greeting until their leaves, then their next raise step. */
+function RaisedSteps({ s, now, actions, index, plot, friend }: FriendDetailsProps & { plot: Plot; friend: Friend }) {
+  return (
+    <>
+      {plot.hatch && friend.raise!.leavesTapped === undefined && <Greetings s={s} hatch={plot.hatch} />}
+      <RaiseStep raise={friend.raise!} now={now} index={index} actions={actions} />
+    </>
+  );
+}
+
+/** A kept plant's next step once they're ready (🌳 Move to the Meadow), and their next stage. */
+const GrownSteps = (props: FriendDetailsProps & { stage: FriendStage }) => (
+  <>
+    {props.stage.kind === 'ready' && <NextStep {...props} />}
+    <NextStage stage={props.stage} />
+  </>
+);
 
 /** More info: the gift's numbers, what watering does (once it's open), their perk, and that their seeds come later (D147 item 1). */
 const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (

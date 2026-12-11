@@ -29,6 +29,8 @@ export interface Mother {
   pattern?: Pattern;
   /** Grown from a pair's seedling: their parents (indexes in the Meadow; rooted plants never leave). Missing: none. */
   parents?: [number, number];
+  /** One of the gardener's elders (the first-friend slice, family.ts): never paired with another elder. Missing: no. */
+  elder?: true;
   /** When she was asked to stay, and when she graduated. */
   since: number;
   graduatedAt: number;
@@ -53,13 +55,13 @@ export interface Mother {
 }
 
 /** Who a newly rooted plant is: what they keep from their time on a plot (or the Meadow start's roster). */
-export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'parents' | 'since'>;
+export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'parents' | 'elder' | 'since'>;
 
 /** A plant rooted at `now` with this `gift` on the way; their upkeep is paced and stored now. */
 export function newMother(who: Rooting, gift: Gift, now: number, pace: BPlusPace): Mother {
-  const { name, personality, plant, colour, pattern, parents, since } = who;
+  const { name, personality, plant, colour, pattern, parents, elder, since } = who;
   const upkeep = MOTHERS.upkeepPerHour * pace.motherUpkeep;
-  const looks = { ...(colour ? { colour } : {}), ...(pattern ? { pattern } : {}), ...(parents ? { parents } : {}) };
+  const looks = { ...(colour ? { colour } : {}), ...(pattern ? { pattern } : {}), ...(parents ? { parents } : {}), ...(elder ? { elder } : {}) };
   return { name, personality, plant, ...looks, since, graduatedAt: now, gift, upkeep };
 }
 

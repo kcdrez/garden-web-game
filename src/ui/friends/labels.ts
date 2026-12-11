@@ -1,7 +1,8 @@
 // Words and class names for the friend views.
 
 import { CURRENCIES, PERSONALITIES, PETALS, type Currency, type PersonalityId } from '../../game/content';
-import type { FriendStage } from '../../game/friends';
+import type { Friend, FriendStage } from '../../game/friends';
+import type { ArtStage } from '../PlantArt';
 import type { Plot } from '../../game/growth';
 import type { GameState } from '../../game/state';
 import type { WellMothers } from '../../game/wellMothers';
@@ -14,7 +15,10 @@ import { awakeCountText } from '../mothers/stateWords';
 export const nextStepText = (name: string): LinkedText =>
   withPlaceLink(`${name} can move to the `, 'mothers', '. Their gift comes with them, and this plot frees up.');
 
-/** A line plant's personality and where it came from (#63): `Generous, like Maple`. */
+/** A friend's art: a friend being raised is a sprout until their leaves are tapped, then in leaves; others are grown. */
+export const friendArtStage = (friend: Friend): ArtStage =>
+  (friend.raise ? (friend.raise.leavesTapped === undefined ? 'sprout' : 'leaves') : 'grown');
+
 /**
  * Who they are under their name: `Loves to share · Gifts a bit of everything` (W1, D50); the temper alone where gifts are
  * hidden (its words before the ` · `).
@@ -35,10 +39,11 @@ const perkPercent = (share: number): number => Math.round(Math.abs(1 - share) * 
  * More info's perk line, on a friend and a rooted plant (D147 item 1): what it does and where, from the numbers in
  * content. `Eager: plants from their seeds grow in 15% less time.` / `Generous: plants from their seeds sell for 15% more 🪙.`
  */
-export function perkText(personality: PersonalityId): string {
+export function perkText(personality: PersonalityId): string | null {
   const { name, bonus } = PERSONALITIES[personality];
   if (bonus.growTime) return `${name}: plants from their seeds grow in ${perkPercent(bonus.growTime)}% less time.`;
-  return `${name}: plants from their seeds sell for ${perkPercent(bonus.value ?? 1)}% more 🪙.`;
+  if (!bonus.value) return null; // a voice with no perk (spicy, the Meadow builds')
+  return `${name}: plants from their seeds sell for ${perkPercent(bonus.value)}% more 🪙.`;
 }
 
 /** How coins are named: the 🪙 on screen, `Coins` in a screen-reader sentence (as `4 Coins or 2 Honey`). */

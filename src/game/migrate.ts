@@ -9,7 +9,8 @@ import { tutorialDone } from './tutorial';
 /** v23's Bees chapter, five levels (D131 replaced them with two knobs). */
 type OldBeesId = 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5';
 type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId | OldBeesId; startedAt: number } | null };
-type SaveV24 = Omit<GameState, 'version' | 'nursery'> & { version: 24; clearing: Clearing | null };
+type SaveV25 = Omit<GameState, 'version'> & { version: 25 };
+type SaveV24 = Omit<SaveV25, 'version' | 'nursery'> & { version: 24; clearing: Clearing | null };
 type SaveV23 = Omit<SaveV24, 'version' | 'relatives' | 'hive' | 'research'> & {
   version: 23; hive: Omit<HiveState, 'boxes' | 'boxesStartedAt' | 'madeHoney'>; research: ResearchV23;
 };
@@ -87,17 +88,21 @@ function fromV23(old: SaveV23): SaveV24 {
  * v24 → v25 (the Looks slice, D183: nursery spots): the one clearing becomes the first nursery spot, with every pairing
  * so far counted as its own (its ladder carries on where it was).
  */
-function fromV24({ clearing, ...old }: SaveV24): GameState {
+function fromV24({ clearing, ...old }: SaveV24): SaveV25 {
   return { ...old, version: 25, nursery: [{ clearing, pairings: old.pairings ?? 0 }] };
 }
 
+/** v25 → v26 (the first-friend slice): its fields are optional and missing in older saves, so nothing changes. */
+const fromV25 = (old: SaveV25): GameState => ({ ...old, version: 26 });
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 25) return raw as GameState;
-  if (raw.version === 24) return fromV24(raw as SaveV24);
-  if (raw.version === 23) return fromV24(fromV23(raw as SaveV23));
-  if (raw.version === 22) return fromV24(fromV23(fromV22(raw as SaveV22)));
-  if (raw.version === 21) return fromV24(fromV23(fromV22(fromV21(raw as SaveV21))));
-  if (raw.version === 20) return fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20)))));
+  if (raw.version === 26) return raw as GameState;
+  if (raw.version === 25) return fromV25(raw as SaveV25);
+  if (raw.version === 24) return fromV25(fromV24(raw as SaveV24));
+  if (raw.version === 23) return fromV25(fromV24(fromV23(raw as SaveV23)));
+  if (raw.version === 22) return fromV25(fromV24(fromV23(fromV22(raw as SaveV22))));
+  if (raw.version === 21) return fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21)))));
+  if (raw.version === 20) return fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20))))));
   return null;
 }

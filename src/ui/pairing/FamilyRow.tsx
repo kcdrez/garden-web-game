@@ -26,15 +26,17 @@ const FamilyWho = ({ m }: { m: Mother }) => (
 
 /**
  * The seedling card's family row (hatch spec §4): parent · seedling · parent, joined by rose lines; the line to the
- * parent it takes after is solid and thick, the other dashed. A picture only: the words under it are read.
+ * parent it takes after is solid and thick, the other dashed. An elder's own seed has the one parent. A picture only:
+ * the words under it are read.
  */
 export function FamilyRow({ sides: [left, right], child, near }: FamilyRowProps) {
   const link = (side: 'left' | 'right', index: number) => <i className={`family-link ${side}${isNear(near, index) ? ' near' : ''}`} />;
+  const two = left.index !== right.index;
   return (
     <div className="family-row" aria-hidden="true" data-role="family-row">
       <FamilyWho m={left.m} />
-      <span className="family-child">{link('left', left.index)}{child}{link('right', right.index)}</span>
-      <FamilyWho m={right.m} />
+      <span className="family-child">{link('left', left.index)}{child}{two && link('right', right.index)}</span>
+      {two && <FamilyWho m={right.m} />}
     </div>
   );
 }

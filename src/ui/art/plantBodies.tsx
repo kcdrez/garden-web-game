@@ -30,7 +30,30 @@ const PUMPKIN_LOBES: [number, number, number, number][] = [[10, 19, 7, 9], [22, 
 /** One path as a body's only shape. */
 const onePath = (d: string): Shapes => (className) => [<path key="p" className={className} d={d} />];
 
-export const BODIES: Record<'pumpkin' | 'radish', { grown: PlantBody; sprout: PlantBody }> = {
+/** Corn's husk leaves, wrapped round the cob's foot (its leaves stage and in flower). */
+const CornHusks = () => (
+  <g className="art-leaf">
+    <path d="M16 29 C 9 28 6.5 19 8.5 12 C 11.5 17 13.5 23 16 29 Z" />
+    <path d="M16 29 C 23 28 25.5 19 23.5 12 C 20.5 17 18.5 23 16 29 Z" />
+  </g>
+);
+
+/** Corn in flower: its husks and a tassel on top (in the stem's colour). */
+const CornInFlower = () => (
+  <>
+    <path className="art-stem" d="M15.2 8 L 13 2.5 L 15.4 5.2 L 16 1.5 L 16.6 5.2 L 19 2.5 L 16.8 8 Z" />
+    <CornHusks />
+  </>
+);
+
+/** Corn's cob: one tall ellipse (the shape every pattern clips to). */
+const cob = (cx: number, cy: number, rx: number, ry: number): Shapes => (className) =>
+  [<ellipse key="cob" className={className} cx={cx} cy={cy} rx={rx} ry={ry} />];
+
+/** A body at each stage; `leaves` (the first-friend slice's raise, R2) is optional and falls back to `grown`. */
+type StagedBodies = { grown: PlantBody; sprout: PlantBody; leaves?: PlantBody };
+
+export const BODIES: Record<'pumpkin' | 'radish' | 'corn', StagedBodies> = {
   pumpkin: {
     // A wide ribbed pumpkin with a stem.
     grown: {
@@ -50,5 +73,15 @@ export const BODIES: Record<'pumpkin' | 'radish', { grown: PlantBody; sprout: Pl
     grown: { under: <RadishTuft />, shapes: onePath('M16 30 L 14 25 C 7 24 6 13 16 12 C 26 13 25 24 18 25 Z'), box: [7.5, 12, 24.5, 25], centre: [16, 18.5] },
     // The top of the root peeks out of the soil between two leaves.
     sprout: { under: <SproutLeaves />, shapes: onePath('M10 27 C 10 21 22 21 22 27 Z'), box: [10, 22.5, 22, 27], centre: [16, 25] },
+  },
+  // The first-friend slice's kind (D208): a tall cob in its colour between husk leaves. [PLACEHOLDER: art (D184), the
+  // developer's primitive in the bodies' style; Arthur checks it reads as corn]
+  corn: {
+    // In flower (the Meadow): the cob, husks and a tassel.
+    grown: { under: <CornInFlower />, shapes: cob(16, 18, 5, 10), box: [11, 8, 21, 28], centre: [16, 18] },
+    // Leaves (raised on the bed): the same cob and husks, no tassel yet.
+    leaves: { under: <CornHusks />, shapes: cob(16, 19, 4.5, 9), box: [11.5, 10, 20.5, 28], centre: [16, 19] },
+    // A small cob peeks out between two leaves.
+    sprout: { under: <SproutLeaves />, shapes: cob(16, 23.5, 3.5, 5), box: [12.5, 18.5, 19.5, 28.5], centre: [16, 23.5] },
   },
 };

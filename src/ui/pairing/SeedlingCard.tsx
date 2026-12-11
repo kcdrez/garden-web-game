@@ -11,7 +11,8 @@ import { seedlingPerkText } from '../friends/labels';
 import { PlantFace } from '../PlantFace';
 import type { ClearingView } from './clearingView';
 import { FamilyRow, type FamilySide } from './FamilyRow';
-import { opensInText, SEEDLING_WORD, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
+import { opensInText, SEEDLING_WORD, seedlingKindText, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
+import { FIRST_FRIEND_SLICE } from '../../mode';
 import { NurserySign } from './NurserySign';
 import { ParentsName } from './ParentsName';
 import { SeedShell } from './SeedArt';
@@ -33,7 +34,9 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
   const near = closed ? null : takesAfter(seedling, s.mothers ?? []);
   const nameOf = (index: number) => s.mothers?.[index]?.name ?? '';
   const art = closed ? <SeedShell /> : <PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="grown" />;
-  const kind = <KindLine personality={seedling.personality} plant={seedling.plant} rest={` · ${SEEDLING_WORD}`} />;
+  // The first-friend slice holds the voice back until sprout (S2): the kind alone, and no perk.
+  const kind = FIRST_FRIEND_SLICE ? seedlingKindText(seedling.plant) : <KindLine personality={seedling.personality} plant={seedling.plant} rest={` · ${SEEDLING_WORD}`} />;
+  const perk = closed || FIRST_FRIEND_SLICE ? undefined : seedlingPerkText(seedling.personality);
   const child = closed ? art : <span className="plot-icon">{art}</span>;
   useEffect(() => { if (!closed) actions.meetSeedling(view.spot); }, [closed]);
   return (
@@ -41,7 +44,7 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
       <DetailsHead tone="friend" title={view.names.join(' and ')} titleNode={<ParentsName names={view.names} />} face={art} eyebrow={<NurserySign />}
         sub={closed ? opensInText(view.remainingMs) : kind}
         lines={closed ? undefined : <LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />}
-        note={closed ? undefined : seedlingPerkText(seedling.personality)} />
+        note={perk} />
       <div className="details-body">
         <div>
           <FamilyRow sides={familySides(s, seedling.parents)} child={child} near={near} />

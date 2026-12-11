@@ -24,6 +24,7 @@ import { seededRng, seedFrom } from './seededRng';
 import { notesOpen } from './research';
 import { openWatering } from './petals';
 import type { Said } from './voice';
+import { raiseStage, type Raise } from './raising';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -42,6 +43,8 @@ export interface Friend {
   said?: Said;
   /** When the newest line the player has seen was said (a newer one arrives with a halo). Missing: none seen. */
   heard?: number;
+  /** The first-friend slice: being raised on the bed (raising.ts); their stages are the raise's. Missing: not raised. */
+  raise?: Raise;
 }
 
 /**
@@ -142,8 +145,15 @@ export const stageTimes = (plot: Pick<Plot, 'plant'>, friend: Friend): { grownMs
     readyMs: pacedMs(designStages(plot.plant).readyMs, BPLUS_PACE, 'friendStages'),
   };
 
-/** Their stage from `since` and their stage times. In test 1 Grown changes only their looks. */
+/** A friend being raised (raising.ts): ready once their flower is due, else still growing until it is. */
+function raisedStage(raise: Raise, now: number): FriendStage {
+  const stage = raiseStage(raise, now);
+  return stage.kind === 'flowerDue' ? { kind: 'ready' } : { kind: 'friend', grownInMs: Math.max(0, raise.flowerAt - now) };
+}
+
+/** Their stage from `since` and their stage times (or their raise). In test 1 Grown changes only their looks. */
 export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): FriendStage {
+  if (friend.raise) return raisedStage(friend.raise, now);
   const { grownMs, readyMs } = stageTimes(plot, friend);
   const age = now - friend.since;
   if (age < grownMs) return { kind: 'friend', grownInMs: grownMs - age };

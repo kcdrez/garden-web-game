@@ -39,7 +39,7 @@ export interface ActionContext {
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
 export type Actions = GardenActions & PotActions & PotModeActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
-  & VoiceActions & PairingActions & BlockedActions;
+  & VoiceActions & PairingActions & FirstFriendActions & BlockedActions;
 
 /**
  * Why a control can't act now (audit item 1 B): `why` is a callout, for a reason the control doesn't show itself;
@@ -123,6 +123,18 @@ export interface PairingActions {
   meetSeedling(spot: number): void;
   /** Pick a seedling in the tray (its index there). */
   selectSeedling(index: number): void;
+}
+
+/** The first-friend slice (Meadow builds): the gardener's offers, raising a friend, and the huff. */
+export interface FirstFriendActions {
+  /** Take this elder's own seed (their index in the Meadow), with Undo: the first choice, or a later offer. */
+  takeElderSeed(elder: number): void;
+  /** Name the sprout on this plot (S2): they become a friend being raised. */
+  nameSprout(plot: number, name: string): void;
+  /** Tap the leaves on the friend on this plot, once they're due (R2). */
+  growLeaves(plot: number): void;
+  /** Close the huff (H1). */
+  closeHuff(): void;
 }
 
 export interface PanelActions {

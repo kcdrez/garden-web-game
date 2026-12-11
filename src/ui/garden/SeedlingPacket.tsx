@@ -28,7 +28,7 @@ export function SeedlingPacket({ s, seedling, index, selected, onSelect }: Seedl
       aria-label={label} onClick={() => onSelect(index)}>
       {keepable && <KeepMark size="packet" />}
       <span className="packet-icon" aria-hidden="true"><PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="grown" /></span>
-      <span className="packet-parents" aria-hidden="true">{seedling.parents.map((i) => <MotherFace key={i} m={s.mothers![i]} />)}</span>
+      <span className="packet-parents" aria-hidden="true">{[...new Set(seedling.parents)].map((i) => <MotherFace key={i} m={s.mothers![i]} />)}</span>
     </button>
   );
 }

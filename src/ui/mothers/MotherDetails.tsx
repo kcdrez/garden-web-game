@@ -20,6 +20,9 @@ import { pairingView } from '../pairing/pairingView';
 import { useWakeChoice } from './useWakeChoice';
 import { personalityNote } from '../friends/labels';
 import { SHOWS } from '../../mode';
+import { offeredElders } from '../../game/elderSeeds';
+import { ElderLine } from '../firstFriend/ElderLine';
+import { ElderSeedButton } from '../firstFriend/ElderSeedButton';
 
 type MotherDetailsProps = { s: GameState; now: number; pace: BPlusPace; actions: Actions; index: number };
 
@@ -30,7 +33,7 @@ export function MotherDetails(props: MotherDetailsProps) {
 }
 
 /**
- * Their voice (D50) first, then their body. Waking with every cup taken asks "Who rests instead?" in its place;
+ * Their voice (D50) first (an elder's "pick me" while the gardener offers their seed), then their body. Waking with every cup taken asks "Who rests instead?" in its place;
  * 🐝 Pollinate asks who with, there (test 2, D111).
  */
 function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps & { m: Mother }) {
@@ -44,9 +47,17 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
     if (pairing.picking) {
       return <PartnerPicker s={s} index={index} now={now} onPick={pairing.pick} onCancel={pairing.cancel} onBlocked={actions.blockedTap} />;
     }
-    return <MotherBody s={s} m={m} index={index} state={states[index]} now={now} pace={pace} actions={actions} canWake={canWake(s, index, now)}
-      onWake={waking.wake} pairing={pairingView(s, index, now)} onPair={pairing.open} />;
+    return (
+      <>
+        <ElderSeedButton s={s} index={index} now={now} pace={pace} actions={actions} />
+        <MotherBody s={s} m={m} index={index} state={states[index]} now={now} pace={pace} actions={actions} canWake={canWake(s, index, now)}
+          onWake={waking.wake} pairing={pairingView(s, index, now)} onPair={pairing.open} />
+      </>
+    );
   };
+  const line = m.elder
+    ? <ElderLine m={m} offered={offeredElders(s).includes(index)} />
+    : <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />;
   return (
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={personalityNote(m.personality, SHOWS.gifts)}
@@ -54,7 +65,7 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
         lines={<><LookLine plant={m.plant} colour={m.colour} pattern={m.pattern} /><LineageLines s={s} parents={m.parents} /></>}
         rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />
       <div className="details-body">
-        <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />
+        {line}
         {body()}
       </div>
     </>

@@ -2,7 +2,7 @@ import { PLANTS, type PlantKind } from '../../game/content';
 import { signKind } from '../../game/seedSigns';
 import { seenTabs } from '../../game/seedTabs';
 import { returnableSeeds } from '../../game/seeds';
-import { CHILD_GROW_MS } from '../../mode';
+import { CHILD_GROW_MS, FIRST_FRIEND_SLICE } from '../../mode';
 import { parentNames } from '../pairing/labels';
 import { LookLine } from '../friends/LookLine';
 import { PlantFace } from '../PlantFace';
@@ -60,7 +60,9 @@ function SeedlingInfo({ s, now, index, actions }: CardProps) {
   const def = PLANTS[seedling.plant];
   const name = parentNames(s, seedling.parents).join(' and ');
   const icon = <PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="sprout" />;
-  const recipe = seedRecipe(s, def, now, { name, personality: seedling.personality, seedling: true, baseGrowMs: CHILD_GROW_MS });
+  // The first-friend slice holds the voice back until sprout (S2), so no perk on the card.
+  const personality = FIRST_FRIEND_SLICE ? undefined : seedling.personality;
+  const recipe = seedRecipe(s, def, now, { name, personality, seedling: true, baseGrowMs: CHILD_GROW_MS });
   return (
     <div className="seed-info-row">
       <SeedRecipe icon={icon} title={lineSeedTitle(def, name)} recipe={recipe} actions={actions}

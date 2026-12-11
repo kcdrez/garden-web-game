@@ -59,7 +59,7 @@ describe('save migration', () => {
     pots[6] = { herb: null };
     pots[7] = { herb: { plant: 'basil', plantedAt: T0 } };
     const s = migrateSave(v20({ ...herbal(), pots }))!;
-    expect(s).toMatchObject({ version: 25, loosePots: 0, potBuild: null });
+    expect(s).toMatchObject({ version: 26, loosePots: 0, potBuild: null });
     expect(nextPot(s)).toEqual({ cost: 300, buildMs: 15 * 60_000 });
   });
 
@@ -73,7 +73,7 @@ describe('save migration v21 → v22 (the tutorial, D61–D65)', () => {
   it('a save past the first pumpkin is past the tutorial, with no gift, and its hive stays open', () => {
     const old = { ...pastTutorial(newGame(T0)), seedsSeen: ['radish', 'lettuce', 'sunflower', 'peas'] } as GameState;
     const s = migrateSave(v21(old))!;
-    expect(s).toMatchObject({ version: 25, giftSeeds: [], hive: { unlocked: true } });
+    expect(s).toMatchObject({ version: 26, giftSeeds: [], hive: { unlocked: true } });
     expect(tutorialDone(s)).toBe(true);
     expect(s.seedsSeen).toEqual(['radish', 'sunflower', 'peas']); // lettuce left the starting seeds
   });
@@ -97,13 +97,13 @@ describe('save migration v22 → v23 (test 2, D105: the Meadow carries over)', (
     const meadow = withPairs(7);
     const s = migrateSave(v22(meadow))!;
     expect(s).toEqual({ ...meadow, nursery: ONE_EMPTY_SPOT });
-    expect(s).toMatchObject({ version: 25, seedlings: [] });
+    expect(s).toMatchObject({ version: 26, seedlings: [] });
     expect([s.seeds.hybrid, s.harvested.hybrid]).toEqual([0, 0]);
   });
 
   it('older saves come through v22 → v23 → v24 → v25 too', () => {
-    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 25, nursery: ONE_EMPTY_SPOT, seedlings: [], relatives: [] });
-    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 25, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
+    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 26, nursery: ONE_EMPTY_SPOT, seedlings: [], relatives: [] });
+    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 26, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
   });
 });
 
@@ -116,7 +116,7 @@ describe('save migration v23 → v24 (D29 slice 1, D131: nobody loses anything)'
 
   it('a save with no Bees levels: nothing learned, no Boxes; a built Hive has made honey', () => {
     const s = migrateSave(v23(builtHive()))!;
-    expect(s).toMatchObject({ version: 25, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
+    expect(s).toMatchObject({ version: 26, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
     expect(migrateSave(v23(newGame(T0)))!.hive.madeHoney).toBe(false);
   });
 
@@ -159,7 +159,7 @@ describe('save migration v24 → v25 (the Looks slice, D183: nursery spots)', ()
   it('the one clearing becomes the first spot, and every pairing so far counts as its own (its ladder carries on)', () => {
     const paired = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
     const s = migrateSave({ ...v24(paired), pairings: 4 } as { version: number })!;
-    expect(s.version).toBe(25);
+    expect(s.version).toBe(26);
     expect(s.nursery).toEqual([{ clearing: spotAt(paired, 0).clearing, pairings: 4 }]);
     expect(s).not.toHaveProperty('clearing');
   });

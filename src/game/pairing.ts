@@ -5,8 +5,9 @@
 // arguments; the seedling is rolled when the pairing starts and stored, so `settle` (which has no rng) can open it at
 // the stored end time.
 
-import { PAIR_VERB, PAIRING, PLANTS, type BPlusPace, type PlantId } from './content';
+import { PAIR_VERB, PAIRING, PLANTS, type BPlusPace, type PersonalityId, type PlantId } from './content';
 import type { Rng } from './colour';
+import { bothElders, isElder } from './family';
 import { rollSeedling, type Seedling } from './hatch';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
@@ -15,6 +16,13 @@ import { ladderStep } from './pairingLadder';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { motherStatesAt } from './wellMothers';
+import { withSport } from './sport';
+
+/**
+ * A build's pairing rules: its nursery, the personalities a seedling's "any" roll draws from (none: the normal game's),
+ * and the pairing whose seed comes out spotted (none: never; the first-friend slice's T2, sport.ts).
+ */
+export type PairingRules = NurseryRules & { voices?: readonly PersonalityId[]; spotsAt?: number };
 
 /** A nursery spot's contents: a pair's closed seed until its time is up, then their seedling, waiting to be taken. */
 export type Clearing =
@@ -36,15 +44,18 @@ export function nextPairingMs(s: GameState, pace: BPlusPace, rules: NurseryRules
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
 export const canPairKind = (plant: PlantId): boolean => PAIRING.kinds.includes(plant);
 
-/** Does this rooted plant's details offer 🐝 Pollinate at all? Not while a bee is at them, and never for a hybrid. */
+/**
+ * Does this rooted plant's details offer 🐝 Pollinate at all? Not while a bee is at them, never for a hybrid, and not for
+ * an elder until one of your friends is in the Meadow (they never pair with each other).
+ */
 export function offersPair(s: GameState, index: number): boolean {
   const m = s.mothers?.[index];
-  return !!m && !m.pairing && canPairKind(m.plant);
+  return !!m && !m.pairing && canPairKind(m.plant) && (!isElder(m) || pairCandidates(s, index).length > 0);
 }
 
-/** The other rooted plants `index` could ever pair with, awake or not (any pairing kind, the same one too). */
+/** The other rooted plants `index` could ever pair with, awake or not (any pairing kind, the same one too; never two elders). */
 export const pairCandidates = (s: GameState, index: number): number[] =>
-  (s.mothers ?? []).flatMap((m, i) => (i !== index && canPairKind(m.plant) ? [i] : []));
+  (s.mothers ?? []).flatMap((m, i) => (i !== index && canPairKind(m.plant) && !bothElders(s.mothers!, index, i) ? [i] : []));
 
 /** The awake rooted plants `index` could pair with now. */
 export function pairPartners(state: GameState, index: number, now: number): number[] {
@@ -52,6 +63,9 @@ export function pairPartners(state: GameState, index: number, now: number): numb
   const states = motherStatesAt(s, now);
   return pairCandidates(s, index).filter((i) => states[i] === 'drinking');
 }
+
+/** Why a plant can't pick a partner when there's no one to pair with (an elder's own seed doesn't need one). */
+export const NO_PARTNER = 'No partner in the Meadow yet';
 
 /** Every open spot busy: one spot is `the clearing` (as built), more are the nursery's spots. [PLACEHOLDER: words] */
 const busyText = (s: GameState, rules: NurseryRules): string =>
@@ -69,7 +83,7 @@ export function pairBlock(state: GameState, index: number, now: number, rules: N
   if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
   if (freeSpot(s, rules) === null) return busyText(s, rules);
-  return pairCandidates(s, index).length ? null : 'No partner in the Meadow yet';
+  return pairCandidates(s, index).length ? null : NO_PARTNER;
 }
 
 /** A parent as the pairing starts: pairing, and saying so. */
@@ -91,19 +105,29 @@ const withParents = (mothers: Mother[], parents: number[], change: (m: Mother) =
  * pairing, for the spot and in all.
  */
 export function startPairing(
-  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, rules: NurseryRules = {},
+  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, rules: PairingRules = {},
 ): Result {
   const s = settle(state, now);
   const block = pairBlock(s, index, now, rules);
   if (block) return { ok: false, error: block };
   const name = s.mothers![index].name;
   if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${name} can't be ${PAIR_VERB.done} with them now` };
-  const parents: [number, number] = [index, partner];
-  const ms = nextPairingMs(s, pace, rules);
-  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms, seedling: rollSeedling(s.mothers!, parents, rng) };
+  return { ok: true, state: placeSeed(s, [index, partner], now, pace, rng, rules) };
+}
+
+/**
+ * The bee visits `parents` (both the same for an elder's own seed, elderSeeds.ts): their seedling is rolled now (spotted
+ * on the build's set pairing), the first free spot holds the seed for its ladder's step, the parents pause, and it
+ * counts as a pairing. The caller has checked there's a free spot and the parents are free.
+ */
+export function placeSeed(s: GameState, parents: [number, number], now: number, pace: BPlusPace, rng: Rng, rules: PairingRules): GameState {
+  const pairing = (s.pairings ?? 0) + 1;
+  const rolled = rollSeedling(s.mothers!, parents, rng, rules.voices);
+  const seedling = rules.spotsAt === undefined ? rolled : withSport(s, rolled, pairing, rules.spotsAt);
+  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: nextPairingMs(s, pace, rules), seedling };
   const placed = changeSpot(s, freeSpot(s, rules)!, (spot) => ({ clearing, pairings: spot.pairings + 1 }));
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
-  return { ok: true, state: changeMothers({ ...placed, pairings: (s.pairings ?? 0) + 1 }, now, mothers) };
+  return changeMothers({ ...placed, pairings: pairing }, now, mothers);
 }
 
 /** When a spot's pairing ends, or null if it isn't pairing. */

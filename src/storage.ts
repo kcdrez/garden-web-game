@@ -14,13 +14,13 @@ const DEV_OPEN_KEY = 'garden.devOpen';
 const BOOK_KEY = 'garden.almanacBook';
 const NO_BOOK = 'none';
 
-/** The saved game, or `fresh`'s new one when there's none (or it's too old or corrupt). */
-export function loadGame(now: number, fresh: (now: number) => GameState = newGame): GameState {
+/** The saved game, or `fresh`'s new one when there's none (or it's too old, corrupt, or not one `accepts` plays on). */
+export function loadGame(now: number, fresh: (now: number) => GameState = newGame, accepts: (s: GameState) => boolean = () => true): GameState {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const state = migrateSave(JSON.parse(raw));
-      if (state) return state; // saves before v20 start fresh
+      if (state && accepts(state)) return state; // saves before v20 start fresh
     }
   } catch {
     // corrupt save: start fresh

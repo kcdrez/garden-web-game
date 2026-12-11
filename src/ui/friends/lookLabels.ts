@@ -20,8 +20,8 @@ export function lookWords(plant: PlantId, colour: PlantColour, pattern?: Pattern
   return marks ? `${body}, ${marks}` : body;
 }
 
-/** The lineage's first line: `Child of Bramble and Moss`. */
-export const childOfText = (a: string, b: string): string => `Child of ${a} and ${b}`;
+/** The lineage's first line: `Child of Bramble and Moss`, or `Child of Bramble` for an elder's own seed (PM call 8). */
+export const childOfText = (a: string, b: string): string => `Child of ${a === b ? a : `${a} and ${b}`}`;
 
 /** The generations' word: 2 grandchild, 3 great-grandchild, 4 great-great-grandchild. */
 const descendant = (generations: number): string => `${'great-'.repeat(Math.max(0, generations - 2))}grandchild`;

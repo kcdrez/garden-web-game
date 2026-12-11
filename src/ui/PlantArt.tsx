@@ -98,15 +98,24 @@ function tints(colour: PlantColour, pattern?: Pattern): CSSProperties {
   return style as CSSProperties;
 }
 
-type PlantArtProps = { plant: PlantId; colour: PlantColour; pattern?: Pattern; stage: 'sprout' | 'grown' };
+/** A sprite's stage: a sprout while growing, the plant when ready; `leaves` between (a friend being raised, R2). */
+export type ArtStage = 'sprout' | 'leaves' | 'grown';
+
+type PlantArtProps = { plant: PlantId; colour: PlantColour; pattern?: Pattern; stage: ArtStage };
+
+/** The body for a stage: its own, or (for leaves, where a kind has none) its grown one. */
+const bodyAt = (plant: PlantId, stage: ArtStage): PlantBody | undefined => {
+  const bodies = BODIES[plant as keyof typeof BODIES];
+  return bodies && (stage === 'leaves' ? (bodies.leaves ?? bodies.grown) : bodies[stage]);
+};
 
 /** The tinted sprite for a plant, with its pattern: a sprout while growing, the plant when ready. */
 export function PlantArt({ plant, colour, pattern, stage }: PlantArtProps) {
   if (!hasPlantArt(plant)) return null;
-  const body = BODIES[plant as keyof typeof BODIES]?.[stage];
+  const body = bodyAt(plant, stage);
   return (
     <svg className="plant-art" viewBox="0 0 32 32" style={tints(colour, pattern)} aria-hidden="true">
-      {body ? <PatternedBody body={body} kind={pattern?.kind ?? 'plain'} /> : HYBRID_SPRITES[stage]}
+      {body ? <PatternedBody body={body} kind={pattern?.kind ?? 'plain'} /> : HYBRID_SPRITES[stage === 'sprout' ? 'sprout' : 'grown']}
     </svg>
   );
 }

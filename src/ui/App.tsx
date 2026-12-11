@@ -17,6 +17,8 @@ import { builderActions } from './actions/builderActions';
 import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
 import { pairingActions } from './actions/pairingActions';
+import { firstFriendActions } from './actions/firstFriendActions';
+import { useReturns } from './firstFriend/useReturns';
 import { blockedActions } from './actions/blockedActions';
 import { patched, startingUi, type UiState } from './uiState';
 import { arrivalBook } from './almanac/openBook';
@@ -64,6 +66,7 @@ export function App() {
   const splash = useWellSplash(s, now, say);
   useLearnedToast(game, s, say);
   useHatchToast(game, s, say);
+  useReturns(now, mark);
 
   const ctx: ActionContext = {
     game, ui, pace, apply, mark, patchUi, nudge: nudge.nudge, block: nudge.block, explain: nudge.explain, pulse: nudge.pulseResource,
@@ -71,7 +74,7 @@ export function App() {
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...potModeActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
     ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
-    ...voiceActions(ctx), ...pairingActions(ctx), ...blockedActions(ctx),
+    ...voiceActions(ctx), ...pairingActions(ctx), ...firstFriendActions(ctx), ...blockedActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {

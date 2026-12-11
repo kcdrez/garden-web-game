@@ -1,4 +1,5 @@
 import { friendStage, type Friend } from '../../game/friends';
+import { raiseStage } from '../../game/raising';
 import { giftLabel, giftOdds, giftStatus, oddsPercent, type GiftStatus } from '../../game/gifts';
 import { petalFilled, wateringOpen } from '../../game/petals';
 import { DetailsPopover } from '../details/DetailsPopover';
@@ -8,7 +9,7 @@ import { PlantFace } from '../PlantFace';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { FriendDetails } from './FriendDetails';
-import { friendTileClass } from './labels';
+import { friendArtStage, friendTileClass } from './labels';
 import { SHOWS } from '../../mode';
 
 /**
@@ -26,9 +27,9 @@ export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { inde
   const petal = wateringOpen(s) && <PetalMark filled={petalFilled(friend, 'water', now)} />;
   const tile = (
     <button className={friendTileClass(stage, SHOWS.gifts && gift.kind === 'ripe', open, t)} data-action="friend" data-plot={index}>
-      {stage.kind === 'ready' ? <CornerPill kind="graduate" /> : petal}
+      {stage.kind === 'ready' ? <CornerPill kind="graduate" /> : leavesDue(friend, now) ? <CornerPill kind="ready" /> : petal}
       {SHOWS.gifts && <FriendGiftMark gift={gift} friend={friend} />}
-      <span className="plot-icon"><PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage="grown" /></span>
+      <span className="plot-icon"><PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend)} /></span>
       <span className="ribbon">{friend.name}</span>
     </button>
   );
@@ -38,6 +39,9 @@ export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { inde
     </DetailsPopover>
   );
 }
+
+/** A friend being raised whose leaves wait for a tap (R2): their tile says ✓ Ready. */
+const leavesDue = (friend: Friend, now: number): boolean => !!friend.raise && raiseStage(friend.raise, now).kind === 'leavesDue';
 
 /** Their gift's corner (top-right, #138): the ripening 🎁, then ✓ Gift once ripe. */
 const FriendGiftMark = ({ gift, friend }: { gift: GiftStatus; friend: Friend }) =>

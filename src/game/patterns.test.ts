@@ -32,10 +32,11 @@ describe('how patterns pass on (D182 item 5)', () => {
     expect(child.colour!.hue).toBe(355); // 296° and 54° meet the short way round, through red
   });
 
-  it('plain × plain → spots, coloured by mixing their body colours', () => {
-    const child = inheritPattern(plain(RED), plain(BLUE), seq(0.5));
-    expect(child.kind).toBe('spots');
-    expect(child.colour!.hue).toBe(294); // red 2° and blue 225° make purple
+  it('plain × plain stays plain, always (D209), selfing included', () => {
+    for (const r of [0, 0.3, 0.5, 0.99]) {
+      expect(inheritPattern(plain(RED), plain(BLUE), seq(r))).toEqual({ kind: 'plain' });
+      expect(inheritPattern(plain(RED), plain(RED), seq(r))).toEqual({ kind: 'plain' });
+    }
   });
 
   it('dipped × dipped → plain, with no colour', () => {
@@ -48,15 +49,15 @@ describe('patterns on a pair\'s seedling', () => {
   const s = meadowStart(T0, PLAY_PACE, seq(0.5));
   const m = s.mothers!;
 
-  it('the starters wear the brief\'s patterns: Bramble plain, Biscuit plum spots, Moss butter stripes, Pip plain', () => {
+  it('the elders are all plain (D208)', () => {
     expect(m.map((x) => x.pattern)).toEqual(MEADOW_START.friends.map((f) => f.pattern));
-    expect(m.map((x) => x.pattern!.kind)).toEqual(['plain', 'spots', 'stripes', 'plain']);
+    expect(m.map((x) => x.pattern!.kind)).toEqual(['plain', 'plain', 'plain']);
   });
 
-  it('a pumpkin child takes a pattern; the hybrid never does', () => {
-    expect(rollSeedling(m, [1, 2], seq(0.2)).pattern).toEqual(m[1].pattern);
-    expect(rollSeedling(m, [0, 3], seq(0.5)).plant).toBe('hybrid');
-    expect(rollSeedling(m, [0, 3], seq(0.5))).not.toHaveProperty('pattern');
+  it('a child of patterned parents takes a pattern; plain elders make a plain child', () => {
+    const spots = [mother(0, { colour: RED, pattern: spotted.pattern }), mother(1, { colour: BLUE, pattern: striped.pattern })];
+    expect(rollSeedling(spots, [0, 1], seq(0.2)).pattern).toEqual(spotted.pattern);
+    expect(rollSeedling(m, [0, 2], seq(0.5)).pattern).toEqual({ kind: 'plain' });
   });
 
   it('parents without a pattern (the normal game) make a child with none', () => {

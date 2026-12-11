@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
-import { CARE, PERSONALITY_IDS, VOICE } from './content';
+import { CARE, MEADOW_VOICE, PERSONALITIES, PERSONALITY_IDS, VOICE, type PersonalityId } from './content';
 import { collectGift, letItStay } from './friends';
 import { fillPetal } from './petals';
 import { newGame } from './state';
@@ -91,11 +91,16 @@ describe('which bubbles show', () => {
 });
 
 describe('the words', () => {
-  it('has every line for every personality (13 essential + napping + test 2\'s paired and hatched)', () => {
-    for (const lines of Object.values(VOICE)) for (const p of PERSONALITY_IDS) expect(lines[p]).toBeTruthy();
-    const pairing = ['napping', 'paired', 'hatched'];
-    const distinct = new Set(Object.entries(VOICE).filter(([id]) => !pairing.includes(id)).flatMap(([, l]) => Object.values(l)));
-    expect(distinct.size).toBe(13);
+  it('has every line for every personality (spicy and the raise\'s lines too), and the Meadow\'s over them', () => {
+    const everyone = Object.keys(PERSONALITIES) as PersonalityId[];
+    for (const lines of [...Object.values(VOICE), ...Object.values(MEADOW_VOICE)]) for (const p of everyone) expect(lines![p]).toBeTruthy();
+    expect(PERSONALITY_IDS).toEqual(['eager', 'generous']); // the normal game never rolls spicy
+  });
+
+  it('a build\'s own lines replace VOICE\'s (the Meadow\'s intro says no Coins or Honey)', () => {
+    const meadow = { ...VOICE, ...MEADOW_VOICE };
+    expect(voiceText('intro', 'eager', 'Pip', meadow)).toBe('I want to be big already!');
+    expect(Object.values(MEADOW_VOICE).flatMap((l) => Object.values(l!)).join(' ')).not.toMatch(/Coins|Honey/);
   });
 
   it('puts their name in, and drops a leading name for screen readers', () => {

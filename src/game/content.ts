@@ -683,7 +683,7 @@ export const CURRENCIES: Currency[] = ['coins', 'honey', 'notes'];
  */
 export const GIFT_PER_WATER: Record<Currency, number> = { coins: 12, honey: 1, notes: 1 };
 
-export type PersonalityId = 'eager' | 'generous';
+export type PersonalityId = 'eager' | 'generous' | 'spicy';
 export interface PersonalityDef {
   name: string;
   /** Who they are and what they bring, under their name (W1, D50): `Loves to share · Gifts a bit of everything`. */
@@ -705,8 +705,12 @@ export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
   // the artist's final words (2026-12-10): a temper, not a promise that the plant grows faster; More info says the perk.
   eager: { name: 'Eager', note: 'Always in a hurry · Gifts mostly Coins or Honey', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
   generous: { name: 'Generous', note: 'Loves to share · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
+  // The first-friend slice's third voice (D208), Meadow builds only: no gifts or perk there, so its odds and bonus are
+  // plain. [PLACEHOLDER: voices; the note is the developer's stand-in for Desire]
+  spicy: { name: 'Spicy', note: 'Says what they think · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: {} },
 };
-export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
+/** The personalities the normal game rolls (spicy is the Meadow builds' only, FIRST_FRIEND.voices). */
+export const PERSONALITY_IDS: PersonalityId[] = ['eager', 'generous'];
 
 /**
  * A kept plant's voice (D50, speaking plants A): one line per moment and personality. `named` and
@@ -714,20 +718,40 @@ export const PERSONALITY_IDS = Object.keys(PERSONALITIES) as PersonalityId[];
  * UI adds them). [PLACEHOLDER: the game designer's V2 script, the 13 essential lines plus the
  * softer napping line (KC, 2026-12-11)]
  */
-export type VoiceLineId = 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched';
+export type VoiceLineId =
+  | 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched'
+  | 'sprouted' | 'leaves';
+// Spicy's lines, and `sprouted` and `leaves` (the first-friend slice's raise, R2 and S2), are Desire's draft
+// (first-friend proposal, "Draft lines") where she wrote one, else the developer's stand-in. [PLACEHOLDER: lines; names last]
 export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
-  named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!' },
-  intro: { generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! My gifts are mostly Coins or Honey.' },
-  firstGift: { generous: 'That one’s for you. There’s more on the way.', eager: 'I made that! Already starting the next one!' },
-  watered: { generous: 'Ahh, thank you. My next gift will be sweeter.', eager: 'Ooh, cold! Next gift’s going to be sweet!' },
-  grown: { generous: 'Look how tall I’ve grown.', eager: 'Look! Look how big I got!' },
-  ready: { generous: 'I think I’m ready.', eager: 'I think I’m ready.' },
-  roots: { generous: 'So much room. Thank you for all of it.', eager: 'Look at all this space! Roots, go!' },
-  napping: { generous: 'A rest in the sun. Your gift is safe with me.', eager: 'A rest in the sun. Your gift is safe with me.' },
+  named: { generous: '{name}. I like that. Thank you.', eager: '{name}! That’s me!', spicy: '{name}? Fine. It’s growing on me.' },
+  intro: {
+    generous: 'I love to share, so my gifts are a bit of everything.', eager: 'I can’t wait to grow! My gifts are mostly Coins or Honey.',
+    spicy: 'I’m the interesting one. You’ll see.',
+  },
+  firstGift: { generous: 'That one’s for you. There’s more on the way.', eager: 'I made that! Already starting the next one!', spicy: 'Don’t make a fuss. It’s for you.' },
+  watered: { generous: 'Ahh, thank you. My next gift will be sweeter.', eager: 'Ooh, cold! Next gift’s going to be sweet!', spicy: 'Cold! Warn a plant first.' },
+  grown: { generous: 'Look how tall I’ve grown.', eager: 'Look! Look how big I got!', spicy: 'Taller than you expected, I bet.' },
+  ready: { generous: 'I think I’m ready.', eager: 'I think I’m ready.', spicy: 'I think I’m ready.' },
+  roots: { generous: 'So much room. Thank you for all of it.', eager: 'Look at all this space! Roots, go!', spicy: 'This spot will do. For now.' },
+  napping: { generous: 'A rest in the sun. Your gift is safe with me.', eager: 'A rest in the sun. Your gift is safe with me.', spicy: 'A rest in the sun. Your gift is safe with me.' },
   // Test 2's pairing and hatch (plan Step 8 §3). [PLACEHOLDER: the developer's stand-in until the game designer writes them]
   // [PLACEHOLDER: designer] D111: a bee visits them now (the spec's example line).
-  paired: { generous: 'A bee! It tickles.', eager: 'A bee! Wait and see!' },
-  hatched: { generous: 'Look what we made. Be gentle with them.', eager: 'It opened! Look, look!' },
+  paired: { generous: 'A bee! It tickles.', eager: 'A bee! Wait and see!', spicy: 'Careful, bee. Those are my good petals.' },
+  hatched: { generous: 'Look what we made. Be gentle with them.', eager: 'It opened! Look, look!', spicy: 'Obviously they take after me.' },
+  // S2: their first words, at sprout, before they have a name (Desire's example for spicy).
+  sprouted: { generous: 'Oh, hello. Is there room in the sun for me too?', eager: 'Hi! Hi! Am I big yet?', spicy: 'Ha. Took you long enough to plant me.' },
+  leaves: { generous: 'Look, leaves. Two of them.', eager: 'LEAVES! Did you see that?', spicy: 'About time.' },
+};
+
+/**
+ * The Meadow builds' lines over VOICE (mode.ts): no Coins or Honey in any Meadow line (the first-friend brief), so the
+ * intro is Desire's Meadow row; a friend moves to the Meadow when they flower (R2), so `roots` is her Flower row.
+ * [PLACEHOLDER: lines; names last]
+ */
+export const MEADOW_VOICE: Partial<Record<VoiceLineId, Record<PersonalityId, string>>> = {
+  intro: { generous: 'I’ll share anything. Mostly the sun.', eager: 'I want to be big already!', spicy: 'I’m the interesting one. You’ll see.' },
+  roots: { generous: 'Oh. I’m a flower now.', eager: 'I flowered! Who’s next?', spicy: 'Took me long enough. Worth it, though.' },
 };
 
 /**
@@ -839,8 +863,8 @@ export const LINE_SEEDS = {
 export const PAIR_VERB = { base: 'pollinate', ing: 'pollinating', done: 'pollinated' } as const;
 
 export const PAIRING = {
-  /** Kinds that can pair (a rooted hybrid can't: level 2 is out of test 2). */
-  kinds: ['radish', 'pumpkin'] as PlantId[],
+  /** Kinds that can pair (a rooted hybrid can't: level 2 is out of test 2; corn: the first-friend slice's elders, D208). */
+  kinds: ['radish', 'pumpkin', 'corn'] as PlantId[],
   /** One gift's length of design time; paced by BPLUS_PACE.pairing (÷720: 1 min). */
   ms: 12 * HOUR,
   /** What a radish × pumpkin makes; a same-kind pair makes its own kind. */
@@ -861,25 +885,15 @@ export const PAIRING = {
  */
 export const MEADOW_START = {
   /**
-   * The rooted friends a fresh save starts with: both kinds that can pair and both personalities, so a blend reads.
-   * `colour`: set outright; `end`: their colour at that end of their kind's range (−1 the low hue end, +1 the high one);
-   * neither: rolled. [PLACEHOLDER: names from FRIENDS.names; red, yellow and blue pumpkins so blends mix like paint
-   * (blue 225° and yellow 55° meet through green, red and blue through purple) (KC, 2026-12-10: "can we have the initial
-   * test start with a rby? im trying to make a blue pumpkin"), and one radish for the hybrid. `pattern` (D182, Arthur's
-   * spec §3): Bramble and Pip plain, Biscuit deep plum spots, Moss pale butter stripes ("cream" isn't one of the 16
-   * names); Desire may change them]
+   * The gardener's elders a fresh save starts with (the first-friend slice, D208): one kind in three primaries, all plain,
+   * all in flower, three voices. `colour`: set outright; `end`: their colour at that end of their kind's range (−1 the
+   * low hue end, +1 the high one); neither: rolled. [PLACEHOLDER: kind (corn); names from FRIENDS.names; voices: red
+   * spicy, yellow eager, blue generous; the hues are the Looks slice's red, yellow and blue (KC, 2026-12-10: "rby")]
    */
   friends: [
-    { name: 'Bramble', plant: 'pumpkin', personality: 'generous', colour: { hue: 2, saturation: 75, brightness: 80 }, pattern: { kind: 'plain' } },
-    {
-      name: 'Biscuit', plant: 'pumpkin', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 },
-      pattern: { kind: 'spots', colour: { hue: 296, saturation: 55, brightness: 45 } },
-    },
-    {
-      name: 'Moss', plant: 'pumpkin', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 },
-      pattern: { kind: 'stripes', colour: { hue: 54, saturation: 35, brightness: 98 } },
-    },
-    { name: 'Pip', plant: 'radish', personality: 'eager', end: -1, pattern: { kind: 'plain' } },
+    { name: 'Bramble', plant: 'corn', personality: 'spicy', colour: { hue: 2, saturation: 75, brightness: 80 }, pattern: { kind: 'plain' } },
+    { name: 'Biscuit', plant: 'corn', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 }, pattern: { kind: 'plain' } },
+    { name: 'Moss', plant: 'corn', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 }, pattern: { kind: 'plain' } },
   ] as {
     name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1; colour?: { hue: number; saturation: number; brightness: number };
     pattern: { kind: PatternId; colour?: { hue: number; saturation: number; brightness: number } };
@@ -891,10 +905,10 @@ export const MEADOW_START = {
    */
   pairingLadderMs: [10 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE],
   /**
-   * A pair's child planted in a bed grows in at most this long (a quicker kind keeps its own time) (its personality's bonus applies), so it's soon seen grown
-   * (KC, 2026-12-10 playtest: "Planting a hybrid feels too long"). [PLACEHOLDER: 2 min; the normal game: its kind's time]
+   * A pair's child planted in a bed sprouts in at most this long (a quicker kind keeps its own time; its personality's
+   * bonus applies); then it's raised (FIRST_FRIEND.raise). [PLACEHOLDER: 10 s (R2, D190); was 2 min to grown]
    */
-  childGrowMs: 2 * MINUTE,
+  childGrowMs: 10 * SECOND,
   /**
    * Nursery spots (D183 items 3–4): 2 open at the start, a 3rd after the 3rd pairing, a 4th after the 10th, free and by
    * themselves; each climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four starters make two
@@ -912,4 +926,51 @@ export const MEADOW_START = {
   coins: 100,
   /** Beds owned at the start (the proposal's "2 beds"). */
   plots: 2,
+};
+
+/**
+ * The first-friend slice (Meadow builds only; brief 2026-12-11, D189–D209): the gardener's offers, raising a friend
+ * (R2), the spots moment (T2), returns (G1) and the huff (H1). All [PLACEHOLDER: numbers and lines; names last] (#96).
+ */
+export const FIRST_FRIEND = {
+  /** The personalities a seedling's 1-in-5 "any" roll draws from in the Meadow builds (the elders' three, D208). */
+  voices: ['spicy', 'eager', 'generous'] as PersonalityId[],
+  /**
+   * Raising (R2, D190; PM call 7): from planting, the leaves and the flower come at these times, each waiting for the
+   * player's tap (the sprout is MEADOW_START.childGrowMs). Only the first friend is fast.
+   */
+  raise: { first: { leavesMs: 1 * MINUTE, flowerMs: 3 * MINUTE }, later: { leavesMs: 2 * MINUTE, flowerMs: 10 * MINUTE } },
+  /** The pairing (all pairings, the gardener's offers included; PM call 1) whose seed comes out spotted (T2, D207). */
+  spotsAtPairing: 4,
+  /** A return: the first open this long after the game was last seen open (G1; PM call 5). */
+  returnMs: 4 * HOUR,
+  /** A return this long after brings a huff (H1, D186 item 1). */
+  huffMs: 24 * HOUR,
+  /** How often an open game notes that it's being seen (a return is measured from the last note). */
+  seenEveryMs: 1 * MINUTE,
+  /** The gardener's lines in the Meadow (Desire's drafts, round 4; the spots line is KC's own). */
+  gardener: {
+    pick: 'Each of my old things can set a seed on their own. Pick one, and it’s yours.',
+    firstFlower: 'Your {name}’s flowered, and the bee’s buzzing about. Who should it visit?',
+    offer: '{elder}’s been waiting to give you one of their own.',
+    spots: 'You got spots! There must be something else pollinating nearby…',
+  },
+  /** Each elder's "pick me" line, tapped at the first choice and on a later offer. [PLACEHOLDER: not yet drafted by Desire] */
+  pickMe: {
+    spicy: 'Me. Obviously me. Mine come out with opinions.',
+    eager: 'Pick me! Pick me! Mine grow so fast!',
+    generous: 'If you like, dear. I’d be glad to.',
+  } as Record<PersonalityId, string>,
+  /** A parent greets their child once it's named (S3's lines, per voice). A cross gets both parents' lines. */
+  greeting: {
+    spicy: 'Look at that colour. That’s mine, that is.',
+    eager: 'Welcome, little one! Grow fast!',
+    generous: 'Welcome, little one.',
+  } as Record<PersonalityId, string>,
+  /** H1 (spicy only): a tease that ends warm in the same breath; never the same one twice in a row. */
+  huff: [
+    'HOW RUDE. A whole day! …Come here, look what the bee did.',
+    'Oh, *now* you’re back. Fine. I saved you the sunny spot.',
+    'I was about to send a search party. Of one bee. Hello!',
+  ],
 };

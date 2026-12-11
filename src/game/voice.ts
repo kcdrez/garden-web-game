@@ -3,6 +3,9 @@
 // when it happened; things you do are stored on the plant (`said`), the rest is read from time.
 
 import { VOICE, type PersonalityId, type VoiceLineId } from './content';
+
+/** A build's lines: every moment, in every voice (VOICE, or the Meadow builds' over it, see mode.ts). */
+export type VoiceLines = Record<VoiceLineId, Record<PersonalityId, string>>;
 import type { MotherState } from './drinking';
 import { stageTimes, type Friend } from './friends';
 import type { Plot } from './growth';
@@ -14,7 +17,7 @@ export type VoiceMoment = Exclude<VoiceLineId, 'intro'>;
 
 /** A line from something the player did, stored on the plant: named, first gift collected, watered. */
 export interface Said {
-  line: 'named' | 'firstGift' | 'watered';
+  line: 'named' | 'firstGift' | 'watered' | 'leaves';
   at: number;
 }
 
@@ -27,10 +30,11 @@ export interface VoiceEvent {
 /** The newest of these (the first one wins a tie). */
 const latest = (events: VoiceEvent[]): VoiceEvent => events.reduce((a, b) => (b.at > a.at ? b : a));
 
-/** A kept plant's latest line: what you did last, or growing up, or being ready, whichever came last. */
+/** A kept plant's latest line: what you did last, or growing up, or being ready, whichever came last (one being raised: what you did). */
 export function friendVoice(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): VoiceEvent {
-  const { grownMs, readyMs } = stageTimes(plot, friend);
   const said = friend.said ?? { line: 'named', at: friend.since };
+  if (friend.raise) return { moment: said.line, at: said.at };
+  const { grownMs, readyMs } = stageTimes(plot, friend);
   const grown: VoiceEvent = { moment: 'grown', at: friend.since + grownMs };
   const ready: VoiceEvent = { moment: 'ready', at: friend.since + readyMs };
   return latest([{ moment: said.line, at: said.at }, ...[grown, ready].filter((e) => e.at <= now)]);
@@ -56,12 +60,12 @@ export function voiceBubbles(moment: VoiceMoment, fresh: boolean): VoiceLineId[]
 }
 
 /** A line's words with their name in: `Pip. I like that. Thank you.` */
-export const voiceText = (line: VoiceLineId, personality: PersonalityId, name: string): string =>
-  VOICE[line][personality].replace('{name}', name);
+export const voiceText = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines = VOICE): string =>
+  lines[line][personality].replace('{name}', name);
 
 /** A line as screen readers hear it after "Pip says:": a leading name is dropped (`I like that. Thank you.`). */
-export const spokenText = (line: VoiceLineId, personality: PersonalityId, name: string): string =>
-  VOICE[line][personality].replace(/^\{name\}[.!,]?\s*/, '').replace('{name}', name);
+export const spokenText = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines = VOICE): string =>
+  lines[line][personality].replace(/^\{name\}[.!,]?\s*/, '').replace('{name}', name);
 
 /** The player has seen the line said `at` on the kept plant on this tile (same state if nothing changes). */
 export function hearFriend(s: GameState, tile: number, at: number): GameState {

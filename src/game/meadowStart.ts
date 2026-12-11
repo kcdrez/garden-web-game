@@ -1,6 +1,6 @@
-// The "Meadow start" proof of concept (cute-first §5 step 0; KC, 2026-12-10): a new save that begins with rooted
-// friends awake in the Meadow, past the tutorial, with two beds, coins and a full well, so pairing is the first thing
-// to do. The Hive and the Almanac stay locked; keeping a plant is open, so a seedling can be kept. Pure rules: `now`,
+// The "Meadow start" (cute-first §5 step 0; KC, 2026-12-10; the first-friend slice, D204–D208): a new save that begins
+// with the gardener's elders awake in the Meadow, past the tutorial, with beds, coins and a full well, so picking an
+// elder's seed is the first thing to do. The Hive and the Almanac stay locked; keeping a plant is open, so a seedling can be kept. Pure rules: `now`,
 // the B+ `pace` and the `rng` come in as arguments.
 
 import { FRIENDS, MEADOW_START, PLAY_PACE, TUTORIAL, type BPlusPace } from './content';
@@ -32,7 +32,7 @@ function withBeds(s: GameState, beds: number): GameState {
 }
 
 /**
- * The roster rooted at `now`. Their gifts are staggered across one gift's time, the first ripe now and the rest
+ * The gardener's elders rooted at `now`. Their gifts are staggered across one gift's time, the first ripe now and the rest
  * ripening in turn, so there's a gift to take on the first visit and another later. [PLACEHOLDER: the stagger]
  */
 function rootedFriends(now: number, pace: BPlusPace, rng: Rng): Mother[] {
@@ -41,7 +41,7 @@ function rootedFriends(now: number, pace: BPlusPace, rng: Rng): Mother[] {
   return MEADOW_START.friends.map(({ end, colour: set, ...who }, i) => {
     const colour = set ?? (end ? colourEnd(who.plant, end) : rollColour(who.plant, rng));
     const gift = newGift(now - giftMs * (1 - i / count), pace, rng);
-    return newMother({ ...who, colour, since: now }, gift, now, pace);
+    return newMother({ ...who, colour, elder: true, since: now }, gift, now, pace);
   });
 }
 
@@ -51,8 +51,8 @@ function fullWell(s: GameState, now: number): GameState {
   return { ...s, water: rebaseWater(info, now, info.capacity) };
 }
 
-/** A new Meadow-start save at `now`. */
+/** A new Meadow-start save at `now`: the gardener's elders, no seed given yet (the first choice), seen now. */
 export function meadowStart(now: number, pace: BPlusPace = PLAY_PACE, rng: Rng = Math.random): GameState {
   const s = changeMothers(gardenReady(now), now, rootedFriends(now, pace, rng));
-  return fullWell(s, now);
+  return { ...fullWell(s, now), gardener: { given: [] }, lastSeen: now };
 }

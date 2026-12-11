@@ -16,6 +16,7 @@ import { StateMark } from './StateMark';
 import { motherChipLabel, spotLabel } from './labels';
 import { shownState, spotWord, stateWord } from './stateWords';
 import { SHOWS } from '../../mode';
+import { ELDER_MARK } from '../firstFriend/labels';
 
 /** Her spot's classes: the shown state (D148), being pollinated (test 2), a ripe gift (ring on the mound), selected. */
 const spotClass = (state: MotherState, pollinating: boolean, ripe: boolean, selected: boolean) =>
@@ -54,6 +55,7 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
       {SHOWS.rest && <span className="spot-word">{stateWord(state)}</span>}
+      {m.elder && <span className="spot-word" data-role="elder-mark">{ELDER_MARK}</span>}
       <SpotChipView {...chip} />
     </button>
   );

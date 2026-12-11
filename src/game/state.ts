@@ -5,6 +5,7 @@
 import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type PlantId } from './content';
 import { CORNERS } from './corners';
 import type { Plot } from './growth';
+import type { Gardener } from './elderSeeds';
 import type { HarvestChoice } from './harvestChoices';
 import type { HiveState } from './hive';
 import type { Seedling } from './hatch';
@@ -15,10 +16,11 @@ import type { PlotBuild } from './plotUnlocks';
 import type { PotBuild } from './potBuilds';
 import type { Pot } from './pots';
 import type { ResearchState } from './research';
+import type { Huff } from './returns';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 25;
+  version: 26;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -67,6 +69,12 @@ export interface GameState {
   seedlings: Seedling[];
   /** Pairings started so far, in all spots (nursery spots open by it, see nursery.ts). Missing means none. */
   pairings?: number;
+  /** The first-friend slice (Meadow builds only): the gardener's offers of the elders' own seeds. Missing: not that start. */
+  gardener?: Gardener;
+  /** The first-friend slice: when the open game was last seen (a return is measured from it, see returns.ts). */
+  lastSeen?: number;
+  /** The first-friend slice: the latest return's huff (H1), until closed. Missing: none. */
+  huff?: Huff;
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -79,7 +87,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 25,
+    version: 26,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

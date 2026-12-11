@@ -28,8 +28,11 @@ export const wakeFirstText = (name: string): string => `Wake ${name} first`;
 /** Under a partner's face: what the two would make, `Makes a hybrid`, `Makes a radish`. */
 export const makesText = (plant: PlantId): string => `Makes a ${PLANTS[plant].name.toLowerCase()}`;
 
+/** Two parents' names as words: `Pip and Moss`, or the one name for an elder's own seed (the first-friend slice). */
+export const bothNames = (a: string, b: string): string => (a === b ? a : `${a} and ${b}`);
+
 /** The bee at work, mid-sentence (KC): `a bee is pollinating Pip and Moss` (`capital` it to start a line). */
-export const beeAtWork = (a: string, b: string): string => `a bee is ${PAIR_VERB.ing} ${a} and ${b}`;
+export const beeAtWork = (a: string, b: string): string => `a bee is ${PAIR_VERB.ing} ${bothNames(a, b)}`;
 
 /** A seedling's crop's stage, after its parents' names. */
 export const HATCH_STAGE_WORD = { growing: 'Growing', ready: 'Ready' } as const;
@@ -57,7 +60,7 @@ export const parentNames = (s: GameState, parents: Seedling['parents']): [string
 };
 
 /** A pair's seedling by its parents: `Pip and Moss's seedling` (the tray, the toast, the seed card). */
-export const seedlingName = (a: string, b: string): string => `${a} and ${b}'s seedling`;
+export const seedlingName = (a: string, b: string): string => `${bothNames(a, b)}'s seedling`;
 
 /** Who it takes after: `Takes after Pip`, or `A bit of both`. */
 export const takesAfterText = (t: TakesAfter, nameOf: (index: number) => string): string =>
@@ -77,6 +80,9 @@ export const opensInText = (remainingMs: number): string => `Opens in ${formatDu
 
 /** The seedling card's sub: ` · Seedling`, after `Generous hybrid`. [PLACEHOLDER: spec's new words] */
 export const SEEDLING_WORD = 'Seedling';
+
+/** The sub with the voice held back until sprout (the first-friend slice, S2): `Corn · Seedling`. */
+export const seedlingKindText = (plant: PlantId): string => `${PLANTS[plant].name} · ${SEEDLING_WORD}`;
 
 /** The busy clearing, read out: `A bee is pollinating Pip and Moss, seed opens in 40s`. */
 export const closedClearingLabel = (a: string, b: string, remainingMs: number): string =>

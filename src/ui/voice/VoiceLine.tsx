@@ -2,6 +2,7 @@ import type { PersonalityId } from '../../game/content';
 import { spokenText, voiceBubbles, voiceText, type VoiceEvent } from '../../game/voice';
 import { quoted, saysText } from './labels';
 import { useBeats } from './useBeats';
+import { VOICE_LINES } from '../../mode';
 import { lineKey } from './useFreshLine';
 import { VoiceBubble } from './VoiceBubble';
 
@@ -23,7 +24,7 @@ function VoiceBeats({ name, personality, event, fresh }: VoiceLineProps) {
   const lines = voiceBubbles(event.moment, fresh);
   const shown = useBeats(lines.length, fresh);
   return lines.slice(0, shown).map((line) => (
-    <VoiceBubble key={line} line={line} arrive={fresh} text={quoted(voiceText(line, personality, name))}
-      said={saysText(name, spokenText(line, personality, name))} />
+    <VoiceBubble key={line} line={line} arrive={fresh} text={quoted(voiceText(line, personality, name, VOICE_LINES))}
+      said={saysText(name, spokenText(line, personality, name, VOICE_LINES))} />
   ));
 }

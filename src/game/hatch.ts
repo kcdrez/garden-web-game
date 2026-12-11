@@ -17,6 +17,8 @@ export interface Seedling {
   pattern?: Pattern;
   personality: PersonalityId;
   parents: [number, number];
+  /** The first-friend slice's spots moment (sport.ts): spotted from outside the garden. Missing: as rolled. */
+  sport?: true;
 }
 
 /** What a pair makes: a same-kind pair its own kind, a radish × pumpkin the hybrid. */
@@ -25,9 +27,9 @@ export const seedlingKind = (a: PlantId, b: PlantId): PlantId => (a === b ? a : 
 /** Is this the two-tone hybrid? (Its art shows the finish; nothing else is stored for it.) */
 export const isHybrid = (plant: PlantId): boolean => plant === PAIRING.hybrid;
 
-/** One parent's personality, 50/50; 1 in PAIRING.anyPersonalityOneIn, any personality. */
-export function rollPersonality(a: PersonalityId, b: PersonalityId, rng: Rng): PersonalityId {
-  if (rng() < 1 / PAIRING.anyPersonalityOneIn) return PERSONALITY_IDS[Math.floor(rng() * PERSONALITY_IDS.length)];
+/** One parent's personality, 50/50; 1 in PAIRING.anyPersonalityOneIn, any of `voices` (the build's personalities). */
+export function rollPersonality(a: PersonalityId, b: PersonalityId, rng: Rng, voices: readonly PersonalityId[] = PERSONALITY_IDS): PersonalityId {
+  if (rng() < 1 / PAIRING.anyPersonalityOneIn) return voices[Math.floor(rng() * voices.length)];
   return rng() < 0.5 ? a : b;
 }
 
@@ -43,14 +45,17 @@ function childPattern(plant: PlantId, a: Mother, b: Mother, rng: Rng): { pattern
   return { pattern: inheritPattern({ colour: a.colour, pattern: a.pattern }, { colour: b.colour, pattern: b.pattern }, rng) };
 }
 
-/** The seedling two rooted plants (`parents`: their indexes) make, rolled once. */
-export function rollSeedling(mothers: Mother[], parents: [number, number], rng: Rng): Seedling {
+/**
+ * The seedling two rooted plants (`parents`: their indexes; the same one twice for an elder's own seed) make, rolled
+ * once; `voices`: the personalities an "any" roll draws from.
+ */
+export function rollSeedling(mothers: Mother[], parents: [number, number], rng: Rng, voices?: readonly PersonalityId[]): Seedling {
   const [a, b] = parents.map((i) => mothers[i]);
   const plant = seedlingKind(a.plant, b.plant);
   return {
     plant,
     colour: blendColour(parentColour(a, rng), parentColour(b, rng), rng),
-    personality: rollPersonality(a.personality, b.personality, rng),
+    personality: rollPersonality(a.personality, b.personality, rng, voices),
     parents,
     ...childPattern(plant, a, b, rng),
   };
@@ -59,9 +64,10 @@ export function rollSeedling(mothers: Mother[], parents: [number, number], rng: 
 /** Who a seedling takes after: the parent its colour is nearer (by colourDistance), or both. */
 export type TakesAfter = { kind: 'parent'; index: number } | { kind: 'both' };
 
-/** Nearer one parent by more than PAIRING.bothWithin ΔE takes after them; otherwise "a bit of both". */
+/** Nearer one parent by more than PAIRING.bothWithin ΔE takes after them; otherwise "a bit of both". One parent: them. */
 export function takesAfter(seedling: Seedling, mothers: Mother[]): TakesAfter {
   const [a, b] = seedling.parents;
+  if (a === b) return { kind: 'parent', index: a };
   const [colourA, colourB] = [mothers[a]?.colour, mothers[b]?.colour];
   if (!colourA || !colourB) return { kind: 'both' };
   const own = plantRgb(seedling.colour);
