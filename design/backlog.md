@@ -5,52 +5,43 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-10 (PM, main 5e42de7):** h and i (edf37f2), j1–j3 (276d6b3) and the spot-check fixes (5131c2f,
-a221ac0, 5e42de7) are built and moved to **Done**. KC decided #88: story B ([D176](open-questions.md)). Its build
-waits on [#91](open-questions.md), the core loop and its expansion. **Nothing is queued for Devin until #91 is
-decided** ([D177](open-questions.md); PM call, KC can override).
+**Checked 2026-12-10 (PM, main a4b61fa):** the Meadow start proof of concept (70f3293) and Desire's cute-first
+proposal (fa55c3c) are in and moved to **Done**. KC's new vision is open question [#92](open-questions.md), a
+plant-friend game ([brief](briefs/2026-12-10-plant-friends.md)). **#92 pauses #91's build and story B
+([D178](open-questions.md); PM call, KC can override).** Correction (PM, 2026-12-10): the order at 5e42de7 ("Desire's
+core-loop proposal, then KC decides #91, then B-1") is paused, not next.
 
 **Order (PM calls, KC can override):**
-1. **Desire: the core-loop proposal**, goals first ([brief](briefs/2026-12-10-core-loop.md),
-   [proposal](proposals/2026-12-10-core-loop.md), #91): what the core loop is, how it grows in breadth and depth, a
-   wait ladder that starts in seconds, tutorial included (overturns #90's restated R2). #82 (the Well's ladder and the
-   batch size, with KC's "batches on the Well") folds in here (D177 item 2).
-2. **Simon: the water-rhythm run finishes as an input to #91** ([sim](sim/2026-12-10-water-rhythm.md), in progress).
-   Not built or tuned on its own. D174's confirm run (the tapper's 0/16) folds into it (D177 item 1).
-3. **KC decides #91** (core direction).
-4. **Desire scopes story B act 1 (B-1) on that loop** ([proposal](proposals/2026-12-10-story-progression.md), D176),
-   including "the Bees knobs live on the Hive" (D175 item 3). PM cuts it to a thin slice.
-5. **Devin builds the core-loop slice with B-1**, Arthur spot-checks, and that becomes KC's next play build (D177 item 3).
+1. **KC plays the Meadow start POC** (`npm run meadow`, port 4175) at real pace for 2–3 days, no dev tools. The
+   question: does pairing and meeting who arrived bring KC back on day 2 and 3? PM triages each note (now vs punt).
+   Devin fixes only real bugs KC hits in it.
+2. **Desire: #92 goals and activities, goals first** ([brief](briefs/2026-12-10-plant-friends.md)): what a player
+   does with a friend at each stage (the seed pick and sprout, the second kind, the Meadow, the endgame), what makes
+   two kinds feel different, how many friends a player should have, and how away time stays kind (no neglect).
+   2–4 options with one bold. Arthur joins on feel where Desire asks.
+3. **KC decides #92** (core direction). Then the PM cuts the thinnest playable slice on top of the POC, and Devin
+   builds it. **Nothing else is queued for Devin until 1 and 2 are in.**
 
-**Waiting for the rework to settle (D177 item 3):**
-- **Manny's second pass** (D172's waiting bugs in [bugs.md](bugs.md): #187, #188, #189, #41, #54, #47, #57/#59, #61,
-  #69, #72, #76, #78, #83, plus h, i, j). After the core-loop slice and B-1 land; Devin keeps `npm run e2e` green.
-- **The play build rebuild** (E and j for KC): skipped; the next build KC plays is the core-loop slice. KC can ask for
-  the current build any time (cheap).
+**Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,
+the fast-then-slower ladder and offset tracks (#91), the water rule, names, bounces.
 
-**Waiting on the artist first:**
-- **Bug #88** (bugs.md numbering, not open question #88) the pot corner's hover tip vs its callout: moot while herbs are hidden (D167). Comes back with herbs. [Bug](bugs.md)
+**Paused by #92 (D178):** each comes back only if #92's design reuses it.
+- #91's build and the rest of its pass (the core loop as crops → coins → honey); Simon's water-rhythm run.
+- Story B (D176) and B-1: "friends are the source" carries into #92, the acts don't.
+- The Hive and the honey economy (H1 cash-out, Bees knobs), the Almanac / book and D29 slice 2, herbs, #82 (the Well).
+- Manny's second pass (D172's waiting bugs stay in [bugs.md](bugs.md)) and the play build rebuild (port 4173 retired).
+- Design lane: #87 (hybrid rules), #55 (what care is for: now inside #92), D29 slice 2's questions (#50, #52).
+- Bug #88 (the pot corner's hover tip): herbs.
 
 **Waiting on KC:**
-- **Review at the next playtest:** D176–D177, [D174](open-questions.md) (option E and the sunflower to the Hive; start water 24 → 30
-  changes KC's D18), [D175](open-questions.md) (Undo on planting amends D16), with D170–D173.
-- **Real-time play** on the play build (D166, option D; still c5e89da, next build is the core-loop slice): notes on
-  every "what's this?" and every chore. PM triages them (now vs punt) as they come. Phase 4 is triaged ([D170](open-questions.md), second batch [D175](open-questions.md)).
-- **[#91](open-questions.md) the core loop and its expansion**, once Desire's goals and options are in. Story B's build waits on it.
-- D88 looks on main (not decisions): #174 the Awake / Resting switch with no state box; #181 a coin-short and a
-  well-too-small packet side by side and a short job box; #185 the dev panel closing (97f4e3a).
-- **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn"). See Next session.
-- Grown stage, colour and endless garden (in the history notes of [open-questions.md](open-questions.md)).
-
-**Design lane (not blocking the build):**
-- ~~Game designer: #88 option C proposal~~: in ([proposal](proposals/2026-12-10-story-progression.md), c234798); KC chose B (D176).
-- Game designer: [#87](open-questions.md) whether a hybrid's rules ever follow a kind, when pumpkin × sunflower is scoped.
-- Game designer: [#55](open-questions.md) what care is for (care hidden since D95; D97 waits on this).
-- Game designer: D29 slice 2's open questions (#50 the five-button popover, which B item 4 should fit; Heirloom vs
-  line seeds; lettuce's parent; #52 Boxes' late prices). These now go through story B's pass (D176), after #91. See Next session.
-- ~~Spread target, option C (D138), the 🍯 / 📖 mix lever~~: folded into the calendar rerun (8149894).
+- **[#92](open-questions.md)** once Desire's goals and activities are in.
+- **Review at the next playtest:** D174–D178 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
+- **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn").
+- Grown stage, colour and endless garden (history notes in [open-questions.md](open-questions.md)); the D88 looks on
+  main (#174, #181, #185).
 
 ## Next session
+**Note (PM, 2026-12-10, D178):** items below about herbs, the Hive, honey, the Almanac, D29 slice 2 or the Well's water are paused by [#92](open-questions.md); they come back only if #92's design keeps that system.
 - **Plot location means nothing** (KC; no change, [D175](open-questions.md) item 7). Nothing uses adjacency while
   herbs are hidden. Comes back with herbs or any neighbour effect; then the plot picker nudges. Game designer, artist.
 - **The chapter mark in error toasts** (spec places 9–15: `research.ts`, `seeds.ts`, `plotUnlocks.ts`, `boxes.ts`,
@@ -188,6 +179,9 @@ decided** ([D177](open-questions.md); PM call, KC can override).
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~#92 brief: life with your plant friends~~ ([brief](briefs/2026-12-10-plant-friends.md)); in design
+- ~~Meadow start proof of concept (4 rooted friends, pairing ladder 20s/2m/10m/1h/4h, port 4175)~~ (70f3293)
+- ~~Cute-first proposal, Desire's take on the hook~~ (fa55c3c); KC picked the Meadow start POC (bce01c0)
 - ~~#88 story progression~~: proposal (c234798); KC chose story B, decided D176
 - ~~**j. D175 second-batch fixes:** j1 keep-a-plant lock lines, j2 seed and Busy wings lines, j3 Undo on planting, Hive button words, bee flies off~~ (276d6b3); spot-check (a221ac0) and fixes J1–J4 (5e42de7)
 - ~~#90 goals and ramp: targets and options (9ed812e, 23204ce), ramp sim (3a75d0c)~~; carried into #91

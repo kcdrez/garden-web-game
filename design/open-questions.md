@@ -2,7 +2,33 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 5e42de7)
+## ▶ Pick up here (2026-12-10, PM, main a4b61fa)
+
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at a4b61fa):** the order at 5e42de7 below
+(Desire's core-loop proposal → KC decides #91 → B-1) is paused by #92 (D178), not next.
+
+**KC's new vision is #92, a plant-friend game:** a master gardener offers three seeds, yours sprouts in minutes, gets a
+name and talks; you feed it and do things with it; a second kind brings different activities; friends graduate to the
+Meadow; then breeding, colours and personalities. [Brief](briefs/2026-12-10-plant-friends.md). Core direction, so KC
+decides. It pauses #91's build, story B (D176), the Hive and honey, the Almanac, herbs and #82 (D178).
+
+**How KC works (2026-12-10):** KC reviews at the end or when a build is ready to test; the PM makes the team's calls
+(logged, KC can override) and brings KC only core direction, monetization or a real disagreement.
+
+**Built (on main):** everything in the backlog's Done, most recently the Meadow start POC (70f3293).
+
+**KC's play build:** the Meadow start POC (`npm run meadow`, port 4175). Ports 4173/4174 are retired.
+
+**What's first next (PM calls, KC can override):**
+1. **KC plays the Meadow start POC** at real pace for 2–3 days; the PM triages notes (now vs punt).
+2. **Desire: #92 goals and activities** (goals first, then 2–4 options with one bold), side by side with step 1.
+3. **KC decides #92**, then the PM cuts a thin slice on top of the POC and Devin builds it.
+Nothing else is queued for Devin. Manny stays on call.
+
+**Waiting on KC:** #92 (once Desire's goals and activities are in); review of D170–D178 at the next playtest. Still
+open from before: Grown stage, colour, endless garden; alpha #65–#68, parked by KC; the D88 looks on main.
+
+### Pick-up notes at 5e42de7 (history; superseded by the note above)
 
 The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 5e42de7):** the "first next" list at
 825dc53 is built through step 3 (h and i edf37f2; j 276d6b3; spot-check fixes 5131c2f, 5e42de7). Its steps 3–4
@@ -2101,6 +2127,27 @@ batch (Next session); pots stay instant until #37 is decided.
      pace that's about to change).
   4. **B item 6 (the repeated harvest choice) is dropped:** D169 paused it for #88, and B removes the notes route it
      fixed. Comes back if B's design leaves a repeated harvest choice. Rejected list in the backlog.
+- **D178: what #92 (the plant-friend vision) pauses, what carries over, and this session's order (PM call, KC can
+  override, 2026-12-10, at a4b61fa).** Checked against git: the Meadow start POC (70f3293) and the cute-first
+  proposal (fa55c3c) are in. #92 itself (the direction) is KC's to decide; this only sets the backlog around it.
+  1. **Paused, not deleted:** #91's build and pass, Simon's water-rhythm run, story B's build (D176, B-1), the Hive and
+     honey economy, the Almanac / book and D29 slice 2, herbs, #82, Manny's second pass and the play build rebuild.
+     Each comes back only if #92's design reuses it. D176 stays KC's decision on record; "friends are the source"
+     carries into #92, the acts wait.
+  2. **Carries over:** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee, #91's
+     fast-then-slower ladder and offset tracks, the water rule (water may set the pace, never stops the garden).
+  3. **Order:** KC plays the Meadow start POC at real pace (2–3 days); Desire writes #92's goals and activities
+     ([brief](briefs/2026-12-10-plant-friends.md)) in parallel; KC decides #92; the PM cuts a thin slice on the POC.
+     Nothing else is queued for Devin.
+  4. **Risks the brief carries:** (a) not Pokémon or Tamagotchi: the starter pick and breeding are genre conventions,
+     but no borrowed names, creatures, looks or catchphrases, and **no neglect** (a friend never gets sad, sick or dies
+     when ignored; that would break the no-punishment promise); (b) scope creep: terrain, weather, neighbours and
+     colour-breeding depth are later layers, named only; (c) too many friends: a big collection makes each one cheap
+     and the endgame a list ("lost after you get 2-3 graduated", KC). Desire answers how many friends a player should
+     have, and what friend #20 is for, as part of #92.
+  Rejected: building #91 or B-1 now (both rebuild the crop-to-coin path #92 may replace: "speeding up
+  disappointment"); designing #92's activities after the POC test only (the two answer different questions and can
+  run side by side); pulling terrain or weather into #92's first pass (scope).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2856,6 +2903,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       yea i think a meadow start as a POC is a good idea." **KC decision:** build the "Meadow start" proof of concept
       ([cute-first](proposals/2026-12-10-cute-first.md)) and play it before any economy work. #91's build stays on hold.
       The 4173/4174 play builds are retired.
+    - **2026-12-10, PM (D178):** paused by #92, KC's plant-friend vision. The ladder, offset tracks and water rule carry
+      over; the crop → coin → honey loop waits on #92.
 
 92. **A new vision: a plant-friend game (KC, 2026-12-10, after starting the Meadow start POC), KC's words verbatim.**
     "im leaning more and more towards this idea. im envisioning a master gardener like prof oak in pokemon 'i have 3
@@ -2870,3 +2919,5 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     be lost after you get 2-3 graduated so need engame activities interesting too"
     Next: Paige briefs it; Desire works out goals and the activities with plant friends, and the endgame. The Meadow start
     POC keeps running as KC's test of the feel. Core direction, so KC decides.
+    - **2026-12-10, PM:** [brief](briefs/2026-12-10-plant-friends.md) written. What it pauses and what carries over:
+      D178 (PM call, KC can override). Desire's goals and activities next.
