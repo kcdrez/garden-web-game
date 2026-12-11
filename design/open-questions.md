@@ -108,7 +108,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D231 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D232 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3048,6 +3048,17 @@ batch (Next session); pots stay instant until #37 is decided.
   giving unraised seeds away (needs neighbours; later, with Q3). [proposal](proposals/2026-12-11-pod-build-notes.md).
   - **Also (P8):** Simon's run 1 adds Desire's three pairing-time variants (per bee, by generation, the longer of the
     two) beside D226's runs; KC picks after the run (rhythm, batch C Q1). D227 is unaffected.
+- **D232: one place, Part 1 rulings (PM decision, KC can override, 2026-12-11; Devin's questions on 3ecebe8).**
+  1. **Row order is when each bee left,** not when it landed: a slow bee's ghost cell can sit ahead of a seed that
+     landed sooner, and no cell ever moves. OK (D225's "nothing moves under the thumb").
+  2. **Drifting is offered on the pod card, before planting, even when all four seeds are alike;** once planted,
+     a seed is raised. The ~10 s "drift until it sprouts" window is too short to be a real choice, and after the voice
+     they are someone (D223 item 3). So an all-alike pod opens to its card (the one seed, raise it or let them all
+     drift) instead of straight to the sprout: one tap, but now a real choice (amends D221's "opens straight" and
+     D228's all-same line). **Except** the first friend and the elders' gifts (D230): they open straight, no drift.
+  3. **"Friends raised so far" (D227) counts Meadow friends plus named friends still growing,** so two raised at once
+     get different ladder steps. OK: the ladder is by friends, in the order they're raised.
+  4. **#206: the stowaway takes the end of the row,** not the place beside its sibling, so no cell shifts. OK.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
