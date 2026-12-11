@@ -69,6 +69,7 @@ play build for KC. The tester is on call, not a step. Edit the agent files as we
 - **Identity first, numbers second, names last.**
 - **Communication:** keep tasks small, report results as they come, don't stack long runs or side
   investigations without saying so, don't repeat known caveats in every message.
+  Refer to the agents by name only (Paige, Desire, Arthur, Devin, Simon, Manny), without their roles (KC, 2026-12-11).
 
 ## Workflow
 - Record decisions and open questions in Markdown with dates. **Placeholders** Claude fills in are
