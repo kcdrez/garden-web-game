@@ -2849,3 +2849,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       plants are already cute and only place holder. growing plants is fine. im wondering if we switch gears a bit and
       double down on the fun cute rather than the chore. id like to get desire's take on it to see whats salvagable or if
       we go with this new plan or switch or what." #91's build is on hold; Desire gives a take first.
+    - **2026-12-10, KC on Desire's cute-first take (verbatim):** "1. kind of all of it. i find myself just being like
+      'how do i get to the meadow as fast as possible. their little sayings are adorable 'i found a thing yay me!'
+      'thanks for helping me grow roots!' or whatever they say; thats so simple and one of my favorite parts / 2. it
+      feels like in phase 1 plants are just a means to a currency in phase 1 and then get promoted to the real game /
+      yea i think a meadow start as a POC is a good idea." **KC decision:** build the "Meadow start" proof of concept
+      ([cute-first](proposals/2026-12-10-cute-first.md)) and play it before any economy work. #91's build stays on hold.
+      The 4173/4174 play builds are retired.
