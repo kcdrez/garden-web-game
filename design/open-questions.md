@@ -2843,3 +2843,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-10, KC confirms round 5 (verbatim):** "yea thats what i meant earlier. each new thing starts at the start
       of the track. theyre not all linear so research will catch up and surpass plants for example but the start should
       be fast on nearly all tracks until mid game basically or an intentional point."
+    - **2026-12-10, KC steps back before approving #91 (verbatim):** "one thing i want to think about if not already: im
+      not convinced the whole flow of grow plants, get honey, promote to meadow is a good hook. the parts ive loved about
+      the game has been the meadow, the rest has been fine. the bee flying around, the pairing, the little bounces of the
+      plants are already cute and only place holder. growing plants is fine. im wondering if we switch gears a bit and
+      double down on the fun cute rather than the chore. id like to get desire's take on it to see whats salvagable or if
+      we go with this new plan or switch or what." #91's build is on hold; Desire gives a take first.
