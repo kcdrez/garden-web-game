@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-10 · **By:** Desire (game designer) · **For:** KC (core direction, decides), Paige (scope, records),
 Arthur (feel), Devin and Simon (the slice in Part 3)
-**Status:** proposal, nothing decided.
+**Status:** round 1 picks are in from KC (shape A, E1, lineage you can see). **Round 2 below** (looks and breeding
+depth, a spend currency, reveal pacing) is a proposal; nothing in it is decided.
 **Brief:** [life with your plant friends](../briefs/2026-12-10-plant-friends.md)
 **Links:** [#92 in open questions](../open-questions.md) · [cute-first](2026-12-10-cute-first.md) (this builds on it, and
 corrects it in one place, see 3.1) · [core loop #91, on hold](2026-12-10-core-loop.md) · [story B (D176)](2026-12-10-story-progression.md) ·
@@ -437,8 +438,308 @@ Optional, one toggle: **shape C's invitations** (one idea per friend) on or off,
 - extra stories and tunes for listening;
 - keepsake looks (these overlap the accessories already parked).
 
+---
+
+# Round 2: looks, a spend currency, and reveal pacing (2026-12-10)
+
+**Input:** KC's response and Meadow POC notes, verbatim in [playtest-2026-12-10.md](../playtest-2026-12-10.md) ("Meadow
+start POC + #92 response"). **Already picked by KC:** first-week shape A (one, maybe two friends), endgame E1 (family
+and mentoring), plus a lineage you can see ("Pip's g-g-grandchild").
+
+## For KC (round 2)
+- **Your "oo I want a blue pumpkin" at minute 3 is the strongest signal we've had.** I think it's real, and it fits:
+  **looks are nature** (from parents), **marks are nurture** (from what you do together). Pairing becomes the
+  heartbeat of the mid and endgame; friendship is why each result matters.
+- **Looks (recommended L1, "five dials, take after"):** colour, pattern, pattern colour, leaves, shape. ~12–16 options
+  each, so 100,000+ looks per kind. The rule fits on one line: **each look comes from one parent, and two parents who
+  match on a look make something new on it.** No hidden genes, no maths. The seed shows its look when the pod opens.
+- **Named surprises ("folk forms"),** like your dog-pumpkin, are grounded in real plants that look like animals (swan
+  gourds, snake gourds, monkey-face orchids). A pumpkin line with floppy leaves and a curly vine becomes a **pup gourd**:
+  still a plant, its leaves flop like ears and its vine wags. That's ours, not a melon that walks like a dog.
+- **Bold (L2):** kinds are the dials. Cross kinds over generations, and a friend carries *body parts* from each: a
+  pumpkin body, corn tassel hair, bean tendril arms, radish root feet. That's your chimera. Big art cost; a later layer.
+- **"How rude, you left us!":** yes, **as a joke that ends in a hug in the same breath**, and only from personalities
+  that would say it (spicy, bossy). Nothing lost, no "warming up" period, no state that gets worse with time. A
+  "mad for a while" version breaks our no-neglect rule, and I'd push back on that part.
+- **The currency:** I'd spend it on **the next generation, not on friends' care.** Blossoms `[PLACEHOLDER: name]`
+  open in the clearing while you're away; each one is a pairing. Come back after 2 days and the clearing is full: a
+  burst of reveals. Absence becomes the *best* return, which also turns your "how rude" moment warm.
+- **Pacing:** the reveal never waits long; the *next pairing* does. Reveals: 10 s, 30 s, 1 m, 2 m, 5 m, then hold at 5 m.
+  The slow clock is blossoms refilling (minutes on day 1, about 2 h by week 2).
+- **One tension with shape A:** your hook arrived at minute 3, but shape A's first pairing is day 5–7. I propose a
+  **first pollination in session 1:** your first friend flowers, the gardener's bee brings pollen from an old friend
+  of theirs, and you get your first "what will this be?" seed inside 15 minutes.
+- **Next slice changes:** do a **looks slice on the Meadow POC first** (it already has pairing and colour), then the
+  first-friend slice. Details in R2.6.
+- **Art cost is the big unknown.** Arthur needs to weigh in before you pick (R2.2).
+- **Brief:** colour-breeding depth and a currency were out of scope in Paige's brief. Your notes pull them in, so Paige
+  may want to update it.
+
+## R2.1 Goals and targets (before solutions)
+
+### What looks and breeding should feel like
+- **Minute 3: "I want to make *that*."** A goal the player invents from what they see, not one the game hands out.
+- **Every reveal: "ooh, look at you!"** Then a name, a face, a voice. The result is a friend, never a collectible card.
+- **Over a week: "I'm getting closer."** You can see you're walking toward blue, because each step is on screen.
+- **Over a month: "this family is mine."** Pip's great-great-grandchild has Pip's spots and hums Pip's tune.
+- **With neighbours: "come and see!"** Pride in showing, not in ranking.
+
+### Targets (all `[PLACEHOLDER]` until KC plays)
+| # | Target | How we check |
+|---|---|---|
+| L1 | **Readable:** after 3 reveals, a tester can say where a seedling's looks came from ("colour from Moss, spots from Pip") ≥ 4 of 5 | playtest question |
+| L2 | **No maths:** a player can plan a next step ("pair these two for blue") by looking at two friends, never a table or a wiki | playtest: watch them plan |
+| L3 | **Goals arrive by themselves:** ≥ 3 of 5 testers name a look they want within their first 3 reveals | playtest question |
+| L4 | **Depth:** a goal like "blue spotted pumpkin with curly leaves" takes **3–5 generations** from the starters; folk forms take **4–7** | Simon's model |
+| L5 | **Variety stays:** after 6 generations, a family still shows ≥ 4 different values on every dial (no drift to grey or sameness) | Simon's model |
+| L6 | **No ugly or invisible results:** pattern colour always shows against body colour | Arthur |
+| L7 | **Not a slot machine:** no rarity tiers, no "shiny" odds, nothing paid touches a result, and the seed's look shows before you commit to planting it | design review; monetization pass |
+| L8 | **Friends, not cards:** every planted seedling gets a name, a personality and lines; unplanted seeds wait without a face and never spoil | design review |
+| L9 | **Lineage at a glance:** any friend can show "Pip's g-g-grandchild" (nearest named ancestor the player cares about) | design review |
+
+### Non-goals (added to 1.7)
+- **No hidden genes.** Animal Crossing's flower hybrids needed community spreadsheets to decode hidden genes. That's
+  the player-maths trap we're avoiding. Everything a seedling can inherit is visible on a parent (or a visible echo,
+  see L1's optional echoes).
+- **No rarity.** No looks that are "rarer" by odds or tiers. Some looks take more generations; none take more luck.
+- **No copied creatures.** Folk forms come from real plant oddities, never from a show or game's creature.
+- **No culling.** A seedling with a face is never deleted, sold or "released". Unplanted seeds can be kept, gifted or
+  given to the gardener's seed library, because they have no face yet.
+
+## R2.2 Options: a looks and breeding system
+
+### L1: Five dials, take after a parent (recommended)
+- **Identity:** each friend's look is five visible dials; a seedling takes each dial from one parent, and matching
+  parents make something new.
+- **The dials** `[PLACEHOLDER: options and names last]`:
+  | Dial | Options | Art cost |
+  |---|---|---|
+  | **Colour** (body) | ~16 named hues on a wheel (sky blue, plum, butter...) | none: a tint |
+  | **Pattern** | ~12–14: plain, spots, stripes, speckles, rings, patches, swirls, freckles, stars, zigzag, marbled, blush | medium: one mask each, clipped to each body shape (cheap if procedural) |
+  | **Pattern colour** | the same ~16 hues, kept clear of the body colour (L6) | none: a tint |
+  | **Leaves** (the topper) | ~12: heart, curly, frond, droopy, spiky, twin, tassel, little flower, crown, ribbon, fan, sprout | medium: ~12 sprites, shared across kinds where possible |
+  | **Shape** | 4–6 per kind: pumpkin round, squat, tall, ribbed, warty, heart | **high:** faces and animations must fit each body |
+- **How genes pass on (the whole rule):**
+  1. **Each dial comes from one parent, whole.** "Colour from Moss, pattern from Pip." No blending, so no drift to grey
+     (today's built hue blend averages, which over generations converges; L5 is why I'd change it).
+  2. **Two the same make something new.** If both parents match on a dial, the seedling steps **one neighbour along it**
+     (sky blue parents make teal or blue-violet; two spotted parents make speckles or rings). This is how you *walk*
+     to blue: the steps are visible, there's no table, and you plan by looking at two friends.
+  - That's it. The seed's coat shows its colour and pattern when the pod opens; leaves and shape show at the sprout.
+- **Optional, test later: echoes.** A friend shows one faint "echo" of a grandparent's look (ghost stripes on a leaf). A
+  seedling can take the echo as a real dial. Depth without hidden genes. Skip unless L5 or L4 says we need it.
+- **Folk forms (named surprises):** 10–20 hand-made friends with their own art, triggered by a **recipe across the
+  family**: a kind, a dial or two, and a grandparent condition. Example: **pup gourd** = a pumpkin with droopy leaves
+  and a curly-vine grandparent. Each form sits in the family book as a silhouette with clues that fill in as your
+  family gets closer ("a pumpkin... droopy leaves... 2 of 3"). Deterministic: meet the recipe and the next pod has one.
+  Others: **swan gourd** (tall, white, a curled neck), **dragon snap** (a snapdragon friend whose flowers talk), **lantern**
+  (a pumpkin that glows at night). A few can also need a *mark* (the "songbird corn" needs a family of hummers), so
+  nature and nurture both matter in the deep end.
+- **Lineage and marks:** every friend's card says who they came from in one line ("Pip's g-g-grandchild"; Pip is the
+  player's first friend or whoever they pin). The family book is a tree with faces. Looks come from parents (nature);
+  marks come from mentors (nurture, E1). A sprout can have Moss's colour and Pip's tune: you can see both stories.
+- **What the player feels:** "I can get there", then "I got there!", then "oh, I didn't expect *you*."
+- **Phase and replay:** early: the first reveal is a delight. Mid: walking toward a goal. End: folk forms, long lines,
+  wishes (24) now have something concrete to aim at. Replay: every family walks a different road to blue.
+- **Pros:** readable (one rule plus one twist); deep (100,000+ looks per kind before folk forms); fits built pairing;
+  goals are the player's own, so there's no solved best look.
+- **Cons:** "take one parent's dial" can feel less magical than a true blend; the colour wheel walk could feel like
+  grinding if steps are slow; shape is the costly dial (could launch with 2 shapes per kind and grow).
+- **Size:** medium (rules small; art medium; folk forms grow over time).
+- **Resembles:** DragonVale and My Singing Monsters (recipe hybrids); Animal Crossing flowers (colour breeding).
+  Different: no hidden genes or odds tables; recipes need family depth, not two named parents; every result is a friend
+  with a voice and a lineage, and folk forms are grounded in real plants.
+
+### L2 (bold): Kinds are the dials, and chimeras are the deep end
+- **Identity:** the biggest variety comes from crossing *kinds*: each kind in a friend's family lends a body part.
+- **Breaks:** "a hybrid is a recolour of its parents". Here a hybrid's body is built from its ancestry.
+- **How it plays:** each kind owns one part: pumpkin the body, corn the tassel "hair", bean the tendril arms, radish the
+  root feet, sunflower the face ring, strawberry the runner tail. A cross-kind seedling takes its body from one parent's
+  kind and **one part** from the other's. Generations stack parts: by generation 5 a friend can carry parts from 4–5
+  kinds. **A chimera** is a friend with a part from every kind you've grown. Colour and pattern dials still apply on
+  top. Folk forms become special part combos (the pup gourd is pumpkin body + bean tendril tail + droopy leaf ears).
+- **What the player feels:** "what if I crossed *that* in?" Then wonder at a friend nobody else has.
+- **Phase and replay:** mid to end game, after a few kinds are found on wanders. Replay: which kinds you found first
+  shapes every family.
+- **Pros:** the most original look of the three; makes finding new kinds (errands, wanders) matter; KC's chimera,
+  literally; deep without any maths (you can see each part's kind).
+- **Cons:** **big art cost:** a modular part rig per kind, with faces and animations that survive any combination;
+  risk of ugly or creepy combos (Arthur's call on whether parts can stay cute); body-part language must stay gentle.
+- **Size:** big. A later layer on top of L1, not a replacement.
+- **Resembles:** Sonic Adventure's Chao Garden (creatures take parts from animals you give them); Spore. Different:
+  parts come from family, not items; they're real plant organs, not animal parts.
+
+### L3: Pods, not single seeds
+- **Identity:** a pairing makes a pod of 2–4 seeds, each showing its look, and you choose which to plant.
+- **Built on real biology:** each corn kernel can have a different father (glass gem corn); a pea pod holds several
+  peas.
+- **How it plays:** works with L1 or L2. The pod opens; seed coats show colour and pattern; you plant the one(s) you
+  want. The rest go to the seed tin forever (no spoiling), or to a neighbour, or to the gardener's seed library.
+- **What the player feels:** choice instead of luck: "*that* one."
+- **Pros:** more agency, fewer pairings for the same progress; natural seeds to gift neighbours (showing off); answers
+  population (only planted seeds get faces).
+- **Cons:** more pairs of eyes on results means more of a "pull" feeling; a seed tin can fill up (needs a kind answer);
+  adds a step.
+- **Size:** small on top of L1.
+- **Resembles:** plant-breeding sims (picking from a cross). Different: seeds are visible looks, not stats.
+
+### Is this the core loop or a layer?
+**Braided, with friendship as the heart.** Raising (activities, marks) is the early game; pairing (looks, lineage) is
+the heartbeat of the mid and end game; each feeds the other: every reveal is a new friend to raise, and every raised
+friend is a parent and a mentor. The danger is the reverse: if results are just looks with no face, it's a collection
+game, and fast free reveals start to feel like pulls. **The test in play:** if KC plants seedlings and never talks to
+them, looks have swallowed friendship, and we rebalance toward raising.
+
+**Compulsion check (honest):** "see what you get" on short timers has the shape of a variable reward. It's fine only
+because: results are readable from the parents (no odds to chase), there's no rarity, the look shows on the seed
+before you commit, every result is kept, the blossom refill (R2.3) sets a gentle daily ceiling, and nothing paid ever
+touches a result.
+
+**Serves the endgame:** wishes (24) get concrete targets (a look, a folk form); E1's lineage gets faces worth tracing;
+E3's seeds-to-newcomers carry a family's look out into the world.
+
+**Serves neighbours:** visitors see your Meadow; the family book has a "proudest" page you choose; seeds (L3) are
+gifts that carry your line ("from Juniper's Pip line"); a wish can be pinned publicly ("looking for spotted blue") and a
+neighbour can answer with a seed. All showing, never ranking.
+
+**Art cost (for Arthur):** colour and pattern colour are tints (free). Patterns are masks (medium, cheap if drawn
+procedurally). Leaves are ~12 shared sprites (medium). **Shapes are the expensive dial** (faces and bounces per body).
+Folk forms are bespoke (about one friend's worth of art each). L2's part rig is big. A cheap first pass: L1 with
+colour, pattern, pattern colour and leaves only, and one shape per kind.
+
+## R2.3 A spend currency, and "how rude, you left us!"
+
+### Checked against the non-goals
+- 1.7 says **no "they missed you" guilt; absence is neutral or warm**, and F6 says a friend after 3 days looks and talks
+  **no worse** than after 3 minutes.
+- KC's version ("a little mad at first but then warm up") fails both if "mad" is a state that lasts or needs work to
+  undo. Then absence costs something (a cold greeting you have to fix), and it gets worse for exactly the players we
+  want to welcome back: the sick, the busy, the ones who took a week off.
+- **But the comedy is good**, and personality is what we sell. A spicy corn who says "HOW RUDE" is funny if it's a
+  bit, not a grudge.
+
+### Huff versions
+- **H1: The huff that's a hug (recommended).** After ≥ 1 day away, *some* personalities do a one-line bit that turns
+  warm in the same moment: spicy: "HOW RUDE. Two whole days! ...I saved you this pebble." Bossy: "You're late. Sit.
+  Tell me everything." Shy hides, then pops up. Sunny just bounces. Rules: never more than one line; no state, no
+  meter, no "warming up" period; nothing withheld; never the same huff twice in a row; it doesn't get stronger with
+  longer absence (only the stories they saved get longer). Absence-neutral in state, warm in tone.
+- **H2: Mad for a bit, then warms up (KC's literal version).** A short sulk you tap through. **I'd push back:** it's
+  the Tamagotchi call-back in a softer coat, and it teaches "don't leave".
+- **H3: No huff at all.** Safest; loses a good joke.
+
+**F6 rewording (for Paige):** "After 3 days away nothing is lost, and the first minute back is at least as good as
+after 3 minutes. A personality may tease, but only if the same line ends warm."
+
+### Currency versions
+**What a spend currency is for here:** pacing (so reveals can stay short) and a choice. Is it needed at all? Not for
+raising: chat, treats and activities should stay free and unlimited. **For pairing, yes, something must set the
+pace**, or fast reveals mean 40 seedlings a day for an active player and 5 for a casual one.
+
+- **C1: Water spent on friends' care (KC's first thought).** **Pushback:** it rations affection. With 3 friends and
+  water for one, the choice is "who do I love today?", which is guilt. It's also a meter on friends by another name.
+- **C2: Blossoms for the next generation (recommended).** Blossoms `[PLACEHOLDER: name; could be water in the
+  clearing's flower]` open in the clearing over real time while you're away. Each pairing uses one. The clearing holds
+  a few; when it's full it just looks full and pretty, with no "wasted" counter. Come back after 2 days to a full
+  clearing: several reveals in a row. **Absence makes the return better**, which is the warmest answer to "how rude".
+  - **What it buys:** pairings only. Maybe later a big trip (a far wander), never a friend's care.
+  - **Visible state, no maths:** you see open blossoms; one pairing, one blossom.
+  - **Resembles:** OGame storage and every energy system (lives in mobile games). Different: it never gates care, it
+    fills toward a party rather than draining, and it can't be bought (see 💰 risk below).
+  - **Con:** a cap means a long absence "could have been more". Mild, and the same as any storage. Simon to size it.
+- **C3: No currency, ladder only.** Pairing speed alone sets the pace (Devin's ladder, held at 15 m). Simplest (KISS),
+  but the active/casual gap is wide and there's no welcome-back burst.
+
+**KISS note:** C2 is a small new rule, but it replaces the pairing ladder's job as the brake rather than adding one on
+top. For the POC, try C3 (Devin's ladder, already built) first, and add C2 only if KC feels the active-play flood or
+misses a welcome back.
+
+## R2.4 Pacing of "see what you get"
+
+**The principle: the reveal never waits long; the next pairing does.** Waiting an hour to *see* is unfun (KC's
+playtest); waiting an hour for the *next chance* is fine if you've just met someone new.
+
+**Staged reveal per pairing:**
+1. The pod opens: colour and pattern show on the seed coat at once.
+2. Plant it: it sprouts with a face, leaves and shape at **10 s**.
+3. Naming and first line follow (built).
+
+**Targets `[PLACEHOLDER]`:**
+| # | Target | Number |
+|---|---|---|
+| P1 | First "what will this be?" seed | **inside session 1, ≤ 15 min** (needs the first pollination, R2.5) |
+| P2 | Pairing to pod (the reveal ladder) | **10 s, 30 s, 1 m, 2 m, 5 m, then hold at 5 m** with blossoms (C2). Without blossoms (C3), Devin's POC ladder (10 s, 30 s, 1 m, 2 m, 5 m, 10 m, 15 m, hold at 15 m) is the right test |
+| P3 | Pod to full look | ≤ 10 s after planting |
+| P4 | Blossom refill (C2 only) | start with 3; one opens every 20 m on day 1, 1 h by day 3, ~2 h by week 2; holds 4 |
+| P5 | Reveals per day | day 1: 8–12 for an engaged player; week 1: 4–8; a once-a-day player never fewer than the clearing holds (4) |
+| P6 | Active/casual gap | an always-on player gets ≤ 3× a once-a-day player's reveals |
+| P7 | Planted friends | stay within Meadow room (F13); extra seeds wait in the tin |
+
+Simon should model P4–P6 across profiles before anything is tuned; Devin's ladder is right for the POC as is.
+
+## R2.5 The tension with shape A, and a fix
+Shape A puts the first pairing on day 5–7 (F11). KC was hooked at minute 3 by pairing. Two kinds of fun are on
+different clocks.
+
+**Proposed: the first pollination (session 1).** At its third growth step (~5 min), your first friend flowers. The
+gardener: "Old Bramble's been eyeing your flower." The gardener's bee brings pollen from one of the gardener's own
+friends (shape B's elders, used once). A pod opens: your first seed, with a look you didn't choose. You can plant it
+as your second friend (lineage from minute 15: "Pip's child"), or keep it in the tin and take a starter you didn't
+pick as before. Pairing your *own* friends still opens with the Meadow (day 2–3), so it stays something to grow into.
+
+**F11 becomes:** first seed with a surprise look in session 1; second friend by session 2; first graduation day 2–3;
+first pairing of your own friends day 3–5.
+
+## R2.6 The smallest next slice (updated)
+**Change of order:** the looks question is cheaper to answer than the first-friend question, because the Meadow POC
+already has pairing, colour and the clearing. Answer it first.
+
+**Slice 1: "Looks" on the Meadow POC (small to medium).** The question: *does L1 keep KC chasing a look across real
+days, and is it readable without maths?*
+1. Three dials to start: **colour** (16 named hues, replacing the built blend), **pattern** (6: plain, spots, stripes,
+   speckles, rings, patches), **pattern colour**. Leaves and shape later (art cost).
+2. The two rules: each dial from one parent; matching parents step one neighbour.
+3. The seed coat shows colour and pattern when the pod opens.
+4. The lineage line on each friend ("Pip's g-g-grandchild") and a bare family tree.
+5. **Two folk forms** reachable at generations 3–4 (one at dev speed in an afternoon), with clue silhouettes.
+6. Devin's reveal ladder (10 s to 15 m). No blossoms yet (C3); add C2 only if KC feels a flood or misses a welcome back.
+7. Optional: H1 huff lines for spicy and bossy friends.
+
+**Slice 2: "The first friend"** as in 3.2, plus the first pollination (R2.5).
+
+**What would tell us it's wrong:** KC can't say where a look came from (readability); the walk to blue feels like a
+grind; KC stops naming seedlings (looks swallowed friendship); or two folk forms feel like a checklist instead of a
+surprise.
+
+## R2.7 Recommendation (round 2)
+- **Looks: L1** (five dials, take after a parent, matching parents step), **folk forms** grounded in real plants,
+  **L3 pods** as a small later add if seeds pile up or picking feels better than luck, **L2 chimeras** as the deep
+  endgame layer once Arthur has costed a part rig.
+- **Huff: H1**, the huff that's a hug. Push back on lasting "mad".
+- **Currency: C2 blossoms** for pairing only, never for care. Try C3 (ladder only) in the POC first.
+- **Pacing:** reveal fast, refill slow. A first pollination in session 1.
+- **Next:** the looks slice on the POC, then the first-friend slice.
+
+**Pushback on the question itself:**
+1. **"Immensely large and deep" is good; "20 options per dial" is an art bill.** Variety from tints and masks is cheap;
+   variety from shapes isn't. Start at 3 dials and grow toward 5.
+2. **Generative and prescriptive pull against each other.** If folk forms are the "real" prizes, generative looks
+   become filler. Keep folk forms few (10–20) and the generative space the main joy.
+3. **Breeding depth and "see what you get" can turn into the compulsion we've banned.** The guards in R2.2 aren't
+   polish; they're what keeps it cozy.
+4. **The built hue blend should go.** Averaging colours drifts every family to the middle over generations (L5).
+
+💰 Parked (added to [monetization-ideas.md](../monetization-ideas.md)):
+- extra dial options (pattern or leaf packs, cosmetic, shown up front);
+- folk-form clue pages;
+- extra blossoms or a bigger clearing;
+- portrait frames for the "proudest" page.
+
 ## Discussion
-_(KC's pushback and replies go here.)_
+- **2026-12-10, KC (round 1 response, verbatim in [playtest-2026-12-10.md](../playtest-2026-12-10.md)):** shape A, E1,
+  a visible lineage; a currency like water and "how rude you left us"; shorter playtest times; weird colours, textures
+  and deep hybrids as a hook. **Desire:** answered in Round 2 above. Pushback on a lasting "mad" (H2) and on water spent
+  on friends' care (C1); both have kinder versions (H1, C2).
 
 ## Decision
 Pending.
