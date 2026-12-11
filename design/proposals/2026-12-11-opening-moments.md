@@ -119,4 +119,8 @@ pace, but only C adds to that minute.
 (KC's pushback and Desire's replies go here.)
 
 ## Decision
-Pending.
+**2026-12-11, KC** ([his words](../playtest-2026-12-10.md), "Answers to #108"): **1a → D252** (targets to play; KC
+leans 2–3 friends at 5 min once there's something else to do; draft transient early activities, like the early crops
+that came and went); **2a → D253** (open only where it reveals; the bloom on its own, then "Who should they visit?");
+**3a → D254** (no cap; option A's numbers); **4a → D255** (Introduce after A is felt). See
+[open-questions.md](../open-questions.md).

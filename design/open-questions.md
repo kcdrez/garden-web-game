@@ -48,11 +48,12 @@ Decided for you, override if you want
    - **a.** The row's summary line shows the next thing ready, as a countdown or a clock time ("next bee home at 14:20"), under both cores (D249)
    - **b.** Other options considered: a push notification (later, with web push)
 
-**Update (PM, 2026-12-11, at 8337677):** both cores are built (fa9ecb9, d42c212) and KC played them: too many, too
-fast; friends lost (#108). Next: Devin fixes #208 (Undo toast) + D251 (all-alike pods open straight); Desire takes
-#108 goals first; the real-day comparison (D240) waits on it.
+**Update (PM, 2026-12-11, at 2348c76):** #208 and D251 are built (c8258e7, 55cfb9b). KC answered #108 (D252–D255):
+targets to play (he leans 2–3 friends at 5 min), the open tap only where it reveals, the bloom on its own, no cap,
+Introduce after A. **Now:** Devin builds option A's numbers + the tap changes (D253); Desire drafts transient early
+activities (KC: crops gave flow because they came and went). The real-day comparison (D240) follows KC's feel of A.
 
-**Waiting on KC's feel from play:** the opening after #108; then one real day on each core (D240).
+**Waiting on KC's feel from play:** option A's opening; then one real day on each core (D240).
 
 ### Pick-up notes at 8f43cfd (history; superseded by the note above)
 
@@ -251,7 +252,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D251 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D255 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3326,6 +3327,22 @@ batch (Next session); pots stay instant until #37 is decided.
   click as there's no choice ... While drift off technically a choice, its not really for early game". Back to D221's
   rule: four alike → straight to the sprout. Drift stays on mixed pods (a real pick). Rejected for now: drift on every
   pod (D232; KC: not a real choice early). The open tap itself (D214) and the bloom tap (D225) go to Desire with #108.
+- **D252: the opening's goals and targets, provisionally (KC decision, 2026-12-11; #108 Q1).** KC: "1a. gotta play it
+  to know if its good or not though. tbh i feel like less, like 2-3 at minute 5, but we need other things to do so go
+  with a but draft ideas to expand mechanics. previously we had lots of crops early which was a good flow but crops
+  disappeared so you dont get overwhelmed. need to find something here." Desire's O1–O4 stand to play: 3–4 friends at
+  5 min, ~6 at 10, ≤ 1 seed waiting, ≤ 3 taps per friend `[PLACEHOLDER]`. KC leans fewer (2–3 at 5 min) once there's
+  something else to do. **KC's insight for Desire:** early crops gave flow because they were transient: they came and
+  went and never piled up. Desire drafts early activities with that shape. [proposal](proposals/2026-12-11-opening-moments.md) · [KC's words](playtest-2026-12-10.md), "Answers to #108".
+- **D253: the open tap stays only where it reveals; the bloom happens on its own (KC decision, 2026-12-11; #108 Q2).**
+  KC: "a". A pod opens on a tap only when it holds a choice or something unseen; the bloom comes by itself and becomes
+  the gardener's "Who should they visit?" (amends D214 and D225's bloom tap). Rejected: both automatic; both as they
+  are. [proposal](proposals/2026-12-11-opening-moments.md).
+- **D254: no cap on friends early; the pace comes from numbers (KC decision, 2026-12-11; #108 Q3, option A).** KC:
+  "a". Rejected: room for a few that grows at milestones (B). [proposal](proposals/2026-12-11-opening-moments.md).
+- **D255: Introduce comes after KC feels option A (KC decision, 2026-12-11; #108 Q4).** KC: "a, ties into answer on 1".
+  Something to do with a friend while you wait waits until A is played; with it, Desire drafts other early activities
+  in the crops' transient shape (D252). [proposal](proposals/2026-12-11-opening-moments.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4228,7 +4245,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 107. ~~**Pollination time by generation (P8; KC, 2026-12-11).**~~ → folded into the core comparison, see D240. KC's answer wasn't clear; the main session is asking.
     Simon's run (one-place run 0–2): P8-gen alone raises near-twins by 124–178%, and P8-max barely differs from today.
     Paige recommends keeping today's per-bee ladder.
-108. **The opening is dense with meaningful moments, not volume (KC, 2026-12-11, both cores).** KC: "After playing for
+108. ~~**The opening is dense with meaningful moments, not volume (KC, 2026-12-11, both cores).**~~ → decided provisionally, see D252–D255 (to play). KC: "After playing for
     3-5 minutes, I had 5+ in the meadow and 8+ in the nursery waiting to bud. I was just click managing everything, not
     caring about any of the plants. Plants as friends was lost completely. Too many too fast" and "Most of the clicks
     felt pointless". D245 fixed "too slow" and D250 overshot into volume. **Desire, goals first** (goals, targets,

@@ -41,12 +41,13 @@ below replaces the previous one; its items 1 and the "next small build" are buil
       `meadow-bloom-dev` (dev tools, port 4178), with **their own save and clock keys** (e.g. `garden.save.bloom`,
       `garden.clock.bloom`) so the two cores never share a save. `meadow` / `meadow-dev` become the slow core. npm
       scripts like `meadow:dev`. A build note for KC: both saves start fresh.
-2c. **Now, Devin, one small build: #208** (the Undo toast never covers a tappable control) **+ D251** (an all-alike pod
-   opens straight to its sprout; no drift card for it). Built: the cores (fa9ecb9, d42c212) and #207 (8337677).
-2d. **Desire, goals first: the opening as meaningful moments, not volume** ([#108](open-questions.md); KC: "Plants as
-   friends was lost completely. Too many too fast"). Goals to KC, then options; KC forks inside (an early friend cap,
-   removing the open or bloom taps). Opening numbers stay as built until then (no churn).
-3. **KC plays one real day at 1× on each core** (waits on 2d), the same day, two tabs (phone preview: two artifacts only if he plays
+2c. ~~**#208 + D251**~~ → built (c8258e7, 55cfb9b).
+2d. **Now, Devin: option A's opening numbers + the tap changes** ([D252–D254](open-questions.md),
+   [proposal](proposals/2026-12-11-opening-moments.md)): the open tap only where a pod reveals or holds a choice; the
+   bloom on its own, then the gardener's "Who should they visit?" (D253). Then KC plays it.
+2e. **Now, Desire: transient early activities** (D252, D255): ideas with the early crops' shape (they came and went,
+   never piled up), plus Introduce, for after KC feels A.
+3. **KC plays one real day at 1× on each core** (after KC feels A, 2d), the same day, two tabs (phone preview: two artifacts only if he plays
    on the phone). Paige merges his notes and brings D239 back for a final pick.
 4. ~~**Devin, small: the earned gift**~~ → built (469fcef). Was: ([D243](open-questions.md); the dev panel trim is
    built, bf33757): at the first pick, a bundle by each unpicked elder with its condition and one line each; the first
