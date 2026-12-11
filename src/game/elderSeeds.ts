@@ -1,27 +1,27 @@
-// The gardener's offers (the first-friend slice, Meadow builds only): an elder's own seed, set on their own (selfing,
-// the blend of their colour with itself). The first choice (F2, D204) offers every elder; you pick one and their seed is
-// your first friend. After that, each elder you didn't pick offers theirs on a later return (G1, D205; PM call 5), one at
-// a time, red → yellow → blue (field order), and an offer waits until it's taken. Selfing happens only here (PM call 11).
-// Pure rules: `now`, the B+ `pace`, the `rng` and the build's pairing rules come in as arguments.
+// The gardener's first choice (the first-friend slice, Meadow builds only): an elder's own seed, set on their own
+// (selfing, the blend of their colour with itself). The first choice (F2, D204) offers every elder; you pick one and their
+// seed is your first friend. The others' seeds are earned, not offered (D243, elderGifts.ts). Selfing happens only here
+// and in those gifts (PM call 11). Pure rules: `now`, the B+ `pace`, the `rng` and the build's pairing rules come in as
+// arguments.
 
 import type { BPlusPace } from './content';
 import type { Rng } from './colour';
+import type { Nudge } from './elderGifts';
 import { isElder } from './family';
 import { NO_PARTNER, pairBlock, placeSeed, type PairingRules } from './pairing';
 import { settle } from './settle';
 import type { GameState, Result } from './state';
 
-/** What the gardener has given and offers: the elders whose seed you've had, and the one offered now, if any. */
+/** What the gardener has given: the elders whose seed you've had (your pick, then the gifts earned), and the nudges said. */
 export interface Gardener {
   given: number[];
-  offer?: number;
+  nudge?: Nudge;
 }
 
-/** The elders whose own seed is on offer now: every elder at the first choice, then the one waiting, if any. */
+/** The elders whose own seed is on offer now: every elder at the first choice, else none. */
 export function offeredElders(s: GameState): number[] {
-  if (!s.gardener) return [];
-  if (s.gardener.given.length === 0) return (s.mothers ?? []).flatMap((m, i) => (isElder(m) ? [i] : []));
-  return s.gardener.offer === undefined ? [] : [s.gardener.offer];
+  if (!s.gardener || s.gardener.given.length > 0) return [];
+  return (s.mothers ?? []).flatMap((m, i) => (isElder(m) ? [i] : []));
 }
 
 /** Has the first choice been made (an elder's seed given)? True outside the first-friend start. */
@@ -43,13 +43,5 @@ export function takeElderSeed(
   const block = elderSeedBlock(s, elder, now, rules);
   if (block) return { ok: false, error: block };
   const placed = placeSeed(s, [elder, elder], now, pace, rng, rules);
-  return { ok: true, state: { ...placed, gardener: { given: [...s.gardener!.given, elder] } } };
-}
-
-/** On a return (G1): the next elder not given yet offers their seed, unless one is waiting or the first pick isn't made. */
-export function offerOnReturn(s: GameState): GameState {
-  const g = s.gardener;
-  if (!g || g.given.length === 0 || g.offer !== undefined) return s;
-  const next = (s.mothers ?? []).findIndex((m, i) => isElder(m) && !g.given.includes(i));
-  return next < 0 ? s : { ...s, gardener: { ...g, offer: next } };
+  return { ok: true, state: { ...placed, gardener: { ...s.gardener!, given: [...s.gardener!.given, elder] } } };
 }

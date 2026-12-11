@@ -10,6 +10,7 @@ import { makesText, pickTitle, WAKE_FIRST, wakeFirstText, withABeeText } from '.
 import { pairLookalike } from '../../game/lookalike';
 import { pairOutcomeText, podLineWithLookalike } from './podLabels';
 import { LOOKS_WORDS } from '../../mode';
+import { countsForGift } from '../firstFriend/labels';
 import { partnerOrder, type PartnerSpot } from './partnerOrder';
 
 type PartnerPickerProps = { s: GameState; index: number; now: number; onPick(partner: number): void; onCancel(): void; onBlocked: Actions['blockedTap'] };
@@ -25,7 +26,8 @@ export function PartnerPicker({ s, index, now, onPick, onCancel, onBlocked }: Pa
       <DetailsBox title={pickTitle(m.name)} role="pair-with">
         <div className="who-rests-grid partners">
           {partnerOrder(s, index, now).map((spot) => (
-            <PartnerFace key={spot.index} s={s} parent={m} partner={s.mothers![spot.index]} spot={spot} onPick={onPick} onBlocked={onBlocked} />
+            <PartnerFace key={spot.index} s={s} parent={m} partner={s.mothers![spot.index]} spot={spot} gift={countsForGift(s, index, spot.index)}
+              onPick={onPick} onBlocked={onBlocked} />
           ))}
         </div>
       </DetailsBox>
@@ -34,7 +36,9 @@ export function PartnerPicker({ s, index, now, onPick, onCancel, onBlocked }: Pa
   );
 }
 
-type PartnerFaceProps = { s: GameState; parent: Mother; partner: Mother; spot: PartnerSpot; onPick(partner: number): void; onBlocked: Actions['blockedTap'] };
+type PartnerFaceProps = {
+  s: GameState; parent: Mother; partner: Mother; spot: PartnerSpot; gift: string | null; onPick(partner: number): void; onBlocked: Actions['blockedTap'];
+};
 
 /** A busy or resting partner's tap: `with a bee, 40s` (D212) or `Wake Moss first` (D144's blocked tap); else null. */
 function partnerBlock(partner: Mother, spot: PartnerSpot): Blocked | null {
@@ -55,11 +59,12 @@ function partnerNote(s: GameState, parent: Mother, partner: Mother, spot: Partne
   return podLineWithLookalike(pod, pairLookalike(s, parent, partner));
 }
 
-/** One possible partner: their face, name and note; resting, 🌙 too; busy or resting, blocked. */
-const PartnerFace = ({ s, parent, partner, spot, onPick, onBlocked }: PartnerFaceProps) => (
+/** One possible partner: their face, name and note, and `Counts for Old Linden's gift` (D243); resting, 🌙 too; busy or resting, blocked. */
+const PartnerFace = ({ s, parent, partner, spot, gift, onPick, onBlocked }: PartnerFaceProps) => (
   <BlockedButton data-action="pair-with" data-mother={spot.index} data-busy={spot.busyMs !== null || undefined} blocked={partnerBlock(partner, spot)}
     onBlocked={onBlocked} onClick={() => onPick(spot.index)}>
     {!spot.awake && <StateMark state="resting" size="inline" />}
     <MotherFace m={partner} />{partner.name}<small>{partnerNote(s, parent, partner, spot)}</small>
+    {gift && <small data-role="counts-for-gift">{gift}</small>}
   </BlockedButton>
 );

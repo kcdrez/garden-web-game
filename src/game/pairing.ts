@@ -7,6 +7,7 @@
 
 import { PAIR_VERB, PAIRING, PLANTS, type BPlusPace, type PersonalityId, type PlantId } from './content';
 import type { Rng } from './colour';
+import { nudgeAfterPairing } from './elderGifts';
 import { bothElders, isElder } from './family';
 import { rollPod, type Seedling } from './hatch';
 import { podSeed, type PodSeed } from './pod';
@@ -112,7 +113,7 @@ export const withParents = (mothers: Mother[], parents: number[], change: (m: Mo
 /**
  * Pair `index` with `partner`: their seedling is rolled now, the first free nursery spot holds the seed for one gift's
  * (paced) time, or its ladder's next step when there is one, both their gifts pause from now, and it counts as a
- * pairing, for the spot and in all.
+ * pairing, for the spot and in all (the gardener may point at a waiting elder, D243).
  */
 export function startPairing(
   state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, rules: PairingRules = {},
@@ -122,7 +123,7 @@ export function startPairing(
   if (block) return { ok: false, error: block };
   const name = s.mothers![index].name;
   if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${name} can't be ${PAIR_VERB.done} with them now` };
-  return { ok: true, state: placeSeed(s, [index, partner], now, pace, rng, rules) };
+  return { ok: true, state: nudgeAfterPairing(placeSeed(s, [index, partner], now, pace, rng, rules)) };
 }
 
 /** The seed a pairing places: its pod, and on the build's spots pairing a spotted stowaway of the shown seed (D216). */

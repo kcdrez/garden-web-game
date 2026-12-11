@@ -12,8 +12,8 @@ import { ownSeedSubline, takeSeedText } from './labels';
 type ElderSeedButtonProps = { s: GameState; index: number; now: number; pace: BPlusPace; actions: Actions };
 
 /**
- * `🐝 Take Bramble's seed` · `Their own seed · 10s` in an elder's details while the gardener offers it (the first choice,
- * then G1's offers). Blocked, the subline says why (every nursery spot busy, a bee already at them).
+ * `🐝 Take Bramble's seed` · `Their own seed · 10s` in an elder's details while the gardener offers it (the first
+ * choice). Blocked, the subline says why (every nursery spot busy, a bee already at them).
  */
 export function ElderSeedButton({ s, index, now, pace, actions }: ElderSeedButtonProps) {
   if (!offeredElders(s).includes(index)) return null;

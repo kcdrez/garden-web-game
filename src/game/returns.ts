@@ -1,14 +1,13 @@
 // Coming back (the first-friend slice, Meadow builds only; PM call 5): an open game notes up to when the player was
 // there (`lastSeen`); opening it (or the tab coming back) ≥ FIRST_FRIEND.returnMs after that is a *return*. While open,
 // the note moves on only by the time the player was there, so a dev clock skip counts as time away (PM call 5). A
-// return brings the next elder's seed offer (G1, elderSeeds.ts), and after ≥ FIRST_FRIEND.huffMs a spicy friend's huff
-// (H1, D186 item 1): one line that ends warm, never the same one twice in a row, no state beyond the line shown.
+// return ≥ FIRST_FRIEND.huffMs after brings a spicy friend's huff (H1, D186 item 1; the elders' gifts are earned now,
+// not brought by a return, D243): one line that ends warm, never the same one twice in a row, no state beyond the line shown.
 // Nothing is ever lost by being away (F6).
 // Pure rules: `now` and the `rng` come in as arguments.
 
 import { FIRST_FRIEND } from './content';
 import type { Rng } from './colour';
-import { offerOnReturn } from './elderSeeds';
 import type { GameState } from './state';
 
 /** A huff on show: who says it (their index in the Meadow), which line, when, and whether the player closed it. */
@@ -35,11 +34,10 @@ function huffLine(last: number | undefined, rng: Rng): number {
   return lines[Math.floor(rng() * lines.length)];
 }
 
-/** The game after a return at `now`: the next offer, and a huff after a long enough time away. */
+/** The game after a return at `now`: a huff after a long enough time away. */
 function welcomeBack(s: GameState, now: number, rng: Rng): GameState {
-  const offered = offerOnReturn(s);
-  const who = now - s.lastSeen! >= FIRST_FRIEND.huffMs ? huffer(offered) : null;
-  return who === null ? offered : { ...offered, huff: { mother: who, line: huffLine(s.huff?.line, rng), at: now } };
+  const who = now - s.lastSeen! >= FIRST_FRIEND.huffMs ? huffer(s) : null;
+  return who === null ? s : { ...s, huff: { mother: who, line: huffLine(s.huff?.line, rng), at: now } };
 }
 
 /** The game opened (or its tab came back) at `now`: a return is welcomed; either way the player is here from now. */

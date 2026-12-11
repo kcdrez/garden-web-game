@@ -1,7 +1,7 @@
 // Calling the bee back (D213, batch A2-1): a cancelled pollination never happened. Any time before the seed is ready,
 // the seed is gone unseen, both partners are free at once, its bee's ladder rung and the total pairings count go back
-// one (a bee that has come stays, bees.ts), and an elder's own seed goes back to the gardener: a G1 seed waits
-// as the offer again, the first choice's seed returns to the choice. Pure rules: `now` comes in as an argument.
+// one (a bee that has come stays, bees.ts), and an elder's own seed goes back to the gardener: the first choice's seed
+// returns to the choice (the only elder's seed a bee carries now; D243's gifts arrive opened). Pure rules: `now` comes in as an argument.
 
 import type { Gardener } from './elderSeeds';
 import { changeMothers, type Mother } from './mothers';
@@ -17,11 +17,8 @@ function freed(m: Mother): Mother {
   return rest;
 }
 
-/** The gardener once `elder`'s own seed is called back: not given; the first choice again, or offered again. */
-function ungiven(g: Gardener, elder: number): Gardener {
-  const given = g.given.filter((i) => i !== elder);
-  return given.length === 0 ? { given } : { given, offer: g.offer ?? elder };
-}
+/** The gardener once `elder`'s own seed is called back: not given (the first choice again). */
+const ungiven = (g: Gardener, elder: number): Gardener => ({ ...g, given: g.given.filter((i) => i !== elder) });
 
 /** The game after the pairing of `parents` is called back, for the gardener: changed only for an elder's own seed. */
 function gardenerAfter(s: GameState, [a, b]: [number, number]): GameState {

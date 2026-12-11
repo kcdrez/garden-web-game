@@ -1,9 +1,10 @@
-// Words for the first-friend slice (Meadow builds): the gardener's note, the elders' offers, raising a friend and the
-// huff. Pure: state and names in, words out. The lines themselves live in content.ts (FIRST_FRIEND).
+// Words for the first-friend slice (Meadow builds): the gardener's note, the first choice, the elders' gift bundles,
+// raising a friend and the huff. Pure: state and names in, words out. The lines themselves live in content.ts (FIRST_FRIEND).
 // [PLACEHOLDER: words; names last]
 
 import { FIRST_FRIEND, PLANTS, type PatternId, type PersonalityId, type PlantId } from '../../game/content';
-import { firstPickMade, offeredElders } from '../../game/elderSeeds';
+import { giftCountedFor, nudgedElder, waitingElders } from '../../game/elderGifts';
+import { firstPickMade } from '../../game/elderSeeds';
 import { familyMembers, hasCrossed, yourRooted } from '../../game/family';
 import { nextPattern } from '../../game/patterns';
 import { sharedPattern } from '../pairing/sharedPattern';
@@ -28,15 +29,16 @@ function meetingPattern(s: GameState): PatternId | null {
 }
 
 /**
- * What the gardener says at the top of the Meadow now, or null: the spots line while that seed waits, an elder's offer,
- * the first choice, a pattern two friends share (B2-1), or your first friend's first pollination (until the first cross).
+ * What the gardener says at the top of the Meadow now, or null: the spots line while that seed waits, the first choice,
+ * the nudge toward a waiting elder (D243), a pattern two friends share (B2-1), or your first friend's first pollination
+ * (until the first cross).
  */
 export function gardenerLine(s: GameState): string | null {
   const { gardener } = FIRST_FRIEND;
   if (spotsWaiting(s)) return gardener.spots;
   if (!firstPickMade(s)) return gardener.pick;
-  const offer = offeredElders(s)[0];
-  if (offer !== undefined) return gardener.offer.replace('{elder}', s.mothers![offer].name);
+  const nudged = nudgedElder(s);
+  if (nudged !== null) return gardener.nudge.replace('{elder}', s.mothers![nudged].name);
   const meeting = meetingPattern(s);
   if (meeting) return gardener.patternsMeet.replaceAll('{pattern}', meeting);
   const first = yourRooted(s)[0];
@@ -51,6 +53,32 @@ export const huffText = (line: number): string => FIRST_FRIEND.huff[line];
 
 /** An elder's line when tapped: their "pick me" while their seed is on offer. */
 export const pickMeText = (personality: PersonalityId): string => FIRST_FRIEND.pickMe[personality];
+
+/** A waiting elder's line by their bundle (D243). */
+export const promiseText = (personality: PersonalityId): string => FIRST_FRIEND.promise[personality];
+
+/** A waiting elder's bundle (D243): `🎁 Old Linden's seed`, and its condition, `When a child of Old Linden blooms`. */
+export const bundleTitle = (elder: string): string => `🎁 ${elder}’s seed`;
+export const bundleCondition = (elder: string): string => `When a child of ${elder} blooms`;
+
+/** The bundle by elder `index` in the field, read out too: its condition while their gift waits, else null. */
+export const bundleBy = (s: GameState, index: number): string | null =>
+  (waitingElders(s).includes(index) ? bundleCondition(s.mothers![index].name) : null);
+
+/**
+ * The bundle's mark on the elder's spot, short enough for one line on a phone (the full condition is read out, and shown
+ * in their details). [PLACEHOLDER: words and look, Arthur, D215]
+ */
+export const BUNDLE_MARK = '🎁 Raise a child';
+
+/** The picker's line on a pairing whose child's bloom earns a gift (D243): `Counts for Old Linden's gift`. */
+export const countsForGiftText = (elder: string): string => `Counts for ${elder}’s gift`;
+
+/** The picker's gift line for a pairing of `a` and `b`, or null when it earns none. */
+export function countsForGift(s: GameState, a: number, b: number): string | null {
+  const elder = giftCountedFor(s, a, b);
+  return elder === null ? null : countsForGiftText(s.mothers![elder].name);
+}
 
 /** The mark under an elder's name in the Meadow (they're the gardener's, PM call 8's "a mark"). */
 export const ELDER_MARK = 'The gardener’s';

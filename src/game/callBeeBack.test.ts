@@ -53,12 +53,4 @@ describe('calling the bee back from an elder\'s own seed', () => {
     expect(back.gardener).toEqual({ given: [] });
     expect(offeredElders(back)).toEqual(offeredElders(start));
   });
-
-  it('a G1 seed goes back to waiting as that elder\'s offer', () => {
-    const offered = { ...start, gardener: { given: [0], offer: 2 } };
-    const taken = ok(takeElderSeed(offered, 2, T0, pace, seq(0.5), rules));
-    expect(taken.gardener).toEqual({ given: [0, 2] });
-    const back = ok(callBeeBack(taken, 0, T0 + 1));
-    expect(back.gardener).toEqual({ given: [0], offer: 2 });
-  });
 });

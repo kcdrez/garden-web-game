@@ -4,8 +4,8 @@ import { quoted, saysText } from '../voice/labels';
 import { GARDENER, gardenerLine } from './labels';
 
 /**
- * The master gardener's word at the top of the Meadow (the first-friend slice): the first choice, an elder's offer, the
- * first pollination, the spots line. It stays while it's true, so it can't be missed; it reads once when it changes.
+ * The master gardener's word at the top of the Meadow (the first-friend slice): the first choice, the nudge toward a
+ * waiting elder (D243), the first pollination, the spots line. It stays while it's true, so it can't be missed; it reads once when it changes.
  */
 export function GardenerNote({ s }: { s: GameState }) {
   const line = gardenerLine(s);

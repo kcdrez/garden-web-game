@@ -1,6 +1,8 @@
 // Save upgrades: an older save shape in, today's GameState out (or null to start fresh). Pure.
 
-import { POT, TUTORIAL, type PlantId, type ResearchId } from './content';
+import { FIRST_FRIEND, POT, TUTORIAL, type PlantId, type ResearchId } from './content';
+import { earnGift } from './elderGifts';
+import type { Gardener } from './elderSeeds';
 import type { HiveState } from './hive';
 import { growTime, type Plot } from './growth';
 import type { Seedling } from './hatch';
@@ -8,6 +10,7 @@ import type { NurserySpot } from './nursery';
 import type { PlotHatch } from './seedlings';
 import type { Clearing } from './pairing';
 import { patternTrait, twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
+import { seededRng, seedFrom } from './seededRng';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
@@ -17,7 +20,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV28 = Omit<GameState, 'version'> & { version: 28 };
+type SaveV29 = Omit<GameState, 'version' | 'gardener'> & { version: 29; gardener?: Gardener & { offer?: number } };
+type SaveV28 = Omit<SaveV29, 'version'> & { version: 28 };
 type SaveV27 = Omit<SaveV28, 'version'> & { version: 27 };
 type SaveV26 = Omit<SaveV27, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
 type SaveV25 = Omit<SaveV26, 'version'> & { version: 25 };
@@ -164,15 +168,34 @@ function rowFrom(old: SaveV28): NurserySpot[] {
  * and friends move into the cradle row keeping their times (a due Leaves tap counts as done: the leaves now come on
  * their own), and the tray's seedlings wait there to plant; their beds empty.
  */
-function fromV28(old: SaveV28): GameState {
+function fromV28(old: SaveV28): SaveV29 {
   if (!old.gardener) return { ...old, version: 29, nursery: old.nursery.filter((n) => n.clearing) };
   const plots = old.plots.map((p) => (p?.hatch ? null : p));
   return { ...old, version: 29, nursery: rowFrom(old), plots, seedlings: [] };
 }
 
+/**
+ * v29 → v30 (D243: the elders' gifts are earned, not offered on a return): a waiting offer is kept as an earned gift, its
+ * seed wrapped at the end of the row (rolled from a seed of the save, so a reload gives the same one).
+ */
+function fromV29(old: SaveV29): GameState {
+  const { gardener, ...rest } = old;
+  const s: GameState = { ...rest, version: 30, ...(gardener ? { gardener: { given: gardener.given } } : {}) };
+  if (gardener?.offer === undefined) return s;
+  const at = old.lastSeen ?? old.startedAt ?? 0;
+  return earnGift(s, gardener.offer, at, seededRng(seedFrom(at, gardener.offer)), FIRST_FRIEND.voices);
+}
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 29) return raw as GameState;
+  if (raw.version === 30) return raw as GameState;
+  const v29 = toV29(raw);
+  return v29 && fromV29(v29);
+}
+
+/** A v29 save from a parsed one, or null when it's too old. */
+function toV29(raw: { version?: number }): SaveV29 | null {
+  if (raw.version === 29) return raw as SaveV29;
   if (raw.version === 28) return fromV28(raw as SaveV28);
   if (raw.version === 27) return fromV28(fromV27(raw as SaveV27));
   if (raw.version === 26) return fromV28(fromV27(fromV26(raw as SaveV26)));

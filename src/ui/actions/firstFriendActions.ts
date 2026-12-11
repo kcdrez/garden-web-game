@@ -6,7 +6,7 @@ import { pairingMessage } from '../pairing/labels';
 import { atMother } from '../toastPlacement';
 import type { ActionContext, FirstFriendActions } from './types';
 
-/** The first-friend slice (Meadow builds): the gardener's offers and the huff. */
+/** The first-friend slice (Meadow builds): the gardener's first choice and the huff. */
 export function firstFriendActions({ game, pace, apply, mark, patchUi }: ActionContext): FirstFriendActions {
   const nameOf = (index: number) => game.mothers?.[index]?.name ?? '';
   return {

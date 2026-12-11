@@ -4,9 +4,10 @@
 // waits for your tap, and they step into the Meadow and can pair. Pure rules: `now`, the B+ `pace` and the `rng` come
 // in as arguments.
 
-import { FIRST_FRIEND, type BPlusPace } from './content';
+import { FIRST_FRIEND, type BPlusPace, type PersonalityId } from './content';
 import type { Rng } from './colour';
 import { hasSprouted, plantedIn } from './cradle';
+import { giftsOnBloom } from './elderGifts';
 import { yourRooted } from './family';
 import type { Friend } from './friends';
 import { newGift } from './gifts';
@@ -72,13 +73,16 @@ const rootingOf = (seedling: Seedling, { name, personality, since }: Friend): Ro
 
 /**
  * The bloom tap (D225): once their flower is due, the friend in place `spot` steps into the Meadow (their gift on the
- * way carries over) and the place closes.
+ * way carries over) and the place closes. A parent elder whose gift waits gives it now (D243; `voices` roll its seed).
  */
-export function bloom(state: GameState, spot: number, now: number, pace: BPlusPace): Result {
+export function bloom(
+  state: GameState, spot: number, now: number, pace: BPlusPace, rng: Rng = Math.random, voices?: readonly PersonalityId[],
+): Result {
   const s = settle(state, now);
   const cell = plantedIn(s, spot);
   const friend = cell?.friend;
   if (!cell || !friend?.raise || raiseStage(friend.raise, now).kind !== 'flowerDue') return { ok: false, error: 'Not in flower yet' };
   const mother = newMother(rootingOf(cell.seedling, friend), friend.gift, now, pace);
-  return { ok: true, state: changeMothers(closeSpot(s, spot), now, [...(s.mothers ?? []), mother]) };
+  const rooted = changeMothers(closeSpot(s, spot), now, [...(s.mothers ?? []), mother]);
+  return { ok: true, state: giftsOnBloom(rooted, cell.seedling.parents, now, rng, voices) };
 }

@@ -16,7 +16,7 @@ import { StateMark } from './StateMark';
 import { motherChipLabel, spotLabel } from './labels';
 import { shownState, spotWord, stateWord } from './stateWords';
 import { SHOWS } from '../../mode';
-import { ELDER_MARK } from '../firstFriend/labels';
+import { BUNDLE_MARK, bundleBy, ELDER_MARK } from '../firstFriend/labels';
 
 /** Her spot's classes: the shown state (D148), being pollinated (test 2), a ripe gift (ring on the mound), selected. */
 const spotClass = (state: MotherState, pollinating: boolean, ripe: boolean, selected: boolean) =>
@@ -31,16 +31,21 @@ function SpotChipView({ gift, label, paused, pairing }: SpotChip) {
 }
 
 /** What the spot reads aloud: the bee at work while it runs (KC), else name, state and gift (each only if this build shows it). */
-function spotSays(name: string, state: MotherState, { gift, label, paused, pairing }: SpotChip): string {
+function chipSays(name: string, state: MotherState, { gift, label, paused, pairing }: SpotChip): string {
   const chip = SHOWS.gifts ? giftChipText(gift, label, paused) : undefined;
   const awake = SHOWS.rest ? spotWord(state) : undefined;
   if (!pairing) return spotLabel(name, awake, chip);
   return pollinatingSpotLabel(awake, pairing, gift.kind === 'ripe' ? chip : undefined);
 }
 
+/** The spot read aloud: its chip's words, then a waiting elder's bundle (D243). */
+const spotSays = (name: string, state: MotherState, chip: SpotChip, bundle: string | null): string =>
+  [chipSays(name, state, chip), bundle].filter(Boolean).join(', ');
+
 /**
  * One rooted plant in the Meadow field (D81): no card, the whole spot is the button. Art on a soil
- * mound (with a sleep mark), name pill, state word and gift chip. One tap: their details beside them.
+ * mound (with a sleep mark), name pill, state word, a waiting elder's bundle (D243) and gift chip. One tap: their
+ * details beside them.
  */
 export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProps & { index: number; state: MotherState }) {
   const m = s.mothers![index];
@@ -48,14 +53,16 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   const open = isSelected(ui, 'mother', index);
   // Their gift waits while they rest or a bee pollinates them (test 2: both skip a gift).
   const chip: SpotChip = { gift, label: motherChipLabel(gift), paused: state !== 'drinking' || !!m.pairing, pairing: pairingView(s, index, now) };
+  const bundle = bundleBy(s, index);
   const spot = (
     <button className={spotClass(state, !!m.pairing, SHOWS.gifts && gift.kind === 'ripe', open)}
       data-action="mother" data-role="mother" data-mother={index} data-state={state} data-stop={clearingStop(s, index) ?? undefined}
-      aria-label={spotSays(m.name, state, chip)}>
+      aria-label={spotSays(m.name, state, chip, bundle)}>
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
       {SHOWS.rest && <span className="spot-word">{stateWord(state)}</span>}
       {m.elder && <span className="spot-word" data-role="elder-mark">{ELDER_MARK}</span>}
+      {bundle && <span className="spot-word" data-role="gift-bundle-mark">{BUNDLE_MARK}</span>}
       <SpotChipView {...chip} />
     </button>
   );

@@ -140,9 +140,9 @@ export interface CradleActions {
   bloom(spot: number): void;
 }
 
-/** The first-friend slice (Meadow builds): the gardener's offers and the huff. */
+/** The first-friend slice (Meadow builds): the gardener's first choice and the huff. */
 export interface FirstFriendActions {
-  /** Take this elder's own seed (their index in the Meadow), with Undo: the first choice, or a later offer. */
+  /** Take this elder's own seed (their index in the Meadow), with Undo: the first choice. */
   takeElderSeed(elder: number): void;
   /** Close the huff (H1). */
   closeHuff(): void;

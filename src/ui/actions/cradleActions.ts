@@ -2,7 +2,7 @@ import { letDrift, plantedIn, plantInRow } from '../../game/cradle';
 import { spotAt } from '../../game/nursery';
 import { bloom, nameInRow } from '../../game/raising';
 import { hearNewestRoots } from '../../game/voice';
-import { CHILD_GROW_MS } from '../../mode';
+import { CHILD_GROW_MS, NURSERY } from '../../mode';
 import { bloomedText, DRIFT_MESSAGE, plantedMessage } from '../cradle/labels';
 import { parentNames } from '../pairing/labels';
 import { AT_BOTTOM, atCell, atMother } from '../toastPlacement';
@@ -27,14 +27,15 @@ export function cradleActions({ game, pace, apply, mark, patchUi }: ActionContex
     nameSprout: (spot, name) => {
       if (apply((g, t) => nameInRow(g, spot, t, pace, name), stayMessage(name), atCell(spot))) keepOpen(spot);
     },
-    // The place closes and they're in the Meadow: their roots line in the voice toast, heard there.
+    // The place closes and they're in the Meadow: their roots line in the voice toast, heard there. A parent elder's gift
+    // waiting arrives wrapped at the end of the row (D243).
     bloom: (spot) => {
       const cell = plantedIn(game, spot);
       const friend = cell?.friend;
       if (!cell || !friend) return;
       const arrived = game.mothers?.length ?? 0;
       const message = rootsMessage(friend.name, friend.personality, cell.seedling.plant, bloomedText(friend.name));
-      if (!apply((g, t) => bloom(g, spot, t, pace), message, atMother(arrived))) return;
+      if (!apply((g, t) => bloom(g, spot, t, pace, Math.random, NURSERY.voices), message, atMother(arrived))) return;
       mark(hearNewestRoots);
       patchUi({ selected: null });
     },

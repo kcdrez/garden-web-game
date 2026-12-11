@@ -21,9 +21,10 @@ import { pairingView } from '../pairing/pairingView';
 import { useWakeChoice } from './useWakeChoice';
 import { personalityNote } from '../friends/labels';
 import { SHOWS } from '../../mode';
-import { offeredElders } from '../../game/elderSeeds';
 import { ElderLine } from '../firstFriend/ElderLine';
+import { elderMoment } from '../firstFriend/elderMoment';
 import { ElderSeedButton } from '../firstFriend/ElderSeedButton';
+import { GiftBundle } from '../firstFriend/GiftBundle';
 
 type MotherDetailsProps = { s: GameState; now: number; pace: BPlusPace; actions: Actions; index: number };
 
@@ -34,7 +35,8 @@ export function MotherDetails(props: MotherDetailsProps) {
 }
 
 /**
- * Their voice (D50) first (an elder's "pick me" while the gardener offers their seed), then their body. Waking with every cup taken asks "Who rests instead?" in its place;
+ * Their voice (D50) first (an elder's "pick me" while the gardener offers their seed, or their promise and bundle while
+ * their gift waits, D243), then their body. Waking with every cup taken asks "Who rests instead?" in its place;
  * 🐝 Pollinate asks who with, there (test 2, D111).
  */
 function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps & { m: Mother }) {
@@ -43,6 +45,7 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
   const fresh = useFreshLine(voice, m.heard, (at) => actions.hearMother(index, at));
   const waking = useWakeChoice(s, now, actions, index);
   const pairing = usePairPick(actions, index);
+  const moment = elderMoment(s, index);
   const body = () => {
     if (waking.choosing) return <WhoRests s={s} states={states} waking={index} now={now} onPick={waking.pick} onCancel={waking.cancel} />;
     if (pairing.picking) {
@@ -51,13 +54,14 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
     return (
       <>
         <ElderSeedButton s={s} index={index} now={now} pace={pace} actions={actions} />
+        {moment === 'waiting' && <GiftBundle m={m} />}
         <MotherBody s={s} m={m} index={index} state={states[index]} now={now} pace={pace} actions={actions} canWake={canWake(s, index, now)}
           onWake={waking.wake} pairing={pairingView(s, index, now)} onPair={pairing.open} />
       </>
     );
   };
   const line = m.elder
-    ? <ElderLine m={m} offered={offeredElders(s).includes(index)} />
+    ? <ElderLine m={m} moment={moment} />
     : <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />;
   return (
     <>

@@ -20,7 +20,7 @@ import type { Huff } from './returns';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 29;
+  version: 30;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -71,7 +71,7 @@ export interface GameState {
   seedlings: Seedling[];
   /** Pairings started so far, by every bee (more bees come by it, see bees.ts). Missing means none. */
   pairings?: number;
-  /** The first-friend slice (Meadow builds only): the gardener's offers of the elders' own seeds. Missing: not that start. */
+  /** The first-friend slice (Meadow builds only): the elders' own seeds given (the pick, the gifts earned). Missing: not that start. */
   gardener?: Gardener;
   /** The first-friend slice: when the open game was last seen (a return is measured from it, see returns.ts). */
   lastSeen?: number;
@@ -89,7 +89,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 29,
+    version: 30,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

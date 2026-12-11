@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { colourName } from './colourNames';
 import { FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
-import { elderSeedBlock, offeredElders, offerOnReturn, takeElderSeed } from './elderSeeds';
+import { elderSeedBlock, offeredElders, takeElderSeed } from './elderSeeds';
 import { familyMembers, hasCrossed, type Member } from './family';
 import { rollPersonality } from './hatch';
 import { nearestStarter } from './lineage';
@@ -78,7 +78,7 @@ describe('the first choice (F2, D204)', () => {
     }
   });
 
-  it('only one pick: then no elder offers until a return', () => {
+  it('only one pick: then no elder offers their seed (the others are earned, D243)', () => {
     expect(offeredElders(picked)).toEqual([]);
     expect(elderSeedBlock(picked, 1, T0, RULES)).toBe('Not on offer');
   });
@@ -140,7 +140,7 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
   it('a friend named while another is still growing counts them as raised', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const s = { ...named, mothers: [...named.mothers!, ...[1, 2, 3].map(() => ({ ...start.mothers![0], elder: undefined }))] };
-    const second = ok(takeElderSeed({ ...s, gardener: { given: [2], offer: 0 } }, 0, planted.at, pace, seq(0.5), RULES));
+    const second = ok(takeElderSeed({ ...s, gardener: { given: [] } }, 0, planted.at, pace, seq(0.5), RULES));
     const next = plantFrom(second, 1, planted.at);
     const cell = plantedIn(ok(nameInRow(next.s, 1, next.at, pace, 'Wren')), 1)!;
     expect(cell.friend!.raise!.flowerAt - cell.plantedAt).toBe(5 * 60_000); // 3 rooted + Fern: the 5th step
@@ -271,15 +271,13 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
   });
 });
 
-describe('returns: G1\'s offers and H1\'s huff', () => {
+describe('returns and H1\'s huff', () => {
   const picked = ok(takeElderSeed(start, 1, T0, pace, seq(0.5), RULES)); // picked yellow
 
   it('a return is the first open ≥ 4 h after the game was last seen; a shorter gap is no return', () => {
     expect(isReturn(picked, T0 + 4 * HOUR - 1)).toBe(false);
-    const soon = openGame(picked, T0 + 3 * HOUR);
-    expect(offeredElders(soon)).toEqual([]);
-    expect(soon.lastSeen).toBe(T0 + 3 * HOUR);
-    expect(offeredElders(openGame(picked, T0 + 4 * HOUR))).toEqual([0]);
+    expect(isReturn(picked, T0 + 4 * HOUR)).toBe(true);
+    expect(openGame(picked, T0 + 3 * HOUR).lastSeen).toBe(T0 + 3 * HOUR);
   });
 
   it('while open, last-seen moves on by the time the player was there (once a minute); a dev skip is time away', () => {
@@ -287,27 +285,12 @@ describe('returns: G1\'s offers and H1\'s huff', () => {
     expect(stayInGame(picked, T0 + 60_000, 60_000).lastSeen).toBe(T0 + 60_000);
     let s = picked;
     for (let h = 1; h <= 3; h++) s = stayInGame(s, T0 + h * HOUR, 0); // three 1 h skips: away, not there
-    expect(offeredElders(s)).toEqual([]);
-    expect(offeredElders(stayInGame(s, T0 + 4 * HOUR, 0))).toEqual([0]); // the 4th makes a return
+    expect(s.lastSeen).toBe(T0);
+    expect(stayInGame(s, T0 + 4 * HOUR, 0).lastSeen).toBe(T0 + 4 * HOUR); // the 4th makes a return
   });
 
-  it('one offer per return, red → yellow → blue skipping your pick; it waits across returns until taken', () => {
-    const back = openGame(picked, T0 + 5 * HOUR);
-    expect(offeredElders(back)).toEqual([0]);
-    const again = openGame(back, T0 + 10 * HOUR);
-    expect(offeredElders(again)).toEqual([0]); // still red, still one
-    const takenAt = T0 + 10 * HOUR;
-    const taken = plantAll(ok(takeElderSeed(plantAll(again, takenAt), 0, takenAt, pace, seq(0.5), RULES)), takenAt + HOUR);
-    expect(offeredElders(taken)).toEqual([]);
-    const third = openGame(taken, takenAt + 5 * HOUR);
-    expect(offeredElders(third)).toEqual([2]);
-    const last = openGame(ok(takeElderSeed(third, 2, takenAt + 5 * HOUR, pace, seq(0.5), RULES)), takenAt + 10 * HOUR);
-    expect(offeredElders(last)).toEqual([]);
-    expect(last.gardener!.given).toEqual([1, 0, 2]);
-  });
-
-  it('no offer before the first pick', () => {
-    expect(offerOnReturn(start)).toBe(start);
+  it('a return brings no elder\'s seed: the gifts are earned (D243)', () => {
+    expect(openGame(picked, T0 + 5 * HOUR).gardener).toEqual(picked.gardener);
   });
 
   it('after a day away a spicy one huffs once, never the same line twice in a row; a few hours brings no huff', () => {
@@ -319,26 +302,14 @@ describe('returns: G1\'s offers and H1\'s huff', () => {
     expect(next.huff!.line).toBe(1);
   });
 
-  it('after three days away everything is as it was, the offer waiting (F6)', () => {
+  it('after three days away everything is as it was (F6)', () => {
     const away = openGame(picked, T0 + 72 * HOUR, seq(0.5));
     expect(away.mothers!.map((m) => m.colour)).toEqual(picked.mothers!.map((m) => m.colour));
     expect(away.nursery).toEqual(picked.nursery);
-    expect(offeredElders(away)).toEqual([0]);
   });
 
   it('the normal game has no returns', () => {
     const normal = { ...picked, gardener: undefined };
     expect(openGame(normal, T0 + 72 * HOUR)).toBe(normal);
-  });
-});
-
-describe('an elder with a bee gives no seed until it leaves (D212)', () => {
-  it('a G1 offer waits while the elder is a partner in a pairing', () => {
-    const picked = plantAll(settle(ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES)), T0 + HOUR), T0 + HOUR);
-    const thimble = { ...picked.mothers![0], elder: undefined, name: 'Thimble' };
-    const friend = { ...picked, mothers: [...picked.mothers!, thimble], gardener: { given: [0], offer: 1 } };
-    expect(elderSeedBlock(friend, 1, T0 + HOUR, RULES)).toBeNull();
-    const busy = ok(startPairing(friend, 3, 1, T0 + HOUR, pace, seq(0.5), RULES));
-    expect(elderSeedBlock(busy, 1, T0 + HOUR + 1, RULES)).not.toBeNull();
   });
 });
