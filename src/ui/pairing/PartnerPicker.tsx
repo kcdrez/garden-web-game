@@ -7,7 +7,8 @@ import { DetailsBox } from '../details/DetailsBox';
 import { MotherFace } from '../mothers/MotherFace';
 import { StateMark } from '../mothers/StateMark';
 import { makesText, pickTitle, WAKE_FIRST, wakeFirstText, withABeeText } from './labels';
-import { pairOutcomeText } from './podLabels';
+import { pairLookalike } from '../../game/lookalike';
+import { pairOutcomeText, podLineWithLookalike } from './podLabels';
 import { LOOKS_WORDS } from '../../mode';
 import { partnerOrder, type PartnerSpot } from './partnerOrder';
 
@@ -24,7 +25,7 @@ export function PartnerPicker({ s, index, now, onPick, onCancel, onBlocked }: Pa
       <DetailsBox title={pickTitle(m.name)} role="pair-with">
         <div className="who-rests-grid partners">
           {partnerOrder(s, index, now).map((spot) => (
-            <PartnerFace key={spot.index} parent={m} partner={s.mothers![spot.index]} spot={spot} onPick={onPick} onBlocked={onBlocked} />
+            <PartnerFace key={spot.index} s={s} parent={m} partner={s.mothers![spot.index]} spot={spot} onPick={onPick} onBlocked={onBlocked} />
           ))}
         </div>
       </DetailsBox>
@@ -33,7 +34,7 @@ export function PartnerPicker({ s, index, now, onPick, onCancel, onBlocked }: Pa
   );
 }
 
-type PartnerFaceProps = { parent: Mother; partner: Mother; spot: PartnerSpot; onPick(partner: number): void; onBlocked: Actions['blockedTap'] };
+type PartnerFaceProps = { s: GameState; parent: Mother; partner: Mother; spot: PartnerSpot; onPick(partner: number): void; onBlocked: Actions['blockedTap'] };
 
 /** A busy or resting partner's tap: `with a bee, 40s` (D212) or `Wake Moss first` (D144's blocked tap); else null. */
 function partnerBlock(partner: Mother, spot: PartnerSpot): Blocked | null {
@@ -43,20 +44,22 @@ function partnerBlock(partner: Mother, spot: PartnerSpot): Blocked | null {
 
 /**
  * The line under a partner's name: `with a bee, 40s`, `Wake first`, the pod's four seeds in the Looks slice's builds
- * (D221: `Spotted · Carries spots · Carries spots · Plain`), or `Makes a hybrid` (or their own kind).
+ * (D221: `Spotted · Carries spots · Carries spots · Plain`; D231: `Plain, looks like Thimble`), or `Makes a hybrid`
+ * (or their own kind).
  */
-function partnerNote(parent: Mother, partner: Mother, spot: PartnerSpot): string {
+function partnerNote(s: GameState, parent: Mother, partner: Mother, spot: PartnerSpot): string {
   if (spot.busyMs !== null) return withABeeText(spot.busyMs);
   if (!spot.awake) return WAKE_FIRST;
   const pod = LOOKS_WORDS ? pairOutcomeText(parent, partner) : null;
-  return pod ?? makesText(seedlingKind(parent.plant, partner.plant));
+  if (!pod) return makesText(seedlingKind(parent.plant, partner.plant));
+  return podLineWithLookalike(pod, pairLookalike(s, parent, partner));
 }
 
 /** One possible partner: their face, name and note; resting, 🌙 too; busy or resting, blocked. */
-const PartnerFace = ({ parent, partner, spot, onPick, onBlocked }: PartnerFaceProps) => (
+const PartnerFace = ({ s, parent, partner, spot, onPick, onBlocked }: PartnerFaceProps) => (
   <BlockedButton data-action="pair-with" data-mother={spot.index} data-busy={spot.busyMs !== null || undefined} blocked={partnerBlock(partner, spot)}
     onBlocked={onBlocked} onClick={() => onPick(spot.index)}>
     {!spot.awake && <StateMark state="resting" size="inline" />}
-    <MotherFace m={partner} />{partner.name}<small>{partnerNote(parent, partner, spot)}</small>
+    <MotherFace m={partner} />{partner.name}<small>{partnerNote(s, parent, partner, spot)}</small>
   </BlockedButton>
 );

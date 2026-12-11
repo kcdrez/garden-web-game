@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { spotAt } from './nursery';
-import { MEADOW_START, PLAY_PACE, TUTORIAL } from './content';
+import { FRIENDS, MEADOW_START, PLAY_PACE, TUTORIAL } from './content';
 import { offeredElders } from './elderSeeds';
 import { friendsUnlocked } from './friends';
 import { motherGiftStatus } from './mothers';
@@ -17,10 +17,16 @@ const s = meadowStart(T0, PLAY_PACE, seq(0.3, 0.7));
 
 describe('the Meadow start (the first-friend slice, D208)', () => {
   it('three of the gardener\'s elders: corn in red, yellow and blue, all plain, three voices, all awake', () => {
-    expect(s.mothers!.map((m) => `${m.name} ${m.plant} ${m.personality}`)).toEqual(['Bramble corn spicy', 'Biscuit corn eager', 'Moss corn generous']);
+    expect(s.mothers!.map((m) => `${m.name} ${m.plant} ${m.personality}`)).toEqual(['Old Rowan corn spicy', 'Old Linden corn eager', 'Old Yew corn generous']);
     expect(s.mothers!.map((m) => m.colour!.hue)).toEqual([2, 55, 225]);
     expect(s.mothers!.every((m) => m.elder && m.pattern?.kind === 'plain' && !m.parents)).toBe(true);
     expect(motherStatesAt(s, T0)).toEqual(['drinking', 'drinking', 'drinking']);
+  });
+
+  it('the elders\' names (D237) stand apart: no tree names or titles in the stock list', () => {
+    const trees = ['Rowan', 'Linden', 'Yew', 'Juniper', 'Maple', 'Oak', 'Willow', 'Birch', 'Ash', 'Elm', 'Pine', 'Cedar', 'Hazel', 'Alder'];
+    const elderWords = MEADOW_START.friends.flatMap((f) => f.name.split(' '));
+    expect(FRIENDS.names.filter((n) => [...trees, ...elderWords].includes(n))).toEqual([]);
   });
 
   it('elders never pair with each other, so none offers 🐝 Pollinate yet; the nursery is empty', () => {

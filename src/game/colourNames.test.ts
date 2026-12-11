@@ -16,7 +16,7 @@ describe('colour names (Arthur\'s spec §1)', () => {
     expect(at(23)).toBe('Persimmon');
   });
 
-  it('today\'s starters: Bramble Poppy, Biscuit Butter, Moss Cornflower, Pip\'s 330° Raspberry', () => {
+  it('today\'s starters: Old Rowan Poppy, Old Linden Butter, Old Yew Cornflower, Pip\'s 330° Raspberry', () => {
     expect([at(2), at(55), at(225), at(330)]).toEqual(['Poppy', 'Butter', 'Cornflower', 'Raspberry']);
   });
 });

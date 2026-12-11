@@ -13,6 +13,13 @@ export const SOMETHING_NEW = 'something new';
 /** On the pod's open card: the pick, and the light line for the rest (D223 item 3). */
 export const PICK_ONE = 'Tap the one to raise. The others drift off on the wind.';
 
+/** A seed that looks like a friend you have (D231): `Looks like Thimble`. [PLACEHOLDER: words] */
+export const looksLikeText = (name: string): string => `Looks like ${name}`;
+
+/** The picker's pod line with whom all four would look like (D231): `Plain, looks like Thimble`. [PLACEHOLDER: words] */
+export const podLineWithLookalike = (line: string, name: string | null): string =>
+  (name ? `${line}, looks like ${name}` : line);
+
 /** A word as it starts a line. */
 const capital = (words: string): string => words[0].toUpperCase() + words.slice(1);
 

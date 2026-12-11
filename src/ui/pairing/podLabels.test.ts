@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Pattern, PatternCopies } from '../../game/patterns';
 import { mother } from '../../game/testing';
-import { pairOutcomeText, podLineText, seedWords } from './podLabels';
+import { looksLikeText, pairOutcomeText, podLineText, podLineWithLookalike, seedWords } from './podLabels';
 
 const PLUM = { hue: 296, saturation: 55, brightness: 45 };
 const PLAIN: Pattern = { kind: 'plain' };
@@ -40,5 +40,13 @@ describe('a pod seed\'s words on the open card', () => {
     expect(seedWords([SPOTS, SPOTS])).toBe('Spotted');
     expect(seedWords([SPOTS, PLAIN])).toBe('Carries spots');
     expect(seedWords([PLAIN, PLAIN])).toBe('Plain');
+  });
+});
+
+describe('repeats are marked, never refused (D231)', () => {
+  it('a seed and a picker line name the friend', () => {
+    expect(looksLikeText('Thimble')).toBe('Looks like Thimble');
+    expect(podLineWithLookalike('Plain', 'Thimble')).toBe('Plain, looks like Thimble');
+    expect(podLineWithLookalike('Plain', null)).toBe('Plain');
   });
 });

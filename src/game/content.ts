@@ -809,11 +809,11 @@ export const FRIENDS = {
   } as Partial<Record<PlantId, { grownMs: number; readyMs: number }>>,
   /**
    * Suggested names (the player names each friend; one of these is prefilled). Object, food and
-   * nature words, none that reads as a girl's or boy's name (KC, neutral language).
-   * [PLACEHOLDER: list, names last]
+   * nature words, none that reads as a girl's or boy's name (KC, neutral language). No tree names or titles, ever: those
+   * are the elders' (D237), so the elders always stand out. [PLACEHOLDER: list, names last]
    */
   names: [
-    'Pip', 'Juniper', 'Acorn', 'Bramble', 'Pickle', 'Sprout', 'Moss', 'Teacup', 'Bean', 'Maple',
+    'Pip', 'Acorn', 'Bramble', 'Pickle', 'Sprout', 'Moss', 'Teacup', 'Bean',
     'Thimble', 'Fern', 'Biscuit', 'Wren', 'Dot', 'Nutmeg', 'Puddle', 'Pebble', 'Peanut', 'Button',
   ],
 };
@@ -887,13 +887,13 @@ export const MEADOW_START = {
   /**
    * The gardener's elders a fresh save starts with (the first-friend slice, D208): one kind in three primaries, all plain,
    * all in flower, three voices. `colour`: set outright; `end`: their colour at that end of their kind's range (−1 the
-   * low hue end, +1 the high one); neither: rolled. [PLACEHOLDER: kind (corn); names from FRIENDS.names; voices: red
-   * spicy, yellow eager, blue generous; the hues are the Looks slice's red, yellow and blue (KC, 2026-12-10: "rby")]
+   * low hue end, +1 the high one); neither: rolled. Names: Old Rowan, Old Linden, Old Yew (KC, D237; tree names and
+   * titles stay out of FRIENDS.names). [PLACEHOLDER: kind (corn); voices: red spicy, yellow eager, blue generous; the hues are the Looks slice's red, yellow and blue (KC, 2026-12-10: "rby")]
    */
   friends: [
-    { name: 'Bramble', plant: 'corn', personality: 'spicy', colour: { hue: 2, saturation: 75, brightness: 80 }, pattern: { kind: 'plain' } },
-    { name: 'Biscuit', plant: 'corn', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 }, pattern: { kind: 'plain' } },
-    { name: 'Moss', plant: 'corn', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 }, pattern: { kind: 'plain' } },
+    { name: 'Old Rowan', plant: 'corn', personality: 'spicy', colour: { hue: 2, saturation: 75, brightness: 80 }, pattern: { kind: 'plain' } },
+    { name: 'Old Linden', plant: 'corn', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 }, pattern: { kind: 'plain' } },
+    { name: 'Old Yew', plant: 'corn', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 }, pattern: { kind: 'plain' } },
   ] as {
     name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1; colour?: { hue: number; saturation: number; brightness: number };
     pattern: { kind: PatternId; colour?: { hue: number; saturation: number; brightness: number } };
