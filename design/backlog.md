@@ -15,13 +15,18 @@ proposal (c0c8ec2) are in. D225–D228 decided. Items 1–3 below are done; the 
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
 1. **Devin: one place** ([D225](open-questions.md), [brief](briefs/2026-12-11-one-place.md)): the cradle row, the
-   leaves on their own, no tab bar, plus the raise ladder (D227) and "let them all drift" (D228). In build. Small to
-   medium; stop and tell Paige if it grows.
-   - **In parallel: Simon's run 0** (D226) models D225 in `tools/`, then run 1 (A-flat vs A-early).
+   leaves on their own, no tab bar, plus the raise ladder (D227), "let them all drift" (D228), **bees only when
+   usable (D229)** and **#206** (the pick plants the stowaway too). In build. Small to medium; stop and tell Paige if
+   it grows.
+   - **Next small build after it:** three formal elder names (P2; Desire drafts) and a trimmed dev panel in the Meadow
+     builds (P6).
+   - **Desire, small, now:** the G1 seed as a foreshadowed present (P7).
+   - **In parallel: Simon's run 0** (D226, with D229) models D225 in `tools/`, then run 1 (A-flat vs A-early, plus
+     pollination time by generation as a variant, P8).
 2. **KC answers batch C's goals** ([draft](proposals/2026-12-11-batch-c-goals.md), 866f801): his rhythm answer (Q1) sets A-rhythm and the pairing
    ladder's top (D226, D227).
 3. **New plant kinds as breeding stock** (D217 amendment): Desire scopes unlock routes after the timing pass; KC picks.
-4. **Desire, after KC's goals:** batch C options (#97 with K21), #101, #102 (near-twins: run 0's numbers feed it), #103.
+4. **Desire, after KC's goals:** batch C options (#97 with K21), #101, #102 (near-twins and P5's redundant combos: run 0's numbers feed it), #103.
 - **Later, with the UI/UX pass (D215):** the drawn 2×2 grid, carrier marks on bodies, the pod (or ear) art, pollinate
   mode (option 2).
 - Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9;
@@ -357,6 +362,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **#205** the bees' flight pauses when a Meadow menu opens (KC P3, low): with the UI/UX pass (D215).
 - **Full UI/UX pass, phone and desktop** (KC, [D215](open-questions.md)): "when mechanics feel solid and stable". Holds Arthur's polish list (spot-check 2026-12-11: corn readability, card padding, desktop captions), #202 and the #196 sweep's layout parts, the Meadow's size (K9) and the pollinate-mode UI.
 - **Meadow / garden visual redesign** (KC K9, 2026-12-11): the Meadow is where the fun is but is drawn smaller than the garden; "once design has become more stable". Pollinate-mode UI (K13) waits for it.
 - **Brainstorm, not a decision: G3, "a colour that remembers"** (KC, 2026-12-11: "I like G3 as later. Players can

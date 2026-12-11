@@ -2,7 +2,39 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 9061f91)
+## ▶ Pick up here (2026-12-11, PM, at 2396f0a)
+
+**Correction (PM, 2026-12-11, at 2396f0a):** the two-copy model and the pod are built (7867e07); D225–D229 decided;
+KC played the pod build (P1–P9, [quick check](playtests/2026-12-11-first-friend-quick-check.md)). Devin is building one
+place (D225) in a worktree; Simon runs run 0 (D226) in parallel.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin: one place** (D225 + D227 raise ladder + D228 let them all drift + **D229 bees only when usable** +
+   **#206 the pick plants the stowaway too**); [brief](briefs/2026-12-11-one-place.md).
+2. **Simon:** run 0 (with D229), then run 1 (A-flat vs A-early; generation-based pairing time as a variant, P8).
+3. **Desire, small:** three formal elder names (P2); the G1 seed as a foreshadowed present (P7).
+4. **Devin, small (after 1):** the elder names; trim the Meadow builds' dev panel (P6).
+5. **KC answers batch C's goals** (below); then Desire's options for #97, #101, #102 (with P5), #103.
+6. **Desire:** new plant kinds' unlock routes and second-kind rules (D217 amendment, #94), after the timing pass.
+
+**KC's open questions, each with Paige's recommendation** (current copy for the main session):
+1. **Rhythm (batch C Q1, #97):** after the first session, "a few real decisions, then leave and look forward to coming
+   back", or stay active? **Recommend:** the leave-and-return rhythm (the brainstorm's OGame-style timers, no
+   punishment), with the first hour dense and watchable (D227). It also sets the raise ladder's top and the pairing
+   ladder's top.
+2. **Personality's job (batch C Q2, #97, K17, K21):** a trait you breed for, or who they are? **Recommend:** who they
+   are first (voice, story), plus one small visible, inherited effect per personality so planners care too; options
+   from Desire after you confirm the goal. Real fork: personality as a full bred trait (more min-max, more design).
+3. **Can a friend ever leave (batch C Q3, #101, #102, P5):** **Recommend:** only by your choice, as a happy send-off
+   (never taken, never sold), and only after we see whether D228 (let a pod drift) and an "already in your Meadow" mark
+   are enough. Real fork: no one ever leaves, and space is solved by grouping.
+4. **Pollination time by generation (P8):** **Recommend:** wait for Simon's variant; by itself it makes
+   first-generation pairings cheap forever and adds near-twins, so likely combined with the per-bee ladder.
+5. **New plant kinds' unlock routes (D217 amendment):** later, after the timing pass; Desire brings options.
+
+**Waiting on KC's feel from play:** real timers; one place once built. Alpha #65–#71 parked.
+
+### Pick-up notes at 9061f91 (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 9061f91):** bees are built (B4-1, 9061f91); KC picked the pod and plain hides
 patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of the note below are done or in build.
@@ -16,7 +48,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D228 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D229 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -2930,6 +2962,15 @@ batch (Next session); pots stay instant until #37 is decided.
   a friend away. It is a choice-shaped brake on crowding and doesn't pre-decide #102 (no friend leaves). Built with
   D225. Also recorded: **the pod's "something new" fires on what all four seeds wear**, not their copies (as built in
   7867e07; Desire confirms it's D223 item 1's intent: a visible-state rule). [proposal](proposals/2026-12-11-timing-flow.md) · [Simon](sim/2026-12-11-timing-flow.md).
+- **D229: a bee comes only when you can use them (PM decision, KC can override, 2026-12-11; KC's pod-build note
+  P1).** KC: "I have multiple slots in the nursery but early game only one plant can be pollinated. Feels weird. New
+  nursery slots should only open when I can actually use a second one". Every pairing needs at least one friend of
+  yours (never elder × elder) and a friend is in one pairing at a time (D212), so bees beyond your bloomed friends can
+  never fly. **Bees = the fewer of B4-1's schedule (2, a 3rd after the 3rd pairing, a 4th after the 10th) and your
+  bloomed friends.** You start with one; the second arrives when your second friend blooms (if the schedule allows),
+  with the bee's arrival pop. Changes B4-1's start from 2 bees to 1 (#100: KC asked for it). Built in the D225 build;
+  Simon's run 0 models it. Rejected: keep 2 at the start (the unusable slot KC felt); a fixed later schedule (still
+  ignores whether you can use it).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

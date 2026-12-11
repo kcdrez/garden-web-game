@@ -128,3 +128,31 @@ Punnett square is exactly that. The goal under it is right: a puzzle you control
 options on that goal: control without arithmetic, the outcome shown before the bee flies (as B1-2's picker does), and
 a hidden-trait twist only if it stays visible (e.g. "carries spots"). Dominant/recessive belongs in there as an option,
 scored against "no math", not adopted as Punnett squares.
+
+## KC's pod-build play (7867e07), triaged
+KC's words: [playtest log](../playtest-2026-12-10.md), "Pod build play". PM calls, KC can override; D215 applies.
+
+| # | KC's note (short) | Call | Why |
+|---|---|---|---|
+| P1 | Several nursery slots early, but only one plant can pollinate | **Now, into the D225 build** (D229) | Early on your one friend is the only one who can pair (never elder × elder), so a second bee is a promise the game can't keep |
+| P2 | Elder names: formal, lasting, unlike the stock names | **Next small build**, Desire drafts three names | "Names last" is fine; KC asked, it's three constants, and the elders are the gardener's (the guide's) |
+| P3 | Bug: opening a menu in the Meadow pauses the bees' flight | **Stretch** (UI/UX pass), #205 | Low; an animation, no action blocked (D215) |
+| P4 | "Take the seedling" takes only the plain one; expected both | **Now, into the D225 build**, #206 | D225's brief already says the stowaway takes the next place in the row: the pick plants both |
+| P5 | Redundant combos (10 plain reds): a currency, or disallow? | **Design → Desire, with #102** (KC fork via batch C Q3) | Paige's view below |
+| P6 | Many dev tools are irrelevant | **Next session**, Devin, small | Dev-only; trim the Meadow builds' panel to skip, speed, reset and the Meadow presets |
+| P7 | The 4-hour G1 seed is underwhelming and unannounced | **Design → Desire** (small) | Paige's view below; goes with #101 (elders) |
+| P8 | Pollination time by generation, not by count | **Design → Desire + Simon** (a variant in run 1–2); KC fork on rhythm | Paige's view below |
+| P9 | Stowaway works for now | **No action** | Good enough (KC) |
+
+**Paige's views for Desire:**
+- **P5 (redundant combos):** no currency (D211/D217: no currency until a successor earns one) and no hard "no" in
+  the picker (a refusal is a punishment for curiosity). Instead, visible state: the pod line or the seed shows
+  "already in your Meadow" so the player chooses knowingly, and D228's "let them all drift" is the brake. Whether a
+  friend can ever leave stays batch C Q3 / #102.
+- **P7 (G1 seed):** make it a foreshadowed present, not a refresh notice: when you pick your first elder, the others
+  say they'll have something for you "next time you visit" (visible: a little bundle by each unpicked elder with "come
+  back later"); on return it waits wrapped like a pod (D214) and opens in front of you. No push, no nagging.
+- **P8 (by generation):** it is garden-native and gives depth a cost, but by itself it keeps first-generation pairings
+  (with the elders) fast forever, so breadth and near-twins get *cheaper* (#102). If tried, pair it with the per-bee
+  ladder rather than replacing it. Simon adds it as a variant; D227 (the raise ladder) is unaffected. The pace is KC's
+  rhythm call (batch C Q1).
