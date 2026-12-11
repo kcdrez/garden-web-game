@@ -11,6 +11,7 @@ import { LineageLines } from '../friends/LineageLines';
 import { LookLine } from '../friends/LookLine';
 import { CarriesLine } from '../friends/CarriesLine';
 import { PartnerPicker } from '../pairing/PartnerPicker';
+import { visitTitle } from '../pairing/labels';
 import { usePairPick } from '../pairing/usePairPick';
 import { useFreshLine } from '../voice/useFreshLine';
 import { VoiceLine } from '../voice/VoiceLine';
@@ -26,7 +27,7 @@ import { elderMoment } from '../firstFriend/elderMoment';
 import { ElderSeedButton } from '../firstFriend/ElderSeedButton';
 import { GiftBundle } from '../firstFriend/GiftBundle';
 
-type MotherDetailsProps = { s: GameState; now: number; pace: BPlusPace; actions: Actions; index: number };
+type MotherDetailsProps = { s: GameState; now: number; pace: BPlusPace; actions: Actions; index: number; prompted?: boolean };
 
 /** A rooted plant's details (popover beside their tile), if there's one at this index. */
 export function MotherDetails(props: MotherDetailsProps) {
@@ -37,19 +38,22 @@ export function MotherDetails(props: MotherDetailsProps) {
 /**
  * Their voice (D50) first (an elder's "pick me" while the gardener offers their seed, or their promise and bundle while
  * their gift waits, D243), then their body. Waking with every cup taken asks "Who rests instead?" in its place;
- * 🐝 Pollinate asks who with, there (test 2, D111).
+ * 🐝 Pollinate asks who with, there (test 2, D111); a friend who just bloomed opens on it (#108).
  */
-function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps & { m: Mother }) {
+function RootedDetails({ s, now, pace, actions, index, m, prompted }: MotherDetailsProps & { m: Mother }) {
   const states = motherStatesAt(s, now);
   const voice = motherVoice(m, states[index]);
   const fresh = useFreshLine(voice, m.heard, (at) => actions.hearMother(index, at));
   const waking = useWakeChoice(s, now, actions, index);
-  const pairing = usePairPick(actions, index);
+  const pairing = usePairPick(actions, index, prompted);
   const moment = elderMoment(s, index);
   const body = () => {
     if (waking.choosing) return <WhoRests s={s} states={states} waking={index} now={now} onPick={waking.pick} onCancel={waking.cancel} />;
     if (pairing.picking) {
-      return <PartnerPicker s={s} index={index} now={now} onPick={pairing.pick} onCancel={pairing.cancel} onBlocked={actions.blockedTap} />;
+      const title = prompted ? visitTitle(m.name) : undefined;
+      return (
+        <PartnerPicker s={s} index={index} now={now} title={title} onPick={pairing.pick} onCancel={pairing.cancel} onBlocked={actions.blockedTap} />
+      );
     }
     return (
       <>

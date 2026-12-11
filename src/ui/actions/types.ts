@@ -128,7 +128,7 @@ export interface PairingActions {
   selectSeedling(index: number): void;
 }
 
-/** The cradle row (D225, Meadow builds): planting a pod's seed in its place, letting it drift, naming, the bloom. */
+/** The cradle row (D225, Meadow builds): planting a pod's seed in its place, letting it drift, naming (#108: blooms come alone). */
 export interface CradleActions {
   /** Plant seed `pick` of the pod in place `spot` (the one shown without a pick), with Undo; its card stays open. */
   plantSeed(spot: number, pick?: number): void;
@@ -136,8 +136,6 @@ export interface CradleActions {
   letDrift(spot: number): void;
   /** Name the sprout in place `spot` (S2): they become a friend being raised. */
   nameSprout(spot: number, name: string): void;
-  /** The bloom tap: the friend in place `spot` steps into the Meadow (D225), with Undo. */
-  bloom(spot: number): void;
 }
 
 /** The first-friend slice (Meadow builds): the gardener's first choice and the huff. */

@@ -1,21 +1,12 @@
-import { raiseStage, type Raise } from '../../game/raising';
+import type { Raise } from '../../game/raising';
 import { IconText } from '../common/IconText';
-import { raiseView } from './labels';
+import { flowerWaitText } from './labels';
 
-type RaiseStepProps = { raise: Raise; now: number; onBloom(): void };
-
-/**
- * A friend being raised in the cradle row (R2, D225), on their card: the wait for their next step, or the bloom tap once
- * it's due (🌸 Bloom: they join the Meadow).
- */
-export function RaiseStep({ raise, now, onBloom }: RaiseStepProps) {
-  const view = raiseView(raiseStage(raise, now));
-  if ('wait' in view) {
-    return <div className="details-box" data-role="next-stage"><div className="details-row"><span><IconText text={view.wait} /></span></div></div>;
-  }
+/** A friend being raised in the cradle row (R2, D225), on their card: the wait for their flower (then they bloom, #108). */
+export function RaiseStep({ raise, now }: { raise: Raise; now: number }) {
   return (
-    <button className="primary friend wide" data-action="bloom" onClick={onBloom}>
-      <span><IconText text={view.label} /></span><small>{view.sub}</small>
-    </button>
+    <div className="details-box" data-role="next-stage">
+      <div className="details-row"><span><IconText text={flowerWaitText(raise.flowerAt - now)} /></span></div>
+    </div>
   );
 }

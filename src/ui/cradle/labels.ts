@@ -15,8 +15,6 @@ export function cellPill(cell: CellView): string {
       return '🎀 Ready';
     case 'name':
       return '✏️ Name';
-    case 'bloom':
-      return '🌸 Bloom';
     default:
       return `⏱ ${formatDuration(cellTimerMs(cell)!)}`;
   }
@@ -41,15 +39,13 @@ export function cellLabel(cell: CellView): string {
       return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
     case 'growing':
       return `${cell.name}, sprout, flower in ${formatDuration(cell.flowerInMs)}`;
-    case 'bloom':
-      return `${cell.name}, ready to bloom`;
   }
 }
 
-/** `2 ready`, `1 to name`, `1 to bloom` for the places that wait for the player, in that order. */
+/** `2 ready`, `1 to name` for the places that wait for the player, in that order. */
 function waitingParts(cells: CellView[]): string[] {
   const count = (kind: CellView['kind']) => cells.filter((c) => c.kind === kind).length;
-  const parts: [number, string][] = [[count('pod'), 'ready'], [count('name'), 'to name'], [count('bloom'), 'to bloom']];
+  const parts: [number, string][] = [[count('pod'), 'ready'], [count('name'), 'to name']];
   return parts.filter(([n]) => n > 0).map(([n, words]) => `${n} ${words}`);
 }
 
@@ -102,7 +98,6 @@ export const DRIFT_SUB = 'Off on the wind, to grow somewhere else';
 /** A planted seed's card: `Sprouts in 8s`. */
 export const sproutsInText = (ms: number): string => `Sprouts in ${formatDuration(ms)}`;
 
-/** The toasts: a seed planted in its place, a pod let drift, a bloom (in their voice, with Undo). */
+/** The toasts: a seed planted in its place, a pod let drift. */
 export const plantedMessage = (names: [string, string]): string => `🌱 ${bothNames(...names)}'s seedling is planted`;
 export const DRIFT_MESSAGE = '🍃 They drifted off on the wind';
-export const bloomedText = (name: string): string => `🌸 ${name} is in flower`;

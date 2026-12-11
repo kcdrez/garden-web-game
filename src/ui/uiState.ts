@@ -43,6 +43,8 @@ export interface UiState {
   signOn: boolean;
   /** The sale toast has said which levels open keeping (j1): once a session, so it's not saved. */
   keepHintSaid: boolean;
+  /** A friend who just bloomed (#108): their details open on "Who should they visit?" until anything else is opened. */
+  prompted: number | null;
 }
 
 /** The UI on opening the game, at the remembered place, with the Almanac book that opens on arrival. */
@@ -58,14 +60,23 @@ export const startingUi = (place: Place, book: ChapterId | null = null): UiState
   placing: null,
   signOn: false,
   keepHintSaid: false,
+  prompted: null,
 });
 
 /** A patch that picks a packet or changes the tab turns the sign off (phase-3 words §8), unless it sets the sign itself. */
 const picksSomething = (p: Partial<UiState>): boolean => 'selectedSeed' in p || 'picked' in p || 'kind' in p;
 
-/** The UI after a patch: the sign goes off when something else is picked. */
-export const patched = (u: UiState, p: Partial<UiState>): UiState =>
-  ({ ...u, ...p, signOn: 'signOn' in p ? !!p.signOn : u.signOn && !picksSomething(p) });
+/**
+ * The UI after a patch: the sign goes off when something else is picked, and a bloom's prompt goes once the details
+ * change (it asks once).
+ */
+export const patched = (u: UiState, p: Partial<UiState>): UiState => ({
+  ...u, ...p, signOn: 'signOn' in p ? !!p.signOn : u.signOn && !picksSomething(p),
+  prompted: 'prompted' in p ? p.prompted! : 'selected' in p ? null : u.prompted,
+});
+
+/** A friend just bloomed (#108): their details open, asking who they should visit. */
+export const bloomPrompt = (index: number): Partial<UiState> => ({ selected: { at: 'mother', index }, prompted: index });
 
 /**
  * Going to a place: a requirement link's glow is dropped, so it plays once per tap (KC #34). Below 1200px a new

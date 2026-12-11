@@ -2,9 +2,11 @@
 // right in its place (no beds, no tray), and a present's stowaway (D216) is planted with it in the next place (#206).
 // The seed sprouts there, is named, and is raised until it blooms into the Meadow (raising.ts). A pod can raise none:
 // a mixed pod's seeds drift off whole (D228), offered on its card before planting; once planted, a seed is raised (D232).
-// The elders' own seeds and an all-alike pod open straight to their sprout, with no drift (D232, D251). Places keep arrival order (nursery.ts).
+// The elders' own seeds open on their own (#108), and an all-alike pod straight to its sprout on its tap, with no drift
+// (D232, D251). Places keep arrival order (nursery.ts).
 // Pure rules: `now` comes in as an argument.
 
+import { MEADOW_START } from './content';
 import { isElder } from './family';
 import type { Friend } from './friends';
 import type { Seedling } from './hatch';
@@ -63,6 +65,25 @@ export function plantInRow(state: GameState, spot: number, now: number, growCapM
 
 /** Is this an elder's own seed (the first friend, the gardener's gifts)? It opens straight to its sprout (D232). */
 export const isElderGift = (s: GameState, { parents: [a, b] }: Seedling): boolean => a === b && isElder(s.mothers?.[a]);
+
+/**
+ * Does this opened seed open on its own (#108: nothing to reveal)? An elder's own seed (the first pick, an earned gift)
+ * does, unless its pod is mixed or a stowaway rides with it; a cross always waits for its open tap.
+ */
+const opensOnItsOwn = (s: GameState, clearing: Clearing): boolean =>
+  clearing.stage === 'hatched' && isElderGift(s, clearing.seedling) && !clearing.pod && !clearing.extras;
+
+/**
+ * For `settle`: each elder's own seed with nothing to reveal is planted on its own, at the moment it opened, capped at
+ * the Meadow start's sprout time (the cradle row is Meadow builds only).
+ */
+export function openElderSeeds(s: GameState): GameState {
+  const spot = s.nursery.findIndex(({ clearing }) => clearing && opensOnItsOwn(s, clearing));
+  if (spot < 0) return s;
+  const clearing = spotAt(s, spot).clearing as Extract<Clearing, { stage: 'hatched' }>;
+  const planted = plantedSeed(clearing.seedling, clearing.hatchedAt, MEADOW_START.childGrowMs);
+  return openElderSeeds(changeSpot(s, spot, () => ({ clearing: planted })));
+}
 
 /** Is this pod a real pick: its seeds differ (D251: an all-alike pod is no choice)? Never an elder's gift. */
 const isMixedPod = (s: GameState, clearing: Clearing): boolean => !!clearing.pod && !isElderGift(s, clearing.seedling);

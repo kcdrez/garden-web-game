@@ -68,7 +68,7 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   );
   return (
     <DetailsPopover side="left" open={open} onOpenChange={(o) => actions.showDetails('mother', index, o)} trigger={spot}>
-      <MotherDetails s={s} now={now} pace={pace} actions={actions} index={index} />
+      <MotherDetails s={s} now={now} pace={pace} actions={actions} index={index} prompted={ui.prompted === index} />
     </DetailsPopover>
   );
 }

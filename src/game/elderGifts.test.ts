@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { CORES, FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
-import { opensStraight, plantedIn, plantInRow } from './cradle';
+import { plantedIn, plantInRow } from './cradle';
 import { giftCountedFor, nudgeAfterPairing, nudgedElder, waitingElders } from './elderGifts';
 import { takeElderSeed } from './elderSeeds';
 import { meadowStart } from './meadowStart';
 import { spotAt } from './nursery';
 import { startPairing, type PairingRules } from './pairing';
-import { bloom, nameInRow } from './raising';
+import { nameInRow } from './raising';
 import { settle } from './settle';
 import type { GameState } from './state';
 import { ok, seq, T0 } from './testing';
@@ -16,14 +16,18 @@ const RULES: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: MEADOW_S
 const start = meadowStart(T0, pace, seq(0.5));
 const HOUR = 3_600_000;
 
-/** The newest place in the row, opened by `at` (an hour on is plenty for any ladder step), planted, named and bloomed. */
-function raiseNewest(s: GameState, at: number): { s: GameState; at: number } {
+/**
+ * The newest place in the row, opened by `at` (an hour on is plenty for any ladder step), planted, named and bloomed (on
+ * their own, #108).
+ */
+function raiseNewest(s: GameState, at: number): { s: GameState; at: number; named: GameState } {
   const spot = s.nursery.length - 1;
-  const planted = ok(plantInRow(settle(s, at), spot, at, MEADOW_START.childGrowMs));
-  const sprouted = at + plantedIn(planted, spot)!.growMs;
+  const opened = settle(s, at);
+  const planted = plantedIn(opened, spot) ? opened : ok(plantInRow(opened, spot, at, MEADOW_START.childGrowMs));
+  const sprouted = Math.max(at, plantedIn(planted, spot)!.plantedAt + plantedIn(planted, spot)!.growMs);
   const named = ok(nameInRow(planted, spot, sprouted, pace, 'Fern', seq(0.5)));
   const flowerAt = plantedIn(named, spot)!.friend!.raise!.flowerAt;
-  return { s: ok(bloom(named, spot, flowerAt, pace, seq(0.5), FIRST_FRIEND.voices)), at: flowerAt };
+  return { s: settle(named, flowerAt), at: flowerAt, named };
 }
 
 /** Picked Old Rowan (elder 0); their child, your first friend, is in the Meadow at index 3. */
@@ -41,14 +45,20 @@ describe('the elders\' gifts are earned when a child of theirs blooms (D243)', (
     expect(first.s.gardener!.given).toEqual([0]);
   });
 
-  it('a bloom of a child earns it: their seed waits wrapped at the end of the row, opening straight to its sprout', () => {
+  it('a bloom of a child earns it: their seed opens on its own at the end of the row, planted at the bloom (#108)', () => {
     const paired = ok(startPairing(first.s, 3, 1, first.at, pace, seq(0.5), RULES));
     const child = raiseNewest(paired, first.at + HOUR);
     expect(child.s.gardener!.given).toEqual([0, 1]);
     const gift = spotAt(child.s, child.s.nursery.length - 1).clearing!;
-    expect(gift).toMatchObject({ stage: 'hatched', hatchedAt: child.at, seedling: { parents: [1, 1] } });
-    expect(gift.stage === 'hatched' && gift.seen).toBeFalsy();
-    expect(opensStraight(child.s, child.s.nursery.length - 1)).toBe(true);
+    expect(gift).toMatchObject({ stage: 'planted', plantedAt: child.at, seedling: { parents: [1, 1] } });
+  });
+
+  it('the gift\'s seed is the same however late the bloom is read (rolled from its time and the elder)', () => {
+    const paired = ok(startPairing(first.s, 3, 1, first.at, pace, seq(0.5), RULES));
+    const child = raiseNewest(paired, first.at + HOUR);
+    const late = settle(child.named, child.at + 3 * HOUR);
+    const giftOf = (s: GameState) => spotAt(s, s.nursery.length - 1).clearing!.seedling;
+    expect(giftOf(late)).toEqual(giftOf(child.s));
   });
 
   it('each elder is independent: Linden\'s gift leaves Yew\'s waiting, and only the first child earns it', () => {

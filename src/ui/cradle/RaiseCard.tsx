@@ -1,7 +1,6 @@
 import { plantedIn } from '../../game/cradle';
 import type { GameState } from '../../game/state';
 import { friendVoice } from '../../game/voice';
-import type { Actions } from '../actions/types';
 import { DetailsHead } from '../details/DetailsHead';
 import { Greetings } from '../firstFriend/Greetings';
 import { RaiseStep } from '../firstFriend/RaiseStep';
@@ -12,13 +11,13 @@ import { LookLine } from '../friends/LookLine';
 import { PlantFace } from '../PlantFace';
 import { VoiceLine } from '../voice/VoiceLine';
 
-type RaiseCardProps = { s: GameState; spot: number; now: number; actions: Actions };
+type RaiseCardProps = { s: GameState; spot: number; now: number };
 
 /**
  * A friend growing in their place (R2, D225): their name and look, their latest line, the parents' greeting, and their
- * next step (the wait, or 🌸 Bloom).
+ * next step (the wait; they bloom on their own, #108).
  */
-export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
+export function RaiseCard({ s, spot, now }: RaiseCardProps) {
   const cell = plantedIn(s, spot)!;
   const friend = cell.friend!;
   const { plant, colour, pattern, copies } = cell.seedling;
@@ -30,7 +29,7 @@ export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
       <div className="details-body">
         <VoiceLine name={friend.name} personality={friend.personality} event={friendVoice(cell.seedling, friend, now)} fresh={false} />
         <Greetings s={s} hatch={cell.seedling} />
-        <RaiseStep raise={friend.raise!} now={now} onBloom={() => actions.bloom(spot)} />
+        <RaiseStep raise={friend.raise!} now={now} />
       </div>
     </>
   );

@@ -21,6 +21,6 @@ export function CellCard({ s, now, actions, cell }: ViewProps & { cell: CellView
       return <SproutDetails s={s} seedling={cell.seedling} onName={(name) => actions.nameSprout(cell.spot, name)}
         onCancel={() => actions.showDetails('seedling', cell.spot, false)} />;
     default:
-      return <RaiseCard s={s} spot={cell.spot} now={now} actions={actions} />;
+      return <RaiseCard s={s} spot={cell.spot} now={now} />;
   }
 }

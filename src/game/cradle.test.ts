@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canDrift, letDrift, opensStraight, plantedIn, plantInRow } from './cradle';
+import { canDrift, letDrift, openElderSeeds, opensStraight, plantedIn, plantInRow } from './cradle';
 import { MEADOW_START } from './content';
 import type { Seedling } from './hatch';
 import { addSpot, seedPlace } from './nursery';
@@ -78,5 +78,23 @@ describe('a mixed pod can raise none: let them all drift (D228, D251)', () => {
     expect([opensStraight(alike, 0), canDrift(alike, 0)]).toEqual([true, false]);
     const mixed = row(hatched([plain, carrier]));
     expect([opensStraight(mixed, 0), canDrift(mixed, 0)]).toEqual([false, true]);
+  });
+});
+
+describe('the open tap only where it reveals something (#108)', () => {
+  const elders = withPairs().mothers!.map((m) => ({ ...m, elder: true as const }));
+  const own = (extras?: Seedling[]) => ({ ...row(hatched([{ ...plain, parents: [1, 1] }], extras)), mothers: elders });
+
+  it('an elder\'s own seed opens on its own: planted at the time it opened', () => {
+    const opened = openElderSeeds(own());
+    expect(plantedIn(opened, 0)).toMatchObject({ plantedAt: T0, seedling: { parents: [1, 1] } });
+    expect(plantedIn(opened, 0)!.growMs).toBeLessThanOrEqual(GROW);
+  });
+
+  it('a cross, or an elder\'s seed with a stowaway, keeps its tap', () => {
+    const cross = row(hatched([plain, plain]));
+    expect(openElderSeeds(cross)).toBe(cross);
+    const stowaway = own([spotted]);
+    expect(openElderSeeds(stowaway)).toBe(stowaway);
   });
 });

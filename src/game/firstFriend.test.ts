@@ -9,7 +9,7 @@ import { nearestStarter } from './lineage';
 import { meadowStart } from './meadowStart';
 import { changeSpot, spotAt } from './nursery';
 import { pairCandidates, startPairing, type PairingRules } from './pairing';
-import { bloom, nameInRow, raiseStage } from './raising';
+import { nameInRow, raiseStage } from './raising';
 import { hasSprouted, letDrift, plantedIn, plantInRow } from './cradle';
 import { closeHuff, isReturn, openGame, stayInGame } from './returns';
 import { meetSeedling } from './seedlings';
@@ -42,18 +42,23 @@ const newestSpot = (s: GameState): number =>
 const plantAll = (s: GameState, at: number): GameState =>
   s.nursery.reduce((acc, n, i) => (n.clearing?.stage === 'hatched' ? ok(plantInRow(acc, i, at, MEADOW_START.childGrowMs)) : acc), s);
 
-/** Plant the seed in `spot` in its place when it opens: the state, the place, and when it sprouts. */
+/**
+ * Plant the seed in `spot` in its place when it opens (an elder's own seed plants itself, #108): the state, the place,
+ * and when it sprouts.
+ */
 function plantFrom(s: GameState, spot: number, at: number): { s: GameState; spot: number; at: number } {
   const t = Math.max(at, opensAt(s, spot));
-  const planted = ok(plantInRow(s, spot, t, MEADOW_START.childGrowMs));
-  return { s: planted, spot, at: t + plantedIn(planted, spot)!.growMs };
+  const opened = settle(s, t);
+  const planted = plantedIn(opened, spot) ? opened : ok(plantInRow(opened, spot, t, MEADOW_START.childGrowMs));
+  const cell = plantedIn(planted, spot)!;
+  return { s: planted, spot, at: Math.max(t, cell.plantedAt + cell.growMs) };
 }
 
-/** Name the sprout in `spot`, then bloom them as soon as their flower is due: they step into the Meadow. */
+/** Name the sprout in `spot`; they bloom on their own once their flower is due (#108) and step into the Meadow. */
 function raise({ s, spot, at }: { s: GameState; spot: number; at: number }, name: string): { s: GameState; at: number } {
   const named = ok(nameInRow(s, spot, at, pace, name, seq(0.5)));
   const flowerAt = Math.max(at, plantedIn(named, spot)!.friend!.raise!.flowerAt);
-  return { s: ok(bloom(named, spot, flowerAt, pace)), at: flowerAt };
+  return { s: settle(named, flowerAt), at: flowerAt };
 }
 
 describe('the first choice (F2, D204)', () => {
@@ -111,17 +116,17 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     expect(cell.friend!.raise).toEqual({ flowerAt: cell.plantedAt + 5_000 });
   });
 
-  it('a sprout until their flower (no leaves stage, D246); the bloom waits for its tap, then they step into the Meadow', () => {
+  it('a sprout until their flower (no leaves stage, D246); then they bloom on their own, at that time (#108)', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const friend = plantedIn(named, 0)!.friend!;
     const r = friend.raise!;
     expect(raiseStage(r, r.flowerAt - 1)).toEqual({ kind: 'sprout', flowerInMs: 1 });
     expect(friendVoice({ plant: 'corn' }, friend, r.flowerAt - 1).moment).toBe('named');
-    expect(raiseStage(r, r.flowerAt + HOUR).kind).toBe('flowerDue'); // waits, even long after
-    expect(bloom(named, 0, r.flowerAt - 1, pace).ok).toBe(false);
-    const bloomed = ok(bloom(named, 0, r.flowerAt + HOUR, pace));
-    expect(bloomed.mothers![3]).toMatchObject({ name: 'Fern', parents: [2, 2], graduatedAt: r.flowerAt + HOUR });
+    expect(settle(named, r.flowerAt - 1).mothers).toHaveLength(3); // not yet
+    const bloomed = settle(named, r.flowerAt + HOUR); // read an hour later: bloomed at their flower time
+    expect(bloomed.mothers![3]).toMatchObject({ name: 'Fern', parents: [2, 2], graduatedAt: r.flowerAt, upkeep: 0 });
     expect(bloomed.nursery).toEqual([]);
+    expect(settle(bloomed, r.flowerAt + 2 * HOUR)).toEqual(bloomed); // once
   });
 
   it('an old save\'s raise with leaves times and a tapped leaves line: leaves count as done, the line is no longer said', () => {

@@ -21,6 +21,9 @@ export const pairSubline = (ms: number, gifts = true): string => (gifts ? `Both 
 /** The partner box's title: `🐝 Pollinate Pip with:` (KC asked for the colon; D151 item 5). */
 export const pickTitle = (name: string): string => `${POLLINATE_ICON} ${POLLINATE_WORD} ${name} with:`;
 
+/** The picker's question when a friend has just bloomed (#108): `🐝 Who should Plum visit?` [PLACEHOLDER: words] */
+export const visitTitle = (name: string): string => `${POLLINATE_ICON} Who should ${name} visit?`;
+
 /** Under a resting partner's face, and what a tap on it says (D147 item 3): `Wake first`, `Wake Moss first`. */
 export const WAKE_FIRST = 'Wake first';
 export const wakeFirstText = (name: string): string => `Wake ${name} first`;

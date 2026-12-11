@@ -1,10 +1,10 @@
 // Raising a friend (the first-friend slice's R2, D190, and S2, D194; the cradle row, D225; Meadow builds only): a pair's
 // seedling planted in its place in the row (cradle.ts) sprouts, and at sprout they speak first, then you name them.
 // They stay a sprout until their flower is due, at its time from planting, by the raise ladder (D227; the leaves stage
-// is cut, D246); the bloom waits for your tap, and they step into the Meadow and can pair. Pure rules: `now`, the B+
+// is cut, D246); then they bloom on their own (#108) and step into the Meadow and can pair. Pure rules: `now`, the B+
 // `pace`, the `rng` and the build's raise ladder (its core's, content.ts CORES) come in as arguments.
 
-import { CORES, type BPlusPace, type PersonalityId } from './content';
+import { CORES, FIRST_FRIEND, MEADOW_START, PLAY_PACE, type BPlusPace } from './content';
 import type { Rng } from './colour';
 import { hasSprouted, plantedIn, type PlantedCell } from './cradle';
 import { giftsOnBloom } from './elderGifts';
@@ -68,18 +68,31 @@ export function nameInRow(
 const rootingOf = (seedling: Seedling, { name, personality, since }: Friend): Rooting =>
   ({ name, personality, plant: seedling.plant, colour: seedling.colour, ...patternTrait(seedling), parents: seedling.parents, since });
 
+/** A friend who blooms joins the Meadow at its pace: no upkeep, so everyone stays awake (MEADOW_START.pace, D183). */
+const MEADOW_PACE: BPlusPace = { ...PLAY_PACE, ...MEADOW_START.pace };
+
 /**
- * The bloom tap (D225): once their flower is due, the friend in place `spot` steps into the Meadow (their gift on the
- * way carries over) and the place closes. A parent elder whose gift waits gives it now (D243; `voices` roll its seed).
+ * The friend in place `spot` blooms at `at` (#108: on their own, no tap): they step into the Meadow (their gift on the
+ * way carries over) and the place closes. A parent elder whose gift waits gives it now (D243).
  */
-export function bloom(
-  state: GameState, spot: number, now: number, pace: BPlusPace, rng: Rng = Math.random, voices?: readonly PersonalityId[],
-): Result {
-  const s = settle(state, now);
-  const cell = plantedIn(s, spot);
-  const friend = cell?.friend;
-  if (!cell || !friend?.raise || raiseStage(friend.raise, now).kind !== 'flowerDue') return { ok: false, error: 'Not in flower yet' };
-  const mother = newMother(rootingOf(cell.seedling, friend), friend.gift, now, pace);
-  const rooted = changeMothers(closeSpot(s, spot), now, [...(s.mothers ?? []), mother]);
-  return { ok: true, state: giftsOnBloom(rooted, cell.seedling.parents, now, rng, voices) };
+function bloomAt(s: GameState, spot: number, at: number): GameState {
+  const cell = plantedIn(s, spot)!;
+  const mother = newMother(rootingOf(cell.seedling, cell.friend!), cell.friend!.gift, at, MEADOW_PACE);
+  const rooted = changeMothers(closeSpot(s, spot), at, [...(s.mothers ?? []), mother]);
+  return giftsOnBloom(rooted, cell.seedling.parents, at, FIRST_FRIEND.voices);
+}
+
+/** The friend in the row whose flower is due soonest, by `now`: their place and flower time; or null. */
+function firstDue(s: GameState, now: number): { spot: number; at: number } | null {
+  const due = s.nursery.flatMap(({ clearing }, spot) => {
+    const at = clearing?.stage === 'planted' ? clearing.friend?.raise?.flowerAt : undefined;
+    return at !== undefined && at <= now ? [{ spot, at }] : [];
+  });
+  return due.reduce<{ spot: number; at: number } | null>((first, d) => (!first || d.at < first.at ? d : first), null);
+}
+
+/** For `settle`: every friend whose flower is due by `now` blooms on their own, at that time, the soonest first. */
+export function bloomDue(s: GameState, now: number): GameState {
+  const next = firstDue(s, now);
+  return next ? bloomDue(bloomAt(s, next.spot, next.at), now) : s;
 }

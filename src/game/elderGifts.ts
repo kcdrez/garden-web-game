@@ -2,7 +2,8 @@
 // bundle. The first time a child of theirs blooms, their own seed is yours: a wrapped place at the end of the row that
 // opens straight to its sprout (D232). The trigger is a bloom, never a clock, so it works under any pairing or raise
 // times. A player who keeps pairing without earning one hears the gardener point at each waiting elder once (the nudge,
-// D243 PM addition 2); no gift is ever forced. Pure rules: `now` and the `rng` come in as arguments.
+// D243 PM addition 2); no gift is ever forced. Pure rules: `now` and the `rng` come in as arguments (a bloom's gift is
+// rolled from a seed of its time).
 
 import { FIRST_FRIEND, type PersonalityId } from './content';
 import type { Rng } from './colour';
@@ -11,6 +12,7 @@ import { rollPod } from './hatch';
 import { addSpot } from './nursery';
 import type { Clearing } from './pairing';
 import { podSeed } from './pod';
+import { seededRng, seedFrom } from './seededRng';
 import type { GameState } from './state';
 
 /** The nudges said so far: the elders pointed at, in order, and the pairings count when the latest was said. */
@@ -42,12 +44,15 @@ export const earnGift = (s: GameState, elder: number, now: number, rng: Rng, voi
   return { ...placed, gardener: { ...s.gardener!, given: [...s.gardener!.given, elder] } };
 };
 
-/** After a friend of `parents` blooms at `now`: each parent whose gift is waiting gives it (the first child's bloom only). */
+/**
+ * After a friend of `parents` blooms at `now`: each parent whose gift is waiting gives it (the first child's bloom only),
+ * its seed rolled from the bloom's time and the elder (so a bloom settled on read gives the same seed every time).
+ */
 export function giftsOnBloom(
-  s: GameState, parents: readonly [number, number], now: number, rng: Rng, voices?: readonly PersonalityId[],
+  s: GameState, parents: readonly [number, number], now: number, voices?: readonly PersonalityId[],
 ): GameState {
   const earned = waitingElders(s).filter((i) => parents.includes(i));
-  return earned.reduce((acc, elder) => earnGift(acc, elder, now, rng, voices), s);
+  return earned.reduce((acc, elder) => earnGift(acc, elder, now, seededRng(seedFrom(now, elder)), voices), s);
 }
 
 /** Pairings you've made yourself: the count, less the first pick's seed (the bee carried it too). */
