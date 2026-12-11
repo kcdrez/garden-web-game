@@ -37,6 +37,16 @@ export function pairingsToNextBee(s: GameState, rules: NurseryRules = {}): numbe
   return next === undefined ? null : next - (s.pairings ?? 0);
 }
 
+/** What the next bee waits for (D229): more pairings (the schedule), or one more friend of yours blooming. Null: none. */
+export type NextBee = { kind: 'pairings'; pairings: number } | { kind: 'friend' };
+
+/** What the next bee waits for: a friend's bloom when the schedule has one ready, else the schedule's pairings. */
+export function nextBee(s: GameState, rules: NurseryRules = {}): NextBee | null {
+  if (rules.bees && scheduledBees(s, rules.bees) > beeCount(s, rules)) return { kind: 'friend' };
+  const pairings = pairingsToNextBee(s, rules);
+  return pairings === null ? null : { kind: 'pairings', pairings };
+}
+
 /** How many pairings bee `bee` has carried (its rung on the ladder). */
 export const beePairings = (s: GameState, bee: number): number => s.bees?.[bee] ?? 0;
 

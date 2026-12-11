@@ -48,6 +48,12 @@ export const FIRST_FRIEND_SLICE = MEADOW;
  * can be called back while it works (D213).
  */
 export const WRAPPED_SEEDS = MEADOW;
+
+/**
+ * One place (D225, Meadow builds only): the Meadow is the whole game. The cradle row at its top raises each pod's seed
+ * where it lands (cradle.ts); no Garden, no beds, no tab bar.
+ */
+export const ONE_PLACE = MEADOW;
 export const CALL_BEE_BACK = MEADOW;
 
 /** The lines plants say in this build: the Meadow builds' own over VOICE (no Coins or Honey). */

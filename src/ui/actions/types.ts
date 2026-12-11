@@ -39,7 +39,7 @@ export interface ActionContext {
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
 export type Actions = GardenActions & PotActions & PotModeActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
-  & VoiceActions & PairingActions & FirstFriendActions & BlockedActions;
+  & VoiceActions & PairingActions & FirstFriendActions & CradleActions & BlockedActions;
 
 /**
  * Why a control can't act now (audit item 1 B): `why` is a callout, for a reason the control doesn't show itself;
@@ -128,12 +128,22 @@ export interface PairingActions {
   selectSeedling(index: number): void;
 }
 
-/** The first-friend slice (Meadow builds): the gardener's offers, raising a friend, and the huff. */
+/** The cradle row (D225, Meadow builds): planting a pod's seed in its place, letting it drift, naming, the bloom. */
+export interface CradleActions {
+  /** Plant seed `pick` of the pod in place `spot` (the one shown without a pick), with Undo; its card stays open. */
+  plantSeed(spot: number, pick?: number): void;
+  /** Let the pod in place `spot` drift off whole (D228), with Undo. */
+  letDrift(spot: number): void;
+  /** Name the sprout in place `spot` (S2): they become a friend being raised. */
+  nameSprout(spot: number, name: string): void;
+  /** The bloom tap: the friend in place `spot` steps into the Meadow (D225), with Undo. */
+  bloom(spot: number): void;
+}
+
+/** The first-friend slice (Meadow builds): the gardener's offers and the huff. */
 export interface FirstFriendActions {
   /** Take this elder's own seed (their index in the Meadow), with Undo: the first choice, or a later offer. */
   takeElderSeed(elder: number): void;
-  /** Name the sprout on this plot (S2): they become a friend being raised. */
-  nameSprout(plot: number, name: string): void;
   /** Close the huff (H1). */
   closeHuff(): void;
 }

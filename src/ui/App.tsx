@@ -18,6 +18,7 @@ import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
 import { pairingActions } from './actions/pairingActions';
 import { firstFriendActions } from './actions/firstFriendActions';
+import { cradleActions } from './actions/cradleActions';
 import { useReturns } from './firstFriend/useReturns';
 import { blockedActions } from './actions/blockedActions';
 import { patched, startingUi, type UiState } from './uiState';
@@ -41,7 +42,7 @@ import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
-import { buildPace, DEV_TOOLS, HOME_PLACE, SHOWS, visiblePlace } from '../mode';
+import { buildPace, DEV_TOOLS, HOME_PLACE, ONE_PLACE, SHOWS, visiblePlace } from '../mode';
 
 
 export function App() {
@@ -76,7 +77,7 @@ export function App() {
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...potModeActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
     ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
-    ...voiceActions(ctx), ...pairingActions(ctx), ...firstFriendActions(ctx), ...blockedActions(ctx),
+    ...voiceActions(ctx), ...pairingActions(ctx), ...firstFriendActions(ctx), ...cradleActions(ctx), ...blockedActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {
@@ -97,7 +98,7 @@ export function App() {
       </header>
 
       <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} />
-      {!desktop && <TabBar s={s} now={now} ui={ui} actions={actions} />}
+      {!desktop && !ONE_PLACE && <TabBar s={s} now={now} ui={ui} actions={actions} />}
 
       {!DEV_TOOLS && <p className="play-timer" aria-hidden="true">Playing for {playedFor(s, now)}</p>}
       {DEV_TOOLS && (

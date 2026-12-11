@@ -17,7 +17,7 @@ import { CALL_BEE_BACK, FIRST_FRIEND_SLICE } from '../../mode';
 import { CallBeeBackButton } from './CallBeeBackButton';
 import { NurserySign } from './NurserySign';
 import { ParentsName } from './ParentsName';
-import { PodPick } from './PodPick';
+import { PodPick, SEEDS_FULL_BLOCK } from './PodPick';
 import { PresentFaces } from './PresentFaces';
 import { SeedShell } from './SeedArt';
 
@@ -70,7 +70,7 @@ const OpenLook = ({ seedling }: { seedling: Seedling }) => (
 /** A pod's four seeds to pick from (D221), or `Take the seedling`. */
 const TakeOrPick = ({ view, full, actions }: { view: ClearingView; full: boolean; actions: Actions }) =>
   (view.pod.length
-    ? <PodPick pod={view.pod} spot={view.spot} full={full} actions={actions} />
+    ? <PodPick pod={view.pod} blocked={full ? SEEDS_FULL_BLOCK : null} onPick={(i) => actions.takeSeedling(view.spot, i)} onBlocked={actions.blockedTap} />
     : <TakeButton full={full} actions={actions} spot={view.spot} />);
 
 /** `Take the seedling`, or blocked `Your seeds are full` · `Plant one to make room`. */

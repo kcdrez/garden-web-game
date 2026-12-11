@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { canDrift, letDrift, plantedIn, plantInRow } from './cradle';
-import { MEADOW_START, PLAY_PACE } from './content';
+import { canDrift, letDrift, opensStraight, plantedIn, plantInRow } from './cradle';
+import { MEADOW_START } from './content';
 import type { Seedling } from './hatch';
 import { addSpot, seedPlace } from './nursery';
 import type { Clearing } from './pairing';
 import type { Pattern } from './patterns';
 import { podSeed } from './pod';
-import { nameInRow } from './raising';
 import type { GameState } from './state';
 import { T0, ok, withPairs } from './testing';
 
@@ -18,7 +17,6 @@ const plain = seed(PLAIN, PLAIN, PLAIN);
 const carrier = seed(PLAIN, SPOTS, PLAIN);
 const spotted = seed(SPOTS, SPOTS, SPOTS);
 const GROW = MEADOW_START.childGrowMs;
-const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 
 /** An opened seed in its place, after a bee's seed still out. */
 const hatched = (seeds: Seedling[], extras?: Seedling[]): Clearing =>
@@ -58,19 +56,25 @@ describe('the cradle row (D225)', () => {
   });
 });
 
-describe('a pod can raise none: let them all drift (D228)', () => {
-  it('a ready pod, wrapped or open, can drift whole; a bee still out can\'t', () => {
-    const s = row(hatched([plain, carrier]), flying);
-    expect([canDrift(s, 0, T0), canDrift(s, 1, T0)]).toEqual([true, false]);
-    expect(ok(letDrift(s, 0, T0)).nursery).toHaveLength(1);
+describe('a pod can raise none: let them all drift (D228, D232)', () => {
+  it('a ready pod, wrapped or open, all alike or not, can drift whole; a bee still out can\'t', () => {
+    const s = row(hatched([plain, carrier]), flying, hatched([plain, plain]));
+    expect([0, 1, 2].map((i) => canDrift(s, i))).toEqual([true, false, true]);
+    expect(ok(letDrift(s, 0, T0)).nursery).toHaveLength(2);
     expect(letDrift(s, 1, T0).ok).toBe(false);
   });
 
-  it('a planted seed can drift until it sprouts and speaks; a sprout or a named friend can\'t', () => {
+  it('once planted, a seed is raised: no drift', () => {
     const planted = ok(plantInRow(row(hatched([plain])), 0, T0, GROW));
-    const sproutAt = T0 + plantedIn(planted, 0)!.growMs;
-    expect(canDrift(planted, 0, sproutAt - 1)).toBe(true);
-    expect(canDrift(planted, 0, sproutAt)).toBe(false);
-    expect(canDrift(ok(nameInRow(planted, 0, sproutAt, pace, 'Fern')), 0, sproutAt)).toBe(false);
+    expect(canDrift(planted, 0)).toBe(false);
+    expect(letDrift(planted, 0, T0).ok).toBe(false);
+  });
+
+  it('an elder\'s own seed opens straight to its sprout, with no drift; a pod of two friends opens to its card', () => {
+    const elders = withPairs().mothers!.map((m) => ({ ...m, elder: true as const }));
+    const gift = { ...row(hatched([{ ...plain, parents: [1, 1] }])), mothers: elders };
+    expect([opensStraight(gift, 0), canDrift(gift, 0)]).toEqual([true, false]);
+    const pod = row(hatched([plain, plain]));
+    expect([opensStraight(pod, 0), canDrift(pod, 0)]).toEqual([false, true]);
   });
 });

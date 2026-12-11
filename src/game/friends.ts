@@ -24,7 +24,7 @@ import { seededRng, seedFrom } from './seededRng';
 import { notesOpen } from './research';
 import { openWatering } from './petals';
 import type { Said } from './voice';
-import { raiseStage, type Raise } from './raising';
+import type { Raise } from './raising';
 
 /** A plant that stayed: named, with a personality, giving gifts that wait like ripe crops. */
 export interface Friend {
@@ -43,7 +43,7 @@ export interface Friend {
   said?: Said;
   /** When the newest line the player has seen was said (a newer one arrives with a halo). Missing: none seen. */
   heard?: number;
-  /** The first-friend slice: being raised on the bed (raising.ts); their stages are the raise's. Missing: not raised. */
+  /** Being raised in the cradle row (raising.ts, D225); their stages are the raise's. Missing: not raised. */
   raise?: Raise;
 }
 
@@ -82,7 +82,8 @@ export function canBefriend(s: GameState, tile: number, now: number): boolean {
 
 /** A suggested name: a random one no current friend or mother has (any name once all are taken). */
 export function suggestName(s: GameState, rng: Rng): string {
-  const taken = new Set([...s.plots.flatMap((p) => (p?.friend ? [p.friend.name] : [])), ...(s.mothers ?? []).map((m) => m.name)]);
+  const raising = s.nursery.flatMap(({ clearing }) => (clearing?.stage === 'planted' && clearing.friend ? [clearing.friend.name] : []));
+  const taken = new Set([...s.plots.flatMap((p) => (p?.friend ? [p.friend.name] : [])), ...(s.mothers ?? []).map((m) => m.name), ...raising]);
   const free = FRIENDS.names.filter((n) => !taken.has(n));
   const pool = free.length ? free : FRIENDS.names;
   return pool[Math.floor(rng() * pool.length)];
@@ -145,15 +146,8 @@ export const stageTimes = (plot: Pick<Plot, 'plant'>, friend: Friend): { grownMs
     readyMs: pacedMs(designStages(plot.plant).readyMs, BPLUS_PACE, 'friendStages'),
   };
 
-/** A friend being raised (raising.ts): ready once their flower is due, else still growing until it is. */
-function raisedStage(raise: Raise, now: number): FriendStage {
-  const stage = raiseStage(raise, now);
-  return stage.kind === 'flowerDue' ? { kind: 'ready' } : { kind: 'friend', grownInMs: Math.max(0, raise.flowerAt - now) };
-}
-
-/** Their stage from `since` and their stage times (or their raise). In test 1 Grown changes only their looks. */
+/** Their stage from `since` and their stage times. In test 1 Grown changes only their looks. */
 export function friendStage(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): FriendStage {
-  if (friend.raise) return raisedStage(friend.raise, now);
   const { grownMs, readyMs } = stageTimes(plot, friend);
   const age = now - friend.since;
   if (age < grownMs) return { kind: 'friend', grownInMs: grownMs - age };

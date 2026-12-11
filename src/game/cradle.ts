@@ -1,9 +1,11 @@
 // The cradle row (D225, option A; Meadow builds only): the nursery and the bed are one row. A pod's pick plants the seed
 // right in its place (no beds, no tray), and a present's stowaway (D216) is planted with it in the next place (#206).
 // The seed sprouts there, is named, and is raised until it blooms into the Meadow (raising.ts). A pod can raise none:
-// its seeds drift off whole (D228), until a planted seed sprouts and speaks. Places keep arrival order (nursery.ts).
+// its seeds drift off whole (D228), offered on its card before planting; once planted, a seed is raised (D232). The
+// elders' own seeds open straight to their sprout, with no drift (D232). Places keep arrival order (nursery.ts).
 // Pure rules: `now` comes in as an argument.
 
+import { isElder } from './family';
 import type { Friend } from './friends';
 import type { Seedling } from './hatch';
 import { lineGrowMs } from './lineBonus';
@@ -59,16 +61,24 @@ export function plantInRow(state: GameState, spot: number, now: number, growCapM
   return { ok: true, state: placeStowaways(planted, clearing, now, true, growCapMs) };
 }
 
-/** Can place `spot`'s seeds drift off at `now` (D228): a ready pod, or a planted seed that hasn't sprouted yet? */
-export function canDrift(s: GameState, spot: number, now: number): boolean {
+/** Is this an elder's own seed (the first friend, the gardener's gifts)? It opens straight to its sprout (D232). */
+export const isElderGift = (s: GameState, { parents: [a, b] }: Seedling): boolean => a === b && isElder(s.mothers?.[a]);
+
+/** Does the ready seed in place `spot` open straight to its sprout when tapped (an elder's gift), not to its card? */
+export function opensStraight(s: GameState, spot: number): boolean {
   const clearing = spotAt(s, spot).clearing;
-  if (clearing?.stage === 'hatched') return true;
-  return clearing?.stage === 'planted' && !clearing.friend && !hasSprouted(clearing, now);
+  return clearing?.stage === 'hatched' && isElderGift(s, clearing.seedling);
+}
+
+/** Can place `spot`'s seeds drift off (D228, D232): a ready pod, not an elder's gift; never once planted. */
+export function canDrift(s: GameState, spot: number): boolean {
+  const clearing = spotAt(s, spot).clearing;
+  return clearing?.stage === 'hatched' && !isElderGift(s, clearing.seedling);
 }
 
 /** Let them all drift (D228): the place closes and nothing is kept of its seeds; a present's stowaway waits at the end. */
 export function letDrift(state: GameState, spot: number, now: number): Result {
   const s = settle(state, now);
-  if (!canDrift(s, spot, now)) return { ok: false, error: 'Nothing to let drift there' };
+  if (!canDrift(s, spot)) return { ok: false, error: 'Nothing to let drift there' };
   return { ok: true, state: placeStowaways(closeSpot(s, spot), spotAt(s, spot).clearing!, now, false) };
 }

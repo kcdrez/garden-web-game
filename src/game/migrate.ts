@@ -2,8 +2,12 @@
 
 import { POT, TUTORIAL, type PlantId, type ResearchId } from './content';
 import type { HiveState } from './hive';
+import { growTime, type Plot } from './growth';
+import type { Seedling } from './hatch';
+import type { NurserySpot } from './nursery';
+import type { PlotHatch } from './seedlings';
 import type { Clearing } from './pairing';
-import { twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
+import { patternTrait, twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
@@ -13,7 +17,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV27 = Omit<GameState, 'version'> & { version: 27 };
+type SaveV28 = Omit<GameState, 'version'> & { version: 28 };
+type SaveV27 = Omit<SaveV28, 'version'> & { version: 27 };
 type SaveV26 = Omit<SaveV27, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
 type SaveV25 = Omit<SaveV26, 'version'> & { version: 25 };
 type SaveV24 = Omit<SaveV25, 'version' | 'nursery'> & { version: 24; clearing: Clearing | null };
@@ -129,7 +134,7 @@ function clearingWithCopies(c: Clearing | null): Clearing | null {
  * v27 → v28 (two pattern copies, D221): a spotted plant becomes two spots copies, a plain one two plain copies, wherever
  * they are (rooted, on a bed, in the tray, in the nursery). Plants without a pattern stay without.
  */
-function fromV27(old: SaveV27): GameState {
+function fromV27(old: SaveV27): SaveV28 {
   return {
     ...old, version: 28,
     mothers: old.mothers?.map(withCopies),
@@ -139,16 +144,43 @@ function fromV27(old: SaveV27): GameState {
   };
 }
 
+/** A pair's seedling on a bed as it lies planted in the row, with its time and any friend being raised kept. */
+function plantedFrom(plot: Plot & { hatch: PlotHatch }): Clearing {
+  const seedling: Seedling = { plant: plot.plant, colour: plot.colour!, ...patternTrait(plot), ...plot.hatch };
+  return { stage: 'planted', seedling, plantedAt: plot.plantedAt, growMs: growTime(plot), ...(plot.friend ? { friend: plot.friend } : {}) };
+}
+
+/** The row a Meadow save starts with: the beds' seedlings (oldest first), then the tray's (waiting to plant), then its seeds. */
+function rowFrom(old: SaveV28): NurserySpot[] {
+  const onBeds = old.plots.filter((p): p is Plot & { hatch: PlotHatch } => !!p?.hatch).sort((a, b) => a.plantedAt - b.plantedAt);
+  const hatchedAt = old.lastSeen ?? old.startedAt ?? 0;
+  const inTray = old.seedlings.map((seedling): Clearing => ({ stage: 'hatched', hatchedAt, seen: true, seedling }));
+  const moved: NurserySpot[] = [...onBeds.map(plantedFrom), ...inTray].map((clearing) => ({ clearing }));
+  return [...moved, ...old.nursery.filter((n) => n.clearing)];
+}
+
+/**
+ * v28 → v29 (one place, D225): the nursery's empty places close up (arrival order). In a Meadow save the beds' seedlings
+ * and friends move into the cradle row keeping their times (a due Leaves tap counts as done: the leaves now come on
+ * their own), and the tray's seedlings wait there to plant; their beds empty.
+ */
+function fromV28(old: SaveV28): GameState {
+  if (!old.gardener) return { ...old, version: 29, nursery: old.nursery.filter((n) => n.clearing) };
+  const plots = old.plots.map((p) => (p?.hatch ? null : p));
+  return { ...old, version: 29, nursery: rowFrom(old), plots, seedlings: [] };
+}
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 28) return raw as GameState;
-  if (raw.version === 27) return fromV27(raw as SaveV27);
-  if (raw.version === 26) return fromV27(fromV26(raw as SaveV26));
-  if (raw.version === 25) return fromV27(fromV26(fromV25(raw as SaveV25)));
-  if (raw.version === 24) return fromV27(fromV26(fromV25(fromV24(raw as SaveV24))));
-  if (raw.version === 23) return fromV27(fromV26(fromV25(fromV24(fromV23(raw as SaveV23)))));
-  if (raw.version === 22) return fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(raw as SaveV22))))));
-  if (raw.version === 21) return fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21)))))));
-  if (raw.version === 20) return fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20))))))));
+  if (raw.version === 29) return raw as GameState;
+  if (raw.version === 28) return fromV28(raw as SaveV28);
+  if (raw.version === 27) return fromV28(fromV27(raw as SaveV27));
+  if (raw.version === 26) return fromV28(fromV27(fromV26(raw as SaveV26)));
+  if (raw.version === 25) return fromV28(fromV27(fromV26(fromV25(raw as SaveV25))));
+  if (raw.version === 24) return fromV28(fromV27(fromV26(fromV25(fromV24(raw as SaveV24)))));
+  if (raw.version === 23) return fromV28(fromV27(fromV26(fromV25(fromV24(fromV23(raw as SaveV23))))));
+  if (raw.version === 22) return fromV28(fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(raw as SaveV22)))))));
+  if (raw.version === 21) return fromV28(fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(raw as SaveV21))))))));
+  if (raw.version === 20) return fromV28(fromV27(fromV26(fromV25(fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20)))))))));
   return null;
 }

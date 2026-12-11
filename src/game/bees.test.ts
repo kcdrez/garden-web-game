@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MEADOW_START } from './content';
-import { beeCount, beePairings, freeBee, homeBees, pairingsToNextBee } from './bees';
+import { beeCount, beePairings, freeBee, homeBees, nextBee, pairingsToNextBee } from './bees';
 import { spotAt } from './nursery';
 import { nextPairingMs, pairBlock, startPairing } from './pairing';
 import { settle } from './settle';
@@ -105,6 +105,9 @@ describe('a bee comes only when you can use them (D229)', () => {
     expect([0, 1, 2, 3, 4].map((n) => beeCount(withFriends(n), RULES))).toEqual([1, 1, 2, 2, 2]);
     expect([2, 3, 5].map((n) => beeCount(withFriends(n, 3), RULES))).toEqual([2, 3, 3]);
     expect(pairingsToNextBee(withFriends(1), RULES)).toBe(3); // the schedule's count, not the friends'
+    expect(nextBee(withFriends(1), RULES)).toEqual({ kind: 'friend' }); // the 2nd bee waits for a 2nd friend
+    expect(nextBee(withFriends(2), RULES)).toEqual({ kind: 'pairings', pairings: 3 });
+    expect(nextBee(withFriends(2, 3), RULES)).toEqual({ kind: 'friend' });
   });
 
   it('an old save keeps a bee that is out; only free bees are capped', () => {

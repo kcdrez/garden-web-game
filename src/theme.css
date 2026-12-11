@@ -123,6 +123,8 @@
   --nursery-spot-min-h: 156px;   /* a nursery spot (Looks slice spec §6); 176px at 1200px+ */
   --nursery-cols: 2;             /* nursery spots per row (spec: 4 at 1200px+; kept 2, the desktop Meadow is a 400px panel) */
   --nursery-later-ring: var(--color-grass-dark); /* the not-yet-open spot's dashed oval (decoration) */
+  --cradle-cell-w: 88px;          /* a place in the cradle row (D225, Arthur's layout note): 3½ show at 390px */
+  --cradle-cell-h: 104px;
   --hatch-seed: 40px;          /* the closed seed in the clearing */
   --clearing-bee: 24px;        /* D111, D126: the pollinating bee flying between the parents and the seed (28px at 1200px+) */
   --packet-parent: 20px;       /* a seedling packet's two parent faces, in the price slot */

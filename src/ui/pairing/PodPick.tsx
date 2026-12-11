@@ -5,24 +5,21 @@ import { PlantFace } from '../PlantFace';
 import { SEEDS_FULL, SEEDS_FULL_HINT } from './labels';
 import { PICK_ONE, seedWords } from './podLabels';
 
-type PodPickProps = { pod: Seedling[]; spot: number; full: boolean; actions: Actions };
+type PodPickProps = { pod: Seedling[]; line?: string; blocked: Blocked | null; onPick(seed: number): void; onBlocked: Actions['blockedTap'] };
 
 /** With the tray full, a seed's tap says so: `Your seeds are full` · `Plant one to make room` (it waits here, nothing lost). */
-const FULL: Blocked = { why: { title: SEEDS_FULL, sub: SEEDS_FULL_HINT } };
+export const SEEDS_FULL_BLOCK: Blocked = { why: { title: SEEDS_FULL, sub: SEEDS_FULL_HINT } };
 
 /**
- * An opened pod (D221): its four seeds, one per cell of the square, each with its words; tapping one raises it (in place
- * of Take) and the others drift off (D223). [PLACEHOLDER: the pod's look and the drawn grid wait for the UI/UX pass, D215]
+ * An opened pod (D221): its seeds, one per cell of the square, each with its words, under `line`; tapping one raises it
+ * and the others drift off (D223). [PLACEHOLDER: the pod's look and the drawn grid wait for the UI/UX pass, D215]
  */
-export function PodPick({ pod, spot, full, actions }: PodPickProps) {
-  const blocked = full ? FULL : null;
+export function PodPick({ pod, line = PICK_ONE, blocked, onPick, onBlocked }: PodPickProps) {
   return (
     <div>
-      <p className="family-says" data-role="pick-one">{PICK_ONE}</p>
+      <p className="family-says" data-role="pick-one">{line}</p>
       <div className="who-rests-grid partners" data-role="pod">
-        {pod.map((seed, i) => (
-          <PodSeed key={i} seed={seed} blocked={blocked} onPick={() => actions.takeSeedling(spot, i)} onBlocked={actions.blockedTap} />
-        ))}
+        {pod.map((seed, i) => <PodSeed key={i} seed={seed} blocked={blocked} onPick={() => onPick(i)} onBlocked={onBlocked} />)}
       </div>
     </div>
   );

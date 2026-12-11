@@ -1,5 +1,4 @@
 import { friendStage, type Friend, type FriendStage } from '../../game/friends';
-import { raiseStage } from '../../game/raising';
 import { giftDetails } from '../../game/gifts';
 import type { Plot } from '../../game/growth';
 import { wateringOpen } from '../../game/petals';
@@ -24,8 +23,6 @@ import { NextStage } from './NextStage';
 import { NextStep } from './NextStep';
 import { IconText } from '../common/IconText';
 import { SHOWS } from '../../mode';
-import { Greetings } from '../firstFriend/Greetings';
-import { RaiseStep } from '../firstFriend/RaiseStep';
 import { friendArtStage } from './labels';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
@@ -59,21 +56,11 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
         <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} />
-        {friend.raise ? <RaisedSteps {...her} plot={plot} friend={friend} /> : <GrownSteps {...her} stage={stage} />}
+        <GrownSteps {...her} stage={stage} />
         {SHOWS.gifts && <FriendGift {...her} friend={friend} />}
         <CareBox {...her} friend={friend} />
         <FriendMoreInfo s={s} friend={friend} />
       </div>
-    </>
-  );
-}
-
-/** A friend being raised (the first-friend slice): the parents' greeting until their leaves, then their next raise step. */
-function RaisedSteps({ s, now, actions, index, plot, friend }: FriendDetailsProps & { plot: Plot; friend: Friend }) {
-  return (
-    <>
-      {plot.hatch && raiseStage(friend.raise!, now).kind === 'sprout' && <Greetings s={s} hatch={plot.hatch} />}
-      <RaiseStep raise={friend.raise!} now={now} index={index} actions={actions} />
     </>
   );
 }

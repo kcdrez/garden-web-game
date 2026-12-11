@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Clearing } from './pairing';
+import type { Pattern } from './patterns';
 import type { ResearchId } from './content';
 import { migrateSave } from './migrate';
 import { nextPot } from './potBuilds';
@@ -34,7 +35,7 @@ function v26(s: GameState) {
 }
 
 /** The nursery a save from before spots comes out with: its one clearing as the first spot (and its bee, B4-1). */
-const ONE_EMPTY_SPOT = [{ clearing: null }];
+const NO_SPOTS: never[] = [];
 
 /** A v23 save: v24 without slice 1's fields (relatives, Boxes, madeHoney); `research` may hold the old Bees levels. */
 function v23(s: GameState, research: OldResearch = {}) {
@@ -73,7 +74,7 @@ describe('save migration', () => {
     pots[6] = { herb: null };
     pots[7] = { herb: { plant: 'basil', plantedAt: T0 } };
     const s = migrateSave(v20({ ...herbal(), pots }))!;
-    expect(s).toMatchObject({ version: 28, loosePots: 0, potBuild: null });
+    expect(s).toMatchObject({ version: 29, loosePots: 0, potBuild: null });
     expect(nextPot(s)).toEqual({ cost: 300, buildMs: 15 * 60_000 });
   });
 
@@ -87,7 +88,7 @@ describe('save migration v21 → v22 (the tutorial, D61–D65)', () => {
   it('a save past the first pumpkin is past the tutorial, with no gift, and its hive stays open', () => {
     const old = { ...pastTutorial(newGame(T0)), seedsSeen: ['radish', 'lettuce', 'sunflower', 'peas'] } as GameState;
     const s = migrateSave(v21(old))!;
-    expect(s).toMatchObject({ version: 28, giftSeeds: [], hive: { unlocked: true } });
+    expect(s).toMatchObject({ version: 29, giftSeeds: [], hive: { unlocked: true } });
     expect(tutorialDone(s)).toBe(true);
     expect(s.seedsSeen).toEqual(['radish', 'sunflower', 'peas']); // lettuce left the starting seeds
   });
@@ -110,14 +111,14 @@ describe('save migration v22 → v23 (test 2, D105: the Meadow carries over)', (
   it('keeps the Meadow and the garden, with an empty clearing, no seedlings and the hybrid counted at 0', () => {
     const meadow = withPairs(7);
     const s = migrateSave(v22(meadow))!;
-    expect(s).toEqual({ ...meadow, nursery: ONE_EMPTY_SPOT, bees: [0] });
-    expect(s).toMatchObject({ version: 28, seedlings: [] });
+    expect(s).toEqual({ ...meadow, nursery: NO_SPOTS, bees: [0] });
+    expect(s).toMatchObject({ version: 29, seedlings: [] });
     expect([s.seeds.hybrid, s.harvested.hybrid]).toEqual([0, 0]);
   });
 
   it('older saves come through v22 → v23 → v24 → v25 too', () => {
-    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 28, nursery: ONE_EMPTY_SPOT, seedlings: [], relatives: [] });
-    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 28, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
+    expect(migrateSave(v21(newGame(T0)))).toMatchObject({ version: 29, nursery: NO_SPOTS, seedlings: [], relatives: [] });
+    expect(migrateSave(v20(newGame(T0)))).toMatchObject({ version: 29, hive: { boxes: 0, boxesStartedAt: null, madeHoney: false } });
   });
 });
 
@@ -130,7 +131,7 @@ describe('save migration v23 → v24 (D29 slice 1, D131: nobody loses anything)'
 
   it('a save with no Bees levels: nothing learned, no Boxes; a built Hive has made honey', () => {
     const s = migrateSave(v23(builtHive()))!;
-    expect(s).toMatchObject({ version: 28, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
+    expect(s).toMatchObject({ version: 29, relatives: [], honey: 7, hive: { boxes: 0, boxesStartedAt: null, madeHoney: true } });
     expect(migrateSave(v23(newGame(T0)))!.hive.madeHoney).toBe(false);
   });
 
@@ -173,14 +174,14 @@ describe('save migration v24 → v25 (the Looks slice, D183: nursery spots)', ()
   it('the one clearing becomes the first spot, and every pairing so far counts as its own (its ladder carries on)', () => {
     const paired = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
     const s = migrateSave({ ...v24(paired), pairings: 4 } as { version: number })!;
-    expect(s.version).toBe(28);
+    expect(s.version).toBe(29);
     expect(s.nursery).toEqual([{ clearing: spotAt(paired, 0).clearing }]);
     expect(s.bees).toEqual([4]);
     expect(s).not.toHaveProperty('clearing');
   });
 
-  it('an empty clearing becomes one empty spot', () => {
-    expect(migrateSave(v24(withPairs()))!.nursery).toEqual(ONE_EMPTY_SPOT);
+  it('an empty clearing closes up: no places (v29, arrival order)', () => {
+    expect(migrateSave(v24(withPairs()))!.nursery).toEqual(NO_SPOTS);
   });
 });
 
@@ -190,7 +191,7 @@ describe('save migration v26 → v27 (B4-1, D220: bees)', () => {
     const one = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5), rules));
     const two = ok(startPairing({ ...one, bees: [3, 1] }, 2, 3, T0, PACE, seq(0.5), rules));
     const s = migrateSave(v26(two) as { version: number })!;
-    expect(s.version).toBe(28);
+    expect(s.version).toBe(29);
     expect(s.bees).toEqual([3, 2]); // bee 0's 3 as set, bee 1's 1 + this pairing
     expect(s.nursery.map((n) => (n.clearing?.stage === 'pairing' ? n.clearing.bee : null))).toEqual([0, 1]);
     expect(s.nursery[0]).not.toHaveProperty('pairings');
@@ -212,7 +213,7 @@ describe('save migration v27 → v28 (two pattern copies, D221)', () => {
       nursery: [{ clearing: { ...clearing, seedling: { ...clearing.seedling, pattern: PLAIN }, extras: [{ ...clearing.seedling, pattern: SPOTS }] } }],
     };
     const s = migrateSave(old)!;
-    expect(s.version).toBe(28);
+    expect(s.version).toBe(29);
     expect(s.mothers![0].copies).toEqual([SPOTS, SPOTS]);
     expect(s.mothers![1].copies).toEqual([PLAIN, PLAIN]);
     expect(s.mothers![2]).not.toHaveProperty('copies');
@@ -220,5 +221,40 @@ describe('save migration v27 → v28 (two pattern copies, D221)', () => {
     const seed = spotAt(s, 0).clearing!;
     expect(seed.seedling.copies).toEqual([PLAIN, PLAIN]);
     expect(seed.extras![0].copies).toEqual([SPOTS, SPOTS]);
+  });
+});
+
+describe('save migration v28 → v29 (one place, D225)', () => {
+  const corn = { plant: 'corn' as const, colour: { hue: 2, saturation: 75, brightness: 80 }, pattern: { kind: 'plain' as const } };
+  const hatch = { parents: [0, 0] as [number, number], personality: 'spicy' as const };
+  const raise = { leavesAt: T0 + 60_000, flowerAt: T0 + 180_000 };
+  const friend = { name: 'Fern', personality: 'spicy' as const, since: T0, gift: { startedAt: T0, ms: 60_000, roll: 0 }, raise };
+  const seedling = { ...corn, copies: [corn.pattern, corn.pattern] as [Pattern, Pattern], ...hatch };
+  const flying: Clearing = { stage: 'pairing', startedAt: T0, ms: 10_000, bee: 0, seedling };
+
+  /** A Meadow v28 save: a friend raised on bed 5 (leaves never tapped), a sprout on bed 4, a seedling in the tray, a hole. */
+  function meadowV28() {
+    const s = newGame(T0);
+    const plots = s.plots.slice();
+    plots[5] = { ...corn, plantedAt: T0, baseGrowMs: 10_000, hatch, friend };
+    plots[4] = { ...corn, plantedAt: T0 + 5_000, baseGrowMs: 10_000, hatch };
+    plots[3] = { plant: 'radish', plantedAt: T0 };
+    return { ...s, version: 28, gardener: { given: [0] }, plots, seedlings: [seedling], nursery: [{ clearing: null }, { clearing: flying }] };
+  }
+
+  it('beds\' friends and sprouts move into the row keeping their times, oldest first, then the tray\'s, then the seeds', () => {
+    const s = migrateSave(meadowV28())!;
+    expect(s.nursery.map((n) => n.clearing!.stage)).toEqual(['planted', 'planted', 'hatched', 'pairing']);
+    expect(s.nursery[0].clearing).toMatchObject({ plantedAt: T0, growMs: 10_000, friend: { name: 'Fern', raise } });
+    expect(s.nursery[1].clearing).toMatchObject({ plantedAt: T0 + 5_000, seedling: { personality: 'spicy', parents: [0, 0] } });
+    expect(s.nursery[2].clearing).toMatchObject({ seen: true, seedling: { plant: 'corn' } });
+    expect([s.plots[5], s.plots[4], s.plots[3]?.plant, s.seedlings]).toEqual([null, null, 'radish', []]);
+  });
+
+  it('a normal save only closes its empty places', () => {
+    const { gardener: _, ...normal } = meadowV28();
+    const s = migrateSave(normal)!;
+    expect(s.nursery).toEqual([{ clearing: flying }]);
+    expect(s.plots[5]?.friend?.name).toBe('Fern');
   });
 });

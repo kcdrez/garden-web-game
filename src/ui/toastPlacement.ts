@@ -2,7 +2,7 @@
 // pot you acted on, above it if there's no room. Pure: rectangles in, a spot out.
 
 /** The plot, pot or Meadow spot an Undo toast belongs to. */
-export type ToastAnchor = { at: 'plot' | 'pot' | 'mother'; index: number };
+export type ToastAnchor = { at: 'plot' | 'pot' | 'mother' | 'cell'; index: number };
 
 /**
  * Where an Undo toast goes: at its tile, or at the usual bottom spot at every width (`AT_BOTTOM`: planting, j3, so a
@@ -14,10 +14,15 @@ export const AT_BOTTOM = 'bottom';
 /** An Undo toast for this plot. */
 export const atPlot = (index: number): ToastAnchor => ({ at: 'plot', index });
 
+/** An Undo toast for this place in the cradle row (D225). */
+export const atCell = (index: number): ToastAnchor => ({ at: 'cell', index });
+
 /** An Undo toast for this rooted plant's spot in the Meadow. */
 export const atMother = (index: number): ToastAnchor => ({ at: 'mother', index });
 
-const ANCHOR_SELECTORS: Record<ToastAnchor['at'], string> = { plot: '.plot[data-plot', pot: '.pot[data-corner', mother: '.meadow-spot[data-mother' };
+const ANCHOR_SELECTORS: Record<ToastAnchor['at'], string> = {
+  plot: '.plot[data-plot', pot: '.pot[data-corner', mother: '.meadow-spot[data-mother', cell: '.cradle-cell[data-spot',
+};
 
 /** A rectangle on screen (viewport coordinates, px). */
 export interface Box {

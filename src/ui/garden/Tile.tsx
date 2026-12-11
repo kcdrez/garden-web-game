@@ -11,9 +11,6 @@ import { SeedLeavingTile } from './SeedLeavingTile';
 import { useSeedLeaving } from './useSeedLeaving';
 import { useBee } from './useBee';
 import { WaitingPlot } from './WaitingPlot';
-import { isUnnamedSprout } from '../../game/raising';
-import { SproutPlot } from '../firstFriend/SproutPlot';
-import { FIRST_FRIEND_SLICE } from '../../mode';
 
 type TileProps = ViewProps & { index: number; t: string };
 
@@ -34,7 +31,6 @@ function PlotTile({ bee, ...props }: TileProps & { bee: ReturnType<typeof useBee
   const status = tileStatus(s, index, now);
   const leaving = useSeedLeaving(status, s.relatives);
   if (s.plots[index]?.friend) return <FriendTile {...props} />;
-  if (FIRST_FRIEND_SLICE && isUnnamedSprout(s, index, now)) return <SproutPlot {...props} />;
   switch (status.kind) {
     case 'empty':
       return leaving ? <SeedLeavingTile index={index} leaving={leaving} /> : <EmptyPlot {...props} beeLeaving={bee.bee === 'leaving'} onBeeLeft={bee.left} />;

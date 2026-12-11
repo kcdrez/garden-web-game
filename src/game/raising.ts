@@ -2,7 +2,7 @@
 // seedling planted in its place in the row (cradle.ts) sprouts, and at sprout they speak first, then you name them.
 // Their leaves come on their own (L1) and their flower at its time from planting, by the raise ladder (D227); the bloom
 // waits for your tap, and they step into the Meadow and can pair. Pure rules: `now`, the B+ `pace` and the `rng` come
-// in as arguments. [Until the row's UI lands, a seedling on a bed is raised the same way: `isUnnamedSprout`, `nameSprout`.]
+// in as arguments.
 
 import { FIRST_FRIEND, type BPlusPace } from './content';
 import type { Rng } from './colour';
@@ -16,7 +16,6 @@ import { closeSpot, changeSpot } from './nursery';
 import { ladderStep } from './pairingLadder';
 import { patternTrait } from './patterns';
 import type { Seedling } from './hatch';
-import { tileStatus } from './plots';
 import { settle } from './settle';
 import type { GameState, Result } from './state';
 
@@ -39,9 +38,8 @@ export function raiseStage(raise: Raise, now: number): RaiseStage {
   return now < raise.flowerAt ? { kind: 'leaves', flowerInMs: raise.flowerAt - now } : { kind: 'flowerDue' };
 }
 
-/** Friends named in the row (or on a bed) so far, still being raised. */
-const beingRaised = (s: GameState): number =>
-  s.nursery.filter(({ clearing }) => clearing?.stage === 'planted' && clearing.friend).length + s.plots.filter((p) => p?.friend?.raise).length;
+/** Friends named in the row so far, still being raised. */
+const beingRaised = (s: GameState): number => s.nursery.filter(({ clearing }) => clearing?.stage === 'planted' && clearing.friend).length;
 
 /** How many friends you've raised so far (D227): yours in the Meadow, and those named before, still growing. */
 export const raisedSoFar = (s: GameState): number => yourRooted(s).length + beingRaised(s);
@@ -83,23 +81,4 @@ export function bloom(state: GameState, spot: number, now: number, pace: BPlusPa
   if (!cell || !friend?.raise || raiseStage(friend.raise, now).kind !== 'flowerDue') return { ok: false, error: 'Not in flower yet' };
   const mother = newMother(rootingOf(cell.seedling, friend), friend.gift, now, pace);
   return { ok: true, state: changeMothers(closeSpot(s, spot), now, [...(s.mothers ?? []), mother]) };
-}
-
-/** Is the plant on this tile a pair's seedling that has sprouted and has no name yet (S2: it speaks, then you name it)? */
-export function isUnnamedSprout(s: GameState, tile: number, now: number): boolean {
-  const plot = s.plots[tile];
-  return !!plot?.hatch && !plot.friend && tileStatus(s, tile, now).kind === 'ready';
-}
-
-/** Name the sprout on this tile (a bed, until the row's UI lands): they become a friend being raised. */
-export function nameSprout(state: GameState, tile: number, now: number, pace: BPlusPace, typed: string, rng: Rng = Math.random): Result {
-  const s = settle(state, now);
-  const plot = s.plots[tile];
-  if (!plot || !isUnnamedSprout(s, tile, now)) return { ok: false, error: 'No sprout to name there' };
-  const name = cleanName(typed);
-  if (!name) return { ok: false, error: 'They need a name' };
-  const friend = namedFriend(s, name, plot.hatch!.personality, plot.plantedAt, now, pace, rng);
-  const plots = s.plots.slice();
-  plots[tile] = { ...plot, friend };
-  return { ok: true, state: { ...s, plots } };
 }

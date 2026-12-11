@@ -26,8 +26,11 @@ export type ClearingView = {
   wrapped: boolean;
 };
 
-/** Busy spots with a bee at work first, so a plant's stop follows the pairing they're in over an older seedling. */
-const pairingFirst = (s: GameState) => busySpots(s).sort((a, b) => Number(a.clearing.stage !== 'pairing') - Number(b.clearing.stage !== 'pairing'));
+/**
+ * Busy spots with a bee at work first, so a plant's stop follows the pairing they're in over an older seedling; a seed
+ * planted in the row (D225) isn't on the bee's route.
+ */
+const pairingFirst = (s: GameState) => busySpots(s).filter(({ clearing }) => clearing.stage !== 'planted').sort((a, b) => Number(a.clearing.stage !== 'pairing') - Number(b.clearing.stage !== 'pairing'));
 
 /**
  * A rooted plant's stop on the bee's route while a spot holds their seed or seedling: 1 the first-picked, 2 the
