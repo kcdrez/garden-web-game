@@ -5,7 +5,22 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at de6788d): pick up here.** Since 3dfd93f: KC's round-2 answers (fd4b98c), D194–D198
+**Checked 2026-12-11 (PM, at 363e558): pick up here.** Since de6788d: KC's round-3 answers (b110287), D199–D203
+(811c7e3) and Desire's round 4 (363e558) are in; nothing new is built. KC answered round 4
+([his words](playtest-2026-12-10.md), "round 4"; [D204–D209](open-questions.md)): F2, G1 (G3 tabled), T2, K4 with
+corn. **Correction:** Order items 1–3 below (round 4, KC picks, the brief) are done.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. ~~**Paige writes the slice brief**~~ → done: [first-friend slice](briefs/2026-12-11-first-friend-slice.md)
+   (placeholders [#96](open-questions.md)).
+2. **Devin builds the first-friend slice** (Meadow builds only: meadow and meadow-dev; dev/play unchanged), in the
+   brief's cut order (cut 10 Chat, 8, then 7 if it runs long); reports the minute the 4th pairing lands.
+3. **Quick check:** Paige walks it at phone size; Arthur glances at the corn body; T2's count adjusted if spots land
+   well under 10 min (brief, PM call 1).
+4. **Phone preview for KC:** republish "Garden (preview)" from the meadow-dev build, with a fresh-save build note.
+5. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+
+**Checked 2026-12-11 (PM, at de6788d; history, superseded above).** Since 3dfd93f: KC's round-2 answers (fd4b98c), D194–D198
 (a1c466c) and Desire's round 3 (de6788d) are in; nothing new is built. KC answered round 3
 ([his words](playtest-2026-12-10.md), "round 3"; [D199–D203](open-questions.md)). **Correction:** Order items 1–2
 below (round 3, KC picks) are done; KC's answers need a round 4 before the brief.
@@ -200,6 +215,11 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Brainstorm, not a decision: G3, "a colour that remembers"** (KC, 2026-12-11: "I like G3 as later. Players can
+  nudge the percents through various items or actions. Table it for now."; [D206](open-questions.md)). A visible
+  keepsake of a grandparent's colour; two friends keeping the same one can throw back to it, pure; items or actions
+  nudge the chance. Risks to raise: chance must stay visible and earned, never bought; no player maths. Comes back if
+  families need more surprise, or with #94. [Round 4 §3](proposals/2026-12-11-first-friend-slice.md)
 - **Brainstorm, not a decision: needs / happiness bars per plant** (KC, 2026-12-11: "Maybe later we build a social bar
   or happiness for the plants. A slimmed down version of The Sims for each plant having a few needs/bars. Table that
   for now just brainstorming"). Tabled by KC. A candidate for the "larger game" after breeding ([#95](open-questions.md),
@@ -315,6 +335,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~First-friend slice rounds 2–4 (Desire)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)
 - ~~First-friend slice proposal, round 1 (Desire)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
 - ~~Hide the Awake switch, gifts, honey and research in the Meadow builds~~ (3bda3c0; D185)
 - ~~KC plays the Meadow + Looks slice; notes recorded~~ (2026-12-11); decided D184–D188

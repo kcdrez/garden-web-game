@@ -2,7 +2,28 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at de6788d)
+## ▶ Pick up here (2026-12-11, PM, at 363e558)
+
+**Correction (PM, 2026-12-11, at 363e558):** Desire's round 4 is in (363e558) and KC answered it: D204–D209. F2 (pick
+one elder; their own seed is your first friend), G1 for the other primaries (a tutorial-sake cost KC accepts), G3
+tabled, T2 (the 4th pairing's seed brings spots), K4 with corn confirmed, plain × plain stays plain. Items 1–3's
+"round 4 / KC picks / brief" below are done: the [slice brief](briefs/2026-12-11-first-friend-slice.md) is written,
+placeholders in #96. Nothing new is built since 3bda3c0.
+
+**What's first next (PM calls, KC can override):**
+1. **Devin builds the first-friend slice** ([brief](briefs/2026-12-11-first-friend-slice.md)), Meadow builds only, in
+   the brief's cut order; reports the minute the 4th pairing lands.
+2. **Quick check:** Paige walks it at phone size; Arthur glances at the corn body. Paige adjusts T2's count if the
+   spots land well under 10 min (brief, PM call 1).
+3. **Phone preview for KC** (republish "Garden (preview)" from the meadow-dev build), with a build note (fresh save).
+4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+
+**Waiting on KC's feel from play:** the first-friend slice (does the first pick feel like yours; is the minute-3 cross
+a plan; do the spots land); whether breeding looks is the core hook (#92); what the larger game is (#95, D197).
+**Waiting on KC (decisions):** none for this build; review of D170–D209 at the next real playtest. Simon: soon, not yet
+(D192). Alpha #65–#71 parked.
+
+### Pick-up notes at de6788d (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at de6788d):** Desire's round 3 is in (de6788d) and KC answered it: D199–D203. KC
 leans K4 (one kind in primaries, D199), wants the first friend to be a primary, not a blend (D200), leans PU2/PU3 at a
@@ -2497,6 +2518,8 @@ batch (Next session); pots stay instant until #37 is decided.
   round 2's open ★ calls (Pip as the late bloomer, one spicy elder). Then Paige writes the slice brief and Devin builds.
   - **2026-12-11, KC on round 3:** D199–D203. Item 1 leans K4 (one kind); item 3 leans PU2/PU3; item 2 (primaries
     early) still open. Waits on Desire's round 4.
+  - **2026-12-11, KC on round 4:** D204–D209. Nothing waits now: the start is F2 with corn in three primaries (K4),
+    patterns arrive at the 4th pairing. Next: the [slice brief](briefs/2026-12-11-first-friend-slice.md).
 - **D199: the start leans K4, one kind in three primaries; K1 only if Desire judges the confusion acceptable (KC
   decision, 2026-12-11, a leaning; waits on round 4).** KC: "I think we just go for k4. I'm concerned that if we
   cross the elders initially but not a hybrid and then later when the player does it it'll be a disconnect. If desire
@@ -2512,14 +2535,17 @@ batch (Next session); pots stay instant until #37 is decided.
      another]` (listed in #93).
   - Rejected for now: **K2** (a 50/50 kind roll: chance where KC wants choice); **K3** (hybrids as full friends: big,
     and needs a kinds chart; #94 stays open separately).
+  - **2026-12-11, round 4: settled → K4, see D208.** Desire judged K1's disconnect not acceptable; the kind is corn.
 - **D200: the first friend should be a primary, not a blend (KC decision, 2026-12-11; how waits on round 4).** KC:
   "But I don't think we should blend the colors here. The point is to give a primary color initially. Is my concern
   about primary colors not shared?" The main session shares it: under O3 the first pairing blends two elders, so the
   first friend is orange, green or purple and the player never owns a primary; the same tension makes PC2 undercut the
   first choice (D203). **Open for round 4:** how O3's first pairing gives a primary (or how O3 changes) while keeping
   the choice that "sparks the emotional investment" (D191). This reopens part of D189/D198 item 4 (O3 as a cross).
+  - **2026-12-11, KC on round 4: settled → F2, see D204** (pick one elder; their own seed is your first friend).
 - **D201: the blue kind would be corn, likely moot (KC decision, 2026-12-11).** KC: "2. Corn but may be irrelevant as
   above details." Applies only if a three-kinds start returns (K1); under K4 (D199) it waits for when kinds arrive.
+  - **2026-12-11: no longer moot.** Corn is the slice's one placeholder kind under K4 (D208).
 - **D202: patterns lean PU2 or PU3, at a set time, with a foreshadowing line (KC decision, 2026-12-11, a leaning;
   waits on round 4).** KC: "3. Leaning pu2 or 3. Could be a set time and something like \"there's a mutation you got
   spots!\" Or \"you got spots! There must be something else pollinating nearby...\" as a foreshadowing to neighbors
@@ -2530,11 +2556,67 @@ batch (Next session); pots stay instant until #37 is decided.
   2. Still holds from round 3: plain × plain stays plain until patterns unlock (one small rule change to
      `inheritPattern`, whichever option).
   - Not picked: **PU1** alone (passive, nothing you did; KC keeps its set timing only).
+  - **2026-12-11, KC on round 4: settled → T2, the 4th pairing, see D207;** item 2 becomes "always" (D209).
 - **D203: primaries early stays open; PC2 worries KC, PC4 is a maybe (KC, 2026-12-11; no decision; waits on round
   4).** KC: "4. Pc2 removes the choice from your first one. If you get all 3 quickly, then why give a choice at all?
   Maybe that's okay. Tutorial is more linear. But I liked the choice as it sparks the emotional investment. Maybe pc4.
   Unsure on this one tbh." Open for round 4: get all three primaries early without killing the first choice. PC1
   (backcrossing, no build) stays true regardless; PC3 not raised.
+  - **2026-12-11, KC on round 4: settled → G1 on PC1, see D205** (a tutorial-sake cost KC accepts); PC4 is G3, tabled
+    (D206).
+- **D204: the first act is F2, pick one elder; their own seed is your first friend (KC decision, 2026-12-11).** KC:
+  "1. F2". ([round 4](proposals/2026-12-11-first-friend-slice.md) §2; [his words](playtest-2026-12-10.md), "round 4")
+  1. **Your first act is picking one elder.** The gardener offers each elder's own seed; you tap an elder, hear their
+     voice, and pick one. The bee visits that one flower (selfing, built rules: the blend of a colour with itself), so
+     your first friend is **a true primary** (red, yellow or blue, a few degrees off the elder's) and visibly theirs.
+  2. **The first cross comes when your friend flowers** (~3 min, R2): you pick which elder the bee brings to *your*
+     friend (P2, D191). That's where the planning hook lands, and your first blend starts from your friend's colour.
+  3. Settles D200 (the first friend is a primary) and replaces O3's "pick two parents" at second 1 (D189 item 1, D198
+     item 4): O3 bends to "pick one parent, cross at minute 3". Desire's honest con stands: it's closer to O1; what
+     keeps it ours is picking a *parent*, not a creature, and the elders stay.
+  - Rejected: **F1** ("takes after": the first pairing would teach a rule that minute 3 contradicts, the same
+    disconnect KC rejected K1 for); **F3** (a blended first friend: KC's primary concern stands).
+- **D205: the other two primaries arrive by G1, one per return; accepted as a tutorial-sake cost (KC decision,
+  2026-12-11).** KC: "2. G1 makes sense mechanically for progression, but would cheapen the choice of the initial one.
+  Maybe we just need to accept that for tutorial sake."
+  1. **G1, on PC1:** each elder you didn't pick offers their own seed later, **one per return** (the first open after
+     ≥ 4 h away `[PLACEHOLDER: 4 h]`), with a gardener line. An offer waits forever; nothing is lost by not coming back.
+     PC1 stays true (the elders never leave, keep their colours and are always partners).
+  2. **KC's cost, on record:** G1 cheapens the first pick a little. Accepted for the tutorial's sake; the first pick
+     still leads (it's the only primary you own in session 1, and your first cross starts from it). Revisit if play
+     shows the first pick stops mattering.
+  - Rejected: **G2** (one primary only: a friend × friend line could never reach the other two). G3 tabled (D206).
+- **D206: G3, "a colour that remembers", is tabled for later, with KC's nudge idea (KC, 2026-12-11; not now).** KC:
+  "I like G3 as later. Players can nudge the percents through various items or actions. Table it for now." A friend
+  carries a visible keepsake of a grandparent's colour, and two friends keeping the same one can throw back to it,
+  pure (round 3's PC4). **KC's addition:** items or actions could nudge those chances. Stretch, brainstorm (backlog).
+  Raise when it returns: the chance must stay visible and earned through play, never bought (the no-paying-for-random-
+  rolls line), and "nudging percents" must not become player maths.
+- **D207: the spots moment is T2, a set pairing, the 4th (KC decision, 2026-12-11).** KC: "3. T2. Unsure in the timing
+  being 20 mins (fine placeholder) but I think a set pairing is right"
+  1. **A set pairing, not a clock:** the seed from the player's 4th pairing `[PLACEHOLDER: 4th]` opens with spots,
+     whoever its parents are, in a spot colour none of the family or the elders has `[PLACEHOLDER: colour]`, with
+     KC's line: "You got spots! There must be something else pollinating nearby…" (wording last).
+  2. **The timing is a placeholder:** Desire's ~15–20 min at R2's numbers `[PLACEHOLDER: ~15–20 min]`; KC is unsure
+     about 20 minutes. The count is one number to tune after play.
+  3. Settles D202: PU2's outside origin (the line points past the garden, toward neighbours or the next crop unlock)
+     at PU1's set beat. The pay-off is later and open.
+  - Rejected: **T1** (a set time: play time must be counted, and an idle player hits it with nothing to see); **T3**
+    (the first own pair: a player who only pairs with elders never sees it, and "something nearby" says outside).
+- **D208: K4 is confirmed, one kind in three primaries; corn is the placeholder kind (KC decision, 2026-12-11,
+  settled by Desire's round-4 answer).** D199 asked Desire whether K1's disconnect was acceptable; Desire: no ("the
+  first rule a player learns should never be the one you later take back"), so K4 stands. The three elders are
+  **corn** `[PLACEHOLDER: kind; names last]` in red, yellow and blue, all plain, voices spicy (red), eager (yellow) and
+  generous (blue) `[PLACEHOLDER: voices]`. Corn was KC's pick for blue (D201) and Desire's suggestion for all three,
+  overridable without a decision. **Pumpkins are saved for a later, exciting unlock** (D199 item 3); kinds and the
+  cross-kind rule are decided when a second kind arrives (#94). Pip (the radish) and the hybrid leave the slice's
+  start. K1, K2 and K3 not picked (D199).
+- **D209: plain × plain stays plain, always (rule fix, 2026-12-11; follows from KC's T2 pick, D207).** Desire's round
+  4 §4: today `inheritPattern` steps two same-pattern parents along the ring and counts plain, so plain × plain makes
+  spots, and F2's selfed elder would come out spotted. Change: plain × plain never steps; the same non-plain pattern
+  still steps (spots × spots → stripes); mixed pairs still take one parent's, 50/50. Patterns enter the world only at
+  D207's moment and spread by inheritance. Replaces D202 item 2's "until unlocked" and the Looks slice's
+  "plain × plain → spots" check (#93).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3331,6 +3413,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     may change the ring and the starters before Devin starts.
     - **2026-12-11, PM:** added: the starting kind under K4 (D199 item 3); pumpkins until KC or Desire names another,
       since KC would save pumpkins for a later unlock.
+    - **2026-12-11, PM:** the starting kind is now corn (D208), listed in #96. The starters' patterns are gone from
+      the first-friend start (all three elders plain), and the ring no longer steps plain × plain (D209).
 94. **Hybrids as parents and pattern carriers (KC, 2026-12-11, after playing the Meadow + Looks slice; note only).**
     KC wanted to pair a hybrid and found it can't pollinate ("I know it's planned but it's a good sign that I was
     already interested to try it"), and that hybrids don't keep any patterns: "Something we need to figure out as
@@ -3350,3 +3434,21 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-11, KC (partial answer, D197):** "I think breeding is the first piece to a larger one but unsure what
       that larger one is." Leaning: breeding is the opening. Still open: what the larger game is. N1 Chat (D195) is
       the first small non-breeding action; Sims-style needs bars are a tabled brainstorm (backlog, Stretch).
+
+96. **First-friend slice placeholders (PM, 2026-12-11; D204–D209; [brief](briefs/2026-12-11-first-friend-slice.md)).**
+    Filled in to keep the build moving, each `[PLACEHOLDER]` until KC plays. From Desire's round-4 build scope:
+    - the kind: **corn** for all three elders (D208; names last);
+    - the elders' voices: red spicy, yellow eager, blue generous; their names stay Bramble, Biscuit and Moss (names
+      last);
+    - the raise numbers (R2, D190): first friend sprout 10 s, leaves 1 m, flower 3 m; later friends sprout 10 s, leaves
+      2 m, flower 10 m;
+    - G1's return: the first open after ≥ 4 h away (D205);
+    - T2's count: the **4th** pairing, and its timing, Desire's ~15–20 min (KC unsure about 20 min; D207);
+    - the outside spot colour (D207);
+    - all of Desire's draft lines, including KC's spots line as worded (names last).
+    PM calls in the brief (KC can override), also placeholders: what counts as a pairing (every bee visit, the
+    gardener's selfed seeds included); the spot colour as the named hue farthest from the family and elders; spots
+    carried by the next seed if the first spotted one isn't kept; G1's order (red → yellow → blue, skipping your pick),
+    one offer waiting at a time, H1's line before the offer; the staged opening on the first cross's seed; corn's
+    primitive tinted body (Devin, until sprites, D184); the gardener says the spots line.
+    Supersedes #93's "starting kind" note and its "plain × plain → spots" (D209).
