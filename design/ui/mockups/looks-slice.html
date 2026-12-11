@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Looks slice: patterns and nursery spots (Arthur, 2026-12-10)</title>
+<link rel="stylesheet" href="../../../src/theme.css">
+<style>
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body, system-ui, sans-serif); }
+  h2 { font-size: var(--text-lg); margin: var(--space-6) var(--space-6) var(--space-3); }
+  p.note { margin: 0 var(--space-6) var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+  /* sprite rules, as style.css has them, plus the new pattern layer */
+  .plant-art { display: block; }
+  .plant-art path, .plant-art ellipse { stroke: var(--color-outline); stroke-width: 1.5; stroke-linejoin: round; }
+  .plant-art .art-body { fill: var(--plant-tint); }
+  .plant-art .art-body.tone2 { fill: color-mix(in oklab, var(--plant-tint) var(--two-tone-mix), var(--color-surface)); }
+  .plant-art .art-leaf path { fill: var(--color-primary); }
+  .plant-art .art-stem { fill: var(--color-wood); }
+  .plant-art .art-pattern * { fill: var(--pattern-tint); stroke: none; }
+  .plant-art .art-pattern .ring { fill: none; stroke: var(--pattern-tint); stroke-width: 2.2; }
+  .plant-art .art-line { fill: none; }
+  /* sheet */
+  .sheet { display: grid; grid-template-columns: 74px repeat(6, auto); gap: 6px 10px; align-items: end; margin: 0 var(--space-6); }
+  .sheet .hd { font-size: var(--text-xs); font-weight: 800; color: var(--color-text-muted); align-self: center; }
+  .cell { display: flex; align-items: flex-end; gap: 4px; padding: 4px; background: var(--color-grass); border-radius: var(--radius-sm); }
+  .cell.surface { background: var(--color-surface); }
+  .words { font-size: var(--text-xs); line-height: var(--leading-xs); max-width: 104px; }
+  /* nursery */
+  .field { position: relative; margin: var(--space-6); padding: var(--space-6) var(--space-4) var(--space-4); background: var(--color-grass); border: var(--outline); border-radius: var(--radius-lg); }
+  .nursery { position: relative; padding-top: 28px; }
+  .nursery > .nursery-sign { position: absolute; top: 0; left: 0; }
+  .nursery-sign { display: inline-block; padding: 0 var(--space-3); border: var(--border-hair); border-radius: var(--radius-pill); background: var(--color-surface); font-size: var(--text-xs); font-weight: 800; line-height: 20px; }
+  .spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  @media (min-width: 1200px) { .spots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .spot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--space-2);
+    min-height: 156px; padding: 26px var(--space-2) var(--space-3); border: 0; border-radius: 50%; font: inherit; color: var(--color-text);
+    background: radial-gradient(closest-side, var(--color-accent-soft), transparent); }
+  button.spot { cursor: pointer; }
+  button.spot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .spot.free .free-word, .spot.later .later-word { font-size: var(--text-xs); font-weight: 700; line-height: 20px; padding: 0 var(--space-3); border-radius: var(--radius-pill); text-align: center; }
+  .spot.free .free-word { background: var(--color-surface); color: var(--color-text-muted); border: var(--border-hair); }
+  .spot.later { background: none; border: 2px dashed var(--color-grass-dark); border-radius: 50%; }
+  .spot.later .later-word { background: var(--color-surface-sunken); color: var(--color-text-muted); line-height: var(--leading-xs); padding: 2px var(--space-3); max-width: 120px; }
+  .dimple { width: 52px; height: 12px; border-radius: 50%; background: var(--color-soil); border: var(--border-hair); box-shadow: inset 0 3px 0 var(--color-soil-empty); }
+  .spot.later .dimple { background: var(--color-grass-dark); border: 1.5px dashed var(--color-border-strong); box-shadow: none; }
+  .art { position: relative; width: 64px; height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+  .art::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -3px; height: 12px; border-radius: 50%; background: var(--color-soil); border: var(--border-hair); box-shadow: inset 0 3px 0 var(--color-soil-empty); z-index: 0; }
+  .art > * { position: relative; z-index: 1; }
+  .pill { font-size: var(--text-xs); font-weight: 800; line-height: 20px; padding: 0 var(--space-3); background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: var(--radius-pill); white-space: nowrap; }
+  .chip { font-size: var(--text-xs); font-weight: 700; line-height: 22px; padding: 0 var(--space-3); background: var(--color-surface); border: var(--border-hair); border-radius: var(--radius-pill); }
+  .look { font-size: var(--text-xs); font-weight: 700; line-height: var(--leading-xs); text-align: center; background: var(--color-surface); border: var(--border-hair); border-radius: var(--radius-sm); padding: 1px var(--space-3); max-width: 100%; }
+  .new-mark { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); padding: 0 7px; line-height: 19px; border-radius: var(--radius-pill); background: var(--color-accent); border: var(--border-hair); font-size: var(--text-xs); font-weight: 800; }
+  .seed { width: 40px; height: 40px; }
+  .seed path { stroke: var(--color-outline); stroke-width: 1.5; }
+  .toast { margin: 0 var(--space-6); display: inline-block; background: var(--color-toast); color: var(--color-surface); padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); font-weight: 700; font-size: var(--text-sm); }
+  .wrap { max-width: 1240px; }
+</style></head>
+<body><div class="wrap">
+<h2>1. Patterns at 64px (Meadow) and 36px (packet, tray)</h2>
+<p class="note">Columns: plain, spots, stripes, rings, patches, dipped (top). Pattern colour is set by the 3:1 rule. Last rows: the hybrid's built Dipped, for comparison.</p>
+<div class="sheet" id="sheet"></div>
+<h2>2. The nursery on a phone: two spots busy, the third not open yet</h2>
+<div class="field"><div class="nursery"><span class="nursery-sign">🌱 Nursery</span><div class="spots" id="n1"></div></div></div>
+<h2>3. Later: four spots (opened seedling, closed seed, a free spot, a new spot)</h2>
+<div class="toast">🌱 A new nursery spot! · 4 of 4 open</div>
+<div class="field"><div class="nursery"><span class="nursery-sign">🌱 Nursery</span><div class="spots" id="n2"></div></div></div>
+</div>
+<script>
+// ---- colour helpers (same maths as src/game/colourDistance.ts plantRgb) ----
+const rgbOf = ({hue, saturation, brightness}) => { const s = saturation/100, v = brightness/100;
+  const ch = n => { const k = (n + hue/60) % 6; return Math.round(255*(v - v*s*Math.max(0, Math.min(k, 4-k, 1)))); };
+  return [ch(5), ch(3), ch(1)]; };
+const css = c => `rgb(${rgbOf(c).join(' ')})`;
+const lin = c => { c /= 255; return c <= 0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4; };
+const lum = ([r,g,b]) => 0.2126*lin(r) + 0.7152*lin(g) + 0.0722*lin(b);
+const ratio = (a, b) => (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+function patternInk(body, pat) {
+  const Lb = lum(rgbOf(body)); const ok = c => ratio(lum(rgbOf(c)), Lb) >= 3;
+  if (ok(pat)) return pat;
+  let c = { ...pat };
+  if (Lb >= 0.18) { while (!ok(c) && c.brightness > 0) c = { ...c, brightness: Math.max(0, c.brightness - 2) }; return c; }
+  c = { ...c, brightness: 100 }; while (!ok(c) && c.saturation > 0) c = { ...c, saturation: Math.max(0, c.saturation - 2) }; return c;
+}
+// ---- bodies: shapes, box and centre per kind and stage ----
+const BODY = {
+  pumpkin: { shapes: ['<ellipse cx="10" cy="19" rx="7" ry="9"/>','<ellipse cx="22" cy="19" rx="7" ry="9"/>','<ellipse cx="16" cy="19" rx="6" ry="9.5"/>'],
+    box: [3, 9.5, 29, 28.5], centre: [16, 19],
+    under: '<path class="art-stem" d="M15 10 C 15 7 16 5 19 4 L 19 6 C 17.5 7 17 8.5 17 10 Z"/>', over: '' },
+  radish: { shapes: ['<path d="M16 30 L 14 25 C 7 24 6 13 16 12 C 26 13 25 24 18 25 Z"/>'],
+    box: [7.5, 12, 24.5, 25], centre: [16, 18.5],
+    under: '<g class="art-leaf"><path d="M16 12 C 10 11 8 4 10 2 C 15 3 16 8 16 12 Z"/><path d="M16 12 C 22 11 24 4 22 2 C 17 3 16 8 16 12 Z"/></g>', over: '' },
+};
+// ---- the six masks: shapes in the 32-unit box, from the body's centre and box ----
+function mask(p, b) {
+  const [cx, cy] = b.centre, [x0, y0, x1, y1] = b.box; let out = '';
+  if (p === 'spots') for (let k = -2; k <= 2; k++) for (let j = -3; j <= 3; j++) out += `<circle cx="${cx + j*7 + (k % 2 ? 3.5 : 0)}" cy="${cy + k*6}" r="2.1"/>`;
+  if (p === 'stripes') for (const d of [-13.75, -8.25, -2.75, 2.75, 8.25, 13.75]) out += `<rect x="${cx + d - 1.2}" y="0" width="2.4" height="32"/>`;
+  if (p === 'rings') for (const r of [3.6, 8.6]) out += `<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>`;
+  if (p === 'patches') out += `<ellipse cx="${cx-6}" cy="${cy-4.5}" rx="4.6" ry="3.6" transform="rotate(-20 ${cx-6} ${cy-4.5})"/><ellipse cx="${cx-3.6}" cy="${cy-6}" rx="2.6" ry="2.2"/>`
+    + `<ellipse cx="${cx+6.5}" cy="${cy+1.5}" rx="4.2" ry="5" transform="rotate(15 ${cx+6.5} ${cy+1.5})"/><ellipse cx="${cx+4.2}" cy="${cy+5}" rx="2.4" ry="2.2"/>`
+    + `<ellipse cx="${cx-3}" cy="${cy+7.5}" rx="3.2" ry="2.4"/>`;
+  if (p === 'dipped') { const split = y0 + (y1 - y0) * 0.42; out += `<path d="M0 ${split} q 2 2.2 4 0 t 4 0 t 4 0 t 4 0 t 4 0 t 4 0 t 4 0 t 4 0 V0 H0 Z"/>`; }
+  return out;
+}
+let uid = 0;
+function sprite(kind, body, pattern, patColour, size) {
+  const b = BODY[kind]; const id = 'b' + (uid++);
+  const ink = patColour ? patternInk(body, patColour) : body;
+  const fills = b.shapes.map(s => s.replace('/>', ' class="art-body"/>')).join('');
+  const lines = b.shapes.map(s => s.replace('/>', ' class="art-line"/>')).join('');
+  const pat = pattern === 'plain' ? '' : `<clipPath id="${id}">${b.shapes.join('')}</clipPath><g class="art-pattern" clip-path="url(#${id})">${mask(pattern, b)}</g>${lines}`;
+  return `<svg class="plant-art" viewBox="0 0 32 32" width="${size}" height="${size}" style="--plant-tint:${css(body)};--pattern-tint:${css(ink)}" aria-hidden="true">${b.under}${fills}${pat}</svg>`;
+}
+function hybrid(body, size) {
+  const id = 'h' + (uid++); const lobes = [[10.5,20,6,8],[21.5,20,6,8],[16,20,5.5,8.8]];
+  const e = (c) => lobes.map(([x,y,rx,ry]) => `<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`).join('');
+  const split = 12 + (28.8 - 12) * 0.58;
+  return `<svg class="plant-art" viewBox="0 0 32 32" width="${size}" height="${size}" style="--plant-tint:${css(body)}" aria-hidden="true">${BODY.radish.under}<path class="art-body" d="M15 29.5 L 16 31.5 L 17 29.5 Z"/>${e('art-body')}<clipPath id="${id}"><path d="M0 ${split} q 2 -2.2 4 0 t 4 0 t 4 0 t 4 0 t 4 0 t 4 0 t 4 0 t 4 0 V32 H0 Z"/></clipPath><g clip-path="url(#${id})">${e('art-body tone2')}</g></svg>`;
+}
+const H = { poppy:{hue:0,saturation:75,brightness:80}, butter:{hue:54,saturation:50,brightness:98}, cornflower:{hue:222,saturation:70,brightness:78},
+  plum:{hue:296,saturation:55,brightness:45}, mint:{hue:150,saturation:35,brightness:88}, raspberry:{hue:330,saturation:70,brightness:70}, indigo:{hue:248,saturation:65,brightness:50} };
+const PATTERNS = ['plain','spots','stripes','rings','patches','dipped'];
+const rows = [['Poppy pumpkin, butter', 'pumpkin', H.poppy, H.butter], ['Butter pumpkin, plum', 'pumpkin', H.butter, H.plum], ['Cornflower pumpkin, butter', 'pumpkin', H.cornflower, H.butter],
+  ['Raspberry radish, mint', 'radish', H.raspberry, H.mint], ['Mint radish, indigo', 'radish', H.mint, H.indigo]];
+let html = '<span></span>' + PATTERNS.map(p => `<span class="hd">${p}</span>`).join('');
+for (const [label, kind, body, pc] of rows) {
+  html += `<span class="hd">${label}</span>` + PATTERNS.map(p => `<span class="cell">${sprite(kind, body, p, pc, 64)}${sprite(kind, body, p, pc, 36)}</span>`).join('');
+}
+html += `<span class="hd">hybrid (built)</span>` + [H.poppy, H.butter, H.cornflower, H.raspberry, H.mint, H.plum].map(c => `<span class="cell">${hybrid(c,64)}${hybrid(c,36)}</span>`).join('');
+document.getElementById('sheet').innerHTML = html;
+
+const seed = `<svg class="seed" viewBox="0 0 32 32"><path d="M16 4 C 24 8 26 20 16 28 C 6 20 8 8 16 4 Z" fill="var(--color-wood)"/><path d="M16 6 V 26" fill="none" stroke="var(--color-wood-dark)" stroke-dasharray="2 2"/></svg>`;
+const closed = (names, t) => `<button class="spot"><span class="art">${seed}</span><span class="pill">${names}</span><span class="chip">Opens in ${t}</span></button>`;
+const opened = (names, kind, body, p, pc, words, fresh) => `<button class="spot">${fresh ? '<span class="new-mark">New</span>' : ''}<span class="art">${sprite(kind, body, p, pc, 64)}</span><span class="look">${words}</span><span class="pill">${names}</span></button>`;
+const free = `<div class="spot free"><span class="dimple"></span><span class="free-word">Free</span></div>`;
+const later = n => `<div class="spot later"><span class="dimple"></span><span class="later-word">Opens after ${n} more ${n === 1 ? 'pairing' : 'pairings'}</span></div>`;
+const fresh = `<div class="spot free"><span class="new-mark">New</span><span class="dimple"></span><span class="free-word">Free</span></div>`;
+document.getElementById('n1').innerHTML = opened('Biscuit × Moss', 'pumpkin', {hue:140,saturation:75,brightness:83}, 'spots', H.plum, 'Mint pumpkin, plum spots', true) + closed('Bramble × Moss', '40s') + later(1);
+document.getElementById('n2').innerHTML = opened('Bramble × Moss', 'pumpkin', {hue:294,saturation:72,brightness:79}, 'stripes', H.butter, 'Plum pumpkin, butter stripes') + closed('Sorrel × Pip', '12m') + free + fresh;
+</script></body></html>
