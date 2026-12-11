@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { NewMark } from '../common/NewMark';
+import { shownLook } from '../friends/LookLine';
 import { DetailsPopover } from '../details/DetailsPopover';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -16,9 +17,12 @@ type BusyClearingProps = ViewProps & { view: ClearingView };
 const clearingClass = (view: ClearingView, moment: HatchMoment, selected: boolean): string =>
   `meadow-clearing ${view.stage === 'pairing' ? 'pollinating' : 'open'}${moment ? ` ${moment}` : ''}${selected ? ' selected' : ''}`;
 
-/** What the clearing reads aloud, after `Nursery: `: the bee at work and when the seed opens, or the seedling (`, new` until met). */
+/** What the clearing reads aloud, after `Nursery: `: the bee at work and when the seed opens, or the seedling, its look
+ *  when shown, and `, new` until met. */
 const clearingLabel = (view: ClearingView): string =>
-  nurseryLabel(view.stage === 'pairing' ? closedClearingLabel(...view.names, view.remainingMs) : openClearingLabel(...view.names, view.fresh));
+  nurseryLabel(view.stage === 'pairing'
+    ? closedClearingLabel(...view.names, view.remainingMs)
+    : openClearingLabel(...view.names, view.fresh, shownLook(view.seedling)));
 
 /**
  * The clearing while it holds a seed or a seedling: a nursery (bee-path spec §4, D126), one button. No parent faces:

@@ -82,8 +82,9 @@ export const SEEDLING_WORD = 'Seedling';
 export const closedClearingLabel = (a: string, b: string, remainingMs: number): string =>
   `${capital(beeAtWork(a, b))}, seed opens in ${formatDuration(remainingMs)}`;
 
-/** The opened clearing, read out: `Pip and Moss's seedling, new`. */
-export const openClearingLabel = (a: string, b: string, fresh: boolean): string => `${seedlingName(a, b)}${fresh ? ', new' : ''}`;
+/** The opened clearing, read out: `Pip and Moss's seedling, new`, with its look when shown (`…seedling, mint pumpkin, butter stripes, new`). */
+export const openClearingLabel = (a: string, b: string, fresh: boolean, look: string | null = null): string =>
+  `${seedlingName(a, b)}${look ? `, ${look.toLowerCase()}` : ''}${fresh ? ', new' : ''}`;
 
 /** The clearing's name on screen (D149): where a seed opens and a seedling waits. */
 export const NURSERY = 'Nursery';

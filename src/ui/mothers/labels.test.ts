@@ -26,6 +26,7 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
       drinking: { shown: '1 💧/hr · Gift grows', spoken: 'Awake, 1 Water an hour, gift grows' },
       resting: { shown: 'No Water · Gift waits', spoken: 'Resting, no Water, gift waits' },
     });
+    expect(switchSublines(0).drinking).toEqual({ shown: 'No Water · Gift grows', spoken: 'Awake, no Water, gift grows' }); // Meadow POC pace
     expect([switchHalfClass('drinking', true), switchHalfClass('resting', true), switchHalfClass('resting', false)]).toEqual(['chosen', 'chosen rest', '']);
   });
 

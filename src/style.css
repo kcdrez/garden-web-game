@@ -948,6 +948,8 @@ button.meadow-clearing:active .hatch-art { transform: translateY(var(--press-dep
 button.meadow-clearing:focus-visible { box-shadow: var(--focus-ring); }
 button.meadow-clearing.selected { background: radial-gradient(closest-side, var(--color-accent-soft) 70%, transparent); box-shadow: 0 0 0 2px var(--color-outline); }
 button.meadow-clearing::before, button.meadow-clearing::after { display: none; } /* the two decoration flowers step aside */
+/* In a nursery cell the ring is a rounded box, so it goes round the look label instead of cutting through it. */
+.nursery button.meadow-clearing.selected, .nursery button.meadow-clearing:focus-visible { border-radius: var(--radius-lg); }
 /* The Nursery's sign (D149, style guide §4): a pill on the busy clearing's top-left, and the seedling card's eyebrow. */
 .nursery-sign {
   display: inline-block; padding: 0 var(--space-3); border: var(--border-hair); border-radius: var(--radius-pill);
@@ -1066,8 +1068,15 @@ button.meadow-clearing::before, button.meadow-clearing::after { display: none; }
 .free-word { line-height: 20px; background: var(--color-surface); border: var(--border-hair); }
 .free-spot.arriving { animation: spot-pop var(--dur-pop) var(--ease-bounce) both; }
 @keyframes spot-pop { from { transform: scale(.85); } to { transform: none; } }
-/* Not open yet: no sunny oval, a dashed oval, a dashed grass dimple, and how many more pairings open it. */
-.nursery .meadow-clearing.next-spot { background: none; border: 2px dashed var(--nursery-later-ring); border-radius: 50%; }
+/* Not open yet: no sunny oval, a dashed oval inset in the cell (~80%) around a dashed grass dimple, and how many more
+   pairings open it, inside the oval. The oval is the ::before the decoration flowers step out of. */
+.nursery .meadow-clearing.next-spot { justify-content: center; padding: var(--space-2); background: none; }
+.nursery .meadow-clearing.next-spot::before {
+  display: block; inset: 10%; width: auto; height: auto; margin: 0; background: none;
+  border: 2px dashed var(--nursery-later-ring); border-radius: 50%;
+}
+.next-spot > * { position: relative; }
+.nursery .next-spot-text { max-width: 72%; } /* inside the oval at its widest, phone and desktop */
 .next-spot .spot-dimple { background: var(--color-grass-dark); border: 1.5px dashed var(--color-border-strong); box-shadow: none; }
 .next-spot-text { max-width: 120px; padding: 2px var(--space-3); line-height: var(--leading-xs); background: var(--color-surface-sunken); }
 /* The opened seedling's look in words, under its art (spec §5), and on cards and the tray (spec §2). */

@@ -34,11 +34,18 @@ export function rootedStateNote(state: MotherState, seats: number, pairing: Pair
 /** The switch's two halves: the shown states (the rules call awake `drinking`). */
 export type SwitchState = ShownState;
 
+/** The Awake half's cost: `1 💧/hr` and `1 Water an hour`, or `No Water` when awake costs nothing (the Meadow POC pace). */
+const awakeCost = (upkeep: number): { shown: string; spoken: string } =>
+  upkeep === 0 ? { shown: 'No Water', spoken: 'no Water' } : { shown: `${upkeep} 💧/hr`, spoken: `${upkeep} Water an hour` };
+
 /** The switch halves' fixed sublines (#160 A): what each choice costs and does to the gift, and their screen-reader words. */
-export const switchSublines = (upkeep: number): Record<SwitchState, { shown: string; spoken: string }> => ({
-  drinking: { shown: `${upkeep} 💧/hr · Gift grows`, spoken: `${STATE_WORD.drinking}, ${upkeep} Water an hour, gift grows` },
-  resting: { shown: 'No Water · Gift waits', spoken: `${STATE_WORD.resting}, no Water, gift waits` },
-});
+export function switchSublines(upkeep: number): Record<SwitchState, { shown: string; spoken: string }> {
+  const cost = awakeCost(upkeep);
+  return {
+    drinking: { shown: `${cost.shown} · Gift grows`, spoken: `${STATE_WORD.drinking}, ${cost.spoken}, gift grows` },
+    resting: { shown: 'No Water · Gift waits', spoken: `${STATE_WORD.resting}, no Water, gift waits` },
+  };
+}
 
 /** A switch half's classes: the chosen one, and the chosen Resting half's dusk. */
 export const switchHalfClass = (state: SwitchState, chosen: boolean): string =>
