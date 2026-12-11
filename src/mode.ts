@@ -9,13 +9,15 @@ import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
 
 const MODE = import.meta.env.MODE;
-const MEADOW = MODE === 'meadow';
+/** `meadow-dev` is the Meadow start with the dev panel, for feel checks (KC, 2026-12-11). */
+const MEADOW = MODE === 'meadow' || MODE === 'meadow-dev';
 
 /** The dev panel shows in dev builds only (a playtest can't skip time). */
-export const DEV_TOOLS = MODE !== 'play' && !MEADOW;
+export const DEV_TOOLS = MODE !== 'play' && MODE !== 'meadow';
 
 /** The tab title, so KC can tell the builds apart. */
-export const TAB_TITLE: string | null = { play: 'Garden · Play', meadow: 'Garden · Meadow' }[MODE] ?? null;
+export const TAB_TITLE: string | null =
+  ({ play: 'Garden · Play', meadow: 'Garden · Meadow', 'meadow-dev': 'Garden · Meadow (dev)' } as Record<string, string>)[MODE] ?? null;
 
 /** The B+ pace this build plays at, from the stored one: the Meadow start's own over it (a child ready at once, no upkeep). */
 export const buildPace = (stored: BPlusPace): BPlusPace => (MEADOW ? { ...stored, ...MEADOW_START.pace } : stored);

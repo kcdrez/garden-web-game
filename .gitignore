@@ -4,3 +4,4 @@ dist/
 .claude/worktrees/
 play-dist/
 meadow-dist/
+meadow-dev-dist/
