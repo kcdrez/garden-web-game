@@ -5,7 +5,27 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 7b319ff): pick up here.** Nothing built since 80de51d. Designed: the first session and
+**Checked 2026-12-11 (PM, at c52b851): pick up here.** Nothing built since 80de51d. Designed since 7b319ff: Desire's
+pests that slow (d46327c), Simon's first-session run (c52b851). **Correction:** items 1 and 2 of the order below are
+done; item 3's scoping is done (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)).
+
+**Order (PM calls, KC can override; 2026-12-11, D263, replaces the order below). Devin, one batch at a time (all four
+touch the raise and the cradle card, so no second developer). Overall medium; batches 1 and 3 are the bigger ones:**
+1. **Devin, batch 1: the stage ladder + the opening's pace.** (a) Sprout → leaves → bud → bloom per friend, counted from
+   the sprout, nothing before the name, friend 1 blooms 6 s after the name, friend 2's sprout 15 s `[PLACEHOLDER: #113]`;
+   (b) the elder's pick opens at once; flights 10 s / 2:30 / 3 min. [slice brief](briefs/2026-12-11-first-session-slice.md)
+2. **Devin, batch 2: each stage's moment.** Leaves: sun or shade (their lean, kept); bud: "what they love" (a fact).
+3. **Devin, batch 3: aphids + the slowdown.** 10 / 22 / 36%, cap 3, lifted when tended, gone at the bloom; pests only
+   while open `[PLACEHOLDER: #112]`; tap → the ladybug stays.
+4. **Devin, batch 4: thirst** 20 s into the bud; tap → dew and a fact. **Then KC plays the slice** (fresh save, either
+   core); Arthur glances at the cell states.
+5. **Held:** KC's real day on each core (D240), until the slice is played. Batch C options (D234, D235), #102, #103,
+   #106; new plant kinds' unlock routes (D217 amendment).
+- **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
+  (watchers), grubs / weeds / shade / frost.
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+
+**Checked 2026-12-11 (PM, at 7b319ff; history, superseded above).** Nothing built since 80de51d. Designed: the first session and
 care (7b319ff). KC picked **B with C next** (D257–D262; #109, #110 closed). **Correction:** item 2 of the order below
 is done (Desire's proposal); item 3 now waits on B's slice being played, not on #110.
 
@@ -390,6 +410,10 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **B's left-outs** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)): the wish (in only if thirst
+  doesn't fill the bud), the Meadow butterfly, the ladybug's read of hidden copies, the other pests (grubs, weeds,
+  shade crowding, frost), stage art. Punted until KC plays the slice: his play decides which earn a place. C
+  (watchers, D257) follows after that.
 - **"Want to plant it now?" on taking a seedling, instead of jumping to the garden** (KC K10, 2026-12-11; [quick check](playtests/2026-12-11-first-friend-quick-check.md)). KC: future QOL. Comes back after D211 reshapes the garden.
 - **The gardener dialogue system** (KC K3): built right after KC confirms batch C's goals ([#97](open-questions.md)); wait, not stretch.
 - **Simon: soon, not yet** (KC, 2026-12-11, [D192](open-questions.md)). Likely question: the pace of one-at-a-time
@@ -583,6 +607,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - Moving stripes on progress bars: stripes already mean "going to seed". See D151 (KC).
 
 ## Done
+- ~~Desire: pests that slow, not pause~~ (d46327c) · ~~Simon: first-session run~~ (c52b851) · ~~Paige: B's slice scoped~~ (D263; uncommitted at writing)
 - ~~First session and care proposal~~ (7b319ff; Desire; KC picked B with C next, D257–D262)
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
 - ~~Option A opening: numbers + bloom on its own, "Who should they visit?"~~ (9e8d53a, 3c90115; D253, D254) · ~~early activities proposal~~ (a7edc69; withdrawn into the [first-session brief](briefs/2026-12-11-first-session-and-care.md), D256) · ~~opening moments proposal~~ (2348c76; D252–D255) · ~~#208, D251~~ (c8258e7, 55cfb9b) · ~~#207~~ (8337677) · ~~two cores + meadow-bloom modes~~ (fa9ecb9, d42c212; D247–D250) · ~~fast opening + leaves cut~~ (3d0e2dc; D245, D246)

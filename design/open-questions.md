@@ -2,7 +2,50 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 7b319ff)
+## ▶ Pick up here (2026-12-11, PM, at c52b851)
+
+**Correction (PM, 2026-12-11, at c52b851):** nothing built since 80de51d. Since 7b319ff: Desire revised B's pests
+(d46327c), Simon ran the first session (c52b851), Paige scoped B's slice into four Devin batches (D263,
+[slice brief](briefs/2026-12-11-first-session-slice.md)). The note below's items 1–3 are done.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin, batch 1:** the stage ladder (sprout → leaves → bud → bloom, counted from the sprout, nothing before the
+   name, friend 1 blooms 6 s after the name) + the elder's pick opens at once + flights 10 s / 2:30 / 3 min. Medium.
+2. **Devin, batch 2:** sun or shade at leaves; "what they love" at the bud. Small.
+3. **Devin, batch 3:** the slowdown (10 / 22 / 36%, cap 3) + aphids with the ladybug. Medium.
+4. **Devin, batch 4:** thirst at 20 s into the bud, a fact. Small. **Then KC plays** (fresh save, either core).
+5. **Held:** the real-day core comparison (D240), until the slice is played.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **Can pests land while you're away? (#112)**
+   - **a.** No, only while the game is open: a returner never finds a slowed friend (recommended; built this way)
+   - **b.** Yes, any time, up to the cap of 3
+
+2. **Is the second sprout 10 s or 15 s? (#113)**
+   - **a.** 15 s: a typical player feels ~5 s of it, so "growth isn't linear" lands (recommended; built this way)
+   - **b.** 10 s, your rough number: felt for 0 s, Plum's later stages teach it instead
+
+Decided for you, override if you want
+
+3. **How B's slice is built (D263)?**
+   - **a.** Four small batches: stage ladder + pace; stage moments; aphids + slowdown; thirst. Then you play
+   - **b.** Other options considered: one big build (no checkpoints if the slowdown math grows)
+
+4. **Which mid-bud moment fills Plum's 40 s bud (D263)?**
+   - **a.** Thirst at 20 s in: Simon's run needs one, and it reuses the pest engine
+   - **b.** Other options considered: the wish (new writing per personality before you've felt care); both (more than a thin slice)
+
+5. **Do stages count from the sprout or the name (D263)?**
+   - **a.** From the sprout, as Simon modelled; nothing lands before the name
+   - **b.** Other options considered: from the name (every friend ~8 s later; the 3rd bloom slips past 5:00)
+
+6. **Earlier calls still standing:** pest guardrails (floor, cap, tending never faster, friend 1 pest-free); the tools
+   monetization row removed (D262); cascades in Stretch (D259).
+
+**Waiting on KC's feel from play:** B's slice, after batch 4. A glance that the bee flies (80de51d).
+
+### Pick-up notes at 7b319ff (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 7b319ff):** nothing built since 80de51d. Designed: Desire's first session and care
 (7b319ff). KC answered it: **B, tend them while they grow, with C next** (D257); bloomed friends count (D258); **pests
@@ -3491,6 +3534,26 @@ batch (Next session); pots stay instant until #37 is decided.
   it came from the misreading, and paid speed-ups already have their own row. **Open tension:** no game currency
   exists in the Meadow builds (D211 hid coins; D217 set the harvest loop aside), so tools need one to come back as a
   successor serving breeding; see #111. Desire's other concern stands: speed shortens the growing-up D257 adds.
+- **D263: B's thin slice, in four Devin batches (PM decision, KC can override, 2026-12-11).** From Desire's slice and
+  her pests revision, with Simon's run (c52b851). Meadow builds only, the shared opening, so both cores get it.
+  1. **Batch 1:** the stage ladder (sprout → leaves → bud → bloom; friends 2, 3, 4 at 15/20/30/40 s, 15/30/45/60 s,
+     20/45/60/90 s; 5 on at friend 4's ×1.5), counted from the sprout, nothing before the name, friend 1 blooms 6 s after
+     the name; the elder's pick opens at once; flights 10 s, 2:30, 3 min. **Batch 2:** sun or shade at leaves, "what
+     they love" at the bud. **Batch 3:** the slowdown (10 / 22 / 36%, cap 3, lifted when tended, gone at the bloom) and
+     aphids with the ladybug. **Batch 4:** thirst 20 s into the bud, a fact when tended. Then KC plays.
+  2. **Simon's proposals taken:** bloom 6 s after the name; flight 2 at 2:30; a mid-bud moment (thirst at 20 s, not the
+     wish); 10 / 22 / 36%. **Built as placeholders until KC answers:** pests only while open (#112), second sprout 15 s
+     (#113); each is one flag or one number.
+  3. **Stages count from the sprout, not the name** (as Simon modelled); a moment, pest or bloom due before the name
+     waits for it. Rejected: counting from the name (adds a typical player's ~8 s naming to every friend, pushes the
+     3rd bloom past 5:00).
+  4. **Thirst in, the wish out:** Simon's run needs one mid-bud moment; thirst is in Desire's pest list anyway, so it
+     costs one pest kind on batch 3's engine, not a new mechanic. Rejected: both (more writing before KC has felt
+     either); neither (Plum's bud is a 35 s gap).
+  5. **Left out (Next session):** the wish, the butterfly, the ladybug's read, C, the other pests, stage art. Old Meadow
+     saves may start fresh if migration is costly (KC plays fresh saves for this). One developer: all four batches touch
+     the raise and the cradle card. [slice brief](briefs/2026-12-11-first-session-slice.md) ·
+     [proposal](proposals/2026-12-11-first-session-and-care.md) · [sim](sim/2026-12-11-first-session.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4422,3 +4485,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Meadow builds have none (D211, D217). Open: what a successor currency is, what earns it without a harvest economy
     coming back by the side door, and whether tools are verbs (how care is done) or speed. After the first session;
     Desire, with the long game. Not blocking.
+112. **Can pests land while you're away? (Desire, 2026-12-11; D259, D263.)** Desire and Simon recommend only while the
+    game is open: with it, a returner loses nothing (Simon: 0% vs +4–12% on the friend they come back to) and the
+    slowdown never becomes a reason to check in. Built as `pestsWhileAway: false` `[PLACEHOLDER: KC decides]`.
+113. **Is the second sprout 10 s or 15 s? (Simon, 2026-12-11; D263.)** KC's rough 10 s is felt for 0 s by a typical
+    player (the pod's reveal and "who visits next?" fill it), so "growth isn't linear" doesn't come through. 15 s is
+    felt ~5 s (eager 10 s) and moves the 3rd bloom to ~4:54. Built as 15 s `[PLACEHOLDER: KC decides]`.

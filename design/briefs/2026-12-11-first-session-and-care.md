@@ -3,7 +3,8 @@
 **Date:** 2026-12-11 · **By:** Paige (PM) · **For:** Desire (design), then Simon (checks the timeline), Arthur (a
 glance at stage art only; placeholder art, D215)
 **Status:** Approved (PM, KC can override; D256) · In design: KC picked B with C next (D257–D261, 2026-12-11);
-Desire revises B's pests for D259, Simon sims, then Paige scopes the slice.
+Desire revised B's pests (d46327c), Simon simmed (c52b851); **in build:** the slice is scoped in
+[the slice brief](2026-12-11-first-session-slice.md) (D263).
 **Links:** [KC's words, verbatim](../playtest-2026-12-10.md) ("Opening framework and 'why do I care'") ·
 [D256 (triage)](../open-questions.md) · [#109, #110](../open-questions.md) ·
 inputs: [early activities](../proposals/2026-12-11-early-activities.md) (shape the sprout, visitors, wildflowers),
