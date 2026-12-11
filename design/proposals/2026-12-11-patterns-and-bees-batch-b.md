@@ -319,4 +319,9 @@ _(KC's and Paige's pushback, and my replies)_
   solid) → the new T2 section; pollinate mode × B1-2 → new section. Paige's pushback on Punnett squares agreed.
 
 ## Decision
-Pending.
+**2026-12-11.** KC (verbatim in the [playtest log](../playtest-2026-12-10.md), "Answers to batch B (revised)"):
+**T2-a → D216** (KC decision). **B1:** KC wants B1-3 explored as genetics 101 and no throwaway code; Paige: no B1-2
+stepping stone, Desire scopes B1-3 (a two-copy model; deterministic carriers vs true odds vs "the pod is the Punnett
+square"), then KC picks (**D218**, PM decision on KC's direction). Paige's calls (**D220**, KC can override): B2-1 with
+the honest label, B3 keep 4, B4-1 bees, pollinate mode option 2 built with the UI/UX pass. Two seeds per pairing,
+across the game: #105, for Desire. See [open-questions.md](../open-questions.md).

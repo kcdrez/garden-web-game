@@ -5,7 +5,36 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 0a604ee): pick up here.** Since 5bbfac8, built: **D211 + #201 + More info + Sprout
+**Checked 2026-12-11 (PM, at 7565ebd): pick up here.** Since 0a604ee: Desire's batch B revision (a2fb07c), the
+round-2 notes (6a8409d) and Devin's #204 check (7565ebd) are in. KC answered batch B and the direction check
+([verbatim](playtest-2026-12-10.md), "Answers to batch B (revised)"): **breeding is the game, harvests set aside as
+they were (D217)**; T2-a (D216); B1-3 explored, no B1-2 stepping stone (D218); one place (D219); PM calls D220.
+**Correction:** Order items 1–3 below are done (#204 found, batch B revised and answered).
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
+1. **Devin: #204 + B2-1's words** (D220): no "New" pill on empty spots (arrival pop only); the picker's "Something
+   new, not spots" label, the gardener's one-time hint, a line on each new pattern's first seed. UI labels only.
+2. **Devin: T2-a, the stowaway** (D216): the T2 present opens with the planned child plus a spotted twin. Game rules
+   (sport / nursery). One item.
+3. **Devin: B4-1, bees** (D220): spots become bees, each its own ladder; a wrapped seed waits without holding a bee.
+   Same files as 2, so after it. One item.
+   - **In parallel, design (no code):** **Desire scopes B1-3** (D218) with #105 (two seeds per pairing); **Desire +
+     Arthur sketch one place** (D219). Their outputs pick the next builds.
+4. **Desire + Simon: timing and flow pass** (K22), **starts when 2–3 are built** (the stowaway and bees change the
+   pace); metrics: the first spotted friend can pair, the next pattern opens, a first day's returns. KC plays the
+   `meadow` build in real time meanwhile.
+5. **KC picks B1-3's form** (after Desire's scope), then Devin builds it (likely medium: split into the model, then
+   what shows).
+6. **One place** (D219): brief after the sketch, then build.
+7. **Desire, later round:** batch C (#97 with K21), #101, #102 (now pressing: D216 and #105 add friends), #103.
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked. Pollinate mode
+  (Arthur's option 2, D220) is built with that pass.
+- **Old systems (D217):** crops, coins, water, the Well, shop, honey and research are set aside as they were; their
+  open items below are parked, not deleted, and come back only as a successor design.
+- Punted (PM, KC can override): #99 spelling (text pass); corn readability; Arthur's polish 4–5; #202 with #196;
+  N1 Chat; K9 (UI redo); K10 (folds into one place, D219).
+
+**Checked 2026-12-11 (PM, at 0a604ee; history, superseded above).** Since 5bbfac8, built: **D211 + #201 + More info + Sprout
 label (0429a45)** and **pollination batch A, D212–D214 (95f36ce)**. Designed: Arthur's
 [pollinate-mode note](ui/2026-12-11-pollinate-mode.md) (88c4a32, decision pending) and Desire's
 [batch B](proposals/2026-12-11-patterns-and-bees-batch-b.md) (0a604ee, pending). KC played again
@@ -408,6 +437,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~Batch B revised (Desire)~~ (a2fb07c); KC's picks D216–D220 · ~~#204 cause found~~ (7565ebd)
 - ~~Pollination batch A: one at a time, call the bee back, wrapped seeds (D212–D214; fixes #203)~~ (95f36ce) · ~~Meadow builds hide shop, coins and water (D211); #201; elder More info; Sprout label~~ (0429a45) · ~~Arthur's pollinate-mode note~~ (88c4a32; pick pending) · ~~Desire's batch B~~ (0a604ee; revision in Now)
 - ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11) · ~~Desire's pollination batch A~~ (2026-12-11; D212–D214)
 - ~~First-friend slice rounds 2–4 (Desire)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)

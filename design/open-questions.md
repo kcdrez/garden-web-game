@@ -2,7 +2,26 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 0a604ee)
+## ▶ Pick up here (2026-12-11, PM, at 7565ebd)
+
+**Correction (PM, 2026-12-11, at 7565ebd):** Desire revised batch B (a2fb07c) and KC answered it and the direction
+check: **breeding is the game (D217)**, T2-a (D216), B1-3 explored with no B1-2 stepping stone (D218), one place
+(D219), batch B's PM calls and #204 (D220). Items 2–3 of the note below are done; #204's cause is found (7565ebd).
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin:** #204 (drop "New" on empty spots) + B2-1's words, one small batch.
+2. **Devin:** T2-a, the stowaway (D216). Then B4-1, bees (D220).
+3. **Desire:** scope B1-3 (D218: the two-copy model; deterministic carriers vs true odds vs the pod as a Punnett
+   square); #105 with it. Then one KC pick.
+4. **Desire + Simon:** timing and flow pass, once T2-a and bees are built.
+5. **Desire + Arthur:** a short sketch for one place (D219), then a brief.
+6. **Desire, later round:** batch C (#97), #101, #102, #103.
+
+**Waiting on KC (decisions):** the B1-3 pick (after Desire's scope); then #97, #101, #102. Review of D170–D220 at the
+next real playtest.
+**Waiting on KC's feel from play:** real timers. Alpha #65–#71 parked.
+
+### Pick-up notes at 0a604ee (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 0a604ee):** items 1–4 of the note below are built or written: D211 + #201 + More info
 + Sprout label (0429a45), batch A D212–D214 (95f36ce), Arthur's pollinate-mode note (88c4a32, pick pending), Desire's
@@ -2735,6 +2754,60 @@ batch (Next session); pots stay instant until #37 is decided.
   desktop too tbh". Extends KC's same-day "art is temporary" note. In practice (PM): layout, truncation, spacing and
   visual polish go to the UI/UX pass; only a blocked or unreachable action is fixed now. UX thinking (e.g. Arthur's
   pollinate-mode note) can still happen; its UI waits. [Playtest log](playtest-2026-12-10.md).
+- **D216: T2-a, the stowaway (KC decision, 2026-12-11).** KC: "t2-a. this opens the door of a pairing can make two
+  seeds. is that a rule we're applying across the game? i think im okay with that. can have a lot of design space
+  longevity". The T2 pairing's present opens with the planned child exactly as the picker showed, plus a second
+  seedling beside it: the same parents' colour, wearing spots in the outside colour, with KC's spots line. Nothing a
+  player planned is overridden. "Can't be missed" stays: an untaken stowaway means the next present carries one.
+  Whether a pairing can make more than one seed elsewhere goes to Desire (#105). Rejected: T2-b (a found seed: the
+  spots belong to a stranger, not your family); T2-c (a "might" on every pair: a chance shown as a warning). [proposal](proposals/2026-12-11-patterns-and-bees-batch-b.md) ·
+  [KC's words](playtest-2026-12-10.md), "Answers to batch B (revised)".
+- **D217: breeding is the game; the harvest loop is set aside as it was (KC decision, 2026-12-11; settles #95, answers
+  #92's "core hook").** KC: "breeding is the game now. its emotional, cute, hits the plants are friends intention.
+  harvesting was a means to an end, and a bland one. can bring those back as successors if applicable but for now toss
+  them as they were." The Meadow game (friends you raise and pair) is the game. Crops, coins, water, the Well, the
+  shop, honey and research, as built, are not coming back in their old form; anything that returns comes as a new
+  design serving breeding (a successor), through the brief flow. **PM reading (KC can override):** the `dev` and
+  `play` builds stay as they are (no deleting code until a successor needs the room); new work targets the Meadow
+  builds only; the old systems' open items are parked, not deleted (backlog). #104 follows (D219). [KC's words](playtest-2026-12-10.md), "Answers to batch B (revised)".
+- **D218: B1, pattern passing: go to a genetics-101 model, skip B1-2 as a stepping stone (PM decision on KC's
+  direction, KC can override, 2026-12-11).** KC: "b1-2 is meh ... id like to explore pundent square b1-3 though. good
+  for kids to learn about it, fun for adults who know genetics 101 ... i dont want to create throw away code ...
+  paige should weigh the direction short and long term". Paige's weighing:
+  1. **B1-2 first would be throwaway.** Its rule (the seed wears the bearer's pattern) is replaced, not extended, by
+     any two-copy model; only its tie-break survives. So no B1-2 build.
+  2. **The lasting part is the model:** every friend holds **two copies** of the pattern trait (shown or carried),
+     as in genetics 101. Build that once; how it is shown can grow later.
+  3. **KC's override, scoped:** this explicitly overrides the standing "no player math or lookup tables" **for this
+     one system**, because learning Mendel is now a goal. The guard stays: nobody has to do arithmetic to play; the
+     game shows outcomes before the bee flies.
+  4. **The real fork inside B1-3 (for KC, after Desire scopes it):** Desire's B1-3 is deterministic (two carriers →
+     spotted, always), which isn't true genetics 101; true Mendel has odds (carrier × carrier → 1 in 4), which brings
+     back the dice KC disliked ("roll 10x and still never get what you intended"). One way to have both, for Desire
+     to weigh: **the pod is the Punnett square:** a pairing's present opens as a pod whose seeds are the square's
+     outcomes, so you see the ratio *as seeds*, you always get the result you wanted, and nothing is a roll. It uses
+     D216's "a pairing can make more than one seed" and needs an answer for crowding (#102).
+  5. **Art and dev cost:** a drawn 2×2 grid explainer is the expensive part; it waits for the UI/UX pass (D215). Short
+     term: the carrier state as a plain text mark and the picker's outcome line.
+  **Next:** Desire scopes B1-3 (two-copy model; deterministic carriers vs true odds vs the pod; size and art for each);
+  one KC pick; then the build. Rejected: B1-2 as a start (throwaway, per KC); B1-1 (passive); B1-4 as written (odds
+  you roll against). [proposal](proposals/2026-12-11-patterns-and-bees-batch-b.md).
+- **D219: one place, the Meadow (PM decision, KC can override, 2026-12-11; settles #104's direction).** KC's own rule
+  (#104): "Are harvests still planned to come back ...? If yes maybe still separate, if no maybe we just have one
+  location." D217 says no, so: one place. Friends are planted, raised and paired in the Meadow; the Garden stops being
+  a separate place in the Meadow builds. It also answers K10 (KC wants to stay and watch them grow). How (where a seed
+  is planted, how the Meadow scrolls with more friends, #102) is a small Desire + Arthur sketch before a brief; the
+  look waits for the UI/UX pass (D215), but the flow change doesn't, since it changes what the player does. Not a KC
+  fork: it follows his stated condition.
+- **D220: batch B's PM calls (PM decision, KC can override, 2026-12-11).** **B2-1:** the ring stays, made honest: the
+  picker labels a same-pattern pair "Something new, not spots" `[PLACEHOLDER: words]`; the gardener's one-time hint;
+  a line on each new pattern's first seed. B2-3 (dusted bees) parked as the next layer. **B3: keep 4** (with D216
+  nothing is overridden, so an early surprise costs nothing; D210's hold ends here). **B4-1: bees, mechanically the
+  same** (#100): 2 bees, a 3rd after the 3rd pairing, a 4th after the 10th `[PLACEHOLDER]`; each bee its own ladder;
+  a wrapped seed waits in the nursery and doesn't hold a bee. **Pollinate mode:** Arthur's option 2 (KC's mode with a
+  partner tray) is the direction; built with the UI/UX pass (D215), with the carrier details from D218. **#204:** the
+  "New" pill comes off empty spots; a newly opened spot (soon a new bee) keeps its arrival pop only. The pill sat over
+  the neighbouring cell and misled about state; dropping it is the smallest fix and survives B4-1. [proposal](proposals/2026-12-11-patterns-and-bees-batch-b.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3543,7 +3616,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-11, PM:** touches the first-friend slice now: if the opening is O3, the first pairing avoids hybrids
       (only radish × pumpkin makes one, so it offers only the three pumpkin pairs; D189 item 2). The rules for
       hybrids as parents stay open here.
-95. **Is breeding the game, or the first piece of a larger game? (KC, 2026-12-11; D193.)** KC: "Undecided if the
+95. ~~**Is breeding the game, or the first piece of a larger game? (KC, 2026-12-11; D193.)**~~ → decided, see D217. KC: "Undecided if the
     breeding is the game or just a piece of a larger game and it just starts with breeding." Also: "Ideally there are
     actions to do with your friends in some way outside of breeding." Open: what else you do with your friends, and
     whether breeding stays the whole loop or becomes the opening of a wider one. Related to #92's "is breeding looks
@@ -3590,11 +3663,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     users will want to do that nearly exclusively". As built (D209), a spotted × plain seed takes one parent's pattern
     50/50, and a later friend flowers in 10 minutes before it can pair. Desire's batch B, options for KC; T2's count is
     set with it (D210 held). Folds in #94.
+    - **2026-12-11:** more patterns and T2 settled (D220 B2-1, D216 T2-a, D220 keep 4); **how patterns pass on stays
+      open** until Desire scopes B1-3 and KC picks (D218).
 99. **US or British spelling for players? (KC, 2026-12-11.)** KC: "some language is british (colour, centre). im
     american. doesnt bother me really just a footnote. will this matter for actual play? no need to change it right
     now, not worth the time". PM lean: US English on screen for players (KC and the likely first players are
     American); docs and code names can stay as they are. Decided with the text pass before alpha; no change now.
-100. **A bee count instead of nursery spots? (KC, 2026-12-11.)** KC: "what if instead of limited to polinating slots
+100. ~~**A bee count instead of nursery spots? (KC, 2026-12-11.)**~~ → decided, see D220 (B4-1). KC: "what if instead of limited to polinating slots
     in the nursery you have a bee count. its mechanically the same but more thematic?" Desire's batch B, with T2's
     count (which shares the pairings counter that opens spots). To answer: does each bee climb its own ladder (as each
     spot does now), how new bees arrive, and where a wrapped seed waits (D214) when bees, not spots, are the limit.
@@ -3614,8 +3689,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     can go infinite. I like the idea and prefer to keep some form of it". As built: it names the nearest of your
     first-generation friends up the line (elders skipped), with "great-" per generation. Open: what it should name,
     a cap on "great-", and whether a tree view comes (its UI waits for D215). Desire; PM call unless it grows. [playtest log](playtest-2026-12-10.md), "round 2".
-104. **One place or two: do harvests come back? (KC, 2026-12-11, round 2.)** KC: "Not sure if theming of garden +
+104. ~~**One place or two: do harvests come back? (KC, 2026-12-11, round 2.)**~~ → decided, see D217 (harvests) and D219 (one place). KC: "Not sure if theming of garden +
     meadow makes sense anymore. Maybe we just combine it into one since you aren't really picking harvests anymore?
     Are harvests still planned to come back in some fashion? If yes maybe still separate, if no maybe we just have one
     location". Core direction (with #95's leaning): KC fork, asked in the next round. D211 already hides the shop,
     coins and water in the Meadow builds. [playtest log](playtest-2026-12-10.md), "round 2".
+105. **Can a pairing make more than one seed, across the game? (KC, 2026-12-11, with D216.)** KC: "this opens the door
+    of a pairing can make two seeds. is that a rule we're applying across the game? i think im okay with that. can have
+    a lot of design space longevity". Desire. Paige's view: yes as a door, but only by visible rule, never by chance
+    (no "bonus seed" rolls; that is the gambling line); count it against crowding (#102); D218's "pod is the Punnett
+    square" is the strongest use of it.
