@@ -48,7 +48,11 @@ Decided for you, override if you want
    - **a.** The row's summary line shows the next thing ready, as a countdown or a clock time ("next bee home at 14:20"), under both cores (D249)
    - **b.** Other options considered: a push notification (later, with web push)
 
-**Waiting on KC's feel from play:** one real day on each core (D240).
+**Update (PM, 2026-12-11, at 8337677):** both cores are built (fa9ecb9, d42c212) and KC played them: too many, too
+fast; friends lost (#108). Next: Devin fixes #208 (Undo toast) + D251 (all-alike pods open straight); Desire takes
+#108 goals first; the real-day comparison (D240) waits on it.
+
+**Waiting on KC's feel from play:** the opening after #108; then one real day on each core (D240).
 
 ### Pick-up notes at 8f43cfd (history; superseded by the note above)
 
@@ -247,7 +251,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D250 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D251 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3317,6 +3321,11 @@ batch (Next session); pots stay instant until #37 is decided.
   sprout, flower 5 s → second friend blooms, a second bee arrives (D229) → pairings at 3–15 s, the first earned gift,
   spots around minute 2. The longest wait in minutes 1–5 is about 30 s; the first 1-minute wait comes after minute 5.
   Rejected for now: b alone (no real actions to fill waits yet); a tutorial (veterans skip it).
+- **D251: an all-alike pod opens straight to its sprout again, with no drift card (PM decision, KC can override,
+  2026-12-11; amends D232 item 2).** KC: "Once a seed is done, you need to click to start the seedling. A pointless
+  click as there's no choice ... While drift off technically a choice, its not really for early game". Back to D221's
+  rule: four alike → straight to the sprout. Drift stays on mixed pods (a real pick). Rejected for now: drift on every
+  pod (D232; KC: not a real choice early). The open tap itself (D214) and the bloom tap (D225) go to Desire with #108.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4219,3 +4228,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 107. ~~**Pollination time by generation (P8; KC, 2026-12-11).**~~ → folded into the core comparison, see D240. KC's answer wasn't clear; the main session is asking.
     Simon's run (one-place run 0–2): P8-gen alone raises near-twins by 124–178%, and P8-max barely differs from today.
     Paige recommends keeping today's per-bee ladder.
+108. **The opening is dense with meaningful moments, not volume (KC, 2026-12-11, both cores).** KC: "After playing for
+    3-5 minutes, I had 5+ in the meadow and 8+ in the nursery waiting to bud. I was just click managing everything, not
+    caring about any of the plants. Plants as friends was lost completely. Too many too fast" and "Most of the clicks
+    felt pointless". D245 fixed "too slow" and D250 overshot into volume. **Desire, goals first** (goals, targets,
+    non-goals to KC, then options): few friends early, each one noticed (N1); every tap a choice or a reveal (G6);
+    active, OGame-like first minutes (D250's intent) without burying anyone. Levers to weigh, not decided: fewer arrivals
+    early (one bee for longer, gifts and stowaway spaced out), auto-advancing non-choice steps (the open tap, the bloom
+    tap), making each new friend a moment (the sprout minute, S2/S3), real actions to fill waits (D193). **KC forks
+    inside it:** a cap on friends early (a new limit), removing the open or bloom taps (D214 was KC's own present
+    idea), and the goals themselves. The core comparison (D240) waits on this.

@@ -156,3 +156,18 @@ KC's words: [playtest log](../playtest-2026-12-10.md), "Pod build play". PM call
   (with the elders) fast forever, so breadth and near-twins get *cheaper* (#102). If tried, pair it with the per-bee
   ladder rather than replacing it. Simon adds it as a variant; D227 (the raise ladder) is unaffected. The pace is KC's
   rhythm call (batch C Q1).
+
+## KC's play on both cores (fa9ecb9 + d42c212), triaged
+KC's words: [playtest log](../playtest-2026-12-10.md), "Both cores, side by side". PM calls, KC can override.
+
+**The read:** the opening swung from too slow (D245) to too many, too fast (D250). In 3–5 minutes KC had 5+ friends
+and 8+ seeds waiting, was "click managing", and "plants as friends was lost completely". The heart is at stake, so this
+outranks the core comparison: neither core can be judged while the opening buries every friend.
+
+| # | KC's note (short) | Call | Why |
+|---|---|---|---|
+| Q1 | The drift button is big; almost tapped it by accident | **Punt** to the UI/UX pass (KC: "Probably wait for ui redo") | Undo covers a mis-tap; no action blocked |
+| Q2 | Opening a one-choice seed, starting the seedling and blooming are pointless taps | **Now (part):** an all-alike pod opens straight to its sprout again (D251). **The rest → Desire** (open and bloom taps) | G6: every tap a choice or a reveal; D214's present and D225's bloom tap now read as empty to KC |
+| Q3 | Drift isn't a real choice early | **Now (with Q2):** no drift card for an all-alike pod (D251); drift stays on mixed pods | Early pods are mostly all-alike |
+| Q4 | The Undo toast covers the Meadow and blocks actions | **Now, bug #208** | Blocks actions: D215's exception |
+| Q5 | Too many, too fast; most clicks pointless; friends lost | **Design → Desire, goals first; KC forks inside** (#108) | The core value; numbers alone swung it both ways |

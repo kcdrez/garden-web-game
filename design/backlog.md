@@ -41,7 +41,12 @@ below replaces the previous one; its items 1 and the "next small build" are buil
       `meadow-bloom-dev` (dev tools, port 4178), with **their own save and clock keys** (e.g. `garden.save.bloom`,
       `garden.clock.bloom`) so the two cores never share a save. `meadow` / `meadow-dev` become the slow core. npm
       scripts like `meadow:dev`. A build note for KC: both saves start fresh.
-3. **KC plays one real day at 1× on each core**, the same day, two tabs (phone preview: two artifacts only if he plays
+2c. **Now, Devin, one small build: #208** (the Undo toast never covers a tappable control) **+ D251** (an all-alike pod
+   opens straight to its sprout; no drift card for it). Built: the cores (fa9ecb9, d42c212) and #207 (8337677).
+2d. **Desire, goals first: the opening as meaningful moments, not volume** ([#108](open-questions.md); KC: "Plants as
+   friends was lost completely. Too many too fast"). Goals to KC, then options; KC forks inside (an early friend cap,
+   removing the open or bloom taps). Opening numbers stay as built until then (no churn).
+3. **KC plays one real day at 1× on each core** (waits on 2d), the same day, two tabs (phone preview: two artifacts only if he plays
    on the phone). Paige merges his notes and brings D239 back for a final pick.
 4. ~~**Devin, small: the earned gift**~~ → built (469fcef). Was: ([D243](open-questions.md); the dev panel trim is
    built, bf33757): at the first pick, a bundle by each unpicked elder with its condition and one line each; the first
