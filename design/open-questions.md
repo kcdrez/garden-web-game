@@ -13,8 +13,9 @@ opening (9e8d53a, 3c90115). KC played option A: a rough step framework for the f
 1. ~~**Devin:** #209 (the bee stuck in the top-left corner)~~ → fixed (80de51d). No build queued until item 2 lands.
 2. **Desire:** [the first session and care](briefs/2026-12-11-first-session-and-care.md) (#109 + #110 as one design):
    goals F1–F6 sharpened, then 2–4 options, each a whole timeline from step 0 to ~5 min in KC's format (his steps
-   0–5 weighed, adjusted if needed). Then Simon checks
-   the timeline; KC picks; Paige scopes a thin slice for Devin.
+   0–5 weighed, adjusted if needed). **Then Simon sims each timeline before anything is built** (KC, 2026-12-11):
+   friends at 1, 3, 5 min and at the session's end, idle waiting, whether each step's lesson lands at its time. Then
+   KC decides; Paige scopes a thin slice for Devin.
 3. **Held:** the real-day core comparison (D240), until #110's direction is picked.
 
 **KC's open questions** (current copy, in KC's format):
@@ -27,9 +28,7 @@ opening (9e8d53a, 3c90115). KC played option A: a rough step framework for the f
    - **a.** Confirm, and Desire designs inside them (recommended)
    - **b.** Change some (say which)
 
-3. **Pixel art in the late game (#106): is it the late game, and does "looks like" compare names or exact colours?**
-   - **a.** Later, with the long-game design (D241); names for now (recommended: not blocking)
-   - **b.** Decide now
+3. ~~**Pixel art in the late game (#106)?**~~ KC already answered (2026-12-11): "pixel art can wait". Later, with the long-game design; colour names for now.
 
 Decided for you, override if you want
 

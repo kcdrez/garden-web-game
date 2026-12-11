@@ -94,13 +94,21 @@ reshape: a longer growth phase moves where the wait sits.
    fits here too.
 4. A recommendation, and what's the thinnest playable slice of it.
 
+## Flow (KC, 2026-12-11)
+**Desire proposes → Simon sims the timeline → KC decides → Paige scopes a thin slice → Devin builds.** Nothing is
+built before Simon has weighed the timing numbers. Desire writes each option's timeline in a form Simon can model
+(every step's timing and what the player does).
+
+**What Simon checks, per option, across his player profiles (eager, typical, returner):**
+- **Friends:** how many a player has at 1, 3 and 5 min and at the end of session 1 (target: 2–3 at 5 min).
+- **Idle waiting:** the stretches with nothing to choose or see between actions (the longest stretch and the total),
+  in minutes 0–5 (target: none over ~20 s).
+- **Lessons land:** each step's intended lesson shows up at its time. For example, "growth times aren't linear" needs
+  the second sprout to feel clearly longer than the first, and "things get longer" needs the waits to rise, not
+  wobble. Flag any step where its lesson gets lost, such as a wait hidden under another wait.
+- **Pile-up:** seeds or friends waiting unattended (≤ 1 seed waiting, D252), and whether stages or care actions stack
+  into chores.
+Simon proposes number changes; he doesn't decide. KC picks with Desire's options and Simon's report side by side.
+
 **Size:** design is small to medium. The build that follows is likely medium (new stage states, care actions, art);
 Paige scopes it into a thin slice before Devin starts.
-
-## Then Simon checks the timeline (KC, 2026-12-11)
-Once Desire has a prototype plan, Simon weighs its timing numbers before KC picks and before anything is built:
-Desire proposes, Simon sims the timeline, then KC decides. Simon checks, across a few player profiles (quick tapper,
-looks-around player, steps-away player):
-- how many friends the player has at 1, 3 and 5 minutes and at the end of session 1 (target 2–3 at 5:00);
-- how much idle waiting sits between actions (target: no stretch over ~20 s with nothing to choose or see);
-- whether each step's lesson lands at its time (e.g. "growth isn't linear" is felt, not just true in the table).

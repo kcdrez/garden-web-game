@@ -18,7 +18,8 @@ by item 2 here; item 3 ("after KC feels A") now waits on #110 (D256 item 6).
    design): goals F1–F6 to KC with 2–4 options, each a whole timeline from step 0 to ~5 min (step, timing, lesson;
    KC's steps 0–5 weighed) with the
    growth-stage moments and care landing in it. Folds in shape the sprout, visitors, wildflowers (re-scored), Introduce
-   (D255) and tools (an option only). Then Simon checks the timeline; KC picks; Paige scopes a thin slice. The build is
+   (D255) and tools (an option only). **Then Simon sims each timeline before any build** (KC, 2026-12-11: friends
+   at 1, 3, 5 min and session end, idle waiting, lessons landing; see the brief); KC decides; Paige scopes a thin slice. The build is
    likely medium: say so before it starts.
 3. **Held: KC's real day on each core** (D240), until #110's direction is picked (D256 item 6).
 4. **Held as before:** batch C options (D234, D235), #102, #103, #106; new plant kinds' unlock routes (D217 amendment).
