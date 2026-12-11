@@ -1,7 +1,7 @@
 # Brief: the Looks feel test, what's waiting on KC, and the unmerged-branch triage
 
 **Date:** 2026-12-11 · **By:** Paige (PM) · **Branch:** claude/intelligent-albattani-362ut8 (at 467859c)
-**Status:** Draft (PM) · a sheet for KC, not build work
+**Status:** Done (2026-12-11): KC answered after playing; decisions D184–D188 · a sheet for KC, not build work
 **Links:** [Looks slice brief](2026-12-10-looks-slice.md) · [#92 round 2](../proposals/2026-12-10-plant-friends.md)
 (R2.3–R2.7) · [D182, D183, #92, #93](../open-questions.md) · [backlog](../backlog.md)
 
