@@ -1,4 +1,5 @@
 import { friendStage, type Friend, type FriendStage } from '../../game/friends';
+import { raiseStage } from '../../game/raising';
 import { giftDetails } from '../../game/gifts';
 import type { Plot } from '../../game/growth';
 import { wateringOpen } from '../../game/petals';
@@ -50,7 +51,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
     <><LookLine plant={plot.plant} colour={plot.colour} pattern={plot.pattern} /><CarriesLine copies={plot.copies} />
       <LineageLines s={s} parents={plot.hatch?.parents} /></>
   );
-  const face = <PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend)} />;
+  const face = <PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage={friendArtStage(friend, now)} />;
   return (
     <>
       <DetailsHead tone="friend" title={friend.name} sub={<KindLine {...kind} fresh={meeting} />} lines={looks}
@@ -71,7 +72,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
 function RaisedSteps({ s, now, actions, index, plot, friend }: FriendDetailsProps & { plot: Plot; friend: Friend }) {
   return (
     <>
-      {plot.hatch && friend.raise!.leavesTapped === undefined && <Greetings s={s} hatch={plot.hatch} />}
+      {plot.hatch && raiseStage(friend.raise!, now).kind === 'sprout' && <Greetings s={s} hatch={plot.hatch} />}
       <RaiseStep raise={friend.raise!} now={now} index={index} actions={actions} />
     </>
   );

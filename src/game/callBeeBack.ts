@@ -6,7 +6,7 @@
 import type { Gardener } from './elderSeeds';
 import { changeMothers, type Mother } from './mothers';
 import { changeBee } from './bees';
-import { changeSpot, spotAt } from './nursery';
+import { closeSpot, spotAt } from './nursery';
 import { withParents } from './pairing';
 import { settle } from './settle';
 import type { GameState, Result } from './state';
@@ -35,7 +35,7 @@ export function callBeeBack(state: GameState, spot: number, now: number): Result
   const clearing = spotAt(s, spot).clearing;
   if (clearing?.stage !== 'pairing') return { ok: false, error: 'No bee there' };
   const { parents } = clearing.seedling;
-  const emptied = changeBee(changeSpot(s, spot, () => ({ clearing: null })), clearing.bee, (n) => Math.max(0, n - 1));
+  const emptied = changeBee(closeSpot(s, spot), clearing.bee, (n) => Math.max(0, n - 1));
   const undone = gardenerAfter({ ...emptied, pairings: Math.max(0, (s.pairings ?? 0) - 1) }, parents);
   return { ok: true, state: changeMothers(undone, now, withParents(s.mothers!, parents, freed)) };
 }

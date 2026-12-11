@@ -911,7 +911,8 @@ export const MEADOW_START = {
   childGrowMs: 10 * SECOND,
   /**
    * Bees (B4-1, D220; were nursery spots, D183 items 3–4): 2 at the start, a 3rd after the 3rd pairing, a 4th after the
-   * 10th, free and by themselves; each climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four
+   * 10th, free and by themselves, but never more than your friends in the Meadow (D229; at least one, bees.ts); each
+   * climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four
    * starters make two pairs; a fast first unlock, then a longer one)]
    */
   bees: { start: 2, after: [3, 10] },
@@ -936,10 +937,15 @@ export const FIRST_FRIEND = {
   /** The personalities a seedling's 1-in-5 "any" roll draws from in the Meadow builds (the elders' three, D208). */
   voices: ['spicy', 'eager', 'generous'] as PersonalityId[],
   /**
-   * Raising (R2, D190; PM call 7): from planting, the leaves and the flower come at these times, each waiting for the
-   * player's tap (the sprout is MEADOW_START.childGrowMs). Only the first friend is fast.
+   * Raising in the cradle row (R2, D190; D225, D227): from planting, the leaves come on their own (L1) and the flower
+   * waits for the bloom tap, at these times by how many friends you've raised so far (the last step repeats). The sprout
+   * is MEADOW_START.childGrowMs. Leaves as before (the first friend's 1 min, then 2 min). [PLACEHOLDER: D227's raise
+   * ladder, 3, 3, 3, 3, 5, 10 min; run 1 tunes it, its top is KC's rhythm call]
    */
-  raise: { first: { leavesMs: 1 * MINUTE, flowerMs: 3 * MINUTE }, later: { leavesMs: 2 * MINUTE, flowerMs: 10 * MINUTE } },
+  raise: {
+    leavesMs: [1 * MINUTE, 2 * MINUTE],
+    flowerMs: [3 * MINUTE, 3 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE],
+  },
   /** The pairing (all pairings, the gardener's offers included; PM call 1) whose seed comes out spotted (T2, D207). */
   spotsAtPairing: 4,
   /** A return: the first open this long after the game was last seen open (G1; PM call 5). */

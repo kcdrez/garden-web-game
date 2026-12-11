@@ -134,8 +134,6 @@ export interface FirstFriendActions {
   takeElderSeed(elder: number): void;
   /** Name the sprout on this plot (S2): they become a friend being raised. */
   nameSprout(plot: number, name: string): void;
-  /** Tap the leaves on the friend on this plot, once they're due (R2). */
-  growLeaves(plot: number): void;
   /** Close the huff (H1). */
   closeHuff(): void;
 }

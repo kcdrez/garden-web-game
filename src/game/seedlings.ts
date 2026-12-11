@@ -8,7 +8,7 @@ import type { Plot } from './growth';
 import { patternTrait } from './patterns';
 import { pickFromPod } from './pod';
 import type { Seedling } from './hatch';
-import { changeSpot, spotAt } from './nursery';
+import { changeSpot, closeSpot, spotAt } from './nursery';
 import { sow } from './plots';
 import type { Clearing } from './pairing';
 import type { GameState, Result } from './state';
@@ -54,7 +54,8 @@ export function takeSeedling(state: GameState, now: number, spot = 0, pick?: num
   if (seedlingTrayFull(s)) return { ok: false, error: 'Your seeds are full' };
   const taken = pickFromPod(clearing, pick);
   if (!taken) return { ok: false, error: 'No such seed in the pod' };
-  const freed = changeSpot(s, spot, (n) => ({ ...n, clearing: nextInPresent(clearing) }));
+  const next = nextInPresent(clearing);
+  const freed = next ? changeSpot(s, spot, () => ({ clearing: next })) : closeSpot(s, spot);
   return { ok: true, state: { ...freed, seedlings: [...s.seedlings, taken] } };
 }
 

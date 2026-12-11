@@ -1,5 +1,7 @@
 // The Meadow's nursery (Looks slice, D183; B4-1, D220): where a pair's seed lies while the bee works, then waits until
-// its seedling is taken. Any number of seeds can lie there; what limits pairings is the bees (bees.ts). Pure rules.
+// its seedling is taken (or, in the cradle row, planted there and raised, cradle.ts). Any number of seeds can lie there;
+// what limits pairings is the bees (bees.ts). Places keep arrival order (D225): a new seed goes at the end and a place
+// that empties closes up. Pure rules.
 
 import type { BeeArrivals } from './bees';
 import type { Seedling } from './hatch';
@@ -23,11 +25,14 @@ const EMPTY_SPOT: NurserySpot = { clearing: null };
 /** Place `i`: one never used reads as empty. */
 export const spotAt = (s: GameState, i: number): NurserySpot => s.nursery[i] ?? EMPTY_SPOT;
 
-/** Where the next seed lies: the first empty place, else a new one at the end. */
-export function seedPlace(s: GameState): number {
-  const empty = s.nursery.findIndex((n) => !n.clearing);
-  return empty < 0 ? s.nursery.length : empty;
-}
+/** Where the next seed lies: a new place at the end (arrival order, D225). */
+export const seedPlace = (s: GameState): number => s.nursery.length;
+
+/** The same game with place `i` gone: the places after it close up (D225: nothing else moves). */
+export const closeSpot = (s: GameState, i: number): GameState => ({ ...s, nursery: s.nursery.filter((_, j) => j !== i) });
+
+/** The same game with `clearing` in a new place at the end. */
+export const addSpot = (s: GameState, clearing: Clearing): GameState => ({ ...s, nursery: [...s.nursery, { clearing }] });
 
 /** The same game with spot `i` changed by `change` (spots before it are filled in empty). */
 export function changeSpot(s: GameState, i: number, change: (spot: NurserySpot) => NurserySpot): GameState {

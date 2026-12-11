@@ -68,19 +68,14 @@ export const SPROUT_LABEL = 'Sprout';
 /** The unnamed sprout's details title: `Corn sprout`. */
 export const sproutTitle = (plant: PlantId): string => `${PLANTS[plant].name} sprout`;
 
-/** The toast when the leaves are tapped: `🌿 Fern has leaves`. */
-export const leavesMessage = (name: string): string => `🌿 ${name} has leaves`;
-
-/** The raise's next step on a friend's details: a wait (`Leaves in 45s`), or the tap (`🌿 Leaves`, `🌸 Flower`). */
-export type RaiseView = { wait: string } | { tap: 'leaves' | 'flower'; label: string; sub: string };
+/** The raise's next step on a friend's details: a wait (`Leaves in 45s`), or the bloom tap (`🌸 Flower`); the leaves come on their own (L1). */
+export type RaiseView = { wait: string } | { tap: 'flower'; label: string; sub: string };
 
 /** What the raise box shows for this stage. */
 export function raiseView(stage: RaiseStage): RaiseView {
   switch (stage.kind) {
     case 'sprout':
       return { wait: `🌿 Leaves in ${formatDuration(stage.leavesInMs)}` };
-    case 'leavesDue':
-      return { tap: 'leaves', label: '🌿 Leaves', sub: 'They’re ready to show you' };
     case 'leaves':
       return { wait: `🌸 Flower in ${formatDuration(stage.flowerInMs)}` };
     case 'flowerDue':

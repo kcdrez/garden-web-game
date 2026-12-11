@@ -10,6 +10,7 @@ import type { MotherState } from './drinking';
 import { stageTimes, type Friend } from './friends';
 import type { Plot } from './growth';
 import type { Mother } from './mothers';
+import type { Raise } from './raising';
 import type { GameState } from './state';
 
 /** A moment a kept plant speaks at. The first meeting (`named`) has two lines: `named`, then `intro`. */
@@ -30,14 +31,23 @@ export interface VoiceEvent {
 /** The newest of these (the first one wins a tie). */
 const latest = (events: VoiceEvent[]): VoiceEvent => events.reduce((a, b) => (b.at > a.at ? b : a));
 
-/** A kept plant's latest line: what you did last, or growing up, or being ready, whichever came last (one being raised: what you did). */
+/**
+ * A kept plant's latest line: what you did last, or growing up, or being ready, whichever came last (one being raised:
+ * what you did, or their leaves once they come on their own, L1).
+ */
 export function friendVoice(plot: Pick<Plot, 'plant'>, friend: Friend, now: number): VoiceEvent {
   const said = friend.said ?? { line: 'named', at: friend.since };
-  if (friend.raise) return { moment: said.line, at: said.at };
+  if (friend.raise) return raisedVoice(said, friend.raise, now);
   const { grownMs, readyMs } = stageTimes(plot, friend);
   const grown: VoiceEvent = { moment: 'grown', at: friend.since + grownMs };
   const ready: VoiceEvent = { moment: 'ready', at: friend.since + readyMs };
   return latest([{ moment: said.line, at: said.at }, ...[grown, ready].filter((e) => e.at <= now)]);
+}
+
+/** A friend being raised: what you did last, or their leaves once due (an old save's tapped leaves is its own line). */
+function raisedVoice(said: Said, raise: Raise, now: number): VoiceEvent {
+  const leaves: VoiceEvent = { moment: 'leaves', at: raise.leavesAt };
+  return latest([{ moment: said.line, at: said.at }, ...(now >= raise.leavesAt && said.line !== 'leaves' ? [leaves] : [])]);
 }
 
 /** A rooted plant's line: napping while they nap (since their gift paused), else putting down roots or their pairing's latest. */

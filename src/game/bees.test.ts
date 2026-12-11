@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MEADOW_START } from './content';
-import { beeCount, beePairings, freeBee, pairingsToNextBee } from './bees';
+import { beeCount, beePairings, freeBee, homeBees, pairingsToNextBee } from './bees';
 import { spotAt } from './nursery';
 import { nextPairingMs, pairBlock, startPairing } from './pairing';
 import { settle } from './settle';
@@ -86,5 +86,34 @@ describe('bees (B4-1, D220; were nursery spots, D183)', () => {
     const ready = settle(ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5))), T0 + PAIRING_MS);
     expect(freeBee(ready)).toBeNull();
     expect(pairBlock(ready, 2, T0 + PAIRING_MS)).toBe('The clearing is busy');
+  });
+});
+
+describe('a bee comes only when you can use them (D229)', () => {
+  /** The pairs with only `friends` of them yours (the rest the gardener's elders), and `pairings` so far. */
+  const withFriends = (friends: number, pairings = 0): GameState => {
+    const s = withPairs();
+    return { ...s, pairings, mothers: s.mothers!.map((m, i) => (i < friends ? m : { ...m, elder: true as const })) };
+  };
+  /** A seed out with bee `bee` (pollinating), between plants 0 and 1. */
+  const out = (s: GameState, bee: number): GameState => {
+    const seedling = { plant: 'radish' as const, colour: { hue: 0, saturation: 50, brightness: 50 }, personality: 'eager' as const, parents: [0, 1] as [number, number] };
+    return { ...s, nursery: [...s.nursery, { clearing: { stage: 'pairing' as const, startedAt: T0, ms: 10 * S, bee, seedling } }] };
+  };
+
+  it('you start with one bee; one more per friend of yours in the Meadow, never past the schedule', () => {
+    expect([0, 1, 2, 3, 4].map((n) => beeCount(withFriends(n), RULES))).toEqual([1, 1, 2, 2, 2]);
+    expect([2, 3, 5].map((n) => beeCount(withFriends(n, 3), RULES))).toEqual([2, 3, 3]);
+    expect(pairingsToNextBee(withFriends(1), RULES)).toBe(3); // the schedule's count, not the friends'
+  });
+
+  it('an old save keeps a bee that is out; only free bees are capped', () => {
+    const twoOut = out(out({ ...withFriends(0), bees: [1, 1] }, 0), 1);
+    expect(beeCount(twoOut, RULES)).toBe(2);
+    expect(homeBees(twoOut, RULES)).toEqual([]);
+    const oneOut = out({ ...withFriends(1), bees: [0, 1] }, 1);
+    expect(beeCount(oneOut, RULES)).toBe(1);
+    expect(homeBees(oneOut, RULES)).toEqual([]);
+    expect(homeBees({ ...oneOut, nursery: [] }, RULES)).toEqual([0]);
   });
 });

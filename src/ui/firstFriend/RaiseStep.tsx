@@ -7,14 +7,14 @@ type RaiseStepProps = { raise: Raise; now: number; index: number; actions: Actio
 
 /**
  * A friend being raised (R2), on the front of their details: the wait for their next step, or the step to tap once it's
- * due (🌿 Leaves; 🌸 Flower, which moves them to the Meadow).
+ * due (🌸 Flower, which moves them to the Meadow; the leaves come on their own, L1).
  */
 export function RaiseStep({ raise, now, index, actions }: RaiseStepProps) {
   const view = raiseView(raiseStage(raise, now));
   if ('wait' in view) {
     return <div className="details-box" data-role="next-stage"><div className="details-row"><span><IconText text={view.wait} /></span></div></div>;
   }
-  const tap = view.tap === 'leaves' ? () => actions.growLeaves(index) : () => actions.graduate(index);
+  const tap = () => actions.graduate(index);
   return (
     <button className="primary friend wide" data-action={`raise-${view.tap}`} data-plot={index} onClick={tap}>
       <span><IconText text={view.label} /></span><small>{view.sub}</small>

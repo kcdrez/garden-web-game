@@ -19,6 +19,7 @@ import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { motherStatesAt } from './wellMothers';
 import { stowaways } from './sport';
+import type { Planted } from './cradle';
 
 /**
  * A build's pairing rules: its nursery, the personalities a seedling's "any" roll draws from (none: the normal game's),
@@ -30,11 +31,12 @@ export type PairingRules = NurseryRules & { voices?: readonly PersonalityId[]; s
  * A nursery place's contents: a pair's closed seed while `bee` works (B4-1) until its time is up, then their seedling,
  * waiting to be taken. The seed is a pod (D221, pod.ts): `seedling` is the one shown, `pod` the four to pick from when
  * they differ. A present can hold more than one friend (D216's stowaway): `extras` wait behind it, taken one after the
- * other.
+ * other. In the cradle row (D225) the seed picked is planted right there and raised (`planted`, cradle.ts).
  */
 export type Clearing = PodSeed & { extras?: Seedling[] } & (
   | { stage: 'pairing'; startedAt: number; ms: number; bee: number }
   | { stage: 'hatched'; hatchedAt: number; seen?: true }
+  | Planted
 );
 
 /** How long a pairing takes at this pace (one gift's design time ÷ BPLUS_PACE.pairing). */

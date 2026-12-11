@@ -2,6 +2,7 @@
 
 import { CURRENCIES, PERSONALITIES, PETALS, type Currency, type PersonalityId } from '../../game/content';
 import type { Friend, FriendStage } from '../../game/friends';
+import { raiseStage } from '../../game/raising';
 import type { ArtStage } from '../PlantArt';
 import type { Plot } from '../../game/growth';
 import type { GameState } from '../../game/state';
@@ -15,9 +16,9 @@ import { awakeCountText } from '../mothers/stateWords';
 export const nextStepText = (name: string): LinkedText =>
   withPlaceLink(`${name} can move to the `, 'mothers', '. Their gift comes with them, and this plot frees up.');
 
-/** A friend's art: a friend being raised is a sprout until their leaves are tapped, then in leaves; others are grown. */
-export const friendArtStage = (friend: Friend): ArtStage =>
-  (friend.raise ? (friend.raise.leavesTapped === undefined ? 'sprout' : 'leaves') : 'grown');
+/** A friend's art: a friend being raised is a sprout until their leaves come (L1), then in leaves; others are grown. */
+export const friendArtStage = (friend: Friend, now: number): ArtStage =>
+  (friend.raise ? (raiseStage(friend.raise, now).kind === 'sprout' ? 'sprout' : 'leaves') : 'grown');
 
 /**
  * Who they are under their name: `Loves to share · Gifts a bit of everything` (W1, D50); the temper alone where gifts are

@@ -1,9 +1,8 @@
 import { takeElderSeed } from '../../game/elderSeeds';
 import { nextPairingMs } from '../../game/pairing';
-import { growLeaves, nameSprout } from '../../game/raising';
+import { nameSprout } from '../../game/raising';
 import { closeHuff } from '../../game/returns';
 import { NURSERY } from '../../mode';
-import { leavesMessage } from '../firstFriend/labels';
 import { pairingMessage } from '../pairing/labels';
 import { atMother, atPlot } from '../toastPlacement';
 import { stayMessage } from './messages';
@@ -22,7 +21,6 @@ export function firstFriendActions({ game, pace, apply, mark, patchUi }: ActionC
     nameSprout: (plot, name) => {
       if (apply((g, t) => nameSprout(g, plot, t, pace, name), stayMessage(name), atPlot(plot))) patchUi({ selected: { at: 'plot', index: plot } });
     },
-    growLeaves: (plot) => apply((g, t) => growLeaves(g, plot, t), leavesMessage(game.plots[plot]?.friend?.name ?? '')),
     closeHuff: () => mark(closeHuff),
   };
 }

@@ -3,8 +3,11 @@
 // the 10th, by themselves. A bee is out from the start of a pairing to its time-up; the ready seed then waits in the
 // nursery (nursery.ts) and doesn't hold it. The normal game has one bee, which waits with its seed until it's taken.
 // Pure rules: the build's bee arrivals come in as an argument; how many bees have come is read from the pairings so
-// far, and never goes back (D213).
+// far, and never goes back (D213). A bee comes only when you can use them (D229): never more bees than your friends in
+// the Meadow (every pairing needs one of yours, and each is in one pairing at a time), at least one; a bee already out
+// is never taken away.
 
+import { yourRooted } from './family';
 import type { NurseryRules } from './nursery';
 import type { GameState } from './state';
 
@@ -14,17 +17,23 @@ export interface BeeArrivals {
   after: readonly number[];
 }
 
-/** How many bees have come: from the pairings so far, and never fewer than have come before (`holdBees`, D213). */
+/** How many bees the schedule has brought: from the pairings so far, and never fewer than have come before (D213). */
+const scheduledBees = (s: GameState, bees: BeeArrivals): number =>
+  Math.max(bees.start + bees.after.filter((n) => (s.pairings ?? 0) >= n).length, s.bees?.length ?? 0);
+
+/** How many bees you can use (D229): one per friend of yours in the Meadow, at least one (for the gardener's seed). */
+const usableBees = (s: GameState): number => Math.max(1, yourRooted(s).length);
+
+/** How many bees there are: the fewer of the schedule and the usable ones (D229), but never fewer than are out. */
 export function beeCount(s: GameState, rules: NurseryRules = {}): number {
   if (!rules.bees) return 1;
-  const done = s.pairings ?? 0;
-  return Math.max(rules.bees.start + rules.bees.after.filter((n) => done >= n).length, s.bees?.length ?? 0);
+  return Math.max(Math.min(scheduledBees(s, rules.bees), usableBees(s)), busyBees(s, rules).length);
 }
 
 /** How many more pairings until the next bee comes, or null when no more will. */
 export function pairingsToNextBee(s: GameState, rules: NurseryRules = {}): number | null {
   if (!rules.bees) return null;
-  const next = rules.bees.after[beeCount(s, rules) - rules.bees.start];
+  const next = rules.bees.after[scheduledBees(s, rules.bees) - rules.bees.start];
   return next === undefined ? null : next - (s.pairings ?? 0);
 }
 
@@ -51,10 +60,11 @@ function busyBees(s: GameState, rules: NurseryRules): number[] {
   });
 }
 
-/** The bees at home, free to pollinate, in order. */
+/** The bees at home, free to pollinate, in order: as many as there are bees not out, the lowest free ones. */
 export function homeBees(s: GameState, rules: NurseryRules = {}): number[] {
   const busy = busyBees(s, rules);
-  return Array.from({ length: beeCount(s, rules) }, (_, b) => b).filter((b) => !busy.includes(b));
+  const count = beeCount(s, rules);
+  return Array.from({ length: count + busy.length }, (_, b) => b).filter((b) => !busy.includes(b)).slice(0, count - busy.length);
 }
 
 /** The first bee home, or null when every bee is out. */
