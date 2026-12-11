@@ -30,17 +30,20 @@ export function takeSeedling(state: GameState, now: number): Result {
   return { ok: true, state: { ...s, clearing: null, seedlings: [...s.seedlings, s.clearing.seedling] } };
 }
 
-/** A seedling's crop, planted at `now`: its kind and colour (no new shift), its personality and parents. */
-const seedlingCrop = ({ plant, colour, parents, personality }: Seedling, now: number): Plot => ({
-  plant, plantedAt: now, colour, hatch: { parents, personality },
+/** A seedling's crop, planted at `now`: its kind and colour (no new shift), its personality and parents, and a fixed grow time. */
+const seedlingCrop = ({ plant, colour, parents, personality }: Seedling, now: number, baseGrowMs?: number): Plot => ({
+  plant, plantedAt: now, colour, hatch: { parents, personality }, ...(baseGrowMs === undefined ? {} : { baseGrowMs }),
 });
 
-/** Plant the tray's seedling at `index` (same plot and water rules as any seed). */
-export function plantSeedling(state: GameState, plotIndex: number, index: number, now: number): Result {
+/**
+ * Plant the tray's seedling at `index` (same plot and water rules as any seed). `baseGrowMs`: a grow time fixed for it in
+ * place of its kind's (the Meadow start's MEADOW_START.childGrowMs); its personality's bonus applies either way.
+ */
+export function plantSeedling(state: GameState, plotIndex: number, index: number, now: number, baseGrowMs?: number): Result {
   const s = settle(state, now);
   const seedling = s.seedlings[index];
   if (!seedling) return { ok: false, error: 'No seedling there' };
-  const sown = sow(s, plotIndex, seedlingCrop(seedling, now), now);
+  const sown = sow(s, plotIndex, seedlingCrop(seedling, now, baseGrowMs), now);
   if (!sown.ok) return sown;
   return { ok: true, state: { ...sown.state, seedlings: sown.state.seedlings.filter((_, i) => i !== index) } };
 }

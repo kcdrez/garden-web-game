@@ -841,6 +841,11 @@ export const MEADOW_START = {
    * 20 s, 2 min, 10 min, 1 h, then 4 h, cute-first §5)]
    */
   pairingLadderMs: [10 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE],
+  /**
+   * A pair's child planted in a bed grows in at most this long (a quicker kind keeps its own time) (its personality's bonus applies), so it's soon seen grown
+   * (KC, 2026-12-10 playtest: "Planting a hybrid feels too long"). [PLACEHOLDER: 2 min; the normal game: its kind's time]
+   */
+  childGrowMs: 2 * MINUTE,
   /** [PLACEHOLDER: enough to buy a few crops; the proposal says only "the player isn't stuck"] */
   coins: 100,
   /** Beds owned at the start (the proposal's "2 beds"). */

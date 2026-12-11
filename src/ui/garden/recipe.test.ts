@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS } from '../../game/content';
+import { MEADOW_START, PLANTS } from '../../game/content';
 import { newGame } from '../../game/state';
 import { notesValue } from '../../game/harvest';
 import { setDownPot } from '../../game/loosePots';
 import { herbal, ok, T0 } from '../../game/testing';
 import { plainText } from '../common/links';
+import { formatDuration } from '../format';
 import { seedRecipe, spokenDuration } from './recipe';
 
 describe('seed card (B)', () => {
@@ -85,6 +86,11 @@ describe('seed card (B)', () => {
     expect(r.plant.stickers[0]).toEqual({ kind: 'own', icon: '🫚', lead: '−1', text: 'seedling' });
     expect(r.sentence).toMatch(/^Pip and Moss's hybrid\. Plant: uses Pip and Moss's seedling and /);
     expect(r.needs.some((n) => plainText(n).includes('🪙'))).toBe(false);
+  });
+
+  it('a Meadow-start seedling says the grow time it will be planted with, its bonus counted (Generous: no time bonus)', () => {
+    const line = { name: 'Pip and Moss', personality: 'generous' as const, seedling: true as const, baseGrowMs: MEADOW_START.childGrowMs };
+    expect(seedRecipe(s, PLANTS.hybrid, T0, line).get.when).toBe(`in ${formatDuration(MEADOW_START.childGrowMs)}`);
   });
 
   it('an herb: Plant is the seed and the water only; no empty pot is a need line (D49)', () => {

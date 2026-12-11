@@ -26,16 +26,21 @@ export interface Plot {
   line?: PlotLine;
   /** Test 2: grown from a pair's seedling (see seedlings.ts): its personality's bonus applies. */
   hatch?: PlotHatch;
+  /** A cap on its grow time set at planting (the Meadow start's children, see seedlings.ts); its bonus still applies. */
+  baseGrowMs?: number;
   /** Going to seed (D76): the harvest was given up at `startedAt`; when the head is done, `gives` is learned. */
   seeding?: { startedAt: number; gives: PlantId };
   /** Grown from a gift seed (the tutorial's): dug up, it goes back as a gift, so it still can't be returned for coins. */
   gift?: true;
 }
 
-/** How long this plant takes from its last planting or pick (a line or seedling crop: with its personality's bonus). */
+/**
+ * How long this plant takes from its last planting or pick: its kind's time, or one fixed at planting (a line or
+ * seedling crop: with its personality's bonus).
+ */
 export const growTime = (plot: Plot) => {
   const def = PLANTS[plot.plant];
-  return plot.picks && def.regrowMs ? def.regrowMs : lineGrowMs(plot.plant, plotPersonality(plot));
+  return plot.picks && def.regrowMs ? def.regrowMs : lineGrowMs(plot.plant, plotPersonality(plot), plot.baseGrowMs);
 };
 
 /** Basil's help on a plot: from `from` on, it grows `factor` times as fast. */

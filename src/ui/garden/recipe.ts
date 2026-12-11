@@ -98,8 +98,11 @@ function potNeedPart(s: GameState, def: PlantDef): { lines: LinkedText[]; words:
   return { lines: [potNeedLine()], words: ` ${potNeedWords(waiting)}` };
 }
 
-/** A line seed's card (step 6): whose line it is and her personality; `seedling`: a pair's seedling (test 2), `name` both parents. */
-export type LineInfo = { name: string; personality: PersonalityId; seedling?: true };
+/**
+ * A line seed's card (step 6): whose line it is and her personality; `seedling`: a pair's seedling (test 2), `name` both
+ * parents, `baseGrowMs` the grow time it would be planted with in place of its kind's (the Meadow start).
+ */
+export type LineInfo = { name: string; personality: PersonalityId; seedling?: true; baseGrowMs?: number };
 
 /** One of her line's seeds from your pouch, `−1 🎃 seed`, or a pair's seedling, `−1 🫚 seedling` (D122: whose is in the title). */
 function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words: string } {
@@ -112,9 +115,9 @@ function lineSeedPart(def: PlantDef, line: LineInfo): { sticker: Sticker; words:
 const orList = (items: string[]) => items.join(' or ');
 
 /** What comes back and when; a line's personality changes the numbers, plain (its perk note says why). Notes once open (#119). */
-export function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId) {
+export function getPart(def: PlantDef, notes: boolean, personality?: PersonalityId, baseGrowMs?: number) {
   const coins = lineSellPrice(def.id, personality);
-  const growMs = lineGrowMs(def.id, personality);
+  const growMs = lineGrowMs(def.id, personality, baseGrowMs);
   const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}` }];
   const gains = [plural(coins, 'Coin')];
   if (isFlower(def.id) && def.honey) {
@@ -172,7 +175,7 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const short = seedNeeds(s, def.id, now, !!line);
   const seed = line ? lineSeedPart(def, line) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
-  const get = getPart(def, notesOpen(s), line?.personality);
+  const get = getPart(def, notesOpen(s), line?.personality, line?.baseGrowMs);
   const again = againPart(def);
   const helps = def.kind === 'herb' ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);

@@ -14,10 +14,14 @@ export interface PlotLine {
 export const plotPersonality = (plot: { line?: PlotLine; hatch?: { personality: PersonalityId } }): PersonalityId | undefined =>
   plot.line?.personality ?? plot.hatch?.personality;
 
-/** This kind's grow time for a crop of this personality's line (Eager: ×0.85), or plain without one. */
-export function lineGrowMs(plant: PlantId, personality?: PersonalityId): number {
+/**
+ * The grow time for a crop of this personality's line (Eager: ×0.85), or plain without one: of its kind's own time,
+ * capped at `capMs` when one was set at planting (the Meadow start's children).
+ */
+export function lineGrowMs(plant: PlantId, personality?: PersonalityId, capMs?: number): number {
   const share = personality ? (PERSONALITIES[personality].bonus.growTime ?? 1) : 1;
-  return Math.round(PLANTS[plant].growMs * share);
+  const base = capMs === undefined ? PLANTS[plant].growMs : Math.min(capMs, PLANTS[plant].growMs);
+  return Math.round(base * share);
 }
 
 /** Coins one harvest sells for from this personality's line (Generous: ×1.15, rounded), or plain without one. */

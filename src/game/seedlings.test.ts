@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS } from './content';
+import { MEADOW_START, PLANTS } from './content';
 import { canBeKept, friendStage, letItStay } from './friends';
 import type { Seedling } from './hatch';
 import { harvest } from './harvest';
@@ -57,6 +57,27 @@ describe('planting a seedling', () => {
     const generous = ok(plantSeedling({ ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'generous' })] }, P, 0, HATCHED));
     const sold = ok(harvest(generous, P, HATCHED + PLANTS.hybrid.growMs));
     expect(sold.coins - generous.coins).toBe(Math.round(PLANTS.hybrid.sellPrice * 1.15));
+  });
+
+  it('the Meadow start\'s fixed grow time: a hybrid ready in 2 min, not its kind\'s hour, and kept on the plot', () => {
+    const grow = MEADOW_START.childGrowMs;
+    const s = { ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'generous' })] };
+    const planted = ok(plantSeedling(s, P, 0, HATCHED, grow));
+    expect(planted.plots[P]?.baseGrowMs).toBe(grow);
+    expect(tileStatus(planted, P, HATCHED + grow - 1).kind).toBe('growing');
+    expect(tileStatus(planted, P, HATCHED + grow).kind).toBe('ready');
+  });
+
+  it('with a fixed grow time an Eager child still grows 15% faster', () => {
+    const grow = MEADOW_START.childGrowMs;
+    const eager = ok(plantSeedling({ ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'eager' })] }, P, 0, HATCHED, grow));
+    expect(tileStatus(eager, P, HATCHED + Math.round(grow * 0.85)).kind).toBe('ready');
+  });
+
+  it('without one (the normal game, and children planted before) it grows in its kind\'s time', () => {
+    const plain = ok(plantSeedling({ ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'generous' })] }, P, 0, HATCHED));
+    expect(plain.plots[P]).not.toHaveProperty('baseGrowMs');
+    expect(tileStatus(plain, P, HATCHED + PLANTS.hybrid.growMs - 1).kind).toBe('growing');
   });
 
   it('a dug-up seedling goes back to the tray, even past the cap', () => {

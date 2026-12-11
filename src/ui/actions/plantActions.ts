@@ -8,6 +8,7 @@ import { buyAndPlant, plantShortfall, waterShortfall, type PlantShortfall } from
 import { plantSeedling } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import { gameNow } from '../../clock';
+import { CHILD_GROW_MS } from '../../mode';
 import { AT_BOTTOM } from '../toastPlacement';
 import { activeLine, activeSeedling, signShowing } from '../uiState';
 import { boughtSeedText, ownSeedText, plantMessage } from './messages';
@@ -36,7 +37,7 @@ export function plantAction(ctx: ActionContext): GardenActions['plant'] {
     const { plant } = game.seedlings[index];
     const short = waterShortfall(game, plot, plant, gameNow());
     if (short) return nudgeShort(at, short);
-    if (apply((g, t) => plantSeedling(g, plot, index, t), used(plot, plant, ownSeedText('seedling')), AT_BOTTOM)) patchUi({ picked: null });
+    if (apply((g, t) => plantSeedling(g, plot, index, t, CHILD_GROW_MS), used(plot, plant, ownSeedText('seedling')), AT_BOTTOM)) patchUi({ picked: null });
   };
   /** Plant the tray's picked seed, buying it first if none is owned. */
   const plantTraySeed = (plot: number, at: Element) => {

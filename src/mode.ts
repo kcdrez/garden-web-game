@@ -23,5 +23,8 @@ export const freshGame: (now: number) => GameState = MEADOW ? (now) => meadowSta
 /** Pairing times: a ladder, or none (one gift's paced time). */
 export const PAIRING_LADDER: PairingLadder | undefined = MEADOW ? MEADOW_START.pairingLadderMs : undefined;
 
+/** How long a planted child grows: fixed in the Meadow start, or undefined (its kind's time). */
+export const CHILD_GROW_MS: number | undefined = MEADOW ? MEADOW_START.childGrowMs : undefined;
+
 /** Where a phone opens when it remembers no place: the Meadow in the Meadow start, else the Garden. */
 export const HOME_PLACE: Place | null = MEADOW ? 'mothers' : null;
