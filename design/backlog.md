@@ -413,7 +413,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Stretch
 - **#205** the bees' flight pauses when a Meadow menu opens (KC P3, low): with the UI/UX pass (D215).
-- **Full UI/UX pass, phone and desktop** (KC, [D215](open-questions.md)): "when mechanics feel solid and stable". Holds Arthur's polish list (spot-check 2026-12-11: corn readability, card padding, desktop captions), #202 and the #196 sweep's layout parts, the Meadow's size (K9) and the pollinate-mode UI.
+- **Full UI/UX pass, phone and desktop** (KC, [D215](open-questions.md)): "when mechanics feel solid and stable". Holds Arthur's polish list (spot-check 2026-12-11: corn readability, card padding, desktop captions), #202 and the #196 sweep's layout parts, the Meadow's size (K9) and the pollinate-mode UI. **Wording lesson (KC, 2026-12-11, #207):** the pod outcome line under a partner's name reads as describing the partner, not the seed ("Plain, looks like Old Rowan" on Old Rowan's card); make it read as a result, e.g. "→ a plain red seed, like Rowan".
 - **Meadow / garden visual redesign** (KC K9, 2026-12-11): the Meadow is where the fun is but is drawn smaller than the garden; "once design has become more stable". Pollinate-mode UI (K13) waits for it.
 - **Brainstorm, not a decision: G3, "a colour that remembers"** (KC, 2026-12-11: "I like G3 as later. Players can
   nudge the percents through various items or actions. Table it for now."; [D206](open-questions.md)). A visible
