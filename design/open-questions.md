@@ -3149,3 +3149,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     spots → stripes → rings → patches → dipped); the starters' patterns (Bramble plain, Biscuit plum spots, Moss cream
     stripes, Pip plain); the 16 hue names and pattern names (Arthur; names last); the lineage line's wording. Desire
     may change the ring and the starters before Devin starts.
+94. **Hybrids as parents and pattern carriers (KC, 2026-12-11, after playing the Meadow + Looks slice; note only).**
+    KC wanted to pair a hybrid and found it can't pollinate ("I know it's planned but it's a good sign that I was
+    already interested to try it"), and that hybrids don't keep any patterns: "Something we need to figure out as
+    that's going to be a lot of the discovery and repeat play is to experiment." Open: can hybrids pair (and with whom),
+    and how do patterns pass through a hybrid? Strong signal that breeding experiments are the repeat-play hook. Nothing
+    to build yet; for Desire when KC asks, likely alongside or after the first-friend slice
+    ([proposal](proposals/2026-12-11-first-friend-slice.md)). Verbatim in [the playtest log](playtest-2026-12-10.md).
