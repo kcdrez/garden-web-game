@@ -5,6 +5,12 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
+**Checked 2026-12-11 (main session, main 6bfc30a): pick up here.** The Looks slice is built on the Meadow POC
+(eb02506), with Arthur's spot-check (24634a6) and its polish fixes (6bfc30a). It runs on `npm run meadow`, port
+4175, from a fresh save. Next: KC plays the slice, the PM triages the notes, and Arthur brings options for pale
+pattern colours that turn olive on light bodies (the 3:1 ink rule). Awake vs Resting stops being a real choice with
+no water (for the PM and Desire). The huff, the currency and the first pollination still wait on KC.
+
 **Checked 2026-12-10 (PM, main a4b61fa):** the Meadow start proof of concept (70f3293) and Desire's cute-first
 proposal (fa55c3c) are in and moved to **Done**. KC's new vision is open question [#92](open-questions.md), a
 plant-friend game ([brief](briefs/2026-12-10-plant-friends.md)). **#92 pauses #91's build and story B
