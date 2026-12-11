@@ -5,7 +5,27 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 8f43cfd): pick up here.** Since c0c8ec2, built: one place (245e675, e7ce968; D225,
+**Checked 2026-12-11 (PM, at 80de51d): pick up here.** Since the order below was written, built: the fast opening
+and leaves cut (3d0e2dc), both cores + `meadow-bloom` modes (fa9ecb9, d42c212; D247–D250), #207 (8337677), #208 + D251
+(c8258e7, 55cfb9b), option A's opening (9e8d53a, 3c90115; D253, D254), #209 (80de51d). Designed: early activities (a7edc69; its four
+picks withdrawn into the new brief, D256). **Correction:** items 0, 2a, 2b, 2c and 2d below are built; 2e is replaced
+by item 2 here; item 3 ("after KC feels A") now waits on #110 (D256 item 6).
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. ~~**Devin: #209**~~ → fixed (80de51d). KC's steps 0–5 are a rough framework for Desire (#109), not a build;
+   option A's numbers stay until #109 is picked. **First next is item 2 (design); no build queued until it lands.**
+2. **Desire: the first session and care** ([brief](briefs/2026-12-11-first-session-and-care.md); #109 + #110, one
+   design): goals F1–F6 to KC with 2–4 options, each a whole timeline from step 0 to ~5 min (step, timing, lesson;
+   KC's steps 0–5 weighed) with the
+   growth-stage moments and care landing in it. Folds in shape the sprout, visitors, wildflowers (re-scored), Introduce
+   (D255) and tools (an option only). Then Simon checks the timeline; KC picks; Paige scopes a thin slice. The build is
+   likely medium: say so before it starts.
+3. **Held: KC's real day on each core** (D240), until #110's direction is picked (D256 item 6).
+4. **Held as before:** batch C options (D234, D235), #102, #103, #106; new plant kinds' unlock routes (D217 amendment).
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+- Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9.
+
+**Checked 2026-12-11 (PM, at 8f43cfd; history, superseded above).** Since c0c8ec2, built: one place (245e675, e7ce968; D225,
 D227–D229, D232, #206) and the "looks like" mark + elder names (cea4e83; D231, D237). Designed: the earned gift
 (4912d92, Simon 91da950), the rethink (8f43cfd). KC: the bloom clock provisionally (D239), decided after a model and a
 real day on each core (D240), discovery and family first (D241), neighbours late (D242). **Correction:** the order
@@ -541,6 +561,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~Option A opening: numbers + bloom on its own, "Who should they visit?"~~ (9e8d53a, 3c90115; D253, D254) · ~~early activities proposal~~ (a7edc69; withdrawn into the [first-session brief](briefs/2026-12-11-first-session-and-care.md), D256) · ~~opening moments proposal~~ (2348c76; D252–D255) · ~~#208, D251~~ (c8258e7, 55cfb9b) · ~~#207~~ (8337677) · ~~two cores + meadow-bloom modes~~ (fa9ecb9, d42c212; D247–D250) · ~~fast opening + leaves cut~~ (3d0e2dc; D245, D246)
 - ~~Trimmed Meadow dev panel (P6)~~ (bf33757) · ~~KC's gift trigger and goals~~ (D243, D244)
 - ~~One place: rules + UI~~ (245e675, e7ce968; D225, D227–D229, D232, #206) · ~~"looks like" mark + elder names~~ (cea4e83; D231, D237) · ~~earned gift revision + Simon's E1/E2~~ (4912d92, 91da950) · ~~rethink from play~~ (8f43cfd; D239–D242)
 - ~~Two-copy patterns and the pod, parts 1–2~~ (7867e07; D221–D224) · ~~Simon's timing run~~ (e145e2c) · ~~one-place sketch~~ (a4762ef; D225) · ~~timing/flow proposal~~ (c0c8ec2; D226–D228)

@@ -2,7 +2,55 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at bf33757)
+## ▶ Pick up here (2026-12-11, PM, at 80de51d)
+
+**Correction (PM, 2026-12-11, at 80de51d):** since bf33757, built: the fast opening and leaves cut (3d0e2dc), both
+cores and the `meadow-bloom` modes (fa9ecb9, d42c212), #207, #208, D251 (8337677, c8258e7, 55cfb9b), and option A's
+opening (9e8d53a, 3c90115). KC played option A: a rough step framework for the first session (#109, not decided), bug #209, "why do I care"
+(#110). The older note's "after KC feels A, the real-day comparison" is replaced: the comparison waits on #110 (D256 item 6).
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. ~~**Devin:** #209 (the bee stuck in the top-left corner)~~ → fixed (80de51d). No build queued until item 2 lands.
+2. **Desire:** [the first session and care](briefs/2026-12-11-first-session-and-care.md) (#109 + #110 as one design):
+   goals F1–F6 sharpened, then 2–4 options, each a whole timeline from step 0 to ~5 min in KC's format (his steps
+   0–5 weighed, adjusted if needed). Then Simon checks
+   the timeline; KC picks; Paige scopes a thin slice for Devin.
+3. **Held:** the real-day core comparison (D240), until #110's direction is picked.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **Can a pest or neglect ever slow or pause a friend's growth?** (#110; the no-punishment promise)
+   - **a.** No: care only adds, neglect costs nothing you had (recommended: keeps the promise; Desire finds the stakes in what care gives)
+   - **b.** Yes, softly: a pest pauses growth until tended, never harms (stakes, but a wait the game made)
+
+2. **The brief's goals F1–F6 (each step teaches one thing; longer waits with more in them; growing up is a story; care, never punishment; fewer and each matters; breeding stays the game): do they stand?** ([brief](briefs/2026-12-11-first-session-and-care.md))
+   - **a.** Confirm, and Desire designs inside them (recommended)
+   - **b.** Change some (say which)
+
+3. **Pixel art in the late game (#106): is it the late game, and does "looks like" compare names or exact colours?**
+   - **a.** Later, with the long-game design (D241); names for now (recommended: not blocking)
+   - **b.** Decide now
+
+Decided for you, override if you want
+
+4. **Desire's four early-activities picks (wildflowers lead, wildflower as a bee partner, shape next, drift on)?**
+   - **a.** Withdrawn and folded into the new brief: shape the sprout fits "each stage something special"; visitors are the base for care (D256)
+   - **b.** Other options considered: ask them as written (wildflowers as partners add pairings where you said "too many too fast")
+
+5. **Tools that upgrade to make things faster?**
+   - **a.** One option inside the design, not built; paying for speed stays with the monetization pass (D256)
+   - **b.** Other options considered: build now (a speed lever while the timeline is still being set)
+
+6. **The real-day comparison of the two cores (D240)?**
+   - **a.** Waits until #110's direction is picked: a longer growth phase moves where the wait sits (D256)
+   - **b.** Other options considered: play it now (tests a pacing likely to change)
+
+7. **Until #109 is decided?**
+   - **a.** Today's option A numbers stay; only the bee was fixed (80de51d; D256)
+
+**Waiting on KC's feel from play:** nothing new until #109/#110's slice; a glance that the bee flies (80de51d).
+
+### Pick-up notes at bf33757 (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at bf33757):** the trimmed Meadow dev panel is built (bf33757). KC picked the gift
 trigger, **E1, a child blooms (D243)**, with Paige's picker line and loyal-player nudge, and confirmed the goals
@@ -3343,6 +3391,22 @@ batch (Next session); pots stay instant until #37 is decided.
 - **D255: Introduce comes after KC feels option A (KC decision, 2026-12-11; #108 Q4).** KC: "a, ties into answer on 1".
   Something to do with a friend while you wait waits until A is played; with it, Desire drafts other early activities
   in the crops' transient shape (D252). [proposal](proposals/2026-12-11-opening-moments.md).
+- **D256: triage of KC's opening-framework notes (PM decision, KC can override, 2026-12-11).**
+  1. **Bug #209 (the bee sits in the top-left corner): Now**, Devin (fixed, 80de51d). **KC's steps 0–5 are not decided** (KC,
+     2026-12-11: the numbers were rough; Desire weighs them), so they aren't built.
+  2. **The whole first session (step 0 to ~5 min) and "who are these plants and why do I care": Now, design only**,
+     one brief for Desire (#109, #110), with KC's steps 0–5 as a rough framework to weigh and adjust; the later steps
+     are where growth stages and care land. Goals first, to KC with the options.
+  3. **Care (pests or similar), a longer growth phase with a moment per stage: in that design**, not built yet.
+  4. **Tools that upgrade to make things faster: one option inside the design, not built.** Reason: it adds a speed
+     lever while the timeline is being set, and paying for speed is a monetization question (stays Stretch).
+  5. **Desire's four early-activities picks are withdrawn, not asked**, and folded into the brief. Reason: KC's notes
+     reorder them: shape the sprout is the closest to "each stage something special happens"; visitors are the base
+     for care or pests; wildflowers as a bee's partner add pairings right where KC says "too many too fast".
+     Rejected: asking the four as written (wildflowers would lead against KC's newest note).
+  6. **The real-day core comparison (D240) waits** until #110's direction is picked. Reason: a longer growth phase
+     moves where the wait sits, which is what the comparison tests. Rejected: playing it now (tests a pacing likely to
+     change).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4255,3 +4319,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     tap), making each new friend a moment (the sprout minute, S2/S3), real actions to fill waits (D193). **KC forks
     inside it:** a cap on friends early (a new limit), removing the open or bloom taps (D214 was KC's own present
     idea), and the goals themselves. The core comparison (D240) waits on this.
+109. **The first session, step by step from step 0 to ~5 min (KC, 2026-12-11).** KC's rough framework (step, timing,
+    intended lesson): 0. first seed from the elder, immediate; 1. sprout 3 s, things take real time; 2. bloom 4 s,
+    some actions are longer than others; 3. join the Meadow, 0 s; 4. pollinate 10 s, things get longer as the game
+    goes on; 5. the second sprout 10 s, quite a bit longer, growth times aren't linear; 6. "not sure from here but
+    should gradually get longer but have more actions. should spell out like this the timing and intended goal for the
+    first ~5 mins/first session". **Not decided** (KC: the numbers were rough): Desire weighs and may adjust steps 0–5
+    and proposes the whole timeline, with #110 (one design); [brief](briefs/2026-12-11-first-session-and-care.md).
+    Until then, option A's numbers stay. KC: "second pairing too long" (today 20 s).
+110. **Who are these plants, and why do I care? (KC, 2026-12-11.)** KC: "i lost interest in you ... now i dont care
+    about gen 2 ... oh i have a lot of guys now, meh im done. who are these plants and why do i care and why do i have
+    so many?" His leads: a longer growth phase "where each stage something special happens"; something to take care
+    of your plants (pests or similar; "not sure what taking care of them does though since theres no gifts anymore");
+    tools that upgrade to make things faster. Desire, goals first, then 2–4 options that fill #109's later steps.
+    **KC fork inside it:** can a pest or neglect ever slow or pause a friend (bends the no-punishment promise)?
+    [brief](briefs/2026-12-11-first-session-and-care.md).
