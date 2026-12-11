@@ -4,7 +4,8 @@
 **Source:** built rules on main (8f43cfd: one place, pod, D229, D231). The cores' timings are sim-side in
 `tools/oneplace.ts`. E1 gifts (a child of that elder blooms), 30 runs per cell (10 for C as written), to day 7.
 **Run:** `npm install`, then `CORES=1 CORE=A|C|Cgen|Cbee GIFT=e1 POLICIES=wander,chase,choosy,one npx tsx tools/oneplace.ts`
-(omit `CORE` and add `RAISE=early` for the build).
+(omit `CORE` and add `RAISE=early` for the build). `FAST=1` for the fast opening, `BEE_REST=0,0,0,5,30,60,240`
+for a free hive start.
 
 ## The cores as modelled (Desire gave no numbers; these are my placeholders)
 - **Built:** A-early raise (3,3,3,3,5,10 min), bee ladder 10 s → 15 min, bees 2→4 (D229).
@@ -15,8 +16,8 @@
 
 ## Answer
 - **C as written can't hold:** a friend's rest doesn't cap breadth, because each new friend arrives rested and friends
-  multiply. Busy, chasing and one-at-a-time players all pass 400 friends by day 1–3 (eager and typical). Cgen is the
-  same. Only choosy stays small. **C needs a global brake; a resting hive (Cbee) is the one I tested.**
+  multiply. Eager busy, chasing and one-at-a-time players and typical busy players all pass 400 friends by day 1–3
+  (the other C rows were too slow to finish; 10 runs). Cgen is the same. Only choosy stays small. **C needs a global brake; a resting hive (Cbee) is the one I tested.**
 - **Cbee fits the evidence in Desire's proposal better than A:** every reveal lands in the visit that caused it (95–100%
   vs 13–31%), the returner gets stripes on **day 1** (vs day 3), and friend growth matches A's.
 - **Neither core fixes near-twins** (95%+ for busy players under every core). That's the look-space (N4), not the clock.
@@ -53,6 +54,23 @@
 - **Choosy** (D228) keeps every core at ~15–40 friends and 0 near-twins. Under Cbee it rarely reaches stripes (8 of 30):
   the hive's rests make it slow.
 
+## KC's 1× opening note: the first 10 minutes (`FAST=1`)
+Fast opening: the first seed and the sprout take 1 s, the first friend flowers in 1 min. Leaves have no tap in this model
+(D225), and flower time counts from planting, so **cutting leaves changes no timing here**; it only removes a stage to look
+at. Minutes waiting with nothing to tap, out of the first 10 minutes of play (median, chase / wander):
+| | Built | Built, fast | A, fast | Cbee | Cbee, fast | **Cbee, fast + free hive start** |
+|---|---|---|---|---|---|---|
+| Eager | 8.7 / 7.7 | 8.5 / 7.4 | 8.5 / 7.4 | 8.0 / 8.0 | 8.0 / 8.0 | 7.7 / 7.1 |
+| Typical | 5.2 / 5.0 | 4.5 / 3.2 | 4.5 / 3.2 | 3.4 / 3.4 | 3.3 / 3.3 | 3.2 / 1.9 |
+| Returner | 2.8 / 2.4 | 2.9 / 2.9 | 2.9 / 2.9 | 3.2 / 2.2 | 3.1 / 2.1 | 3.1 / 1.9 |
+- **A and the build are identical in the first 10 minutes** (their ladders differ only after 10 min). The fast opening
+  saves ~20 s for eager and ~2 min for typical (they don't step away during the first waits).
+- **Cbee's first bee rest (5 min, with D229's single bee) is its opening's dead wait.** A free hive start
+  (`BEE_REST=0,0,0,5,30,60,240`: the first three flights don't rest) brings typical idle to ~2 min, puts the typical
+  chaser's stripes at **21 min**, and keeps day 7 at ~114 friends.
+- **An eager player waits ~7 of 10 minutes under every core:** their taps take 1–8 s, and any raise (1 min) or rung is
+  longer than that. Only no clock at all (core B) removes it. The model doesn't count reading or looking time.
+
 ## Erratum (earlier one-place reports)
 The `one` and `loyal` policies picked pod seeds like `choosy` (dropping repeats) until this run. Rerun with the default
 pick: under E1, one-at-a-time players get gift 2 by day 3 in only 22–24 of 30 runs (typical/eager). Under E2 the typical
@@ -64,8 +82,9 @@ each feels better than 20 visits with fewer, and whether instant reveals use up 
 on each core is the test.
 
 ## Options (proposals; KC decides Q1)
-- **Play-test C as Cbee, not as written:** reveals in 10 s and raise 1 min, with the wait on the hive (5 m, 30 m, 1 h, 4 h
-  per bee). The friend's own rest can stay as flavour (D234), but it isn't the brake.
+- **Play-test C as Cbee, not as written:** reveals in 10 s and raise 1 min, with the wait on the hive (bee rests 0, 0, 0,
+  then 5 m, 30 m, 1 h, 4 h per bee), plus the fast opening. The friend's own rest can stay as flavour (D234), but it isn't
+  the brake.
 - **Play-test A with the ladder above**, knowing it changes nothing for a returner.
 - **For both:** show when the next bee or bloom is ready, so a visit isn't wasted. The near-twin problem goes to the
   look-space and to choosy / let them drift, not to the clock.
