@@ -12,6 +12,14 @@ real day on each core (D240), discovery and family first (D241), neighbours late
 below replaces the previous one; its items 1 and the "next small build" are built.
 
 **Order (PM calls, KC can override; 2026-12-11). Small builds, 1–2 items each:**
+0. **Devin, one item, first: the opening and the leaves** ([D245, D246](open-questions.md); KC at 1×: "players lost
+   interest immediately"). Numbers in `MEADOW_START` / `FIRST_FRIEND`, Meadow builds only:
+   - `pairingLadderMs`: 3 s, 10 s, 30 s, 1, 2, 5, 10, 15 min (a 3 s first rung added);
+   - `childGrowMs` (sprout): 3 s;
+   - `raise.flowerMs`: 30 s, 1 min, 3, 3, 5, 10 min (counted from planting);
+   - **cut the leaves stage:** `raise.leavesMs` goes; raise is sprout → flower; old saves' leaves count as done; labels,
+     row cells and the summary line lose "leaves". Unit tests updated; e2e green.
+   Simon reruns the opening (first five minutes: no idle stretch over ~15 s) with these.
 1. **Simon: slow clock vs bloom clock, all profiles** (D240; running). Output: the bloom clock's numbers (each
    friend's rest after pairing, pairing and raise times inside a visit), the reveal-within-the-visit check (N2), near-
    twins by day 7 (N4), and what a returner's visit looks like on each. Pairing time by generation folds in (#107).

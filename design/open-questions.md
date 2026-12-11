@@ -8,9 +8,13 @@ Started 2026-12-08. KC decides; Claude records the decision and date.
 trigger, **E1, a child blooms (D243)**, with Paige's picker line and loyal-player nudge, and confirmed the goals
 N1–N6 (D244). Item 4 of the note below is half built (the dev panel); the gift is now ready to build.
 
+**Update (PM, 2026-12-11):** KC played at 1×: the opening is too slow and the leaves are a fake timer. D245 (opening
+numbers) and D246 (cut the leaves) go first.
+
 **What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
-1. **Simon:** slow clock vs bloom clock, all profiles (running); sets the bloom clock's numbers.
-2. **Devin, small, now:** the earned gift (D243), under both cores.
+0. **Devin, one item, first:** the opening numbers and the leaves cut (D245, D246).
+1. **Simon:** slow clock vs bloom clock, all profiles (running), from D245's opening; sets the bloom clock's numbers.
+2. **Devin, small:** the earned gift (D243), under both cores.
 3. **Devin, after 1:** the bloom clock as a second Meadow core (rules behind a flag; a second build mode with its own
    save).
 4. **KC plays one real day at 1× on each core**, side by side; Paige merges his notes; D239 comes back for a final pick.
@@ -231,7 +235,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D244 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D246 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3249,6 +3253,21 @@ batch (Next session); pots stay instant until #37 is decided.
   control first, surprise on top; N4 a look-space deep enough for weeks (under 1 in 4 kept friends a near-twin on day 7
   `[PLACEHOLDER]`); N5 you decide when to stop, and stopping costs nothing; N6 each phase's feel is set by what you're
   breeding toward. Batch C's G3–G7 stand. [Proposal](proposals/2026-12-11-rethink-from-play.md).
+- **D245: the opening never sits idle (PM decision, KC can override, 2026-12-11; KC at 1×).** KC: "the timers are way
+  too long to start. 10s for first seed to be ready and 10s more for spout to come. too long. players lost interest
+  immediately". New placeholders `[PLACEHOLDER: Simon rechecks]`, shared by both cores (D239, D240):
+  - **each bee's ladder gains a 3 s first rung:** 3 s, 10 s, 30 s, 1, 2, 5, 10, 15 min (the first friend's seed opens
+    in 3 s; the first cross on the same bee in 10 s);
+  - **sprout 3 s** after planting (was 10 s): the voice and the name come almost at once;
+  - **the flower ladder** (D227) starts lower: **30 s, 1 min**, then 3, 3, 5, 10 min (the first friend blooms 30 s
+    after planting; naming fills about half of it).
+  Target: no stretch over ~15 s in the first five minutes where the player has nothing to look at or choose.
+  The comparison of cores (D240) starts after this opening, so it is the same under both. [KC's words](playtest-2026-12-10.md), "Real speed (1×)".
+- **D246: the leaves stage is cut (PM decision on KC's note, KC can override, 2026-12-11; L2; amends D225's L1 and
+  D236).** KC: "why is leaves even a thing? its just a 2:45 timer with a trenchcoat on." A stage with no choice and no
+  reveal fails G6 ("every tap is a choice or a reveal") and N2 (the reveal soon after the choice). Raise is sprout →
+  flower. KC's "open to new mechanic in the future" (D236) stands: leaves may return only as a choice (L3, a later
+  stage), never as a timer. Rejected: keep L1 (a visible step with nothing in it, KC's "trenchcoat"). [KC's words](playtest-2026-12-10.md), "Real speed (1×)".
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
