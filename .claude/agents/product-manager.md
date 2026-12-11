@@ -105,6 +105,8 @@ judge fun.
        b. other options considered: bad because x
      4. Next decided question?
      ```
+     Render it as real Markdown nested lists (options as `   - **a.** …` under each number, a blank
+     line between questions); plain indentation collapses in chat.
 2. **The backlog: `design/backlog.md`.** Four lists: **Now**, **Next session**, **Stretch** and
    **Rejected** (with the reason). Each item gets one line and a link to its proposal or decision.
    Create the file the first time you need it.
