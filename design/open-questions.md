@@ -2,7 +2,47 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 80de51d)
+## ▶ Pick up here (2026-12-11, PM, at 7b319ff)
+
+**Correction (PM, 2026-12-11, at 7b319ff):** nothing built since 80de51d. Designed: Desire's first session and care
+(7b319ff). KC answered it: **B, tend them while they grow, with C next** (D257); bloomed friends count (D258); **pests
+slow, never pause** (D259, KC's call, bends F4 softly); F1–F6 stand (D260); Desire's decided-for-you items stand
+(D261); tools are paid with game currency, not money (D262, corrects D256 item 4). #109 and #110 are closed. The note
+below's item 2 is done; its KC questions are answered.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Desire:** revise B's pests in the [proposal](proposals/2026-12-11-first-session-and-care.md) for D259: kinds
+   (weeds, grubs, aphids, one or two non-bug ones), the slowdown curve (slightly more than linear, with a floor), a cap
+   per raise, when pests arrive, what tending gives (the keepsake stays). Small.
+2. **Simon:** already modelling a slowdown variant (`tools/progression/firstSession.ts`); runs B with Desire's
+   numbers, steps-away profile included (a returner must find a slower friend, never a stalled one).
+3. **Paige:** scope the thin slice of B for Devin (Desire's slice: the stage ladder for friends 2–4 with name, shape
+   and "what they love", the instant elder's seed, name-then-bloom, flights 10 s / 2:30 / 3 min, one pest kind with
+   the ladybug, slowdown per D259). Likely medium: split into 1–2 item builds.
+4. **Held:** the real-day core comparison (D240), until B's slice is played.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. None waiting on KC right now. Next to KC: Simon's run on B's pests, if it shows a returner finds a friend that
+   feels stalled.
+
+Decided for you, override if you want
+
+2. **Pest guardrails under D259?**
+   - **a.** A floor on the slowdown, a cap on pests per raise, tending restores the normal pace (never faster), friend 1 pest-free (keeps "slows, never pauses" true for players who step away)
+   - **b.** Other options considered: no cap (a day away could pile pests into a near-pause, which D259 rules out)
+
+3. **The monetization row for tools?**
+   - **a.** Removed: it came from reading tools as paid with money; paid speed-ups keep their own row (D262)
+   - **b.** Other options considered: keep it (misattributes KC's idea)
+
+4. **Cascading pest effects (a parent's infection, a colour nudge)?**
+   - **a.** Stretch, as KC's idea with his min-max concern; back with the long game (D259)
+   - **b.** Other options considered: in B's slice (too big; the colour nudge is the min-max lever KC doesn't want)
+
+**Waiting on KC's feel from play:** B's thin slice, once built. A glance that the bee flies (80de51d).
+
+### Pick-up notes at 80de51d (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 80de51d):** since bf33757, built: the fast opening and leaves cut (3d0e2dc), both
 cores and the `meadow-bloom` modes (fa9ecb9, d42c212), #207, #208, D251 (8337677, c8258e7, 55cfb9b), and option A's
@@ -3398,7 +3438,9 @@ batch (Next session); pots stay instant until #37 is decided.
      are where growth stages and care land. Goals first, to KC with the options.
   3. **Care (pests or similar), a longer growth phase with a moment per stage: in that design**, not built yet.
   4. **Tools that upgrade to make things faster: one option inside the design, not built.** Reason: it adds a speed
-     lever while the timeline is being set, and paying for speed is a monetization question (stays Stretch).
+     lever while the timeline is being set~~, and paying for speed is a monetization question (stays Stretch)~~.
+     **Correction (PM, 2026-12-11, from KC):** KC meant tools paid with **game currency**, not real money ("i didnt mean
+     paying money i meant paying game currency"). Not a monetization question; see D262.
   5. **Desire's four early-activities picks are withdrawn, not asked**, and folded into the brief. Reason: KC's notes
      reorder them: shape the sprout is the closest to "each stage something special happens"; visitors are the base
      for care or pests; wildflowers as a bee's partner add pairings right where KC says "too many too fast".
@@ -3406,6 +3448,49 @@ batch (Next session); pots stay instant until #37 is decided.
   6. **The real-day core comparison (D240) waits** until #110's direction is picked. Reason: a longer growth phase
      moves where the wait sits, which is what the comparison tests. Rejected: playing it now (tests a pacing likely to
      change).
+- **D257: the first session's direction is B, tend them while they grow; C, friends raise friends, is the next layer
+  (KC decision, 2026-12-11; #109, #110, Q1).** KC: "1a". Desire's option B: the stage ladder (sprout, leaves, bud,
+  bloom) with a moment per stage (name, shape, "what they love") and care through visitors (a pest; the ladybug that
+  stays as a keepsake). C (a grown friend watches each sprout) comes once a player has grown friends who aren't elders.
+  Rejected: C now (the most to build before KC has felt care at all); A alone (no care, bare 25–35 s waits).
+  [proposal](proposals/2026-12-11-first-session-and-care.md).
+- **D258: "2–3 friends at minute 5" counts friends who have bloomed (KC decision, 2026-12-11; Q2).** KC: "2. a". A
+  sprout you've just met is on the way, not counted. Rejected: every named friend (needs the second flight near 4 min).
+  [proposal](proposals/2026-12-11-first-session-and-care.md).
+- **D259: an untended pest slows growth, never pauses it; each more pest slows it a bit more (KC decision, 2026-12-11;
+  Q3, a variant of b; settles #110's fork).** KC: "not pauses but slows down. for each pest itll slow down more and
+  more (slightly more than linear?). weeds, grubs, aphids, anything else we can think of not bug related?"
+  - Pests stay until tended and slow the friend's growth; each extra pest slows it more, slightly more than linear
+    `[PLACEHOLDER: curve and numbers; Desire proposes, Simon checks]`. Growth never stops.
+  - Kinds: weeds, grubs, aphids, plus non-bug ones Desire finds.
+  - **This bends F4 ("care, never punishment") softly: KC's call.** Neglect now costs time, never what you had. Still
+    out: death, wilting, harm, looking worse, lost progress, and paying (any currency) to clear a pest.
+  - **PM guardrails for Desire's revision (KC can override):** a floor on the slowdown so no stack of pests comes
+    close to a pause; a cap on pests per raise, so a player who steps away for hours returns to a slower friend, not a
+    stalled one (Simon's steps-away profile checks it); tending brings back the normal pace, never faster (care still
+    never gives speed, D261); friend 1 stays pest-free.
+  - **Future idea, not decided (KC):** cascading effects, e.g. "parent was infected with aphids. needs extra care at
+    the start to get back to health" or "parent was infected at pollination by aphids. youre now slightly green than
+    expected"; "each pest nudges it somewhere". **KC's own concern:** a colour nudge "becomes an intended min maxer to
+    get the right color which is not desired". In the backlog's Stretch; comes back with the long game.
+  - Rejected: (a) never slows, the pest wanders off (Desire's lean; KC wants stakes); (b) as written, a pause (a wait
+    the game made, a stalled friend). [proposal](proposals/2026-12-11-first-session-and-care.md).
+- **D260: goals F1–F6 stand, with Desire's sharpenings (KC decision, 2026-12-11; Q4).** KC: "4a". F1 lessons may be
+  about friends, not only time; F2 the wait sits under a friend; F3 each stage gives a choice, a reveal or a line; F4
+  care gives something that stays, is seen and is theirs (bent by D259: neglect may cost time); F5 counts bloomed
+  friends (D258); F6 stages and care never make a resource or change odds. Rejected: changing some.
+  [brief](briefs/2026-12-11-first-session-and-care.md) · [proposal](proposals/2026-12-11-first-session-and-care.md).
+- **D261: Desire's "decided for you" items stand (Desire's calls; KC saw them and didn't override, 2026-12-11).** KC's
+  steps 0, 1, 4, 5 kept; bloom 6 s counted from the name (was 4 s from the sprout); "join the Meadow" folded into the
+  bloom; leaves return only as the shape choice; wildflowers wait past the first session; tools not in the first
+  session; care never gives speed. [proposal](proposals/2026-12-11-first-session-and-care.md).
+- **D262: tools are paid with game currency, not real money (KC decision, 2026-12-11; corrects D256 item 4).** KC:
+  "note: i didnt mean paying money i meant paying game currency". Tools that upgrade to make things faster stay an
+  option **after** the first session (D261), as a game-currency sink, not a monetization item. The row Desire logged
+  in [monetization-ideas.md](monetization-ideas.md) ("Tool upgrades that shorten a friend's growth stages") is removed:
+  it came from the misreading, and paid speed-ups already have their own row. **Open tension:** no game currency
+  exists in the Meadow builds (D211 hid coins; D217 set the harvest loop aside), so tools need one to come back as a
+  successor serving breeding; see #111. Desire's other concern stands: speed shortens the growing-up D257 adds.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4318,7 +4403,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     tap), making each new friend a moment (the sprout minute, S2/S3), real actions to fill waits (D193). **KC forks
     inside it:** a cap on friends early (a new limit), removing the open or bloom taps (D214 was KC's own present
     idea), and the goals themselves. The core comparison (D240) waits on this.
-109. **The first session, step by step from step 0 to ~5 min (KC, 2026-12-11).** KC's rough framework (step, timing,
+109. ~~**The first session, step by step from step 0 to ~5 min (KC, 2026-12-11).**~~ → decided, see D257, D258, D260, D261. KC's rough framework (step, timing,
     intended lesson): 0. first seed from the elder, immediate; 1. sprout 3 s, things take real time; 2. bloom 4 s,
     some actions are longer than others; 3. join the Meadow, 0 s; 4. pollinate 10 s, things get longer as the game
     goes on; 5. the second sprout 10 s, quite a bit longer, growth times aren't linear; 6. "not sure from here but
@@ -4326,10 +4411,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     first ~5 mins/first session". **Not decided** (KC: the numbers were rough): Desire weighs and may adjust steps 0–5
     and proposes the whole timeline, with #110 (one design); [brief](briefs/2026-12-11-first-session-and-care.md).
     Until then, option A's numbers stay. KC: "second pairing too long" (today 20 s).
-110. **Who are these plants, and why do I care? (KC, 2026-12-11.)** KC: "i lost interest in you ... now i dont care
+110. ~~**Who are these plants, and why do I care? (KC, 2026-12-11.)**~~ → decided, see D257, D259, D262. KC: "i lost interest in you ... now i dont care
     about gen 2 ... oh i have a lot of guys now, meh im done. who are these plants and why do i care and why do i have
     so many?" His leads: a longer growth phase "where each stage something special happens"; something to take care
     of your plants (pests or similar; "not sure what taking care of them does though since theres no gifts anymore");
     tools that upgrade to make things faster. Desire, goals first, then 2–4 options that fill #109's later steps.
     **KC fork inside it:** can a pest or neglect ever slow or pause a friend (bends the no-punishment promise)?
     [brief](briefs/2026-12-11-first-session-and-care.md).
+111. **Which game currency pays for tools? (KC, 2026-12-11, D262.)** KC meant tools paid with game currency, but the
+    Meadow builds have none (D211, D217). Open: what a successor currency is, what earns it without a harvest economy
+    coming back by the side door, and whether tools are verbs (how care is done) or speed. After the first session;
+    Desire, with the long game. Not blocking.

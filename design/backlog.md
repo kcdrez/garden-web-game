@@ -5,7 +5,26 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 80de51d): pick up here.** Since the order below was written, built: the fast opening
+**Checked 2026-12-11 (PM, at 7b319ff): pick up here.** Nothing built since 80de51d. Designed: the first session and
+care (7b319ff). KC picked **B with C next** (D257–D262; #109, #110 closed). **Correction:** item 2 of the order below
+is done (Desire's proposal); item 3 now waits on B's slice being played, not on #110.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. **Desire: revise B's pests for D259** ([proposal](proposals/2026-12-11-first-session-and-care.md)): kinds (weeds,
+   grubs, aphids, one or two non-bug), the slowdown curve (slightly more than linear, with a floor), a cap per raise,
+   when they arrive; the ladybug keepsake stays. Small.
+2. **Simon: run B with the pest numbers** (`tools/progression/firstSession.ts`, a slowdown variant already started):
+   friends bloomed at 1, 3, 5 min (D258), bare stretches, chores stacking in 3:00–4:40, and the steps-away profile
+   (slower, never stalled).
+3. **Paige: scope B's thin slice for Devin**, then **Devin builds it** in 1–2 item batches (likely medium; say so
+   before it starts): the stage ladder for friends 2–4 with name, shape and "what they love"; the instant elder's seed;
+   name-then-bloom (6 s); flights 10 s / 2:30 / 3 min; one pest kind with the ladybug; slowdown per D259. Left out:
+   the wish, the butterfly, the ladybug's gene read, C (watchers).
+4. **Held:** KC's real day on each core (D240), until B's slice is played. Batch C options (D234, D235), #102, #103,
+   #106; new plant kinds' unlock routes (D217 amendment).
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+
+**Checked 2026-12-11 (PM, at 80de51d; history, superseded above).** Since the order below was written, built: the fast opening
 and leaves cut (3d0e2dc), both cores + `meadow-bloom` modes (fa9ecb9, d42c212; D247–D250), #207 (8337677), #208 + D251
 (c8258e7, 55cfb9b), option A's opening (9e8d53a, 3c90115; D253, D254), #209 (80de51d). Designed: early activities (a7edc69; its four
 picks withdrawn into the new brief, D256). **Correction:** items 0, 2a, 2b, 2c and 2d below are built; 2e is replaced
@@ -439,6 +458,9 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **C: friends raise friends** (a grown friend watches each sprout): the next layer after B (KC, [D257](open-questions.md)); comes back once B's slice is played. [proposal](proposals/2026-12-11-first-session-and-care.md)
+- **Tools that make things faster, paid with game currency** (KC, [D262](open-questions.md)): after the first session; needs a successor currency first (#111; none exists, D211, D217). Not a monetization item.
+- **Brainstorm, not a decision: cascading pests** (KC, 2026-12-11, [D259](open-questions.md)): a parent's infection means the child needs extra care early; a pest at pollination nudges the child's colour ("each pest nudges it somewhere"). KC's concern: a colour nudge becomes a min-max lever, which is unwanted. Comes back with the long game.
 - **#205** the bees' flight pauses when a Meadow menu opens (KC P3, low): with the UI/UX pass (D215).
 - **Full UI/UX pass, phone and desktop** (KC, [D215](open-questions.md)): "when mechanics feel solid and stable". Holds Arthur's polish list (spot-check 2026-12-11: corn readability, card padding, desktop captions), #202 and the #196 sweep's layout parts, the Meadow's size (K9) and the pollinate-mode UI. **Wording lesson (KC, 2026-12-11, #207):** the pod outcome line under a partner's name reads as describing the partner, not the seed ("Plain, looks like Old Rowan" on Old Rowan's card); make it read as a result, e.g. "→ a plain red seed, like Rowan".
 - **Meadow / garden visual redesign** (KC K9, 2026-12-11): the Meadow is where the fun is but is drawn smaller than the garden; "once design has become more stable". Pollinate-mode UI (K13) waits for it.
@@ -561,6 +583,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - Moving stripes on progress bars: stripes already mean "going to seed". See D151 (KC).
 
 ## Done
+- ~~First session and care proposal~~ (7b319ff; Desire; KC picked B with C next, D257–D262)
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
 - ~~Option A opening: numbers + bloom on its own, "Who should they visit?"~~ (9e8d53a, 3c90115; D253, D254) · ~~early activities proposal~~ (a7edc69; withdrawn into the [first-session brief](briefs/2026-12-11-first-session-and-care.md), D256) · ~~opening moments proposal~~ (2348c76; D252–D255) · ~~#208, D251~~ (c8258e7, 55cfb9b) · ~~#207~~ (8337677) · ~~two cores + meadow-bloom modes~~ (fa9ecb9, d42c212; D247–D250) · ~~fast opening + leaves cut~~ (3d0e2dc; D245, D246)
 - ~~Trimmed Meadow dev panel (P6)~~ (bf33757) · ~~KC's gift trigger and goals~~ (D243, D244)

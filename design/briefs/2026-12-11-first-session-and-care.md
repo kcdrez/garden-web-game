@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-11 · **By:** Paige (PM) · **For:** Desire (design), then Simon (checks the timeline), Arthur (a
 glance at stage art only; placeholder art, D215)
-**Status:** Approved (PM, KC can override; D256) · In design. Goals below go to KC with the options (#109, #110).
+**Status:** Approved (PM, KC can override; D256) · In design: KC picked B with C next (D257–D261, 2026-12-11);
+Desire revises B's pests for D259, Simon sims, then Paige scopes the slice.
 **Links:** [KC's words, verbatim](../playtest-2026-12-10.md) ("Opening framework and 'why do I care'") ·
 [D256 (triage)](../open-questions.md) · [#109, #110](../open-questions.md) ·
 inputs: [early activities](../proposals/2026-12-11-early-activities.md) (shape the sprout, visitors, wildflowers),
@@ -65,12 +66,16 @@ reshape: a longer growth phase moves where the wait sits.
 - After the session the player can name each friend and one thing about them.
 
 ## Constraints and out of scope
-- **No death, wilting, harm or lost progress from neglect.** A pest that slows or pauses growth until tended bends
-  the no-punishment promise: that is KC's call (#110 Q), so design both sides until he answers.
+- **No death, wilting, harm or lost progress from neglect.** ~~A pest that slows or pauses growth until tended bends
+  the no-punishment promise: that is KC's call (#110 Q), so design both sides until he answers.~~ **KC decided
+  (D259):** an untended pest slows growth, never pauses it; each extra pest slows a bit more (slightly more than
+  linear), with a floor and a cap per raise. Kinds: weeds, grubs, aphids, plus non-bug ones.
 - **No currency, resource gate or harvest economy back by the side door** (D217). What care *gives* (KC: "not sure
   what taking care of them does though since theres no gifts anymore") is part of the design: say it per option.
-- **Tools that speed things up:** one option to score, not a commitment. Paying for speed is out for now (a known
-  monetization risk: paying to skip waits we made); it goes to the monetization pass, not here.
+- **Tools that speed things up:** one option to score, not a commitment. ~~Paying for speed is out for now (a known
+  monetization risk: paying to skip waits we made); it goes to the monetization pass, not here.~~ **Correction (KC,
+  2026-12-11, D262):** KC meant tools paid with game currency, not real money, so this is not a monetization item.
+  Not in the first session (D261); no game currency exists yet (#111).
 - **No cap on friends** (D254); **no tutorial text** (D250).
 - Only the first session (to ~5 min, a sketch to ~10). The hours-and-days clock stays with D240.
 - Placeholder art and words; no UI pass (D215). New art (stage looks, a pest) is Arthur's call on size.
