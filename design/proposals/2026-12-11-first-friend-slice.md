@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-11 · **By:** Desire · **For:** KC (decides the forks), Paige (scope, brief, records), Devin (builds),
 Arthur (a spot-check only; art is placeholder until sprites, D184)
-**Status:** proposal; nothing decided.
+**Status:** proposal, round 2 (after KC's answers, 2026-12-11). KC leans O3 + R2 + P2; the "special" pick and the
+optional chat item are still open. Round 1 is kept below for history.
 **Brief:** none yet for this slice. It comes from Paige's order in [open questions](../open-questions.md) ("What's first
 next", item 3) and the [backlog](../backlog.md) (Now, item 3). The parent brief is
 [life with your plant friends](../briefs/2026-12-10-plant-friends.md). Paige may want a short slice brief once KC picks.
@@ -11,6 +12,176 @@ next", item 3) and the [backlog](../backlog.md) (Now, item 3). The parent brief 
 [feel-test sheet](../briefs/2026-12-11-feel-test-and-waiting-picks.md) · [Looks slice brief](../briefs/2026-12-10-looks-slice.md) ·
 KC's notes: [playtest](../playtest-2026-12-10.md), "Meadow + Looks slice play" · code: `src/mode.ts`,
 `MEADOW_START` in `src/game/content.ts`, `src/game/meadowStart.ts`
+
+## Round 2 (2026-12-11), after KC's answers
+
+**KC's answers in short** (verbatim in [Discussion](#discussion)): O3, as long as it feels special; O1 can work too,
+O2 is too slow. The Meadow is the core loop for the first playtest and opens in session 1 (session 2 at the latest).
+R2 to feel out, R3 too long. P2: choice is needed early to start the emotional investment. D179 read as "one at a
+time". Keep some non-breeding actions in view; breeding may be the game or only its first piece, so shrink the slice
+but close no doors.
+
+### For KC (round 2)
+- **The slice in one line:** you start in the gardener's Meadow. The gardener's three flowering pumpkins are there,
+  and your first act in the game is **to pick two of them for the bee**. Their seed is your first friend. You watch them
+  grow up (R2) and name them, and when they flower (~3 min) **you pick which elder the bee brings to them** (P2): your
+  friend's first time as a parent. From then on, every pairing includes one of yours.
+- **Recommended "special":** S2, *two reveals*. You plan the look; the voice is the surprise, and naming lands on it.
+  Add the parents greeting their child (S3's lines only).
+- **Still yours to pick:** S1 / S2 / S3; whether to build the optional "chat" action (N1, cut first); three small
+  calls flagged ★ below (Pip as the late bloomer; one elder made spicy; a friend may pair with their own parent).
+- **Fallback:** if O3's first pairing doesn't feel special in play, swap in O1's pick of three seeds. It's the same
+  build apart from item 2, and everything after minute 3 is unchanged.
+
+### 1. O3, fixed: the first pairing is three same-kind pairs
+**The problem:** in code, only radish × pumpkin makes the hybrid (`seedlingKind` in `src/game/hatch.ts`). With Pip in
+the picker, the first friend could be a hybrid, which can't pollinate yet (#94). That would be a first friend who can
+never be a parent.
+
+**The fix (★ recommended): Pip is a late bloomer.** The first pairing offers only elders **in flower**, and at the
+start that's Bramble, Biscuit and Moss, the three pumpkins. Pip, the radish, isn't in flower yet ("Pip's a late
+bloomer. Don't rush him."). So there are three pairs, all pumpkin × pumpkin, and the first friend is a normal pumpkin
+that can pollinate.
+- **Why this over a "same kind only" rule:** it uses the slice's own visible gate (flower = can pair, R2), so there's
+  nothing new to explain. It's also a *state*, not a rule about kinds, so the day #94 lets hybrids pair, Pip simply
+  flowers and hybrids come back, with nothing to undo. Pip stays in the save and in the data.
+- **When Pip flowers:** not in this slice `[PLACEHOLDER: when #94 is answered; until then Pip only talks]`.
+- **Other fixes considered:** removing Pip (loses the hybrid door entirely); making Pip a pumpkin (same); offering all
+  six pairs and making the hybrid fertile now (that solves #94 here, which isn't this slice's job).
+
+**Choosing on looks only (the risk named to KC):** ★ make one elder **spicy** (voice only). Then the three flowering
+elders have three voices: Bramble spicy (red, plain), Biscuit eager (yellow, plum spots), Moss generous (blue, butter
+stripes). Today Bramble and Moss are both generous. Tapping an elder lets you hear them before you pick, so the pair is
+a look *and* a temperament. This also fixes round 1's O3 con: spicy can now reach your first friend at the start.
+
+### 2. Making the first friend feel special (2–3 ways; pick one, they combine)
+
+**S1: The gardener's handover (ceremony)**
+- **How it plays:** the gardener: "My old things are all in flower at once. That hasn't happened in years. Pick two,
+  and the bee will make you something of your own." As you hover a pair, the two elders volunteer in their voices
+  ("Me! Obviously me." / "If you like, dear."). The bee flies its visible path. The seed lands in the gardener's hands,
+  then yours: "Never seen one like it. It's yours."
+- **Feels:** welcomed and trusted; the moment is *given* to you.
+- **Pros:** writing only (about 10 lines) on the built pairing. **Cons:** the specialness is all in words; it can read
+  as a cutscene if the lines are long.
+- **Size:** small.
+
+**S2: Two reveals: the look you planned, then the voice you didn't (recommended)**
+- **How it plays:** the seed opens (10 s) and shows the look, as built: you planned "red and blue… purple?", and it
+  is. The seed card **holds back the personality** (today's seedling card shows it). You plant it. At **sprout**, the
+  friend speaks first, and the first line shows who they take after in voice ("Ha. You picked Bramble. Good call."
+  for spicy). *Then* the name prompt. Their parents' voices are 50/50, with a small chance of any voice (as built), so
+  you made them, but they're still someone of their own.
+- **Feels:** "I made you" (the look), then "oh, you're *you*" (the voice). The name lands on the second feeling.
+- **Pros:** it fixes the "chose on looks" risk at its root: the look is your plan, and the personality is the surprise.
+  It's mostly sequencing what's built, plus a first line per voice. It repeats for every child, so the "do I still
+  name them?" test gets a fresh hook each time.
+- **Cons:** the voice is chance (no paying, no streaks, never gambling, but a player wanting spicy may not get it).
+  The first-friend version should feel bigger than later ones; that's S3's job or S1's.
+- **Size:** small.
+
+**S3: Family from the first minute (the parents greet their child)**
+- **How it plays:** after naming, both parent elders come over and speak to the sprout ("Look at those stripes. Those
+  are mine, those." / "Welcome, little one."). Your first friend wears a small mark that never goes: the **root of your
+  family**. Every lineage line counts from them ("Fern's grandchild"), never from the elders.
+- **Feels:** belonging; "this is the start of something".
+- **Pros:** it ties the first friend to the Meadow's residents, which answers the elders-steal-attention con. The mark
+  makes the first friend unique forever.
+- **Cons:** the mark is one more thing to draw (placeholder until sprites). The parents' lines need per-pair writing
+  if they're specific (keep them per voice, not per pair).
+- **Size:** small.
+
+**Recommendation: S2, plus S3's parents' greeting lines** (writing only). S2 is the one that changes how the moment
+*plays*; S1 and S3's mark are presentation. Leave S3's mark and S1's long handover for after play shows whether the
+moment needs more weight.
+
+**Is a Pokémon feel bad?** Not in itself; a starter pick works because it's a ceremony. O3 drops the pick, so the risk
+moves to "choosing on looks only", which S2 and the spicy elder answer.
+
+### 3. When the Meadow opens
+O3 starts **in the Meadow at 0:00**: there's nothing before it. The only thing my design gates is the **staged
+opening** (the shop, the builder and the second bed), which opens when the first pairing's seed is planted, at ~0:30
+under O3 (round 1 had ~3:30). Both are well inside session 1. If the staged opening feels pointless that early, cut
+it (it's item 8 below).
+
+### 4. R2 is a placeholder to feel
+- The numbers `[PLACEHOLDER: first friend sprout 10 s, leaves 1 m, flower 3 m; later friends sprout 10 s, leaves 2 m,
+  flower 10 m]` live in `content.ts` beside the ladder, so they're one-line changes.
+- The dev clock (speed-up and skip, `src/clock.ts`) already scales every timer, so KC can feel 1× and fast play from the
+  same build. No sim unless play says it's too long.
+
+### 5. P2 under O3, and what the "first pollination" becomes
+- **The first pairing *is* the early choice** that starts the investment: you pick your first friend's parents. P2's
+  reason ("choice to jump-start the emotional investment") is now met at second 1, not minute 3.
+- **R2.5 becomes your friend's first pollination** (~3 min, when they flower): the gardener: "Your {name}'s flowered.
+  Who should the bee bring?" You pick one of the three flowering elders (P2). It's the first time *your* friend is a
+  parent, so the second choice is about them, not the elders. From here on, "the bee always visits one of yours".
+- ★ **Their own parent is allowed** (the code allows it; they're plants). Pairing back with a parent deepens a look;
+  the third elder brings a new one. That's a real choice with three options. If it reads oddly in play, hide the
+  parents from the first pollination only (one option left, so it stops being a choice; I wouldn't).
+
+### 6. D179: "one at a time"
+KC went with my reading (2026-12-11): each new friend gets your attention while they grow up (R2), not a cap of one or
+two friends for the week.
+
+### 7. Keeping the door open on non-breeding actions
+KC wants things to do *with* friends outside breeding, and hasn't decided whether breeding is the game or its first
+piece. Not the full set; three tiny candidates:
+
+| | Identity | How it plays | Size | Resembles / different |
+|---|---|---|---|---|
+| **N1: Chat (recommended, optional)** | introduce two friends | Pick two friends and "Chat" (not "Bee"): each says one line to the other, by voice ("You're very yellow." / "Thank you!"). The pair is remembered: "Fern and Biscuit have talked". No reward, no timer. | small (lines per voice pair, one stored pair list) | Animal Crossing villagers chatting; ours is *you* introducing them, and it's the seed of friendships between friends (mentoring E1, errands later) |
+| N2: Sit with | spend a moment with one friend | Tap "Sit with": a short exchange where you pick one of two replies; the friend remembers your last one. | small–medium (needs branching lines) | Tamagotchi / dating-sim chat; risk of reading as a chore |
+| N3: Show off | carry a friend to meet another's family | Take a friend to an elder: the elder comments on their look ("Is that my stripe?"). | small | close to N1; only works while elders are the audience |
+
+**Recommendation: N1 as the last, cuttable item** (item 10 below). It's the only one that's about friends with each
+other, it asks for a choice (who meets whom), and its stored pair list is where friendship features can grow. Watch
+that "Chat" and "Bee" don't blur: different verbs, and a chat never makes a seed.
+
+**What the build must not do (so no door closes):**
+- Make the pair button the only thing on a friend: leave a row of actions, even with one action in it.
+- Treat a friend as finished once they've paired: no retiring, no "breeding stock" words, no stat that's only
+  breeding odds.
+- Bake personality into pairing alone: keep it a voice that other actions can read.
+- Delete gifts, honey, research or the Awake switch: keep them hidden behind the Meadow flag (D185).
+- Hard-code "same kind only" or "hybrids can't pair" into the first pairing: use the flower gate (#94).
+- Make the pairing timer the clock for everything: future actions may need their own.
+
+### Thin build scope, round 2 (one build for Devin; Meadow builds only; supersedes round 1's)
+**In, in order (cut from the bottom if it runs long):**
+1. A fresh save: the four elders are the gardener's (a small mark); Bramble, Biscuit and Moss in flower; Pip not in
+   flower; Bramble spicy (voice only). The lineage line skips elders.
+2. The first pairing: the gardener's prompt; the picker offers elders in flower (three pairs); the seed opens on rung
+   1 (10 s); plant it in the one open bed.
+3. Raising stages (R2): sprout, leaves, flower, each after the first waiting for a tap, a line per step; flower = can
+   pair and joins the Meadow. First friend fast, later friends slower `[PLACEHOLDER: 3 m / 10 m]`.
+4. S2: the seedling card holds back the personality until sprout; the first line reveals it, then naming. The
+   parents' greeting (two lines, by voice).
+5. "One of yours" in the picker after the first pairing; the first-pollination prompt when the first friend flowers.
+6. Spicy (voice only) and the Meadow-build lines (no coins or honey in intros).
+7. Last-seen time and the H1 return line.
+8. The staged opening (shop, builder, second bed once the first seed is planted).
+9. *(Cut)* Round 1's gardener's saved seeds: O3 has no starter seeds, so drop them.
+10. *(Optional, cut first)* N1 Chat.
+
+**Checks:**
+- A fresh save shows one choice: three pumpkin pairs. Pip and hybrids are never offered in this slice.
+- The first friend's seed opens by ~10 s, they're named by ~40 s (after the voice reveal), and they flower at ~3 m.
+- The first pollination's seed opens before 5 m.
+- Elder × elder happens exactly once (the first pairing). No later pairing without one of yours.
+- A friend never pairs before flower. The personality never shows before sprout.
+- After a faked 1-day gap, exactly one return line shows, and never the same twice in a row. After a faked 3-day gap,
+  everything is as it was (F6).
+- `npm test` and `npm run e2e` are green. A fresh save for the test bed, with a build note.
+
+**Size:** medium, smaller than round 1 (no seed pick, no saved seeds). Item 3 is the heart: cut 8 and 10 before it.
+
+**What would tell us it's wrong:** the round-1 list, plus: KC picks the first pair by looks and doesn't notice the
+voice; the first friend feels like "just another child"; three pairs at second 1 still feel like a menu.
+
+---
+
+*Round 1 below, unchanged (its O1/O2/O3 fork, the seed-pick table and its build scope are superseded by round 2).*
 
 ## For KC
 - **The slice in one line:** you still start in the Meadow, but it's **the gardener's Meadow**: the four friends you
@@ -346,7 +517,17 @@ Lines are written without quote marks; `{name}` is the friend's name and `{elder
 💰 None in this slice.
 
 ## Discussion
-_(for KC's pushback and my replies)_
+**KC (2026-12-11), on round 1, verbatim:**
+> 1. O3. O1 feels too much like Pokémon. Is that a bad thing? Problem with o3 is you're starting with a hybrid so that might not work. Honestly o1 or 3 can work I just want it to feel special. Problem with o2 is it's too slow. Meadow should unlock in s1 I think, maybe s2 at the latest. Can be right away or after 5-10 of active play but negotiable. Meadow is basically turning into the core loop I think at least for the initial playtest. Not a hard requirement but my leaning
+> 2. Might need to experiment and feel it out. But leaning r2. R3 too long.
+> 3. Probably not p1. Need choice here to jump start the emotional investment
+> 4. Unsure right now. Go with desire recommendation. We'll pull Simon in soon but not yet
+> 5. I'd like to keep some of it but can delay full design work somewhat. Ideally there are actions to do with your friends in some way outside of breeding. Undecided if the breeding is the game or just a piece of a larger game and it just starts with breeding. We can shrink the slice but not close the door on anything yet
+
+**Desire (2026-12-11):** answered in [Round 2](#round-2-2026-12-11-after-kcs-answers): O3 fixed with Pip as a late
+bloomer (three pumpkin pairs, no hybrid first friend, #94 left open); S1–S3 for "special" (S2 recommended); the Meadow
+at 0:00; R2 as a placeholder; P2 met by the first pairing and again at your friend's first pollination; three tiny
+non-breeding actions (N1 recommended, optional) and a list of what the build must not close.
 
 ## Decision
 Pending.
