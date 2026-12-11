@@ -2,7 +2,67 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 2396f0a)
+## ▶ Pick up here (2026-12-11, PM, at 2396f0a, after the pod-build notes)
+
+**Correction (PM, 2026-12-11):** Desire's [pod-build notes](proposals/2026-12-11-pod-build-notes.md) are in; Paige
+called P7 B (D230) and P5 A (D231); P8's variants are in Simon's run 1. Devin is building one place (D225 + D227–D229
++ #206); Simon runs run 0.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin: one place** (D225 + D227 + D228 + D229 + #206), in build.
+2. **Simon:** run 0, then run 1 (A-flat vs A-early; P8 per bee / by generation / the longer).
+3. **Devin, next small build:** the elders' gift ripens in view (D230) + the "looks like" mark (D231).
+4. **Devin, small build after:** KC's elder names (P2, once picked) + a trimmed Meadow dev panel (P6).
+5. **KC answers** the questions below; then Desire's batch C options (#97, #101, #102, #103).
+6. **Desire:** new plant kinds' unlock routes (D217 amendment, #94), after the timing pass.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **Elder names (P2): which set?**
+   - **a.** Old Rowan, Old Linden, Old Yew (recommended: old trees plus a title; garden-native, and clearly not stock)
+   - **b.** Marlowe, Ellery, Winslow (old family names)
+   - **c.** Rubra, Aurea, Caerulea (seed-packet Latin)
+   - **d.** Hollis the Ninth, Ellery the Fourth, Ashby the Twelfth (the long line)
+
+2. **Rhythm (batch C Q1, #97): after the first session, what's the game's pace?**
+   - **a.** A few real decisions, then leave and look forward to coming back (recommended; the first hour stays dense, D227)
+   - **b.** Stay active: many short timers, 30-minute-plus sessions
+
+3. **Personality's job (batch C Q2, #97): what is personality for?**
+   - **a.** Who they are, plus one small visible inherited effect each, so planners care too (recommended)
+   - **b.** A full bred trait you plan around
+   - **c.** Voice and story only
+
+4. **Can a friend ever leave the Meadow (batch C Q3, #101, #102)?**
+   - **a.** Only by your choice, as a happy send-off, after we see whether "let them all drift" and the "looks like" mark are enough (recommended)
+   - **b.** Never; solve space and sameness by grouping
+
+5. **Pollination time (P8): after Simon's run 1, which rule?**
+   - **a.** The longer of the bee's rung and the generation's (Desire's lean, pending the sim)
+   - **b.** Per bee only (today)
+   - **c.** By generation only (KC's idea; risks cheap first-generation twins)
+
+Decided for you, override if you want
+
+6. **The elders' 4-hour gift (P7): how does it arrive?**
+   - **a.** It ripens in view in the row ("Linden's gift · ripe in 4 h") and opens like a pod (D230): open-tab players get it too
+   - **b.** Other options considered: a present found on return (open-tab players never "return"); earned when one of theirs blooms (a real fork; say if you want it)
+
+7. **Repeat pairings, "10 plain reds" (P5)?**
+   - **a.** Mark them "looks like Thimble", never refuse; "let them all drift" is the brake (D231)
+   - **b.** Other options considered: a currency (none until a successor earns one); "you already have that" (punishes curiosity); a wider colour wiggle (hides the cause)
+
+8. **A second bee before you can use it (P1)?**
+   - **a.** Bees come only when usable: the fewer of the schedule and your bloomed friends; you start with one (D229)
+   - **b.** Other options considered: keep two at the start (the unusable slot you felt)
+
+9. **Where seedlings grow (D219)?**
+   - **a.** One place: the cradle row on the Meadow, leaves on their own, no tab bar (D225)
+   - **b.** Other options considered: planted among the family (needs a drawn Meadow; kept for the UI pass); the bed moved over (a second fixed limit)
+
+**Waiting on KC's feel from play:** real timers; one place once built. Alpha #65–#71 parked.
+
+### Pick-up notes at 2396f0a, before the pod-build notes (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 2396f0a):** the two-copy model and the pod are built (7867e07); D225–D229 decided;
 KC played the pod build (P1–P9, [quick check](playtests/2026-12-11-first-friend-quick-check.md)). Devin is building one
@@ -48,7 +108,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D229 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D231 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -2971,6 +3031,23 @@ batch (Next session); pots stay instant until #37 is decided.
   with the bee's arrival pop. Changes B4-1's start from 2 bees to 1 (#100: KC asked for it). Built in the D225 build;
   Simon's run 0 models it. Rejected: keep 2 at the start (the unusable slot KC felt); a fixed later schedule (still
   ignores whether you can use it).
+- **D230: the elders' gift ripens where you can see it (PM decision, KC can override, 2026-12-11; P7 B; amends D205
+  and the brief's PM call 5).** KC (P7): "The 4 hour get a new seed was underwhelming. I didn't know it was coming as a
+  user and I just refreshed the page and the gardener told me." At your first pick, the next elder starts a wrapped
+  cell in the row, "Linden's gift · ripe in 4 h" `[PLACEHOLDER: 4 h; words make it a promise, not a queue]`. It ripens
+  whether you stay or leave (start + duration, computed on read); tap it open, the elder's line, and it opens straight
+  to the sprout (a selfed plain pod, all four alike). When it's taken, the third elder starts theirs. G1's trigger
+  changes from "a return after 4 h+" to a visible timer, so open-tab players get the other primaries too; the H1 huff
+  keeps the last-seen time. Built in the next small build after D225. Rejected: A, a foreshadowed present on return
+  (open-tab players never "return"); C, the gift earned when one of theirs blooms (a KC fork, offered to him). [proposal](proposals/2026-12-11-pod-build-notes.md).
+- **D231: repeats are marked, never refused (PM decision, KC can override, 2026-12-11; P5 A).** A seed whose look
+  matches a friend you have (same colour name and shown pattern) reads "looks like Thimble" `[PLACEHOLDER: words]` on
+  the pod card, and in the picker before the bee flies when all four would match; a differing carrier still shows
+  "carries spots". D228's "let them all drift" is the brake. No currency (D211, D217), no "you already have that".
+  #102 and batch C Q3 stay open. Built with D230. Rejected: B, a wider colour wiggle (numbers hide the cause); C,
+  giving unraised seeds away (needs neighbours; later, with Q3). [proposal](proposals/2026-12-11-pod-build-notes.md).
+  - **Also (P8):** Simon's run 1 adds Desire's three pairing-time variants (per bee, by generation, the longer of the
+    two) beside D226's runs; KC picks after the run (rhythm, batch C Q1). D227 is unaffected.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

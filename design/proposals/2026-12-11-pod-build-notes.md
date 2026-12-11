@@ -229,4 +229,7 @@ It overlaps P5's repeat mark, and a time you can't predict from looking breaks "
 (For KC's and Paige's pushback, and replies.)
 
 ## Decision
-Pending.
+**2026-12-11, Paige (PM decisions, KC can override):** **P7 B → D230** (the gift ripens in view; amends G1's trigger);
+**P5 A → D231** (the "looks like" mark, never refused); P8's three variants go into Simon's run 1. Both D230 and D231
+go in the next small build after one place. **To KC:** P2's name set (Desire recommends A), P7 C if he wants the gift
+earned, P8 after the sim. See [open-questions.md](../open-questions.md).
