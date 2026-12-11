@@ -14,7 +14,8 @@ const DEV_OPEN_KEY = 'garden.devOpen';
 const BOOK_KEY = 'garden.almanacBook';
 const NO_BOOK = 'none';
 
-export function loadGame(now: number): GameState {
+/** The saved game, or `fresh`'s new one when there's none (or it's too old or corrupt). */
+export function loadGame(now: number, fresh: (now: number) => GameState = newGame): GameState {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
@@ -24,7 +25,7 @@ export function loadGame(now: number): GameState {
   } catch {
     // corrupt save: start fresh
   }
-  return newGame(now);
+  return fresh(now);
 }
 
 export function saveGame(state: GameState): void {

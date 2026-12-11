@@ -1,5 +1,6 @@
 import type { BPlusPace } from '../../game/content';
-import { offersPair, pairBlock, pairingMs } from '../../game/pairing';
+import { nextPairingMs, offersPair, pairBlock } from '../../game/pairing';
+import { PAIRING_LADDER } from '../../mode';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { BlockedButton } from '../common/BlockedButton';
@@ -16,10 +17,11 @@ type PairButtonProps = { s: GameState; index: number; now: number; pace: BPlusPa
 export function PairButton({ s, index, now, pace, onPair, onBlocked }: PairButtonProps) {
   if (!offersPair(s, index)) return null;
   const block = pairBlock(s, index, now);
+  const subline = block ?? pairSubline(nextPairingMs(s, pace, PAIRING_LADDER));
   return (
     <BlockedButton className="sub wide lead pollinate" data-action="pair" data-mother={index} blocked={block === null ? null : {}} onBlocked={onBlocked}
       onClick={onPair}>
-      <LeadIcon>{POLLINATE_ICON}</LeadIcon><span>{POLLINATE_WORD}</span><small>{block ?? pairSubline(pairingMs(pace))}</small>
+      <LeadIcon>{POLLINATE_ICON}</LeadIcon><span>{POLLINATE_WORD}</span><small>{subline}</small>
     </BlockedButton>
   );
 }

@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { MEADOW_START } from './content';
+import { ladderStep } from './pairingLadder';
+import { nextPairingMs, pairingMs, startPairing } from './pairing';
+import { takeSeedling } from './seedlings';
+import { settle } from './settle';
+import { PACE, T0, ok, seq, withPairs } from './testing';
+import type { GameState } from './state';
+
+const S = 1_000;
+const M = 60 * S;
+const H = 60 * M;
+const LADDER = MEADOW_START.pairingLadderMs;
+
+/** Pair 0 with 1 at `at` on the ladder, wait it out, and take the seedling: the clearing is free again. */
+function pairAndTake(s: GameState, at: number): { s: GameState; at: number } {
+  const paired = ok(startPairing(s, 0, 1, at, PACE, seq(0.5), LADDER));
+  const end = at + (paired.clearing?.stage === 'pairing' ? paired.clearing.ms : 0);
+  return { s: ok(takeSeedling(settle(paired, end), end)), at: end };
+}
+
+describe('the pairing ladder', () => {
+  it('the Meadow start\'s ladder: 20 s, 2 min, 10 min, 1 h, then 4 h from the 5th on', () => {
+    expect([0, 1, 2, 3, 4, 5, 20].map((done) => ladderStep(LADDER, done))).toEqual([20 * S, 2 * M, 10 * M, 1 * H, 4 * H, 4 * H, 4 * H]);
+  });
+
+  it('without a ladder, the next pairing takes one gift\'s paced time, however many came before', () => {
+    expect(nextPairingMs({ ...withPairs(), pairings: 3 }, PACE)).toBe(pairingMs(PACE));
+  });
+
+  it('a pairing on the ladder takes its step, and counts, so the next one takes the next step', () => {
+    let run = { s: withPairs(), at: T0 };
+    const times: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      const before = run.at;
+      run = pairAndTake({ ...run.s, seedlings: [] }, run.at);
+      times.push(run.at - before);
+    }
+    expect(times).toEqual([20 * S, 2 * M, 10 * M, 1 * H, 4 * H, 4 * H]);
+    expect(run.s.pairings).toBe(6);
+  });
+
+  it('a save from before the count reads as no pairings yet (the ladder starts at its first step)', () => {
+    const { pairings: _, ...old } = withPairs();
+    expect(nextPairingMs(old, PACE, LADDER)).toBe(20 * S);
+  });
+
+  it('the normal game counts pairings too, and its time is unchanged', () => {
+    const s = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
+    expect(s.pairings).toBe(1);
+    expect(s.clearing).toMatchObject({ stage: 'pairing', ms: pairingMs(PACE) });
+  });
+});

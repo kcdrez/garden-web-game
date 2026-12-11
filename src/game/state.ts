@@ -62,6 +62,8 @@ export interface GameState {
   clearing: Clearing | null;
   /** Test 2: pairs' seedlings in the seed tray, in the order they were taken. */
   seedlings: Seedling[];
+  /** Pairings started so far (a pairing ladder reads it, see pairingLadder.ts). Missing means none. */
+  pairings?: number;
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };

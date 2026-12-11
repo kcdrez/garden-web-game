@@ -39,16 +39,15 @@ import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
+import { DEV_TOOLS, HOME_PLACE } from '../mode';
 
-/** The play build (`npm run play`) has no dev tools, so a playtest can't skip time. */
-const DEV_TOOLS = import.meta.env.MODE !== 'play';
 
 export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
   const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() =>
-    startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace()), arrivalBook(s, now, loadBook())));
+    startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace() ?? HOME_PLACE), arrivalBook(s, now, loadBook())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(loadPace);
   const patchUi = (p: Partial<UiState>) => setUi((u) => patched(u, p));

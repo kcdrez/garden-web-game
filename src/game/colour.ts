@@ -31,6 +31,13 @@ export function rollColour(plantId: PlantId, rng: Rng): PlantColour | undefined 
   };
 }
 
+/** The far end of this kind's colour range: `side` −1 the low hue end, +1 the high one (mid saturation and brightness). */
+export function colourEnd(plant: PlantId, side: -1 | 1): PlantColour {
+  const range = PLANT_COLOURS[plant]!;
+  const mid = (pair: [number, number]) => Math.round((pair[0] + pair[1]) / 2);
+  return { hue: wrapHue(range.hue + side * range.hueSpread), saturation: mid(range.saturation), brightness: mid(range.brightness) };
+}
+
 /** Keep a number between min and max. */
 const clamp = (n: number, [min, max]: [number, number]) => Math.min(max, Math.max(min, n));
 

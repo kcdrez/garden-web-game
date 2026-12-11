@@ -818,3 +818,27 @@ export const PAIRING = {
   /** 1 in this many seedlings gets any personality; the rest take one parent's, 50/50. */
   anyPersonalityOneIn: 5,
 };
+
+/**
+ * The "Meadow start" proof of concept (cute-first §5 step 0; KC, 2026-12-10): `npm run meadow` starts a new save with
+ * rooted friends already in the Meadow and pairs them on a short ladder. The normal game doesn't read this.
+ */
+export const MEADOW_START = {
+  /**
+   * The rooted friends a fresh save starts with: both kinds that can pair and both personalities, so a blend reads.
+   * `end`: their colour at that end of their kind's range (−1 the low hue end, +1 the high one); missing: rolled.
+   * [PLACEHOLDER: names from FRIENDS.names; 2 radishes and 2 pumpkins (the proposal's "4 friends of two kinds")]
+   */
+  friends: [
+    { name: 'Pip', plant: 'radish', personality: 'eager', end: -1 },
+    { name: 'Bramble', plant: 'pumpkin', personality: 'generous', end: 1 },
+    { name: 'Moss', plant: 'radish', personality: 'generous' },
+    { name: 'Biscuit', plant: 'pumpkin', personality: 'eager' },
+  ] as { name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1 }[],
+  /** [PLACEHOLDER: the 1st pairing 20 s, 2nd 2 min, 3rd 10 min, 4th 1 h, then 4 h (cute-first §5)] */
+  pairingLadderMs: [20 * SECOND, 2 * MINUTE, 10 * MINUTE, 1 * HOUR, 4 * HOUR],
+  /** [PLACEHOLDER: enough to buy a few crops; the proposal says only "the player isn't stuck"] */
+  coins: 100,
+  /** Beds owned at the start (the proposal's "2 beds"). */
+  plots: 2,
+};

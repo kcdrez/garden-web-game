@@ -46,6 +46,16 @@ export interface Mother {
   said?: { line: 'paired' | 'hatched'; at: number };
 }
 
+/** Who a newly rooted plant is: what they keep from their time on a plot (or the Meadow start's roster). */
+export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'since'>;
+
+/** A plant rooted at `now` with this `gift` on the way; their upkeep is paced and stored now. */
+export function newMother(who: Rooting, gift: Gift, now: number, pace: BPlusPace): Mother {
+  const { name, personality, plant, colour, since } = who;
+  const upkeep = MOTHERS.upkeepPerHour * pace.motherUpkeep;
+  return { name, personality, plant, ...(colour ? { colour } : {}), since, graduatedAt: now, gift, upkeep };
+}
+
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 export function syncMothers(s: GameState, at: number): GameState {
   if (!s.mothers?.length) return s;
@@ -74,12 +84,8 @@ export function graduate(state: GameState, tile: number, now: number, pace: BPlu
   const friend = plot?.friend;
   if (!plot || !friend) return { ok: false, error: 'No one there' };
   if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet` };
-  const mother: Mother = {
-    name: friend.name, personality: friend.personality, plant: plot.plant,
-    ...(plot.colour ? { colour: plot.colour } : {}),
-    since: friend.since, graduatedAt: now, gift: friend.gift,
-    upkeep: MOTHERS.upkeepPerHour * pace.motherUpkeep,
-  };
+  const { name, personality, since, gift } = friend;
+  const mother = newMother({ name, personality, plant: plot.plant, colour: plot.colour, since }, gift, now, pace);
   const plots = s.plots.slice();
   plots[tile] = null;
   return { ok: true, state: changeMothers({ ...s, plots }, now, [...(s.mothers ?? []), mother]) };

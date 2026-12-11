@@ -4,6 +4,7 @@ import type { GameState } from '../game/state';
 import { gameNow, resetClock } from '../clock';
 import type { DevGift } from './dev/DevPanel';
 import { clearGame, loadGame, saveGame } from '../storage';
+import { freshGame } from '../mode';
 import type { Apply } from './actions/types';
 import type { Say, SayUndo } from './useToast';
 import { undoState, undoTicket, type UndoTicket } from '../game/undo';
@@ -13,7 +14,7 @@ import { undoState, undoTicket, type UndoTicket } from '../game/undo';
  * `apply` runs a rule; `tick` moves the time to now.
  */
 export function useGame(say: Say, sayUndo: SayUndo) {
-  const [game, setGame] = useState<GameState>(() => loadGame(gameNow()));
+  const [game, setGame] = useState<GameState>(() => loadGame(gameNow(), freshGame));
   const [now, setNow] = useState(() => gameNow());
   /** Counts the player's changes, so an Undo only applies while nothing else has changed since. */
   const changes = useRef(0);
@@ -86,7 +87,7 @@ export function useGame(say: Say, sayUndo: SayUndo) {
   /** Dev: erase the save and start over. */
   const reset = () => {
     clearGame();
-    replace(loadGame);
+    replace((t) => loadGame(t, freshGame));
   };
 
   return { game, s, now, apply, mark, give, edit, reset, replace, tick: () => setNow(gameNow()) };

@@ -3,9 +3,10 @@ import './style.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
+import { TAB_TITLE } from './mode';
 
-// The playtest build (npm run play) gets its own tab title, so KC can tell it from the dev tab.
-if (import.meta.env.MODE === 'play') document.title = 'Garden · Play';
+// The playtest builds (npm run play, npm run meadow) get their own tab title, so KC can tell them from the dev tab.
+if (TAB_TITLE) document.title = TAB_TITLE;
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>

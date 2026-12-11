@@ -9,6 +9,7 @@ import type { Rng } from './colour';
 import { rollSeedling, type Seedling } from './hatch';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
+import { ladderStep, type PairingLadder } from './pairingLadder';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { motherStatesAt } from './wellMothers';
@@ -20,6 +21,10 @@ export type Clearing =
 
 /** How long a pairing takes at this pace (one gift's design time ÷ BPLUS_PACE.pairing). */
 export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 'pairing');
+
+/** How long the next pairing takes: the `ladder`'s step for the pairings so far, or without one, `pairingMs`. */
+export const nextPairingMs = (s: GameState, pace: BPlusPace, ladder?: PairingLadder): number =>
+  ladder ? ladderStep(ladder, s.pairings ?? 0) : pairingMs(pace);
 
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
 export const canPairKind = (plant: PlantId): boolean => PAIRING.kinds.includes(plant);
@@ -70,19 +75,22 @@ const withParents = (mothers: Mother[], parents: number[], change: (m: Mother) =
   mothers.map((m, i) => (parents.includes(i) ? change(m) : m));
 
 /**
- * Pair `index` with `partner`: their seedling is rolled now, the clearing holds the seed for one gift's
- * (paced) time, and both their gifts pause from now.
+ * Pair `index` with `partner`: their seedling is rolled now, the clearing holds the seed for one gift's (paced) time,
+ * or the `ladder`'s next step when there is one, both their gifts pause from now, and it counts as a pairing.
  */
-export function startPairing(state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random): Result {
+export function startPairing(
+  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, ladder?: PairingLadder,
+): Result {
   const s = settle(state, now);
   const block = pairBlock(s, index, now);
   if (block) return { ok: false, error: block };
   const name = s.mothers![index].name;
   if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${name} can't be ${PAIR_VERB.done} with them now` };
   const parents: [number, number] = [index, partner];
-  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: pairingMs(pace), seedling: rollSeedling(s.mothers!, parents, rng) };
+  const ms = nextPairingMs(s, pace, ladder);
+  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms, seedling: rollSeedling(s.mothers!, parents, rng) };
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
-  return { ok: true, state: changeMothers({ ...s, clearing }, now, mothers) };
+  return { ok: true, state: changeMothers({ ...s, clearing, pairings: (s.pairings ?? 0) + 1 }, now, mothers) };
 }
 
 /** When the pairing in the clearing ends, or null if there's none. */
