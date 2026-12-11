@@ -9,18 +9,19 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 the pod and D1 (D221, D222); Paige's pod calls D223 (#105 settled). **Correction:** Order items 1–2 below are built or
 picked; Simon's timing pass (item 3) is running.
 
+**Correction (PM, 2026-12-11, at c0c8ec2):** the two-copy model and the pod (parts 1–2) are built (7867e07); Simon's
+first timing run (e145e2c), Desire's one-place sketch (a4762ef), batch C goals draft (866f801) and the timing/flow
+proposal (c0c8ec2) are in. D225–D228 decided. Items 1–3 below are done; the order is now:
+
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
-1. **Devin: two-copy model, part 1** ([D221–D223](open-questions.md); [proposal](proposals/2026-12-11-two-copy-patterns.md)):
-   two copies per friend, D1 dominance, newer shows, the square, the all-alike step (last pattern stops), the
-   stowaway as two spots copies, old saves converted; unit tests. In build. A carrier counts as the family having
-   the pattern; stand-in pick: the newest pattern (D224).
-2. **Devin: part 2, the text the player sees:** "shows / carries" on a friend's card, the picker's pod line, the pod's
-   open card with a tap to pick, the drift-off line. Then KC plays it.
-3. **Simon (+ Desire): timing and flow pass**, running; with D222's two-pairings cost to the next spotted colour.
-4. **Devin: one place** ([D225](open-questions.md), [brief](briefs/2026-12-11-one-place.md)): the cradle row, the
-   leaves on their own, no tab bar; after parts 1–2 (it touches the same nursery and pod card). Small to medium.
-5. **New plant kinds as breeding stock** (D217 amendment): Desire scopes unlock routes after the timing pass; KC picks.
-6. **Desire, later round:** batch C (#97 with K21), #101, #102, #103.
+1. **Devin: one place** ([D225](open-questions.md), [brief](briefs/2026-12-11-one-place.md)): the cradle row, the
+   leaves on their own, no tab bar, plus the raise ladder (D227) and "let them all drift" (D228). In build. Small to
+   medium; stop and tell Paige if it grows.
+   - **In parallel: Simon's run 0** (D226) models D225 in `tools/`, then run 1 (A-flat vs A-early).
+2. **KC answers batch C's goals** ([draft](proposals/2026-12-11-batch-c-goals.md), 866f801): his rhythm answer (Q1) sets A-rhythm and the pairing
+   ladder's top (D226, D227).
+3. **New plant kinds as breeding stock** (D217 amendment): Desire scopes unlock routes after the timing pass; KC picks.
+4. **Desire, after KC's goals:** batch C options (#97 with K21), #101, #102 (near-twins: run 0's numbers feed it), #103.
 - **Later, with the UI/UX pass (D215):** the drawn 2×2 grid, carrier marks on bodies, the pod (or ear) art, pollinate
   mode (option 2).
 - Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9;
@@ -478,6 +479,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~Two-copy patterns and the pod, parts 1–2~~ (7867e07; D221–D224) · ~~Simon's timing run~~ (e145e2c) · ~~one-place sketch~~ (a4762ef; D225) · ~~timing/flow proposal~~ (c0c8ec2; D226–D228)
 - ~~Bees replace nursery spots, B4-1~~ (9061f91) · ~~KC's two-copy picks~~ (D221, D222; Paige D223)
 - ~~#204 + B2-1's words~~ (e6420ef) · ~~two-copy patterns proposal (Desire)~~ (fd65f77; KC picks in Now) · ~~the stowaway, D216~~ (04c543d)
 - ~~Batch B revised (Desire)~~ (a2fb07c); KC's picks D216–D220 · ~~#204 cause found~~ (7565ebd)

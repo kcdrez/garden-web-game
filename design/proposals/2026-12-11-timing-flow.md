@@ -156,4 +156,8 @@ variety (new kinds) can.
 (For KC's and Paige's pushback, and replies.)
 
 ## Decision
-Pending.
+**2026-12-11, Paige (PM decisions, KC can override):** run order **D226** (run 0 first with the choosy policy; run 1
+A-flat vs A-early; A-rhythm and the pairing ladder top wait on KC's rhythm answer; runs 2–3 only if needed). **A-early
+→ D227** (3, 3, 3, 3, 5, 10 min; built with D225; run 1 tunes it). **B → D228** ("let them all drift"; built with
+D225). The "something new" reading by what all four wear is confirmed in D228. C stays a tested-only fallback (KC
+fork if ever needed). See [open-questions.md](../open-questions.md).

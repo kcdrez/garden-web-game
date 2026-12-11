@@ -9,15 +9,14 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 **Devin is building part 1 (the two-copy model, unit tests) now; Simon is running the timing pass.**
 
 **What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
-1. **Devin:** two-copy model, part 1 (D221–D223), then part 2 (the text the player sees: "shows / carries", the
-   picker's pod line, the pod's open card with a pick).
-2. **Simon (+ Desire):** the timing and flow pass, now running; includes D222's two-pairings cost.
-3. **One place:** decided (D225, the cradle row, leaves on their own, no tab bar); [brief](briefs/2026-12-11-one-place.md)
+1. ~~**Devin:** two-copy model, parts 1–2~~ → built (7867e07).
+2. **Simon:** run 0 (D226) in parallel with Devin's D225 build; then run 1 (A-flat vs A-early).
+3. **One place:** in build (D225 + D227 raise ladder + D228 let them all drift); (D225, the cradle row, leaves on their own, no tab bar); [brief](briefs/2026-12-11-one-place.md)
    written; Devin builds it after the two-copy parts.
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D225 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D228 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -2911,6 +2910,26 @@ batch (Next session); pots stay instant until #37 is decided.
   D215; kept alive for the UI pass); C, the bed comes along (a second fixed limit beside bees and an empty "plant it
   now?" tap). Old saves: friends on beds move into the row keeping their times; a due Leaves tap counts as done.
   [proposal](proposals/2026-12-11-one-place.md) · [brief](briefs/2026-12-11-one-place.md).
+- **D226: the timing pass's run order (PM decision, KC can override, 2026-12-11).** **Run 0 first:** D225 as briefed
+  (no beds, leaves on their own, today's timers, the pod + D222), with Desire's **choosy** policy added to price D228.
+  Report row median and peak (days 2–7), friends and near-twins (days 1, 3, 7), days to spotted and to stripes per
+  profile, and the "something new" pacing effect (one striped × one spotted reaches rings). Simon models D225 in
+  `tools/` now, in parallel with Devin's build, and rechecks against the build when it lands. **Run 1:** A-flat vs
+  A-early only; A-rhythm waits on KC's batch C rhythm answer (Q1), as does the pairing ladder's top. **Run 2**
+  (breadth: bees after [3, 10] vs [5, 15]) only if run 0's row or Meadow is too big; **run 3** (option C, the bee waits
+  with their seed, a KC fork) only if runs 0–2 leave the row past ~10 cells. [proposal](proposals/2026-12-11-timing-flow.md) · [Simon](sim/2026-12-11-timing-flow.md).
+- **D227: A-early, the raise ladder's low end (PM decision, KC can override, 2026-12-11).** The flower time (counted
+  from planting) by friends raised so far: **3, 3, 3, 3, 5, 10 min**, the last repeating `[PLACEHOLDER: run 1 tunes
+  it]`. It replaces the first/later split (D190's R2, PM call 7): the first friend's 3 min is the ladder's first step.
+  Sprout stays 10 s. Built with D225 (the raise moves into the row anyway). Its top (A-rhythm: up to 60 min) is KC's
+  rhythm call (batch C, Q1). [proposal](proposals/2026-12-11-timing-flow.md) · [Simon](sim/2026-12-11-timing-flow.md).
+- **D228: a pod can raise none: "let them all drift" (PM decision, KC can override, 2026-12-11; extends D223 item 3).**
+  The pod's card offers one more answer beside the seeds, `[PLACEHOLDER: "Let them all drift"]`, with D223's light
+  drift line; an all-same pod opens to its sprout and offers the same. No extra tap for anyone who raises. Unraised
+  seeds were never anyone (no name, no voice), so nothing is lost; the words stay light so it never reads as throwing
+  a friend away. It is a choice-shaped brake on crowding and doesn't pre-decide #102 (no friend leaves). Built with
+  D225. Also recorded: **the pod's "something new" fires on what all four seeds wear**, not their copies (as built in
+  7867e07; Desire confirms it's D223 item 1's intent: a visible-state rule). [proposal](proposals/2026-12-11-timing-flow.md) · [Simon](sim/2026-12-11-timing-flow.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
