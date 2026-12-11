@@ -19,10 +19,11 @@ export function ElderSeedButton({ s, index, now, pace, actions }: ElderSeedButto
   if (!offeredElders(s).includes(index)) return null;
   const block = elderSeedBlock(s, index, now, NURSERY);
   const m = s.mothers![index];
+  const subline = block ?? ownSeedSubline(nextPairingMs(s, now, pace, NURSERY));
   return (
     <BlockedButton className="primary friend wide lead" data-action="take-elder-seed" data-mother={index} blocked={block === null ? null : {}}
       onBlocked={actions.blockedTap} onClick={() => actions.takeElderSeed(index)}>
-      <LeadIcon>{POLLINATE_ICON}</LeadIcon><span>{takeSeedText(m.name)}</span><small>{block ?? ownSeedSubline(nextPairingMs(s, pace, NURSERY))}</small>
+      <LeadIcon>{POLLINATE_ICON}</LeadIcon><span>{takeSeedText(m.name)}</span><small>{subline}</small>
     </BlockedButton>
   );
 }

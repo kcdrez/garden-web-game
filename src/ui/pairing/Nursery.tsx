@@ -27,7 +27,7 @@ export function Nursery(props: ViewProps) {
       <span aria-hidden="true"><NurserySign /></span>
       <div className="nursery-spots">
         {seedPlaces(props.s).map((spot) => <Clearing key={`seed-${spot}`} {...props} spot={spot} />)}
-        {homeBees(props.s, NURSERY).map((bee) => <FreeBee key={`bee-${bee}`} bee={bee} arriving={bee >= beesAtFirst} />)}
+        {homeBees(props.s, props.now, NURSERY).map((bee) => <FreeBee key={`bee-${bee}`} bee={bee} arriving={bee >= beesAtFirst} />)}
         {toNext !== null && <NextBee pairings={toNext} />}
       </div>
     </div>

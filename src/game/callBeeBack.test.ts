@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { callBeeBack } from './callBeeBack';
-import { FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
+import { CORES, FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
 import { offeredElders, takeElderSeed } from './elderSeeds';
 import { meadowStart } from './meadowStart';
 import { beeCount } from './bees';
@@ -8,7 +8,7 @@ import { spotAt } from './nursery';
 import { nextPairingMs, pairPartners, startPairing, type PairingRules } from './pairing';
 import { PACE, T0, ok, seq, withPairs } from './testing';
 
-const RULES: PairingRules = { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees };
+const RULES: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees };
 
 describe('calling the bee back (D213): a cancelled pollination never happened', () => {
   it('the seed is gone, both partners are free, and the spot and the total count go back one', () => {
@@ -20,7 +20,7 @@ describe('calling the bee back (D213): a cancelled pollination never happened', 
     expect(back.pairings).toBe(0);
     expect(back.mothers!.some((m) => m.pairing)).toBe(false);
     expect(pairPartners(back, 0, T0 + 1)).toContain(1);
-    expect(nextPairingMs(back, PACE, RULES)).toBe(nextPairingMs(s, PACE, RULES)); // the rung goes back too
+    expect(nextPairingMs(back, T0 + 1, PACE, RULES)).toBe(nextPairingMs(s, T0, PACE, RULES)); // the rung goes back too
   });
 
   it('a bee that has come stays when the count goes back below its threshold', () => {

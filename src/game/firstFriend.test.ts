@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { colourName } from './colourNames';
-import { FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
+import { CORES, FIRST_FRIEND, MEADOW_START, PLAY_PACE, type Core } from './content';
 import { elderSeedBlock, offeredElders, takeElderSeed } from './elderSeeds';
 import { familyMembers, hasCrossed, type Member } from './family';
 import type { Friend } from './friends';
@@ -22,7 +22,7 @@ import { ok, seq, T0 } from './testing';
 
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const RULES: PairingRules = {
-  ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing,
+  ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing,
 };
 const HOUR = 3_600_000;
 const start = meadowStart(T0, pace, seq(0.5));
@@ -62,7 +62,7 @@ describe('the first choice (F2, D204)', () => {
 
   it('the picked elder\'s own seed opens in a nursery spot on the ladder\'s first step, as pairing 1', () => {
     expect(seed.parents).toEqual([0, 0]);
-    expect(opensAt(picked, 0) - T0).toBe(MEADOW_START.pairingLadderMs[0]);
+    expect(opensAt(picked, 0) - T0).toBe(CORES.slow.pairingLadderMs[0]);
     expect(picked.pairings).toBe(1);
     expect(picked.gardener).toEqual({ given: [0] });
     expect(picked.mothers![0].pairing).toBe(true);
@@ -108,7 +108,7 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const cell = plantedIn(named, 0)!;
     expect(cell.friend!.personality).toBe('generous');
-    expect(cell.friend!.raise).toEqual({ flowerAt: cell.plantedAt + 30_000 });
+    expect(cell.friend!.raise).toEqual({ flowerAt: cell.plantedAt + 5_000 });
   });
 
   it('a sprout until their flower (no leaves stage, D246); the bloom waits for its tap, then they step into the Meadow', () => {
@@ -133,14 +133,20 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     expect(friendVoice({ plant: 'corn' }, oldSaid, T0 + 70_000).moment).toBe('named');
   });
 
-  it('the flower time follows the raise ladder by friends raised so far: 30 s, 1, 3, 3, 5, 10 min (D227, D245)', () => {
-    const flowerMs = (raised: number): number => {
-      const friends = Array.from({ length: raised }, () => ({ ...start.mothers![0], elder: undefined }));
-      const s = { ...planted.s, mothers: [...start.mothers!, ...friends] };
-      const cell = plantedIn(ok(nameInRow(s, 0, planted.at, pace, 'Wren')), 0)!;
-      return (cell.friend!.raise!.flowerAt - cell.plantedAt) / 60_000;
-    };
-    expect([0, 1, 2, 3, 4, 5, 9].map(flowerMs)).toEqual([0.5, 1, 3, 3, 5, 10, 10]);
+  /** Seconds to flower for a friend named with `raised` raised before, on the core's raise ladder. */
+  const flowerSeconds = (core: Core) => (raised: number): number => {
+    const friends = Array.from({ length: raised }, () => ({ ...start.mothers![0], elder: undefined }));
+    const s = { ...planted.s, mothers: [...start.mothers!, ...friends] };
+    const cell = plantedIn(ok(nameInRow(s, 0, planted.at, pace, 'Wren', Math.random, CORES[core].flowerMs)), 0)!;
+    return (cell.friend!.raise!.flowerAt - cell.plantedAt) / 1_000;
+  };
+
+  it('the slow core: the flower by friends raised so far: 5, 5, 10, 15, 30 s, then 1, 3, 3, 5, 10 min (D227, D250)', () => {
+    expect(Array.from({ length: 11 }, (_, n) => flowerSeconds('slow')(n))).toEqual([5, 5, 10, 15, 30, 60, 180, 180, 300, 600, 600]);
+  });
+
+  it('the bloom core: 5, 5, 10, 15, 30 s, then 1 min for everyone (D247, D250)', () => {
+    expect([0, 1, 2, 3, 4, 5, 9].map(flowerSeconds('bloom'))).toEqual([5, 5, 10, 15, 30, 60, 60]);
   });
 
   it('a friend named while another is still growing counts them as raised', () => {
@@ -149,7 +155,7 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     const second = ok(takeElderSeed({ ...s, gardener: { given: [] } }, 0, planted.at, pace, seq(0.5), RULES));
     const next = plantFrom(second, 1, planted.at);
     const cell = plantedIn(ok(nameInRow(next.s, 1, next.at, pace, 'Wren')), 1)!;
-    expect(cell.friend!.raise!.flowerAt - cell.plantedAt).toBe(5 * 60_000); // 3 rooted + Fern: the 5th step
+    expect(cell.friend!.raise!.flowerAt - cell.plantedAt).toBe(30_000); // 3 rooted + Fern: the 5th step
   });
 });
 
@@ -258,7 +264,7 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
 
   it('lands at a known minute on a straight play-through at R2\'s numbers (reported to Paige)', () => {
     const { minutes } = playToFourth();
-    expect(minutes).toBeGreaterThan(1.5); // D245's faster opening: about 2 min
+    expect(minutes).toBeGreaterThan(0.5); // D250's faster opening: under a minute
     expect(minutes).toBeLessThan(10); // PM call 1's flag: well under Desire's 15–20
   });
 

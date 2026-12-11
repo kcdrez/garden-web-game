@@ -2,9 +2,9 @@
 // for the UI/UX pass, D215]
 
 import type { NextBee } from '../../game/bees';
-import { formatDuration } from '../format';
+import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
-import { cellTimerMs, needsYou, type CellView } from './rowView';
+import { cellTimerMs, needsYou, type CellView, type NextEvent } from './rowView';
 
 /** A place's pill, icon and word (never colour alone): `🎀 Ready`, `✏️ Name`, `🌸 Bloom`, `⏱ 1m 20s`, `🐝 40s`. */
 export function cellPill(cell: CellView): string {
@@ -53,12 +53,28 @@ function waitingParts(cells: CellView[]): string[] {
   return parts.filter(([n]) => n > 0).map(([n, words]) => `${n} ${words}`);
 }
 
-/** The row's one summary line: `2 ready · 1 to name`, or `All growing · Next 40s`, or nothing on its way. */
-export function rowSummary(cells: CellView[]): string {
+/** Under this, a time to come is a countdown; beyond, a clock time (D249). */
+const COUNTDOWN_UNDER_MS = 10 * 60_000;
+
+/** When something `inMs` from `now` happens (D249): `in 4m 10s` under 10 min, else `at 14:20`. */
+export const readyWhen = (inMs: number, now: number): string =>
+  (inMs < COUNTDOWN_UNDER_MS ? `in ${formatDuration(inMs)}` : `at ${formatClockTime(now + inMs)}`);
+
+/** Each next event in words. [PLACEHOLDER: words, D249] */
+const EVENT_WORDS: Record<NextEvent['what'], string> = { pod: 'pod ready', sprout: 'sprout', flower: 'flower', bee: 'bee home' };
+
+/** The next thing to happen (D249): `Next bee home at 14:20`, `Next pod ready in 40s`. */
+export const nextEventText = (next: NextEvent, now: number): string => `Next ${EVENT_WORDS[next.what]} ${readyWhen(next.inMs, now)}`;
+
+/**
+ * The row's one summary line: `2 ready · 1 to name`; else `All growing · ` and the next thing to happen (a resting bee
+ * home too, D249); else nothing on its way.
+ */
+export function rowSummary(cells: CellView[], next: NextEvent | null, now: number): string {
   const waiting = waitingParts(cells.filter(needsYou));
   if (waiting.length) return waiting.join(' · ');
-  const timers = cells.flatMap((c) => cellTimerMs(c) ?? []);
-  return timers.length ? `All growing · Next ${formatDuration(Math.min(...timers))}` : NOTHING_COMING;
+  if (!next) return NOTHING_COMING;
+  return cells.length ? `All growing · ${nextEventText(next, now)}` : nextEventText(next, now);
 }
 
 /** The summary with nothing in the row. */
@@ -70,6 +86,10 @@ export const rowListLabel = (n: number): string => `Coming, ${n}`;
 /** The hive chip at the row's start: `🐝 2 home`, and read out. */
 export const hiveChipText = (home: number): string => `🐝 ${home} home`;
 export const hiveChipLabel = (home: number): string => `${home} ${home === 1 ? 'bee' : 'bees'} home`;
+
+/** The hive chip's resting line (D247): `1 resting, home in 4m 10s` (the first home), or `2 resting, home at 14:20`. */
+export const restingWords = (resting: number, homeInMs: number, now: number): string =>
+  `${resting} resting, home ${readyWhen(homeInMs, now)}`;
 
 /** What the next bee waits for (D229): `Another bee after 2 more pairings`, or a friend's bloom. */
 export const nextBeeWords = (next: NextBee): string =>

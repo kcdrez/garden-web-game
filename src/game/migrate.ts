@@ -20,7 +20,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV29 = Omit<GameState, 'version' | 'gardener'> & { version: 29; gardener?: Gardener & { offer?: number } };
+type SaveV30 = Omit<GameState, 'version' | 'beeRests'> & { version: 30 };
+type SaveV29 = Omit<SaveV30, 'version' | 'gardener'> & { version: 29; gardener?: Gardener & { offer?: number } };
 type SaveV28 = Omit<SaveV29, 'version'> & { version: 28 };
 type SaveV27 = Omit<SaveV28, 'version'> & { version: 27 };
 type SaveV26 = Omit<SaveV27, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
@@ -174,13 +175,16 @@ function fromV28(old: SaveV28): SaveV29 {
   return { ...old, version: 29, nursery: rowFrom(old), plots, seedlings: [] };
 }
 
+/** v30 → v31 (D247: a bee can rest after a flight): no bee is resting yet. */
+const fromV30 = (old: SaveV30): GameState => ({ ...old, version: 31 });
+
 /**
- * v29 → v30 (D243: the elders' gifts are earned, not offered on a return): a waiting offer is kept as an earned gift, its
- * seed wrapped at the end of the row (rolled from a seed of the save, so a reload gives the same one).
+ * v29 → v30, and on to v31 (D243: the elders' gifts are earned, not offered on a return): a waiting offer is kept as an
+ * earned gift, its seed wrapped at the end of the row (rolled from a seed of the save, so a reload gives the same one).
  */
 function fromV29(old: SaveV29): GameState {
   const { gardener, ...rest } = old;
-  const s: GameState = { ...rest, version: 30, ...(gardener ? { gardener: { given: gardener.given } } : {}) };
+  const s: GameState = fromV30({ ...rest, version: 30, ...(gardener ? { gardener: { given: gardener.given } } : {}) });
   if (gardener?.offer === undefined) return s;
   const at = old.lastSeen ?? old.startedAt ?? 0;
   return earnGift(s, gardener.offer, at, seededRng(seedFrom(at, gardener.offer)), FIRST_FRIEND.voices);
@@ -188,7 +192,8 @@ function fromV29(old: SaveV29): GameState {
 
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 30) return raw as GameState;
+  if (raw.version === 31) return raw as GameState;
+  if (raw.version === 30) return fromV30(raw as SaveV30);
   const v29 = toV29(raw);
   return v29 && fromV29(v29);
 }

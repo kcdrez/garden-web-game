@@ -1,5 +1,6 @@
 // The cradle row as the Meadow draws it (D225): one view per place, in arrival order. Pure: state and time in, views out.
 
+import { nextBeeHomeAt } from '../../game/beeRest';
 import { hasSprouted, type PlantedCell } from '../../game/cradle';
 import type { Seedling } from '../../game/hatch';
 import type { Clearing } from '../../game/pairing';
@@ -47,6 +48,22 @@ export const rowCells = (s: GameState, now: number): CellView[] =>
 
 /** Does this place wait for the player (a pod to open, a sprout to name, a bloom)? */
 export const needsYou = (cell: CellView): boolean => cell.kind === 'pod' || cell.kind === 'name' || cell.kind === 'bloom';
+
+/** What happens next by itself (D249): a pod ready, a sprout, a flower due, or a resting bee home; and how soon. */
+export type NextEvent = { what: 'pod' | 'sprout' | 'flower' | 'bee'; inMs: number };
+
+const EVENT_OF: Partial<Record<CellView['kind'], NextEvent['what']>> = { flying: 'pod', seed: 'sprout', growing: 'flower' };
+
+/** The soonest thing to happen by itself at `now`: one of the row's places changing, or the first resting bee home. */
+export function nextEvent(s: GameState, cells: CellView[], now: number): NextEvent | null {
+  const events: NextEvent[] = cells.flatMap((c) => {
+    const what = EVENT_OF[c.kind];
+    return what ? [{ what, inMs: cellTimerMs(c)! }] : [];
+  });
+  const beeHome = nextBeeHomeAt(s, now);
+  if (beeHome !== null) events.push({ what: 'bee', inMs: beeHome - now });
+  return events.reduce<NextEvent | null>((soonest, e) => (!soonest || e.inMs < soonest.inMs ? e : soonest), null);
+}
 
 /** How long until this place changes by itself, or null when it waits for the player. */
 export function cellTimerMs(cell: CellView): number | null {

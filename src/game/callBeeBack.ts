@@ -1,11 +1,13 @@
 // Calling the bee back (D213, batch A2-1): a cancelled pollination never happened. Any time before the seed is ready,
 // the seed is gone unseen, both partners are free at once, its bee's ladder rung and the total pairings count go back
-// one (a bee that has come stays, bees.ts), and an elder's own seed goes back to the gardener: the first choice's seed
-// returns to the choice (the only elder's seed a bee carries now; D243's gifts arrive opened). Pure rules: `now` comes in as an argument.
+// one (a bee that has come stays, bees.ts) with the rest it would have taken after it (beeRest.ts), and an elder's own
+// seed goes back to the gardener: the first choice's seed returns to the choice (the only elder's seed a bee carries
+// now; D243's gifts arrive opened). Pure rules: `now` comes in as an argument.
 
 import type { Gardener } from './elderSeeds';
 import { changeMothers, type Mother } from './mothers';
 import { changeBee } from './bees';
+import { withoutRest } from './beeRest';
 import { closeSpot, spotAt } from './nursery';
 import { withParents } from './pairing';
 import { settle } from './settle';
@@ -32,7 +34,7 @@ export function callBeeBack(state: GameState, spot: number, now: number): Result
   const clearing = spotAt(s, spot).clearing;
   if (clearing?.stage !== 'pairing') return { ok: false, error: 'No bee there' };
   const { parents } = clearing.seedling;
-  const emptied = changeBee(closeSpot(s, spot), clearing.bee, (n) => Math.max(0, n - 1));
+  const emptied = withoutRest(changeBee(closeSpot(s, spot), clearing.bee, (n) => Math.max(0, n - 1)), clearing.bee);
   const undone = gardenerAfter({ ...emptied, pairings: Math.max(0, (s.pairings ?? 0) - 1) }, parents);
   return { ok: true, state: changeMothers(undone, now, withParents(s.mothers!, parents, freed)) };
 }

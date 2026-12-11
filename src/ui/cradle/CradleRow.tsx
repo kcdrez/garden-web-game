@@ -3,7 +3,7 @@ import type { ViewProps } from '../viewProps';
 import { CradleCell } from './CradleCell';
 import { HiveChip } from './HiveChip';
 import { rowListLabel, rowSummary } from './labels';
-import { rowCells } from './rowView';
+import { nextEvent, rowCells } from './rowView';
 
 /** The first place that waits for the player, brought into view (and focused, on a tap of the summary). */
 function showFirstNeed(list: HTMLElement | null, focus: boolean): void {
@@ -19,7 +19,7 @@ function showFirstNeed(list: HTMLElement | null, focus: boolean): void {
  */
 export function CradleRow(props: ViewProps) {
   const cells = rowCells(props.s, props.now);
-  const summary = rowSummary(cells);
+  const summary = rowSummary(cells, nextEvent(props.s, cells, props.now), props.now);
   const [onLoad] = useState(summary);
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => showFirstNeed(list.current, false), []);
@@ -28,7 +28,7 @@ export function CradleRow(props: ViewProps) {
       <button className="cradle-summary" data-action="row-summary" onClick={() => showFirstNeed(list.current, true)}>{summary}</button>
       <p className="sr-only" role="status">{onLoad}</p>
       <div className="cradle-scroll">
-        <HiveChip s={props.s} />
+        <HiveChip s={props.s} now={props.now} />
         <ul className="cradle-cells" role="list" aria-label={rowListLabel(cells.length)} ref={list}>
           {cells.map((cell) => <CradleCell key={cell.spot} {...props} cell={cell} />)}
         </ul>

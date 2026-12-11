@@ -1,8 +1,9 @@
 import { letDrift, plantedIn, plantInRow } from '../../game/cradle';
 import { spotAt } from '../../game/nursery';
+import type { GameState } from '../../game/state';
 import { bloom, nameInRow } from '../../game/raising';
 import { hearNewestRoots } from '../../game/voice';
-import { CHILD_GROW_MS, NURSERY } from '../../mode';
+import { CHILD_GROW_MS, NURSERY, RAISE_LADDER } from '../../mode';
 import { bloomedText, DRIFT_MESSAGE, plantedMessage } from '../cradle/labels';
 import { parentNames } from '../pairing/labels';
 import { AT_BOTTOM, atCell, atMother } from '../toastPlacement';
@@ -25,7 +26,8 @@ export function cradleActions({ game, pace, apply, mark, patchUi }: ActionContex
     },
     // Their card stays open, so the parents' greeting shows (S3).
     nameSprout: (spot, name) => {
-      if (apply((g, t) => nameInRow(g, spot, t, pace, name), stayMessage(name), atCell(spot))) keepOpen(spot);
+      const named = (g: GameState, t: number) => nameInRow(g, spot, t, pace, name, Math.random, RAISE_LADDER);
+      if (apply(named, stayMessage(name), atCell(spot))) keepOpen(spot);
     },
     // The place closes and they're in the Meadow: their roots line in the voice toast, heard there. A parent elder's gift
     // waiting arrives wrapped at the end of the row (D243).

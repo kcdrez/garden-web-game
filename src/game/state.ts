@@ -2,6 +2,7 @@
 // `now` (ms) as an argument, so the same modules can run on a server later and tests control time.
 // State stores timestamps; everything time-based is computed when read (no ticking; see settle.ts).
 
+import type { BeeRest } from './beeRest';
 import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type PlantId } from './content';
 import { CORNERS } from './corners';
 import type { Plot } from './growth';
@@ -20,7 +21,7 @@ import type { Huff } from './returns';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 30;
+  version: 31;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -67,6 +68,8 @@ export interface GameState {
   nursery: NurserySpot[];
   /** The bees that have come (B4-1): how many pairings each has carried, its ladder rung (bees.ts). Missing means none yet. */
   bees?: number[];
+  /** Each bee's rest after its latest flight (D247, the bloom core; beeRest.ts), by bee. Missing means none. */
+  beeRests?: Record<number, BeeRest>;
   /** Test 2: pairs' seedlings in the seed tray, in the order they were taken. */
   seedlings: Seedling[];
   /** Pairings started so far, by every bee (more bees come by it, see bees.ts). Missing means none. */
@@ -89,7 +92,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 30,
+    version: 31,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

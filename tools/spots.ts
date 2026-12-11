@@ -29,13 +29,13 @@ import { tankBatch, waterFor } from '../src/game/well';
 // pairing-ladder step, RAISE=1.2 scales both raise speeds' leaves and flower times.
 const scale = (x: number, k: number) => Math.round(x * k);
 const LADDER = Number(process.env.LADDER ?? 1), RAISE = Number(process.env.RAISE ?? 1);
-(MEADOW_START as { pairingLadderMs: number[] }).pairingLadderMs = MEADOW_START.pairingLadderMs.map((x) => scale(x, LADDER));
+(MEADOW_START as { pairingLadderMs: number[] }).pairingLadderMs = CORES.slow.pairingLadderMs.map((x) => scale(x, LADDER));
 for (const r of [FIRST_FRIEND.raise.first, FIRST_FRIEND.raise.later]) { r.leavesMs = scale(r.leavesMs, RAISE); r.flowerMs = scale(r.flowerMs, RAISE); }
 const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN;
 const T0 = Date.UTC(2026, 11, 12, 8, 0); // a morning start
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const rulesFor = (spotsAt: number): PairingRules => ({
-  ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt,
+  ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt,
 });
 
 // ---------------------------------------------------------------- profiles (how fast and how present) and policies

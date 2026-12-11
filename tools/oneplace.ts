@@ -39,7 +39,7 @@ const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const T0 = Date.UTC(2026, 11, 12, 8, 0); // first open d1 08:00; asleep 23:00–07:00
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const BEES: { start: number; after: readonly number[] } = process.env.BEES ? { start: MEADOW_START.bees.start, after: process.env.BEES.split(',').map(Number) } : MEADOW_START.bees;
-const rules: PairingRules = { ladder: MEADOW_START.pairingLadderMs, bees: BEES, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing };
+const rules: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: BEES, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing };
 const RAISES: Record<string, number[]> = { today: [3, 10], flat5: [5], early: [3, 3, 3, 3, 5, 10], one: [1] };
 
 /**
@@ -55,7 +55,7 @@ const LADDERS: Record<string, number[]> = {
   A: [10 * SEC, 30 * SEC, MIN, 2 * MIN, 5 * MIN, 10 * MIN, 30 * MIN, HOUR, 2 * HOUR, 4 * HOUR],
   C: [10 * SEC], Cgen: [10 * SEC], Cbee: [10 * SEC],
 };
-if (LADDERS[CORE]) { const l = MEADOW_START.pairingLadderMs as number[]; l.length = 0; l.push(...LADDERS[CORE]); }
+if (LADDERS[CORE]) { const l = CORES.slow.pairingLadderMs as number[]; l.length = 0; l.push(...LADDERS[CORE]); }
 const REST_LADDER = [5 * MIN, 30 * MIN, HOUR, 4 * HOUR];
 /**
  * FAST=1: KC's 1× opening note (first seed and sprout near-instant, first flower well under 2 min): the first pairing
@@ -63,7 +63,7 @@ const REST_LADDER = [5 * MIN, 30 * MIN, HOUR, 4 * HOUR];
  */
 const FAST = process.env.FAST === '1';
 if (FAST) {
-  const l = MEADOW_START.pairingLadderMs as number[];
+  const l = CORES.slow.pairingLadderMs as number[];
   if (l.length === 1) l.unshift(SEC); else l[0] = SEC;
   (MEADOW_START as { childGrowMs: number }).childGrowMs = SEC;
 }
@@ -496,7 +496,7 @@ function giftReport() {
 
 /** The rethink: core A vs C (CORES=1 CORE=A|C|Cgen GIFT=e1). */
 function coreReport() {
-  console.log(`Core ${CORE || 'as built'}${FAST ? ' + fast opening' : ''}; raise ${RAISES[RAISE].join(',')} min; ladder ${MEADOW_START.pairingLadderMs.map((x) => (x >= HOUR ? x / HOUR + 'h' : x >= MIN ? x / MIN + 'm' : x / SEC + 's')).join(',')}; rest ${RESTS ? (CORE === 'Cgen' ? 'by generation' : 'by pairings') : 'none'}; gift ${GIFT}; D229 ${D229 ? 'on' : 'off'}; ${RUNS} runs, medians`);
+  console.log(`Core ${CORE || 'as built'}${FAST ? ' + fast opening' : ''}; raise ${RAISES[RAISE].join(',')} min; ladder ${CORES.slow.pairingLadderMs.map((x) => (x >= HOUR ? x / HOUR + 'h' : x >= MIN ? x / MIN + 'm' : x / SEC + 's')).join(',')}; rest ${RESTS ? (CORE === 'Cgen' ? 'by generation' : 'by pairings') : 'none'}; gift ${GIFT}; D229 ${D229 ? 'on' : 'off'}; ${RUNS} runs, medians`);
   console.log('profile/policy | idle of first 10 play-min | spots blooms | stripes | rings | visits/day (d1, d2–7) | reveals/visit med (p90) | pods opened same visit as pairing | empty visits | idle open min d1 | play min d1 | row med/peak | friends (twins) d1/d3/d7');
   for (const p of PROFILES) for (const policy of POLICIES) {
     const runs = Array.from({ length: RUNS }, (_, i) => play(p, policy, 1000 + i));

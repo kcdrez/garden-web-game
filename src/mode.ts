@@ -2,10 +2,11 @@
 // title. `meadow` (`npm run meadow`, the Meadow start proof of concept) also starts a fresh save in the Meadow, pairs
 // on a short ladder in nursery spots that open as you pair, and shows the Looks slice's words. Browser edge: the rules take these as arguments.
 
-import { CURRENCIES, FIRST_FRIEND, MEADOW_START, MEADOW_VOICE, PLAY_PACE, VOICE, type BPlusPace, type Currency } from './game/content';
+import { CORES, CURRENCIES, FIRST_FRIEND, MEADOW_START, MEADOW_VOICE, PLAY_PACE, VOICE, type BPlusPace, type Core, type Currency } from './game/content';
 import type { HarvestUse } from './game/harvest';
 import { meadowStart } from './game/meadowStart';
 import type { PairingRules } from './game/pairing';
+import type { PairingLadder } from './game/pairingLadder';
 import type { SeedlingPlanting } from './game/seedlings';
 import type { VoiceLines } from './game/voice';
 import { wakeEveryone } from './game/restSwitch';
@@ -15,6 +16,13 @@ import type { Place } from './ui/uiState';
 const MODE = import.meta.env.MODE;
 /** `meadow-dev` is the Meadow start with the dev panel, for feel checks (KC, 2026-12-11). */
 const MEADOW = MODE === 'meadow' || MODE === 'meadow-dev';
+
+/**
+ * The Meadow core this build plays (D239, D240; KC plays a real day on each): the bloom clock in the `meadow-bloom`
+ * builds (D247), else the slow clock (D248). Its numbers feed the pairing and raise rules (content.ts CORES).
+ */
+export const CORE: Core = MODE.startsWith('meadow-bloom') ? 'bloom' : 'slow';
+const CORE_NUMBERS = CORES[CORE];
 
 /** The dev panel shows in dev builds only (a playtest can't skip time). */
 export const DEV_TOOLS = MODE !== 'play' && MODE !== 'meadow';
@@ -38,12 +46,18 @@ export const buildPace = (stored: BPlusPace): BPlusPace => (MEADOW ? { ...stored
 export const freshGame: (now: number) => GameState = MEADOW ? (now) => meadowStart(now, buildPace(PLAY_PACE)) : newGame;
 
 /**
- * The pairing rules: the Meadow start's ladder and spots that open, its three voices and the spotted 4th pairing (the
- * first-friend slice), or the normal game's one spot at one gift's time.
+ * The pairing rules: the core's bee ladder and rests, the Meadow start's bees, its three voices and the spotted 4th
+ * pairing (the first-friend slice), or the normal game's one spot at one gift's time.
  */
 export const NURSERY: PairingRules = MEADOW
-  ? { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing }
+  ? {
+    ladder: CORE_NUMBERS.pairingLadderMs, beeRestMs: CORE_NUMBERS.beeRestMs, bees: MEADOW_START.bees,
+    voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing,
+  }
   : {};
+
+/** How long a friend raised in the row takes to flower, by friends raised so far: the core's ladder. */
+export const RAISE_LADDER: PairingLadder = CORE_NUMBERS.flowerMs;
 
 /**
  * The first-friend slice (Meadow builds only): the gardener's offers and note, raising a friend on the bed (R2) with

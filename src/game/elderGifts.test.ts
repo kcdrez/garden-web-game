@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
+import { CORES, FIRST_FRIEND, MEADOW_START, PLAY_PACE } from './content';
 import { opensStraight, plantedIn, plantInRow } from './cradle';
 import { giftCountedFor, nudgeAfterPairing, nudgedElder, waitingElders } from './elderGifts';
 import { takeElderSeed } from './elderSeeds';
@@ -12,7 +12,7 @@ import type { GameState } from './state';
 import { ok, seq, T0 } from './testing';
 
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
-const RULES: PairingRules = { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices };
+const RULES: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices };
 const start = meadowStart(T0, pace, seq(0.5));
 const HOUR = 3_600_000;
 

@@ -39,7 +39,7 @@ const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN;
 const T0 = Date.UTC(2026, 11, 12, 8, 0); // first open 08:00; asleep 23:00–07:00
 const DAY1_END = T0 + 15 * HOUR;
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
-const rules: PairingRules = { ladder: MEADOW_START.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing };
+const rules: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing };
 const PLANTING = { baseGrowMs: MEADOW_START.childGrowMs, free: true }; // mode.ts SEEDLING_PLANTING (D211)
 const POD = process.env.POD === '1';
 

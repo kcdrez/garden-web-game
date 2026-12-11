@@ -18,7 +18,7 @@ type PairButtonProps = { s: GameState; index: number; now: number; pace: BPlusPa
 export function PairButton({ s, index, now, pace, onPair, onBlocked }: PairButtonProps) {
   if (!offersPair(s, index)) return null;
   const block = pairBlock(s, index, now, NURSERY);
-  const subline = block ?? pairSubline(nextPairingMs(s, pace, NURSERY), SHOWS.gifts);
+  const subline = block ?? pairSubline(nextPairingMs(s, now, pace, NURSERY), SHOWS.gifts);
   return (
     <BlockedButton className="sub wide lead pollinate" data-action="pair" data-mother={index} blocked={block === null ? null : {}} onBlocked={onBlocked}
       onClick={onPair}>

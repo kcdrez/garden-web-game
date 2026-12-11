@@ -898,14 +898,8 @@ export const MEADOW_START = {
     pattern: { kind: PatternId; colour?: { hue: number; saturation: number; brightness: number } };
   }[],
   /**
-   * The child's look shows the moment the seed opens, so this is the whole wait to see it. [PLACEHOLDER: Simon rechecks;
-   * 3 s, 10 s, 30 s, 1 min, 2 min, 5 min, 10 min, then 15 min (D245, KC at 1×: "too long to start"; was 10 s to 15 min,
-   * and before that 20 s, 2 min, 10 min, 1 h, then 4 h, cute-first §5)]
-   */
-  pairingLadderMs: [3 * SECOND, 10 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE],
-  /**
    * A pair's child planted in a bed sprouts in at most this long (a quicker kind keeps its own time; its personality's
-   * bonus applies); then it's raised (FIRST_FRIEND.raise). [PLACEHOLDER: Simon rechecks; 3 s (D245); was 10 s (R2,
+   * bonus applies); then it’s raised (CORES[core].flowerMs). [PLACEHOLDER: Simon rechecks; 3 s (D245); was 10 s (R2,
    * D190), and 2 min to grown before that]
    */
   childGrowMs: 3 * SECOND,
@@ -930,21 +924,54 @@ export const MEADOW_START = {
 };
 
 /**
+ * The Meadow's two cores, for KC's real day on each (D239, D240): one per build (mode.ts). Each has:
+ * - `pairingLadderMs`: each bee's flight, by the flights it has carried (the last step repeats). The child's look shows
+ *   the moment the seed opens, so this is the whole wait to see it;
+ * - `flowerMs`: raising in the cradle row (R2, D190; D225, D227; sprout → flower, the leaves cut, D246): from planting,
+ *   the flower waits for the bloom tap, at these times by how many friends you've raised so far (the last step repeats).
+ *   The sprout is MEADOW_START.childGrowMs under both;
+ * - `beeRestMs`: how long a bee rests after each flight, by the flights it carried before it (the last step repeats:
+ *   `[0]`: never rests). Friends never rest under either core.
+ */
+export const CORES = {
+  /**
+   * The slow clock (D248, Simon's A; D250's opening): each bee's ladder goes on past 15 min. [PLACEHOLDER: Simon
+   * rechecks; flights 3, 5, 10, 15, 30 s, then 1, 2, 5, 10, 15, 30 min, 1, 2, then 4 h; the raise 5, 5, 10, 15, 30 s,
+   * then 1, 3, 3, 5, 10 min (D250)]
+   */
+  slow: {
+    pairingLadderMs: [
+      3 * SECOND, 5 * SECOND, 10 * SECOND, 15 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE,
+      15 * MINUTE, 30 * MINUTE, 1 * HOUR, 2 * HOUR, 4 * HOUR,
+    ],
+    flowerMs: [
+      5 * SECOND, 5 * SECOND, 10 * SECOND, 15 * SECOND, 30 * SECOND,
+      1 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE,
+    ],
+    beeRestMs: [0],
+  },
+  /**
+   * The bloom clock (D247, Simon's Cbee; D250's opening): quick flights and raises, and the wait sits on the hive: each
+   * bee rests after a flight, none for its first five (a free hive start). [PLACEHOLDER: Simon rechecks; flights 3 s,
+   * 5 s, then 10 s; the raise 5, 5, 10, 15, 30 s, then 1 min; rests 0 ×5, then 1, 5, 30 min, 1 h, then 4 h (D250)]
+   */
+  bloom: {
+    pairingLadderMs: [3 * SECOND, 5 * SECOND, 10 * SECOND],
+    flowerMs: [5 * SECOND, 5 * SECOND, 10 * SECOND, 15 * SECOND, 30 * SECOND, 1 * MINUTE],
+    beeRestMs: [0, 0, 0, 0, 0, 1 * MINUTE, 5 * MINUTE, 30 * MINUTE, 1 * HOUR, 4 * HOUR],
+  },
+};
+
+/** A Meadow core (D239): `slow` or `bloom`. */
+export type Core = keyof typeof CORES;
+
+/**
  * The first-friend slice (Meadow builds only; brief 2026-12-11, D189–D209): the gardener's offers, raising a friend
  * (R2), the spots moment (T2), the earned gifts (D243), returns and the huff (H1). All [PLACEHOLDER: numbers and lines; names last] (#96).
  */
 export const FIRST_FRIEND = {
   /** The personalities a seedling's 1-in-5 "any" roll draws from in the Meadow builds (the elders' three, D208). */
   voices: ['spicy', 'eager', 'generous'] as PersonalityId[],
-  /**
-   * Raising in the cradle row (R2, D190; D225, D227; sprout → flower, the leaves cut, D246): from planting, the flower
-   * waits for the bloom tap, at these times by how many friends you've raised so far (the last step repeats). The sprout
-   * is MEADOW_START.childGrowMs. [PLACEHOLDER: Simon rechecks; D245's raise ladder, 30 s, 1, 3, 3, 5, 10 min (was 3, 3,
-   * 3, 3, 5, 10 min); its top is KC's rhythm call]
-   */
-  raise: {
-    flowerMs: [30 * SECOND, 1 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE],
-  },
   /** The pairing (all pairings, the gardener's offers included; PM call 1) whose seed comes out spotted (T2, D207). */
   spotsAtPairing: 4,
   /**

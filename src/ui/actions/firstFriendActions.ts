@@ -1,3 +1,4 @@
+import { gameNow } from '../../clock';
 import { takeElderSeed } from '../../game/elderSeeds';
 import { nextPairingMs } from '../../game/pairing';
 import { closeHuff } from '../../game/returns';
@@ -12,7 +13,8 @@ export function firstFriendActions({ game, pace, apply, mark, patchUi }: ActionC
   return {
     // Acts at once with Undo (D74), like a pairing; the details close back to the field, where the seed waits.
     takeElderSeed: (elder) => {
-      const message = pairingMessage(nameOf(elder), nameOf(elder), nextPairingMs(game, pace, NURSERY)); // `A bee is pollinating Bramble`
+      const ms = nextPairingMs(game, gameNow(), pace, NURSERY);
+      const message = pairingMessage(nameOf(elder), nameOf(elder), ms); // `A bee is pollinating Bramble`
       if (apply((g, t) => takeElderSeed(g, elder, t, pace, Math.random, NURSERY), message, atMother(elder))) patchUi({ selected: null });
     },
     closeHuff: () => mark(closeHuff),

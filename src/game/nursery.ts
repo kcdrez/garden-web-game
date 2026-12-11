@@ -14,10 +14,14 @@ export interface NurserySpot {
   clearing: Clearing | null;
 }
 
-/** A build's nursery: its pairing ladder (none: one gift's paced time) and how its bees arrive (none: one bee). */
+/**
+ * A build's nursery: its pairing ladder (none: one gift's paced time), how its bees arrive (none: one bee) and each
+ * bee's rest after a flight (none: no rest; beeRest.ts).
+ */
 export interface NurseryRules {
   ladder?: PairingLadder;
   bees?: BeeArrivals;
+  beeRestMs?: PairingLadder;
 }
 
 const EMPTY_SPOT: NurserySpot = { clearing: null };

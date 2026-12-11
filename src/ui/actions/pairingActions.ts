@@ -1,3 +1,4 @@
+import { gameNow } from '../../clock';
 import { callBeeBack } from '../../game/callBeeBack';
 import { nextPairingMs, startPairing } from '../../game/pairing';
 import { NURSERY } from '../../mode';
@@ -20,7 +21,7 @@ export function pairingActions(ctx: ActionContext): PairingActions {
   return {
     // Acts at once with Undo (D74), no confirm; the details close back to the field.
     pair: (index, partner) => {
-      const said = pairingMessage(nameOf(index), nameOf(partner), nextPairingMs(game, pace, NURSERY));
+      const said = pairingMessage(nameOf(index), nameOf(partner), nextPairingMs(game, gameNow(), pace, NURSERY));
       const message = pairingsToNextBee(game, NURSERY) === 1 ? withNewBee(said) : said;
       const pair = (g: GameState, t: number) => startPairing(g, index, partner, t, pace, Math.random, NURSERY);
       if (apply(pair, message, atMother(index))) patchUi({ selected: null });
