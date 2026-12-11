@@ -18,7 +18,7 @@ held). The slice is built (5bbfac8) without items 8 and 10. Arthur's spot-check 
 5. **Desire, batch B** (fork for KC): patterns, #98.
 6. **Desire, batch C** (goals first, fork for KC): direction, #97.
 
-**Waiting on KC (decisions):** #98 (after batch B's options), #97 (goals first, then options). Review of D170–D214
+**Waiting on KC (decisions):** #98 and #100 (after batch B's options), #97 (goals first, then options). Review of D170–D215
 at the next real playtest.
 **Waiting on KC's feel from play:** the slice after D211 and batch A; whether breeding looks is the core hook (#92);
 what the larger game is (#95). Alpha #65–#71 parked.
@@ -2711,6 +2711,12 @@ batch (Next session); pots stay instant until #37 is decided.
   flash, no suspense spin, nothing paid near it. If "ready" proves too quiet in KC's play, a gentle toast comes back.
   Rejected: A3-1 keep auto-open (the reveal often happens offscreen); A3-3 a basket of saved presents (a new container
   for a problem we don't have; leans toward hoarding unopened rolls). [proposal](proposals/2026-12-11-pollination-batch-a.md)
+- **D215: UI and layout polish waits for a full UI/UX pass, on phone and desktop, unless an action is blocked (KC
+  decision, 2026-12-11).** KC: "can deprioritize phone layout changes right now. unless theres an issue that an action
+  is blocked, awkward ui is acceptable. will do a full ui ux pass when mechanics feel solid and stable. applies to
+  desktop too tbh". Extends KC's same-day "art is temporary" note. In practice (PM): layout, truncation, spacing and
+  visual polish go to the UI/UX pass; only a blocked or unreachable action is fixed now. UX thinking (e.g. Arthur's
+  pollinate-mode note) can still happen; its UI waits. [Playtest log](playtest-2026-12-10.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3562,3 +3568,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     users will want to do that nearly exclusively". As built (D209), a spotted × plain seed takes one parent's pattern
     50/50, and a later friend flowers in 10 minutes before it can pair. Desire's batch B, options for KC; T2's count is
     set with it (D210 held). Folds in #94.
+99. **US or British spelling for players? (KC, 2026-12-11.)** KC: "some language is british (colour, centre). im
+    american. doesnt bother me really just a footnote. will this matter for actual play? no need to change it right
+    now, not worth the time". PM lean: US English on screen for players (KC and the likely first players are
+    American); docs and code names can stay as they are. Decided with the text pass before alpha; no change now.
+100. **A bee count instead of nursery spots? (KC, 2026-12-11.)** KC: "what if instead of limited to polinating slots
+    in the nursery you have a bee count. its mechanically the same but more thematic?" Desire's batch B, with T2's
+    count (which shares the pairings counter that opens spots). To answer: does each bee climb its own ladder (as each
+    spot does now), how new bees arrive, and where a wrapped seed waits (D214) when bees, not spots, are the limit.
+    D212 holds either way (one bee per plant). PM calls it if it stays mechanically the same; KC picks if the pace or
+    the limit changes. Arthur weighs visible bees in the pollinate-mode note.

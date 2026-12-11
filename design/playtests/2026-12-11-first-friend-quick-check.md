@@ -94,3 +94,10 @@ Today's one bubble covers the POC.
 back is the few-second Undo toast after you start ("Undo instead of confirms"). With rungs up to 15 minutes and the
 no-punishment promise, PM lean: a pollination can be cancelled while the bee is out, nothing lost. Desire sets what
 happens to the spot's rung (batch A), then it goes in Devin's batch.
+
+## KC's further notes (2026-12-11), triaged
+| # | KC's note (short) | Call | Why |
+|---|---|---|---|
+| K18 | A bee count instead of nursery slots ("mechanically the same but more thematic") | **Design now** → Desire, batch B ([#100](../open-questions.md)); Arthur considers bees in his pollinate-mode note | It touches what batch B already reopens: the spot unlock count (shared with T2's pairings count), the per-spot ladder, and where D214's wrapped seeds wait once spots aren't the limit. D212 is unaffected: one bee per plant either way |
+| K19 | British spelling (colour, centre); KC is American | **Punt** to the text pass before players ([#99](../open-questions.md)); no change now | KC: "not worth the time" |
+| K20 | Phone and desktop layout changes wait for a full UI/UX pass, unless an action is blocked | **KC decision, D215**; applied to the backlog | Arthur's polish list stays punted; #201 is not blocking (you can scroll), so it's kept only because it's already in Devin's build; pollinate-mode stays a UX note for the redesign |

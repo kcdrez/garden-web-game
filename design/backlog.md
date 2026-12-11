@@ -21,21 +21,26 @@ count is held at 4 (D210 held).
 1. **Devin: Meadow builds hide the seed shop, coins and water** ([D211](open-questions.md); paused, not removed;
    friends plant free; dev/play unchanged). Small-medium; Devin says if the bed's rocks, builder or land grow it.
 2. **Devin: small fix batch (in build with 1):** **#201** (elders in view at the first choice), an elder's empty
-   More info hidden, the "Sprout" label.
+   More info hidden, the "Sprout" label. None blocks an action, so under [D215](open-questions.md) they'd wait for the
+   UI/UX pass; kept only because they're already in the build. Nothing else of this kind gets added.
 3. **Devin, next: pollination batch A** ([D212–D214](open-questions.md), decided 2026-12-11,
    [proposal](proposals/2026-12-11-pollination-batch-a.md)): **#203**, one pollination at a time, busy plants shown
    with time left (D212); call the bee back, nothing lost (D213); wrapped seeds you tap open, the open replaces the
    first tap, T2's line on open, a quiet "ready to open" note (D214). Small-medium together. Doesn't wait for Arthur.
-4. **Arthur: pollinate-mode UX** (K13), cursory, no mocks: KC's "pick on the Meadow" against alternatives. Uses
-   D212; UI waits for the visual redesign. Later, not blocking: the busy look and the wrapped seed's ready look.
+4. **Arthur: pollinate-mode UX** (K13), cursory, no mocks: KC's "pick on the Meadow" against alternatives, with
+   visible bees (K18, #100). Uses D212; UI waits for the UI/UX pass (D215). The busy and ready looks: Devin's plain
+   placeholders until that pass.
 5. **Desire, batch B (fork for KC): patterns.** How patterns pass on (hybrids lose spots, K11; "can't get more
-   spots", K15), how more patterns arrive (K8), and T2's count with it. Folds in [#94](open-questions.md).
+   spots", K15), how more patterns arrive (K8), and T2's count with it; **a bee count instead of nursery spots** (K18,
+   [#100](open-questions.md)). Folds in [#94](open-questions.md).
 6. **Desire, batch C (goals first, fork for KC): direction** ([#97](open-questions.md)): idle-like or active
    (K16), rewarding personality-lovers and min-maxers (K17), the future of coins and water (K6), the Leaves step (K5),
    and the voice and gardener dialogue design (K1, K3, K4). Goals, targets and non-goals to KC first; options only
    after he confirms them.
 7. **Phone preview** only when KC tests on his phone.
-- Punted (PM, KC can override): corn readability (art is temporary until the full pass; back if KC can't tell it's
+- **Standing rule (KC, D215, 2026-12-11):** phone and desktop UI/layout polish waits for the full UI/UX pass unless an
+  action is blocked.
+- Punted (PM, KC can override): US vs British spelling (#99, the text pass); corn readability (art is temporary until the full pass; back if KC can't tell it's
   corn), Arthur's polish 4–5, #202 with the #196 sweep, N1 Chat (cut first); K9 the Meadow's size (Stretch, the UI redo); K10 "plant it now?" (Next session).
 
 **Checked 2026-12-11 (PM, at 363e558; history, superseded above).** Since de6788d: KC's round-3 answers (b110287), D199–D203
@@ -250,6 +255,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Full UI/UX pass, phone and desktop** (KC, [D215](open-questions.md)): "when mechanics feel solid and stable". Holds Arthur's polish list (spot-check 2026-12-11: corn readability, card padding, desktop captions), #202 and the #196 sweep's layout parts, the Meadow's size (K9) and the pollinate-mode UI.
 - **Meadow / garden visual redesign** (KC K9, 2026-12-11): the Meadow is where the fun is but is drawn smaller than the garden; "once design has become more stable". Pollinate-mode UI (K13) waits for it.
 - **Brainstorm, not a decision: G3, "a colour that remembers"** (KC, 2026-12-11: "I like G3 as later. Players can
   nudge the percents through various items or actions. Table it for now."; [D206](open-questions.md)). A visible
