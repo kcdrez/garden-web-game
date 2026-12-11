@@ -33,6 +33,10 @@ below replaces the previous one; its items 1 and the "next small build" are buil
       - **Next-ready line (D249)** in the row's summary under both: the next event (a bee home, a pod ready, a bloom
         due) as a countdown under 10 min, a clock time beyond.
       Unit tests for both cores (ladders, bee rest, the next-event pick); e2e green.
+      **Fold in D250 (the opening ladder) now:** flower `30 s, 1 min, …` → **5 s, 5 s, 10 s, 15 s, 30 s**, then slow
+      1, 3, 3, 5, 10 min / bloom 1 min; slow bee ladder → **3 s, 5 s, 10 s, 15 s, 30 s**, 1, 2, 5, 10, 15, 30 min, 1,
+      2, 4 h; bloom flights **3 s, 5 s, then 10 s**, bee rest **0 ×5, then 1 min, 5 min, 30 min, 1 h, 4 h**. Sprout
+      stays 3 s. Simon rechecks the first 10 minutes.
    b. **A second build mode: `meadow-bloom`** (no dev tools, port 4177, tab title "Garden · Bloom") and
       `meadow-bloom-dev` (dev tools, port 4178), with **their own save and clock keys** (e.g. `garden.save.bloom`,
       `garden.clock.bloom`) so the two cores never share a save. `meadow` / `meadow-dev` become the slow core. npm

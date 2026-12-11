@@ -247,7 +247,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D249 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D250 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3301,6 +3301,22 @@ batch (Next session); pots stay instant until #37 is decided.
   line names the next event and its time: a countdown under 10 min ("next bee home in 4:10"), a clock time beyond
   ("next bee home at 14:20") `[PLACEHOLDER: words]`. So a visit is never wasted guessing (Simon: 36–40% of visits had
   nothing to do). Not a push notification (later, with web push). [Simon](sim/2026-12-11-slow-vs-bloom-clock.md).
+- **D250: an opening ladder: the first minutes are tiny timers, each opening the next thing (PM decision, KC can
+  override, 2026-12-11; amends D245, D247, D248).** KC: "the first few minutes should be lots of active play, very
+  little waiting ... a tutorial explanation can work for new players, but veteran players on a new save not so much.
+  like ogames first several minutes". **Option a now** (short timers under both cores); **b later** (fill waits with
+  real actions: that needs the actions with friends outside breeding, D193, batch C); tutorial text is no answer, since
+  veterans skip it. Numbers `[PLACEHOLDER: Simon rechecks]`:
+  - **flower (from planting), both cores:** 5 s, 5 s, 10 s, 15 s, 30 s, then the core's own (slow: 1, 3, 3, 5, 10 min;
+    bloom: 1 min);
+  - **sprout:** 3 s (unchanged; the voice and naming cover it);
+  - **each bee's flights, slow core:** 3 s, 5 s, 10 s, 15 s, 30 s, then 1, 2, 5, 10, 15, 30 min, 1, 2, 4 h;
+  - **bloom core:** flights 3 s, 5 s, then 10 s; each bee's rest after a flight 0, 0, 0, 0, 0, then 1 min, 5 min,
+    30 min, 1 h, 4 h (five free flights instead of three).
+  **What a veteran sees, minutes 1–5:** pick → seed 3 s → plant, sprout 3 s, name → flower 5 s → pair (5 s) → pick,
+  sprout, flower 5 s → second friend blooms, a second bee arrives (D229) → pairings at 3–15 s, the first earned gift,
+  spots around minute 2. The longest wait in minutes 1–5 is about 30 s; the first 1-minute wait comes after minute 5.
+  Rejected for now: b alone (no real actions to fill waits yet); a tutorial (veterans skip it).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
