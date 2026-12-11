@@ -2,9 +2,26 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main a4b61fa)
+## ▶ Pick up here (2026-12-10, PM, main 7675616)
 
-The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at a4b61fa):** the order at 5e42de7 below
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 7675616):** the order below at a4b61fa is
+partly done: Desire's goals and activities are in (ce23654), and KC picked first-week shape A (D179) and endgame E1
+with a visible lineage (D180). KC's POC notes are triaged in D181.
+
+**What's first next (PM calls, KC can override; replaces the list below):**
+1. **In progress, Devin:** shorter POC waits (pairing ladder 10 s, 30 s, 1 m, 2 m, 5 m, 10 m, then 15 m repeating; the
+   child's look shows quickly). Then KC keeps playing the POC.
+2. **In progress, Desire: #92 round 2:** breeding depth (colour, texture, dials, named hybrids), the reveal pacing, a
+   spend currency, the "how rude, you left us" greeting checked against no-neglect. Breeding depth is a candidate core
+   hook (KC hooked 3 minutes in); it widens the brief's scope.
+3. **KC decides round 2**, including whether breeding depth is the core hook. Then the PM cuts the first #92 slice on
+   the POC (shape A's opening, the lineage line) and Devin builds it.
+
+**Waiting on KC:** round 2; review of D170–D181 at the next playtest.
+
+### Pick-up notes at a4b61fa (history; partly superseded by the note above)
+
+**Correction (PM, 2026-12-10, at a4b61fa):** the order at 5e42de7 below
 (Desire's core-loop proposal → KC decides #91 → B-1) is paused by #92 (D178), not next.
 
 **KC's new vision is #92, a plant-friend game:** a master gardener offers three seeds, yours sprouts in minutes, gets a
@@ -2148,6 +2165,49 @@ batch (Next session); pots stay instant until #37 is decided.
   Rejected: building #91 or B-1 now (both rebuild the crop-to-coin path #92 may replace: "speeding up
   disappointment"); designing #92's activities after the POC test only (the two answer different questions and can
   run side by side); pulling terrain or weather into #92's first pass (scope).
+- **D179: the first week is shape A, one friend at a time (KC decision, 2026-12-10; part of #92).** KC: "first week
+  you have one, maybe two friends. agree with A". You raise one friend from the master gardener's seed, then the
+  second (one of the two starters you didn't pick); each joins the Meadow in turn. "Maybe two" leaves room for the
+  second friend arriving while the first is still growing; Desire sets the exact timing. Not picked: shape B (the
+  gardener's Meadow from minute 1) and shape C (bold: the plant leads). Neither was rejected outright; KC named only
+  A. [Proposal](proposals/2026-12-10-plant-friends.md) §2.3
+- **D180: the endgame is E1, family and mentoring, with a visible lineage (KC decision, 2026-12-10; part of #92).**
+  KC: "end game: e1 is fun. i also like the thought of being able to see the lineage \"Pip's g-g-grandchild\"".
+  Graduates raise the next generation (pairing, mentoring, wishes, the family book), and KC adds that a friend's
+  ancestry shows by name, e.g. "Pip's g-g-grandchild". How it shows (a line on the friend, the family book, both) is
+  Desire's and Arthur's to propose. Not picked: E2 (the Meadow as a living place) and E3 (bold: pass it on). Neither
+  was rejected; E2's group verbs and E3 (needs neighbours, Stretch) stay available as later layers.
+  [Proposal](proposals/2026-12-10-plant-friends.md) §2.4
+- **D181: triage of KC's Meadow start POC notes and the rest of the #92 response (PM call, KC can override,
+  2026-12-10, at 7675616).** KC's words: [playtest](playtest-2026-12-10.md), "Meadow start POC + #92 response".
+  1. **Now, in progress (Devin): shorter POC waits.** KC: "waiting a whole hour for this thing im interest in makes it
+     unfun from the start", and "Planting a hybrid feels too long ... I'm eager to see what I got". The pairing ladder
+     becomes 10 s, 30 s, 1 m, 2 m, 5 m, 10 m, then 15 m repeating, and the child's look shows quickly. These are
+     playtest numbers, not the game's: the real ladder is set in #92's slice. Rejected: waiting for round 2 (KC can't
+     test the hook at the current pace, and it's a cheap number change).
+  2. **In design, round 2 (Desire): breeding depth.** Colour, texture ("a blue pumpkin with spots") and dials, mostly
+     generative with some named, prescriptive hybrids ("you got a dog-pumpkin"), how deep lines go (KC: "5,6,7 levels
+     deep"). **Candidate core hook:** KC was "already thinking 'oo I want to make a blue pumpkin!'" three minutes in.
+     This changes the brief's scope: colour-breeding depth was out of scope as a later layer; it's now in round 2's
+     design. Whether it becomes the core hook (beside or ahead of the activities) is core direction, so KC decides
+     after round 2. Build punted until then. Size warning: 5 dials × 20 options that all show visually is a big art
+     and rendering job; the first slice should prove the reveal with two or three dials. Our own creatures only: the
+     named hybrids can't borrow Steven Universe's watermelon creatures (brief, "our own, not borrowed").
+  3. **In design, round 2 (Desire): the reveal pacing.** How fast "see what you got" lands, as the main loop if
+     breeding is the hook. Item 1 is the stopgap for the POC.
+  4. **In design, round 2 (Desire): a spend currency** ("some currency like water to spend on them"). Was out of
+     scope in the brief; now in round 2 at KC's request. Build punted. Guard: spending is a gift, never upkeep, and
+     never a meter that drains while away.
+  5. **In design, round 2 (Desire), then KC: the "how rude, you left us!" greeting.** Checked against the no-neglect
+     non-goal (D178 item 4a). PM lean: fine as playful words that warm up within the visit, with no effect on what the
+     friend does, gives or grows; not fine if being away changes anything mechanical or the sulk lasts. Since it
+     touches the no-punishment promise, KC confirms the final form in round 2.
+  6. **Stretch: showing off to neighbours** ("Could give a reason to visit/show off to neighbors"). Neighbours stay
+     Stretch until KC says otherwise; textures are a good reason when they come.
+  7. **Next (the #92 slice): the lineage line** (D180). Punted from the POC: the POC is a test bed, and the family book
+     and wording are Desire's and Arthur's. Comes back in the first #92 slice the PM cuts.
+  Rejected: building any breeding depth in the POC now (round 2 is still choosing the dials, and it may change; "speeding
+  up disappointment").
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2921,3 +2981,6 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     POC keeps running as KC's test of the feel. Core direction, so KC decides.
     - **2026-12-10, PM:** [brief](briefs/2026-12-10-plant-friends.md) written. What it pauses and what carries over:
       D178 (PM call, KC can override). Desire's goals and activities next.
+    - **2026-12-10, KC on Desire's proposal (ce23654):** first week shape A (D179); endgame E1 with a visible lineage
+      (D180). Still open: round 2 (breeding depth, reveal pacing, a spend currency, the "how rude" greeting; triage
+      D181), then KC on whether breeding depth is the core hook, then the PM cuts the slice.

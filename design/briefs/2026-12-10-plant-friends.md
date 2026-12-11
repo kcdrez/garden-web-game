@@ -35,5 +35,8 @@ and the current crop-to-coin path reads as a chore. Before anything is rebuilt, 
   numbers or monetization pass until KC has felt the verbs.
 - **Out of scope now:** terrain types, weather, neighbours, colour-breeding depth, a currency design. Named as later
   layers only.
+  - **Scope change (PM, 2026-12-10, D181):** KC raised breeding depth (colour, texture, dials, named hybrids) and a
+    spend currency after playing the POC, so both are in round 2's design. Breeding depth is a candidate core hook;
+    whether it becomes one is KC's call after round 2. Terrain, weather and neighbours stay out.
 - **Our own, not borrowed:** the starter pick and breeding are genre conventions and fine; no Pokémon or Tamagotchi
   names, creatures, looks, menus or catchphrases. The master gardener isn't a professor in a lab.

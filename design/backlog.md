@@ -11,16 +11,23 @@ plant-friend game ([brief](briefs/2026-12-10-plant-friends.md)). **#92 pauses #9
 ([D178](open-questions.md); PM call, KC can override).** Correction (PM, 2026-12-10): the order at 5e42de7 ("Desire's
 core-loop proposal, then KC decides #91, then B-1") is paused, not next.
 
+**Checked 2026-12-10 (PM, main 7675616):** Desire's #92 proposal (ce23654) is in; KC picked first-week shape A
+([D179](open-questions.md)) and endgame E1 with a visible lineage ([D180](open-questions.md)). KC's POC notes are
+triaged in [D181](open-questions.md). Correction: the order below at a4b61fa ("Desire: #92 goals and activities",
+"KC decides #92") is done for round 1; round 2 replaces it.
+
 **Order (PM calls, KC can override):**
-1. **KC plays the Meadow start POC** (`npm run meadow`, port 4175) at real pace for 2–3 days, no dev tools. The
-   question: does pairing and meeting who arrived bring KC back on day 2 and 3? PM triages each note (now vs punt).
-   Devin fixes only real bugs KC hits in it.
-2. **Desire: #92 goals and activities, goals first** ([brief](briefs/2026-12-10-plant-friends.md)): what a player
-   does with a friend at each stage (the seed pick and sprout, the second kind, the Meadow, the endgame), what makes
-   two kinds feel different, how many friends a player should have, and how away time stays kind (no neglect).
-   2–4 options with one bold. Arthur joins on feel where Desire asks.
-3. **KC decides #92** (core direction). Then the PM cuts the thinnest playable slice on top of the POC, and Devin
-   builds it. **Nothing else is queued for Devin until 1 and 2 are in.**
+1. **In progress, Devin: shorter Meadow POC waits** (KC: "waiting a whole hour ... makes it unfun"). Pairing ladder
+   10 s, 30 s, 1 m, 2 m, 5 m, 10 m, then 15 m repeating; the child's look shows quickly. Playtest numbers only.
+   [D181](open-questions.md) item 1. Then KC keeps playing the POC (`npm run meadow`, port 4175); PM triages notes.
+2. **In progress, Desire: #92 round 2** ([proposal](proposals/2026-12-10-plant-friends.md)): breeding depth (colour,
+   texture, dials, generative with some named hybrids), the reveal pacing, a spend currency, and the "how rude, you
+   left us" greeting checked against no-neglect. **Breeding depth is a candidate core hook** (KC hooked 3 minutes in),
+   and it widens the [brief](briefs/2026-12-10-plant-friends.md)'s scope (was "later layer"). Size warning: many
+   visible dials is a big art job; a first slice proves the reveal with 2–3. D181 items 2–5.
+3. **KC decides round 2** (core direction: is breeding depth the hook? the greeting touches no-punishment). Then the
+   PM cuts the first #92 slice on the POC: shape A's opening and the lineage line (D180, D181 item 7). Devin builds.
+   **Nothing else is queued for Devin.**
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,
 the fast-then-slower ladder and offset tracks (#91), the water rule, names, bounces.
@@ -34,13 +41,17 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - Bug #88 (the pot corner's hover tip): herbs.
 
 **Waiting on KC:**
-- **[#92](open-questions.md)** once Desire's goals and activities are in.
-- **Review at the next playtest:** D174–D178 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
+- **[#92](open-questions.md) round 2** once Desire's in (breeding depth as the hook, the greeting's final form).
+- **Review at the next playtest:** D174–D181 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn").
 - Grown stage, colour and endless garden (history notes in [open-questions.md](open-questions.md)); the D88 looks on
   main (#174, #181, #185).
 
 ## Next session
+- **The lineage line, "Pip's g-g-grandchild"** (KC, [D180](open-questions.md); PM call, D181 item 7). Punted from
+  the POC: the family book and the wording are Desire's and Arthur's. Comes back in the first #92 slice. Game
+  designer and artist, then developer.
+
 **Note (PM, 2026-12-10, D178):** items below about herbs, the Hive, honey, the Almanac, D29 slice 2 or the Well's water are paused by [#92](open-questions.md); they come back only if #92's design keeps that system.
 - **Plot location means nothing** (KC; no change, [D175](open-questions.md) item 7). Nothing uses adjacency while
   herbs are hidden. Comes back with herbs or any neighbour effect; then the plot picker nudges. Game designer, artist.
@@ -92,6 +103,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Showing off bred friends to neighbours** (KC, 2026-12-10: textures "could give a reason to visit/show off to
+  neighbors"). Neighbours stay Stretch until KC says otherwise. [D181](open-questions.md) item 6.
 - **Bird animation for going to seed** (KC, [D162](open-questions.md): "eventually id like a bird animation like the bee polinating. can wait on it though"). Birds visit the seed head and leave the new seed, like the bee's route (#186). Artist, then developer.
 - **A `researcher` agent (KC, 2026-12-10: "add it to the todo list, don't build it").** One agent, two jobs, folding in the alpha brief's `player-insights` idea ([#71](open-questions.md)):
   - **Outside: prior art.** On request, or as an optional step before the game designer proposes a new system. Searches the web (the game designer has no web tools, so its "Resembles / Different" notes are from memory) and writes a short note in `design/research/`: who already does this and how, what players say about it, what to borrow or avoid, and whether we're too close to an existing game. First candidates: the research tree, terrain zones (endgame idea #1).
@@ -119,6 +132,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - A text-size setting (KC #150: "my parents … bad eyes"): after the inline-icon floor; not a substitute for it. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
+- **Building breeding depth into the Meadow POC now** (KC's playtest ideas): round 2 is still choosing the dials and
+  whether it's the hook. See [D181](open-questions.md). PM, KC can override.
 - **B item 4/6, the repeated harvest choice** (paused by D169 for #88): story B removes the notes route it fixed. Comes back if B's design leaves a repeated harvest choice. See [D177](open-questions.md) item 4. PM, KC can override.
 - **#82 and the upgrade homes as their own pass** (D175 item 3): folded into #91 (the Well is the water loop's depth) and B's pass (the Bees knobs). See [D177](open-questions.md) item 2. PM, KC can override.
 - Gift odds on a seedling's popup or packet (playtest phase 3, D155): a seedling gives no gifts until it's kept, and then its More info shows them. Revisit if keeping seedlings becomes common (D29 slice 2).
@@ -179,7 +194,9 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
-- ~~#92 brief: life with your plant friends~~ ([brief](briefs/2026-12-10-plant-friends.md)); in design
+- ~~KC's #92 picks and Meadow POC notes recorded~~ (7675616); decided D179, D180, triaged D181
+- ~~#92 plant-friends proposal, round 1~~ (ce23654); KC picked shape A and E1 (D179, D180); round 2 in Now
+- ~~#92 brief: life with your plant friends~~ (cb70682; [brief](briefs/2026-12-10-plant-friends.md)); in design
 - ~~Meadow start proof of concept (4 rooted friends, pairing ladder 20s/2m/10m/1h/4h, port 4175)~~ (70f3293)
 - ~~Cute-first proposal, Desire's take on the hook~~ (fa55c3c); KC picked the Meadow start POC (bce01c0)
 - ~~#88 story progression~~: proposal (c234798); KC chose story B, decided D176
