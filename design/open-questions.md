@@ -12,11 +12,12 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 1. **Devin:** two-copy model, part 1 (D221–D223), then part 2 (the text the player sees: "shows / carries", the
    picker's pod line, the pod's open card with a pick).
 2. **Simon (+ Desire):** the timing and flow pass, now running; includes D222's two-pairings cost.
-3. **Desire + Arthur:** the one-place sketch (D219), then a brief.
+3. **One place:** decided (D225, the cradle row, leaves on their own, no tab bar); [brief](briefs/2026-12-11-one-place.md)
+   written; Devin builds it after the two-copy parts.
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D223 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D225 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -2883,6 +2884,33 @@ batch (Next session); pots stay instant until #37 is decided.
   5. **Words:** Desire's drafts, placeholders (names last).
   Build split as Desire's: part 1 the model (unit tests), part 2 the text the player sees, part 3 the art with the
   UI/UX pass. [proposal](proposals/2026-12-11-two-copy-patterns.md).
+- **D224: two-copy model details for the build (PM decision, KC can override, 2026-12-11; Devin's part 1).**
+  1. **A carrier counts as the family having that pattern.** Any non-plain copy, shown or hidden, means the family has
+     it, so a carrier also stops further stowaways (D216's "can't be missed" rule). A carrier only exists because a
+     spotted friend was kept, so the spots moment was not missed, and the carrier's "carries spots" line shows it.
+  2. **Until the pod card exists (part 2), the stand-in pick is the seed wearing the newest pattern.** Temporary; the
+     player's own pick (D221) replaces it in part 2.
+- **D225: one place is A, the cradle row, with the leaves coming on their own, and no tab bar (PM decision, KC can
+  override, 2026-12-11; settles D219's how).** Desire's recommendation with Arthur's layout note:
+  1. **The cradle row:** the nursery and the bed become one row at the top of the Meadow. A pod waits wrapped in it;
+     the seed you pick is planted in that place in the row (the pick is the planting, no "plant it now?"); sprout,
+     name, leaves, bloom tap, then they step into the Meadow. A stowaway takes the next place. No fixed size (bees are
+     the limit). The Meadow shows bloomed friends only. Arrival order, never sorted; a summary line on top ("2 ready ·
+     1 to name") answers the return glance. The Garden's plots are gone from the Meadow builds.
+  2. **A bee in flight shows as a dashed ghost cell at the row's end** that becomes its pod when it lands (Arthur's
+     ask; not a slot).
+  3. **L1, the leaves come on their own** (same times; the stage stays to see, the tap goes). **This amends D190**
+     (R2: each step waits for a tap) for the leaves only, on KC's own note (K5: "Leaves action feels pointless"). The
+     bloom keeps its tap (a moment, and it ends the raise). L3 (a leaves choice) stays in batch C (#97).
+  4. **No tab bar** in the Meadow builds until a second place earns one (#103, neighbours).
+  5. **The look waits (D215):** a uniform row reads as a production queue (Arthur, Desire); the UI/UX pass must make
+     it cradles, not slots. **Simon's timing pass reports how long the row gets mid game** (past ~10 cells it stops
+     working as a glance); if it's long, that comes back to Paige. If B (planted among the family) returns with a
+     drawn Meadow in the UI pass, decide then whether the summary strip stays.
+  Rejected: B, planted where they'll live (scatters "what's ready" across a scrolling Meadow; needs a drawn field,
+  D215; kept alive for the UI pass); C, the bed comes along (a second fixed limit beside bees and an empty "plant it
+  now?" tap). Old saves: friends on beds move into the row keeping their times; a due Leaves tap counts as done.
+  [proposal](proposals/2026-12-11-one-place.md) · [brief](briefs/2026-12-11-one-place.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

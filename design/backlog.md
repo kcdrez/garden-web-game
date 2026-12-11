@@ -12,11 +12,13 @@ picked; Simon's timing pass (item 3) is running.
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
 1. **Devin: two-copy model, part 1** ([D221–D223](open-questions.md); [proposal](proposals/2026-12-11-two-copy-patterns.md)):
    two copies per friend, D1 dominance, newer shows, the square, the all-alike step (last pattern stops), the
-   stowaway as two spots copies, old saves converted; unit tests. In build.
+   stowaway as two spots copies, old saves converted; unit tests. In build. A carrier counts as the family having
+   the pattern; stand-in pick: the newest pattern (D224).
 2. **Devin: part 2, the text the player sees:** "shows / carries" on a friend's card, the picker's pod line, the pod's
    open card with a tap to pick, the drift-off line. Then KC plays it.
 3. **Simon (+ Desire): timing and flow pass**, running; with D222's two-pairings cost to the next spotted colour.
-4. **One place** (D219): Desire + Arthur sketch, brief, build.
+4. **Devin: one place** ([D225](open-questions.md), [brief](briefs/2026-12-11-one-place.md)): the cradle row, the
+   leaves on their own, no tab bar; after parts 1–2 (it touches the same nursery and pod card). Small to medium.
 5. **New plant kinds as breeding stock** (D217 amendment): Desire scopes unlock routes after the timing pass; KC picks.
 6. **Desire, later round:** batch C (#97 with K21), #101, #102, #103.
 - **Later, with the UI/UX pass (D215):** the drawn 2×2 grid, carrier marks on bodies, the pod (or ear) art, pollinate
