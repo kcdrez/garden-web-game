@@ -2,7 +2,28 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 7565ebd)
+## ▶ Pick up here (2026-12-11, PM, at 04c543d)
+
+**Correction (PM, 2026-12-11, at 04c543d):** since 7565ebd, built: **#204 + B2-1's words (e6420ef)** and **the
+stowaway, D216 (04c543d)**; designed: **Desire's two-copy patterns (fd65f77)**, KC's picks pending (C, the pod, vs B,
+true odds; D1 vs D2, which copy shows). **Devin is building B4-1, bees, now.** KC amended D217: new plant kinds come
+back high on the list as breeding stock. Items 1–3 of the note below are done or in build.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin:** finish B4-1, bees (D220).
+2. **KC picks** from [two-copy patterns](proposals/2026-12-11-two-copy-patterns.md): C vs B; D1 vs D2. Then Devin
+   builds it in two parts (the model, then what shows).
+3. **Desire + Simon:** the timing and flow pass, starting once bees are built.
+4. **Desire + Arthur:** the one-place sketch (D219), then a brief.
+5. **Desire:** scope new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing
+   pass; KC picks the routes.
+6. **Desire, later round:** batch C (#97), #101, #102, #103.
+
+**Waiting on KC (decisions):** the two-copy picks (C/B, D1/D2); later the unlock routes, #97, #101, #102. Review of
+D170–D220 at the next real playtest.
+**Waiting on KC's feel from play:** real timers. Alpha #65–#71 parked.
+
+### Pick-up notes at 7565ebd (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 7565ebd):** Desire revised batch B (a2fb07c) and KC answered it and the direction
 check: **breeding is the game (D217)**, T2-a (D216), B1-3 explored with no B1-2 stepping stone (D218), one place
@@ -2769,7 +2790,15 @@ batch (Next session); pots stay instant until #37 is decided.
   shop, honey and research, as built, are not coming back in their old form; anything that returns comes as a new
   design serving breeding (a successor), through the brief flow. **PM reading (KC can override):** the `dev` and
   `play` builds stay as they are (no deleting code until a successor needs the room); new work targets the Meadow
-  builds only; the old systems' open items are parked, not deleted (backlog). #104 follows (D219). [KC's words](playtest-2026-12-10.md), "Answers to batch B (revised)".
+  builds only; the old systems' open items are parked, not deleted (backlog). #104 follows (D219).
+  - **Amendment (KC decision, 2026-12-11):** "minor amendement or consideration, crops/seeds should be on the high list
+    to come back as it pairs with hybrids, right? should unlock new crops through various ways that opens new paths of
+    breeding." **New plant kinds return high on the list, as breeding stock, not as the old harvest loop:** each kind
+    is unlocked through one of several routes and opens new breeding paths. Ties: #94 (hybrids pollinating, the
+    second kind and the cross-kind rule), #93 and D199 item 3 (pumpkins saved for an exciting unlock), D201 (blue corn),
+    D199 (K4: three kinds was set aside for one kind first), and B2-3 (dusted bees bringing what the family lacks) as a
+    possible unlock route. **Next:** Desire scopes the unlock routes and the second-kind rules (#94) after the timing
+    pass; the routes and the cross-kind rule are KC's pick (they shape progression); the order on the list is a PM call. [KC's words](playtest-2026-12-10.md), "Answers to batch B (revised)".
 - **D218: B1, pattern passing: go to a genetics-101 model, skip B1-2 as a stepping stone (PM decision on KC's
   direction, KC can override, 2026-12-11).** KC: "b1-2 is meh ... id like to explore pundent square b1-3 though. good
   for kids to learn about it, fun for adults who know genetics 101 ... i dont want to create throw away code ...

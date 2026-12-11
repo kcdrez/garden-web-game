@@ -5,7 +5,27 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 7565ebd): pick up here.** Since 0a604ee: Desire's batch B revision (a2fb07c), the
+**Checked 2026-12-11 (PM, at 04c543d): pick up here.** Since 7565ebd: #204 + B2-1's words (e6420ef), Desire's
+[two-copy patterns](proposals/2026-12-11-two-copy-patterns.md) (fd65f77, KC picks pending) and the stowaway (04c543d)
+are in; Devin is building bees. KC amended D217 (new plant kinds as breeding stock, high priority).
+**Correction:** Order items 1–2 below are built; item 3 is in build; Desire's B1-3 scope is done.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
+1. **Devin: B4-1, bees** (D220), in build.
+2. **KC picks two-copy patterns** (C the pod vs B true odds; D1 vs D2), then **Devin builds it** in two parts: the
+   two-copy model, then what shows (carrier mark, picker outcome; the grid art waits for D215).
+3. **Desire + Simon: timing and flow pass**, starting when bees are built.
+4. **One place** (D219): Desire + Arthur sketch, brief, build.
+5. **New plant kinds as breeding stock** ([D217 amendment](open-questions.md); #94, #93, D199, D201; B2-3 as a
+   possible route): Desire scopes the unlock routes and the second-kind rules after the timing pass; **KC picks the
+   routes** (they shape progression). High on the list, after the timing pass (numbers first, then a second kind).
+6. **Desire, later round:** batch C (#97 with K21), #101, #102 (pressing: stowaways and pods add friends), #103.
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+- **Old systems (D217):** set aside as they were; crops return only as breeding stock (item 5), not the harvest loop.
+- Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9;
+  K10 (into one place).
+
+**Checked 2026-12-11 (PM, at 7565ebd; history, superseded above).** Since 0a604ee: Desire's batch B revision (a2fb07c), the
 round-2 notes (6a8409d) and Devin's #204 check (7565ebd) are in. KC answered batch B and the direction check
 ([verbatim](playtest-2026-12-10.md), "Answers to batch B (revised)"): **breeding is the game, harvests set aside as
 they were (D217)**; T2-a (D216); B1-3 explored, no B1-2 stepping stone (D218); one place (D219); PM calls D220.
@@ -437,6 +457,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~#204 + B2-1's words~~ (e6420ef) · ~~two-copy patterns proposal (Desire)~~ (fd65f77; KC picks in Now) · ~~the stowaway, D216~~ (04c543d)
 - ~~Batch B revised (Desire)~~ (a2fb07c); KC's picks D216–D220 · ~~#204 cause found~~ (7565ebd)
 - ~~Pollination batch A: one at a time, call the bee back, wrapped seeds (D212–D214; fixes #203)~~ (95f36ce) · ~~Meadow builds hide shop, coins and water (D211); #201; elder More info; Sprout label~~ (0429a45) · ~~Arthur's pollinate-mode note~~ (88c4a32; pick pending) · ~~Desire's batch B~~ (0a604ee; revision in Now)
 - ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11) · ~~Desire's pollination batch A~~ (2026-12-11; D212–D214)
