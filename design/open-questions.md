@@ -2,9 +2,28 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 7675616)
+## ▶ Pick up here (2026-12-10, PM, main 7ee5ae2)
 
-The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 7675616):** the order below at a4b61fa is
+The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 7ee5ae2):** the order at 7675616 below
+is done: the shorter waits are built (85d10b7, 259ca95; red/yellow/blue start bd42eed), round 2 is in (c2f752d,
+Arthur's read 1179c51), and KC set the direction (D182). Pace and nursery spots: D183.
+
+**Built:** the Meadow POC with the 10 s → 15 m ladder, a child grown in ≤ 2 min, the red/yellow/blue start.
+
+**What's first next (PM calls, KC can override):**
+1. **Arthur (small): the Looks slice's art spec**: 16 hue names, 6 pattern masks, the 3:1 lightness rule, the
+   nursery spot looks ([brief](briefs/2026-12-10-looks-slice.md)).
+2. **Devin builds the Looks slice**: a kept child parents at once, everyone awake, 2→3→4 nursery spots on their own
+   ladders, colour names, patterns and how they pass on, the look on the seed, the lineage line if cheap.
+3. **Arthur spot-checks; KC plays it** (`npm run meadow`); the PM triages.
+
+**Waiting on KC's feel from play:** whether breeding looks is the core hook; whether 15 m still feels too long with
+more spots. **Waiting on KC (decisions):** #92's open round-2 picks (the huff, the currency, the first pollination);
+review of D170–D183 at the next playtest.
+
+### Pick-up notes at 7675616 (history; superseded by the note above)
+
+**Correction (PM, 2026-12-10, at 7675616):** the order below at a4b61fa is
 partly done: Desire's goals and activities are in (ce23654), and KC picked first-week shape A (D179) and endgame E1
 with a visible lineage (D180). KC's POC notes are triaged in D181.
 
@@ -2207,7 +2226,67 @@ batch (Next session); pots stay instant until #37 is decided.
   7. **Next (the #92 slice): the lineage line** (D180). Punted from the POC: the POC is a test bed, and the family book
      and wording are Desire's and Arthur's. Comes back in the first #92 slice the PM cuts.
   Rejected: building any breeding depth in the POC now (round 2 is still choosing the dials, and it may change; "speeding
-  up disappointment").
+  up disappointment"). *(Correction, PM 2026-12-10 at 7ee5ae2: round 2 is in (c2f752d, 1179c51) and KC's direction is
+  D182; the Looks slice now builds a first part of breeding depth on the POC.)*
+- **D182: the Looks slice goes ahead, generative first (KC decision, 2026-12-10, at 7ee5ae2; part of #92; item 4 is
+  a PM call, KC can override).** KC, after the red/yellow/blue start: "i think theres something here ... if there were
+  also textures that can be influence that would be super fun. i really want to lean towards generative configurations
+  like the color is right now, not unique sprits". [Proposal](proposals/2026-12-10-plant-friends.md) R2.1–R2.6 ·
+  [art read](ui/2026-12-10-looks-dials.md) · [brief](briefs/2026-12-10-looks-slice.md)
+  1. **KC decision: build the Looks slice on the Meadow POC** (Desire's R2.6 slice 1), cut to one build by the PM.
+     Whether breeding looks is *the* core hook stays open in #92 until KC has played it.
+  2. **KC decision: patterns (KC's "textures") are a dial the player can influence**, generated from rules and masks,
+     not hand-made per friend.
+  3. **KC decision: unique-sprite folk forms move to later (not rejected).** This overrides Desire's "two folk forms"
+     in the slice (R2.6 item 5) and Arthur's "affordable for the POC". The generative space is the main joy (Desire's
+     own pushback 2); folk forms may come back as a rare layer once the generative dials are felt.
+  4. **PM call, KC can override: colour keeps today's paint-mix blend, not L1's "take after one parent, matching
+     parents step one neighbour".** Why: KC likes colour "like the color is right now", and the red/yellow/blue start
+     was built for exactly this (KC planned a blue pumpkin by mixing). Mixing paint is a rule every player already
+     knows (red and blue make purple), so it passes L2 (plan without maths) with no new rule to learn, and it's the
+     most generative of the options. Desire's drift worry (L5, families converging) is real but mild here: hues average
+     round the wheel, not to grey, and the starters stay in the Meadow forever, so any line can be pulled back toward a
+     pure colour. We watch it in play; Simon checks only if families start to look samey. Desire's step rule moves to
+     **patterns**, where values are separate and can't be mixed. Arthur's accessibility point is kept differently:
+     every colour shows the **name** of the nearest of 16 named hues in words; the colour itself isn't snapped.
+     Rejected: L1 for colour (KC likes the blend, and "take one parent's colour" loses the paint-mixing KC is chasing);
+     snapping colours to 16 tokens (less generative; names give the readability without it).
+  5. **PM call, KC can override: how patterns pass on.** A child takes one parent's pattern together with that
+     pattern's colour (50/50); if both parents share a pattern, the child gets the next one along a fixed ring (plain →
+     spots → stripes → rings → patches → dipped → plain). A new pattern's colour mixes the parents' pattern colours (a
+     plain parent counts its body colour). Pattern and its colour travel together, so nothing is hidden: everything a
+     child can get is on a parent. Arthur's three tweaks are in: named hues, pattern colour set to at least 3:1
+     lightness against the body by the art, dipped instead of speckles. `[PLACEHOLDER: the ring's order and the
+     starters' patterns, Desire]` Rejected: pattern colour as its own dial (a plain friend would carry an invisible
+     one, a hidden gene); a random next pattern for matching parents (luck where a plan is possible).
+  6. **Out of this slice:** the huff (H1), a spend currency (C2), folk forms, leaves and shape. Desire's R2.7 picks for
+     those stay open in #92 for KC.
+- **D183: nursery spots and pace for the Looks slice, from KC's "more slots" and "faster upgrades" (PM call, KC can
+  override, 2026-12-10, at 7ee5ae2).** KC: "the timelines rn are too long to make it interesting but maybe thats
+  intentional as its a play and leave game. but i keep wanting more slots for the nursery so i can do more than one, i
+  want faster upgrades so i can get more colors". **What the PM found walking the POC:** a kept child shows "Full-grown
+  in 167h 59m" and can move to the Meadow only after 21 days (pumpkin; 7 for radish), since friend stages run at real
+  pace. So only the four starters can ever pair (orange, green, purple, the hybrid), and new colours stop after the
+  first few pairings. That's the "faster upgrades" KC wants. [Brief](briefs/2026-12-10-looks-slice.md)
+  1. **Now: a kept child is ready to move to the Meadow at once in the POC** `[PLACEHOLDER: 0; the first-friend slice
+     sets real raising time]`. "Upgrades for more colours" in the POC means this: generation 2, 3 and 4 within a
+     session, plus patterns to find and nursery spots that open. No building, no currency.
+  2. **Now: everyone in the Meadow stays awake in the POC** (no water seats; today the 6th friend naps and can't
+     pair). The water seat rule is paused with the water economy (D178). Resting by choice stays.
+  3. **Now: nursery spots start at 2, a 3rd opens after the 3rd pairing, a 4th after the 10th** `[PLACEHOLDER]`.
+     Free and automatic, shown ahead ("Opens after N more pairings"): a fast first unlock, then a longer one, the
+     each-track-starts-fast rule. Two from the start because the four starters make exactly two pairs. Rejected: 3–4
+     from the start (the starters can't fill them, and an opening spot is the "upgrade" KC asked for); spots bought
+     with coins (reopens the currency question C2 that's still KC's in #92).
+  4. **Per spot, not shared: each nursery spot climbs its own ladder** (10 s, 30 s, 1 m, 2 m, 5 m, 10 m, then 15 m), so
+     a new spot starts at 10 s. Rejected: one shared ladder (more spots would push everyone to 15 m faster, and a new
+     spot would open slow).
+  5. **The ladder's numbers don't change in this slice.** Items 1, 3 and 4 already multiply the rate of new looks many
+     times over; changing the ladder too would hide which change fixed "too long". It's a play-and-leave game, so the
+     15 m hold stays as the leave point; with 2–4 spots a player is never waiting on just one. Comes back if KC still
+     calls it too long on the new build.
+  Rejected: building more beds, a bigger tray or a coin cost for spots now (beds clear for 25 🪙 already; the tray of 3
+  isn't the limit).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -2984,3 +3063,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-10, KC on Desire's proposal (ce23654):** first week shape A (D179); endgame E1 with a visible lineage
       (D180). Still open: round 2 (breeding depth, reveal pacing, a spend currency, the "how rude" greeting; triage
       D181), then KC on whether breeding depth is the core hook, then the PM cuts the slice.
+    - **2026-12-10, KC on the red/yellow/blue POC (7ee5ae2):** the Looks slice goes ahead, generative first; patterns
+      are a steerable dial; folk forms later (D182). Nursery spots and pace: D183. Still open for KC: whether breeding
+      looks is the core hook (after playing the slice), the huff (H1 vs KC's "mad then warm"), the currency (C2), the
+      first pollination (R2.5).
+
+93. **Looks slice placeholders (PM, 2026-12-10; D182, D183; [brief](briefs/2026-12-10-looks-slice.md)).** Filled in
+    to keep the build moving, each `[PLACEHOLDER]` until KC plays: nursery spots 2, then a 3rd after the 3rd pairing
+    and a 4th after the 10th; a kept child ready for the Meadow at once (POC only); the pattern ring's order (plain →
+    spots → stripes → rings → patches → dipped); the starters' patterns (Bramble plain, Biscuit plum spots, Moss cream
+    stripes, Pip plain); the 16 hue names and pattern names (Arthur; names last); the lineage line's wording. Desire
+    may change the ring and the starters before Devin starts.

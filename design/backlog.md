@@ -16,18 +16,20 @@ core-loop proposal, then KC decides #91, then B-1") is paused, not next.
 triaged in [D181](open-questions.md). Correction: the order below at a4b61fa ("Desire: #92 goals and activities",
 "KC decides #92") is done for round 1; round 2 replaces it.
 
+**Checked 2026-12-10 (PM, main 7ee5ae2):** the shorter POC waits (85d10b7, 259ca95), the red/yellow/blue start
+(bd42eed), Desire's round 2 (c2f752d) and Arthur's art read (1179c51) are in and moved to **Done**. KC set the Looks
+direction ([D182](open-questions.md)); pace and nursery spots are [D183](open-questions.md). Correction: the order at
+7675616 ("shorter waits, round 2, KC decides round 2, then the PM cuts shape A's opening") is done through round 2;
+the first slice is now the Looks slice, and shape A's opening moves to the first-friend slice (Next session).
+
 **Order (PM calls, KC can override):**
-1. **In progress, Devin: shorter Meadow POC waits** (KC: "waiting a whole hour ... makes it unfun"). Pairing ladder
-   10 s, 30 s, 1 m, 2 m, 5 m, 10 m, then 15 m repeating; the child's look shows quickly. Playtest numbers only.
-   [D181](open-questions.md) item 1. Then KC keeps playing the POC (`npm run meadow`, port 4175); PM triages notes.
-2. **In progress, Desire: #92 round 2** ([proposal](proposals/2026-12-10-plant-friends.md)): breeding depth (colour,
-   texture, dials, generative with some named hybrids), the reveal pacing, a spend currency, and the "how rude, you
-   left us" greeting checked against no-neglect. **Breeding depth is a candidate core hook** (KC hooked 3 minutes in),
-   and it widens the [brief](briefs/2026-12-10-plant-friends.md)'s scope (was "later layer"). Size warning: many
-   visible dials is a big art job; a first slice proves the reveal with 2–3. D181 items 2–5.
-3. **KC decides round 2** (core direction: is breeding depth the hook? the greeting touches no-punishment). Then the
-   PM cuts the first #92 slice on the POC: shape A's opening and the lineage line (D180, D181 item 7). Devin builds.
-   **Nothing else is queued for Devin.**
+1. **Arthur (small): the Looks slice's art spec**: 16 hue names spread across light and deep values, 6 pattern masks
+   (dipped replaces speckles), the 3:1 pattern-lightness rule, the new and faded nursery spot. [Brief](briefs/2026-12-10-looks-slice.md)
+2. **Devin: the Looks slice** on the Meadow POC ([brief](briefs/2026-12-10-looks-slice.md); D182, D183): a kept child
+   can move to the Meadow at once; everyone in the Meadow awake; nursery spots 2 → 3 (after the 3rd pairing) → 4
+   (after the 10th), each on its own ladder; colour names in words (blend unchanged); patterns and how they pass on;
+   the look shown on the seed; the lineage line ("Child of Bramble and Moss") if cheap. One build.
+3. **Arthur spot-checks, KC plays the slice**, PM triages. **Nothing else is queued for Devin.**
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,
 the fast-then-slower ladder and offset tracks (#91), the water rule, names, bounces.
@@ -41,16 +43,22 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - Bug #88 (the pot corner's hover tip): herbs.
 
 **Waiting on KC:**
-- **[#92](open-questions.md) round 2** once Desire's in (breeding depth as the hook, the greeting's final form).
+- **[#92](open-questions.md) round 2's open picks:** the huff (Desire's H1 vs KC's "mad then warm"), the currency
+  (C2 blossoms), the first pollination (R2.5). Whether breeding looks is the core hook: after KC plays the Looks slice.
+- **Feel from play:** whether the 15 m hold still feels too long with more nursery spots (D183 item 5).
 - **Review at the next playtest:** D174–D181 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn").
 - Grown stage, colour and endless garden (history notes in [open-questions.md](open-questions.md)); the D88 looks on
   main (#174, #181, #185).
 
 ## Next session
-- **The lineage line, "Pip's g-g-grandchild"** (KC, [D180](open-questions.md); PM call, D181 item 7). Punted from
-  the POC: the family book and the wording are Desire's and Arthur's. Comes back in the first #92 slice. Game
-  designer and artist, then developer.
+- **The first-friend slice** (shape A's opening, D179; Desire's R2.6 slice 2, with the first pollination R2.5 if KC
+  picks it). After KC has played the Looks slice. Game designer, then developer.
+- **The lineage line's full form and a family tree** (D180). The bare line is in the Looks slice if cheap; the
+  family book and final wording ("Pip's g-g-grandchild") are Desire's and Arthur's. Comes back after KC plays it.
+- **The leaves dial** (Arthur: medium, ~12 shared tufts; D182). After KC has felt colour and patterns. Artist, then
+  developer.
+- **The huff (H1) and a spend currency (C2 blossoms)**, once KC picks in #92. Out of the Looks slice (D182 item 6).
 
 **Note (PM, 2026-12-10, D178):** items below about herbs, the Hive, honey, the Almanac, D29 slice 2 or the Well's water are paused by [#92](open-questions.md); they come back only if #92's design keeps that system.
 - **Plot location means nothing** (KC; no change, [D175](open-questions.md) item 7). Nothing uses adjacency while
@@ -103,6 +111,10 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Folk forms** (unique-sprite named friends like the pup gourd; KC, [D182](open-questions.md) item 3: generative
+  first, unique sprites later, not rejected). Comes back as a rare layer once the generative dials are felt.
+- **The shape dial** (Arthur: expensive, multiplies every later art job; after faces exist) and **L2 chimeras** (a
+  part rig; big). [Proposal](proposals/2026-12-10-plant-friends.md) R2.2
 - **Showing off bred friends to neighbours** (KC, 2026-12-10: textures "could give a reason to visit/show off to
   neighbors"). Neighbours stay Stretch until KC says otherwise. [D181](open-questions.md) item 6.
 - **Bird animation for going to seed** (KC, [D162](open-questions.md): "eventually id like a bird animation like the bee polinating. can wait on it though"). Birds visit the seed head and leave the new seed, like the bee's route (#186). Artist, then developer.
@@ -132,8 +144,12 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - A text-size setting (KC #150: "my parents … bad eyes"): after the inline-icon floor; not a substitute for it. [Feedback log](ui/2026-12-09-kc-feedback-l3.md)
 
 ## Rejected
-- **Building breeding depth into the Meadow POC now** (KC's playtest ideas): round 2 is still choosing the dials and
-  whether it's the hook. See [D181](open-questions.md). PM, KC can override.
+- **L1's "take after a parent, matching parents step" for colour**: KC likes the paint-mix blend, and mixing paint is a
+  rule players already know; the step rule goes to patterns. See [D182](open-questions.md) item 4. PM, KC can override.
+- **Nursery spots bought with coins, or 3–4 spots from the start** (the starters can't fill them; coins reopen the
+  currency question). See [D183](open-questions.md). PM, KC can override.
+- ~~**Building breeding depth into the Meadow POC now**~~ (D181; superseded 2026-12-10 by KC's D182: the Looks slice
+  builds it).
 - **B item 4/6, the repeated harvest choice** (paused by D169 for #88): story B removes the notes route it fixed. Comes back if B's design leaves a repeated harvest choice. See [D177](open-questions.md) item 4. PM, KC can override.
 - **#82 and the upgrade homes as their own pass** (D175 item 3): folded into #91 (the Well is the water loop's depth) and B's pass (the Bees knobs). See [D177](open-questions.md) item 2. PM, KC can override.
 - Gift odds on a seedling's popup or packet (playtest phase 3, D155): a seedling gives no gifts until it's kept, and then its More info shows them. Revisit if keeping seedlings becomes common (D29 slice 2).
@@ -194,6 +210,10 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~KC's red/yellow/blue POC notes recorded~~ (7ee5ae2); decided D182, triaged D183
+- ~~Meadow POC starts with red, yellow and blue pumpkins plus Pip~~ (bd42eed)
+- ~~#92 round 2 (Desire)~~ (c2f752d) · ~~looks dials art read (Arthur)~~ (1179c51); KC's direction D182
+- ~~Shorter Meadow POC waits: ladder 10 s → 15 m (85d10b7), a planted child grown in ≤ 2 min (259ca95)~~ (D181 item 1)
 - ~~KC's #92 picks and Meadow POC notes recorded~~ (7675616); decided D179, D180, triaged D181
 - ~~#92 plant-friends proposal, round 1~~ (ce23654); KC picked shape A and E1 (D179, D180); round 2 in Now
 - ~~#92 brief: life with your plant friends~~ (cb70682; [brief](briefs/2026-12-10-plant-friends.md)); in design
