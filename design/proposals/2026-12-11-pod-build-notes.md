@@ -9,14 +9,119 @@ views are in the [quick check](../playtests/2026-12-11-first-friend-quick-check.
 
 ## For KC (short)
 1. **P2: pick an elder name set** (below; or mix them). My pick: **set A with "Old"**: Old Rowan, Old Linden, Old Yew.
-2. **P7: only if you want the gift *earned* rather than *waited for*.** That is option C, a fork. Otherwise Paige
-   calls B.
+2. **P7 (revised after D238):** one pick, the earn trigger. I recommend **E2, a grandchild blooms**, if Simon shows it
+   spreads the gifts; if not, E1 (simpler). Both show their condition from your first pick.
 3. **P8: wait for Simon's run.** Then it's your rhythm call (batch C Q1).
 4. **P5:** nothing for you now. It's Paige's call (A), and #102 and batch C Q3 stay open.
 
 ---
 
-## P7: the elders' 4-hour gift (G1)
+## P7 (revised 2026-12-11, after D238): what earns an elder's gift
+**Status: Revised, Pending.** KC overrode D230 (the ripening timer) with **D238**: "b. i dont like the waiting and its
+non obvious to players when or if they get it. so we either need to communicate that 'you'll get more later' or make it
+happen after player actions like b says. negotiable if we can solve my concerns". Also in play: D233 (the rhythm is
+plan, leave, look forward; the first hour stays dense), D237 (Old Rowan, Old Linden, Old Yew), D232 (the elders' gifts
+open straight, with no drift), and D229 (one bee until your second friend blooms).
+
+**KC's two concerns are the scoring lines:**
+- **K-wait:** no waiting on a clock. The gift follows something you did.
+- **K-obvious:** from the first pick you can see *that* a gift is coming, and *what* brings it.
+
+**My own lines:**
+- **Spread:** not all three primaries land in the first few minutes, so the gifts stay beats of their own and give a
+  reason to come back (D233).
+- **Your pick first:** the elder you picked stays your first primary.
+- **No dead end:** a player can't get stuck without a gift and without knowing why.
+
+**My rough timing from today's numbers** (one-place, D227's raise of 3, 3, 3, 3, 5 min, D229's one bee early; **a
+reasoning estimate, not a test**). Say you pick Rowan. Thimble (Rowan's child) blooms at ~4 min. Thimble × Linden
+(10 s) gives a child of Linden, blooming at ~8 min. Thimble × Yew follows at ~9 min.
+
+### E1. A child of theirs blooms (round 1's C)
+- **How it plays:** the first time a friend with Linden as a parent blooms, Linden hands you their own seed, wrapped,
+  in that same moment.
+- **K-wait:** yes. **K-obvious:** yes, and it's the simplest condition ("raise one of mine").
+- **Spread:** no. An eager player gets all three primaries by ~9 min, mid-flurry.
+- **Size:** small.
+
+### E2. A grandchild of theirs blooms (Paige's draft, recommended pending Simon)
+- **How it plays:** a child of Linden blooms, then a child *of that child* blooms, and Linden gives. The bundle shows
+  the two steps as they fill.
+- **K-wait:** yes. Both steps are your own pairings and raises, the same waits as any friend's. **K-obvious:** yes,
+  if the bundle shows the steps. "Grandchild" alone leans on the family tree (#103, not built); the two marks carry it.
+- **Spread:** some. By my estimate an eager player still earns both by ~13–16 min, so **all three can still land in
+  the first sitting for eager players.** A returner's second step most likely falls on a later visit, which is where
+  E2 earns its extra step.
+- **Pros:** it rewards going down a line (it fits P8's generations) and gives the first-hour family a goal.
+- **Cons:** two conditions to read instead of one. If Simon shows it spreads no better than E1, the extra step is
+  complexity for nothing.
+- **Size:** small (a check on bloom; a two-step bundle).
+
+### E3. Bold: you ask for it, in the pod
+- **How it plays:** this breaks the assumption that the gift arrives on its own. Any pairing with Linden opens its
+  pod with one more choice beside the seeds: "Linden's own seed" `[PLACEHOLDER]`. Raise it instead of a cross seed,
+  or take the cross and ask another time. It's offered on every pairing with Linden until you take it, then never
+  again.
+- **K-wait:** yes, the bee's 10 s only. **K-obvious:** yes. From the pick, Linden says "Pair with me, and you can have
+  mine instead."
+- **Spread:** the player sets it. That's honest choice, but most will take it at the first chance (~4 min), so it's
+  in practice the fastest of the three.
+- **Pros:** choice over a passive effect, and the most "yours".
+- **Cons:** close to a solved pick (a pure primary opens more colours than one cross, and the cross can be repeated
+  later), so the choice is thin. It also breaks D229's one-bee start a little: the first pairings trade the cross
+  you planned for the gift.
+- **Resembles:** a starter-choice screen spread over time. The difference is that the elder's offer sits inside a
+  real pairing.
+- **Size:** small.
+
+| | K-wait | K-obvious | Spread | Pick first | No dead end |
+|---|---|---|---|---|---|
+| E1 child | yes | yes, simplest | no (~9 min) | yes | yes |
+| E2 grandchild | yes | yes, with step marks | some (returners) | yes | yes |
+| E3 ask in the pod | yes | yes | player's (fast in practice) | yes | yes |
+
+**The promise at the first pick (for any option; words are placeholders, the voices from K1 still to come):**
+- **The gardener:** "The other two will give you their own seed too, once you've raised a bit of their family."
+  (E3: "…whenever you pair with them and ask.")
+- **Each unpicked elder speaks once, in voice.** E2 lines:
+  - **Old Linden (eager):** "Raise one of mine, then one of theirs, and mine's yours! Promise!"
+  - **Old Yew (generous):** "When my grandchild blooms, dear, you shall have my own seed."
+- **A bundle by each unpicked elder from the start, its condition written on it** (Arthur owns the look, D215):
+  - E2: "Linden's seed · when a grandchild of Linden blooms", with two marks: "a child of Linden" and "their child".
+    Each mark fills when that friend blooms.
+  - E1: one mark. E3: the bundle reads "ask when you pair with me".
+- **The picker hint:** a pairing that would fill a step says so before the bee flies: "Counts for Linden's gift"
+  `[PLACEHOLDER]`. That answers "when or if" right where you make the choice.
+- **The moment:** at the trigger, the bundle walks to the row as a wrapped cell and opens straight to the sprout
+  (D232) with the elder's line. No push and no nag. A gift you haven't opened just waits.
+
+**What Simon should check (a small add to run 1; one place, D227, D229, D233's first hour):**
+- For E1 vs E2, per profile (eager, typical, returner, one-at-a-time): when each of the two gifts lands, in play
+  minutes and clock time, and which visit it falls on.
+- **The question:** does E2 move the second gift off the first sitting for typical players and returners? If it
+  doesn't, E1 wins on simplicity.
+- Whether any policy never earns one. Example: a player who only pairs with their picked elder. They're not stuck,
+  since the bundle says what to do, but count it.
+- Whether the gifts move spots (pairing 4) or stripes earlier or later. The gifts are pairings too: the extra
+  primaries change partners, not the pairing count.
+- E3 needs no sim. It lands at the first pairing with that elder.
+
+**Recommendation: E2 if Simon shows the spread, otherwise E1.** Both answer both of KC's concerns. The only
+difference is pacing, and that's a number to measure, not argue. E3 stays the bold option: it's the most "yours", but
+its choice is thin.
+
+**Pushback, on our own worry:** under D233 the first hour is meant to be dense. All three primaries in the first
+sitting may be fine. The reason to come back can be the longer raises later, and the gifts don't have to carry it. If
+Simon shows E2 barely spreads anything, I'd take E1 and stop worrying.
+
+**Who decides:** KC picks the trigger (D238 is his, and negotiable). Paige can set the words and the step marks.
+
+### Round 1 (superseded by D238; kept for the record)
+A (a foreshadowed present on return) was rejected because open-tab players never "return". B (a ripening timer) was
+D230, overridden by KC: "i dont like the waiting". C (earned when one of theirs blooms) became D238's direction and is
+E1 above. Round 1's text follows unchanged.
+
+#### P7, round 1: the elders' 4-hour gift (G1)
 **KC:** "I didn't know it was coming as a user and I just refreshed the page and the gardener told me. Could be more
 glamorous mechanically and thematically."
 
@@ -34,7 +139,7 @@ return. This is a second reason to change how the gift arrives, beyond how it lo
 
 **Non-goals:** the art of the bundle (Arthur, D215); whether elders ever leave (#101).
 
-### A. A foreshadowed present (Paige's view)
+##### A. A foreshadowed present (Paige's view)
 - **Identity:** the elders promise something "next time you visit", and keep the promise.
 - **How it plays:** when you pick, the other two say they'll have something for you next visit
   `[PLACEHOLDER: lines]`, and a small bundle sits by each. On a return (still ≥ 4 h), one bundle waits wrapped in the
@@ -47,7 +152,7 @@ return. This is a second reason to change how the gift arrives, beyond how it lo
 - **Resembles:** daily login gifts. The difference is that it's a one-time promise from a character, with no streak.
 - **Size:** small.
 
-### B. A gift that ripens where you can see it (recommended)
+##### B. A gift that ripens where you can see it (round 1's pick; D230, overridden)
 - **Identity:** the next elder is setting a seed for you, and you can watch it ripen.
 - **How it plays:** A's promise and bundle, but the gift is a **timer, not a return check**. At your pick, the next
   elder starts a wrapped cell in the row: "Linden's gift · ripe in 4 h" `[PLACEHOLDER: 4 h]`. It ripens whether you
@@ -66,7 +171,7 @@ return. This is a second reason to change how the gift arrives, beyond how it lo
   gift, never bought down.
 - **Size:** small (one wrapped cell with a start time; two lines per elder).
 
-### C. Bold: the elder gives back when you raise one of theirs
+##### C. Bold: the elder gives back when you raise one of theirs
 - **Identity:** an elder gives you their own seed when you raise a grandchild of theirs. It's earned through the
   family, not waited for.
 - **How it plays:** this breaks the assumption that the gift is on a clock. The first time a friend with Linden as a
