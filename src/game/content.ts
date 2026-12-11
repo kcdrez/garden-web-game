@@ -636,6 +636,42 @@ export const PLANT_COLOURS: Partial<Record<PlantId, ColourRange>> = {
  */
 export const SOIL_CLEARANCE = { soil: '#7A4E2E', minDeltaE: 15 };
 
+// ---------- The Looks slice (D182; Arthur's spec 2026-12-10-looks-slice-spec.md) ----------
+
+/**
+ * A colour's name in words: the entry whose centre hue is nearest on the wheel; a tie goes to the one listed first. The
+ * colour itself isn't snapped (D182 item 4). `ref` is the reference colour the 3:1 test checks (the game never draws it).
+ * [PLACEHOLDER: names last, Arthur's 16]
+ */
+export const COLOUR_NAMES: { name: string; hue: number; ref: { hue: number; saturation: number; brightness: number } }[] = [
+  { name: 'Poppy', hue: 0, ref: { hue: 0, saturation: 75, brightness: 80 } },
+  { name: 'Persimmon', hue: 16, ref: { hue: 16, saturation: 80, brightness: 78 } },
+  { name: 'Apricot', hue: 30, ref: { hue: 30, saturation: 55, brightness: 95 } },
+  { name: 'Marigold', hue: 42, ref: { hue: 42, saturation: 85, brightness: 85 } },
+  { name: 'Butter', hue: 54, ref: { hue: 54, saturation: 50, brightness: 98 } },
+  { name: 'Pear', hue: 68, ref: { hue: 68, saturation: 70, brightness: 75 } },
+  { name: 'Pea', hue: 90, ref: { hue: 90, saturation: 55, brightness: 78 } },
+  { name: 'Clover', hue: 120, ref: { hue: 120, saturation: 60, brightness: 55 } },
+  { name: 'Mint', hue: 150, ref: { hue: 150, saturation: 35, brightness: 88 } },
+  { name: 'Teal', hue: 175, ref: { hue: 175, saturation: 75, brightness: 55 } },
+  { name: 'Sky', hue: 198, ref: { hue: 198, saturation: 40, brightness: 92 } },
+  { name: 'Cornflower', hue: 222, ref: { hue: 222, saturation: 70, brightness: 78 } },
+  { name: 'Indigo', hue: 248, ref: { hue: 248, saturation: 65, brightness: 50 } },
+  { name: 'Violet', hue: 272, ref: { hue: 272, saturation: 40, brightness: 85 } },
+  { name: 'Plum', hue: 296, ref: { hue: 296, saturation: 55, brightness: 45 } },
+  { name: 'Raspberry', hue: 330, ref: { hue: 330, saturation: 70, brightness: 70 } },
+];
+
+/**
+ * The patterns, in the order two parents with the same one step to the next (the last steps back to the first, D182
+ * item 5). [PLACEHOLDER: the ring's order, Desire; names last]
+ */
+export const PATTERN_RING = ['plain', 'spots', 'stripes', 'rings', 'patches', 'dipped'] as const;
+export type PatternId = (typeof PATTERN_RING)[number];
+
+/** A pattern drawn on a body with the 3:1 rule needs at least this contrast ratio against it (Arthur's spec §3). */
+export const PATTERN_CONTRAST = 3;
+
 // ---------- B+ plant friends (plan 2026-12-09, step 2) ----------
 
 /** The three things a gift can be. */
@@ -829,14 +865,25 @@ export const MEADOW_START = {
    * `colour`: set outright; `end`: their colour at that end of their kind's range (−1 the low hue end, +1 the high one);
    * neither: rolled. [PLACEHOLDER: names from FRIENDS.names; red, yellow and blue pumpkins so blends mix like paint
    * (blue 225° and yellow 55° meet through green, red and blue through purple) (KC, 2026-12-10: "can we have the initial
-   * test start with a rby? im trying to make a blue pumpkin"), and one radish for the hybrid]
+   * test start with a rby? im trying to make a blue pumpkin"), and one radish for the hybrid. `pattern` (D182, Arthur's
+   * spec §3): Bramble and Pip plain, Biscuit deep plum spots, Moss pale butter stripes ("cream" isn't one of the 16
+   * names); Desire may change them]
    */
   friends: [
-    { name: 'Bramble', plant: 'pumpkin', personality: 'generous', colour: { hue: 2, saturation: 75, brightness: 80 } },
-    { name: 'Biscuit', plant: 'pumpkin', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 } },
-    { name: 'Moss', plant: 'pumpkin', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 } },
-    { name: 'Pip', plant: 'radish', personality: 'eager', end: -1 },
-  ] as { name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1; colour?: { hue: number; saturation: number; brightness: number } }[],
+    { name: 'Bramble', plant: 'pumpkin', personality: 'generous', colour: { hue: 2, saturation: 75, brightness: 80 }, pattern: { kind: 'plain' } },
+    {
+      name: 'Biscuit', plant: 'pumpkin', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 },
+      pattern: { kind: 'spots', colour: { hue: 296, saturation: 55, brightness: 45 } },
+    },
+    {
+      name: 'Moss', plant: 'pumpkin', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 },
+      pattern: { kind: 'stripes', colour: { hue: 54, saturation: 35, brightness: 98 } },
+    },
+    { name: 'Pip', plant: 'radish', personality: 'eager', end: -1, pattern: { kind: 'plain' } },
+  ] as {
+    name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1; colour?: { hue: number; saturation: number; brightness: number };
+    pattern: { kind: PatternId; colour?: { hue: number; saturation: number; brightness: number } };
+  }[],
   /**
    * The child's look shows the moment the seed opens, so this is the whole wait to see it. [PLACEHOLDER: 10 s, 30 s,
    * 1 min, 2 min, 5 min, 10 min, then 15 min (KC, 2026-12-10 playtest: "waiting a whole hour… makes it unfun"; was
@@ -848,6 +895,19 @@ export const MEADOW_START = {
    * (KC, 2026-12-10 playtest: "Planting a hybrid feels too long"). [PLACEHOLDER: 2 min; the normal game: its kind's time]
    */
   childGrowMs: 2 * MINUTE,
+  /**
+   * Nursery spots (D183 items 3–4): 2 open at the start, a 3rd after the 3rd pairing, a 4th after the 10th, free and by
+   * themselves; each climbs its own ladder. [PLACEHOLDER: 2, then the 3rd and 10th pairing (the four starters make two
+   * pairs; a fast first unlock, then a longer one)]
+   */
+  nurserySpots: { start: 2, after: [3, 10] },
+  /**
+   * The POC's B+ pace over the play pace. `friendStages` ∞: a kept child is Grown and ready to move to the Meadow the
+   * moment it's kept (D183 item 1) [PLACEHOLDER: 0; the first-friend slice sets real raising time]. `motherUpkeep` 0:
+   * Meadow plants drink no water, so no one naps for a seat and everyone stays awake (D183 item 2: the seat rule is
+   * paused with the water economy, D178); resting by choice still works.
+   */
+  pace: { friendStages: Infinity, motherUpkeep: 0 },
   /** [PLACEHOLDER: enough to buy a few crops; the proposal says only "the player isn't stuck"] */
   coins: 100,
   /** Beds owned at the start (the proposal's "2 beds"). */

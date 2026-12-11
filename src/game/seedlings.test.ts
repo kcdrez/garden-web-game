@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { spotAt } from './nursery';
 import { MEADOW_START, PLANTS } from './content';
 import { canBeKept, friendStage, letItStay } from './friends';
 import type { Seedling } from './hatch';
@@ -19,8 +20,8 @@ const seedling = (extra: Partial<Seedling> = {}): Seedling =>
 describe('taking the seedling', () => {
   it('moves it from the clearing to your seeds, which frees the clearing', () => {
     const s = ok(takeSeedling(hatched(), HATCHED));
-    expect(s.clearing).toBeNull();
-    expect(s.seedlings).toEqual([hatched().clearing!.seedling]);
+    expect(spotAt(s, 0).clearing).toBeNull();
+    expect(s.seedlings).toEqual([spotAt(hatched(), 0).clearing!.seedling]);
   });
 
   it('with 3 in the tray it waits in the clearing, whole; nothing is lost', () => {
@@ -32,7 +33,7 @@ describe('taking the seedling', () => {
 
   it('is new until the player meets it', () => {
     const met = meetSeedling(hatched());
-    expect(met.clearing).toMatchObject({ stage: 'hatched', seen: true });
+    expect(spotAt(met, 0).clearing).toMatchObject({ stage: 'hatched', seen: true });
     expect(meetSeedling(met)).toBe(met);
   });
 });

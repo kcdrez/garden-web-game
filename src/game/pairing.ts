@@ -1,20 +1,22 @@
-// Test 2's pairing (plan 2026-12-09, Step 8 refresh; D104): two awake rooted plants pair, the Meadow's clearing
-// holds their seed, and when the pairing ends it has opened into a seedling. Both skip a gift: their gift clocks
-// stop while they pair (a ripe gift stays ripe and takeable). One pairing at a time. Pure rules: `now`, the B+
-// `pace` and the `rng` come in as arguments; the seedling is rolled when the pairing starts and stored, so
-// `settle` (which has no rng) can open it at the stored end time.
+// Test 2's pairing (plan 2026-12-09, Step 8 refresh; D104): two awake rooted plants pair, a nursery spot (the Meadow's
+// clearing) holds their seed, and when the pairing ends it has opened into a seedling. Both skip a gift: their gift
+// clocks stop while they pair (a ripe gift stays ripe and takeable). One pairing per open spot (see nursery.ts), and a
+// plant is in one pairing at a time. Pure rules: `now`, the B+ `pace`, the `rng` and the nursery's rules come in as
+// arguments; the seedling is rolled when the pairing starts and stored, so `settle` (which has no rng) can open it at
+// the stored end time.
 
 import { PAIR_VERB, PAIRING, PLANTS, type BPlusPace, type PlantId } from './content';
 import type { Rng } from './colour';
 import { rollSeedling, type Seedling } from './hatch';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
-import { ladderStep, type PairingLadder } from './pairingLadder';
+import { changeSpot, freeSpot, openSpotCount, pairingSpotOf, spotAt, type NurseryRules } from './nursery';
+import { ladderStep } from './pairingLadder';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { motherStatesAt } from './wellMothers';
 
-/** The Meadow's clearing: a pair's closed seed until its time is up, then their seedling, waiting to be taken. */
+/** A nursery spot's contents: a pair's closed seed until its time is up, then their seedling, waiting to be taken. */
 export type Clearing =
   | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling }
   | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true };
@@ -22,9 +24,14 @@ export type Clearing =
 /** How long a pairing takes at this pace (one gift's design time ÷ BPLUS_PACE.pairing). */
 export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 'pairing');
 
-/** How long the next pairing takes: the `ladder`'s step for the pairings so far, or without one, `pairingMs`. */
-export const nextPairingMs = (s: GameState, pace: BPlusPace, ladder?: PairingLadder): number =>
-  ladder ? ladderStep(ladder, s.pairings ?? 0) : pairingMs(pace);
+/**
+ * How long the next pairing takes: the ladder's step for the pairings its spot has held (the first free spot, or the
+ * first spot when all are busy), or without a ladder, `pairingMs`.
+ */
+export function nextPairingMs(s: GameState, pace: BPlusPace, rules: NurseryRules = {}): number {
+  if (!rules.ladder) return pairingMs(pace);
+  return ladderStep(rules.ladder, spotAt(s, freeSpot(s, rules) ?? 0).pairings);
+}
 
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
 export const canPairKind = (plant: PlantId): boolean => PAIRING.kinds.includes(plant);
@@ -46,18 +53,22 @@ export function pairPartners(state: GameState, index: number, now: number): numb
   return pairCandidates(s, index).filter((i) => states[i] === 'drinking');
 }
 
+/** Every open spot busy: one spot is `the clearing` (as built), more are the nursery's spots. [PLACEHOLDER: words] */
+const busyText = (s: GameState, rules: NurseryRules): string =>
+  openSpotCount(s, rules) === 1 ? 'The clearing is busy' : 'Every nursery spot is busy';
+
 /**
  * Why `index` can't pick a partner now, or null: them not awake (said first: it's the player's to fix, D147 item 3),
- * the clearing busy, or no one else to pair with. Sleeping partners don't block: the list shows them, blocked.
+ * every nursery spot busy, or no one else to pair with. Sleeping partners don't block: the list shows them, blocked.
  */
-export function pairBlock(state: GameState, index: number, now: number): string | null {
+export function pairBlock(state: GameState, index: number, now: number, rules: NurseryRules = {}): string | null {
   const s = settle(state, now);
   const m = s.mothers?.[index];
   if (!m) return 'No one there';
   if (m.pairing) return `A bee is ${PAIR_VERB.ing} ${m.name}`;
   if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
-  if (s.clearing) return 'The clearing is busy';
+  if (freeSpot(s, rules) === null) return busyText(s, rules);
   return pairCandidates(s, index).length ? null : 'No partner in the Meadow yet';
 }
 
@@ -75,44 +86,58 @@ const withParents = (mothers: Mother[], parents: number[], change: (m: Mother) =
   mothers.map((m, i) => (parents.includes(i) ? change(m) : m));
 
 /**
- * Pair `index` with `partner`: their seedling is rolled now, the clearing holds the seed for one gift's (paced) time,
- * or the `ladder`'s next step when there is one, both their gifts pause from now, and it counts as a pairing.
+ * Pair `index` with `partner`: their seedling is rolled now, the first free nursery spot holds the seed for one gift's
+ * (paced) time, or its ladder's next step when there is one, both their gifts pause from now, and it counts as a
+ * pairing, for the spot and in all.
  */
 export function startPairing(
-  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, ladder?: PairingLadder,
+  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, rules: NurseryRules = {},
 ): Result {
   const s = settle(state, now);
-  const block = pairBlock(s, index, now);
+  const block = pairBlock(s, index, now, rules);
   if (block) return { ok: false, error: block };
   const name = s.mothers![index].name;
   if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${name} can't be ${PAIR_VERB.done} with them now` };
   const parents: [number, number] = [index, partner];
-  const ms = nextPairingMs(s, pace, ladder);
+  const ms = nextPairingMs(s, pace, rules);
   const clearing: Clearing = { stage: 'pairing', startedAt: now, ms, seedling: rollSeedling(s.mothers!, parents, rng) };
+  const placed = changeSpot(s, freeSpot(s, rules)!, (spot) => ({ clearing, pairings: spot.pairings + 1 }));
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
-  return { ok: true, state: changeMothers({ ...s, clearing, pairings: (s.pairings ?? 0) + 1 }, now, mothers) };
+  return { ok: true, state: changeMothers({ ...placed, pairings: (s.pairings ?? 0) + 1 }, now, mothers) };
 }
 
-/** When the pairing in the clearing ends, or null if there's none. */
-export const pairingEndsAt = (s: GameState): number | null =>
-  s.clearing?.stage === 'pairing' ? s.clearing.startedAt + s.clearing.ms : null;
+/** When a spot's pairing ends, or null if it isn't pairing. */
+export const clearingEndsAt = (clearing: Clearing | null): number | null =>
+  clearing?.stage === 'pairing' ? clearing.startedAt + clearing.ms : null;
 
-/**
- * For `settle`: the pairing ends at its stored time. Both gifts resume from then and the seed has opened: the
- * seedling stands in the clearing, new until seen. The same object if nothing changed.
- */
-export function closePairing(s: GameState, now: number): GameState {
-  const end = pairingEndsAt(s);
-  if (end === null || now < end) return s;
-  const { seedling } = s.clearing!;
+/** When the soonest pairing in the nursery ends, or null if there's none. */
+export function pairingEndsAt(s: GameState): number | null {
+  const ends = s.nursery.flatMap((spot) => clearingEndsAt(spot.clearing) ?? []);
+  return ends.length ? Math.min(...ends) : null;
+}
+
+/** Spot `i`'s seed opens at `end`: both gifts resume from then, and the seedling stands there, new until seen. */
+function openSeed(s: GameState, i: number, end: number): GameState {
+  const { seedling } = spotAt(s, i).clearing!;
   const mothers = withParents(s.mothers!, seedling.parents, (m) => endsPairing(m, end));
-  return syncMothers({ ...s, mothers, clearing: { stage: 'hatched', hatchedAt: end, seedling } }, end);
+  const opened = changeSpot({ ...s, mothers }, i, (spot) => ({ ...spot, clearing: { stage: 'hatched', hatchedAt: end, seedling } }));
+  return syncMothers(opened, end);
 }
 
-/** Who `index` is pairing with, and the time left, or null when they aren't pairing. */
-export function pairingOf(s: GameState, index: number, now: number): { partner: number; remainingMs: number } | null {
-  const end = pairingEndsAt(s);
-  const parents = s.clearing?.seedling.parents;
-  if (end === null || !parents?.includes(index)) return null;
-  return { partner: parents[0] === index ? parents[1] : parents[0], remainingMs: Math.max(0, end - now) };
+/** For `settle`: every pairing whose time is up by `now` opens, the soonest first. The same object if nothing changed. */
+export function closePairing(s: GameState, now: number): GameState {
+  const ended = s.nursery
+    .map((spot, i) => ({ i, end: clearingEndsAt(spot.clearing) }))
+    .filter((x): x is { i: number; end: number } => x.end !== null && x.end <= now)
+    .sort((a, b) => a.end - b.end);
+  return ended.reduce((acc, { i, end }) => openSeed(acc, i, end), s);
+}
+
+/** Who `index` is pairing with, the time left and the pairing's whole time, or null when they aren't pairing. */
+export function pairingOf(s: GameState, index: number, now: number): { partner: number; remainingMs: number; ms: number } | null {
+  const spot = pairingSpotOf(s, index);
+  if (spot === null) return null;
+  const clearing = spotAt(s, spot).clearing as Extract<Clearing, { stage: 'pairing' }>;
+  const [a, b] = clearing.seedling.parents;
+  return { partner: a === index ? b : a, remainingMs: Math.max(0, clearing.startedAt + clearing.ms - now), ms: clearing.ms };
 }

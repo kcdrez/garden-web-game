@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { spotAt } from '../../game/nursery';
 import { startPairing } from '../../game/pairing';
 import { settle } from '../../game/settle';
 import { ok, PACE, PAIRING_MS, seq, T0, withPairs } from '../../game/testing';
@@ -16,11 +17,11 @@ describe('the busy clearing as the field draws it (hatch spec §2–3)', () => {
 
   it('closed: the time left and how far along; open: fresh until met', () => {
     const s = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
-    const closed = clearingView(s, s.clearing!, T0 + PAIRING_MS / 4);
+    const closed = clearingView(s, 0, spotAt(s, 0).clearing!, T0 + PAIRING_MS / 4);
     expect(closed).toMatchObject({ stage: 'pairing', names: ['M0', 'M1'], remainingMs: PAIRING_MS * 0.75, progress: 0.25, fresh: false });
     const opened = settle(s, T0 + PAIRING_MS + 1);
-    expect(clearingView(opened, opened.clearing!, T0 + PAIRING_MS + 1)).toMatchObject({ stage: 'hatched', progress: 1, fresh: true });
-    const met = { ...opened, clearing: { ...opened.clearing!, seen: true as const } };
-    expect(clearingView(met, met.clearing, T0 + PAIRING_MS + 1).fresh).toBe(false);
+    expect(clearingView(opened, 0, spotAt(opened, 0).clearing!, T0 + PAIRING_MS + 1)).toMatchObject({ stage: 'hatched', progress: 1, fresh: true });
+    const met = { ...spotAt(opened, 0).clearing!, seen: true as const };
+    expect(clearingView(opened, 0, met, T0 + PAIRING_MS + 1).fresh).toBe(false);
   });
 });

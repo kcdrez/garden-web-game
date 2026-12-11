@@ -7,6 +7,7 @@ import { hiveStatus, type HiveStatus } from '../../game/hive';
 import { motherGiftStatus } from '../../game/mothers';
 import { pairingEndsAt } from '../../game/pairing';
 import { almanacOpen, researchStatus } from '../../game/research';
+import { hasUnmetSeedling } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import { waterAt, wellStatus } from '../../game/well';
 import { wellMothers } from '../../game/wellMothers';
@@ -20,7 +21,7 @@ import type { SeedsPick } from './seedsStatus';
 /**
  * `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39).
  * `pick`: the Seeds entry's status in two parts with its sentence (D47).
- * `seedling`: an unmet seedling waits in the Meadow's clearing; its chip wins over ripe gifts (hatch spec §3).
+ * `seedling`: an unmet seedling waits in a nursery spot; its chip wins over ripe gifts (hatch spec §3).
  * `ready`: the Garden tab's `✓ Ready` and `✓ Gift` pips on the bed (D120).
  */
 export type PlaceInfo = {
@@ -64,7 +65,7 @@ function meadowPlace(s: GameState, now: number): PlaceInfo {
   const names = { id: 'mothers' as const, ...PLACE_NAMES.mothers };
   if (!s.mothers?.length) return { ...names, open: false, status: 'Opens soon' };
   const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
-  const seedling = s.clearing?.stage === 'hatched' && !s.clearing.seen;
+  const seedling = hasUnmetSeedling(s);
   return { ...names, open: true, status: meadowLine(s, now), gifts: ripe, seedling };
 }
 

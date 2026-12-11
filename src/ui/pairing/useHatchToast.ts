@@ -1,22 +1,27 @@
 import { useEffect, useRef } from 'react';
+import type { NurserySpot } from '../../game/nursery';
 import type { Clearing } from '../../game/pairing';
 import type { GameState } from '../../game/state';
 import type { Say } from '../useToast';
 import { HATCHED_MESSAGE } from './labels';
 
-/** Did the clearing's seed open between `before` and `after`? */
+/** Did a spot's seed open between `before` and `after`? */
 export const justHatched = (before: Clearing | null, after: Clearing | null): boolean =>
   before?.stage === 'pairing' && after?.stage === 'hatched';
+
+/** Did any nursery spot's seed open between `before` and `after`? */
+export const anyHatched = (before: NurserySpot[], after: NurserySpot[]): boolean =>
+  after.some((spot, i) => justHatched(before[i]?.clearing ?? null, spot.clearing));
 
 /**
  * `🌱 A seedling in the Nursery` (D149) once when a seed opens: live, or once on return for one that opened while away
  * (`loaded`: the save as loaded, before its timers settle).
  */
 export function useHatchToast(loaded: GameState, s: GameState, say: Say) {
-  const last = useRef<Clearing | null>(loaded.clearing);
+  const last = useRef<NurserySpot[]>(loaded.nursery);
   useEffect(() => {
     const before = last.current;
-    last.current = s.clearing;
-    if (justHatched(before, s.clearing)) say(HATCHED_MESSAGE);
-  }, [s.clearing]);
+    last.current = s.nursery;
+    if (anyHatched(before, s.nursery)) say(HATCHED_MESSAGE);
+  }, [s.nursery]);
 }

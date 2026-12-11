@@ -21,7 +21,7 @@ export function GrowingPlot({ s, now, ui, actions, index, t, status }: ViewProps
   const tile = (
     <button className={`plot growing${status.boosted ? ' boosted' : ''}${open ? ' selected' : ''}${t}`} data-action="plot-details" data-plot={index}>
       <HelperMark>{[basilBadge(status.boosted), mintBadge(s, index, def.id, now)]}</HelperMark>
-      <span className="plot-icon"><PlantFace plant={def.id} colour={plot.colour} stage="sprout" fallback={icon} /></span>
+      <span className="plot-icon"><PlantFace plant={def.id} colour={plot.colour} pattern={plot.pattern} stage="sprout" fallback={icon} /></span>
       <span className="plot-label">{def.name}</span>
       <span className="plot-line"><Bar progress={status.progress} /><span className="plot-time">{formatDuration(status.remainingMs)}</span></span>
     </button>

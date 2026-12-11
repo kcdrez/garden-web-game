@@ -3,6 +3,9 @@
 
 import type { WellMothers } from '../../game/wellMothers';
 
+/** Do Meadow plants drink here? Not in the Meadow start (D183 item 2: no upkeep), so its water words don't show. */
+export const meadowDrinks = (w: WellMothers): boolean => w.upkeepEach > 0;
+
 /** The Well's Meadow row, under the cups: `−6 💧/hr for awake plants`. */
 export const flowLineText = (w: WellMothers): string => `−${w.upkeepAll} 💧/hr for awake plants`;
 

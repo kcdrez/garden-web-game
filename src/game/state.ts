@@ -9,7 +9,7 @@ import type { HarvestChoice } from './harvestChoices';
 import type { HiveState } from './hive';
 import type { Seedling } from './hatch';
 import type { Mother } from './mothers';
-import type { Clearing } from './pairing';
+import type { NurserySpot } from './nursery';
 import type { Watering } from './petals';
 import type { PlotBuild } from './plotUnlocks';
 import type { PotBuild } from './potBuilds';
@@ -18,7 +18,7 @@ import type { ResearchState } from './research';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 24;
+  version: 25;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -58,11 +58,14 @@ export interface GameState {
   mothers?: Mother[];
   /** P2 (D50): whether watering has opened, and been used. Missing means not open yet. */
   watering?: Watering;
-  /** Test 2: the Meadow's clearing: a pair's seed, then their seedling until it's taken; null when empty. */
-  clearing: Clearing | null;
+  /**
+   * The Meadow's nursery spots (test 2's clearing; D183): each a pair's seed, then their seedling until it's taken, and
+   * its own pairing count. Spots never used are missing (read as empty, see nursery.ts).
+   */
+  nursery: NurserySpot[];
   /** Test 2: pairs' seedlings in the seed tray, in the order they were taken. */
   seedlings: Seedling[];
-  /** Pairings started so far (a pairing ladder reads it, see pairingLadder.ts). Missing means none. */
+  /** Pairings started so far, in all spots (nursery spots open by it, see nursery.ts). Missing means none. */
   pairings?: number;
 }
 
@@ -76,7 +79,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 24,
+    version: 25,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,
@@ -100,7 +103,7 @@ export function newGame(now: number): GameState {
     relatives: [],
     seedsSeen: [],
     choicesSeen: ['sell'],
-    clearing: null,
+    nursery: [],
     seedlings: [],
   };
 }

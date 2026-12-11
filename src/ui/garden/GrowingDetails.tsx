@@ -23,7 +23,7 @@ export function GrowingDetails({ s, now, actions, index, status }: GrowingDetail
   return (
     <>
       <DetailsHead title={def.name} sub={sub}
-        face={<PlantFace plant={def.id} colour={plot?.colour} stage="sprout" />} />
+        face={<PlantFace plant={def.id} colour={plot?.colour} pattern={plot?.pattern} stage="sprout" />} />
       <div className="details-body">
         <DetailsBox title="Growing" role="growing">
           <div className="details-row"><span>{READY_IN}</span><span className="num">{formatDuration(status.remainingMs)}</span></div>

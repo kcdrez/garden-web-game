@@ -8,7 +8,6 @@ export type PairingView = { them: [string, string]; remainingMs: number; progres
 export function pairingView(s: GameState, index: number, now: number): PairingView | null {
   const p = pairingOf(s, index, now);
   if (!p) return null;
-  const ms = s.clearing?.stage === 'pairing' ? s.clearing.ms : p.remainingMs;
-  const progress = ms > 0 ? 1 - p.remainingMs / ms : 1;
+  const progress = p.ms > 0 ? 1 - p.remainingMs / p.ms : 1;
   return { them: [s.mothers![index].name, s.mothers![p.partner].name], remainingMs: p.remainingMs, progress };
 }

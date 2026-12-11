@@ -27,7 +27,7 @@ export function FriendTile({ s, now, ui, actions, index, t }: ViewProps & { inde
     <button className={friendTileClass(stage, gift.kind === 'ripe', open, t)} data-action="friend" data-plot={index}>
       {stage.kind === 'ready' ? <CornerPill kind="graduate" /> : petal}
       {gift.kind === 'ripe' ? <CornerPill kind="gift" /> : <GiftMark gift={gift} label={giftLabel(oddsPercent(giftOdds(friend)))} />}
-      <span className="plot-icon"><PlantFace plant={plot.plant} colour={plot.colour} stage="grown" /></span>
+      <span className="plot-icon"><PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage="grown" /></span>
       <span className="ribbon">{friend.name}</span>
     </button>
   );

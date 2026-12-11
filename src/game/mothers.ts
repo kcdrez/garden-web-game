@@ -5,13 +5,15 @@
 import { BPLUS_PACE, MOTHERS, type BPlusPace, type PersonalityId, type PlantId } from './content';
 import type { PlantColour, Rng } from './colour';
 import { giftClock, syncPauses } from './drinking';
-import { friendStage } from './friends';
+import { friendStage, type Friend } from './friends';
+import type { Plot } from './growth';
 import { giftStatus, takeGift, type Gift, type GiftStatus } from './gifts';
 import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor, wellBatch } from './well';
 import { settle } from './settle';
 import { cleanName } from './names';
 import { openWatering } from './petals';
+import type { Pattern } from './patterns';
 
 /**
  * A friend who graduated (B+ step 4): she left her plot for the mother garden and keeps giving
@@ -23,6 +25,10 @@ export interface Mother {
   personality: PersonalityId;
   plant: PlantId;
   colour?: PlantColour;
+  /** The Looks slice: their pattern (see patterns.ts). Missing: no pattern dial (the normal game, a hybrid). */
+  pattern?: Pattern;
+  /** Grown from a pair's seedling: their parents (indexes in the Meadow; rooted plants never leave). Missing: none. */
+  parents?: [number, number];
   /** When she was asked to stay, and when she graduated. */
   since: number;
   graduatedAt: number;
@@ -47,14 +53,19 @@ export interface Mother {
 }
 
 /** Who a newly rooted plant is: what they keep from their time on a plot (or the Meadow start's roster). */
-export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'since'>;
+export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'parents' | 'since'>;
 
 /** A plant rooted at `now` with this `gift` on the way; their upkeep is paced and stored now. */
 export function newMother(who: Rooting, gift: Gift, now: number, pace: BPlusPace): Mother {
-  const { name, personality, plant, colour, since } = who;
+  const { name, personality, plant, colour, pattern, parents, since } = who;
   const upkeep = MOTHERS.upkeepPerHour * pace.motherUpkeep;
-  return { name, personality, plant, ...(colour ? { colour } : {}), since, graduatedAt: now, gift, upkeep };
+  const looks = { ...(colour ? { colour } : {}), ...(pattern ? { pattern } : {}), ...(parents ? { parents } : {}) };
+  return { name, personality, plant, ...looks, since, graduatedAt: now, gift, upkeep };
 }
+
+/** Who a friend on this plot becomes in the Meadow: their kind, colour, pattern and parents, from the plot. */
+const rootingFrom = (plot: Plot, { name, personality, since }: Friend): Rooting =>
+  ({ name, personality, plant: plot.plant, colour: plot.colour, pattern: plot.pattern, parents: plot.hatch?.parents, since });
 
 /** Pause or resume mothers' gifts to match who drinks as of `at`. Same object if nothing changed. */
 export function syncMothers(s: GameState, at: number): GameState {
@@ -74,7 +85,7 @@ export function changeMothers(s: GameState, now: number, mothers: Mother[]): Gam
 
 /**
  * Graduate a ready friend: her plot frees (empty) and she joins the mother garden with her name,
- * personality, kind and colour. Her gift on the way carries over (nothing lost, a ripe one stays
+ * personality, kind, colour, pattern and parents (the lineage line). Her gift on the way carries over (nothing lost, a ripe one stays
  * ripe); later gifts are plain (mothers have no petals). She drinks if a seat is free, else naps
  * (her gift pauses from now). Her upkeep is paced and stored now.
  */
@@ -84,8 +95,7 @@ export function graduate(state: GameState, tile: number, now: number, pace: BPlu
   const friend = plot?.friend;
   if (!plot || !friend) return { ok: false, error: 'No one there' };
   if (friendStage(plot, friend, now).kind !== 'ready') return { ok: false, error: `${friend.name} isn't ready yet` };
-  const { name, personality, since, gift } = friend;
-  const mother = newMother({ name, personality, plant: plot.plant, colour: plot.colour, since }, gift, now, pace);
+  const mother = newMother(rootingFrom(plot, friend), friend.gift, now, pace);
   const plots = s.plots.slice();
   plots[tile] = null;
   return { ok: true, state: changeMothers({ ...s, plots }, now, [...(s.mothers ?? []), mother]) };

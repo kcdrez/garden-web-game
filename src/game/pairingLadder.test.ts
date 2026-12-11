@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { spotAt } from './nursery';
 import { MEADOW_START } from './content';
 import { ladderStep } from './pairingLadder';
 import { nextPairingMs, pairingMs, startPairing } from './pairing';
@@ -10,11 +11,13 @@ import type { GameState } from './state';
 const S = 1_000;
 const M = 60 * S;
 const LADDER = MEADOW_START.pairingLadderMs;
+const RULES = { ladder: LADDER };
 
 /** Pair 0 with 1 at `at` on the ladder, wait it out, and take the seedling: the clearing is free again. */
 function pairAndTake(s: GameState, at: number): { s: GameState; at: number } {
-  const paired = ok(startPairing(s, 0, 1, at, PACE, seq(0.5), LADDER));
-  const end = at + (paired.clearing?.stage === 'pairing' ? paired.clearing.ms : 0);
+  const paired = ok(startPairing(s, 0, 1, at, PACE, seq(0.5), RULES));
+  const clearing = spotAt(paired, 0).clearing;
+  const end = at + (clearing?.stage === 'pairing' ? clearing.ms : 0);
   return { s: ok(takeSeedling(settle(paired, end), end)), at: end };
 }
 
@@ -42,12 +45,12 @@ describe('the pairing ladder', () => {
 
   it('a save from before the count reads as no pairings yet (the ladder starts at its first step)', () => {
     const { pairings: _, ...old } = withPairs();
-    expect(nextPairingMs(old, PACE, LADDER)).toBe(10 * S);
+    expect(nextPairingMs({ ...old, nursery: [] }, PACE, RULES)).toBe(10 * S);
   });
 
   it('the normal game counts pairings too, and its time is unchanged', () => {
     const s = ok(startPairing(withPairs(), 0, 1, T0, PACE, seq(0.5)));
     expect(s.pairings).toBe(1);
-    expect(s.clearing).toMatchObject({ stage: 'pairing', ms: pairingMs(PACE) });
+    expect(spotAt(s, 0).clearing).toMatchObject({ stage: 'pairing', ms: pairingMs(PACE) });
   });
 });

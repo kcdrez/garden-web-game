@@ -32,7 +32,7 @@ export function ReadyDetails({ s, now, actions, index, plant }: ReadyDetailsProp
   const sub = hatch && <HatchSub s={s} hatch={hatch} stage="ready" />;
   return (
     <>
-      <DetailsHead title={readyTitle(def)} sub={sub} face={<PlantFace plant={plant} colour={s.plots[index]?.colour} stage="grown" />} />
+      <DetailsHead title={readyTitle(def)} sub={sub} face={<PlantFace plant={plant} colour={s.plots[index]?.colour} pattern={s.plots[index]?.pattern} stage="grown" />} />
       <div className="details-body">
         {naming && <NameFriendStep s={s} onStay={(name) => actions.letItStay(index, name)} onCancel={() => setNaming(false)} />}
         {!naming && <ReadyChoices s={s} now={now} actions={actions} index={index} plant={plant} onStay={() => setNaming(true)} />}

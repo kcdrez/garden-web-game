@@ -2,7 +2,7 @@ import type { GameState } from '../../game/state';
 import { wellMothers } from '../../game/wellMothers';
 import { MoreInfo } from '../common/MoreInfo';
 import { CupsLine } from './CupsLine';
-import { flowLineText, nextToWakeText, plantingShareText, upkeepEachText } from './meadowWaterLabels';
+import { flowLineText, meadowDrinks, nextToWakeText, plantingShareText, upkeepEachText } from './meadowWaterLabels';
 import { IconText } from '../common/IconText';
 
 /**
@@ -12,6 +12,7 @@ import { IconText } from '../common/IconText';
 export function WellMothersRow({ s, now }: { s: GameState; now: number }) {
   if (!s.mothers?.length) return null;
   const w = wellMothers(s, now);
+  if (!meadowDrinks(w)) return null;
   return (
     <div className="row well-mothers" data-role="well-mothers">
       <span className="stack"><CupsLine w={w} />

@@ -39,7 +39,7 @@ export function ReadyPlot({ s, now, ui, actions, index, t, plant, bee, onBeeLeft
       {keepHeart && <KeepMark size="corner" />}
       <HelperMark>{[mintBadge(s, index, plant, now)]}</HelperMark>
       <span className="plot-icon bounce">
-        <PlantFace plant={plant} colour={s.plots[index]?.colour} stage="grown" />
+        <PlantFace plant={plant} colour={s.plots[index]?.colour} pattern={s.plots[index]?.pattern} stage="grown" />
         {bee && <RestingBee bee={bee} onLeft={onBeeLeft} />}
       </span>
       <ReadyTag s={s} now={now} index={index} plant={plant} quick={quick} />

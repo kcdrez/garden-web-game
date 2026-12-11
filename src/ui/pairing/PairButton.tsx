@@ -1,6 +1,6 @@
 import type { BPlusPace } from '../../game/content';
 import { nextPairingMs, offersPair, pairBlock } from '../../game/pairing';
-import { PAIRING_LADDER } from '../../mode';
+import { NURSERY } from '../../mode';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { BlockedButton } from '../common/BlockedButton';
@@ -12,12 +12,12 @@ type PairButtonProps = { s: GameState; index: number; now: number; pace: BPlusPa
 /**
  * `🐝 Pollinate` in a rooted plant's details (test 2, D111): a plain sticker, 🐝 in the leading slot (D151 items 2, 3),
  * `Both skip a gift · 1m`. Blocked, the subline says why (D71, D144): `Wake Pip first` when they aren't awake (D147
- * item 3), `The clearing is busy`. None while a bee is at them, or for a hybrid.
+ * item 3), `The clearing is busy` (`Every nursery spot is busy` with more than one). None while a bee is at them, or for a hybrid.
  */
 export function PairButton({ s, index, now, pace, onPair, onBlocked }: PairButtonProps) {
   if (!offersPair(s, index)) return null;
-  const block = pairBlock(s, index, now);
-  const subline = block ?? pairSubline(nextPairingMs(s, pace, PAIRING_LADDER));
+  const block = pairBlock(s, index, now, NURSERY);
+  const subline = block ?? pairSubline(nextPairingMs(s, pace, NURSERY));
   return (
     <BlockedButton className="sub wide lead pollinate" data-action="pair" data-mother={index} blocked={block === null ? null : {}} onBlocked={onBlocked}
       onClick={onPair}>

@@ -6,6 +6,7 @@ import type { Actions } from '../actions/types';
 import { BlockedButton } from '../common/BlockedButton';
 import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
+import { LookLine } from '../friends/LookLine';
 import { seedlingPerkText } from '../friends/labels';
 import { PlantFace } from '../PlantFace';
 import type { ClearingView } from './clearingView';
@@ -31,30 +32,31 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
   const closed = view.stage === 'pairing';
   const near = closed ? null : takesAfter(seedling, s.mothers ?? []);
   const nameOf = (index: number) => s.mothers?.[index]?.name ?? '';
-  const art = closed ? <SeedShell /> : <PlantFace plant={seedling.plant} colour={seedling.colour} stage="grown" />;
+  const art = closed ? <SeedShell /> : <PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="grown" />;
   const kind = <KindLine personality={seedling.personality} plant={seedling.plant} rest={` · ${SEEDLING_WORD}`} />;
   const child = closed ? art : <span className="plot-icon">{art}</span>;
-  useEffect(() => { if (!closed) actions.meetSeedling(); }, [closed]);
+  useEffect(() => { if (!closed) actions.meetSeedling(view.spot); }, [closed]);
   return (
     <>
       <DetailsHead tone="friend" title={view.names.join(' and ')} titleNode={<ParentsName names={view.names} />} face={art} eyebrow={<NurserySign />}
         sub={closed ? opensInText(view.remainingMs) : kind}
+        lines={closed ? undefined : <LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />}
         note={closed ? undefined : seedlingPerkText(seedling.personality)} />
       <div className="details-body">
         <div>
           <FamilyRow sides={familySides(s, seedling.parents)} child={child} near={near} />
           {near && <p className="family-says" data-role="takes-after">{takesAfterText(near, nameOf)}</p>}
         </div>
-        {!closed && <TakeButton full={seedlingTrayFull(s)} actions={actions} />}
+        {!closed && <TakeButton full={seedlingTrayFull(s)} actions={actions} spot={view.spot} />}
       </div>
     </>
   );
 }
 
 /** `Take the seedling`, or blocked `Your seeds are full` · `Plant one to make room`. */
-const TakeButton = ({ full, actions }: { full: boolean; actions: Actions }) => (
+const TakeButton = ({ full, actions, spot }: { full: boolean; actions: Actions; spot: number }) => (
   <BlockedButton className="primary wide" data-action="take-seedling" blocked={full ? {} : null} onBlocked={actions.blockedTap}
-    onClick={actions.takeSeedling}>
+    onClick={() => actions.takeSeedling(spot)}>
     {full ? <>{SEEDS_FULL}<small>{SEEDS_FULL_HINT}</small></> : TAKE_SEEDLING}
   </BlockedButton>
 );

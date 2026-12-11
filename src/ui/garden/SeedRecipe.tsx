@@ -9,17 +9,24 @@ import { KeepMark } from './KeepMark';
 import { KeepLevelLinks } from '../friends/KeepLevelLinks';
 import { CARD_KEEP_LOCK } from '../friends/keepLock';
 
+type SeedRecipeProps = {
+  icon: ReactNode; title: string; recipe: Recipe; actions: Pick<Actions, 'goTo'>;
+  /** A seedling's look in words, under the title (the Looks slice). */
+  look?: ReactNode;
+};
+
 /**
  * The selected seed's card (seed-card clarity B): "Plant" with each cost, "Get" with what comes
  * back and when, for an herb "Helps", and a need line for each thing it's short of (D36). `icon`
  * and `title`: the kind's emoji and name, or her face and "Pip's pumpkin" for a line seed. Screen
  * readers hear one sentence; the chips and words are hidden, but a need line's link stays reachable (#51).
  */
-export function SeedRecipe({ icon, title, recipe, actions }: { icon: ReactNode; title: string; recipe: Recipe; actions: Pick<Actions, 'goTo'> }) {
+export function SeedRecipe({ icon, title, look, recipe, actions }: SeedRecipeProps) {
   const { plant, get, helps } = recipe;
   return (
     <div className="recipe" data-role="recipe">
       <span className="recipe-who" aria-hidden="true"><span>{icon}</span>{title}</span>
+      {look}
       <p className="sr-only">{recipe.sentence}</p>
       <div className="ledger">
         <span className="ledger-lab" aria-hidden="true">Plant</span>

@@ -3,6 +3,7 @@
 
 import { PLANTS, RELATIVES, type PlantId } from './content';
 import type { PlantColour } from './colour';
+import type { Pattern } from './patterns';
 import type { Friend } from './friends';
 import { lineGrowMs, plotPersonality, type PlotLine } from './lineBonus';
 import type { PlotHatch } from './seedlings';
@@ -20,6 +21,8 @@ export interface Plot {
   boostAt?: number;
   /** B+: the colour rolled at planting (radish and pumpkin only for now; see `rollColour`). */
   colour?: PlantColour;
+  /** The Looks slice: a pair's child's pattern (see patterns.ts). Missing: none (plain art, no pattern words). */
+  pattern?: Pattern;
   /** B+: set once the plant is asked to stay (see friends.ts). A friend can't be harvested out. */
   friend?: Friend;
   /** B+: grown from a mother's line seed (see lineSeeds.ts): her personality's bonus applies. */

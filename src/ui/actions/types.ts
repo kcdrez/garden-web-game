@@ -117,10 +117,10 @@ export interface MotherActions {
 export interface PairingActions {
   /** 🐝 Pollinate this rooted plant with `partner` (indexes in the Meadow), with Undo. */
   pair(index: number, partner: number): void;
-  /** Take the seedling in the clearing to the seed tray (it's picked there). */
-  takeSeedling(): void;
-  /** The player has met the seedling in the clearing (it's no longer new). */
-  meetSeedling(): void;
+  /** Take the seedling in nursery spot `spot` to the seed tray (it's picked there). */
+  takeSeedling(spot: number): void;
+  /** The player has met the seedling in nursery spot `spot` (it's no longer new). */
+  meetSeedling(spot: number): void;
   /** Pick a seedling in the tray (its index there). */
   selectSeedling(index: number): void;
 }

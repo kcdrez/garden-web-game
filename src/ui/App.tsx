@@ -39,7 +39,7 @@ import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
-import { DEV_TOOLS, HOME_PLACE } from '../mode';
+import { buildPace, DEV_TOOLS, HOME_PLACE } from '../mode';
 
 
 export function App() {
@@ -49,7 +49,7 @@ export function App() {
   const [ui, setUi] = useState<UiState>(() =>
     startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace() ?? HOME_PLACE), arrivalBook(s, now, loadBook())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
-  const [pace, setPace] = useState<BPlusPace>(loadPace);
+  const [pace, setPace] = useState<BPlusPace>(() => buildPace(loadPace()));
   const patchUi = (p: Partial<UiState>) => setUi((u) => patched(u, p));
   const desktop = useMediaQuery(DESKTOP);
   const topBar = useTopBarHeight();

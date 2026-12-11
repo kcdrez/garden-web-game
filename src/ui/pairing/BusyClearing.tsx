@@ -28,9 +28,9 @@ const clearingLabel = (view: ClearingView): string =>
 export function BusyClearing({ s, ui, actions, view }: BusyClearingProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const moment = useHatchMoment(ref, view.stage, view.fresh);
-  const open = isSelected(ui, 'seedling', 0);
+  const open = isSelected(ui, 'seedling', view.spot);
   const clearing = (
-    <button ref={ref} className={clearingClass(view, moment, open)} data-action="seedling" data-role="clearing" data-stage={view.stage}
+    <button ref={ref} className={clearingClass(view, moment, open)} data-action="seedling" data-role="clearing" data-spot={view.spot} data-stage={view.stage}
       aria-label={clearingLabel(view)}>
       <NurserySign />
       {view.fresh && <NewMark />}
@@ -38,7 +38,7 @@ export function BusyClearing({ s, ui, actions, view }: BusyClearingProps) {
     </button>
   );
   return (
-    <DetailsPopover open={open} onOpenChange={(o) => actions.showDetails('seedling', 0, o)} trigger={clearing}>
+    <DetailsPopover open={open} onOpenChange={(o) => actions.showDetails('seedling', view.spot, o)} trigger={clearing}>
       <SeedlingCard s={s} view={view} actions={actions} />
     </DetailsPopover>
   );

@@ -4,6 +4,7 @@ import { seenTabs } from '../../game/seedTabs';
 import { returnableSeeds } from '../../game/seeds';
 import { CHILD_GROW_MS } from '../../mode';
 import { parentNames } from '../pairing/labels';
+import { LookLine } from '../friends/LookLine';
 import { PlantFace } from '../PlantFace';
 import { activeLine, activeSeedling } from '../uiState';
 import type { ViewProps } from '../viewProps';
@@ -58,11 +59,12 @@ function SeedlingInfo({ s, now, index, actions }: CardProps) {
   const seedling = s.seedlings[index];
   const def = PLANTS[seedling.plant];
   const name = parentNames(s, seedling.parents).join(' and ');
-  const icon = <PlantFace plant={seedling.plant} colour={seedling.colour} stage="sprout" />;
+  const icon = <PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="sprout" />;
   const recipe = seedRecipe(s, def, now, { name, personality: seedling.personality, seedling: true, baseGrowMs: CHILD_GROW_MS });
   return (
     <div className="seed-info-row">
-      <SeedRecipe icon={icon} title={lineSeedTitle(def, name)} recipe={recipe} actions={actions} />
+      <SeedRecipe icon={icon} title={lineSeedTitle(def, name)} recipe={recipe} actions={actions}
+        look={<LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />} />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 // How different two colours look (#58): CIEDE2000 ΔE, the eye's "a different colour", rather than
-// a luminance ratio (a deep red radish and brown soil have almost the same luminance).
+// a luminance ratio (a deep red radish and brown soil have almost the same luminance). And the one place a luminance
+// ratio is the right test: a pattern drawn on a body (the Looks slice's 3:1 rule, Arthur's spec §3).
 
+import { PATTERN_CONTRAST } from './content';
 import type { PlantColour } from './colour';
 
 /** Red, green and blue, 0–255. */
@@ -82,3 +84,38 @@ export function deltaE2000(x: Lab, y: Lab): number {
 
 /** How different two screen colours look, as CIEDE2000 ΔE. */
 export const colourDistance = (a: Rgb, b: Rgb): number => deltaE2000(toLab(a), toLab(b));
+
+/** WCAG relative luminance of a plant colour as the screen shows it (0 black – 1 white). */
+export function luminance(c: PlantColour): number {
+  const [r, g, b] = plantRgb(c).map(toLinear);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio between two plant colours (1–21). */
+export function contrastRatio(a: PlantColour, b: PlantColour): number {
+  const [x, y] = [luminance(a), luminance(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+/** Below this luminance a body counts as deep, so its pattern goes paler; at or above it, the pattern goes deeper. */
+const DEEP_BODY = 0.18;
+
+/** Step `colour` by `step` until it reads at 3:1 on `body` or `done` says stop. */
+function stepUntilReads(body: PlantColour, colour: PlantColour, step: (c: PlantColour) => PlantColour, done: (c: PlantColour) => boolean) {
+  let c = colour;
+  while (contrastRatio(c, body) < PATTERN_CONTRAST && !done(c)) c = step(c);
+  return c;
+}
+
+/**
+ * The colour a pattern is drawn in on this body (Arthur's spec §3): as bred if it already reads at 3:1; on a light body
+ * deeper (brightness down by 2), on a deep one paler (brightness 100, then saturation down by 2), until it does. The hue
+ * never changes, so neither does its name.
+ */
+export function patternInk(body: PlantColour, pattern: PlantColour): PlantColour {
+  if (contrastRatio(pattern, body) >= PATTERN_CONTRAST) return pattern;
+  if (luminance(body) >= DEEP_BODY) {
+    return stepUntilReads(body, pattern, (c) => ({ ...c, brightness: Math.max(0, c.brightness - 2) }), (c) => c.brightness === 0);
+  }
+  return stepUntilReads(body, { ...pattern, brightness: 100 }, (c) => ({ ...c, saturation: Math.max(0, c.saturation - 2) }), (c) => c.saturation === 0);
+}

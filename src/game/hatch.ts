@@ -5,11 +5,16 @@ import { PAIRING, PERSONALITY_IDS, type PersonalityId, type PlantId } from './co
 import { blendColour, rollColour, type PlantColour, type Rng } from './colour';
 import { colourDistance, plantRgb } from './colourDistance';
 import type { Mother } from './mothers';
+import { inheritPattern, type Pattern } from './patterns';
 
-/** A pair's seedling: what it grows into, its own colour and personality, and its parents (indexes in the Meadow). */
+/**
+ * A pair's seedling: what it grows into, its own colour, pattern (the Looks slice; missing for a hybrid, or when a parent
+ * has no pattern, as in the normal game) and personality, and its parents (indexes in the Meadow).
+ */
 export interface Seedling {
   plant: PlantId;
   colour: PlantColour;
+  pattern?: Pattern;
   personality: PersonalityId;
   parents: [number, number];
 }
@@ -29,14 +34,25 @@ export function rollPersonality(a: PersonalityId, b: PersonalityId, rng: Rng): P
 /** A parent's colour (one rooted before colours has none: their kind's roll stands in). */
 const parentColour = (m: Mother, rng: Rng): PlantColour => m.colour ?? rollColour(m.plant, rng)!;
 
+/**
+ * The child's pattern (D182 item 5), rolled after everything else so older rolls don't move: none for a hybrid (it
+ * keeps its built two-tone) or when either parent has no pattern (the normal game's plants).
+ */
+function childPattern(plant: PlantId, a: Mother, b: Mother, rng: Rng): { pattern?: Pattern } {
+  if (isHybrid(plant) || !a.pattern || !b.pattern || !a.colour || !b.colour) return {};
+  return { pattern: inheritPattern({ colour: a.colour, pattern: a.pattern }, { colour: b.colour, pattern: b.pattern }, rng) };
+}
+
 /** The seedling two rooted plants (`parents`: their indexes) make, rolled once. */
 export function rollSeedling(mothers: Mother[], parents: [number, number], rng: Rng): Seedling {
   const [a, b] = parents.map((i) => mothers[i]);
+  const plant = seedlingKind(a.plant, b.plant);
   return {
-    plant: seedlingKind(a.plant, b.plant),
+    plant,
     colour: blendColour(parentColour(a, rng), parentColour(b, rng), rng),
     personality: rollPersonality(a.personality, b.personality, rng),
     parents,
+    ...childPattern(plant, a, b, rng),
   };
 }
 

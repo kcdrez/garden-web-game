@@ -1,5 +1,6 @@
 import type { Seedling } from '../../game/hatch';
 import { ProgressLine } from '../common/ProgressLine';
+import { LookLine } from '../friends/LookLine';
 import { PlantFace } from '../PlantFace';
 import { opensInText } from './labels';
 import { ParentsName } from './ParentsName';
@@ -37,8 +38,9 @@ export const OpenMiddle = ({ seedling, names, live }: OpenProps) => (
       <HatchFlowers />
       {live && <SeedShell />}
       <ShellHalf side="left" /><ShellHalf side="right" />
-      <span className="plot-icon"><PlantFace plant={seedling.plant} colour={seedling.colour} stage="grown" /></span>
+      <span className="plot-icon"><PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="grown" /></span>
     </span>
+    <LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />
     <span className="spot-name"><ParentsName names={names} /></span>
   </span>
 );

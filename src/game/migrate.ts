@@ -2,13 +2,15 @@
 
 import { POT, TUTORIAL, type PlantId, type ResearchId } from './content';
 import type { HiveState } from './hive';
+import type { Clearing } from './pairing';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
 /** v23's Bees chapter, five levels (D131 replaced them with two knobs). */
 type OldBeesId = 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5';
 type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId | OldBeesId; startedAt: number } | null };
-type SaveV23 = Omit<GameState, 'version' | 'relatives' | 'hive' | 'research'> & {
+type SaveV24 = Omit<GameState, 'version' | 'nursery'> & { version: 24; clearing: Clearing | null };
+type SaveV23 = Omit<SaveV24, 'version' | 'relatives' | 'hive' | 'research'> & {
   version: 23; hive: Omit<HiveState, 'boxes' | 'boxesStartedAt' | 'madeHoney'>; research: ResearchV23;
 };
 type SaveV22 = Omit<SaveV23, 'version' | 'clearing' | 'seedlings'> & { version: 22 };
@@ -72,7 +74,7 @@ const doneFrom = (old: ResearchV23, had: (id: OldBeesId) => boolean): ResearchId
  * tulip; Bees 2 / 5 → 📦 Boxes 5 / 6 (holds 10 / 11, as before); Bees 3 → Busy wings 3; a Bees level being studied
  * stops and its honey comes back. A built Hive has made honey, so going to seed is open.
  */
-function fromV23(old: SaveV23): GameState {
+function fromV23(old: SaveV23): SaveV24 {
   const had = (id: OldBeesId) => old.research.done.includes(id);
   const studying = old.research.current;
   const refund = studying && isOldBees(studying.id) ? OLD_BEES_HONEY[studying.id] : 0;
@@ -81,12 +83,21 @@ function fromV23(old: SaveV23): GameState {
   return { ...old, version: 24, honey: old.honey + refund, relatives: relativesFrom(had), hive, research };
 }
 
+/**
+ * v24 → v25 (the Looks slice, D183: nursery spots): the one clearing becomes the first nursery spot, with every pairing
+ * so far counted as its own (its ladder carries on where it was).
+ */
+function fromV24({ clearing, ...old }: SaveV24): GameState {
+  return { ...old, version: 25, nursery: [{ clearing, pairings: old.pairings ?? 0 }] };
+}
+
 /** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 24) return raw as GameState;
-  if (raw.version === 23) return fromV23(raw as SaveV23);
-  if (raw.version === 22) return fromV23(fromV22(raw as SaveV22));
-  if (raw.version === 21) return fromV23(fromV22(fromV21(raw as SaveV21)));
-  if (raw.version === 20) return fromV23(fromV22(fromV21(fromV20(raw as SaveV20))));
+  if (raw.version === 25) return raw as GameState;
+  if (raw.version === 24) return fromV24(raw as SaveV24);
+  if (raw.version === 23) return fromV24(fromV23(raw as SaveV23));
+  if (raw.version === 22) return fromV24(fromV23(fromV22(raw as SaveV22)));
+  if (raw.version === 21) return fromV24(fromV23(fromV22(fromV21(raw as SaveV21))));
+  if (raw.version === 20) return fromV24(fromV23(fromV22(fromV21(fromV20(raw as SaveV20)))));
   return null;
 }

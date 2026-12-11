@@ -8,14 +8,15 @@ const flyingBetween = (clearing: Clearing | null): [number, number] | null =>
   clearing?.stage === 'pairing' ? clearing.seedling.parents : null;
 
 /**
- * The Meadow's one pollinating bee (bee-path spec §1, D126): it flies first parent → other parent → the seed in the
- * clearing → back, in their own spots (rooted plants stay put). Leaves when the seed opens. Decoration: aria-hidden.
+ * A nursery spot's pollinating bee (bee-path spec §1, D126; one per spot, D183): it flies first parent → other parent →
+ * the seed in its spot → back, in their own spots (rooted plants stay put). Leaves when the seed opens. Decoration:
+ * aria-hidden.
  */
-export function PollenBee({ clearing }: { clearing: Clearing | null }) {
+export function PollenBee({ spot, clearing }: { spot: number; clearing: Clearing | null }) {
   const ref = useRef<HTMLSpanElement>(null);
   const parents = flyingBetween(clearing);
   const leaving = useBeeLeaving(parents !== null);
-  useBeeRoute(ref, parents);
+  useBeeRoute(ref, spot, parents);
   if (!parents && !leaving) return null;
   return <span ref={ref} className={`pollen-bee${leaving ? ' leaving' : ''}`} aria-hidden="true">🐝</span>;
 }

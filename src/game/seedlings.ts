@@ -1,11 +1,12 @@
-// Test 2's seedlings in the seed tray (plan 2026-12-09, Step 8 §4; D104): `Take the seedling` moves it from the
-// clearing to your seeds (one packet each: each has its own colour), up to PAIRING.trayCap; with the tray full it
-// waits in the clearing, nothing lost. Planted like a line seed, it carries its colour and personality (its bonus
+// Test 2's seedlings in the seed tray (plan 2026-12-09, Step 8 §4; D104): `Take the seedling` moves it from its
+// nursery spot to your seeds (one packet each: each has its own colour), up to PAIRING.trayCap; with the tray full it
+// waits in its spot, nothing lost. Planted like a line seed, it carries its colour and personality (its bonus
 // applies, see lineBonus.ts) and its parents. Pure rules: `now` comes in as an argument.
 
 import { PAIRING } from './content';
 import type { Plot } from './growth';
 import type { Seedling } from './hatch';
+import { changeSpot, spotAt } from './nursery';
 import { sow } from './plots';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
@@ -16,23 +17,34 @@ export type PlotHatch = Pick<Seedling, 'parents' | 'personality'>;
 /** Is the tray full of seedlings (the next one waits in the clearing)? */
 export const seedlingTrayFull = (s: GameState): boolean => s.seedlings.length >= PAIRING.trayCap;
 
-/** The player has met the seedling in the clearing (it's no longer new). The same state if nothing changes. */
-export function meetSeedling(s: GameState): GameState {
-  if (s.clearing?.stage !== 'hatched' || s.clearing.seen) return s;
-  return { ...s, clearing: { ...s.clearing, seen: true } };
+/** Does a seedling the player hasn't met wait in any nursery spot? */
+export const hasUnmetSeedling = (s: GameState): boolean =>
+  s.nursery.some(({ clearing }) => clearing?.stage === 'hatched' && !clearing.seen);
+
+/** The player has met the seedling in nursery spot `spot` (it's no longer new). The same state if nothing changes. */
+export function meetSeedling(s: GameState, spot = 0): GameState {
+  const clearing = spotAt(s, spot).clearing;
+  if (clearing?.stage !== 'hatched' || clearing.seen) return s;
+  return changeSpot(s, spot, (n) => ({ ...n, clearing: { ...clearing, seen: true } }));
 }
 
-/** Take the hatched seedling to your seeds: the clearing frees for the next pair. Refused while the tray is full. */
-export function takeSeedling(state: GameState, now: number): Result {
+/** Take spot `spot`'s hatched seedling to your seeds: the spot frees for the next pair. Refused while the tray is full. */
+export function takeSeedling(state: GameState, now: number, spot = 0): Result {
   const s = settle(state, now);
-  if (s.clearing?.stage !== 'hatched') return { ok: false, error: 'No seedling in the clearing' };
+  const clearing = spotAt(s, spot).clearing;
+  if (clearing?.stage !== 'hatched') return { ok: false, error: 'No seedling in the clearing' };
   if (seedlingTrayFull(s)) return { ok: false, error: 'Your seeds are full' };
-  return { ok: true, state: { ...s, clearing: null, seedlings: [...s.seedlings, s.clearing.seedling] } };
+  const freed = changeSpot(s, spot, (n) => ({ ...n, clearing: null }));
+  return { ok: true, state: { ...freed, seedlings: [...s.seedlings, clearing.seedling] } };
 }
 
-/** A seedling's crop, planted at `now`: its kind and colour (no new shift), its personality and parents, and a fixed grow time. */
-const seedlingCrop = ({ plant, colour, parents, personality }: Seedling, now: number, baseGrowMs?: number): Plot => ({
-  plant, plantedAt: now, colour, hatch: { parents, personality }, ...(baseGrowMs === undefined ? {} : { baseGrowMs }),
+/**
+ * A seedling's crop, planted at `now`: its kind, colour (no new shift) and pattern, its personality and parents, and a
+ * fixed grow time.
+ */
+const seedlingCrop = ({ plant, colour, pattern, parents, personality }: Seedling, now: number, baseGrowMs?: number): Plot => ({
+  plant, plantedAt: now, colour, ...(pattern ? { pattern } : {}), hatch: { parents, personality },
+  ...(baseGrowMs === undefined ? {} : { baseGrowMs }),
 });
 
 /**
@@ -50,6 +62,6 @@ export function plantSeedling(state: GameState, plotIndex: number, index: number
 
 /** A dug-up seedling goes back to the tray, even past the cap (nothing lost). */
 export function giveSeedlingBack(s: GameState, plot: Plot, hatch: PlotHatch): GameState {
-  const seedling: Seedling = { plant: plot.plant, colour: plot.colour!, ...hatch };
+  const seedling: Seedling = { plant: plot.plant, colour: plot.colour!, ...(plot.pattern ? { pattern: plot.pattern } : {}), ...hatch };
   return { ...s, seedlings: [...s.seedlings, seedling] };
 }

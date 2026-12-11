@@ -1,10 +1,10 @@
 // What differs between builds (Vite's mode). `play` and `meadow` are KC's playtest builds: no dev tools, their own tab
-// title. `meadow` (`npm run meadow`, the Meadow start proof of concept) also starts a fresh save in the Meadow and pairs
-// on a short ladder. Browser edge: the rules take these as arguments.
+// title. `meadow` (`npm run meadow`, the Meadow start proof of concept) also starts a fresh save in the Meadow, pairs
+// on a short ladder in nursery spots that open as you pair, and shows the Looks slice's words. Browser edge: the rules take these as arguments.
 
-import { MEADOW_START } from './game/content';
+import { MEADOW_START, PLAY_PACE, type BPlusPace } from './game/content';
 import { meadowStart } from './game/meadowStart';
-import type { PairingLadder } from './game/pairingLadder';
+import type { NurseryRules } from './game/nursery';
 import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
 
@@ -17,11 +17,17 @@ export const DEV_TOOLS = MODE !== 'play' && !MEADOW;
 /** The tab title, so KC can tell the builds apart. */
 export const TAB_TITLE: string | null = { play: 'Garden · Play', meadow: 'Garden · Meadow' }[MODE] ?? null;
 
-/** A fresh save. */
-export const freshGame: (now: number) => GameState = MEADOW ? (now) => meadowStart(now) : newGame;
+/** The B+ pace this build plays at, from the stored one: the Meadow start's own over it (a child ready at once, no upkeep). */
+export const buildPace = (stored: BPlusPace): BPlusPace => (MEADOW ? { ...stored, ...MEADOW_START.pace } : stored);
 
-/** Pairing times: a ladder, or none (one gift's paced time). */
-export const PAIRING_LADDER: PairingLadder | undefined = MEADOW ? MEADOW_START.pairingLadderMs : undefined;
+/** A fresh save. */
+export const freshGame: (now: number) => GameState = MEADOW ? (now) => meadowStart(now, buildPace(PLAY_PACE)) : newGame;
+
+/** The nursery: the Meadow start's pairing ladder and spots that open, or the normal game's one spot at one gift's time. */
+export const NURSERY: NurseryRules = MEADOW ? { ladder: MEADOW_START.pairingLadderMs, spots: MEADOW_START.nurserySpots } : {};
+
+/** The Looks slice's words show (colour and pattern names, the lineage line): the Meadow start only (D182). */
+export const LOOKS_WORDS = MEADOW;
 
 /** How long a planted child grows: fixed in the Meadow start, or undefined (its kind's time). */
 export const CHILD_GROW_MS: number | undefined = MEADOW ? MEADOW_START.childGrowMs : undefined;

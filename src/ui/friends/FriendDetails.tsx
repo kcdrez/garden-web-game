@@ -15,6 +15,8 @@ import { CareBox } from './CareBox';
 import { FriendGift } from './FriendGift';
 import { GiftDetailsView } from './GiftDetailsView';
 import { KindLine } from './KindLine';
+import { LineageLines } from './LineageLines';
+import { LookLine } from './LookLine';
 import { lineParentName, SEEDS_LATER, WATERING_INFO } from './labels';
 import { PerkLine } from './PerkLine';
 import { NextStage } from './NextStage';
@@ -40,10 +42,11 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
   const meeting = fresh && voice.moment === 'named' && firstOfPersonality(s, friend);
   const her = { s, now, actions, index };
   const kind = { personality: friend.personality, plant: plot.plant, like: lineParentName(s, plot) };
+  const looks = <><LookLine plant={plot.plant} colour={plot.colour} pattern={plot.pattern} /><LineageLines s={s} parents={plot.hatch?.parents} /></>;
   return (
     <>
-      <DetailsHead tone="friend" title={friend.name} sub={<KindLine {...kind} fresh={meeting} />}
-        note={PERSONALITIES[friend.personality].note} face={<PlantFace plant={plot.plant} colour={plot.colour} stage="grown" />}
+      <DetailsHead tone="friend" title={friend.name} sub={<KindLine {...kind} fresh={meeting} />} lines={looks}
+        note={PERSONALITIES[friend.personality].note} face={<PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage="grown" />}
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
         <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} />

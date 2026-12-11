@@ -7,6 +7,8 @@ import { motherStatesAt } from '../../game/wellMothers';
 import type { Actions } from '../actions/types';
 import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
+import { LineageLines } from '../friends/LineageLines';
+import { LookLine } from '../friends/LookLine';
 import { PartnerPicker } from '../pairing/PartnerPicker';
 import { usePairPick } from '../pairing/usePairPick';
 import { useFreshLine } from '../voice/useFreshLine';
@@ -47,6 +49,7 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={PERSONALITIES[m.personality].note}
         sub={<KindLine personality={m.personality} plant={m.plant} />}
+        lines={<><LookLine plant={m.plant} colour={m.colour} pattern={m.pattern} /><LineageLines s={s} parents={m.parents} /></>}
         rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />
       <div className="details-body">
         <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />

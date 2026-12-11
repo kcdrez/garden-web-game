@@ -144,8 +144,8 @@ export const linePacketLabel = (name: string, kind: string, left: number, person
   `${name}'s ${kind.toLowerCase()} seeds, ${left} left, ${likeParentText(personality, name)}${CAN_BE_KEPT}`;
 
 /** A seedling packet's name for screen readers (hatch spec §5): `Pip and Moss's seedling, hybrid, can be kept`. */
-export const seedlingPacketLabel = (name: string, kind: string, keepable: boolean): string =>
-  `${name}, ${kind.toLowerCase()}${keepable ? CAN_BE_KEPT : ''}`;
+export const seedlingPacketLabel = (name: string, what: string, keepable: boolean): string =>
+  `${name}, ${what.toLowerCase()}${keepable ? CAN_BE_KEPT : ''}`;
 
 /** The tab the tray shows: the picked one, or the first with seeds if that one has none yet. */
 export const trayTab = (picked: SeedTab, tabs: SeedTab[]): SeedTab => (tabs.includes(picked) ? picked : tabs[0] ?? picked);

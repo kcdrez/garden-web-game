@@ -120,6 +120,9 @@
   --meadow-clearing-h: 46px;   /* the sunny clearing (test 2's hatch) */
   /* Pollinating and the hatch (test 2, D104/D105/D111; design/ui/2026-12-10-hatch.md) */
   --meadow-clearing-busy-h: 112px; /* the clearing while it holds a seed or a seedling (parent · seed · parent) */
+  --nursery-spot-min-h: 156px;   /* a nursery spot (Looks slice spec §6); 176px at 1200px+ */
+  --nursery-cols: 2;             /* nursery spots per row (spec: 4 at 1200px+; kept 2, the desktop Meadow is a 400px panel) */
+  --nursery-later-ring: var(--color-grass-dark); /* the not-yet-open spot's dashed oval (decoration) */
   --hatch-seed: 40px;          /* the closed seed in the clearing */
   --clearing-bee: 24px;        /* D111, D126: the pollinating bee flying between the parents and the seed (28px at 1200px+) */
   --packet-parent: 20px;       /* a seedling packet's two parent faces, in the price slot */
@@ -287,6 +290,7 @@
     --meadow-art: 80px; --meadow-mound-w: 96px; --meadow-mound-h: 20px;
     --meadow-sky-h: 68px; --meadow-hill-h: 26px; --meadow-clearing-h: 52px;
     --meadow-clearing-busy-h: 132px; --hatch-seed: 48px; --clearing-bee: 28px;
+    --nursery-spot-min-h: 176px; /* --nursery-cols stays 2: the Meadow is the 400px place panel here, not a wide field */
     --mark: 36px; --mark-glyph: 24px;
     --mark-corner: 34px; --mark-corner-glyph: 24px;
   }

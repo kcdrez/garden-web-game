@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { spotAt } from './nursery';
 import { canRestInstead, restMother, wakeMother, wakeNeedsChoice } from './restSwitch';
 import { collectMotherGift, changeMothers, motherGiftStatus } from './mothers';
 import { offersPair, pairBlock, pairCandidates, pairPartners, pairingOf, startPairing } from './pairing';
@@ -68,9 +69,9 @@ describe('who can pair', () => {
 describe('pairing', () => {
   it('the clearing holds their seed for one gift\'s time; both say so', () => {
     const s = paired();
-    expect(s.clearing).toMatchObject({ stage: 'pairing', startedAt: T0 + 10, ms: PAIRING_MS, seedling: { plant: 'hybrid', parents: [0, 1] } });
+    expect(spotAt(s, 0).clearing).toMatchObject({ stage: 'pairing', startedAt: T0 + 10, ms: PAIRING_MS, seedling: { plant: 'hybrid', parents: [0, 1] } });
     expect(s.mothers![0]).toMatchObject({ pairing: true, said: { line: 'paired', at: T0 + 10 } });
-    expect(pairingOf(s, 1, T0 + 40)).toEqual({ partner: 0, remainingMs: PAIRING_MS - 30 });
+    expect(pairingOf(s, 1, T0 + 40)).toEqual({ partner: 0, remainingMs: PAIRING_MS - 30, ms: PAIRING_MS });
     expect(pairingOf(s, 2, T0 + 40)).toBeNull();
     expect(motherVoice(s.mothers![0], 'drinking').moment).toBe('paired');
   });
@@ -118,12 +119,12 @@ describe('pairing', () => {
 
 describe('the hatch: settle closes the pairing at its stored end time', () => {
   it('until then the seed is closed', () => {
-    expect(settle(paired(), END - 1).clearing!.stage).toBe('pairing');
+    expect(spotAt(settle(paired(), END - 1), 0).clearing!.stage).toBe('pairing');
   });
 
   it('then the seedling stands in the clearing, new, and both parents say so', () => {
     const s = settle(paired(), END + 5_000);
-    expect(s.clearing).toEqual({ stage: 'hatched', hatchedAt: END, seedling: paired().clearing!.seedling });
+    expect(spotAt(s, 0).clearing).toEqual({ stage: 'hatched', hatchedAt: END, seedling: spotAt(paired(), 0).clearing!.seedling });
     expect(s.mothers![0].pairing).toBeUndefined();
     expect(s.mothers![1].said).toEqual({ line: 'hatched', at: END });
     expect(motherVoice(s.mothers![1], 'drinking')).toEqual({ moment: 'hatched', at: END });
@@ -133,7 +134,7 @@ describe('the hatch: settle closes the pairing at its stored end time', () => {
   });
 
   it('a seedling\'s colour sits between its parents\'', () => {
-    const { colour } = paired().clearing!.seedling;
+    const { colour } = spotAt(paired(), 0).clearing!.seedling;
     expect(colour.hue).toBe(9); // 330° → 48°, the short way round
   });
 });
