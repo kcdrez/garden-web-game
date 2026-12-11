@@ -18,12 +18,12 @@ proposal (c0c8ec2) are in. D225–D228 decided. Items 1–3 below are done; the 
    leaves on their own, no tab bar, plus the raise ladder (D227), "let them all drift" (D228), **bees only when
    usable (D229)** and **#206** (the pick plants the stowaway too). In build. Small to medium; stop and tell Paige if
    it grows.
-   - **Next small build after it:** the elders' gift ripens in view (D230) + the "looks like" mark (D231).
-   - **Small build after that:** KC's elder names (P2, once he picks; [options](proposals/2026-12-11-pod-build-notes.md))
-     + a trimmed Meadow dev panel (P6).
+   - **Next small build after it:** the "looks like" mark (D231) + the elder names Old Rowan, Old Linden, Old Yew (D237).
+   - **Then:** the earned gift (D238, after Desire's short revision and Simon's check; D230's timer dropped) + a trimmed
+     Meadow dev panel (P6).
    - **In parallel: Simon's run 0** (D226, with D229) models D225 in `tools/`, then run 1 (A-flat vs A-early, plus
      pollination time by generation as a variant, P8).
-2. **KC answers batch C's goals** ([draft](proposals/2026-12-11-batch-c-goals.md), 866f801): his rhythm answer (Q1) sets A-rhythm and the pairing
+2. **KC confirms batch C's goals** (rhythm D233, personality D234 and the send-off D235 are decided) ([draft](proposals/2026-12-11-batch-c-goals.md), 866f801): his rhythm answer (Q1) sets A-rhythm and the pairing
    ladder's top (D226, D227).
 3. **New plant kinds as breeding stock** (D217 amendment): Desire scopes unlock routes after the timing pass; KC picks.
 4. **Desire, after KC's goals:** batch C options (#97 with K21), #101, #102 (near-twins and P5's redundant combos: run 0's numbers feed it), #103.

@@ -2,7 +2,55 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 2396f0a, after the pod-build notes)
+## ▶ Pick up here (2026-12-11, PM, at e3fe8ae)
+
+**Correction (PM, 2026-12-11, at e3fe8ae):** KC answered his open questions: D233 rhythm, D234 personality, D235 a
+friend leaves only by choice, D236 one-place calls confirmed, D237 elder names, **D238 the gift is earned (overrides
+D230)**; #106 pixel art and #107 pollination by generation are new. Simon's one-place runs 0–2 are in (e3fe8ae). Devin
+built one place, part 1 (3ecebe8, in a worktree; D232 rulings).
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin: finish one place** (D225, D227–D229, D232, #206).
+2. **Devin, next small build:** the "looks like" mark (D231) + the elder names (D237). D230's timer is dropped.
+3. **Desire, short revision:** the earned gift (D238): what earns it (a grandchild?), shown from the start; Simon checks
+   it doesn't land all three primaries in the first sitting. Then Devin builds it.
+4. **KC confirms batch C's goals** ([link](proposals/2026-12-11-batch-c-goals.md)); then Desire's options: personality
+   effects (D234), the send-off (D235), #102, #103, #106.
+5. **Desire:** new plant kinds' unlock routes (D217 amendment, #94).
+6. **Phone preview** only when KC tests on his phone. Alpha #65–#71 parked.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **Batch C goals: do the drafted goals, targets and non-goals stand?** ([link](proposals/2026-12-11-batch-c-goals.md))
+   - **a.** Confirm as drafted, now with your rhythm, personality and send-off answers folded in (recommended)
+   - **b.** Change some (say which)
+
+2. **Pollination time by generation (P8, #107): which rule?**
+   - **a.** Keep today's per-bee ladder (recommended: Simon's run shows by-generation alone more than doubles near-twins)
+   - **b.** The longer of the bee's and the generation's (safe, but barely different from today)
+   - **c.** By generation only
+
+3. **The elders' gift (D238): is this enough to solve your concerns?** (after Desire's short revision)
+   - **a.** Earned when a grandchild of that elder blooms, with each elder's bundle saying so from the start (recommended draft, pending Desire and Simon)
+   - **b.** Earned when one of their children blooms (faster; all three primaries likely in the first sitting)
+
+4. **Pixel art in the late game (#106): is it the late game, and does "looks like" compare names or exact colours?**
+   - **a.** Later, with batch C; names for now (recommended: not blocking)
+   - **b.** Decide now
+
+Decided for you, override if you want
+
+5. **Elder names in the stock list?**
+   - **a.** No tree names or titles join the stock names, so the elders always stand out (D237)
+   - **b.** Other options considered: none
+
+6. **One place, Part 1 details (D232)?**
+   - **a.** The row keeps bee-departure order; drifting is offered on the pod card before planting, even for an all-alike pod (first friend and gifts excepted); the raise ladder counts friends as they're raised; the stowaway goes at the row's end
+   - **b.** Other options considered: a ~10 s drift window after planting (too short to be a choice)
+
+**Waiting on KC's feel from play:** real timers; one place once built.
+
+### Pick-up notes at 2396f0a, after the pod-build notes (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11):** Desire's [pod-build notes](proposals/2026-12-11-pod-build-notes.md) are in; Paige
 called P7 B (D230) and P5 A (D231); P8's variants are in Simon's run 1. Devin is building one place (D225 + D227–D229
@@ -108,7 +156,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D232 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D238 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3059,6 +3107,33 @@ batch (Next session); pots stay instant until #37 is decided.
   3. **"Friends raised so far" (D227) counts Meadow friends plus named friends still growing,** so two raised at once
      get different ladder steps. OK: the ladder is by friends, in the order they're raised.
   4. **#206: the stowaway takes the end of the row,** not the place beside its sibling, so no cell shifts. OK.
+- **D233: the rhythm is plan, leave, look forward (KC decision, 2026-12-11; batch C Q1, #97).** KC: "a". After the first
+  session the game is a few real decisions, then leave and look forward to coming back; the first hour stays dense
+  (D227). This opens the raise ladder's top (A-rhythm) and the pairing ladder's top for Simon and Desire to tune.
+  Rejected: an active game of many short timers and 30-minute-plus sessions. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
+- **D234: personality is a breedable trait with a visible effect (KC decision, 2026-12-11; batch C Q2, #97, K17,
+  K21).** KC: "a". Who they are, plus a small visible, inherited effect that both carers and planners see. Desire's
+  batch C options design the effects. Rejected: a full bred trait to plan around; voice and story only. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
+- **D235: a friend leaves only by the player's choice, as a happy send-off; elders never leave on their own (KC
+  decision, 2026-12-11; batch C Q3, #101, #102).** KC: "a". Never taken from you, never sold. How a send-off works,
+  and whether "let them all drift" (D228) and the "looks like" mark (D231) are enough for crowding, goes to Desire's
+  batch C options. Rejected: no one ever leaves. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
+- **D236: KC confirms the one-place and pod-notes calls (KC decision, 2026-12-11).** Leaves on their own (D225 L1):
+  "agreed, open to new mechanic in the future" (a leaves choice can come later, batch C). Bees only when usable (D229),
+  the raise ladder (D227), raise none (D228) and the "looks like" mark (D231): "rest are good". [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
+- **D237: the elders are Old Rowan (red), Old Linden (yellow) and Old Yew (blue) (KC decision, 2026-12-11; P2).** KC:
+  "a". The gardener may drop the title in casual lines. **Follow-on (PM):** no tree names or titles join the stock name
+  list (`FRIENDS.names`), so the elders always stand out. Rejected: Marlowe / Ellery / Winslow, Rubra / Aurea /
+  Caerulea, the long line. [Proposal](proposals/2026-12-11-pod-build-notes.md).
+- **D238: the elders' gift is earned by what the player does, not waited for (KC decision, 2026-12-11, negotiable;
+  overrides D230).** KC: "b. i dont like the waiting and its non obvious to players when or if they get it. so we
+  either need to communicate that 'you'll get more later' or make it happen after player actions like b says.
+  negotiable if we can solve my concerns". KC's concerns: the waiting, and that it's not obvious when or if the gift
+  comes. Direction: Desire's option C (an elder gives their seed when you raise one of theirs), with the gift's
+  condition shown from the start (a bundle by each unpicked elder saying what earns it). **Open for Desire (short
+  revision):** C as written lands all three primaries in the first sitting (Desire, Simon); a trigger one step further
+  (e.g. a grandchild of that elder blooms) may keep a reason to come back. D230's timer is not built.
+  [Proposal](proposals/2026-12-11-pod-build-notes.md) · [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3900,7 +3975,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Supersedes #93's "starting kind" note and its "plain × plain → spots" (D209).
     - **2026-12-11, PM:** D211 adds `[PLACEHOLDER: the open plots as today; rocks, builder and land hidden]`. T2's count
       stays 4 (D210 held).
-97. **Idle-like or active: what kind of game is this becoming? (KC, 2026-12-11, first-friend slice play.)** KC:
+97. **Idle-like or active: what kind of game is this becoming? (KC, 2026-12-11, first-friend slice play.)** *(2026-12-11: rhythm decided, D233; personality's job decided, D234; batch C goals still to confirm, then options.)* KC:
     "consider: is this turning from an idle game like game to an active tycoon game? What is better design for the
     direction we're going?" and "Personality types are cute for dialogue, but shallow mechanically right now… we need
     to reward both types of players: ones that care about personality and ones that care about mechanical min
@@ -3927,12 +4002,12 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     spot does now), how new bees arrive, and where a wrapped seed waits (D214) when bees, not spots, are the limit.
     D212 holds either way (one bee per plant). PM calls it if it stays mechanically the same; KC picks if the pace or
     the limit changes. Arthur weighs visible bees in the pollinate-mode note.
-101. **Elders leaving, and the other primaries (KC, 2026-12-11, round 2).** KC: "Once a primary color is made, the
+101. **Elders leaving, and the other primaries (KC, 2026-12-11, round 2).** *(2026-12-11: elders never leave on their own, D235; the other primaries are earned, D238.)* KC: "Once a primary color is made, the
     elder of that color isn't needed (I believe) anymore so I think it can leave the meadow?" and "How to get other
     primaries after the first?" As built, G1 answers the second: each unpicked elder offers their own seed on a return
     after 4 h+ (D205). Open: should elders leave, how, and does it feel like loss (the heart, no punishment)? Desire,
     goals first; KC fork. [playtest log](playtest-2026-12-10.md), "round 2".
-102. **Identical or near-identical plants (KC, 2026-12-11, round 2).** KC: "How to handle identical or near identical
+102. **Identical or near-identical plants (KC, 2026-12-11, round 2).** *(2026-12-11: a friend leaves only by your choice, as a send-off, D235; Simon's run 0: 99% near-twins for busy players, so the send-off and more looks (#106, new kinds) matter.)* KC: "How to handle identical or near identical
     plants? If I have two red, or close to red, it's just making my meadow scrolling for little to no gain. Acceptable
     or problem?" Open: grouping, letting friends go somewhere (gifting, a gardener's home), or accepting it. Any answer
     touches letting a friend go, so KC fork; Desire, goals first. [playtest log](playtest-2026-12-10.md), "round 2".
@@ -3951,3 +4026,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     a lot of design space longevity". Desire. Paige's view: yes as a door, but only by visible rule, never by chance
     (no "bonus seed" rolls; that is the gambling line); count it against crowding (#102); D218's "pod is the Punnett
     square" is the strongest use of it.
+106. **Is pixel art the late game, and what does "looks like" compare? (KC, 2026-12-11.)** KC: "if we come back to the
+    pixel art idea from a while ago, a 'looks like x' wont be true if the color is very close but not identical hex.
+    need to figure out if we're doing pixel art for late game (i like the idea in principle)". Pixel art in the Meadow
+    was agreed in principle on 2026-12-09 (plant-friends B+, round 10: "late game, exact colour limited only by time ·
+    pixel art in the mother garden"). Open: is it the late game; and does D231's mark compare colour names (as built)
+    or exact colours. PM note: pixel art could give near-twins a purpose (a palette of close shades; #102). Later, for
+    Desire with batch C; not blocking.
+107. **Pollination time by generation (P8; KC, 2026-12-11).** KC's answer wasn't clear; the main session is asking.
+    Simon's run (one-place run 0–2): P8-gen alone raises near-twins by 124–178%, and P8-max barely differs from today.
+    Paige recommends keeping today's per-bee ladder.
