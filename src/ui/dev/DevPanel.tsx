@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { BPLUS_PACE_CHOICES, type BPlusPace, type BPlusTimer, type ChapterId } from '../../game/content';
 import type { ResearchState } from '../../game/research';
 import { getSpeed, setSpeed, skip } from '../../clock';
+import { DEV_ROWS } from '../../mode';
 import { loadDevOpen, saveDevOpen } from '../../storage';
 import { JumpRow } from './JumpRow';
 import { LearnRow } from './LearnRow';
@@ -31,7 +32,7 @@ type DevProps = {
 
 /**
  * The dev widget (bottom corner): clock speed and skips, B+ test pace, give, learn a level, jump to a preset,
- * reset. A tap outside or Escape closes it (D116).
+ * reset (the rows this build shows, DEV_ROWS). A tap outside or Escape closes it (D116).
  */
 export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJump, onClock }: DevProps) {
   const [open, setOpen] = useState(loadDevOpen);
@@ -63,10 +64,10 @@ export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJ
         <>
           <SpeedRow speed={speed} onSpeed={changeSpeed} />
           <SkipRow onClock={onClock} />
-          {PACE_TIMERS.map(([timer, label]) => <PaceRow key={timer} timer={timer} label={label} pace={pace} onPace={onPace} />)}
-          <GiveRow onGive={onGive} />
-          <LearnRow research={research} onLearn={onLearn} />
-          <JumpRow onJump={jump} />
+          {DEV_ROWS.pace && PACE_TIMERS.map(([timer, label]) => <PaceRow key={timer} timer={timer} label={label} pace={pace} onPace={onPace} />)}
+          {DEV_ROWS.give && <GiveRow onGive={onGive} />}
+          {DEV_ROWS.learn && <LearnRow research={research} onLearn={onLearn} />}
+          {DEV_ROWS.jump && <JumpRow onJump={jump} />}
         </>
       )}
       <div className="dev-foot">

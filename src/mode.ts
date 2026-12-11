@@ -19,6 +19,14 @@ const MEADOW = MODE === 'meadow' || MODE === 'meadow-dev';
 /** The dev panel shows in dev builds only (a playtest can't skip time). */
 export const DEV_TOOLS = MODE !== 'play' && MODE !== 'meadow';
 
+/**
+ * The dev panel's rows this build shows (P6, KC 2026-12-11: "Many dev tools are irrelevant"). The Meadow builds hide,
+ * not remove, the ones that act only on systems they don't have: the B+ pace rows (there, stages never end, upkeep is
+ * off, gifts are hidden and pairings follow the ladder), Give (Coins, Honey, Notes), Learn (research) and Jump to (its
+ * presets are Garden saves). Speed, Skip and Reset always show.
+ */
+export const DEV_ROWS = { pace: !MEADOW, give: !MEADOW, learn: !MEADOW, jump: !MEADOW } as const;
+
 /** The tab title, so KC can tell the builds apart. */
 export const TAB_TITLE: string | null =
   ({ play: 'Garden · Play', meadow: 'Garden · Meadow', 'meadow-dev': 'Garden · Meadow (dev)' } as Record<string, string>)[MODE] ?? null;
