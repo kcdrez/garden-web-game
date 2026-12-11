@@ -2856,3 +2856,17 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       yea i think a meadow start as a POC is a good idea." **KC decision:** build the "Meadow start" proof of concept
       ([cute-first](proposals/2026-12-10-cute-first.md)) and play it before any economy work. #91's build stays on hold.
       The 4173/4174 play builds are retired.
+
+92. **A new vision: a plant-friend game (KC, 2026-12-10, after starting the Meadow start POC), KC's words verbatim.**
+    "im leaning more and more towards this idea. im envisioning a master gardener like prof oak in pokemon 'i have 3
+    seeds, pick one' and you plant it and within the first few minutes it sprouts, gets a name, has little dialog. you
+    'feed' it, do tasks for/with it, etc. then you get a second seed and do the same thing but its a pumpkin instead of
+    a corn so the activites are different in some way. then the first graduates to meadow and theres more tasks to do
+    and take care of, etc. then you can breed them, color coordinate, get personalities, their quotes changes based on
+    their personality 'spicy' ones have more spicy sayings. and thats the whole game. can still have more terrain types
+    later, can have weather and the plants react differently. neighbors still can be a thing, breeding for colors can be
+    a thing, etc. feels kinda like a tamogotchi, kinda like pokemon breeding. the things to do with your plant friends
+    are what will make or break it so we need to think hard on what those can be. and a late game collection game might
+    be lost after you get 2-3 graduated so need engame activities interesting too"
+    Next: Paige briefs it; Desire works out goals and the activities with plant friends, and the endgame. The Meadow start
+    POC keeps running as KC's test of the feel. Core direction, so KC decides.
