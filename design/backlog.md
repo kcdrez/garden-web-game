@@ -5,7 +5,17 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (main session, main 6bfc30a): pick up here.** The Looks slice is built on the Meadow POC
+**Checked 2026-12-11 (PM, branch claude/intelligent-albattani-362ut8, at 467859c): pick up here.** KC feel-tests
+the Looks slice on his phone with the new **meadow-dev build** (467859c: `npm run meadow:dev`, port 4176, the Meadow
+start with the dev panel; the "Garden (preview)" artifact is republished from it). What's waiting on KC, with
+recommendations, and what the feel test should watch: [feel test and waiting picks](briefs/2026-12-11-feel-test-and-waiting-picks.md).
+**In flight:** Arthur's pale pattern colours ([options](ui/2026-12-11-pale-pattern-options.md)) and Desire's Awake /
+Resting without water ([proposal](proposals/2026-12-11-awake-resting-meadow.md)). The three unmerged remote branches
+(focused-wright, gracious-cray, inspiring-keller) are already fully on main; nothing to bring in. **Correction:** Order
+items 1–3 below at 7ee5ae2 are built (cc3ed83, eb02506, 24634a6, 6bfc30a) except KC's play and the PM's triage,
+which is this feel test. Nothing is queued for Devin until the notes and the two proposals land.
+
+**Checked 2026-12-11 (main session, main 6bfc30a):** The Looks slice is built on the Meadow POC
 (eb02506), with Arthur's spot-check (24634a6) and its polish fixes (6bfc30a). It runs on `npm run meadow`, port
 4175, from a fresh save. Next: KC plays the slice, the PM triages the notes, and Arthur brings options for pale
 pattern colours that turn olive on light bodies (the 3:1 ink rule). Awake vs Resting stops being a real choice with
@@ -216,6 +226,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~meadow-dev build: the Meadow start with the dev panel, port 4176~~ (467859c)
+- ~~The Looks slice: art spec (cc3ed83), build (eb02506), Arthur's spot-check (24634a6), polish (6bfc30a)~~ (D182, D183)
 - ~~KC's red/yellow/blue POC notes recorded~~ (7ee5ae2); decided D182, triaged D183
 - ~~Meadow POC starts with red, yellow and blue pumpkins plus Pip~~ (bd42eed)
 - ~~#92 round 2 (Desire)~~ (c2f752d) · ~~looks dials art read (Arthur)~~ (1179c51); KC's direction D182
