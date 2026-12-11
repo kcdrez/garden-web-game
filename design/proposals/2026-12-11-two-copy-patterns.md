@@ -180,4 +180,9 @@ patterns; seeds not raised drift off; the pod opens straight through when all fo
 _(KC's and Paige's pushback, and my replies)_
 
 ## Decision
-Pending.
+**2026-12-11.** KC: "c pod / d1" ([playtest log](../playtest-2026-12-10.md)). **C, the pod is the Punnett square →
+D221** and **D1, plain hides patterns → D222** (KC decisions). Paige's calls (**D223**, KC can override), all as
+recommended: the all-alike pod's one "something new" seed; the last pattern on the ring stops (never wraps to plain);
+newer shows between patterns; unraised seeds drift off; #105 by visible rule only, one friend per pairing by default;
+words as drafted. Build split as above (model, then text, then art with the UI/UX pass). See
+[open-questions.md](../open-questions.md).

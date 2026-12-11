@@ -2,7 +2,25 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 04c543d)
+## ▶ Pick up here (2026-12-11, PM, at 9061f91)
+
+**Correction (PM, 2026-12-11, at 9061f91):** bees are built (B4-1, 9061f91); KC picked the pod and plain hides
+patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of the note below are done or in build.
+**Devin is building part 1 (the two-copy model, unit tests) now; Simon is running the timing pass.**
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin:** two-copy model, part 1 (D221–D223), then part 2 (the text the player sees: "shows / carries", the
+   picker's pod line, the pod's open card with a pick).
+2. **Simon (+ Desire):** the timing and flow pass, now running; includes D222's two-pairings cost.
+3. **Desire + Arthur:** the one-place sketch (D219), then a brief.
+4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
+5. **Desire, later round:** batch C (#97), #101, #102, #103.
+
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D223 at the next real
+playtest.
+**Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
+
+### Pick-up notes at 04c543d (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 04c543d):** since 7565ebd, built: **#204 + B2-1's words (e6420ef)** and **the
 stowaway, D216 (04c543d)**; designed: **Desire's two-copy patterns (fd65f77)**, KC's picks pending (C, the pod, vs B,
@@ -2837,6 +2855,34 @@ batch (Next session); pots stay instant until #37 is decided.
   partner tray) is the direction; built with the UI/UX pass (D215), with the carrier details from D218. **#204:** the
   "New" pill comes off empty spots; a newly opened spot (soon a new bee) keeps its arrival pop only. The pill sat over
   the neighbouring cell and misled about state; dropping it is the smallest fix and survives B4-1. [proposal](proposals/2026-12-11-patterns-and-bees-batch-b.md).
+- **D221: the pod is the Punnett square (KC decision, 2026-12-11; settles D218's fork and #98's "how patterns pass
+  on").** KC: "c pod / d1". Every friend holds two copies of the pattern trait (one from each parent); a pairing's
+  square has four cells, and the present opens as **a pod of four seeds, one per cell**. The picker shows the pod's
+  contents before the bee flies `[PLACEHOLDER: words]`; at the open you tap the seed you raise (that tap replaces
+  Take); a pod whose four seeds match opens straight to it. Seeds all share the pair's blended colour, rolled once.
+  The elders and G1's seeds carry two plain copies; the stowaway two spots copies; old saves convert (spotted → two
+  spots, plain → two plain). Genetics 101 with no dice. Rejected: A deterministic carriers (the wrong ratio for
+  genetics 101; Desire drops it); B true odds (dice KC disliked). The drawn grid, carrier marks on bodies and the pod
+  (or ear) art wait for the UI/UX pass (D215). [proposal](proposals/2026-12-11-two-copy-patterns.md).
+- **D222: plain hides patterns; patterns are recessive (KC decision, 2026-12-11).** KC: "d1". Spotted × true plain →
+  four carriers, all plain-looking; carrier × spotted → two spotted, two carriers; carrier × carrier → 1:2:1. A friend
+  reads "shows X" and, if the copies differ, "carries Y". Cost: the next spotted friend of a new colour is two
+  pairings away (Simon checks in the timing pass; the later flower time is the lever). Rejected: D2 patterns dominant
+  (less puzzle). [proposal](proposals/2026-12-11-two-copy-patterns.md).
+- **D223: the pod's PM calls (PM decision, KC can override, 2026-12-11; as Desire recommended).**
+  1. **"Something new":** a pod whose four seeds would all wear the same pattern (not plain) has one seed that's the
+     next pattern on the ring instead, two copies, in the parents' pattern colours mixed. Spotted × spotted → three
+     spotted, one new. Plain × plain never steps (D209). **The last pattern on the ring stops** (four of it), rather
+     than wrapping to plain: "something new" must never be plain. (Desire left it open.)
+  2. **Between patterns, the newer on the ring shows** over the older `[PLACEHOLDER: order]`.
+  3. **Seeds not raised drift off on the wind** `[PLACEHOLDER: line]`; they were never anyone (no voice, no name).
+     The line stays light: never a loss.
+  4. **#105, settled:** a pairing can make more than one seed, **only by a visible rule known before the bee flies**
+     (the pod's square, the stowaway); never a chance of a bonus seed. By default a pairing gives one friend to raise;
+     extra friends only from a named rule (D216 today), so crowding (#102) doesn't grow.
+  5. **Words:** Desire's drafts, placeholders (names last).
+  Build split as Desire's: part 1 the model (unit tests), part 2 the text the player sees, part 3 the art with the
+  UI/UX pass. [proposal](proposals/2026-12-11-two-copy-patterns.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3694,6 +3740,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     set with it (D210 held). Folds in #94.
     - **2026-12-11:** more patterns and T2 settled (D220 B2-1, D216 T2-a, D220 keep 4); **how patterns pass on stays
       open** until Desire scopes B1-3 and KC picks (D218).
+    - **2026-12-11: settled → the pod and plain hides patterns, see D221–D223.**
 99. **US or British spelling for players? (KC, 2026-12-11.)** KC: "some language is british (colour, centre). im
     american. doesnt bother me really just a footnote. will this matter for actual play? no need to change it right
     now, not worth the time". PM lean: US English on screen for players (KC and the likely first players are
@@ -3723,7 +3770,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Are harvests still planned to come back in some fashion? If yes maybe still separate, if no maybe we just have one
     location". Core direction (with #95's leaning): KC fork, asked in the next round. D211 already hides the shop,
     coins and water in the Meadow builds. [playtest log](playtest-2026-12-10.md), "round 2".
-105. **Can a pairing make more than one seed, across the game? (KC, 2026-12-11, with D216.)** KC: "this opens the door
+105. ~~**Can a pairing make more than one seed, across the game? (KC, 2026-12-11, with D216.)**~~ → decided, see D223 item 4. KC: "this opens the door
     of a pairing can make two seeds. is that a rule we're applying across the game? i think im okay with that. can have
     a lot of design space longevity". Desire. Paige's view: yes as a door, but only by visible rule, never by chance
     (no "bonus seed" rolls; that is the gambling line); count it against crowding (#102); D218's "pod is the Punnett
