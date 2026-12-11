@@ -4,7 +4,7 @@
 **Source:** the built Meadow rules on main (9061f91: bees B4-1, the stowaway D216), `src/game/` played directly, real
 timers. Numbers from `MEADOW_START` and `FIRST_FRIEND` (#96 placeholders). The pod case is a sim-side sketch, not built.
 **Run:** `npm install`, then `npx tsx tools/flow.ts` (~8 s). `POD=1` the pod case; `LEVERS=1` the timer table (~20 s);
-`TRACE=returner:chase` one day's log; `RETURNER_MIN=10` longer returner visits.
+`TWINS=1` near-twins and row size to day 7 (~1 min); `TRACE=returner:chase` one day's log; `RETURNER_MIN=10`.
 
 ## Answer
 - **Eager and typical players get the first spotted friend fast** (paired at ~25–35 min) and stripes in the first
@@ -56,6 +56,24 @@ Eager idle by cause: flower 110 m, seed opening 93 m, leaves 37 m. Returner: bed
 | G1 return 4 h → 2 h | 64 m | 3.9 h | 48 h | no pattern effect; typical raises 16 → 22 on day 1 |
 | First friend 3 → 5 min | 66 m | 4.8 h | 48 h | negligible |
 
+## Asked mid-run: near-twins (#102) and the nursery row (Arthur), today's rule (`TWINS=1`)
+Near-twin = shares colour name and shown pattern with another friend. Kept = rooted + on beds (2 beds raise what they can).
+"All seeds" = as if every pairing's seed were raised (Desire's assumption). Medians at 23:00:
+| | d1 kept (twins) / all seeds (twins) | d3 | d7 | Row, d2–7: median / peak |
+|---|---|---|---|---|
+| Eager wander | 67 (65) / 107 (105) | 175 (171) / 251 (248) | 391 (386) / 539 (534) | 98 / 156 |
+| Eager chase | 24 (21) / 25 (23) | 65 (61) / 66 (62) | 135 (131) / 136 (132) | 1 / 8 |
+| Typical wander | 35 (33) / 70 (68) | 103 (99) / 192 (188) | 245 (241) / 434 (429) | 120 / 225 |
+| Typical chase | 17 (14) / 18 (15) | 53 (47) / 54 (48) | 112 (106) / 113 (107) | 2 / 7 |
+| Returner wander | 5 (2) / 15 (12) | 17 (13) / 42 (39) | 41 (39) / 90 (88) | 34 / 56 |
+| Returner chase | 5 (2) / 6 (2) | 10 (5) / 11 (6) | 22 (18) / 23 (19) | 2 / 4 |
+- **Nearly every friend is a near-twin after day 1.** 3 primaries blending into 16 colour names and 2 patterns give
+  only a few distinct looks.
+- **Row** = seeds in the nursery (pairing or ready, stowaways counted) + tray + beds. Nothing in the rules caps it (tray 3,
+  nursery unlimited, bees outpace 2 beds). A player who keeps bees busy goes far past 10 by day 2. A restrained one stays
+  at ~2, peaking at 4–8. The size is set by player restraint, not by the rules. (Pod chase keeps pairing for carriers
+  and piles up too: 14–103.)
+
 ## Surprises
 - **The stowaway lands when both beds are full** (returner): the planned twin's siblings took the beds a minute
   earlier, so the spotted seed waits a whole return in the tray. Then its raise ends after they leave: two returns lost.
@@ -64,7 +82,6 @@ Eager idle by cause: flower 110 m, seed opening 93 m, leaves 37 m. Returner: bed
   leave at any wait over a minute.
 - **The ladder doesn't hurt the pattern path much:** bees climb by busy pairing, so the S × S pairing often lands on a
   15-min step (eager waits 15 min for stripes).
-- **Bees outpace beds:** an eager wanderer makes ~106 pairings and raises 65 on day 1; the rest pile up (crowding, #102).
 - **Playing more delays G1:** offers need a 4 h gap; eager and typical players get fewer offers than the returner.
 
 ## Assumptions (for Desire)
