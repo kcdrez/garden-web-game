@@ -50,6 +50,26 @@ test('radish: plant, wait, one tap sells for coins, and Undo is offered', async 
   await expect(page.locator('li.toast [data-action=undo]')).toBeVisible();
 });
 
+test('a toast never blocks a tap (#208): its words let the tap through, only Undo takes it, and the next tap closes it', async ({ page }) => {
+  await freshGame(page);
+  await plant(page, 'Radish');
+  const toast = page.locator('li.toast');
+  await expect(toast).toContainText('−1 🪙');
+  const words = await toast.locator('[data-action=undo]').evaluate((undo) => {
+    const box = undo.closest('li')!.getBoundingClientRect();
+    return { x: box.left + 24, y: box.top + box.height / 2 };
+  });
+  const hit = await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('li.toast'), words);
+  expect(hit).toBe(false); // what's under the words gets the tap
+  const undoHit = await toast.locator('[data-action=undo]').evaluate((undo) => {
+    const b = undo.getBoundingClientRect();
+    return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === undo;
+  });
+  expect(undoHit).toBe(true);
+  await page.mouse.click(5, 300);
+  await expect(toast).toHaveCount(0);
+});
+
 test('planting says what it used, at the bottom, and Undo gives the seed and water back (j3)', async ({ page }) => {
   await freshGame(page);
   const water = await count(page, 'Water');

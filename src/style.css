@@ -1670,6 +1670,9 @@ button.toast-undo:hover:not(:disabled, .blocked) { background: var(--color-accen
 /* Phones (placement B, KC 2026-12-11): an Undo toast sits just under the plot or pot it belongs to
    (useToastPlacement sets top/left in page coordinates, so it scrolls with the plot). */
 .toast-viewport[data-placed] { position: absolute; bottom: auto; transform: none; }
+/* #208: a toast never covers a control: taps pass through it, except on its own Undo (and the gardener's card). */
+.toast-viewport, .toast { pointer-events: none; }
+.toast.guide, .toast-undo { pointer-events: auto; }
 
 /* ---------- Dialog (Radix AlertDialog; only Reset): centred paper card over the scrim ---------- */
 .scrim { position: fixed; inset: 0; z-index: 60; background: var(--color-scrim); animation: fade-in var(--dur-base) ease-out; }

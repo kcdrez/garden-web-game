@@ -4,7 +4,7 @@ import { toastToken, tokenMs } from './messageTimes';
 import type { Toast as ToastMessage } from './useToast';
 import { useToastPlacement } from './useToastPlacement';
 import { GuideClose } from './voice/GuideClose';
-import { useGuideDismiss } from './voice/useGuideDismiss';
+import { useTapAwayDismiss } from './useTapAwayDismiss';
 import { VoiceToastBody } from './voice/VoiceToastBody';
 import { LevelText } from './common/LevelText';
 import { KeepMark } from './garden/KeepMark';
@@ -16,7 +16,8 @@ import { KeepMark } from './garden/KeepMark';
  * roots speaks in it (the voice toast, D50), and so does the master gardener once, at the tutorial's end (no timer:
  * it goes on the next tap outside it, ✕ or Esc). It stays `--dur-toast`, one with a hint
  * after ` · ` `--dur-toast-long` (D101), an error `--dur-toast-error` (#54), paused while hovered or focused (F8 focuses it).
- * The Provider is keyed per message: Radix stops listening for "pointer/focus left" once its toast
+ * Taps pass through a toast to whatever is under it, except on its own buttons (#208), and the next tap anywhere else
+ * closes it; the gardener's card still takes its taps. The Provider is keyed per message: Radix stops listening for "pointer/focus left" once its toast
  * closes, so a pause left over from clicking Undo would otherwise keep every later toast open.
  */
 /** `toast ok`, `toast error`, `toast ok voice`, or the gardener's `toast ok voice guide`. */
@@ -28,7 +29,7 @@ const toastMs = (toast: ToastMessage | null): number => (toast?.guide ? Infinity
 export function Toast({ toast, onDismiss }: { toast: ToastMessage | null; onDismiss(): void }) {
   const viewport = useRef<HTMLOListElement>(null);
   useToastPlacement(toast?.anchor, toast?.id, viewport);
-  useGuideDismiss(!!toast?.guide && !toast.closed, viewport, onDismiss);
+  useTapAwayDismiss(!!toast && !toast.closed, viewport, onDismiss);
   return (
     <RadixToast.Provider key={toast?.id ?? 0} duration={toastMs(toast)} swipeDirection="down" label="Garden messages">
       {toast && (

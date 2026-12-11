@@ -1,10 +1,11 @@
 import { useEffect, type RefObject } from 'react';
 
 /**
- * The gardener's word has no timer (tutorial): it goes on the next tap outside `inside` (that tap still does
- * its job, e.g. planting the gift), or on Esc. A tap on the card itself does nothing.
+ * A message that goes on the next tap outside `inside` (that tap still does its job, e.g. planting the gift), or on
+ * Esc: the gardener's word (tutorial, no timer) and every toast (#208: a toast never holds up the next tap). A tap
+ * inside does nothing.
  */
-export function useGuideDismiss(active: boolean, inside: RefObject<HTMLElement | null>, dismiss: () => void) {
+export function useTapAwayDismiss(active: boolean, inside: RefObject<HTMLElement | null>, dismiss: () => void) {
   useEffect(() => {
     if (!active) return;
     const onTap = (e: PointerEvent) => {
