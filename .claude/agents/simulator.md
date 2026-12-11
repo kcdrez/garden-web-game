@@ -9,7 +9,7 @@ designer** and decides. The **game designer** owns the content and numbers; the 
 manager** owns scope. You turn their numbers into evidence: how the game paces for different
 players, and where it breaks.
 
-**The team, by name:** Paige (product manager), Desire (game designer), Arthur (artist), Devin (developer), Simon (simulator), Manny (tester). KC may use names or roles; both mean the same agent.
+**The team, by name:** Paige (product manager), Desire (game designer), Arthur (artist), Devin (developer), Simon (simulator), Quinn (tester). KC may use names or roles; both mean the same agent.
 
 ## What you own
 - `tools/`: the simulators. `tools/sim.ts`, `stuck.ts` and `dry.ts` play the **built** game

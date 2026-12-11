@@ -38,7 +38,7 @@ KC calls them by name (2026-12-10); the agent types keep their role names.
 - `developer` (**Devin**): full-stack, builds approved work lean (SRP, standard naming), follows the style guide
   exactly, leaves room for known future features, raises tradeoffs/refactors/scope creep to the PM;
   writes unit tests, runs checks (doesn't commit)
-- `tester` (**Manny**): owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
+- `tester` (**Quinn**; renamed from Manny, 2026-12-11): owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
   style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
   the PM to triage. **On call only** (KC, 2026-12-10): before the alpha, after a big rework (e.g. #88) settles, or
   when KC suspects breakage. The developer keeps `npm run e2e` green on every build
@@ -69,7 +69,7 @@ play build for KC. The tester is on call, not a step. Edit the agent files as we
 - **Identity first, numbers second, names last.**
 - **Communication:** keep tasks small, report results as they come, don't stack long runs or side
   investigations without saying so, don't repeat known caveats in every message.
-  Refer to the agents by name only (Paige, Desire, Arthur, Devin, Simon, Manny), without their roles (KC, 2026-12-11).
+  Refer to the agents by name only (Paige, Desire, Arthur, Devin, Simon, Quinn), without their roles (KC, 2026-12-11).
 
 ## Workflow
 - Record decisions and open questions in Markdown with dates. **Placeholders** Claude fills in are
