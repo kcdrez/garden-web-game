@@ -2,7 +2,26 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 3dfd93f)
+## ▶ Pick up here (2026-12-11, PM, at de6788d)
+
+**Correction (PM, 2026-12-11, at de6788d):** Desire's round 3 is in (de6788d) and KC answered it: D199–D203. KC
+leans K4 (one kind in primaries, D199), wants the first friend to be a primary, not a blend (D200), leans PU2/PU3 at a
+set time with a foreshadowing line (D202); primaries early stays open (D203). That needs **round 4** before the
+brief. The order below replaces items 1–2 of the note that follows. Nothing new is built since 3bda3c0.
+
+**What's first next (PM calls, KC can override):**
+1. **Desire: the first-friend slice, round 4** (in progress): K4 vs K1 (is the disconnect acceptable? D199); how the
+   first friend is a primary while keeping the first choice (D200); all three primaries early without killing that
+   choice (D203; PC2 worry, PC4 maybe); the spots moment at a set time with a foreshadowing line (D202).
+2. **KC picks** from round 4.
+3. **Paige writes the slice brief**, then **Devin builds**, Arthur spot-checks, KC plays.
+4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+
+**Waiting on KC's feel from play:** whether breeding looks is the core hook (#92); what the larger game after breeding
+is (#95, D197). **Waiting on KC (decisions):** round 4's picks; review of D170–D203 at the next real playtest.
+Simon: soon, not yet (D192). Alpha #65–#71 parked.
+
+### Pick-up notes at 3dfd93f (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 3dfd93f):** Desire's round 2 is in (3dfd93f) and KC answered it: D194–D198, #95
 partly answered (D197). KC's start rethink (primaries, no patterns, maybe three kinds; D198) means **round 3** before
@@ -2476,6 +2495,46 @@ batch (Next session); pots stay instant until #37 is decided.
 
   **Waits on Desire's round 3, then KC picks:** D198 items 1–3 (the start's kinds, colours and pattern unlock),
   round 2's open ★ calls (Pip as the late bloomer, one spicy elder). Then Paige writes the slice brief and Devin builds.
+  - **2026-12-11, KC on round 3:** D199–D203. Item 1 leans K4 (one kind); item 3 leans PU2/PU3; item 2 (primaries
+    early) still open. Waits on Desire's round 4.
+- **D199: the start leans K4, one kind in three primaries; K1 only if Desire judges the confusion acceptable (KC
+  decision, 2026-12-11, a leaning; waits on round 4).** KC: "I think we just go for k4. I'm concerned that if we
+  cross the elders initially but not a hybrid and then later when the player does it it'll be a disconnect. If desire
+  thinks that's acceptable confusion then k1. ... If we go k4, I think we save pumpkins for later exciting unlock.
+  Fine for placeholder." ([round 3](proposals/2026-12-11-first-friend-slice.md))
+  1. **Leaning K4:** the three elders are one kind, red, yellow and blue, no patterns (D198 item 1). Kinds and the
+     cross-kind rule are decided later, when a second kind arrives.
+  2. **K1 only if Desire judges the disconnect acceptable:** KC's worry is that crossing two kinds at the start makes a
+     normal friend, while a later cross of two kinds makes a hybrid, and that inconsistency would confuse. Desire
+     answers in round 4.
+  3. **Pumpkins saved for a later, exciting unlock:** under K4 the starting kind needn't be pumpkins; pumpkins stay
+     as the build's kind for now. `[PLACEHOLDER: the starting kind under K4; pumpkins until KC or Desire names
+     another]` (listed in #93).
+  - Rejected for now: **K2** (a 50/50 kind roll: chance where KC wants choice); **K3** (hybrids as full friends: big,
+    and needs a kinds chart; #94 stays open separately).
+- **D200: the first friend should be a primary, not a blend (KC decision, 2026-12-11; how waits on round 4).** KC:
+  "But I don't think we should blend the colors here. The point is to give a primary color initially. Is my concern
+  about primary colors not shared?" The main session shares it: under O3 the first pairing blends two elders, so the
+  first friend is orange, green or purple and the player never owns a primary; the same tension makes PC2 undercut the
+  first choice (D203). **Open for round 4:** how O3's first pairing gives a primary (or how O3 changes) while keeping
+  the choice that "sparks the emotional investment" (D191). This reopens part of D189/D198 item 4 (O3 as a cross).
+- **D201: the blue kind would be corn, likely moot (KC decision, 2026-12-11).** KC: "2. Corn but may be irrelevant as
+  above details." Applies only if a three-kinds start returns (K1); under K4 (D199) it waits for when kinds arrive.
+- **D202: patterns lean PU2 or PU3, at a set time, with a foreshadowing line (KC decision, 2026-12-11, a leaning;
+  waits on round 4).** KC: "3. Leaning pu2 or 3. Could be a set time and something like \"there's a mutation you got
+  spots!\" Or \"you got spots! There must be something else pollinating nearby...\" as a foreshadowing to neighbors
+  and/or next cropnunlocks or something."
+  1. Patterns arrive at a **set time** (PU1's timing) as a spots moment that reads as PU3's sport or PU2's outside
+     origin, with a line that **foreshadows neighbours and/or the next crop unlocks** (e.g. "something else
+     pollinating nearby"). Desire blends these in round 4; KC's lines are examples, wording last.
+  2. Still holds from round 3: plain × plain stays plain until patterns unlock (one small rule change to
+     `inheritPattern`, whichever option).
+  - Not picked: **PU1** alone (passive, nothing you did; KC keeps its set timing only).
+- **D203: primaries early stays open; PC2 worries KC, PC4 is a maybe (KC, 2026-12-11; no decision; waits on round
+  4).** KC: "4. Pc2 removes the choice from your first one. If you get all 3 quickly, then why give a choice at all?
+  Maybe that's okay. Tutorial is more linear. But I liked the choice as it sparks the emotional investment. Maybe pc4.
+  Unsure on this one tbh." Open for round 4: get all three primaries early without killing the first choice. PC1
+  (backcrossing, no build) stays true regardless; PC3 not raised.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3270,6 +3329,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     spots → stripes → rings → patches → dipped); the starters' patterns (Bramble plain, Biscuit plum spots, Moss cream
     stripes, Pip plain); the 16 hue names and pattern names (Arthur; names last); the lineage line's wording. Desire
     may change the ring and the starters before Devin starts.
+    - **2026-12-11, PM:** added: the starting kind under K4 (D199 item 3); pumpkins until KC or Desire names another,
+      since KC would save pumpkins for a later unlock.
 94. **Hybrids as parents and pattern carriers (KC, 2026-12-11, after playing the Meadow + Looks slice; note only).**
     KC wanted to pair a hybrid and found it can't pollinate ("I know it's planned but it's a good sign that I was
     already interested to try it"), and that hybrids don't keep any patterns: "Something we need to figure out as

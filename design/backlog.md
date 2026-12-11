@@ -5,7 +5,23 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 3dfd93f): pick up here.** Since 696d683: KC's fork answers (4fa7f96), D189–D193
+**Checked 2026-12-11 (PM, at de6788d): pick up here.** Since 3dfd93f: KC's round-2 answers (fd4b98c), D194–D198
+(a1c466c) and Desire's round 3 (de6788d) are in; nothing new is built. KC answered round 3
+([his words](playtest-2026-12-10.md), "round 3"; [D199–D203](open-questions.md)). **Correction:** Order items 1–2
+below (round 3, KC picks) are done; KC's answers need a round 4 before the brief.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. **Desire: first-friend slice, round 4** (in progress; [proposal](proposals/2026-12-11-first-friend-slice.md)):
+   K4 vs K1 ([D199](open-questions.md): K4 leaning, K1 only if the disconnect is acceptable); the first friend is a
+   primary, not a blend (D200); all three primaries early without killing the first choice (D203); the spots moment
+   at a set time with a foreshadowing line toward neighbours / crop unlocks (D202, PU2/PU3).
+2. **KC picks** from round 4.
+3. **Paige writes the slice brief** (`design/briefs/`), then **Devin builds**, Arthur spot-checks, KC plays.
+4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+- Blue corn (D201) only matters if a three-kinds start returns; pumpkins saved for a later unlock, placeholder for
+  now (D199, #93).
+
+**Checked 2026-12-11 (PM, at 3dfd93f; history, superseded above).** Since 696d683: KC's fork answers (4fa7f96), D189–D193
 (cf857de), and Desire's round 2 (3dfd93f) are in; nothing new is built. KC answered round 2
 ([his words](playtest-2026-12-10.md), "round 2"; [D194–D198](open-questions.md)). **Correction:** Order items 1–2
 below (round 2, KC confirms) are done; KC's start rethink (D198) adds a round 3 before the brief.
