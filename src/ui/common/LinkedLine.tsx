@@ -1,7 +1,7 @@
 import type { Actions } from '../actions/types';
 import { GoLink } from './GoLink';
 import { IconText } from './IconText';
-import type { LinkedText } from './links';
+import { linkShown, plainText, type LinkedText } from './links';
 
 type LinkedLineProps = {
   text: LinkedText;
@@ -15,6 +15,7 @@ type LinkedLineProps = {
 /** A sentence with its link, if it has one (D40): the words before, the link, the words after; emoji at the inline-icon size (#150). */
 export function LinkedLine({ text, actions, wordsHidden, iconsHidden }: LinkedLineProps) {
   const hidden = wordsHidden || undefined;
+  if (text.link && !linkShown(text.link)) return <span aria-hidden={hidden}><IconText text={plainText(text)} iconsHidden={iconsHidden} /></span>;
   return (
     <>
       <span aria-hidden={hidden}><IconText text={text.before} iconsHidden={iconsHidden} /></span>

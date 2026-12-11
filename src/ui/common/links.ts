@@ -8,6 +8,7 @@ import { PLACE_NAMES } from '../panels/placeNames';
 import type { Place } from '../uiState';
 import { KIND_NAMES } from './kinds';
 import { PLACE_ONE } from '../garden/potLabels';
+import { HIDDEN_PLACES } from '../../mode';
 
 /**
  * Where a link goes: a place on the rail, a plant's seed in the tray (`lower`: its name mid-sentence, `🌻 sunflower`), a
@@ -60,6 +61,12 @@ export function canLink(s: GameState, target: LinkTarget): boolean {
     case 'kind':
       return seenKinds(s).includes(target.kind);
   }
+}
+
+/** Does the link's place show in this build? A link to a hidden one (the Meadow start's Hive or Almanac) is plain words. */
+export function linkShown(target: LinkTarget): boolean {
+  if (target.to === 'research') return !HIDDEN_PLACES.includes('research');
+  return target.to !== 'place' || !HIDDEN_PLACES.includes(target.place);
 }
 
 /** A sentence with a place link: `withPlaceLink('the ', 'well', ' is short')`. */

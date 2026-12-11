@@ -17,6 +17,7 @@ describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)'
     expect([POLLINATE_ICON, POLLINATE_WORD]).toEqual(['🐝', 'Pollinate']);
     expect([WAKE_FIRST, wakeFirstText('Moss')]).toEqual(['Wake first', 'Wake Moss first']);
     expect(pairSubline(60_000)).toBe('Both skip a gift · 1m');
+    expect(pairSubline(60_000, false)).toBe('1m');
     expect(pickTitle('Pip')).toBe('🐝 Pollinate Pip with:');
     expect(makesText('hybrid')).toBe('Makes a hybrid');
     expect(makesText('radish')).toBe('Makes a radish');
@@ -34,6 +35,7 @@ describe('pollinating\'s words (D111: one verb; KC: a bee does the pollinating)'
     expect(giftPause('napping', false)).toBe('resting'); // the Well's case shows as resting (D148)
     expect(giftWhenText({ kind: 'ripening', remainingMs: 39_000, progress: 0.3 } as never, 'pairing')).toBe('Paused · Pollinating');
     expect(pollinatingSpotLabel('awake', view)).toBe('Pip, awake, a bee is pollinating Pip and Moss, 40s left');
+    expect(pollinatingSpotLabel(undefined, view)).toBe('Pip, a bee is pollinating Pip and Moss, 40s left');
     expect(pollinatingSpotLabel('awake', view, '🪙 ×16')).toBe('Pip, awake, a bee is pollinating Pip and Moss, gift 🪙 ×16');
   });
 

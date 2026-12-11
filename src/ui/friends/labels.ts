@@ -15,6 +15,13 @@ export const nextStepText = (name: string): LinkedText =>
   withPlaceLink(`${name} can move to the `, 'mothers', '. Their gift comes with them, and this plot frees up.');
 
 /** A line plant's personality and where it came from (#63): `Generous, like Maple`. */
+/**
+ * Who they are under their name: `Loves to share · Gifts a bit of everything` (W1, D50); the temper alone where gifts are
+ * hidden (its words before the ` · `).
+ */
+export const personalityNote = (personality: PersonalityId, gifts = true): string =>
+  (gifts ? PERSONALITIES[personality].note : PERSONALITIES[personality].note.split(' · ')[0]);
+
 export const likeParentText = (personality: PersonalityId, parent: string): string => `${PERSONALITIES[personality].name}, like ${parent}`;
 
 /** The rooted plant whose line seed this plot grew from (#63), or undefined (a shop seed, a seedling). */

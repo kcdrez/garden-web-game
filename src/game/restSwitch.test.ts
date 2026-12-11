@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BPLUS_PACE, HOUR } from './content';
 import { collectMotherGift, changeMothers } from './mothers';
-import { canWake, restMother, wakeMother, wakeNeedsChoice } from './restSwitch';
+import { canWake, restMother, wakeEveryone, wakeMother, wakeNeedsChoice } from './restSwitch';
 import { newGame } from './state';
 import { GIFT_MS, T0, mother, ok, states, withMothers } from './testing';
 
@@ -68,5 +68,15 @@ describe('rest switch and "Who rests instead?"', () => {
     expect(states(s, T0)).toBe('napping');
     expect(canWake(s, 0, T0 + 1)).toBe(false);
     expect(wakeMother(s, 0, T0 + 1).ok).toBe(false);
+  });
+});
+
+describe('wakeEveryone (the Meadow start hides the switch)', () => {
+  it('wakes everyone resting, and leaves a save with no one resting as it is', () => {
+    const s = withMothers(3);
+    expect(wakeEveryone(s, T0 + 5)).toBe(s);
+    const rested = ok(restMother(ok(restMother(s, 0, T0 + 5)), 2, T0 + 6));
+    expect(states(rested, T0 + 6)).toBe('resting drinking resting');
+    expect(states(wakeEveryone(rested, T0 + 7), T0 + 7)).toBe('drinking drinking drinking');
   });
 });

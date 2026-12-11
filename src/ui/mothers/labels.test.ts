@@ -7,6 +7,7 @@ describe('the meadow’s words (W1, no "friend" on screen)', () => {
   it('a Meadow spot: the lower-case word under them, and what a screen reader hears (D81); one rest state (D148)', () => {
     expect([spotWord('drinking'), spotWord('napping'), spotWord('resting')]).toEqual(['awake', 'resting', 'resting']);
     expect(spotLabel('Pip', 'resting', '⏸ 9h')).toBe('Pip, resting, gift ⏸ 9h');
+    expect(spotLabel('Pip')).toBe('Pip'); // the Meadow start hides the switch and gifts
   });
 
   it('the state box shows only when the Well rested them (and pollinating); the switch says the rest (D114, #160, D148)', () => {

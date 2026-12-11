@@ -27,11 +27,12 @@ function harvestUses(s: GameState): HarvestUse[] {
 /**
  * This ready plot's choices, in button order: its places to go, going to seed, then Let it stay. None if it isn't
  * ready. Going to seed makes a ready peas ask (D76's accepted cost: no one-tap sell until clover is learned).
+ * `hidden`: places this build doesn't show (the Meadow start's paused bees and Notes, KC 2026-12-11).
  */
-export function harvestChoices(s: GameState, tile: number, now: number): HarvestChoice[] {
+export function harvestChoices(s: GameState, tile: number, now: number, hidden: HarvestUse[] = []): HarvestChoice[] {
   const plot = s.plots[tile];
   if (!plot || plot.friend || tileStatus(s, tile, now).kind !== 'ready') return [];
-  const uses: HarvestChoice[] = harvestUses(s).filter((u) => u !== 'bees' || isFlower(plot.plant));
+  const uses: HarvestChoice[] = harvestUses(s).filter((u) => (u !== 'bees' || isFlower(plot.plant)) && !hidden.includes(u));
   if (canGoToSeed(s, tile, now)) uses.push('seed');
   return canBefriend(s, tile, now) ? [...uses, 'stay'] : uses;
 }
@@ -43,10 +44,10 @@ export function canTake(s: GameState, tile: number, use: HarvestUse, now: number
 }
 
 /** What one tap on this ready plot does: its only place to go, or null when it asks (more choices, or a flower before the hive). */
-export function oneTapUse(s: GameState, tile: number, now: number): HarvestUse | null {
+export function oneTapUse(s: GameState, tile: number, now: number, hidden: HarvestUse[] = []): HarvestUse | null {
   const plot = s.plots[tile];
-  if (plot && waitsForHive(s, plot.plant)) return null;
-  const [only, ...rest] = harvestChoices(s, tile, now);
+  if (plot && !hidden.includes('bees') && waitsForHive(s, plot.plant)) return null;
+  const [only, ...rest] = harvestChoices(s, tile, now, hidden);
   return only && isHarvestUse(only) && !rest.length ? only : null;
 }
 

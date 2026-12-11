@@ -39,7 +39,7 @@ import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
-import { buildPace, DEV_TOOLS, HOME_PLACE } from '../mode';
+import { buildPace, DEV_TOOLS, HOME_PLACE, visiblePlace } from '../mode';
 
 
 export function App() {
@@ -47,7 +47,7 @@ export function App() {
   const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
   const [ui, setUi] = useState<UiState>(() =>
-    startingUi(startPlace(isDesktop(), linkedPlace(), loadPlace() ?? HOME_PLACE), arrivalBook(s, now, loadBook())));
+    startingUi(startPlace(isDesktop(), visiblePlace(linkedPlace()), visiblePlace(loadPlace()) ?? HOME_PLACE), arrivalBook(s, now, loadBook())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(() => buildPace(loadPace()));
   const patchUi = (p: Partial<UiState>) => setUi((u) => patched(u, p));

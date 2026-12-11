@@ -17,6 +17,7 @@ import { TakeButtons } from './TakeButtons';
 import { GoToSeedButton } from './GoToSeedButton';
 import { DIG_UP_GIVEN, newChoiceLine, readyTitle, waitForHiveText } from './labels';
 import { IconText } from '../common/IconText';
+import { HIDDEN_USES, SHOWS } from '../../mode';
 
 type ReadyDetailsProps = { s: GameState; now: number; actions: Actions; index: number; plant: PlantId };
 
@@ -46,13 +47,13 @@ export function ReadyDetails({ s, now, actions, index, plant }: ReadyDetailsProp
  * (D76), Let it stay, dig up (a fruit plant).
  */
 function ReadyChoices({ s, now, actions, index, plant, onStay }: ReadyDetailsProps & { onStay(): void }) {
-  const choices = harvestChoices(s, index, now);
+  const choices = harvestChoices(s, index, now, HIDDEN_USES);
   const fresh = newChoices(s, choices);
   const uses = choices.filter(isHarvestUse);
   const child = seedOffer(s, index, now);
   return (
     <>
-      {waitsForHive(s, plant) && <p className="details-note" data-role="wait-for-hive"><LinkedLine text={waitForHiveText(PLANTS[plant])} actions={actions} /></p>}
+      {SHOWS.honey && waitsForHive(s, plant) && <p className="details-note" data-role="wait-for-hive"><LinkedLine text={waitForHiveText(PLANTS[plant])} actions={actions} /></p>}
       {fresh.length > 0 && <p className="details-note" data-role="new-choice"><NewMark /><IconText text={newChoiceLine(fresh[0], child)} /></p>}
       <TakeButtons s={s} now={now} actions={actions} index={index} plant={plant} uses={uses} fresh={fresh} />
       {child && <GoToSeedButton index={index} parent={plant} child={child} fresh={fresh.includes('seed')} onSeed={() => actions.goToSeed(index)} />}

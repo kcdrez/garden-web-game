@@ -18,6 +18,7 @@ import { CARD_KEEP_LOCK_WORDS } from '../friends/keepLock';
 import { linePerkText, seedlingPerkText, type CoinWord } from '../friends/labels';
 import { needLine, needWords, potNeedLine, potNeedWords } from './needLines';
 import { seedSourceText, seedSourceWords } from './signLabels';
+import { SHOWS } from '../../mode';
 
 /** cost: sunken · own: a seed you have (leaf) · get: what comes out (accent) · short: not enough coins or water (dashed warning). */
 export type StickerKind = 'cost' | 'own' | 'get' | 'short';
@@ -120,7 +121,7 @@ export function getPart(def: PlantDef, notes: boolean, personality?: Personality
   const growMs = lineGrowMs(def.id, personality, baseGrowMs);
   const stickers: Sticker[] = [{ kind: 'get', icon: '🪙', text: `${coins}` }];
   const gains = [plural(coins, 'Coin')];
-  if (isFlower(def.id) && def.honey) {
+  if (SHOWS.honey && isFlower(def.id) && def.honey) {
     stickers.push({ kind: 'get', icon: '🍯', text: `${def.honey}` });
     gains.push(`${def.honey} Honey`);
   }
@@ -175,7 +176,7 @@ export function seedRecipe(s: GameState, def: PlantDef, now: number, line?: Line
   const short = seedNeeds(s, def.id, now, !!line);
   const seed = line ? lineSeedPart(def, line) : seedPart(def, s.seeds[def.id], short.some((n) => n.kind === 'coins'));
   const water = waterPart(def, Math.floor(w.amount), w.capacity);
-  const get = getPart(def, notesOpen(s), line?.personality, line?.baseGrowMs);
+  const get = getPart(def, SHOWS.research && notesOpen(s), line?.personality, line?.baseGrowMs);
   const again = againPart(def);
   const helps = def.kind === 'herb' ? { icon: def.emoji, text: herbText(def) } : undefined;
   const needs = needsPart(short, tankBatch(s).amount);

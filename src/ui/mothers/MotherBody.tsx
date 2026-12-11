@@ -18,6 +18,7 @@ import { RestSwitch } from './RestSwitch';
 import type { PairingView } from '../pairing/pairingView';
 import { giftPause, rootedStateNote } from './labels';
 import { StateMark } from './StateMark';
+import { SHOWS } from '../../mode';
 
 type MotherBodyProps = {
   s: GameState; m: Mother; index: number; state: MotherState; now: number; pace: BPlusPace; actions: Actions;
@@ -31,7 +32,7 @@ type MotherBodyProps = {
 };
 
 /**
- * A rooted plant's details: their Awake | Resting switch, the state box (resting for the Well, pollinating), their gift,
+ * A rooted plant's details (the switch and the gift only where this build shows them): their Awake | Resting switch, the state box (resting for the Well, pollinating), their gift,
  * 🐝 Pollinate (blocked unless awake, D147 item 3), More info.
  */
 export function MotherBody({ s, m, index, state, now, pace, actions, canWake, onWake, pairing, onPair }: MotherBodyProps) {
@@ -40,15 +41,19 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
   const percent = oddsPercent(giftOdds(m));
   return (
     <>
-      <RestSwitch m={m} index={index} state={state} canWake={canWake} onWake={onWake} onRest={actions.restMother} onBlocked={actions.blockedTap}
-        upkeep={upkeepOf(m)} pairingLeftMs={pairing?.remainingMs ?? null} />
+      {SHOWS.rest && (
+        <RestSwitch m={m} index={index} state={state} canWake={canWake} onWake={onWake} onRest={actions.restMother} onBlocked={actions.blockedTap}
+          upkeep={upkeepOf(m)} pairingLeftMs={pairing?.remainingMs ?? null} />
+      )}
       {note && <StateNote state={state} text={note} actions={actions} />}
-      <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftIcons(percent)} spoken={giftLabel(percent)} pausedBy={pausedBy}
-        onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
-        instead={<LineSeedsButton s={s} m={m} index={index} now={now} actions={actions} />} />
+      {SHOWS.gifts && (
+        <GiftBox gift={motherGiftStatus(s, m, now)} name={m.name} label={giftIcons(percent)} spoken={giftLabel(percent)} pausedBy={pausedBy}
+          onCollect={() => actions.collectMotherGift(index)} data={{ 'data-action': 'collect-mother-gift', 'data-mother': index }}
+          instead={<LineSeedsButton s={s} m={m} index={index} now={now} actions={actions} />} />
+      )}
       <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} onBlocked={actions.blockedTap} />
       <MoreInfo action="mother-details" role="gift-details">
-        <GiftDetailsView d={giftDetails(s, m)} />
+        {SHOWS.gifts && <GiftDetailsView d={giftDetails(s, m)} />}
         <PerkLine personality={m.personality} />
       </MoreInfo>
     </>

@@ -17,6 +17,7 @@ import { pollinatingText } from '../pairing/labels';
 import type { Place } from '../uiState';
 import { PLACE_NAMES } from './placeNames';
 import type { SeedsPick } from './seedsStatus';
+import { HIDDEN_PLACES, SHOWS } from '../../mode';
 
 /**
  * `gifts`: ripe gifts waiting there; while there are any, the entry shows a gift chip instead of its status (KC #39).
@@ -64,20 +65,28 @@ function almanacLine(s: GameState, now: number): string {
 function meadowPlace(s: GameState, now: number): PlaceInfo {
   const names = { id: 'mothers' as const, ...PLACE_NAMES.mothers };
   if (!s.mothers?.length) return { ...names, open: false, status: 'Opens soon' };
-  const ripe = s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length;
+  const ripe = SHOWS.gifts ? s.mothers.filter((m) => motherGiftStatus(s, m, now).kind === 'ripe').length : 0;
   const seedling = hasUnmetSeedling(s);
   return { ...names, open: true, status: meadowLine(s, now), gifts: ripe, seedling };
 }
 
-/** The Meadow's words: `Pollinating · 40s` while a bee is at work (test 2), else how many are awake. */
+/** The Meadow's words: `Pollinating · 40s` while a bee is at work (test 2), else how many are awake (none with the switch hidden). */
 function meadowLine(s: GameState, now: number): string {
   const ends = pairingEndsAt(s);
   if (ends !== null) return pollinatingText(Math.max(0, ends - now));
-  return awakeCountText(wellMothers(s, now).drinking, s.mothers!.length);
+  return SHOWS.rest ? awakeCountText(wellMothers(s, now).drinking, s.mothers!.length) : '';
 }
 
-/** The places in rail order. They all show from the start so you can see what's coming (a locked one says how to unlock it). */
+/**
+ * The places in rail order. They all show from the start so you can see what's coming (a locked one says how to unlock it),
+ * except those of a system this build hides.
+ */
 export function placeList(s: GameState, now: number): PlaceInfo[] {
+  return allPlaces(s, now).filter((p) => !HIDDEN_PLACES.includes(p.id));
+}
+
+/** Every place, in rail order. */
+function allPlaces(s: GameState, now: number): PlaceInfo[] {
   const hive = hiveStatus(s, now);
   return [
     { id: 'well', ...PLACE_NAMES.well, open: true, status: wellLine(s, now) },

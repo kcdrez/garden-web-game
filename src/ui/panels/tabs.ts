@@ -9,6 +9,9 @@ import type { PlaceInfo } from './places';
 /** The Garden tab's place: home, the raised button in the centre. */
 export const HOME: Place = 'seeds';
 
+/** A full bar's slots; with fewer (the Meadow start hides two places) they're centred at the tablet width. */
+export const FULL_BAR = 5;
+
 /** The Garden tab: always open; `ready` is the bed's ready pips (its badge while you're away). */
 export const gardenTab = (ready: number): PlaceInfo => ({ id: HOME, ...GARDEN_TAB_NAME, open: true, status: '', ready });
 

@@ -71,3 +71,9 @@ export function wakeMother(state: GameState, index: number, now: number, restIns
   mothers[restInstead] = { ...other, resting: true, seat: seatOf(mother) };
   return { ok: true, state: changeMothers(s, now, mothers) };
 }
+
+/** Everyone resting by choice wakes (the Meadow start hides the switch, KC 2026-12-11). The same object if no one rests. */
+export function wakeEveryone(s: GameState, now: number): GameState {
+  if (!s.mothers?.some((m) => m.resting)) return s;
+  return changeMothers(s, now, s.mothers.map((m) => (m.resting ? { ...m, resting: false } : m)));
+}

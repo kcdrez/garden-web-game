@@ -3,6 +3,7 @@ import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { HelperChip } from './HelperChip';
 import { researcherWords } from './researcherLabels';
+import { SHOWS } from '../../mode';
 
 type ResearcherChipProps = { s: GameState; now: number; actions: Pick<Actions, 'showResearch' | 'goTo'> };
 
@@ -12,7 +13,7 @@ type ResearcherChipProps = { s: GameState; now: number; actions: Pick<Actions, '
  * Almanac with the studied chapter glowing; free, it opens the Almanac.
  */
 export function ResearcherChip({ s, now, actions }: ResearcherChipProps) {
-  if (!almanacOpen(s)) return null;
+  if (!SHOWS.research || !almanacOpen(s)) return null;
   const current = researchStatus(s, now).current;
   const open = () => (current ? actions.showResearch(current.id) : actions.goTo({ to: 'place', place: 'research' }));
   return (

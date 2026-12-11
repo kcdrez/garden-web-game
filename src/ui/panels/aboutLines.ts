@@ -4,12 +4,13 @@
 import type { GameState } from '../../game/state';
 import { linkIfThere, type LinkedText } from '../common/links';
 import type { Place } from '../uiState';
+import { SHOWS } from '../../mode';
 
 /** The about lines without a link; Seeds has none (the seed card does that job, D139). */
 const ABOUT: Partial<Record<Place, string>> = {
   well: 'All your 💧 Water comes from here, and a bigger Well holds more.',
   research: 'Study here and your garden grows: more land, busier bees, new seeds.',
-  mothers: "Plants you keep live here and bring gifts while they're awake.",
+  mothers: SHOWS.gifts ? "Plants you keep live here and bring gifts while they're awake." : 'Plants you keep live here.',
 };
 
 /** The Hive's (#107's line, kept by D139): "flowers" links the Flowers seeds once there are some (D40, #64). */

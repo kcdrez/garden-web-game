@@ -11,6 +11,7 @@ import { revealLater } from '../common/reveal';
 import { anchorSelector, atMother, atPlot } from '../toastPlacement';
 import { goToPlace } from './panelActions';
 import type { ActionContext, FriendActions } from './types';
+import { HIDDEN_USES } from '../../mode';
 
 /** After a move to the Meadow (D154 c): go there, and the newcomer's spot comes into view with focus and glows once. */
 function greetInMeadow(ctx: ActionContext, arrived: number): void {
@@ -25,7 +26,7 @@ export function friendActions(ctx: ActionContext): FriendActions {
     letItStay: (plot, name) => {
       // Acts at once with Undo (D31/#28), no "are you sure?".
       const now = gameNow();
-      const r = afterOk(letItStay(game, plot, now, pace, undefined, name), (st) => markChoicesSeen(st, harvestChoices(game, plot, now)));
+      const r = afterOk(letItStay(game, plot, now, pace, undefined, name), (st) => markChoicesSeen(st, harvestChoices(game, plot, now, HIDDEN_USES)));
       const friend = r.ok ? r.state.plots[plot]?.friend : undefined;
       if (apply(() => r, friend ? stayMessage(friend.name) : '', atPlot(plot))) patchUi({ selected: { at: 'plot', index: plot } });
     },

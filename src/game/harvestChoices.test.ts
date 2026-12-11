@@ -32,6 +32,15 @@ describe('harvest choices', () => {
     expect(harvestChoices(withHive(ripe(newGame(T0), T0, 'carrot')), P, T0)).toEqual(['sell', 'notes']);
   });
 
+  it('hidden places drop out (the Meadow start hides bees and notes): a flower stops waiting for the hive', () => {
+    const hidden = ['bees', 'notes'] as const;
+    const flower = withHive(ripe(newGame(T0), T0, 'sunflower'));
+    expect(harvestChoices(flower, P, T0, [...hidden])).toEqual(['sell']);
+    expect(oneTapUse(ripe(newGame(T0), T0, 'sunflower'), P, T0, [...hidden])).toBe('sell');
+    const { s, readyAt } = withReady('radish');
+    expect(harvestChoices(s, P, readyAt, [...hidden])).toEqual(['sell', 'stay']);
+  });
+
   it('nothing to choose on a growing plot, an empty one or a friend', () => {
     const { s, readyAt } = withReady('radish');
     expect(harvestChoices(s, P, readyAt - 1)).toEqual([]);

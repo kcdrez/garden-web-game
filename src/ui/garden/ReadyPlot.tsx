@@ -14,6 +14,7 @@ import { BEE_RESTING, CAN_BE_KEPT } from './labels';
 import { ReadyTag } from './ReadyTag';
 import { RestingBee } from './RestingBee';
 import type { BeeState } from './useBee';
+import { HIDDEN_USES } from '../../mode';
 
 /**
  * A ready plot: ✓ Ready, it bobs, and a tag. With one place to go, one tap harvests it and the tag
@@ -25,7 +26,7 @@ type ReadyPlotProps = ViewProps & { index: number; t: string; plant: PlantId; be
 
 export function ReadyPlot({ s, now, ui, actions, index, t, plant, bee, onBeeLeft }: ReadyPlotProps) {
   const open = isSelected(ui, 'plot', index);
-  const quick = oneTapUse(s, index, now);
+  const quick = oneTapUse(s, index, now, HIDDEN_USES);
   const keepHeart = showsKeepHeart(s, index, now);
   const onTap = (e: MouseEvent) => {
     if (!quick) return;

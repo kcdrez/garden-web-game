@@ -15,6 +15,7 @@ import { MotherFace } from './MotherFace';
 import { StateMark } from './StateMark';
 import { motherChipLabel, spotLabel } from './labels';
 import { shownState, spotWord, stateWord } from './stateWords';
+import { SHOWS } from '../../mode';
 
 /** Her spot's classes: the shown state (D148), being pollinated (test 2), a ripe gift (ring on the mound), selected. */
 const spotClass = (state: MotherState, pollinating: boolean, ripe: boolean, selected: boolean) =>
@@ -22,15 +23,18 @@ const spotClass = (state: MotherState, pollinating: boolean, ripe: boolean, sele
 
 type SpotChip = { gift: GiftStatus; label: string; paused: boolean; pairing: PairingView | null };
 
-/** The spot's chip: the pollen chip while a bee is at them (D111), unless their gift is ripe; else the gift chip. */
-const SpotChipView = ({ gift, label, paused, pairing }: SpotChip) =>
-  pairing && gift.kind !== 'ripe' ? <PollenChip pairing={pairing} /> : <GiftChip gift={gift} label={label} paused={paused} />;
+/** The spot's chip: the pollen chip while a bee is at them (D111), unless their gift is ripe; else the gift chip (if gifts show). */
+function SpotChipView({ gift, label, paused, pairing }: SpotChip) {
+  if (pairing && (gift.kind !== 'ripe' || !SHOWS.gifts)) return <PollenChip pairing={pairing} />;
+  return SHOWS.gifts ? <GiftChip gift={gift} label={label} paused={paused} /> : null;
+}
 
-/** What the spot reads aloud: the bee at work while it runs (KC), else name, state and gift. */
+/** What the spot reads aloud: the bee at work while it runs (KC), else name, state and gift (each only if this build shows it). */
 function spotSays(name: string, state: MotherState, { gift, label, paused, pairing }: SpotChip): string {
-  const chip = giftChipText(gift, label, paused);
-  if (!pairing) return spotLabel(name, state, chip);
-  return pollinatingSpotLabel(spotWord(state), pairing, gift.kind === 'ripe' ? chip : undefined);
+  const chip = SHOWS.gifts ? giftChipText(gift, label, paused) : undefined;
+  const awake = SHOWS.rest ? spotWord(state) : undefined;
+  if (!pairing) return spotLabel(name, awake, chip);
+  return pollinatingSpotLabel(awake, pairing, gift.kind === 'ripe' ? chip : undefined);
 }
 
 /**
@@ -44,12 +48,12 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   // Their gift waits while they rest or a bee pollinates them (test 2: both skip a gift).
   const chip: SpotChip = { gift, label: motherChipLabel(gift), paused: state !== 'drinking' || !!m.pairing, pairing: pairingView(s, index, now) };
   const spot = (
-    <button className={spotClass(state, !!m.pairing, gift.kind === 'ripe', open)}
+    <button className={spotClass(state, !!m.pairing, SHOWS.gifts && gift.kind === 'ripe', open)}
       data-action="mother" data-role="mother" data-mother={index} data-state={state} data-stop={clearingStop(s, index) ?? undefined}
       aria-label={spotSays(m.name, state, chip)}>
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
-      <span className="spot-word">{stateWord(state)}</span>
+      {SHOWS.rest && <span className="spot-word">{stateWord(state)}</span>}
       <SpotChipView {...chip} />
     </button>
   );

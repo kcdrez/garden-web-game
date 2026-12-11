@@ -1,4 +1,4 @@
-import { CURRENCIES, type Currency } from '../../game/content';
+import type { Currency } from '../../game/content';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import type { CalloutInfo } from '../callout/useCallout';
@@ -7,6 +7,7 @@ import { CurrencyItem } from './CurrencyItem';
 import { wholeAmount } from '../format';
 import { CURRENCY_PLACE, currencyCallout, type Resource } from './labels';
 import { WaterItem } from './WaterItem';
+import { SHOWN_CURRENCIES } from '../../mode';
 
 type ResourceBarProps = {
   s: GameState; now: number; splashing: boolean; pulse: Pulse | null;
@@ -19,7 +20,7 @@ type ResourceBarProps = {
 const pulseFor = (pulse: Pulse | null, r: Resource) => (pulse?.resource === r ? pulse.id : null);
 
 
-/** The currencies at the top: water, coins, honey and notes (honey and notes from the start, KC 2026-12-08). */
+/** The currencies at the top: water, coins, honey and notes (honey and notes from the start, KC 2026-12-08), less any this build hides. */
 export function ResourceBar({ s, now, splashing, pulse, onExplain, actions }: ResourceBarProps) {
   const goWell = () => actions.goTo({ to: 'place', place: 'well' });
   // Each shortcut always shows, a locked place too: its lock line says how to open it (D141).
@@ -28,7 +29,7 @@ export function ResourceBar({ s, now, splashing, pulse, onExplain, actions }: Re
   return (
     <div className="resources">
       <WaterItem s={s} now={now} splashing={splashing} pulse={pulseFor(pulse, 'water')} onTap={onExplain} onGoWell={goWell} />
-      {CURRENCIES.map((c) => (
+      {SHOWN_CURRENCIES.map((c) => (
         <CurrencyItem key={c} currency={c} amount={wholeAmount(s[c])} pulse={pulseFor(pulse, c)}
           onTap={explain(c)} />
       ))}

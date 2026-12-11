@@ -1,4 +1,4 @@
-import { PERSONALITIES, type BPlusPace } from '../../game/content';
+import type { BPlusPace } from '../../game/content';
 import type { Mother } from '../../game/mothers';
 import { canWake } from '../../game/restSwitch';
 import type { GameState } from '../../game/state';
@@ -18,6 +18,8 @@ import { MotherFace } from './MotherFace';
 import { WhoRests } from './WhoRests';
 import { pairingView } from '../pairing/pairingView';
 import { useWakeChoice } from './useWakeChoice';
+import { personalityNote } from '../friends/labels';
+import { SHOWS } from '../../mode';
 
 type MotherDetailsProps = { s: GameState; now: number; pace: BPlusPace; actions: Actions; index: number };
 
@@ -47,7 +49,7 @@ function RootedDetails({ s, now, pace, actions, index, m }: MotherDetailsProps &
   };
   return (
     <>
-      <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={PERSONALITIES[m.personality].note}
+      <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={personalityNote(m.personality, SHOWS.gifts)}
         sub={<KindLine personality={m.personality} plant={m.plant} />}
         lines={<><LookLine plant={m.plant} colour={m.colour} pattern={m.pattern} /><LineageLines s={s} parents={m.parents} /></>}
         rename={{ onRename: (name) => actions.renameMother(index, name), role: 'rename-mother' }} />

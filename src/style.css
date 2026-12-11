@@ -1393,11 +1393,14 @@ button.tab.home {
 button.tab.home:focus-visible { box-shadow: none; }
 button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .tab-icon { transition: none; } }
-/* Tablet (760–1199): the same bar, each slot at most --tab-max-w, the five centred. */
+/* Tablet (760–1199): the same bar, each slot at most --tab-max-w, the five centred. So too a bar with fewer than five
+   (the Meadow start hides the Hive and the Almanac), at any width. */
 @media (min-width: 760px) {
   .tabbar { justify-content: center; }
   button.tab, button.tab.home { flex: 0 1 var(--tab-max-w); }
 }
+.tabbar.few { justify-content: center; }
+.tabbar.few button.tab { flex: 0 1 var(--tab-max-w); }
 
 /* ---------- The Seeds place (desktop B, D47): the dock is the Seeds panel's body ---------- */
 @media (min-width: 1200px) {

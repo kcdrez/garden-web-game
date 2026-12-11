@@ -6,7 +6,7 @@ import type { GiftStatus } from '../../game/gifts';
 import { withPlaceLink, type LinkedText } from '../common/links';
 import type { SeedTake } from '../../game/lineSeeds';
 import { CURRENCY_EMOJI, formatDuration } from '../format';
-import { spotWord, STATE_WORD, type ShownState } from './stateWords';
+import { STATE_WORD, type ShownState } from './stateWords';
 import type { GiftPause } from '../gifts/labels';
 import { pairingNote } from '../pairing/labels';
 import type { PairingView } from '../pairing/pairingView';
@@ -87,5 +87,6 @@ export function pouchLine(name: string, inPouch: number, adding: number): { befo
   return { before: `${name}'s pouch: ${inPouch} → `, after: inPouch + adding, total };
 }
 
-/** A Meadow spot read aloud (D81): `Pip, awake, gift 🎁 1h 10m` (`chip`: the gift chip's words). */
-export const spotLabel = (name: string, state: MotherState, chip: string): string => `${name}, ${spotWord(state)}, gift ${chip}`;
+/** A Meadow spot read aloud (D81): `Pip, awake, gift 🎁 1h 10m` (`awake`: their state word; `chip`: the gift chip's words; each left out where this build hides it). */
+export const spotLabel = (name: string, awake?: string, chip?: string): string =>
+  [name, awake, chip && `gift ${chip}`].filter(Boolean).join(', ');

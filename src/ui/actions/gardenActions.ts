@@ -17,6 +17,7 @@ import { dugUpMessage, guideMessage, harvestMessage, keepHintMessage } from './m
 import { plantAction } from './plantActions';
 import { atPlot } from '../toastPlacement';
 import type { ActionContext, GardenActions } from './types';
+import { HIDDEN_USES } from '../../mode';
 
 /** Keep the planting seed in the tab you're looking at: the first one shown, if it isn't already. */
 export function seedForTab(game: GameState, current: PlantId, tab: SeedTab): PlantId {
@@ -47,7 +48,7 @@ export function gardenActions(ctx: ActionContext): GardenActions {
     plant: plantAction(ctx),
     harvest: (plot, use) => {
       // The choices it showed are no longer new.
-      const shown = harvestChoices(game, plot, gameNow());
+      const shown = harvestChoices(game, plot, gameNow(), HIDDEN_USES);
       const run = (g: GameState, t: number) => afterOk(harvest(g, plot, t, use), (st) => markChoicesSeen(st, shown));
       // The first pumpkin: the gardener's word instead of its toast, no Undo, and the gift picked (D62).
       if (harvestEndsTutorial(game, plot)) {
@@ -63,7 +64,7 @@ export function gardenActions(ctx: ActionContext): GardenActions {
     goToSeed: (plot) => {
       const child = seedOffer(game, plot, gameNow());
       if (!child) return;
-      const shown = harvestChoices(game, plot, gameNow());
+      const shown = harvestChoices(game, plot, gameNow(), HIDDEN_USES);
       const run = (g: GameState, t: number) => afterOk(goToSeed(g, plot, t), (st) => markChoicesSeen(st, shown));
       if (apply(run, goneToSeedMessage(game.plots[plot]!.plant, child), atPlot(plot))) patchUi({ selected: null });
     },

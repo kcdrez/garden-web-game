@@ -1,4 +1,3 @@
-import { PERSONALITIES } from '../../game/content';
 import { friendStage, type Friend } from '../../game/friends';
 import { giftDetails } from '../../game/gifts';
 import type { Plot } from '../../game/growth';
@@ -17,11 +16,12 @@ import { GiftDetailsView } from './GiftDetailsView';
 import { KindLine } from './KindLine';
 import { LineageLines } from './LineageLines';
 import { LookLine } from './LookLine';
-import { lineParentName, SEEDS_LATER, WATERING_INFO } from './labels';
+import { lineParentName, personalityNote, SEEDS_LATER, WATERING_INFO } from './labels';
 import { PerkLine } from './PerkLine';
 import { NextStage } from './NextStage';
 import { NextStep } from './NextStep';
 import { IconText } from '../common/IconText';
+import { SHOWS } from '../../mode';
 
 type FriendDetailsProps = { s: GameState; now: number; actions: Actions; index: number };
 
@@ -46,13 +46,13 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
   return (
     <>
       <DetailsHead tone="friend" title={friend.name} sub={<KindLine {...kind} fresh={meeting} />} lines={looks}
-        note={PERSONALITIES[friend.personality].note} face={<PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage="grown" />}
+        note={personalityNote(friend.personality, SHOWS.gifts)} face={<PlantFace plant={plot.plant} colour={plot.colour} pattern={plot.pattern} stage="grown" />}
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
         <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} />
         {stage.kind === 'ready' && <NextStep {...her} />}
         <NextStage stage={stage} />
-        <FriendGift {...her} friend={friend} />
+        {SHOWS.gifts && <FriendGift {...her} friend={friend} />}
         <CareBox {...her} friend={friend} />
         <FriendMoreInfo s={s} friend={friend} />
       </div>
@@ -63,7 +63,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
 /** More info: the gift's numbers, what watering does (once it's open), their perk, and that their seeds come later (D147 item 1). */
 const FriendMoreInfo = ({ s, friend }: { s: GameState; friend: Friend }) => (
   <MoreInfo action="friend-details" role="gift-details">
-    <GiftDetailsView d={giftDetails(s, friend)} />
+    {SHOWS.gifts && <GiftDetailsView d={giftDetails(s, friend)} />}
     {wateringOpen(s) && <span><IconText text={WATERING_INFO} /></span>}
     <PerkLine personality={friend.personality} />
     <span className="more-info-later">{SEEDS_LATER}</span>

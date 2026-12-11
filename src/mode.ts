@@ -2,9 +2,11 @@
 // title. `meadow` (`npm run meadow`, the Meadow start proof of concept) also starts a fresh save in the Meadow, pairs
 // on a short ladder in nursery spots that open as you pair, and shows the Looks slice's words. Browser edge: the rules take these as arguments.
 
-import { MEADOW_START, PLAY_PACE, type BPlusPace } from './game/content';
+import { CURRENCIES, MEADOW_START, PLAY_PACE, type BPlusPace, type Currency } from './game/content';
+import type { HarvestUse } from './game/harvest';
 import { meadowStart } from './game/meadowStart';
 import type { NurseryRules } from './game/nursery';
+import { wakeEveryone } from './game/restSwitch';
 import { newGame, type GameState } from './game/state';
 import type { Place } from './ui/uiState';
 
@@ -36,3 +38,25 @@ export const CHILD_GROW_MS: number | undefined = MEADOW ? MEADOW_START.childGrow
 
 /** Where a phone opens when it remembers no place: the Meadow in the Meadow start, else the Garden. */
 export const HOME_PLACE: Place | null = MEADOW ? 'mothers' : null;
+
+/**
+ * The systems this build shows. The Meadow start hides four, paused but not removed (KC, 2026-12-11; D178): the
+ * Awake/Resting switch (Desire's option A: everyone is awake), gifts, 🍯 Honey and the Hive, and research (📖 Notes and
+ * the Almanac). Water, coins and the Well stay: planting and new beds still spend them.
+ */
+export const SHOWS = { rest: !MEADOW, gifts: !MEADOW, honey: !MEADOW, research: !MEADOW } as const;
+
+/** The places a hidden system takes off the tab bar and the rail. */
+export const HIDDEN_PLACES: Place[] = [...(SHOWS.honey ? [] : ['bees' as const]), ...(SHOWS.research ? [] : ['research' as const])];
+
+/** A remembered or linked place, unless this build hides it. */
+export const visiblePlace = (place: Place | null): Place | null => (place && HIDDEN_PLACES.includes(place) ? null : place);
+
+/** The currencies at the top, less the hidden ones. */
+export const SHOWN_CURRENCIES: Currency[] = CURRENCIES.filter((c) => (c === 'honey' ? SHOWS.honey : c === 'notes' ? SHOWS.research : true));
+
+/** Where a harvest can't go in this build: to the bees and to Notes when those are hidden. */
+export const HIDDEN_USES: HarvestUse[] = [...(SHOWS.honey ? [] : ['bees' as const]), ...(SHOWS.research ? [] : ['notes' as const])];
+
+/** A save as it opens (loaded, or a dev jump): with the switch hidden, anyone resting wakes (option A). */
+export const openedGame = (s: GameState, now: number): GameState => (SHOWS.rest ? s : wakeEveryone(s, now));

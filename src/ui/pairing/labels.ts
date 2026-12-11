@@ -15,8 +15,8 @@ const capital = (word: string): string => word[0].toUpperCase() + word.slice(1);
 export const POLLINATE_ICON = '🐝';
 export const POLLINATE_WORD = capital(PAIR_VERB.base);
 
-/** Under 🐝 Pollinate: what it costs and how long, `Both skip a gift · 1m`. */
-export const pairSubline = (ms: number): string => `Both skip a gift · ${formatDuration(ms)}`;
+/** Under 🐝 Pollinate: what it costs and how long, `Both skip a gift · 1m`; only how long where gifts are hidden. */
+export const pairSubline = (ms: number, gifts = true): string => (gifts ? `Both skip a gift · ${formatDuration(ms)}` : formatDuration(ms));
 
 /** The partner box's title: `🐝 Pollinate Pip with:` (KC asked for the colon; D151 item 5). */
 export const pickTitle = (name: string): string => `${POLLINATE_ICON} ${POLLINATE_WORD} ${name} with:`;
@@ -113,8 +113,8 @@ export const HATCHED_MESSAGE = `🌱 A seedling in the ${NURSERY}`;
 
 /** A parent's spot while it runs, read out: `Pip, awake, a bee is pollinating Pip and Moss, 40s left`; a ripe gift
  *  says itself instead of the time (`…, gift 🪙 ×16`). */
-export const pollinatingSpotLabel = (awake: string, pairing: { them: [string, string]; remainingMs: number }, ripe?: string): string =>
-  `${pairing.them[0]}, ${awake}, ${beeAtWork(...pairing.them)}, ${ripe ? `gift ${ripe}` : `${formatDuration(pairing.remainingMs)} left`}`;
+export const pollinatingSpotLabel = (awake: string | undefined, pairing: { them: [string, string]; remainingMs: number }, ripe?: string): string =>
+  [pairing.them[0], awake, beeAtWork(...pairing.them), ripe ? `gift ${ripe}` : `${formatDuration(pairing.remainingMs)} left`].filter(Boolean).join(', ');
 
 /** The rail's chip for an unmet seedling (wins over ripe gifts), and what it reads. [PLACEHOLDER: spec's new words] */
 export const SEEDLING_CHIP = '🌱 Seedling';
