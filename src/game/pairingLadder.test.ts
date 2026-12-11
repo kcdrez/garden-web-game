@@ -9,7 +9,6 @@ import type { GameState } from './state';
 
 const S = 1_000;
 const M = 60 * S;
-const H = 60 * M;
 const LADDER = MEADOW_START.pairingLadderMs;
 
 /** Pair 0 with 1 at `at` on the ladder, wait it out, and take the seedling: the clearing is free again. */
@@ -20,8 +19,9 @@ function pairAndTake(s: GameState, at: number): { s: GameState; at: number } {
 }
 
 describe('the pairing ladder', () => {
-  it('the Meadow start\'s ladder: 20 s, 2 min, 10 min, 1 h, then 4 h from the 5th on', () => {
-    expect([0, 1, 2, 3, 4, 5, 20].map((done) => ladderStep(LADDER, done))).toEqual([20 * S, 2 * M, 10 * M, 1 * H, 4 * H, 4 * H, 4 * H]);
+  it('the Meadow start\'s ladder: 10 s, 30 s, 1 min, 2 min, 5 min, 10 min, then 15 min from the 7th on', () => {
+    const steps = [0, 1, 2, 3, 4, 5, 6, 7, 20].map((done) => ladderStep(LADDER, done));
+    expect(steps).toEqual([10 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M, 15 * M, 15 * M]);
   });
 
   it('without a ladder, the next pairing takes one gift\'s paced time, however many came before', () => {
@@ -31,18 +31,18 @@ describe('the pairing ladder', () => {
   it('a pairing on the ladder takes its step, and counts, so the next one takes the next step', () => {
     let run = { s: withPairs(), at: T0 };
     const times: number[] = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 8; i++) {
       const before = run.at;
       run = pairAndTake({ ...run.s, seedlings: [] }, run.at);
       times.push(run.at - before);
     }
-    expect(times).toEqual([20 * S, 2 * M, 10 * M, 1 * H, 4 * H, 4 * H]);
-    expect(run.s.pairings).toBe(6);
+    expect(times).toEqual([10 * S, 30 * S, 1 * M, 2 * M, 5 * M, 10 * M, 15 * M, 15 * M]);
+    expect(run.s.pairings).toBe(8);
   });
 
   it('a save from before the count reads as no pairings yet (the ladder starts at its first step)', () => {
     const { pairings: _, ...old } = withPairs();
-    expect(nextPairingMs(old, PACE, LADDER)).toBe(20 * S);
+    expect(nextPairingMs(old, PACE, LADDER)).toBe(10 * S);
   });
 
   it('the normal game counts pairings too, and its time is unchanged', () => {

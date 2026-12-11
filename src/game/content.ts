@@ -835,8 +835,12 @@ export const MEADOW_START = {
     { name: 'Moss', plant: 'radish', personality: 'generous' },
     { name: 'Biscuit', plant: 'pumpkin', personality: 'eager' },
   ] as { name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1 }[],
-  /** [PLACEHOLDER: the 1st pairing 20 s, 2nd 2 min, 3rd 10 min, 4th 1 h, then 4 h (cute-first §5)] */
-  pairingLadderMs: [20 * SECOND, 2 * MINUTE, 10 * MINUTE, 1 * HOUR, 4 * HOUR],
+  /**
+   * The child's look shows the moment the seed opens, so this is the whole wait to see it. [PLACEHOLDER: 10 s, 30 s,
+   * 1 min, 2 min, 5 min, 10 min, then 15 min (KC, 2026-12-10 playtest: "waiting a whole hour… makes it unfun"; was
+   * 20 s, 2 min, 10 min, 1 h, then 4 h, cute-first §5)]
+   */
+  pairingLadderMs: [10 * SECOND, 30 * SECOND, 1 * MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE],
   /** [PLACEHOLDER: enough to buy a few crops; the proposal says only "the player isn't stuck"] */
   coins: 100,
   /** Beds owned at the start (the proposal's "2 beds"). */
