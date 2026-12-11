@@ -20,17 +20,26 @@ below replaces the previous one; its items 1 and the "next small build" are buil
    - **cut the leaves stage:** `raise.leavesMs` goes; raise is sprout → flower; old saves' leaves count as done; labels,
      row cells and the summary line lose "leaves". Unit tests updated; e2e green.
    Simon reruns the opening (first five minutes: no idle stretch over ~15 s) with these.
-1. **Simon: slow clock vs bloom clock, all profiles** (D240; running). Output: the bloom clock's numbers (each
-   friend's rest after pairing, pairing and raise times inside a visit), the reveal-within-the-visit check (N2), near-
-   twins by day 7 (N4), and what a returner's visit looks like on each. Pairing time by generation folds in (#107).
-2. **Devin: the bloom clock as a second Meadow core** (after 1's numbers). Two small builds:
-   a. **The rules behind a core flag:** a friend rests in real time after pairing ("blooming again tonight", the rest
-      state exists), short pairing and raise times; the slow clock unchanged. Unit tests for both.
-   b. **A second build mode** (e.g. `meadow-bloom`, its own port, tab title and **save key**), so both cores run side
-      by side without clobbering each other. Dev panel on or off to match KC's real-day play (1×, no skips).
+1. ~~**Simon: slow clock vs bloom clock**~~ → done (d12b4b6): test numbers [D247](open-questions.md) (Cbee, the
+   hive rests), D248 (A, the ladder past 15 min), D249 (next-ready time).
+2. **Devin: the two cores for KC's real day** (after item 0; two small builds, Meadow builds only):
+   a. **A core flag with both cores' numbers, plus the next-ready line.** `core: 'slow' | 'bloom'` read from the build
+      mode (`src/mode.ts`), feeding the pairing rules:
+      - **slow (D248):** bee ladder 3 s, 10 s, 30 s, 1, 2, 5, 10, 15, 30 min, 1, 2, 4 h; sprout 3 s; flower 30 s, 1 min,
+        then 3, 3, 5, 10 min (D245).
+      - **bloom (D247):** every flight 10 s; sprout 3 s; flower 30 s for the first friend, then 1 min; **each bee rests
+        after a flight** 0, 0, 0, 5 min, 30 min, 1 h, then 4 h (a per-bee count; stored as start + duration, computed on
+        read); a resting bee shows on the hive chip with its time; friends don't rest. D229 holds under both.
+      - **Next-ready line (D249)** in the row's summary under both: the next event (a bee home, a pod ready, a bloom
+        due) as a countdown under 10 min, a clock time beyond.
+      Unit tests for both cores (ladders, bee rest, the next-event pick); e2e green.
+   b. **A second build mode: `meadow-bloom`** (no dev tools, port 4177, tab title "Garden · Bloom") and
+      `meadow-bloom-dev` (dev tools, port 4178), with **their own save and clock keys** (e.g. `garden.save.bloom`,
+      `garden.clock.bloom`) so the two cores never share a save. `meadow` / `meadow-dev` become the slow core. npm
+      scripts like `meadow:dev`. A build note for KC: both saves start fresh.
 3. **KC plays one real day at 1× on each core**, the same day, two tabs (phone preview: two artifacts only if he plays
    on the phone). Paige merges his notes and brings D239 back for a final pick.
-4. **Devin, small, now (in parallel with 1): the earned gift** ([D243](open-questions.md); the dev panel trim is
+4. ~~**Devin, small: the earned gift**~~ → built (469fcef). Was: ([D243](open-questions.md); the dev panel trim is
    built, bf33757): at the first pick, a bundle by each unpicked elder with its condition and one line each; the first
    bloom of a child of that elder turns it into a wrapped cell at the row's end that opens straight to the sprout;
    the picker's "Counts for Linden's gift"; the gardener's one-time nudge after the 3rd pairing per waiting elder;

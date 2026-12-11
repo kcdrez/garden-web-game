@@ -12,11 +12,11 @@ N1–N6 (D244). Item 4 of the note below is half built (the dev panel); the gift
 numbers) and D246 (cut the leaves) go first.
 
 **What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
-0. **Devin, one item, first:** the opening numbers and the leaves cut (D245, D246).
-1. **Simon:** slow clock vs bloom clock, all profiles (running), from D245's opening; sets the bloom clock's numbers.
-2. **Devin, small:** the earned gift (D243), under both cores.
-3. **Devin, after 1:** the bloom clock as a second Meadow core (rules behind a flag; a second build mode with its own
-   save).
+0. **Devin, one item, first:** the opening numbers and the leaves cut (D245, D246), in a worktree.
+1. ~~**Simon:** slow clock vs bloom clock~~ → done (d12b4b6); test numbers D247 (Cbee) and D248 (A); D249 next-ready time.
+2. ~~**Devin, small:** the earned gift (D243)~~ → built (469fcef).
+3. **Devin, two small builds:** the core flag with A (D248) and Cbee (D247) plus the next-ready line (D249); then the
+   `meadow-bloom` build mode with its own port, title and save keys (backlog item 2).
 4. **KC plays one real day at 1× on each core**, side by side; Paige merges his notes; D239 comes back for a final pick.
 5. **After the comparison:** batch C options (personality effects D234, the send-off D235), #102, #103; new kinds.
 
@@ -35,6 +35,18 @@ Decided for you, override if you want
 3. **How does a player know a pairing counts toward a gift?**
    - **a.** The picker says "Counts for Linden's gift" before the bee flies (D243)
    - **b.** Other options considered: only the bundle's text (easy to miss at the moment of choosing)
+
+4. **The bloom clock for your real day: where does the wait sit?**
+   - **a.** On the hive: each bee rests after a flight (0, 0, 0, then 5 min, 30 min, 1 h, 4 h); friends don't rest (D247). Simon: friends resting alone can't hold, since new friends arrive rested
+   - **b.** Other options considered: friends rest, as first written (the Meadow grows without limit); both rest (two waits stacked). Whether a resting bee feels like an energy system is yours to judge on the day
+
+5. **The slow clock for your real day?**
+   - **a.** Today's build with the fast opening, and each bee's ladder going on to 30 min, 1 h, 2 h, 4 h (D248)
+   - **b.** Other options considered: today's 15-min top (not really a slow clock)
+
+6. **Knowing when to come back?**
+   - **a.** The row's summary line shows the next thing ready, as a countdown or a clock time ("next bee home at 14:20"), under both cores (D249)
+   - **b.** Other options considered: a push notification (later, with web push)
 
 **Waiting on KC's feel from play:** one real day on each core (D240).
 
@@ -235,7 +247,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D246 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D249 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3268,6 +3280,27 @@ batch (Next session); pots stay instant until #37 is decided.
   reveal fails G6 ("every tap is a choice or a reveal") and N2 (the reveal soon after the choice). Raise is sprout →
   flower. KC's "open to new mechanic in the future" (D236) stands: leaves may return only as a choice (L3, a later
   stage), never as a timer. Rejected: keep L1 (a visible step with nothing in it, KC's "trenchcoat"). [KC's words](playtest-2026-12-10.md), "Real speed (1×)".
+- **D247: the bloom clock for KC's real day is "Cbee": the wait sits on the hive, not on friends (PM decision for the
+  test, KC can override, 2026-12-11; D239, D240).** Simon: the bloom clock as written (friends rest after pairing)
+  grows without limit, since every new friend arrives rested. For the test:
+  - **pairing (a bee's flight): 10 s; raise:** sprout 3 s, flower 30 s for the first friend, then **1 min** for everyone;
+  - **each bee rests after a flight:** 0, 0, 0 (a free hive start), then 5 min, 30 min, 1 h, then 4 h for every later
+    flight `[PLACEHOLDER: Simon's numbers]`; bees still come only when usable (D229);
+  - **friends don't rest** (dropped for the test: it isn't the brake and would stack a second wait); a friend's rest may
+    return later as personality flavour (D234);
+  - everything else as built (pod, drift, gifts, stowaway).
+  Simon: reveals land in the visit that caused them (95–100%), typical stripes ~3.3 h (21 min with the free start),
+  the returner's stripes on day 1 (vs 54 h). **For KC:** this moves D239's wait from the friends to the bees; whether a
+  resting bee reads as an energy system is his to feel on the day. A bee's rest is never sold (💰 risk: paying to escape
+  a wait we made). [Simon](sim/2026-12-11-slow-vs-bloom-clock.md).
+- **D248: the slow clock for KC's real day is Simon's A (PM decision for the test, KC can override, 2026-12-11).**
+  Today's build with D245's fast opening and the raise ladder (30 s, 1 min, then 3, 3, 5, 10 min), and **each bee's
+  ladder goes on past 15 min: 30 min, 1 h, 2 h, 4 h** (so it is a slow clock, not today's 15-min top). Known from
+  Simon: for a returner it plays the same as the build; it only slows eager and typical players. [Simon](sim/2026-12-11-slow-vs-bloom-clock.md).
+- **D249: both cores show when the next thing is ready (PM decision, KC can override, 2026-12-11).** The row's summary
+  line names the next event and its time: a countdown under 10 min ("next bee home in 4:10"), a clock time beyond
+  ("next bee home at 14:20") `[PLACEHOLDER: words]`. So a visit is never wasted guessing (Simon: 36–40% of visits had
+  nothing to do). Not a push notification (later, with web push). [Simon](sim/2026-12-11-slow-vs-bloom-clock.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
