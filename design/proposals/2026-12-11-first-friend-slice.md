@@ -2,8 +2,9 @@
 
 **Date:** 2026-12-11 · **By:** Desire · **For:** KC (decides the forks), Paige (scope, brief, records), Devin (builds),
 Arthur (a spot-check only; art is placeholder until sprites, D184)
-**Status:** proposal, round 2 (after KC's answers, 2026-12-11). KC leans O3 + R2 + P2; the "special" pick and the
-optional chat item are still open. Round 1 is kept below for history.
+**Status:** proposal, round 3 (after KC's round-2 answers, 2026-12-11). Settled: O3 leaning, R2, P2, S2 + S3's
+greeting lines, N1 Chat as the optional cut-first item, pairing with a parent allowed. Open: the start's kinds and
+colours, the pattern unlock, how primaries stay reachable. Rounds 2 and 1 are kept below for history.
 **Brief:** none yet for this slice. It comes from Paige's order in [open questions](../open-questions.md) ("What's first
 next", item 3) and the [backlog](../backlog.md) (Now, item 3). The parent brief is
 [life with your plant friends](../briefs/2026-12-10-plant-friends.md). Paige may want a short slice brief once KC picks.
@@ -12,6 +13,222 @@ next", item 3) and the [backlog](../backlog.md) (Now, item 3). The parent brief 
 [feel-test sheet](../briefs/2026-12-11-feel-test-and-waiting-picks.md) · [Looks slice brief](../briefs/2026-12-10-looks-slice.md) ·
 KC's notes: [playtest](../playtest-2026-12-10.md), "Meadow + Looks slice play" · code: `src/mode.ts`,
 `MEADOW_START` in `src/game/content.ts`, `src/game/meadowStart.ts`
+
+## Round 3 (2026-12-11), after KC's round-2 answers
+
+**Settled by KC's answers (verbatim in [Discussion](#discussion)):** S2 with S3's greeting lines; N1 Chat stays in as
+the optional, cut-first item (flavour now; its stored "have talked" pairs are the hook for a later needs/friendship
+idea, which KC tabled as brainstorm only); a friend may pair with their own parent (a real "backcross"; selfing is
+common in plants; long inbreeding costs vigour in outcrossers like squash and corn, a possible later mechanic, not
+now). My round-2 ★ calls on Pip and the spicy elder are reopened below, because the new start changes them.
+
+### For KC (round 3)
+- **The start:** three elders, one per kind, in red, yellow and blue, all plain. You pick two; **the bee visits one of
+  them and that one carries the seed**, so the child is the seed-carrier's kind and a blend of both colours (item 3,
+  K1). No hybrid at the start; O3 kept.
+- **Patterns:** they appear the first time **two of your own friends** pair: your family's first "sport" (item 1, PU3).
+  That's ~15 min into session 1 at R2's numbers; later if you want it later.
+- **Primaries:** the elders stay and keep their colours, and **each elder gives you one seed of their own** (selfed,
+  true to their colour) once your first friend has flowered (item 2, PC2). You choose which primary to own first.
+- **What you pick:** K1 / K2 / K3 / K4; PU1 / PU2 / PU3; PC1 / PC2 / PC3 / PC4; the blue kind (I suggest blue corn).
+
+### A finding from the code first (it shapes item 1)
+In the built pattern rule (`inheritPattern`, `src/game/patterns.ts`), **two parents with the same pattern make the next
+one along the ring, and plain counts**: plain × plain → spots. So "three plain elders" today means *every* first
+pairing makes a spotted child at second 10. "No patterns yet" needs one small rule change whichever option below KC
+picks: plain × plain stays plain until patterns are unlocked.
+
+### 1. Three plain elders; patterns as a later unlock
+
+**PU1: The gardener's "something new" (a timed moment)**
+- **Identity:** patterns switch on at a fixed beat, with a line.
+- **How it plays:** at a set point (e.g. your first grandchild, or session 2's first open), the gardener: "Huh. Look at
+  this one's skin. Never seen that in my patch." From then on plain × plain → spots, as built.
+- **Feels:** a surprise gift from the world. **Phase:** early (session 1–2); replay: none, it's the same every game.
+- **Pros:** a single flag and a line; easy to place anywhere in the pacing.
+- **Cons:** passive; nothing you did made it happen. It's a tutorial beat dressed as a surprise.
+- **Size:** small.
+
+**PU2: A patterned guest**
+- **Identity:** the first pattern comes from outside your garden.
+- **How it plays:** a visiting plant (a neighbour's, or one blown in on the wind) arrives with spots and stays a while.
+  Pair one of yours with it, and the child takes the pattern 50/50 (as built: a parent's pattern, 50/50). Plain ×
+  plain never steps; patterns spread only from the guest's line. Spots × spots → stripes, as built.
+- **Feels:** "where did *that* come from?"; a door to neighbours. **Phase:** early–mid; replay: which guest comes and
+  what they carry could vary per game.
+- **Pros:** a choice (pair with the guest or not); prepares neighbours and visitors (brainstorm); the pattern's
+  origin is visible on the family tree.
+- **Cons:** a new resident to design, draw and explain. The guest must recur or never leave (no "missed it forever").
+- **Size:** medium. **Resembles:** Animal Crossing's visiting characters; ours brings a trait into your family.
+
+**PU3 (bold, recommended): Your family's first sport**
+- **Breaks:** "patterns are content the game hands you". Here *your family* invents them.
+- **How it plays:** the elders are old-fashioned: elder × anything stays plain. The first time **two of your own
+  friends** pair (no elder), plain × plain makes spots, as the built ring already does. The gardener: "Well, I never.
+  Your lot's made something new." The child gets S3's root-of-family weight: the first patterned plant in the world
+  is yours. Then the ring carries on as built (spots × spots → stripes, …).
+- **Feels:** pride and authorship: "my family did this". It's also a reason to want your second friend.
+- **Phase:** session 1, ~15 min at R2's numbers (first friend flowers ~3 m; second friend planted ~3:30, flowers
+  ~13:30). Move it later by pacing, not by a new rule. **Replay:** which two friends sport first, and so the first
+  pattern's colour, differs every game.
+- **Pros:** uses the built ring; the only change is "an elder in the pair → no step". It rewards the "one of yours"
+  rule and pairing friends with friends. Real gardening: a "sport" is a spontaneous new trait on a plant, which is
+  where many named varieties came from.
+- **Cons:** it lands early (KC said "later"); if it feels too early, slow the second friend's raise. A player who only
+  ever pairs with elders never sees patterns (the gardener can nudge once: "Ever tried two of yours together?").
+- **Size:** small.
+- **Resembles:** breeding games' "mutations" (DragonVale, Pokémon shinies) are luck. Ours is a known event you cause.
+
+**Recommendation: PU3.** It turns the unlock into your family's achievement, costs one condition on a built rule, and
+its timing is tuned by the raise numbers KC already wants to feel. PU2 is the better choice if KC wants patterns to
+be the first taste of neighbours.
+
+### 2. Primaries early, never locked in
+**What's already true:** blends take the hue midpoint, so a family drifts toward the middle (oranges, purples, greens)
+and can never reach a pure primary again on its own. The elders are the only pure primaries.
+
+**PC1: Elders stay, and backcrossing walks you home (no build)**
+- **How it plays:** the elders never leave, keep their colours, and are always a pairing partner. Pair a purple friend
+  with the red elder: the child is halfway to red. Again: nearer still. The coat line shows it ("Redder than Fern").
+- **Feels:** steering. **Pros:** nothing to build; uses parent-pairing, which KC just allowed. **Cons:** you never own
+  a primary; the elders keep the spotlight; "redder each time" is slow and a little dutiful.
+- **Size:** none.
+
+**PC2 (recommended): Each elder's own seed (selfing, true to type)**
+- **Identity:** an elder can make a seed by themselves, and it comes out their colour.
+- **How it plays:** once your first friend flowers, the gardener: "Each of my old things can give you one seed of their
+  own. Their colour, your friend." The picker offers each elder once, as a pair with itself. The built blend of a
+  colour with itself is that colour ± a few degrees, so the child is a true red, yellow or blue, but with its own
+  voice (rolled as built). It's raised like any friend (R2, one bed at a time), so it fits "one at a time".
+- **Feels:** "now I have my own red", plus a choice: which primary first? There's no right answer; it depends on the
+  colour you're chasing.
+- **Phase:** session 1 (first one) and session 2 (the rest, paced by beds). Replay: the order shapes each family.
+- **Pros:** real biology (self-pollination), built rules (pair a plant with itself); each primary becomes *yours*,
+  which also eases the "elders steal attention" con and prepares elders moving on kindly later (shape B): their
+  colour lives on in your garden. Your own friends could self too later: "keep this colour" (and that's where the
+  vigour cost of inbreeding could live one day).
+- **Cons:** an exception to "the bee always visits one of yours" (three times, by the gardener's offer). Each elder
+  only once, or the elders become a primary vending machine.
+- **Size:** small (one gardener offer; self-pairing allowed for elders, once each).
+
+**PC3: The travelling seed-swapper**
+- **How it plays:** a wandering character visits now and then with seeds, and one is always a pure primary you lack.
+  Swap one of your seeds for it.
+- **Feels:** anticipation ("who's at the gate?"). **Pros:** a door to trade and neighbours. **Cons:** a new character
+  and a schedule; must recur forever to avoid FOMO; "always the one you lack" is a quiet tutor.
+- **Size:** medium. **Resembles:** Animal Crossing's Wisp/Leif visits, Stardew's travelling cart.
+
+**PC4 (bold): A colour that remembers**
+- **Breaks:** "a child is only the blend you see".
+- **How it plays:** every friend carries a visible keepsake of a grandparent's colour (a small ring on the coat: "keeps
+  Bramble's red"). When two friends who keep the same colour pair, the child can come out *that* colour, pure: a
+  throwback. Both keepsakes are shown before you pair, so the chance is visible, not hidden.
+- **Feels:** "it skipped a generation!"; family history matters. **Pros:** primaries return from *your* family, not a
+  gift; deep replay. **Cons:** it's a chance moment (fine: no paying, never gambling, but not a plan); a second trait
+  to read on every coat, against "no player math"; a new inheritance rule.
+- **Size:** medium. **Resembles:** real recessive genes; Pokémon's egg moves (inherited hidden traits). Ours shows the
+  keepsake on the coat.
+
+**Recommendation: PC2, on top of PC1** (PC1 is free and already true). PC2 is a one-offer build, real, and makes each
+primary a choice of yours rather than a gift. PC4 is the one I'd try later if families need more surprise.
+
+### 3. KC's three kinds (red beet, yellow squash, blue something) vs O3
+**The conflict:** two different kinds always make the hybrid (`seedlingKind`, `src/game/hatch.ts`). With three kinds,
+every first pairing is a hybrid, and hybrids can't pollinate or carry patterns (#94). So O3's first friend could never
+be a parent.
+
+**K1 (recommended): The seed grows on the flower the bee visits**
+- **How it plays:** you pick two plants; **one is the visit** (the bee carries the other's pollen to them). That one
+  carries the seed, so the child is **their kind**; the colour blends both, as built. The picker shows it plainly:
+  "The bee brings Biscuit's pollen to Bramble. Bramble carries the seed (a beet)." Swap with one tap.
+- **Feels:** a second, easy choice: the colour you plan, on the body you pick. A yellow beet or a red squash.
+- **Pros:** real (the seed ripens on the mother plant); a visible choice, no chance; every pairing is fertile; keeps
+  O3 at second 1 (three pairs × which one carries = the whole start); the hybrid stays free to become something
+  special later (#94), nothing undone.
+- **Cons:** cross-kind seed isn't how real beets and squash work (whimsy, fine for this game); kinds never mix, so
+  "kind" is a body, not a dial; two choices in the first pick (pair, then carrier). A default carrier (the first one
+  picked) keeps it one tap.
+- **Size:** small–medium: `seedlingKind` takes the carrier's kind; the picker marks the carrier; three kinds in
+  `PAIRING.kinds` with Meadow colours.
+
+**K2: The child takes after one parent's kind, 50/50**
+- **How it plays:** as K1, but the kind is a roll, shown when the seed opens. **Pros:** smallest change; a small
+  surprise. **Cons:** chance where KC wants choice; a player chasing a blue beet can't plan it. **Size:** small.
+
+**K3: Hybrids become full friends (folds #94 in)**
+- **How it plays:** beet × squash makes a hybrid that pairs and carries patterns. **Pros:** answers #94 for good.
+  **Cons:** every first friend is a hybrid, so the kinds vanish at once; three kinds make three hybrids, and hybrid ×
+  hybrid needs rules: a kinds chart, against "no lookup tables". **Size:** big.
+
+**K4: Three pumpkins in primaries now; other kinds later**
+- **How it plays:** today's build minus Pip's flower. Beets and blue arrive later (by PC2-style gifts or guests), and
+  the kinds rule is decided then. **Pros:** no new rule; O3 exactly as round 2. **Cons:** not KC's picture; defers
+  the question. **Size:** none.
+
+**Other fix considered:** K-c, three kinds each with a same-kind partner (six elders). Rejected: six elders is the
+"too many choices" start KC flagged, and colours still couldn't cross kinds without K1 or K3.
+
+**Recommendation: K1.** It's KC's picture, it's a choice, it's real enough, and it closes no door: the hybrid waits
+for #94, the kinds can later get per-kind verbs (D193's "actions outside breeding").
+- **Pip:** under K1, there's no fourth elder: the red elder *is* the red root. Pip's late-bloomer call is withdrawn;
+  the radish id can stand in for the beet until names are done (names last).
+- **Spicy:** still needed (three elders, three voices). I'd make the red beet spicy, the yellow squash eager and the
+  blue one generous `[PLACEHOLDER: voices]`.
+
+**The blue kind (identity first):** the three should read apart by silhouette, not just colour.
+- **Blue corn (recommended):** tall stalk next to a round root and a sprawling vine: three clear shapes. Real (Hopi
+  blue corn). Corn and squash are two of the "Three Sisters" planted together, a warm echo. Con: corn is
+  wind-pollinated, so the bee "helps" (whimsy). `corn` already exists in the plant list.
+- **Blue potato:** real, but another round, low plant next to the beet; potatoes rarely grow from seed.
+- **Borage** (a herb with true-blue star flowers, a famous bee favourite): perfect bee story, but a small leafy herb
+  beside two vegetables.
+- **Blue hubbard:** a squash, so it clashes with the yellow squash (KC's point).
+- **Blueberry** (in the plant list; bees matter a lot): a bush, a fruit; good silhouette, but "blue" is its name, so
+  a red blueberry reads as a contradiction.
+
+**How O3 holds in each:** K1 and K2 keep the first pairing at second 1 with three elders (three pairs); K3 keeps it but
+makes the first friend a hybrid; K4 keeps it unchanged.
+
+### 4. "Breeding is the first piece of a larger game; the larger one is unknown" (#95)
+Noted. Everything in round 3 leaves room for it:
+- Kinds (K1) become bodies with their own future verbs and needs (KC's tabled "Sims-like bars" would sit on a friend,
+  not on a pair).
+- PC2's selfing and parent-pairing leave a natural spot for a later vigour/inbreeding idea, unbuilt.
+- PU3 makes traits something your family *does*, which a larger game can reward (shows, neighbours, errands).
+- PU2/PC3 (guests, the seed-swapper) are the door to neighbours if KC wants it.
+- Round 2's "must not do" list still stands.
+
+### Thin build scope, round 3 (supersedes round 2's; Meadow builds only)
+**In, in order (cut from the bottom if it runs long):**
+1. A fresh save: three elders, one per kind (radish standing in for beet, pumpkin for yellow squash, corn for blue),
+   in red, yellow and blue, all plain, all in flower, three voices (spicy, eager, generous). The elders are the
+   gardener's (a mark); the lineage line skips elders.
+2. The first pairing (O3, K1): the gardener's prompt; three pairs; the picker shows which one carries the seed (first
+   picked, swap with a tap); the child is the carrier's kind; plant it in the one open bed.
+3. Raising stages (R2), as round 2 item 3.
+4. S2 (voice revealed at sprout, then naming) and S3's two greeting lines.
+5. "One of yours" in the picker after the first pairing; the first-pollination prompt; parent pairing allowed.
+6. Patterns (PU3): elder in a pair → no pattern step; the first friend × friend pairing of plain parents makes spots,
+   with the gardener's line.
+7. PC2: once the first friend flowers, each elder's own seed, offered once each.
+8. Spicy and the Meadow-build lines; last-seen time and the H1 line.
+9. The staged opening (shop, builder, second bed once the first seed is planted).
+10. *(Optional, cut first)* N1 Chat.
+
+**Checks (new or changed):**
+- A fresh save shows three elders, three kinds, three primaries, no patterns; every first pairing makes a fertile
+  child of the carrier's kind. No hybrid appears in the slice.
+- No pattern appears before the first friend × friend pairing; that pairing (both plain) makes spots.
+- Each elder's own seed is offered once; its child is within the blend's few degrees of the elder's colour.
+- Round 2's timing, return and test checks stand.
+
+**Size:** medium, a little bigger than round 2 (K1's carrier, PU3's condition, PC2's offer, three kinds), all on built
+rules. Items 1–3 are the heart; cut 10, 9, then 7 before them.
+
+**What would tell us it's wrong:** KC ignores which plant carries the seed; patterns at ~15 min feel too soon (slow
+the second friend) or go unnoticed; owning a primary feels like a chore rather than a choice.
+
+---
 
 ## Round 2 (2026-12-11), after KC's answers
 
@@ -528,6 +745,19 @@ Lines are written without quote marks; `{name}` is the friend's name and `{elder
 bloomer (three pumpkin pairs, no hybrid first friend, #94 left open); S1–S3 for "special" (S2 recommended); the Meadow
 at 0:00; R2 as a placeholder; P2 met by the first pairing and again at your friend's first pollination; three tiny
 non-breeding actions (N1 recommended, optional) and a list of what the build must not close.
+
+**KC (2026-12-11), on round 2, verbatim:**
+> I'm thinking the initial choice with all pumpkins are just three colors and no patterns yet. Can be a fun unlock moment to learn about patterns later. Seems like we need to give the player primary colors somewhat early so they can then iterate as they choose and aren't locked. I want to find a fun way to do that. Also, I'm thinking the initial choice is a red beet, yellow squash, blue...something? I'd still like o3 but I want to consider all that too.
+>
+> I think breeding is the first piece to a larger one but unsure what that larger one is.
+>
+> 1. Recommendation
+> 2. Sure. Is this just theme or mechanics too? Maybe later we build a social bar or happiness for the plants. A slimmed down version of The Sims for each plant having a few needs/bars. Table that for now just brainstorming
+> 3. Yesallow pair with parent. That happens in real life right? Is it weird in nature for plants to do that like it is for animals?
+
+**Desire (2026-12-11):** answered in [Round 3](#round-3-2026-12-11-after-kcs-round-2-answers): K1 (the seed-carrier's
+kind) for three kinds with O3; PU3 (your family's first sport) for patterns, after finding that today's ring makes
+plain × plain spotted; PC2 (each elder's own selfed seed) on top of PC1 for primaries; blue corn suggested; #95 noted.
 
 ## Decision
 Pending.
