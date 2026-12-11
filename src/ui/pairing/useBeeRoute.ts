@@ -1,10 +1,17 @@
 import { useLayoutEffect, type RefObject } from 'react';
 import { beeRoute } from './beeRoute';
 
-/** Where the bee goes: the parents' faces in their spots, the closed seed in its nursery spot. */
+/**
+ * The closed seed in place `spot`: in its nursery spot in the field, or in the one-place builds its cell in the cradle row
+ * above the field (D225; the field clips the bee there, so it flies out through the field's top toward the seed).
+ */
+const seedShellAt = (spot: number): Element | null =>
+  document.querySelector(`.meadow-clearing[data-spot="${spot}"] .seed-shell, .cradle-cell[data-spot="${spot}"] .seed-shell`);
+
+/** Where the bee goes: the parents' faces in their spots, the closed seed in its place. */
 function measure(bee: HTMLElement, field: Element, spot: number, [a, b]: [number, number]): void {
   const face = (i: number) => field.querySelector(`.meadow-spot[data-mother="${i}"] .spot-art .plot-icon`);
-  const first = face(a), second = face(b), seed = field.querySelector(`.meadow-clearing[data-spot="${spot}"] .seed-shell`);
+  const first = face(a), second = face(b), seed = seedShellAt(spot);
   if (!first || !second || !seed) return;
   const rect = (el: Element) => el.getBoundingClientRect();
   const route = beeRoute(rect(field), rect(first), rect(second), rect(seed), bee.offsetWidth / 2);
@@ -26,6 +33,8 @@ export function useBeeRoute(ref: RefObject<HTMLElement | null>, spot: number, pa
     document.fonts?.ready.then(update);
     const watch = new ResizeObserver(update);
     watch.observe(field);
+    const row = document.querySelector('.cradle-cells'); // a cell added to the row moves the seed
+    if (row) watch.observe(row);
     return () => watch.disconnect();
   }, [a, b, spot]);
 }
