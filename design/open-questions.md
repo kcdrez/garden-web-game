@@ -2,7 +2,26 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 696d683)
+## ▶ Pick up here (2026-12-11, PM, at 3dfd93f)
+
+**Correction (PM, 2026-12-11, at 3dfd93f):** Desire's round 2 is in (3dfd93f) and KC answered it: D194–D198, #95
+partly answered (D197). KC's start rethink (primaries, no patterns, maybe three kinds; D198) means **round 3** before
+the brief. The order below replaces items 1–2 of the note that follows.
+
+**What's first next (PM calls, KC can override):**
+1. **Desire: the first-friend slice, round 3**: the start per D198 (three primaries, no patterns, patterns a later
+   unlock, primaries early and never locked; whether three kinds can work with O3 given the hybrid rule and #94), and
+   whether round 2's ★ calls (Pip as late bloomer, spicy elder) still apply. S2 + S3 greetings (D194), Chat optional
+   and cut first (D195), parent pairing allowed (D196) are settled.
+2. **KC picks** from round 3.
+3. **Paige writes the slice brief**, then **Devin builds**, Arthur spot-checks, KC plays.
+4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+
+**Waiting on KC's feel from play:** whether breeding looks is the core hook (#92); what the larger game after breeding
+is (#95, D197). **Waiting on KC (decisions):** round 3's picks; review of D170–D198 at the next real playtest.
+Simon: soon, not yet (D192). Alpha #65–#71 parked.
+
+### Pick-up notes at 696d683 (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11):** item 1 of the note below is built (the hide build, 3bda3c0), and Desire's
 first-friend proposal is in (86465b5). KC answered its forks: D189–D193; new open question #95.
@@ -2416,6 +2435,47 @@ batch (Next session); pots stay instant until #37 is decided.
   **Waits on Desire's round 2 (then KC confirms):** D189 items 1–2 (O3 with the hybrid fix and its special moment, or
   O1), D190's numbers, D193 item 2 (what of slice 2 stays). Settled now: O2 and R3 rejected, P2, the "one at a time"
   reading, Meadow in session 1–2.
+- **D194: the first friend's "special" moment is S2 plus S3's parents' greeting lines (KC decision, 2026-12-11).**
+  KC: "1. Recommendation". Desire's round 2 recommendation adopted
+  ([proposal](proposals/2026-12-11-first-friend-slice.md) §2; [his words](playtest-2026-12-10.md), "round 2"): the
+  seed shows the look you planned, the seed card holds back the personality, the friend's first line at sprout reveals
+  their voice, *then* the name prompt; after naming, both parents greet their child (two lines, by voice, writing
+  only). **Not now:** S1's long handover and S3's root mark; they come back only if play shows the moment needs more
+  weight. Settles D189 item 1's "feel special" bar, pending how the start itself changes (D198).
+- **D195: N1 Chat goes in the first-friend slice, optional and cut first (KC decision, 2026-12-11).** KC: "2. Sure.
+  Is this just theme or mechanics too?" Pick two friends and Chat: each says one line to the other by voice; the pair
+  is remembered ("Fern and Biscuit have talked"); no reward, no timer. **Mostly flavour now;** the stored pairs are a
+  hook for later (friendships between friends, mentoring, errands), so they're kept in the save. Last item in the
+  build; Devin cuts it first if the slice grows. The first concrete "action with your friends outside breeding"
+  (D193 item 2). KC's needs/happiness bars idea is a tabled brainstorm, not part of Chat (backlog, Stretch).
+- **D196: a friend may pair with their own parent (KC decision, 2026-12-11).** KC: "3. Yesallow pair with parent. That
+  happens in real life right?" Desire's ★ adopted; the code already allows it. It's a real **backcross** in plants
+  (and self-pollination is common), so it's not weird the way it is for animals. Pairing back with a parent deepens a
+  look. **Inbreeding vigour** (long inbreeding weakens outcrossers like squash and corn) is a possible later mechanic,
+  noted in the backlog's Stretch as a brainstorm, not decided; the no-punishment promise would shape any version of it.
+- **D197: breeding is the first piece of a larger game (KC, 2026-12-11; partial answer to #95).** KC: "I think
+  breeding is the first piece to a larger one but unsure what that larger one is." A leaning, not final: build
+  breeding as the opening and keep the door open to what comes after (D193 still holds: no slice closes a door). What
+  the larger game is stays open in #95.
+- **D198: the start leans primaries without patterns; patterns are a later unlock; a three-kinds start is under
+  consideration (KC, 2026-12-11; a leaning, waits on Desire's round 3).** KC: "the initial choice with all pumpkins
+  are just three colors and no patterns yet. Can be a fun unlock moment to learn about patterns later. Seems like we
+  need to give the player primary colors somewhat early so they can then iterate as they choose and aren't locked. I
+  want to find a fun way to do that. Also, I'm thinking the initial choice is a red beet, yellow squash, blue...
+  something? I'd still like o3 but I want to consider all that too."
+  1. **Leaning:** the first choice is **three primary colours with no patterns**; **patterns arrive later as an
+     unlock moment** ("learn about patterns later"). This changes the Looks slice's starters (Biscuit's plum spots,
+     Moss's stripes; #93 placeholders) for this start.
+  2. **Primaries early, never locked:** the player gets red, yellow and blue early enough to iterate freely. KC
+     wants "a fun way to do that"; Desire proposes how.
+  3. **Under consideration: three kinds** (a red beet, a yellow squash, a blue "something"). **Conflict:** today two
+     different kinds always make a hybrid, and hybrids can't pollinate yet (#94), so a three-kinds O3 start would
+     make every first friend a hybrid. Desire's round 3 works this out (and whether Pip's late bloom and the spicy
+     elder, round 2's other ★ calls, still apply).
+  4. **O3 still preferred.** O1 stays the fallback.
+
+  **Waits on Desire's round 3, then KC picks:** D198 items 1–3 (the start's kinds, colours and pattern unlock),
+  round 2's open ★ calls (Pip as the late bloomer, one spicy elder). Then Paige writes the slice brief and Devin builds.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3226,3 +3286,6 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     whether breeding stays the whole loop or becomes the opening of a wider one. Related to #92's "is breeding looks
     the core hook". Until KC decides, slices must not close either door. Comes back after KC plays the first-friend
     slice over real days.
+    - **2026-12-11, KC (partial answer, D197):** "I think breeding is the first piece to a larger one but unsure what
+      that larger one is." Leaning: breeding is the opening. Still open: what the larger game is. N1 Chat (D195) is
+      the first small non-breeding action; Sims-style needs bars are a tabled brainstorm (backlog, Stretch).

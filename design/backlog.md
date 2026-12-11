@@ -5,7 +5,24 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 696d683): pick up here.** Since 30f59b5: the hide build (3bda3c0), Desire's first-friend
+**Checked 2026-12-11 (PM, at 3dfd93f): pick up here.** Since 696d683: KC's fork answers (4fa7f96), D189–D193
+(cf857de), and Desire's round 2 (3dfd93f) are in; nothing new is built. KC answered round 2
+([his words](playtest-2026-12-10.md), "round 2"; [D194–D198](open-questions.md)). **Correction:** Order items 1–2
+below (round 2, KC confirms) are done; KC's start rethink (D198) adds a round 3 before the brief.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. **Desire: first-friend slice, round 3** ([proposal](proposals/2026-12-11-first-friend-slice.md)): the start per
+   [D198](open-questions.md) (three primary colours, no patterns; patterns a later unlock; primaries early and never
+   locked; can a three-kinds start, red beet / yellow squash / blue ?, work with O3 when two kinds make a hybrid and
+   hybrids can't pollinate, #94); whether Pip's late bloom and the spicy elder still apply. Settled: S2 + S3's
+   greeting lines (D194), N1 Chat optional and cut first (D195), parent pairing allowed (D196).
+2. **KC picks** from round 3.
+3. **Paige writes the slice brief** (`design/briefs/`), then **Devin builds**, Arthur spot-checks, KC plays.
+4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+- **Breeding is the first piece of a larger game** (KC leaning, [D197](open-questions.md)); what the larger game is
+  stays open in [#95](open-questions.md).
+
+**Checked 2026-12-11 (PM, at 696d683; history, superseded above).** Since 30f59b5: the hide build (3bda3c0), Desire's first-friend
 slice proposal (86465b5) and KC's hybrid note (696d683, #94) are in. KC answered the proposal's forks
 ([his words](playtest-2026-12-10.md); [D189–D193](open-questions.md), new open question [#95](open-questions.md)).
 **Correction:** Order item 1 below (the hide build) is built; item 3's "Desire designs it" is now round 2.
@@ -167,6 +184,16 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Brainstorm, not a decision: needs / happiness bars per plant** (KC, 2026-12-11: "Maybe later we build a social bar
+  or happiness for the plants. A slimmed down version of The Sims for each plant having a few needs/bars. Table that
+  for now just brainstorming"). Tabled by KC. A candidate for the "larger game" after breeding ([#95](open-questions.md),
+  D197); Chat's stored pairs ([D195](open-questions.md)) could feed a social bar. Risks to raise when it comes back:
+  the no-punishment promise (bars that drop while you're away) and per-plant upkeep. Comes back when KC asks or #95
+  is designed.
+- **Brainstorm, not a decision: inbreeding vigour** (main session to KC, 2026-12-11, after he allowed parent pairing,
+  [D196](open-questions.md)): long inbreeding weakens outcrossers like squash and corn; a possible later mechanic
+  (e.g. a reason to bring in new blood). Must stay gentle (no punishment). Desire, when breeding depth is designed
+  ([#94](open-questions.md)).
 - **The full art pass, with sprites** (KC, 2026-12-11, [D184](open-questions.md)): colours and patterns are
   placeholders until then; a11y misses and looks on light bodies are accepted for now. Picks up Arthur's parked
   [pale-pattern options](ui/2026-12-11-pale-pattern-options.md) and his direction bug (3:1 picks by body, not the short way).
