@@ -6,6 +6,8 @@
 //   3. what day 1 of returns looks like: sessions, what waits at each open, idle minutes, the long dead waits.
 // POD=1 swaps in a sketch of Desire's option C + D1 (the pod is the Punnett square, plain hides patterns; KC pick
 // pending), sim-side only: each friend's two copies ride on its pattern object.
+// Since 7867e07 the pod is built: on main, run with POD=1 (the chase policy's scoring reads two copies only then); the
+// default mode's numbers in the report are from 9061f91. The one-place model (D225) is tools/oneplace.ts.
 // Deterministic: every roll comes from a seeded rng.
 // Run: npx tsx tools/flow.ts                 (milestones + day 1, all profiles × policies; a few seconds)
 //      POD=1 npx tsx tools/flow.ts           (the pod sensitivity case)

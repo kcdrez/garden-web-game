@@ -1,0 +1,360 @@
+// One place (D225), modelled before it's built: the timing pass's run 0 and run 1 (D226; Desire's
+// design/proposals/2026-12-11-timing-flow.md, "Numbers for Simon"). Plays the built rules on main for everything up to
+// the pod's open (bees B4-1, the stowaway D216, the pod and two copies D221–D224, G1 offers), then models D225's cradle
+// row in the sim (src/ isn't changed; recheck against Devin's build when it lands):
+//   - the pod's pick plants the seed at once in the row (no beds, no tray cap); a stowaway takes the next place;
+//   - sprout at MEADOW_START.childGrowMs, then name (a tap); the leaves come on their own (no tap, L1);
+//   - the bloom is a tap once the flower time (from planting) is up; then the friend is in the Meadow and can pair;
+//   - a pod can raise none (D228), used only by the choosy policy.
+// Raise times by friends planted so far: RAISE=today (3 min, then 10; run 0), flat5 (5 min), early (3,3,3,3,5,10 min; D227).
+// Deterministic: every roll comes from a seeded rng.
+// Run: npx tsx tools/oneplace.ts                (run 0: milestones, row length, friends and near-twins to day 7; ~1 min)
+//      RAISE=early npx tsx tools/oneplace.ts    (run 1)   BEES=5,15 (run 2: bee arrivals after these pairings)
+//      P8=gen|max RAISE=early npx tsx tools/oneplace.ts   (Desire's P8: pollination time by generation; base = as built)   RUNS=10 (default 30)   TRACE=returner:chase (one run's log)
+// Report: design/sim/2026-12-11-one-place-run0.md
+
+import { FIRST_FRIEND, MEADOW_START, PATTERN_RING, PLAY_PACE, type PatternId } from '../src/game/content';
+import type { Rng } from '../src/game/colour';
+import { colourName } from '../src/game/colourNames';
+import { isElder } from '../src/game/family';
+import { newGift } from '../src/game/gifts';
+import { changeMothers, newMother } from '../src/game/mothers';
+import { meadowStart } from '../src/game/meadowStart';
+import { freeBee, homeBees } from '../src/game/bees';
+import { seedlingsIn } from '../src/game/nursery';
+import { pairPartners, startPairing, type PairingRules } from '../src/game/pairing';
+import { podPreview, shownKind, type Pattern, type PatternCopies } from '../src/game/patterns';
+import { offeredElders, takeElderSeed } from '../src/game/elderSeeds';
+import { openGame, stayInGame } from '../src/game/returns';
+import { takeSeedling } from '../src/game/seedlings';
+import type { Seedling } from '../src/game/hatch';
+import { seededRng } from '../src/game/seededRng';
+import { settle } from '../src/game/settle';
+import type { GameState, Result } from '../src/game/state';
+
+const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN, DAY = 24 * HOUR;
+const T0 = Date.UTC(2026, 11, 12, 8, 0); // first open d1 08:00; asleep 23:00–07:00
+const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
+const BEES = process.env.BEES ? { start: MEADOW_START.bees.start, after: process.env.BEES.split(',').map(Number) } : MEADOW_START.bees;
+const rules: PairingRules = { ladder: MEADOW_START.pairingLadderMs, bees: BEES, voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing };
+const RAISES: Record<string, number[]> = { today: [3, 10], flat5: [5], early: [3, 3, 3, 3, 5, 10] };
+const RAISE = process.env.RAISE ?? 'today';
+/** P8 (Desire's pod-build notes): pollination time by the seed's generation. base = the bee's rung (as built); gen = the
+ * generation's rung; max = the longer of the two. A seed's generation is its deeper parent's + 1 (elders 0). */
+const P8 = process.env.P8 ?? 'base';
+const GEN_LADDER = [5 * SEC, 10 * SEC, 30 * SEC, 1 * MIN, 2 * MIN, 5 * MIN, 10 * MIN, 15 * MIN];
+function generation(s: GameState, i: number, memo = new Map<number, number>()): number {
+  const m = s.mothers![i];
+  if (m.elder || !m.parents) return 0;
+  if (!memo.has(i)) memo.set(i, 1 + Math.max(...m.parents.map((p) => generation(s, p, memo))));
+  return memo.get(i)!;
+}
+const seedGeneration = (s: GameState, parents: readonly number[]) => 1 + Math.max(...parents.map((p) => generation(s, p)));
+/** The pairing just placed at `at` takes its P8 time instead of the bee's rung (base: unchanged). */
+function p8Time(s: GameState, at: number): GameState {
+  if (P8 === 'base') return s;
+  const nursery = s.nursery.map((n) => {
+    const c = n.clearing;
+    if (c?.stage !== 'pairing' || c.startedAt !== at) return n;
+    const gen = GEN_LADDER[Math.min(seedGeneration(s, c.seedling.parents) - 1, GEN_LADDER.length - 1)];
+    return { clearing: { ...c, ms: P8 === 'gen' ? gen : Math.max(gen, c.ms) } };
+  });
+  return { ...s, nursery };
+}
+const flowerMs = (plantedBefore: number) => { const l = RAISES[RAISE]; return l[Math.min(plantedBefore, l.length - 1)] * MIN; };
+
+// ---------------------------------------------------------------- the cradle row (D225), sim-side
+interface Cell { seedling: Seedling; plantedAt: number; flowerAt: number; name?: string }
+interface World { s: GameState; row: Cell[]; planted: number }
+const sproutAt = (c: Cell) => c.plantedAt + MEADOW_START.childGrowMs;
+
+/** A look as the player reads it: colour name and the pattern worn. */
+const lookKey = (m: { colour?: { hue: number; saturation: number; brightness: number }; pattern?: Pattern }) =>
+  `${m.colour ? colourName(m.colour) : '?'}|${m.pattern?.kind ?? 'plain'}`;
+const rank = (k: PatternId) => PATTERN_RING.indexOf(k);
+const copiesOf = (m: { pattern?: Pattern; copies?: PatternCopies }): PatternCopies => m.copies ?? [m.pattern ?? { kind: 'plain' }, m.pattern ?? { kind: 'plain' }];
+/** How much a chasing player wants a seed: the newest pattern worn, then how many pattern copies it holds. */
+const seedValue = (x: { pattern?: Pattern; copies?: PatternCopies }) =>
+  10 * rank(x.pattern?.kind ?? 'plain') + copiesOf(x).filter((c) => c.kind !== 'plain').length;
+
+// ---------------------------------------------------------------- profiles and policies (as tools/flow.ts)
+interface Profile {
+  id: string; react: (r: Rng) => number; tap: (r: Rng) => number; name: (r: Rng) => number;
+  sitIfWithin: number; stepIfWithin: number; stepAway: (r: Rng, wait: number) => number;
+  sittingMs: number; firstSittingMs: number; longAway: (r: Rng) => number;
+}
+const between = (r: Rng, lo: number, hi: number) => lo + r() * (hi - lo);
+const human = { react: (r: Rng) => between(r, 5, 20) * SEC, tap: (r: Rng) => between(r, 3, 8) * SEC, name: (r: Rng) => between(r, 15, 40) * SEC };
+const PROFILES: Profile[] = [
+  { id: 'eager', react: () => 2 * SEC, tap: () => 1 * SEC, name: () => 8 * SEC, sitIfWithin: 15 * MIN, stepIfWithin: 60 * MIN,
+    stepAway: (r, wait) => wait + between(r, 0, 5) * MIN, sittingMs: 20 * MIN, firstSittingMs: 2 * HOUR, longAway: (r) => between(r, 1, 2) * HOUR },
+  { id: 'typical', ...human, sitIfWithin: 3 * MIN, stepIfWithin: 20 * MIN, stepAway: (r) => between(r, 5, 20) * MIN,
+    sittingMs: 45 * MIN, firstSittingMs: 45 * MIN, longAway: (r) => between(r, 2, 4) * HOUR },
+  { id: 'returner', ...human, sitIfWithin: 1 * MIN, stepIfWithin: 0, stepAway: () => 0,
+    sittingMs: 5 * MIN, firstSittingMs: 5 * MIN, longAway: (r) => between(r, 4, 8) * HOUR },
+];
+/**
+ * wander: every bee busy, random partners, takes the pod's default seed (D224: the newest pattern).
+ * chase: climbs the pattern ring: a pairing whose pod holds a new pattern always goes; otherwise one plan in flight at a
+ *   time, the free pair whose best seed is most wanted; picks the most wanted seed. Spare bees stay home.
+ * choosy (Desire): pairs like wander, but raises only a seed whose look (colour name + pattern worn) no friend of yours
+ *   has yet (Meadow or row; the elders don't count, or the first pick would drift), the newest pattern first; else lets the whole pod drift (D228).
+ */
+type Policy = 'wander' | 'chase' | 'choosy';
+const POLICIES: Policy[] = ['wander', 'chase', 'choosy'];
+
+const yoursFree = (s: GameState): number[] => (s.mothers ?? []).flatMap((m, i) => (!isElder(m) && !m.pairing ? [i] : []));
+const podOf = (c: { seedling: Seedling; pod?: Seedling[] }): Seedling[] => c.pod ?? [c.seedling];
+
+function choosePair(w: World, t: number, policy: Policy, r: Rng): [number, number] | null {
+  const s = w.s;
+  if (policy !== 'chase' || !hasPattern(w)) {
+    for (const me of yoursFree(s)) {
+      const partners = pairPartners(s, me, t);
+      if (partners.length) return [me, partners[Math.floor(r() * partners.length)]];
+    }
+    return null;
+  }
+  const newest = Math.max(...familyLooks(w).map((m) => rank(m.pattern?.kind ?? 'plain')));
+  let best: [number, number] | null = null, bestScore = 0, steps = false;
+  for (const me of yoursFree(s)) {
+    for (const partner of pairPartners(s, me, t)) {
+      const preview = podPreview(copiesOf(s.mothers![me]), copiesOf(s.mothers![partner]));
+      const isNew = preview.includes('new') && rank(shownKind(copiesOf(s.mothers![me]))) + 1 > newest;
+      const score = isNew ? 1000 : Math.max(...preview.map((c) => (c === 'new' ? 0 : seedValue({ pattern: { kind: shownKind(c) }, copies: c }))));
+      if (score > bestScore) { best = [me, partner]; bestScore = score; steps = isNew; }
+    }
+  }
+  if (!best || steps) return best;
+  const inFlight = s.nursery.some((n) => n.clearing?.stage === 'pairing' && n.clearing.seedling.parents.some((p) => seedValue(s.mothers![p]) > 0));
+  const growing = w.row.some((c) => seedValue(c.seedling) >= bestScore);
+  return inFlight || growing ? null : best;
+}
+
+/** Your family's looks: the Meadow (elders left out) and the row. */
+const familyLooks = (w: World) => [...(w.s.mothers ?? []).filter((m) => !m.elder), ...w.row.map((c) => c.seedling)];
+const hasPattern = (w: World) => familyLooks(w).some((m) => copiesOf(m).some((c) => c.kind !== 'plain'));
+
+/** Which seed to raise from a pod (index into podOf), or null to let them all drift (choosy only). */
+function pickSeed(w: World, seeds: Seedling[], policy: Policy): number | null {
+  if (policy === 'wander') return seeds.indexOf(seeds.reduce((a, b) => (rank(b.pattern?.kind ?? 'plain') > rank(a.pattern?.kind ?? 'plain') ? b : a)));
+  if (policy === 'chase') return seeds.indexOf(seeds.reduce((a, b) => (seedValue(b) > seedValue(a) ? b : a)));
+  const have = new Set(familyLooks(w).map(lookKey)); // your friends (Meadow + row); the elders don't count
+  const fresh = seeds.filter((x) => !have.has(lookKey(x)));
+  if (!fresh.length) return null;
+  return seeds.indexOf(fresh.reduce((a, b) => (seedValue(b) > seedValue(a) ? b : a)));
+}
+
+/**
+ * The build's stowaway check (sport.ts familyHasPattern) can't see the sim's row, so a stowaway it adds while a friend in
+ * the row already wears or carries a pattern is taken back here (D216/D224: one stowaway, while the family has none).
+ */
+function noSecondStowaway(w: World, s: GameState): GameState {
+  if (!w.row.some((c) => copiesOf(c.seedling).some((x) => x.kind !== 'plain'))) return s;
+  const nursery = s.nursery.map((n) => {
+    const c = n.clearing;
+    if (!c?.extras?.some((x) => x.sport)) return n;
+    const extras = c.extras.filter((x) => !x.sport);
+    const { extras: _, ...rest } = c;
+    return { clearing: extras.length ? { ...rest, extras } : rest };
+  });
+  return { ...s, nursery };
+}
+
+/** One action now: [world after, ms, what], or null. */
+function act(w: World, t: number, p: Profile, policy: Policy, r: Rng): [World, number, string] | null {
+  const okOr = (res: Result) => { if (!res.ok) throw new Error(res.error); return res.state; };
+  const s = w.s;
+  if (s.gardener && s.gardener.given.length === 0) return [{ ...w, s: p8Time(okOr(takeElderSeed(s, 0, t, pace, r, rules)), t) }, p.tap(r) + 5 * SEC, 'first pick'];
+  // Open a pod: the pick plants it in the row (or the whole pod drifts).
+  for (let i = 0; i < s.nursery.length; i++) {
+    const c = s.nursery[i].clearing;
+    if (c?.stage !== 'hatched') continue;
+    const seeds = podOf(c);
+    const pick = pickSeed(w, seeds, policy);
+    const taken = okOr(takeSeedling(s, t, i, pick ?? undefined));
+    const seedling = taken.seedlings[taken.seedlings.length - 1];
+    const next = { ...taken, seedlings: taken.seedlings.slice(0, -1) };
+    if (pick === null) return [{ ...w, s: next }, p.tap(r) + 2 * SEC, 'drift'];
+    const cell: Cell = { seedling, plantedAt: t, flowerAt: t + flowerMs(w.planted) };
+    return [{ s: next, row: [...w.row, cell], planted: w.planted + 1 }, p.tap(r) + (seeds.length > 1 ? 3 * SEC : 0), seedling.sport ? 'plant stowaway' : 'plant'];
+  }
+  for (let i = 0; i < w.row.length; i++) {
+    const c = w.row[i];
+    if (!c.name && t >= sproutAt(c)) {
+      const row = w.row.slice(); row[i] = { ...c, name: 'Fern' };
+      return [{ ...w, row }, p.name(r), 'name'];
+    }
+    if (c.name && t >= c.flowerAt) {
+      const x = c.seedling;
+      const mother = newMother({ name: c.name, personality: x.personality, plant: x.plant, colour: x.colour, pattern: x.pattern, copies: x.copies, parents: x.parents, since: c.plantedAt }, newGift(t, pace, r), t, pace);
+      const row = w.row.filter((_, j) => j !== i);
+      return [{ ...w, row, s: changeMothers(s, t, [...(s.mothers ?? []), mother]) }, p.tap(r), x.pattern?.kind === 'spots' ? 'bloom (spotted)' : 'bloom'];
+    }
+  }
+  if (freeBee(s, rules) === null) return null;
+  for (const elder of offeredElders(s)) return [{ ...w, s: p8Time(noSecondStowaway(w, okOr(takeElderSeed(s, elder, t, pace, r, rules))), t) }, p.tap(r) + 5 * SEC, 'G1 offer'];
+  const pair = choosePair(w, t, policy, r);
+  if (pair) return [{ ...w, s: p8Time(noSecondStowaway(w, okOr(startPairing(s, pair[0], pair[1], t, pace, r, rules))), t) }, 2 * p.tap(r), 'pair'];
+  return null;
+}
+
+function nextEvent(w: World, t: number): number | null {
+  const ev: number[] = [];
+  for (const n of w.s.nursery) if (n.clearing?.stage === 'pairing') ev.push(n.clearing.startedAt + n.clearing.ms);
+  for (const c of w.row) ev.push(c.name ? c.flowerAt : sproutAt(c));
+  const later = ev.filter((x) => x > t);
+  return later.length ? Math.min(...later) : null;
+}
+
+/** Row cells: pods waiting to open, friends growing, plus a ghost cell per bee in flight. */
+const rowCells = (w: World) => ({
+  cells: w.s.nursery.filter((n) => n.clearing?.stage === 'hatched').length + w.row.length,
+  ghosts: w.s.nursery.filter((n) => n.clearing?.stage === 'pairing').length,
+});
+function waiting(w: World, t: number): string {
+  const pods = w.s.nursery.filter((n) => n.clearing?.stage === 'hatched').length;
+  const toName = w.row.filter((c) => !c.name && t >= sproutAt(c)).length, toBloom = w.row.filter((c) => c.name && t >= c.flowerAt).length;
+  const bees = homeBees(w.s, rules).length;
+  return [pods && `${pods} pod`, toName && `${toName} name`, toBloom && `${toBloom} bloom`, w.s.gardener?.offer !== undefined && 'offer', bees && `${bees} bee home`].filter(Boolean).join(', ') || '-';
+}
+
+/** How many of these share their look with at least one other. */
+function twinCount(looks: string[]): number {
+  const g = new Map<string, number>();
+  for (const k of looks) g.set(k, (g.get(k) ?? 0) + 1);
+  return [...g.values()].filter((n) => n > 1).reduce((a, n) => a + n, 0);
+}
+
+// ---------------------------------------------------------------- one play-through
+const MILESTONES = ['stowaway', 'spottedBlooms', 'stripes', 'rings', 'patches'] as const;
+type Milestone = (typeof MILESTONES)[number];
+interface Run {
+  at: Partial<Record<Milestone, number>>; playAt: Partial<Record<Milestone, number>>;
+  friends: number[]; twins: number[]; looks: number[]; drifted: number[]; // at 23:00 on days 1, 3, 7
+  rowSamples: number[]; rowAtOpens: number[]; ghostPeak: number; pairsD3: number; shallowD3: number; deepestD7: number; opensDay1: number; playDay1: number; idleDay1: number;
+}
+const SNAP_DAYS = [1, 3, 7];
+
+function play(p: Profile, policy: Policy, seed: number, trace = false): Run {
+  const r = seededRng(seed);
+  let w: World = { s: meadowStart(T0, pace, r), row: [], planted: 0 };
+  let t = T0, playMs = 0, openedAt = T0, sittingStart = T0, sittingMs = p.firstSittingMs, drifted = 0, rowT = T0 + 23 * HOUR;
+  const run: Run = { at: {}, playAt: {}, friends: [], twins: [], looks: [], drifted: [], rowSamples: [], rowAtOpens: [], ghostPeak: 0, pairsD3: 0, shallowD3: 0, deepestD7: 0, opensDay1: 1, playDay1: 0, idleDay1: 0 };
+  const snaps = SNAP_DAYS.map((d) => T0 + (d - 1) * DAY + 15 * HOUR);
+  const log = (msg: string) => { if (trace) console.log(`  d${Math.floor((t - T0 + 8 * HOUR) / DAY) + 1} ${new Date(t).toISOString().slice(11, 16)} ${msg}`); };
+  const mark = (k: Milestone) => { if (run.at[k] === undefined) { run.at[k] = t - T0; run.playAt[k] = playMs + t - openedAt; log(`** ${k}`); } };
+  const sampleTo = (to: number) => {
+    for (; rowT <= to && rowT < T0 + 6 * DAY + 15 * HOUR; rowT += 10 * MIN) {
+      const ww = { ...w, s: settle(w.s, rowT) };
+      const { cells, ghosts } = rowCells(ww);
+      run.rowSamples.push(cells + ghosts);
+      run.ghostPeak = Math.max(run.ghostPeak, ghosts);
+    }
+    while (snaps.length && snaps[0] <= to) {
+      snaps.shift();
+      const looks = familyLooks(w).map(lookKey);
+      run.deepestD7 = Math.max(0, ...(w.s.mothers ?? []).map((_, i) => generation(w.s, i)), ...w.row.map((c) => seedGeneration(w.s, c.seedling.parents)));
+      run.friends.push(looks.length); run.twins.push(twinCount(looks)); run.looks.push(new Set(looks).size); run.drifted.push(drifted);
+    }
+  };
+  const away = (ms: number) => {
+    playMs += t - openedAt;
+    if (t < T0 + 15 * HOUR) run.playDay1 += Math.min(t, T0 + 15 * HOUR) - openedAt;
+    let back = t + ms;
+    const d = new Date(back), h = d.getUTCHours();
+    if (h >= 23 || h < 7) back = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + (h >= 23 ? 1 : 0), 7) + r() * 60 * MIN;
+    sampleTo(back);
+    t = back; openedAt = t;
+    w = { ...w, s: openGame(settle(w.s, t), t, r) };
+    if (t < T0 + 15 * HOUR) run.opensDay1++;
+    if (t >= T0 + 23 * HOUR && t < T0 + 6 * DAY + 15 * HOUR) { const { cells, ghosts } = rowCells(w); run.rowAtOpens.push(cells + ghosts); }
+    log(`open: ${waiting(w, t)}`);
+  };
+  for (let steps = 0; steps < 500000 && t < T0 + 6 * DAY + 15 * HOUR; steps++) {
+    w = { ...w, s: settle(w.s, t) };
+    for (const n of w.s.nursery) {
+      if (n.clearing?.stage !== 'hatched') continue;
+      for (const x of [...podOf(n.clearing), ...seedlingsIn(n.clearing).slice(1)]) {
+        if (x.sport) mark('stowaway');
+        const k = rank(x.pattern?.kind ?? 'plain');
+        if (k >= rank('stripes')) mark('stripes');
+        if (k >= rank('rings')) mark('rings');
+        if (k >= rank('patches')) mark('patches');
+      }
+    }
+    const did = act(w, t, p, policy, r);
+    if (did) {
+      const [next, ms, what] = did;
+      if (what === 'bloom (spotted)') mark('spottedBlooms');
+      if (what === 'drift') drifted++;
+      if (what === 'pair' && t < T0 + 2 * DAY + 15 * HOUR) {
+        const c = next.s.nursery.find((n) => n.clearing?.stage === 'pairing' && n.clearing.startedAt === t)!.clearing!;
+        run.pairsD3++;
+        if (c.seedling.parents.some((q) => generation(next.s, q) <= 1)) run.shallowD3++;
+      }
+      log(what);
+      sampleTo(t + ms);
+      w = { ...next, s: stayInGame(next.s, t + ms, ms, r) };
+      t += ms;
+      continue;
+    }
+    const ev = nextEvent(w, t);
+    const wait = ev === null ? Infinity : ev - t;
+    const over = t - sittingStart >= sittingMs;
+    if (wait <= p.sitIfWithin && !over) {
+      const pause = wait + p.react(r);
+      if (t < T0 + 15 * HOUR) run.idleDay1 += pause;
+      sampleTo(t + pause);
+      w = { ...w, s: stayInGame(w.s, t + pause, pause, r) };
+      t += pause;
+      continue;
+    }
+    if (wait <= p.stepIfWithin && !over) { log('step away'); away(p.stepAway(r, wait)); continue; }
+    log(`leave (next in ${wait === Infinity ? '-' : Math.round(wait / MIN) + 'm'})`);
+    away(p.longAway(r));
+    sittingStart = t; sittingMs = p.sittingMs;
+  }
+  sampleTo(T0 + 7 * DAY);
+  return run;
+}
+
+// ---------------------------------------------------------------- report
+const RUNS = Number(process.env.RUNS ?? 30);
+const sorted = (xs: number[]) => [...xs].sort((a, b) => a - b);
+const med = (xs: number[]) => (xs.length ? sorted(xs)[Math.floor(xs.length / 2)] : NaN);
+const pct = (xs: number[], q: number) => sorted(xs)[Math.min(xs.length - 1, Math.floor(q * xs.length))];
+const when = (ms: number) => { const d = new Date(T0 + ms); return `d${Math.floor((ms + 8 * HOUR) / DAY) + 1} ${d.toISOString().slice(11, 16)}`; };
+const dur = (ms: number) => (ms >= 2 * HOUR ? `${(ms / HOUR).toFixed(1)}h` : `${Math.round(ms / MIN)}m`);
+
+function report() {
+  console.log(`One place (D225, sim-side) + pod (main); P8 ${P8}; bees ${BEES.start} + after ${BEES.after.join(',')}; raise ${RAISE} (${RAISES[RAISE].join(',')} min); ${RUNS} runs per cell; first open d1 08:00`);
+  console.log(`profile/policy   | ${MILESTONES.join(' | ')}   (median wall [play-min], 'k/N' = runs that got there by d7)`);
+  const all: [string, Run[]][] = [];
+  for (const p of PROFILES) for (const policy of POLICIES) {
+    const runs = Array.from({ length: RUNS }, (_, i) => play(p, policy, 1000 + i));
+    all.push([`${p.id}/${policy}`, runs]);
+    const cells = MILESTONES.map((k) => {
+      const got = runs.filter((x) => x.at[k] !== undefined);
+      if (!got.length) return 'none';
+      const m = med(got.map((x) => x.at[k]!));
+      return `${dur(m)} ${when(m)} [${Math.round(med(got.map((x) => x.playAt[k]!)) / MIN)}]${got.length < runs.length ? ` ${got.length}/${runs.length}` : ''}`;
+    });
+    console.log(`${`${p.id}/${policy}`.padEnd(16)} | ${cells.join(' | ')}`);
+  }
+  console.log('\nRow (cells: pods waiting + growing + bee ghosts), d2 07:00–d7 23:00 | friends (near-twins) [distinct looks] at d1/d3/d7 | pods drifted d7 | day 1: opens, play min, idle min | shallow pairings by d3 (elder or gen-1 parent) | deepest gen d7');
+  for (const [key, runs] of all) {
+    const rs = runs.flatMap((x) => x.rowSamples), ro = runs.flatMap((x) => x.rowAtOpens);
+    const snap = (i: number) => `${med(runs.map((x) => x.friends[i]))} (${med(runs.map((x) => x.twins[i]))}) [${med(runs.map((x) => x.looks[i]))}]`;
+    console.log(`${key.padEnd(16)} | med ${med(rs)}, p90 ${pct(rs, 0.9)}, peak ${Math.max(...rs)}; at opens med ${med(ro)}, peak ${Math.max(...ro)}`
+      + ` | ${SNAP_DAYS.map((_, i) => snap(i)).join(' / ')} | ${med(runs.map((x) => x.drifted[2]))}`
+      + ` | ${med(runs.map((x) => x.opensDay1))}, ${Math.round(med(runs.map((x) => x.playDay1)) / MIN)}, ${Math.round(med(runs.map((x) => x.idleDay1)) / MIN)}`
+      + ` | ${Math.round((100 * runs.reduce((a, x) => a + x.shallowD3, 0)) / Math.max(1, runs.reduce((a, x) => a + x.pairsD3, 0)))}% of ${med(runs.map((x) => x.pairsD3))} | ${med(runs.map((x) => x.deepestD7))}`);
+  }
+}
+
+const traceArg = process.env.TRACE;
+if (traceArg) {
+  const [id, policy] = traceArg.split(':');
+  play(PROFILES.find((x) => x.id === id)!, (policy ?? 'chase') as Policy, Number(process.env.SEED ?? 1000), true);
+} else report();
