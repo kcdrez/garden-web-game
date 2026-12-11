@@ -2,7 +2,39 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 8f43cfd)
+## ▶ Pick up here (2026-12-11, PM, at bf33757)
+
+**Correction (PM, 2026-12-11, at bf33757):** the trimmed Meadow dev panel is built (bf33757). KC picked the gift
+trigger, **E1, a child blooms (D243)**, with Paige's picker line and loyal-player nudge, and confirmed the goals
+N1–N6 (D244). Item 4 of the note below is half built (the dev panel); the gift is now ready to build.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Simon:** slow clock vs bloom clock, all profiles (running); sets the bloom clock's numbers.
+2. **Devin, small, now:** the earned gift (D243), under both cores.
+3. **Devin, after 1:** the bloom clock as a second Meadow core (rules behind a flag; a second build mode with its own
+   save).
+4. **KC plays one real day at 1× on each core**, side by side; Paige merges his notes; D239 comes back for a final pick.
+5. **After the comparison:** batch C options (personality effects D234, the send-off D235), #102, #103; new kinds.
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **Pixel art in the late game (#106): is it the late game, and does "looks like" compare names or exact colours?**
+   - **a.** Later, with the long-game design (D241); names for now (recommended: not blocking)
+   - **b.** Decide now
+
+Decided for you, override if you want
+
+2. **Can a loyal player (only ever pairing with their picked elder) miss the other gifts?**
+   - **a.** After the 3rd pairing with a gift unearned, the gardener points at that elder once; no forced gift (D243)
+   - **b.** Other options considered: a gift that arrives anyway after N pairings (back to waiting, your concern); no nudge (a quiet dead end)
+
+3. **How does a player know a pairing counts toward a gift?**
+   - **a.** The picker says "Counts for Linden's gift" before the bee flies (D243)
+   - **b.** Other options considered: only the bundle's text (easy to miss at the moment of choosing)
+
+**Waiting on KC's feel from play:** one real day on each core (D240).
+
+### Pick-up notes at 8f43cfd (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 8f43cfd):** since e3fe8ae, built: one place (245e675 rules, e7ce968 UI) and the
 "looks like" mark + elder names (cea4e83); designed: the earned-gift revision (4912d92) with Simon's E1 vs E2 (91da950)
@@ -199,7 +231,7 @@ patterns (D221, D222); Paige's pod calls are D223 (#105 settled). Items 1–2 of
 4. **Desire:** new plant kinds' unlock routes and the second-kind rules (D217 amendment, #94), after the timing pass.
 5. **Desire, later round:** batch C (#97), #101, #102, #103.
 
-**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D242 at the next real
+**Waiting on KC (decisions):** the unlock routes (later), #97, #101, #102. Review of D170–D244 at the next real
 playtest.
 **Waiting on KC's feel from play:** real timers; the pod. Alpha #65–#71 parked.
 
@@ -3196,6 +3228,27 @@ batch (Next session); pots stay instant until #37 is decided.
   and moods) may come as later stages if they arise naturally. [proposal](proposals/2026-12-11-rethink-from-play.md).
 - **D242: neighbours stay, as the late-game destination (KC decision, 2026-12-11; rethink Q4).** KC: "a, as described
   above". Showing off, rare stock, "something else pollinating nearby"; designed after the solo core is fun. [proposal](proposals/2026-12-11-rethink-from-play.md).
+- **D243: an elder's gift is earned when a child of theirs blooms (KC decision, 2026-12-11; E1; settles D238).** KC:
+  "1a". At your first pick, each unpicked elder speaks once and a bundle appears by them with its condition written on
+  it, "Old Linden's seed · when a child of Linden blooms" `[PLACEHOLDER: words; Arthur owns the look, D215]`. The first
+  time a friend with that elder as a parent blooms, the bundle becomes a wrapped cell at the end of the row and opens
+  straight to the sprout (no drift, D232) with the elder's line. Each elder is independent; no push, no nag. It
+  replaces G1's return trigger (D205); H1's last-seen time stays for the huff. Works under both cores (D239, D240):
+  the trigger is a bloom, not a clock. Rejected: E2 a grandchild (Simon: it spreads the gifts only for slow players;
+  E1 is simpler); E3 asking in the pod. [proposal](proposals/2026-12-11-pod-build-notes.md).
+  **PM additions (KC can override):**
+  1. **The picker says it:** a pairing with an elder whose gift isn't earned yet reads "Counts for Linden's gift"
+     `[PLACEHOLDER]` before the bee flies, so "when or if" is answered where you choose.
+  2. **A safety net for loyal players:** someone who only ever pairs with the elder they picked never earns the other
+     gifts. After your **3rd pairing** `[PLACEHOLDER]` with a gift still unearned, the gardener says one line, once per
+     waiting elder, pointing at them ("Old Linden's been hoping to meet one of yours") `[PLACEHOLDER: words]`. No
+     forced gift and no timer: the bundle already shows what earns it, and the choice stays the player's. Simon's
+     chase profile showed this player exists (a pattern-focused player stops pairing with the remaining elder).
+- **D244: the rethink's goals N1–N6 replace batch C's G1, G2 and G8 (KC decision, 2026-12-11).** KC: "2 confirm". N1
+  every friend feels like someone; N2 curiosity is the engine (the reveal within the same visit as its choice); N3
+  control first, surprise on top; N4 a look-space deep enough for weeks (under 1 in 4 kept friends a near-twin on day 7
+  `[PLACEHOLDER]`); N5 you decide when to stop, and stopping costs nothing; N6 each phase's feel is set by what you're
+  breeding toward. Batch C's G3–G7 stand. [Proposal](proposals/2026-12-11-rethink-from-play.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

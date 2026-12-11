@@ -22,8 +22,13 @@ below replaces the previous one; its items 1 and the "next small build" are buil
       by side without clobbering each other. Dev panel on or off to match KC's real-day play (1×, no skips).
 3. **KC plays one real day at 1× on each core**, the same day, two tabs (phone preview: two artifacts only if he plays
    on the phone). Paige merges his notes and brings D239 back for a final pick.
-4. **Devin, small, in parallel with 1:** the earned gift once KC picks the trigger (E1 recommended; works under both
-   cores) + the trimmed Meadow dev panel (P6).
+4. **Devin, small, now (in parallel with 1): the earned gift** ([D243](open-questions.md); the dev panel trim is
+   built, bf33757): at the first pick, a bundle by each unpicked elder with its condition and one line each; the first
+   bloom of a child of that elder turns it into a wrapped cell at the row's end that opens straight to the sprout;
+   the picker's "Counts for Linden's gift"; the gardener's one-time nudge after the 3rd pairing per waiting elder;
+   G1's return trigger removed (H1's last-seen stays); old saves keep any waiting G1 offer as an earned gift. Works
+   under both cores (a bloom, not a clock). Unit tests: each elder independent, no gift for the picked elder, nudge
+   once.
 5. **Held until the comparison:** tuning the slow clock's tops (A-rhythm, the pairing ladder top); batch C options
    (personality effects D234, the send-off D235), #102, #103, #106; new plant kinds' unlock routes (D217 amendment).
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
@@ -509,6 +514,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~Trimmed Meadow dev panel (P6)~~ (bf33757) · ~~KC's gift trigger and goals~~ (D243, D244)
 - ~~One place: rules + UI~~ (245e675, e7ce968; D225, D227–D229, D232, #206) · ~~"looks like" mark + elder names~~ (cea4e83; D231, D237) · ~~earned gift revision + Simon's E1/E2~~ (4912d92, 91da950) · ~~rethink from play~~ (8f43cfd; D239–D242)
 - ~~Two-copy patterns and the pod, parts 1–2~~ (7867e07; D221–D224) · ~~Simon's timing run~~ (e145e2c) · ~~one-place sketch~~ (a4762ef; D225) · ~~timing/flow proposal~~ (c0c8ec2; D226–D228)
 - ~~Bees replace nursery spots, B4-1~~ (9061f91) · ~~KC's two-copy picks~~ (D221, D222; Paige D223)

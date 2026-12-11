@@ -128,5 +128,5 @@ under A, stands reworded under C (leave when you like; blooms are why you return
 **2026-12-11, KC** ([his words](../playtest-2026-12-10.md), "Answers to the rethink"): **Q1 b, the bloom clock,
 provisionally → D239** (no clock stays open; D233 reworded and provisional). **Q2 a → D240** (Simon models the slow
 clock vs the bloom clock; KC plays one real day on each). **Q3 a leads → D241** (requests and care may come later as
-stages). **Q4 a → D242** (neighbours as the late-game destination). The goals N1–N6 wait on KC's confirmation. See
+stages). **Q4 a → D242** (neighbours as the late-game destination). The goals N1–N6: confirmed by KC ("2 confirm") → **D244**, replacing batch C's G1, G2 and G8. See
 [open-questions.md](../open-questions.md).
