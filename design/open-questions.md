@@ -2,7 +2,25 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-10, PM, main 7ee5ae2)
+## ▶ Pick up here (2026-12-11, PM, branch claude/intelligent-albattani-362ut8, at 30f59b5)
+
+KC played the Meadow + Looks slice (meadow-dev, 467859c) and answered the
+[feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md): D184–D188. **Correction (PM, 2026-12-11):** the
+order at 7ee5ae2 below is done: the art spec (cc3ed83), the Looks slice (eb02506), Arthur's spot-check (24634a6, polish
+6bfc30a) and KC's play.
+
+**Built:** the Looks slice on the Meadow POC; the meadow-dev build with the dev panel (467859c).
+
+**What's first next (PM calls, KC can override):**
+1. **Devin: the hide build** (D185): hide the Awake switch, gifts, honey and research in the Meadow builds (in progress).
+2. **Arthur: a quick spot-check** of the hide build (nothing left looks broken or orphaned). No art pass (D184).
+3. **The first-friend slice:** Desire designs it, with the first pollination (R2.5) and the huff (H1) (D186); then
+   Devin builds.
+
+**Waiting on KC's feel from play:** whether breeding looks is the core hook (#92), over real days. **Waiting on KC
+(decisions):** review of D170–D188 at the next real playtest. Alpha #65–#71 parked.
+
+### Pick-up notes at 7ee5ae2 (history; superseded by the note above)
 
 The [backlog](backlog.md) is the live list. **Correction (PM, 2026-12-10, at 7ee5ae2):** the order at 7675616 below
 is done: the shorter waits are built (85d10b7, 259ca95; red/yellow/blue start bd42eed), round 2 is in (c2f752d,
@@ -2287,6 +2305,59 @@ batch (Next session); pots stay instant until #37 is decided.
      calls it too long on the new build.
   Rejected: building more beds, a bigger tray or a coin cost for spots now (beds clear for 25 🪙 already; the tray of 3
   isn't the limit).
+- **D184: art for colours and patterns is parked until sprites (KC decision, 2026-12-11, at 30f59b5).** KC: "I don't
+  think we need to spend too much time on art right now for the color schemes. These are all placeholder veggies. Once
+  we get into sprites we'll do a full pass. If things don't pass a11y right now that's fine and if it looks bad on the
+  bf right now that's fine." ([playtest](playtest-2026-12-10.md), "Meadow + Looks slice play")
+  1. **Parked:** Arthur's pale-pattern options A–C ([options](ui/2026-12-11-pale-pattern-options.md)). None picked,
+     none rejected; they come back with the sprite pass.
+  2. **Colours and patterns are placeholders.** Accessibility misses (the 3:1 pattern rule) and patterns that look
+     bad on light bodies ("bf", read as body fill) are accepted for now. A full art pass comes with sprites.
+  3. **Noted for that pass:** Arthur's direction bug (the 3:1 rule picks lighter or darker by the body, not by the
+     shorter way; options §Recommendation). Not fixed now.
+  4. **Direction note, nothing to do yet:** "Eventually I'm thinking plants v zombies art sequence with our own take.
+     Mostly just how they have faces and animations." Plants get expressive faces and idle animations, in the spirit
+     of Plants vs. Zombies but our own take. PvZ is someone else's property: borrow the idea (faces, life in idle
+     motion), not its characters or look. Fits D182's generative-first rule as long as faces and motion are shared
+     layers, not per-friend sprites (Arthur's to propose when the sprite pass starts).
+- **D185: hide what the Meadow builds don't use (KC decision, 2026-12-11).** KC: "Hide the awake switch for now. I
+  think we can hide the gifts, honey, research for now too."
+  1. **Hide the Awake / Resting switch** in the Meadow builds: Desire's option A
+     ([proposal](proposals/2026-12-11-awake-resting-meadow.md)). Options B–D not picked; C and D stay as later
+     fallbacks per Desire (D, mentoring, inside the first-friend slice or E1 if rest comes back).
+  2. **Hide gifts, honey and research** in the Meadow builds. Devin is building it now. Hidden, not deleted: they're
+     paused with the economy (D178), not rejected.
+  3. With those gone, **pairing is the whole loop** of the Meadow builds, which fits D186 item 2 (no currency in the
+     test build).
+- **D186: #92 round 2's picks, the PM's recommendations adopted (KC decision, 2026-12-11).** KC: "Do recomendations on
+  the blossoms and such." Recommendations: [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md);
+  options: [proposal](proposals/2026-12-10-plant-friends.md) R2.3, R2.5.
+  1. **The huff: H1**, a one-line tease that ends warm in the same breath, spicy/bossy friends only, no state. Not
+     picked: H2 (KC's "mad then warm" sulk you tap through: leaving would cost something, against the no-neglect
+     promise), H3 (no huff). Lands with the first-friend slice.
+  2. **The currency: C2 (blossoms) is the direction, but the test build uses C3** (the pairing timer alone, no
+     currency). Blossoms are added only if a trigger fires: a flood of seedlings in active play, or a return after a
+     day that feels flat. Rejected: C1 (water spent on care rations affection).
+  3. **The first pollination: R2.5, yes.** The gardener's bee brings pollen from an elder in session 1, so the first
+     "what will this be?" seed comes inside ~15 min. In the first-friend slice (Next session). Not picked: the first
+     pairing at day 3–5.
+  4. **The 15 m hold stays** (D183 item 5); see D187 item 3.
+- **D187: what KC felt playing the Meadow + Looks slice (KC's notes, 2026-12-11; triage is a PM call, KC can
+  override).** KC: "I played the demo. It's solid framework. Much more fun and interesting going straight into meadow."
+  1. **The Meadow start is more fun.** Confirms the cute-first / Meadow-start direction
+     ([cute-first](proposals/2026-12-10-cute-first.md); #92). Whether breeding looks is *the* core hook stays open in
+     #92: KC played a demo, not real days.
+  2. **"overwhelmed with too many choices at the start. Fine for demo, note for final tutorial."** Punted (PM call):
+     the first-friend slice reshapes the start (shape A, D179: one friend, then a second). Logged for the final
+     tutorial's design (backlog, Next session). Nothing changes in the demo.
+  3. **"times feel decent starting point."** D183 item 5 is answered for now: the ladder (10 s → 15 m hold) and 2–4
+     nursery spots stay. KC filled the waits by looking: walking the Meadow, the "Child of" line, the dialogue,
+     planning combos, opening plots. **Visual engagement counts** as something to do while waiting; keep that in mind
+     when sizing waits (more to look at can carry a longer wait). Simon isn't needed unless a later build feels long.
+- **D188: delete the three merged remote branches (KC decision, 2026-12-11).** KC: "Delete old branches if
+  they've been merged". focused-wright-wx1os2, gracious-cray-iiglbz and inspiring-keller-obf90v are fully on main
+  (triage in the [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md)). The cloud session can't delete
+  them (its GitHub access covers only its own branch), so KC deletes them on GitHub.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3067,6 +3138,10 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       are a steerable dial; folk forms later (D182). Nursery spots and pace: D183. Still open for KC: whether breeding
       looks is the core hook (after playing the slice), the huff (H1 vs KC's "mad then warm"), the currency (C2), the
       first pollination (R2.5).
+    - **2026-12-11, KC after playing the Meadow + Looks slice:** round 2's picks are closed: ~~the huff~~ → H1,
+      ~~the currency~~ → C2 as direction, C3 in the test build, ~~the first pollination~~ → R2.5 yes (all D186). The
+      Meadow start is "much more fun" (D187). Still open: whether breeding looks is the core hook, after real days of
+      play.
 
 93. **Looks slice placeholders (PM, 2026-12-10; D182, D183; [brief](briefs/2026-12-10-looks-slice.md)).** Filled in
     to keep the build moving, each `[PLACEHOLDER]` until KC plays: nursery spots 2, then a 3rd after the 3rd pairing

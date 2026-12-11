@@ -5,6 +5,14 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
+**Checked 2026-12-11 (PM, branch claude/intelligent-albattani-362ut8, at 30f59b5): pick up here.** KC played the
+Meadow + Looks slice on the meadow-dev build and answered the [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md)
+([his words](playtest-2026-12-10.md); D184–D188). Since 467859c: the sheet (41c1527), Desire's Awake / Resting options
+(03f36a8) and Arthur's pale-pattern options (30f59b5) are in; KC picked Desire's A (hide the switch, D185) and parked
+Arthur's (D184: art waits for sprites). **Correction:** "Nothing is queued for Devin until the notes and the two
+proposals land" (below, at 467859c) is over; the order below replaces it. KC's play-through is done and leaves
+Waiting on KC.
+
 **Checked 2026-12-11 (PM, branch claude/intelligent-albattani-362ut8, at 467859c): pick up here.** KC feel-tests
 the Looks slice on his phone with the new **meadow-dev build** (467859c: `npm run meadow:dev`, port 4176, the Meadow
 start with the dev panel; the "Garden (preview)" artifact is republished from it). What's waiting on KC, with
@@ -38,7 +46,15 @@ direction ([D182](open-questions.md)); pace and nursery spots are [D183](open-qu
 7675616 ("shorter waits, round 2, KC decides round 2, then the PM cuts shape A's opening") is done through round 2;
 the first slice is now the Looks slice, and shape A's opening moves to the first-friend slice (Next session).
 
-**Order (PM calls, KC can override):**
+**Order (PM calls, KC can override; 2026-12-11):**
+1. **Devin: the hide build** (in progress): hide the Awake / Resting switch (Desire's option A), gifts, honey and
+   research in the Meadow builds. Hidden, not deleted (paused with the economy, D178). [D185](open-questions.md)
+2. **Arthur: a quick spot-check** of the hide build (nothing orphaned or broken where the controls were). No art pass:
+   colours and patterns are placeholders ([D184](open-questions.md)).
+3. **The first-friend slice:** Desire designs it (shape A's opening, D179), with the first pollination R2.5 and the
+   huff H1 ([D186](open-questions.md)); no currency (C3). Then Devin builds, Arthur spot-checks, KC plays.
+
+**Order at 7ee5ae2 (history; built, see Done):**
 1. **Arthur (small): the Looks slice's art spec**: 16 hue names spread across light and deep values, 6 pattern masks
    (dipped replaces speckles), the 3:1 pattern-lightness rule, the new and faded nursery spot. [Brief](briefs/2026-12-10-looks-slice.md)
 2. **Devin: the Looks slice** on the Meadow POC ([brief](briefs/2026-12-10-looks-slice.md); D182, D183): a kept child
@@ -59,22 +75,24 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - Bug #88 (the pot corner's hover tip): herbs.
 
 **Waiting on KC:**
-- **[#92](open-questions.md) round 2's open picks:** the huff (Desire's H1 vs KC's "mad then warm"), the currency
-  (C2 blossoms), the first pollination (R2.5). Whether breeding looks is the core hook: after KC plays the Looks slice.
-- **Feel from play:** whether the 15 m hold still feels too long with more nursery spots (D183 item 5).
-- **Review at the next playtest:** D174–D181 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
+- **Whether breeding looks is the core hook** ([#92](open-questions.md)): after real days of play, not a demo. (Round
+  2's picks are decided, D186; the 15 m hold is fine for now, D187 item 3.)
+- **Review at the next playtest:** D182–D188, and D174–D181 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn").
 - Grown stage, colour and endless garden (history notes in [open-questions.md](open-questions.md)); the D88 looks on
   main (#174, #181, #185).
 
 ## Next session
-- **The first-friend slice** (shape A's opening, D179; Desire's R2.6 slice 2, with the first pollination R2.5 if KC
-  picks it). After KC has played the Looks slice. Game designer, then developer.
+- **The first-friend slice** moved to Now, item 3 (2026-12-11: KC played the Looks slice; R2.5 and H1 picked, D186).
+- **Final tutorial: too many choices at the start** (KC, 2026-12-11: "overwhelmed with too many choices at the start.
+  Fine for demo, note for final tutorial."). Punted (PM call, KC can override): the first-friend slice reshapes the
+  start. Comes back when the final tutorial is designed. [D187](open-questions.md) item 2
+- **Blossoms (C2)** only if a trigger fires in play: a flood of seedlings in active play, or a flat return after a day.
+  [D186](open-questions.md) item 2
 - **The lineage line's full form and a family tree** (D180). The bare line is in the Looks slice if cheap; the
   family book and final wording ("Pip's g-g-grandchild") are Desire's and Arthur's. Comes back after KC plays it.
 - **The leaves dial** (Arthur: medium, ~12 shared tufts; D182). After KC has felt colour and patterns. Artist, then
   developer.
-- **The huff (H1) and a spend currency (C2 blossoms)**, once KC picks in #92. Out of the Looks slice (D182 item 6).
 
 **Note (PM, 2026-12-10, D178):** items below about herbs, the Hive, honey, the Almanac, D29 slice 2 or the Well's water are paused by [#92](open-questions.md); they come back only if #92's design keeps that system.
 - **Plot location means nothing** (KC; no change, [D175](open-questions.md) item 7). Nothing uses adjacency while
@@ -127,6 +145,12 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **The full art pass, with sprites** (KC, 2026-12-11, [D184](open-questions.md)): colours and patterns are
+  placeholders until then; a11y misses and looks on light bodies are accepted for now. Picks up Arthur's parked
+  [pale-pattern options](ui/2026-12-11-pale-pattern-options.md) and his direction bug (3:1 picks by body, not the short way).
+- **Faces and animations on plants** (KC: "plants v zombies art sequence with our own take. Mostly just how they have
+  faces and animations"; direction only, nothing to do yet). Expressive faces and idle motion, our own look; borrow the
+  idea, not PvZ's characters or style. Shared layers, not per-friend sprites (D182). Arthur, with the sprite pass. [D184](open-questions.md) item 4
 - **Folk forms** (unique-sprite named friends like the pup gourd; KC, [D182](open-questions.md) item 3: generative
   first, unique sprites later, not rejected). Comes back as a rare layer once the generative dials are felt.
 - **The shape dial** (Arthur: expensive, multiplies every later art job; after faces exist) and **L2 chimeras** (a
@@ -226,6 +250,9 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~KC plays the Meadow + Looks slice; notes recorded~~ (2026-12-11); decided D184–D188
+- ~~Awake / Resting without water, options (Desire)~~ (03f36a8; KC picked A, D185) · ~~pale pattern options (Arthur)~~ (30f59b5; parked, D184)
+- ~~Feel-test sheet, waiting picks and branch triage~~ (41c1527)
 - ~~meadow-dev build: the Meadow start with the dev panel, port 4176~~ (467859c)
 - ~~The Looks slice: art spec (cc3ed83), build (eb02506), Arthur's spot-check (24634a6), polish (6bfc30a)~~ (D182, D183)
 - ~~KC's red/yellow/blue POC notes recorded~~ (7ee5ae2); decided D182, triaged D183
