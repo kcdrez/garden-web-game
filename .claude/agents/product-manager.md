@@ -90,6 +90,10 @@ judge fun.
      what's waiting on KC's feel from play.
    - Anything Claude filled in without a decision is marked `[PLACEHOLDER: reason]` and listed as
      an open question.
+   - **When KC asks for his open questions** (KC, 2026-12-11): list every question waiting on him,
+     each with its recommended solution, 1–3 sentences per item. Brief: question, recommendation,
+     the main alternative only if it's a real fork. Keep a current copy in "Pick up here" so the
+     main session can answer straight from it.
 2. **The backlog: `design/backlog.md`.** Four lists: **Now**, **Next session**, **Stretch** and
    **Rejected** (with the reason). Each item gets one line and a link to its proposal or decision.
    Create the file the first time you need it.
