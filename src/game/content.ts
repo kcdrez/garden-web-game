@@ -826,15 +826,17 @@ export const PAIRING = {
 export const MEADOW_START = {
   /**
    * The rooted friends a fresh save starts with: both kinds that can pair and both personalities, so a blend reads.
-   * `end`: their colour at that end of their kind's range (−1 the low hue end, +1 the high one); missing: rolled.
-   * [PLACEHOLDER: names from FRIENDS.names; 2 radishes and 2 pumpkins (the proposal's "4 friends of two kinds")]
+   * `colour`: set outright; `end`: their colour at that end of their kind's range (−1 the low hue end, +1 the high one);
+   * neither: rolled. [PLACEHOLDER: names from FRIENDS.names; red, yellow and blue pumpkins so blends mix like paint
+   * (blue 225° and yellow 55° meet through green, red and blue through purple) (KC, 2026-12-10: "can we have the initial
+   * test start with a rby? im trying to make a blue pumpkin"), and one radish for the hybrid]
    */
   friends: [
+    { name: 'Bramble', plant: 'pumpkin', personality: 'generous', colour: { hue: 2, saturation: 75, brightness: 80 } },
+    { name: 'Biscuit', plant: 'pumpkin', personality: 'eager', colour: { hue: 55, saturation: 80, brightness: 88 } },
+    { name: 'Moss', plant: 'pumpkin', personality: 'generous', colour: { hue: 225, saturation: 70, brightness: 78 } },
     { name: 'Pip', plant: 'radish', personality: 'eager', end: -1 },
-    { name: 'Bramble', plant: 'pumpkin', personality: 'generous', end: 1 },
-    { name: 'Moss', plant: 'radish', personality: 'generous' },
-    { name: 'Biscuit', plant: 'pumpkin', personality: 'eager' },
-  ] as { name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1 }[],
+  ] as { name: string; plant: PlantId; personality: PersonalityId; end?: -1 | 1; colour?: { hue: number; saturation: number; brightness: number } }[],
   /**
    * The child's look shows the moment the seed opens, so this is the whole wait to see it. [PLACEHOLDER: 10 s, 30 s,
    * 1 min, 2 min, 5 min, 10 min, then 15 min (KC, 2026-12-10 playtest: "waiting a whole hour… makes it unfun"; was

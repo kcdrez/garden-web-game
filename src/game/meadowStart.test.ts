@@ -16,10 +16,14 @@ const s = meadowStart(T0, PLAY_PACE, seq(0.3, 0.7));
 describe('the Meadow start', () => {
   it('four rooted friends, named, both kinds and both personalities, all awake', () => {
     expect(s.mothers!.map((m) => `${m.name} ${m.plant} ${m.personality}`)).toEqual([
-      'Pip radish eager', 'Bramble pumpkin generous', 'Moss radish generous', 'Biscuit pumpkin eager',
+      'Bramble pumpkin generous', 'Biscuit pumpkin eager', 'Moss pumpkin generous', 'Pip radish eager',
     ]);
     expect(motherStatesAt(s, T0)).toEqual(['drinking', 'drinking', 'drinking', 'drinking']);
     expect(s.mothers!.every((m) => m.colour)).toBe(true);
+  });
+
+  it('the pumpkins start red, yellow and blue, so blends can mix toward any of them', () => {
+    expect(s.mothers!.slice(0, 3).map((m) => m.colour!.hue)).toEqual([2, 55, 225]);
   });
 
   it('anyone can pair with anyone straight away, and the clearing is empty', () => {

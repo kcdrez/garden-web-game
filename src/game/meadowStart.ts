@@ -38,8 +38,8 @@ function withBeds(s: GameState, beds: number): GameState {
 function rootedFriends(now: number, pace: BPlusPace, rng: Rng): Mother[] {
   const giftMs = pacedMs(FRIENDS.giftMs, pace, 'gifts');
   const count = MEADOW_START.friends.length;
-  return MEADOW_START.friends.map(({ end, ...who }, i) => {
-    const colour = end ? colourEnd(who.plant, end) : rollColour(who.plant, rng);
+  return MEADOW_START.friends.map(({ end, colour: set, ...who }, i) => {
+    const colour = set ?? (end ? colourEnd(who.plant, end) : rollColour(who.plant, rng));
     const gift = newGift(now - giftMs * (1 - i / count), pace, rng);
     return newMother({ ...who, colour, since: now }, gift, now, pace);
   });
