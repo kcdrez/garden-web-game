@@ -40,6 +40,12 @@ describe('whom a seed looks like', () => {
     expect(lookalikeOf(s, corn(BLUE))).toBeNull();
   });
 
+  it('never an elder (#207): Old Rowan\'s plain red seed is no repeat of Old Rowan', () => {
+    const s = withMothers(1, () => ({ name: 'Old Rowan', elder: true as const, ...corn() }));
+    expect(lookalikeOf(s, corn())).toBeNull();
+    expect(pairLookalike(s, mother(0, corn()), mother(1, corn()))).toBeNull();
+  });
+
   it('counts a friend named in the row, still growing', () => {
     const seedling: Seedling = { ...corn(BLUE), personality: 'eager', parents: [0, 0] };
     const friend = { name: 'Pip' } as Friend;

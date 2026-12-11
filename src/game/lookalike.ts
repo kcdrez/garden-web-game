@@ -1,11 +1,12 @@
 // Repeats are marked, never refused (D231; Meadow builds): a seed whose look matches a friend you have reads
-// "looks like Thimble". A look matches on kind, colour name and shown pattern; a seed that carries something different
-// isn't a repeat. Compared by colour name for now (#106 may need the exact colour later): only `lookKey` says what
-// "alike" means. Pure: state in, a name out.
+// "looks like Thimble" (never an elder, #207). A look matches on kind, colour name and shown pattern; a seed that
+// carries something different isn't a repeat. Compared by colour name for now (#106 may need the exact colour later):
+// only `lookKey` says what "alike" means. Pure: state in, a name out.
 
 import type { PlantColour } from './colour';
 import { midHue, wrapHue } from './colour';
 import { colourName } from './colourNames';
+import { yourRooted } from './family';
 import type { PlantId } from './content';
 import { isHybrid, seedlingKind } from './hatch';
 import type { Mother } from './mothers';
@@ -30,9 +31,12 @@ export function lookKey({ plant, colour, pattern, copies }: Look): string {
   return [plant, colour ? colourName(colour) : '', shown, carried].join('|');
 }
 
-/** Your friends with a look: everyone in the Meadow (the elders too), and those named in the row, still growing. */
+/**
+ * Your friends with a look: your own in the Meadow (never the elders, #207: a seed isn't a repeat of the gardener's
+ * old things), and those named in the row, still growing.
+ */
 function friendLooks(s: GameState): NamedLook[] {
-  const rooted: NamedLook[] = s.mothers ?? [];
+  const rooted: NamedLook[] = yourRooted(s).map((i) => s.mothers![i]);
   const growing = s.nursery.flatMap(({ clearing }) =>
     (clearing?.stage === 'planted' && clearing.friend ? [{ ...clearing.seedling, name: clearing.friend.name }] : []));
   return [...rooted, ...growing];
