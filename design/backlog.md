@@ -5,6 +5,24 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
+**Checked 2026-12-11 (PM, at 696d683): pick up here.** Since 30f59b5: the hide build (3bda3c0), Desire's first-friend
+slice proposal (86465b5) and KC's hybrid note (696d683, #94) are in. KC answered the proposal's forks
+([his words](playtest-2026-12-10.md); [D189–D193](open-questions.md), new open question [#95](open-questions.md)).
+**Correction:** Order item 1 below (the hide build) is built; item 3's "Desire designs it" is now round 2.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. **Desire: first-friend slice, round 2** (in progress; [proposal](proposals/2026-12-11-first-friend-slice.md)):
+   O3 with the hybrid fix (first pairing offers only the three pumpkin pairs) and a "feel special" moment, O1 as
+   fallback ([D189](open-questions.md)); R2 raise, numbers a placeholder (D190); P2 (D191); "one at a time" (D192);
+   a smaller slice that closes no door (D193).
+2. **KC confirms round 2.**
+3. **Paige writes the slice brief** (`design/briefs/`), then **Devin builds**, Arthur spot-checks, KC plays.
+4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
+- **Hybrids as parents and pattern carriers** ([#94](open-questions.md)) stay noted: not in this slice beyond the
+  first-pairing fix; for Desire when KC asks.
+- **Is breeding the game or the first piece of a larger one** ([#95](open-questions.md)): open; actions with friends
+  outside breeding are wanted, full design delayed (D193).
+
 **Checked 2026-12-11 (PM, branch claude/intelligent-albattani-362ut8, at 30f59b5): pick up here.** KC played the
 Meadow + Looks slice on the meadow-dev build and answered the [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md)
 ([his words](playtest-2026-12-10.md); D184–D188). Since 467859c: the sheet (41c1527), Desire's Awake / Resting options
@@ -46,8 +64,8 @@ direction ([D182](open-questions.md)); pace and nursery spots are [D183](open-qu
 7675616 ("shorter waits, round 2, KC decides round 2, then the PM cuts shape A's opening") is done through round 2;
 the first slice is now the Looks slice, and shape A's opening moves to the first-friend slice (Next session).
 
-**Order (PM calls, KC can override; 2026-12-11):**
-1. **Devin: the hide build** (in progress): hide the Awake / Resting switch (Desire's option A), gifts, honey and
+**Order (PM calls, KC can override; 2026-12-11; history at 30f59b5, item 1 built 3bda3c0, item 3 now round 2 above):**
+1. **Devin: the hide build** (built, 3bda3c0): hide the Awake / Resting switch (Desire's option A), gifts, honey and
    research in the Meadow builds. Hidden, not deleted (paused with the economy, D178). [D185](open-questions.md)
 2. **Arthur: a quick spot-check** of the hide build (nothing orphaned or broken where the controls were). No art pass:
    colours and patterns are placeholders ([D184](open-questions.md)).
@@ -77,13 +95,17 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 **Waiting on KC:**
 - **Whether breeding looks is the core hook** ([#92](open-questions.md)): after real days of play, not a demo. (Round
   2's picks are decided, D186; the 15 m hold is fine for now, D187 item 3.)
-- **Review at the next playtest:** D182–D188, and D174–D181 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
+- **Review at the next playtest:** D182–D193, and D174–D181 (D174 changes D18's start water, D175 item 8 amends D16), with D170–D173.
 - **Alpha** [#65–#68](open-questions.md) (then #69–#71): parked by KC ("ignore alpha launch action steps rn").
 - Grown stage, colour and endless garden (history notes in [open-questions.md](open-questions.md)); the D88 looks on
   main (#174, #181, #185).
 
 ## Next session
-- **The first-friend slice** moved to Now, item 3 (2026-12-11: KC played the Looks slice; R2.5 and H1 picked, D186).
+- **Simon: soon, not yet** (KC, 2026-12-11, [D192](open-questions.md)). Likely question: the pace of one-at-a-time
+  raising against the pairing ladder. Comes in when KC says.
+- **Actions with your friends outside breeding** (KC wants them; full design delayed, [D193](open-questions.md),
+  [#95](open-questions.md)). Desire, after the first-friend slice.
+- **The first-friend slice** moved to Now (2026-12-11: KC played the Looks slice; R2.5 and H1 picked, D186).
 - **Final tutorial: too many choices at the start** (KC, 2026-12-11: "overwhelmed with too many choices at the start.
   Fine for demo, note for final tutorial."). Punted (PM call, KC can override): the first-friend slice reshapes the
   start. Comes back when the final tutorial is designed. [D187](open-questions.md) item 2
@@ -250,6 +272,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~First-friend slice proposal, round 1 (Desire)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
+- ~~Hide the Awake switch, gifts, honey and research in the Meadow builds~~ (3bda3c0; D185)
 - ~~KC plays the Meadow + Looks slice; notes recorded~~ (2026-12-11); decided D184–D188
 - ~~Awake / Resting without water, options (Desire)~~ (03f36a8; KC picked A, D185) · ~~pale pattern options (Arthur)~~ (30f59b5; parked, D184)
 - ~~Feel-test sheet, waiting picks and branch triage~~ (41c1527)

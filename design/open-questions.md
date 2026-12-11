@@ -2,7 +2,23 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, branch claude/intelligent-albattani-362ut8, at 30f59b5)
+## ▶ Pick up here (2026-12-11, PM, at 696d683)
+
+**Correction (PM, 2026-12-11):** item 1 of the note below is built (the hide build, 3bda3c0), and Desire's
+first-friend proposal is in (86465b5). KC answered its forks: D189–D193; new open question #95.
+
+**What's first next (PM calls, KC can override):**
+1. **Desire: the first-friend slice, round 2** (in progress): lead with O3 plus the hybrid fix and a "feel special"
+   moment, O1 as fallback (D189); R2 raise as a placeholder (D190); P2 (D191); a smaller scope that keeps the door
+   open to actions outside breeding (D193).
+2. **KC confirms round 2.** Then Paige writes the slice brief, then Devin builds, Arthur spot-checks, KC plays.
+3. **Arthur: a quick spot-check of the hide build** (3bda3c0), whenever convenient; not blocking.
+
+**Waiting on KC's feel from play:** whether breeding looks is the core hook (#92) and whether breeding is the whole
+game (#95), over real days. **Waiting on KC (decisions):** round 2's confirmation; review of D170–D193 at the next real
+playtest. Simon: soon, not yet (D192). Alpha #65–#71 parked.
+
+### Pick-up notes at 30f59b5 (history; superseded by the note above)
 
 KC played the Meadow + Looks slice (meadow-dev, 467859c) and answered the
 [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md): D184–D188. **Correction (PM, 2026-12-11):** the
@@ -2358,6 +2374,48 @@ batch (Next session); pots stay instant until #37 is decided.
   they've been merged". focused-wright-wx1os2, gracious-cray-iiglbz and inspiring-keller-obf90v are fully on main
   (triage in the [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md)). The cloud session can't delete
   them (its GitHub access covers only its own branch), so KC deletes them on GitHub.
+- **D189: the first-friend slice's opening leans O3, O1 acceptable; it must feel special (KC decision, 2026-12-11, a
+  leaning; final shape waits on Desire's round 2).** KC: "O3. O1 feels too much like Pokémon. Is that a bad thing?
+  Problem with o3 is you're starting with a hybrid so that might not work. Honestly o1 or 3 can work I just want it to
+  feel special." ([proposal](proposals/2026-12-11-first-friend-slice.md) fork 1;
+  [his words](playtest-2026-12-10.md), "first-friend slice's forks")
+  1. **Leaning O3** ("make your first friend"); **O1 is an acceptable fallback.** The bar for either: the opening
+     must **feel special**.
+  2. **O3's hybrid problem:** the main session told KC it has a cheap fix (only radish × pumpkin makes a hybrid, so
+     the first pairing offers only the three pumpkin pairs). Desire's round 2 leads with O3 plus that fix and a
+     "feel special" moment, with O1 as fallback. **Waits on Desire's round 2, then KC confirms.**
+  3. **Rejected: O2** (literal shape A, no Meadow until the first friend graduates): "too slow".
+  4. **The Meadow opens in session 1, session 2 at the latest**: "right away or after 5-10 of active play but
+     negotiable" (read as 5–10 minutes).
+  5. **The Meadow is the core loop for the initial playtest**: KC's leaning, "not a hard requirement". Feeds #92's
+     open question (is breeding the core hook) and #95.
+- **D190: a new friend's raise time is R2, a placeholder to feel (KC decision, 2026-12-11, a leaning).** KC: "Might
+  need to experiment and feel it out. But leaning r2. R3 too long." R2 (a short visible raise; the friend pairs once
+  they flower) goes in the slice with its numbers `[PLACEHOLDER: raise time, to feel in play]` (Desire's ~10 m
+  flower for the second friend is a starting point). **Rejected: R3** (days, literal D179): too long. R1 (pairs at once,
+  as the POC) not picked; stays the comparison if R2 drags. Numbers wait on Desire's round 2.
+- **D191: the first pollination's partner is P2, the player picks an elder (KC decision, 2026-12-11).** KC: "Probably
+  not p1. Need choice here to jump start the emotional investment." **Rejected: P1** (the gardener picks): the choice
+  is what starts the emotional investment. Settles D186 item 3's who-picks.
+- **D192: D179 is read as "one at a time" (KC decision, 2026-12-11, going with Desire's recommendation).** KC: "Unsure
+  right now. Go with desire recommendation. We'll pull Simon in soon but not yet." Desire's pushback 1 adopted: each
+  new friend gets your attention while they grow up; D179's "one, maybe two friends the first week" is **not** a cap
+  on the week. KC is unsure, so this is a working reading, open to change after play. **Simon: soon, not yet**
+  (backlog, Next session; likely the pacing of one-at-a-time raising against the pairing ladder).
+- **D193: the first-friend slice shrinks, but no door closes (KC decision, 2026-12-11).** KC: "I'd like to keep some
+  of it but can delay full design work somewhat. Ideally there are actions to do with your friends in some way outside
+  of breeding. Undecided if the breeding is the game or just a piece of a larger game and it just starts with
+  breeding. We can shrink the slice but not close the door on anything yet"
+  1. **Desire's pushback 2 adopted for this slice:** round 1's slice 2 (per-kind verbs, treats, errands, chat memory,
+     four personalities × 25 lines) is out of the first-friend slice; the slice adds only the raising.
+  2. **Delayed, not rejected:** KC wants **actions with your friends outside breeding**. Full design work on them waits;
+     how much of slice 2 to keep in the slice ("keep some of it") is for Desire's round 2 to propose.
+  3. **New open question #95:** is breeding the game, or the first piece of a larger game that starts with breeding?
+     Nothing in the slice should close either door.
+
+  **Waits on Desire's round 2 (then KC confirms):** D189 items 1–2 (O3 with the hybrid fix and its special moment, or
+  O1), D190's numbers, D193 item 2 (what of slice 2 stays). Settled now: O2 and R3 rejected, P2, the "one at a time"
+  reading, Meadow in session 1–2.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3142,6 +3200,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       ~~the currency~~ → C2 as direction, C3 in the test build, ~~the first pollination~~ → R2.5 yes (all D186). The
       Meadow start is "much more fun" (D187). Still open: whether breeding looks is the core hook, after real days of
       play.
+    - **2026-12-11, KC on the first-friend slice's forks:** O3 leaning (O1 ok), R2, P2, "one at a time", slice shrinks
+      with no door closed (D189–D193). The Meadow is the core loop for the initial playtest (a leaning, D189 item 5).
+      Whether breeding is the whole game is now #95.
 
 93. **Looks slice placeholders (PM, 2026-12-10; D182, D183; [brief](briefs/2026-12-10-looks-slice.md)).** Filled in
     to keep the build moving, each `[PLACEHOLDER]` until KC plays: nursery spots 2, then a 3rd after the 3rd pairing
@@ -3156,3 +3217,12 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     and how do patterns pass through a hybrid? Strong signal that breeding experiments are the repeat-play hook. Nothing
     to build yet; for Desire when KC asks, likely alongside or after the first-friend slice
     ([proposal](proposals/2026-12-11-first-friend-slice.md)). Verbatim in [the playtest log](playtest-2026-12-10.md).
+    - **2026-12-11, PM:** touches the first-friend slice now: if the opening is O3, the first pairing avoids hybrids
+      (only radish × pumpkin makes one, so it offers only the three pumpkin pairs; D189 item 2). The rules for
+      hybrids as parents stay open here.
+95. **Is breeding the game, or the first piece of a larger game? (KC, 2026-12-11; D193.)** KC: "Undecided if the
+    breeding is the game or just a piece of a larger game and it just starts with breeding." Also: "Ideally there are
+    actions to do with your friends in some way outside of breeding." Open: what else you do with your friends, and
+    whether breeding stays the whole loop or becomes the opening of a wider one. Related to #92's "is breeding looks
+    the core hook". Until KC decides, slices must not close either door. Comes back after KC plays the first-friend
+    slice over real days.
