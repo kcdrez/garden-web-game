@@ -13,8 +13,9 @@ import { spotAt } from './nursery';
 import { pairCandidates, startPairing, type PairingRules } from './pairing';
 import { growLeaves, isUnnamedSprout, nameSprout, raiseStage } from './raising';
 import { closeHuff, isReturn, openGame, stayInGame } from './returns';
-import { plantSeedling, takeSeedling } from './seedlings';
-import { outsideColour, withSport } from './sport';
+import { meetSeedling, plantSeedling, takeSeedling } from './seedlings';
+import { callBeeBack } from './callBeeBack';
+import { outsideColour, spotsWaiting, withSport } from './sport';
 import { settle } from './settle';
 import type { GameState } from './state';
 import { friendVoice } from './voice';
@@ -157,7 +158,7 @@ describe('the first pollination (P2) and who pairs with whom', () => {
   });
 });
 
-describe('the spots moment (T2, D207)', () => {
+describe('the spots moment (T2, D207; the stowaway, D216)', () => {
   /** A straight play-through, each tap as soon as it's allowed, pairing the first friend with each elder in turn. */
   function playToFourth(): { s: GameState; minutes: number; seed: ReturnType<typeof spotAt>['clearing'] } {
     const picked = ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES));
@@ -171,14 +172,68 @@ describe('the spots moment (T2, D207)', () => {
     return { s, minutes: (opensAt(s, spot) - T0) / 60_000, seed: spotAt(s, spot).clearing };
   }
 
-  it('no pattern before the 4th pairing; its seed is spotted, in a colour no family member or elder has', () => {
+  it('no pattern before the 4th pairing; its stowaway is spotted, in a colour no family member or elder has', () => {
     const { s, seed } = playToFourth();
-    const earlier = familyMembers(s).filter((m: Member) => m !== seed!.seedling);
+    const stowaway = seed!.extras![0];
+    const earlier = familyMembers(s).filter((m: Member) => m !== stowaway);
     expect(earlier.every((m) => !m.pattern || m.pattern.kind === 'plain')).toBe(true);
-    expect(seed!.seedling.pattern!.kind).toBe('spots');
-    const spotName = colourName(seed!.seedling.pattern!.colour!);
+    expect(stowaway.pattern!.kind).toBe('spots');
+    const spotName = colourName(stowaway.pattern!.colour!);
     const bodies = [...familyMembers(s), ...s.mothers!].map((m) => colourName(m.colour!));
     expect(bodies).not.toContain(spotName);
+  });
+
+  it('the planned child is as rolled; the stowaway is its copy wearing spots (D216)', () => {
+    const { seed } = playToFourth();
+    const { pattern, sport, ...twin } = seed!.extras![0];
+    const { pattern: planned, ...child } = seed!.seedling;
+    expect(planned).toEqual({ kind: 'plain' });
+    expect(seed!.seedling.sport).toBeUndefined();
+    expect(sport).toBe(true);
+    expect(twin).toEqual(child);
+    expect(seed!.extras).toHaveLength(1);
+  });
+
+  it('the present opens with both; the planned child is taken first, then the stowaway, then the spot is free', () => {
+    const { s } = playToFourth();
+    const spot = newestSpot(s);
+    const at = opensAt(s, spot);
+    const opened = meetSeedling(settle(s, at), spot);
+    expect(spotsWaiting(opened)).toBe(true); // the gardener's line plays on the open
+    const planned = spotAt(opened, spot).clearing!.seedling;
+    const first = ok(takeSeedling(opened, at, spot));
+    expect(first.seedlings.at(-1)).toEqual(planned);
+    const waiting = spotAt(first, spot).clearing!;
+    expect(waiting).toMatchObject({ stage: 'hatched', seen: true, seedling: { sport: true } });
+    expect(waiting.extras).toBeUndefined();
+    expect(spotsWaiting(first)).toBe(true);
+    const second = ok(takeSeedling(first, at, spot));
+    expect(second.seedlings.at(-1)!.sport).toBe(true);
+    expect(spotAt(second, spot).clearing).toBeNull();
+    expect(spotsWaiting(second)).toBe(false);
+  });
+
+  it('no spots line while the present is still wrapped (unseen)', () => {
+    const { s } = playToFourth();
+    expect(spotsWaiting(settle(s, opensAt(s, newestSpot(s))))).toBe(false);
+  });
+
+  it('a waiting stowaway counts as family: the next pairing brings none', () => {
+    const { s } = playToFourth();
+    const at = opensAt(s, newestSpot(s));
+    const next = ok(startPairing(emptyNursery(settle(s, at), at), 3, 1, at, pace, seq(0.5), RULES));
+    expect(spotAt(next, newestSpot(next)).clearing!.extras).toBeUndefined();
+  });
+
+  it('called back, the stowaway never happened: the next present carries one (D213)', () => {
+    const { s } = playToFourth();
+    const spot = newestSpot(s);
+    const at = opensAt(s, spot);
+    const back = ok(callBeeBack(s, spot, at - 1));
+    expect(back.pairings).toBe(FIRST_FRIEND.spotsAtPairing - 1);
+    expect(familyMembers(back).some((m) => m.pattern?.kind === 'spots')).toBe(false);
+    const retried = ok(startPairing(emptyNursery(settle(back, at), at), 3, 1, at, pace, seq(0.5), RULES));
+    expect(spotAt(retried, newestSpot(retried)).clearing!.extras![0].sport).toBe(true);
   });
 
   it('lands at a known minute on a straight play-through at R2\'s numbers (reported to Paige)', () => {

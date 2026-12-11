@@ -3,6 +3,7 @@
 // by themselves. Each spot keeps its own pairing count, so each climbs its own ladder and a new one starts fast.
 // Pure rules: the spot rules come in as arguments; how many spots are open is read from the pairings so far.
 
+import type { Seedling } from './hatch';
 import type { Clearing } from './pairing';
 import type { PairingLadder } from './pairingLadder';
 import type { GameState } from './state';
@@ -80,3 +81,6 @@ export function pairingSpotOf(s: GameState, index: number): number | null {
   const found = busySpots(s).find(({ clearing }) => clearing.stage === 'pairing' && clearing.seedling.parents.includes(index));
   return found ? found.spot : null;
 }
+
+/** Every seedling a spot's present holds, the planned one first (D216: a stowaway can wait behind it). */
+export const seedlingsIn = (clearing: Clearing): Seedling[] => [clearing.seedling, ...(clearing.extras ?? [])];

@@ -16,7 +16,7 @@ import { ladderStep } from './pairingLadder';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 import { motherStatesAt } from './wellMothers';
-import { withSport } from './sport';
+import { stowaways } from './sport';
 
 /**
  * A build's pairing rules: its nursery, the personalities a seedling's "any" roll draws from (none: the normal game's),
@@ -24,10 +24,14 @@ import { withSport } from './sport';
  */
 export type PairingRules = NurseryRules & { voices?: readonly PersonalityId[]; spotsAt?: number };
 
-/** A nursery spot's contents: a pair's closed seed until its time is up, then their seedling, waiting to be taken. */
-export type Clearing =
+/**
+ * A nursery spot's contents: a pair's closed seed until its time is up, then their seedling, waiting to be taken. A
+ * present can hold more than one (D216's stowaway): `extras` wait behind `seedling`, taken one after the other.
+ */
+export type Clearing = { extras?: Seedling[] } & (
   | { stage: 'pairing'; startedAt: number; ms: number; seedling: Seedling }
-  | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true };
+  | { stage: 'hatched'; hatchedAt: number; seedling: Seedling; seen?: true }
+);
 
 /** How long a pairing takes at this pace (one gift's design time ÷ BPLUS_PACE.pairing). */
 export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 'pairing');
@@ -115,16 +119,21 @@ export function startPairing(
   return { ok: true, state: placeSeed(s, [index, partner], now, pace, rng, rules) };
 }
 
+/** The seed a pairing places: the planned seedling, and on the build's spots pairing its spotted stowaway (D216). */
+function newSeed(s: GameState, seedling: Seedling, pairing: number, ms: number, now: number, rules: PairingRules): Clearing {
+  const extras = rules.spotsAt === undefined ? [] : stowaways(s, seedling, pairing, rules.spotsAt);
+  return { stage: 'pairing', startedAt: now, ms, seedling, ...(extras.length ? { extras } : {}) };
+}
+
 /**
- * The bee visits `parents` (both the same for an elder's own seed, elderSeeds.ts): their seedling is rolled now (spotted
- * on the build's set pairing), the first free spot holds the seed for its ladder's step, the parents pause, and it
- * counts as a pairing. The caller has checked there's a free spot and the parents are free.
+ * The bee visits `parents` (both the same for an elder's own seed, elderSeeds.ts): their seedling is rolled now (with a
+ * spotted stowaway on the build's set pairing), the first free spot holds the seed for its ladder's step, the parents
+ * pause, and it counts as a pairing. The caller has checked there's a free spot and the parents are free.
  */
 export function placeSeed(s: GameState, parents: [number, number], now: number, pace: BPlusPace, rng: Rng, rules: PairingRules): GameState {
   const pairing = (s.pairings ?? 0) + 1;
-  const rolled = rollSeedling(s.mothers!, parents, rng, rules.voices);
-  const seedling = rules.spotsAt === undefined ? rolled : withSport(s, rolled, pairing, rules.spotsAt);
-  const clearing: Clearing = { stage: 'pairing', startedAt: now, ms: nextPairingMs(s, pace, rules), seedling };
+  const seedling = rollSeedling(s.mothers!, parents, rng, rules.voices);
+  const clearing = newSeed(s, seedling, pairing, nextPairingMs(s, pace, rules), now, rules);
   const placed = changeSpot(s, freeSpot(s, rules)!, (spot) => ({ clearing, pairings: spot.pairings + 1 }));
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
   return changeMothers(holdOpenSpots({ ...placed, pairings: pairing }, rules), now, mothers);
@@ -142,9 +151,10 @@ export function pairingEndsAt(s: GameState): number | null {
 
 /** Spot `i`'s seed opens at `end`: both gifts resume from then, and the seedling stands there, new until seen. */
 function openSeed(s: GameState, i: number, end: number): GameState {
-  const { seedling } = spotAt(s, i).clearing!;
+  const { seedling, extras } = spotAt(s, i).clearing!;
   const mothers = withParents(s.mothers!, seedling.parents, (m) => endsPairing(m, end));
-  const opened = changeSpot({ ...s, mothers }, i, (spot) => ({ ...spot, clearing: { stage: 'hatched', hatchedAt: end, seedling } }));
+  const clearing: Clearing = { stage: 'hatched', hatchedAt: end, seedling, ...(extras ? { extras } : {}) };
+  const opened = changeSpot({ ...s, mothers }, i, (spot) => ({ ...spot, clearing }));
   return syncMothers(opened, end);
 }
 

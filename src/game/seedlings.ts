@@ -8,6 +8,7 @@ import type { Plot } from './growth';
 import type { Seedling } from './hatch';
 import { changeSpot, spotAt } from './nursery';
 import { sow } from './plots';
+import type { Clearing } from './pairing';
 import type { GameState, Result } from './state';
 import { settle } from './settle';
 
@@ -28,13 +29,24 @@ export function meetSeedling(s: GameState, spot = 0): GameState {
   return changeSpot(s, spot, (n) => ({ ...n, clearing: { ...clearing, seen: true } }));
 }
 
-/** Take spot `spot`'s hatched seedling to your seeds: the spot frees for the next pair. Refused while the tray is full. */
+/** What a spot holds once its front seedling is taken: the present's next one (D216's stowaway), or nothing. */
+function nextInPresent(clearing: Clearing): Clearing | null {
+  const [next, ...rest] = clearing.extras ?? [];
+  if (!next) return null;
+  const { extras: _, ...front } = clearing;
+  return { ...front, seedling: next, ...(rest.length ? { extras: rest } : {}) };
+}
+
+/**
+ * Take spot `spot`'s hatched seedling to your seeds: the spot frees for the next pair, or shows the present's next
+ * seedling (D216). Refused while the tray is full.
+ */
 export function takeSeedling(state: GameState, now: number, spot = 0): Result {
   const s = settle(state, now);
   const clearing = spotAt(s, spot).clearing;
   if (clearing?.stage !== 'hatched') return { ok: false, error: 'No seedling in the clearing' };
   if (seedlingTrayFull(s)) return { ok: false, error: 'Your seeds are full' };
-  const freed = changeSpot(s, spot, (n) => ({ ...n, clearing: null }));
+  const freed = changeSpot(s, spot, (n) => ({ ...n, clearing: nextInPresent(clearing) }));
   return { ok: true, state: { ...freed, seedlings: [...s.seedlings, clearing.seedling] } };
 }
 

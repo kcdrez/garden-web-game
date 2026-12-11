@@ -3,6 +3,7 @@
 
 import type { PlantColour } from './colour';
 import type { Mother } from './mothers';
+import { seedlingsIn } from './nursery';
 import type { Pattern } from './patterns';
 import type { GameState } from './state';
 
@@ -26,7 +27,7 @@ export const isCross = (parents: readonly [number, number]): boolean => parents[
 export function familyMembers(s: GameState): Member[] {
   const rooted = (s.mothers ?? []).filter((m) => !m.elder);
   const onBeds = s.plots.flatMap((p) => (p?.hatch ? [{ colour: p.colour, pattern: p.pattern, parents: p.hatch.parents }] : []));
-  const inNursery = s.nursery.flatMap((spot) => (spot.clearing ? [spot.clearing.seedling] : []));
+  const inNursery = s.nursery.flatMap((spot) => (spot.clearing ? seedlingsIn(spot.clearing) : []));
   return [...rooted, ...onBeds, ...s.seedlings, ...inNursery];
 }
 

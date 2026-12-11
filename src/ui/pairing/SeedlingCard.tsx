@@ -16,6 +16,7 @@ import { CALL_BEE_BACK, FIRST_FRIEND_SLICE } from '../../mode';
 import { CallBeeBackButton } from './CallBeeBackButton';
 import { NurserySign } from './NurserySign';
 import { ParentsName } from './ParentsName';
+import { PresentFaces } from './PresentFaces';
 import { SeedShell } from './SeedArt';
 
 type SeedlingCardProps = { s: GameState; view: ClearingView; actions: Actions };
@@ -38,7 +39,7 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
   // The first-friend slice holds the voice back until sprout (S2): the kind alone, and no perk.
   const kind = FIRST_FRIEND_SLICE ? seedlingKindText(seedling.plant) : <KindLine personality={seedling.personality} plant={seedling.plant} rest={` · ${SEEDLING_WORD}`} />;
   const perk = closed || FIRST_FRIEND_SLICE ? undefined : seedlingPerkText(seedling.personality);
-  const child = closed ? art : <span className="plot-icon">{art}</span>;
+  const child = closed ? art : <PresentFaces seedling={seedling} extras={view.extras} />;
   useEffect(() => { if (!closed) actions.meetSeedling(view.spot); }, [closed]);
   return (
     <>

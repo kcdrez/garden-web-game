@@ -8,12 +8,9 @@ import { familyMembers, hasCrossed, yourRooted } from '../../game/family';
 import { nextPattern } from '../../game/patterns';
 import { sharedPattern } from '../pairing/sharedPattern';
 import type { RaiseStage } from '../../game/raising';
+import { spotsWaiting } from '../../game/sport';
 import type { GameState } from '../../game/state';
 import { formatDuration } from '../format';
-
-/** A spotted seed from outside, opened, waits in the nursery (the spots moment): the gardener says so on the open (D214). */
-const sportWaiting = (s: GameState): boolean =>
-  s.nursery.some(({ clearing }) => clearing?.stage === 'hatched' && clearing.seen && clearing.seedling.sport);
 
 /** Every pattern two of your Meadow friends share (once per pair). */
 function sharedByFriends(s: GameState): PatternId[] {
@@ -36,7 +33,7 @@ function meetingPattern(s: GameState): PatternId | null {
  */
 export function gardenerLine(s: GameState): string | null {
   const { gardener } = FIRST_FRIEND;
-  if (sportWaiting(s)) return gardener.spots;
+  if (spotsWaiting(s)) return gardener.spots;
   if (!firstPickMade(s)) return gardener.pick;
   const offer = offeredElders(s)[0];
   if (offer !== undefined) return gardener.offer.replace('{elder}', s.mothers![offer].name);

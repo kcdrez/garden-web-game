@@ -1,11 +1,14 @@
-// The spots moment (T2, D207; PM calls 2–3; Meadow builds only): the seed from the player's 4th pairing opens spotted,
-// whoever its parents are, in a colour from outside the garden. It can't be missed: the trigger is "this pairing or
-// later, while nothing in your family has a pattern", so if that seed never reaches your family the next one carries the
-// spots. Plain × plain stays plain otherwise (D209), so patterns enter the world only here. Pure: state in, seedling out.
+// The spots moment (T2, D207; T2-a, the stowaway, D216; PM calls 2–3; Meadow builds only): the present from the
+// player's 4th pairing opens with the planned child, as the picker showed, and a stowaway beside it: a copy of that child
+// wearing spots in a colour from outside the garden. Nothing planned is overridden. It can't be missed: the trigger is
+// "this pairing or later, while nothing in your family has a pattern" (a stowaway waiting in the nursery counts), so if
+// it never reaches your family the next present carries one. A called-back pairing never happened (D213), its stowaway
+// with it. Plain × plain stays plain otherwise (D209), so patterns enter the world only here. Pure: state in, seedlings out.
 
 import type { PlantColour } from './colour';
 import { COLOUR_NAMES } from './content';
 import { familyMembers } from './family';
+import { seedlingsIn } from './nursery';
 import type { Seedling } from './hatch';
 import type { GameState } from './state';
 
@@ -44,3 +47,13 @@ export function withSport(s: GameState, seedling: Seedling, pairing: number, spo
   if (pairing < spotsAt || !seedling.pattern || familyHasPattern(s)) return seedling;
   return { ...seedling, pattern: { kind: 'spots', colour: outsideColour(bodiesAround(s, seedling)) }, sport: true };
 }
+
+/** The stowaways pairing number `pairing` brings beside its planned `seedling` (D216): its spotted twin, or none. */
+export function stowaways(s: GameState, seedling: Seedling, pairing: number, spotsAt: number): Seedling[] {
+  const spotted = withSport(s, seedling, pairing, spotsAt);
+  return spotted === seedling ? [] : [spotted];
+}
+
+/** Does an opened present in the nursery still hold a spotted stowaway? The gardener says the spots line (D214). */
+export const spotsWaiting = (s: GameState): boolean =>
+  s.nursery.some(({ clearing }) => clearing?.stage === 'hatched' && clearing.seen && seedlingsIn(clearing).some((c) => c.sport));

@@ -10,6 +10,8 @@ export type ClearingView = {
   spot: number;
   stage: Clearing['stage'];
   seedling: Seedling;
+  /** The present's other seedlings, beside the first (D216's stowaway); empty for most. */
+  extras: Seedling[];
   /** The parents' names, in pairing order (labels, the name pill, the card). */
   names: [string, string];
   /** While closed: the time left and how far along (0–1). */
@@ -40,7 +42,7 @@ export function clearingView(s: GameState, spot: number, clearing: Clearing, now
   const remainingMs = closed ? Math.max(0, clearing.startedAt + clearing.ms - now) : 0;
   const fresh = clearing.stage === 'hatched' && !clearing.seen;
   return {
-    spot, stage: clearing.stage, seedling, names: parentNames(s, seedling.parents),
+    spot, stage: clearing.stage, seedling, extras: clearing.extras ?? [], names: parentNames(s, seedling.parents),
     remainingMs, progress: closed && clearing.ms > 0 ? 1 - remainingMs / clearing.ms : 1,
     fresh, wrapped: wraps && fresh,
   };
