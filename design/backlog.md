@@ -5,7 +5,32 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 363e558): pick up here.** Since de6788d: KC's round-3 answers (b110287), D199–D203
+**Checked 2026-12-11 (PM, at 5bbfac8): pick up here.** Since 363e558: the slice brief (3f8c5a2) and **the first-friend
+slice build (5bbfac8)** are in; Arthur's [spot-check](ui/2026-12-11-first-friend-spotcheck.md) (corn + the hide build)
+and Simon's [spots minute](sim/2026-12-11-spots-minute.md) are written; Paige's
+[quick check](playtests/2026-12-11-first-friend-quick-check.md) is done. **Correction:** Order items 2–3 and 5 below
+(Devin builds, the quick check, Arthur's hide-build spot-check) are done; the build's cut item 8 (the staged opening)
+and N1 Chat were not built. KC is playing meadow-dev now.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
+1. **Merge KC's notes from today's play** with the [quick check](playtests/2026-12-11-first-friend-quick-check.md);
+   Paige triages now vs punt. His notes can reorder 2–3.
+2. **Devin: a small fix batch** (Meadow builds only):
+   a. **#200** the friend seedling's plant row shows "Get 380 🪙" (a friend priced as a crop) ([bugs](bugs.md));
+   b. **#201** the elders in view at the first choice on a phone;
+   c. an elder's empty "More info" hidden (Arthur's polish 1);
+   d. the unnamed sprout's plot label "Sprout", not "Corn spro…" (Arthur's polish 3);
+   e. **T2 count 4 → 5** ([D210](open-questions.md)), unless KC's notes say spots at 4 felt right.
+3. **Devin: the staged opening** (brief item 8, cut from the build; PM call 6: the shop, builder and second bed appear
+   when the first cross's seed is planted). The slice exists for "too many choices at the start", and the open shop at
+   0:35 is the biggest gap in the walk. Small-medium. Skipped if KC's notes say the open garden didn't bother him.
+4. **Phone preview for KC:** republish "Garden (preview)" from the meadow-dev build, with a fresh-save build note.
+- Punted (PM, KC can override): corn readability (kernel lines, husks in front, lighter tassel; art is temporary until
+  the full pass, D184 and KC 2026-12-11; labels say corn everywhere; back if KC can't tell it's corn); Arthur's
+  polish 4–5 (card padding, desktop captions); #202 (screen-reader words) with the #196 sweep; the G1 offer hidden
+  behind the spots line on a return (back if KC misses an offer); N1 Chat (cut first, stays cut until KC asks).
+
+**Checked 2026-12-11 (PM, at 363e558; history, superseded above).** Since de6788d: KC's round-3 answers (b110287), D199–D203
 (811c7e3) and Desire's round 4 (363e558) are in; nothing new is built. KC answered round 4
 ([his words](playtest-2026-12-10.md), "round 4"; [D204–D209](open-questions.md)): F2, G1 (G3 tabled), T2, K4 with
 corn. **Correction:** Order items 1–3 below (round 4, KC picks, the brief) are done.
@@ -335,6 +360,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Done
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
+- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check~~ (2026-12-11)
 - ~~First-friend slice rounds 2–4 (Desire)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)
 - ~~First-friend slice proposal, round 1 (Desire)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
 - ~~Hide the Awake switch, gifts, honey and research in the Meadow builds~~ (3bda3c0; D185)

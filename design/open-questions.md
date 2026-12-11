@@ -2,7 +2,27 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at 363e558)
+## ▶ Pick up here (2026-12-11, PM, at 5bbfac8)
+
+**Correction (PM, 2026-12-11, at 5bbfac8):** the first-friend slice is built (5bbfac8) on the Meadow builds, without
+item 8 (the staged opening) and item 10 (N1 Chat). Items 1, 2 and 4 of the note below are done: Paige's
+[quick check](playtests/2026-12-11-first-friend-quick-check.md), Arthur's
+[spot-check](ui/2026-12-11-first-friend-spotcheck.md) (corn + the hide build), Simon's
+[spots minute](sim/2026-12-11-spots-minute.md). T2's count → 5 (D210, unless KC's play says 4). KC is playing it now.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Merge KC's notes from today's play** with the quick check; Paige triages now vs punt.
+2. **Devin: a small fix batch:** #200 (a friend's seedling priced as a crop), #201 (elders below the fold at the
+   first choice), an elder's empty More info, the "Sprout" label, T2 count 5 (D210).
+3. **Devin: the staged opening** (brief item 8), unless KC's notes say the open garden at the start didn't bother him.
+4. **Phone preview for KC** from meadow-dev, with a fresh-save build note.
+
+**Waiting on KC's feel from play:** the first-friend slice (does the first pick feel like yours; is the minute-4 cross
+a plan; do the spots land, and at 4 or later); whether breeding looks is the core hook (#92); what the larger game is
+(#95, D197).
+**Waiting on KC (decisions):** none; review of D170–D210 at the next real playtest. Alpha #65–#71 parked.
+
+### Pick-up notes at 363e558 (history; superseded by the note above)
 
 **Correction (PM, 2026-12-11, at 363e558):** Desire's round 4 is in (363e558) and KC answered it: D204–D209. F2 (pick
 one elder; their own seed is your first friend), G1 for the other primaries (a tutorial-sake cost KC accepts), G3
@@ -2617,6 +2637,15 @@ batch (Next session); pots stay instant until #37 is decided.
   still steps (spots × spots → stripes); mixed pairs still take one parent's, 50/50. Patterns enter the world only at
   D207's moment and spread by inheritance. Replaces D202 item 2's "until unlocked" and the Looks slice's
   "plain × plain → spots" check (#93).
+- **D210: T2's count goes from the 4th pairing to the 5th (PM decision, KC can override, 2026-12-11; the brief's PM
+  call 1).** On the built slice (5bbfac8) spots landed at 6:32 in Paige's phone walk; Simon's sim: ~7 min (eager),
+  ~8 (typical, busy), 27–38 min one at a time. That's well under the 10-minute line, and the spots arrive mid-flurry,
+  before the first cross is raised. Count 5: busy players ~8–12 min, one at a time ~16 play-min (~67 min by the
+  clock). Still a set pairing (D207), one constant (`FIRST_FRIEND.spotsAtPairing`). **KC's play wins:** if his spots
+  at 4 felt right today, it stays 4. Rejected: keep 4 (under the line for busy players); 6 (lands on a 10-minute rung,
+  slower than 7 for fast players); 7–8 (hours for one-at-a-time players and a water squeeze); a slower first-friend
+  raise (doesn't reach 10 alone and delays the ~3:00 pride beat). [Quick check](playtests/2026-12-11-first-friend-quick-check.md) ·
+  [Simon](sim/2026-12-11-spots-minute.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
