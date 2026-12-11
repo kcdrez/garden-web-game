@@ -84,3 +84,42 @@ choosing or chores; whether a 15-min bee for a great-grandchild feels like an ex
   need to sit above the bee's (e.g. 1, 5, 15, 30 min…), which is a rhythm call (KC, batch C Q1).
 - **Breadth (#102):** the real levers are the bee count (2→4) and the pairing ladder top (15 min), plus variety (new kinds).
   The arrival schedule isn't a lever.
+
+## Erratum (same day): run 0 and run 1 above did not model D229 (one bee until your second friend blooms)
+Rerun with D229 on (now the tool's default; `D229=0` turns it off). **Eager and typical are unchanged, and so are the row,
+friends and near-twins.** Only the returner moves:
+| Returner, chase | Stowaway | Spotted blooms | Stripes |
+|---|---|---|---|
+| Today's raise, no D229 (above) | 5.8 h | 12 h, d1 19:54 | d3 07:31 |
+| Today's raise + D229 | 12.2 h | **23 h, d2 07:23** | d3 19:09 |
+| A-early + D229 | 8.0 h | **14 h, d1 21:56** | d3 07:47 |
+With D229, **A-early is what keeps the returner's spotted friend on day 1.** Without it they lose the day again.
+
+## Run 1 add: the elders' earned gift (P7, D238), E1 vs E2 (A-early + D229, 30 runs, to day 3)
+`GIFTS=1 GIFT=e1|e2|g1 RAISE=early DAYS=3 POLICIES=wander,one,chase,loyal npx tsx tools/oneplace.ts` (~1 min each).
+An earned gift opens straight into the row (D232): no bee, and it isn't a pairing. "s1" = in the first sitting.
+**One** = one at a time: pairs only when the row and nursery are empty. **Loyal** = pairs only with the picked elder.
+| Profile / policy | G1 as built: gift 1 / 2 | **E1**: gift 1 / 2 (in s1) | **E2**: gift 1 / 2 (in s1) |
+|---|---|---|---|
+| Eager wander | d2 07:37 / d3 07:18 | 7 m / 12 m (30, 30 of 30) | 17 m / 22 m (30, 30) |
+| Eager one | d2 / d3 | 7 m / 51 m (30, 26) | 21 m / d1 13:40 (30, **7**) |
+| Typical wander | d2 07:28 / d3 07:20 | 7 m / 18 m (30, 30) | 18 m / 30 m (30, **26**) |
+| Typical one | d2 / d3 | 7 m / d1 12:09 (30, 12) | 08:32 / d1 20:04 (19, **0**) |
+| Returner wander | 13:42 / 20:29 (visits 2, 3) | 15:19 / 22:04 (v2, v3) | **d2 07:13 / 07:58 (v4, v4)** |
+| Returner one | 13:42 / 19:50 | 20:04 / d2 20:09 (17 of 30 got it) | d2 21:22 / d3 (1 of 30 got it) |
+| Chase (E / T / R) | d2–d3 for all | gift 2 in only 23 / 18 / 16 of 30 | gift 2 in only 9 / 4 / 3 of 30 |
+| Loyal (any) | gets both | **never** | **never** |
+- **E2 does not move the second gift off the first sitting for a typical busy player** (26 of 30 still in it, ~30 min).
+  It does for one-at-a-time players: 0 of 30 typical, 7 of 30 eager.
+- **The returner never gets a gift in the first sitting under E1 or E2.** E1 spreads them over visits 2–3 (same as G1
+  today); E2 bunches both into the d2 morning visit (v4).
+- **Dead ends:** loyal never earns either gift (expected; the bundle says why). **Chase often never earns the second**
+  by day 3: a pattern-focused player stops pairing with the remaining elder. Under E2 most chase runs miss it (3–9 of 30).
+  One-at-a-time returners rarely get E2's second gift by day 3 (1 of 30).
+- **G1 as built (a 4 h return)** gives eager and typical players nothing until the d2 and d3 mornings (their breaks are
+  under 4 h). That confirms Desire's finding.
+- **Spots and stripes barely move:** gift seeds take early raise-ladder rungs. Under E1 that pushes the eager stowaway's
+  bloom from 12 to 17 min. Stripes (chase) shift ≤ 0.7 h; returner stripes stay on d3.
+- **Option for Desire / KC:** E2 spreads the gifts only for slow players. If the goal is "not all three in the first
+  sitting" for typical players too, a count-based trigger may be needed, or accept D233's dense first hour (Desire's
+  pushback) and take E1 for simplicity. Either way, a chase player needs the picker's "counts for Linden's gift" hint.
