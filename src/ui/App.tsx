@@ -41,15 +41,17 @@ import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
 import { useToast } from './useToast';
-import { buildPace, DEV_TOOLS, HOME_PLACE, visiblePlace } from '../mode';
+import { buildPace, DEV_TOOLS, HOME_PLACE, SHOWS, visiblePlace } from '../mode';
 
 
 export function App() {
   const { toast, say, sayUndo, dismiss } = useToast();
   const { game, s, now, apply, mark, give, edit, reset, replace, tick } = useGame(say, sayUndo);
   const nudge = useNudge();
+  // Desktop opens on Seeds (D47), unless the shop is hidden (D211): then like a phone, on the Meadow.
+  const opensOnSeeds = isDesktop() && SHOWS.shop;
   const [ui, setUi] = useState<UiState>(() =>
-    startingUi(startPlace(isDesktop(), visiblePlace(linkedPlace()), visiblePlace(loadPlace()) ?? HOME_PLACE), arrivalBook(s, now, loadBook())));
+    startingUi(startPlace(opensOnSeeds, visiblePlace(linkedPlace()), visiblePlace(loadPlace()) ?? HOME_PLACE), arrivalBook(s, now, loadBook())));
   // B+ timer divisors (dev). Later B+ rules take this as an argument, like `now`.
   const [pace, setPace] = useState<BPlusPace>(() => buildPace(loadPace()));
   const patchUi = (p: Partial<UiState>) => setUi((u) => patched(u, p));
@@ -90,7 +92,7 @@ export function App() {
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} actions={actions} />
         <div className="helpers">
           <ResearcherChip s={s} now={now} actions={actions} />
-          <BuilderChip s={s} now={now} actions={actions} />
+          {SHOWS.coins && <BuilderChip s={s} now={now} actions={actions} />}
         </div>
       </header>
 

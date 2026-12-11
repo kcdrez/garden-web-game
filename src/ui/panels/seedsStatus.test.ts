@@ -21,6 +21,10 @@ describe('the Seeds status line (D47): what a plot tap plants, first match wins'
     });
   });
 
+  it('with the shop hidden (D211), nothing picked is nothing to plant', () => {
+    expect(seedsPick(newGame(T0), { selectedSeed: 'radish', picked: null }, T0, false)).toEqual({ plant: '', detail: '', words: '' });
+  });
+
   it('a line whose pouch is empty falls back to the picked seed', () => {
     const s = withSeed(withMothers(1, () => ({ name: 'Pip', plant: 'pumpkin', seeds: 0 })));
     expect(seedsPick(s, { selectedSeed: 'radish', picked: { from: 'line', index: 0 } }, T0).plant).toBe('🫜 Radish');

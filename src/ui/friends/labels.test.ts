@@ -59,6 +59,8 @@ describe('More info: the perk, where it acts (D147 item 1)', () => {
   it('says the number and that it\'s for plants from their seeds', () => {
     expect(perkText('eager')).toBe('Eager: plants from their seeds grow in 15% less time.');
     expect(perkText('generous')).toBe('Generous: plants from their seeds sell for 15% more 🪙.');
+    expect(perkText('generous', false)).toBeNull(); // coins hidden (D211)
+    expect(perkText('spicy')).toBeNull();
     expect(SEEDS_LATER).toBe("Their seeds come once they're in the Meadow.");
   });
 

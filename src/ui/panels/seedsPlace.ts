@@ -6,6 +6,7 @@ import type { Place, UiState } from '../uiState';
 import { PLACE_NAMES } from './placeNames';
 import type { PlaceInfo } from './places';
 import { seedsPick } from './seedsStatus';
+import { SHOWS } from '../../mode';
 
 /**
  * On load: the place the URL names wins (#29); without one, desktop opens on Seeds whatever was remembered (D47) and
@@ -16,6 +17,6 @@ export const startPlace = (desktop: boolean, linked: Place | null, remembered: P
 
 /** The Seeds rail entry: always open, no build state; its status is the pick. */
 export const seedsEntry = (s: GameState, ui: UiState, now: number): PlaceInfo => {
-  const pick = seedsPick(s, ui, now);
+  const pick = seedsPick(s, ui, now, SHOWS.shop);
   return { id: 'seeds', ...PLACE_NAMES.seeds, open: true, status: `${pick.plant} ${pick.detail}`, pick };
 };

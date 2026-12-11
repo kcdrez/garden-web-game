@@ -135,10 +135,14 @@ export const activeSeedling = (s: GameState, ui: Pick<UiState, 'picked'>): numbe
   return index !== null && s.seedlings[index] ? index : null;
 };
 
-/** The kind of plant a tap on an empty plot would plant: the picked seedling's or line's, else the picked seed. */
-export const plantingId = (s: GameState, ui: UiState): PlantId => {
+/**
+ * The kind of plant a tap on an empty plot would plant: the picked seedling's or line's, else the picked seed; with the
+ * shop hidden (`shop` false, D211), null for none.
+ */
+export const plantingId = (s: GameState, ui: UiState, shop = true): PlantId | null => {
   const seedling = activeSeedling(s, ui);
   if (seedling !== null) return s.seedlings[seedling].plant;
   const line = activeLine(s, ui);
-  return line === null ? ui.selectedSeed : s.mothers![line].plant;
+  if (line !== null) return s.mothers![line].plant;
+  return shop ? ui.selectedSeed : null;
 };

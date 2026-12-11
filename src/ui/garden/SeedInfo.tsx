@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { PLANTS, type PlantKind } from '../../game/content';
 import { signKind } from '../../game/seedSigns';
 import { seenTabs } from '../../game/seedTabs';
 import { returnableSeeds } from '../../game/seeds';
-import { CHILD_GROW_MS, FIRST_FRIEND_SLICE } from '../../mode';
-import { parentNames } from '../pairing/labels';
+import { CHILD_GROW_MS, FIRST_FRIEND_SLICE, SHOWS } from '../../mode';
+import { bothNames, parentNames } from '../pairing/labels';
 import { LookLine } from '../friends/LookLine';
 import { PlantFace } from '../PlantFace';
 import { activeLine, activeSeedling } from '../uiState';
@@ -27,6 +28,7 @@ export function SeedInfo({ s, now, ui, actions }: ViewProps) {
   if (seedling !== null) return <SeedlingInfo s={s} now={now} index={seedling} actions={actions} />;
   const line = activeLine(s, ui);
   if (line !== null) return <LineSeedInfo s={s} now={now} index={line} actions={actions} />;
+  if (!SHOWS.shop) return null;
   const def = PLANTS[ui.selectedSeed];
   return (
     <div className="seed-info-row">
@@ -54,19 +56,31 @@ function LineSeedInfo({ s, now, index, actions }: CardProps) {
   );
 }
 
-/** A picked seedling's card (test 2): its face, "Pip and Moss's hybrid", and its personality on what you get. */
+/**
+ * A picked seedling's card (test 2): its face, "Pip and Moss's hybrid", its look, and its personality on what you get.
+ * With the shop hidden (D211) there's nothing to spend or sell, so no Plant / Get rows.
+ */
 function SeedlingInfo({ s, now, index, actions }: CardProps) {
   const seedling = s.seedlings[index];
   const def = PLANTS[seedling.plant];
-  const name = parentNames(s, seedling.parents).join(' and ');
+  const name = bothNames(...parentNames(s, seedling.parents));
   const icon = <PlantFace plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} stage="sprout" />;
+  const title = lineSeedTitle(def, name);
+  const look = <LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />;
+  if (!SHOWS.shop) return <SeedlingLookCard icon={icon} title={title} look={look} />;
   // The first-friend slice holds the voice back until sprout (S2), so no perk on the card.
   const personality = FIRST_FRIEND_SLICE ? undefined : seedling.personality;
   const recipe = seedRecipe(s, def, now, { name, personality, seedling: true, baseGrowMs: CHILD_GROW_MS });
   return (
     <div className="seed-info-row">
-      <SeedRecipe icon={icon} title={lineSeedTitle(def, name)} recipe={recipe} actions={actions}
-        look={<LookLine plant={seedling.plant} colour={seedling.colour} pattern={seedling.pattern} />} />
+      <SeedRecipe icon={icon} title={title} recipe={recipe} actions={actions} look={look} />
     </div>
   );
 }
+
+/** A seedling's card with the shop hidden (D211): its face, whose it is and its look. */
+const SeedlingLookCard = ({ icon, title, look }: { icon: ReactNode; title: string; look: ReactNode }) => (
+  <div className="seed-info-row">
+    <div className="recipe" data-role="recipe"><span className="recipe-who"><span>{icon}</span>{title}</span>{look}</div>
+  </div>
+);

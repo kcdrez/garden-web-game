@@ -48,12 +48,16 @@ function seedDetail(s: GameState, def: PlantDef, now: number): { detail: string;
   return { detail: '', words: '.' };
 }
 
-/** What a plot tap plants now: the picked seedling, the picked line while her pouch has seeds, else the picked seed. */
-export function seedsPick(s: GameState, ui: Pick<UiState, 'selectedSeed' | 'picked'>, now: number): SeedsPick {
+/** Nothing picked, with the shop hidden (D211): a plot tap plants nothing. */
+const NO_PICK: SeedsPick = { plant: '', detail: '', words: '' };
+
+/** What a plot tap plants now: the picked seedling, the picked line while her pouch has seeds, else the picked seed (none with the `shop` hidden). */
+export function seedsPick(s: GameState, ui: Pick<UiState, 'selectedSeed' | 'picked'>, now: number, shop = true): SeedsPick {
   const seedling = activeSeedling(s, ui);
   if (seedling !== null) return seedlingPick(s, seedling);
   const line = activeLine(s, ui);
   if (line !== null) return linePick(s, line);
+  if (!shop) return NO_PICK;
   const def = PLANTS[ui.selectedSeed];
   const { detail, words } = seedDetail(s, def, now);
   return { plant: `${def.emoji} ${def.name}`, detail, words: `Picked: ${def.name}${words}` };

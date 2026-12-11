@@ -66,14 +66,13 @@ function groundError(s: GameState, plotIndex: number, plantId: PlantId): string 
 
 /**
  * Put `plot` in the ground (planted at `now`): the plot must be yours and empty, and the well must
- * have its water, which is spent. The seed is the caller's to take.
+ * have its `water` (the plant's cost here unless given), which is spent. The seed is the caller's to take.
  */
-export function sow(s: GameState, plotIndex: number, plot: Plot, now: number): Result {
+export function sow(s: GameState, plotIndex: number, plot: Plot, now: number, water = waterCostAt(s, plotIndex, plot.plant, now)): Result {
   const error = groundError(s, plotIndex, plot.plant);
   if (error) return { ok: false, error };
   const def = PLANTS[plot.plant];
   const info = waterFor(s.water, s.well, now, tankBatch(s));
-  const water = waterCostAt(s, plotIndex, plot.plant, now);
   if (water > info.capacity) {
     return { ok: false, error: `${def.name} needs ${water} 💧; your Well holds ${info.capacity}` };
   }

@@ -9,6 +9,7 @@ import type { LinkedText } from '../common/links';
 import { LinkedLine } from '../common/LinkedLine';
 import { MoreInfo } from '../common/MoreInfo';
 import { GiftDetailsView } from '../friends/GiftDetailsView';
+import { perkText } from '../friends/labels';
 import { PerkLine } from '../friends/PerkLine';
 import { GiftBox } from '../gifts/GiftBox';
 import { giftIcons } from '../gifts/labels';
@@ -39,6 +40,8 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
   const pausedBy = giftPause(state, !!pairing);
   const note = rootedStateNote(state, wellMothers(s, now).seats, pairing);
   const percent = oddsPercent(giftOdds(m));
+  // More info holds the gift's numbers and the perk; with neither (an elder in the Meadow builds) it isn't there.
+  const moreInfo = SHOWS.gifts || perkText(m.personality, SHOWS.coins) !== null;
   return (
     <>
       {SHOWS.rest && (
@@ -52,10 +55,12 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
           instead={<LineSeedsButton s={s} m={m} index={index} now={now} actions={actions} />} />
       )}
       <PairButton s={s} index={index} now={now} pace={pace} onPair={onPair} onBlocked={actions.blockedTap} />
-      <MoreInfo action="mother-details" role="gift-details">
-        {SHOWS.gifts && <GiftDetailsView d={giftDetails(s, m)} />}
-        <PerkLine personality={m.personality} />
-      </MoreInfo>
+      {moreInfo && (
+        <MoreInfo action="mother-details" role="gift-details">
+          {SHOWS.gifts && <GiftDetailsView d={giftDetails(s, m)} />}
+          <PerkLine personality={m.personality} />
+        </MoreInfo>
+      )}
     </>
   );
 }

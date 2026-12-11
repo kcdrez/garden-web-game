@@ -63,7 +63,7 @@ describe('planting a seedling', () => {
   it('the Meadow start\'s fixed grow time: a hybrid ready in 2 min, not its kind\'s hour, and kept on the plot', () => {
     const grow = MEADOW_START.childGrowMs;
     const s = { ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'generous' })] };
-    const planted = ok(plantSeedling(s, P, 0, HATCHED, grow));
+    const planted = ok(plantSeedling(s, P, 0, HATCHED, { baseGrowMs: grow }));
     expect(planted.plots[P]?.baseGrowMs).toBe(grow);
     expect(tileStatus(planted, P, HATCHED + grow - 1).kind).toBe('growing');
     expect(tileStatus(planted, P, HATCHED + grow).kind).toBe('ready');
@@ -71,7 +71,7 @@ describe('planting a seedling', () => {
 
   it('with a fixed grow time an Eager child still grows 15% faster', () => {
     const grow = MEADOW_START.childGrowMs;
-    const eager = ok(plantSeedling({ ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'eager' })] }, P, 0, HATCHED, grow));
+    const eager = ok(plantSeedling({ ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'eager' })] }, P, 0, HATCHED, { baseGrowMs: grow }));
     expect(tileStatus(eager, P, HATCHED + Math.round(grow * 0.85)).kind).toBe('ready');
   });
 
@@ -79,6 +79,15 @@ describe('planting a seedling', () => {
     const plain = ok(plantSeedling({ ...inTray(), seedlings: [seedling({ plant: 'hybrid', personality: 'generous' })] }, P, 0, HATCHED));
     expect(plain.plots[P]).not.toHaveProperty('baseGrowMs');
     expect(tileStatus(plain, P, HATCHED + PLANTS.hybrid.growMs - 1).kind).toBe('growing');
+  });
+
+  it('free (the Meadow builds, D211): no water spent, and planted with an empty well', () => {
+    const s = inTray();
+    const dry = { ...s, water: { amount: 0, updatedAt: HATCHED } };
+    expect(plantSeedling(dry, P, 0, HATCHED).ok).toBe(false);
+    const planted = ok(plantSeedling(dry, P, 0, HATCHED, { free: true }));
+    expect(planted.plots[P]?.plant).toBe('hybrid');
+    expect(Math.round(planted.water.amount)).toBe(Math.round(settle(dry, HATCHED).water.amount));
   });
 
   it('a dug-up seedling goes back to the tray, even past the cap', () => {

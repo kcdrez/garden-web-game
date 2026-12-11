@@ -44,6 +44,7 @@ describe('empty plot tag (#43, D144: a pill holds a number and nothing else)', (
   it('has no tag (the ghost says "plant here"); screen readers hear the name', () => {
     expect(emptyTagText(null)).toBeNull();
     expect(emptyPlotLabel(PLANTS.radish, null)).toBe('Plant radish');
+    expect(emptyPlotLabel(null, null)).toBe('Empty plot'); // nothing picked, the shop hidden (D211)
   });
 
   it("beside chives, the water it costs there, minus first", () => {

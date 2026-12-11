@@ -6,6 +6,7 @@ import { CURRENCIES, FIRST_FRIEND, MEADOW_START, MEADOW_VOICE, PLAY_PACE, VOICE,
 import type { HarvestUse } from './game/harvest';
 import { meadowStart } from './game/meadowStart';
 import type { PairingRules } from './game/pairing';
+import type { SeedlingPlanting } from './game/seedlings';
 import type { VoiceLines } from './game/voice';
 import { wakeEveryone } from './game/restSwitch';
 import { newGame, type GameState } from './game/state';
@@ -51,27 +52,36 @@ export const acceptsSave = (s: GameState): boolean => !MEADOW || !!s.gardener;
 /** The Looks slice's words show (colour and pattern names, the lineage line): the Meadow start only (D182). */
 export const LOOKS_WORDS = MEADOW;
 
+/** How a pair's seedling is planted: in the Meadow start it grows in a fixed time and costs no water (D211); else as any seed. */
+export const SEEDLING_PLANTING: SeedlingPlanting = MEADOW ? { baseGrowMs: MEADOW_START.childGrowMs, free: true } : {};
+
 /** How long a planted child grows: fixed in the Meadow start, or undefined (its kind's time). */
-export const CHILD_GROW_MS: number | undefined = MEADOW ? MEADOW_START.childGrowMs : undefined;
+export const CHILD_GROW_MS: number | undefined = SEEDLING_PLANTING.baseGrowMs;
 
 /** Where a phone opens when it remembers no place: the Meadow in the Meadow start, else the Garden. */
 export const HOME_PLACE: Place | null = MEADOW ? 'mothers' : null;
 
 /**
- * The systems this build shows. The Meadow start hides four, paused but not removed (KC, 2026-12-11; D178): the
- * Awake/Resting switch (Desire's option A: everyone is awake), gifts, 🍯 Honey and the Hive, and research (📖 Notes and
- * the Almanac). Water, coins and the Well stay: planting and new beds still spend them.
+ * The systems this build shows. The Meadow start hides them, paused but not removed (KC, 2026-12-11; D178, D211): the
+ * Awake/Resting switch (Desire's option A: everyone is awake), gifts, 🍯 Honey and the Hive, research (📖 Notes and
+ * the Almanac), the seed shop (its packets, kind tabs and sign: only seedlings show in the tray), 🪙 Coins with what
+ * they build (the builder, the rocks and the fenced land), and 💧 Water with the Well. A seedling is planted free there.
  */
-export const SHOWS = { rest: !MEADOW, gifts: !MEADOW, honey: !MEADOW, research: !MEADOW } as const;
+export const SHOWS = {
+  rest: !MEADOW, gifts: !MEADOW, honey: !MEADOW, research: !MEADOW, shop: !MEADOW, coins: !MEADOW, water: !MEADOW,
+} as const;
 
 /** The places a hidden system takes off the tab bar and the rail. */
-export const HIDDEN_PLACES: Place[] = [...(SHOWS.honey ? [] : ['bees' as const]), ...(SHOWS.research ? [] : ['research' as const])];
+export const HIDDEN_PLACES: Place[] = [
+  ...(SHOWS.water ? [] : ['well' as const]), ...(SHOWS.honey ? [] : ['bees' as const]), ...(SHOWS.research ? [] : ['research' as const]),
+];
 
 /** A remembered or linked place, unless this build hides it. */
 export const visiblePlace = (place: Place | null): Place | null => (place && HIDDEN_PLACES.includes(place) ? null : place);
 
 /** The currencies at the top, less the hidden ones. */
-export const SHOWN_CURRENCIES: Currency[] = CURRENCIES.filter((c) => (c === 'honey' ? SHOWS.honey : c === 'notes' ? SHOWS.research : true));
+const CURRENCY_SHOWN: Record<Currency, boolean> = { coins: SHOWS.coins, honey: SHOWS.honey, notes: SHOWS.research };
+export const SHOWN_CURRENCIES: Currency[] = CURRENCIES.filter((c) => CURRENCY_SHOWN[c]);
 
 /** Where a harvest can't go in this build: to the bees and to Notes when those are hidden. */
 export const HIDDEN_USES: HarvestUse[] = [...(SHOWS.honey ? [] : ['bees' as const]), ...(SHOWS.research ? [] : ['notes' as const])];

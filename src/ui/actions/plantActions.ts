@@ -8,7 +8,7 @@ import { buyAndPlant, plantShortfall, waterShortfall, type PlantShortfall } from
 import { plantSeedling } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import { gameNow } from '../../clock';
-import { CHILD_GROW_MS } from '../../mode';
+import { SEEDLING_PLANTING, SHOWS } from '../../mode';
 import { AT_BOTTOM } from '../toastPlacement';
 import { activeLine, activeSeedling, signShowing } from '../uiState';
 import { boughtSeedText, ownSeedText, plantMessage } from './messages';
@@ -32,12 +32,13 @@ export function plantAction(ctx: ActionContext): GardenActions['plant'] {
     if (short) return nudgeShort(at, short);
     apply((g, t) => plantLineSeed(g, plot, line, t), used(plot, plant, ownSeedText(`${PLANTS[plant].emoji} ${name}'s seed`)), AT_BOTTOM);
   };
-  /** Plant the picked seedling (test 2), then let go of the pick (each one is different); short of water, the plot says why. */
+  /** Plant the picked seedling (test 2), then let go of the pick (each one is different); short of water, the plot says why. Free in the Meadow builds (D211). */
   const plantPickedSeedling = (plot: number, index: number, at: Element) => {
     const { plant } = game.seedlings[index];
-    const short = waterShortfall(game, plot, plant, gameNow());
+    const short = SEEDLING_PLANTING.free ? null : waterShortfall(game, plot, plant, gameNow());
     if (short) return nudgeShort(at, short);
-    if (apply((g, t) => plantSeedling(g, plot, index, t, CHILD_GROW_MS), used(plot, plant, ownSeedText('seedling')), AT_BOTTOM)) patchUi({ picked: null });
+    const message = SEEDLING_PLANTING.free ? ownSeedText('seedling') : used(plot, plant, ownSeedText('seedling'));
+    if (apply((g, t) => plantSeedling(g, plot, index, t, SEEDLING_PLANTING), message, AT_BOTTOM)) patchUi({ picked: null });
   };
   /** Plant the tray's picked seed, buying it first if none is owned. */
   const plantTraySeed = (plot: number, at: Element) => {
@@ -53,6 +54,7 @@ export function plantAction(ctx: ActionContext): GardenActions['plant'] {
     if (seedling !== null) return plantPickedSeedling(plot, seedling, at);
     const line = activeLine(game, ui);
     if (line !== null) return plantLine(plot, line, at);
-    plantTraySeed(plot, at);
+    // With the shop hidden (D211) a tap with nothing picked plants nothing.
+    if (SHOWS.shop) plantTraySeed(plot, at);
   };
 }

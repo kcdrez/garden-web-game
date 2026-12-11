@@ -48,14 +48,17 @@ const seedlingCrop = ({ plant, colour, pattern, parents, personality }: Seedling
 });
 
 /**
- * Plant the tray's seedling at `index` (same plot and water rules as any seed). `baseGrowMs`: a grow time fixed for it in
- * place of its kind's (the Meadow start's MEADOW_START.childGrowMs); its personality's bonus applies either way.
+ * How a seedling is planted. `baseGrowMs`: a grow time fixed for it in place of its kind's (the Meadow start's
+ * MEADOW_START.childGrowMs); its personality's bonus applies either way. `free`: it costs no water (the Meadow start, D211).
  */
-export function plantSeedling(state: GameState, plotIndex: number, index: number, now: number, baseGrowMs?: number): Result {
+export type SeedlingPlanting = { baseGrowMs?: number; free?: boolean };
+
+/** Plant the tray's seedling at `index` (same plot and water rules as any seed, unless `how.free`). */
+export function plantSeedling(state: GameState, plotIndex: number, index: number, now: number, how: SeedlingPlanting = {}): Result {
   const s = settle(state, now);
   const seedling = s.seedlings[index];
   if (!seedling) return { ok: false, error: 'No seedling there' };
-  const sown = sow(s, plotIndex, seedlingCrop(seedling, now, baseGrowMs), now);
+  const sown = sow(s, plotIndex, seedlingCrop(seedling, now, how.baseGrowMs), now, how.free ? 0 : undefined);
   if (!sown.ok) return sown;
   return { ok: true, state: { ...sown.state, seedlings: sown.state.seedlings.filter((_, i) => i !== index) } };
 }

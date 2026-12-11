@@ -109,7 +109,7 @@ function act(s: GameState, t: number, p: Profile, policy: Policy, r: Rng, rules:
   }
   const bed = ownedFreeBed(s);
   if (bed >= 0 && s.seedlings.length) {
-    const res = plantSeedling(s, bed, 0, t, MEADOW_START.childGrowMs);
+    const res = plantSeedling(s, bed, 0, t, { baseGrowMs: MEADOW_START.childGrowMs });
     if (res.ok) return [res.state, p.tap(r)];
     blocked.add(res.error);
     const need = /Need (\d+)/.exec(res.error);

@@ -1,6 +1,8 @@
 import { useRef, type CSSProperties } from 'react';
 import { GARDEN } from '../../game/content';
 import { areaOpen } from '../../game/plotUnlocks';
+import type { GameState } from '../../game/state';
+import { SHOWS } from '../../mode';
 import { previewIcon, previewTiles } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { Meadow } from './Meadow';
@@ -15,6 +17,9 @@ import { useKeepPlotFocus } from './useKeepPlotFocus';
 
 /** A tile in the fenced area (any one tells whether it's open). */
 const FENCED_TILE = Array.from({ length: GARDEN.size }, (_, i) => i).find((i) => GARDEN.areaOf(i) !== 0) ?? 0;
+
+/** A tile on the bed: in an open area, and with coins hidden (D211) only your own plots (no rocks to clear). */
+const tileShown = (s: GameState, i: number): boolean => areaOpen(s, i) && (SHOWS.coins || !!s.owned[i]);
 
 /** Overlays that belong to the bed while placing a pot (a ＋'s details, a callout, the Undo toast): tapping them isn't "outside". */
 const BED_OVERLAYS = '[role="alertdialog"], .details-pop, .callout, .toast-viewport';
@@ -38,8 +43,8 @@ export function Garden(props: ViewProps) {
       {ui.placing && <PotModeBar onDone={actions.stopPlacingPot} />}
       <div className="bed">
         <div className="plots" style={previewStyle(previewIcon(s, ui))}>
-          {s.plots.map((_, i) => (areaOpen(s, i) ? <Tile key={i} {...props} index={i} previewed={previewed.includes(i)} /> : null))}
-          {!areaOpen(s, FENCED_TILE) && <Meadow {...props} />}
+          {s.plots.map((_, i) => (tileShown(s, i) ? <Tile key={i} {...props} index={i} previewed={previewed.includes(i)} /> : null))}
+          {SHOWS.coins && !areaOpen(s, FENCED_TILE) && <Meadow {...props} />}
           <PotLayer {...props} />
         </div>
       </div>

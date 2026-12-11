@@ -38,11 +38,12 @@ const perkPercent = (share: number): number => Math.round(Math.abs(1 - share) * 
 /**
  * More info's perk line, on a friend and a rooted plant (D147 item 1): what it does and where, from the numbers in
  * content. `Eager: plants from their seeds grow in 15% less time.` / `Generous: plants from their seeds sell for 15% more 🪙.`
+ * None for a sale perk while `coins` are hidden (D211): nothing is sold there.
  */
-export function perkText(personality: PersonalityId): string | null {
+export function perkText(personality: PersonalityId, coins = true): string | null {
   const { name, bonus } = PERSONALITIES[personality];
   if (bonus.growTime) return `${name}: plants from their seeds grow in ${perkPercent(bonus.growTime)}% less time.`;
-  if (!bonus.value) return null; // a voice with no perk (spicy, the Meadow builds')
+  if (!bonus.value || !coins) return null; // a voice with no perk (spicy, the Meadow builds'), or coins hidden
   return `${name}: plants from their seeds sell for ${perkPercent(bonus.value)}% more 🪙.`;
 }
 

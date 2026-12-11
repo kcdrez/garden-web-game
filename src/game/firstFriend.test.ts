@@ -44,7 +44,7 @@ const emptyNursery = (s: GameState, at: number): GameState =>
 /** Take the seedling in `spot` when it opens and plant it on `bed`: the state, and when it sprouts. */
 function plantFrom(s: GameState, spot: number, at: number): { s: GameState; at: number } {
   const t = Math.max(at, opensAt(s, spot));
-  const planted = ok(plantSeedling(ok(takeSeedling(s, t, spot)), bed, 0, t, MEADOW_START.childGrowMs));
+  const planted = ok(plantSeedling(ok(takeSeedling(s, t, spot)), bed, 0, t, { baseGrowMs: MEADOW_START.childGrowMs }));
   return { s: planted, at: t + growTime(planted.plots[bed]!) };
 }
 

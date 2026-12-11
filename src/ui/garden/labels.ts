@@ -24,8 +24,9 @@ export const emptyTagText = (chivesWater: number | null): string | null => (chiv
  * unlock sign is on, plain soil whose tap turns the sign off: `Empty plot, back to your seeds` (D173 item 2, phase 4 P2),
  * with `, chives help here` when the chives badge shows (Arthur's P2 call).
  */
-export function emptyPlotLabel(def: PlantDef, chivesWater: number | null, signOn = false): string | undefined {
+export function emptyPlotLabel(def: PlantDef | null, chivesWater: number | null, signOn = false): string | undefined {
   if (signOn) return `Empty plot${chivesWater === null ? '' : ', chives help here'}, back to your seeds`;
+  if (!def) return 'Empty plot'; // nothing picked, the shop hidden (D211)
   if (def.kind === 'herb') return undefined;
   return `Plant ${def.name.toLowerCase()}${chivesWater === null ? '' : `, ${chivesWater} Water`}`;
 }

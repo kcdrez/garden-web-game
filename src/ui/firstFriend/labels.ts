@@ -46,7 +46,10 @@ export const ownSeedSubline = (ms: number): string => `Their own seed · ${forma
 /** A parent's greeting to their named child (S3), and who says it. */
 export const greetingText = (personality: PersonalityId): string => FIRST_FRIEND.greeting[personality];
 
-/** The unnamed sprout's tile label and details title: `Corn sprout`. */
+/** The unnamed sprout's tile label: short, so it fits a phone's plot (Arthur's spot-check). */
+export const SPROUT_LABEL = 'Sprout';
+
+/** The unnamed sprout's details title: `Corn sprout`. */
 export const sproutTitle = (plant: PlantId): string => `${PLANTS[plant].name} sprout`;
 
 /** The toast when the leaves are tapped: `🌿 Fern has leaves`. */

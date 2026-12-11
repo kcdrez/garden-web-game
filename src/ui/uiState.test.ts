@@ -4,7 +4,7 @@ import { revealSeeds } from '../game/seedReveal';
 import { herbal, T0, withHerbs } from '../game/testing';
 import { newGame } from '../game/state';
 import { PLANT_IDS, PLANTS } from '../game/content';
-import { herbToPick, patched, pickedHerb, placePatch, previewIcon, previewTiles, seedPicked, signShowing, startingUi } from './uiState';
+import { herbToPick, patched, pickedHerb, placePatch, plantingId, previewIcon, previewTiles, seedPicked, signShowing, startingUi } from './uiState';
 
 describe('plots a pot would help, previewed (D151 item 6)', () => {
   const s = { ...herbal(), owned: herbal().owned.map(() => true) };
@@ -86,5 +86,15 @@ describe('the row-marker sign (D164)', () => {
     expect(signShowing(s, startingUi('seeds'))).toBe(false);
     const everyVeggie = PLANT_IDS.filter((id) => PLANTS[id].kind === 'veggie');
     expect(signShowing({ ...s, seedsSeen: everyVeggie }, on)).toBe(false); // every veggie met: the sign is gone
+  });
+});
+
+describe('what an empty plot would plant', () => {
+  it('the picked seedling, else the picked seed; with the shop hidden (D211), nothing', () => {
+    const s = { ...newGame(T0), seedlings: [{ plant: 'corn' as const, colour: { hue: 2, saturation: 75, brightness: 80 }, personality: 'eager' as const, parents: [0, 0] as [number, number] }] };
+    const ui = startingUi('seeds');
+    expect(plantingId(s, ui)).toBe('radish');
+    expect(plantingId(s, ui, false)).toBeNull();
+    expect(plantingId(s, patched(ui, { picked: { from: 'seedling', index: 0 } }), false)).toBe('corn');
   });
 });
