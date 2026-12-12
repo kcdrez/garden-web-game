@@ -311,7 +311,7 @@ button.meadow-spot:focus-visible { box-shadow: var(--focus-ring); }
     radial-gradient(circle, var(--color-accent) 0 2px, var(--color-surface) 2.5px 5px, transparent 5.5px) 0 4px / 11px 11px no-repeat,
     radial-gradient(circle, var(--color-accent) 0 1.5px, var(--color-friend-soft) 2px 4px, transparent 4.5px) 11px 0 / 9px 9px no-repeat;
 }
-.meadow-spot:nth-child(even) .spot-art::before { right: auto; left: -6px; transform: scaleX(-1); }
+.spot-slot:nth-child(even) .spot-art::before { right: auto; left: -6px; transform: scaleX(-1); }
 /* Name pill (the ribbon look, no 💛), the state word, the gift chip. */
 .spot-name {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px;
@@ -412,7 +412,36 @@ button.meadow-chip[aria-pressed='true'] { background: var(--color-surface-sunken
   font-size: var(--text-sm); text-align: center; border-radius: var(--radius-md); border: 1.5px dashed var(--color-border-strong);
 }
 .guest-slots li.unmet { color: var(--color-text-muted); }
+/* A spot and its speech bubble (D285): the bubble sits above the plant, the first and last columns' bubbles kept inside the field. */
+.spot-slot { position: relative; min-width: 0; }
+.spot-slot > button.meadow-spot { width: 100%; }
+.spot-bubble {
+  position: absolute; z-index: 3; bottom: calc(100% - var(--space-5)); left: 50%; width: 160px; translate: -50% 0; pointer-events: none;
+}
+.spot-bubble::after {
+  content: ''; position: absolute; top: 100%; left: calc(50% - 8px); width: 0; height: 0; border: 8px solid transparent; border-top: 10px solid var(--color-friend);
+}
+.spot-bubble .voice-lines { margin: 0; }
+.spot-slot:nth-child(3n + 1) .spot-bubble { left: 0; translate: none; }
+.spot-slot:nth-child(3n) .spot-bubble { left: auto; right: 0; translate: none; }
+.spot-slot:nth-child(3n + 1) .spot-bubble::after { left: 32px; }
+.spot-slot:nth-child(3n) .spot-bubble::after { left: auto; right: 32px; }
+.spot-bubble.linger { animation: bubble-fade linear forwards; }
+@keyframes bubble-fade { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .spot-bubble.linger { animation: none; } }
+/* The card overlays the scene's right edge (D285), sliding in and out; the scene pans clear by a transform when it would cover the friend. */
 @media (min-width: 1200px) {
-  main.one-place { grid-template-columns: minmax(0, 1fr) var(--dock-w); }
-  aside.meadow-dock { min-height: 0; overflow-y: auto; border-left: var(--outline); background: var(--color-bg); scrollbar-gutter: stable; }
+  main.one-place { position: relative; grid-template-columns: minmax(0, 1fr); }
+  .one-place .place-panel { transition: transform var(--dur-base) var(--ease-out); }
+  aside.meadow-dock {
+    position: absolute; z-index: 5; top: 0; right: 0; bottom: 0; width: var(--dock-w); overflow-y: auto;
+    border-left: var(--outline); background: var(--color-bg); scrollbar-gutter: stable; animation: dock-in var(--dur-base) var(--ease-out) both;
+  }
+  aside.meadow-dock.leaving { animation: dock-out var(--dur-base) var(--ease-out) forwards; }
+}
+@keyframes dock-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes dock-out { from { transform: none; } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .one-place .place-panel { transition: none; }
+  aside.meadow-dock, aside.meadow-dock.leaving { animation: none; }
 }

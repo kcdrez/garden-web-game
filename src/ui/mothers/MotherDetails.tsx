@@ -2,7 +2,6 @@ import type { BPlusPace } from '../../game/content';
 import type { Mother } from '../../game/mothers';
 import { canWake } from '../../game/restSwitch';
 import type { GameState } from '../../game/state';
-import { motherVoice } from '../../game/voice';
 import { motherStatesAt } from '../../game/wellMothers';
 import type { Actions } from '../actions/types';
 import { DetailsHead } from '../details/DetailsHead';
@@ -13,8 +12,6 @@ import { CarriesLine } from '../friends/CarriesLine';
 import { PartnerPicker } from '../pairing/PartnerPicker';
 import { visitTitle } from '../pairing/labels';
 import { usePairPick } from '../pairing/usePairPick';
-import { useFreshLine } from '../voice/useFreshLine';
-import { VoiceLine } from '../voice/VoiceLine';
 import { MotherBody } from './MotherBody';
 import { MotherFace } from './MotherFace';
 import { WhoRests } from './WhoRests';
@@ -36,14 +33,12 @@ export function MotherDetails(props: MotherDetailsProps) {
 }
 
 /**
- * Their voice (D50) first (an elder's "pick me" while the gardener offers their seed, or their promise and bundle while
+ * An elder's voice (D50) first (an elder's "pick me" while the gardener offers their seed, or their promise and bundle while
  * their gift waits, D243), then their body. Waking with every cup taken asks "Who rests instead?" in its place;
  * 🐝 Pollinate asks who with, there (test 2, D111); a friend who just bloomed opens on it (#108).
  */
 function RootedDetails({ s, now, pace, actions, index, m, prompted }: MotherDetailsProps & { m: Mother }) {
   const states = motherStatesAt(s, now);
-  const voice = motherVoice(m, states[index]);
-  const fresh = useFreshLine(voice, m.heard, (at) => actions.hearMother(index, at));
   const waking = useWakeChoice(s, now, actions, index);
   const pairing = usePairPick(actions, index, prompted);
   const moment = elderMoment(s, index);
@@ -64,9 +59,8 @@ function RootedDetails({ s, now, pace, actions, index, m, prompted }: MotherDeta
       </>
     );
   };
-  const line = m.elder
-    ? <ElderLine m={m} moment={moment} />
-    : <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />;
+  // A friend's own line is the bubble over their spot (SpotVoice); an elder's "pick me" stays here with their seed.
+  const line = m.elder ? <ElderLine m={m} moment={moment} /> : null;
   return (
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={personalityNote(m.personality, SHOWS.gifts)}

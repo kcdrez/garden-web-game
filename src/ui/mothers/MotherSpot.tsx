@@ -13,6 +13,7 @@ import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { MotherDetails } from './MotherDetails';
 import { MotherFace } from './MotherFace';
+import { SpotVoice } from './SpotVoice';
 import { StateMark } from './StateMark';
 import { motherChipLabel, spotLabel } from './labels';
 import { shownState, spotWord, stateWord } from './stateWords';
@@ -55,7 +56,7 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   // Their gift waits while they rest or a bee pollinates them (test 2: both skip a gift).
   const chip: SpotChip = { gift, label: motherChipLabel(gift), paused: state !== 'drinking' || !!m.pairing, pairing: pairingView(s, index, now) };
   const bundle = bundleBy(s, index);
-  // Desktop: the details are the dock's (D274), so the spot is a plain toggle; else the popover's trigger.
+  // Desktop: the details are the overlay card's (D285), so the spot is a plain toggle; else the popover's trigger.
   const docked = useMediaQuery(DESKTOP);
   const spot = (
     <button className={spotClass(state, !!m.pairing, SHOWS.gifts && gift.kind === 'ripe', open)}
@@ -70,10 +71,15 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
       <SpotChipView {...chip} />
     </button>
   );
-  if (docked) return spot;
-  return (
+  const trigger = docked ? spot : (
     <DetailsPopover side="left" open={open} onOpenChange={(o) => actions.showDetails('mother', index, o)} trigger={spot}>
       <MotherDetails s={s} now={now} pace={pace} actions={actions} index={index} prompted={ui.prompted === index} />
     </DetailsPopover>
+  );
+  return (
+    <div className="spot-slot">
+      {trigger}
+      <SpotVoice s={s} actions={actions} index={index} state={state} selected={open} />
+    </div>
   );
 }
