@@ -40,15 +40,15 @@ Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bu
   restores normal pace) or **Ignore it**, which leaves a mark of what they lived through ([D265](../open-questions.md),
   [D279](../open-questions.md)). An untended pest goes when its stage ends.
 - **Can (watering can):** a small honest speed, once per stage per friend, costs dew; it **can bite** (a fixed,
-  visible smaller wait) ([D268](../open-questions.md)). Numbers are placeholders.
+  visible smaller wait) ([D268](../open-questions.md)). Once used or empty it stays **disabled with its reason**, not hidden ([D290](../open-questions.md); #122 pending). Numbers are placeholders.
 - **Naming:** at Sprout you name them ("ready to name"); some pieces of copy still say "sprout" (small leftover).
-- **Bloom, then move to the Garden zone:** Move takes the first free Garden spot (12 spots, placeholder); pests only touch growing friends in the Nursery ([D284](../open-questions.md)). A bloomed friend is moved from the Nursery zone to the Garden zone (designed; today they just sit in the scene).
+- **Bloom, then move to the Garden zone:** Move takes the first free Garden spot (12 spots, placeholder); pests only touch growing friends in the Nursery ([D284](../open-questions.md)). A bloomed friend waits in the Nursery until moved; whether waiting friends count for unlocks, and auto-move, are pending ([#120, #121](../open-questions.md)).
 
 ## Unlocks and what is HIDDEN
 - **Friend 2's first flower opens dew and nectar** (chips, jar buttons, dish, guest book); **friend 3 reaching the Leaves stage opens the lean ask** (the ask runs from the leaves to the bloom; PM call, KC can override) ([D281](../open-questions.md)). Hidden until then; once opened never re-hidden. The reveal is quiet: chips appear plus a toast. Friend 1 gets dew/nectar Open-handed once open; Settle later only after leaning opens.
 - **Elders only give a seed**: no jars, dishes or lean on them ([D282](../open-questions.md)).
 - **The first friend is fast on purpose** and shows no early choices to hide; teaching is the gardener overlay's job.
-- **Not built yet, don't draw as live:** the lens (dew sink), the bee's tasks and icons ([D270](../open-questions.md)),
+- **Not built yet, don't draw as live:** the lens (dew sink; options pending, #125), the bee's second task (#124), the bee's tasks and icons ([D270](../open-questions.md)),
   neighbors-only gifts, other pest kinds, a second helper, the wish and butterfly.
 - Nectar is spent at the **nectar table**: one dish, one friend, a guest visits; about 3 guests first
   ([D271](../open-questions.md)).
@@ -56,11 +56,11 @@ Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bu
 ## Screens that exist today ([D274](../open-questions.md), layout B2)
 - **Top bar:** garden name, then chips for **dew**, **nectar** and the **guest book**; no separate title row.
   Chips appear only after the unlock above.
-- **Scene (one, built):** stays visible while you act; the bee flies and bees are tappable; two zones, Nursery over Garden ([D280](../open-questions.md)).
+- **Scene (one, built):** stays visible while you act; the bee flies and bees are tappable (pop-over: name, knack, state, time left, a voice line and a mood line, [D291](../open-questions.md)); two zones, Nursery over Garden ([D280](../open-questions.md)).
+- **Speech bubble:** one tail, centred on desktop; opens below the plant from the second Garden row (assumes 3 columns, [D292](../open-questions.md)); zone titles match in size.
 - **Docked right column (desktop):** the friend card (name, stage pill, lean, pest, tend/Ignore it, can, gather, dish,
   move). On **phone** the same card is a popover over the scene instead of a column.
-- **Gardener overlay: planned, not built** (bottom-centre, [D278](../open-questions.md); two kinds, flavour and tutorial,
-  pending). Until it exists the gardener row is dropped, so gardener lines have no home yet.
+- **Gardener overlay: planned, not built** (bottom-centre, [D278](../open-questions.md); two kinds, flavour and tutorial; rules pending, #123). Until it exists the gardener row is dropped, so gardener lines have no home yet.
 - **Buttons have three states:** enabled, disabled with a reason, hidden; no click may error ([D272](../open-questions.md)).
 - Placeholder art and words stay unpolished unless an action is blocked (standing rule, D215).
 
@@ -69,4 +69,4 @@ Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bu
   Settle later, the stage words above, Rooted (D127), they/them for plants and bees (D269).
 - **Dropped:** Meadow on screens ([D275](../open-questions.md)); "mother" on screens; unfurling, Germinating, Young plant
   for stages ([D267](../open-questions.md)); coins and honey as the loop currency (paused, [D268](../open-questions.md)).
-- **Pending:** the word for the dish line (the old "draws"; Arthur picks); the nectar table's final name.
+- **Pending:** the word for the dish line (the old "draws"; Arthur picks); the nectar table's final name; the gardener's fragment and a "Nursery panel" line still use old copy.
