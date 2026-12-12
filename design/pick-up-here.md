@@ -10,10 +10,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **What's first next** ([backlog Now](backlog.md), D285-D287, overnight 2026-12-12): Devin 1a zones (stacked band, 12 spots, Move), 1b pests in the Nursery only; Arthur proposes dock + dialogue-near-plant (KC's B2 feedback) in parallel; bee slice 1 is decided (D288: option A, quick or steady, pollinate only; KC: "do the bees tonight"); Simon runs the bite-gap sim; then the bee batches (pollinate first). Unlock gating is DONE. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
-**KC's bee slice 1 feedback (2026-12-12, phone preview, for the next bee batch; Desire/Paige to shape):** KC expected
-(1) to meet the bee at the **first pollinate**, not only at a friend pairing; (2) **all the bees on the main screen**;
-(3) **tap a bee like a plant** for a pop-over with its name and details. KC accepts slice 1 was meant to be small.
-Phone layout is a little clunky, but not a priority: core play is tested on desktop.
+**Bee batch 2 (meet the bee at first pollinate, bees on screen, tap-a-bee pop-over) is being built by Devin (D289).** Phone layout clunky, not a priority.
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.
