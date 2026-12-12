@@ -5,15 +5,12 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, against git; main at ce45c63):** B's slice batches 1-4 and the stage words (D267, bf16da1) are built. Nothing from the mechanics round (D268) is built yet.
-
-**Order (D268, KC's answers; PM call on batch order, KC can override; small batches, 1-2 items each, Devin):**
-1. **Dew jar + gather from bloomed friends (1A)**, the currency engine's first slice: one jar, a cap, no decay. Medium-big.
-2. **Pest card shows both outcomes + first-time-safe guest note (3A + 3C).** Small-medium; independent of the jars, can run in parallel if files don't overlap.
-3. **Simon sizes the once-per-stage speed bite** (a number question, before it's built); then **the can** (the bite). Big.
-4. **Sun/shade lean as their gift (2A): nectar jar + its sink.** Big; nectar's sink needs Desire first. Then **the lens** (big; the ladybug's read).
-5. **Bee spec (D270, big, small batches):** after nectar and the lens: bees with a strength and a weakness per task (bright/dim icons), pollinate first, then forage, gather, watch, nurse. 1C foraging comes with it.
-6. **Small leftovers (Devin, D267):** "ready to name" and "Next sprout" still say "sprout".
+**Checked 2026-12-11 (PM, against git; main at 34c5ccd):** built: dew jar + gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd) with the bite at 25% / 10 dew as placeholder P-bite (48cf447). Order (D268, D271; small batches, 1-2 items each, Devin):
+1. **Nectar jar + the nectar table (D271 C)**, big: sun friends give nectar; spend it hosting a guest (one dish, one friend). Ship about 3 guests first; never paid rerolls. Desire's proposal: [nectar-sink](proposals/2026-12-11-nectar-sink.md).
+2. **The lens** (big; the ladybug's read; dew).
+3. **Bee spec (D270, big, small batches):** after nectar and the lens: strength/weakness icons per task, pollinate first, then forage, gather, watch, nurse. 1C foraging comes with it; the bee's treat (D271 B) joins then.
+4. Later: neighbors-only gifts (D271 D), late game.
+5. **Small leftovers (Devin, D267):** "ready to name" and "Next sprout" still say "sprout".
 Then KC plays (dev speed-up). Held: D240, batch C, #102, #103, #106. Tools (#111) are now the lens and can. Loose end: batch 2-4 UI never run in a browser.
 - **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
   (watchers), other pest kinds, a second helper.

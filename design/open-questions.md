@@ -2574,6 +2574,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   strength and one weakness). **Pod outcome and colour may be touchable in theory but NOT in the slice;** only with a good
   reason, and never as a "nudge a colour" min-max (D259, D265). Sizes (PM, KC can override): **big** = the bee spec
   (per-bee tasks, icons, several bees); build in small batches, one task per batch. Order in [backlog.md](backlog.md).
+- **D271: nectar's sink is the nectar table (KC decision, 2026-12-11).** **C now:** the nectar table (one dish, one friend, a guest visits) is where nectar is spent. **B (the bee's treat; the foraging bee as a guest) folded in when bees get tasks. D (neighbors-only gifts) eventual late game.** The lens stays on dew (separate). Desire's risks stand: ship about 3 guests first to feel it before more; never paid rerolls. Rejected: A (cheapest in rules, but leaves nectar waiting on the lens). [proposal](proposals/2026-12-11-nectar-sink.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the

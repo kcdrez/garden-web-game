@@ -4,18 +4,11 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-11, PM, main at ce45c63)
+## Pick up here (2026-12-11, PM, main at 34c5ccd)
 
-**Where things stand:** B's slice is fully built (batches 1-4: 1dcce27, 3c30339, 8d76c91, 77a93e8) plus stage words (D267,
-bf16da1). **KC answered the mechanics brief (D268):** an honest once-per-stage speed bite (Simon sizes it), two jars (dew from
-shade friends, nectar from sun friends), gather dew from friends (1A, maybe the foraging bee 1C later), the lean as their gift
-(2A, flavour 2C, 2B eventual), pests 3A + 3C. G5 amended: a new mechanic may be big, and players need something to DO.
+**Where things stand:** B's slice and stage words (D267) are built. The mechanics round (D268) is built through the can: dew jar and gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd), bite 25% / 10 dew as placeholder P-bite (48cf447). **KC decided nectar's sink (D271): the nectar table now (C), the bee's treat (B) when bees get tasks, neighbors-only gifts (D) late game;** the lens stays on dew.
 
-**What's first next:** Devin builds the [backlog Now](backlog.md) order: 1 dew jar and gather (1A); 2 pest card with both
-outcomes and first-time-safe note (3A+3C); 3 Simon sizes the bite, then the can; 4 nectar (2A) and the lens. **Big items:**
-the two jars, the lens and can, the speed bite. Small batches, 1-2 items each. Desire is exploring bees as friends
-([#118](open-questions.md), D269: B with dialogue for the slice, C long-term, they/them; spec model D270: strength/weakness icons now, learned knacks as the goal; built after nectar and the lens, big, small batches; it shapes 1C and the bee flights). Timings stay placeholder (D266).
-Leftovers: "ready to name" and "Next sprout" still say "sprout". Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next:** Devin builds the [backlog Now](backlog.md): 1 nectar jar + the nectar table (big; ship about 3 guests first; never paid rerolls); 2 the lens (big); 3 the bee spec (D270, big, small batches); 4 small leftovers ("ready to name", "Next sprout" still say "sprout"). Timings stay placeholder (D266). Desire's bee work is [#118](open-questions.md) (D269, D270). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.
