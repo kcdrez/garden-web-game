@@ -6,6 +6,7 @@ import { DEV_ROWS } from '../../mode';
 import { loadDevOpen, saveDevOpen } from '../../storage';
 import { JumpRow } from './JumpRow';
 import { LearnRow } from './LearnRow';
+import { MeadowRow, type MeadowDev } from './MeadowRow';
 import type { Preset } from './presets';
 import { paceLabel } from './paceDesign';
 import { ResetDialog } from './ResetDialog';
@@ -26,6 +27,7 @@ type DevProps = {
   onLearn(chapter: ChapterId): void;
   onReset(): void;
   onJump(preset: Preset): void;
+  meadow: MeadowDev;
   /** The game clock moved (speed or skip): redraw now. */
   onClock(): void;
 };
@@ -34,7 +36,7 @@ type DevProps = {
  * The dev widget (bottom corner): clock speed and skips, B+ test pace, give, learn a level, jump to a preset,
  * reset (the rows this build shows, DEV_ROWS). A tap outside or Escape closes it (D116).
  */
-export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJump, onClock }: DevProps) {
+export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJump, meadow, onClock }: DevProps) {
   const [open, setOpen] = useState(loadDevOpen);
   const [speed, setSpeedUi] = useState(getSpeed);
   const panel = useRef<HTMLDivElement>(null);
@@ -67,6 +69,7 @@ export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJ
           {DEV_ROWS.pace && PACE_TIMERS.map(([timer, label]) => <PaceRow key={timer} timer={timer} label={label} pace={pace} onPace={onPace} />)}
           {DEV_ROWS.give && <GiveRow onGive={onGive} />}
           {DEV_ROWS.learn && <LearnRow research={research} onLearn={onLearn} />}
+          {DEV_ROWS.meadow && <MeadowRow meadow={meadow} />}
           {DEV_ROWS.jump && <JumpRow onJump={jump} />}
         </>
       )}

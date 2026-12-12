@@ -1,11 +1,12 @@
 // Dev actions: ones that replace the whole garden (Reset, Jump to; the dev panel's dialog asked first),
 // and Learn (D117), which keeps it.
 
-import type { BPlusPace, ChapterId } from '../../game/content';
+import type { BPlusPace, ChapterId, JarId, Lean } from '../../game/content';
 import type { GameState } from '../../game/state';
 import type { UiState } from '../uiState';
 import type { Say } from '../useToast';
 import { devLearn } from './devLearn';
+import { addJar, nextStage, setLeans } from './devMeadow';
 import { buildPreset, type Preset } from './presets';
 
 type DevContext = {
@@ -41,5 +42,10 @@ export function devActions({ pace, reset, replace, edit, patchUi, say, forgetSpl
       freshUi(`Jumped to ${preset.label}`);
     },
     learn: (chapter: ChapterId) => edit((g, now) => devLearn(g, chapter, now)),
+    meadow: {
+      onJar: (jar: JarId, n: number) => edit((g) => addJar(g, jar, n)),
+      onNextStage: () => edit((g, now) => nextStage(g, now)),
+      onLean: (lean: Lean) => edit((g) => setLeans(g, lean)),
+    },
   };
 }

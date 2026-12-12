@@ -39,7 +39,7 @@ export const DEV_TOOLS = !['play', 'meadow', 'meadow-bloom'].includes(MODE);
  * off, gifts are hidden and pairings follow the ladder), Give (Coins, Honey, Notes), Learn (research) and Jump to (its
  * presets are Garden saves). Speed, Skip and Reset always show.
  */
-export const DEV_ROWS = { pace: !MEADOW, give: !MEADOW, learn: !MEADOW, jump: !MEADOW } as const;
+export const DEV_ROWS = { pace: !MEADOW, give: !MEADOW, learn: !MEADOW, jump: !MEADOW, meadow: MEADOW } as const;
 
 /** The tab title, so KC can tell the builds apart. */
 export const TAB_TITLE: string | null =

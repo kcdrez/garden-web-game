@@ -105,7 +105,7 @@ export function App() {
       {!DEV_TOOLS && <p className="play-timer" aria-hidden="true">Playing for {playedFor(s, now)}</p>}
       {DEV_TOOLS && (
         <DevPanel pace={pace} research={s.research} onPace={changePace} onGive={give} onLearn={dev.learn} onReset={dev.startOver}
-          onJump={dev.jumpTo} onClock={tick} />
+          onJump={dev.jumpTo} meadow={dev.meadow} onClock={tick} />
       )}
       <Toast toast={toast} onDismiss={dismiss} />
       <Callout shown={nudge.shown} onClose={nudge.hide} onHold={nudge.hold} />
