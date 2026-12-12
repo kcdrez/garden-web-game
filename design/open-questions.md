@@ -2606,6 +2606,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
 
 ## Placeholders (slice 1, 2026-12-08)
 Numbers and art Claude filled in so the skeleton runs. All live in `src/game/content.ts`.
+- **P-bite (2026-12-11, KC: placeholder, not a decision):** the can's once-per-stage bite cuts 25% of a stage's wait for 10 dew [PLACEHOLDER: Simon's sizing, [design/sim/2026-12-11-dew-bite.md](sim/2026-12-11-dew-bite.md); safe range 20-33% and 6-15 dew; judge feel on stages of 4+ min, not the dev timings; revisit after KC plays].
 - **P1:** art is emoji and plain shapes [PLACEHOLDER: art style is open, #7].
 - **P2:** starting resources, well rate and capacity [PLACEHOLDER: pacing is open, #5].
 - **P3:** the 3 plants, their seed prices, water costs, grow times and sell prices
