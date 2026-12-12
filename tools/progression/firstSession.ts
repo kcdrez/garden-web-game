@@ -2,13 +2,14 @@
 // A MODEL of the design, not the built game: nothing from src/ (those rules are about to change).
 // Source of every number: design/proposals/2026-12-11-first-session-and-care.md (§3 skeleton; options A, B, C).
 // Assumptions are marked [ASSUMPTION Sx] and listed in the report.
-// Run: npx tsx tools/progression/firstSession.ts            (all tables, ~2 s)
+// Run: npx tsx tools/progression/firstSession.ts            (all tables, ~25 s; T3 tending + day 1 last; RUNS_DAY=10)
 //      TRACE=B:typical npx tsx tools/progression/firstSession.ts   (one run's event log; variant:profile)
-// Report: design/sim/2026-12-11-first-session.md
+// Reports: design/sim/2026-12-11-first-session.md, design/sim/2026-12-11-pest-tending.md (T3 + helper)
 // Deterministic: every draw comes from a seeded rng (seed = run index).
 
-const T = (sec: number) => Math.round(sec * 10); // 1 tick = 0.1 s
-const sec = (ticks: number) => ticks / 10;
+let TPS = 10; // ticks per second: 0.1 s for the first session; 1 s for day-long runs
+const T = (sec: number) => Math.round(sec * TPS);
+const sec = (ticks: number) => ticks / TPS;
 
 // ------------------------------------------------------------------ the design's numbers (proposal §3)
 /** Seed → sprout, sprout → leaves, leaves → bud, bud → bloom, by friend number (2, 3, 4). Friend 1 is special. */
@@ -19,6 +20,13 @@ const LADDER: Record<number, [number, number, number, number]> = {
 };
 /** [ASSUMPTION S1] friend 5+: "the core's ladder (D240)" has no stage split yet; friend 4's ladder ×1.5. Only touches 5–10 min. */
 const LADDER_5: [number, number, number, number] = [30, 68, 90, 135];
+/** [ASSUMPTION S9] day-1 runs only: friend n ≥ 5 grows up in friend 4's 3:35 × 1.6^(n−4), capped at 3 h, split in friend 4's
+ *  proportions; flights after 3 min climb the slow core's rungs (5, 10, 15, 30 min, 1, 2, 4 h). One bee all day. */
+const dayLadder = (n: number): [number, number, number, number] => {
+  const total = Math.min(3 * 3600, 215 * 1.6 ** (n - 4));
+  return [20, 45, 60, 90].map((x) => (x / 215) * total) as [number, number, number, number];
+};
+const DAY_FLIGHTS = [10, 150, 180, 300, 600, 900, 1800, 3600, 7200, 14400];
 const FIRST_SPROUT = 3; // friend 1: the elder's seed opens at once, sprouts in 3 s
 const FIRST_BLOOM_AFTER_NAME = 6; // Desire; KC's was 4 s after the sprout
 /** Flights of the one bee: 10 s, 2:30, 3 min, then [ASSUMPTION S2] the slow core's next rungs (5, 10 min). */
@@ -55,8 +63,14 @@ interface Variant {
    *  many are on at once, read as speed (10% slower = grows at 90%) or time (+10%); when the player taps; and Desire's
    *  guard: pests land only while the game is open (one due while away doesn't land). */
   pests: number; slow: number[]; slowAs: 'speed' | 'time'; tend: 'now' | 'late' | 'never'; openOnly: boolean;
+  /** Desire's "Tending that isn't a chore" (T3 with T1's helper): pests by stage on friend 2+ (every stage, or every
+   *  second stage the garden reaches), early in it, any time (open or closed), cap 3 per friend; tapping sends a helper,
+   *  busy max(tendBase, tendFrac × the stage) per pest; untended at the bloom → a mark; all pests leave at the bloom.
+   *  helpers: 1, or a 2nd at the first spots (the 4th pairing's seed, FIRST_FRIEND.spotsAtPairing). */
+  t3: false | { every: number; tendBase: number; tendFrac: number; secondHelperAtSpots: boolean; tendAll: boolean; leavesWithStage?: boolean; markIfSeen?: boolean; tendFirst?: boolean };
+  dayLadder: boolean; // [ASSUMPTION S9] friends 5+ and flights lengthen toward hours (day-1 runs)
 }
-const base: Variant = { id: 'A', pest: false, pestPauses: false, wish: false, butterfly: false, watchers: 'none', firstBloom: 'name6', flights: FLIGHTS, scale: 1, talkMid: false, ladder: {}, wishAfter: WISH_AFTER, pests: 1, slow: [], slowAs: 'speed', tend: 'now', openOnly: false };
+const base: Variant = { id: 'A', pest: false, pestPauses: false, wish: false, butterfly: false, watchers: 'none', firstBloom: 'name6', flights: FLIGHTS, scale: 1, talkMid: false, ladder: {}, wishAfter: WISH_AFTER, pests: 1, slow: [], slowAs: 'speed', tend: 'now', openOnly: false, t3: false, dayLadder: false };
 const V = (id: string, o: Partial<Variant>): Variant => ({ ...base, ...o, id });
 const MAIN: Variant[] = [
   V('A', {}),
@@ -72,6 +86,7 @@ interface Profile {
   id: string;
   react: [number, number]; name: [number, number]; choice: [number, number]; see: [number, number]; // seconds
   away?: { idleBefore: [number, number]; gone: [number, number]; stayAtLeast: number };
+  schedule?: [number, number][]; // check-ins [start s, length s]; present only inside them
 }
 const PROFILES: Profile[] = [
   { id: 'eager', react: [0.3, 0.8], name: [3, 5], choice: [1, 2], see: [1.5, 2.5] },
@@ -97,7 +112,7 @@ interface Friend {
   named: boolean; nameAt: number; shaped: boolean;
   pestAt: number; pestOn: boolean; pestTapped: boolean; pestsOn: number; pestsSeen: number; pestDue: number[]; prog: number; wishAt: number; wished: boolean;
   watcher: string | null; watching: Friend | null; wantsVisit: boolean;
-  at: Partial<Record<Stage, number>>; budDue: number; stall: number; talkAt: number;
+  at: Partial<Record<Stage, number>>; budDue: number; stall: number; talkAt: number; marks: number;
 }
 type Kind = 'name' | 'shape' | 'pest' | 'wish' | 'visit' | 'watcher' | 'see';
 interface Task { pest?: { on: boolean }; kind: Kind; what: string; at: number; friend?: Friend; expires?: number; valid?: () => boolean; extra?: number }
@@ -108,6 +123,8 @@ export interface RunResult {
   felt: Record<string, number>; plumLongest: number; beeWaits: number;
   maxSeeds: number; maxSeeds5: number; backQueue: number; maxQueue: number; window: { tasks: number; busy: number; maxQueue: number }; burst10: number;
   missed: Record<string, number>; stall: number; log: string[]; bloomAt: number[]; nameAt: number[]; growUp: number[]; pestsSeen: number;
+  t3: { landed: number; tended: number; marks: number; marked10: number; markedEnd: number; grownEnd: number; marks10: [number, number];
+        returns: { waiting: number; clear: number }[]; markedLater: number; grownLater: number; waitToTend: number[]; maxWaiting: number; helperBusy: number; landGapsHere: number[]; tapsHere: number; presentSec: number };
 }
 
 function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
@@ -122,13 +139,38 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
   const gifts = new Set<string>(); // given
   let visits = 0, butterflyAt = -1, bundlesShown = false;
   const missed: Record<string, number> = {};
-  const ladder = (n: number) => (v.ladder[n] ?? LADDER[n] ?? LADDER_5).map((x) => T(x * v.scale));
+  interface Pest { on: boolean; tending: boolean; friend: Friend; at: number; seen: boolean }
+  const pests: Pest[] = [];
+  const helpers: { busyUntil: number; pest: Pest | null }[] = [{ busyUntil: -1, pest: null }];
+  let stageCount = 0, landed = 0, tended = 0, marks10: [number, number] = [0, 0], tapsHere = 0, helperBusy = 0, maxWaiting = 0, presentTicks = 0;
+  const waitToTend: number[] = [], landHere: number[] = [], returns: { waiting: number; clear: number; at: number }[] = [];
+  const backAt = (t: number) => { if (v.t3) returns.push({ waiting: untended().length, clear: pests.every((x) => !x.on) ? 0 : -1, at: t }); };
+  const untended = () => pests.filter((x) => x.on && !x.tending);
+  const freeHelper = (t: number) => helpers.find((h) => !h.pest);
+  const markShare = (): [number, number] => { const g = grown().filter((f) => f.n >= 2); return [g.filter((f) => f.marks > 0).length, g.length]; };
+  /** T3: a stage may bring one pest, early in it (min(10 s, a quarter of the stage)) [ASSUMPTION S10]. */
+  const t3Stage = (t: number, f: Friend, len: number) => {
+    if (!v.t3 || f.n < 2) return;
+    stageCount++;
+    if (stageCount % v.t3.every !== 0) return;
+    f.pestDue.push(t + Math.min(T(10), Math.round(len / 4)));
+  };
+  /** At the bloom (Desire), or at the end of the pest's stage (proposal): untended → a mark; being tended → counts as tended. */
+  function pestsLeave(f: Friend) {
+    for (const x of pests) if (x.friend === f && x.on) {
+      if (!x.tending && (!(v.t3 && v.t3.markIfSeen) || x.seen)) f.marks++;
+      x.on = false;
+      for (const h of helpers) if (h.pest === x) { h.pest = null; tended++; }
+    }
+    f.pestsOn = 0;
+  }
+  const ladder = (n: number) => (v.ladder[n] ?? LADDER[n] ?? (v.dayLadder ? dayLadder(n) : LADDER_5)).map((x) => T(x * v.scale));
 
   const newFriend = (t: number, parent: string | null): Friend => {
     const f: Friend = {
       n: friends.length + 1, name: NAMES[friends.length] ?? `F${friends.length + 1}`, parent, stage: 'seed', stageAt: t,
       named: false, nameAt: -1, shaped: false, pestAt: -1, pestOn: false, pestTapped: false, pestsOn: 0, pestsSeen: 0, pestDue: [], prog: 0, wishAt: -1, wished: false,
-      watcher: null, watching: null, wantsVisit: false, at: { seed: t }, budDue: -1, stall: 0, talkAt: -1,
+      watcher: null, watching: null, wantsVisit: false, at: { seed: t }, budDue: -1, stall: 0, talkAt: -1, marks: 0,
     };
     friends.push(f);
     if (f.n > 1) {
@@ -141,7 +183,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
   /** A stage moment; with a watcher (C) and talk at the stage change, their two lines add TALK s to it. */
   const moment = (k: Task) => { if (k.friend?.watcher && !v.talkMid) k.extra = T(TALK); tasks.push(k); };
   const talkMid = (t: number, f: Friend, len: number) => { if (v.talkMid && v.watchers !== 'none') f.talkAt = t + Math.round(len / 2); };
-  const enter = (t: number, f: Friend, s: Stage) => { f.prog = 0; f.stage = s; f.stageAt = t; f.at[s] = t; say(t, `${f.name} → ${s}`); };
+  const enter = (t: number, f: Friend, s: Stage) => { if (v.t3 && v.t3.leavesWithStage) pestsLeave(f); f.prog = 0; f.stage = s; f.stageAt = t; f.at[s] = t; say(t, `${f.name} → ${s}`); };
 
   const grown = () => friends.filter((f) => f.stage === 'bloom');
   const free = (f: Friend) => !f.watching && bee.visitor !== f;
@@ -159,7 +201,16 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
     switch (k.kind) {
       case 'name': f!.named = true; f!.nameAt = t; say(t, `named ${f!.name}`); break;
       case 'shape': f!.shaped = true; break;
-      case 'pest': if (k.pest?.on) { k.pest.on = false; f!.pestsOn--; } f!.pestTapped = true; say(t, `ladybug stays on ${f!.name}`); break;
+      case 'pest': if (v.t3) {
+        const h = freeHelper(t), x = untended()[0];
+        if (!h || !x) break;
+        const st = x.friend.stage, L = ladder(x.friend.n);
+        const len = st === 'sprout' ? L[1] : st === 'leaves' ? L[2] : L[3];
+        h.pest = x; x.tending = true; h.busyUntil = t + Math.max(T(v.t3.tendBase), Math.round(len * v.t3.tendFrac));
+        waitToTend.push(sec(t - x.at)); if (present) tapsHere++;
+        say(t, `helper goes to ${x.friend.name} until ${fmt(h.busyUntil)}`);
+        break;
+      } else if (k.pest?.on) { k.pest.on = false; f!.pestsOn--; } f!.pestTapped = true; say(t, `ladybug stays on ${f!.name}`); break;
       case 'wish': f!.wished = true; break;
       case 'watcher': {
         let w: string | null = null;
@@ -206,7 +257,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
     switch (k.kind) {
       case 'name': return !f!.named;
       case 'shape': return !f!.shaped && f!.stage !== 'bloom';
-      case 'pest': return !!k.pest?.on && (v.pestPauses || f!.stage !== 'bloom');
+      case 'pest': return v.t3 ? !!freeHelper(t) && untended().length > 0 : !!k.pest?.on && (v.pestPauses || f!.stage !== 'bloom');
       case 'wish': return !f!.wished && f!.stage !== 'bloom';
       case 'visit': return beeFree(t) && !!eligibleVisitor();
       default: return k.valid ? k.valid() : true;
@@ -225,7 +276,11 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
       const L = ladder(f.n);
       const sl = v.slow[Math.min(f.pestsOn, v.slow.length - 1)] ?? 0;
       f.prog += v.slowAs === 'speed' ? 1 - sl : 1 / (1 + sl);
-      if (f.pestDue.includes(t) && f.pestsOn < 3 && !(v.openOnly && !present)) {
+      if (v.t3 && f.pestDue.includes(t) && f.pestsOn < 3) {
+        pests.push({ on: true, tending: false, friend: f, at: t, seen: present }); f.pestsOn++; f.pestsSeen++; landed++;
+        if (present) { landHere.push(t); tasks.push({ kind: 'see', what: `a pest on ${f.name}`, at: t, friend: f, expires: t + T(LINE_STAYS) }); }
+        say(t, `pest lands on ${f.name}`);
+      } else if (!v.t3 && f.pestDue.includes(t) && f.pestsOn < 3 && !(v.openOnly && !present)) {
         const pest = { on: true }; f.pestsOn++; f.pestsSeen++;
         if (v.tend !== 'never') tasks.push({ kind: 'pest', what: `aphid on ${f.name}`, at: t, friend: f, pest });
         if (v.tend === 'late') { const k = tasks.pop()!; lateTasks.push({ ...k, at: t + T(LATE) }); }
@@ -236,6 +291,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
         enter(t, f, 'sprout');
         moment({ kind: 'name', what: `name ${f.name}`, at: t, friend: f });
         if (v.pest && v.pests >= 3 && f.n >= 2) f.pestDue.push(t + T(PEST2_AFTER));
+        if (f.n >= 2) t3Stage(t, f, L[1]);
       } else if (f.stage === 'sprout') {
         if (f.n === 1) {
           const due = v.firstBloom === 'name6' ? f.nameAt + T(FIRST_BLOOM_AFTER_NAME) : Math.max(f.at.sprout! + T(4), f.nameAt);
@@ -245,6 +301,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
           moment({ kind: 'shape', what: `${f.name}: sun or shade?`, at: t, friend: f });
           talkMid(t, f, L[2]);
           if (v.pest) f.pestDue.push(t + T(PEST_AFTER));
+          t3Stage(t, f, L[2]);
           f.budDue = t + L[2];
         }
       } else if (f.stage === 'leaves') {
@@ -256,6 +313,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
           talkMid(t, f, L[3]);
           if (v.wish) f.wishAt = t + T(v.wishAfter);
           if (v.pest && v.pests >= 2) f.pestDue.push(t + T(PEST2_AFTER));
+          t3Stage(t, f, L[3]);
         }
       } else if (f.stage === 'bud') {
         if (t === f.wishAt) tasks.push({ kind: 'wish', what: `${f.name}'s wish`, at: t, friend: f });
@@ -266,6 +324,22 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
       tasks.push({ kind: 'see', what: 'butterfly between two grown friends', at: t, expires: t + T(BUTTERFLY_STAYS) });
       butterflyAt += T(BUTTERFLY_EVERY);
     }
+    if (v.t3) {
+      for (const h of helpers) {
+        if (h.pest) helperBusy++;
+        if (h.pest && t >= h.busyUntil) {
+          if (h.pest.on) { h.pest.on = false; h.pest.friend.pestsOn--; tended++; say(t, `helper done: ${h.pest.friend.name}`); }
+          h.pest = null;
+        }
+      }
+      if (v.t3.secondHelperAtSpots && helpers.length === 1 && bee.flights >= 4 && friends.length >= 5) helpers.push({ busyUntil: -1, pest: null });
+      maxWaiting = Math.max(maxWaiting, untended().length);
+      if (v.t3.tendAll && freeHelper(t) && untended().length && !tasks.some((k) => k.kind === 'pest') && current?.kind !== 'pest') {
+        tasks.push({ kind: 'pest', what: 'who does the helper tend first?', at: t });
+      }
+      const r = returns[returns.length - 1];
+      if (r && r.clear < 0 && pests.every((x) => !x.on)) r.clear = t - r.at;
+    }
     if (beeFree(t) && !tasks.some((k) => k.kind === 'visit') && current?.kind !== 'visit' && eligibleVisitor()) {
       tasks.push({ kind: 'visit', what: 'who visits whom?', at: t });
     }
@@ -275,20 +349,28 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
     if (present && current === null && tasks.length === 0) { /* idle, counted below */ }
     if (justBack) { backQueue = Math.max(backQueue, tasks.filter((k) => k.kind !== 'visit').length); justBack = false; }
     for (const k of tasks) if (k.at === t) arrivals.push(t);
-    if (t % 600 === 0 || [T(60), T(180), T(300)].includes(t)) {
-      counts.named[t] = friends.filter((f) => f.named).length;
-      counts.bloomed[t] = grown().length;
+    if (t % T(60) === 0) {
+      counts.named[sec(t)] = friends.filter((f) => f.named).length;
+      counts.bloomed[sec(t)] = grown().length;
+      if (sec(t) === 600) marks10 = markShare();
     }
 
     // ---- player
-    if (!present && t >= returnAt) { present = true; justBack = true; lastReturn = t; leaveAfter = draw(p.away!.idleBefore); say(t, 'back'); }
+    if (p.schedule) {
+      const inS = p.schedule.some(([a, l]) => t >= T(a) && t < T(a + l));
+      if (inS && !present) { present = true; justBack = true; lastReturn = t; backAt(t); }
+      if (!inS && present) { if (current) { apply(t, current); current = null; } closeStretch(t); present = false; }
+    }
+    if (present) { presentTicks++; if (v.t3) for (const x of pests) if (x.on) x.seen = true; }
+    if (!p.schedule && !present && t >= returnAt) { present = true; justBack = true; backAt(t); lastReturn = t; leaveAfter = draw(p.away!.idleBefore); say(t, 'back'); }
     if (present && current && t >= busyUntil) { apply(t, current); current = null; }
     if (present && !current) {
       // drop what has passed
       for (let i = tasks.length - 1; i >= 0; i--) {
         if (!isValid(tasks[i], t)) { miss(tasks[i]); tasks.splice(i, 1); }
       }
-      const k = tasks.shift();
+      const pi = v.t3 && v.t3.tendFirst ? tasks.findIndex((x) => x.kind === 'pest') : -1;
+      const k = pi > 0 ? tasks.splice(pi, 1)[0] : tasks.shift();
       if (k) {
         closeStretch(t);
         const eff = k.kind === 'name' ? p.name : k.kind === 'see' ? p.see : p.choice;
@@ -299,12 +381,12 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
         if (idleStart < 0) idleStart = t;
         idleRun++;
         if (t <= end) idle[t] = 1;
-        if (p.away && idleRun >= leaveAfter && t - lastReturn >= T(p.away.stayAtLeast) && t < end - T(30)) {
+        if (p.away && !p.schedule && idleRun >= leaveAfter && t - lastReturn >= T(p.away.stayAtLeast) && t < end - T(30)) {
           closeStretch(t);
           present = false; returnAt = t + draw(p.away.gone); say(t, `steps away until ${fmt(returnAt)}`);
         }
       }
-    } else if (!present) {
+    } else if (!present && !p.schedule) {
       // tasks that pass while away are missed
       for (let i = tasks.length - 1; i >= 0; i--) if (!isValid(tasks[i], t)) { miss(tasks[i]); tasks.splice(i, 1); }
     }
@@ -316,6 +398,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
   function bloom(t: number, f: Friend) {
     enter(t, f, 'bloom');
     f.wantsVisit = true;
+    pestsLeave(f);
     moment({ kind: 'see', what: `${f.name} blooms, walks into the Meadow`, at: t, friend: f, expires: t + T(60) });
     for (const g of friends) if (g.watching === f) g.watching = null;
     if (f.parent && f.parent !== PICKED && ELDERS.includes(f.parent) && !gifts.has(f.parent)) {
@@ -356,6 +439,13 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
     burst10: burst, missed, bloomAt: friends.filter((f) => f.at.bloom !== undefined).map((f) => sec(f.at.bloom!)).sort((a, b) => a - b),
     growUp: friends.map((f) => (f.at.bloom !== undefined && f.at.sprout !== undefined ? sec(f.at.bloom - f.at.sprout) : NaN)),
     pestsSeen: friends.reduce((n, f) => n + f.pestsSeen, 0),
+    t3: {
+      landed, tended, marks: friends.reduce((n, f) => n + f.marks, 0), marked10: marks10[0], marks10,
+      markedEnd: markShare()[0], grownEnd: markShare()[1],
+      markedLater: markShare()[0] - marks10[0], grownLater: markShare()[1] - marks10[1],
+      returns: returns.map((r) => ({ waiting: r.waiting, clear: r.clear < 0 ? NaN : sec(r.clear) })),
+      waitToTend, maxWaiting, helperBusy: sec(helperBusy), landGapsHere: landHere.slice(1).map((x, i) => sec(x - landHere[i])), tapsHere, presentSec: sec(presentTicks),
+    },
     nameAt: friends.filter((f) => f.named).map((f) => sec(f.nameAt)).sort((a, b) => a - b), stall: sec(friends.reduce((n, f) => n + f.stall, 0)), log,
   };
 }
@@ -372,7 +462,7 @@ const TYPICAL = PROFILES[1];
 /** Typical player: bloomed / named at 5:00, longest bare 0–5 (worst run), and the 2nd sprout's felt wait. */
 const brief = (v: Variant, p = TYPICAL) => {
   const rs = many(v, p);
-  return `${r1(med(rs.map((r) => r.bloomed[3000])))} / ${r1(med(rs.map((r) => r.named[3000])))}, bare ${r1(med(rs.map((r) => r.idleLongest)))} s (${r1(max(rs.map((r) => r.idleLongest)))}), sprout 2 felt ${r1(med(rs.map((r) => r.felt.sprout2)))} s`;
+  return `${r1(med(rs.map((r) => r.bloomed[300])))} / ${r1(med(rs.map((r) => r.named[300])))}, bare ${r1(med(rs.map((r) => r.idleLongest)))} s (${r1(max(rs.map((r) => r.idleLongest)))}), sprout 2 felt ${r1(med(rs.map((r) => r.felt.sprout2)))} s`;
 };
 
 const PROPOSALS: Variant[] = [
@@ -406,7 +496,7 @@ console.log('| Option | Profile | Bloomed 1/3/5/10 min | Named 1/3/5/10 | Longes
 console.log('|---|---|---|---|---|---|---|---|---|---|---|');
 for (const v of MAIN) for (const p of PROFILES) {
   const rs = many(v, p);
-  const at = (k: 'named' | 'bloomed') => [600, 1800, 3000, 6000].map((t) => r1(med(rs.map((r) => r[k][t])))).join(' / ');
+  const at = (k: 'named' | 'bloomed') => [60, 180, 300, 600].map((t) => r1(med(rs.map((r) => r[k][t])))).join(' / ');
   const missKeys = [...new Set(rs.flatMap((r) => Object.keys(r.missed)))];
   const miss = missKeys.map((k) => `${k} ${med(rs.map((r) => r.missed[k] ?? 0))}`).filter((s) => !s.endsWith(' 0')).join(', ') || '0';
   console.log(`| ${v.id} | ${p.id} | ${at('bloomed')} | ${at('named')} | ${r1(med(rs.map((r) => r.idleLongest)))} s (${r1(max(rs.map((r) => r.idleLongest)))}) | ${r1(med(rs.map((r) => r.idleTotal)))} s | ${max(rs.map((r) => r.maxSeeds5))} / ${max(rs.map((r) => r.maxSeeds))} | ${max(rs.map((r) => r.maxQueue))} | ${p.away ? r1(med(rs.map((r) => r.backQueue))) : '–'} | ${r1(med(rs.map((r) => r.stall)))} s | ${miss} |`);
@@ -447,7 +537,7 @@ console.log('\n## Check 5: C, elder watchers vs friend watchers (bloomed / named
 for (const o of [MAIN[4], MAIN[5]]) for (const p of PROFILES) {
   const rs = many(o, p);
   const c = (k: 'named' | 'bloomed', t: number) => r1(med(rs.map((r) => r[k][t])));
-  console.log(`- ${o.id}, ${p.id}: 5 min ${c('bloomed', 3000)} / ${c('named', 3000)} · 10 min ${c('bloomed', 6000)} / ${c('named', 6000)} · bare ${r1(med(rs.map((r) => r.idleLongest)))} s`);
+  console.log(`- ${o.id}, ${p.id}: 5 min ${c('bloomed', 300)} / ${c('named', 300)} · 10 min ${c('bloomed', 600)} / ${c('named', 600)} · bare ${r1(med(rs.map((r) => r.idleLongest)))} s`);
 }
 
 console.log('\n## Sensitivity: stage ladder ×0.8 / ×1 / ×1.2 (typical)');
@@ -477,7 +567,7 @@ const pestRow = (label: string, who: string, v: Variant, p: Profile) => {
   const { rs, g } = growOf(v, p);
   const mm = (x: number) => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}`;
   const pct = g.map((x, i) => `${x >= baseG[i] ? '+' : ''}${Math.round((100 * (x - baseG[i])) / baseG[i])}%`).join(' / ');
-  console.log(`| ${label} | ${who} | ${g.map(mm).join(' / ')} | ${pct} | ${r1(med(rs.map((r) => r.bloomed[3000])))} / ${r1(med(rs.map((r) => r.bloomed[6000])))} | ${fmt(T(med(rs.map((r) => r.bloomAt[2] ?? 600))))} | ${r1(med(rs.map((r) => r.idleLongest)))} s (${r1(max(rs.map((r) => r.idleLongest)))}) | ${r1(med(rs.map((r) => r.pestsSeen)))} |`);
+  console.log(`| ${label} | ${who} | ${g.map(mm).join(' / ')} | ${pct} | ${r1(med(rs.map((r) => r.bloomed[300])))} / ${r1(med(rs.map((r) => r.bloomed[600])))} | ${fmt(T(med(rs.map((r) => r.bloomAt[2] ?? 600))))} | ${r1(med(rs.map((r) => r.idleLongest)))} s (${r1(max(rs.map((r) => r.idleLongest)))}) | ${r1(med(rs.map((r) => r.pestsSeen)))} |`);
 };
 pestRow('slice', 'typical, tends at once', SLICE, TYPICAL);
 pestRow('slice', 'typical, tends 30 s late', V('', { ...SLICE, tend: 'late' }), TYPICAL);
@@ -495,3 +585,74 @@ pestRow('3 pests, read as time +%', 'typical, never tends', V('', { ...SLICE, pe
 pestRow('3 pests, 15/33/54%', 'typical, never tends', V('', { ...SLICE, pests: 3, tend: 'never', slow: [0, 0.15, 0.33, 0.54] }), TYPICAL);
 pestRow('±20%: 8/18/29%', 'typical, never tends', V('', { ...SLICE, tend: 'never', slow: DESIRE_SLOW.map((x) => x * 0.8) }), TYPICAL);
 pestRow('±20%: 12/26/43%', 'typical, never tends', V('', { ...SLICE, tend: 'never', slow: DESIRE_SLOW.map((x) => x * 1.2) }), TYPICAL);
+
+// ------------------------------------------------------------------ tending that isn't a chore (Desire's T3 + T1's helper)
+type T3Rules = Exclude<Variant['t3'], false>;
+const T3: T3Rules = { every: 1, tendBase: 15, tendFrac: 0.1, secondHelperAtSpots: false, tendAll: true };
+const T3V = (id: string, o: Partial<T3Rules> = {}, extra: Partial<Variant> = {}) =>
+  V(id, { slow: DESIRE_SLOW, ...extra, t3: { ...T3, ...o } });
+const NOPEST = V('no pests', {});
+const pctVs = (g: number[], b: number[]) => g.map((x, i) => `${x >= b[i] ? '+' : ''}${Math.round((100 * (x - b[i])) / b[i])}%`).join(' / ');
+const ret = (rs: RunResult[]) => {
+  const all = rs.flatMap((r) => r.t3.returns).filter((r) => r.waiting > 0);
+  if (!all.length) return '–';
+  const clear = all.map((r) => r.clear).filter((x) => !Number.isNaN(x));
+  return `${r1(med(all.map((r) => r.waiting)))} (max ${max(all.map((r) => r.waiting))}); cleared in ${r1(med(clear))} s (max ${r1(max(clear))})`;
+};
+const SESSION_PROFILES = PROFILES.map((p) => p.id === 'returner' ? { ...p, id: 'steps away' } : p);
+const LETBE = (base: Variant) => V(base.id, { ...base, t3: { ...(base.t3 as T3Rules), tendAll: false } });
+
+console.log('\n## T3 first session (10 min; tend everything; 10/22/36% while here or away). Growing up vs no pests');
+console.log('| Case | Player | Pests landed | Tend taps while here | Gap between pests while here (median, shortest) | Most waiting for the helper | Landing → helper (median) | Plum / Bramble / Moss vs no pests | Grown 5 / 10 min | Friends marked at 10 min | On return: pests waiting; cleared in |');
+console.log('|---|---|---|---|---|---|---|---|---|---|---|');
+const t3Row = (v: Variant, p: Profile, label = v.id) => {
+  const rs = many(v, p), b = many(NOPEST, p);
+  const g = [1, 2, 3].map((i) => med(rs.map((r) => r.growUp[i]))), bg = [1, 2, 3].map((i) => med(b.map((r) => r.growUp[i])));
+  const gaps = rs.flatMap((r) => r.t3.landGapsHere);
+  console.log(`| ${label} | ${p.id} | ${r1(med(rs.map((r) => r.t3.landed)))} | ${r1(med(rs.map((r) => r.t3.tapsHere)))} | ${gaps.length ? `${r1(med(gaps))} s, ${r1(Math.min(...gaps))} s` : '–'} | ${max(rs.map((r) => r.t3.maxWaiting))} | ${r1(med(rs.flatMap((r) => r.t3.waitToTend)))} s | ${pctVs(g, bg)} | ${r1(med(rs.map((r) => r.bloomed[300])))} / ${r1(med(rs.map((r) => r.bloomed[600])))} | ${r1(med(rs.map((r) => r.t3.marks10[0])))} of ${r1(med(rs.map((r) => r.t3.marks10[1])))} | ${p.away ? ret(rs) : '–'} |`);
+};
+const T3_FIRST: [Variant, string][] = [
+  [T3V('every stage, tend 15 s'), ''], [T3V('one stage in two', { every: 2 }), ''],
+  [T3V('tend 10 s', { tendBase: 10 }), ''], [T3V('tend 30 s', { tendBase: 30 }), ''],
+  [T3V('10/25/45%', {}, { slow: STEEP_SLOW }), ''],
+];
+for (const [v] of T3_FIRST) for (const p of SESSION_PROFILES) t3Row(v, p);
+for (const p of SESSION_PROFILES) t3Row(T3V('pest leaves with its stage', { leavesWithStage: true }), p);
+for (const p of SESSION_PROFILES) t3Row(T3V('leaves with stage, one in three', { leavesWithStage: true, every: 3 }), p);
+for (const p of SESSION_PROFILES) t3Row(T3V('mark only if seen, one in two', { markIfSeen: true, every: 2 }), p);
+for (const p of SESSION_PROFILES) t3Row(T3V('stage-bound, mark if seen, one in two', { leavesWithStage: true, markIfSeen: true, every: 2 }), p);
+t3Row(LETBE(T3V('let them all be')), TYPICAL);
+t3Row(LETBE(T3V('let them all be, 10/25/45%', {}, { slow: STEEP_SLOW })), TYPICAL);
+
+// ---- day 1 (1-s ticks; first session 10 min, then check-ins; awake 16 h)
+const H = 3600;
+const DAY_PROFILES: Profile[] = [
+  { ...TYPICAL, id: 'active (hourly, 5 min)', schedule: [[0, 600], ...Array.from({ length: 15 }, (_, k) => [(k + 1) * H, 300] as [number, number])] },
+  { ...TYPICAL, id: 'regular (5 a day, 10 min)', schedule: [[0, 600], [3 * H, 600], [7 * H, 600], [11 * H, 600], [15 * H, 600]] },
+  { ...TYPICAL, id: 'casual (2 a day, 10 min)', schedule: [[0, 600], [10 * H, 600]] },
+];
+const RUNS_DAY = Number(process.env.RUNS_DAY ?? 10);
+const dayRuns = (v: Variant, p: Profile) => { TPS = 1; const rs = Array.from({ length: RUNS_DAY }, (_, i) => run({ ...v, dayLadder: true, flights: DAY_FLIGHTS }, p, i, T(16 * H))); TPS = 10; return rs; };
+console.log(`\n## T3 day 1 (16 h awake; ${RUNS_DAY} runs; [ASSUMPTION S9] ladder). Marked = grown friends (2+) with a mark`);
+console.log('| Case | Player | Grown by night (no pests) | Pests landed / tended | Friends marked (all / raised after 10 min) | Pests waiting per return (median, max) | Cleared in (median, max) | Helper busy |');
+console.log('|---|---|---|---|---|---|---|---|');
+const DAY_CASES = [
+  T3V('every stage, tend 15 s + a tenth'), T3V('one stage in two', { every: 2 }), T3V('tend 30 s + a tenth', { tendBase: 30 }),
+  T3V('2nd helper at spots', { secondHelperAtSpots: true }), T3V('10/25/45%', {}, { slow: STEEP_SLOW }), LETBE(T3V('let them all be')),
+  T3V('pest leaves with its stage', { leavesWithStage: true }), T3V('leaves with stage, one in two', { leavesWithStage: true, every: 2 }),
+  T3V('leaves with stage, one in three', { leavesWithStage: true, every: 3 }), LETBE(T3V('let be, one in three', { leavesWithStage: true, every: 3 })),
+  T3V('mark only if seen (until bloom)', { markIfSeen: true }), T3V('mark only if seen, one in two', { markIfSeen: true, every: 2 }),
+  LETBE(T3V('let be, mark only if seen', { markIfSeen: true })),
+  T3V('stage-bound, mark if seen, one in two', { leavesWithStage: true, markIfSeen: true, every: 2 }),
+  T3V('stage-bound, mark if seen, every stage', { leavesWithStage: true, markIfSeen: true }),
+  LETBE(T3V('let be, stage-bound, mark if seen, one in two', { leavesWithStage: true, markIfSeen: true, every: 2 })),
+  T3V('tend before naming', { tendFirst: true }), T3V('tend before naming, mark if seen, one in two', { tendFirst: true, markIfSeen: true, every: 2 }),
+];
+for (const v of DAY_CASES) for (const p of DAY_PROFILES) {
+  const rs = dayRuns(v, p), b = dayRuns(NOPEST, p);
+  const all = rs.flatMap((r) => r.t3.returns).filter((r) => r.waiting > 0);
+  const clear = all.map((r) => r.clear).filter((x) => !Number.isNaN(x));
+  const unclr = all.filter((r) => Number.isNaN(r.clear)).length;
+  const mm = (s: number) => (s >= 3600 ? `${(s / 3600).toFixed(1)} h` : s >= 60 ? `${Math.round(s / 60)} min` : `${Math.round(s)} s`);
+  console.log(`| ${v.id} | ${p.id} | ${r1(med(rs.map((r) => r.t3.grownEnd)))} (${r1(med(b.map((r) => r.t3.grownEnd)))}) | ${r1(med(rs.map((r) => r.t3.landed)))} / ${r1(med(rs.map((r) => r.t3.tended)))} | ${r1(med(rs.map((r) => r.t3.markedEnd)))} of ${r1(med(rs.map((r) => r.t3.grownEnd)))} / ${r1(med(rs.map((r) => r.t3.markedLater)))} of ${r1(med(rs.map((r) => r.t3.grownLater)))} | ${all.length ? `${r1(med(all.map((r) => r.waiting)))}, ${max(all.map((r) => r.waiting))}` : '–'} | ${clear.length ? `${mm(med(clear))}, ${mm(max(clear))}` : '–'}${unclr ? ` (${unclr} of ${all.length} not cleared in the visit)` : ''} | ${mm(med(rs.map((r) => r.t3.helperBusy)))} |`);
+}

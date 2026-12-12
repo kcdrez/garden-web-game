@@ -83,3 +83,5 @@ Read as "+10% time", it's gentler: +21–23% at 3 pests. Not modelled: fun, or h
 4. **Pest numbers: keep Desire's 10 / 22 / 36%.** It matters (one bloom later at 5:00) without punishing. 10 / 25 / 45%
    costs a never-tender over 40% at 3 pests. ±20% on the rates gives +9 to 11% or +16 to 19%: same conclusion.
 5. **Take the guard (pests only while open):** it's the only setting where stepping away costs nothing.
+
+**Follow-up (same day):** Desire's revised tending (T3 + helper) is checked in [2026-12-11-pest-tending.md](2026-12-11-pest-tending.md).
