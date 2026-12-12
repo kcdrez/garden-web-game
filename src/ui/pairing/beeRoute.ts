@@ -14,13 +14,16 @@ export type BeeRoute = Record<`--${string}`, string>;
 const landOn = (field: Box, art: Box, half: number): Point =>
   [art.left - field.left + art.width * 0.62 - half, art.top - field.top - half * 0.4];
 
-/** Hovers just above the seed's middle. */
+/** Keeps a stop inside the field's top edge: a seed in the cradle row above it would clip the bee out of sight. */
+const insideField = ([x, y]: Point): Point => [x, Math.max(0, y)];
+
+/** Hovers just above the seed's middle (at the field's top edge when the seed is above the field). */
 const hoverOver = (field: Box, seed: Box, half: number): Point =>
-  [seed.left - field.left + seed.width / 2 - half, seed.top - field.top - half * 1.6];
+  insideField([seed.left - field.left + seed.width / 2 - half, seed.top - field.top - half * 1.6]);
 
 /** Rests on the seed's shoulder (reduced motion: no flight). */
 const restOn = (field: Box, seed: Box, half: number): Point =>
-  [seed.left - field.left + seed.width * 0.7 - half, seed.top - field.top - half * 0.3];
+  insideField([seed.left - field.left + seed.width * 0.7 - half, seed.top - field.top - half * 0.3]);
 
 /** The emoji faces left: mirrored (−1) on a leg that goes right. */
 const facing = (from: Point, to: Point): number => (to[0] > from[0] ? -1 : 1);

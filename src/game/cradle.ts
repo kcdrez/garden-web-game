@@ -81,10 +81,10 @@ export const isElderGift = (s: GameState, { parents: [a, b] }: Seedling): boolea
 
 /**
  * Does this opened seed open on its own (#108: nothing to reveal)? An elder's own seed (the first pick, an earned gift)
- * does, unless its pod is mixed or a stowaway rides with it; a cross always waits for its open tap.
+ * does, and so does any seed that isn't a mixed pod (a stowaway is planted beside it); a mixed pod waits for its pick.
  */
 const opensOnItsOwn = (s: GameState, clearing: Clearing): boolean =>
-  clearing.stage === 'hatched' && isElderGift(s, clearing.seedling) && !clearing.pod && !clearing.extras;
+  clearing.stage === 'hatched' && !isMixedPod(s, clearing);
 
 /**
  * For `settle`: each elder's own seed with nothing to reveal is planted on its own, at the moment it opened (the cradle
@@ -95,7 +95,8 @@ export function openElderSeeds(s: GameState): GameState {
   if (spot < 0) return s;
   const clearing = spotAt(s, spot).clearing as Extract<Clearing, { stage: 'hatched' }>;
   const planted = plantedSeed(s, clearing.seedling, clearing.hatchedAt);
-  return openElderSeeds(changeSpot(s, spot, () => ({ clearing: planted })));
+  const placed = changeSpot(s, spot, () => ({ clearing: planted }));
+  return openElderSeeds(placeStowaways(placed, clearing, clearing.hatchedAt, true));
 }
 
 /** Is this pod a real pick: its seeds differ (D251: an all-alike pod is no choice)? Never an elder's gift. */

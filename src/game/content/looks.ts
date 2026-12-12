@@ -39,22 +39,22 @@ export const SOIL_CLEARANCE = { soil: '#7A4E2E', minDeltaE: 15 };
  * [PLACEHOLDER: names last, Arthur's 16]
  */
 export const COLOUR_NAMES: { name: string; hue: number; ref: { hue: number; saturation: number; brightness: number } }[] = [
-  { name: 'Poppy', hue: 0, ref: { hue: 0, saturation: 75, brightness: 80 } },
-  { name: 'Persimmon', hue: 16, ref: { hue: 16, saturation: 80, brightness: 78 } },
-  { name: 'Apricot', hue: 30, ref: { hue: 30, saturation: 55, brightness: 95 } },
-  { name: 'Marigold', hue: 42, ref: { hue: 42, saturation: 85, brightness: 85 } },
-  { name: 'Butter', hue: 54, ref: { hue: 54, saturation: 50, brightness: 98 } },
-  { name: 'Pear', hue: 68, ref: { hue: 68, saturation: 70, brightness: 75 } },
-  { name: 'Pea', hue: 90, ref: { hue: 90, saturation: 55, brightness: 78 } },
-  { name: 'Clover', hue: 120, ref: { hue: 120, saturation: 60, brightness: 55 } },
-  { name: 'Mint', hue: 150, ref: { hue: 150, saturation: 35, brightness: 88 } },
+  { name: 'Scarlet', hue: 0, ref: { hue: 0, saturation: 75, brightness: 80 } },
+  { name: 'Coral', hue: 16, ref: { hue: 16, saturation: 80, brightness: 78 } },
+  { name: 'Peach', hue: 30, ref: { hue: 30, saturation: 55, brightness: 95 } },
+  { name: 'Amber', hue: 42, ref: { hue: 42, saturation: 85, brightness: 85 } },
+  { name: 'Cream', hue: 54, ref: { hue: 54, saturation: 50, brightness: 98 } },
+  { name: 'Chartreuse', hue: 68, ref: { hue: 68, saturation: 70, brightness: 75 } },
+  { name: 'Lime', hue: 90, ref: { hue: 90, saturation: 55, brightness: 78 } },
+  { name: 'Fern', hue: 120, ref: { hue: 120, saturation: 60, brightness: 55 } },
+  { name: 'Seafoam', hue: 150, ref: { hue: 150, saturation: 35, brightness: 88 } },
   { name: 'Teal', hue: 175, ref: { hue: 175, saturation: 75, brightness: 55 } },
   { name: 'Sky', hue: 198, ref: { hue: 198, saturation: 40, brightness: 92 } },
-  { name: 'Cornflower', hue: 222, ref: { hue: 222, saturation: 70, brightness: 78 } },
+  { name: 'Azure', hue: 222, ref: { hue: 222, saturation: 70, brightness: 78 } },
   { name: 'Indigo', hue: 248, ref: { hue: 248, saturation: 65, brightness: 50 } },
   { name: 'Violet', hue: 272, ref: { hue: 272, saturation: 40, brightness: 85 } },
-  { name: 'Plum', hue: 296, ref: { hue: 296, saturation: 55, brightness: 45 } },
-  { name: 'Raspberry', hue: 330, ref: { hue: 330, saturation: 70, brightness: 70 } },
+  { name: 'Grape', hue: 296, ref: { hue: 296, saturation: 55, brightness: 45 } },
+  { name: 'Fuchsia', hue: 330, ref: { hue: 330, saturation: 70, brightness: 70 } },
 ];
 
 /**
