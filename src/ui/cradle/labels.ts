@@ -3,25 +3,22 @@
 
 import type { NextBee } from '../../game/bees';
 import { PESTS, STAGE_MOMENTS, type Lean, type PestKind } from '../../game/content';
-import type { RaiseStage, StageNow } from '../../game/stages';
+import type { StageNow } from '../../game/stages';
 import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
+import { stageActionLine, stageHeadText, stageNoun, stageSpoken } from './stageWords';
 import { cellTimerMs, needsYou, type CellView, type NextEvent } from './rowView';
 
-/** A friend's stage and what comes next, in words (D263). [PLACEHOLDER: words and the one icon; stage art waits, D215] */
-const STAGE_WORDS: Record<RaiseStage | 'bloom', string> = { sprout: 'Sprout', leaves: 'Leaves', bud: 'Bud', bloom: 'Bloom' };
+/** The one icon for a growing friend's stage (D263). [PLACEHOLDER: stage art waits, D215] */
 const STAGE_ICON = '🌱';
 
-/** A growing friend's pill: their stage and the time to the next (`🌱 Leaves · 20s`). */
-const stagePill = ({ stage, nextInMs }: StageNow): string => `${STAGE_ICON} ${STAGE_WORDS[stage]} · ${formatDuration(nextInMs)}`;
+/** A growing friend's pill: their stage and the time to the next, no verb (`🌱 Leafling · 20s`). */
+const stagePill = ({ stage, nextInMs }: StageNow): string => `${STAGE_ICON} ${stageNoun(stage)} · ${formatDuration(nextInMs)}`;
 
-/** What comes next for them, and when: `bud in 20s`. */
-const nextStageText = ({ next, nextInMs }: StageNow): string => `${STAGE_WORDS[next].toLowerCase()} in ${formatDuration(nextInMs)}`;
+/** A growing friend's stage row on their card: `🌱 Leafling · growing → Bud · 20s`. */
+export const stageRowText = ({ stage, nextInMs }: StageNow): string => `${STAGE_ICON} ${stageNoun(stage)} · ${stageActionLine(stage, nextInMs)}`;
 
-/** A growing friend's stage row on their card, as the style guide's stage row: `🌱 Leaves · bud in 20s`. */
-export const stageRowText = (now: StageNow): string => `${STAGE_ICON} ${STAGE_WORDS[now.stage]} · ${nextStageText(now)}`;
-
-/** A place's pill, icon and word (never colour alone): `🎀 Ready`, `✏️ Name`, `🌱 Leaves · 20s`, `⏱ 8s`, `🐝 40s`. */
+/** A place's pill, icon and word (never colour alone): `🎀 Ready`, `✏️ Name`, `🌱 Leafling · 20s`, `⏱ 8s`, `🐝 40s`. */
 export function cellPill(cell: CellView): string {
   switch (cell.kind) {
     case 'flying':
@@ -43,7 +40,7 @@ const parentsOf = (cell: CellView): string => bothNames(...cell.names);
 /** Who's in the place, under its art: the friend's name, else the parents'. */
 export const cellName = (cell: CellView): string => ('name' in cell ? cell.name : parentsOf(cell));
 
-/** A place read out (Arthur's note): `Pip and Moss's pod, ready to open`, `Wren, leaves, bud in 20s`. */
+/** A place read out (Arthur's note): `Pip and Moss's pod, ready to open`, `Wren, a leafling, growing into a bud in 20 seconds.`. */
 export function cellLabel(cell: CellView): string {
   switch (cell.kind) {
     case 'flying':
@@ -51,11 +48,11 @@ export function cellLabel(cell: CellView): string {
     case 'pod':
       return `${parentsOf(cell)}'s pod, ready to open${cell.wrapped ? ', new' : ''}`;
     case 'seed':
-      return `Seedling of ${parentsOf(cell)}, sprouts in ${formatDuration(cell.sproutInMs)}`;
+      return stageSpoken(`Seedling of ${parentsOf(cell)}`, 'seed', cell.sproutInMs);
     case 'name':
       return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
     case 'growing':
-      return `${cell.name}, ${STAGE_WORDS[cell.stage.stage].toLowerCase()}, ${nextStageText(cell.stage)}${cell.pest ? `, ${PESTS.kinds[cell.pest].word.toLowerCase()}` : ''}`;
+      return stageSpoken(cell.name, cell.stage.stage, cell.stage.nextInMs) + (cell.pest ? ` ${PESTS.kinds[cell.pest].word}.` : '');
   }
 }
 
@@ -113,8 +110,11 @@ export const nextBeeWords = (next: NextBee): string =>
 export const LET_DRIFT = 'Let them all drift';
 export const DRIFT_SUB = 'Off on the wind, to grow somewhere else';
 
-/** A planted seed's card: `Sprouts in 8s`. */
-export const sproutsInText = (ms: number): string => `Sprouts in ${formatDuration(ms)}`;
+/** A planted seed's card line: `Seed · cracking open → Sprout · 8s`. */
+export const seedHeadText = (ms: number): string => stageHeadText('seed', ms);
+
+/** A pod in the bee's care, its card line: `Pod · pollinating → Seed · 40s`. */
+export const podHeadText = (ms: number): string => stageHeadText('pod', ms);
 
 /** The toasts: a seed planted in its place, a pod let drift. */
 export const plantedMessage = (names: [string, string]): string => `🌱 ${bothNames(...names)}'s seedling is planted`;

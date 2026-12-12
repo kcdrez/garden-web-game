@@ -12,7 +12,8 @@ import { seedlingPerkText } from '../friends/labels';
 import { PlantFace } from '../PlantFace';
 import type { ClearingView } from './clearingView';
 import { FamilyRow, type FamilySide } from './FamilyRow';
-import { opensInText, SEEDLING_WORD, seedlingKindText, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
+import { SEEDLING_WORD, seedlingKindText, SEEDS_FULL, SEEDS_FULL_HINT, TAKE_SEEDLING, takesAfterText } from './labels';
+import { podHeadText } from '../cradle/labels';
 import { CALL_BEE_BACK, FIRST_FRIEND_SLICE } from '../../mode';
 import { CallBeeBackButton } from './CallBeeBackButton';
 import { NurserySign } from './NurserySign';
@@ -47,7 +48,7 @@ export function SeedlingCard({ s, view, actions }: SeedlingCardProps) {
   return (
     <>
       <DetailsHead tone="friend" title={view.names.join(' and ')} titleNode={<ParentsName names={view.names} />} face={art} eyebrow={<NurserySign />}
-        sub={closed ? opensInText(view.remainingMs) : kind}
+        sub={closed ? podHeadText(view.remainingMs) : kind}
         lines={closed ? undefined : <OpenLook seedling={seedling} />}
         note={perk} />
       <div className="details-body">

@@ -41,3 +41,11 @@ export const flowerHoney = (honey: number): number => Math.round(honey);
 
 /** A count in halves as said aloud: 1.5 → `1½`, 0.5 → `½`, 2 → `2`. */
 export const formatHalves = (n: number): string => (Number.isInteger(n) ? `${n}` : `${Math.floor(n) || ''}½`);
+
+/** A time for a screen reader: `20 seconds`, `4 minutes 10 seconds`, `1 hour`. */
+export function spokenDuration(ms: number): string {
+  const s = Math.ceil(ms / 1000);
+  const unit = (n: number, word: string) => (n ? `${n} ${word}${n === 1 ? '' : 's'}` : '');
+  const parts = [unit(Math.floor(s / 3600), 'hour'), unit(Math.floor((s % 3600) / 60), 'minute'), unit(s % 60, 'second')];
+  return parts.filter(Boolean).join(' ') || '0 seconds';
+}
