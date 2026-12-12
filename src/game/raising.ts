@@ -14,30 +14,33 @@ import { changeMothers, newMother, type Rooting } from './mothers';
 import { cleanName } from './names';
 import { closeSpot, changeSpot } from './nursery';
 import { patternTrait } from './patterns';
-import type { Seedling } from './hatch';
+import { drawPests, leftPests, type Pest } from './pests';
 import { settle } from './settle';
 import { bloomDueAt, stageAt, type StageNow } from './stages';
 import type { GameState, Result } from './state';
 
 /**
  * A friend being raised: when they were named (their stages are their place's, cradle.ts), their lean once the player
- * answered at the leaves, and what they love (drawn at the naming, told at the bud). Pests hook in here later.
+ * answered at the leaves, what they love (drawn at the naming, told at the bud), and the pests they'll meet (pests.ts,
+ * drawn at the naming; tending.ts). Saves from before pests have none.
  */
 export interface Raise {
   namedAt: number;
   lean?: Lean;
   loves?: string;
+  pests?: Pest[];
 }
 
 /** A named friend's place in the row. */
-type RaisedCell = PlantedCell & { friend: { raise: Raise } };
+export type RaisedCell = PlantedCell & { friend: { raise: Raise } };
 
 /** When the friend in this place blooms (their stages done, and never before their name). */
-export const flowerAt = (cell: RaisedCell): number => bloomDueAt(cell.stages, sproutAt(cell), cell.friend.raise.namedAt);
+export const flowerAt = (cell: RaisedCell): number =>
+  bloomDueAt(cell.stages, sproutAt(cell), cell.friend.raise.namedAt, cell.friend.raise.pests);
 
 /** The friend in this place's stage at `now`, and the time to the next. */
 export const raiseNow = (cell: RaisedCell, now: number): StageNow =>
-  stageAt(cell.stages, sproutAt(cell), cell.friend.raise.namedAt, now);
+  stageAt(cell.stages, sproutAt(cell), cell.friend.raise.namedAt, now, cell.friend.raise.pests);
 
 /** Is this place's seed named and being raised? */
 export const isRaised = (cell: PlantedCell): cell is RaisedCell => !!cell.friend?.raise;
@@ -45,7 +48,7 @@ export const isRaised = (cell: PlantedCell): cell is RaisedCell => !!cell.friend
 /** A newly named friend: the personality they sprouted with, a gift kept for the save's shape (hidden, D185), their raise. */
 const namedFriend = (name: string, cell: PlantedCell, now: number, pace: BPlusPace, rng: Rng): Friend => ({
   name, personality: cell.seedling.personality, since: now, gift: newGift(now, pace, rng), stages: { grownMs: 0, readyMs: 0 },
-  raise: { namedAt: now, loves: STAGE_MOMENTS.loves[Math.floor(rng() * STAGE_MOMENTS.loves.length)] },
+  raise: { namedAt: now, loves: STAGE_MOMENTS.loves[Math.floor(rng() * STAGE_MOMENTS.loves.length)], pests: drawPests(rng) },
 });
 
 /** Name the sprout in place `spot` of the row (S2): they become a friend being raised, on their stage times. */
@@ -60,9 +63,12 @@ export function nameInRow(state: GameState, spot: number, now: number, pace: BPl
 }
 
 /** Who a friend raised from this seedling becomes in the Meadow. */
-const rootingOf = (seedling: Seedling, { name, personality, since, raise }: Friend): Rooting =>
-  ({ name, personality, plant: seedling.plant, colour: seedling.colour, ...patternTrait(seedling), parents: seedling.parents, since,
-    lean: raise?.lean, loves: raise?.loves });
+const rootingOf = (cell: PlantedCell, { name, personality, since, raise }: Friend, at: number): Rooting => {
+  const { seedling } = cell;
+  const marks = leftPests(cell.stages, sproutAt(cell), raise?.pests ?? [], at);
+  return { name, personality, plant: seedling.plant, colour: seedling.colour, ...patternTrait(seedling), parents: seedling.parents, since,
+    lean: raise?.lean, loves: raise?.loves, marks: marks.length ? marks : undefined };
+};
 
 /** A friend who blooms joins the Meadow at its pace: no upkeep, so everyone stays awake (MEADOW_START.pace, D183). */
 const MEADOW_PACE: BPlusPace = { ...PLAY_PACE, ...MEADOW_START.pace };
@@ -73,7 +79,7 @@ const MEADOW_PACE: BPlusPace = { ...PLAY_PACE, ...MEADOW_START.pace };
  */
 function bloomAt(s: GameState, spot: number, at: number): GameState {
   const cell = plantedIn(s, spot)!;
-  const mother = newMother(rootingOf(cell.seedling, cell.friend!), cell.friend!.gift, at, MEADOW_PACE);
+  const mother = newMother(rootingOf(cell, cell.friend!, at), cell.friend!.gift, at, MEADOW_PACE);
   const rooted = changeMothers(closeSpot(s, spot), at, [...(s.mothers ?? []), mother]);
   return giftsOnBloom(rooted, cell.seedling.parents, at, FIRST_FRIEND.voices);
 }

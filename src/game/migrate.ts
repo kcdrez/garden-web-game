@@ -13,7 +13,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV32 = Omit<GameState, 'version'> & { version: 32 };
+type SaveV33 = Omit<GameState, 'version' | 'helper'> & { version: 33 };
+type SaveV32 = Omit<SaveV33, 'version'> & { version: 32 };
 type SaveV31 = Omit<SaveV32, 'version'> & { version: 31 };
 type SaveV30 = Omit<SaveV31, 'version' | 'beeRests'> & { version: 30 };
 type SaveV29 = Omit<SaveV30, 'version'> & { version: 29 };
@@ -157,7 +158,10 @@ const fromV30 = (old: SaveV30): SaveV31 => ({ ...old, version: 31 });
 const fromV31 = (old: SaveV31): SaveV32 => ({ ...old, version: 32 });
 
 /** v32 → v33 (the stage moments, batch 2): a raised friend may now carry a lean and a love; none yet, so nothing changes. */
-const fromV32 = (old: SaveV32): GameState => ({ ...old, version: 33 });
+const fromV32 = (old: SaveV32): SaveV33 => ({ ...old, version: 33 });
+
+/** v33 → v34 (pests and the helper, batch 3): a raise may now carry pests, a plant marks and the helper is free; none yet. */
+const fromV33 = (old: SaveV33): GameState => ({ ...old, version: 34 });
 
 /** Is this a Meadow save (the first-friend slice's gardener)? */
 const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
@@ -167,13 +171,14 @@ const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.garden
  * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 33) return raw as GameState;
-  if (raw.version === 32) return fromV32(raw as SaveV32);
+  if (raw.version === 34) return raw as GameState;
+  if (raw.version === 33) return fromV33(raw as SaveV33);
+  if (raw.version === 32) return fromV33(fromV32(raw as SaveV32));
   if (isMeadowSave(raw)) return null;
-  if (raw.version === 31) return fromV32(fromV31(raw as SaveV31));
-  if (raw.version === 30) return fromV32(fromV31(fromV30(raw as SaveV30)));
+  if (raw.version === 31) return fromV33(fromV32(fromV31(raw as SaveV31)));
+  if (raw.version === 30) return fromV33(fromV32(fromV31(fromV30(raw as SaveV30))));
   const v29 = toV29(raw);
-  return v29 && fromV32(fromV31(fromV30(fromV29(v29))));
+  return v29 && fromV33(fromV32(fromV31(fromV30(fromV29(v29)))));
 }
 
 /** A v29 save from a parsed one, or null when it's too old. */

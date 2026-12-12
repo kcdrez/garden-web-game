@@ -2,7 +2,7 @@
 // for the UI/UX pass, D215]
 
 import type { NextBee } from '../../game/bees';
-import { STAGE_MOMENTS, type Lean } from '../../game/content';
+import { PESTS, STAGE_MOMENTS, type Lean } from '../../game/content';
 import type { RaiseStage, StageNow } from '../../game/stages';
 import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
@@ -31,7 +31,7 @@ export function cellPill(cell: CellView): string {
     case 'name':
       return '✏️ Name';
     case 'growing':
-      return stagePill(cell.stage);
+      return cell.pest ? `${PESTS.kinds[cell.pest].icon} ${PESTS.kinds[cell.pest].word}` : stagePill(cell.stage);
     default:
       return `⏱ ${formatDuration(cellTimerMs(cell)!)}`;
   }
@@ -55,14 +55,15 @@ export function cellLabel(cell: CellView): string {
     case 'name':
       return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
     case 'growing':
-      return `${cell.name}, ${STAGE_WORDS[cell.stage.stage].toLowerCase()}, ${nextStageText(cell.stage)}`;
+      return `${cell.name}, ${STAGE_WORDS[cell.stage.stage].toLowerCase()}, ${nextStageText(cell.stage)}${cell.pest ? `, ${PESTS.kinds[cell.pest].word.toLowerCase()}` : ''}`;
   }
 }
 
 /** `2 ready`, `1 to name` for the places that wait for the player, in that order. */
 function waitingParts(cells: CellView[]): string[] {
   const count = (kind: CellView['kind']) => cells.filter((c) => c.kind === kind).length;
-  const parts: [number, string][] = [[count('pod'), 'ready'], [count('name'), 'to name']];
+  const pests = cells.filter((c) => c.kind === 'growing' && c.pest).length;
+  const parts: [number, string][] = [[count('pod'), 'ready'], [count('name'), 'to name'], [pests, PESTS.waiting]];
   return parts.filter(([n]) => n > 0).map(([n, words]) => `${n} ${words}`);
 }
 
@@ -118,6 +119,13 @@ export const sproutsInText = (ms: number): string => `Sprouts in ${formatDuratio
 /** The toasts: a seed planted in its place, a pod let drift. */
 export const plantedMessage = (names: [string, string]): string => `🌱 ${bothNames(...names)}'s seedling is planted`;
 export const DRIFT_MESSAGE = '🍃 They drifted off on the wind';
+
+/** The toast for sending the helper. */
+export const tendMessage = `${PESTS.helper.icon} ${PESTS.helper.sent}`;
+
+/** The pest card's button: send the helper, or why not (busy for a while). */
+export const sendHelperText = (busyMs: number): string =>
+  `${PESTS.helper.icon} ${busyMs > 0 ? `${PESTS.helper.busy} · ${formatDuration(busyMs)}` : PESTS.helper.send}`;
 
 /** The toast for a lean: `Leans toward the sun`. */
 export const leanMessage = (lean: Lean): string => STAGE_MOMENTS.leans[lean].card;

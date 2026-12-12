@@ -18,10 +18,11 @@ import type { PotBuild } from './potBuilds';
 import type { Pot } from './pots';
 import type { ResearchState } from './research';
 import type { Huff } from './returns';
+import type { Helper } from './tending';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 33;
+  version: 34;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -80,6 +81,8 @@ export interface GameState {
   lastSeen?: number;
   /** The first-friend slice: the latest return's huff (H1), until closed. Missing: none. */
   huff?: Huff;
+  /** The one helper, while it's busy tending (tending.ts). Missing: free. */
+  helper?: Helper;
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -92,7 +95,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 33,
+    version: 34,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

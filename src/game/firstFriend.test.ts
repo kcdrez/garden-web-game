@@ -118,7 +118,7 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const cell = plantedIn(named, 0)!;
     expect(cell.friend!.personality).toBe('generous');
-    expect(cell.friend!.raise).toEqual({ namedAt: planted.at });
+    expect(cell.friend!.raise).toMatchObject({ namedAt: planted.at });
   });
 
   it('the first friend is a sprout only, and blooms on their own 6 s after their name, however long it took (D263)', () => {

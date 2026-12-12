@@ -1,0 +1,34 @@
+// Pests and the helper (B's slice, batch 3; D264, D265; Meadow builds only). Part of the content tables; see ./index.ts.
+// [PLACEHOLDER: all numbers from Simon's tending run (885d85d) and all words; Desire drafts them]
+
+import { SECOND } from './time';
+
+/** The stages a pest can land in (the sprout never has one: it waits for its name). Batch 4 adds the bud's thirst. */
+export type PestStage = 'leaves';
+
+/** The kinds of pest, by what lands. */
+export type PestKind = 'aphids';
+
+export const PESTS = {
+  /** Each pest stage brings a pest one time in this many; the least a friend can have is none, the most `cap`. */
+  chance: 0.5,
+  cap: 3,
+  /** The slowdown on a stage by how many untended pests it has (D264: 10 / 22 / 36%). Tending only restores the normal pace. */
+  slowdown: [0, 0.1, 0.22, 0.36],
+  /** The one helper: busy a tenth of the tended stage, never under `minBusyMs`. */
+  helper: { icon: '🐞', name: 'Ladybug', minBusyMs: 10 * SECOND, stageShare: 0.1, send: 'Send the ladybug', busy: 'The ladybug is busy', sent: 'The ladybug is on it' },
+  /** What lands in each stage, and when (into the stage, in time at the normal pace), and its words. */
+  kinds: {
+    aphids: {
+      stage: 'leaves' as PestStage,
+      landAfterMs: 10 * SECOND,
+      icon: '🐛',
+      word: 'Aphids',
+      line: "Something's tickling me",
+      /** Their card, once they've lived through it unhelped (a mark, D265). */
+      mark: 'Had aphids',
+    },
+  },
+  /** The cell's summary for places waiting on a tap, and the pest card's note. */
+  waiting: 'need tending',
+};

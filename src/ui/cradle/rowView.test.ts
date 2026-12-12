@@ -29,7 +29,7 @@ const row = (...cells: Clearing[]): GameState => {
 function fullRow(): GameState {
   const planted = ok(plantInRow(row(flying, pod, pod, pod, pod), 2, T0));
   const sprouts = ok(plantInRow(ok(plantInRow(planted, 3, T0 - 60_000)), 4, T0 - 60_000));
-  return ok(nameInRow(sprouts, 4, T0, pace, 'Wren'));
+  return ok(nameInRow(sprouts, 4, T0, pace, 'Wren', () => 0.99));
 }
 
 describe('the cradle row\'s views and words (D225)', () => {

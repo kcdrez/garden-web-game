@@ -138,6 +138,10 @@ export interface CradleActions {
   nameSprout(spot: number, name: string): void;
   /** Answer the leaves stage's question for the friend in place `spot`: their lean, for good. */
   leanToward(spot: number, lean: Lean): void;
+  /** Send the helper to the pest on the friend in place `spot`, with Undo. */
+  tendPest(spot: number): void;
+  /** The player has the pest on the friend in place `spot` in front of them at `at`: seen, quietly. */
+  seePest(spot: number, at: number): void;
 }
 
 /** The first-friend slice (Meadow builds): the gardener's first choice and the huff. */

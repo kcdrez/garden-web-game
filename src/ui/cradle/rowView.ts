@@ -6,6 +6,8 @@ import type { Seedling } from '../../game/hatch';
 import type { Clearing } from '../../game/pairing';
 import { flowerAt, isRaised, raiseNow } from '../../game/raising';
 import type { StageNow } from '../../game/stages';
+import type { PestKind } from '../../game/content';
+import { pestNow } from '../../game/tending';
 import type { GameState } from '../../game/state';
 import { parentNames } from '../pairing/labels';
 
@@ -20,7 +22,7 @@ export type CellView = Place & (
   | { kind: 'pod'; wrapped: boolean }
   | { kind: 'seed'; sproutInMs: number }
   | { kind: 'name' }
-  | { kind: 'growing'; name: string; stage: StageNow; flowerInMs: number }
+  | { kind: 'growing'; name: string; stage: StageNow; flowerInMs: number; pest?: PestKind }
 );
 
 /** A planted place: sprouting, to name, or the friend's raise. */
@@ -29,7 +31,7 @@ function plantedView(place: Place, cell: PlantedCell, now: number): CellView {
     return hasSprouted(cell, now) ? { ...place, kind: 'name' } : { ...place, kind: 'seed', sproutInMs: sproutAt(cell) - now };
   }
   const flowerInMs = Math.max(0, flowerAt(cell) - now);
-  return { ...place, kind: 'growing', name: cell.friend.name, stage: raiseNow(cell, now), flowerInMs };
+  return { ...place, kind: 'growing', name: cell.friend.name, stage: raiseNow(cell, now), flowerInMs, pest: pestNow(cell, now)?.kind };
 }
 
 /** Place `spot`'s view at `now`. */
@@ -44,8 +46,8 @@ export function cellView(s: GameState, spot: number, clearing: Clearing, now: nu
 export const rowCells = (s: GameState, now: number): CellView[] =>
   s.nursery.flatMap(({ clearing }, spot) => (clearing ? [cellView(s, spot, clearing, now)] : []));
 
-/** Does this place wait for the player (a pod to open, a sprout to name)? */
-export const needsYou = (cell: CellView): boolean => cell.kind === 'pod' || cell.kind === 'name';
+/** Does this place wait for the player (a pod to open, a sprout to name, a pest to tend)? */
+export const needsYou = (cell: CellView): boolean => cell.kind === 'pod' || cell.kind === 'name' || (cell.kind === 'growing' && !!cell.pest);
 
 /** What happens next by itself (D249): a pod ready, a sprout, a flower due, or a resting bee home; and how soon. */
 export type NextEvent = { what: 'pod' | 'sprout' | 'flower' | 'bee'; inMs: number };
