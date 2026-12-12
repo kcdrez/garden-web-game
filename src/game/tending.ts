@@ -7,7 +7,7 @@ import { PESTS } from './content';
 import { plantedIn, sproutAt, type PlantedCell } from './cradle';
 import { changeSpot } from './nursery';
 import { pestHere, pestStage, type Pest } from './pests';
-import { isRaised, type RaisedCell } from './raising';
+import { isBloomed, isRaised, type RaisedCell } from './raising';
 import { settle } from './settle';
 import type { RaiseStage } from './stages';
 import type { GameState, Result } from './state';
@@ -20,9 +20,9 @@ export interface Helper {
 /** How long until the helper is free (0: free now). */
 export const helperBusyMs = (s: GameState, now: number): number => Math.max(0, (s.helper?.busyUntil ?? 0) - now);
 
-/** The untended pest on the friend in this place at `now`, or undefined. */
+/** The untended pest on the friend in this place at `now`, or undefined (never on a bloomed friend, D284: pests are for the Nursery's growing friends). */
 export function pestNow(cell: PlantedCell, now: number): Pest | undefined {
-  return isRaised(cell) ? pestHere(cell.stages, sproutAt(cell), cell.friend.raise.pests ?? [], now, cell.friend.raise.bites) : undefined;
+  return isRaised(cell) && !isBloomed(cell, now) ? pestHere(cell.stages, sproutAt(cell), cell.friend.raise.pests ?? [], now, cell.friend.raise.bites) : undefined;
 }
 
 /** The same cell with `pest` replaced by `changed`. */

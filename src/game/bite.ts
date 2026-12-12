@@ -6,7 +6,7 @@ import { BITE } from './content';
 import { plantedIn, sproutAt } from './cradle';
 import { jarAmount } from './dew';
 import { changeSpot } from './nursery';
-import { isRaised, raiseNow, type RaisedCell } from './raising';
+import { isBloomed, isRaised, raiseNow, type RaisedCell } from './raising';
 import { stageBounds } from './pests';
 import { settle } from './settle';
 import { STAGE_ORDER, type RaiseStage } from './stages';
@@ -30,6 +30,7 @@ export function biteSavesMs(cell: RaisedCell, now: number): number {
 
 /** Why a bite can't be taken now, in words, or undefined when it can. */
 export function biteBlock(s: GameState, cell: RaisedCell, now: number): string | undefined {
+  if (isBloomed(cell, now)) return BITE.nothingLeft;
   if (biteUsed(cell, raiseNow(cell, now).stage)) return BITE.used;
   if (jarAmount(s, 'dew') < BITE.cost) return BITE.tooLittle.replace('{cost}', String(BITE.cost)).replace('{have}', String(jarAmount(s, 'dew')));
   return biteSavesMs(cell, now) > 0 ? undefined : BITE.nothingLeft;
