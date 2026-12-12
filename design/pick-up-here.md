@@ -10,7 +10,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Not built from zones (on purpose):** locked / "Take a seed" empty Nursery places and the per-spot 6-step ladder. Back only if KC's play asks.
 
-**What's first next** ([backlog Now](backlog.md)): Arthur's dock/dialogue proposal from 80f6c74, then Devin builds it; then the gardener overlay (D277, D278), the rename sweep (D276), the lens, button-state leftovers. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** (full list with owners, sizes and file overlaps in [backlog Now](backlog.md); dock + bubble is already built, d7619bf; ranked by Paige while KC is away, PM call, KC can override):
+1. Arthur spot-checks the built batch. 2. Devin: button-state leftovers. 3. Desire: bee voices. 4. Desire: bee task 2 options (proposal only). 5. Devin: rename sweep (D276) plus Arthur's fixes. 6. Devin: bee lines built. 7. Desire: gardener overlay rules (proposal only). 8. Desire: the lens options (proposal only). 9. Paige: playbook refresh.
+**Held for KC, no builds:** #120, #121, zones part 2, gardener overlay, lens, bee task 2. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
 - **Stale tests:** auto-bloom / bloomDue tests, `rowView.test.ts` and `golden.test.ts` fail or are out of date. Devin edited a test file; the main session reverted it (no tests in the idea phase, KC 2026-12-11). Nobody has run the UI for batches 2-4 or zones in a browser; Quinn hasn't tested.

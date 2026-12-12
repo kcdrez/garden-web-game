@@ -5,13 +5,18 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-12 end of batch (PM, branch claude/intelligent-cori-wc665h; built: bee batch 2 e37010d, zones part 1 eb1ac00, pests Nursery-only 6c9e29e, D267 copy 02fca93, bite-gap sim c470a33). Order:**
-1. **Arthur (proposal only): dock and dialogue** ([D285](open-questions.md); builds on 80f6c74): the dock layout, dialogue near the plant, friend card hidden when nothing is selected. Then **Devin builds it.**
-2. **Zones part 2 (only if KC's play asks):** locked / "Take a seed" empty Nursery places and the per-spot 6-step ladder were NOT built in part 1 ([D283](open-questions.md), [layout](ui/2026-12-12-nursery-layout.md)). Waits on KC's answers to [#120, #121](open-questions.md).
-3. **Gardener overlay** ([D277, D278](open-questions.md)): placement A bottom-centre; needs Desire's rules first.
-4. **Rename sweep** (D276): player-facing "Meadow" to "Nursery"/"Garden" on screens a build touches; code names stay.
-5. **The lens** (big; the ladybug's read; dew), then the next bee tasks after pollinate (forage, gather, watch, nurse; one per batch, D270; 1C foraging, the bee's treat D271 B). Pollinate (3c84646) and bee batch 2 (e37010d) are built.
-6. **Button-state leftovers** (small, Devin).
+**Updated 2026-12-12, KC away, team runs on its own (PM, KC can override; Paige prioritised ~10, KC: "prioritize the next 10 or so items and delegate out"). Built: bee batch 2 e37010d, zones part 1 eb1ac00, pests Nursery-only 6c9e29e, D267 copy 02fca93, bite-gap sim c470a33, dock + speech bubble d7619bf (D285; Arthur's option A of [the proposal](ui/proposals/2026-12-12-dock-and-bubble.md)). Order, with owner / size / KC-free? / touches:**
+1. **Arthur: spot-check the built batch** (bubble + dock, zones, bee pop-over, pest/dew copy; also: does the bubble keep its last line ~5 s after deselect?). S, KC-free (what the player sees changed; own dev port). Touches `design/ui/` notes only, reads `src/`. Run first or in parallel; its must-fixes go to Devin in item 5.
+2. **Devin: button-state leftovers** ([D272](open-questions.md) item 2: enabled / disabled with a reason / hidden across jar, can, dish). S, KC-free. Touches the nectar/dew UI in `src/ui/` (jar, can, dish) and its CSS. Typecheck only.
+3. **Desire: bee voices** (names are placeholders; a line or two each for bee 1 and bee 2 on lift-off, pollinate and return; they/them; [#118](open-questions.md), D269 B with dialogue). S, KC-free (KC's D269 answers; recommendation only). Touches a new file in `design/proposals/`. Parallel with 1, 2.
+4. **Desire: the bee's second task, options** (forage; 1C foraging and the bee's treat D271 B; one task per batch, D270). M, proposal only: the **build waits** on KC's glance that the bee flies (80de51d). Touches a new file in `design/proposals/`. Parallel.
+5. **Devin: rename sweep** (D276: remaining player-facing "Meadow" to "Nursery"/"Garden"; code names stay) plus Arthur's must-fixes from item 1. S, KC-free (small-task path). Touches many `src/ui/` strings (~35 files), so **run alone, after 2**.
+6. **Devin: bee voice lines built** (item 3's recommended lines, into the bee pop-over and lift-off). S, KC-free as a PM call once Desire recommends (D288 precedent). Depends on 3, run after 5. Touches `src/game/content/` (bee lines) and the bee pop-over.
+7. **Desire: gardener overlay rules** (flavour vs tutorial; what blocks; "dismiss" always available unless truly required; [D277, D278](open-questions.md)). S, proposal only: **no art or build** (KC, D278). Touches a new file in `design/proposals/`. Parallel.
+8. **Desire: the lens** (what the ladybug's read and the tool do; [#111](open-questions.md), D271). L to build, so only a short options note now (M). Proposal only: no build until KC picks. Touches a new file in `design/proposals/`; Arthur's look comes after KC picks.
+9. **Paige: playbook refresh** ([game-playbook](ui/game-playbook.md): zones, bubble, bees, unlock gating) at the end of the batch, with the handoff. S. Touches `design/ui/game-playbook.md`, `design/pick-up-here.md`, this file. Last.
+- **Held for KC (proposals and notes only, no builds):** [#120, #121](open-questions.md) (do waiting friends count for unlocks; auto-move), zones part 2 (locked / "Take a seed" places, per-spot ladder; only if KC's play asks, [D283](open-questions.md)), the gardener overlay build, the lens build, the bee's second task build.
+- **Parallel groups:** A = items 1, 2, 3, 4, 7, 8 (no file overlap: design/ui, `src/ui` nectar files, separate proposal files). B = 5 then 6 (both `src/ui`, one Devin run each, in order). Quinn stays on call (no on-call condition met); Simon has no open question (the bite-gap sim is done; his next run comes when KC's play raises one).
 - **Loose end:** tests are stale (auto-bloom / bloomDue tests, `rowView.test.ts`, `golden.test.ts`); Devin edited a test file and the main session reverted it per the no-tests rule (KC, 2026-12-11). Fixed when tests come back, before the alpha.
 - **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
 - **Punted:** elder "looks like child" line and repeated "Carries spots" (looks content is placeholder).
@@ -42,7 +47,6 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Next session
 - **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)); no art or dev yet. Needs Desire's rules first.
-- **Rename sweep:** remaining player-facing "Meadow" strings to "Nursery"/"Garden" (D276); code names stay.
 - **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desire is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
 - **2B the dappled patch** (KC: possible eventual, [D268](open-questions.md)): needs a placement rule; fits at 4+ friends.
 - **B's left-outs** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)): the wish (in only if thirst
