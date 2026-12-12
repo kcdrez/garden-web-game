@@ -10,7 +10,6 @@ import { nextPattern } from '../../game/patterns';
 import { sharedPattern } from '../pairing/sharedPattern';
 import { spotsWaiting } from '../../game/sport';
 import type { GameState } from '../../game/state';
-import { formatDuration } from '../format';
 
 /** Every pattern two of your Meadow friends share (once per pair). */
 function sharedByFriends(s: GameState): PatternId[] {
@@ -82,9 +81,9 @@ export function countsForGift(s: GameState, a: number, b: number): string | null
 /** The mark under an elder's name in the Meadow (they're the gardener's, PM call 8's "a mark"). */
 export const ELDER_MARK = 'The gardener’s';
 
-/** The offer's button and its subline: `Take Bramble's seed` · `Their own seed · 10s`. */
+/** The offer's button and its subline: `Take Bramble's seed` · `Their own seed` (it opens at once, D263). */
 export const takeSeedText = (name: string): string => `Take ${name}’s seed`;
-export const ownSeedSubline = (ms: number): string => `Their own seed · ${formatDuration(ms)}`;
+export const OWN_SEED_SUBLINE = 'Their own seed';
 
 /** A parent's greeting to their named child (S3), and who says it. */
 export const greetingText = (personality: PersonalityId): string => FIRST_FRIEND.greeting[personality];
@@ -95,5 +94,3 @@ export const SPROUT_LABEL = 'Sprout';
 /** The unnamed sprout's details title: `Corn sprout`. */
 export const sproutTitle = (plant: PlantId): string => `${PLANTS[plant].name} sprout`;
 
-/** The raise's wait on a friend's card: `🌸 Flower in 45s` (they bloom on their own, #108). */
-export const flowerWaitText = (ms: number): string => `🌸 Flower in ${formatDuration(Math.max(0, ms))}`;

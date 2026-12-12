@@ -7,7 +7,6 @@ import { CORES, CURRENCIES, FIRST_FRIEND, MEADOW_START, MEADOW_VOICE, PLAY_PACE,
 import type { HarvestUse } from './game/harvest';
 import { meadowStart } from './game/meadowStart';
 import type { PairingRules } from './game/pairing';
-import type { PairingLadder } from './game/pairingLadder';
 import type { SeedlingPlanting } from './game/seedlings';
 import type { VoiceLines } from './game/voice';
 import { wakeEveryone } from './game/restSwitch';
@@ -23,7 +22,7 @@ const MEADOW = ['meadow', 'meadow-dev', 'meadow-bloom', 'meadow-bloom-dev'].incl
 
 /**
  * The Meadow core this build plays (D239, D240; KC plays a real day on each): the bloom clock in the `meadow-bloom`
- * builds (D247), else the slow clock (D248). Its numbers feed the pairing and raise rules (content.ts CORES).
+ * builds (D247), else the slow clock (D248). Its numbers feed the pairing rules (content.ts CORES).
  */
 export const CORE: Core = MODE.startsWith('meadow-bloom') ? 'bloom' : 'slow';
 const CORE_NUMBERS = CORES[CORE];
@@ -65,9 +64,6 @@ export const NURSERY: PairingRules = MEADOW
     voices: FIRST_FRIEND.voices, spotsAt: FIRST_FRIEND.spotsAtPairing,
   }
   : {};
-
-/** How long a friend raised in the row takes to flower, by friends raised so far: the core's ladder. */
-export const RAISE_LADDER: PairingLadder = CORE_NUMBERS.flowerMs;
 
 /**
  * The first-friend slice (Meadow builds only): the gardener's offers and note, raising a friend on the bed (R2) with

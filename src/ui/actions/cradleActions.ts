@@ -2,7 +2,6 @@ import { letDrift, plantInRow } from '../../game/cradle';
 import { spotAt } from '../../game/nursery';
 import type { GameState } from '../../game/state';
 import { nameInRow } from '../../game/raising';
-import { CHILD_GROW_MS, RAISE_LADDER } from '../../mode';
 import { DRIFT_MESSAGE, plantedMessage } from '../cradle/labels';
 import { parentNames } from '../pairing/labels';
 import { AT_BOTTOM, atCell } from '../toastPlacement';
@@ -18,14 +17,14 @@ export function cradleActions({ game, pace, apply, patchUi }: ActionContext): Cr
       const seedling = spotAt(game, spot).clearing?.seedling;
       if (!seedling) return;
       const message = plantedMessage(parentNames(game, seedling.parents));
-      if (apply((g, t) => plantInRow(g, spot, t, CHILD_GROW_MS, pick), message, atCell(spot))) keepOpen(spot);
+      if (apply((g, t) => plantInRow(g, spot, t, pick), message, atCell(spot))) keepOpen(spot);
     },
     letDrift: (spot) => {
       if (apply((g, t) => letDrift(g, spot, t), DRIFT_MESSAGE, AT_BOTTOM)) patchUi({ selected: null });
     },
     // Their card stays open, so the parents' greeting shows (S3).
     nameSprout: (spot, name) => {
-      const named = (g: GameState, t: number) => nameInRow(g, spot, t, pace, name, Math.random, RAISE_LADDER);
+      const named = (g: GameState, t: number) => nameInRow(g, spot, t, pace, name);
       if (apply(named, stayMessage(name), atCell(spot))) keepOpen(spot);
     },
   };

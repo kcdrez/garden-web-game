@@ -1,66 +1,56 @@
 // Raising a friend (the first-friend slice's R2, D190, and S2, D194; the cradle row, D225; Meadow builds only): a pair's
 // seedling planted in its place in the row (cradle.ts) sprouts, and at sprout they speak first, then you name them.
-// They stay a sprout until their flower is due, at its time from planting, by the raise ladder (D227; the leaves stage
-// is cut, D246); then they bloom on their own (#108) and step into the Meadow and can pair. Pure rules: `now`, the B+
-// `pace`, the `rng` and the build's raise ladder (its core's, content.ts CORES) come in as arguments.
+// They grow through their stages (sprout, leaves, bud: the stage ladder, stages.ts, D263) and bloom on their own once
+// the last is done, never before their name (#108); then they step into the Meadow and can pair. Pure rules: `now`,
+// the B+ `pace` and the `rng` come in as arguments.
 
-import { CORES, FIRST_FRIEND, MEADOW_START, PLAY_PACE, type BPlusPace } from './content';
+import { FIRST_FRIEND, MEADOW_START, PLAY_PACE, type BPlusPace } from './content';
 import type { Rng } from './colour';
-import { hasSprouted, plantedIn, type PlantedCell } from './cradle';
+import { hasSprouted, plantedIn, sproutAt, type PlantedCell } from './cradle';
 import { giftsOnBloom } from './elderGifts';
-import { yourRooted } from './family';
 import type { Friend } from './friends';
 import { newGift } from './gifts';
 import { changeMothers, newMother, type Rooting } from './mothers';
 import { cleanName } from './names';
 import { closeSpot, changeSpot } from './nursery';
-import { ladderStep, type PairingLadder } from './pairingLadder';
 import { patternTrait } from './patterns';
 import type { Seedling } from './hatch';
 import { settle } from './settle';
+import { bloomDueAt, stageAt, type StageNow } from './stages';
 import type { GameState, Result } from './state';
 
-/** A friend being raised: when their flower is due (an old save's leaves times, D190, D225, are left unread: done). */
+/** A friend being raised: when they were named (their stages are their place's, cradle.ts). Pests hook in here later. */
 export interface Raise {
-  flowerAt: number;
+  namedAt: number;
 }
 
-/** Where a friend is in their raise: a sprout, then, once due, the flower waits for the bloom tap. */
-export type RaiseStage = { kind: 'sprout'; flowerInMs: number } | { kind: 'flowerDue' };
+/** A named friend's place in the row. */
+type RaisedCell = PlantedCell & { friend: { raise: Raise } };
 
-/** Their raise stage at `now`. */
-export const raiseStage = (raise: Raise, now: number): RaiseStage =>
-  (now < raise.flowerAt ? { kind: 'sprout', flowerInMs: raise.flowerAt - now } : { kind: 'flowerDue' });
+/** When the friend in this place blooms (their stages done, and never before their name). */
+export const flowerAt = (cell: RaisedCell): number => bloomDueAt(cell.stages, sproutAt(cell), cell.friend.raise.namedAt);
 
-/** Friends named in the row so far, still being raised. */
-const beingRaised = (s: GameState): number => s.nursery.filter(({ clearing }) => clearing?.stage === 'planted' && clearing.friend).length;
+/** The friend in this place's stage at `now`, and the time to the next. */
+export const raiseNow = (cell: RaisedCell, now: number): StageNow =>
+  stageAt(cell.stages, sproutAt(cell), cell.friend.raise.namedAt, now);
 
-/** How many friends you've raised so far (D227): yours in the Meadow, and those named before, still growing. */
-export const raisedSoFar = (s: GameState): number => yourRooted(s).length + beingRaised(s);
-
-/** The raise of a friend planted at `plantedAt`, named in `s`: the flower ladder's step for friends raised so far. */
-const newRaise = (s: GameState, plantedAt: number, flowerMs: PairingLadder): Raise =>
-  ({ flowerAt: plantedAt + ladderStep(flowerMs, raisedSoFar(s)) });
+/** Is this place's seed named and being raised? */
+export const isRaised = (cell: PlantedCell): cell is RaisedCell => !!cell.friend?.raise;
 
 /** A newly named friend: the personality they sprouted with, a gift kept for the save's shape (hidden, D185), their raise. */
-const namedFriend = (
-  s: GameState, name: string, cell: PlantedCell, now: number, pace: BPlusPace, rng: Rng, flowerMs: PairingLadder,
-): Friend => ({
+const namedFriend = (name: string, cell: PlantedCell, now: number, pace: BPlusPace, rng: Rng): Friend => ({
   name, personality: cell.seedling.personality, since: now, gift: newGift(now, pace, rng), stages: { grownMs: 0, readyMs: 0 },
-  raise: newRaise(s, cell.plantedAt, flowerMs),
+  raise: { namedAt: now },
 });
 
-/** Name the sprout in place `spot` of the row (S2): they become a friend being raised, on the build's `flowerMs` ladder. */
-export function nameInRow(
-  state: GameState, spot: number, now: number, pace: BPlusPace, typed: string, rng: Rng = Math.random,
-  flowerMs: PairingLadder = CORES.slow.flowerMs,
-): Result {
+/** Name the sprout in place `spot` of the row (S2): they become a friend being raised, on their stage times. */
+export function nameInRow(state: GameState, spot: number, now: number, pace: BPlusPace, typed: string, rng: Rng = Math.random): Result {
   const s = settle(state, now);
   const cell = plantedIn(s, spot);
   if (!cell || cell.friend || !hasSprouted(cell, now)) return { ok: false, error: 'No sprout to name there' };
   const name = cleanName(typed);
   if (!name) return { ok: false, error: 'They need a name' };
-  const friend = namedFriend(s, name, cell, now, pace, rng, flowerMs);
+  const friend = namedFriend(name, cell, now, pace, rng);
   return { ok: true, state: changeSpot(s, spot, () => ({ clearing: { ...cell, friend } })) };
 }
 
@@ -85,7 +75,7 @@ function bloomAt(s: GameState, spot: number, at: number): GameState {
 /** The friend in the row whose flower is due soonest, by `now`: their place and flower time; or null. */
 function firstDue(s: GameState, now: number): { spot: number; at: number } | null {
   const due = s.nursery.flatMap(({ clearing }, spot) => {
-    const at = clearing?.stage === 'planted' ? clearing.friend?.raise?.flowerAt : undefined;
+    const at = clearing?.stage === 'planted' && isRaised(clearing) ? flowerAt(clearing) : undefined;
     return at !== undefined && at <= now ? [{ spot, at }] : [];
   });
   return due.reduce<{ spot: number; at: number } | null>((first, d) => (!first || d.at < first.at ? d : first), null);

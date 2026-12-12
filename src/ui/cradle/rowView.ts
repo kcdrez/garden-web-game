@@ -1,9 +1,11 @@
 // The cradle row as the Meadow draws it (D225): one view per place, in arrival order. Pure: state and time in, views out.
 
 import { nextBeeHomeAt } from '../../game/beeRest';
-import { hasSprouted, type PlantedCell } from '../../game/cradle';
+import { hasSprouted, sproutAt, type PlantedCell } from '../../game/cradle';
 import type { Seedling } from '../../game/hatch';
 import type { Clearing } from '../../game/pairing';
+import { flowerAt, isRaised, raiseNow } from '../../game/raising';
+import type { StageNow } from '../../game/stages';
 import type { GameState } from '../../game/state';
 import { parentNames } from '../pairing/labels';
 
@@ -11,23 +13,23 @@ type Place = { spot: number; names: [string, string]; seedling: Seedling };
 
 /**
  * One place in the row: a bee out (its ghost cell), a pod ready (`wrapped` until opened), a seed sprouting, a sprout to
- * name, or a friend growing (a sprout; they bloom on their own, #108).
+ * name, or a friend growing (their stage, D263; they bloom on their own, #108).
  */
 export type CellView = Place & (
   | { kind: 'flying'; remainingMs: number }
   | { kind: 'pod'; wrapped: boolean }
   | { kind: 'seed'; sproutInMs: number }
   | { kind: 'name' }
-  | { kind: 'growing'; name: string; flowerInMs: number }
+  | { kind: 'growing'; name: string; stage: StageNow; flowerInMs: number }
 );
 
 /** A planted place: sprouting, to name, or the friend's raise. */
 function plantedView(place: Place, cell: PlantedCell, now: number): CellView {
-  const friend = cell.friend;
-  if (!friend?.raise) {
-    return hasSprouted(cell, now) ? { ...place, kind: 'name' } : { ...place, kind: 'seed', sproutInMs: cell.plantedAt + cell.growMs - now };
+  if (!isRaised(cell)) {
+    return hasSprouted(cell, now) ? { ...place, kind: 'name' } : { ...place, kind: 'seed', sproutInMs: sproutAt(cell) - now };
   }
-  return { ...place, kind: 'growing', name: friend.name, flowerInMs: Math.max(0, friend.raise.flowerAt - now) };
+  const flowerInMs = Math.max(0, flowerAt(cell) - now);
+  return { ...place, kind: 'growing', name: cell.friend.name, stage: raiseNow(cell, now), flowerInMs };
 }
 
 /** Place `spot`'s view at `now`. */

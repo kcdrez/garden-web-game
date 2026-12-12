@@ -1,16 +1,9 @@
 // Save upgrades: an older save shape in, today's GameState out (or null to start fresh). Pure.
 
-import { FIRST_FRIEND, POT, TUTORIAL, type PlantId, type ResearchId } from './content';
-import { earnGift } from './elderGifts';
-import type { Gardener } from './elderSeeds';
+import { POT, TUTORIAL, type PlantId, type ResearchId } from './content';
 import type { HiveState } from './hive';
-import { growTime, type Plot } from './growth';
-import type { Seedling } from './hatch';
-import type { NurserySpot } from './nursery';
-import type { PlotHatch } from './seedlings';
 import type { Clearing } from './pairing';
-import { patternTrait, twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
-import { seededRng, seedFrom } from './seededRng';
+import { twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
 
@@ -20,8 +13,9 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV30 = Omit<GameState, 'version' | 'beeRests'> & { version: 30 };
-type SaveV29 = Omit<SaveV30, 'version' | 'gardener'> & { version: 29; gardener?: Gardener & { offer?: number } };
+type SaveV31 = Omit<GameState, 'version'> & { version: 31 };
+type SaveV30 = Omit<SaveV31, 'version' | 'beeRests'> & { version: 30 };
+type SaveV29 = Omit<SaveV30, 'version'> & { version: 29 };
 type SaveV28 = Omit<SaveV29, 'version'> & { version: 28 };
 type SaveV27 = Omit<SaveV28, 'version'> & { version: 27 };
 type SaveV26 = Omit<SaveV27, 'version' | 'nursery' | 'bees'> & { version: 26; nursery: SpotV26[] };
@@ -149,53 +143,32 @@ function fromV27(old: SaveV27): SaveV28 {
   };
 }
 
-/** A pair's seedling on a bed as it lies planted in the row, with its time and any friend being raised kept. */
-function plantedFrom(plot: Plot & { hatch: PlotHatch }): Clearing {
-  const seedling: Seedling = { plant: plot.plant, colour: plot.colour!, ...patternTrait(plot), ...plot.hatch };
-  return { stage: 'planted', seedling, plantedAt: plot.plantedAt, growMs: growTime(plot), ...(plot.friend ? { friend: plot.friend } : {}) };
-}
+/** v28 → v29 (one place, D225): the nursery's empty places close up (arrival order). */
+const fromV28 = (old: SaveV28): SaveV29 => ({ ...old, version: 29, nursery: old.nursery.filter((n) => n.clearing) });
 
-/** The row a Meadow save starts with: the beds' seedlings (oldest first), then the tray's (waiting to plant), then its seeds. */
-function rowFrom(old: SaveV28): NurserySpot[] {
-  const onBeds = old.plots.filter((p): p is Plot & { hatch: PlotHatch } => !!p?.hatch).sort((a, b) => a.plantedAt - b.plantedAt);
-  const hatchedAt = old.lastSeen ?? old.startedAt ?? 0;
-  const inTray = old.seedlings.map((seedling): Clearing => ({ stage: 'hatched', hatchedAt, seen: true, seedling }));
-  const moved: NurserySpot[] = [...onBeds.map(plantedFrom), ...inTray].map((clearing) => ({ clearing }));
-  return [...moved, ...old.nursery.filter((n) => n.clearing)];
-}
-
-/**
- * v28 → v29 (one place, D225): the nursery's empty places close up (arrival order). In a Meadow save the beds' seedlings
- * and friends move into the cradle row keeping their times (a due Leaves tap counts as done: the leaves now come on
- * their own), and the tray's seedlings wait there to plant; their beds empty.
- */
-function fromV28(old: SaveV28): SaveV29 {
-  if (!old.gardener) return { ...old, version: 29, nursery: old.nursery.filter((n) => n.clearing) };
-  const plots = old.plots.map((p) => (p?.hatch ? null : p));
-  return { ...old, version: 29, nursery: rowFrom(old), plots, seedlings: [] };
-}
+/** v29 → v30 (D243: the elders' gifts are earned): only Meadow saves had offers, and those start fresh (v32). */
+const fromV29 = (old: SaveV29): SaveV30 => ({ ...old, version: 30 });
 
 /** v30 → v31 (D247: a bee can rest after a flight): no bee is resting yet. */
-const fromV30 = (old: SaveV30): GameState => ({ ...old, version: 31 });
+const fromV30 = (old: SaveV30): SaveV31 => ({ ...old, version: 31 });
+
+/** v31 → v32 (the stage ladder, D263): a save outside the Meadow has no cradle row, so nothing changes. */
+const fromV31 = (old: SaveV31): GameState => ({ ...old, version: 32 });
+
+/** Is this a Meadow save (the first-friend slice's gardener)? */
+const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
 
 /**
- * v29 → v30, and on to v31 (D243: the elders' gifts are earned, not offered on a return): a waiting offer is kept as an
- * earned gift, its seed wrapped at the end of the row (rolled from a seed of the save, so a reload gives the same one).
+ * Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20), or a
+ * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
-function fromV29(old: SaveV29): GameState {
-  const { gardener, ...rest } = old;
-  const s: GameState = fromV30({ ...rest, version: 30, ...(gardener ? { gardener: { given: gardener.given } } : {}) });
-  if (gardener?.offer === undefined) return s;
-  const at = old.lastSeen ?? old.startedAt ?? 0;
-  return earnGift(s, gardener.offer, at, seededRng(seedFrom(at, gardener.offer)), FIRST_FRIEND.voices);
-}
-
-/** Today's save from a parsed one, or null when it's too old (KC, 2026-12-09 and 12-10: no migration before v20). */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 31) return raw as GameState;
-  if (raw.version === 30) return fromV30(raw as SaveV30);
+  if (raw.version === 32) return raw as GameState;
+  if (isMeadowSave(raw)) return null;
+  if (raw.version === 31) return fromV31(raw as SaveV31);
+  if (raw.version === 30) return fromV31(fromV30(raw as SaveV30));
   const v29 = toV29(raw);
-  return v29 && fromV29(v29);
+  return v29 && fromV31(fromV30(fromV29(v29)));
 }
 
 /** A v29 save from a parsed one, or null when it's too old. */

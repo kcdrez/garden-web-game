@@ -14,8 +14,8 @@ import type { GameState } from './state';
 const S = 1_000;
 const M = 60 * S;
 const H = 60 * M;
-/** The bloom core's 6th flight (#108 A's opening, its last step). */
-const FLIGHT = 2 * M;
+/** The bloom core's 6th flight (its own later step, past the opening, D263). */
+const FLIGHT = 10 * S;
 /** The bloom and slow cores, with one bee so each flight is the same bee. */
 const BLOOM: PairingRules = { ladder: CORES.bloom.pairingLadderMs, beeRestMs: CORES.bloom.beeRestMs, bees: { start: 1, after: [] } };
 const SLOW: PairingRules = { ladder: CORES.slow.pairingLadderMs, beeRestMs: CORES.slow.beeRestMs, bees: { start: 1, after: [] } };
@@ -76,7 +76,7 @@ describe('the bloom core: each bee rests after a flight (D247, D250)', () => {
 describe('the slow core: bees never rest (D248)', () => {
   it('each flight follows the last at once', () => {
     const { s, left } = flyAll(SLOW, 6);
-    expect(left.slice(1).map((t, i) => t - left[i])).toEqual([3 * S, 20 * S, 45 * S, 1 * M, 90 * S]);
+    expect(left.slice(1).map((t, i) => t - left[i])).toEqual([10 * S, 150 * S, 3 * M, 5 * M, 10 * M]);
     expect(s.beeRests).toEqual({});
   });
 });

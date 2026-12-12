@@ -55,7 +55,7 @@ export function giftsOnBloom(
   return earned.reduce((acc, elder) => earnGift(acc, elder, now, seededRng(seedFrom(now, elder)), voices), s);
 }
 
-/** Pairings you've made yourself: the count, less the first pick's seed (the bee carried it too). */
+/** Pairings you've made yourself: the count, less the first pick's seed (it counts as a pairing too). */
 const yourPairings = (s: GameState): number => Math.max(0, (s.pairings ?? 0) - 1);
 
 /** After a pairing: from the FIRST_FRIEND.nudgeAfterPairings-th on, the gardener points at one waiting elder not yet pointed at. */

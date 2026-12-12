@@ -57,7 +57,7 @@ function RootedDetails({ s, now, pace, actions, index, m, prompted }: MotherDeta
     }
     return (
       <>
-        <ElderSeedButton s={s} index={index} now={now} pace={pace} actions={actions} />
+        <ElderSeedButton s={s} index={index} now={now} actions={actions} />
         {moment === 'waiting' && <GiftBundle m={m} />}
         <MotherBody s={s} m={m} index={index} state={states[index]} now={now} pace={pace} actions={actions} canWake={canWake(s, index, now)}
           onWake={waking.wake} pairing={pairingView(s, index, now)} onPair={pairing.open} />

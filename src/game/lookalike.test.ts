@@ -49,7 +49,8 @@ describe('whom a seed looks like', () => {
   it('counts a friend named in the row, still growing', () => {
     const seedling: Seedling = { ...corn(BLUE), personality: 'eager', parents: [0, 0] };
     const friend = { name: 'Pip' } as Friend;
-    const s = addSpot(withThimble(), { stage: 'planted', seedling, plantedAt: 0, growMs: 0, friend });
+    const stages = { stagesMs: [], afterNameMs: 0 };
+    const s = addSpot(withThimble(), { stage: 'planted', seedling, plantedAt: 0, growMs: 0, stages, friend });
     expect(lookalikeOf(s, corn(BLUE))).toBe('Pip');
   });
 });

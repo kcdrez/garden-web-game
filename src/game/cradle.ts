@@ -1,27 +1,32 @@
 // The cradle row (D225, option A; Meadow builds only): the nursery and the bed are one row. A pod's pick plants the seed
 // right in its place (no beds, no tray), and a present's stowaway (D216) is planted with it in the next place (#206).
-// The seed sprouts there, is named, and is raised until it blooms into the Meadow (raising.ts). A pod can raise none:
-// a mixed pod's seeds drift off whole (D228), offered on its card before planting; once planted, a seed is raised (D232).
+// The seed sprouts there on the stage ladder (stages.ts), is named, and is raised until it blooms into the Meadow
+// (raising.ts). A pod can raise none: a mixed pod's seeds drift off whole (D228), offered on its card before planting;
+// once planted, a seed is raised (D232).
 // The elders' own seeds open on their own (#108), and an all-alike pod straight to its sprout on its tap, with no drift
 // (D232, D251). Places keep arrival order (nursery.ts).
 // Pure rules: `now` comes in as an argument.
 
-import { MEADOW_START } from './content';
-import { isElder } from './family';
+import { RAISE_STAGES } from './content';
+import { isElder, yourRooted } from './family';
 import type { Friend } from './friends';
 import type { Seedling } from './hatch';
-import { lineGrowMs } from './lineBonus';
 import { addSpot, changeSpot, closeSpot, spotAt } from './nursery';
 import type { Clearing } from './pairing';
 import { pickFromPod } from './pod';
 import { settle } from './settle';
+import { stageRung, type StageTimes } from './stages';
 import type { GameState, Result } from './state';
 
-/** A seed planted in its place: when, how long it takes to sprout, and once named, the friend being raised. */
+/**
+ * A seed planted in its place: when, how long it takes to sprout, its stage times after that (its friend number's rung,
+ * stored at planting), and once named, the friend being raised.
+ */
 export interface Planted {
   stage: 'planted';
   plantedAt: number;
   growMs: number;
+  stages: StageTimes;
   friend?: Friend;
 }
 
@@ -34,33 +39,41 @@ export function plantedIn(s: GameState, spot: number): PlantedCell | null {
   return clearing?.stage === 'planted' ? clearing : null;
 }
 
-/** Has the planted seed sprouted by `now` (it speaks, and waits for a name)? */
-export const hasSprouted = (cell: PlantedCell, now: number): boolean => now >= cell.plantedAt + cell.growMs;
+/** When the planted seed sprouts. */
+export const sproutAt = (cell: PlantedCell): number => cell.plantedAt + cell.growMs;
 
-/** A seedling planted at `now`: its kind's time capped at `growCapMs` (the Meadow start's), its personality's bonus on. */
-const plantedSeed = (seedling: Seedling, now: number, growCapMs?: number): PlantedCell => ({
-  stage: 'planted', seedling, plantedAt: now, growMs: lineGrowMs(seedling.plant, seedling.personality, growCapMs),
-});
+/** Has the planted seed sprouted by `now` (it speaks, and waits for a name)? */
+export const hasSprouted = (cell: PlantedCell, now: number): boolean => now >= sproutAt(cell);
+
+/** The friend number a seed planted now gets (D263): your friends in the Meadow and those planted in the row, + 1. */
+const nextFriendNumber = (s: GameState): number =>
+  yourRooted(s).length + s.nursery.filter(({ clearing }) => clearing?.stage === 'planted').length + 1;
+
+/** A seedling planted at `now` in `s`: its sprout and stage times by its friend number's rung of the stage ladder. */
+function plantedSeed(s: GameState, seedling: Seedling, now: number): PlantedCell {
+  const { sproutMs, ...stages } = stageRung(RAISE_STAGES, nextFriendNumber(s));
+  return { stage: 'planted', seedling, plantedAt: now, growMs: sproutMs, stages };
+}
 
 /** The same game with each of a present's stowaways in a new place at the end: planted now (#206), or still waiting. */
-function placeStowaways(s: GameState, clearing: Clearing, now: number, plant: boolean, growCapMs?: number): GameState {
+function placeStowaways(s: GameState, clearing: Clearing, now: number, plant: boolean): GameState {
   const hatchedAt = clearing.stage === 'hatched' ? clearing.hatchedAt : now;
   const waiting = (seedling: Seedling): Clearing => ({ stage: 'hatched', hatchedAt, seen: true, seedling });
-  return (clearing.extras ?? []).reduce((acc, extra) => addSpot(acc, plant ? plantedSeed(extra, now, growCapMs) : waiting(extra)), s);
+  return (clearing.extras ?? []).reduce((acc, extra) => addSpot(acc, plant ? plantedSeed(acc, extra, now) : waiting(extra)), s);
 }
 
 /**
  * Plant seed `pick` of the opened pod in place `spot` (the one shown without a pick, as an all-same pod opens): it's
  * planted right there at `now`, the others drift off (D222), and a stowaway is planted in the next place (#206).
  */
-export function plantInRow(state: GameState, spot: number, now: number, growCapMs?: number, pick?: number): Result {
+export function plantInRow(state: GameState, spot: number, now: number, pick?: number): Result {
   const s = settle(state, now);
   const clearing = spotAt(s, spot).clearing;
   if (clearing?.stage !== 'hatched') return { ok: false, error: 'No seed to plant there' };
   const seedling = pickFromPod(clearing, pick);
   if (!seedling) return { ok: false, error: 'No such seed in the pod' };
-  const planted = changeSpot(s, spot, () => ({ clearing: plantedSeed(seedling, now, growCapMs) }));
-  return { ok: true, state: placeStowaways(planted, clearing, now, true, growCapMs) };
+  const planted = changeSpot(s, spot, () => ({ clearing: plantedSeed(s, seedling, now) }));
+  return { ok: true, state: placeStowaways(planted, clearing, now, true) };
 }
 
 /** Is this an elder's own seed (the first friend, the gardener's gifts)? It opens straight to its sprout (D232). */
@@ -74,14 +87,14 @@ const opensOnItsOwn = (s: GameState, clearing: Clearing): boolean =>
   clearing.stage === 'hatched' && isElderGift(s, clearing.seedling) && !clearing.pod && !clearing.extras;
 
 /**
- * For `settle`: each elder's own seed with nothing to reveal is planted on its own, at the moment it opened, capped at
- * the Meadow start's sprout time (the cradle row is Meadow builds only).
+ * For `settle`: each elder's own seed with nothing to reveal is planted on its own, at the moment it opened (the cradle
+ * row is Meadow builds only).
  */
 export function openElderSeeds(s: GameState): GameState {
   const spot = s.nursery.findIndex(({ clearing }) => clearing && opensOnItsOwn(s, clearing));
   if (spot < 0) return s;
   const clearing = spotAt(s, spot).clearing as Extract<Clearing, { stage: 'hatched' }>;
-  const planted = plantedSeed(clearing.seedling, clearing.hatchedAt, MEADOW_START.childGrowMs);
+  const planted = plantedSeed(s, clearing.seedling, clearing.hatchedAt);
   return openElderSeeds(changeSpot(s, spot, () => ({ clearing: planted })));
 }
 

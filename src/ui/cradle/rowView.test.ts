@@ -7,7 +7,7 @@ import { nameInRow } from '../../game/raising';
 import type { GameState } from '../../game/state';
 import { T0, ok, withPairs } from '../../game/testing';
 import { formatClockTime } from '../format';
-import { cellLabel, cellPill, readyWhen, rowSummary, NOTHING_COMING } from './labels';
+import { cellLabel, cellPill, readyWhen, rowSummary, stageRowText, NOTHING_COMING } from './labels';
 import { nextEvent, rowCells } from './rowView';
 
 const seedling = {
@@ -16,12 +16,19 @@ const seedling = {
 const flying: Clearing = { stage: 'pairing', startedAt: T0, ms: 40_000, bee: 0, seedling };
 const pod: Clearing = { stage: 'hatched', hatchedAt: T0, seedling };
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
-const row = (...cells: Clearing[]): GameState => cells.reduce(addSpot, { ...withPairs(), nursery: [] });
+/** A row in a Meadow of elders only (so the first seed planted is friend 1). */
+const row = (...cells: Clearing[]): GameState => {
+  const elders = withPairs().mothers!.map((m) => ({ ...m, elder: true as const }));
+  return cells.reduce(addSpot, { ...withPairs(), mothers: elders, nursery: [] });
+};
 
-/** A row of a bee out, a wrapped pod, an eager seed sprouting (×0.85), a sprout to name, a friend growing (5 raised: 3 min, #108 A). */
+/**
+ * A row of a bee out, a wrapped pod, friend 1's seed sprouting (3 s), friend 2's sprout to name, and friend 3 growing,
+ * in their leaves since 15 s (planted a minute ago: sprout at 15 s, leaves 30 s later, bud 45 s after that; D263).
+ */
 function fullRow(): GameState {
-  const planted = ok(plantInRow(row(flying, pod, pod, pod, pod), 2, T0, 10_000));
-  const sprouts = ok(plantInRow(ok(plantInRow(planted, 3, T0 - 20_000, 10_000)), 4, T0 - 20_000, 10_000));
+  const planted = ok(plantInRow(row(flying, pod, pod, pod, pod), 2, T0));
+  const sprouts = ok(plantInRow(ok(plantInRow(planted, 3, T0 - 60_000)), 4, T0 - 60_000));
   return ok(nameInRow(sprouts, 4, T0, pace, 'Wren'));
 }
 
@@ -29,15 +36,21 @@ describe('the cradle row\'s views and words (D225)', () => {
   it('every place in arrival order, with its pill, never colour alone', () => {
     const cells = rowCells(fullRow(), T0);
     expect(cells.map((c) => c.kind)).toEqual(['flying', 'pod', 'seed', 'name', 'growing']);
-    expect(cells.map(cellPill)).toEqual(['🐝 40s', '🎀 Ready', '⏱ 9s', '✏️ Name', '⏱ 2m 40s']);
+    expect(cells.map(cellPill)).toEqual(['🐝 40s', '🎀 Ready', '⏱ 3s', '✏️ Name', '🌱 Leaves · 30s']);
   });
 
   it('read out per Arthur\'s note', () => {
     const cells = rowCells(fullRow(), T0);
     expect(cells.map(cellLabel)).toEqual([
-      'Bee out with M0 and M1, back in 40s', "M0 and M1's pod, ready to open, new", 'Seedling of M0 and M1, sprouts in 9s',
-      'Seedling of M0 and M1, sprout, ready to name', 'Wren, sprout, flower in 2m 40s',
+      'Bee out with M0 and M1, back in 40s', "M0 and M1's pod, ready to open, new", 'Seedling of M0 and M1, sprouts in 3s',
+      'Seedling of M0 and M1, sprout, ready to name', 'Wren, leaves, bud in 30s',
     ]);
+  });
+
+  it('a growing friend\'s card shows their stage and the next (D263)', () => {
+    const wren = rowCells(fullRow(), T0)[4];
+    expect(wren.kind === 'growing' && stageRowText(wren.stage)).toBe('🌱 Leaves · bud in 30s');
+    expect(stageRowText({ stage: 'bud', next: 'bloom', nextInMs: 45_000 })).toBe('🌱 Bud · bloom in 45s');
   });
 
   it('the summary says what waits for you, else the next thing to happen (D249), else nothing on its way', () => {

@@ -9,7 +9,7 @@ import { startPairing, type PairingRules } from './pairing';
 import { nameInRow } from './raising';
 import { settle } from './settle';
 import type { GameState } from './state';
-import { ok, seq, T0 } from './testing';
+import { bloomTimeIn, ok, seq, T0 } from './testing';
 
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const RULES: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: MEADOW_START.bees, voices: FIRST_FRIEND.voices };
@@ -23,15 +23,15 @@ const HOUR = 3_600_000;
 function raiseNewest(s: GameState, at: number): { s: GameState; at: number; named: GameState } {
   const spot = s.nursery.length - 1;
   const opened = settle(s, at);
-  const planted = plantedIn(opened, spot) ? opened : ok(plantInRow(opened, spot, at, MEADOW_START.childGrowMs));
+  const planted = plantedIn(opened, spot) ? opened : ok(plantInRow(opened, spot, at));
   const sprouted = Math.max(at, plantedIn(planted, spot)!.plantedAt + plantedIn(planted, spot)!.growMs);
   const named = ok(nameInRow(planted, spot, sprouted, pace, 'Fern', seq(0.5)));
-  const flowerAt = plantedIn(named, spot)!.friend!.raise!.flowerAt;
+  const flowerAt = bloomTimeIn(named, spot);
   return { s: settle(named, flowerAt), at: flowerAt, named };
 }
 
 /** Picked Old Rowan (elder 0); their child, your first friend, is in the Meadow at index 3. */
-const picked = ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES));
+const picked = ok(takeElderSeed(start, 0, T0, seq(0.5), RULES));
 const first = raiseNewest(picked, T0 + HOUR);
 
 describe('the elders\' gifts are earned when a child of theirs blooms (D243)', () => {

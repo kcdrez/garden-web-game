@@ -2,11 +2,25 @@
 // for the UI/UX pass, D215]
 
 import type { NextBee } from '../../game/bees';
+import type { RaiseStage, StageNow } from '../../game/stages';
 import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
 import { cellTimerMs, needsYou, type CellView, type NextEvent } from './rowView';
 
-/** A place's pill, icon and word (never colour alone): `🎀 Ready`, `✏️ Name`, `🌸 Bloom`, `⏱ 1m 20s`, `🐝 40s`. */
+/** A friend's stage and what comes next, in words (D263). [PLACEHOLDER: words and the one icon; stage art waits, D215] */
+const STAGE_WORDS: Record<RaiseStage | 'bloom', string> = { sprout: 'Sprout', leaves: 'Leaves', bud: 'Bud', bloom: 'Bloom' };
+const STAGE_ICON = '🌱';
+
+/** A growing friend's pill: their stage and the time to the next (`🌱 Leaves · 20s`). */
+const stagePill = ({ stage, nextInMs }: StageNow): string => `${STAGE_ICON} ${STAGE_WORDS[stage]} · ${formatDuration(nextInMs)}`;
+
+/** What comes next for them, and when: `bud in 20s`. */
+const nextStageText = ({ next, nextInMs }: StageNow): string => `${STAGE_WORDS[next].toLowerCase()} in ${formatDuration(nextInMs)}`;
+
+/** A growing friend's stage row on their card, as the style guide's stage row: `🌱 Leaves · bud in 20s`. */
+export const stageRowText = (now: StageNow): string => `${STAGE_ICON} ${STAGE_WORDS[now.stage]} · ${nextStageText(now)}`;
+
+/** A place's pill, icon and word (never colour alone): `🎀 Ready`, `✏️ Name`, `🌱 Leaves · 20s`, `⏱ 8s`, `🐝 40s`. */
 export function cellPill(cell: CellView): string {
   switch (cell.kind) {
     case 'flying':
@@ -15,6 +29,8 @@ export function cellPill(cell: CellView): string {
       return '🎀 Ready';
     case 'name':
       return '✏️ Name';
+    case 'growing':
+      return stagePill(cell.stage);
     default:
       return `⏱ ${formatDuration(cellTimerMs(cell)!)}`;
   }
@@ -26,7 +42,7 @@ const parentsOf = (cell: CellView): string => bothNames(...cell.names);
 /** Who's in the place, under its art: the friend's name, else the parents'. */
 export const cellName = (cell: CellView): string => ('name' in cell ? cell.name : parentsOf(cell));
 
-/** A place read out (Arthur's note): `Pip and Moss's pod, ready to open`, `Wren, sprout, flower in 1m 20s`. */
+/** A place read out (Arthur's note): `Pip and Moss's pod, ready to open`, `Wren, leaves, bud in 20s`. */
 export function cellLabel(cell: CellView): string {
   switch (cell.kind) {
     case 'flying':
@@ -38,7 +54,7 @@ export function cellLabel(cell: CellView): string {
     case 'name':
       return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
     case 'growing':
-      return `${cell.name}, sprout, flower in ${formatDuration(cell.flowerInMs)}`;
+      return `${cell.name}, ${STAGE_WORDS[cell.stage.stage].toLowerCase()}, ${nextStageText(cell.stage)}`;
   }
 }
 

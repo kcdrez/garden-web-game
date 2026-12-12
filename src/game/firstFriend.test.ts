@@ -8,8 +8,8 @@ import { rollPersonality } from './hatch';
 import { nearestStarter } from './lineage';
 import { meadowStart } from './meadowStart';
 import { changeSpot, spotAt } from './nursery';
-import { pairCandidates, startPairing, type PairingRules } from './pairing';
-import { nameInRow, raiseStage } from './raising';
+import { nextPairingMs, pairCandidates, startPairing, type PairingRules } from './pairing';
+import { nameInRow } from './raising';
 import { hasSprouted, letDrift, plantedIn, plantInRow } from './cradle';
 import { closeHuff, isReturn, openGame, stayInGame } from './returns';
 import { meetSeedling } from './seedlings';
@@ -18,7 +18,7 @@ import { outsideColour, spotsWaiting, withSport } from './sport';
 import { settle } from './settle';
 import type { GameState } from './state';
 import { friendVoice } from './voice';
-import { ok, seq, T0 } from './testing';
+import { bloomTimeIn, ok, seq, T0 } from './testing';
 
 const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
 const RULES: PairingRules = {
@@ -30,7 +30,7 @@ const start = meadowStart(T0, pace, seq(0.5));
 /** When the seed in `spot` opens. */
 const opensAt = (s: GameState, spot: number): number => {
   const c = spotAt(s, spot).clearing!;
-  if (c.stage === 'planted') throw new Error('Already planted');
+  if (c.stage === 'planted') return c.plantedAt;
   return c.stage === 'pairing' ? c.startedAt + c.ms : c.hatchedAt;
 };
 
@@ -40,7 +40,7 @@ const newestSpot = (s: GameState): number =>
 
 /** Every opened seed planted in its place at `at`. */
 const plantAll = (s: GameState, at: number): GameState =>
-  s.nursery.reduce((acc, n, i) => (n.clearing?.stage === 'hatched' ? ok(plantInRow(acc, i, at, MEADOW_START.childGrowMs)) : acc), s);
+  s.nursery.reduce((acc, n, i) => (n.clearing?.stage === 'hatched' ? ok(plantInRow(acc, i, at)) : acc), s);
 
 /**
  * Plant the seed in `spot` in its place when it opens (an elder's own seed plants itself, #108): the state, the place,
@@ -49,7 +49,7 @@ const plantAll = (s: GameState, at: number): GameState =>
 function plantFrom(s: GameState, spot: number, at: number): { s: GameState; spot: number; at: number } {
   const t = Math.max(at, opensAt(s, spot));
   const opened = settle(s, t);
-  const planted = plantedIn(opened, spot) ? opened : ok(plantInRow(opened, spot, t, MEADOW_START.childGrowMs));
+  const planted = plantedIn(opened, spot) ? opened : ok(plantInRow(opened, spot, t));
   const cell = plantedIn(planted, spot)!;
   return { s: planted, spot, at: Math.max(t, cell.plantedAt + cell.growMs) };
 }
@@ -57,25 +57,30 @@ function plantFrom(s: GameState, spot: number, at: number): { s: GameState; spot
 /** Name the sprout in `spot`; they bloom on their own once their flower is due (#108) and step into the Meadow. */
 function raise({ s, spot, at }: { s: GameState; spot: number; at: number }, name: string): { s: GameState; at: number } {
   const named = ok(nameInRow(s, spot, at, pace, name, seq(0.5)));
-  const flowerAt = Math.max(at, plantedIn(named, spot)!.friend!.raise!.flowerAt);
+  const flowerAt = Math.max(at, bloomTimeIn(named, spot));
   return { s: settle(named, flowerAt), at: flowerAt };
 }
 
 describe('the first choice (F2, D204)', () => {
-  const picked = ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES));
+  const picked = ok(takeElderSeed(start, 0, T0, seq(0.5), RULES));
   const seed = spotAt(picked, 0).clearing!.seedling;
 
-  it('the picked elder\'s own seed opens in a nursery spot on the ladder\'s first step, as pairing 1', () => {
+  it('the picked elder\'s own seed opens at once, planted in the row: no bee flies for it, but it is pairing 1 (D263)', () => {
     expect(seed.parents).toEqual([0, 0]);
-    expect(opensAt(picked, 0) - T0).toBe(CORES.slow.pairingLadderMs[0]);
+    expect(plantedIn(picked, 0)).toMatchObject({ plantedAt: T0, growMs: 3_000 });
     expect(picked.pairings).toBe(1);
     expect(picked.gardener).toEqual({ given: [0] });
-    expect(picked.mothers![0].pairing).toBe(true);
+    expect(picked.mothers![0].pairing).toBeUndefined();
+  });
+
+  it('so the bee\'s first flight is the first cross: 10 s, then 2:30, then 3 min, under both cores (D263)', () => {
+    expect(nextPairingMs(picked, T0, pace, RULES)).toBe(10_000);
+    for (const core of ['slow', 'bloom'] as Core[]) expect(CORES[core].pairingLadderMs.slice(0, 3)).toEqual([10_000, 150_000, 180_000]);
   });
 
   it('is a true primary, within the blend\'s few degrees of their elder, and plain', () => {
     for (const r of [0, 0.25, 0.5, 0.75, 0.99]) {
-      const s = ok(takeElderSeed(start, 2, T0, pace, seq(r), RULES));
+      const s = ok(takeElderSeed(start, 2, T0, seq(r), RULES));
       const own = spotAt(s, 0).clearing!.seedling;
       const gap = Math.abs(own.colour.hue - start.mothers![2].colour!.hue);
       expect(Math.min(gap, 360 - gap)).toBeLessThanOrEqual(4);
@@ -96,7 +101,7 @@ describe('the first choice (F2, D204)', () => {
 });
 
 describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
-  const picked = ok(takeElderSeed(start, 2, T0, pace, seq(0.5), RULES));
+  const picked = ok(takeElderSeed(start, 2, T0, seq(0.5), RULES));
   const planted = plantFrom(picked, 0, T0);
 
   it('the pick is the planting: the seed grows right in its place, then sprouts with no name yet', () => {
@@ -108,64 +113,43 @@ describe('raising a friend in the cradle row (R2, S2; D225, D227)', () => {
     expect(planted.at - T0).toBeLessThan(25_000);
   });
 
-  it('naming makes them a friend with the voice they sprouted with; the first friend is on the ladder\'s first step', () => {
+  it('naming makes them a friend with the voice they sprouted with, raised from their name', () => {
     expect(nameInRow(planted.s, 0, planted.at - 1, pace, 'Fern').ok).toBe(false);
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
     const cell = plantedIn(named, 0)!;
     expect(cell.friend!.personality).toBe('generous');
-    expect(cell.friend!.raise).toEqual({ flowerAt: cell.plantedAt + 5_000 });
+    expect(cell.friend!.raise).toEqual({ namedAt: planted.at });
   });
 
-  it('a sprout until their flower (no leaves stage, D246); then they bloom on their own, at that time (#108)', () => {
-    const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
+  it('the first friend is a sprout only, and blooms on their own 6 s after their name, however long it took (D263)', () => {
+    const late = planted.at + 20_000;
+    const named = ok(nameInRow(planted.s, 0, late, pace, 'Fern'));
     const friend = plantedIn(named, 0)!.friend!;
-    const r = friend.raise!;
-    expect(raiseStage(r, r.flowerAt - 1)).toEqual({ kind: 'sprout', flowerInMs: 1 });
-    expect(friendVoice({ plant: 'corn' }, friend, r.flowerAt - 1).moment).toBe('named');
-    expect(settle(named, r.flowerAt - 1).mothers).toHaveLength(3); // not yet
-    const bloomed = settle(named, r.flowerAt + HOUR); // read an hour later: bloomed at their flower time
-    expect(bloomed.mothers![3]).toMatchObject({ name: 'Fern', parents: [2, 2], graduatedAt: r.flowerAt, upkeep: 0 });
+    const bloom = bloomTimeIn(named, 0);
+    expect(bloom).toBe(late + 6_000);
+    expect(friendVoice({ plant: 'corn' }, friend, bloom - 1).moment).toBe('named');
+    expect(settle(named, bloom - 1).mothers).toHaveLength(3); // not yet
+    const bloomed = settle(named, bloom + HOUR); // read an hour later: bloomed at their flower time
+    expect(bloomed.mothers![3]).toMatchObject({ name: 'Fern', parents: [2, 2], graduatedAt: bloom, upkeep: 0 });
     expect(bloomed.nursery).toEqual([]);
-    expect(settle(bloomed, r.flowerAt + 2 * HOUR)).toEqual(bloomed); // once
+    expect(settle(bloomed, bloom + 2 * HOUR)).toEqual(bloomed); // once
   });
 
-  it('an old save\'s raise with leaves times and a tapped leaves line: leaves count as done, the line is no longer said', () => {
-    const old = { leavesAt: T0 + 60_000, leavesTapped: T0 + 60_000, flowerAt: T0 + 120_000 };
-    expect(raiseStage(old, T0 + 70_000)).toEqual({ kind: 'sprout', flowerInMs: 50_000 });
-    expect(raiseStage(old, T0 + 120_000).kind).toBe('flowerDue');
-    const friend = { ...plantedIn(ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern')), 0)!.friend!, raise: old };
+  it('an old line about leaves is no longer said', () => {
+    const friend = plantedIn(ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern')), 0)!.friend!;
     const oldSaid = { ...friend, said: { line: 'leaves', at: T0 + 60_000 } } as unknown as Friend;
     expect(friendVoice({ plant: 'corn' }, oldSaid, T0 + 70_000).moment).toBe('named');
   });
 
-  /** Seconds to flower for a friend named with `raised` raised before, on the core's raise ladder. */
-  const flowerSeconds = (core: Core) => (raised: number): number => {
-    const friends = Array.from({ length: raised }, () => ({ ...start.mothers![0], elder: undefined }));
-    const s = { ...planted.s, mothers: [...start.mothers!, ...friends] };
-    const cell = plantedIn(ok(nameInRow(s, 0, planted.at, pace, 'Wren', Math.random, CORES[core].flowerMs)), 0)!;
-    return (cell.friend!.raise!.flowerAt - cell.plantedAt) / 1_000;
-  };
-
-  it('the slow core: the flower by friends raised so far: 5, 15, 20, 30 s, then 1, 3, 3, 5, 10 min (D227, #108 A)', () => {
-    expect(Array.from({ length: 10 }, (_, n) => flowerSeconds('slow')(n))).toEqual([5, 15, 20, 30, 60, 180, 180, 300, 600, 600]);
-  });
-
-  it('the bloom core: 5, 15, 20, 30 s, then 1 min for everyone (D247, #108 A)', () => {
-    expect([0, 1, 2, 3, 4, 9].map(flowerSeconds('bloom'))).toEqual([5, 15, 20, 30, 60, 60]);
-  });
-
-  it('a friend named while another is still growing counts them as raised', () => {
+  it('a seed planted while another friend grows counts them: its friend number is the next (D263)', () => {
     const named = ok(nameInRow(planted.s, 0, planted.at, pace, 'Fern'));
-    const s = { ...named, mothers: [...named.mothers!, ...[1, 2, 3].map(() => ({ ...start.mothers![0], elder: undefined }))] };
-    const second = ok(takeElderSeed({ ...s, gardener: { given: [] } }, 0, planted.at, pace, seq(0.5), RULES));
-    const next = plantFrom(second, 1, planted.at);
-    const cell = plantedIn(ok(nameInRow(next.s, 1, next.at, pace, 'Wren')), 1)!;
-    expect(cell.friend!.raise!.flowerAt - cell.plantedAt).toBe(60_000); // 3 rooted + Fern: the 5th step
+    const second = ok(takeElderSeed({ ...named, gardener: { given: [] } }, 0, planted.at, seq(0.5), RULES));
+    expect(plantedIn(second, 1)!.growMs).toBe(15_000); // friend 2's sprout
   });
 });
 
 describe('the first pollination (P2) and who pairs with whom', () => {
-  const picked = ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES));
+  const picked = ok(takeElderSeed(start, 0, T0, seq(0.5), RULES));
   const first = raise(plantFrom(picked, 0, T0), 'Fern');
 
   it('your flowered friend can be pollinated by any elder, their own parent included; elders only with yours', () => {
@@ -188,7 +172,7 @@ describe('the first pollination (P2) and who pairs with whom', () => {
 describe('the spots moment (T2, D207; the stowaway, D216)', () => {
   /** A straight play-through, each tap as soon as it's allowed, pairing the first friend with each elder in turn. */
   function playToFourth(): { s: GameState; minutes: number; seed: ReturnType<typeof spotAt>['clearing'] } {
-    const picked = ok(takeElderSeed(start, 0, T0, pace, seq(0.5), RULES));
+    const picked = ok(takeElderSeed(start, 0, T0, seq(0.5), RULES));
     let { s, at } = raise(plantFrom(picked, 0, T0), 'Fern');
     for (let partner = 0; (s.pairings ?? 0) < FIRST_FRIEND.spotsAtPairing; partner++) {
       s = ok(startPairing(s, 3, partner % 3, at, pace, seq(0.5), RULES));
@@ -227,7 +211,7 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
     const opened = meetSeedling(settle(s, at), spot);
     expect(spotsWaiting(opened)).toBe(true); // the gardener's line plays on the open
     const planned = spotAt(opened, spot).clearing!.seedling;
-    const both = ok(plantInRow(opened, spot, at, MEADOW_START.childGrowMs));
+    const both = ok(plantInRow(opened, spot, at));
     expect(plantedIn(both, spot)!.seedling).toEqual(planned);
     expect(both.nursery).toHaveLength(opened.nursery.length + 1);
     expect(plantedIn(both, both.nursery.length - 1)).toMatchObject({ plantedAt: at, seedling: { sport: true } });
@@ -293,7 +277,7 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
 });
 
 describe('returns and H1\'s huff', () => {
-  const picked = ok(takeElderSeed(start, 1, T0, pace, seq(0.5), RULES)); // picked yellow
+  const picked = ok(takeElderSeed(start, 1, T0, seq(0.5), RULES)); // picked yellow
 
   it('a return is the first open ≥ 4 h after the game was last seen; a shorter gap is no return', () => {
     expect(isReturn(picked, T0 + 4 * HOUR - 1)).toBe(false);

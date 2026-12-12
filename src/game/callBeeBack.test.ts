@@ -41,16 +41,14 @@ describe('calling the bee back (D213): a cancelled pollination never happened', 
   });
 });
 
-describe('calling the bee back from an elder\'s own seed', () => {
+describe('the elder\'s pick has no bee to call back (D263)', () => {
   const pace = { ...PLAY_PACE, ...MEADOW_START.pace };
   const rules: PairingRules = { ...RULES, voices: FIRST_FRIEND.voices };
   const start = meadowStart(T0, pace, seq(0.5));
 
-  it('the first choice\'s seed goes back to the choice: every elder offers again', () => {
-    const taken = ok(takeElderSeed(start, 1, T0, pace, seq(0.5), rules));
+  it('their seed opens at once, so nothing can be called back and the choice is made', () => {
+    const taken = ok(takeElderSeed(start, 1, T0, seq(0.5), rules));
     expect(offeredElders(taken)).toEqual([]);
-    const back = ok(callBeeBack(taken, 0, T0 + 1));
-    expect(back.gardener).toEqual({ given: [] });
-    expect(offeredElders(back)).toEqual(offeredElders(start));
+    expect(callBeeBack(taken, 0, T0).ok).toBe(false);
   });
 });

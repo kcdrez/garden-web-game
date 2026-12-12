@@ -8,6 +8,8 @@
 // - Plot unlocks are the quick early builds (10s, 1m, 3m, ...; D99). Well upgrades keep your
 //   water and refill progress; they matter between sessions.
 
+import type { StageRung } from './stages';
+
 const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
 export const HOUR = 60 * MINUTE;
@@ -899,8 +901,7 @@ export const MEADOW_START = {
   }[],
   /**
    * A pair's child planted in a bed sprouts in at most this long (a quicker kind keeps its own time; its personality's
-   * bonus applies); then it’s raised (CORES[core].flowerMs). [PLACEHOLDER: Simon rechecks; 3 s (D245); was 10 s (R2,
-   * D190), and 2 min to grown before that]
+   * bonus applies). The cradle row's seeds sprout on the stage ladder instead (RAISE_STAGES). [PLACEHOLDER: 3 s (D245)]
    */
   childGrowMs: 3 * SECOND,
   /**
@@ -924,45 +925,63 @@ export const MEADOW_START = {
 };
 
 /**
+ * The stage ladder (B's thin slice, batch 1; D257, D263; Meadow builds only, both cores' shared opening): a friend
+ * raised in the cradle row grows sprout → leaves → bud → bloom (stages.ts). One rung per friend, by their friend number
+ * when the seed is planted (friends raised so far + 1); the last rung repeats. Each rung: `sproutMs` from planting to
+ * the sprout; `stagesMs` the sprout's, the leaves' and the bud's lengths in turn, counted from the sprout (fewer: the
+ * later stages are skipped); `afterNameMs` the least time from the name to the bloom (nothing blooms before the name).
+ * [PLACEHOLDER: Simon's run (c52b851); friend 2's sprout 15 s while KC picks 10 or 15 s (#113)]
+ */
+const FRIEND_4_STAGES = { sproutMs: 20 * SECOND, stagesMs: [45 * SECOND, 60 * SECOND, 90 * SECOND], afterNameMs: 0 };
+/** Friend 5 on: friend 4's times ×1.5 (Simon's S1). */
+const LATER_STAGES_TIMES = 1.5;
+export const RAISE_STAGES: readonly StageRung[] = [
+  /** The elder's pick: a sprout only, blooming 6 s after their name. */
+  { sproutMs: 3 * SECOND, stagesMs: [], afterNameMs: 6 * SECOND },
+  { sproutMs: 15 * SECOND, stagesMs: [20 * SECOND, 30 * SECOND, 40 * SECOND], afterNameMs: 0 },
+  { sproutMs: 15 * SECOND, stagesMs: [30 * SECOND, 45 * SECOND, 60 * SECOND], afterNameMs: 0 },
+  FRIEND_4_STAGES,
+  {
+    sproutMs: FRIEND_4_STAGES.sproutMs * LATER_STAGES_TIMES,
+    stagesMs: FRIEND_4_STAGES.stagesMs.map((ms) => ms * LATER_STAGES_TIMES),
+    afterNameMs: 0,
+  },
+];
+
+/**
  * The Meadow's two cores, for KC's real day on each (D239, D240): one per build (mode.ts). Each has:
  * - `pairingLadderMs`: each bee's flight, by the flights it has carried (the last step repeats). The child's look shows
- *   the moment the seed opens, so this is the whole wait to see it;
- * - `flowerMs`: raising in the cradle row (R2, D190; D225, D227; sprout → flower, the leaves cut, D246): from planting,
- *   the flower waits for the bloom tap, at these times by how many friends you've raised so far (the last step repeats).
- *   The sprout is MEADOW_START.childGrowMs under both;
+ *   the moment the seed opens, so this is the whole wait to see it. The elder's pick isn't a flight: it opens at once
+ *   (D263; elderSeeds.ts);
  * - `beeRestMs`: how long a bee rests after each flight, by the flights it carried before it (the last step repeats:
  *   `[0]`: never rests). Friends never rest under either core.
+ * Raising a friend is the stage ladder under both (RAISE_STAGES).
  */
 /**
- * The opening both cores share (#108 option A, KC 2026-12-11: few friends early, each one noticed): each bee's first
- * flights, and the raise's first flowers by friends raised so far. Then each core's own later steps (CORES).
- * [PLACEHOLDER: Simon rechecks; Desire's numbers]
+ * The opening both cores share (#108 option A, then B's slice, D263): each bee's first flights. Then each core's own
+ * later steps (CORES). [PLACEHOLDER: Simon's run (c52b851): 10 s, 2:30, 3 min]
  */
-const OPENING_FLIGHTS_MS = [3 * SECOND, 20 * SECOND, 45 * SECOND, 1 * MINUTE, 90 * SECOND, 2 * MINUTE];
-const OPENING_FLOWERS_MS = [5 * SECOND, 15 * SECOND, 20 * SECOND, 30 * SECOND];
+const OPENING_FLIGHTS_MS = [10 * SECOND, 150 * SECOND, 3 * MINUTE];
 
 export const CORES = {
   /**
-   * The slow clock (D248, Simon's A), with #108 A's opening (each friend gets their minute): each bee's ladder goes on
-   * past 15 min. [PLACEHOLDER: Simon rechecks; flights 3, 20, 45 s, 1, 1.5, 2 min, then 5, 10, 15, 30 min, 1, 2, then
-   * 4 h; the raise 5, 15, 20, 30 s, then 1, 3, 3, 5, 10 min (#108 A over D250)]
+   * The slow clock (D248, Simon's A), with the shared opening: each bee's ladder goes on past 15 min.
+   * [PLACEHOLDER: Simon rechecks; flights 10 s, 2:30, 3 min, then 5, 10, 15, 30 min, 1, 2, then 4 h]
    */
   slow: {
     pairingLadderMs: [
       ...OPENING_FLIGHTS_MS, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE, 30 * MINUTE, 1 * HOUR, 2 * HOUR, 4 * HOUR,
     ],
-    flowerMs: [...OPENING_FLOWERS_MS, 1 * MINUTE, 3 * MINUTE, 3 * MINUTE, 5 * MINUTE, 10 * MINUTE],
     beeRestMs: [0],
   },
   /**
-   * The bloom clock (D247, Simon's Cbee), with #108 A's opening: then quick flights and raises, and the wait sits on the
-   * hive: each bee rests after a flight, none for its first five (a free hive start). [PLACEHOLDER: Simon rechecks;
-   * flights 3, 20, 45 s, 1, 1.5, 2 min, then 10 s (the core's own later flight: shorter than the opening's last, the
-   * rests take over); the raise 5, 15, 20, 30 s, then 1 min; rests 0 ×5, then 1, 5, 30 min, 1 h, then 4 h (D250)]
+   * The bloom clock (D247, Simon's Cbee), with the shared opening: then quick flights, and the wait sits on the hive:
+   * each bee rests after a flight, none for its first five (a free hive start). [PLACEHOLDER: Simon rechecks; flights
+   * 10 s, 2:30, 3 min, then 10 s (the core's own later flight, the rests take over); rests 0 ×5, then 1, 5, 30 min,
+   * 1 h, then 4 h (D250)]
    */
   bloom: {
     pairingLadderMs: [...OPENING_FLIGHTS_MS, 10 * SECOND],
-    flowerMs: [...OPENING_FLOWERS_MS, 1 * MINUTE],
     beeRestMs: [0, 0, 0, 0, 0, 1 * MINUTE, 5 * MINUTE, 30 * MINUTE, 1 * HOUR, 4 * HOUR],
   },
 };

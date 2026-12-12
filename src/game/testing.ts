@@ -2,7 +2,9 @@
 
 import { BEES_OPENS_AFTER, BPLUS_PACE, GARDEN, HERBS, PLANTS, SEEDING_GIVES, WELL_LEVELS, type KnobId, type PlantDef, type PlantId, type ResearchId } from './content';
 import type { Rng } from './colour';
+import { plantedIn } from './cradle';
 import { letItStay } from './friends';
+import { flowerAt, isRaised } from './raising';
 import { changeMothers, type Mother } from './mothers';
 import { motherStatesAt } from './wellMothers';
 import { newGame, type GameState, type Result } from './state';
@@ -132,4 +134,10 @@ export const PAIRING_MS = 60_000;
 export function withPairs(n = 5): GameState {
   const s = withMothers(n, (i) => (i % 2 ? { plant: 'pumpkin', colour: YELLOW_PUMPKIN } : { colour: PINK_RADISH }));
   return { ...s, water: { amount: 150, updatedAt: T0 } };
+}
+
+/** When the friend named in row place `spot` blooms (NaN if no friend is raised there). */
+export function bloomTimeIn(s: GameState, spot: number): number {
+  const cell = plantedIn(s, spot);
+  return cell && isRaised(cell) ? flowerAt(cell) : NaN;
 }
