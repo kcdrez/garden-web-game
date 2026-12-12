@@ -13,7 +13,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV36 = Omit<GameState, 'version'> & { version: 36 };
+type SaveV37 = Omit<GameState, 'version' | 'guests'> & { version: 37 };
+type SaveV36 = Omit<SaveV37, 'version'> & { version: 36 };
 type SaveV35 = Omit<SaveV36, 'version' | 'jars'> & { version: 35 };
 type SaveV34 = Omit<SaveV35, 'version'> & { version: 34 };
 type SaveV33 = Omit<SaveV34, 'version' | 'helper'> & { version: 33 };
@@ -173,7 +174,10 @@ const fromV34 = (old: SaveV34): SaveV35 => ({ ...old, version: 35 });
 const fromV35 = (old: SaveV35): GameState => fromV36({ ...old, version: 36 });
 
 /** v36 → v37 (the dew bite, D268): no raise has had a bite yet, so nothing changes. */
-const fromV36 = (old: SaveV36): GameState => ({ ...old, version: 37 });
+const fromV36 = (old: SaveV36): GameState => fromV37({ ...old, version: 37 });
+
+/** v37 → v38 (the nectar table, D271): no dish is out and the guest book is empty, so nothing changes. */
+const fromV37 = (old: SaveV37): GameState => ({ ...old, version: 38 });
 
 /** Is this a Meadow save (the first-friend slice's gardener)? */
 const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
@@ -183,7 +187,8 @@ const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.garden
  * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 37) return raw as GameState;
+  if (raw.version === 38) return raw as GameState;
+  if (raw.version === 37) return fromV37(raw as SaveV37);
   if (raw.version === 36) return fromV36(raw as SaveV36);
   if (raw.version === 35) return fromV35(raw as SaveV35);
   if (raw.version === 34) return fromV35(fromV34(raw as SaveV34));

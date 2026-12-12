@@ -1,4 +1,4 @@
-import type { BPlusPace, ChapterId, Lean, PestKind, PetalId, PlantId, ResearchId } from '../../game/content';
+import type { BPlusPace, ChapterId, JarId, Lean, PestKind, PetalId, PlantId, ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { SeedTab } from '../../game/seedTabs';
 import type { GameState, Result } from '../../game/state';
@@ -105,8 +105,14 @@ export interface FriendActions {
 export interface MotherActions {
   /** Collect a mother's ripe gift (index in the mother garden). */
   collectMotherGift(index: number): void;
-  /** Gather dew from a shade-leaning friend into the jar (index in the Meadow). */
-  gatherDew(index: number): void;
+  /** Gather dew (shade friend) or nectar (sun friend) into its jar (index in the Meadow). */
+  gatherJar(index: number, jar: JarId): void;
+  /** Set out a nectar dish beside this friend (D271). */
+  setDish(index: number): void;
+  /** Settle an open-handed friend on a lean (D273). */
+  settleLean(index: number, lean: Lean): void;
+  /** Welcome the guest who came to this friend's dish. */
+  welcomeGuest(index: number): void;
   /** Take seeds of her line instead of her ripe gift. */
   takeLineSeeds(index: number): void;
   /** 🌙 Rest a mother (she stops drinking; her gift waits). */

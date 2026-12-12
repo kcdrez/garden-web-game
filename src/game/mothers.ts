@@ -11,6 +11,7 @@ import { giftStatus, takeGift, type Gift, type GiftStatus } from './gifts';
 import type { GameState, Result } from './state';
 import { rebaseWater, tankBatch, waterFor, wellBatch } from './well';
 import { settle } from './settle';
+import type { Dish } from './nectarTable';
 import { cleanName } from './names';
 import { openWatering } from './petals';
 import { patternTrait, type Pattern, type PatternCopies } from './patterns';
@@ -40,6 +41,8 @@ export interface Mother {
   drinks?: Drinks;
   /** Dew gathering (dew.ts): when the dew was last gathered from them. Missing: never. */
   gatheredAt?: number;
+  /** The nectar dish out beside them (nectarTable.ts): when it was set and which guest is coming. Missing: none. */
+  dish?: Dish;
   /** One of the gardener's elders (the first-friend slice, family.ts): never paired with another elder. Missing: no. */
   elder?: true;
   /** When she was asked to stay, and when she graduated. */

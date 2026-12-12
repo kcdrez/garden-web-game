@@ -139,3 +139,7 @@ button.details-rename .details-title { white-space: nowrap; overflow: hidden; te
 .take-buttons button > .new-mark, button.lead > .new-mark { top: -17px; }
 /* Leading a guide line (#77): the same pill, inline before the sentence. */
 .details-note > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-right: var(--space-3); }
+
+/* Side-by-side share buttons (Open-handed gather, Settle later chooser, D273). */
+.gather-row { display: flex; gap: var(--space-2); }
+.gather-row > button { flex: 1; min-width: 0; }
