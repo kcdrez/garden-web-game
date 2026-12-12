@@ -4,7 +4,7 @@
 // the last is done, never before their name (#108); then they step into the Meadow and can pair. Pure rules: `now`,
 // the B+ `pace` and the `rng` come in as arguments.
 
-import { FIRST_FRIEND, MEADOW_START, PLAY_PACE, type BPlusPace } from './content';
+import { FIRST_FRIEND, MEADOW_START, PLAY_PACE, STAGE_MOMENTS, type BPlusPace, type Lean } from './content';
 import type { Rng } from './colour';
 import { hasSprouted, plantedIn, sproutAt, type PlantedCell } from './cradle';
 import { giftsOnBloom } from './elderGifts';
@@ -19,9 +19,14 @@ import { settle } from './settle';
 import { bloomDueAt, stageAt, type StageNow } from './stages';
 import type { GameState, Result } from './state';
 
-/** A friend being raised: when they were named (their stages are their place's, cradle.ts). Pests hook in here later. */
+/**
+ * A friend being raised: when they were named (their stages are their place's, cradle.ts), their lean once the player
+ * answered at the leaves, and what they love (drawn at the naming, told at the bud). Pests hook in here later.
+ */
 export interface Raise {
   namedAt: number;
+  lean?: Lean;
+  loves?: string;
 }
 
 /** A named friend's place in the row. */
@@ -40,7 +45,7 @@ export const isRaised = (cell: PlantedCell): cell is RaisedCell => !!cell.friend
 /** A newly named friend: the personality they sprouted with, a gift kept for the save's shape (hidden, D185), their raise. */
 const namedFriend = (name: string, cell: PlantedCell, now: number, pace: BPlusPace, rng: Rng): Friend => ({
   name, personality: cell.seedling.personality, since: now, gift: newGift(now, pace, rng), stages: { grownMs: 0, readyMs: 0 },
-  raise: { namedAt: now },
+  raise: { namedAt: now, loves: STAGE_MOMENTS.loves[Math.floor(rng() * STAGE_MOMENTS.loves.length)] },
 });
 
 /** Name the sprout in place `spot` of the row (S2): they become a friend being raised, on their stage times. */
@@ -55,8 +60,9 @@ export function nameInRow(state: GameState, spot: number, now: number, pace: BPl
 }
 
 /** Who a friend raised from this seedling becomes in the Meadow. */
-const rootingOf = (seedling: Seedling, { name, personality, since }: Friend): Rooting =>
-  ({ name, personality, plant: seedling.plant, colour: seedling.colour, ...patternTrait(seedling), parents: seedling.parents, since });
+const rootingOf = (seedling: Seedling, { name, personality, since, raise }: Friend): Rooting =>
+  ({ name, personality, plant: seedling.plant, colour: seedling.colour, ...patternTrait(seedling), parents: seedling.parents, since,
+    lean: raise?.lean, loves: raise?.loves });
 
 /** A friend who blooms joins the Meadow at its pace: no upkeep, so everyone stays awake (MEADOW_START.pace, D183). */
 const MEADOW_PACE: BPlusPace = { ...PLAY_PACE, ...MEADOW_START.pace };

@@ -1,4 +1,4 @@
-import type { BPlusPace, ChapterId, PetalId, PlantId, ResearchId } from '../../game/content';
+import type { BPlusPace, ChapterId, Lean, PetalId, PlantId, ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { SeedTab } from '../../game/seedTabs';
 import type { GameState, Result } from '../../game/state';
@@ -136,6 +136,8 @@ export interface CradleActions {
   letDrift(spot: number): void;
   /** Name the sprout in place `spot` (S2): they become a friend being raised. */
   nameSprout(spot: number, name: string): void;
+  /** Answer the leaves stage's question for the friend in place `spot`: their lean, for good. */
+  leanToward(spot: number, lean: Lean): void;
 }
 
 /** The first-friend slice (Meadow builds): the gardener's first choice and the huff. */

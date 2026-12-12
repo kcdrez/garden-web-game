@@ -1,24 +1,28 @@
 import { plantedIn } from '../../game/cradle';
 import { isRaised, raiseNow } from '../../game/raising';
+import { canLean, lovesNow } from '../../game/stageMoments';
 import type { GameState } from '../../game/state';
 import { friendVoice } from '../../game/voice';
 import { DetailsHead } from '../details/DetailsHead';
 import { Greetings } from '../firstFriend/Greetings';
+import type { Actions } from '../actions/types';
 import { RaiseStep } from '../firstFriend/RaiseStep';
 import { CarriesLine } from '../friends/CarriesLine';
 import { KindLine } from '../friends/KindLine';
 import { friendArtStage } from '../friends/labels';
 import { LookLine } from '../friends/LookLine';
+import { TraitLines } from '../friends/TraitLines';
 import { PlantFace } from '../PlantFace';
+import { LeanAsk } from './LeanAsk';
 import { VoiceLine } from '../voice/VoiceLine';
 
-type RaiseCardProps = { s: GameState; spot: number; now: number };
+type RaiseCardProps = { s: GameState; spot: number; now: number; actions: Actions };
 
 /**
  * A friend growing in their place (R2, D225): their name and look, their latest line, the parents' greeting, and their
- * stage (D263; they bloom on their own, #108).
+ * stage (D263; they bloom on their own, #108), the leaves' question while it's open and what they've shown (batch 2).
  */
-export function RaiseCard({ s, spot, now }: RaiseCardProps) {
+export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
   const cell = plantedIn(s, spot)!;
   if (!isRaised(cell)) return null;
   const friend = cell.friend;
@@ -32,6 +36,8 @@ export function RaiseCard({ s, spot, now }: RaiseCardProps) {
         <VoiceLine name={friend.name} personality={friend.personality} event={friendVoice(cell.seedling, friend, now)} fresh={false} />
         <Greetings s={s} hatch={cell.seedling} />
         <RaiseStep stage={raiseNow(cell, now)} />
+        {canLean(s, spot, now) && <LeanAsk onLean={(lean) => actions.leanToward(spot, lean)} />}
+        <TraitLines lean={friend.raise.lean} loves={lovesNow(s, spot, now)} />
       </div>
     </>
   );

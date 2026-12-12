@@ -2,6 +2,7 @@
 // for the UI/UX pass, D215]
 
 import type { NextBee } from '../../game/bees';
+import { STAGE_MOMENTS, type Lean } from '../../game/content';
 import type { RaiseStage, StageNow } from '../../game/stages';
 import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
@@ -117,3 +118,6 @@ export const sproutsInText = (ms: number): string => `Sprouts in ${formatDuratio
 /** The toasts: a seed planted in its place, a pod let drift. */
 export const plantedMessage = (names: [string, string]): string => `🌱 ${bothNames(...names)}'s seedling is planted`;
 export const DRIFT_MESSAGE = '🍃 They drifted off on the wind';
+
+/** The toast for a lean: `Leans toward the sun`. */
+export const leanMessage = (lean: Lean): string => STAGE_MOMENTS.leans[lean].card;

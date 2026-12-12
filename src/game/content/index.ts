@@ -24,6 +24,7 @@
 //   friends.ts     Friends, mothers, line seeds and pairing rules.
 //   meadow.ts      The Meadow start, raise stages and the two cores (slow and bloom).
 //   firstFriend.ts The first-friend slice: offers, raising, the spots moment, gifts and the huff.
+//   stageMoments.ts The lean at the leaves and what a friend loves at the bud (B's slice, batch 2).
 
 export { HOUR } from './time';
 export * from './plants';
@@ -38,3 +39,4 @@ export * from './personalities';
 export * from './friends';
 export * from './meadow';
 export * from './firstFriend';
+export * from './stageMoments';

@@ -2,7 +2,8 @@ import { letDrift, plantInRow } from '../../game/cradle';
 import { spotAt } from '../../game/nursery';
 import type { GameState } from '../../game/state';
 import { nameInRow } from '../../game/raising';
-import { DRIFT_MESSAGE, plantedMessage } from '../cradle/labels';
+import { leanToward } from '../../game/stageMoments';
+import { DRIFT_MESSAGE, leanMessage, plantedMessage } from '../cradle/labels';
 import { parentNames } from '../pairing/labels';
 import { AT_BOTTOM, atCell } from '../toastPlacement';
 import { stayMessage } from './messages';
@@ -26,6 +27,9 @@ export function cradleActions({ game, pace, apply, patchUi }: ActionContext): Cr
     nameSprout: (spot, name) => {
       const named = (g: GameState, t: number) => nameInRow(g, spot, t, pace, name);
       if (apply(named, stayMessage(name), atCell(spot))) keepOpen(spot);
+    },
+    leanToward: (spot, lean) => {
+      apply((g, t) => leanToward(g, spot, lean, t), leanMessage(lean), atCell(spot));
     },
   };
 }

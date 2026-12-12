@@ -2,7 +2,7 @@
 // drinks from the well changes only at events, so gifts pause and resume there. Collecting a
 // mother's gift. Pure rules: `now`, the B+ `pace` and the `rng` come in as arguments.
 
-import { BPLUS_PACE, MOTHERS, type BPlusPace, type PersonalityId, type PlantId } from './content';
+import { BPLUS_PACE, MOTHERS, type BPlusPace, type Lean, type PersonalityId, type PlantId } from './content';
 import type { PlantColour, Rng } from './colour';
 import { giftClock, syncPauses } from './drinking';
 import { friendStage, type Friend } from './friends';
@@ -31,6 +31,9 @@ export interface Mother {
   copies?: PatternCopies;
   /** Grown from a pair's seedling: their parents (indexes in the Meadow; rooted plants never leave). Missing: none. */
   parents?: [number, number];
+  /** Kept from their raise (stageMoments.ts): the way they leaned at the leaves, and what they love. Missing: neither. */
+  lean?: Lean;
+  loves?: string;
   /** One of the gardener's elders (the first-friend slice, family.ts): never paired with another elder. Missing: no. */
   elder?: true;
   /** When she was asked to stay, and when she graduated. */
@@ -57,13 +60,14 @@ export interface Mother {
 }
 
 /** Who a newly rooted plant is: what they keep from their time on a plot (or the Meadow start's roster). */
-export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'copies' | 'parents' | 'elder' | 'since'>;
+export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'copies' | 'parents' | 'elder' | 'since' | 'lean' | 'loves'>;
 
 /** A plant rooted at `now` with this `gift` on the way; their upkeep is paced and stored now. */
 export function newMother(who: Rooting, gift: Gift, now: number, pace: BPlusPace): Mother {
-  const { name, personality, plant, colour, parents, elder, since } = who;
+  const { name, personality, plant, colour, parents, elder, since, lean, loves } = who;
   const upkeep = MOTHERS.upkeepPerHour * pace.motherUpkeep;
-  const looks = { ...(colour ? { colour } : {}), ...patternTrait(who), ...(parents ? { parents } : {}), ...(elder ? { elder } : {}) };
+  const looks = { ...(colour ? { colour } : {}), ...patternTrait(who), ...(parents ? { parents } : {}), ...(elder ? { elder } : {}),
+    ...(lean ? { lean } : {}), ...(loves ? { loves } : {}) };
   return { name, personality, plant, ...looks, since, graduatedAt: now, gift, upkeep };
 }
 
