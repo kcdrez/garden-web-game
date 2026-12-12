@@ -85,14 +85,21 @@ If the PM can't decide, it goes to KC. You raise things in your report; the main
 them to the PM or KC.
 
 ## Before you finish
-- Add or update unit tests in `src/game/*.test.ts` for every rule change.
-- Run `npm run typecheck`, `npm test -- --reporter=dot` and `npm run e2e -- --reporter=dot`, and
-  make all three pass. Rerun just a failing test file with full output when you need detail. The tester is on
-  call only, so you keep the Playwright suite (`e2e/`) green: when behaviour changes on purpose,
-  update the e2e test and say which in your report.
+- **Tests in the idea phase (KC, 2026-12-12: "iterating a ton").** The design changes often, so
+  tests are kept minimal to save tokens:
+  - Always run `npm run typecheck` and make it pass.
+  - **Saves are the exception:** if you change the save shape, bump the save version, write a
+    migration test in `src/game/migrate.test.ts`, and run `npx vitest run --reporter=dot migrate`.
+    A broken migration wipes KC's saves.
+  - Don't write new unit tests otherwise, and don't run the full `npm test` or `npm run e2e` on
+    each build.
+  - If you do run a test and it fails because the behaviour changed on purpose, **delete the
+    obsolete test** (say which in your report) rather than rewriting it.
+  - Tests come back once a system stops changing, or before others play it; Quinn runs the full
+    suite then.
 - **Self-review your diff against "How to build"** (especially single responsibility) before you
   report. List anything you left in violation and why; don't leave it silently.
-- Report in **15 lines or fewer**: what you changed and why (file list, not the diff), test
+- Report in **15 lines or fewer**: what you changed and why (file list, not the diff), check
   results in one line each, any placeholders, anything that doesn't match the UI design, and any
   tradeoffs or risks to raise.
 

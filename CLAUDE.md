@@ -50,7 +50,8 @@ cut token use). If one agent's quality drops, change just that file's line to `m
 - `tester` (**Quinn**; renamed from Manny, 2026-12-11): owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
   style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
   the PM to triage. **On call only** (KC, 2026-12-10): before the alpha, after a big rework (e.g. #88) settles, or
-  when KC suspects breakage. The developer keeps `npm run e2e` green on every build
+  when KC suspects breakage. In the idea phase (KC, 2026-12-12) the developer runs only the typecheck
+  and the save-migration tests, and writes no other new tests (see `developer.md`)
 - `simulator` (**Simon**): owns `tools/` (sims of the built game) and `tools/progression/` (an economy model of
   the progression design, run before it's built); answers one specific pacing/balance question per
   run across several player profiles; reports in `design/sim/`; proposes number changes, never decides
@@ -62,7 +63,7 @@ core direction and monetization go to KC.
 Typical flow: **0. KC or the PM states an intent** ("a progression system", "players can find a
 glossary") → PM writes a short brief in `design/briefs/` → game-designer / artist propose →
 PM scopes, KC decides → PM records →
-developer builds (unit + e2e tests green) → artist spot-checks → PM signs off → main session commits →
+developer builds (typecheck green) → artist spot-checks → PM signs off → main session commits →
 play build for KC. The tester is on call, not a step. Edit the agent files as we learn.
 
 **Small-task fast path (2026-12-12, to cut token use).** A bug fix, a copy or number tweak, or a
@@ -74,10 +75,31 @@ Use the full flow for new features and anything KC hasn't already decided.
 **Keeping token use down (all agents and the main session):**
 - Start from `design/pick-up-here.md`. Search the decision log and backlog; don't read them whole.
 - Read only the range you need from big files (`src/game/content.ts`, long proposals and reports).
-- Run tests with `--reporter=dot` (`npm test -- --reporter=dot`, `npm run e2e -- --reporter=dot`).
+- When tests are run, use `--reporter=dot` (`npm test -- --reporter=dot`, `npm run e2e -- --reporter=dot`).
 - Agent replies to the main session are short (each agent file gives a limit) and link to the
   files instead of repeating them. The main session doesn't re-read a file an agent just reported
   on unless it needs a detail.
+
+**The main session's model:** start each session on Sonnet. Switch to Opus with `/model` only for a
+session of big design calls where KC wants stronger pushback.
+
+**Tell KC when to start a fresh session (KC, 2026-12-12).** A long session re-sends its whole
+history on every turn, so the main session watches for a good break and suggests one. KC rarely
+has a clear breaking point, so this is your job.
+- **Suggest a fresh session when a piece of work has just landed** (committed and pushed, or KC's
+  questions answered and recorded) **and any one of these is true:**
+  - KC's next message moves to a different topic from what this session was about
+  - this session has run about 6 or more agents
+  - the conversation has been summarized to save space (an earlier part shows up as a summary)
+  - KC has sent about 25 or more messages in this session
+- **Never mid-task:** not while an agent is running, a build is uncommitted, or KC is answering
+  questions that need this session's context.
+- **Before suggesting it,** make sure everything is committed and pushed and
+  `design/pick-up-here.md` says what's next (ask Paige if it's out of date), so the new session
+  loses nothing.
+- **How:** one line at the end of your reply, e.g. "🔄 Good point for a fresh session: batch 2 is
+  pushed and pick-up-here.md is current. Next up: batch 3." Suggest it once per break; if KC keeps
+  going, wait for the next break before saying it again.
 
 **Dev servers:** KC keeps playing on the dev server at port 5173. Never stop or restart it. If you
 need your own server, start it on another port (e.g. `npx vite --port 5191 --strictPort`) and stop

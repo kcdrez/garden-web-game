@@ -148,7 +148,7 @@ now versus punting whenever i give feedback so we dont waste time on things that
 
 ## When the tester runs
 The tester is **on call only** (KC, 2026-12-10); don't put a tester pass in the routine order. The
-developer keeps `npm run e2e` green on every build. Ask for a full pass before the alpha, after a
+developer runs only the typecheck and save tests during the idea phase (KC, 2026-12-12). Ask for a full pass before the alpha, after a
 big rework (e.g. #88) settles, or when KC suspects breakage.
 
 ## Stay in your lane
