@@ -22,7 +22,7 @@ export const helperBusyMs = (s: GameState, now: number): number => Math.max(0, (
 
 /** The untended pest on the friend in this place at `now`, or undefined. */
 export function pestNow(cell: PlantedCell, now: number): Pest | undefined {
-  return isRaised(cell) ? pestHere(cell.stages, sproutAt(cell), cell.friend.raise.pests ?? [], now) : undefined;
+  return isRaised(cell) ? pestHere(cell.stages, sproutAt(cell), cell.friend.raise.pests ?? [], now, cell.friend.raise.bites) : undefined;
 }
 
 /** The same cell with `pest` replaced by `changed`. */

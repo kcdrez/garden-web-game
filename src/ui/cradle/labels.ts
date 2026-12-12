@@ -2,7 +2,7 @@
 // for the UI/UX pass, D215]
 
 import type { NextBee } from '../../game/bees';
-import { PESTS, STAGE_MOMENTS, type Lean, type PestKind } from '../../game/content';
+import { BITE, PESTS, STAGE_MOMENTS, type Lean, type PestKind } from '../../game/content';
 import type { StageNow } from '../../game/stages';
 import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
@@ -121,6 +121,9 @@ export const plantedMessage = (names: [string, string]): string => `🌱 ${bothN
 export const DRIFT_MESSAGE = '🍃 They drifted off on the wind';
 
 /** The toast for sending the helper. */
+/** The toast after a bite (D268). */
+export const biteMessage = (name: string): string => BITE.toast.replace('{name}', name);
+
 export const tendMessage = (kind: PestKind): string => `${PESTS.kinds[kind].helper.icon} ${PESTS.kinds[kind].helper.sent}`;
 
 /** The pest card's button: send the helper, or why not (busy for a while). */

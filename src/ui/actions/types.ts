@@ -142,6 +142,8 @@ export interface CradleActions {
   leanToward(spot: number, lean: Lean): void;
   /** Send the helper to the pest on the friend in place `spot`, with Undo. */
   tendPest(spot: number, kind: PestKind): void;
+  /** Spend dew to cut the current stage of the friend in place `spot` (named `name`), with Undo. */
+  takeBite(spot: number, name: string): void;
   /** The player has the pest on the friend in place `spot` in front of them at `at`: seen, quietly. */
   seePest(spot: number, at: number): void;
 }

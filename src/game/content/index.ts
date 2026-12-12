@@ -27,6 +27,7 @@
 //   stageMoments.ts The lean at the leaves and what a friend loves at the bud (B's slice, batch 2).
 //   pests.ts       Pests, the helper, their numbers and words (B's slice, batch 3).
 //   jars.ts        The jars (dew now, nectar later): caps, gather amounts and words (D268).
+//   bite.ts        The can: the dew cost and share of a stage's wait it cuts (D268).
 
 export { HOUR } from './time';
 export * from './plants';
@@ -44,3 +45,4 @@ export * from './firstFriend';
 export * from './stageMoments';
 export * from './pests';
 export * from './jars';
+export * from './bite';

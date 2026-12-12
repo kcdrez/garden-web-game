@@ -6,6 +6,7 @@
 
 import { PESTS, type Drinks, type PestKind, type PestStage } from './content';
 import type { Rng } from './colour';
+import type { Bite } from './bite';
 import type { RaiseStage, StageTimes } from './stages';
 
 /** A pest in a friend's raise: its kind (and so its stage), when it was tended, and whether the player saw it. */
@@ -47,21 +48,22 @@ function stageEnd(start: number, lengthMs: number, pest: Pest | undefined): numb
 
 /**
  * When each stage starts at its real time (the sprout's at `sproutAt`), then, last, when the final stage ends: the
- * stage lengths stretched by each untended pest's slowdown.
+ * stage lengths stretched by each untended pest's slowdown, and cut by the stage's bite (bite.ts) if it has one.
  */
-export function stageBounds({ stagesMs }: StageTimes, sproutAt: number, pests: readonly Pest[]): number[] {
+export function stageBounds({ stagesMs }: StageTimes, sproutAt: number, pests: readonly Pest[], bites: readonly Bite[] = []): number[] {
   const bounds = [sproutAt];
   stagesMs.forEach((lengthMs, i) => {
     const pest = pests.find((p) => pestStage(p) === STAGES[i]);
-    bounds.push(stageEnd(bounds[i], lengthMs, pest));
+    const saved = bites.find((b) => b.stage === STAGES[i])?.savedMs ?? 0;
+    bounds.push(Math.max(bounds[i], stageEnd(bounds[i], lengthMs, pest) - saved));
   });
   return stagesMs.length ? bounds : [sproutAt, sproutAt];
 }
 
 /** A pest in the window it's there for: when it lands and when its stage ends (it leaves then). */
-const window = (times: StageTimes, sproutAt: number, pests: readonly Pest[], pest: Pest): { landAt: number; endAt: number } => {
+const window = (times: StageTimes, sproutAt: number, pests: readonly Pest[], bites: readonly Bite[], pest: Pest): { landAt: number; endAt: number } => {
   const i = STAGES.indexOf(pestStage(pest));
-  const bounds = stageBounds(times, sproutAt, pests);
+  const bounds = stageBounds(times, sproutAt, pests, bites);
   return { landAt: bounds[i] + PESTS.kinds[pest.kind].landAfterMs, endAt: bounds[i + 1] };
 };
 
@@ -72,15 +74,15 @@ const lands = (times: StageTimes, pest: Pest): boolean => {
 };
 
 /** The pest on the friend at `now`: landed, not tended and its stage not over. */
-export function pestHere(times: StageTimes, sproutAt: number, pests: readonly Pest[], now: number): Pest | undefined {
+export function pestHere(times: StageTimes, sproutAt: number, pests: readonly Pest[], now: number, bites: readonly Bite[] = []): Pest | undefined {
   return pests.find((p) => {
     if (p.tendedAt !== undefined || !lands(times, p)) return false;
-    const { landAt, endAt } = window(times, sproutAt, pests, p);
+    const { landAt, endAt } = window(times, sproutAt, pests, bites, p);
     return landAt <= now && now < endAt;
   });
 }
 
 /** The pests the player saw and left (never tended) that are gone by `now`: each leaves a mark on the friend (D265). */
-export const leftPests = (times: StageTimes, sproutAt: number, pests: readonly Pest[], now: number): PestKind[] =>
-  pests.filter((p) => p.seen && p.tendedAt === undefined && lands(times, p) && window(times, sproutAt, pests, p).endAt <= now)
+export const leftPests = (times: StageTimes, sproutAt: number, pests: readonly Pest[], now: number, bites: readonly Bite[] = []): PestKind[] =>
+  pests.filter((p) => p.seen && p.tendedAt === undefined && lands(times, p) && window(times, sproutAt, pests, bites, p).endAt <= now)
     .map((p) => p.kind);
