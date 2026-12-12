@@ -2,9 +2,8 @@
 
 **Date:** 2026-12-11 · **By:** Paige (PM) · **For:** Devin (builds), Arthur (glance only; placeholder art, D215)
 **Status:** Approved (PM scoping, KC can override; D263) · In build: batch 1 first.
-**Note (PM, 2026-12-11, at 885d85d):** batches 3–4 below are out of date. Pests now land by stage, away or here (D264,
-replaces "only while open"); tending, marks and the cascade wait on KC (#114–#116). Paige rewrites batches 3–4 here
-once KC answers; batches 1–2 stand.
+**Note (PM, 2026-12-11):** batch 1 is committed (1dcce27). Batches 3-4 rewritten after KC's D265 (#114-#116) on top
+of D264 (pests by stage, away or here). Batch 1 and 2 stand.
 **Links:** [parent brief](2026-12-11-first-session-and-care.md) ·
 [Desire's proposal](../proposals/2026-12-11-first-session-and-care.md) (option B, its slice, and "Pests that slow, not
 pause") · [Simon's run](../sim/2026-12-11-first-session.md) (c52b851) · KC's picks [D257–D262](../open-questions.md) ·
@@ -22,8 +21,8 @@ it comes before the real-day core comparison (D240, held).
 - Each friend from Plum on has a stage you can see change, and something of theirs happens in it (a choice, a line, a
   pest to tend).
 - The second sprout feels clearly longer than the first; the waits rise, and each one has something in it.
-- Tending leaves a mark you can see (the ladybug) or a fact you found (how they drink). Not tending costs a little time,
-  never anything you had.
+- Tending sends a helper you can see (the ladybug) and finds a fact (how they drink). Not tending costs a little time
+  and may leave a mark you saw; never anything you had.
 - At 5:00: 2–3 bloomed, a 4th named, and KC can say one thing about each.
 
 ## Constraints and out of scope
@@ -55,13 +54,15 @@ seed is planted (friends raised so far + 1).
 
 - **Flights (one bee):** the elder's pick opens at once (a rule for that seed only, Devin's note 3; not a 0 s flight),
   then **10 s, 2:30, 3 min**, then each core's later steps as today (slow: 5, 10, 15 min…; bloom: 10 s with the rests).
-- **Pests (friend 2 on):** an **aphid 10 s into leaves**, **thirst 20 s into the bud** (Simon: 15–20 s; 20 s matched
-  his best mid-bud result). At most one per stage.
-- **Slowdown:** untended pests on a friend make their stage grow at 90% / 78% / 64% speed (1 / 2 / 3 pests; cap 3, so
-  only 2 can land in the slice). Tending lifts that pest's share at once; time already passed stays passed. At the
-  bloom every pest leaves ("They wandered off"), and a grown friend carries nothing.
-- **The guard:** `pestsWhileAway: false` `[PLACEHOLDER: #112]`: a pest due while the game is closed doesn't land (for
-  that stage). Flipping it to `true` means pests due while away land when the game settles, up to the cap.
+- **Pests (D264, friend 2 on):** by stage, the same away or here. At most one per stage, early in it (aphid ~10 s into
+  leaves, thirst ~20 s into the bud), on one stage in two; cap 3 per friend. The `pestsWhileAway` flag goes.
+- **Tending (D265, #114):** let it be or tend it. Tending sends the one helper: 10-15 s early, then a tenth of the stage;
+  one at a time. Tending only restores the normal pace; care never gives speed (D261).
+- **Slowdown:** an untended pest slows its stage: 10 / 22 / 36% for 1 / 2 / 3 pests. Tending lifts it at once; time
+  already passed stays passed.
+- **Pests leave when their stage ends** (D264), not at the bloom: a return only ever has the current stage's pest.
+- **Marks (D265, #115):** a pest you saw and left leaves a mark on that friend (seen and told, e.g. "had aphids"): shown
+  on their card, never inherited, never colour or odds. A pest never seen (landed and left while away) leaves none.
 - Stored as start + duration, computed on read (no per-second ticking). The slowdown makes a stage's end depend on
   when pests landed and were tended: store those times on the friend; compute the stage from them.
 
@@ -85,22 +86,24 @@ with stages; the stages are bare until batch 2).
 
 Checks: the lean and the fact survive save/load and the bloom; nothing changes odds or time.
 
-**Batch 3. Aphids and the slowdown** (medium: the timestamp math)
-1. **The slowdown rule** (pure, in its own module): 10 / 22 / 36%, cap 3, lifted when tended, gone at the bloom, the
-   `pestsWhileAway` flag (false).
-2. **Aphids with the ladybug keepsake.** 10 s into leaves an aphid lands (the friend says so: "Something's tickling
-   me"); the cell shows it needs you. One tap: a ladybug comes, eats it and stays on them for good (shown on the cell and
-   card). Untended: slows per the rule, wanders off at the bloom, no ladybug.
+**Batch 3. Pests, the helper and the slowdown** (medium-large: the timestamp math plus the marks; if Devin finds it
+past that, split the marks into their own small batch 3b)
+1. **The pest rule** (pure, own module): which stages get a pest (one in two), landing by stage away or here, cap 3,
+   the 10 / 22 / 36% slowdown, a pest gone at its stage's end, "seen" recorded when the player opens the friend or the
+   cell while the pest is there.
+2. **Aphids and the helper:** ~10 s into leaves an aphid lands ("Something's tickling me"; the cell shows it needs you).
+   One tap sends the helper (a ladybug, placeholder), busy 10-15 s; the aphid goes, pace restored.
+3. **Marks:** a pest seen and left leaves a mark on the card for good; one never seen leaves none.
 
-Checks: unit tests for 1 and 2 pests (stage end times), tending mid-stage, the cap, the guard (closed at landing → no
-pest), nothing ever faster than untouched.
+Checks: unit tests for 1 and 2 pests (stage end times), tending mid-stage, the cap, away vs here landing the same,
+seen vs unseen marks, the pest gone at stage end, nothing ever faster than untouched.
 
 **Batch 4. Thirst** (small; reuses batch 3)
-1. **Thirst at 20 s into the bud:** "I'm so thirsty"; one tap brings the morning dew, and their card gets a fact
-   ("drinks a little at a time" or "gulps", by `rng`). Untended: slows like the aphid, leaves at the bloom, no fact.
+1. **Thirst ~20 s into the bud:** "I'm so thirsty"; one tap brings the morning dew (the helper, busy), and their card
+   gets a fact ("drinks a little at a time" or "gulps", by `rng`). Untended: slows, leaves at the bud's end, a mark.
 
-Checks: as batch 3. **Then KC plays the slice** (fresh save, either core) and Arthur glances at the cell states.
-Simon's model already covers this slice; no rerun unless KC's numbers for #112 or #113 change it.
+Checks: as batch 3. **Then KC plays the slice** (fresh save, either core); Arthur glances at the cell states. Simon's
+model covers this slice (D264 numbers); no rerun unless KC changes #113.
 
 ## The writing Devin needs (placeholders; Desire's lines where she has them, names last)
 Stage words; the shape question and the two lean words; ~6 "loves" lines; the aphid and thirst lines by voice (one

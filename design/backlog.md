@@ -5,28 +5,21 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at 885d85d): pick up here.** Nothing built since 80de51d; **batch 1 is in build** (Devin, in
-`src/`, not committed; `git status` shows it). Designed since c52b851: Desire's "Tending that isn't a chore" (f2cd162)
-and Simon's [pest tending run](sim/2026-12-11-pest-tending.md) (885d85d). D264: pests land by stage, away or
-here (closes #112), Simon's numbers. **Correction:** batch 3 below ("pests only while open", "gone at the bloom") is
-replaced by D264; batches 3–4 wait on KC's #114–#116.
+**Checked 2026-12-11 (PM, against git; main at 1dcce27):** batch 1 (stage ladder + opening pace) is built, 1dcce27.
+KC answered #114-#116 ([D265](open-questions.md)); batches 3-4 are rewritten in the slice brief.
 
-**Order (PM calls, KC can override; 2026-12-11, replaces the order below). One developer (all batches touch the raise
-and the cradle card):**
-1. **Devin, batch 1 (in build): the stage ladder + the opening's pace** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)).
-   Finish, unit + e2e green; SRP read of the diff; main session commits and pushes. Second sprout 15 s `[PLACEHOLDER: #113]`.
-2. **Devin, batch 2: each stage's moment.** Leaves: sun or shade (their lean, kept); bud: "what they love" (a fact).
-   Small, not blocked.
-3. **Paige: rewrite batches 3–4 in the slice brief once KC answers #114–#116** (tending, marks, cascade): D264's pests
-   by stage (one stage in two, cap 3, away or here), a pest leaves at its stage's end, one helper (10–15 s early, a
-   tenth of the stage later), 10 / 22 / 36%. Say the size before it starts (marks may push it past medium).
-4. **Devin, batches 3–4: pests + slowdown + helper; thirst** 20 s into the bud. **Then KC plays the slice** (fresh
-   save, either core: `npm run meadow:dev` 4176 slow, `npm run meadow:bloom:dev` 4178 bloom; build-and-preview, so
-   restart after every change). Arthur glances at the cell states.
-5. **Held:** KC's real day on each core (D240), until the slice is played. Batch C options (D234, D235), #102, #103,
+**Order (PM calls, KC can override). One developer (all batches touch the raise and the cradle card):**
+1. **Devin, batch 2: each stage's moment.** Leaves: sun or shade (their lean, kept); bud: "what they love" (a fact).
+   Small, not blocked ([slice brief](briefs/2026-12-11-first-session-slice.md)).
+2. **Devin, batch 3: pests, the helper, the slowdown, marks** (D264, D265). Medium-large because of the marks; split
+   the marks into 3b if it grows. Aphids by stage, one helper (10-15 s early), 10 / 22 / 36%, pest gone at stage end.
+3. **Devin, batch 4: thirst** ~20 s into the bud. **Then KC plays the slice** (fresh save, either core:
+   `npm run meadow:dev` 4176 slow, `npm run meadow:bloom:dev` 4178 bloom; build-and-preview, so restart after every
+   change). Arthur glances at the cell states.
+4. **Held:** KC's real day on each core (D240), until the slice is played. Batch C options (D234, D235), #102, #103,
    #106; new plant kinds' unlock routes (D217 amendment); tools paid with game currency (#111, D264).
 - **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
-  (watchers), other pest kinds, a second helper, the cascade (#116).
+  (watchers), other pest kinds, a second helper.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,
@@ -123,7 +116,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 ## Stretch
 - **C: friends raise friends** (a grown friend watches each sprout): the next layer after B (KC, [D257](open-questions.md)); comes back once B's slice is played. [proposal](proposals/2026-12-11-first-session-and-care.md)
 - **Tools that make things faster, paid with game currency** (KC, [D262](open-questions.md)): after the first session; needs a successor currency first (#111; none exists, D211, D217). Not a monetization item.
-- **Brainstorm, not a decision: cascading pests** (KC, 2026-12-11, [D259](open-questions.md)): a parent's infection means the child needs extra care early; a pest at pollination nudges the child's colour ("each pest nudges it somewhere"). KC's concern: a colour nudge becomes a min-max lever, which is unwanted. Comes back with the long game.
+- **Future: a cascade that means something mechanically** (KC, D265, #116): first as story with no slowdown; KC wants later iterations where a parent's untended pest changes the child's start. Not designed. Origin, [D259](open-questions.md): a parent's infection means the child needs extra care early; a pest at pollination nudges the child's colour ("each pest nudges it somewhere"). KC's concern: a colour nudge becomes a min-max lever, which is unwanted. Comes back with the long game.
 - **#205** the bees' flight pauses when a Meadow menu opens (KC P3, low): with the UI/UX pass (D215).
 - **Full UI/UX pass, phone and desktop** (KC, [D215](open-questions.md)): "when mechanics feel solid and stable". Holds Arthur's polish list (spot-check 2026-12-11: corn readability, card padding, desktop captions), #202 and the #196 sweep's layout parts, the Meadow's size (K9) and the pollinate-mode UI. **Wording lesson (KC, 2026-12-11, #207):** the pod outcome line under a partner's name reads as describing the partner, not the seed ("Plain, looks like Old Rowan" on Old Rowan's card); make it read as a result, e.g. "→ a plain red seed, like Rowan".
 - **Meadow / garden visual redesign** (KC K9, 2026-12-11): the Meadow is where the fun is but is drawn smaller than the garden; "once design has become more stable". Pollinate-mode UI (K13) waits for it.

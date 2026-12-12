@@ -2525,6 +2525,18 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      same way as the others at bloom right?": yes, nothing lasts today; whether a mark does is #115.
   6. **Tools paid with game currency wait for the long game** (they bring a currency back, D217; #111).
   Simon's rule b (only a pest you saw and left leaves a mark) rides with #115's option a.
+- **D265: tending, marks and the cascade (KC decision, 2026-12-11; closes #114, #115, #116).** KC took Desire's
+  recommended option on all three ([proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a
+  chore"). Items 4-8 of the "Decided for you" list (D264, #113 as 15 s) stand, not overridden.
+  1. **#114 = a:** a pest can be let be or tended; tending sends the one helper, busy for a while (D264 item 3);
+     an untended pest leaves a mark. Rejected: helper only (pests are just a problem); one walk-round per visit.
+  2. **#115 = a:** a mark of what they lived through, only for a pest you saw and left; seen, never inherited, never
+     colour or odds (D261). Rejected: nothing (pests just leave).
+  3. **#116 = a:** the cascade comes later, as story, with no slowdown. **KC is interested in later iterations where
+     the cascade means something mechanically** (a parent's untended pest changing the child's start): kept in the
+     backlog Stretch as a future item, not built, not designed. Rejected for now: with the pest batches; no.
+  4. Effect on the slice: batches 3-4 rewritten in the [slice brief](briefs/2026-12-11-first-session-slice.md); the
+     marks push batch 3 to medium-large (a note there).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3462,12 +3474,12 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 113. **Is the second sprout 10 s or 15 s? (Simon, 2026-12-11; D263.)** KC's rough 10 s is felt for 0 s by a typical
     player (the pod's reveal and "who visits next?" fill it), so "growth isn't linear" doesn't come through. 15 s is
     felt ~5 s (eager 10 s) and moves the 3rd bloom to ~4:54. Built as 15 s `[PLACEHOLDER: KC decides]`.
-114. **How is a pest tended? (Desire, 2026-12-11; KC's "a timer ... a tool thats busy".)** a: let it be or tend it;
+114. ~~**How is a pest tended? (Desire, 2026-12-11; KC's "a timer ... a tool thats busy".)**~~ → decided, see D265 (a). a: let it be or tend it;
     tending sends the one helper, busy for a while; untended leaves a mark (T3 with T1's helper; Desire recommends);
     b: the helper only, pests are just a problem (T1); c: one walk-round per visit (T2, Desire's fallback).
     [proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a chore". Blocks batches 3–4.
-115. **Does an untended pest leave anything after its stage? (Desire, 2026-12-11.)** a: a mark of what they lived
+115. ~~**Does an untended pest leave anything after its stage? (Desire, 2026-12-11.)**~~ → decided, see D265 (a). a: a mark of what they lived
     through, seen and told, never inherited, never colour or odds; only for a pest you saw and left (Simon's rule b,
     so marks show a choice, not absence; Desire recommends); b: nothing. Blocks batches 3–4.
-116. **The cascade: a parent's untended pest gives the child one extra care moment at the start? (KC's idea, D259;
+116. ~~**The cascade: a parent's untended pest gives the child one extra care moment at the start?~~ → decided, see D265 (a, later as story; mechanical cascade kept as a Stretch idea). (KC's idea, D259;
     Desire, 2026-12-11.)** a: later, as story, no slowdown (Desire recommends); b: with the pest batches; c: no.
