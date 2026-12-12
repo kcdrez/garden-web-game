@@ -45,6 +45,12 @@ export const PESTS = {
       helper: { icon: '🌤️', send: 'Bring the morning dew', sent: 'The morning dew is on its way' },
     },
   },
+  /** What the pest card says up front, both outcomes (3A), and for the player's first pest the safe note (3C). `{pct}` is the slowdown. */
+  outcomes: {
+    tend: 'Tend it: they grow at their normal pace',
+    ignore: 'Ignore it: they grow {pct}% slower until this stage ends',
+    firstTime: 'Nothing is lost or punished, whichever you pick.',
+  },
   /** The cell's summary for places waiting on a tap, and the pest card's note. */
   waiting: 'need tending',
 };

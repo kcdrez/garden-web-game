@@ -2,7 +2,7 @@ import { plantedIn, sproutAt } from '../../game/cradle';
 import { drinksOf, leftPests } from '../../game/pests';
 import { isRaised, raiseNow } from '../../game/raising';
 import { canLean, lovesNow } from '../../game/stageMoments';
-import { helperBusyMs, pestNow } from '../../game/tending';
+import { helperBusyMs, isFirstPest, pestNow } from '../../game/tending';
 import type { GameState } from '../../game/state';
 import { friendVoice } from '../../game/voice';
 import { DetailsHead } from '../details/DetailsHead';
@@ -42,7 +42,7 @@ export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
         <Greetings s={s} hatch={cell.seedling} />
         <RaiseStep stage={raiseNow(cell, now)} />
         {canLean(s, spot, now) && <LeanAsk onLean={(lean) => actions.leanToward(spot, lean)} />}
-        {pest && <PestAsk kind={pest.kind} seen={!!pest.seen} helperBusyMs={helperBusyMs(s, now)} onSee={() => actions.seePest(spot, now)} onTend={() => actions.tendPest(spot, pest.kind)} />}
+        {pest && <PestAsk kind={pest.kind} seen={!!pest.seen} first={isFirstPest(s, spot)} helperBusyMs={helperBusyMs(s, now)} onSee={() => actions.seePest(spot, now)} onTend={() => actions.tendPest(spot, pest.kind)} />}
         <TraitLines lean={friend.raise.lean} loves={lovesNow(s, spot, now)} drinks={drinksOf(pests)} marks={leftPests(cell.stages, sproutAt(cell), pests, now)} />
       </div>
     </>

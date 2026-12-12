@@ -57,3 +57,15 @@ export function tendPest(state: GameState, spot: number, now: number): Result {
   const tended = changeSpot(s, spot, () => ({ clearing: withPest(cell, pest, { ...pest, seen: true, tendedAt: now }) }));
   return { ok: true, state: { ...tended, helper: { busyUntil: now + busyFor(cell, pest) } } };
 }
+
+/** Has the player met a pest on a friend other than the one in place `spot`? (Their pests seen or tended, or the marks and drinks a bloomed friend kept.) */
+const metElsewhere = (s: GameState, spot: number): boolean => {
+  const inRow = s.nursery.some((_, i) => {
+    const cell = i === spot ? null : plantedIn(s, i);
+    return !!cell && isRaised(cell) && (cell.friend.raise.pests ?? []).some((p) => p.seen || p.tendedAt !== undefined);
+  });
+  return inRow || !!s.mothers?.some((m) => m.marks?.length || m.drinks);
+};
+
+/** Is the pest on the friend in place `spot` the player's first? Then its card says nothing is lost (3C). */
+export const isFirstPest = (s: GameState, spot: number): boolean => !metElsewhere(s, spot);
