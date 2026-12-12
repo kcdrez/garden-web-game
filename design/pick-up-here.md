@@ -4,19 +4,18 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-11, PM, main at 37bfa63)
+## Pick up here (2026-12-11, PM, main at ce45c63)
 
-**Where things stand:** B's slice is **fully built and pushed**: batch 1 `1dcce27` (stage ladder, opening pace), batch 2
-`3c30339` (sun or shade at the leaves, what they love at the bud; save v33), batch 3 `8d76c91` (pests, tending, the
-helper, marks; save v34), batch 4 `77a93e8` (thirst, a second pest with its own helper; save v35). D264 and D265 stand.
-See the [slice brief](briefs/2026-12-11-first-session-slice.md).
+**Where things stand:** B's slice is fully built (batches 1-4: 1dcce27, 3c30339, 8d76c91, 77a93e8) plus stage words (D267,
+bf16da1). **KC answered the mechanics brief (D268):** an honest once-per-stage speed bite (Simon sizes it), two jars (dew from
+shade friends, nectar from sun friends), gather dew from friends (1A, maybe the foraging bee 1C later), the lean as their gift
+(2A, flavour 2C, 2B eventual), pests 3A + 3C. G5 amended: a new mechanic may be big, and players need something to DO.
 
-**What's first next (KC decision D266, 2026-12-11: mechanics first, numbers after):**
-1. **Desire, goals first:** wait-filling things, a consequence for the sun/shade lean, pest interaction. Stage timings and
-   bee flights stay as built `[PLACEHOLDER]`; KC tests with the dev speed-up. The timings-table ask is dropped.
-2. **Stage names decided (D267, built bf16da1):** noun + action. Leftovers: "ready to name" and "Next sprout" still say "sprout"; pairing-labels test may be stale.
-3. Commit 37bfa63 landed the three small fixes (colour names, seeds start on their own, bee at the edge).
-4. KC replays. Held: D240. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next:** Devin builds the [backlog Now](backlog.md) order: 1 dew jar and gather (1A); 2 pest card with both
+outcomes and first-time-safe note (3A+3C); 3 Simon sizes the bite, then the can; 4 nectar (2A) and the lens. **Big items:**
+the two jars, the lens and can, the speed bite. Small batches, 1-2 items each. Desire is exploring bees as friends
+([#118](open-questions.md), D269: B with dialogue for the slice, C long-term, they/them; spec model D270: strength/weakness icons now, learned knacks as the goal; built after nectar and the lens, big, small batches; it shapes 1C and the bee flights). Timings stay placeholder (D266).
+Leftovers: "ready to name" and "Next sprout" still say "sprout". Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.

@@ -2549,6 +2549,31 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   headers on the pod and seed cards. Words are placeholders KC may swap `[PLACEHOLDER: KC may swap words]`. Rejected:
   unfurling and Germinating (gardener words), Leaf (reads as one leaf), Young plant (not cute), swelling, leafing out,
   repeating verbs like budding into a Bud. [proposal](proposals/2026-12-11-growth-stage-names.md)
+- **D268: the mechanics round, KC's answers (KC decision, 2026-12-11; amends D261 and the proposal's G5).** KC answered
+  [the mechanics brief](proposals/2026-12-11-mechanics-goals.md). (1) **Honest small speed, reopens D261: yes.** A fixed,
+  visible bite of one stage's wait, once per stage per friend, never stacking, no touch on colour or odds; **Simon sizes it.**
+  (2) **Currency: not coins; two jars, dew AND nectar** (option b: dew from shade friends, nectar from sun friends; sinks:
+  the lens and the can, nectar's sink still to design). (3) **Wait-filler: 1A gather dew from friends, "maybe" 1C the foraging
+  bee** (tied to the bee-friends idea, #118). (4) **Lean: 2A (the lean is their gift), 2C as flavour, 2B dappled patch a
+  possible eventual**; two currencies are fine for now. (5) **Pests: 3A (both outcomes shown up front) plus 3C
+  (first-time-safe guest note).** **G5 amended:** "KISS is not right when building a whole new mechanic"; a new currency, tool
+  or micro-game is allowed, and players must have something to DO, not just a text story. Rejected: reviving coins (carry the old
+  harvest loop), 1B and 3B for now (repeat gestures; revisit after feeling 1A). Sizes, PM call, KC can override: **big** =
+  the two jars (currency engine, gather tap, jar UI), the lens and can tools, the speed bite (needs Simon first); **medium** =
+  1A gather, 2A lean-as-gift; **small-medium** = 3A, 3C. Suggested batch order in [backlog.md](backlog.md) Now.
+- **D269: bee friends, KC's first answers (KC decision, 2026-12-11; part of #118, which stays open).** [proposal](proposals/2026-12-11-bee-friends.md)
+  (1) **Option B with A's dialogue inside** for the slice/POC; **C (a bond-shaped family member) is the long-term goal.**
+  (2) **They/them for all bees in the slice;** KC chooses per bee as the goal. (4) **Open-ended:** bee knacks grow as the
+  mechanics grow, aiming for about 5 garden tasks per bee over time. **Knacks MAY change odds in theory** (reopens "knacks
+  never touch odds"); colour and parentage stay untouchable unless Desire raises a reason. (3) The bee spec model is
+  undefined; Desire is defining options, so it stays open.
+- **D270: the bee spec model (KC decision, 2026-12-11; closes the open part of #118 for the slice).** (1a) **Option 1 now:**
+  a strength and a weakness per task, shown as bright and dim icons; **Option 3 (knacks learned from pollinated friends) is the
+  goal.** (2a) Task roadmap OK: pollinate, forage, gather, watch, nurse; carry and hum later. (3a and 3b) **Odds are allowed on
+  free finds, pest chance, and the kind of wild pollen a pairing draws.** (4b) **Plain bees allowed** (not always exactly one
+  strength and one weakness). **Pod outcome and colour may be touchable in theory but NOT in the slice;** only with a good
+  reason, and never as a "nudge a colour" min-max (D259, D265). Sizes (PM, KC can override): **big** = the bee spec
+  (per-bee tasks, icons, several bees); build in small batches, one task per batch. Order in [backlog.md](backlog.md).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3496,3 +3521,13 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 116. ~~**The cascade: a parent's untended pest gives the child one extra care moment at the start?~~ → decided, see D265 (a, later as story; mechanical cascade kept as a Stretch idea). (KC's idea, D259;
     Desire, 2026-12-11.)** a: later, as story, no slowdown (Desire recommends); b: with the pest batches; c: no.
 117. ~~**Stage-name ladder and timer display**~~ → decided, see D267. (Desire, 2026-12-11.) **Stage-name ladder and timer display** Which names the growth stages get, and how the timer shows. [proposal](proposals/2026-12-11-growth-stage-names.md).
+118. **Bees as friends with their own personalities and mechanics (KC idea, 2026-12-11; open, NOT decided).** KC: "GeorgeBee is
+    good at pollinating but bad at collecting; SarahBee is slow at pollinating but great at some other mechanic"; bees talk
+    with plants ("GeorgeBee is coming back for a visit, he pollinated me, he's like a godfather"); opens the door to the whole
+    garden being friends, not only plants. KC: dialogue is what will bring the game to life. Desire is exploring it. PM triage:
+    **Next session, not Now** (core-direction-adjacent: extends "plants that feel like friends"; needs KC's call after Desire's
+    proposal). Touches: 1C (the foraging bee becomes per-bee: each bee's skill shapes what a trip brings) and the bee flights
+    (D266 timings stay placeholder; per-bee speeds would be a new lever). Build nothing in the slice for it; keep the one bee's
+    code from assuming "the only bee". Questions to settle after Desire: how many bees, are they bred/earned, voice lines.
+    **KC answers (2026-12-11, D269):** B with A's dialogue for the slice, C long-term; they/them; knacks grow to ~5 tasks per bee and may touch odds. **Still open: the bee spec model** (Desire defining options).
+    **Spec model answered (2026-12-11, D270); the open part is closed for the slice.**

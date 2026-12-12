@@ -5,13 +5,16 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, against git; main at 37bfa63):** B's slice batches 1-4 are built (1dcce27, 3c30339, 8d76c91, 77a93e8). 37bfa63 landed the three small fixes (plant-free colour names, seeds start growing on their own, bee drawn at the field edge). The "bud in 19s" wording is not confirmed in that commit.
+**Checked 2026-12-11 (PM, against git; main at ce45c63):** B's slice batches 1-4 and the stage words (D267, bf16da1) are built. Nothing from the mechanics round (D268) is built yet.
 
-**Order (KC decision D266: mechanics first, numbers after; stage and bee timings stay as built, placeholder):**
-1. **Desire, goals first:** wait-filling things for the early stages, a consequence for the sun/shade lean, pest interaction.
-2. **Small leftovers (low priority, Devin, D267):** the "ready to name" label and "Next sprout" summary still say "sprout"; the pairing-labels test checking opensInText may be stale.
-3. **Then KC plays again** (dev speed-up to test mechanics). Timings table only after the mechanics. Held: D240, batch C, #102, #103, #106, tools (#111).
-4. **Loose ends:** batch 2-4 UI never run in a browser; golden.test.ts stale (no tests in idea phase).
+**Order (D268, KC's answers; PM call on batch order, KC can override; small batches, 1-2 items each, Devin):**
+1. **Dew jar + gather from bloomed friends (1A)**, the currency engine's first slice: one jar, a cap, no decay. Medium-big.
+2. **Pest card shows both outcomes + first-time-safe guest note (3A + 3C).** Small-medium; independent of the jars, can run in parallel if files don't overlap.
+3. **Simon sizes the once-per-stage speed bite** (a number question, before it's built); then **the can** (the bite). Big.
+4. **Sun/shade lean as their gift (2A): nectar jar + its sink.** Big; nectar's sink needs Desire first. Then **the lens** (big; the ladybug's read).
+5. **Bee spec (D270, big, small batches):** after nectar and the lens: bees with a strength and a weakness per task (bright/dim icons), pollinate first, then forage, gather, watch, nurse. 1C foraging comes with it.
+6. **Small leftovers (Devin, D267):** "ready to name" and "Next sprout" still say "sprout".
+Then KC plays (dev speed-up). Held: D240, batch C, #102, #103, #106. Tools (#111) are now the lens and can. Loose end: batch 2-4 UI never run in a browser.
 - **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
   (watchers), other pest kinds, a second helper.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
@@ -36,6 +39,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desire is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
+- **2B the dappled patch** (KC: possible eventual, [D268](open-questions.md)): needs a placement rule; fits at 4+ friends.
 - **B's left-outs** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)): the wish (in only if thirst
   doesn't fill the bud), the Meadow butterfly, the ladybug's read of hidden copies, the other pests (grubs, weeds,
   shade crowding, frost), stage art. Punted until KC plays the slice: his play decides which earn a place. C
