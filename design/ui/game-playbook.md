@@ -14,8 +14,7 @@ placeholder timings ([D266](../open-questions.md)).
 ## The places
 **One scene, two zones** ([D280](../open-questions.md)), **stacked: Nursery band on top, Garden bed below** ([D283](../open-questions.md); side by side is rejected): a **Nursery** area where a friend grows, from pod to bloom, and a
 **Garden** area for bloomed friends. No separate screens, no navigation between them; the dock card works as now.
-- **Designed, not built:** the zone split. **Built today:** one scene; plants raise in a cradle and bloomed friends sit
-  in the same scene, with no zones.
+- **Built (part 1):** titled Nursery over Garden; a bloomed friend waits in the Nursery with "Ready: move", Move goes to the first free of 12 Garden spots (3 columns). Pests never touch a bloomed friend. **Not built:** locked / "Take a seed" empty Nursery places, the per-spot ladder.
 - **Meadow is dropped** from screens ([D275](../open-questions.md)). Code names (`mothers`, `meadow`) stay
   ([D276](../open-questions.md)); don't show them.
 
@@ -57,7 +56,7 @@ Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bu
 ## Screens that exist today ([D274](../open-questions.md), layout B2)
 - **Top bar:** garden name, then chips for **dew**, **nectar** and the **guest book**; no separate title row.
   Chips appear only after the unlock above.
-- **Scene (one, built):** stays visible while you act; the bee flies; plants raise in a cradle and bloomed friends sit in the same scene. Two zones (Nursery, Garden) are designed, not built ([D280](../open-questions.md)).
+- **Scene (one, built):** stays visible while you act; the bee flies and bees are tappable; two zones, Nursery over Garden ([D280](../open-questions.md)).
 - **Docked right column (desktop):** the friend card (name, stage pill, lean, pest, tend/Ignore it, can, gather, dish,
   move). On **phone** the same card is a popover over the scene instead of a column.
 - **Gardener overlay: planned, not built** (bottom-centre, [D278](../open-questions.md); two kinds, flavour and tutorial,

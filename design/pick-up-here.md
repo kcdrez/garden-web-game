@@ -4,26 +4,30 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-12, PM, main at 256c23d)
+## Pick up here (2026-12-12, end of batch, PM, branch claude/intelligent-cori-wc665h; KC merges to main)
 
-**Where things stand:** B's slice, stage words (D267), dew jar, pest card and the can are built. The nectar table (D271), button states, Open-handed + Settle later (D273), B2 layout, Ignore it on pests (D279) and **unlock gating (D281, save v40)** are built and pushed; KC has only played part of it. KC's calls today: **layout B2** (docked right column, resource chips in the top bar, D274); **drop "Meadow", the place is the Nursery while plants grow and the Garden after** (D275); rename only on screens the B2 build touches, code names stay (D276, PM call); **gardener overlay** placement A bottom-centre, no art or dev yet (D277, D278).
+**Built this batch (not yet on main):** bee batch 2 (D289, e37010d: meet the bee at first seed take, bees tappable, pop-over); Simon's bite-gap sim (c470a33: keep D282 and the 3 vs 2 gap; fallback lean 5 / Open-handed 3 if early days feel thin; no jars for elders); **zones part 1** (eb1ac00: titled Nursery over Garden, bloomed friends wait with "Ready: move", Move goes to the first free of 12 spots, Garden grid is 3 columns not the mockup's 6x2; elder gifts and the gift clock start at Move); batch 1b (6c9e29e: pests and dew bites are Nursery-only, never on a bloomed friend); D267 copy (02fca93: "Next seed opens in 3s", "ready to name"; "Sprout" stays the stage noun). Earlier today: stage words, dew jar, pest card, can, nectar table, button states, Open-handed, B2 layout, unlock gating (D281), bee slice 1 (3c84646), dock/bubble (d7619bf).
 
-**What's first next** ([backlog Now](backlog.md), D285-D287, overnight 2026-12-12): Devin 1a zones (stacked band, 12 spots, Move), 1b pests in the Nursery only; Arthur proposes dock + dialogue-near-plant (KC's B2 feedback) in parallel; bee slice 1 is decided (D288: option A, quick or steady, pollinate only; KC: "do the bees tonight"); Simon runs the bite-gap sim; then the bee batches (pollinate first). Unlock gating is DONE. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**Not built from zones (on purpose):** locked / "Take a seed" empty Nursery places and the per-spot 6-step ladder. Back only if KC's play asks.
 
-**Bee batch 2 (meet the bee at first pollinate, bees on screen, tap-a-bee pop-over) is being built by Devin (D289).** Phone layout clunky, not a priority.
+**What's first next** ([backlog Now](backlog.md)): Arthur's dock/dialogue proposal from 80f6c74, then Devin builds it; then the gardener overlay (D277, D278), the rename sweep (D276), the lens, button-state leftovers. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
-**Known loose ends (nobody has checked these):**
-- The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.
-- `src/game/golden.test.ts` (golden play-through) is stale and failing; other tests may be stale too. KC ruled
-  (2026-12-11, commit 7264333) that Devin writes, changes and runs no tests in the idea phase, so they stay as they are.
-- **Small Devin calls, accepted (PM, KC can override):** one shared helper busy timer (10 s); only one pest is active at
-  a time, so the 22% / 36% slowdowns never fire yet; "seen" means the card was open while the pest was there; words and
-  icons are placeholders; no voice line for "what they love" (card fact and a toast only).
-- **Watch in play:** a pest can land before the friend is named and stretches that stage after the fact; it may look odd.
+**Known loose ends:**
+- **Stale tests:** auto-bloom / bloomDue tests, `rowView.test.ts` and `golden.test.ts` fail or are out of date. Devin edited a test file; the main session reverted it (no tests in the idea phase, KC 2026-12-11). Nobody has run the UI for batches 2-4 or zones in a browser; Quinn hasn't tested.
+- **Small Devin calls, accepted (PM, KC can override):** one shared helper busy timer (10 s); one pest active at a time; "seen" means the card was open while the pest was there; words and icons are placeholders.
+- **Watch in play:** a pest can land before the friend is named and stretch that stage; the phone layout is clunky (not a priority).
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
-**KC's open questions** (current copy, in KC's format): none waiting.
+**KC's open questions** (current copy, in KC's format; [#120, #121](open-questions.md))
+
+1. **Do bloomed friends waiting in the Nursery count as friends for unlocks (jars, lean, bee 2)?**
+   - **a.** Yes, count at bloom (recommended: a missed Move tap shouldn't hold back the jar or bee 2)
+   - **b.** Only once moved (Move becomes a gate)
+
+2. **A bloomed friend nobody moves?**
+   - **a.** They simply wait, no auto-move (recommended: no surprises, no punishment)
+   - **b.** Auto-move to the first free spot after a while
 
 Decided for you, override if you want
 

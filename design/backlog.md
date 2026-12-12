@@ -5,23 +5,18 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-12 night (PM, D285-D287). Order for Devin, small batches:**
-1. **Batch 1a: zones, part 1** ([D283](open-questions.md), [layout](ui/2026-12-12-nursery-layout.md)): stacked Nursery-over-Garden band, 12 Garden spots, Move to first free spot (D284).
-2. **Batch 1b: pests in the Nursery only** (D284); the unlock gating (D281) is built.
-3. **Arthur (parallel, proposal only):** dock and dialogue, [D285](open-questions.md): bubble by the plant, and hide the friend card when nothing is selected. Devin builds batch 2 from it, after 1b.
-4. **Desire:** bee slice-1 question answered, see D288. **Simon (parallel):** bite-gap sim ([D282](open-questions.md)).
-5. **Bee batch 2, meet and see (IN BUILD, Devin, [D289](open-questions.md), [proposal](proposals/2026-12-12-bee-batch-2-meet-and-see.md)):** voice line at first lift-off, bees in the scene (hive-row fallback), tap-a-bee pop-over, "Which bee?" skipped with one bee home.
-6. **Batch 3: first bee batch (pollinate, option A quick or steady, [D288](open-questions.md))**: bee 1 named at first pairing, bee 2 after friend 3's first flower, weakness is only time; then then forage, gather, watch, nurse, one task per batch ([D270](open-questions.md)).
-7. Then the gardener overlay ([D277, D278](open-questions.md)), the rename sweep (D276), the lens, button-state leftovers, "sprout" copy leftovers (D267).
+**Updated 2026-12-12 end of batch (PM, branch claude/intelligent-cori-wc665h; built: bee batch 2 e37010d, zones part 1 eb1ac00, pests Nursery-only 6c9e29e, D267 copy 02fca93, bite-gap sim c470a33). Order:**
+1. **Arthur (proposal only): dock and dialogue** ([D285](open-questions.md); builds on 80f6c74): the dock layout, dialogue near the plant, friend card hidden when nothing is selected. Then **Devin builds it.**
+2. **Zones part 2 (only if KC's play asks):** locked / "Take a seed" empty Nursery places and the per-spot 6-step ladder were NOT built in part 1 ([D283](open-questions.md), [layout](ui/2026-12-12-nursery-layout.md)). Waits on KC's answers to [#120, #121](open-questions.md).
+3. **Gardener overlay** ([D277, D278](open-questions.md)): placement A bottom-centre; needs Desire's rules first.
+4. **Rename sweep** (D276): player-facing "Meadow" to "Nursery"/"Garden" on screens a build touches; code names stay.
+5. **The lens** (big; the ladybug's read; dew), then the next bee tasks after pollinate (forage, gather, watch, nurse; one per batch, D270; 1C foraging, the bee's treat D271 B). Pollinate (3c84646) and bee batch 2 (e37010d) are built.
+6. **Button-state leftovers** (small, Devin).
+- **Loose end:** tests are stale (auto-bloom / bloomDue tests, `rowView.test.ts`, `golden.test.ts`); Devin edited a test file and the main session reverted it per the no-tests rule (KC, 2026-12-11). Fixed when tests come back, before the alpha.
 - **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
 - **Punted:** elder "looks like child" line and repeated "Carries spots" (looks content is placeholder).
-**Checked 2026-12-11 (PM, against git; main at 34c5ccd):** built: dew jar + gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd) with the bite at 25% / 10 dew as placeholder P-bite (48cf447). Order (D268, D271; small batches, 1-2 items each, Devin):
-1. **Nectar jar + the nectar table (D271 C)**, big: sun friends give nectar; spend it hosting a guest (one dish, one friend). Ship about 3 guests first; never paid rerolls. Desire's proposal: [nectar-sink](proposals/2026-12-11-nectar-sink.md).
-2. **The lens** (big; the ladybug's read; dew).
-3. **Bee spec (D270, big, small batches):** after nectar and the lens: strength/weakness icons per task, pollinate first, then forage, gather, watch, nurse. 1C foraging comes with it; the bee's treat (D271 B) joins then.
-4. Later: neighbors-only gifts (D271 D), late game.
-5. **Small leftovers (Devin, D267):** "ready to name" and "Next sprout" still say "sprout".
-Then KC plays (dev speed-up). Held: D240, batch C, #102, #103, #106. Tools (#111) are now the lens and can. Loose end: batch 2-4 UI never run in a browser.
+- **Bite gap (Simon, c470a33):** keep D282 and the 3 vs 2 gap; fallback lean 5 / Open-handed 3 if early days feel thin; no jars for elders.
+- **Later:** neighbors-only gifts (D271 D), late game. Held: D240, batch C, #102, #103, #106. Tools (#111) are the lens and can.
 - **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
   (watchers), other pest kinds, a second helper.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
