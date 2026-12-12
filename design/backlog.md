@@ -5,19 +5,13 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, against git; main at 77a93e8):** B's slice batches 1-4 are all built and pushed: 1dcce27,
-3c30339 (save v33), 8d76c91 (v34), 77a93e8 (v35). D264 and D265 stand.
+**Checked 2026-12-11 (PM, against git; main at 37bfa63):** B's slice batches 1-4 are built (1dcce27, 3c30339, 8d76c91, 77a93e8). 37bfa63 landed the three small fixes (plant-free colour names, seeds start growing on their own, bee drawn at the field edge). The "bud in 19s" wording is not confirmed in that commit.
 
-**Order (PM calls, KC can override):**
-1. **KC plays the slice** on a fresh save, either core (`npm run meadow:dev` 4176 slow, running;
-   `npm run meadow:bloom:dev` 4178 bloom, not started; build-and-preview, restart after every change). Nothing for
-   Devin until KC's feel comes back. Arthur glances at the cell states if KC wants.
-2. **Loose ends, only if KC hits them or before the next test pass:** the UI for batches 2-4 was never run in a browser
-   (Quinn on call); `src/game/golden.test.ts` is stale and failing and other tests may be too (no tests in the idea
-   phase, commit 7264333); a pest landing before naming stretches the stage after the fact (watch in play); only one
-   pest at a time, so the 22% / 36% slowdowns never fire yet; words and icons are placeholders.
-3. **Held until the slice is played:** KC's real day on each core (D240). Batch C options (D234, D235), #102, #103,
-   #106; new plant kinds' unlock routes (D217 amendment); tools paid with game currency (#111, D264).
+**Order (KC decision D266: mechanics first, numbers after; stage and bee timings stay as built, placeholder):**
+1. **Desire, goals first:** wait-filling things for the early stages, a consequence for the sun/shade lean, pest interaction.
+2. **KC call pending:** stage-name ladder and timer display (#117, [proposal](proposals/2026-12-11-growth-stage-names.md)).
+3. **Then KC plays again** (dev speed-up to test mechanics). Timings table only after the mechanics. Held: D240, batch C, #102, #103, #106, tools (#111).
+4. **Loose ends:** batch 2-4 UI never run in a browser; golden.test.ts stale (no tests in idea phase).
 - **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
   (watchers), other pest kinds, a second helper.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.

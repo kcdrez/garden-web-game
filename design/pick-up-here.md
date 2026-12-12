@@ -4,18 +4,19 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-11, PM, main at 77a93e8)
+## Pick up here (2026-12-11, PM, main at 37bfa63)
 
 **Where things stand:** B's slice is **fully built and pushed**: batch 1 `1dcce27` (stage ladder, opening pace), batch 2
 `3c30339` (sun or shade at the leaves, what they love at the bud; save v33), batch 3 `8d76c91` (pests, tending, the
 helper, marks; save v34), batch 4 `77a93e8` (thirst, a second pest with its own helper; save v35). D264 and D265 stand.
 See the [slice brief](briefs/2026-12-11-first-session-slice.md).
 
-**What's first next:**
-1. **KC plays the slice** on a fresh save. Slow core: `npm run meadow:dev` (port 4176, running now). Bloom core:
-   `npm run meadow:bloom:dev` (port 4178, not started). Both are build-and-preview: restart after every change. Never
-   touch 5173.
-2. **Held until the slice is played:** the real-day core comparison (D240).
+**What's first next (KC decision D266, 2026-12-11: mechanics first, numbers after):**
+1. **Desire, goals first:** wait-filling things, a consequence for the sun/shade lean, pest interaction. Stage timings and
+   bee flights stay as built `[PLACEHOLDER]`; KC tests with the dev speed-up. The timings-table ask is dropped.
+2. **KC call pending (#117):** stage-name ladder and timer display, see [proposal](proposals/2026-12-11-growth-stage-names.md).
+3. Commit 37bfa63 landed the three small fixes (colour names, seeds start on their own, bee at the edge).
+4. KC replays. Held: D240. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.
@@ -28,7 +29,7 @@ See the [slice brief](briefs/2026-12-11-first-session-slice.md).
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
-**KC's open questions** (current copy, in KC's format): none waiting on KC.
+**KC's open questions** (current copy, in KC's format): 1. Stage-name ladder and timer display? (#117, see proposal; Desire's recommendation is in the file)
 
 Decided for you, override if you want
 

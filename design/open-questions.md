@@ -2537,6 +2537,12 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      backlog Stretch as a future item, not built, not designed. Rejected for now: with the pest batches; no.
   4. Effect on the slice: batches 3-4 rewritten in the [slice brief](briefs/2026-12-11-first-session-slice.md); the
      marks push batch 3 to medium-large (a note there).
+- **D266: stage timings and bee flight times stay as built, marked placeholder (KC decision, 2026-12-11).** All stage
+  durations and bee flight times stay exactly as built `[PLACEHOLDER: KC decides after the mechanics]`. Reason: mechanics are
+  missing or flat (nothing to do in the waits; the sun/shade lean does nothing; pests are flat), and changing them changes
+  the numbers, so any timings KC wrote now would feel wrong again. KC tests new mechanics with the dev speed-up meanwhile.
+  **Order: mechanics first** (Desire: wait-filling things, a sun/shade consequence, pest interaction), **numbers after.**
+  Replaces PM's earlier ask that KC write a timings table (dropped). Rejected: KC writing timings now (they'd churn).
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3483,3 +3489,4 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     so marks show a choice, not absence; Desire recommends); b: nothing. Blocks batches 3–4.
 116. ~~**The cascade: a parent's untended pest gives the child one extra care moment at the start?~~ → decided, see D265 (a, later as story; mechanical cascade kept as a Stretch idea). (KC's idea, D259;
     Desire, 2026-12-11.)** a: later, as story, no slowdown (Desire recommends); b: with the pest batches; c: no.
+117. **Stage-name ladder and timer display (Desire, 2026-12-11; waiting on KC).** Which names the growth stages get, and how the timer shows. [proposal](proposals/2026-12-11-growth-stage-names.md).
