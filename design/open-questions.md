@@ -2543,6 +2543,12 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   the numbers, so any timings KC wrote now would feel wrong again. KC tests new mechanics with the dev speed-up meanwhile.
   **Order: mechanics first** (Desire: wait-filling things, a sun/shade consequence, pest interaction), **numbers after.**
   Replaces PM's earlier ask that KC write a timings table (dropped). Rejected: KC writing timings now (they'd churn).
+- **D267: growth stages are a noun plus an action (KC decision, 2026-12-11; closes #117).** Pod → pollinating → Seed →
+  cracking open → Sprout → stretching → Leafling → growing → Bud → opening → Bloom (Bloom has no action; Rooted stays, D127).
+  Built in `src/ui/cradle/stageWords.ts`: the pill shows noun + time; the card shows `action → next noun · time`; popover
+  headers on the pod and seed cards. Words are placeholders KC may swap `[PLACEHOLDER: KC may swap words]`. Rejected:
+  unfurling and Germinating (gardener words), Leaf (reads as one leaf), Young plant (not cute), swelling, leafing out,
+  repeating verbs like budding into a Bud. [proposal](proposals/2026-12-11-growth-stage-names.md)
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -3489,4 +3495,4 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     so marks show a choice, not absence; Desire recommends); b: nothing. Blocks batches 3–4.
 116. ~~**The cascade: a parent's untended pest gives the child one extra care moment at the start?~~ → decided, see D265 (a, later as story; mechanical cascade kept as a Stretch idea). (KC's idea, D259;
     Desire, 2026-12-11.)** a: later, as story, no slowdown (Desire recommends); b: with the pest batches; c: no.
-117. **Stage-name ladder and timer display (Desire, 2026-12-11; waiting on KC).** Which names the growth stages get, and how the timer shows. [proposal](proposals/2026-12-11-growth-stage-names.md).
+117. ~~**Stage-name ladder and timer display**~~ → decided, see D267. (Desire, 2026-12-11.) **Stage-name ladder and timer display** Which names the growth stages get, and how the timer shows. [proposal](proposals/2026-12-11-growth-stage-names.md).

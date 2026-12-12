@@ -9,7 +9,7 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 **Order (KC decision D266: mechanics first, numbers after; stage and bee timings stay as built, placeholder):**
 1. **Desire, goals first:** wait-filling things for the early stages, a consequence for the sun/shade lean, pest interaction.
-2. **KC call pending:** stage-name ladder and timer display (#117, [proposal](proposals/2026-12-11-growth-stage-names.md)).
+2. **Small leftovers (low priority, Devin, D267):** the "ready to name" label and "Next sprout" summary still say "sprout"; the pairing-labels test checking opensInText may be stale.
 3. **Then KC plays again** (dev speed-up to test mechanics). Timings table only after the mechanics. Held: D240, batch C, #102, #103, #106, tools (#111).
 4. **Loose ends:** batch 2-4 UI never run in a browser; golden.test.ts stale (no tests in idea phase).
 - **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C

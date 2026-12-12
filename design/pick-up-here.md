@@ -14,7 +14,7 @@ See the [slice brief](briefs/2026-12-11-first-session-slice.md).
 **What's first next (KC decision D266, 2026-12-11: mechanics first, numbers after):**
 1. **Desire, goals first:** wait-filling things, a consequence for the sun/shade lean, pest interaction. Stage timings and
    bee flights stay as built `[PLACEHOLDER]`; KC tests with the dev speed-up. The timings-table ask is dropped.
-2. **KC call pending (#117):** stage-name ladder and timer display, see [proposal](proposals/2026-12-11-growth-stage-names.md).
+2. **Stage names decided (D267, built bf16da1):** noun + action. Leftovers: "ready to name" and "Next sprout" still say "sprout"; pairing-labels test may be stale.
 3. Commit 37bfa63 landed the three small fixes (colour names, seeds start on their own, bee at the edge).
 4. KC replays. Held: D240. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
@@ -29,7 +29,7 @@ See the [slice brief](briefs/2026-12-11-first-session-slice.md).
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
-**KC's open questions** (current copy, in KC's format): 1. Stage-name ladder and timer display? (#117, see proposal; Desire's recommendation is in the file)
+**KC's open questions** (current copy, in KC's format): none waiting.
 
 Decided for you, override if you want
 
