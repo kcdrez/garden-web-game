@@ -13,6 +13,7 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
+type SaveV38 = Omit<GameState, 'version'> & { version: 38 };
 type SaveV37 = Omit<GameState, 'version' | 'guests'> & { version: 37 };
 type SaveV36 = Omit<SaveV37, 'version'> & { version: 36 };
 type SaveV35 = Omit<SaveV36, 'version' | 'jars'> & { version: 35 };
@@ -177,7 +178,10 @@ const fromV35 = (old: SaveV35): GameState => fromV36({ ...old, version: 36 });
 const fromV36 = (old: SaveV36): GameState => fromV37({ ...old, version: 37 });
 
 /** v37 → v38 (the nectar table, D271): no dish is out and the guest book is empty, so nothing changes. */
-const fromV37 = (old: SaveV37): GameState => ({ ...old, version: 38 });
+const fromV37 = (old: SaveV37): GameState => ({ ...old, version: 39 });
+
+/** v38 → v39 (Ignore it on a pest): a pest may carry `ignored`; none yet, so nothing changes. */
+const fromV38 = (old: SaveV38): GameState => ({ ...old, version: 39 });
 
 /** Is this a Meadow save (the first-friend slice's gardener)? */
 const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
@@ -187,7 +191,8 @@ const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.garden
  * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 38) return raw as GameState;
+  if (raw.version === 39) return raw as GameState;
+  if (raw.version === 38) return fromV38(raw as SaveV38);
   if (raw.version === 37) return fromV37(raw as SaveV37);
   if (raw.version === 36) return fromV36(raw as SaveV36);
   if (raw.version === 35) return fromV35(raw as SaveV35);

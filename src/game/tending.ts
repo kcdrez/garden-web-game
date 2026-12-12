@@ -47,6 +47,15 @@ export function seePest(state: GameState, spot: number, now: number): GameState 
   return changeSpot(s, spot, () => ({ clearing: withPest(cell, pest, { ...pest, seen: true }) }));
 }
 
+/** The player chose to leave the pest on the friend in place `spot` alone: remembered on the pest, so the card says so. */
+export function ignorePest(state: GameState, spot: number, now: number): GameState {
+  const s = settle(state, now);
+  const cell = plantedIn(s, spot);
+  const pest = cell && pestNow(cell, now);
+  if (!cell || !pest || pest.ignored || !isRaised(cell)) return state;
+  return changeSpot(s, spot, () => ({ clearing: withPest(cell, pest, { ...pest, seen: true, ignored: true }) }));
+}
+
 /** Send the helper to the pest on the friend in place `spot`: the pest's slowdown stops now, and the helper is busy a while. */
 export function tendPest(state: GameState, spot: number, now: number): Result {
   const s = settle(state, now);

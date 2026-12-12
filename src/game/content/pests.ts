@@ -49,6 +49,8 @@ export const PESTS = {
   outcomes: {
     tend: 'Tend it: they grow at their normal pace',
     ignore: 'Ignore it: they grow {pct}% slower until this stage ends',
+    ignoreButton: 'Ignore it',
+    ignored: 'Leaving it alone. It will go when this stage ends.',
     firstTime: 'Nothing is lost or punished, whichever you pick.',
   },
   /** The cell's summary for places waiting on a tap, and the pest card's note. */

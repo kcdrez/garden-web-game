@@ -14,6 +14,8 @@ export interface Pest {
   kind: PestKind;
   tendedAt?: number;
   seen?: true;
+  /** The player chose to leave it (Ignore it): the card says so until the pest goes with its stage. Changes nothing else. */
+  ignored?: true;
   /** Thirst only: how they drink, drawn when they're named; their card shows it once they've been tended. */
   drinks?: Drinks;
 }

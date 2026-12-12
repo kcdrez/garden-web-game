@@ -4,7 +4,7 @@ import type { GameState } from '../../game/state';
 import { nameInRow } from '../../game/raising';
 import { leanToward } from '../../game/stageMoments';
 import { takeBite } from '../../game/bite';
-import { seePest, tendPest } from '../../game/tending';
+import { ignorePest, seePest, tendPest } from '../../game/tending';
 import { biteMessage, DRIFT_MESSAGE, leanMessage, plantedMessage, tendMessage } from '../cradle/labels';
 import { parentNames } from '../pairing/labels';
 import { AT_BOTTOM, atCell } from '../toastPlacement';
@@ -36,6 +36,7 @@ export function cradleActions({ game, pace, apply, mark, patchUi }: ActionContex
     tendPest: (spot, kind) => {
       apply((g, t) => tendPest(g, spot, t), tendMessage(kind), atCell(spot));
     },
+    ignorePest: (spot, at) => mark((g) => ignorePest(g, spot, at)),
     takeBite: (spot, name) => {
       apply((g, t) => takeBite(g, spot, t), biteMessage(name), atCell(spot));
     },
