@@ -44,4 +44,8 @@ export const TABLE = {
   alreadyMet: ' (already in your book)',
   /** The guest book's line: `{n}` met of `{total}`. */
   bookLine: 'Guest book · {n} / {total}',
+  /** The top-bar chip: `{n}` and `{total}`. */
+  bookChip: 'Guests {n}/{total}',
+  bookMet: 'met',
+  bookNotYet: 'not yet',
 };

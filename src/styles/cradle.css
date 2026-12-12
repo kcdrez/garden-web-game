@@ -1,6 +1,5 @@
 /* ---------- One place (D225, Arthur's layout note): the cradle row at the top of the Meadow. Phone: it scrolls sideways,
    the last place peeking; desktop: it wraps. [PLACEHOLDER: the look, cradles not slots, waits for the UI/UX pass, D215] */
-@media (min-width: 1200px) { main.one-place { grid-template-columns: minmax(0, 1fr); } }
 .cradle { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6); }
 button.cradle-summary { align-self: flex-start; min-height: 44px; padding: 0 var(--space-6); }
 .cradle-scroll { display: flex; align-items: stretch; gap: var(--space-4); overflow-x: auto; padding: var(--space-2) var(--space-2) var(--space-4); }

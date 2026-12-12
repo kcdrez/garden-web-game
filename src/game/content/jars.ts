@@ -27,18 +27,20 @@ export interface JarDef {
   fullError: string;
   /** The line in the Meadow: `{n}` and `{cap}`. */
   line: string;
+  /** The top-bar chip: `{n}` and `{cap}`. */
+  chip: string;
 }
 
 export const JARS: Record<JarId, JarDef> = {
   dew: {
     icon: '🫙', name: 'Dew jar', cap: 30, from: 'shade', perGather: 3, refillMs: 30 * SECOND,
     gatherButton: '💧 Gather dew · +{n}', refilling: 'Ready in {time}', gatheredToast: '💧 {name} gave {n} dew', fullError: 'The dew jar is full',
-    line: 'Dew jar · {n} / {cap}',
+    line: 'Dew jar · {n} / {cap}', chip: 'Dew {n}/{cap}',
   },
   nectar: {
     icon: '🍯', name: 'Nectar jar', cap: 30, from: 'sun', perGather: 3, refillMs: 30 * SECOND,
     gatherButton: '🌼 Gather nectar · +{n}', refilling: 'Ready in {time}', gatheredToast: '🌼 {name} gave {n} nectar', fullError: 'The nectar jar is full',
-    line: 'Nectar jar · {n} / {cap}',
+    line: 'Nectar jar · {n} / {cap}', chip: 'Nectar {n}/{cap}',
   },
 };
 

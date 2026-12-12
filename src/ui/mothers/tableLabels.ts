@@ -20,6 +20,8 @@ export const dishWaitingText = (remainingMs: number): string => fill(TABLE.waiti
 export const welcomedMessage = (guest: GuestId, name: string): string =>
   fill(TABLE.welcomed, { emoji: GUESTS[guest].emoji, guest: GUESTS[guest].name.toLowerCase(), name, line: GUESTS[guest].line });
 
-/** The guest book's line: `📖 Guest book · 1 / 3 · 🦋`. */
-export const bookLineText = (met: GuestId[]): string =>
-  `📖 ${fill(TABLE.bookLine, { n: met.length, total: GUEST_IDS.length })}${met.length ? ` · ${met.map((id) => GUESTS[id].emoji).join(' ')}` : ''}`;
+/** The guest book's title in the dock: `Guest book · 1 / 3`. */
+export const bookTitleText = (met: GuestId[]): string => fill(TABLE.bookLine, { n: met.length, total: GUEST_IDS.length });
+
+/** The top-bar chip: `Guests 1/3`. */
+export const bookChipText = (met: GuestId[]): string => fill(TABLE.bookChip, { n: met.length, total: GUEST_IDS.length });

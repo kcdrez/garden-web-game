@@ -7,12 +7,13 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 ## Now
 **Updated 2026-12-12 (PM, KC's layout and naming calls, D274-D277). Order:**
 0. **Devin: build the B2 layout** ([D274](open-questions.md)): docked right column, dew/nectar/guest-book chips in the top bar, no title row, and no gardener bubble row ([D278](open-questions.md)). Rename player-facing "Meadow" to "Nursery"/"Garden" only on screens touched ([D275, D276](open-questions.md)). Commit the uncommitted nectar-table work first (after Arthur's nectar UI pass).
-1. Then the triage list below (batches A and B, Simon's bite sim, lens, bee spec).
+1. Then **"Ignore it" on the pest card** (small, UX only; D279; after B2 lands), then the triage list below (batches A and B, Simon's bite sim, lens, bee spec).
 **KC feedback triage 2026-12-11 (PM call, KC can override, D272). Devin batches, in order; Arthur reviews the nectar UI first (before batch A):**
 1. **Batch A: dev panel currency + stage buttons** (dew, nectar, set stage) so the slice can be tested.
 2. **Batch B: button states** (enabled / disabled with a reason / hidden) for gather jar, can, dish; no click may error. Plus the "draws" copy fix (reword the dish line; Arthur picks the word). Plus **Open-handed** (unasked-lean friend picks dew or nectar per gather, smaller bite) and **Settle later** (once-only "From now on, X shares dew"), [D273](open-questions.md).
 3. **Simon: bite-gap sim** (smaller unasked bite; run after Devin builds batch B; may sway D273).
 4. Then the list below (nectar table build uncommitted in the working tree: commit after Arthur's pass).
+- **Punted (D279):** first friend's pace and hiding its choices (intended instant; the gardener overlay owns teaching; back if friends 2-3 still feel rushed). **Waiting:** #119 elders' actions (Desire).
 - **Punted:** elder "looks like child" line and repeated "Carries spots" beside "plain" (looks content is placeholder; back after the looks pass or if play finds it confusing). Gather with no sun/shade chosen: awaiting Desire's answer.
 **Checked 2026-12-11 (PM, against git; main at 34c5ccd):** built: dew jar + gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd) with the bite at 25% / 10 dew as placeholder P-bite (48cf447). Order (D268, D271; small batches, 1-2 items each, Devin):
 1. **Nectar jar + the nectar table (D271 C)**, big: sun friends give nectar; spend it hosting a guest (one dish, one friend). Ship about 3 guests first; never paid rerolls. Desire's proposal: [nectar-sink](proposals/2026-12-11-nectar-sink.md).

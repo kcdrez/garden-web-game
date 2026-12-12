@@ -213,5 +213,7 @@ export interface DetailsActions {
   /** Open (or close) a tile's details popover. */
   showDetails(at: Selection['at'], index: number, open: boolean): void;
   /** Open (or close) a build's details (a plot to clear, a ＋ corner's Make a pot here); opening one you can't pay for pulses the coins. */
+  /** Open (or close) the guest book in the Meadow's dock; opening it closes any friend's card. */
+  showGuestBook(open: boolean): void;
   showBuildDetails(at: 'plot' | 'corner', index: number, open: boolean, coinsShort: boolean): void;
 }

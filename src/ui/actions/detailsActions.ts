@@ -13,6 +13,7 @@ export function detailsActions({ ui, patchUi, pulse }: ActionContext): DetailsAc
   };
   return {
     showDetails,
+    showGuestBook: (open) => patchUi(open ? { guestBook: true, selected: null } : { guestBook: false }),
     showBuildDetails: (at, index, open, coinsShort) => {
       showDetails(at, index, open);
       if (open && coinsShort) pulse('coins');

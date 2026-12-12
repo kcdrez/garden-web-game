@@ -8,6 +8,7 @@ import { clearingStop } from '../pairing/clearingView';
 import { pollinatingSpotLabel } from '../pairing/labels';
 import { pairingView, type PairingView } from '../pairing/pairingView';
 import { PollenChip } from '../pairing/PollenChip';
+import { DESKTOP, useMediaQuery } from '../common/useMediaQuery';
 import { isSelected } from '../uiState';
 import type { ViewProps } from '../viewProps';
 import { MotherDetails } from './MotherDetails';
@@ -43,7 +44,7 @@ const spotSays = (name: string, state: MotherState, chip: SpotChip, bundle: stri
   [chipSays(name, state, chip), bundle].filter(Boolean).join(', ');
 
 /**
- * One rooted plant in the Meadow field (D81): no card, the whole spot is the button. Art on a soil
+ * One rooted plant in the field (D81): no card, the whole spot is the button. Art on a soil
  * mound (with a sleep mark), name pill, state word, a waiting elder's bundle (D243) and gift chip. One tap: their
  * details beside them.
  */
@@ -54,10 +55,13 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
   // Their gift waits while they rest or a bee pollinates them (test 2: both skip a gift).
   const chip: SpotChip = { gift, label: motherChipLabel(gift), paused: state !== 'drinking' || !!m.pairing, pairing: pairingView(s, index, now) };
   const bundle = bundleBy(s, index);
+  // Desktop: the details are the dock's (D274), so the spot is a plain toggle; else the popover's trigger.
+  const docked = useMediaQuery(DESKTOP);
   const spot = (
     <button className={spotClass(state, !!m.pairing, SHOWS.gifts && gift.kind === 'ripe', open)}
       data-action="mother" data-role="mother" data-mother={index} data-state={state} data-stop={clearingStop(s, index) ?? undefined}
-      aria-label={spotSays(m.name, state, chip, bundle)}>
+      aria-label={spotSays(m.name, state, chip, bundle)}
+      onClick={docked ? () => actions.showDetails('mother', index, !open) : undefined}>
       <span className="spot-art"><StateMark state={state} size="spot" /><MotherFace m={m} /></span>
       <span className="spot-name">{m.name}</span>
       {SHOWS.rest && <span className="spot-word">{stateWord(state)}</span>}
@@ -66,6 +70,7 @@ export function MotherSpot({ s, now, pace, ui, actions, index, state }: ViewProp
       <SpotChipView {...chip} />
     </button>
   );
+  if (docked) return spot;
   return (
     <DetailsPopover side="left" open={open} onOpenChange={(o) => actions.showDetails('mother', index, o)} trigger={spot}>
       <MotherDetails s={s} now={now} pace={pace} actions={actions} index={index} prompted={ui.prompted === index} />

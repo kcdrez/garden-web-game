@@ -43,6 +43,8 @@ export interface UiState {
   signOn: boolean;
   /** The sale toast has said which levels open keeping (j1): once a session, so it's not saved. */
   keepHintSaid: boolean;
+  /** The guest book is open in the Meadow's dock (D274); it and a friend's card take turns. */
+  guestBook: boolean;
   /** A friend who just bloomed (#108): their details open on "Who should they visit?" until anything else is opened. */
   prompted: number | null;
 }
@@ -60,6 +62,7 @@ export const startingUi = (place: Place, book: ChapterId | null = null): UiState
   placing: null,
   signOn: false,
   keepHintSaid: false,
+  guestBook: false,
   prompted: null,
 });
 
@@ -72,6 +75,7 @@ const picksSomething = (p: Partial<UiState>): boolean => 'selectedSeed' in p || 
  */
 export const patched = (u: UiState, p: Partial<UiState>): UiState => ({
   ...u, ...p, signOn: 'signOn' in p ? !!p.signOn : u.signOn && !picksSomething(p),
+  guestBook: 'guestBook' in p ? !!p.guestBook : p.selected ? false : u.guestBook,
   prompted: 'prompted' in p ? p.prompted! : 'selected' in p ? null : u.prompted,
 });
 

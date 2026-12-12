@@ -32,6 +32,7 @@ import { BuilderChip } from './header/BuilderChip';
 import { ResearcherChip } from './header/ResearcherChip';
 import { GardenName } from './header/GardenName';
 import { playedFor } from '../game/playTime';
+import { MeadowChips } from './header/MeadowChips';
 import { ResourceBar } from './header/ResourceBar';
 import { useWellSplash } from './header/useWellSplash';
 import { useTopBarHeight } from './header/useTopBarHeight';
@@ -92,6 +93,7 @@ export function App() {
     <>
       <header className="top" ref={topBar}>
         <GardenName name={s.gardenName} actions={actions} />
+        {ONE_PLACE && <MeadowChips s={s} guestBook={ui.guestBook} actions={actions} onExplain={nudge.explain} />}
         <ResourceBar s={s} now={now} splashing={splash.splashing} pulse={nudge.pulse} onExplain={nudge.explain} actions={actions} />
         <div className="helpers">
           <ResearcherChip s={s} now={now} actions={actions} />

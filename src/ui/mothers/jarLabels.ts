@@ -10,6 +10,9 @@ export const fill = (text: string, values: Record<string, string | number>): str
 /** The jar's line in the Meadow: `🫙 Dew jar · 6 / 30`. */
 export const jarLineText = (jar: JarId, amount: number): string => `${JARS[jar].icon} ${fill(JARS[jar].line, { n: amount, cap: JARS[jar].cap })}`;
 
+/** The top-bar chip: `Dew 6/30`. */
+export const jarChipText = (jar: JarId, amount: number): string => fill(JARS[jar].chip, { n: amount, cap: JARS[jar].cap });
+
 /** The gather button's words: the verb and what it adds. */
 export const gatherText = (jar: JarId, amount: number): string => fill(JARS[jar].gatherButton, { n: amount });
 

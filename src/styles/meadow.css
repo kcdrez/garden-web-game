@@ -399,3 +399,20 @@ button.pollinate.blocked .lead-icon { filter: var(--icon-blocked-filter); }
 @media (max-width: 389px) { .details-box:is([data-role='pair-with'], [data-role='who-rests']) { padding-inline: var(--space-4); } }
 /* ---------- 8. A pollinating plant's switch: the Resting half is disabled and says why (`Pollinating · 40s`) ---------- */
 .rest-switch button:is(:disabled, .blocked) small { color: var(--color-disabled-text); }
+/* ---------- B2 layout (D274): jar and guest-book chips in the top bar, the docked right column ---------- */
+.meadow-chips { display: flex; align-items: center; gap: var(--space-4); }
+button.meadow-chip { min-height: var(--control-h-primary); padding: 0 var(--space-5); white-space: nowrap; }
+button.meadow-chip[aria-pressed='true'] { background: var(--color-surface-sunken); box-shadow: var(--focus-ring); }
+.dock-card { background: var(--color-bg); font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700; }
+.dock-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding: var(--space-5); }
+.dock-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; }
+.guest-slots { display: flex; gap: var(--space-4); margin: 0; padding: 0 var(--space-5) var(--space-5); list-style: none; }
+.guest-slots li {
+  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-4);
+  font-size: var(--text-sm); text-align: center; border-radius: var(--radius-md); border: 1.5px dashed var(--color-border-strong);
+}
+.guest-slots li.unmet { color: var(--color-text-muted); }
+@media (min-width: 1200px) {
+  main.one-place { grid-template-columns: minmax(0, 1fr) var(--dock-w); }
+  aside.meadow-dock { min-height: 0; overflow-y: auto; border-left: var(--outline); background: var(--color-bg); scrollbar-gutter: stable; }
+}

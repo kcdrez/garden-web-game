@@ -180,6 +180,7 @@
   --control-h: 48px;   /* every control (R2) */
   --control-h-primary: 52px; /* primary buttons, currency items */
   --panel-w: 400px;    /* desktop place panel */
+  --dock-w: 360px;     /* desktop: the Meadow's docked right column, always reserved (D274) */
   --rail-w: 200px;     /* desktop place rail */
   --res-water-word-w: 88px; /* desktop: the water's word ("+12 in 29m 59s", the widest, is 86.6px) keeps one width (#72) */
   --field-name-w: 236px;    /* a name field wants this much: a typical 24-character name + padding + border (#81) */
