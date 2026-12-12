@@ -310,5 +310,104 @@ Grubs, weeds, shade and frost come after KC feels the first two.
 **Decided for you, override if you want:** a slowdown of 10 / 22 / 36% with the cap of 3; tending lifts it at once;
 pests leave at the bloom; cascades wait; colour nudges, if ever, stay outside the genes.
 
+### Tending that isn't a chore (KC, 2026-12-11, for the pest batches)
+KC: "unsure if a single click to remove is right. might need a timer for it and takes a tool thats busy? if just a
+click to remove feels like a maintenance game and chores ... 'i need to check every 3 mins in case a grub showed up.
+click, its gone. oh its back. click gone.' ideally b [pests can land while you're away] but not sure if we can find a
+solution. issue with a [only while open]: why keep it open? incentivizes players to leave." And on pests leaving at the
+bloom: "consequences matter? its not for good, you just remove it the same way as the others at bloom right?"
+Batch 1's slice stays as built ("built as is is fine for now"); this is for the pest batches (3–4) or right after.
+
+**KC is right about my guard.** "Only while open" turns closing the game into the smart move. I withdraw it.
+
+**Goals**
+- **P1. No whack-a-mole.** Tending is a few decisions per visit, never a reflex. Nothing new should need you within
+  minutes.
+- **P2. Away and here are equal.** Pests land the same way whether the game is open or closed. The game doesn't reward
+  staying open or closing it.
+- **P3. A choice, not an obligation.** Where your tending goes, or whether to tend at all, has no solved answer.
+- **P4. Untended has an outcome, never a loss.** If something lasts past the bloom, it's a story you can see, never
+  worse looks, odds or stats, and never inherited (no min-max, KC's worry).
+- **P5. Care never gives speed.** Tending only brings growth back to normal.
+
+**The fix every option shares (numbers, not a new rule): pests come by stage, not by the clock.** Each stage may bring
+one pest, early in the stage. Waiting longer doesn't bring more, so there's no "it's back" loop to check on. Stages
+lengthen over the game (1:40 for friend 2's whole raise, hours later on), so pests get rarer by the clock as the game
+goes on. That covers most of the "every 3 mins" worry on its own.
+
+#### Option T1. One helper, busy while tending (KC's "a tool that's busy", garden-native)
+**Identity:** tending takes time and a helper who can only be in one place. **How it plays:** you have one helper (a
+ladybug, then a robin; or a trowel if Arthur prefers tools). Tap a pest and the helper goes to that friend for a while
+`[PLACEHOLDER: 15 s early, about a tenth of the stage later]`. When it's done, the pest is gone. With pests on two
+friends, you choose who first. A second helper comes at a milestone (the first spots) `[PLACEHOLDER]`; KC's tools bought
+with game currency could be the later upgrade, but that brings a currency back (D217), so I'd hold it.
+**Away:** pests land as stages arrive (capped at 3 per friend); you come back to a short queue and pick an order.
+**Feels:** a small triage, "who needs me most". **Pros:** answers KC directly; the busy helper makes a choice. **Cons:**
+a queue on return is still a to-do list; it's close to OGame's build slot and Stardew's tools. The slowdown while you're
+away is still a cost of leaving (P2 only partly). **Size:** medium.
+
+#### Option T2. The walk-round (one check-in per visit)
+**Identity:** you don't chase pests; you walk the garden once. **How it plays:** when you arrive (or when a stage
+turns), the gardener walks the row with you: each friend with a pest asks one thing, two choices each (ladybugs or let
+them be; dew now or let them toughen up). One pass, then done until the next visit. **Away:** whatever landed waits for
+the walk, so leaving and staying are the same. **Feels:** a morning round, calm and short. **Pros:** P1 and P2 are
+strong; it's a ritual, not reflexes. **Cons:** a list of prompts can feel like forms; it's less "I saw them need me".
+**Size:** small–medium. **Resembles:** Animal Crossing's morning check of the island; ours asks per friend, by voice.
+
+#### Option T3 (bold). Pests aren't enemies: let them be, and it shows
+**Identity:** breaks the shared assumption that a pest is a problem to remove. A pest is a passing visitor with a
+trade: **tend it** and growth stays on time with a keepsake (the ladybug); **let it be** and growth is slower
+(10 / 22 / 36%) but the friend comes out of it with a **mark of what they lived through**: a nibbled leaf edge
+("the aphid spring"), a frost-silvered tip, a crooked stem from the weed. Marks are seen on them, told in their
+story, **never inherited and never touch colour, odds or stats**. **Away:** pests land the same; you come back to
+friends who've been through something, not to a loss. **Feels:** "each one has a history"; some players will
+*want* the weathered look, others the tidy one. **Pros:** P1–P4 all hold; no pull to check; answers KC's "consequences
+matter" with something that lasts. **Cons:** the slowdown is now paired with a gift, so tending is a real choice, not a
+must (that's the point, but it softens "care"). Marks need art per pest (Arthur's call on size). Completionists may
+chase marks; that's fine because they never carry. **Size:** medium. **Resembles:** wabi-sabi; scars in Tamagotchi-likes
+are usually harm. Ours are chosen stories, not damage.
+
+| | P1 no whack-a-mole | P2 away = here | P3 a real choice | P4 outcome, no loss | P5 no speed |
+|---|---|---|---|---|---|
+| T1 | yes | partly (a queue on return) | yes (who first) | n/a | yes |
+| T2 | yes | yes | yes | n/a | yes |
+| T3 | yes | yes | strongest (tidy or weathered) | yes (marks) | yes |
+
+**Does an untended pest leave a lasting consequence?**
+- **(i) No: everything leaves at the bloom** (today's design). Clean, but KC is right that it makes tending matter less.
+- **(ii) A mark, as in T3** (recommended): seen, told, never inherited, never colour or odds. The only "cost" is the slower
+  stage, which bought the mark.
+- **(iii) The cascade:** a friend who bloomed with an untended pest passes one extra care moment to their child's first
+  stage ("a little pale at the start"). Guards: no slowdown from it, no better keepsakes, one stage only. With (ii) this
+  becomes story: "Plum's nibbled leaf came from the aphid spring; their child needed a little extra at first."
+
+**Recommendation:** **T3, with T1's busy helper inside it.** Tending takes the helper a short time, so with two pests you
+pick one, and the other friend may come out weathered. That's a choice, not a loss. Pests come by stage (any time,
+open or closed, KC's b). Consequence **(ii) marks**, with **(iii)** as a later story line. T2's walk-round is my fallback if
+the helper's queue still feels like chores in play.
+
+**For Simon (re-check):** pests per stage (every stage / one in two); the helper's tend time (10 / 15 / 30 s, and a
+tenth of the stage later); 1 helper vs 2 at the first spots; the slowdown table (10 / 22 / 36 vs his 10 / 25 / 45),
+now applied while away too; for the steps-away profile, how many pests are waiting on return and how long the
+returner's tending takes; marks per friend at 10 min and at day 1 (if every friend is weathered, marks stop
+meaning anything).
+
+**KC's questions from this round:**
+1. **How is a pest tended?**
+   - **a. Let it be or tend it; tending uses a helper who's busy for a while; untended leaves a mark (T3 with T1's helper; recommended)**
+   - b. A helper who's busy for a while; pests are only a problem (T1)
+   - c. One walk-round per visit (T2)
+2. **Does an untended pest leave anything after the bloom?**
+   - **a. A mark of what they lived through: seen, never inherited, never colour or odds (recommended)**
+   - b. Nothing; all pests leave at the bloom
+3. **The cascade (a parent's pest gives the child one extra care moment at the start)?**
+   - **a. Later, as story, with no slowdown (recommended)**
+   - b. With the pest batches
+   - c. No
+
+**Decided for you, override if you want:** "only while open" withdrawn; pests land the same whether you're here or
+away; at most one pest per stage, capped at 3 per friend; tending only brings growth back to normal; tools paid with
+game currency are held until the long game, because they bring a currency back (D217).
+
 ## Decision
 Pending.
