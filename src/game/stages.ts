@@ -1,5 +1,5 @@
 // The stage ladder (B's thin slice, batch 1; D257, D263; Meadow builds only): a friend raised in the cradle row grows
-// sprout → leaves → bud → bloom, each stage's length by their friend number (content.ts RAISE_STAGES), counted from the
+// sprout → leaves → bud → bloom, each stage's length by their friend number (content/ RAISE_STAGES), counted from the
 // sprout. Nothing comes before the name: a bloom that falls due waits for it. Stored as start + lengths when the seed is
 // planted, and read against `now` (stage moments and pests hook into each stage in later batches). Pure rules.
 

@@ -4,8 +4,8 @@
 // Report: design/sim/2026-12-10-well-and-unlock-timing.md
 // Run: npx tsx tools/progression/unlock-timing.ts      (~1–2 min; UT_SEEDS=5, UT_DAYS=45)
 //
-// The BUILT game through src/game/ (content.ts as is), via midgame-coins.ts's `play` bot with today's prices (BASE).
-// Pots are the bot's model of D52 (same prices and times as content.ts POT); Boxes is not bought (the bot predates it).
+// The BUILT game through src/game/ (content/ as is), via midgame-coins.ts's `play` bot with today's prices (BASE).
+// Pots are the bot's model of D52 (same prices and times as content/ POT); Boxes is not bought (the bot predates it).
 // Clock: t = 0 is 07:00 on day 1; awake 07:00–23:00. Medians over seeds. Assumptions U1.. are in the report.
 
 export {};

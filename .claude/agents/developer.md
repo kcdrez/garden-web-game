@@ -21,7 +21,7 @@ Read the task's brief (`design/briefs/`) or the instruction you were given, and 
 touch. Build to that scope, not beyond it. Look up a decision only by searching for its number
 (`grep -n "D263:" design/open-questions.md`); don't read the log, the backlog or the brainstorm
 whole. The future features to leave room for are listed below. For big files such as
-`src/game/content.ts`, search for the part you need and read only that range.
+the topic files in `src/game/content/` and `src/styles/`, open only the one you need.
 
 The current code is the base to build on, not throwaway. The current *look* is a placeholder;
 the artist is replacing it.
@@ -49,7 +49,7 @@ the artist is replacing it.
   code there, so they can move to a server later unchanged.
 - **Store timestamps (start + duration) and compute state on read.** No per-second ticking in the
   rules.
-- **All placeholder plants and numbers live in `src/game/content.ts`.**
+- **All placeholder plants and numbers live in `src/game/content/`** (one topic per file; `index.ts` lists them).
 - If you change the save shape, bump the save version in `src/storage.ts` and migrate old saves.
 - Anything you had to invent goes in as `[PLACEHOLDER: reason]` and is listed in your report.
 

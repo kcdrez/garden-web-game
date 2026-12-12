@@ -2,7 +2,7 @@
 // Question: at real-time pace, how many minutes is a new player dry (water blocks what they'd plant) with nothing
 // growing and the builder idle, in the first session and on day 1? What do they plant in hour 1? How long does the
 // first sunflower bloom wait for the 10-minute Hive? Then: do four water levers remove that state or only move it?
-// Plays the BUILT game (src/game/, content.ts as on main). Levers patch content numbers in this process only.
+// Plays the BUILT game (src/game/, content/ as on main). Levers patch content numbers in this process only.
 // Then scores Desire's options A–C against her targets T1–T8 (design/proposals/2026-12-10-dry-well.md, Part 1 §1.5).
 // Run: npx tsx tools/drywell.ts            (options × targets table, ~1 min)
 //      npx tsx tools/drywell.ts base       (one option by id: per profile and policy pair, 30- and 60-min sessions)

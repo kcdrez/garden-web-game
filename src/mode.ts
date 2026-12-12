@@ -22,7 +22,7 @@ const MEADOW = ['meadow', 'meadow-dev', 'meadow-bloom', 'meadow-bloom-dev'].incl
 
 /**
  * The Meadow core this build plays (D239, D240; KC plays a real day on each): the bloom clock in the `meadow-bloom`
- * builds (D247), else the slow clock (D248). Its numbers feed the pairing rules (content.ts CORES).
+ * builds (D247), else the slow clock (D248). Its numbers feed the pairing rules (content/ CORES).
  */
 export const CORE: Core = MODE.startsWith('meadow-bloom') ? 'bloom' : 'slow';
 const CORE_NUMBERS = CORES[CORE];

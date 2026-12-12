@@ -518,7 +518,7 @@ function bestPicks(p: Profile, pol: Policy, o: Opts) {
 type Patch = Partial<Record<PlantId, Partial<Pick<(typeof PLANTS)[PlantId], 'seedPrice' | 'waterCost' | 'growMs' | 'regrowMs' | 'sellPrice' | 'unlock'>>>>;
 const A: Patch = { radish: { sellPrice: 8 }, lettuce: { sellPrice: 10 }, carrot: { sellPrice: 30 }, peas: { sellPrice: 22 } };
 // Game designer's Option A (design/proposals/2026-12-11-first-hour-crops.md), re-check items 1–3. Strawberry regrow
-// 5 → 15 min: the pick comes from the 15-min row (135 × 0.35 = 47), per the fruit() rule in content.ts.
+// 5 → 15 min: the pick comes from the 15-min row (135 × 0.35 = 47), per the fruit() rule in content/.
 const A1: Patch = { onion: { waterCost: 14 } };
 const A2: Patch = { ...A1, strawberry: { regrowMs: 15 * MIN, sellPrice: 47 } };
 const A2b: Patch = { ...A1, strawberry: { regrowMs: 15 * MIN, sellPrice: 47, seedPrice: 100 } };
@@ -547,7 +547,7 @@ export const OPTIONS: Option[] = [
   { id: 'A2b', what: 'A2 + strawberry seed 68 → 100', patch: A2b, fruit: 'only' },
   { id: 'Afull', what: 'option A in full: A2 + lettuce sells 6 → 7, carrot 18 → 20', patch: { ...A2, ...RUNGS }, fruit: 'only' },
   { id: 'Afull-b', what: 'option A in full with strawberry seed 100', patch: { ...A2b, ...RUNGS }, fruit: 'only' },
-  // S1 (numbers as built otherwise: onion 14, lettuce 7, carrot 20 are now in content.ts).
+  // S1 (numbers as built otherwise: onion 14, lettuce 7, carrot 20 are now in content/).
   { id: 'S1-nodrink', what: 'control: regrow 15, pick 47, seed 68, drink 0 (a free tap: the old problem)', patch: B15(68), fruit: 'only', drink: 0 },
   { id: 'S1-d6', what: 'S1: regrow 15, pick 47, drink 6, seed 68', patch: B15(68), fruit: 'only', drink: 6 },
   { id: 'S1-d6-s34', what: 'S1: regrow 15, pick 47, drink 6, seed 34', patch: B15(34), fruit: 'both', drink: 6 },
@@ -616,7 +616,7 @@ function runOption(opt: Option, o: Opts, rollouts: boolean) {
 /** S1 applied to every fruit: pick per drink (drink = half the regrow row's 💧) next to the same row's crop, net of its seed. */
 function fruitDrinkTable() {
   const rows: [string, number, number][] = [['🍓 15m', 12, 135], ['🍓 5m', 8, 95], ['🫐 30m', 16, 190], ['🍇 1h', 20, 240], ['🍒 2h', 30, 380], ['🍎 4h', 45, 600], ['🍋 8h', 80, 1070]];
-  console.log('S1 for every fruit (content.ts fruit() rule; drink = round(row 💧 × 0.5)):');
+  console.log('S1 for every fruit (content/ fruit() rule; drink = round(row 💧 × 0.5)):');
   for (const [name, w, sells] of rows) {
     const pick = Math.round(sells * 0.35), drink = Math.round(w * 0.5), crop = (sells - Math.max(1, Math.round(sells / 4))) / w;
     console.log(`  ${name.padEnd(7)} pick ${String(pick).padStart(3)} / drink ${String(drink).padStart(2)} 💧 = ${(pick / drink).toFixed(1)} 🪙/💧   crop on that row (net of seed) ${crop.toFixed(1)}   drink for parity ${(pick / crop).toFixed(1)}`);

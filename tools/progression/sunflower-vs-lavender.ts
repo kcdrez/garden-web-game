@@ -4,7 +4,7 @@
 // are 📦 Boxes 5 (holds 10, was Roomy hive) and 🐝 Busy wings 3 (−26%, was Busy bees' −25%), as the v24 migration maps them.
 // 🐝 Rich comb multiplies every flower's honey alike, so it doesn't change who wins and isn't modelled.)
 // Reproduce: npm install, then npx tsx tools/progression/sunflower-vs-lavender.ts (< 1 s; report:
-// design/sim/2026-12-10-sunflower-vs-lavender.md). Numbers are read from src/game/content.ts (as built, R16/D32);
+// design/sim/2026-12-10-sunflower-vs-lavender.md). Numbers are read from src/game/content/ (as built, R16/D32);
 // variants patch copies here, nothing on disk changes. No randomness.
 //
 // Model (paper-level, one check-in at a time; assumptions S1..S6 in the report):

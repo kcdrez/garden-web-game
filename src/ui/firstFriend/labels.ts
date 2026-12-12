@@ -1,5 +1,5 @@
 // Words for the first-friend slice (Meadow builds): the gardener's note, the first choice, the elders' gift bundles,
-// raising a friend and the huff. Pure: state and names in, words out. The lines themselves live in content.ts (FIRST_FRIEND).
+// raising a friend and the huff. Pure: state and names in, words out. The lines themselves live in content/ (FIRST_FRIEND).
 // [PLACEHOLDER: words; names last]
 
 import { FIRST_FRIEND, PLANTS, type PatternId, type PersonalityId, type PlantId } from '../../game/content';

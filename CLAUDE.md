@@ -20,7 +20,9 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 - `design/backlog.md`: Now / Next session / Stretch / Rejected. `design/archive/`: old handoff
   notes and backlog history; read only when tracing how a call was made.
 - `src/game/`: pure game rules (take `now` as an argument; no browser code) and
-  `content.ts` (all placeholder plants and numbers). `src/ui/` (React: `App.tsx` holds game state,
+  `content/` (all placeholder plants and numbers, one topic per file: plants, garden, hive, chapters, research,
+  session, pace, looks, personalities, friends, meadow, firstFriend; `content/index.ts` lists them and re-exports
+  everything, so `import … from './content'` still works). `src/ui/` (React: `App.tsx` holds game state,
   the 1-second clock and actions; `Garden.tsx`, `Panels.tsx`), `src/main.tsx`: rendering and input.
   `src/clock.ts`: game clock with the dev speed-up. `src/storage.ts`: localStorage save.
 - Run: `npm install`, then `npm run dev` (http://localhost:5173). `npm test` runs the rule tests.
@@ -74,7 +76,8 @@ Use the full flow for new features and anything KC hasn't already decided.
 
 **Keeping token use down (all agents and the main session):**
 - Start from `design/pick-up-here.md`. Search the decision log and backlog; don't read them whole.
-- Read only the range you need from big files (`src/game/content.ts`, long proposals and reports).
+- Open the one topic file you need (`src/game/content/*.ts`, `src/styles/*.css`), not a whole table or stylesheet;
+  for long proposals and reports read only the range you need.
 - When tests are run, use `--reporter=dot` (`npm test -- --reporter=dot`, `npm run e2e -- --reporter=dot`).
 - Agent replies to the main session are short (each agent file gives a limit) and link to the
   files instead of repeating them. The main session doesn't re-read a file an agent just reported

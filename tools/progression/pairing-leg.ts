@@ -25,7 +25,7 @@ for (const p of PROFS) backs[p.name] = SEEDS.map((sd) => play(V, p, 'never', 'ch
 // ---------------------------------------------------------------- check 1: the hybrid crop
 interface C { id: string; grow: number; water: number; net: number }
 const veg = (id: PlantId): C => ({ id, grow: PLANTS[id].growMs, water: PLANTS[id].waterCost, net: PLANTS[id].sellPrice - PLANTS[id].seedPrice });
-// L2: "full" = every veggie in content.ts (cucumber, tomato, garlic…: D29 has them from the seed track by week 3); "built" = what the build opens
+// L2: "full" = every veggie in content/ (cucumber, tomato, garlic…: D29 has them from the seed track by week 3); "built" = what the build opens
 const FULL = (Object.keys(PLANTS) as PlantId[]).filter((id) => PLANTS[id].kind === 'veggie' && id !== 'hybrid' && PLANTS[id].growMs <= D).map(veg);
 const HYB = [
   { id: 'proposal 1h·💧64·380', grow: HOUR, water: 64, net: 380 },

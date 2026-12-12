@@ -1,0 +1,40 @@
+// Every number and name here is a placeholder (see design/open-questions.md, P1–P3 and #15).
+// Change them freely: nothing else in the code hard-codes these values.
+//
+// Tuning rules of thumb (2026-12-08):
+// - Plants are listed in unlock order. Faster plants earn fewer coins per water, so fast ≠ best.
+// - Water is the main limiter: the first session drains one big tank (slow refill).
+// - Early seeds are gated by price; a seed you can't fit in the well can't be bought (later tiers).
+// - Plot unlocks are the quick early builds (10s, 1m, 3m, ...; D99). Well upgrades keep your
+//   water and refill progress; they matter between sessions.
+
+// The tables live in topic files next to this one. This index re-exports them all, so
+// `import { … } from './content'` works as before; open the topic file to read or edit one.
+//
+//   time.ts        Time units (SECOND, MINUTE, HOUR).
+//   plants.ts      Plants: PlantId, PlantDef, the PLANTS table, relatives and going-to-seed gifts.
+//   garden.ts      The garden itself: well levels and batches, plot unlocks, GARDEN size and name.
+//   hive.ts        The Hive and its Boxes upgrade levels.
+//   chapters.ts    Research chapters, the HERBS switch and what each build offers.
+//   research.ts    Research: bee knobs, research levels and their costs, RESEARCH.
+//   session.ts     First-session pieces: NAMES, POT (herb pots), TUTORIAL, START.
+//   pace.ts        B+ pace dividers (BPLUS_PACE) and the dev panel choices.
+//   looks.ts       Plant colours, colour names and patterns (the Looks slice).
+//   personalities.ts Currencies, personalities, voice lines, petals and the CARE switch.
+//   friends.ts     Friends, mothers, line seeds and pairing rules.
+//   meadow.ts      The Meadow start, raise stages and the two cores (slow and bloom).
+//   firstFriend.ts The first-friend slice: offers, raising, the spots moment, gifts and the huff.
+
+export { HOUR } from './time';
+export * from './plants';
+export * from './garden';
+export * from './hive';
+export * from './chapters';
+export * from './research';
+export * from './session';
+export * from './pace';
+export * from './looks';
+export * from './personalities';
+export * from './friends';
+export * from './meadow';
+export * from './firstFriend';

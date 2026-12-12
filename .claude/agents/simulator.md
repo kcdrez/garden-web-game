@@ -23,7 +23,7 @@ players, and where it breaks.
   in one data module, and cite the source file. **Never invent or "fix" a number.** If something
   is missing or ambiguous, use a clearly marked assumption and list it in the report for the
   designer.
-- When a feature is built, its numbers live in `src/game/content.ts`; prefer the real rules over
+- When a feature is built, its numbers live in `src/game/content/` (one topic per file); prefer the real rules over
   the model, and say which one a result came from.
 
 ## How to simulate

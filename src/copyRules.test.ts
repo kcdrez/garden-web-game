@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-/** The rules' source (plant and gardener words in content.ts / voice.ts are their own voice). */
-const RULES = import.meta.glob<string>(['./game/*.ts', '!./game/*.test.ts', '!./game/content.ts', '!./game/voice.ts', '!./game/testing.ts'],
+/** The rules' source (plant and gardener words in content/*.ts and voice.ts are their own voice). */
+const RULES = import.meta.glob<string>(['./game/*.ts', '!./game/*.test.ts', '!./game/voice.ts', '!./game/testing.ts'],
   { query: '?raw', import: 'default', eager: true });
 const UI = import.meta.glob<string>(['./ui/**/*.ts', './ui/**/*.tsx', '!./ui/**/*.test.ts'], { query: '?raw', import: 'default', eager: true });
 
@@ -32,7 +32,7 @@ function copyBreak(text: string): string | null {
 const breaks = (texts: string[]): string[] => texts.filter((t) => copyBreak(t) !== null);
 
 /** Every source the player reads: the rules, the UI, and the plants' and gardener's words (R1 is spelling, not voice). */
-const CONTENT = import.meta.glob<string>(['./game/content.ts', './game/voice.ts'], { query: '?raw', import: 'default', eager: true });
+const CONTENT = import.meta.glob<string>(['./game/content/*.ts', './game/voice.ts'], { query: '?raw', import: 'default', eager: true });
 const ALL_TEXT = messages({ ...RULES, ...UI, ...CONTENT }, new RegExp(LITERAL, 'g'))
   // Class names (`gift-chip ripening`, `cup${…}`) aren't words the player reads.
   .filter((t) => !/\b[a-z]+-[a-z]+\b/.test(t) && t.replace(/\$\{[^}]*\}/g, '').includes(' '));

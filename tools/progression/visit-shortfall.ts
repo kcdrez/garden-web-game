@@ -5,7 +5,7 @@
 //      prints every visit of seed 1 in part 1
 //
 // The BUILT game through src/game/ via midgame-coins.ts's `play` bot (policy "cheapest", as unlock-timing.ts).
-// Numbers: content.ts as is. The one variant is a research order ("Soil 2 first"), not a number change.
+// Numbers: content/ as is. The one variant is a research order ("Soil 2 first"), not a number change.
 // Clock: t = 0 is 07:00 on day 1; awake 07:00–23:00. Medians over seeds.
 
 export {};

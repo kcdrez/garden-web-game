@@ -5,11 +5,11 @@
 //
 // Part 2 (Desire's Bees / Boxes timing, design/proposals/2026-12-10-bees-boxes-timing.md), herbs off throughout:
 // gates set through BEES_OPENS_AFTER.boxes (read at run time by boxes.ts) and, for the knobs, the first level's
-// RESEARCH[...].after (content.ts copies BEES_OPENS_AFTER into it at load, so changing the record alone isn't enough).
+// RESEARCH[...].after (content/ copies BEES_OPENS_AFTER into it at load, so changing the record alone isn't enough).
 // Each gate × Boxes not bought / bought (the bot's SC_BOXES=1 behaviour: Boxes as one more cheapest-first builder buy).
 //
 // The BUILT game through src/game/ via midgame-coins.ts's `play` bot (as spread-c-levers.ts), today's prices
-// (Soil 2 = 5 🍯 + 4 📖, D146). The flags are SET EXPLICITLY per run, not read from content.ts:
+// (Soil 2 = 5 🍯 + 4 📖, D146). The flags are SET EXPLICITLY per run, not read from content/:
 //   before = HERBS.enabled true,  SEEDING_GIVES ['lavender', 'clover']  (the build before c5e89da, as far as the bot sees)
 //   after  = HERBS.enabled false, SEEDING_GIVES ['lavender']            (c5e89da as shipped)
 // The bot never goes to seed, so SEEDING_GIVES changes nothing it does; it's set for completeness. HERBS reaches the bot

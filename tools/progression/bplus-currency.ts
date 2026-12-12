@@ -5,7 +5,7 @@
 // Reproduce: npm install, then npx tsx tools/progression/bplus-currency.ts (~4 min; report: design/sim/2026-12-09-bplus-currency-timing.md)
 // Source: design/proposals/2026-12-09-plant-friends-bplus.md, Round 16 "Sim variants" (T0, TA1–TA5, TA2-H*).
 // Unlock triggers that differ from the build (📖 and 💛 Let it stay) are gated by the bot; every variant's triggers come
-// at or after the hive, which the build already requires. Number variants patch src/game/content.ts objects in memory for
+// at or after the hive, which the build already requires. Number variants patch src/game/content/ objects in memory for
 // one run and restore them (nothing on disk changes). Deterministic (seeded). Assumptions C1.. are listed in the report.
 // Since D29 slice 1 (v24) the old Bees 1–3 are mapped to 🐝 Busy wings 1–3 (the first three Bees levels; the bot also
 // studies Rich comb, whose L1 costs the same 10 🍯 as Busy wings 1), and Roomy hive (Bees 2) is 📦 Boxes, a builder

@@ -16,7 +16,7 @@ const f0 = (x: number | null) => (x === null ? '—' : Math.round(x).toString())
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const median = (xs: number[]) => { if (!xs.length) return NaN; const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 
-// ---- 0. cross-check plant stats against the built game (content.ts wins)
+// ---- 0. cross-check plant stats against the built game (content/ wins)
 const diffs: string[] = [];
 for (const p of PLANTS) {
   const c = (CONTENT as Record<string, { growMs: number; waterCost: number; seedPrice: number; sellPrice: number; honey?: number; hiveMs?: number; regrowMs?: number }>)[p.id];
@@ -26,7 +26,7 @@ for (const p of PLANTS) {
   if (p.regrow_s) pairs.push(['regrow', p.regrow_s, (c.regrowMs ?? 0) / 1000]);
   for (const [k, a, b] of pairs) if (a !== b) diffs.push(`${p.id}.${k}: tree ${a} vs content ${b}`);
 }
-log(`content.ts cross-check: ${diffs.length ? diffs.join('; ') : 'all existing plant stats match'}`);
+log(`content/ cross-check: ${diffs.length ? diffs.join('; ') : 'all existing plant stats match'}`);
 
 const idleShare = (r: Result, which: 'build' | 'research', a: number, b: number) => {
   const tot: Record<string, number> = {};

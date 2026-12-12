@@ -5,7 +5,7 @@
 // Run: npx tsx tools/progression/spread-c-levers.ts       (~3 min) · SC_SEEDS=5 · SC_ONLY=<variant id> · SC_L1=l1a|l1b|l1c · SC_BOXES=1
 //
 // The BUILT game through src/game/ via midgame-coins.ts's `play` bot (as visit-shortfall.ts / unlock-timing.ts).
-// Every price change is a sim-only override applied in this process (content.ts untouched). The Well keeps today's
+// Every price change is a sim-only override applied in this process (content/ untouched). The Well keeps today's
 // table (KC: Well held). Boxes not bought (as the earlier runs). Clock: t = 0 is 07:00 on day 1. Medians over seeds.
 //
 // Targets (all [PLACEHOLDER] in the source docs):

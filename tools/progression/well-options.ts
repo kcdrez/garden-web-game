@@ -6,7 +6,7 @@
 //      WO_PART=3 … (probes: C′ 490 / 610 for casual, Well 2 ±20%, Soil 2 first) · WO_SEEDS=5 (default)
 //
 // The BUILT game through src/game/ via midgame-coins.ts's `play` bot (policy "cheapest", as unlock-timing.ts).
-// Well tables are sim-only overrides (the bot's `wellTable`); src/game/content.ts is untouched.
+// Well tables are sim-only overrides (the bot's `wellTable`); src/game/content/ is untouched.
 // Clock: t = 0 is 07:00 on day 1; awake 07:00–23:00. Medians over seeds.
 
 export {};

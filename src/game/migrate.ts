@@ -66,7 +66,7 @@ function fromV22(old: SaveV22): SaveV23 {
   };
 }
 
-/** What each old Bees level cost (its honey comes back if it was being studied; `content.ts` no longer has them). */
+/** What each old Bees level cost (its honey comes back if it was being studied; `content/` no longer has them). */
 const OLD_BEES_HONEY: Record<OldBeesId, number> = { bees1: 5, bees2: 30, bees3: 80, bees4: 180, bees5: 400 };
 const isOldBees = (id: string): id is OldBeesId => id in OLD_BEES_HONEY;
 

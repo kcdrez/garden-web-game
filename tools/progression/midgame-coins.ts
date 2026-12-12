@@ -54,7 +54,7 @@ export interface Prices { plots: number[]; well: number[]; pots: number[]; fruit
   boxes?: boolean;
   /** well-options.ts: research levels the bot studies before any other open level, in this order (default: cheapest first). */
   studyFirst?: ResearchId[];
-  /** spread-c-levers.ts: 🍯 / 📖 cost of research levels (sim-only overrides; content.ts untouched). Coins go in `study`. */
+  /** spread-c-levers.ts: 🍯 / 📖 cost of research levels (sim-only overrides; content/ untouched). Coins go in `study`. */
   research?: Partial<Record<ResearchId, { honey?: number; notes?: number }>>;
   /** spread-c-levers.ts, "kinds first": the study goal is the first open level in this list (a new kind of play);
    *  while it can't be started, spare 🍯 (beyond what that level needs) goes to the cheapest bee level. */

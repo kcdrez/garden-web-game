@@ -1,4 +1,4 @@
-// Words around a kept plant's voice (D50). The lines themselves live in content.ts (VOICE).
+// Words around a kept plant's voice (D50). The lines themselves live in content/ (VOICE).
 
 /** A line as it shows in a bubble: in curly quotes. */
 export const quoted = (line: string): string => `“${line}”`;

@@ -1,7 +1,7 @@
 // Progression design data, transcribed ONCE from design/progression/tech-tree.md (game designer,
 // draft dated 2026-12-09). Section numbers below refer to that file. Do not "fix" numbers here:
 // change the tree, then re-transcribe. Plant stats were copied by the designer from
-// src/game/content.ts; run.ts cross-checks them and content.ts wins if they differ.
+// src/game/content/; run.ts cross-checks them and content/ wins if they differ.
 
 export type Kind = 'veggie' | 'flower' | 'fruit' | 'herb';
 export type Category = 'veg' | 'flower' | 'low_fruit' | 'bush_vine' | 'tree' | 'water' | 'herb';
