@@ -12,7 +12,7 @@ export function PestAsk({ kind, seen, helperBusyMs, onSee, onTend }: PestAskProp
   return (
     <div className="details-box" data-role="pest">
       <p className="details-row">{PESTS.kinds[kind].icon} {PESTS.kinds[kind].line}</p>
-      <button className="wide" data-action="tend" disabled={helperBusyMs > 0} onClick={onTend}>{sendHelperText(helperBusyMs)}</button>
+      <button className="wide" data-action="tend" disabled={helperBusyMs > 0} onClick={onTend}>{sendHelperText(kind, helperBusyMs)}</button>
     </div>
   );
 }

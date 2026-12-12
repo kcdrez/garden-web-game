@@ -2,7 +2,7 @@
 // drinks from the well changes only at events, so gifts pause and resume there. Collecting a
 // mother's gift. Pure rules: `now`, the B+ `pace` and the `rng` come in as arguments.
 
-import { BPLUS_PACE, MOTHERS, type BPlusPace, type Lean, type PersonalityId, type PestKind, type PlantId } from './content';
+import { BPLUS_PACE, MOTHERS, type BPlusPace, type Drinks, type Lean, type PersonalityId, type PestKind, type PlantId } from './content';
 import type { PlantColour, Rng } from './colour';
 import { giftClock, syncPauses } from './drinking';
 import { friendStage, type Friend } from './friends';
@@ -36,6 +36,8 @@ export interface Mother {
   loves?: string;
   /** Kept from their raise (pests.ts): the pests they lived through unhelped, that the player saw (D265). Missing: none. */
   marks?: PestKind[];
+  /** Kept from their raise (pests.ts): how they drink, once tended in their thirst. Missing: unknown. */
+  drinks?: Drinks;
   /** One of the gardener's elders (the first-friend slice, family.ts): never paired with another elder. Missing: no. */
   elder?: true;
   /** When she was asked to stay, and when she graduated. */
@@ -62,14 +64,14 @@ export interface Mother {
 }
 
 /** Who a newly rooted plant is: what they keep from their time on a plot (or the Meadow start's roster). */
-export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'copies' | 'parents' | 'elder' | 'since' | 'lean' | 'loves' | 'marks'>;
+export type Rooting = Pick<Mother, 'name' | 'personality' | 'plant' | 'colour' | 'pattern' | 'copies' | 'parents' | 'elder' | 'since' | 'lean' | 'loves' | 'marks' | 'drinks'>;
 
 /** A plant rooted at `now` with this `gift` on the way; their upkeep is paced and stored now. */
 export function newMother(who: Rooting, gift: Gift, now: number, pace: BPlusPace): Mother {
-  const { name, personality, plant, colour, parents, elder, since, lean, loves, marks } = who;
+  const { name, personality, plant, colour, parents, elder, since, lean, loves, marks, drinks } = who;
   const upkeep = MOTHERS.upkeepPerHour * pace.motherUpkeep;
   const looks = { ...(colour ? { colour } : {}), ...patternTrait(who), ...(parents ? { parents } : {}), ...(elder ? { elder } : {}),
-    ...(lean ? { lean } : {}), ...(loves ? { loves } : {}), ...(marks ? { marks } : {}) };
+    ...(lean ? { lean } : {}), ...(loves ? { loves } : {}), ...(marks ? { marks } : {}), ...(drinks ? { drinks } : {}) };
   return { name, personality, plant, ...looks, since, graduatedAt: now, gift, upkeep };
 }
 

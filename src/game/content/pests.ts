@@ -3,11 +3,14 @@
 
 import { SECOND } from './time';
 
-/** The stages a pest can land in (the sprout never has one: it waits for its name). Batch 4 adds the bud's thirst. */
-export type PestStage = 'leaves';
+/** The stages a pest can land in (the sprout never has one: it waits for its name). */
+export type PestStage = 'leaves' | 'bud';
 
-/** The kinds of pest, by what lands. */
-export type PestKind = 'aphids';
+/** The kinds of pest, by what lands (thirst is the bud's, batch 4). */
+export type PestKind = 'aphids' | 'thirst';
+
+/** How a thirsty friend drinks: a fact about them once the morning dew has come (batch 4). */
+export type Drinks = 'sips' | 'gulps';
 
 export const PESTS = {
   /** Each pest stage brings a pest one time in this many; the least a friend can have is none, the most `cap`. */
@@ -16,7 +19,9 @@ export const PESTS = {
   /** The slowdown on a stage by how many untended pests it has (D264: 10 / 22 / 36%). Tending only restores the normal pace. */
   slowdown: [0, 0.1, 0.22, 0.36],
   /** The one helper: busy a tenth of the tended stage, never under `minBusyMs`. */
-  helper: { icon: '🐞', name: 'Ladybug', minBusyMs: 10 * SECOND, stageShare: 0.1, send: 'Send the ladybug', busy: 'The ladybug is busy', sent: 'The ladybug is on it' },
+  helper: { minBusyMs: 10 * SECOND, stageShare: 0.1, busy: 'The helper is busy' },
+  /** How a tended thirsty friend drinks, for their card. */
+  drinks: { sips: 'Drinks a little at a time', gulps: 'Gulps it down' } as Record<Drinks, string>,
   /** What lands in each stage, and when (into the stage, in time at the normal pace), and its words. */
   kinds: {
     aphids: {
@@ -27,6 +32,17 @@ export const PESTS = {
       line: "Something's tickling me",
       /** Their card, once they've lived through it unhelped (a mark, D265). */
       mark: 'Had aphids',
+      /** The helper that comes: its icon, the tap and the toast. */
+      helper: { icon: '🐞', send: 'Send the ladybug', sent: 'The ladybug is on it' },
+    },
+    thirst: {
+      stage: 'bud' as PestStage,
+      landAfterMs: 20 * SECOND,
+      icon: '💧',
+      word: 'Thirsty',
+      line: "I'm so thirsty",
+      mark: 'Got very thirsty',
+      helper: { icon: '🌤️', send: 'Bring the morning dew', sent: 'The morning dew is on its way' },
     },
   },
   /** The cell's summary for places waiting on a tap, and the pest card's note. */

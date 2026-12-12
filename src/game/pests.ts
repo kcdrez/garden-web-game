@@ -4,7 +4,7 @@
 // facts (which stage, when it was tended, whether the player saw it) and the stage times are computed from them on read.
 // Pure rules: the `rng` comes in as an argument.
 
-import { PESTS, type PestKind, type PestStage } from './content';
+import { PESTS, type Drinks, type PestKind, type PestStage } from './content';
 import type { Rng } from './colour';
 import type { RaiseStage, StageTimes } from './stages';
 
@@ -13,6 +13,8 @@ export interface Pest {
   kind: PestKind;
   tendedAt?: number;
   seen?: true;
+  /** Thirst only: how they drink, drawn when they're named; their card shows it once they've been tended. */
+  drinks?: Drinks;
 }
 
 const STAGES: readonly RaiseStage[] = ['sprout', 'leaves', 'bud'];
@@ -24,7 +26,12 @@ export const pestStage = (p: Pest): PestStage => PESTS.kinds[p.kind].stage;
 
 /** The pests a newly named friend will meet: each kind of pest comes with PESTS.chance, up to the cap. */
 export const drawPests = (rng: Rng): Pest[] =>
-  kinds.filter(() => rng() < PESTS.chance).slice(0, PESTS.cap).map((kind) => ({ kind }));
+  kinds.filter(() => rng() < PESTS.chance).slice(0, PESTS.cap).map((kind) => (kind === 'thirst' ? { kind, drinks: drawDrinks(rng) } : { kind }));
+
+const drawDrinks = (rng: Rng): Drinks => (rng() < 0.5 ? 'sips' : 'gulps');
+
+/** How they drink, once the morning dew has come (a fact for their card), or undefined. */
+export const drinksOf = (pests: readonly Pest[]): Drinks | undefined => pests.find((p) => p.kind === 'thirst' && p.tendedAt !== undefined)?.drinks;
 
 /** When a stage of `lengthMs` that starts at `start` ends, given its pest (if any): the slowdown only costs time. */
 function stageEnd(start: number, lengthMs: number, pest: Pest | undefined): number {

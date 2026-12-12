@@ -2,7 +2,7 @@
 // for the UI/UX pass, D215]
 
 import type { NextBee } from '../../game/bees';
-import { PESTS, STAGE_MOMENTS, type Lean } from '../../game/content';
+import { PESTS, STAGE_MOMENTS, type Lean, type PestKind } from '../../game/content';
 import type { RaiseStage, StageNow } from '../../game/stages';
 import { formatClockTime, formatDuration } from '../format';
 import { bothNames, nextBeeText } from '../pairing/labels';
@@ -121,11 +121,13 @@ export const plantedMessage = (names: [string, string]): string => `🌱 ${bothN
 export const DRIFT_MESSAGE = '🍃 They drifted off on the wind';
 
 /** The toast for sending the helper. */
-export const tendMessage = `${PESTS.helper.icon} ${PESTS.helper.sent}`;
+export const tendMessage = (kind: PestKind): string => `${PESTS.kinds[kind].helper.icon} ${PESTS.kinds[kind].helper.sent}`;
 
 /** The pest card's button: send the helper, or why not (busy for a while). */
-export const sendHelperText = (busyMs: number): string =>
-  `${PESTS.helper.icon} ${busyMs > 0 ? `${PESTS.helper.busy} · ${formatDuration(busyMs)}` : PESTS.helper.send}`;
+export const sendHelperText = (kind: PestKind, busyMs: number): string => {
+  const { icon, send } = PESTS.kinds[kind].helper;
+  return `${icon} ${busyMs > 0 ? `${PESTS.helper.busy} · ${formatDuration(busyMs)}` : send}`;
+};
 
 /** The toast for a lean: `Leans toward the sun`. */
 export const leanMessage = (lean: Lean): string => STAGE_MOMENTS.leans[lean].card;

@@ -1,5 +1,5 @@
 import { plantedIn, sproutAt } from '../../game/cradle';
-import { leftPests } from '../../game/pests';
+import { drinksOf, leftPests } from '../../game/pests';
 import { isRaised, raiseNow } from '../../game/raising';
 import { canLean, lovesNow } from '../../game/stageMoments';
 import { helperBusyMs, pestNow } from '../../game/tending';
@@ -42,8 +42,8 @@ export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
         <Greetings s={s} hatch={cell.seedling} />
         <RaiseStep stage={raiseNow(cell, now)} />
         {canLean(s, spot, now) && <LeanAsk onLean={(lean) => actions.leanToward(spot, lean)} />}
-        {pest && <PestAsk kind={pest.kind} seen={!!pest.seen} helperBusyMs={helperBusyMs(s, now)} onSee={() => actions.seePest(spot, now)} onTend={() => actions.tendPest(spot)} />}
-        <TraitLines lean={friend.raise.lean} loves={lovesNow(s, spot, now)} marks={leftPests(cell.stages, sproutAt(cell), pests, now)} />
+        {pest && <PestAsk kind={pest.kind} seen={!!pest.seen} helperBusyMs={helperBusyMs(s, now)} onSee={() => actions.seePest(spot, now)} onTend={() => actions.tendPest(spot, pest.kind)} />}
+        <TraitLines lean={friend.raise.lean} loves={lovesNow(s, spot, now)} drinks={drinksOf(pests)} marks={leftPests(cell.stages, sproutAt(cell), pests, now)} />
       </div>
     </>
   );

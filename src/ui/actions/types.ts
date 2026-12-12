@@ -1,4 +1,4 @@
-import type { BPlusPace, ChapterId, Lean, PetalId, PlantId, ResearchId } from '../../game/content';
+import type { BPlusPace, ChapterId, Lean, PestKind, PetalId, PlantId, ResearchId } from '../../game/content';
 import type { HarvestUse } from '../../game/harvest';
 import type { SeedTab } from '../../game/seedTabs';
 import type { GameState, Result } from '../../game/state';
@@ -139,7 +139,7 @@ export interface CradleActions {
   /** Answer the leaves stage's question for the friend in place `spot`: their lean, for good. */
   leanToward(spot: number, lean: Lean): void;
   /** Send the helper to the pest on the friend in place `spot`, with Undo. */
-  tendPest(spot: number): void;
+  tendPest(spot: number, kind: PestKind): void;
   /** The player has the pest on the friend in place `spot` in front of them at `at`: seen, quietly. */
   seePest(spot: number, at: number): void;
 }

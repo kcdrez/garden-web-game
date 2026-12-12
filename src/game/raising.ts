@@ -14,7 +14,7 @@ import { changeMothers, newMother, type Rooting } from './mothers';
 import { cleanName } from './names';
 import { closeSpot, changeSpot } from './nursery';
 import { patternTrait } from './patterns';
-import { drawPests, leftPests, type Pest } from './pests';
+import { drawPests, drinksOf, leftPests, type Pest } from './pests';
 import { settle } from './settle';
 import { bloomDueAt, stageAt, type StageNow } from './stages';
 import type { GameState, Result } from './state';
@@ -67,7 +67,7 @@ const rootingOf = (cell: PlantedCell, { name, personality, since, raise }: Frien
   const { seedling } = cell;
   const marks = leftPests(cell.stages, sproutAt(cell), raise?.pests ?? [], at);
   return { name, personality, plant: seedling.plant, colour: seedling.colour, ...patternTrait(seedling), parents: seedling.parents, since,
-    lean: raise?.lean, loves: raise?.loves, marks: marks.length ? marks : undefined };
+    lean: raise?.lean, loves: raise?.loves, marks: marks.length ? marks : undefined, drinks: drinksOf(raise?.pests ?? []) };
 };
 
 /** A friend who blooms joins the Meadow at its pace: no upkeep, so everyone stays awake (MEADOW_START.pace, D183). */

@@ -32,8 +32,8 @@ export function cradleActions({ game, pace, apply, mark, patchUi }: ActionContex
     leanToward: (spot, lean) => {
       apply((g, t) => leanToward(g, spot, lean, t), leanMessage(lean), atCell(spot));
     },
-    tendPest: (spot) => {
-      apply((g, t) => tendPest(g, spot, t), tendMessage, atCell(spot));
+    tendPest: (spot, kind) => {
+      apply((g, t) => tendPest(g, spot, t), tendMessage(kind), atCell(spot));
     },
     // Seen quietly: no toast, and an Undo still works.
     seePest: (spot, at) => mark((g) => seePest(g, spot, at)),
