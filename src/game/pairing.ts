@@ -13,7 +13,8 @@ import { rollPod, type Seedling } from './hatch';
 import { podSeed, type PodSeed } from './pod';
 import { changeMothers, syncMothers, type Mother } from './mothers';
 import { pacedMs } from './pace';
-import { beeCount, beePairings, changeBee, freeBee } from './bees';
+import { beeCount, beePairings, changeBee, chosenBee } from './bees';
+import { knackFlightMs, knackRestMs } from './beeKnack';
 import { restAfter, restingBees, withRest } from './beeRest';
 import { changeSpot, pairingSpotOf, seedPlace, spotAt, type NurseryRules } from './nursery';
 import { ladderStep } from './pairingLadder';
@@ -45,12 +46,14 @@ export type Clearing = PodSeed & { extras?: Seedling[] } & (
 export const pairingMs = (pace: BPlusPace): number => pacedMs(PAIRING.ms, pace, 'pairing');
 
 /**
- * How long the next pairing takes: the ladder's step for the pairings the bee that would go has carried (the first bee
- * home at `now`, or the first bee when none is), or without a ladder, `pairingMs`.
+ * How long the next pairing takes: the ladder's step for the pairings the bee that would go has carried (`bee` if
+ * they're home, else the first bee home at `now`, or the first bee when none is), scaled by their knack (D288), or
+ * without a ladder, `pairingMs`.
  */
-export function nextPairingMs(s: GameState, now: number, pace: BPlusPace, rules: NurseryRules = {}): number {
+export function nextPairingMs(s: GameState, now: number, pace: BPlusPace, rules: NurseryRules = {}, bee?: number): number {
   if (!rules.ladder) return pairingMs(pace);
-  return ladderStep(rules.ladder, beePairings(s, freeBee(s, now, rules) ?? 0));
+  const going = chosenBee(s, now, rules, bee) ?? 0;
+  return knackFlightMs(ladderStep(rules.ladder, beePairings(s, going)), going, rules);
 }
 
 /** Can a rooted plant of this kind pair (test 2: radish and pumpkin)? */
@@ -99,7 +102,7 @@ export function pairBlock(state: GameState, index: number, now: number, rules: N
   if (m.pairing) return `A bee is ${PAIR_VERB.ing} ${m.name}`;
   if (!canPairKind(m.plant)) return `A ${PLANTS[m.plant].name.toLowerCase()} can't be ${PAIR_VERB.done} yet`;
   if (motherStatesAt(s, now)[index] !== 'drinking') return `Wake ${m.name} first`;
-  if (freeBee(s, now, rules) === null) return busyText(s, now, rules);
+  if (chosenBee(s, now, rules) === null) return busyText(s, now, rules);
   return pairCandidates(s, index).length ? null : NO_PARTNER;
 }
 
@@ -119,17 +122,17 @@ export const withParents = (mothers: Mother[], parents: number[], change: (m: Mo
 /**
  * Pair `index` with `partner`: their seedling is rolled now, the first free nursery spot holds the seed for one gift's
  * (paced) time, or its ladder's next step when there is one, both their gifts pause from now, and it counts as a
- * pairing, for the spot and in all (the gardener may point at a waiting elder, D243).
+ * pairing, for the spot and in all (the gardener may point at a waiting elder, D243). `bee`: the one to send, if home (D288).
  */
 export function startPairing(
-  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, rules: PairingRules = {},
+  state: GameState, index: number, partner: number, now: number, pace: BPlusPace, rng: Rng = Math.random, rules: PairingRules = {}, bee?: number,
 ): Result {
   const s = settle(state, now);
   const block = pairBlock(s, index, now, rules);
   if (block) return { ok: false, error: block };
   const name = s.mothers![index].name;
   if (!pairPartners(s, index, now).includes(partner)) return { ok: false, error: `${name} can't be ${PAIR_VERB.done} with them now` };
-  return { ok: true, state: nudgeAfterPairing(placeSeed(s, [index, partner], now, pace, rng, rules)) };
+  return { ok: true, state: nudgeAfterPairing(placeSeed(s, [index, partner], now, pace, rng, rules, bee)) };
 }
 
 /** The seed a pairing places: its pod, and on the build's spots pairing a spotted stowaway of the shown seed (D216). */
@@ -141,18 +144,18 @@ function newSeed(s: GameState, seed: PodSeed, pairing: number, bee: number, ms: 
 /**
  * The first bee home visits `parents` (both the same for an elder's own seed, elderSeeds.ts): their seedling is rolled
  * now (with a spotted stowaway on the build's set pairing), the seed lies in the nursery for the bee's ladder step, the
- * parents pause, it counts as a pairing, for the bee and in all, and the bee rests after it (the build's rest, D247).
- * The caller has checked a bee is home and the parents are free.
+ * parents pause, it counts as a pairing, for the bee and in all, and the bee rests after it (the build's rest, D247). `chosen`: the bee to send, if
+ * home (D288), else the first home. The caller has checked a bee is home and the parents are free.
  */
-export function placeSeed(s: GameState, parents: [number, number], now: number, pace: BPlusPace, rng: Rng, rules: PairingRules): GameState {
+export function placeSeed(s: GameState, parents: [number, number], now: number, pace: BPlusPace, rng: Rng, rules: PairingRules, chosen?: number): GameState {
   const pairing = (s.pairings ?? 0) + 1;
-  const bee = freeBee(s, now, rules)!;
-  const ms = nextPairingMs(s, now, pace, rules);
+  const bee = chosenBee(s, now, rules, chosen)!;
+  const ms = nextPairingMs(s, now, pace, rules, bee);
   const seed = podSeed(rollPod(s.mothers!, parents, rng, rules.voices));
   const placed = changeSpot(s, seedPlace(s), () => ({ clearing: newSeed(s, seed, pairing, bee, ms, now, rules) }));
   const flown = changeBee({ ...placed, pairings: pairing }, bee, (n) => n + 1, rules);
   const mothers = withParents(s.mothers!, parents, (m) => startsPairing(m, now));
-  return changeMothers(withRest(flown, bee, now + ms, restAfter(rules.beeRestMs, beePairings(s, bee))), now, mothers);
+  return changeMothers(withRest(flown, bee, now + ms, knackRestMs(restAfter(rules.beeRestMs, beePairings(s, bee)), bee, rules)), now, mothers);
 }
 
 /** When a spot's pairing ends, or null if it isn't pairing. */

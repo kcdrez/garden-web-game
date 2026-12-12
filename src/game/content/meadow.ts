@@ -33,9 +33,9 @@ export const MEADOW_START = {
    * Bees (B4-1, D220; were nursery spots, D183 items 3–4): 1 at the start, a 2nd once the 5th pairing starts (with one
    * bee that's the first after the 4th pairing's stowaway, #108 A), a 3rd after the 10th, free and by themselves, but
    * never more than your friends in the Meadow (D229; at least one, bees.ts); each climbs its own ladder.
-   * [PLACEHOLDER: 1, then the 5th and 10th pairing (#108 A: one bee until the stowaway); was 2, then the 3rd and 10th]
+   * [PLACEHOLDER: D288: bee 2 once your 3rd friend is in the Meadow, bee 3 after the 10th pairing; was the 5th (#108 A)]
    */
-  bees: { start: 1, after: [5, 10] },
+  bees: { start: 1, after: [{ friends: 3 }, 10] } as { start: number; after: readonly (number | { friends: number })[] },
   /**
    * The POC's B+ pace over the play pace. `friendStages` ∞: a kept child is Grown and ready to move to the Meadow the
    * moment it's kept (D183 item 1) [PLACEHOLDER: 0; the first-friend slice sets real raising time]. `motherUpkeep` 0:

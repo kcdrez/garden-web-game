@@ -12,15 +12,21 @@ import { yourRooted } from './family';
 import type { NurseryRules } from './nursery';
 import type { GameState } from './state';
 
-/** How many bees there are: `start`, and one more once the player has started each of `after` pairings. */
+/** When a bee comes: once this many pairings have started, or once this many of your friends are in the Meadow (D288). */
+export type BeeArrival = number | { friends: number };
+
+/** How many bees there are: `start`, and one more as each of `after` comes true, in order. */
 export interface BeeArrivals {
   start: number;
-  after: readonly number[];
+  after: readonly BeeArrival[];
 }
+
+/** Has this arrival come? */
+const arrived = (s: GameState, a: BeeArrival): boolean => (typeof a === 'number' ? (s.pairings ?? 0) >= a : yourRooted(s).length >= a.friends);
 
 /** How many bees the schedule has brought: from the pairings so far, and never fewer than have come before (D213). */
 const scheduledBees = (s: GameState, bees: BeeArrivals): number =>
-  Math.max(bees.start + bees.after.filter((n) => (s.pairings ?? 0) >= n).length, s.bees?.length ?? 0);
+  Math.max(bees.start + bees.after.filter((a) => arrived(s, a)).length, s.bees?.length ?? 0);
 
 /** How many bees you can use (D229): one per friend of yours in the Meadow, at least one (for the gardener's seed). */
 const usableBees = (s: GameState): number => Math.max(1, yourRooted(s).length);
@@ -35,7 +41,7 @@ export function beeCount(s: GameState, rules: NurseryRules = {}): number {
 export function pairingsToNextBee(s: GameState, rules: NurseryRules = {}): number | null {
   if (!rules.bees) return null;
   const next = rules.bees.after[scheduledBees(s, rules.bees) - rules.bees.start];
-  return next === undefined ? null : next - (s.pairings ?? 0);
+  return typeof next === 'number' ? next - (s.pairings ?? 0) : null;
 }
 
 /** What the next bee waits for (D229): more pairings (the schedule), or one more friend of yours blooming. Null: none. */
@@ -45,7 +51,8 @@ export type NextBee = { kind: 'pairings'; pairings: number } | { kind: 'friend' 
 export function nextBee(s: GameState, rules: NurseryRules = {}): NextBee | null {
   if (rules.bees && scheduledBees(s, rules.bees) > beeCount(s, rules)) return { kind: 'friend' };
   const pairings = pairingsToNextBee(s, rules);
-  return pairings === null ? null : { kind: 'pairings', pairings };
+  if (pairings !== null) return { kind: 'pairings', pairings };
+  return rules.bees && rules.bees.after[scheduledBees(s, rules.bees) - rules.bees.start] !== undefined ? { kind: 'friend' } : null;
 }
 
 /** How many pairings bee `bee` has carried (its rung on the ladder). */
@@ -78,6 +85,10 @@ export function homeBees(s: GameState, now: number, rules: NurseryRules = {}): n
   const free = Array.from({ length: count + away.length }, (_, b) => b).filter((b) => !away.includes(b));
   return free.slice(0, Math.max(0, count - away.length));
 }
+
+/** Bee `bee`, if they're home at `now`, else the first bee home, or null when none is. */
+export const chosenBee = (s: GameState, now: number, rules: NurseryRules = {}, bee?: number): number | null =>
+  bee !== undefined && homeBees(s, now, rules).includes(bee) ? bee : freeBee(s, now, rules);
 
 /** The first bee home at `now`, or null when every bee is out or resting. */
 export const freeBee = (s: GameState, now: number, rules: NurseryRules = {}): number | null => homeBees(s, now, rules)[0] ?? null;

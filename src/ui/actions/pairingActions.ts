@@ -2,12 +2,14 @@ import { gameNow } from '../../clock';
 import { callBeeBack } from '../../game/callBeeBack';
 import { nextPairingMs, startPairing } from '../../game/pairing';
 import { NURSERY } from '../../mode';
-import { pairingsToNextBee } from '../../game/bees';
+import { chosenBee, pairingsToNextBee } from '../../game/bees';
+import { beeFolk } from '../../game/beeKnack';
 import { spotAt } from '../../game/nursery';
 import { meetSeedling, takeSeedling } from '../../game/seedlings';
 import type { GameState } from '../../game/state';
 import { tabOf } from '../../game/seedTabs';
 import { revealLater } from '../common/reveal';
+import { beeOffText } from '../pairing/beeLabels';
 import { beeBackMessage, pairingMessage, parentNames, seedlingName, takeSeedlingMessage, withNewBee } from '../pairing/labels';
 import { HOME } from '../panels/tabs';
 import { atMother } from '../toastPlacement';
@@ -20,10 +22,12 @@ export function pairingActions(ctx: ActionContext): PairingActions {
   const nameOf = (index: number) => game.mothers?.[index]?.name ?? '';
   return {
     // Acts at once with Undo (D74), no confirm; the details close back to the field.
-    pair: (index, partner) => {
-      const said = pairingMessage(nameOf(index), nameOf(partner), nextPairingMs(game, gameNow(), pace, NURSERY));
+    pair: (index, partner, bee) => {
+      const folk = beeFolk(chosenBee(game, gameNow(), NURSERY, bee) ?? 0, NURSERY);
+      const pairs = pairingMessage(nameOf(index), nameOf(partner), nextPairingMs(game, gameNow(), pace, NURSERY, bee));
+      const said = folk ? `${beeOffText(folk.name)} · ${pairs}` : pairs;
       const message = pairingsToNextBee(game, NURSERY) === 1 ? withNewBee(said) : said;
-      const pair = (g: GameState, t: number) => startPairing(g, index, partner, t, pace, Math.random, NURSERY);
+      const pair = (g: GameState, t: number) => startPairing(g, index, partner, t, pace, Math.random, NURSERY, bee);
       if (apply(pair, message, atMother(index))) patchUi({ selected: null });
     },
     // Taking it goes to Seeds with its packet picked and glowing (D155 item 1, D154 c), so the next empty plot tap plants it.

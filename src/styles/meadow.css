@@ -445,3 +445,7 @@ button.meadow-chip[aria-pressed='true'] { background: var(--color-surface-sunken
   .one-place .place-panel { transition: none; }
   aside.meadow-dock, aside.meadow-dock.leaving { animation: none; }
 }
+/* ---------- Bee slice 1 (D288): the pick-your-bee row and a knack's bright and dim icons ---------- */
+.pick-bee { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
+.bee-knack { display: inline-flex; gap: var(--space-1); margin-left: var(--space-2); }
+.bee-knack [data-bright='false'] { opacity: .35; filter: grayscale(1); }

@@ -11,10 +11,11 @@ import { pairLookalike } from '../../game/lookalike';
 import { pairOutcomeText, podLineWithLookalike } from './podLabels';
 import { LOOKS_WORDS } from '../../mode';
 import { countsForGift } from '../firstFriend/labels';
+import { PickBee } from './PickBee';
 import { partnerOrder, type PartnerSpot } from './partnerOrder';
 
 type PartnerPickerProps = {
-  s: GameState; index: number; now: number; title?: string;
+  s: GameState; index: number; now: number; title?: string; bee: number; onBee(bee: number): void;
   onPick(partner: number): void; onCancel(): void; onBlocked: Actions['blockedTap'];
 };
 
@@ -23,11 +24,12 @@ type PartnerPickerProps = {
  * would make (`title`: another question, a bloom's "Who should Plum visit?"); partners a bee is with next (D212), then
  * resting partners last, both blocked (D147 item 3). Cancel under the box.
  */
-export function PartnerPicker({ s, index, now, title, onPick, onCancel, onBlocked }: PartnerPickerProps) {
+export function PartnerPicker({ s, index, now, title, bee, onBee, onPick, onCancel, onBlocked }: PartnerPickerProps) {
   const m = s.mothers![index];
   return (
     <>
       <DetailsBox title={title ?? pickTitle(m.name)} role="pair-with">
+        <PickBee s={s} now={now} bee={bee} onPick={onBee} />
         <div className="who-rests-grid partners">
           {partnerOrder(s, index, now).map((spot) => (
             <PartnerFace key={spot.index} s={s} parent={m} partner={s.mothers![spot.index]} spot={spot} gift={countsForGift(s, index, spot.index)}

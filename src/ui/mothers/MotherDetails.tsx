@@ -40,14 +40,14 @@ export function MotherDetails(props: MotherDetailsProps) {
 function RootedDetails({ s, now, pace, actions, index, m, prompted }: MotherDetailsProps & { m: Mother }) {
   const states = motherStatesAt(s, now);
   const waking = useWakeChoice(s, now, actions, index);
-  const pairing = usePairPick(actions, index, prompted);
+  const pairing = usePairPick(actions, index, s, now, prompted);
   const moment = elderMoment(s, index);
   const body = () => {
     if (waking.choosing) return <WhoRests s={s} states={states} waking={index} now={now} onPick={waking.pick} onCancel={waking.cancel} />;
     if (pairing.picking) {
       const title = prompted ? visitTitle(m.name) : undefined;
       return (
-        <PartnerPicker s={s} index={index} now={now} title={title} onPick={pairing.pick} onCancel={pairing.cancel} onBlocked={actions.blockedTap} />
+        <PartnerPicker s={s} index={index} now={now} title={title} bee={pairing.bee} onBee={pairing.chooseBee} onPick={pairing.pick} onCancel={pairing.cancel} onBlocked={actions.blockedTap} />
       );
     }
     return (

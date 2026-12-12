@@ -31,6 +31,7 @@
 //   openHanded.ts  Open-handed friends (no lean): the smaller bite and Settle later words (D273).
 //   unlocks.ts     Build unlock gating: when dew, nectar and the lean ask open.
 //   bite.ts        The can: the dew cost and share of a stage's wait it cuts (D268).
+//   beeFolk.ts     The bees' names and knacks, quick or steady (D288).
 
 export { HOUR } from './time';
 export * from './plants';
@@ -52,3 +53,4 @@ export * from './table';
 export * from './openHanded';
 export * from './unlocks';
 export * from './bite';
+export * from './beeFolk';
