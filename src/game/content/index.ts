@@ -29,6 +29,7 @@
 //   jars.ts        The jars (dew and nectar): caps, gather amounts and words (D268).
 //   table.ts       The nectar table: dish cost, guests and words (D271).
 //   openHanded.ts  Open-handed friends (no lean): the smaller bite and Settle later words (D273).
+//   unlocks.ts     Build unlock gating: when dew, nectar and the lean ask open.
 //   bite.ts        The can: the dew cost and share of a stage's wait it cuts (D268).
 
 export { HOUR } from './time';
@@ -49,4 +50,5 @@ export * from './pests';
 export * from './jars';
 export * from './table';
 export * from './openHanded';
+export * from './unlocks';
 export * from './bite';

@@ -12,7 +12,7 @@ that feel like friends, and watching them grow. The slice today is one small pla
 placeholder timings ([D266](../open-questions.md)).
 
 ## The places
-**One scene, two zones** ([D280](../open-questions.md)): a **Nursery** area where a friend grows, from pod to bloom, and a
+**One scene, two zones** ([D280](../open-questions.md)), **stacked: Nursery band on top, Garden bed below** ([D283](../open-questions.md); side by side is rejected): a **Nursery** area where a friend grows, from pod to bloom, and a
 **Garden** area for bloomed friends. No separate screens, no navigation between them; the dock card works as now.
 - **Designed, not built:** the zone split. **Built today:** one scene; plants raise in a cradle and bloomed friends sit
   in the same scene, with no zones.
@@ -43,15 +43,11 @@ Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bu
 - **Can (watering can):** a small honest speed, once per stage per friend, costs dew; it **can bite** (a fixed,
   visible smaller wait) ([D268](../open-questions.md)). Numbers are placeholders.
 - **Naming:** at Sprout you name them ("ready to name"); some pieces of copy still say "sprout" (small leftover).
-- **Bloom, then move to the Garden zone:** a bloomed friend is moved from the Nursery zone to the Garden zone (designed; today they just sit in the scene).
+- **Bloom, then move to the Garden zone:** Move takes the first free Garden spot (12 spots, placeholder); pests only touch growing friends in the Nursery ([D284](../open-questions.md)). A bloomed friend is moved from the Nursery zone to the Garden zone (designed; today they just sit in the scene).
 
 ## Unlocks and what is HIDDEN
-- **Dew, nectar, lean ask, guest book (nectar table) unlock at friend 2.** The trigger and the lean's timing are
-  **pending KC's pick**: [jar-unlock proposal](../proposals/2026-12-12-jar-unlock.md) (Desire recommends option 3: the
-  plant offers the first drop at friend 2's first flower, lean ask at friend 3). Until then the chips, jar buttons
-  and lean ask are not on screen; once opened, never re-hidden.
-- **Elders only give a seed**: no jars, dishes or lean on them ([D279](../open-questions.md); #119 elders'
-  actions is pending Desire).
+- **Friend 2's first flower opens dew and nectar** (chips, jar buttons, dish, guest book); **friend 3 reaching the Leaves stage opens the lean ask** (the ask runs from the leaves to the bloom; PM call, KC can override) ([D281](../open-questions.md)). Hidden until then; once opened never re-hidden. The reveal is quiet: chips appear plus a toast. Friend 1 gets dew/nectar Open-handed once open; Settle later only after leaning opens.
+- **Elders only give a seed**: no jars, dishes or lean on them ([D282](../open-questions.md)).
 - **The first friend is fast on purpose** and shows no early choices to hide; teaching is the gardener overlay's job.
 - **Not built yet, don't draw as live:** the lens (dew sink), the bee's tasks and icons ([D270](../open-questions.md)),
   neighbors-only gifts, other pest kinds, a second helper, the wish and butterfly.

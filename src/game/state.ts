@@ -11,6 +11,7 @@ import type { HarvestChoice } from './harvestChoices';
 import type { HiveState } from './hive';
 import type { Seedling } from './hatch';
 import type { Mother } from './mothers';
+import type { Unlocks } from './unlocks';
 import type { NurserySpot } from './nursery';
 import type { Watering } from './petals';
 import type { PlotBuild } from './plotUnlocks';
@@ -22,7 +23,7 @@ import type { Helper } from './tending';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 39;
+  version: 40;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -87,6 +88,8 @@ export interface GameState {
   jars?: Partial<Record<JarId, number>>;
   /** The guest book (nectarTable.ts): the guests who have visited. Missing: none yet. */
   guests?: GuestId[];
+  /** Build unlock gating (unlocks.ts): the features opened so far, never closed again. Missing: none yet. */
+  unlocks?: Unlocks;
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -99,7 +102,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 39,
+    version: 40,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

@@ -2,6 +2,7 @@ import { dishBlock, dishStatus } from '../../game/nectarTable';
 import type { Mother } from '../../game/mothers';
 import { TABLE } from '../../game/content';
 import type { GameState } from '../../game/state';
+import { jarsUnlocked } from '../../game/unlocks';
 import type { Actions } from '../actions/types';
 import { dishButtonText, dishWaitingText, guestsLineText } from './tableLabels';
 
@@ -9,6 +10,7 @@ type NectarDishProps = { s: GameState; m: Mother; index: number; now: number; ac
 
 /** A friend's nectar dish: set one out (blocked with its reason shown), a status line while the guest comes, then the welcome. */
 export function NectarDish({ s, m, index, now, actions }: NectarDishProps) {
+  if (!jarsUnlocked(s) || m.elder) return null;
   const status = dishStatus(m, now);
   if (status.kind === 'waiting') return <p className="details-row muted" data-role="dish-status">{dishWaitingText(status.remainingMs)}</p>;
   if (status.kind === 'arrived') {

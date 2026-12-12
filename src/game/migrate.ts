@@ -6,6 +6,7 @@ import type { Clearing } from './pairing';
 import { twoCopiesOf, type Pattern, type PatternCopies } from './patterns';
 import type { GameState } from './state';
 import { tutorialDone } from './tutorial';
+import { syncUnlocks } from './unlocks';
 
 /** v23's Bees chapter, five levels (D131 replaced them with two knobs). */
 type OldBeesId = 'bees1' | 'bees2' | 'bees3' | 'bees4' | 'bees5';
@@ -13,6 +14,7 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
+type SaveV39 = Omit<GameState, 'version'> & { version: 39 };
 type SaveV38 = Omit<GameState, 'version'> & { version: 38 };
 type SaveV37 = Omit<GameState, 'version' | 'guests'> & { version: 37 };
 type SaveV36 = Omit<SaveV37, 'version'> & { version: 36 };
@@ -172,16 +174,19 @@ const fromV33 = (old: SaveV33): SaveV34 => ({ ...old, version: 34 });
 const fromV34 = (old: SaveV34): SaveV35 => ({ ...old, version: 35 });
 
 /** v35 → v36 (the dew jar, D268): no jar has anything in it yet. */
-const fromV35 = (old: SaveV35): GameState => fromV36({ ...old, version: 36 });
+const fromV35 = (old: SaveV35): SaveV39 => fromV36({ ...old, version: 36 });
 
 /** v36 → v37 (the dew bite, D268): no raise has had a bite yet, so nothing changes. */
-const fromV36 = (old: SaveV36): GameState => fromV37({ ...old, version: 37 });
+const fromV36 = (old: SaveV36): SaveV39 => fromV37({ ...old, version: 37 });
 
 /** v37 → v38 (the nectar table, D271): no dish is out and the guest book is empty, so nothing changes. */
-const fromV37 = (old: SaveV37): GameState => ({ ...old, version: 39 });
+const fromV37 = (old: SaveV37): SaveV39 => ({ ...old, version: 39 });
 
 /** v38 → v39 (Ignore it on a pest): a pest may carry `ignored`; none yet, so nothing changes. */
-const fromV38 = (old: SaveV38): GameState => ({ ...old, version: 39 });
+const fromV38 = (old: SaveV38): SaveV39 => ({ ...old, version: 39 });
+
+/** v39 → v40 (build unlock gating): a save already past the unlocks keeps its features, so nobody loses one. */
+const fromV39 = (old: SaveV39): GameState => syncUnlocks({ ...old, version: 40 }, Date.now());
 
 /** Is this a Meadow save (the first-friend slice's gardener)? */
 const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
@@ -191,7 +196,14 @@ const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.garden
  * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 39) return raw as GameState;
+  if (raw.version === 40) return raw as GameState;
+  const v39 = toV39(raw);
+  return v39 && fromV39(v39);
+}
+
+/** A v39 save from a parsed one, or null when it's too old. */
+function toV39(raw: { version?: number }): SaveV39 | null {
+  if (raw.version === 39) return raw as SaveV39;
   if (raw.version === 38) return fromV38(raw as SaveV38);
   if (raw.version === 37) return fromV37(raw as SaveV37);
   if (raw.version === 36) return fromV36(raw as SaveV36);

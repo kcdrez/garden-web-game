@@ -8,11 +8,12 @@ import { changeSpot } from './nursery';
 import { isRaised, raiseNow } from './raising';
 import { settle } from './settle';
 import type { GameState, Result } from './state';
+import { leanUnlocked } from './unlocks';
 
 /** Can the friend in place `spot` be asked their lean now? On leaves or bud (open until the bloom), not yet answered. */
 export function canLean(s: GameState, spot: number, now: number): boolean {
   const cell = plantedIn(s, spot);
-  if (!cell || !isRaised(cell) || cell.friend.raise.lean) return false;
+  if (!leanUnlocked(s) || !cell || !isRaised(cell) || cell.friend.raise.lean) return false;
   return raiseNow(cell, now).stage !== 'sprout';
 }
 

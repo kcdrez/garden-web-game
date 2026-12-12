@@ -1,34 +1,54 @@
-# Nursery layout (wireframes, desktop first)
+# Nursery and Garden: how two zones share one scene (desktop)
 
-**Question (KC, D275):** "Arthur never designed the nursery." Where a friend is raised: stage ladder, lean ask, pest card (Tend / Ignore it), can, naming, move to the Garden.
-**Today:** the running build (localhost:4176) has no Nursery screen at all. A fresh game shows the Garden with three old friends and a dock card (Take seed, Gather dew/nectar). RaiseCard exists only as a details card (RaiseStep ladder, LeanAsk, PestAsk, BiteButton, TraitLines), a vertical stack of boxes with no hierarchy.
-**Mockup:** [nursery-layout-desktop.html](mockups/nursery-layout-desktop.png) (PNG: `mockups/nursery-layout-desktop.png`). Shared shell with Garden B2: top bar, a Nursery / Garden tab pair, chips on the right, 360px dock. Phone not drawn yet (dock becomes a bottom sheet, as in B2).
+## Question
+D280: the Nursery and the Garden are ONE scene with TWO zones, no tabs, no navigation. How do the zones share the scene?
+Built today (`src/ui/Scene.tsx` > `garden/Garden.tsx`): one `.garden` section holding the bed (plot tiles, pots) and the
+dock; the raising cradle is `cradle/CradleRow` + `CradleCell`. Kept as is: B2 dock column (right, 360px), top-bar chips
+(only after the dew/nectar unlock, so early frames show none).
 
-## Shared by all options
-- Ladder is one row of six labelled boxes: done steps show a check, current is outlined and bold, later steps plain. Word + shape, never colour alone. The action line (`growing -> Bud - 20s`) sits under it.
-- Place count lives on the tab: `Nursery 3/4`. An empty place is a `+ Take a seed` slot.
-- Early game (friend 1): no dew/nectar/guest chips, no can, no lean, Garden tab hidden. Only the name, the ladder, "Nothing to do yet". Chips, can and lean appear at friend 2 (jar-unlock, pending KC).
-- Disabled controls stay visible with the reason ("Not enough dew (have 1)"); hidden = not unlocked. Pest card keeps both outcomes up front; Ignore it is one tap, no confirm.
-- Move to the Garden: one button, only at Bloom, no confirm.
-- Naming: tap the name (pencil), edits inline.
+## KC's direction
+One scene, two zones (D280). Dock card as already designed. Wireframes only, greyscale, desktop first.
 
-## A - Select a cradle, act in the dock
-Scene is a row of cradles; tap one, its card opens in the dock (same as the Garden).
-Taps: tend 2, ignore 2, move 2 (1 if the cradle badge carries "Move"). Hides: all actions until selected.
-Pros: identical to the Garden, so one pattern to learn; scales to 6+ places. Cons: ladder is cramped in a cradle (it clips at 4 across); the first thing you see is a pile of equal cradles.
+## Wireframes
+[nursery-layout-desktop.png](mockups/nursery-layout-desktop.png) / [html](mockups/nursery-layout-desktop.html).
+Each option has an early frame (1 friend, no chips/can/lean) and a mid-game frame (Pip mid-stage with pest and lean open,
+Rue bloomed, Ana new, one empty place).
 
-## B - No dock, full card per cradle
-Taps: tend 1, move 1, no selecting. Hides: nothing. Pros: everything visible with 1 to 3 friends. Cons: tall uneven cards, needs scrolling at 4+, loud (every lean ask and pest on screen at once), breaks B2's "scene never covered".
+Shared across options:
+- **Stage ladder:** full spots show the 6 steps (Pod, Seed, Sprout, Leafling, Bud, Bloom) with done / now / to-come, plus a
+  `noun · time` pill. Narrow spots drop to 6 pips plus the pill.
+- **Spot badges:** `Needs you` (pest, lean ask, or naming) and `Ready: move` (bloomed), each with an icon and words;
+  a pest also shows a corner tag. Garden friends show `Ready` (gather) or pest the same way.
+- **Empty place:** dashed box, "Take a seed". Not-yet-open places read "locked", never "Take a seed".
+- **Move to the Garden zone:** 2 taps (select the bloomed friend, then the dock's Move to Garden; it lands in the first free
+  Garden spot). A bloomed spot also carries its own Move button where there is room (A, B): 1 tap.
+  Move is disabled with the reason "after Bloom" until then.
+- Tend a pest: 2 taps (select, Send the helper). Hidden early: lean, can, jars, pest (gardener overlay teaches).
 
-## C - Hero friend + place strip + dock (recommended)
-The big friend and a full-width ladder on top, a strip of places below (status badge each), the dock shows only what needs a tap for the selected friend. Opens on the friend who needs you most, so a check-in is: tend 1 tap, move a bloom 1 tap when it's first in line (2 otherwise). Nothing to do: the dock says so and stays quiet. Hides: other friends' actions, one tap away in the strip.
-Pros: ladder reads at a glance and is the biggest thing on screen (the "watching them grow" joy); fewest taps; clutter-free; same dock as the Garden. Cons: a little more screen than A, and the strip needs scrolling past ~6 places.
+## Options
+**A - Nursery band on top, Garden below (stacked).** Size: medium.
+Pros: the left-to-right reading order of the ladder matches a 4-across band; full ladder on each spot; 4 raising friends
+fit with room; a bloom drops "down" into the Garden. Early game: one big spot, three locked, looks intentional.
+Cons: the Nursery takes about 40% of the height even when mostly empty; the Garden bed is shorter (6x2 here).
+
+**B - Nursery column left, Garden right (side by side).** Size: medium.
+Pros: reads as a hand-off; tall plant art; the Garden bed keeps the full height.
+Cons: 2x2 spots are narrow, so the ladder is pips only; the Garden bed is only 4 wide; a long Nursery wastes space late.
+
+**C - Garden as the main bed, Nursery as a short shelf at its foot.** Size: medium.
+Pros: best for a grown garden (6x3 bed); the Nursery stays small.
+Cons: the first hour is the Nursery's time, and here it is the tiny part; compact spots lose the ladder words and the
+badge text; the empty early Garden dominates the screen.
 
 ## Recommendation
-C. Open points for KC: is the Nursery a tab beside the Garden (drawn) or part of one screen? Should a moved friend show a short pop in the Garden tab (badge count)?
+**A.** The first hour is mostly the Nursery, so it deserves the big readable spots, and the stacked order matches the
+friend's journey (grow, then settle). If the Garden gets crowded later, the band can shrink to C's shelf.
 
 ## Discussion
-(none yet)
+- Today's cradle is a row, so A is the smallest build step from what exists.
+- Open for Desire/Paige: does Move to Garden pick the spot, or does the friend go to the first free one? Drawn as first free.
+- Pests on a Garden friend (drawn) are only valid if the pest rule (D264) applies to bloomed friends; the playbook says "per
+  stage, cap 3", which is unclear for Garden friends.
 
 ## Decision
-Pending
+Pending.

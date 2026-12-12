@@ -1,6 +1,7 @@
 // Dev actions: ones that replace the whole garden (Reset, Jump to; the dev panel's dialog asked first),
 // and Learn (D117), which keeps it.
 
+import { unlockAll } from '../../game/unlocks';
 import type { BPlusPace, ChapterId, JarId, Lean } from '../../game/content';
 import type { GameState } from '../../game/state';
 import type { UiState } from '../uiState';
@@ -46,6 +47,7 @@ export function devActions({ pace, reset, replace, edit, patchUi, say, forgetSpl
       onJar: (jar: JarId, n: number) => edit((g) => addJar(g, jar, n)),
       onNextStage: () => edit((g, now) => nextStage(g, now)),
       onLean: (lean: Lean) => edit((g) => setLeans(g, lean)),
+      onUnlockAll: () => edit(unlockAll),
     },
   };
 }

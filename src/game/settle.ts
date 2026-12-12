@@ -19,6 +19,7 @@ import { finishResearch, researchDoneAt } from './research';
 import { revealSeeds } from './seedReveal';
 import { finishSeeding } from './seeding';
 import type { GameState } from './state';
+import { syncUnlocks } from './unlocks';
 import { finishWellUpgrade, startBatchesFor } from './well';
 
 /**
@@ -44,5 +45,5 @@ export function settle(state: GameState, now: number): GameState {
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers
   // from before step 5 (they had no pauses): treated as drinking until now.
   // A seed head done teaches its kind before the seeds are revealed, so its packet shows at once (D43).
-  return revealSeeds(unlockHive(finishSeeding(syncMothers(s, now), now), now));
+  return syncUnlocks(revealSeeds(unlockHive(finishSeeding(syncMothers(s, now), now), now)), now);
 }

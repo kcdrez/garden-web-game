@@ -4,11 +4,11 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-12, PM, main at d454225)
+## Pick up here (2026-12-12, PM, main at 0b05d68)
 
 **Where things stand:** B's slice, stage words (D267), dew jar, pest card and the can are built. The nectar table (D271) is built but **uncommitted** in the working tree. KC's calls today: **layout B2** (docked right column, resource chips in the top bar, D274); **drop "Meadow", the place is the Nursery while plants grow and the Garden after** (D275); rename only on screens the B2 build touches, code names stay (D276, PM call); **gardener overlay** placement A bottom-centre, no art or dev yet (D277, D278).
 
-**What's first next** ([backlog Now](backlog.md)): **D280 (KC, 2026-12-12): Nursery and Garden are one scene, two zones; Arthur re-does the zone wireframes, then Devin; the dew/nectar unlock pick is still pending KC.** Older note (B2 and Ignore it are now built, 1e607b9): 1 Devin builds B2 (no gardener row, D278), after Arthur's nectar UI pass and committing the nectar table; 2 the triage batches (D272, D273), the lens, the bee spec (D270). Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): KC's calls 2026-12-12: **friend 2's first flower opens dew/nectar, friend 3's Leaves stage opens leaning (D281, trigger is a PM call)**; elders seed only (D282); **stacked Nursery-over-Garden band (D283)**; Move = first free spot, pests in the Nursery only, 12 Garden spots placeholder (D284). Devin: 1 unlock gating, 2 the zones; then Simon's bite-gap sim, the overlay, the rename sweep. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.

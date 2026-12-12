@@ -5,16 +5,14 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-12 (PM, KC's layout and naming calls, D274-D277). Order:**
-0. **Arthur: re-do the Nursery zone wireframes** (one scene, two zones, [D280](open-questions.md)); then Devin builds the zones. Dew/nectar unlock pick still pending KC ([jar-unlock](proposals/2026-12-12-jar-unlock.md)). B2 layout is built (fece2ee); "Ignore it" is built (1e607b9).
-1. Then the triage list below (batches A and B, Simon's bite sim, lens, bee spec).
-**KC feedback triage 2026-12-11 (PM call, KC can override, D272). Devin batches, in order; Arthur reviews the nectar UI first (before batch A):**
-1. **Batch A: dev panel currency + stage buttons** (dew, nectar, set stage) so the slice can be tested.
-2. **Batch B: button states** (enabled / disabled with a reason / hidden) for gather jar, can, dish; no click may error. Plus the "draws" copy fix (reword the dish line; Arthur picks the word). Plus **Open-handed** (unasked-lean friend picks dew or nectar per gather, smaller bite) and **Settle later** (once-only "From now on, X shares dew"), [D273](open-questions.md).
-3. **Simon: bite-gap sim** (smaller unasked bite; run after Devin builds batch B; may sway D273).
-4. Then the list below (nectar table build uncommitted in the working tree: commit after Arthur's pass).
-- **Punted (D279):** first friend's pace and hiding its choices (intended instant; the gardener overlay owns teaching; back if friends 2-3 still feel rushed). **Waiting:** #119 elders' actions (Desire).
-- **Punted:** elder "looks like child" line and repeated "Carries spots" beside "plain" (looks content is placeholder; back after the looks pass or if play finds it confusing). Gather with no sun/shade chosen: awaiting Desire's answer.
+**Updated 2026-12-12 (PM, KC's unlock and zone calls, D281-D284). Devin, small batches in order:**
+1. **Batch 1: unlock gating** ([D281](open-questions.md)): hide dew/nectar chips, jar buttons, dish and guest book until friend 2's first flower (chips plus a toast); hide the lean ask until friend 3 reaches the Leaves stage (PM call, KC can override); Open-handed for friend 1, Settle later only once leaning is open; never re-hide.
+2. **Batch 2: Nursery/Garden zones** ([D280, D283](open-questions.md), [layout](ui/2026-12-12-nursery-layout.md)): stacked band, Move to first free spot, 12 Garden spots, pests in the Nursery only ([D284](open-questions.md)). Split if big.
+3. **Simon: bite-gap sim** (after batch 1; also checks whether elders need income, [D282](open-questions.md)).
+4. **Gardener overlay** ([D277, D278](open-questions.md)), then the rename sweep ([D276](open-questions.md)).
+5. Then the triage list below (batch A dev panel, batch B button states and the "draws" copy fix, lens, bee spec). B2 layout (fece2ee) and "Ignore it" (1e607b9) are built.
+- **Punted (D279):** first friend's pace and hiding its choices (the overlay teaches; back if friends 2-3 still feel rushed).
+- **Punted:** elder "looks like child" line and repeated "Carries spots" beside "plain" (looks content is placeholder). Gather with no sun/shade chosen: Open-handed covers it.
 **Checked 2026-12-11 (PM, against git; main at 34c5ccd):** built: dew jar + gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd) with the bite at 25% / 10 dew as placeholder P-bite (48cf447). Order (D268, D271; small batches, 1-2 items each, Devin):
 1. **Nectar jar + the nectar table (D271 C)**, big: sun friends give nectar; spend it hosting a guest (one dish, one friend). Ship about 3 guests first; never paid rerolls. Desire's proposal: [nectar-sink](proposals/2026-12-11-nectar-sink.md).
 2. **The lens** (big; the ladybug's read; dew).

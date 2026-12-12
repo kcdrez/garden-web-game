@@ -5,6 +5,7 @@
 import { JARS, OPEN_HANDED, type JarId } from './content';
 import type { Mother } from './mothers';
 import type { GameState, Result } from './state';
+import { jarsUnlocked } from './unlocks';
 
 /** What's in the jar. */
 export const jarAmount = (s: GameState, jar: JarId): number => s.jars?.[jar] ?? 0;
@@ -32,8 +33,8 @@ export function gatherBlock(s: GameState, m: Mother, jar: JarId, now: number): G
   return gatherAmount(s, m, jar) <= 0 ? { kind: 'full' } : null;
 }
 
-/** Does any friend give into this jar? (The jar shows once there's one.) */
-export const hasGiver = (s: GameState, jar: JarId): boolean => !!s.mothers?.some((m) => givesInto(m, jar));
+/** Does any friend give into this jar (once dew and nectar are unlocked)? Elders never do. */
+export const hasGiver = (s: GameState, jar: JarId): boolean => jarsUnlocked(s) && !!s.mothers?.some((m) => !m.elder && givesInto(m, jar));
 
 /** Gather into `jar` from the friend at `index`: the jar gains, and they need `refillMs` before the next. */
 export function gatherJar(state: GameState, index: number, jar: JarId, now: number): Result {

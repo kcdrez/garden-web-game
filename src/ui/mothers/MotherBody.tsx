@@ -15,6 +15,7 @@ import { TraitLines } from '../friends/TraitLines';
 import { GiftBox } from '../gifts/GiftBox';
 import { giftIcons } from '../gifts/labels';
 import { PairButton } from '../pairing/PairButton';
+import { leanUnlocked } from '../../game/unlocks';
 import { GatherRow } from './GatherRow';
 import { SettleLater } from './SettleLater';
 import { NectarDish } from './NectarDish';
@@ -56,7 +57,7 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
       <TraitLines lean={m.lean} loves={m.loves} marks={m.marks} drinks={m.drinks} />
       <GatherRow s={s} m={m} index={index} now={now} actions={actions} />
       <NectarDish s={s} m={m} index={index} now={now} actions={actions} />
-      <SettleLater m={m} index={index} actions={actions} />
+      <SettleLater unlocked={leanUnlocked(s)} m={m} index={index} actions={actions} />
       {note && <StateNote state={state} text={note} actions={actions} />}
       {CALL_BEE_BACK && pairing && <CallBeeBackButton spot={pairing.spot} onCall={actions.callBeeBack} />}
       {SHOWS.gifts && (

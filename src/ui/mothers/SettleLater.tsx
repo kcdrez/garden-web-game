@@ -4,12 +4,12 @@ import { isOpenHanded } from '../../game/dew';
 import type { Mother } from '../../game/mothers';
 import type { Actions } from '../actions/types';
 
-type SettleLaterProps = { m: Mother; index: number; actions: Actions };
+type SettleLaterProps = { unlocked: boolean; m: Mother; index: number; actions: Actions };
 
-/** Open-handed friends only, once: "Settle later" opens a two-choice chooser in place (sun shares nectar, shade shares dew). */
-export function SettleLater({ m, index, actions }: SettleLaterProps) {
+/** Open-handed friends only (once the lean is unlocked, never elders), once: "Settle later" opens a two-choice chooser in place (sun shares nectar, shade shares dew). */
+export function SettleLater({ unlocked, m, index, actions }: SettleLaterProps) {
   const [open, setOpen] = useState(false);
-  if (!isOpenHanded(m)) return null;
+  if (!unlocked || m.elder || !isOpenHanded(m)) return null;
   const settle = (lean: Lean) => { setOpen(false); actions.settleLean(index, lean); };
   if (!open) {
     return (

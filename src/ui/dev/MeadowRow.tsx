@@ -4,6 +4,7 @@ export type MeadowDev = {
   onJar(jar: JarId, n: number): void;
   onNextStage(): void;
   onLean(lean: Lean): void;
+  onUnlockAll(): void;
 };
 
 const JAR_IDS = Object.keys(JARS) as JarId[];
@@ -19,6 +20,10 @@ export function MeadowRow({ meadow }: { meadow: MeadowDev }) {
           <button data-action="dev-jar" data-jar={jar} data-fill="1" onClick={() => meadow.onJar(jar, Infinity)}>Fill</button>
         </div>
       ))}
+      <div className="dev-row">
+        <span className="muted">Unlocks</span>
+        <button data-action="dev-unlock-all" onClick={meadow.onUnlockAll}>Unlock all</button>
+      </div>
       <div className="dev-row">
         <span className="muted">Friends</span>
         <button data-action="dev-stage" onClick={meadow.onNextStage}>Next stage</button>

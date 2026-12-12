@@ -1,6 +1,7 @@
 import type { JarId } from '../../game/content';
 import { hasGiver, jarAmount } from '../../game/dew';
 import type { GameState } from '../../game/state';
+import { jarsUnlocked } from '../../game/unlocks';
 import type { Actions } from '../actions/types';
 import type { CalloutInfo } from '../callout/useCallout';
 import { jarChipText, jarLineText } from '../mothers/jarLabels';
@@ -12,7 +13,7 @@ type MeadowChipsProps = {
 };
 
 /** A jar shows once a friend who gives into it is here, or it holds something. */
-const jarShows = (s: GameState, jar: JarId): boolean => hasGiver(s, jar) || jarAmount(s, jar) > 0;
+const jarShows = (s: GameState, jar: JarId): boolean => jarsUnlocked(s) && (hasGiver(s, jar) || jarAmount(s, jar) > 0);
 
 /** A jar in the top bar (D274): how much it holds; a tap says it in full. */
 function JarChip({ s, jar, onExplain }: { s: GameState; jar: JarId; onExplain: MeadowChipsProps['onExplain'] }) {

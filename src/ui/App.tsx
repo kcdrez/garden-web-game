@@ -42,6 +42,7 @@ import { Toast } from './Toast';
 import { useGame } from './useGame';
 import { useLearnedToast } from './garden/useLearnedToast';
 import { useHatchToast } from './pairing/useHatchToast';
+import { useUnlockToast } from './useUnlockToast';
 import { useBloomPrompt } from './cradle/useBloomPrompt';
 import { useToast } from './useToast';
 import { buildPace, DEV_TOOLS, HOME_PLACE, ONE_PLACE, SHOWS, visiblePlace } from '../mode';
@@ -71,6 +72,7 @@ export function App() {
   const splash = useWellSplash(s, now, say);
   useLearnedToast(game, s, say);
   useHatchToast(game, s, say);
+  useUnlockToast(game, s, say);
   useBloomPrompt(game, s, patchUi);
   useReturns(now, mark);
 
