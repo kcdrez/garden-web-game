@@ -1,0 +1,31 @@
+/* The game's screens on the Option D tokens (src/theme.css), layout pass R2 (2026-12-09):
+   Scale 2 sizes, grass ground, the wooden bed, the place rail and panel. */
+:root {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: var(--leading-md);
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* An emoji inside text (#150, IconText): at least 20px and 1.4× the text. Line-height 0 so it never makes the line
+   taller (with the spec's line-height 1, a 20px emoji grew a 12px tag by 4px); the glyph keeps its baseline. */
+.ic { font-size: max(var(--icon-inline-min), var(--icon-inline)); line-height: 0; vertical-align: -0.18em; }
+
+h1, h2 { font-family: var(--font-display); font-weight: 800; }
+h1 { margin: 0; font-size: var(--text-2xl); line-height: var(--leading-2xl); }
+h2 { margin: 0 0 var(--space-4); font-size: var(--text-section); line-height: var(--leading-xl); }
+.muted { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
+
+/* Grass ground (D30 scene tokens): the colour plus two faint dot layers, like the R2 mockups. */
+.grass, body, .meadow-field {
+  background:
+    radial-gradient(circle at 30% 30%, rgb(255 255 255 / .22) 0 1.5px, transparent 2.5px) 0 0 / 26px 26px,
+    radial-gradient(circle at 70% 70%, rgb(40 70 20 / .10) 0 2px, transparent 3px) 0 0 / 32px 32px,
+    var(--color-grass);
+}

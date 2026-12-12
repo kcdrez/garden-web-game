@@ -1,0 +1,26 @@
+/* ---------- One place (D225, Arthur's layout note): the cradle row at the top of the Meadow. Phone: it scrolls sideways,
+   the last place peeking; desktop: it wraps. [PLACEHOLDER: the look, cradles not slots, waits for the UI/UX pass, D215] */
+@media (min-width: 1200px) { main.one-place { grid-template-columns: minmax(0, 1fr); } }
+.cradle { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6); }
+button.cradle-summary { align-self: flex-start; min-height: 44px; padding: 0 var(--space-6); }
+.cradle-scroll { display: flex; align-items: stretch; gap: var(--space-4); overflow-x: auto; padding: var(--space-2) var(--space-2) var(--space-4); }
+.hive-chip {
+  flex: none; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); width: var(--cradle-cell-w); margin: 0;
+  font-size: var(--text-sm); font-weight: 800;
+}
+.hive-chip small { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 700; color: var(--color-text-muted); }
+.cradle-cells { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+button.cradle-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--space-2);
+  width: var(--cradle-cell-w); min-height: var(--cradle-cell-h); padding: var(--space-3) var(--space-2); background: var(--color-surface);
+}
+.cell-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); }
+.cell-pill {
+  padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-surface-sunken); white-space: nowrap;
+  font-size: var(--text-xs); line-height: 20px; color: var(--color-text-muted);
+}
+.cradle-cell[data-needs] .cell-pill { background: var(--color-accent-soft); color: var(--color-accent-text); }
+/* A bee out: a dashed ghost place that becomes its pod when it lands (Arthur's ask, D225 item 2). */
+button.cradle-cell.flying { border-style: dashed; background: transparent; box-shadow: none; }
+button.cradle-cell.selected { box-shadow: 0 0 0 2px var(--color-outline); }
+@media (min-width: 1200px) { .cradle-scroll { overflow-x: visible; } .cradle-cells { flex-wrap: wrap; } }

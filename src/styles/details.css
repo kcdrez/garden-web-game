@@ -1,0 +1,141 @@
+/* ---------- Details popover (layout pass L3; Radix Popover, portalled to <body>) ---------- */
+.details-pop {
+  width: var(--pop-w); max-width: calc(100vw - 2 * var(--space-4)); max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto; padding-bottom: 14px; z-index: 40;
+  background: var(--color-bg); border: var(--outline); border-radius: var(--radius-bed); box-shadow: var(--shadow-pop);
+  font-size: var(--text-md); line-height: var(--leading-md); font-weight: 700;
+}
+.details-pop[data-state='open'] { animation: pop-in var(--dur-pick) var(--ease-out); }
+.details-pop[data-side='right'] { --pop-from: translateX(calc(-1 * var(--space-2))); }
+.details-pop[data-side='left'] { --pop-from: translateX(var(--space-2)); }
+.details-pop[data-side='top'] { --pop-from: translateY(var(--space-2)); }
+.details-pop[data-side='bottom'] { --pop-from: translateY(calc(-1 * var(--space-2))); }
+@keyframes pop-in { from { opacity: 0; transform: var(--pop-from); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .details-pop[data-state='open'] { animation-name: fade-in; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+/*
+ * The pointer (#47): the outline runs on along its two sides, and its face is the colour of the part
+ * it opens from: the header on the top edge (phone, under the tile), paper elsewhere.
+ */
+.details-pointer { overflow: visible; }
+.details-pointer-ink { fill: var(--color-outline); }
+.details-pointer-face { fill: var(--pointer-face, var(--color-bg)); }
+.details-pop[data-side='bottom'] { --pointer-face: var(--color-surface); }
+.details-pop[data-side='bottom']:has(.details-head.friend) { --pointer-face: var(--color-friend-soft); }
+/* Above the tile, the pointer sits on the lift too. */
+.details-pop[data-side='top'] .details-pointer { filter: drop-shadow(var(--lift)); }
+.details-head {
+  display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-5) 10px 14px;
+  border-radius: 18px 18px 0 0; border-bottom: 1.5px solid var(--color-border); background: var(--color-surface);
+}
+.details-head.friend { background: var(--color-friend-soft); }
+.details-hero { width: var(--icon-hero); height: var(--icon-hero); flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
+.details-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; font-weight: 800; }
+.details-title:focus { outline: none; }
+.details-head-text { min-width: 0; flex: 1 1 0; }
+/* The name and its ✏️ are one button (KC #27, #58), so the focus ring wraps both. Renaming, the field takes the
+   row in place: same height, and pulled left by its padding + border so the letters don't move (D98). */
+.details-title-row { display: flex; align-items: center; height: 44px; }
+button.details-rename {
+  display: flex; align-items: center; gap: var(--space-2); min-width: 0; height: 44px; padding: 0;
+  border: none; background: none; box-shadow: none; text-align: left;
+}
+button.details-rename:hover:not(:disabled, .blocked) { background: none; }
+button.details-rename .details-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.details-pencil { flex: none; font-size: var(--icon-inline-min); line-height: 1; }
+.details-title-row .rename-field { margin-left: calc(-1 * (var(--space-3) + 2px)); }
+.details-title-row .rename-field input { font-family: var(--font-display); font-size: var(--text-xl); }
+.details-head.renaming .details-close { visibility: hidden; }
+.details-sub { margin: 0; font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
+/* A kept plant's kind line (#188): the kind cuts off first, so its state and New pill always show. */
+.kind-line { display: flex; align-items: baseline; min-width: 0; white-space: nowrap; }
+.kind-line-kind { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.kind-line-rest, .kind-line > .new-mark { flex: none; }
+.kind-line-rest { white-space: pre; }
+/* A kept plant's head (W1): the personality word in ink, and their note across the whole band under face and name. */
+.details-sub-word { color: var(--color-text); font-weight: 800; }
+.details-sub .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-left: var(--space-3); }
+.details-head:has(.details-head-note) { flex-wrap: wrap; row-gap: var(--space-2); }
+.details-head:has(.details-head-note) > .details-head-text { flex: 1 1 0; }
+.details-head-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
+.details-close { margin-left: auto; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: var(--text-lg); font-weight: 800; box-shadow: none; }
+.details-body { padding: var(--space-5) 14px 0; display: flex; flex-direction: column; gap: var(--space-5); }
+.details-box {
+  display: flex; flex-direction: column; gap: var(--space-3); padding: 10px var(--space-5);
+  background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+}
+.details-box.friend { background: var(--color-friend-soft); border-color: var(--color-friend); }
+/* A box that just arrived (Care, P2) wears the New pill on its top edge. */
+.details-box:has(> .new-mark) { position: relative; }
+/* A build's "not yet" job box (#94): only while its button can't start; the price and time, dashed warning when short (D121: no bar). */
+.job-box { display: flex; flex-direction: column; padding: 10px var(--space-5); border-radius: var(--radius-md);
+  background: var(--color-surface); border: 1.5px solid var(--color-border); font-size: var(--text-md); font-weight: 800; font-variant-numeric: var(--font-num); }
+.job-box.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); }
+.details-box h4 { margin: 0; font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); }
+.details-box.friend h4 { color: var(--color-text); }
+.details-box .muted { font-size: var(--text-sm); line-height: var(--leading-icon); }
+.details-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+/* The value on the right never wraps; the label gives way (`🌿 Grown · To the Meadow in:` at 390px). */
+.details-row > strong { flex: none; white-space: nowrap; }
+.details-row > span:first-child { text-wrap: balance; }
+/* "What I can build" (D45, #106): job rows divided by hairlines. Every row is two lines: the link over its
+   words on the left, the cost centred on the right (never wraps; the left column gives way), even padding. */
+.details-box.job-rows { padding: 0 var(--space-5); gap: 0; }
+.job-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); align-items: center; padding-block: var(--space-5); }
+.job-row > .go-link { grid-column: 1; grid-row: 1; justify-self: start; }
+.job-row > .job-what { grid-column: 1; grid-row: 2; }
+.job-row > .job-cost { grid-column: 2; grid-row: 1 / span 2; }
+.job-row + .job-row { border-top: 1.5px solid var(--color-border); }
+.job-what { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
+.job-cost { font-size: var(--text-sm); font-weight: 800; font-variant-numeric: var(--font-num); white-space: nowrap; }
+.job-cost.short { color: var(--color-warning); }
+.job-none { margin: 0; padding: var(--space-5) 0; }
+.details-note { margin: 0; padding: var(--space-4) 10px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); }
+/* A kept plant's voice (D50): rose-edged speech bubbles under their face, the first with a tail up to it.
+   Not a control: no ink outline, no lift. A new line rises in with a halo that fades over the last 400ms. */
+.voice-lines { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }
+.voice {
+  position: relative; margin: 0; padding: var(--space-4) 14px; background: var(--color-surface); border: 2px solid var(--color-friend);
+  border-radius: var(--radius-voice); font-size: var(--text-md); line-height: 1.35; font-weight: 700; color: var(--color-text);
+}
+/* Only the first bubble in their details has the tail (never the voice toast, which also has the class `voice`). */
+.voice-lines > .voice:first-child::before, .voice-lines > .voice:first-child::after {
+  content: ''; position: absolute; left: 26px; width: 0; height: 0; border: 9px solid transparent;
+}
+.voice-lines > .voice:first-child::before { top: -20px; border-bottom: 11px solid var(--color-friend); }
+.voice-lines > .voice:first-child::after { top: -15.5px; border-bottom: 11px solid var(--color-surface); }
+.voice.arrive { animation: voice-in var(--dur-base) var(--ease-out), voice-halo var(--dur-pulse) var(--ease-out); }
+@keyframes voice-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes voice-halo { 0%, 66.7% { box-shadow: 0 0 0 4px var(--color-friend-soft); } 100% { box-shadow: 0 0 0 4px transparent; } }
+/* Watering changed the gift label: the chip rings once (D50; a glow, never the only sign). */
+.gift-chip[data-flip] { animation: gift-flip var(--dur-pulse) var(--ease-out); }
+@keyframes gift-flip { 0%, 66.7% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  /* No rise; the halo and the ring show for --dur-pulse and go without fading. */
+  .voice.arrive { animation: voice-halo var(--dur-pulse) linear; }
+  @keyframes voice-halo { 0%, 99% { box-shadow: 0 0 0 4px var(--color-friend-soft); } 100% { box-shadow: none; } }
+  @keyframes gift-flip { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: none; } }
+}
+.petal-filled { color: var(--color-water); font-weight: 800; }
+.more-info {
+  display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: 1.5px dashed var(--color-border);
+  font-size: var(--text-sm); line-height: var(--leading-icon); color: var(--color-text-muted); font-variant-numeric: var(--font-num);
+}
+.more-info strong { color: var(--color-text); }
+/* A line about later (`Their seeds come once they're in the Meadow.`): the same muted prose, set apart from the numbers. */
+.more-info .more-info-later { margin-top: var(--space-3); }
+/* Take buttons (sell / bees / notes). */
+.take-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.take-buttons.two { grid-template-columns: repeat(2, 1fr); }
+.take-buttons.one { grid-template-columns: 1fr; }
+.take-buttons button { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: var(--lift); }
+.take-buttons button small { color: var(--color-text-muted); }
+/* "New" (R2): accent pill on a choice or packet that just arrived, until it's used. */
+.take-buttons button, button.lead { position: relative; }
+.new-mark { position: absolute; top: -11px; left: var(--space-4); z-index: 1; padding: 0 7px; line-height: 19px; border-radius: var(--radius-pill);
+  background: var(--color-accent); color: var(--color-text); border: var(--border-hair); font-size: var(--text-xs); font-weight: 800; font-style: normal; }
+/* On a button (#78) it rides on the top edge, its bottom on the label's line, with room above it. */
+.take-buttons:has(.new-mark), button.lead:has(.new-mark) { margin-top: var(--space-4); }
+.take-buttons button > .new-mark, button.lead > .new-mark { top: -17px; }
+/* Leading a guide line (#77): the same pill, inline before the sentence. */
+.details-note > .new-mark { position: static; display: inline-block; vertical-align: 1px; margin-right: var(--space-3); }

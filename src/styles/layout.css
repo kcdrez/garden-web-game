@@ -1,0 +1,97 @@
+/* ---------- Layout (R2): scene on grass · rail · panel. Below 1200px: one column, centred. ---------- */
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6);
+  width: 100%; max-width: 640px; margin: 0 auto; padding: var(--pad-scene) var(--pad-scene) 96px; }
+.scene { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); }
+/* Phones: room under the bar for the builder tag (#44), so at rest it hangs over grass, not a tile. */
+@media (max-width: 759px) { main { padding-top: calc(var(--pad-scene) + var(--builder-tag-clear)); } }
+@media (min-width: 1200px) {
+  main { max-width: none; margin: 0; padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr) calc(var(--rail-w) + var(--panel-w)); }
+  .scene { padding: 22px var(--space-7); }
+  /* The page never scrolls (D151 item 4): it is the window's height; the top bar, scene and rail stay put and only the
+     place panel scrolls, inside itself. The --plot clamp keeps the scene shorter than the window. */
+  #app { height: 100dvh; overflow: hidden; }
+  main { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  aside.places { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  section.place-panel { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+}
+
+/* Panels are scenery, not controls: paper with a hairline, no ink outline (storybook rule). */
+section { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--pad-sheet); }
+.num { font-variant-numeric: var(--font-num); }
+
+
+/* ---------- Buttons: every button is a secondary sticker (ink outline + hard drop); it presses down ---------- */
+button {
+  font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--radius-sticker); border: var(--outline);
+  background: var(--color-surface); padding: var(--space-2) var(--space-4); color: var(--color-text);
+  box-shadow: var(--lift-sm);
+  transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out;
+}
+button:hover:not(:disabled, .blocked) { background-color: var(--color-surface-sunken); }
+button:active:not(:disabled, .blocked) { transform: translateY(var(--space-1)); box-shadow: none; }
+button:is(:disabled, .blocked) {
+  cursor: default; background: var(--color-disabled-bg); color: var(--color-disabled-text);
+  border: 2px dashed var(--color-border-strong); box-shadow: none;
+}
+button.danger { color: var(--color-error); border-color: var(--color-error); box-shadow: 0 2px 0 var(--color-error); }
+button.danger:hover:not(:disabled, .blocked) { background: var(--color-error-soft); }
+/* Buttons with a subline (style guide §4: primary, rose, wide). */
+button.primary {
+  min-height: var(--control-h-primary); min-width: 100px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--color-primary); color: var(--color-text-on-primary); box-shadow: var(--lift); font-weight: 800; line-height: 1.15;
+}
+button.primary:hover:not(:disabled, .blocked) { background: var(--color-primary-pressed); }
+button.primary:is(:disabled, .blocked) { background: var(--color-disabled-bg); color: var(--color-disabled-text); box-shadow: none; }
+button.primary.friend { background: var(--color-friend); }
+button.primary.friend:hover:not(:disabled, .blocked) { background: var(--color-friend); filter: brightness(.92); }
+button small { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 700; }
+button.wide { width: 100%; }
+button.text-link {
+  min-height: 44px; align-self: flex-start; padding: 0; border: none; background: none; box-shadow: none;
+  color: var(--color-primary-pressed); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+}
+button.text-link:hover:not(:disabled, .blocked) { background: none; }
+button.sub, button.danger.wide { min-height: var(--control-h-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
+button.sub { box-shadow: var(--lift); }
+button.sub small, button.danger small { color: var(--color-text-muted); }
+/* A two-line button with an icon (D151 item 3; the builder pattern, #128): 👷 builds, Keep, 🌳 Move, 🐝 Pollinate, 🪴 Pick up
+   pot. The icon sits in its --icon-build slot left of both lines, label over subline beside it, the pair centred. */
+button.lead {
+  display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-4);
+  justify-content: center; align-content: center; justify-items: start; text-align: left;
+}
+.lead-icon {
+  grid-row: span 2; width: var(--icon-build); height: var(--icon-build); font-size: var(--icon-build-glyph); line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.badge {
+  display: inline-block; min-width: 1.4em; padding: 0 var(--space-3); border-radius: var(--radius-pill); text-align: center;
+  background: var(--color-primary); color: var(--color-text-on-primary); border: var(--border-hair);
+  font-size: var(--text-xs); line-height: 19px; font-weight: 800; font-variant-numeric: var(--font-num);
+}
+.badge.corner { position: absolute; top: -9px; right: -7px; }
+
+/* ---------- Progress bars ---------- */
+/* Track on soil from the Option D mockup (no token for it). */
+.bar { width: 80%; height: 8px; border-radius: var(--radius-pill); background: rgba(0, 0, 0, .32); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--color-primary-soft); }
+.bar.wide { width: 100%; height: 8px; margin: var(--space-2) 0; background: var(--color-border); }
+.bar.wide .bar-fill { background: var(--color-primary); }
+.bar.wide.gift .bar-fill { background: var(--color-friend); }
+.progress-line { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-friend); }
+/* A running fill looks alive (D151 item 7): it eases between the clock's ticks, and a soft light passes along it once per
+   --dur-glint, every bar in step (--glint-delay, set at mount). Never on a paused (`still`) or seed-head (striped) bar;
+   neither with reduced motion. */
+.bar-fill, .progress-line, .res-line > i { overflow: hidden; transition: width 1s linear; }
+.bar-fill { position: relative; }
+.bar-fill::after, .progress-line::after, .res-line > i::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text-on-primary) 55%, transparent), transparent);
+  transform: translateX(-120%); animation: glint var(--dur-glint) ease-in-out var(--glint-delay, 0s) infinite;
+}
+@keyframes glint { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(260%); } }
+.bar.still .bar-fill::after, .bar.seed .bar-fill::after, .res-line.still > i::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill, .progress-line, .res-line > i { transition: none; }
+  .bar-fill::after, .progress-line::after, .res-line > i::after { display: none; }
+}

@@ -1,0 +1,193 @@
+/* ---------- Place rail + place panel (R2: sunken rail, paper panel) ---------- */
+aside.places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+/* The rail is desktop only (below 1200px the tab bar picks the place, D120). */
+.place {
+  position: relative; min-height: 72px; padding: var(--space-4) 10px; text-align: left; border-radius: var(--radius-lg);
+  display: grid; grid-template-columns: 48px 1fr; gap: 0 10px; align-items: center;
+  background: none; border: 2px solid transparent; box-shadow: none;
+}
+.place-icon {
+  width: 48px; height: 48px; border-radius: 50%; border: var(--border-hair); flex: none;
+  display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1;
+}
+.place .place-icon { grid-row: 1 / 3; }
+/* Not open yet (R2 "later"): dashed icon, muted name; it still opens to say how to unlock it. */
+.place.later .place-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
+.place.later .place-name { color: var(--color-text-muted); }
+.place-name { align-self: end; font-size: var(--text-lg); line-height: 1.1; font-weight: 800; }
+.place-status {
+  align-self: start; font-size: var(--text-sm); line-height: 1.2; font-weight: 700; color: var(--color-text-muted);
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; /* one line, never wrap (D144 item 4) */
+}
+/* A place that just opened on screen (D65, the Hive at the first bloom): one accent ring, fading over the last 400ms. */
+.place.opening { animation: open-glow var(--dur-pulse) var(--ease-out); }
+@keyframes open-glow { 0%, 67% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .place.opening { animation-timing-function: step-end; } }
+.tint-seeds { background: var(--color-primary-soft); }
+.tint-well { background: var(--color-water-soft); }
+.tint-bees { background: var(--color-accent-soft); }
+.tint-research { background: var(--color-primary-soft); }
+.tint-mothers { background: var(--color-friend-soft); }
+/* Ripe gifts waiting in that place (KC #39 A): the status line becomes the ripe gift chip, shrunk to 22px. */
+.place-gifts {
+  height: 22px; margin-top: 2px; justify-self: start; padding: 0 var(--space-3) 0 var(--space-2); border: var(--border-hair);
+  color: var(--color-text); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 800; font-variant-numeric: var(--font-num);
+}
+section.place-panel { min-height: 160px; background: var(--color-bg); border: var(--outline); border-radius: var(--radius-xl); }
+.place-panel h2 { display: flex; align-items: center; gap: var(--space-5); margin-bottom: 14px; font-size: var(--text-title); line-height: var(--leading-title); }
+/* The builder chip moves focus here (#44): no ring on a title, and it scrolls clear of the sticky top bar
+   (phone: one row + the hanging tag; tablet: the bar wraps to two rows; desktop: one row). */
+.place-panel h2 { scroll-margin-top: calc(var(--control-h) + 2 * var(--space-2) + var(--builder-tag-h) + var(--space-4)); }
+.place-panel h2:focus, .place-panel:focus { outline: none; }
+@media (min-width: 760px) { .place-panel h2 { scroll-margin-top: calc(2 * var(--control-h-primary) + 3 * var(--space-5) + var(--space-4)); } }
+@media (min-width: 1200px) { .place-panel h2 { scroll-margin-top: 0; } } /* inside the panel's own scroll */
+/* The UI font, as on the rail: the display font's tall ascent set the emoji ~3px high in its circle (KC #35). */
+.place-panel h2 .place-icon { width: 52px; height: 52px; border: var(--outline); font-size: 30px; font-family: var(--font-ui); }
+@media (min-width: 1200px) {
+  aside.places { grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 0; align-items: stretch; }
+  .rail { display: flex; flex-direction: column; gap: var(--space-4); padding: 20px 10px; background: var(--color-surface-sunken); border-left: var(--outline); }
+  /* 8px inside and beside the icon (was 10): the status slot is 102px, so `🍓 Strawberry` and `Need a 🪴 pot` fit (D144 W1). */
+  .place { padding-inline: var(--space-4); column-gap: var(--space-4); }
+  .place:hover:not(:disabled, .blocked) { background: var(--color-bg); }
+  .place.current, .place.current:hover:not(:disabled, .blocked):not(:focus-visible) { background: var(--color-surface); border: var(--outline); box-shadow: var(--lift-sm); }
+  .place.current:focus-visible { box-shadow: var(--focus-ring); } /* the current entry's lift hid the ring (Seeds is the first stop, D47) */
+  section.place-panel { border: none; border-left: 1.5px solid var(--color-border); border-radius: 0; padding: 20px; }
+}
+
+/* ---------- Tab bar (D120; phones and tablets, < 1200px; style guide §4 "Tab bar") ---------- */
+/* Room for the bar under every room (the bar + the Garden disc's rise + the safe area); scrolling into view clears it. */
+@media (max-width: 1199px) {
+  #app { padding-bottom: calc(var(--tabbar-h) + var(--tab-home-rise) + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(var(--tabbar-h) + var(--tab-home-rise) + env(safe-area-inset-bottom)); }
+  aside.places { padding-top: var(--space-2); }
+  .toast-viewport:not([data-placed]) { bottom: calc(var(--tabbar-h) + var(--tab-home-rise) + env(safe-area-inset-bottom) + var(--space-4)); }
+}
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 0 var(--space-2) env(safe-area-inset-bottom);
+  display: flex; align-items: stretch; background: var(--color-surface); border-top: var(--outline);
+}
+button.tab {
+  flex: 1 1 0; min-width: 0; min-height: 44px; margin: var(--space-2) var(--space-1); padding: var(--space-1) 0 0;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  border: 2px solid transparent; border-radius: var(--radius-lg); background: none; box-shadow: none;
+  font: 800 var(--text-xs)/var(--leading-xs) var(--font-ui); color: var(--color-text-muted);
+}
+button.tab:hover:not(:disabled, .blocked) { background: none; }
+@media (hover: hover) { button.tab:not(.home):hover:not(:disabled, .blocked) { background: var(--color-surface-sunken); } }
+button.tab:active:not(:disabled, .blocked) { transform: translateY(var(--press-depth)); box-shadow: none; }
+/* Current (a side tab): a primary-soft sticker, never colour alone. */
+button.tab[aria-current='page']:not(.home), button.tab[aria-current='page']:not(.home):hover:not(:disabled, .blocked):not(:focus-visible) {
+  background: var(--color-primary-soft); border-color: var(--color-outline); color: var(--color-text); box-shadow: var(--lift-sm);
+}
+button.tab:focus-visible { box-shadow: var(--focus-ring); }
+.tab-icon {
+  width: var(--tab-icon); height: var(--tab-icon); border-radius: 50%; border: var(--border-hair);
+  display: grid; place-items: center; font-size: var(--tab-icon-glyph); line-height: 1;
+  transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out;
+}
+/* Not open yet (the rail's "later"): a dashed, grey disc; it still opens, to its lock line. */
+.tab.later .tab-icon { border-style: dashed; filter: grayscale(.8); background: transparent; }
+.tab-badge {
+  position: absolute; top: calc(var(--space-5) * -1); right: max(0px, calc(50% - 32px)); height: var(--tab-badge-h); padding: 0 var(--space-3);
+  display: inline-flex; align-items: center; white-space: nowrap;
+  border: var(--border-hair); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-text);
+  font: 800 var(--text-xs)/1 var(--font-ui); font-variant-numeric: var(--font-num);
+}
+/* A place that just opened on screen glows once, as on the rail (D65). */
+.tab.opening { animation: open-glow var(--dur-pulse) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .tab.opening { animation-timing-function: step-end; } }
+/* The raised Garden button (home): its disc rises above the bar; the whole slot is the target. */
+button.tab.home {
+  flex: 0 0 var(--tab-home-slot); margin-top: calc(var(--tab-home-rise) * -1); justify-content: flex-end; padding-bottom: 0;
+}
+.tab.home .tab-icon {
+  width: var(--tab-home); height: var(--tab-home); font-size: var(--tab-home-glyph);
+  border: var(--outline); box-shadow: var(--lift); background: var(--color-accent-soft);
+}
+/* Current = pressed in: the disc drops by the press depth and loses its lift (shape, not only colour). */
+.tab.home[aria-current='page'] { color: var(--color-text); }
+.tab.home[aria-current='page'] .tab-icon { background: var(--color-primary-soft); box-shadow: none; transform: translateY(var(--press-depth)); }
+.tab.home .tab-badge { top: calc(var(--tab-home-rise) * -1 + var(--space-1)); left: calc(50% + 14px); right: auto; }
+/* Its focus ring is round, on the disc. */
+button.tab.home:focus-visible { box-shadow: none; }
+button.tab.home:focus-visible .tab-icon { box-shadow: var(--focus-ring); }
+@media (prefers-reduced-motion: reduce) { .tab-icon { transition: none; } }
+/* Tablet (760–1199): the same bar, each slot at most --tab-max-w, the five centred. So too a bar with fewer than five
+   (the Meadow start hides the Hive and the Almanac), at any width. */
+@media (min-width: 760px) {
+  .tabbar { justify-content: center; }
+  button.tab, button.tab.home { flex: 0 1 var(--tab-max-w); }
+}
+.tabbar.few { justify-content: center; }
+.tabbar.few button.tab { flex: 0 1 var(--tab-max-w); }
+
+/* ---------- The Seeds place (desktop B, D47): the dock is the Seeds panel's body ---------- */
+@media (min-width: 1200px) {
+  /* The dock in the Seeds panel drops its sticker frame: the panel is the paper. */
+  .place-panel .dock { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; gap: var(--space-5); }
+  .place-panel .kind { flex: 1 1 auto; padding: 0 var(--space-3); font-size: var(--text-sm); white-space: nowrap; }
+  .place-panel .kinds { display: flex; width: 100%; } /* keeps flex-wrap: wrap (a 5th kind wraps) */
+  /* Seed card: name + Return on row 1, the ledger under them, full width. */
+  .place-panel .seed-info-row {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-4);
+    margin-top: var(--space-2); padding: var(--space-5) 0; border-top: 1.5px dashed var(--color-border);
+    position: sticky; bottom: 0; z-index: 2; background: var(--color-bg); /* pinned when the tray is long */
+  }
+  .place-panel .recipe { display: contents; }
+  .place-panel .recipe-who { grid-column: 1; grid-row: 1; }
+  .place-panel .seed-info-row > button { grid-column: 2; grid-row: 1; }
+  .place-panel .ledger { grid-column: 1 / -1; grid-row: 2; }
+  /* Seeds rail status: the pick on line 1; `Need a 🪴 pot` alone on line 2 (#97); each one line with `…` (D144). */
+  .place-status :is(.pick-plant, .pick-detail) { display: block; overflow: hidden; text-overflow: ellipsis; }
+  /* #199 (phase-4 spec §4): a one-line, clipped line that holds an emoji needs the icon leading, or the glyph is cut. */
+  .place-status :is(.pick-plant, .pick-detail) { line-height: var(--leading-icon); }
+  .place-status :is(.pick-plant, .pick-detail) .ic { vertical-align: -0.1em; }
+}
+
+/* ---------- Rows in the place panels ---------- */
+.row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4) 0; border-bottom: 1.5px dashed var(--color-border); }
+.row:last-child { border-bottom: none; }
+.row > span:first-child { min-width: 110px; font-weight: 800; }
+.row > .muted { flex: 1; }
+.row > .stack { display: flex; flex-direction: column; flex: 1; }
+.stack .muted { font-weight: 700; line-height: var(--leading-icon); }
+/* 📦 Boxes before its gate (D171): the book goal line's lock, its chapter marks on a 24px line (phase-4 spec §2, place 16). */
+.stack .boxes-lock { line-height: var(--leading-icon); }
+.row.done { opacity: 0.55; }
+.row button:not(.req-link) { min-height: var(--control-h); }
+/* A lock line (#62): 🔒 and one sentence, what opens this place; never changes while it's locked. */
+.unlock-hint { margin: var(--space-4) 0; font-size: var(--text-md); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text); }
+/* A place's about line (D139): one muted sentence, what the place is for; it may hold an emoji, and wraps (prose). */
+.place-about { margin: 0 0 var(--space-5); line-height: var(--leading-icon); }
+/* Under a lock line (D140) the pair reads as one block: condition first, then what it's for. */
+.unlock-hint + .place-about { margin-top: calc(-1 * var(--space-2)); }
+/* In a details popover (the fenced land) the body's own gap spaces it. */
+.details-body .place-about { margin: 0; }
+@keyframes glow { 0%, 60% { background: var(--color-accent-soft); box-shadow: 0 0 0 3px var(--color-accent); } 100% { background: transparent; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { @keyframes glow { 0%, 99% { box-shadow: 0 0 0 3px var(--color-accent); } 100% { box-shadow: none; } } }
+/* A requirement ("🌿 Herbs 1") is a link to the Almanac (R2 #16): inline in its sentence. */
+button.req-link {
+  display: inline; padding: 0; border: none; border-radius: var(--radius-sm); background: none; box-shadow: none;
+  color: var(--color-primary-pressed); font: inherit; font-weight: 800; text-decoration: none;
+}
+/* The underline goes under the words only, never under an icon or the space after it (D144 item 5): the gap is a margin. */
+.link-words .link-text { text-decoration: underline; text-underline-offset: 3px; }
+.link-words > * + * { margin-left: var(--space-2); }
+/* The hover colour hugs the words, not the 44px hit area (#104). */
+@media (hover: hover) { button.req-link:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); background-clip: content-box; } }
+button.req-link:active:not(:disabled, .blocked) { transform: none; }
+/* A link in plain text (#51, D40): the same look; its hit area is 44px tall without pushing lines apart. */
+button.go-link { padding-block: 11px; margin-block: -11px; }
+/* Where a link (or a requirement) took you glows once (#51): a place's title, a seed packet, a kind tab. */
+[data-glow] { animation: glow var(--dur-pulse) ease-out; }
+.place-panel h2[data-glow] { border-radius: var(--radius-md); }
+/* A busy builder chip points at a plot or pot (#134): a ring around the tile; its fill stays (artist spot check). */
+.plot[data-glow], .pot[data-glow] { animation: glow-ring var(--dur-pulse) ease-out; }
+@keyframes glow-ring {
+  0%, 60% { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  100% { outline: 3px solid transparent; outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes glow-ring { 0%, 99% { outline: 3px solid var(--color-accent); outline-offset: 2px; } 100% { outline: none; } }
+}

@@ -1,0 +1,155 @@
+/* ---------- The dock: seed tray + seed info, a surface sticker under the bed ---------- */
+.dock {
+  display: flex; flex-direction: column; gap: 10px; padding: var(--space-5) 14px;
+  background: var(--color-surface); border: var(--outline); border-radius: var(--radius-dock); box-shadow: var(--lift);
+}
+/* Kind chips and seed packets wrap: no sideways scrolling anywhere (layout pass L3). The kind tabs
+   sit on their own line above the seeds, so they stay put however many seeds there are (KC #36). */
+.seed-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.seeds { display: flex; flex-wrap: wrap; gap: var(--gap-tray-row) var(--gap-tray); align-items: flex-end; padding-top: var(--space-3); min-width: 0; }
+.seed-info { line-height: 1.5; margin: 0; font-size: var(--text-md); color: var(--color-text-muted); font-weight: 700; }
+/* Seed card (seed-card clarity B, KC 2026-12-10): "Plant" / "Get" / "Helps" rows of chips.
+   Costs read "−1 🪙", gains "🪙 4". Not buttons, so no ink outline. */
+.seed-info-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; }
+.recipe { margin: 0; display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; font-weight: 800; }
+.recipe-who { display: flex; align-items: center; gap: var(--space-3); margin-right: var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); }
+.recipe-who > span { font-size: var(--icon-ui-glyph); line-height: 1; }
+.ledger { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-4); align-items: center; }
+.ledger-lab { font-family: var(--font-display); font-weight: 800; font-size: var(--text-md); line-height: 1; }
+.ledger-row, .ledger-item { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.ledger-word { font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); white-space: nowrap; }
+.ledger-helps { font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
+/* A note across the card (#148 Regrow, #137 keep). */
+.ledger-note { grid-column: 1 / -1; margin-top: 2px; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
+/* A need line (D36): one per thing the seed is short of, under the rows. Not a button (no outline). */
+.ledger-need {
+  grid-column: 1 / -1; display: flex; align-items: center; min-height: 34px; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md); background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning);
+  color: var(--color-warning); font-size: var(--text-sm); font-weight: 800; font-variant-numeric: var(--font-num);
+}
+.ledger-need:has(.go-link) { min-height: 44px; }
+.st {
+  display: inline-flex; align-items: center; gap: var(--space-3); height: 38px; padding: 0 var(--space-5); white-space: nowrap;
+  border-radius: var(--radius-md); background: var(--color-surface-sunken); border: 1.5px solid var(--color-border-strong);
+  font-size: var(--text-md); font-variant-numeric: var(--font-num);
+}
+.st-icon { font-size: var(--icon-inline-min); line-height: 1; }
+.st.get { background: var(--color-accent-soft); border-color: var(--color-accent-text); }
+.st.own { background: var(--color-primary-soft); border-color: var(--color-primary); }
+.st.short { background: var(--color-warning-soft); border: 1.5px dashed var(--color-warning); color: var(--color-warning); }
+@media (max-width: 759px) {
+  .recipe-who { display: none; }
+  .st { height: 34px; padding: 0 var(--space-4); gap: var(--space-2); font-size: var(--text-sm); }
+}
+/* Seed packet (R2 size): accent-soft with a wood edge; selected = primary-soft + ink outline, standing up (#40). */
+.packet {
+  position: relative; flex: none; width: var(--packet-w); height: var(--packet-h); padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  border-radius: 10px 10px 16px 16px; background: var(--color-accent-soft); border: 2px solid var(--color-wood); box-shadow: none;
+  font-size: var(--text-sm); font-weight: 800;
+}
+.packet:hover:not(:disabled, .blocked) { background: var(--color-accent-soft); box-shadow: 0 1px 0 var(--color-wood); }
+.packet.selected, .packet.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); border: var(--outline); }
+/* A mother's line seeds (step 6; layout pass mockup): rose like everything friend, her face, "3 left". */
+.packet.line, .packet.line:hover:not(:disabled, .blocked) { background: var(--color-friend-soft); border-color: var(--color-friend); }
+.packet.line.selected, .packet.line.selected:hover:not(:disabled, .blocked) { border: var(--outline); }
+/* ---------- 6. The seedling's packet in the tray ---------- */
+.packet.seedling, .packet.seedling:hover:not(:disabled, .blocked) { background: var(--color-surface); border-color: var(--color-friend); }
+.packet.seedling.selected, .packet.seedling.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); border: var(--outline); }
+/* A small soil mound under the sprite, so its colour reads the way it will on the bed. */
+.packet.seedling .packet-icon { position: relative; }
+.packet.seedling .packet-icon::after {
+  content: ''; position: absolute; z-index: -1; left: 4px; right: 4px; bottom: 0; height: 9px; border-radius: 50%;
+  background: var(--color-soil); border: var(--border-hair);
+}
+.packet.seedling .packet-icon .plant-art { position: relative; }
+/* The price slot holds the two parents' faces, overlapping. */
+.packet-parents { display: flex; align-items: center; height: var(--packet-parent); }
+.packet-parents .plot-icon {
+  width: var(--packet-parent); height: var(--packet-parent); font-size: calc(var(--packet-parent) - 4px); line-height: 1;
+  display: grid; place-items: center; border-radius: 50%; background: var(--color-friend-soft); border: var(--border-hair);
+}
+.packet-parents .plot-icon + .plot-icon { margin-left: -5px; }
+.packet.seedling { animation: gift-in var(--dur-slow) var(--ease-bounce) both; }
+@media (prefers-reduced-motion: reduce) { .packet.seedling { animation: none; } }
+/* The gardener's gift seed arrives in your hand (tutorial): it pops in. */
+.packet.gift { animation: gift-in var(--dur-slow) var(--ease-bounce) both; }
+@keyframes gift-in { from { transform: scale(.6); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .packet.gift { animation: none; } }
+/* Short (R2 "saving for", D36): unlocked but you can't plant it from the tray (coins, or a well too small).
+   Dashed; only a coin-short packet's price is warning (D121: no coin bar, a bar means time). It still selects:
+   selected + short = primary-soft, a dashed ink edge, standing up like any selected packet. */
+.packet.short, .packet.short:hover:not(:disabled, .blocked) { background: var(--color-surface); border: 2px dashed var(--color-border-strong); box-shadow: none; }
+.packet.short-coins .price { color: var(--color-warning); }
+.packet.short.selected, .packet.short.selected:hover:not(:disabled, .blocked) {
+  background: var(--color-primary-soft); border: var(--outline); border-style: dashed;
+}
+/* Selected (normal, short or line; #40): no halo, the packet stands up out of the row on the full lift.
+   The raise is instant (translate isn't transitioned); a press drops it back like any sticker. */
+.packet.selected, .packet.selected:hover:not(:disabled, .blocked) { box-shadow: var(--lift); translate: 0 calc(-1 * var(--press-depth)); }
+.packet.selected:active:not(:disabled, .blocked) { box-shadow: none; translate: none; }
+.packet-icon { width: var(--icon-packet); height: var(--icon-packet); font-size: var(--icon-packet-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
+.price { font-size: var(--text-sm); color: var(--color-accent-text); font-weight: 800; font-variant-numeric: var(--font-num); }
+.packet .price { color: var(--color-text); }
+/* The keep mark (#137, #60 Q2): a small drawn rose heart with an ink edge, no disc. On a packet it sits in the
+   sprite's empty top-left corner, inside the edge; inline it sits before the seed card's keep note (D103).
+   The sizes are keep-mark-packet / -inline, not .packet, so the packet's own rules never reach the mark. */
+.keep-mark { display: inline-block; flex: none; line-height: 0; }
+.keep-mark svg { display: block; width: 100%; height: 100%; }
+.keep-mark svg path { fill: var(--color-friend); stroke: var(--color-outline); stroke-width: 1.8; stroke-linejoin: round; }
+.keep-mark-packet {
+  position: absolute; z-index: 1; top: 4px; left: 4px; width: var(--keep-heart-small); height: calc(var(--keep-heart-small) * .92);
+}
+.keep-mark-inline { width: 18px; height: 17px; vertical-align: -3px; margin-right: 6px; }
+/* On a rose button or the dark toast the heart sits on a cream disc (D151 item 1a), the --mark-inline disc; on a ready
+   tile it's the corner disc, top-left where a kept plant's 💧 petal goes (D151 item 1b). */
+.keep-mark-disc, .keep-mark-corner {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--color-surface); border: var(--border-hair);
+}
+.keep-mark-disc { width: var(--mark-inline); height: var(--mark-inline); }
+.keep-mark-disc svg { width: 18px; height: 17px; }
+.keep-mark-corner { position: absolute; top: var(--space-4); left: var(--space-4); width: var(--mark-corner); height: var(--mark-corner); }
+.keep-mark-corner svg { width: var(--keep-heart-small); height: calc(var(--keep-heart-small) * .92); }
+.toast .keep-mark-disc { margin-right: var(--space-3); vertical-align: middle; }
+
+/* ---------- The nudge (R2 #14/#15): a "not yet" tap marks what you tapped: ring + a short shake ---------- */
+/* For its moment the ring wins over every state's own edge or drop (hence !important, the only one). */
+[data-nudged] { box-shadow: var(--nudge-ring) !important; z-index: 3; animation: nudge-shake var(--dur-nudge) ease-out; }
+.packet[data-nudged] { background: var(--color-warning-soft); }
+@keyframes nudge-shake { 0%, 100% { translate: 0; } 20%, 60% { translate: -3px; } 40%, 80% { translate: 3px; } }
+@media (prefers-reduced-motion: reduce) { [data-nudged] { animation: none; } }
+/* A blocked button that says why on itself (audit item 1 B): no callout, so its subline flashes once in warning, as the
+   missing currency's number does. */
+button.blocked[data-nudged='flash'] small { animation: res-pulse-num var(--dur-pulse) step-end; }
+
+/* ---------- Seed kind sub-tabs ---------- */
+.kinds { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface-sunken); border: var(--border-control); }
+.kind { min-height: 44px; border: 2px solid transparent; border-radius: var(--radius-pill); background: transparent; box-shadow: none; padding: 0 14px; font-size: var(--text-md); font-weight: 800; }
+.kind:hover:not(:disabled, .blocked) { background: var(--color-surface); }
+.kind:active:not(:disabled, .blocked) { transform: none; }
+.kind.selected, .kind.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); border: var(--outline); }
+/* A kind that appears while the tray is on screen (the tutorial's Flowers) fades in once; reduced motion: instant. */
+.kind.fresh { animation: fade-in var(--dur-base) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .kind.fresh { animation: none; } }
+.place-panel > .kinds { margin-bottom: var(--space-4); }
+/* One kind so far (#56): its name as plain words, the tabs row's height (44 + 2×2 padding + 2×2 border), so
+   nothing below moves when the tabs arrive. Not a button: no outline, no background. */
+.kind-label { margin: 0; min-height: 52px; display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: var(--color-text); }
+/* Phone (#56): kind tabs never wrap (D144 item 4, audit W5). With 4+ kinds the row scrolls sideways, its end faded. */
+/* With 4+ kinds the row never wraps, at every width (D144 item 4; the desktop Seeds panel is as narrow as a phone):
+   it scrolls sideways if it must. Desktop: 4px tab padding, so four kinds fit and nothing scrolls. */
+.kinds.many { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.kinds.many .kind { flex: none; white-space: nowrap; }
+@media (min-width: 1200px) { .place-panel .kinds.many .kind { flex: 1 1 auto; padding: 0 var(--space-2); } }
+@media (max-width: 759px) {
+  .kind { padding: 0 10px; white-space: nowrap; }
+  .kinds { border-radius: var(--radius-lg); }
+  /* Phones, where four kinds don't fit: the row's end fades, so the cut-off tab reads as "more this way". */
+  .kinds.many { mask-image: linear-gradient(to right, black calc(100% - var(--space-7)), transparent); }
+}
+/* Under 390px: icon + name at --text-sm, tighter, sharing the row (audit W5). */
+@media (max-width: 389px) {
+  .kinds { display: flex; }
+  .kind { flex: 1 0 auto; padding: 0 var(--space-3); font-size: var(--text-sm); }
+}

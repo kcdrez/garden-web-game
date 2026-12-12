@@ -1,5 +1,16 @@
 import './theme.css';
-import './style.css';
+import './styles/base.css';
+import './styles/topbar.css';
+import './styles/layout.css';
+import './styles/garden.css';
+import './styles/dock.css';
+import './styles/details.css';
+import './styles/meadow.css';
+import './styles/places.css';
+import './styles/almanac.css';
+import './styles/overlays.css';
+import './styles/seeding.css';
+import './styles/cradle.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';

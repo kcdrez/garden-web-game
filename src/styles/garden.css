@@ -1,0 +1,282 @@
+/* ---------- The garden: the wooden bed (wood + wood-dark inset + ink outline + lift) ---------- */
+section.garden { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-6); width: 100%; padding: 0; background: none; border: none; border-radius: 0; }
+/* Desktop: the bed has fixed columns and sets the garden's width (the dock is in the Seeds panel, D47). */
+@media (min-width: 1200px) {
+  section.garden { width: min-content; }
+}
+.bed {
+  padding: var(--pad-bed); background: var(--color-wood); border: var(--outline); border-radius: 20px 22px 20px 24px;
+  box-shadow: var(--lift), inset 0 0 0 4px var(--color-wood-dark);
+}
+/* Always 4 wide so neighbors never change (herbs, D-plants 4b); the tile is the only thing that shrinks. */
+.plots {
+  --gap: var(--gap-plot); position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, var(--plot))); grid-auto-rows: var(--plot-h); gap: var(--gap);
+}
+@media (min-width: 1200px) { .plots { grid-template-columns: repeat(4, var(--plot)); } }
+
+/* ---------- Plot tiles: a fixed box, one status line; they never grow (layout pass L3) ---------- */
+.plot {
+  position: relative; min-width: 0; overflow: visible; padding: 10px var(--space-4);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 22px 32px; justify-items: center; align-items: center;
+  border-radius: var(--radius-lg); border: var(--border-plot); box-shadow: var(--shadow-plot);
+  background: var(--color-soil); color: var(--color-text-on-soil);
+  font-size: var(--text-tile); line-height: var(--leading-sm); font-weight: 800;
+}
+.plot-icon { width: var(--icon-plot); height: var(--icon-plot); font-size: var(--icon-plot-glyph); line-height: 1; display: flex; align-items: center; justify-content: center; }
+.plot-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 22px; font-weight: 800; }
+.plot-line { width: 100%; height: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); }
+.plot-line .bar { flex: none; }
+.plot-time { font-size: var(--text-sm); line-height: 1; font-variant-numeric: var(--font-num); }
+.helper { position: absolute; bottom: var(--space-2); right: var(--space-3); font-size: var(--text-md); display: flex; gap: var(--space-1); }
+/* A tile's pill holds a number and nothing else (D144): a cost on surface (`−25 🪙`), a gain in accent-soft (`+4 🪙`). */
+.tag {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-1) 10px;
+  border-radius: var(--radius-pill); border: var(--border-hair); background: var(--color-surface); color: var(--color-text);
+  font-size: var(--text-sm); line-height: var(--leading-tag); font-weight: 800;
+}
+.tag.gain { background: var(--color-accent-soft); }
+/* The selected plant, faded, where you'd plant it (R2 #8, from S2); with no `Plant` pill it says "plant here" alone (D144). */
+.plot-icon.ghost { opacity: var(--ghost-opacity); filter: saturate(.6); }
+/* Empty and ready plots share one anatomy (#57/#59): the plant, then its tag in the same slot. */
+.plot.empty, .plot.ready, .plot.waiting { grid-template-rows: 1fr auto; }
+.plot.empty { background: repeating-linear-gradient(180deg, var(--color-soil-empty) 0 14px, var(--color-soil) 14px 18px); border-style: dashed; }
+.plot.ready { border: var(--border-ready); box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+/* A pot there would help it (D151 item 6, instead of the yellow outline): a leaf-green inner edge, a soft leaf wash and the
+   herb's icon small in the corner (--preview-icon, set on .plots), so colour is never the only sign. */
+.plot.previewed::after {
+  content: var(--preview-icon, ''); position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: flex-end; padding: var(--space-2) var(--space-3);
+  font-size: var(--text-md); line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--color-primary-soft); background: color-mix(in srgb, var(--color-primary-soft) var(--preview-wash), transparent);
+}
+.plot.boosted .bar-fill { background: var(--color-primary-soft); }
+/* Selected (details open): ink + paper + ink halo. */
+/* .plot.locked.selected: land you don't own drops its shadow (below), but never the halo when its details are open. */
+.plot.selected, .plot.locked.selected, .meadow.selected {
+  box-shadow: 0 0 0 2px var(--color-outline), 0 0 0 6px var(--color-surface), 0 0 0 9px var(--color-outline), var(--shadow-plot); z-index: 2;
+}
+/* Plot tiles that are buttons: they keep their own fill under the pointer (no generic button hover)
+   and squash a little when pressed. Hover itself is pointer-only, below (#48). */
+button.plot:hover:not(:disabled, .blocked) { background-color: var(--color-soil); }
+button.plot:active:not(:disabled, .blocked) { transform: scale(.97); box-shadow: var(--shadow-plot); }
+/* The plot being cleared, focused by the builder chip (#44): the same ring as a button. */
+div.plot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* Land you don't own yet (R2): grass-dark meadow, dashed wood-dark edge. A plot to clear shows a
+   🪨 and its price; research-locked land is one fenced meadow with one sign. */
+.plot.locked { grid-template-rows: 1fr auto; background: var(--color-grass-dark); border: 2px dashed var(--color-wood-dark); box-shadow: none; color: var(--color-text); }
+.plot.locked .bar { background: var(--color-surface-sunken); }
+.plot.locked .bar-fill { background: var(--color-primary); }
+.plot.locked.later > * { opacity: .55; }
+.plot-icon.rock { font-size: var(--icon-plot-glyph); } /* #61: the centre rock at full sprite size */
+button.plot.locked:hover:not(:disabled, .blocked) { background-color: var(--color-grass-dark); }
+/* A rocky plot (#164 / D110, look A; KC #61): untilled soil (no furrows, unlike an empty plot) with small 🪨 pebbles all
+   over, scaling with the tile, around the full-size centre rock. The pebbles are one background stack of a single drawn
+   emoji (no DOM nodes, nothing to tap or read); a reskin is one image. The fenced land stays green. */
+.plot.locked.clear {
+  --pebble: calc(var(--icon-plot) * .1);
+  /* One 🪨 as an image, so each pebble is a background layer. */
+  --pebble-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ctext x='10' y='16.5' font-size='17' text-anchor='middle'%3E%F0%9F%AA%A8%3C/text%3E%3C/svg%3E");
+  border: 2px dashed var(--color-soil-dark);
+  background:
+    var(--pebble-art) 16% 18% / calc(var(--pebble) * 2.4) no-repeat,
+    var(--pebble-art) 84% 14% / calc(var(--pebble) * 1.6) no-repeat,
+    var(--pebble-art) 78% 52% / calc(var(--pebble) * 2) no-repeat,
+    var(--pebble-art) 22% 58% / calc(var(--pebble) * 1.4) no-repeat,
+    var(--pebble-art) 40% 8% / calc(var(--pebble) * 1.6) no-repeat,
+    var(--pebble-art) 62% 30% / calc(var(--pebble) * 1.2) no-repeat,
+    var(--pebble-art) 90% 36% / calc(var(--pebble) * 1) no-repeat,
+    var(--color-soil-empty);
+}
+/* Its plot shadow, but never over the selected halo (this selector would outrank .plot.selected). */
+.plot.locked.clear:not(.selected) { box-shadow: var(--shadow-plot); }
+button.plot.locked.clear:hover:not(:disabled, .blocked) { background-color: var(--color-soil-empty); filter: brightness(1.05); }
+.tag.dash { border-style: dashed; }
+.tag.warn { color: var(--color-warning); }
+/* A plot the tutorial holds (D64): staked-out sand, a dotted string edge and 🪧 (no tag, D144); no shadow, no lift. */
+.plot.held { grid-template-rows: 1fr auto; background: var(--color-path); border: 2px dotted var(--color-wood-dark); box-shadow: none; color: var(--color-text); }
+button.plot.held:hover:not(:disabled, .blocked) { background-color: var(--color-path); }
+button.plot.held:active:not(:disabled, .blocked) { box-shadow: none; }
+/* The sign at full glyph size, like the fenced land's 🔒 (D144 item 2: a lock is a sign on the land). */
+.plot-icon.held-sign { font-size: var(--icon-plot-glyph); }
+
+/* The bee resting on the first bloom (D65): in the sprite slot (it rides the ready bob), upper right, clear of the pills. */
+.plot.ready .plot-icon { position: relative; }
+.bee {
+  position: absolute; right: -26%; top: 12%; width: var(--icon-bee); height: var(--icon-bee);
+  display: flex; align-items: center; justify-content: center; font-size: calc(var(--icon-bee) * .9); line-height: 1; transform: rotate(-14deg);
+}
+/* A bloom just left: the emptied tile keeps its bee for the flight off, on the ghost's spot (D174 follow-up 3). */
+.plot.empty > .plot-icon { grid-area: 1 / 1; }
+.plot-icon.bee-perch { position: relative; }
+.bee.arriving { animation: bee-in var(--dur-bee) var(--ease-out) both; }
+.bee.leaving { animation: bee-out 400ms var(--ease-out) forwards; }
+@keyframes bee-in {
+  0% { opacity: 0; transform: translate(48px, -40px) rotate(6deg); }
+  21% { opacity: 1; }
+  40% { transform: translate(20px, -30px) rotate(-6deg); }
+  70% { transform: translate(6px, -8px) rotate(4deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(-14deg); }
+}
+@keyframes bee-out { to { opacity: 0; transform: translateY(-8px) rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bee.arriving { animation: fade-in var(--dur-base) ease-out both; }
+  .bee.leaving { display: none; }
+}
+.meadow {
+  position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);
+  border: 2px dashed var(--color-wood-dark); border-radius: var(--radius-lg); box-shadow: none; color: var(--color-text);
+  background: repeating-linear-gradient(90deg, transparent 0 22px, rgb(110 69 35 / .28) 22px 26px), var(--color-grass-dark);
+}
+.meadow:hover:not(:disabled, .blocked) { background-color: var(--color-grass-dark); }
+.meadow:active:not(:disabled, .blocked) { transform: none; }
+
+/* Hover adds, never weakens (#48), and only where there's a pointer (a phone keeps :hover on the last
+   tap). Owned plots get an ink ring (ready ones have it already) and lift 2px; selected wins. Land you
+   don't own darkens its dashed edge to ink. */
+@media (hover: hover) {
+  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled, .blocked):not(:focus-visible) { box-shadow: 0 0 0 2px var(--color-outline), var(--shadow-plot); }
+  button.plot.locked:hover:not(:disabled, .blocked), button.plot.held:hover:not(:disabled, .blocked), .meadow:hover:not(:disabled, .blocked) { border-color: var(--color-outline); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button.plot:not(.selected):not(.locked):not(.held):hover:not(:disabled, .blocked) { translate: 0 calc(-1 * var(--space-1)); }
+  button.plot:not(.selected):not(.locked):not(.held):hover:active:not(:disabled, .blocked) { translate: none; }
+}
+/* The fenced land's sign (D144): the 🔒 at full glyph size, no pill; a tap says what opens it. */
+.meadow-icon { font-size: var(--icon-plot-glyph); line-height: 1; }
+/* Its details (D41, #66): the lock line, the study time while it's studied, and a plain note. */
+.details-body .unlock-hint { margin: 0; }
+.land-study { display: flex; flex-direction: column; gap: var(--space-2); }
+.land-note { margin: 0; }
+
+/* ---------- Corner marks on a tile (layout pass L3) ---------- */
+/* Above a neighbour's selected ring (z 2) so nothing covers a pip (D92); popovers (z 40) stay above it. */
+.corner-pill {
+  position: absolute; top: -13px; right: var(--space-4); z-index: 3; padding: 0 var(--space-4); white-space: nowrap;
+  font-size: var(--text-xs); line-height: 22px; font-weight: 800; border-radius: var(--radius-pill);
+  border: var(--border-hair); background: var(--color-accent); color: var(--color-text);
+}
+.corner-pill.graduate { left: var(--space-4); right: auto; background: var(--color-friend); color: var(--color-text-on-primary); }
+/* Discs inside the tile's top corners (#138 A): the 💧 petal top-left, the ripening 🎁 top-right. */
+.petal-mark, .gift-mark {
+  position: absolute; top: var(--space-4); width: var(--mark-corner); height: var(--mark-corner); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: var(--mark-corner-glyph); line-height: 1;
+}
+.petal-mark { left: var(--space-4); border: 1.5px dashed var(--color-text-on-soil); filter: var(--icon-waiting-filter); }
+.petal-mark.filled { background: var(--color-water-soft); border: var(--border-hair); filter: none; }
+/* The ring fills rose with --p (0 to 1, set from the gift's progress); an ink hairline outside it. */
+.gift-mark {
+  right: var(--space-4); border: var(--mark-corner-ring) solid transparent;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    conic-gradient(var(--color-friend) calc(var(--p) * 1turn), var(--color-border) 0) border-box;
+}
+/* #176: the glyph is grey while it ripens; the filter sits on the glyph so the rose ring keeps its colour. */
+.gift-glyph { filter: var(--icon-waiting-filter); }
+.gift-mark::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; border: var(--border-hair); }
+
+/* ---------- Friends on the bed: the rose name pill (a plain rounded pill, KC #30) replaces the plain name ---------- */
+.ribbon {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 10px;
+  font-size: var(--text-sm); line-height: 21px; font-weight: 800; color: var(--color-text);
+  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); border-radius: var(--radius-pill);
+}
+/* A kept plant's tile is sprite + name pill, like every other tile; its gift sits in a corner (#138 A). */
+.plot.friend { grid-template-rows: 1fr auto; }
+button.plot.friend { color: var(--color-text-on-soil); }
+/* A Friend draws a little smaller; Grown is full size (the plot sprite slot). */
+.plot.friend.stage-friend .plot-icon { font-size: calc(var(--icon-plot-glyph) * .85); }
+
+/* ---------- Gift chip: ripening (dashed + rose line) · ripe (sunflower) · paused (hatched) ---------- */
+.gift-chip {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%;
+  height: var(--icon-ui); padding: 0 10px; border-radius: var(--radius-pill); white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
+  background: var(--color-surface); color: var(--color-text); border: 1.5px dashed var(--color-outline);
+}
+.gift-chip-text { overflow: hidden; text-overflow: ellipsis; }
+.gift-chip.ripe { background: var(--color-accent); border-style: solid; }
+.gift-chip.paused {
+  color: var(--color-text-muted);
+  background: repeating-linear-gradient(135deg, var(--color-surface) 0 5px, var(--color-surface-sunken) 5px 10px);
+}
+
+/* Phone tiles (R2 phone values): 100px rows, smaller marks. */
+@media (max-width: 759px) {
+  .plot { grid-template-rows: 1fr 18px 24px; padding: var(--space-3) var(--space-1) 5px; border-radius: var(--radius-sticker); }
+  .plot-label { line-height: 18px; }
+  .plot-line { height: 24px; }
+  /* Growing tiles (F1): the time ends inside the tile, clear of the Ready pill on the tile below. */
+  .plot.growing { grid-template-rows: minmax(0, 1fr) 18px 20px; padding: var(--space-2) var(--space-1) 5px; }
+  .plot.growing .plot-line { height: 20px; gap: 3px; }
+  .plot-time { font-size: var(--text-xs); }
+  .bar { height: 6px; }
+  .ribbon { font-size: var(--text-xs); line-height: 18px; padding: 0 5px; }
+  .corner-pill { top: -9px; right: var(--space-2); padding: 0 var(--space-3); line-height: 19px; }
+  .corner-pill.graduate { left: var(--space-2); }
+  .petal-mark, .gift-mark { top: var(--space-1); }
+  .petal-mark { left: var(--space-1); }
+  .gift-mark { right: var(--space-1); }
+  .plot .tag { font-size: var(--text-xs); padding: 1px var(--tag-pad-tight); }
+  /* The rocky plot's cost (D144): `−1800 🪙` fits the narrow tile without clipping. */
+  .plot.locked .tag { max-width: none; }
+  /* Chives beside an empty plot (D144 item 2, artist call): the 🌾 mark sits above the `−4 💧` pill's end, not on it. */
+  .plot.empty .helper { bottom: calc(var(--space-2) + 24px); }
+}
+
+/* ---------- Herb pots on plot corners (38px, style guide §4) ---------- */
+.pot, .pot-spot {
+  position: absolute; z-index: 2; width: 38px; height: 38px; padding: 0; transform: translate(-50%, -50%);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--icon-ui-glyph); line-height: 1;
+}
+.pot { background: var(--color-pot); border: var(--outline); box-shadow: var(--lift-sm); }
+.pot:hover:not(:disabled, .blocked) { background: var(--color-pot); }
+.pot:active:not(:disabled, .blocked), .pot-spot:active:not(:disabled, .blocked) { transform: translate(-50%, calc(-50% + var(--space-1))); }
+.pot.full, .pot.full:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); box-shadow: var(--lift-sm), 0 0 0 3px var(--color-primary); }
+/* A growing pot wears the gift mark's ring in leaf green (D151 item 6b): it fills with --p, then becomes the full pot's ring. */
+.pot.growing, .pot.growing:hover:not(:disabled, .blocked) {
+  border: var(--mark-corner-ring) solid transparent;
+  background: linear-gradient(var(--color-pot), var(--color-pot)) padding-box,
+    conic-gradient(var(--color-primary) calc(var(--p) * 1turn), var(--color-border) 0) border-box;
+}
+.pot.growing::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; border: var(--border-hair); pointer-events: none; }
+.pot.selected, .pot-spot.selected { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+/* A pot being made (D52): sunken, dashed ink, 🛠️; not a button, no lift. */
+.pot.making, .pot.making:hover { background: var(--color-surface-sunken); border: 2px dashed var(--color-outline); box-shadow: none; }
+div.pot.making:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* The 🪴 placing mode's bar above the bed (D151 item 6): a primary-soft strip with a primary edge, the words and Done. */
+.pot-mode-bar {
+  display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  background: var(--color-primary-soft); border: 1.5px solid var(--color-primary); border-radius: var(--radius-md);
+  font-size: var(--text-md); font-weight: 800; white-space: nowrap;
+}
+.pot-mode-bar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pot-mode-bar button { min-height: 44px; padding: 0 var(--space-6); }
+/* While placing, the waiting chip steps aside: its one action is entering the mode (artist spot-check, 2026-12-10). On
+   desktop the bar takes the chip's slot under the bed instead of pushing the bed down, so the page-never-scrolls
+   layout (D151 item 4) keeps the bed's last row on a 720px-tall window. */
+section.garden:has(> .pot-mode-bar) > .pot-wait { display: none; }
+@media (min-width: 1200px) { section.garden > .pot-mode-bar { order: 1; } }
+/* `🪴 Place a pot` on the Herbs tab (D147 item 6): a one-line secondary sticker under the packets, 🪴 inline. */
+button.place-pot { align-self: flex-start; min-height: 44px; margin-top: var(--space-4); padding: 0 var(--space-6); white-space: nowrap; }
+/* Pots waiting by the bed (D52): a surface pill under the bed, an empty pot circle and the count. */
+.pot-wait {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-4); min-height: 44px;
+  padding: 0 var(--space-6) 0 var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-md); font-weight: 800; white-space: nowrap;
+  animation: pot-wait-in var(--dur-pulse) ease-out;
+}
+.pot-wait:focus-visible { box-shadow: var(--focus-ring); }
+.pot-wait-pot { width: var(--icon-ui); height: var(--icon-ui); border-radius: 50%; background: var(--color-pot); border: var(--outline); }
+@keyframes pot-wait-in { from { box-shadow: var(--lift-sm), 0 0 0 4px var(--color-primary-soft); } to { box-shadow: var(--lift-sm), 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pot-wait { animation: none; } }
+.pot-spot { background: var(--color-surface); border: 2px dashed var(--color-primary); color: var(--color-primary); font-weight: 800; box-shadow: none; }
+/* An empty pot shows the picked herb as a ghost, as an empty plot does (#43, #101). */
+.pot .ghost { opacity: var(--ghost-opacity); filter: saturate(.6); }
+/* A pot's details (#101): Pick up pot, then Dig up (danger) last, full width and stacked. */
+.pot-actions { display: flex; flex-direction: column; gap: var(--space-4); }
+.pot-actions button { width: 100%; min-height: var(--control-h-primary); box-shadow: var(--lift); }
+@media (max-width: 759px) { .pot, .pot-spot { width: 28px; height: 28px; font-size: var(--text-md); } }
+/* The hit area is 44px whatever the drawn size (style guide §4, #190): an invisible circle centred on the pot. */
+.pot::before, .pot-spot::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; transform: translate(-50%, -50%);
+}

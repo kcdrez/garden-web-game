@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react';
 
-/** Phone layout: below the 760px breakpoint in style.css. */
+/** Phone layout: below the 760px breakpoint in src/styles/. */
 export const PHONE = '(max-width: 759px)';
 
-/** Desktop layout (R2, D47: Seeds is a place): from the 1200px breakpoint in style.css. */
+/** Desktop layout (R2, D47: Seeds is a place): from the 1200px breakpoint in src/styles/. */
 export const DESKTOP = '(min-width: 1200px)';
 
 /** The player asked for less motion (the style guide's "Reduced motion" column). */

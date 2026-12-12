@@ -11,7 +11,7 @@ cozy**. You turn the game designer's ideas into something that looks and feels t
 to.
 
 ## Start fresh
-The current look (`src/style.css`) is a proof of concept. Audit it so you know what exists, but
+The current look (`src/styles/*.css`, split by screen area) is a proof of concept. Audit it so you know what exists, but
 treat it as temporary and undecided. Nothing about it is a decision.
 
 ## What you own

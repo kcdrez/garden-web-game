@@ -1,0 +1,129 @@
+/* ---------- Toast (Radix Toast): ink pill above the bottom edge; Undo is an accent button ---------- */
+.toast-viewport {
+  position: fixed; left: 50%; bottom: var(--space-7); z-index: 50; transform: translateX(-50%);
+  margin: 0; padding: 0; list-style: none; outline: none; width: max-content; max-width: calc(100vw - 2 * var(--space-4));
+}
+.toast {
+  display: flex; align-items: center; gap: var(--space-5); min-height: 52px; padding: var(--space-1) var(--space-1) var(--space-1) 20px;
+  border-radius: var(--radius-pill); font-weight: 800; line-height: var(--leading-icon); background: var(--color-toast); color: var(--color-text-on-primary); box-shadow: var(--shadow-toast);
+}
+.toast:not(:has(.toast-undo)) { padding-right: 20px; }
+.toast.error { background: var(--color-error); }
+.toast[data-state='open'] { animation: toast-in var(--dur-base) var(--ease-out); }
+.toast[data-state='closed'] { animation: fade-out var(--dur-base) ease-in forwards; }
+.toast[data-swipe='move'] { transform: translateY(var(--radix-toast-swipe-move-y)); }
+.toast[data-swipe='end'] { animation: fade-out var(--dur-base) ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(var(--space-4)); } to { opacity: 1; transform: none; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toast[data-state='open'] { animation-name: fade-in; } }
+/* The voice toast (D50): a kept plant putting down roots says so. Surface with a rose edge, their face in a rose circle. */
+.toast.voice {
+  gap: 10px; padding: var(--space-4); border: 2px solid var(--color-friend); border-radius: var(--radius-xl);
+  background: var(--color-surface); color: var(--color-text);
+}
+.voice-toast-face {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--color-friend-soft); border: 1.5px solid var(--color-friend); font-size: var(--icon-ui); line-height: 1;
+}
+.voice-toast-text { display: flex; flex-direction: column; min-width: 0; }
+.voice-toast-line { font-size: var(--text-md); line-height: 1.3; font-weight: 800; }
+.voice-toast-plain { font-size: var(--text-sm); line-height: var(--leading-icon); font-weight: 700; color: var(--color-text-muted); }
+/* The master gardener's word (tutorial): the voice toast's box with a leaf-green edge and face ring, a ✕ in the
+   corner, no timer. It rises after the harvest pop. ≥1200px: bottom centre of the scene column, not the window. */
+.toast.guide { position: relative; align-items: flex-start; padding-right: 40px; border-color: var(--color-guide); max-width: min(440px, calc(100vw - 2 * var(--space-4))); }
+.toast.guide[data-state='open'] { animation-delay: var(--dur-pop); animation-fill-mode: backwards; }
+.toast.guide .voice-toast-face { background: var(--color-guide-soft); border-color: var(--color-guide); }
+.toast.guide .voice-toast-text { gap: var(--space-2); }
+button.guide-close {
+  position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: none; background: none; box-shadow: none;
+  font-size: var(--text-md); font-weight: 800; color: var(--color-text-muted); transition: opacity var(--dur-fast);
+}
+button.guide-close:hover:not(:disabled, .blocked) { background: none; color: var(--color-text); }
+button.guide-close:active:not(:disabled, .blocked) { transform: none; opacity: .7; }
+@media (min-width: 1200px) { .toast-viewport:has(.toast.guide):not([data-placed]) { left: calc((100vw - var(--rail-w) - var(--panel-w)) / 2); } }
+button.toast-undo { flex: none; min-height: 44px; padding: 0 var(--space-6); border: none; border-radius: var(--radius-pill); box-shadow: none;
+  background: var(--color-accent); color: var(--color-text); font-weight: 800; }
+button.toast-undo:hover:not(:disabled, .blocked) { background: var(--color-accent); filter: brightness(.95); }
+/* Phones (placement B, KC 2026-12-11): an Undo toast sits just under the plot or pot it belongs to
+   (useToastPlacement sets top/left in page coordinates, so it scrolls with the plot). */
+.toast-viewport[data-placed] { position: absolute; bottom: auto; transform: none; }
+/* #208: a toast never covers a control: taps pass through it, except on its own Undo (and the gardener's card). */
+.toast-viewport, .toast { pointer-events: none; }
+.toast.guide, .toast-undo { pointer-events: auto; }
+
+/* ---------- Dialog (Radix AlertDialog; only Reset): centred paper card over the scrim ---------- */
+.scrim { position: fixed; inset: 0; z-index: 60; background: var(--color-scrim); animation: fade-in var(--dur-base) ease-out; }
+.dialog {
+  position: fixed; left: 50%; top: 50%; z-index: 61; transform: translate(-50%, -50%); width: min(var(--pop-w), calc(100vw - 2 * var(--space-6)));
+  display: flex; flex-direction: column; gap: var(--space-5); padding: 20px;
+  background: var(--color-bg); border: var(--outline); border-radius: var(--radius-bed); box-shadow: var(--shadow-pop);
+  animation: fade-in var(--dur-base) ease-out;
+}
+.dialog-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: var(--leading-xl); font-weight: 800; }
+.dialog-text { margin: 0; }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: var(--space-4); }
+.dialog-buttons button { min-height: var(--control-h); padding: 0 var(--space-6); font-weight: 800; }
+
+/* ---------- Callout (R2): the tap answers right where you tapped ---------- */
+.callout {
+  z-index: 45; max-width: min(360px, calc(100vw - 2 * var(--space-4))); display: flex; align-items: center; gap: 10px;
+  padding: 9px var(--space-5) 9px 14px; border-radius: var(--radius-sticker); background: var(--color-toast); color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-toast); font-size: var(--text-md); line-height: 1.3; font-weight: 800;
+  animation: callout-in var(--dur-pick) var(--ease-out);
+}
+.callout-text { text-wrap: balance; line-height: var(--leading-icon); }
+.callout-text small { display: block; font-size: var(--text-sm); font-weight: 700; color: var(--color-surface-sunken); }
+.callout-arrow { fill: var(--color-toast); }
+button.callout-go { flex: none; min-height: 44px; padding: 0 var(--space-5); border: none; border-radius: var(--radius-pill); box-shadow: none;
+  background: var(--color-accent); color: var(--color-text); font-size: var(--text-sm); font-weight: 800; }
+button.callout-go:hover:not(:disabled, .blocked) { background: var(--color-accent); filter: brightness(.95); }
+.callout[data-side='bottom'] { --pop-from: translateY(calc(-1 * var(--space-2))); }
+.callout[data-side='top'] { --pop-from: translateY(var(--space-2)); }
+@keyframes callout-in { from { opacity: 0; transform: var(--pop-from, none); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .callout { animation-name: fade-in; } }
+
+/* ---------- Ready bob and reduced motion ---------- */
+.bounce { animation: bounce var(--dur-bob) ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-1 * var(--bob-height))); } }
+@media (prefers-reduced-motion: reduce) {
+  .bounce { animation: none; }
+  button { transition: none; }
+}
+
+/* ---------- Dev panel ---------- */
+.dev {
+  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 35; max-width: 380px;
+  background: var(--color-surface); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-3);
+  display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--lift-sm); font-size: var(--text-sm);
+}
+.dev.open { padding: var(--space-4); }
+/* Phones and tablets: --space-4 above the tab bar (D120). */
+@media (max-width: 1199px) { .dev { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-4)); } }
+.play-timer { /* playtest builds only (npm run play): where the dev panel sits in dev */
+  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 35; margin: 0;
+  font-size: var(--text-xs); color: var(--color-text-muted); pointer-events: none;
+}
+@media (max-width: 1199px) { .play-timer { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-2)); } }
+.dev-toggle { border: none; background: none; box-shadow: none; font-weight: 800; }
+/* The toggle sits bottom-right, where the closed widget's button is, so open/close is one spot. */
+.dev-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.dev-foot .dev-toggle { margin-left: auto; }
+.dev-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.dev-row .muted { min-width: 96px; } /* the pace rows' choices line up (phase-3 words §6) */
+.dev-row button { padding: var(--space-1) var(--space-4); }
+.dev-row button.selected, .dev-row button.selected:hover:not(:disabled, .blocked) { background: var(--color-primary-soft); font-weight: 800; }
+
+/* Focus ring last, so it wins over every sticker's own drop shadow. Not scoped to #app: overlays
+   are portalled to <body>. */
+button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+button.helper-chip.free:focus-visible { box-shadow: var(--focus-ring); }
+/* Controls whose own shadow outranks the ring above (#195): the rock and ready plots, the picked and short packets, the
+   go-to-seed button and the current tab (its desktop rail entry is above, with .place.current). */
+button.plot.locked.clear:focus-visible, button.plot.ready:focus-visible,
+.packet:is(.selected, .short):focus-visible:not(:disabled, .blocked), button.go-to-seed:focus-visible,
+button.tab[aria-current='page']:not(.home):focus-visible { box-shadow: var(--focus-ring); }
+
+/* B+ tinted plant art (PlantArt.tsx): sized like the emoji it replaces, ink outline on every part. */
+.plant-art { display: block; width: 1em; height: 1em; }
+.plant-art path, .plant-art ellipse { stroke: var(--color-outline); stroke-width: 1.5; stroke-linejoin: round; }
+.plant-art .art-body { fill: var(--plant-tint); }
