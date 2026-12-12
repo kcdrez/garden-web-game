@@ -6,8 +6,8 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-12, after KC's answers (D293-D297, main session; KC can override the order).** KC answered #120-#125. Build order, small batches, Devin:
-1. **Zones follow-ups** ([D293, D294](open-questions.md)): waiting friends count for unlocks at bloom; an unmoved bloomed friend auto-moves to the first free spot after a wait (`[PLACEHOLDER: #126]`; a full Garden keeps them waiting). S.
-2. **Gardener overlay, Option 1 the quiet gardener** ([D295](open-questions.md), [proposal](proposals/2026-12-12-gardener-overlay.md)). M, replaces the layout row. Option 3 (the gardener only points) comes back as polish.
+1. ~~**Zones follow-ups** ([D293, D294](open-questions.md))~~ **built** (c5098b2, 1086c88; the 30 s auto-move wait is `[PLACEHOLDER: #126]`).
+2. ~~**Gardener overlay, Option 1 the quiet gardener** ([D295](open-questions.md))~~ **built** (6bae050): tutorial kind only; the flavour kind and the re-offer after a dismiss are not built. Option 3 (the gardener only points) comes back as polish.
 3. **The lens is C, friends tell you in their own voice** ([D297](open-questions.md)). Small; Desire writes the lines first. A (one look, one dew price) is the fallback if C doesn't land.
 4. **Bee task 2, the treat errand** ([D296](open-questions.md)). S-M; still waits on KC's glance that the bee flies (80de51d).
 5. **KC's play** decides: zones part 2 ([D283](open-questions.md)), the Nursery-panel / gardener-fragment copy, and whether the bee mood line stays ([D291](open-questions.md)). #122 (spent can disabled-with-reason, D290) stands unless KC overrides.
