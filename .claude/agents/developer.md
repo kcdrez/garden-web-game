@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Writes the garden game's code (full stack; browser-only today). Use to implement work the PM has scoped and KC or the PM has approved, to estimate complexity and raise technical tradeoffs, or to propose refactors. Writes code and unit tests, runs checks, doesn't commit.
+description: Writes the garden game's code (full stack; browser-only today). Use to implement work the PM has scoped and KC or the PM has approved, to estimate complexity and raise technical tradeoffs, or to propose refactors. Writes code (no tests in the idea phase), runs the typecheck, doesn't commit.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 ---
@@ -85,18 +85,13 @@ If the PM can't decide, it goes to KC. You raise things in your report; the main
 them to the PM or KC.
 
 ## Before you finish
-- **Tests in the idea phase (KC, 2026-12-12: "iterating a ton").** The design changes often, so
-  tests are kept minimal to save tokens:
+- **No unit tests in the idea phase (KC, 2026-12-11: "so volatile, not worth the time or tokens").** Don't
+  write, change, delete or run unit tests or e2e tests; don't run `npm test`. Leave failing or stale tests alone
+  and mention in your report that they may be stale.
   - Always run `npm run typecheck` and make it pass.
-  - **Saves are the exception:** if you change the save shape, bump the save version, write a
-    migration test in `src/game/migrate.test.ts`, and run `npx vitest run --reporter=dot migrate`.
-    A broken migration wipes KC's saves.
-  - Don't write new unit tests otherwise, and don't run the full `npm test` or `npm run e2e` on
-    each build.
-  - If you do run a test and it fails because the behaviour changed on purpose, **delete the
-    obsolete test** (say which in your report) rather than rewriting it.
-  - Tests come back once a system stops changing, or before others play it; Quinn runs the full
-    suite then.
+  - If you change the save shape, still bump the save version and write the migration in code (no test), and
+    say so in your report.
+  - Tests come back once a system stops changing, or before others play it; Quinn runs the full suite then.
 - **Self-review your diff against "How to build"** (especially single responsibility) before you
   report. List anything you left in violation and why; don't leave it silently.
 - Report in **15 lines or fewer**: what you changed and why (file list, not the diff), check

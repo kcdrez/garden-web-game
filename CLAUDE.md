@@ -48,12 +48,12 @@ cut token use). If one agent's quality drops, change just that file's line to `m
   (`design/open-questions.md`); settles disagreements; final say after KC
 - `developer` (**Devin**): full-stack, builds approved work lean (SRP, standard naming), follows the style guide
   exactly, leaves room for known future features, raises tradeoffs/refactors/scope creep to the PM;
-  writes unit tests, runs checks (doesn't commit)
+  writes no tests in the idea phase, runs the typecheck (doesn't commit)
 - `tester` (**Quinn**; renamed from Manny, 2026-12-11): owns the Playwright end-to-end tests (`e2e/`), checks the build against mockups and the
   style guide, verifies accessibility; logs bugs with impact and frequency in `design/bugs.md` for
   the PM to triage. **On call only** (KC, 2026-12-10): before the alpha, after a big rework (e.g. #88) settles, or
   when KC suspects breakage. In the idea phase (KC, 2026-12-12) the developer runs only the typecheck
-  and the save-migration tests, and writes no other new tests (see `developer.md`)
+  and writes, changes or runs no tests at all (KC, 2026-12-11; see `developer.md`)
 - `simulator` (**Simon**): owns `tools/` (sims of the built game) and `tools/progression/` (an economy model of
   the progression design, run before it's built); answers one specific pacing/balance question per
   run across several player profiles; reports in `design/sim/`; proposes number changes, never decides
