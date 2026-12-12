@@ -5,13 +5,12 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-12, end of batch (PM, KC can override).** Everything the team could do without KC is built or proposed: bee batch 2 e37010d, zones part 1 eb1ac00, pests Nursery-only 6c9e29e, D267 copy 02fca93, dock + bubble d7619bf, can state 0e6594d, spot-check fixes 208452c and eb0e77c, bee voices 1d3fb44, rename sweep 66cd3d8, proposals for the overlay, forage and the lens ([D290-D292](open-questions.md)). **What is left is KC-gated; no build starts until KC answers:**
-1. **[#120, #121](open-questions.md): do waiting friends count for unlocks; auto-move?** (recommended: count at bloom, no auto-move). Unblocks any further zones work.
-2. **[#122](open-questions.md): spent can, disabled-with-reason or hidden?** (PM call: disabled). XS to flip.
-3. **[#123](open-questions.md): gardener overlay** (Desire/PM: Option 1, quiet gardener). Build M, replaces the layout row.
-4. **[#124](open-questions.md): bee task 2, forage** (Option A, the treat errand). Build S-M; also waits on KC's glance that the bee flies (80de51d).
-5. **[#125](open-questions.md): the lens** (Option A, one look, one price; plus first look free, read lasts). Build M, then Arthur's look.
-6. **KC's play** decides: zones part 2 ([D283](open-questions.md)), the Nursery-panel / gardener-fragment copy, and whether the bee mood line stays ([D291](open-questions.md)).
+**Updated 2026-12-12, after KC's answers (D293-D297, main session; KC can override the order).** KC answered #120-#125. Build order, small batches, Devin:
+1. **Zones follow-ups** ([D293, D294](open-questions.md)): waiting friends count for unlocks at bloom; an unmoved bloomed friend auto-moves to the first free spot after a wait (`[PLACEHOLDER: #126]`; a full Garden keeps them waiting). S.
+2. **Gardener overlay, Option 1 the quiet gardener** ([D295](open-questions.md), [proposal](proposals/2026-12-12-gardener-overlay.md)). M, replaces the layout row. Option 3 (the gardener only points) comes back as polish.
+3. **The lens is C, friends tell you in their own voice** ([D297](open-questions.md)). Small; Desire writes the lines first. A (one look, one dew price) is the fallback if C doesn't land.
+4. **Bee task 2, the treat errand** ([D296](open-questions.md)). S-M; still waits on KC's glance that the bee flies (80de51d).
+5. **KC's play** decides: zones part 2 ([D283](open-questions.md)), the Nursery-panel / gardener-fragment copy, and whether the bee mood line stays ([D291](open-questions.md)). #122 (spent can disabled-with-reason, D290) stands unless KC overrides.
 - **If KC is away again, KC-free work that remains** (small, PM call): Arthur's unchecked items from the spot-check (pan-clear at column 3, long-run pest/dew copy, phone deselect); a copy fix for "The gardener's" fragment and the "Nursery panel" wording. Tests are stale (auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says); fixed when tests come back, before the alpha (KC, 2026-12-11).
 - **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
 - **Punted:** elder "looks like child" line and repeated "Carries spots" (looks content is placeholder).
@@ -40,6 +39,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **Gardener overlay Option 3 as polish** (KC, 2026-12-12, [D295](open-questions.md)): the gardener only points and plants and bees do the talking. KC's ideal, unsure it works; changes D12. Comes back after Option 1 has been played.
 - **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)); no art or dev yet. Needs Desire's rules first.
 - **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desire is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
 - **2B the dappled patch** (KC: possible eventual, [D268](open-questions.md)): needs a placement rule; fits at 4+ friends.
