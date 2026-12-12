@@ -5,7 +5,31 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Checked 2026-12-11 (PM, at c52b851): pick up here.** Nothing built since 80de51d. Designed since 7b319ff: Desire's
+**Checked 2026-12-11 (PM, at 885d85d): pick up here.** Nothing built since 80de51d; **batch 1 is in build** (Devin, in
+`src/`, not committed; `git status` shows it). Designed since c52b851: Desire's "Tending that isn't a chore" (f2cd162)
+and Simon's [pest tending run](sim/2026-12-11-pest-tending.md) (885d85d). D264: pests land by stage, away or
+here (closes #112), Simon's numbers. **Correction:** batch 3 below ("pests only while open", "gone at the bloom") is
+replaced by D264; batches 3–4 wait on KC's #114–#116.
+
+**Order (PM calls, KC can override; 2026-12-11, replaces the order below). One developer (all batches touch the raise
+and the cradle card):**
+1. **Devin, batch 1 (in build): the stage ladder + the opening's pace** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)).
+   Finish, unit + e2e green; SRP read of the diff; main session commits and pushes. Second sprout 15 s `[PLACEHOLDER: #113]`.
+2. **Devin, batch 2: each stage's moment.** Leaves: sun or shade (their lean, kept); bud: "what they love" (a fact).
+   Small, not blocked.
+3. **Paige: rewrite batches 3–4 in the slice brief once KC answers #114–#116** (tending, marks, cascade): D264's pests
+   by stage (one stage in two, cap 3, away or here), a pest leaves at its stage's end, one helper (10–15 s early, a
+   tenth of the stage later), 10 / 22 / 36%. Say the size before it starts (marks may push it past medium).
+4. **Devin, batches 3–4: pests + slowdown + helper; thirst** 20 s into the bud. **Then KC plays the slice** (fresh
+   save, either core: `npm run meadow:dev` 4176 slow, `npm run meadow:bloom:dev` 4178 bloom; build-and-preview, so
+   restart after every change). Arthur glances at the cell states.
+5. **Held:** KC's real day on each core (D240), until the slice is played. Batch C options (D234, D235), #102, #103,
+   #106; new plant kinds' unlock routes (D217 amendment); tools paid with game currency (#111, D264).
+- **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C
+  (watchers), other pest kinds, a second helper, the cascade (#116).
+- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+
+**Checked 2026-12-11 (PM, at c52b851; history, superseded above).** Nothing built since 80de51d. Designed since 7b319ff: Desire's
 pests that slow (d46327c), Simon's first-session run (c52b851). **Correction:** items 1 and 2 of the order below are
 done; item 3's scoping is done (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)).
 

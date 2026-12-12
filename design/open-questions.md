@@ -2,7 +2,74 @@
 
 Started 2026-12-08. KC decides; Claude records the decision and date.
 
-## ▶ Pick up here (2026-12-11, PM, at c52b851)
+## ▶ Pick up here (2026-12-11, PM, at 885d85d)
+
+**Where things stand (for a fresh session):** last build on main is 80de51d. **Devin is building batch 1** of B's
+slice (the stage ladder + the opening's pace, D263) in `src/`; it is **not committed yet** (check `git status`: if
+`src/game/stages.ts` and the raise/cradle changes are there, batch 1 is in progress or awaiting review/commit). Since
+c52b851, designed only: Desire's "Tending that isn't a chore" (f2cd162, in the
+[proposal](proposals/2026-12-11-first-session-and-care.md)) answering KC's pest notes
+([his words](playtest-2026-12-10.md), "Pests and tending"), and Simon's [pest tending run](sim/2026-12-11-pest-tending.md)
+(885d85d). D264 records "pests by stage, away or here" and Simon's numbers; #112 is closed. The
+[slice brief](briefs/2026-12-11-first-session-slice.md)'s batches 3–4 are out of date until KC answers 1–3 below.
+
+**What's first next (PM calls, KC can override; the [backlog](backlog.md) Now order):**
+1. **Devin, batch 1 (in progress):** finish, unit + e2e green; read the diff for SRP; main session commits and pushes.
+2. **Devin, batch 2:** sun or shade at leaves; "what they love" at the bud. Small. Not blocked.
+3. **Paige, once KC answers 1–3 below:** rewrite batches 3–4 in the slice brief (tending per #114, marks per #115, D264's
+   by-stage pests, pests leave at their stage's end, the helper). Size likely grows from medium if T3's marks are in:
+   say so before it starts.
+4. **Devin, batches 3–4:** pests + the slowdown + the helper; thirst. **Then KC plays** (fresh save, either core).
+5. **Held:** the real-day core comparison (D240), until the slice is played.
+
+**Reminders:** the Meadow dev servers are build-and-preview, so restart them after every change: `npm run meadow:dev`
+(port 4176, slow core) and `npm run meadow:bloom:dev` (port 4178, bloom core). Never touch KC's 5173. Push with KC's
+personal token (CLAUDE.md, Git: `GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
+
+**KC's open questions** (current copy, in KC's format):
+
+1. **How is a pest tended? (#114)**
+   - **a.** Let it be or tend it; tending sends one helper, busy for a while; untended leaves a mark (recommended)
+   - **b.** The helper only; pests are just a problem
+   - **c.** One walk-round per visit
+
+2. **Does an untended pest leave anything after its stage? (#115)**
+   - **a.** A mark of what they lived through, only for a pest you saw and left; seen, never inherited, never colour or odds (recommended)
+   - **b.** Nothing; pests just leave
+
+3. **The cascade: a parent's untended pest gives the child one extra care moment at the start? (#116)**
+   - **a.** Later, as story, no slowdown (recommended)
+   - **b.** With the pest batches
+   - **c.** No
+
+Decided for you, override if you want
+
+4. **Can pests land while you're away? (#112, D264)**
+   - **a.** Yes, by stage, the same away or here: your "ideally b"; Desire withdrew "only while open"
+   - **b.** Other options considered: only while open (rewards closing the game, your point)
+
+5. **How often, and how long does tending take? (D264)**
+   - **a.** One pest per stage at most, on one stage in two (~every 70 s early), cap 3; one helper, 10–15 s early, then a tenth of the stage; 10 / 22 / 36%; tending only restores normal pace
+   - **b.** Other options considered: every stage (~35 s, whack-a-mole); a 30 s tend (queues on return); two helpers (only helps hourly players)
+
+6. **When does an untended pest go? (D264)**
+   - **a.** When its stage ends: a return only ever has the current stage's pest (and yes, nothing lasts today, as you asked)
+   - **b.** Other options considered: at the bloom (a backlog on return)
+
+7. **Tools paid with game currency? (D264, #111)**
+   - **a.** Wait for the long game: they bring a currency back
+   - **b.** Other options considered: as the helper's upgrade now (a currency before the loop needs one)
+
+8. **Is the second sprout 10 s or 15 s? (#113)**
+   - **a.** 15 s, as built in batch 1 `[PLACEHOLDER: #113]`: felt ~5 s, so "growth isn't linear" lands
+   - **b.** Other options considered: your rough 10 s (felt for 0 s)
+
+**Waiting on KC's feel from play:** B's slice, after batch 4. A glance that the bee flies (80de51d).
+
+### Pick-up notes at c52b851 (history; superseded by the note above)
+
+**Correction (PM, 2026-12-11, at 885d85d):** #112 is closed by D264 (pests by stage, away or here); batches 3–4 below
+wait on #114–#116. Batch 1 is in build, not committed.
 
 **Correction (PM, 2026-12-11, at c52b851):** nothing built since 80de51d. Since 7b319ff: Desire revised B's pests
 (d46327c), Simon ran the first session (c52b851), Paige scoped B's slice into four Devin batches (D263,
@@ -3554,6 +3621,26 @@ batch (Next session); pots stay instant until #37 is decided.
      saves may start fresh if migration is costly (KC plays fresh saves for this). One developer: all four batches touch
      the raise and the cradle card. [slice brief](briefs/2026-12-11-first-session-slice.md) ·
      [proposal](proposals/2026-12-11-first-session-and-care.md) · [sim](sim/2026-12-11-first-session.md).
+- **D264: pests land by stage, the same away or here; Simon's tending numbers (PM decision on KC's lean, KC can
+  override, 2026-12-11; closes #112).** KC on #112: "ideally b [pests can land while away] ... issue with a: why keep it
+  open? incentivizes players to leave. built as is is fine for now" ([KC's words](playtest-2026-12-10.md), "Pests and
+  tending"). Desire withdrew "only while open" and found the way to b: pests come by stage, not by the clock
+  ([proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a chore", f2cd162). Simon's run
+  ([pest tending](sim/2026-12-11-pest-tending.md), 885d85d) set the numbers. For batches 3–4, whichever way KC answers
+  #114–#116:
+  1. **By stage, away or here:** at most one pest per stage, early in it; cap 3 per friend; the `pestsWhileAway` flag
+     goes. Replaces D263's "pests only while open".
+  2. **One stage in two** gets a pest (~one every 70 s in the first session). Rejected: every stage (~35 s, close to
+     the whack-a-mole KC named); one in three (little care in the first 5 min).
+  3. **One helper; tending takes it 10–15 s early, then a tenth of the stage.** Rejected: 30 s (a queue on return);
+     a second helper at the first spots (only helps the hourly player; held).
+  4. **Slowdown stays 10 / 22 / 36%**; tending only restores the normal pace (D261). Rejected: 10 / 25 / 45 (changes
+     only the let-everything-be player).
+  5. **A pest leaves when its stage ends, not at the bloom** (Simon's rule a): a return only ever has the current
+     stage's pest, so no backlog. Replaces D263's "gone at the bloom". KC asked "its not for good, you just remove it the
+     same way as the others at bloom right?": yes, nothing lasts today; whether a mark does is #115.
+  6. **Tools paid with game currency wait for the long game** (they bring a currency back, D217; #111).
+  Simon's rule b (only a pest you saw and left leaves a mark) rides with #115's option a.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
   Keep the water batches (they stop trickle play at every stage). Get OGame's "everything takes
   longer" from content: builds and Almanac levels get longer; long crops pay best per water; the
@@ -4485,9 +4572,18 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     Meadow builds have none (D211, D217). Open: what a successor currency is, what earns it without a harvest economy
     coming back by the side door, and whether tools are verbs (how care is done) or speed. After the first session;
     Desire, with the long game. Not blocking.
-112. **Can pests land while you're away? (Desire, 2026-12-11; D259, D263.)** Desire and Simon recommend only while the
+112. ~~**Can pests land while you're away? (Desire, 2026-12-11; D259, D263.)**~~ → decided, see D264 (yes, by stage; KC's "ideally b"). Desire and Simon recommend only while the
     game is open: with it, a returner loses nothing (Simon: 0% vs +4–12% on the friend they come back to) and the
     slowdown never becomes a reason to check in. Built as `pestsWhileAway: false` `[PLACEHOLDER: KC decides]`.
 113. **Is the second sprout 10 s or 15 s? (Simon, 2026-12-11; D263.)** KC's rough 10 s is felt for 0 s by a typical
     player (the pod's reveal and "who visits next?" fill it), so "growth isn't linear" doesn't come through. 15 s is
     felt ~5 s (eager 10 s) and moves the 3rd bloom to ~4:54. Built as 15 s `[PLACEHOLDER: KC decides]`.
+114. **How is a pest tended? (Desire, 2026-12-11; KC's "a timer ... a tool thats busy".)** a: let it be or tend it;
+    tending sends the one helper, busy for a while; untended leaves a mark (T3 with T1's helper; Desire recommends);
+    b: the helper only, pests are just a problem (T1); c: one walk-round per visit (T2, Desire's fallback).
+    [proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a chore". Blocks batches 3–4.
+115. **Does an untended pest leave anything after its stage? (Desire, 2026-12-11.)** a: a mark of what they lived
+    through, seen and told, never inherited, never colour or odds; only for a pest you saw and left (Simon's rule b,
+    so marks show a choice, not absence; Desire recommends); b: nothing. Blocks batches 3–4.
+116. **The cascade: a parent's untended pest gives the child one extra care moment at the start? (KC's idea, D259;
+    Desire, 2026-12-11.)** a: later, as story, no slowdown (Desire recommends); b: with the pest batches; c: no.

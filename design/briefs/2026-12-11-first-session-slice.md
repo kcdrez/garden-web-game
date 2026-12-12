@@ -2,6 +2,9 @@
 
 **Date:** 2026-12-11 · **By:** Paige (PM) · **For:** Devin (builds), Arthur (glance only; placeholder art, D215)
 **Status:** Approved (PM scoping, KC can override; D263) · In build: batch 1 first.
+**Note (PM, 2026-12-11, at 885d85d):** batches 3–4 below are out of date. Pests now land by stage, away or here (D264,
+replaces "only while open"); tending, marks and the cascade wait on KC (#114–#116). Paige rewrites batches 3–4 here
+once KC answers; batches 1–2 stand.
 **Links:** [parent brief](2026-12-11-first-session-and-care.md) ·
 [Desire's proposal](../proposals/2026-12-11-first-session-and-care.md) (option B, its slice, and "Pests that slow, not
 pause") · [Simon's run](../sim/2026-12-11-first-session.md) (c52b851) · KC's picks [D257–D262](../open-questions.md) ·
