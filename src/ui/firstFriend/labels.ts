@@ -43,6 +43,9 @@ export function gardenerLine(s: GameState): string | null {
   return first !== undefined && !hasCrossed(s) ? gardener.firstFlower.replace('{name}', s.mothers![first].name) : null;
 }
 
+/** The tag on a tutorial line (the mockup's "📌 Tip"). [PLACEHOLDER: word] */
+export const gardenerTipLabel = '📌 Tip';
+
 /** Who says the gardener's line, for screen readers. */
 export const GARDENER = 'The master gardener';
 

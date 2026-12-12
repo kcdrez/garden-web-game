@@ -119,3 +119,15 @@ button.sign[aria-pressed="true"] .sign-next { opacity: .8; }
 .meadow-note:has(.guide-close) { padding-right: 40px; }
 .meadow-note .voice-toast-face .plot-icon, .greeting .plot-icon { width: var(--icon-ui); height: var(--icon-ui); font-size: var(--icon-ui-glyph); flex: none; }
 .greeting { justify-content: flex-start; gap: var(--space-2); }
+/* The gardener's tutorial overlay (D295, D278): bottom-centre of the scene, above everything in it but never over the dock;
+   the scene behind stays tappable (only the card takes taps). [PLACEHOLDER: Arthur's look] */
+.gardener-overlay { position: absolute; z-index: 4; left: 0; right: 0; bottom: var(--space-6); display: flex; justify-content: center; pointer-events: none; padding: 0 var(--space-4); }
+@media (min-width: 1200px) { .gardener-overlay { right: var(--dock-w); } }
+.gardener-card {
+  display: flex; align-items: flex-start; gap: 10px; max-width: min(440px, 100%); padding: var(--space-4); pointer-events: auto;
+  border: 3px solid var(--color-guide); border-radius: var(--radius-xl); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-pop);
+}
+.gardener-card .voice-toast-face { background: var(--color-guide-soft); border-color: var(--color-guide); }
+.gardener-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.gardener-tip { font-size: var(--text-sm); font-weight: 800; color: var(--color-guide); }
+.gardener-dismiss { min-height: 44px; min-width: 44px; }

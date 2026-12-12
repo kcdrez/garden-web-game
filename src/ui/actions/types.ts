@@ -164,6 +164,8 @@ export interface FirstFriendActions {
   takeElderSeed(elder: number): void;
   /** Close the huff (H1). */
   closeHuff(): void;
+  /** Dismiss the gardener's tutorial line `line` for this visit (D295). */
+  dismissGardener(line: string): void;
 }
 
 export interface PanelActions {

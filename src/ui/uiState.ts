@@ -45,6 +45,8 @@ export interface UiState {
   keepHintSaid: boolean;
   /** The guest book is open in the Meadow's dock (D274); it and a friend's card take turns. */
   guestBook: boolean;
+  /** The gardener's tutorial lines dismissed this visit (D295), by their text; not saved. */
+  gardenerDismissed: string[];
   /** A friend who just bloomed (#108): their details open on "Who should they visit?" until anything else is opened. */
   prompted: number | null;
 }
@@ -63,6 +65,7 @@ export const startingUi = (place: Place, book: ChapterId | null = null): UiState
   signOn: false,
   keepHintSaid: false,
   guestBook: false,
+  gardenerDismissed: [],
   prompted: null,
 });
 

@@ -8,7 +8,7 @@ import { atMother } from '../toastPlacement';
 import type { ActionContext, FirstFriendActions } from './types';
 
 /** The first-friend slice (Meadow builds): the gardener's first choice and the huff. */
-export function firstFriendActions({ game, apply, mark, patchUi }: ActionContext): FirstFriendActions {
+export function firstFriendActions({ game, ui, apply, mark, patchUi }: ActionContext): FirstFriendActions {
   const nameOf = (index: number) => game.mothers?.[index]?.name ?? '';
   return {
     // Acts at once with Undo (D74); the seed opens and is planted at once (D263), and the details close back to the field.
@@ -19,5 +19,6 @@ export function firstFriendActions({ game, apply, mark, patchUi }: ActionContext
       if (apply((g, t) => takeElderSeed(g, elder, t, Math.random, NURSERY), message, atMother(elder))) patchUi({ selected: null });
     },
     closeHuff: () => mark(closeHuff),
+    dismissGardener: (line) => patchUi({ gardenerDismissed: [...ui.gardenerDismissed, line] }),
   };
 }

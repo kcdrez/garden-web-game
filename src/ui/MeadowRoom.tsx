@@ -1,7 +1,9 @@
+import { GardenerNote } from './firstFriend/GardenerNote';
 import { GuestBookCard } from './mothers/GuestBookCard';
 import { MeadowDock } from './mothers/MeadowDock';
 import { MothersTab } from './mothers/MothersTab';
 import { DESKTOP, useMediaQuery } from './common/useMediaQuery';
+import { FIRST_FRIEND_SLICE } from '../mode';
 import { useDeselect } from './mothers/useDeselect';
 import { usePanClear } from './mothers/usePanClear';
 import type { ViewProps } from './viewProps';
@@ -22,6 +24,7 @@ export function MeadowRoom(props: ViewProps) {
         {!desktop && props.ui.guestBook && <GuestBookCard s={props.s} actions={props.actions} />}
         <MothersTab {...props} />
       </section>
+      {FIRST_FRIEND_SLICE && <GardenerNote s={props.s} dismissed={ui.gardenerDismissed} actions={actions} />}
       {desktop && <MeadowDock {...props} />}
     </main>
   );
