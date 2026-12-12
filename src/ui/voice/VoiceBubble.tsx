@@ -1,6 +1,6 @@
 import type { VoiceLineId } from '../../game/content';
 
-type VoiceBubbleProps = { line: VoiceLineId; text: string; said: string; arrive: boolean };
+type VoiceBubbleProps = { line: VoiceLineId | 'tells'; text: string; said: string; arrive: boolean };
 
 /**
  * One line in their voice (D50): the rose-edged bubble with the line in quotes (decoration for

@@ -19,12 +19,15 @@ export type VoiceMoment = Exclude<VoiceLineId, 'intro'>;
 export interface Said {
   line: 'named' | 'firstGift' | 'watered';
   at: number;
+  /** This watering also said their lens line (lensLines.ts): a second bubble after the first. */
+  tells?: true;
 }
 
 /** The line a kept plant says now, and when its moment happened. */
 export interface VoiceEvent {
   moment: VoiceMoment;
   at: number;
+  tells?: true;
 }
 
 /** The newest of these (the first one wins a tie). */
@@ -40,7 +43,7 @@ export function friendVoice(plot: Pick<Plot, 'plant'>, friend: Friend, now: numb
   const { grownMs, readyMs } = stageTimes(plot, friend);
   const grown: VoiceEvent = { moment: 'grown', at: friend.since + grownMs };
   const ready: VoiceEvent = { moment: 'ready', at: friend.since + readyMs };
-  return latest([{ moment: said.line, at: said.at }, ...[grown, ready].filter((e) => e.at <= now)]);
+  return latest([{ moment: said.line, at: said.at, ...(said.tells ? { tells: true as const } : {}) }, ...[grown, ready].filter((e) => e.at <= now)]);
 }
 
 /** A rooted plant's line: napping while they nap (since their gift paused), else putting down roots or their pairing's latest. */

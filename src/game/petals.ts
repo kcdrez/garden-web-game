@@ -7,6 +7,7 @@ import { CARE, PETALS, type PetalId } from './content';
 import type { Friend } from './friends';
 import { giftPetals, giftStatus } from './gifts';
 import type { GameState, Result } from './state';
+import { afterWatering } from './lensLines';
 import { waterAt } from './well';
 import { settle } from './settle';
 
@@ -51,7 +52,7 @@ export function fillPetal(state: GameState, tile: number, petal: PetalId, now: n
   const friend = plot.friend!;
   const gift = { ...friend.gift, petals: [...giftPetals(friend.gift), petal] };
   const plots = s.plots.slice();
-  plots[tile] = { ...plot, friend: { ...friend, gift, said: { line: 'watered', at: now } } };
+  plots[tile] = { ...plot, friend: { ...friend, gift, ...afterWatering(plot, friend, now) } };
   const water = { amount: waterAt(s, now).amount - PETALS[petal].waterCost, updatedAt: now };
   return { ok: true, state: { ...s, plots, water, watering: 'used' } };
 }

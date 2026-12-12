@@ -1,5 +1,7 @@
 // Currencies, personalities, voice lines, petals and the CARE switch. Part of the content tables; see ./index.ts.
 
+import type { PatternId } from './looks';
+
 // ---------- B+ plant friends (plan 2026-12-09, step 2) ----------
 
 /** The three things a gift can be. */
@@ -69,6 +71,24 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string>> = {
   hatched: { generous: 'Look what we made. Be gentle with them.', eager: 'It opened! Look, look!', spicy: 'Obviously they take after me.' },
   // S2: their first words, at sprout, before they have a name (Desire's example for spicy).
   sprouted: { generous: 'Oh, hello. Is there room in the sun for me too?', eager: 'Hi! Hi! Am I big yet?', spicy: 'Ha. Took you long enough to plant me.' },
+};
+
+/**
+ * Lens lines (D298, the lens lines proposal): a plain-looking friend tells what they carry, once. `{pattern}` is a
+ * CARRIES_WORD. [PLACEHOLDER: 3 waterings, Desire; a feel number] [PLACEHOLDER: lines and words, Desire; names last]
+ */
+export const LENS_LINES = { afterWaterings: 3 };
+export const CARRIES_VOICE: Record<PersonalityId, string> = {
+  generous: 'I wasn’t going to say, but I think there’s some {pattern} in my family.',
+  eager: 'Oh! A secret! There’s some {pattern} in my family!',
+  spicy: 'Fine, I’ll tell you. Some {pattern} in my family. Don’t act so surprised.',
+};
+export const CARRIES_WORD: Record<Exclude<PatternId, 'plain'>, string> = {
+  spots: 'spots', stripes: 'stripes', rings: 'rings', patches: 'patches', dipped: 'dipped petals',
+};
+/** A plain-looking friend with nothing hidden (the proposal's optional set, adopted by D298). */
+export const ALL_OF_ME_VOICE: Record<PersonalityId, string> = {
+  generous: 'What you see is all of me.', eager: 'I’m just me! All of me!', spicy: 'No secrets. I’m exactly this interesting.',
 };
 
 /**

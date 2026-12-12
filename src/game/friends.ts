@@ -41,6 +41,10 @@ export interface Friend {
   stages?: { grownMs: number; readyMs: number };
   /** Their latest line from something you did (D50, see voice.ts). Missing: being named, at `since`. */
   said?: Said;
+  /** Waterings so far (petals filled), for the lens line's trigger (lensLines.ts). Missing: none. */
+  waterings?: number;
+  /** Their lens line has been said (once); the card keeps it as a quote. Missing: not yet. */
+  told?: boolean;
   /** When the newest line the player has seen was said (a newer one arrives with a halo). Missing: none seen. */
   heard?: number;
   /** Being raised in the cradle row (raising.ts, D225); their stages are the raise's. Missing: not raised. */
