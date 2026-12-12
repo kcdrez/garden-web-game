@@ -12,7 +12,7 @@ import { needsYou, type CellView } from './rowView';
 function CellFace({ cell }: { cell: CellView }) {
   if (cell.kind === 'flying' || cell.kind === 'pod') return <SeedShell />;
   const { plant, colour, pattern } = cell.seedling;
-  return <PlantFace plant={plant} colour={colour} pattern={pattern} stage="sprout" />;
+  return <PlantFace plant={plant} colour={colour} pattern={pattern} stage={cell.kind === 'bloomed' ? 'grown' : 'sprout'} />;
 }
 
 /**

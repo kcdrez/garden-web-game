@@ -150,6 +150,8 @@ export interface CradleActions {
   tendPest(spot: number, kind: PestKind): void;
   /** Spend dew to cut the current stage of the friend in place `spot` (named `name`), with Undo. */
   takeBite(spot: number, name: string): void;
+  /** Move the bloomed friend in place `spot` (named `name`) to the first free Garden spot (D284), with Undo. */
+  moveToGarden(spot: number, name: string): void;
   /** Leave the pest on the friend in place `spot` alone: remembered, with Undo. */
   ignorePest(spot: number, at: number): void;
   /** The player has the pest on the friend in place `spot` in front of them at `at`: seen, quietly. */

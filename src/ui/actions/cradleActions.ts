@@ -2,10 +2,11 @@ import { letDrift, plantInRow } from '../../game/cradle';
 import { spotAt } from '../../game/nursery';
 import type { GameState } from '../../game/state';
 import { nameInRow } from '../../game/raising';
+import { moveToGarden } from '../../game/moveToGarden';
 import { leanToward } from '../../game/stageMoments';
 import { takeBite } from '../../game/bite';
 import { ignorePest, seePest, tendPest } from '../../game/tending';
-import { biteMessage, DRIFT_MESSAGE, leanMessage, plantedMessage, tendMessage } from '../cradle/labels';
+import { biteMessage, DRIFT_MESSAGE, leanMessage, movedMessage, plantedMessage, tendMessage } from '../cradle/labels';
 import { parentNames } from '../pairing/labels';
 import { AT_BOTTOM, atCell } from '../toastPlacement';
 import { stayMessage } from './messages';
@@ -35,6 +36,10 @@ export function cradleActions({ game, pace, apply, mark, patchUi }: ActionContex
     },
     tendPest: (spot, kind) => {
       apply((g, t) => tendPest(g, spot, t), tendMessage(kind), atCell(spot));
+    },
+    // Their place closes; the bloom prompt (useBloomPrompt) opens them in the Garden.
+    moveToGarden: (spot, name) => {
+      apply((g, t) => moveToGarden(g, spot, t), movedMessage(name), AT_BOTTOM);
     },
     ignorePest: (spot, at) => mark((g) => ignorePest(g, spot, at)),
     takeBite: (spot, name) => {

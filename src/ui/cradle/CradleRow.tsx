@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ViewProps } from '../viewProps';
 import { CradleCell } from './CradleCell';
 import { HiveChip } from './HiveChip';
+import { ZoneTitle } from '../common/ZoneTitle';
 import { rowListLabel, rowSummary } from './labels';
 import { nextEvent, rowCells } from './rowView';
 
@@ -25,6 +26,7 @@ export function CradleRow(props: ViewProps) {
   useEffect(() => showFirstNeed(list.current, false), []);
   return (
     <div className="cradle" data-role="cradle-row">
+      <ZoneTitle zone="nursery" />
       <button className="cradle-summary" data-action="row-summary" onClick={() => showFirstNeed(list.current, true)}>{summary}</button>
       <p className="sr-only" role="status">{onLoad}</p>
       <div className="cradle-scroll">

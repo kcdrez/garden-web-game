@@ -18,6 +18,10 @@ const stagePill = ({ stage, nextInMs }: StageNow): string => `${STAGE_ICON} ${st
 /** A growing friend's stage row on their card: `🌱 Leafling · growing → Bud · 20s`. */
 export const stageRowText = ({ stage, nextInMs }: StageNow): string => `${STAGE_ICON} ${stageNoun(stage)} · ${stageActionLine(stage, nextInMs)}`;
 
+/** A bloomed friend's pill and place words (D283). [PLACEHOLDER: words] */
+const MOVE_PILL = '🌸 Ready: move';
+export const MOVE_BUTTON = '🌸 Move to Garden';
+
 /** A place's pill, icon and word (never colour alone): `🎀 Ready`, `✏️ Name`, `🌱 Leafling · 20s`, `⏱ 8s`, `🐝 40s`. */
 export function cellPill(cell: CellView): string {
   switch (cell.kind) {
@@ -27,6 +31,8 @@ export function cellPill(cell: CellView): string {
       return '🎀 Ready';
     case 'name':
       return '✏️ Name';
+    case 'bloomed':
+      return MOVE_PILL;
     case 'growing':
       return cell.pest ? `${PESTS.kinds[cell.pest].icon} ${PESTS.kinds[cell.pest].word}` : stagePill(cell.stage);
     default:
@@ -51,6 +57,8 @@ export function cellLabel(cell: CellView): string {
       return stageSpoken(`Seedling of ${parentsOf(cell)}`, 'seed', cell.sproutInMs);
     case 'name':
       return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
+    case 'bloomed':
+      return `${cell.name}, bloomed, ready to move to the Garden`;
     case 'growing':
       return stageSpoken(cell.name, cell.stage.stage, cell.stage.nextInMs) + (cell.pest ? ` ${PESTS.kinds[cell.pest].word}.` : '');
   }
@@ -60,7 +68,7 @@ export function cellLabel(cell: CellView): string {
 function waitingParts(cells: CellView[]): string[] {
   const count = (kind: CellView['kind']) => cells.filter((c) => c.kind === kind).length;
   const pests = cells.filter((c) => c.kind === 'growing' && c.pest).length;
-  const parts: [number, string][] = [[count('pod'), 'ready'], [count('name'), 'to name'], [pests, PESTS.waiting]];
+  const parts: [number, string][] = [[count('pod'), 'ready'], [count('name'), 'to name'], [count('bloomed'), 'to move'], [pests, PESTS.waiting]];
   return parts.filter(([n]) => n > 0).map(([n, words]) => `${n} ${words}`);
 }
 
@@ -115,6 +123,9 @@ export const seedHeadText = (ms: number): string => stageHeadText('seed', ms);
 
 /** A pod in the bee's care, its card line: `Pod · pollinating → Seed · 40s`. */
 export const podHeadText = (ms: number): string => stageHeadText('pod', ms);
+
+/** The toast for a friend moved to the Garden. */
+export const movedMessage = (name: string): string => `🌸 ${name} moved to the Garden`;
 
 /** The toasts: a seed planted in its place, a pod let drift. */
 export const plantedMessage = (names: [string, string]): string => `🌱 ${bothNames(...names)}'s seedling is planted`;

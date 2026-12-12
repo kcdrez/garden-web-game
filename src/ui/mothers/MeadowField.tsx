@@ -5,6 +5,8 @@ import { Nursery } from '../pairing/Nursery';
 import { PollenBees } from '../pairing/PollenBees';
 import { MotherSpot } from './MotherSpot';
 import { ONE_PLACE } from '../../mode';
+import { EmptyGardenSpots } from './EmptyGardenSpots';
+import { ZoneTitle } from '../common/ZoneTitle';
 
 /**
  * The Meadow (D81, B lively): one fenced field. Sky band with hill and fence, a strip of dot flowers,
@@ -18,8 +20,10 @@ export function MeadowField({ states, ...props }: ViewProps & { states: MotherSt
     <div className="meadow-field" data-role="meadow-field">
       <div className="meadow-sky" aria-hidden="true"><span className="meadow-fence" /><span className="dot-flowers" /></div>
       {!ONE_PLACE && firstPickMade(props.s) && <Nursery {...props} />}
+      <ZoneTitle zone="garden" />
       <div className="meadow-spots">
         {states.map((state, i) => <MotherSpot key={i} {...props} index={i} state={state} />)}
+        {ONE_PLACE && <EmptyGardenSpots taken={states.length} />}
       </div>
       <div className="meadow-verge" aria-hidden="true"><span className="dot-flowers" /></div>
       <PollenBees {...props} />

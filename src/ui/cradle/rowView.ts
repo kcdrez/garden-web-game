@@ -4,7 +4,7 @@ import { nextBeeHomeAt } from '../../game/beeRest';
 import { hasSprouted, sproutAt, type PlantedCell } from '../../game/cradle';
 import type { Seedling } from '../../game/hatch';
 import type { Clearing } from '../../game/pairing';
-import { flowerAt, isRaised, raiseNow } from '../../game/raising';
+import { flowerAt, isBloomed, isRaised, raiseNow } from '../../game/raising';
 import type { StageNow } from '../../game/stages';
 import type { PestKind } from '../../game/content';
 import { pestNow } from '../../game/tending';
@@ -15,7 +15,8 @@ type Place = { spot: number; names: [string, string]; seedling: Seedling };
 
 /**
  * One place in the row: a bee out (its ghost cell), a pod ready (`wrapped` until opened), a seed sprouting, a sprout to
- * name, or a friend growing (their stage, D263; they bloom on their own, #108).
+ * name, a friend growing (their stage, D263; they bloom on their own, #108), or a bloomed friend waiting to be moved to
+ * the Garden (D283).
  */
 export type CellView = Place & (
   | { kind: 'flying'; remainingMs: number }
@@ -23,6 +24,7 @@ export type CellView = Place & (
   | { kind: 'seed'; sproutInMs: number }
   | { kind: 'name' }
   | { kind: 'growing'; name: string; stage: StageNow; flowerInMs: number; pest?: PestKind }
+  | { kind: 'bloomed'; name: string }
 );
 
 /** A planted place: sprouting, to name, or the friend's raise. */
@@ -30,6 +32,7 @@ function plantedView(place: Place, cell: PlantedCell, now: number): CellView {
   if (!isRaised(cell)) {
     return hasSprouted(cell, now) ? { ...place, kind: 'name' } : { ...place, kind: 'seed', sproutInMs: sproutAt(cell) - now };
   }
+  if (isBloomed(cell, now)) return { ...place, kind: 'bloomed', name: cell.friend.name };
   const flowerInMs = Math.max(0, flowerAt(cell) - now);
   return { ...place, kind: 'growing', name: cell.friend.name, stage: raiseNow(cell, now), flowerInMs, pest: pestNow(cell, now)?.kind };
 }
@@ -46,8 +49,9 @@ export function cellView(s: GameState, spot: number, clearing: Clearing, now: nu
 export const rowCells = (s: GameState, now: number): CellView[] =>
   s.nursery.flatMap(({ clearing }, spot) => (clearing ? [cellView(s, spot, clearing, now)] : []));
 
-/** Does this place wait for the player (a pod to open, a sprout to name, a pest to tend)? */
-export const needsYou = (cell: CellView): boolean => cell.kind === 'pod' || cell.kind === 'name' || (cell.kind === 'growing' && !!cell.pest);
+/** Does this place wait for the player (a pod to open, a sprout to name, a pest to tend, a bloomed friend to move)? */
+export const needsYou = (cell: CellView): boolean =>
+  cell.kind === 'pod' || cell.kind === 'name' || cell.kind === 'bloomed' || (cell.kind === 'growing' && !!cell.pest);
 
 /** What happens next by itself (D249): a pod ready, a sprout, a flower due, or a resting bee home; and how soon. */
 export type NextEvent = { what: 'pod' | 'sprout' | 'flower' | 'bee'; inMs: number };

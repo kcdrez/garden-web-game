@@ -113,3 +113,6 @@ export const CORES = {
 
 /** A Meadow core (D239): `slow` or `bloom`. */
 export type Core = keyof typeof CORES;
+
+/** How many spots the Garden has (D284). [PLACEHOLDER: D284 Garden spot count] */
+export const GARDEN_SPOTS = 12;
