@@ -10,8 +10,8 @@ import { trayTab } from './garden/labels';
 /** The places on the rail (the panel beside it shows one). Seeds is one only on desktop (D47). */
 export type Place = 'seeds' | 'well' | 'mothers' | 'bees' | 'research';
 
-/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), a ＋ corner (make a pot, D52), a pot (D48) or the clearing's seedling (index 0, test 2). */
-export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner' | 'pot' | 'seedling'; index: number };
+/** What a details popover is open on: a plot, a mother in the Mothers place, the fenced land (index 0, D41), a ＋ corner (make a pot, D52), a pot (D48), the clearing's seedling (index 0, test 2) or a bee (its number). */
+export type Selection = { at: 'plot' | 'mother' | 'land' | 'corner' | 'pot' | 'seedling' | 'bee'; index: number };
 
 /** A packet picked from the tray that isn't a shop seed: a mother's line seeds, or a pair's seedling (test 2); by index. */
 export type Packet = { from: 'line' | 'seedling'; index: number };

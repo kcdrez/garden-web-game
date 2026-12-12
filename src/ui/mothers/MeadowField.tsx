@@ -22,7 +22,7 @@ export function MeadowField({ states, ...props }: ViewProps & { states: MotherSt
         {states.map((state, i) => <MotherSpot key={i} {...props} index={i} state={state} />)}
       </div>
       <div className="meadow-verge" aria-hidden="true"><span className="dot-flowers" /></div>
-      <PollenBees s={props.s} />
+      <PollenBees {...props} />
     </div>
   );
 }

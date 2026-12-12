@@ -1,11 +1,11 @@
 // A bee's knack (bee slice 1, D288): who they are, and how it scales the build's flight and rest. Pure rules; the
 // weakness is only time, never a failure or a cost. Without bee arrivals (the normal game) every bee is plain.
 
-import { BEE_FOLK, KNACKS, type Knack } from './content';
+import { BEE_FOLK, KNACKS, type BeeFolk } from './content';
 import type { NurseryRules } from './nursery';
 
-/** Bee `bee`'s name and knack, or null when the build has no bee folk (the normal game's one plain bee). */
-export function beeFolk(bee: number, rules: NurseryRules = {}): { name: string; knack: Knack } | null {
+/** Bee `bee`'s name, knack and voice, or null when the build has no bee folk (the normal game's one plain bee). */
+export function beeFolk(bee: number, rules: NurseryRules = {}): BeeFolk | null {
   return rules.bees ? BEE_FOLK[Math.min(bee, BEE_FOLK.length - 1)] : null;
 }
 

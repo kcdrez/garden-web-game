@@ -28,7 +28,7 @@ export function CradleRow(props: ViewProps) {
       <button className="cradle-summary" data-action="row-summary" onClick={() => showFirstNeed(list.current, true)}>{summary}</button>
       <p className="sr-only" role="status">{onLoad}</p>
       <div className="cradle-scroll">
-        <HiveChip s={props.s} now={props.now} />
+        <HiveChip {...props} />
         <ul className="cradle-cells" role="list" aria-label={rowListLabel(cells.length)} ref={list}>
           {cells.map((cell) => <CradleCell key={cell.spot} {...props} cell={cell} />)}
         </ul>

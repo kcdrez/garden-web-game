@@ -5,11 +5,18 @@ import { SECOND } from './time';
 /** A bee's knack: `quick` flies short and tires, `steady` flies long and is always ready. */
 export type Knack = 'quick' | 'steady';
 
-/** Bee `n`'s name and knack, by the order they come; more bees than names repeat the last. [PLACEHOLDER: names, knacks] */
-export const BEE_FOLK: readonly { name: string; knack: Knack }[] = [
-  { name: 'Pip', knack: 'quick' },
-  { name: 'Mimsy', knack: 'steady' },
-  { name: 'Bram', knack: 'quick' },
+/** A bee: its name, its knack, and what it says when it's met and when you tap it (`says`, in its own voice). */
+export interface BeeFolk {
+  name: string;
+  knack: Knack;
+  says: string;
+}
+
+/** Bee `n`'s name, knack and voice, by the order they come; more bees than names repeat the last. [PLACEHOLDER: names, knacks, voice lines] */
+export const BEE_FOLK: readonly BeeFolk[] = [
+  { name: 'Pip', knack: 'quick', says: 'Pip here! Quick wings today.' },
+  { name: 'Mimsy', knack: 'steady', says: 'Mimsy here. No rush, I never tire.' },
+  { name: 'Bram', knack: 'quick', says: 'Bram! Short hops, then a nap.' },
 ];
 
 /**
