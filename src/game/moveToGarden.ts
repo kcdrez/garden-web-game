@@ -35,15 +35,19 @@ export function moveBlock(s: GameState, spot: number, now: number): string | nul
 }
 
 /**
- * Move the bloomed friend in place `spot` to the first free Garden spot (D284): the place closes, they join the Garden
- * (their kept marks and drinks with them), and a parent elder whose gift waits gives it now (D243).
+ * The bloomed friend in place `spot` joins the Garden's first free spot at `at` (D284), unchecked: the place closes, they
+ * join (their kept marks and drinks with them), and a parent elder whose gift waits gives it now (D243).
  */
+export function rootFriend(s: GameState, spot: number, at: number): GameState {
+  const cell = plantedIn(s, spot) as RaisedCell;
+  const mother = newMother(rootingOf(cell), cell.friend.gift, at, GARDEN_PACE);
+  const rooted = changeMothers(closeSpot(s, spot), at, [...(s.mothers ?? []), mother]);
+  return giftsOnBloom(rooted, cell.seedling.parents, at, FIRST_FRIEND.voices);
+}
+
+/** Move the bloomed friend in place `spot` to the first free Garden spot (D284), when they can move. */
 export function moveToGarden(state: GameState, spot: number, now: number): Result {
   const s = settle(state, now);
   const error = moveBlock(s, spot, now);
-  if (error) return { ok: false, error };
-  const cell = plantedIn(s, spot) as RaisedCell;
-  const mother = newMother(rootingOf(cell), cell.friend.gift, now, GARDEN_PACE);
-  const rooted = changeMothers(closeSpot(s, spot), now, [...(s.mothers ?? []), mother]);
-  return { ok: true, state: giftsOnBloom(rooted, cell.seedling.parents, now, FIRST_FRIEND.voices) };
+  return error ? { ok: false, error } : { ok: true, state: rootFriend(s, spot, now) };
 }

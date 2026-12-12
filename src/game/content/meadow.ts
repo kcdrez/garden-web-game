@@ -116,3 +116,9 @@ export type Core = keyof typeof CORES;
 
 /** How many spots the Garden has (D284). [PLACEHOLDER: D284 Garden spot count] */
 export const GARDEN_SPOTS = 12;
+
+/**
+ * A bloomed friend nobody moves goes to the first free Garden spot on their own this long after their bloom (D294);
+ * with the Garden full they wait until a spot frees. [PLACEHOLDER: #126, 30 s; Desire sets the wait]
+ */
+export const AUTO_MOVE_AFTER_MS = 30 * SECOND;

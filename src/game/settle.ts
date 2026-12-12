@@ -12,6 +12,7 @@ import { givePotGift } from './loosePots';
 import { syncMothers } from './mothers';
 import { openElderSeeds } from './cradle';
 import { closePairing } from './pairing';
+import { autoMoveDue } from './autoMove';
 import { finishPlotBuild } from './plotUnlocks';
 import { finishPotBuild } from './potBuilds';
 import { finishResearch, researchDoneAt } from './research';
@@ -39,8 +40,9 @@ function settleResearch(state: GameState, now: number): GameState {
 export function settle(state: GameState, now: number): GameState {
   let s = finishBoxes(finishPotBuild(finishHiveBuild(finishPlotBuild(state, now), now), now), now);
   s = runHive(settleResearch(s, now), now);
-  // The cradle row (Meadow builds): elders' own seeds open on their own (#108). A bloomed friend waits to be moved (moveToGarden.ts).
-  s = openElderSeeds(closePairing(finishWellUpgrade(s, now), now));
+  // The cradle row (Meadow builds): elders' own seeds open on their own (#108). A bloomed friend waits to be moved
+  // (moveToGarden.ts), and moves on their own once their wait is up (autoMove.ts, D294).
+  s = autoMoveDue(openElderSeeds(closePairing(finishWellUpgrade(s, now), now)), now);
   // Every change of drinkers already synced at its moment, so this is a no-op except for mothers
   // from before step 5 (they had no pauses): treated as drinking until now.
   // A seed head done teaches its kind before the seeds are revealed, so its packet shows at once (D43).
