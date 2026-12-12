@@ -88,7 +88,7 @@ export const NO_PARTNER = 'No partner in the Garden yet';
  */
 function busyText(s: GameState, now: number, rules: NurseryRules): string {
   if (restingBees(s, now).length) return 'Every bee is out or resting';
-  return beeCount(s, rules) === 1 ? 'The clearing is busy' : 'Every bee is out';
+  return beeCount(s, rules, now) === 1 ? 'The clearing is busy' : 'Every bee is out';
 }
 
 /**

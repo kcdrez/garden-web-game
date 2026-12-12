@@ -16,8 +16,8 @@ export type BeeStatus =
 export const beesMet = (s: GameState): boolean => (s.pairings ?? 0) >= 1;
 
 /** The bees there are, to draw: none before they're met. */
-export const meetBees = (s: GameState, rules: NurseryRules = {}): number[] =>
-  rules.bees && beesMet(s) ? Array.from({ length: beeCount(s, rules) }, (_, b) => b) : [];
+export const meetBees = (s: GameState, rules: NurseryRules = {}, now?: number): number[] =>
+  rules.bees && beesMet(s) ? Array.from({ length: beeCount(s, rules, now) }, (_, b) => b) : [];
 
 /** Bee `bee`'s doing at `now`. */
 export function beeStatus(s: GameState, bee: number, now: number): BeeStatus {

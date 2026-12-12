@@ -18,9 +18,9 @@ const seedPlaces = (s: GameState): number[] => s.nursery.flatMap((n, i) => (n.cl
  * [PLACEHOLDER: bees drawn as the spots were, until the art (D215)]
  */
 export function Nursery(props: ViewProps) {
-  const bees = beeCount(props.s, NURSERY);
+  const bees = beeCount(props.s, NURSERY, props.now);
   const [beesAtFirst] = useState(bees);
-  const toNext = pairingsToNextBee(props.s, NURSERY);
+  const toNext = pairingsToNextBee(props.s, NURSERY, props.now);
   if (!NURSERY.bees) return <Clearing {...props} spot={0} />;
   return (
     <div className="nursery" data-role="nursery" data-bees={bees}>

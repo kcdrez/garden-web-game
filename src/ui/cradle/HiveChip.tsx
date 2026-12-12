@@ -19,11 +19,11 @@ function restingLine(s: GameState, now: number): string | null {
  */
 export function HiveChip(props: ViewProps) {
   const { s, now } = props;
-  const bees = meetBees(s, NURSERY);
+  const bees = meetBees(s, NURSERY, now);
   if (!bees.length) return null; // the bees are met at the first take of an elder's seed
   const home = homeBees(s, now, NURSERY).length;
   const resting = restingLine(s, now);
-  const next = nextBee(s, NURSERY);
+  const next = nextBee(s, NURSERY, now);
   return (
     <div className="hive-chip" data-role="hive-chip" data-home={home}>
       <p>

@@ -26,7 +26,7 @@ export function pairingActions(ctx: ActionContext): PairingActions {
       const folk = beeFolk(chosenBee(game, gameNow(), NURSERY, bee) ?? 0, NURSERY);
       const pairs = pairingMessage(nameOf(index), nameOf(partner), nextPairingMs(game, gameNow(), pace, NURSERY, bee));
       const said = folk ? `${beeOffText(folk.name)} · ${pairs}` : pairs;
-      const message = pairingsToNextBee(game, NURSERY) === 1 ? withNewBee(said) : said;
+      const message = pairingsToNextBee(game, NURSERY, gameNow()) === 1 ? withNewBee(said) : said;
       const pair = (g: GameState, t: number) => startPairing(g, index, partner, t, pace, Math.random, NURSERY, bee);
       if (apply(pair, message, atMother(index))) patchUi({ selected: null });
     },
