@@ -4,20 +4,20 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-12, after KC's answers, branch claude/intelligent-cori-wc665h; KC merges to main)
+## Pick up here (2026-12-12, branch claude/intelligent-cori-wc665h; KC merges to main)
 
-**Built after KC's answers (not yet on main):** zone follow-ups (c5098b2, 1086c88: a bloomed friend waiting in the Nursery counts for the jars and bee 2 at bloom, D293; an unmoved bloomed friend auto-moves to the first free Garden spot after 30 s, `[PLACEHOLDER: #126]`, a full Garden keeps them waiting, D294) and the quiet gardener overlay (6bae050: the tutorial lines in a bottom-centre card with a Dismiss button, never blocking; **no flavour kind yet and no re-offer after a dismiss**, a dismissed line stays gone for the visit and isn't saved; D295). Checked at desktop size only, never on a phone.
+**Built this stretch (not yet on main):**
+- **Lens lines** (289907f, D298; save v41): a friend says their pattern once, after the 3rd watering `[PLACEHOLDER: 3]`; plain friends speak too; the line stays as a quote on the card `[PLACEHOLDER: Arthur's look]`. Old saves: plain friends with no pattern data stay quiet.
+- **Treat errand** (7d72355, D296; save v42): placeholders in `content/errand.ts`: cost 3 nectar, 60 s, 20 s nap, odds 50/35/15, dew find 3, nectar find 2; the wild seed is a random existing seed. KC confirmed the bee flies (80de51d).
+- **Blocking fix** (b73bd2f): the gardener overlay is click-through; Dismiss sits in the Tip row; safe-area bottom (heights not measured). From [Arthur's spot-check 2](ui/2026-12-12-spot-check-2.md).
+- Earlier: zone follow-ups (c5098b2, 1086c88), quiet gardener overlay (6bae050, D295), bee batch 2, zones part 1, pests Nursery-only, D267 copy, dock + bubble, can state, bee voices, D276 sweep. Calls: [D290-D299](open-questions.md). The phone preview artifact is current.
 
-**Built earlier (not yet on main):** bee batch 2 (e37010d), zones part 1 (eb1ac00), pests Nursery-only (6c9e29e), D267 copy (02fca93), dock + bubble (d7619bf), can state (0e6594d), Arthur's spot-check fixes (208452c, eb0e77c), bee voices (1d3fb44), D276 rename sweep (66cd3d8). Calls: [D290-D292](open-questions.md).
-
-**KC answered #120-#125 (D293-D297):** waiting friends count at bloom; an unmoved bloomed friend auto-moves after a while; gardener overlay starts as Option 1, the quiet gardener (Option 3 is KC's ideal, back as polish); bee task 2 is A, the treat errand; the lens is C, friends tell you in their own voice (A is the fallback).
-
-**What's first next** ([backlog Now](backlog.md)): the lens as friends' lines (D297; Desire writes them first), then the treat errand (D296; after KC's glance that the bee flies, 80de51d). Open call: KC asked whether to polish the UI, especially on a phone; recommendation is one bounded phone audit (Arthur proposes only, Devin fixes only what blocks an action, the rest waits for the UI/UX pass, D215), run after the next batch. Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): **KC plays the lens and the errand.** Nothing is queued ahead of his feel. After that, by his play: Simon sizes the errand numbers (waits, D266 placeholders), zones part 2 (D283), the gardener overlay's flavour kind. The separate phone audit is dropped (D299): spot-check 2 covered it, the rest is UI/UX-pass polish (D215). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
-- **Stale tests:** auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording and old bee says. Wait until tests come back, before the alpha (no tests in the idea phase, KC 2026-12-11). Quinn hasn't tested.
-- **Arthur didn't check:** the gardener overlay's look and its phone layout (the mockup specifies one), pan-clear at column 3, long-run pest/dew copy, deselect on a phone. Old copy remains in "The gardener's" fragment and a "Nursery panel" line.
-- **Watch in play:** a pest can land before the friend is named; the phone layout is clunky (not a priority).
+- **Stale tests:** auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots. Wait until tests come back, before the alpha (KC 2026-12-11). Quinn hasn't tested.
+- **Arthur didn't check:** pan-clear at column 3, long-run pest/dew copy, phone deselect. Old copy remains in "The gardener's" fragment and a "Nursery panel" line.
+- **Watch in play:** dock clipped at 1280 (Arthur saw it, Devin couldn't reproduce); a pest can land before the friend is named; the phone layout is clunky (not a priority).
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
@@ -25,24 +25,32 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 Decided for you, override if you want
 
-1. **How long before an unmoved bloomed friend is auto-moved, and with a full Garden? ([#126](open-questions.md), D294)**
-   - **a.** A short wait set by Desire `[PLACEHOLDER: #126]`; with all 12 spots full they keep waiting until one frees
+1. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**
+   - **a.** No cap, as built
+   - **b.** Other options considered: a daily cap, as the proposal had: protects pacing, but adds a limit to explain
+
+2. **Errand finds: when the jar is full, is the overflow lost or kept? ([#128](open-questions.md))**
+   - **a.** Lost, as built: simple, no extra state
+   - **b.** Other options considered: kept for later: needs storage and a reason to return
+
+3. **How long before an unmoved bloomed friend is auto-moved? ([#126](open-questions.md), D294)**
+   - **a.** 30 s, `[PLACEHOLDER: #126]`; with all 12 spots full they keep waiting
    - **b.** Other options considered: none yet
 
-2. **A spent or empty can: disabled or hidden? ([#122](open-questions.md), D290)**
-   - **a.** Disabled with the reason shown ("used this stage", "nothing left"), like the jar and dish
+4. **A spent or empty can: disabled or hidden? ([#122](open-questions.md), D290)**
+   - **a.** Disabled with the reason shown, like the jar and dish
    - **b.** Other options considered: hidden once used: it pops in and out, and looks like a bug
 
-3. **Bee mood line on the bee card (D291)**
-   - **a.** Keep it: the bee's voice shows for its current state
+5. **Bee mood line on the bee card (D291)**
+   - **a.** Keep it
    - **b.** Other options considered: drop it, as the proposal never asked for it
 
-4. **Can pests land while you're away? (#112, D264)**
-   - **a.** Yes, by stage, the same away or here: your "ideally b"
+6. **Can pests land while you're away? (#112, D264)**
+   - **a.** Yes, by stage, the same away or here
    - **b.** Other options considered: only while open (rewards closing the game)
 
-5. **Is the second sprout 10 s or 15 s? (#113)**
-   - **a.** 15 s, as built `[PLACEHOLDER: #113]`: felt ~5 s, so "growth isn't linear" lands
+7. **Is the second sprout 10 s or 15 s? (#113)**
+   - **a.** 15 s, as built `[PLACEHOLDER: #113]`
    - **b.** Other options considered: 10 s (felt for 0 s)
 
-(Waiting on KC's feel from play: a glance that the bee flies, 80de51d.)
+(Waiting on KC's feel from play: the lens lines and the treat errand.)

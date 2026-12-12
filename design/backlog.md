@@ -5,13 +5,11 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-12, after KC's answers (D293-D297, main session; KC can override the order).** KC answered #120-#125. Build order, small batches, Devin:
-1. ~~**Zones follow-ups** ([D293, D294](open-questions.md))~~ **built** (c5098b2, 1086c88; the 30 s auto-move wait is `[PLACEHOLDER: #126]`).
-2. ~~**Gardener overlay, Option 1 the quiet gardener** ([D295](open-questions.md))~~ **built** (6bae050): tutorial kind only; the flavour kind and the re-offer after a dismiss are not built. Option 3 (the gardener only points) comes back as polish.
-3. **The lens is C, friends tell you in their own voice** ([D297](open-questions.md)). Small; Desire writes the lines first. A (one look, one dew price) is the fallback if C doesn't land.
-4. **Bee task 2, the treat errand** ([D296](open-questions.md)). S-M; still waits on KC's glance that the bee flies (80de51d).
-5. **KC's play** decides: zones part 2 ([D283](open-questions.md)), the Nursery-panel / gardener-fragment copy, and whether the bee mood line stays ([D291](open-questions.md)). #122 (spent can disabled-with-reason, D290) stands unless KC overrides.
-- **If KC is away again, KC-free work that remains** (small, PM call): Arthur's unchecked items from the spot-check (pan-clear at column 3, long-run pest/dew copy, phone deselect); a copy fix for "The gardener's" fragment and the "Nursery panel" wording. Tests are stale (auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says); fixed when tests come back, before the alpha (KC, 2026-12-11).
+**Updated 2026-12-12, after the lens and the errand were built (D298, D296, D299; KC can override the order).**
+1. **KC plays the lens lines and the treat errand** (lens 289907f, errand 7d72355; bee flies, 80de51d). Nothing is queued ahead of his feel. Two small calls default as built: no daily cap on finds (#127), a full jar loses a find's overflow (#128).
+2. **After that, by his play:** Simon sizes the errand numbers (placeholder, D266); zones part 2 ([D283](open-questions.md)); the gardener overlay's flavour kind; whether the bee mood line stays ([D291](open-questions.md)). The separate phone audit is dropped ([D299](open-questions.md)).
+- **If KC is away, KC-free work** (small, PM call): Arthur's unchecked items (pan-clear at column 3, long-run pest/dew copy, phone deselect); copy fix for "The gardener's" fragment and the "Nursery panel" wording. Watch in play: dock clipped at 1280 (not reproduced). Tests are stale (auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots); fixed when tests come back, before the alpha.
+- **Polish for the UI/UX pass (D215):** `.lens-quote` ribbon, "Your Pip2's flowered" copy, phone card safe-area, overlay pulse ring and arrow, dev "Force pest" button. Gardener overlay Option 3 also lives here.
 - **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
 - **Punted:** elder "looks like child" line and repeated "Carries spots" (looks content is placeholder).
 - **Bite gap (Simon, c470a33):** keep D282 and the 3 vs 2 gap; fallback lean 5 / Open-handed 3 if early days feel thin; no jars for elders.
