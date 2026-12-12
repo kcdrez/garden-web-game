@@ -416,16 +416,28 @@ button.meadow-chip[aria-pressed='true'] { background: var(--color-surface-sunken
 .spot-slot { position: relative; min-width: 0; }
 .spot-slot > button.meadow-spot { width: 100%; }
 .spot-bubble {
-  position: absolute; z-index: 3; bottom: calc(100% - var(--space-5)); left: 50%; width: 160px; translate: -50% 0; pointer-events: none;
+  position: absolute; z-index: 3; bottom: calc(100% + var(--space-1)); left: 50%; width: 160px; translate: -50% 0; pointer-events: none;
 }
-.spot-bubble::after {
-  content: ''; position: absolute; top: 100%; left: calc(50% - 8px); width: 0; height: 0; border: 8px solid transparent; border-top: 10px solid var(--color-friend);
+/* The card's up tail (details.css) is not wanted here; this bubble has its own tail toward the plant. */
+.spot-bubble .voice::before, .spot-bubble .voice::after { display: none; }
+/* Tail: a rose triangle with a surface-colour one on top, like the card's. */
+.spot-bubble::before, .spot-bubble::after {
+  content: ''; position: absolute; left: calc(50% - 8px); width: 0; height: 0; border: 8px solid transparent;
 }
+.spot-bubble::before { top: 100%; border-top: 10px solid var(--color-friend); }
+.spot-bubble::after { top: calc(100% - 3px); border-top: 10px solid var(--color-surface); }
 .spot-bubble .voice-lines { margin: 0; }
-.spot-slot:nth-child(3n + 1) .spot-bubble { left: 0; translate: none; }
-.spot-slot:nth-child(3n) .spot-bubble { left: auto; right: 0; translate: none; }
-.spot-slot:nth-child(3n + 1) .spot-bubble::after { left: 32px; }
-.spot-slot:nth-child(3n) .spot-bubble::after { left: auto; right: 32px; }
+/* Row 2 and below: the bubble opens under the plant so it never hides the row above's name tags; the tail flips up. */
+.spot-slot:nth-child(n + 4) .spot-bubble { bottom: auto; top: calc(100% + var(--space-1)); }
+.spot-slot:nth-child(n + 4) .spot-bubble::before { top: auto; bottom: 100%; border-top-color: transparent; border-bottom: 10px solid var(--color-friend); }
+.spot-slot:nth-child(n + 4) .spot-bubble::after { top: auto; bottom: calc(100% - 3px); border-top-color: transparent; border-bottom: 10px solid var(--color-surface); }
+/* Phone: cells are narrow, so the first and last columns' bubbles are pinned to the cell edge to stay in the field. */
+@media (max-width: 599px) {
+  .spot-slot:nth-child(3n + 1) .spot-bubble { left: 0; translate: none; }
+  .spot-slot:nth-child(3n) .spot-bubble { left: auto; right: 0; translate: none; }
+  .spot-slot:nth-child(3n + 1) .spot-bubble::before, .spot-slot:nth-child(3n + 1) .spot-bubble::after { left: 32px; }
+  .spot-slot:nth-child(3n) .spot-bubble::before, .spot-slot:nth-child(3n) .spot-bubble::after { left: auto; right: 32px; }
+}
 .spot-bubble.linger { animation: bubble-fade linear forwards; }
 @keyframes bubble-fade { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .spot-bubble.linger { animation: none; } }
@@ -466,6 +478,6 @@ button.pollen-bee.tappable {
 }
 
 /* ---------- The two zones (D283): a title over each band; the Garden's free spots are dashed places (D284). [PLACEHOLDER: look, D215] ---------- */
-.zone-title { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 800; color: var(--color-text-muted); }
+.zone-title { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 800; color: var(--color-text); }
 .meadow-field > .zone-title { position: relative; z-index: 1; margin-top: var(--space-3); padding: 0 var(--space-2); color: var(--color-text); }
 .garden-empty { min-height: var(--cradle-cell-h); border: 2px dashed var(--color-outline); border-radius: var(--radius-lg); opacity: 0.4; }
