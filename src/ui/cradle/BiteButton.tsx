@@ -8,8 +8,9 @@ export function BiteButton({ savesMs, block, onBite }: BiteButtonProps) {
   const text = BITE.button.replace('{cost}', String(BITE.cost)).replace('{saves}', formatDuration(savesMs));
   return (
     <div className="details-box" data-role="bite">
-      <button className="wide" data-action="bite" disabled={!!block} onClick={onBite}>{text}</button>
-      {block && <p className="details-row muted" data-role="bite-block">{block}</p>}
+      <button className="wide" data-action="bite" data-state={block ? 'disabled' : 'enabled'} disabled={!!block}
+        aria-describedby={block ? 'bite-block' : undefined} onClick={onBite}>{text}</button>
+      {block && <p className="details-row muted" id="bite-block" data-role="bite-block">{block}</p>}
     </div>
   );
 }
