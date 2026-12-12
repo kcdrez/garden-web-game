@@ -56,7 +56,7 @@ export function cellLabel(cell: CellView): string {
     case 'seed':
       return stageSpoken(`Seedling of ${parentsOf(cell)}`, 'seed', cell.sproutInMs);
     case 'name':
-      return `Seedling of ${parentsOf(cell)}, sprout, ready to name`;
+      return `Seedling of ${parentsOf(cell)}, ready to name`;
     case 'bloomed':
       return `${cell.name}, bloomed, ready to move to the Garden`;
     case 'growing':
@@ -80,7 +80,7 @@ export const readyWhen = (inMs: number, now: number): string =>
   (inMs < COUNTDOWN_UNDER_MS ? `in ${formatDuration(inMs)}` : `at ${formatClockTime(now + inMs)}`);
 
 /** Each next event in words. [PLACEHOLDER: words, D249] */
-const EVENT_WORDS: Record<NextEvent['what'], string> = { pod: 'pod ready', sprout: 'sprout', flower: 'flower', bee: 'bee home' };
+const EVENT_WORDS: Record<NextEvent['what'], string> = { pod: 'pod ready', sprout: 'seed opens', flower: 'flower', bee: 'bee home' };
 
 /** The next thing to happen (D249): `Next bee home at 14:20`, `Next pod ready in 40s`. */
 export const nextEventText = (next: NextEvent, now: number): string => `Next ${EVENT_WORDS[next.what]} ${readyWhen(next.inMs, now)}`;
