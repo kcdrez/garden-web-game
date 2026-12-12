@@ -5,18 +5,42 @@ import { SECOND } from './time';
 /** A bee's knack: `quick` flies short and tires, `steady` flies long and is always ready. */
 export type Knack = 'quick' | 'steady';
 
-/** A bee: its name, its knack, and what it says when it's met and when you tap it (`says`, in its own voice). */
+/** What a bee says in each state it can be in, in its own voice. */
+export interface BeeMoods {
+  home: string;
+  flying: string;
+  resting: string;
+}
+
+/** A bee: its name, its knack, and its voice: `meet` (first lift-off toast), `says` (the pop-over line) and `moods`. */
 export interface BeeFolk {
   name: string;
   knack: Knack;
+  meet: string;
   says: string;
+  moods: BeeMoods;
 }
 
 /** Bee `n`'s name, knack and voice, by the order they come; more bees than names repeat the last. [PLACEHOLDER: names, knacks, voice lines] */
 export const BEE_FOLK: readonly BeeFolk[] = [
-  { name: 'Pip', knack: 'quick', says: 'Pip here! Quick wings today.' },
-  { name: 'Mimsy', knack: 'steady', says: 'Mimsy here. No rush, I never tire.' },
-  { name: 'Bram', knack: 'quick', says: 'Bram! Short hops, then a nap.' },
+  {
+    name: 'Pip', knack: 'quick',
+    meet: 'Pip! Hi! Seeds? I’ll take them. Already going.',
+    says: 'Fast legs, short trips. I like fast.',
+    moods: { home: 'Ready! Ready! Point me anywhere.', flying: 'Zoom zoom zoom, nearly there!', resting: 'Just... a tiny... nap...' },
+  },
+  {
+    name: 'Mimsy', knack: 'steady',
+    meet: 'Mimsy. Hello, friend. I’ll get it there, no hurry.',
+    says: 'Slow wings, long trips. I like slow.',
+    moods: { home: 'Settled in. Whenever you are.', flying: 'Humming along. Lovely light today.', resting: 'Only watching the clouds.' },
+  },
+  {
+    name: 'Bram', knack: 'quick',
+    meet: 'Bram. Short hops, big hums. Watch this.',
+    says: 'Quick hops, then a snooze. Good trade.',
+    moods: { home: 'Just stretching. Say the word.', flying: 'Hop, hop, hop... the next flower, please.', resting: 'Wings tired. Back in a blink. Mostly.' },
+  },
 ];
 
 /**

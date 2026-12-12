@@ -4,7 +4,7 @@ import type { GameState } from '../../game/state';
 import { NURSERY } from '../../mode';
 import { DetailsHead } from '../details/DetailsHead';
 import { BeeKnack } from '../pairing/BeeKnack';
-import { doingWords, knackWords, stateWord, timeLeftWords } from './beeWords';
+import { doingWords, knackWords, moodLine, stateWord, timeLeftWords } from './beeWords';
 
 type BeeCardProps = { s: GameState; now: number; bee: number; status: BeeStatus };
 
@@ -14,7 +14,7 @@ const flyingNames = (s: GameState, status: BeeStatus): [string, string] | null =
 
 /**
  * A bee's card, shaped like a plant's (bee batch 2): name and state, the knack in words with its bright and dim icons,
- * what it's doing, the time left (flying or resting only), and a line in its own voice. Information only: no buttons.
+ * what it's doing, the time left (flying or resting only), and two lines in its own voice. Information only: no buttons.
  */
 export function BeeCard({ s, now, bee, status }: BeeCardProps) {
   const folk = beeFolk(bee, NURSERY);
@@ -32,6 +32,7 @@ export function BeeCard({ s, now, bee, status }: BeeCardProps) {
           </div>
         </div>
         <p className="details-note" data-role="bee-says">“{folk.says}”</p>
+        <p className="details-note" data-role="bee-mood">“{moodLine(folk, status)}”</p>
       </div>
     </>
   );

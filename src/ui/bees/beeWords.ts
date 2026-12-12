@@ -27,5 +27,8 @@ export function timeLeftWords(status: BeeStatus, now: number): string | null {
 /** A bee's button, read out: `Pip, napping`. */
 export const beeLabel = (name: string, status: BeeStatus): string => `${name}, ${stateWord(status).toLowerCase()}`;
 
-/** The toast line when a bee is met as it lifts off: `🐝 Pip (quick): “Pip here! Quick wings today.”` Its name, knack and voice at once. */
-export const metBeeLine = (folk: BeeFolk): string => `🐝 ${folk.name} (${folk.knack}): “${folk.says}”`;
+/** The toast line when a bee is met as it lifts off: `🐝 Pip (quick): “Pip! Hi! Seeds? I’ll take them. Already going.”` Its name, knack and voice at once. */
+export const metBeeLine = (folk: BeeFolk): string => `🐝 ${folk.name} (${folk.knack}): “${folk.meet}”`;
+
+/** The bee's line for the state it's in, in its own voice (shown in its pop-over). */
+export const moodLine = (folk: BeeFolk, status: BeeStatus): string => folk.moods[status.kind];
