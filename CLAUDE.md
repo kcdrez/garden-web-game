@@ -27,10 +27,12 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
   `src/clock.ts`: game clock with the dev speed-up. `src/storage.ts`: localStorage save.
 - Run: `npm install`, then `npm run dev` (http://localhost:5173). `npm test` runs the rule tests.
 - **Phone preview:** KC often tests on a phone, where localhost doesn't reach. After a change, build
-  with `npx vite build --base=./ --outDir <scratch dir>` and republish the private claude.ai artifact
+  with `npx vite build --mode meadow-bloom-dev --base=./ --outDir <scratch dir>` and republish the private claude.ai artifact
   "Garden (preview)" so KC can refresh the same link. Republish with the **file-upload tool
   (`publish_files`) pointing at the built files**, never by pasting the built page into a message:
   that would cost tens of thousands of tokens per republish.
+  Always pass `--mode`: a build without it plays the old plots-and-almanac garden. The preview is the Bloom
+  dev build (tab title "Garden · Bloom (dev)"); use `--mode meadow-dev` only when KC asks for the slow core.
 - Create other folders only when needed.
 
 ## Agent team (experiment, started 2026-12-09)
