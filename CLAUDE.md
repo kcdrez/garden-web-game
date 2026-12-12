@@ -13,7 +13,12 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 ## Where things are
 - `design/brainstorm.md`: KC's brainstorm summary (vision, daily loop, resources, research,
   buildings, neighborhoods, endgame, technical notes). Treat it as KC's words; don't rewrite it.
-- `design/open-questions.md`: open questions and decisions (dated; KC decides).
+- `design/pick-up-here.md`: **start here.** The one current handoff note: what's built, what's
+  next, and KC's open questions. Short by design.
+- `design/open-questions.md`: every decision (D#) and open question (#), dated; KC decides. It's
+  ~90k tokens: **search it for a number or topic, never read it whole.**
+- `design/backlog.md`: Now / Next session / Stretch / Rejected. `design/archive/`: old handoff
+  notes and backlog history; read only when tracing how a call was made.
 - `src/game/`: pure game rules (take `now` as an argument; no browser code) and
   `content.ts` (all placeholder plants and numbers). `src/ui/` (React: `App.tsx` holds game state,
   the 1-second clock and actions; `Garden.tsx`, `Panels.tsx`), `src/main.tsx`: rendering and input.
@@ -21,12 +26,16 @@ watching them grow.** Earlier projects: `kcdrez/arena-ai`, `kcdrez/chocolatier`.
 - Run: `npm install`, then `npm run dev` (http://localhost:5173). `npm test` runs the rule tests.
 - **Phone preview:** KC often tests on a phone, where localhost doesn't reach. After a change, build
   with `npx vite build --base=./ --outDir <scratch dir>` and republish the private claude.ai artifact
-  "Garden (preview)" so KC can refresh the same link.
+  "Garden (preview)" so KC can refresh the same link. Republish with the **file-upload tool
+  (`publish_files`) pointing at the built files**, never by pasting the built page into a message:
+  that would cost tens of thousands of tokens per republish.
 - Create other folders only when needed.
 
 ## Agent team (experiment, started 2026-12-09)
 Project subagents live in `.claude/agents/`. KC directs; the main session coordinates and commits.
-KC calls them by name (2026-12-10); the agent types keep their role names.
+KC calls them by name (2026-12-10); the agent types keep their role names. KC may use names or
+roles; both mean the same agent. Every agent runs on Sonnet (`model:` in each file, 2026-12-12, to
+cut token use). If one agent's quality drops, change just that file's line to `model: opus`.
 - `game-designer` (**Desire**): 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
   records each question in `design/proposals/` (proposes, never decides)
 - `artist` (**Arthur**; renamed from ui-designer, 2026-12-11): owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
@@ -55,6 +64,24 @@ glossary") → PM writes a short brief in `design/briefs/` → game-designer / a
 PM scopes, KC decides → PM records →
 developer builds (unit + e2e tests green) → artist spot-checks → PM signs off → main session commits →
 play build for KC. The tester is on call, not a step. Edit the agent files as we learn.
+
+**Small-task fast path (2026-12-12, to cut token use).** A bug fix, a copy or number tweak, or a
+small change KC asked for directly skips the brief, the proposal and the sign-off: KC → Devin →
+main session commits. Paige updates the backlog and `pick-up-here.md` at the end of a batch of
+small tasks, not after each one. Call Arthur to spot-check only when what the player sees changed.
+Use the full flow for new features and anything KC hasn't already decided.
+
+**Keeping token use down (all agents and the main session):**
+- Start from `design/pick-up-here.md`. Search the decision log and backlog; don't read them whole.
+- Read only the range you need from big files (`src/game/content.ts`, long proposals and reports).
+- Run tests with `--reporter=dot` (`npm test -- --reporter=dot`, `npm run e2e -- --reporter=dot`).
+- Agent replies to the main session are short (each agent file gives a limit) and link to the
+  files instead of repeating them. The main session doesn't re-read a file an agent just reported
+  on unless it needs a detail.
+
+**Dev servers:** KC keeps playing on the dev server at port 5173. Never stop or restart it. If you
+need your own server, start it on another port (e.g. `npx vite --port 5191 --strictPort`) and stop
+only that process by its PID, never with `pkill` patterns.
 
 ## KC's preferences (learned on Arena / Chocolatier / Garden)
 - **Find the fun first.** Build a small playable slice and feel the loop before balancing numbers.
