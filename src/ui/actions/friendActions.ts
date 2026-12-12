@@ -4,7 +4,7 @@ import { harvestChoices, markChoicesSeen } from '../../game/harvestChoices';
 import { afterOk } from '../../game/state';
 import { graduate } from '../../game/mothers';
 import { fillPetal } from '../../game/petals';
-import { hearNewestRoots } from '../../game/voice';
+import { hearNewestRoots, rootedCount } from '../../game/voice';
 import { gameNow } from '../../clock';
 import { giftMessage, petalMessage, rootsMessage, stayMessage } from './messages';
 import { revealLater } from '../common/reveal';
@@ -46,7 +46,7 @@ export function friendActions(ctx: ActionContext): FriendActions {
       // the voice toast says their roots line there, with Undo instead of asking. Their Meadow details show the line
       // without replaying it. On desktop the garden stays in view; only the panel changes.
       const arrived = game.mothers?.length ?? 0;
-      const message = rootsMessage(p.friend.name, p.friend.personality, p.plant);
+      const message = rootsMessage(p.friend.name, p.friend.personality, p.plant, rootedCount(game, p.friend.personality));
       if (!apply((g, t) => graduate(g, plot, t, pace), message, atMother(arrived))) return;
       mark(hearNewestRoots);
       greetInMeadow(ctx, arrived);

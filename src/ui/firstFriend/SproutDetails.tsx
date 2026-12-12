@@ -1,5 +1,6 @@
 import type { Seedling } from '../../game/hatch';
 import type { GameState } from '../../game/state';
+import { keptCount, voiceText } from '../../game/voice';
 import { VOICE_LINES } from '../../mode';
 import { DetailsHead } from '../details/DetailsHead';
 import { KindLine } from '../friends/KindLine';
@@ -19,7 +20,7 @@ type SproutDetailsProps = { s: GameState; seedling: Seedling; onName(name: strin
  */
 export function SproutDetails({ s, seedling, onName, onCancel }: SproutDetailsProps) {
   const { plant, colour, pattern, copies, personality } = seedling;
-  const line = VOICE_LINES.sprouted[personality];
+  const line = voiceText('sprouted', personality, plant, VOICE_LINES, keptCount(s, personality));
   return (
     <>
       <DetailsHead tone="friend" title={sproutTitle(plant)} sub={<KindLine personality={personality} plant={plant} />}

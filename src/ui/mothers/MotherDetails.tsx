@@ -1,6 +1,7 @@
 import type { BPlusPace } from '../../game/content';
 import type { Mother } from '../../game/mothers';
 import { canWake } from '../../game/restSwitch';
+import { motherOrder } from '../../game/voice';
 import type { GameState } from '../../game/state';
 import { motherStatesAt } from '../../game/wellMothers';
 import type { Actions } from '../actions/types';
@@ -60,7 +61,7 @@ function RootedDetails({ s, now, pace, actions, index, m, prompted }: MotherDeta
     );
   };
   // A friend's own line is the bubble over their spot (SpotVoice); an elder's "pick me" stays here with their seed.
-  const line = m.elder ? <ElderLine m={m} moment={moment} /> : null;
+  const line = m.elder ? <ElderLine m={m} moment={moment} order={motherOrder(s, index)} /> : null;
   return (
     <>
       <DetailsHead tone="friend" title={m.name} face={<MotherFace m={m} />} note={personalityNote(m.personality, SHOWS.gifts)}

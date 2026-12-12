@@ -5,17 +5,19 @@ import { ALL_OF_ME_VOICE, CARRIES_VOICE, CARRIES_WORD, LENS_LINES } from './cont
 import type { Friend } from './friends';
 import type { Plot } from './growth';
 import type { Said } from './voice';
+import { variantIndex } from './variants';
 
 /** The hidden pattern a plain-looking plant carries, or null (nothing hidden, or it already wears a pattern). */
 const hiddenKind = (plot: Pick<Plot, 'pattern' | 'copies'>) =>
   plot.pattern?.kind === 'plain' ? plot.copies?.find((c) => c.kind !== 'plain')?.kind : undefined;
 
 /** What this friend's lens line says, or null when they have none (wearing a pattern, or no pattern data at all). */
-export function lensText(plot: Pick<Plot, 'pattern' | 'copies'>, friend: Pick<Friend, 'personality'>): string | null {
+export function lensText(plot: Pick<Plot, 'pattern' | 'copies'>, friend: Pick<Friend, 'personality' | 'name'>, order = 0): string | null {
   if (plot.pattern?.kind !== 'plain') return null;
   const kind = hiddenKind(plot);
-  if (kind && kind !== 'plain') return CARRIES_VOICE[friend.personality].replace('{pattern}', CARRIES_WORD[kind]);
-  return ALL_OF_ME_VOICE[friend.personality];
+  const variants = kind && kind !== 'plain' ? CARRIES_VOICE[friend.personality] : ALL_OF_ME_VOICE[friend.personality];
+  const text = variants[variantIndex(variants.length, [friend.name, 'lens'], order)];
+  return kind && kind !== 'plain' ? text.replace('{pattern}', CARRIES_WORD[kind]) : text;
 }
 
 /** The friend's fields after a watering at `now`: the count, the usual line, and the lens line when it's time. */

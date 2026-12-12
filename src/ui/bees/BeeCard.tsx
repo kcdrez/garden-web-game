@@ -6,7 +6,7 @@ import { DetailsHead } from '../details/DetailsHead';
 import type { Actions } from '../actions/types';
 import { BeeErrand } from './BeeErrand';
 import { BeeKnack } from '../pairing/BeeKnack';
-import { doingWords, knackWords, moodLine, stateWord, timeLeftWords } from './beeWords';
+import { doingWords, knackWords, moodLine, saysLine, stateWord, timeLeftWords } from './beeWords';
 
 type BeeCardProps = { s: GameState; now: number; bee: number; status: BeeStatus; actions: Actions };
 
@@ -33,7 +33,7 @@ export function BeeCard({ s, now, bee, status, actions }: BeeCardProps) {
             {time && <strong data-role="bee-time">{time}</strong>}
           </div>
         </div>
-        <p className="details-note" data-role="bee-says">“{folk.says}”</p>
+        <p className="details-note" data-role="bee-says">“{saysLine(folk)}”</p>
         <p className="details-note" data-role="bee-mood">“{moodLine(folk, status)}”</p>
         <BeeErrand s={s} now={now} bee={bee} status={status} actions={actions} />
       </div>

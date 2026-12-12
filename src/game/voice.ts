@@ -3,9 +3,10 @@
 // when it happened; things you do are stored on the plant (`said`), the rest is read from time.
 
 import { VOICE, type PersonalityId, type VoiceLineId } from './content';
+import { variantIndex } from './variants';
 
 /** A build's lines: every moment, in every voice (VOICE, or the Meadow builds' over it, see mode.ts). */
-export type VoiceLines = Record<VoiceLineId, Record<PersonalityId, string>>;
+export type VoiceLines = Record<VoiceLineId, Record<PersonalityId, string[]>>;
 import type { MotherState } from './drinking';
 import { stageTimes, type Friend } from './friends';
 import type { Plot } from './growth';
@@ -65,13 +66,22 @@ export function voiceBubbles(moment: VoiceMoment, fresh: boolean): VoiceLineId[]
   return fresh ? ['named', 'intro'] : ['intro'];
 }
 
+/**
+ * The variant they say (dialogue variety, rule A2): stable for this name and line, moved on by `order` (the friends of
+ * their personality before them; see friendOrder), so the card, the toast and the screen-reader text agree.
+ */
+const variantOf = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines, order: number): string => {
+  const variants = lines[line][personality];
+  return variants[variantIndex(variants.length, [name, line], order)];
+};
+
 /** A line's words with their name in: `Pip. I like that. Thank you.` */
-export const voiceText = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines = VOICE): string =>
-  lines[line][personality].replace('{name}', name);
+export const voiceText = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines = VOICE, order = 0): string =>
+  variantOf(line, personality, name, lines, order).replace('{name}', name);
 
 /** A line as screen readers hear it after "Pip says:": a leading name is dropped (`I like that. Thank you.`). */
-export const spokenText = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines = VOICE): string =>
-  lines[line][personality].replace(/^\{name\}[.!,]?\s*/, '').replace('{name}', name);
+export const spokenText = (line: VoiceLineId, personality: PersonalityId, name: string, lines: VoiceLines = VOICE, order = 0): string =>
+  variantOf(line, personality, name, lines, order).replace(/^\{name\}[.!,]?\s*/, '').replace('{name}', name);
 
 /** The player has seen the line said `at` on the kept plant on this tile (same state if nothing changes). */
 export function hearFriend(s: GameState, tile: number, at: number): GameState {
@@ -103,3 +113,24 @@ export function firstOfPersonality(s: GameState, friend: Friend): boolean {
   if ((s.mothers ?? []).some(same)) return false;
   return !s.plots.some((p) => p?.friend && p.friend !== friend && same(p.friend) && p.friend.since < friend.since);
 }
+
+const samePersonality = (personality: PersonalityId) => (p: { personality: PersonalityId }) => p.personality === personality;
+
+/** How many rooted plants have this personality: the order the next one to root gets (what the roots toast uses). */
+export const rootedCount = (s: GameState, personality: PersonalityId): number => (s.mothers ?? []).filter(samePersonality(personality)).length;
+
+/** A kept plant's place among their personality (rooted ones first, then kept ones that came before): its variant offset. */
+export function friendOrder(s: GameState, friend: Friend): number {
+  const before = s.plots.filter((p) => p?.friend && p.friend !== friend && samePersonality(friend.personality)(p.friend) && p.friend.since < friend.since);
+  return rootedCount(s, friend.personality) + before.length;
+}
+
+/** A rooted plant's place among their personality's rooted plants (those before them in the Meadow). */
+export const motherOrder = (s: GameState, index: number): number => {
+  const mothers = s.mothers ?? [];
+  return mothers.slice(0, index).filter(samePersonality(mothers[index]?.personality)).length;
+};
+
+/** How many kept and rooted plants have this personality: the order a sprout's first words get (they have no name yet). */
+export const keptCount = (s: GameState, personality: PersonalityId): number =>
+  rootedCount(s, personality) + s.plots.filter((p) => p?.friend && samePersonality(personality)(p.friend)).length;

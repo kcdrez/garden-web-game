@@ -7,7 +7,7 @@ import { moveBlock } from '../../game/moveToGarden';
 import { canLean, lovesNow } from '../../game/stageMoments';
 import { helperBusyMs, isFirstPest, pestNow } from '../../game/tending';
 import type { GameState } from '../../game/state';
-import { friendVoice } from '../../game/voice';
+import { friendOrder, friendVoice } from '../../game/voice';
 import { DetailsHead } from '../details/DetailsHead';
 import { Greetings } from '../firstFriend/Greetings';
 import type { Actions } from '../actions/types';
@@ -44,7 +44,7 @@ export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
         lines={<><LookLine plant={plant} colour={colour} pattern={pattern} /><CarriesLine copies={copies} /></>}
         face={<PlantFace plant={plant} colour={colour} pattern={pattern} stage={bloomed ? 'grown' : friendArtStage(friend)} />} />
       <div className="details-body">
-        <VoiceLine name={friend.name} personality={friend.personality} event={friendVoice(cell.seedling, friend, now)} fresh={false} />
+        <VoiceLine name={friend.name} personality={friend.personality} event={friendVoice(cell.seedling, friend, now)} fresh={false} order={friendOrder(s, friend)} />
         <Greetings s={s} hatch={cell.seedling} />
         {bloomed
           ? <MoveButton block={moveBlock(s, spot, now)} onMove={() => actions.moveToGarden(spot, friend.name)} />

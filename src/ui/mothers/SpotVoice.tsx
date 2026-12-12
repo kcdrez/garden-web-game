@@ -1,6 +1,6 @@
 import type { MotherState } from '../../game/drinking';
 import type { Mother } from '../../game/mothers';
-import { motherVoice } from '../../game/voice';
+import { motherOrder, motherVoice } from '../../game/voice';
 import type { GameState } from '../../game/state';
 import type { Actions } from '../actions/types';
 import { useLinger } from '../common/useLinger';
@@ -20,17 +20,17 @@ export function SpotVoice({ s, actions, index, state, selected }: SpotVoiceProps
   const { shown, lingering } = useLinger(selected, BUBBLE_LINGER_MS);
   const m = s.mothers?.[index];
   if (!shown || !m || m.elder) return null;
-  return <SpotBubble m={m} index={index} state={state} actions={actions} lingering={lingering} />;
+  return <SpotBubble s={s} m={m} index={index} state={state} actions={actions} lingering={lingering} />;
 }
 
-type SpotBubbleProps = { m: Mother; index: number; state: MotherState; actions: Actions; lingering: boolean };
+type SpotBubbleProps = { s: GameState; m: Mother; index: number; state: MotherState; actions: Actions; lingering: boolean };
 
-function SpotBubble({ m, index, state, actions, lingering }: SpotBubbleProps) {
+function SpotBubble({ s, m, index, state, actions, lingering }: SpotBubbleProps) {
   const voice = motherVoice(m, state);
   const fresh = useFreshLine(voice, m.heard, (at) => actions.hearMother(index, at));
   return (
     <div className={`spot-bubble${lingering ? ' linger' : ''}`} style={lingering ? { animationDuration: `${BUBBLE_LINGER_MS}ms` } : undefined}>
-      <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} />
+      <VoiceLine name={m.name} personality={m.personality} event={voice} fresh={fresh} order={motherOrder(s, index)} />
     </div>
   );
 }

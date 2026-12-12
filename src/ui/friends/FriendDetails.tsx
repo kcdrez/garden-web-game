@@ -3,7 +3,7 @@ import { giftDetails } from '../../game/gifts';
 import type { Plot } from '../../game/growth';
 import { wateringOpen } from '../../game/petals';
 import type { GameState } from '../../game/state';
-import { firstOfPersonality, friendVoice } from '../../game/voice';
+import { firstOfPersonality, friendOrder, friendVoice } from '../../game/voice';
 import type { Actions } from '../actions/types';
 import { MoreInfo } from '../common/MoreInfo';
 import { DetailsHead } from '../details/DetailsHead';
@@ -44,7 +44,8 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
   const voice = friendVoice(plot, friend, now);
   const fresh = useFreshLine(voice, friend.heard, (at) => actions.hearFriend(index, at));
   const meeting = fresh && voice.moment === 'named' && firstOfPersonality(s, friend);
-  const tell = friend.told ? lensText(plot, friend) : null;
+  const order = friendOrder(s, friend);
+  const tell = friend.told ? lensText(plot, friend, order) : null;
   const her = { s, now, actions, index };
   const kind = { personality: friend.personality, plant: plot.plant, like: lineParentName(s, plot) };
   const looks = (
@@ -58,7 +59,7 @@ function KeptPlantDetails({ s, now, actions, index, plot, friend }: FriendDetail
         note={personalityNote(friend.personality, SHOWS.gifts)} face={face}
         rename={{ onRename: (name) => actions.renameFriend(index, name), role: 'rename-friend' }} />
       <div className="details-body">
-        <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} tell={tell} />
+        <VoiceLine name={friend.name} personality={friend.personality} event={voice} fresh={fresh} tell={tell} order={order} />
         {friend.told && !voice.tells && tell && <LensQuote text={tell} />}
         <GrownSteps {...her} stage={stage} />
         {SHOWS.gifts && <FriendGift {...her} friend={friend} />}
