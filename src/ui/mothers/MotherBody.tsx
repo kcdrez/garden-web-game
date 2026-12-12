@@ -15,6 +15,7 @@ import { TraitLines } from '../friends/TraitLines';
 import { GiftBox } from '../gifts/GiftBox';
 import { giftIcons } from '../gifts/labels';
 import { PairButton } from '../pairing/PairButton';
+import { GatherDewButton } from './GatherDewButton';
 import { LineSeedsButton } from './LineSeedsButton';
 import { RestSwitch } from './RestSwitch';
 import type { PairingView } from '../pairing/pairingView';
@@ -51,6 +52,7 @@ export function MotherBody({ s, m, index, state, now, pace, actions, canWake, on
           upkeep={upkeepOf(m)} pairingLeftMs={pairing?.remainingMs ?? null} />
       )}
       <TraitLines lean={m.lean} loves={m.loves} marks={m.marks} drinks={m.drinks} />
+      <GatherDewButton s={s} m={m} index={index} now={now} actions={actions} />
       {note && <StateNote state={state} text={note} actions={actions} />}
       {CALL_BEE_BACK && pairing && <CallBeeBackButton spot={pairing.spot} onCall={actions.callBeeBack} />}
       {SHOWS.gifts && (

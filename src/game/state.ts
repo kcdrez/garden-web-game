@@ -3,7 +3,7 @@
 // State stores timestamps; everything time-based is computed when read (no ticking; see settle.ts).
 
 import type { BeeRest } from './beeRest';
-import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type PlantId } from './content';
+import { GARDEN, PLANT_IDS, START, WELL_LEVELS, type JarId, type PlantId } from './content';
 import { CORNERS } from './corners';
 import type { Plot } from './growth';
 import type { Gardener } from './elderSeeds';
@@ -22,7 +22,7 @@ import type { Helper } from './tending';
 import type { WaterState, WellState } from './well';
 
 export interface GameState {
-  version: 35;
+  version: 36;
   /** Real time the save began (the playtest timer, playTime.ts). Missing in saves made before it existed. */
   startedAt?: number;
   /** The player's name for their garden (the header; neighbors later). */
@@ -83,6 +83,8 @@ export interface GameState {
   huff?: Huff;
   /** The one helper, while it's busy tending (tending.ts). Missing: free. */
   helper?: Helper;
+  /** What's in each jar (dew.ts), by jar. Missing: all empty. */
+  jars?: Partial<Record<JarId, number>>;
 }
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
@@ -95,7 +97,7 @@ const counts = (n: number) =>
 
 export function newGame(now: number): GameState {
   return {
-    version: 35,
+    version: 36,
     startedAt: now,
     gardenName: GARDEN.defaultName,
     coins: START.coins,

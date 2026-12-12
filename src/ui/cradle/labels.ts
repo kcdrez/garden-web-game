@@ -131,3 +131,9 @@ export const sendHelperText = (kind: PestKind, busyMs: number): string => {
 
 /** The toast for a lean: `Leans toward the sun`. */
 export const leanMessage = (lean: Lean): string => STAGE_MOMENTS.leans[lean].card;
+
+/** The pest card's two outcomes, shown up front (3A): tend it, or ignore it. */
+export const pestOutcomeLines = (): string[] => [
+  PESTS.outcomes.tend,
+  PESTS.outcomes.ignore.replace('{pct}', String(Math.round(PESTS.slowdown[1] * 100))),
+];

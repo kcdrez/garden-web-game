@@ -105,6 +105,8 @@ export interface FriendActions {
 export interface MotherActions {
   /** Collect a mother's ripe gift (index in the mother garden). */
   collectMotherGift(index: number): void;
+  /** Gather dew from a shade-leaning friend into the jar (index in the Meadow). */
+  gatherDew(index: number): void;
   /** Take seeds of her line instead of her ripe gift. */
   takeLineSeeds(index: number): void;
   /** 🌙 Rest a mother (she stops drinking; her gift waits). */

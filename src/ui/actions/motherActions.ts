@@ -1,9 +1,11 @@
+import { gatherAmount, gatherDew } from '../../game/dew';
 import { PLANTS } from '../../game/content';
 import { seedTake, takeLineSeeds } from '../../game/lineSeeds';
 import { collectMotherGift, motherGiftStatus } from '../../game/mothers';
 import { restMother, wakeMother } from '../../game/restSwitch';
 import { tabOf } from '../../game/seedTabs';
 import { gameNow } from '../../clock';
+import { gatheredMessage } from '../mothers/dewLabels';
 import { giftMessage, lineSeedsMessage, wakeMessage } from './messages';
 import type { ActionContext, MotherActions } from './types';
 
@@ -15,6 +17,7 @@ export function motherActions({ game, pace, apply, patchUi }: ActionContext): Mo
       const gift = m ? motherGiftStatus(game, m, gameNow()) : null;
       apply((g, t) => collectMotherGift(g, index, t, pace), giftMessage(gift, m?.name ?? ''));
     },
+    gatherDew: (index) => apply((g, t) => gatherDew(g, index, t), gatheredMessage(nameOf(index) ?? '', gatherAmount(game, 'dew'))),
     // Seeds added to her pouch also pick her line, so the next empty plot tap plants it (D47; a full pouch adds none and changes nothing).
     takeLineSeeds: (index) => {
       const m = game.mothers?.[index];

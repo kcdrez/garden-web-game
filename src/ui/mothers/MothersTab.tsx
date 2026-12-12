@@ -1,5 +1,6 @@
 import { motherStatesAt, wellMothers } from '../../game/wellMothers';
 import type { ViewProps } from '../viewProps';
+import { DewJar } from './DewJar';
 import { CupsLine } from './CupsLine';
 import { MeadowField } from './MeadowField';
 import { meadowDrinks, mothersNoteText } from './meadowWaterLabels';
@@ -29,6 +30,7 @@ export function MothersTab(props: ViewProps) {
           {meadowDrinks(w) && <span className="muted"><IconText text={mothersNoteText(w)} /></span>}
         </div>
       )}
+      <DewJar s={s} />
       <MeadowField {...props} states={motherStatesAt(s, now)} />
     </>
   );

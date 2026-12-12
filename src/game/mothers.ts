@@ -38,6 +38,8 @@ export interface Mother {
   marks?: PestKind[];
   /** Kept from their raise (pests.ts): how they drink, once tended in their thirst. Missing: unknown. */
   drinks?: Drinks;
+  /** Dew gathering (dew.ts): when the dew was last gathered from them. Missing: never. */
+  gatheredAt?: number;
   /** One of the gardener's elders (the first-friend slice, family.ts): never paired with another elder. Missing: no. */
   elder?: true;
   /** When she was asked to stay, and when she graduated. */

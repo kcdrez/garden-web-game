@@ -13,7 +13,8 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV34 = Omit<GameState, 'version'> & { version: 34 };
+type SaveV35 = Omit<GameState, 'version' | 'jars'> & { version: 35 };
+type SaveV34 = Omit<SaveV35, 'version'> & { version: 34 };
 type SaveV33 = Omit<SaveV34, 'version' | 'helper'> & { version: 33 };
 type SaveV32 = Omit<SaveV33, 'version'> & { version: 32 };
 type SaveV31 = Omit<SaveV32, 'version'> & { version: 31 };
@@ -165,7 +166,10 @@ const fromV32 = (old: SaveV32): SaveV33 => ({ ...old, version: 33 });
 const fromV33 = (old: SaveV33): SaveV34 => ({ ...old, version: 34 });
 
 /** v34 → v35 (thirst, batch 4): a raise's pests may carry how they drink, a plant too; none yet, so nothing changes. */
-const fromV34 = (old: SaveV34): GameState => ({ ...old, version: 35 });
+const fromV34 = (old: SaveV34): SaveV35 => ({ ...old, version: 35 });
+
+/** v35 → v36 (the dew jar, D268): no jar has anything in it yet. */
+const fromV35 = (old: SaveV35): GameState => ({ ...old, version: 36 });
 
 /** Is this a Meadow save (the first-friend slice's gardener)? */
 const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
@@ -175,15 +179,16 @@ const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.garden
  * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 35) return raw as GameState;
-  if (raw.version === 34) return fromV34(raw as SaveV34);
-  if (raw.version === 33) return fromV34(fromV33(raw as SaveV33));
-  if (raw.version === 32) return fromV34(fromV33(fromV32(raw as SaveV32)));
+  if (raw.version === 36) return raw as GameState;
+  if (raw.version === 35) return fromV35(raw as SaveV35);
+  if (raw.version === 34) return fromV35(fromV34(raw as SaveV34));
+  if (raw.version === 33) return fromV35(fromV34(fromV33(raw as SaveV33)));
+  if (raw.version === 32) return fromV35(fromV34(fromV33(fromV32(raw as SaveV32))));
   if (isMeadowSave(raw)) return null;
-  if (raw.version === 31) return fromV34(fromV33(fromV32(fromV31(raw as SaveV31))));
-  if (raw.version === 30) return fromV34(fromV33(fromV32(fromV31(fromV30(raw as SaveV30)))));
+  if (raw.version === 31) return fromV35(fromV34(fromV33(fromV32(fromV31(raw as SaveV31)))));
+  if (raw.version === 30) return fromV35(fromV34(fromV33(fromV32(fromV31(fromV30(raw as SaveV30))))));
   const v29 = toV29(raw);
-  return v29 && fromV34(fromV33(fromV32(fromV31(fromV30(fromV29(v29))))));
+  return v29 && fromV35(fromV34(fromV33(fromV32(fromV31(fromV30(fromV29(v29)))))));
 }
 
 /** A v29 save from a parsed one, or null when it's too old. */
