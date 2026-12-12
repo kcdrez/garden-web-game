@@ -53,7 +53,7 @@ export const stayMessage = (name: string): Message => ({ text: `Meet ${name}`, k
  * Moving to the Meadow, in their voice (the voice toast, D50, with Undo): `“So much room. Thank you for
  * all of it.”` over `🌳 Pip moved to the Meadow` (D107); in the cradle row, `what` is their bloom (D225).
  */
-export function rootsMessage(name: string, personality: PersonalityId, plant: PlantId, what = `🌳 ${name} moved to the Meadow`): Message {
+export function rootsMessage(name: string, personality: PersonalityId, plant: PlantId, what = `🌳 ${name} moved to the Garden`): Message {
   const said = `${saysText(name, spokenText('roots', personality, name, VOICE_LINES))} ${what.replace(/^\S+ /, '')}.`;
   return { text: what, voice: { face: PLANTS[plant].emoji, line: quoted(voiceText('roots', personality, name, VOICE_LINES)), said } };
 }

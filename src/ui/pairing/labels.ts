@@ -141,4 +141,4 @@ export const pollinatingSpotLabel = (awake: string | undefined, pairing: { them:
 
 /** The rail's chip for an unmet seedling (wins over ripe gifts), and what it reads. [PLACEHOLDER: spec's new words] */
 export const SEEDLING_CHIP = '🌱 Seedling';
-export const SEEDLING_CHIP_SAYS = 'New seedling in the Meadow';
+export const SEEDLING_CHIP_SAYS = 'New seedling in the Nursery';

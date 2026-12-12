@@ -68,7 +68,7 @@ export const linePerkText = (personality: PersonalityId, parent: string, coins: 
   `${likeParentText(personality, parent)}: ${cropPerk(personality, coins)}`;
 
 /** Under the perk on a friend who isn't rooted yet (D147 item 1): their seeds come later. */
-export const SEEDS_LATER = "Their seeds come once they're in the Meadow.";
+export const SEEDS_LATER = "Their seeds come once they're in the Garden.";
 
 /**
  * The stage row on the front of their details (KC #22, W1): where they are and the next change,
@@ -76,7 +76,7 @@ export const SEEDS_LATER = "Their seeds come once they're in the Meadow.";
  */
 export function nextStageRow(stage: FriendStage): { label: string; ms: number } | null {
   if (stage.kind === 'friend') return { label: '🌱 Young · Full-grown in:', ms: stage.grownInMs };
-  if (stage.kind === 'grown') return { label: '🌿 Grown · To the Meadow in:', ms: stage.readyInMs };
+  if (stage.kind === 'grown') return { label: '🌿 Grown · To the Garden in:', ms: stage.readyInMs };
   return null;
 }
 

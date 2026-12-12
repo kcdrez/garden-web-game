@@ -80,7 +80,7 @@ export function pairPartners(state: GameState, index: number, now: number): numb
 }
 
 /** Why a plant can't pick a partner when there's no one to pair with (an elder's own seed doesn't need one). */
-export const NO_PARTNER = 'No partner in the Meadow yet';
+export const NO_PARTNER = 'No partner in the Garden yet';
 
 /**
  * No bee home: one is `the clearing` (as built), more are the Meadow's bees (B4-1), some resting (D247).

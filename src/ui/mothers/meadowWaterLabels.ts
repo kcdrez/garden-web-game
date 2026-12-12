@@ -14,7 +14,7 @@ export const mothersNoteText = (w: WellMothers): string => `Awake plants drink $
 
 /** The Well's More info: what each awake plant drinks. */
 export const upkeepEachText = (w: WellMothers): string =>
-  `All plants awake in the Meadow drink ${w.upkeepEach} 💧/hr each. Resting plants drink nothing.`;
+  `All plants awake in the Garden drink ${w.upkeepEach} 💧/hr each. Resting plants drink nothing.`;
 
 /** The Well's More info: how many can be awake (the Well keeps most of its Water for planting; no share math). */
 export const plantingShareText = (w: WellMothers): string =>
@@ -23,7 +23,7 @@ export const plantingShareText = (w: WellMothers): string =>
 /** Who wakes next: the first plant resting for the Well, room for more awake, or none (the next to move rests). D107. */
 export function nextToWakeText(w: WellMothers): string {
   if (w.nextToDrink) return `${w.nextToDrink} wakes next, when the Well has room.`;
-  if (w.freeSeats === 0) return 'No room to spare: the next plant to move to the Meadow rests.';
-  if (w.freeSeats === 1) return 'Room for 1 more: the next plant to move to the Meadow is awake.';
-  return `Room for ${w.freeSeats} more: the next ${w.freeSeats} to move to the Meadow are awake.`;
+  if (w.freeSeats === 0) return 'No room to spare: the next plant to move to the Garden rests.';
+  if (w.freeSeats === 1) return 'Room for 1 more: the next plant to move to the Garden is awake.';
+  return `Room for ${w.freeSeats} more: the next ${w.freeSeats} to move to the Garden are awake.`;
 }

@@ -29,7 +29,7 @@ const fromSeedHead = (id: PlantId): string => {
 function lockedSeedError(id: PlantId): string {
   const { unlock } = PLANTS[id];
   if (unlock === 'start') return HELD_BY_TUTORIAL;
-  if (unlock === 'pairing') return 'Only a pairing in the Meadow makes this one';
+  if (unlock === 'pairing') return 'Only a pairing in the Garden makes this one';
   if (unlock === 'seeding') return fromSeedHead(id);
   return unlock === 'almanac' ? 'Coming in a later Almanac chapter' : `Study ${researchName(unlock as ResearchId)} first`;
 }
