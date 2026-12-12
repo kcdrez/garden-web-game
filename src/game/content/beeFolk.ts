@@ -10,6 +10,7 @@ export interface BeeMoods {
   home: string;
   flying: string;
   resting: string;
+  foraging: string;
 }
 
 /** A bee: its name, its knack, and its voice: `meet` (first lift-off toast), `says` (the pop-over line) and `moods`. */
@@ -27,19 +28,19 @@ export const BEE_FOLK: readonly BeeFolk[] = [
     name: 'Pip', knack: 'quick',
     meet: 'Pip! Hi! Seeds? I’ll take them. Already going.',
     says: 'Fast legs, short trips. I like fast.',
-    moods: { home: 'Ready! Ready! Point me anywhere.', flying: 'Zoom zoom zoom, nearly there!', resting: 'Just... a tiny... nap...' },
+    moods: { home: 'Ready! Ready! Point me anywhere.', flying: 'Zoom zoom zoom, nearly there!', resting: 'Just... a tiny... nap...', foraging: 'Treat! Treat! Back with something shiny!' },
   },
   {
     name: 'Mimsy', knack: 'steady',
     meet: 'Mimsy. Hello, friend. I’ll get it there, no hurry.',
     says: 'Slow wings, long trips. I like slow.',
-    moods: { home: 'Settled in. Whenever you are.', flying: 'Humming along. Lovely light today.', resting: 'Only watching the clouds.' },
+    moods: { home: 'Settled in. Whenever you are.', flying: 'Humming along. Lovely light today.', resting: 'Only watching the clouds.', foraging: 'Wandering the clover. Back when I have something nice.' },
   },
   {
     name: 'Bram', knack: 'quick',
     meet: 'Bram. Short hops, big hums. Watch this.',
     says: 'Quick hops, then a snooze. Good trade.',
-    moods: { home: 'Just stretching. Say the word.', flying: 'Hop, hop, hop... the next flower, please.', resting: 'Wings tired. Back in a blink. Mostly.' },
+    moods: { home: 'Just stretching. Say the word.', flying: 'Hop, hop, hop... the next flower, please.', resting: 'Wings tired. Back in a blink. Mostly.', foraging: 'Hop, sniff, hop. I will find you something.' },
   },
 ];
 

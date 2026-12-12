@@ -2,10 +2,11 @@
 
 import type { BeeStatus } from '../../game/beeStatus';
 import type { BeeFolk, Knack } from '../../game/content';
+import { ERRAND } from '../../game/content';
 import { formatDuration } from '../format';
 
 /** The state in one word, under the bee's name. */
-export const stateWord = (status: BeeStatus): string => ({ flying: 'Flying', resting: 'Napping', home: 'At home' })[status.kind];
+export const stateWord = (status: BeeStatus): string => ({ flying: 'Flying', foraging: 'Foraging', resting: 'Napping', home: 'At home' })[status.kind];
 
 /** The knack in words, beside its bright and dim icons. */
 export const knackWords = (knack: Knack): string => (knack === 'quick' ? 'Quick: short flights, long naps' : 'Steady: long flights, never tired');
@@ -13,6 +14,7 @@ export const knackWords = (knack: Knack): string => (knack === 'quick' ? 'Quick:
 /** What the bee is doing: `names` are the two plants it flies between, first-picked first. */
 export function doingWords(status: BeeStatus, names: [string, string] | null): string {
   if (status.kind === 'resting') return 'Napping at the hive';
+  if (status.kind === 'foraging') return ERRAND.foragingNote;
   if (status.kind === 'home' || !names) return 'At home, ready to fly';
   return names[0] === names[1] ? `Taking ${names[0]}'s seed to a new place` : `Taking ${names[0]}'s seed to ${names[1]}`;
 }
@@ -21,7 +23,7 @@ export function doingWords(status: BeeStatus, names: [string, string] | null): s
 export function timeLeftWords(status: BeeStatus, now: number): string | null {
   if (status.kind === 'home') return null;
   const left = formatDuration(Math.max(0, status.endsAt - now));
-  return status.kind === 'flying' ? `Back in ${left}` : `Awake in ${left}`;
+  return status.kind === 'resting' ? `Awake in ${left}` : `Back in ${left}`;
 }
 
 /** A bee's button, read out: `Pip, napping`. */

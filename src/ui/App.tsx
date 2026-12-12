@@ -16,6 +16,7 @@ import { nameActions } from './actions/nameActions';
 import { builderActions } from './actions/builderActions';
 import { linkActions } from './actions/linkActions';
 import { voiceActions } from './actions/voiceActions';
+import { beeActions } from './actions/beeActions';
 import { pairingActions } from './actions/pairingActions';
 import { firstFriendActions } from './actions/firstFriendActions';
 import { cradleActions } from './actions/cradleActions';
@@ -82,7 +83,7 @@ export function App() {
   const actions: Actions = {
     ...gardenActions(ctx), ...potActions(ctx), ...potModeActions(ctx), ...loosePotActions(ctx), ...friendActions(ctx), ...motherActions(ctx),
     ...panelActions(ctx), ...detailsActions(ctx), ...nameActions(ctx), ...builderActions(ctx), ...linkActions(ctx),
-    ...voiceActions(ctx), ...pairingActions(ctx), ...firstFriendActions(ctx), ...cradleActions(ctx), ...blockedActions(ctx),
+    ...voiceActions(ctx), ...pairingActions(ctx), ...beeActions(ctx), ...firstFriendActions(ctx), ...cradleActions(ctx), ...blockedActions(ctx),
   };
 
   const changePace = (p: BPlusPace) => {

@@ -32,6 +32,7 @@
 //   unlocks.ts     Build unlock gating: when dew, nectar and the lean ask open.
 //   bite.ts        The can: the dew cost and share of a stage's wait it cuts (D268).
 //   beeFolk.ts     The bees' names and knacks, quick or steady (D288).
+//   errand.ts      The bee's treat errand: cost, times, find odds and words (D296).
 
 export { HOUR } from './time';
 export * from './plants';
@@ -54,3 +55,4 @@ export * from './openHanded';
 export * from './unlocks';
 export * from './bite';
 export * from './beeFolk';
+export * from './errand';

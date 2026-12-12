@@ -5,9 +5,10 @@
 // Pure rules: the build's bee arrivals come in as an argument; how many bees have come is read from the pairings so
 // far, and never goes back (D213). A bee comes only when you can use them (D229): never more bees than your friends in
 // the Meadow (every pairing needs one of yours, and each is in one pairing at a time), at least one; a bee already out
-// is never taken away. A bee resting after a flight (beeRest.ts, the bloom core) isn't home either.
+// is never taken away. A bee resting after a flight (beeRest.ts, the bloom core) or out on a treat errand (errand.ts) isn't home either.
 
 import { restingBees } from './beeRest';
+import { foragingBees } from './errand';
 import { bloomedFriends } from './bloomedFriends';
 import { yourRooted } from './family';
 import type { NurseryRules } from './nursery';
@@ -85,7 +86,7 @@ function busyBees(s: GameState, rules: NurseryRules): number[] {
 
 /** The bees home at `now`, free to pollinate, in order: as many as aren't out or resting, the lowest free ones. */
 export function homeBees(s: GameState, now: number, rules: NurseryRules = {}): number[] {
-  const away = [...busyBees(s, rules), ...restingBees(s, now)];
+  const away = [...busyBees(s, rules), ...restingBees(s, now), ...foragingBees(s, now)];
   const count = beeCount(s, rules, now);
   const free = Array.from({ length: count + away.length }, (_, b) => b).filter((b) => !away.includes(b));
   return free.slice(0, Math.max(0, count - away.length));

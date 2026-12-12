@@ -14,10 +14,11 @@ type ResearchV23 = { done: (ResearchId | OldBeesId)[]; current: { id: ResearchId
 /** A v26 nursery spot: its seed (no bee named) and its own pairing count, its ladder. */
 type ClearingV26 = Exclude<Clearing, { stage: 'pairing' }> | Omit<Extract<Clearing, { stage: 'pairing' }>, 'bee'>;
 type SpotV26 = { clearing: ClearingV26 | null; pairings: number };
-type SaveV40 = Omit<GameState, 'version'> & { version: 40 };
-type SaveV39 = Omit<GameState, 'version'> & { version: 39 };
-type SaveV38 = Omit<GameState, 'version'> & { version: 38 };
-type SaveV37 = Omit<GameState, 'version' | 'guests'> & { version: 37 };
+type SaveV41 = Omit<GameState, 'version' | 'errands'> & { version: 41 };
+type SaveV40 = Omit<SaveV41, 'version'> & { version: 40 };
+type SaveV39 = Omit<SaveV41, 'version'> & { version: 39 };
+type SaveV38 = Omit<SaveV41, 'version'> & { version: 38 };
+type SaveV37 = Omit<SaveV41, 'version' | 'guests'> & { version: 37 };
 type SaveV36 = Omit<SaveV37, 'version'> & { version: 36 };
 type SaveV35 = Omit<SaveV36, 'version' | 'jars'> & { version: 35 };
 type SaveV34 = Omit<SaveV35, 'version'> & { version: 34 };
@@ -187,10 +188,13 @@ const fromV37 = (old: SaveV37): SaveV39 => ({ ...old, version: 39 });
 const fromV38 = (old: SaveV38): SaveV39 => ({ ...old, version: 39 });
 
 /** v39 → v40 (build unlock gating): a save already past the unlocks keeps its features, so nobody loses one. */
-const fromV39 = (old: SaveV39): GameState => syncUnlocks({ ...old, version: 41 }, Date.now());
+const fromV39 = (old: SaveV39): GameState => syncUnlocks({ ...old, version: 42 }, Date.now());
 
 /** v40 → v41 (lens lines, D298): a friend may carry `waterings` and `told`; none yet, so nothing changes. */
-const fromV40 = (old: SaveV40): GameState => ({ ...old, version: 41 });
+const fromV40 = (old: SaveV40): SaveV41 => ({ ...old, version: 41 });
+
+/** v41 → v42 (bee task 2, D296): a bee may be out on a treat errand; none yet, so nothing changes. */
+const fromV41 = (old: SaveV41): GameState => ({ ...old, version: 42 });
 
 /** Is this a Meadow save (the first-friend slice's gardener)? */
 const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.gardener;
@@ -200,8 +204,9 @@ const isMeadowSave = (raw: object): boolean => 'gardener' in raw && !!raw.garden
  * Meadow save from before the stage ladder (D263: it starts fresh; the brief's build note for KC).
  */
 export function migrateSave(raw: { version?: number }): GameState | null {
-  if (raw.version === 41) return raw as GameState;
-  if (raw.version === 40) return fromV40(raw as SaveV40);
+  if (raw.version === 42) return raw as GameState;
+  if (raw.version === 41) return fromV41(raw as SaveV41);
+  if (raw.version === 40) return fromV41(fromV40(raw as SaveV40));
   const v39 = toV39(raw);
   return v39 && fromV39(v39);
 }

@@ -9,7 +9,7 @@ import { BeeCard } from './BeeCard';
 export function BeePopover({ s, now, ui, actions, bee, trigger }: ViewProps & { bee: number; trigger: ReactElement }) {
   return (
     <DetailsPopover open={isSelected(ui, 'bee', bee)} onOpenChange={(o) => actions.showDetails('bee', bee, o)} trigger={trigger}>
-      <BeeCard s={s} now={now} bee={bee} status={beeStatus(s, bee, now)} />
+      <BeeCard s={s} now={now} bee={bee} status={beeStatus(s, bee, now)} actions={actions} />
     </DetailsPopover>
   );
 }

@@ -3,10 +3,12 @@ import type { BeeStatus } from '../../game/beeStatus';
 import type { GameState } from '../../game/state';
 import { NURSERY } from '../../mode';
 import { DetailsHead } from '../details/DetailsHead';
+import type { Actions } from '../actions/types';
+import { BeeErrand } from './BeeErrand';
 import { BeeKnack } from '../pairing/BeeKnack';
 import { doingWords, knackWords, moodLine, stateWord, timeLeftWords } from './beeWords';
 
-type BeeCardProps = { s: GameState; now: number; bee: number; status: BeeStatus };
+type BeeCardProps = { s: GameState; now: number; bee: number; status: BeeStatus; actions: Actions };
 
 /** The plants a flying bee goes between, by name (first-picked first), or null when it isn't flying. */
 const flyingNames = (s: GameState, status: BeeStatus): [string, string] | null =>
@@ -14,9 +16,9 @@ const flyingNames = (s: GameState, status: BeeStatus): [string, string] | null =
 
 /**
  * A bee's card, shaped like a plant's (bee batch 2): name and state, the knack in words with its bright and dim icons,
- * what it's doing, the time left (flying or resting only), and two lines in its own voice. Information only: no buttons.
+ * what it's doing, the time left (away or resting only), two lines in its own voice, and the treat errand (BeeErrand).
  */
-export function BeeCard({ s, now, bee, status }: BeeCardProps) {
+export function BeeCard({ s, now, bee, status, actions }: BeeCardProps) {
   const folk = beeFolk(bee, NURSERY);
   if (!folk) return null;
   const time = timeLeftWords(status, now);
@@ -33,6 +35,7 @@ export function BeeCard({ s, now, bee, status }: BeeCardProps) {
         </div>
         <p className="details-note" data-role="bee-says">“{folk.says}”</p>
         <p className="details-note" data-role="bee-mood">“{moodLine(folk, status)}”</p>
+        <BeeErrand s={s} now={now} bee={bee} status={status} actions={actions} />
       </div>
     </>
   );

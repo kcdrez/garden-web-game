@@ -39,7 +39,7 @@ export interface ActionContext {
 
 /** Everything a tap can do. Components call these; App applies them to the game. */
 export type Actions = GardenActions & PotActions & PotModeActions & FriendActions & MotherActions & PanelActions & DetailsActions & NameActions & BuilderActions & LinkActions
-  & VoiceActions & PairingActions & FirstFriendActions & CradleActions & BlockedActions;
+  & VoiceActions & PairingActions & BeeActions & FirstFriendActions & CradleActions & BlockedActions;
 
 /**
  * Why a control can't act now (audit item 1 B): `why` is a callout, for a reason the control doesn't show itself;
@@ -122,6 +122,13 @@ export interface MotherActions {
 }
 
 /** Test 2: pairing and the hatch. */
+export interface BeeActions {
+  /** Send bee `bee` on a treat errand for nectar (D296). */
+  sendForaging(bee: number): void;
+  /** Take the find bee `bee` came back with. */
+  takeFind(bee: number): void;
+}
+
 export interface PairingActions {
   /** 🐝 Pollinate this rooted plant with `partner` (indexes in the Meadow), with Undo; `bee` is the one to send (D288). */
   pair(index: number, partner: number, bee?: number): void;

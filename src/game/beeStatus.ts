@@ -1,14 +1,16 @@
 // What a bee is doing now (bee batch 2: see the bees): flying a pairing, resting after one, or home. Read from the state
 // at `now`, nothing stored. Pure rules. A bee is met at the first take of an elder's seed, which counts as a pairing.
 
+import { errandEndsAt } from './errand';
 import { restEndsAt } from './beeRest';
 import { beeCount } from './bees';
 import type { NurseryRules } from './nursery';
 import type { GameState } from './state';
 
-/** A bee's doing: flying (between these two parents, till `endsAt`), resting (till `endsAt`) or home. */
+/** A bee's doing: flying (between these two parents, till `endsAt`), foraging on a treat errand or resting (till `endsAt`), or home. */
 export type BeeStatus =
   | { kind: 'flying'; parents: [number, number]; endsAt: number }
+  | { kind: 'foraging'; endsAt: number }
   | { kind: 'resting'; endsAt: number }
   | { kind: 'home' };
 
@@ -26,6 +28,8 @@ export function beeStatus(s: GameState, bee: number, now: number): BeeStatus {
       return { kind: 'flying', parents: clearing.seedling.parents, endsAt: clearing.startedAt + clearing.ms };
     }
   }
+  const errandEnd = errandEndsAt(s, bee, now);
+  if (errandEnd !== null) return { kind: 'foraging', endsAt: errandEnd };
   const restEnd = restEndsAt(s, bee, now);
   return restEnd === null ? { kind: 'home' } : { kind: 'resting', endsAt: restEnd };
 }
