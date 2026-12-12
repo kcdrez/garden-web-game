@@ -5,6 +5,15 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
+**Updated 2026-12-12 (PM, KC's layout and naming calls, D274-D277). Order:**
+0. **Devin: build the B2 layout** ([D274](open-questions.md)): docked right column, dew/nectar/guest-book chips in the top bar, no title row, and no gardener bubble row ([D278](open-questions.md)). Rename player-facing "Meadow" to "Nursery"/"Garden" only on screens touched ([D275, D276](open-questions.md)). Commit the uncommitted nectar-table work first (after Arthur's nectar UI pass).
+1. Then the triage list below (batches A and B, Simon's bite sim, lens, bee spec).
+**KC feedback triage 2026-12-11 (PM call, KC can override, D272). Devin batches, in order; Arthur reviews the nectar UI first (before batch A):**
+1. **Batch A: dev panel currency + stage buttons** (dew, nectar, set stage) so the slice can be tested.
+2. **Batch B: button states** (enabled / disabled with a reason / hidden) for gather jar, can, dish; no click may error. Plus the "draws" copy fix (reword the dish line; Arthur picks the word). Plus **Open-handed** (unasked-lean friend picks dew or nectar per gather, smaller bite) and **Settle later** (once-only "From now on, X shares dew"), [D273](open-questions.md).
+3. **Simon: bite-gap sim** (smaller unasked bite; run after Devin builds batch B; may sway D273).
+4. Then the list below (nectar table build uncommitted in the working tree: commit after Arthur's pass).
+- **Punted:** elder "looks like child" line and repeated "Carries spots" beside "plain" (looks content is placeholder; back after the looks pass or if play finds it confusing). Gather with no sun/shade chosen: awaiting Desire's answer.
 **Checked 2026-12-11 (PM, against git; main at 34c5ccd):** built: dew jar + gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd) with the bite at 25% / 10 dew as placeholder P-bite (48cf447). Order (D268, D271; small batches, 1-2 items each, Devin):
 1. **Nectar jar + the nectar table (D271 C)**, big: sun friends give nectar; spend it hosting a guest (one dish, one friend). Ship about 3 guests first; never paid rerolls. Desire's proposal: [nectar-sink](proposals/2026-12-11-nectar-sink.md).
 2. **The lens** (big; the ladybug's read; dew).
@@ -36,6 +45,8 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)); no art or dev yet. Needs Desire's rules first.
+- **Rename sweep:** remaining player-facing "Meadow" strings to "Nursery"/"Garden" (D276); code names stay.
 - **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desire is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
 - **2B the dappled patch** (KC: possible eventual, [D268](open-questions.md)): needs a placement rule; fits at 4+ friends.
 - **B's left-outs** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)): the wish (in only if thirst
@@ -110,6 +121,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Tutorial overlays that highlight the action item and move between targets** (KC, [D278](open-questions.md)): later, with the gardener overlay.
 - **C: friends raise friends** (a grown friend watches each sprout): the next layer after B (KC, [D257](open-questions.md)); comes back once B's slice is played. [proposal](proposals/2026-12-11-first-session-and-care.md)
 - **Tools that make things faster, paid with game currency** (KC, [D262](open-questions.md)): after the first session; needs a successor currency first (#111; none exists, D211, D217). Not a monetization item.
 - **Future: a cascade that means something mechanically** (KC, D265, #116): first as story with no slowdown; KC wants later iterations where a parent's untended pest changes the child's start. Not designed. Origin, [D259](open-questions.md): a parent's infection means the child needs extra care early; a pest at pollination nudges the child's colour ("each pest nudges it somewhere"). KC's concern: a colour nudge becomes a min-max lever, which is unwanted. Comes back with the long game.

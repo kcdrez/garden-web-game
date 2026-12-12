@@ -74,6 +74,7 @@ and what makes ours different.
 - Describe the feel you're going for, or the problem (what the player sees and feels), first.
 - Give **2–3 visual options** when you can, each with a mockup, pros and cons, and a size flag
   (small, medium or big). End with your **recommendation**.
+- **Start with wireframes (KC, 2026-12-11; standing rule).** While there are still layout options to choose between, give low-fi wireframes only, but not ASCII (KC: "too primitive"). The middle ground: one plain greyscale HTML page per question in `design/ui/mockups/` with simple boxes, real button and text labels, real states (enabled / disabled / hidden), **desktop width first (KC, 2026-12-11: playtests are almost always on desktop; phone matters but comes second, show it after desktop or when asked)**, options side by side or stacked and labelled A / B / C. No colours, no art, no polish. Render it to a PNG with Playwright so KC can view it without a server. Build a richer mockup only for the option KC picks, and only if asked.
 - **Mockups:** build static HTML pages in `design/ui/mockups/` (separate from the game; emoji
   and placeholder art are fine), or image files. To make images, render a page with Playwright
   (Chromium is pre-installed; `require('playwright')` works) at a phone size (390×844) and a

@@ -4,11 +4,11 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-11, PM, main at 34c5ccd)
+## Pick up here (2026-12-12, PM, main at d454225)
 
-**Where things stand:** B's slice and stage words (D267) are built. The mechanics round (D268) is built through the can: dew jar and gather (712a050), pest card + first-time-safe note (859fbfc), the can (34c5ccd), bite 25% / 10 dew as placeholder P-bite (48cf447). **KC decided nectar's sink (D271): the nectar table now (C), the bee's treat (B) when bees get tasks, neighbors-only gifts (D) late game;** the lens stays on dew.
+**Where things stand:** B's slice, stage words (D267), dew jar, pest card and the can are built. The nectar table (D271) is built but **uncommitted** in the working tree. KC's calls today: **layout B2** (docked right column, resource chips in the top bar, D274); **drop "Meadow", the place is the Nursery while plants grow and the Garden after** (D275); rename only on screens the B2 build touches, code names stay (D276, PM call); **gardener overlay** placement A bottom-centre, no art or dev yet (D277, D278).
 
-**What's first next:** Devin builds the [backlog Now](backlog.md): 1 nectar jar + the nectar table (big; ship about 3 guests first; never paid rerolls); 2 the lens (big); 3 the bee spec (D270, big, small batches); 4 small leftovers ("ready to name", "Next sprout" still say "sprout"). Timings stay placeholder (D266). Desire's bee work is [#118](open-questions.md) (D269, D270). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): 1 Devin builds B2 (no gardener row, D278), after Arthur's nectar UI pass and committing the nectar table; 2 the triage batches (D272, D273), the lens, the bee spec (D270). Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.
