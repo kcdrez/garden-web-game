@@ -9,8 +9,8 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 1. **Batch 1a: zones, part 1** ([D283](open-questions.md), [layout](ui/2026-12-12-nursery-layout.md)): stacked Nursery-over-Garden band, 12 Garden spots, Move to first free spot (D284).
 2. **Batch 1b: pests in the Nursery only** (D284); the unlock gating (D281) is built.
 3. **Arthur (parallel, proposal only):** dock and dialogue, [D285](open-questions.md): bubble by the plant, and hide the friend card when nothing is selected. Devin builds batch 2 from it, after 1b.
-4. **Desire (parallel):** bee slice-1 question ([D287](open-questions.md)). **Simon (parallel):** bite-gap sim ([D282](open-questions.md)).
-5. **Batch 3: first bee batch (pollinate)** from Desire's pick, then forage, gather, watch, nurse, one task per batch ([D270](open-questions.md)).
+4. **Desire:** bee slice-1 question answered, see D288. **Simon (parallel):** bite-gap sim ([D282](open-questions.md)).
+5. **Batch 3: first bee batch (pollinate, option A quick or steady, [D288](open-questions.md))**: bee 1 named at first pairing, bee 2 after friend 3's first flower, weakness is only time; then then forage, gather, watch, nurse, one task per batch ([D270](open-questions.md)).
 6. Then the gardener overlay ([D277, D278](open-questions.md)), the rename sweep (D276), the lens, button-state leftovers, "sprout" copy leftovers (D267).
 - **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
 - **Punted:** elder "looks like child" line and repeated "Carries spots" (looks content is placeholder).
