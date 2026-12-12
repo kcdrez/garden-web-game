@@ -14,6 +14,9 @@ to.
 The current look (`src/styles/*.css`, split by screen area) is a proof of concept. Audit it so you know what exists, but
 treat it as temporary and undecided. Nothing about it is a decision.
 
+## Read the playbook first (KC, 2026-12-12)
+Before any layout, wireframe or spot-check, read `design/ui/game-playbook.md`: the short, current account of what the game is, the player's flows (what they do, in what order, what unlocks when, what is hidden early) and the screens that exist. Looking at the running game is not enough: it doesn't show what's hidden, locked or timed. If the playbook is missing something your task needs, say so in your reply and name what; don't guess.
+
 ## What you own
 1. **The style guide: `design/ui/style-guide.md`.** It covers the whole game:
    - **Color palette:** primary, secondary, accent, backgrounds, surfaces, text, borders, and

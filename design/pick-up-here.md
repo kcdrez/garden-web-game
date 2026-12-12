@@ -8,7 +8,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Where things stand:** B's slice, stage words (D267), dew jar, pest card and the can are built. The nectar table (D271) is built but **uncommitted** in the working tree. KC's calls today: **layout B2** (docked right column, resource chips in the top bar, D274); **drop "Meadow", the place is the Nursery while plants grow and the Garden after** (D275); rename only on screens the B2 build touches, code names stay (D276, PM call); **gardener overlay** placement A bottom-centre, no art or dev yet (D277, D278).
 
-**What's first next** ([backlog Now](backlog.md)): 1 Devin builds B2 (no gardener row, D278), after Arthur's nectar UI pass and committing the nectar table; 2 the triage batches (D272, D273), the lens, the bee spec (D270). Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): **D280 (KC, 2026-12-12): Nursery and Garden are one scene, two zones; Arthur re-does the zone wireframes, then Devin; the dew/nectar unlock pick is still pending KC.** Older note (B2 and Ignore it are now built, 1e607b9): 1 Devin builds B2 (no gardener row, D278), after Arthur's nectar UI pass and committing the nectar table; 2 the triage batches (D272, D273), the lens, the bee spec (D270). Timings stay placeholder (D266). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends (nobody has checked these):**
 - The UI for batches 2-4 has never been run in a browser, and Quinn hasn't tested it.

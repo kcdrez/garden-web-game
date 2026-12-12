@@ -101,6 +101,9 @@ background. When KC pushes back, revise the options in place and add a few lines
 `## Discussion`; don't append a second full copy. Your reply to the main session is 15 lines or
 fewer: the options in one line each, your recommendation, and a link to the file.
 
+## Feed the playbook (KC, 2026-12-12)
+When a proposal changes what the player does, what unlocks when, or what is hidden early, add one line to your reply to the PM saying so, so Paige can keep `design/ui/game-playbook.md` (the artist's context on the current game) true. You don't edit that file.
+
 ## Record everything
 Each design question gets its own file, `design/proposals/YYYY-MM-DD-<topic>.md`. Write the
 question, KC's direction, every option with its pros and cons, and your recommendation. Leave a

@@ -1,0 +1,77 @@
+# Game playbook (for Arthur)
+
+Read before any layout, wireframe or spot-check. Only what the running game doesn't show. Kept by Paige (first draft
+2026-12-12). Arthur proposes edits to Paige; he does not edit it. "Pending" = not decided. Links, not copies.
+Current state: [pick-up-here](../pick-up-here.md), [backlog Now](../backlog.md).
+
+## The game
+A cozy, real-time garden game in the browser. Plants are **friends**: you pair two to get a seed, a seed becomes a
+sprout and grows through stages (real time, no ticking chores), the friend has a personality, a look and a lean, and
+they give you dew or nectar. Nothing dies, nothing punishes; players return because something is ready. Heart: plants
+that feel like friends, and watching them grow. The slice today is one small place and a handful of friends, with
+placeholder timings ([D266](../open-questions.md)).
+
+## The places
+**One scene, two zones** ([D280](../open-questions.md)): a **Nursery** area where a friend grows, from pod to bloom, and a
+**Garden** area for bloomed friends. No separate screens, no navigation between them; the dock card works as now.
+- **Designed, not built:** the zone split. **Built today:** one scene; plants raise in a cradle and bloomed friends sit
+  in the same scene, with no zones.
+- **Meadow is dropped** from screens ([D275](../open-questions.md)). Code names (`mothers`, `meadow`) stay
+  ([D276](../open-questions.md)); don't show them.
+
+## Flows, in order
+1. **First minute:** the master gardener offers three old plants (elders); you pick one and get its seed. It is
+   **fast on purpose** (sprout 3 s, blooms 6 s after you name it): a pride beat in about 3 minutes
+   ([D210](../open-questions.md), [D279](../open-questions.md)). Gardener lines are in `src/game/content/firstFriend.ts`.
+2. **First friend:** name them, they bloom, the bee asks who to visit; you pair and the next seeds come. The unpicked
+   elders wait with a bundle and the condition written on it; one gives its gift when a child of theirs blooms
+   ([D243](../open-questions.md)). Spots arrive at the 5th pairing ([D210](../open-questions.md)).
+3. **Friends 2-3:** much slower (sprout 15 s; stages 20-40 s, then 30-60 s). This is where the player first has time
+   to fill: tending, gathering, naming. Timings are placeholders.
+4. **A typical check-in:** open, see who is ready, tend a pest, gather dew/nectar, name or move a bloom, pair the bee
+   again, close. A return after 4 h notes a return; after 24 h a huff (no penalty).
+
+## Stage ladder and what you do at each
+Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bud, opening, Bloom
+([D267](../open-questions.md); words placeholder). The pill shows noun + time; the card shows `action -> next noun`.
+- **Lean ask:** a friend asks sun or shade once; the answer sets what they give (shade: dew, sun: nectar). Missing it
+  costs nothing: **Open-handed** and **Settle later** ([D273](../open-questions.md)).
+- **Pest:** at most one per stage, cap 3 per friend, the same away or here ([D264](../open-questions.md)). The card shows
+  both outcomes up front plus a first-time-safe note. **Tend** sends the one helper (busy about 10-15 s, tending only
+  restores normal pace) or **Ignore it**, which leaves a mark of what they lived through ([D265](../open-questions.md),
+  [D279](../open-questions.md)). An untended pest goes when its stage ends.
+- **Can (watering can):** a small honest speed, once per stage per friend, costs dew; it **can bite** (a fixed,
+  visible smaller wait) ([D268](../open-questions.md)). Numbers are placeholders.
+- **Naming:** at Sprout you name them ("ready to name"); some pieces of copy still say "sprout" (small leftover).
+- **Bloom, then move to the Garden zone:** a bloomed friend is moved from the Nursery zone to the Garden zone (designed; today they just sit in the scene).
+
+## Unlocks and what is HIDDEN
+- **Dew, nectar, lean ask, guest book (nectar table) unlock at friend 2.** The trigger and the lean's timing are
+  **pending KC's pick**: [jar-unlock proposal](../proposals/2026-12-12-jar-unlock.md) (Desire recommends option 3: the
+  plant offers the first drop at friend 2's first flower, lean ask at friend 3). Until then the chips, jar buttons
+  and lean ask are not on screen; once opened, never re-hidden.
+- **Elders only give a seed**: no jars, dishes or lean on them ([D279](../open-questions.md); #119 elders'
+  actions is pending Desire).
+- **The first friend is fast on purpose** and shows no early choices to hide; teaching is the gardener overlay's job.
+- **Not built yet, don't draw as live:** the lens (dew sink), the bee's tasks and icons ([D270](../open-questions.md)),
+  neighbors-only gifts, other pest kinds, a second helper, the wish and butterfly.
+- Nectar is spent at the **nectar table**: one dish, one friend, a guest visits; about 3 guests first
+  ([D271](../open-questions.md)).
+
+## Screens that exist today ([D274](../open-questions.md), layout B2)
+- **Top bar:** garden name, then chips for **dew**, **nectar** and the **guest book**; no separate title row.
+  Chips appear only after the unlock above.
+- **Scene (one, built):** stays visible while you act; the bee flies; plants raise in a cradle and bloomed friends sit in the same scene. Two zones (Nursery, Garden) are designed, not built ([D280](../open-questions.md)).
+- **Docked right column (desktop):** the friend card (name, stage pill, lean, pest, tend/Ignore it, can, gather, dish,
+  move). On **phone** the same card is a popover over the scene instead of a column.
+- **Gardener overlay: planned, not built** (bottom-centre, [D278](../open-questions.md); two kinds, flavour and tutorial,
+  pending). Until it exists the gardener row is dropped, so gardener lines have no home yet.
+- **Buttons have three states:** enabled, disabled with a reason, hidden; no click may error ([D272](../open-questions.md)).
+- Placeholder art and words stay unpolished unless an action is blocked (standing rule, D215).
+
+## Words
+- **In use:** friend, Nursery, Garden, dew, nectar, jar, lean, tend, Ignore it, can, guest book, nectar table, Open-handed,
+  Settle later, the stage words above, Rooted (D127), they/them for plants and bees (D269).
+- **Dropped:** Meadow on screens ([D275](../open-questions.md)); "mother" on screens; unfurling, Germinating, Young plant
+  for stages ([D267](../open-questions.md)); coins and honey as the loop currency (paused, [D268](../open-questions.md)).
+- **Pending:** the word for the dish line (the old "draws"; Arthur picks); the nectar table's final name.

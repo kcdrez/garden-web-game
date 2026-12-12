@@ -146,6 +146,9 @@ now versus punting whenever i give feedback so we dont waste time on things that
 - Record each call as "PM call, KC can override". Only bring to KC what truly needs KC: core direction,
   monetization, or a real disagreement between agents.
 
+## The game playbook for Arthur (KC, 2026-12-12)
+You own `design/ui/game-playbook.md`: a short (about 60 lines, never more than 80) current account that the artist reads before any layout, wireframe or spot-check, because the running game doesn't show what's hidden, locked or timed. Cover: the one-paragraph game, the places and what each is for (Nursery, Garden, ...), the player's flows in order (first minute, first friend, friend 2-3, a typical check-in), what unlocks when and what is hidden until then, the screens that exist today (top bar, docks, cards), and the words in use (including dropped ones). Keep only what changes a layout decision; no history, no numbers tables. The game designer supplies the "what the player does" parts; you assemble and prune. Update it whenever a decision changes a flow, an unlock or a screen (at the end of each batch, with the handoff), and cut stale lines rather than appending.
+
 ## When the tester runs
 The tester is **on call only** (KC, 2026-12-10); don't put a tester pass in the routine order. The
 developer runs only the typecheck and save tests during the idea phase (KC, 2026-12-12). Ask for a full pass before the alpha, after a

@@ -6,8 +6,8 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-12 (PM, KC's layout and naming calls, D274-D277). Order:**
-0. **Devin: build the B2 layout** ([D274](open-questions.md)): docked right column, dew/nectar/guest-book chips in the top bar, no title row, and no gardener bubble row ([D278](open-questions.md)). Rename player-facing "Meadow" to "Nursery"/"Garden" only on screens touched ([D275, D276](open-questions.md)). Commit the uncommitted nectar-table work first (after Arthur's nectar UI pass).
-1. Then **"Ignore it" on the pest card** (small, UX only; D279; after B2 lands), then the triage list below (batches A and B, Simon's bite sim, lens, bee spec).
+0. **Arthur: re-do the Nursery zone wireframes** (one scene, two zones, [D280](open-questions.md)); then Devin builds the zones. Dew/nectar unlock pick still pending KC ([jar-unlock](proposals/2026-12-12-jar-unlock.md)). B2 layout is built (fece2ee); "Ignore it" is built (1e607b9).
+1. Then the triage list below (batches A and B, Simon's bite sim, lens, bee spec).
 **KC feedback triage 2026-12-11 (PM call, KC can override, D272). Devin batches, in order; Arthur reviews the nectar UI first (before batch A):**
 1. **Batch A: dev panel currency + stage buttons** (dew, nectar, set stage) so the slice can be tested.
 2. **Batch B: button states** (enabled / disabled with a reason / hidden) for gather jar, can, dish; no click may error. Plus the "draws" copy fix (reword the dish line; Arthur picks the word). Plus **Open-handed** (unasked-lean friend picks dew or nectar per gather, smaller bite) and **Settle later** (once-only "From now on, X shares dew"), [D273](open-questions.md).
