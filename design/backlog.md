@@ -5,16 +5,11 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-12, after the lens and the errand were built (D298, D296, D299; KC can override the order).**
-1. **KC plays the lens lines and the treat errand** (lens 289907f, errand 7d72355; bee flies, 80de51d). Nothing is queued ahead of his feel. Two small calls default as built: no daily cap on finds (#127), a full jar loses a find's overflow (#128).
-2. **After that, by his play:** Simon sizes the errand numbers (placeholder, D266); zones part 2 ([D283](open-questions.md)); the gardener's flavour numbers by feel (cooldown, cap, idle; [D300](open-questions.md)); whether the bee mood line stays ([D291](open-questions.md)). The separate phone audit is dropped ([D299](open-questions.md)).
-- **If KC is away, KC-free work** (small, PM call): Arthur's unchecked items (pan-clear at column 3, long-run pest/dew copy, phone deselect); copy fix for "The gardener's" fragment and the "Nursery panel" wording. Watch in play: dock clipped at 1280 (not reproduced). Tests are stale (auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots); fixed when tests come back, before the alpha.
-- **Polish for the UI/UX pass (D215):** `.lens-quote` ribbon, "Your Pip2's flowered" copy, phone card safe-area, overlay pulse ring and arrow, dev "Force pest" button. Gardener overlay Option 3 also lives here.
-- **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
-- **Punted:** elder "looks like child" line and repeated "Carries spots" (looks content is placeholder).
-- **Bite gap (Simon, c470a33):** keep D282 and the 3 vs 2 gap; fallback lean 5 / Open-handed 3 if early days feel thin; no jars for elders.
-- **Later:** neighbors-only gifts (D271 D), late game. Held: D240, batch C, #102, #103, #106. Tools (#111) are the lens and can.
-- **Left out of the slice (Next session, back if KC's play asks):** the wish, the butterfly, the ladybug's read, C (watchers), other pest kinds, a second helper.
+**Updated 2026-12-13: core direction is being rethought, so the breeding build is paused (PM call, KC can override).**
+1. **Desire proposes options from [the core-direction brief](briefs/2026-12-13-rethink-core-direction.md)** (#129, #130); KC decides. Nothing is built until he picks.
+2. **Then a thin slice** that tests his pick (one friend, a real choice per stage, what brings the second friend; waits as a setting).
+- **Paused until the direction is picked:** zones part 2 ([D283](open-questions.md)), Simon's errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and the other polish items. Each returns only if the new direction reuses it.
+- **Still true, still small:** KC's last plays (lens lines, treat errand, elders) stay unreviewed; Arthur's unchecked items and the "The gardener's" copy wait too.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,

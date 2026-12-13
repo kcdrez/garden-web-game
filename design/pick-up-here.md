@@ -14,7 +14,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 - **Blocking fix** (b73bd2f): the gardener overlay is click-through; Dismiss sits in the Tip row; safe-area bottom (heights not measured). From [Arthur's spot-check 2](ui/2026-12-12-spot-check-2.md).
 - Earlier: zone follow-ups (c5098b2, 1086c88), quiet gardener overlay (6bae050, D295), bee batch 2, zones part 1, pests Nursery-only, D267 copy, dock + bubble, can state, bee voices, D276 sweep. Calls: [D290-D299](open-questions.md). The phone preview artifact is current.
 
-**What's first next** ([backlog Now](backlog.md)): **KC plays the lens and the errand.** Nothing is queued ahead of his feel. After that, by his play: Simon sizes the errand numbers (waits, D266 placeholders), zones part 2 (D283). The separate phone audit is dropped (D299): spot-check 2 covered it, the rest is UI/UX-pass polish (D215). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): **Desire proposes core-direction options** from [the brief](briefs/2026-12-13-rethink-core-direction.md) (#129, #130; inputs, not her proposals: the three 2026-12-13 drafts in `proposals/`). KC decides; then a thin slice tests it. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
 - **Stale tests:** auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots. Wait until tests come back, before the alpha (KC 2026-12-11). Quinn hasn't tested.
@@ -23,11 +23,10 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
-**KC's action items: review when ready** (added 2026-12-13)
+**KC's action items: review when ready** (updated 2026-12-13)
 
-- **Care and bond** ([proposal](proposals/2026-12-13-care-and-bond.md), [#129](open-questions.md)): KC picked **B1 bond moments, for now** (D302); idea on the table: each stage opens by doing, building on the last. Next: should the thin slice be built (one friend, a real day, a moment per stage opening the next, a new friend at the full set)?
-- **Bond moments** ([draft](proposals/2026-12-13-bond-moments.md)): pick one moment per stage: sprout (**S1 name them**), leaves (**L1 sun or shade**), bud (**B1 guess what I love**), bloom (**W1 stay for the opening**), plus the gift back; pests and pairing on or off for the thin slice. Work on the current breeding build is paused until the direction settles (#129, #130).
-- **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd), the gardener's flavour lines (ee7e6c2), the elders' new lines (bea6f45).
+- **Core direction** ([brief](briefs/2026-12-13-rethink-core-direction.md), [#129](open-questions.md), [#130](open-questions.md)): wait for Desire's options. D302 (B1 bond moments) is reopened as one candidate, not the direction (D303).
+- **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
 
