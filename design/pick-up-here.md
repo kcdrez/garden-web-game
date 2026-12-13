@@ -14,7 +14,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 - **Blocking fix** (b73bd2f): the gardener overlay is click-through; Dismiss sits in the Tip row; safe-area bottom (heights not measured). From [Arthur's spot-check 2](ui/2026-12-12-spot-check-2.md).
 - Earlier: zone follow-ups (c5098b2, 1086c88), quiet gardener overlay (6bae050, D295), bee batch 2, zones part 1, pests Nursery-only, D267 copy, dock + bubble, can state, bee voices, D276 sweep. Calls: [D290-D299](open-questions.md). The phone preview artifact is current.
 
-**What's first next** ([backlog Now](backlog.md)): **Desire proposes core-direction options** from [the brief](briefs/2026-12-13-rethink-core-direction.md) (#129, #130; inputs, not her proposals: the three 2026-12-13 drafts in `proposals/`). KC decides; then a thin slice tests it. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): **KC picks from Desire's core-direction options** ([proposal](proposals/2026-12-13-rethink-core-direction.md); #129, #130); then a thin slice tests the pick. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
 - **Stale tests:** auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots. Wait until tests come back, before the alpha (KC 2026-12-11). Quinn hasn't tested.
@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Core direction** ([brief](briefs/2026-12-13-rethink-core-direction.md), [#129](open-questions.md), [#130](open-questions.md)): wait for Desire's options. D302 (B1 bond moments) is reopened as one candidate, not the direction (D303).
+- **Core direction** ([brief](briefs/2026-12-13-rethink-core-direction.md), [#129](open-questions.md), [#130](open-questions.md)): read [Desire's options](proposals/2026-12-13-rethink-core-direction.md): A both (seed bench and beds, recommended), B drop stages, C drop friends, plus real time R1/R2/R3 as a separate dial. D302 is one candidate (D303).
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)

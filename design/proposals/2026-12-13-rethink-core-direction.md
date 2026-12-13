@@ -1,0 +1,79 @@
+# Rethinking the core: friends, stages, experiments and time (2026-12-13)
+
+By Desire. Proposes only; KC decides. Brief: [rethink the core direction](../briefs/2026-12-13-rethink-core-direction.md)
+([#129](../open-questions.md), [#130](../open-questions.md)). Inputs, not answers: [care and bond](2026-12-13-care-and-bond.md),
+[bond moments](2026-12-13-bond-moments.md). All numbers and words below are `[PLACEHOLDER]`.
+
+## Summary
+KC's either/or (ditch friends or ditch stages) is a real conflict, but I think its cause is **quantity versus attention**, not friends versus stages. Experiments need many throwaway tries; friends need slow attention and can't be thrown away. Breeding overwhelmed you because every try became a plant you had to raise. So **A** keeps both by splitting the two: an experiment ends at a *seed you open* (cheap, nameless, never a friend), and a friend is born only when you name a seed you chose to raise. Raising a friend is real doing at every stage, and a grown friend becomes the helper and parent for the next ones, so its mechanics never end. **B** drops staged growth (friends arrive whole; the game is a small garden of friends whose rules interact). **C** drops plants-as-friends (plants are specimens; the game is the craft). Real time (#130) is a separate dial: I'd test one clock, "tomorrow", as a setting.
+
+## Comparison
+| | A. Seed bench and beds (both) | B. The company garden (drop stages) | C. The cultivar workshop (drop friends) |
+|---|---|---|---|
+| Drops | Nothing, but caps raising at a few at once | Watching a friend grow | The plants-as-friends heart |
+| One visit | Open seeds, raise 1-2 friends (a stage action each), put a grown friend to work | Seat friends in a small garden, use their rules, cross two to get a new one | Graft, prune and pollinate a specimen, file it in the catalogue |
+| Beet + pumpkin | Kept: the cross is a bench try; the reveal is the fun | Kept: the hybrid inherits a rule from each parent | Kept and strongest: it is the whole game |
+| Grown friend later | Helper for young friends, and parent | Its rule stays in play | A catalogue entry that gives a permanent ability |
+| Overwhelm | Beds cap raising; seeds cost no care | Small garden; the rest rest in the meadow | Collection costs nothing |
+| Bond felt, not measured | Yes: your choices and memory lines | Yes: your arrangements and memory lines | Weak: little to bond with |
+| Built carries over | Most (cradle, stages, pods, lens, elders) | Pairing, colours, lens, voices | Pairing, colours, patterns |
+| Size | Medium | Medium to big (new board) | Big (new loop, art, writing) |
+
+## Option A: the seed bench and the beds (both; recommended)
+- **Identity:** experiments are seeds, friends are named. Nothing is ever given away, because a seed isn't a friend yet.
+- **One visit, concretely:**
+  1. At the **bench**, cross two grown friends (or open a waiting pod). The result is a seed; you look at it (colour, pattern, a hint of kind) and either shelve it in the **seed jar** (no care, no limit) or plant it.
+  2. In the **beds** ([PLACEHOLDER: 2] at once), each young friend is *ready* for a stage and asks for something; your doing opens it and adds one action that stays: sprout (name them, water), leaves (the lean), bud (what they love, a choice of three), bloom (bring it to them). The doing is a real choice with a consequence you can see (the lean changes the look; what they love changes what the bench shows).
+  3. Put a **grown friend to work**: choose one elder to help one bed (they do their kind's thing there: corn shades, pumpkin makes room) *or* to be a parent at the bench. One job each visit, so there's a tradeoff.
+- **Grown friends keep mattering:** every stage verb stays, and a bloomed friend is the helper or parent. The garden holds [PLACEHOLDER: 6] grown friends; past that, you choose who lives on in the meadow (visitable, never lost, can be walked back).
+- **Feel:** choosing, then watching your choice come up. Attachment comes from naming, shaping and spending a bed on them, and the friend's lines quote what you did (the lens lines already do). Nothing measures it.
+- **What stops "just raise everything":** two beds, one helper job, and each stage needing you. **What stops bench spam:** a parent who just crossed rests until tomorrow [PLACEHOLDER].
+- **Pros:** keeps both loves; overwhelm solved by caps, not a bond gate; most of what's built stays.
+- **Cons:** two loops to balance; per-stage doing must be fun or it's chores; the most writing per kind.
+- **Resembles:** Little Alchemy (combine to see), Stardew (raise by tending). Different: the combining makes seeds you may raise as named friends, and elders raise the young.
+- **Phase:** early = first friend and first cross; mid = beds full, choosing helpers; end = a garden of grown friends whose crosses chase a colour or pattern. Replay: each cross is new.
+- **Thin slice:** one corn, one radish, two beds, a seed jar, three stage doings, one helper job. Tests: is opening a seed fun enough to cross again, and is doing a stage better than waiting for one? Size: medium. 💰 maybe cosmetic petals or bench looks, never rolls.
+
+## Option B (bold): the company garden (friends arrive whole)
+- **Identity:** drop staged growth. A friend is a character with one rule, and the game is who sits beside whom.
+- **One visit:** a small garden ([PLACEHOLDER: 6] seats). Each friend's rule affects neighbours (a tall one shades, a sprawler needs room, a shy one won't sit next to a loud one). You arrange, then use each friend's one act. Cross two at the table and tomorrow a seed arrives *whole* with a mix of their rules; seat it or send it to the meadow.
+- **Grown friends:** all of them are grown; their rules are the game, so they always matter.
+- **Experiment:** beet + pumpkin becomes "what rule does the child have?", closer to a puzzle than a reveal of looks.
+- **Pros:** the most real game (spatial decisions, synergy), least writing per friend, no timers needed, overwhelm solved by the small board.
+- **Cons:** loses watching a friend grow, which the project says is its shared heart; rules per kind are heavy design and risk lookup-table feel; the hybrid's rule mixing risks a solved best layout.
+- **Resembles:** companion-planting puzzles and Spiritfarer's crew. Different: friends come from crossing, and look is part of the identity.
+- **Thin slice:** three friends, four seats, one cross. Tests: is arranging fun without any growth? Size: medium to big. Built carry-over: pairing, colours, voices, lens.
+
+## Option C: the cultivar workshop (drop plants-as-friends)
+- **Identity:** plants are living specimens; the *characters* are the gardener, the bees and the elders.
+- **One visit:** a specimen grows through stages you work (graft at the sprout, prune at the leaves, pollinate at the bud); the bloom is filed in your catalogue and grants a permanent garden ability you can slot.
+- **Pros:** the clearest fit for experimenting and staged doing; a catalogue never overwhelms; rich mechanics per plant come easily.
+- **Cons:** it gives up the heart (`CLAUDE.md`: "plants that feel like friends"), the names, voices and lens lines; the bond has nothing to attach to; it leans toward a crafting game that others have made.
+- **Thin slice:** one specimen, three stage tools, one catalogue slot. Tests: is the craft fun with no friend? Size: big. I include it because you asked for the honest either/or; I don't recommend it.
+
+## Real time (#130) as its own axis
+Any option can run on any of these; the slice should make it a setting.
+- **R1, light real time:** a friend gets ready after hours; your doing opens the stage. Keeps anticipation. Cost: many timers at once is what's breaking down.
+- **R2, self-ended days:** each visit is a day of [PLACEHOLDER: ~6] actions, then you end it; stages open by doing and a day passing. No waits, no reason to return, and a keen player finishes quickly. Best for B and C.
+- **R3, hybrid (my lean):** your actions are all yours; only dawn takes real time ([PLACEHOLDER: ~8 h]). One clock, one look-forward, nothing wilts. Dawn-skipping must never be a paid fix (pain the game made on purpose).
+- My read: the timers were pacing for a game without decisions. With decisions, one wait is seasoning, many waits are clutter.
+
+## Recommendation
+**A, run with R3, with the clock as a setting in the slice.** It is the only option that answers "ditch one" with "don't have to", it reuses most of what's built (cradle row, stages, lean, loves, pods, lens lines, elders, bee errands), and its slice is cheap. If the slice shows the per-stage doing is a chore, **B** is the fallback worth testing next, not C.
+
+## Pushback
+- **On the either/or:** friends and stages conflict only when every experiment must be a raised friend. Split try from friend and they coexist. If KC still feels they conflict after the slice, B is the honest answer.
+- **On "keepers and experiments":** right structure, wrong ending. "The rest go somewhere kind" makes you give friends away, which hurts the friend promise more than overwhelm. In A the unkept are nameless seeds in a jar, so nobody is abandoned. Also "raising shapes what a friend passes on" risks hidden math and a solved best path; I'd keep it to one visible trace on the seed.
+- **On "the player decides when a new friend comes":** yes, but a free choice alone isn't a game; the cost is beds, the helper's single job and the parent's rest.
+- **On bond:** no state called bond exists in A. Attachment comes from naming, choosing and memory lines. We can't and shouldn't measure it.
+- **On D302 (bond moments):** as a bond gate it is the leaves-on-a-card KC rejected. Its stage moments survive in A as the stage doings.
+- **Open, not mine to settle:** the second kind in A needs #94 (a pumpkin or radish cross is built; a true beet is not).
+
+## Playbook note
+If KC picks A or B, what the player does, what unlocks when, and what's hidden early all change (beds, bench, helper job, days). Paige should hold the playbook until then.
+
+## Discussion
+(Empty.)
+
+## Decision
+Pending.
