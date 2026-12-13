@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Replay engine decided (KC, [D306](open-questions.md)):** R1; skill stays, some; helper's temper lands; pick-the-drop; late axes. **Scoped:** [the comparison brief](briefs/2026-12-13-comparison-build.md) (D307): Devin builds Tap, Catch, Pick + dawn clock + friend marks + bee handoff in 3 playable steps; KC plays ~10 dawns (R3 is the fallback; KC is reluctant it'll be fun). Desire can write ten paper visit cards now.
+- **PAUSED (KC, 2026-12-13, [#132](open-questions.md)): is the garden game worth pursuing, and where do we backtrack to?** KC found the dew comparison "a fancy menu" and Kitchen Rush "a random thought, not an inspiration". Comparison steps 2-3, Desire's and Paige's follow-ups and D304-D307 build work wait for KC. Nothing to do until KC says.
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)

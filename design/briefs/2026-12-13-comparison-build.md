@@ -66,3 +66,6 @@ Small to medium; three steps, each one KC can play on his phone (build with `--m
 3. **The wish text and its trigger:** the default above (a Patient bloom).
 4. **Dawn length KC plays with:** 30 s, with the skip button.
 5. **Isolated build with its own key, not the real save:** default yes (PM call, D307).
+
+## KC's feedback on step 1, and a pause (2026-12-13)
+KC played step 1: "The first one is just a click. No decisions. Even if different types it's just a fancy menu. Second one is just another fancy menu. Click the types you want and it'll fall into the bucket. The third is just chase around and catch the one you want. They're just reskinning a menu into a shallow game. It's making a menu into a game, not making a game." He asked whether the test was meant to show that mechanics work. Main session's diagnosis (not a decision): the only decision in every mode is "which mark do I want", a menu; a single need alone has no goal, limit or trade-off, so it cannot be a game, and the comparison could only ever favour Tap. Desire's paper check had flagged the same. **Steps 2 and 3 are paused** until KC decides the direction (see #132).
