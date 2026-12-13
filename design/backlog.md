@@ -5,9 +5,9 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13: core direction is being rethought, so the breeding build is paused (PM call, KC can override).**
-1. **Desire proposes options from [the core-direction brief](briefs/2026-12-13-rethink-core-direction.md)** (#129, #130); KC decides. Nothing is built until he picks.
-2. **Then a thin slice** that tests his pick (one friend, a real choice per stage, what brings the second friend; waits as a setting).
+**Updated 2026-12-13: direction is Option A with R1 ([D304-D306](open-questions.md)); the breeding build stays paused (PM call, KC can override).**
+1. **Devin builds the one-tap comparison, in 3 steps KC plays after each** ([brief](briefs/2026-12-13-comparison-build.md), [D306](open-questions.md), [D307](open-questions.md)): (1) Tap, Catch and Pick on the dew need, plus the bucket-landing fix; (2) the dawn clock and a friend card with the mark row; (3) the bee handoff, one wish and the tally. KC plays ~10 dawns; R3 (no skill games) is the fallback.
+2. **Desire writes the ten visit cards** (paper check, no build; can run now).
 - **Paused until the direction is picked:** zones part 2 ([D283](open-questions.md)), Simon's errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and the other polish items. Each returns only if the new direction reuses it.
 - **Still true, still small:** KC's last plays (lens lines, treat errand, elders) stay unreviewed; Arthur's unchecked items and the "The gardener's" copy wait too.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.

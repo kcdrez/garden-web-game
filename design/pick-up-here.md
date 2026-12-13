@@ -14,7 +14,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 - **Blocking fix** (b73bd2f): the gardener overlay is click-through; Dismiss sits in the Tip row; safe-area bottom (heights not measured). From [Arthur's spot-check 2](ui/2026-12-12-spot-check-2.md).
 - Earlier: zone follow-ups (c5098b2, 1086c88), quiet gardener overlay (6bae050, D295), bee batch 2, zones part 1, pests Nursery-only, D267 copy, dock + bubble, can state, bee voices, D276 sweep. Calls: [D290-D299](open-questions.md). The phone preview artifact is current.
 
-**What's first next** ([backlog Now](backlog.md)): **Paige scopes the thin slice for KC's pick, Option A with the hybrid clock ([D304](open-questions.md), [proposal](proposals/2026-12-13-rethink-core-direction.md))**; it tests the pick. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): **Devin builds the comparison, step 1 (the three dew modes + the bucket-landing fix), [brief](briefs/2026-12-13-comparison-build.md)**; it tests whether skill earns its place. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
 - **Stale tests:** auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots. Wait until tests come back, before the alpha (KC 2026-12-11). Quinn hasn't tested.
@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Replay engine decided for now (KC, 2026-12-13, [D306](open-questions.md)):** R1; skill stays, some; helper's temper lands; pick-the-drop Catch; late axes. Next: scope the one-tap comparison (Tap, Catch, Pick on the dew need; KC plays ~10 dawns; R3 no-skill is the fallback; KC is reluctant it'll be fun). Fix list from the dew test: bucket-landing animation.
+- **Replay engine decided (KC, [D306](open-questions.md)):** R1; skill stays, some; helper's temper lands; pick-the-drop; late axes. **Scoped:** [the comparison brief](briefs/2026-12-13-comparison-build.md) (D307): Devin builds Tap, Catch, Pick + dawn clock + friend marks + bee handoff in 3 playable steps; KC plays ~10 dawns (R3 is the fallback; KC is reluctant it'll be fun). Desire can write ten paper visit cards now.
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
