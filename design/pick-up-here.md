@@ -25,6 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 - **Gardener flavour lines** ([proposal](proposals/2026-12-13-gardener-flavour.md)): how often, A firsts only / **B sometimes (recommended)** / C only when you pause; keep the pest jokes?; OK the two gentle nudges ("go and see", "keep in your pocket")?
 - **Friend actions beyond breeding** ([proposal](proposals/2026-12-13-friend-actions.md)): **A a friend's favourite (recommended, with B's smallest piece)** / B keepsakes / C friends have each other (bold, large). Then: should Devin build A's first slice?
+- **Elder voices** ([proposal](proposals/2026-12-13-elder-voices.md)): rotation R1 per visit / R2 by history / **R3 history tier + visit (recommended)**; include the optional reactions?; do the lines and the sketches (Rowan, Linden, Yew) feel right?
 - **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd).
 
 **KC's open questions** (current copy, in KC's format)
