@@ -79,4 +79,4 @@ If KC picks A or B, what the player does, what unlocks when, and what's hidden e
 - **For Desire's next pass, after KC has read the options:** take "cozy tycoon" as a lens, and whether days need an energy limit at all.
 
 ## Decision
-Pending.
+**KC, 2026-12-13: Option A (seed bench and beds) with the hybrid clock (R3), "basically the recommendation"**, recorded as [D304](../open-questions.md). KC's reasoning: that A and the hybrid are Desire's recommendation, and the thoughts in the Discussion above (cozy tycoon is fine; wary of days as a mechanic being too close to Stardew, which the hybrid avoids). Reasoning in more detail: `[KC may add]`. Chosen with the slice still to test it: if per-stage doing turns out to be a chore, test B next, not C (Desire's fallback).
