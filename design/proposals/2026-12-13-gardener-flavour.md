@@ -102,4 +102,4 @@ Checks: no Coins, Honey, numbers, costs or timings; no imperatives about the gam
 (none yet)
 
 ## Decision
-Pending.
+**KC, 2026-12-13: approved, Option B with the recommendations** (pest lines kept, both nudges kept). Recorded as [D300](../open-questions.md), with the two build changes noted there (no first-ever skip; a moment waits for a toast to go).
