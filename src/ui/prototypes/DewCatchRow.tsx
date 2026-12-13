@@ -10,7 +10,7 @@ export function DewCatchRow({ shown }: { shown: boolean }) {
       {shown && (
         <div className="dev-row">
           <span className="muted">Test</span>
-          <button data-action="dew-catch" onClick={() => setOn(true)}>💧 Dew catch (test)</button>
+          <button data-action="dew-catch" onClick={() => setOn(true)}>💧 Dew need (test)</button>
         </div>
       )}
       {on && <DewCatch onClose={close} />}
