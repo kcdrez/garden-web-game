@@ -21,6 +21,12 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
+**KC's action items: review when ready** (added 2026-12-13)
+
+- **Gardener flavour lines** ([proposal](proposals/2026-12-13-gardener-flavour.md)): how often, A firsts only / **B sometimes (recommended)** / C only when you pause; keep the pest jokes?; OK the two gentle nudges ("go and see", "keep in your pocket")?
+- **Friend actions beyond breeding** ([proposal](proposals/2026-12-13-friend-actions.md)): **A a friend's favourite (recommended, with B's smallest piece)** / B keepsakes / C friends have each other (bold, large). Then: should Devin build A's first slice?
+- **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd).
+
 **KC's open questions** (current copy, in KC's format)
 
 Decided for you, override if you want
