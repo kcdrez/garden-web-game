@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Core direction decided for now (KC, 2026-12-13, [D304](open-questions.md)):** Option A seed bench and beds + hybrid clock. Optional: add your reasoning in more detail in [the proposal's Decision](proposals/2026-12-13-rethink-core-direction.md). Next: Paige's slice scope for your OK (2 kinds, 2 beds, 1 helper job, the clock as a setting).
+- **Option A designed (Desire, 2026-12-13, [D304](open-questions.md)):** read [the design](proposals/2026-12-13-option-a-design.md): what an action is, what personalities are, how water and sun are gathered by doing; 8 short questions at its end. Next: your picks, then Paige's slice scope.
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
