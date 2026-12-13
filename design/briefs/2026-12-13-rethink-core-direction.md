@@ -37,3 +37,6 @@ KC reads the options and can say "that one is a game I want to play". The playab
 
 ## Constraints and out of scope
 No building until KC picks. No numbers or content beyond placeholders. No monetization, neighbours, or art look.
+
+## Added 2026-12-13 (after the dew-drop test): the replay question
+KC played the dew-drop prototype: "Very easy. Anyone over the age of 6 will catch 100%. Chore after about 3 drops." and is unsure optional gathers are the fix: "If every micro game has a poor replay value, the whole game will have poor replay value." **Desire's next pass must answer: what is the replay engine, and do the micro games serve it?** Include the one-tap comparison and the difficulty question. See the Option A design's "Dew-drop test result and the replay question". Nothing is decided.
