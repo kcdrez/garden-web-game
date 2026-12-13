@@ -68,7 +68,13 @@ opening the game to see them?* If yes, design kinds and moments in batches (KC c
 Before building it, the elders' gift and the pairing flow need a decision: kept as they are for the slice, or paused.
 
 ## Discussion
-(none yet)
+- **KC, 2026-12-13: stages open by doing, not only by time** (an idea, not decided): "each stage is something you do to
+  unlock, not just a time thing. So we might need to define mechanics for each stage that could build on the last."
+  Main session's read: this fits B1 well, since a stage's bond moment can be the thing that opens the next stage. To
+  keep the real-time pull, time could make a friend *ready* and your answer *opens* the stage; a friend who is ready
+  waits happily, never wilts. The stage moments already built follow this shape: the lean at the leaves and what they
+  love at the bud. Layering: each stage adds one care action that stays with the friend from then on (sprout: water;
+  leaves: the lean; bud: what they love; bloom: bring it to them), so later stages build on earlier ones.
 
 ## Decision
-Pending.
+**KC, 2026-12-13: B1, bond moments, for now** ([D302](../open-questions.md)). Stages opened by doing: an idea under discussion, above.

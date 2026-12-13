@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (added 2026-12-13)
 
-- **The game's direction: care and bond** ([proposal](proposals/2026-12-13-care-and-bond.md), [#129](open-questions.md)): replaces friend actions (breeding is no longer the game). Pick how a bond works: **B1 bond moments (recommended)** / B2 time together / B3 a story per friend; then whether to build the thin slice (one friend, a real day, 3–4 moments, a new friend at the full set).
+- **Care and bond** ([proposal](proposals/2026-12-13-care-and-bond.md), [#129](open-questions.md)): KC picked **B1 bond moments, for now** (D302); idea on the table: each stage opens by doing, building on the last. Next: should the thin slice be built (one friend, a real day, a moment per stage opening the next, a new friend at the full set)?
 - **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd), the gardener's flavour lines (ee7e6c2), the elders' new lines (bea6f45).
 
 **KC's open questions** (current copy, in KC's format)
