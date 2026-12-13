@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (added 2026-12-13)
 
-- **Friend actions beyond breeding** ([proposal](proposals/2026-12-13-friend-actions.md)): **A a friend's favourite (recommended, with B's smallest piece)** / B keepsakes / C friends have each other (bold, large). Then: should Devin build A's first slice?
+- **The game's direction: care and bond** ([proposal](proposals/2026-12-13-care-and-bond.md), [#129](open-questions.md)): replaces friend actions (breeding is no longer the game). Pick how a bond works: **B1 bond moments (recommended)** / B2 time together / B3 a story per friend; then whether to build the thin slice (one friend, a real day, 3–4 moments, a new friend at the full set).
 - **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd), the gardener's flavour lines (ee7e6c2), the elders' new lines (bea6f45).
 
 **KC's open questions** (current copy, in KC's format)

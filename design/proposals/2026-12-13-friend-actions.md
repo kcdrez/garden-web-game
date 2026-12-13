@@ -1,5 +1,7 @@
 # What can you do with your friends besides breeding?
 
+> **Superseded (KC, 2026-12-13):** its premise, D217 "breeding is the game", is obsolete. See [care and bond](2026-12-13-care-and-bond.md) and [#129](../open-questions.md). Not decided; kept for the record.
+
 Date: 2026-12-13. By Desire. Proposes only; KC decides. **No brief exists** for this question (the role file asks for
 one); Paige may want to write one before KC picks. Sources: D193, D217 (and its amendment), D233, D234, #95, #97.
 
