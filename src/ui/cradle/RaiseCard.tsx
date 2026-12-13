@@ -45,7 +45,7 @@ export function RaiseCard({ s, spot, now, actions }: RaiseCardProps) {
         face={<PlantFace plant={plant} colour={colour} pattern={pattern} stage={bloomed ? 'grown' : friendArtStage(friend)} />} />
       <div className="details-body">
         <VoiceLine name={friend.name} personality={friend.personality} event={friendVoice(cell.seedling, friend, now)} fresh={false} order={friendOrder(s, friend)} />
-        <Greetings s={s} hatch={cell.seedling} />
+        <Greetings s={s} hatch={cell.seedling} child={friend.name} />
         {bloomed
           ? <MoveButton block={moveBlock(s, spot, now)} onMove={() => actions.moveToGarden(spot, friend.name)} />
           : <RaiseStep stage={raiseNow(cell, now)} />}

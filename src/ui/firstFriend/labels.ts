@@ -2,7 +2,7 @@
 // raising a friend and the huff. Pure: state and names in, words out. The lines themselves live in content/ (FIRST_FRIEND).
 // [PLACEHOLDER: words; names last]
 
-import { FIRST_FRIEND, PLANTS, type PatternId, type PersonalityId, type PlantId } from '../../game/content';
+import { FIRST_FRIEND, PLANTS, type PatternId, type PlantId } from '../../game/content';
 import { giftCountedFor, nudgedElder, waitingElders } from '../../game/elderGifts';
 import { firstPickMade } from '../../game/elderSeeds';
 import { familyMembers, hasCrossed, yourRooted } from '../../game/family';
@@ -52,11 +52,7 @@ export const GARDENER = 'The master gardener';
 /** The huff's words (H1). */
 export const huffText = (line: number): string => FIRST_FRIEND.huff[line];
 
-/** An elder's line when tapped: their "pick me" while their seed is on offer. */
-export const pickMeText = (personality: PersonalityId): string => FIRST_FRIEND.pickMe[personality];
 
-/** A waiting elder's line by their bundle (D243). */
-export const promiseText = (personality: PersonalityId): string => FIRST_FRIEND.promise[personality];
 
 /** A waiting elder's bundle (D243): `🎁 Old Linden's seed`, and its condition, `When a child of Old Linden blooms`. */
 export const bundleTitle = (elder: string): string => `🎁 ${elder}’s seed`;
@@ -88,8 +84,6 @@ export const ELDER_MARK = 'The gardener’s';
 export const takeSeedText = (name: string): string => `Take ${name}’s seed`;
 export const OWN_SEED_SUBLINE = 'Their own seed';
 
-/** A parent's greeting to their named child (S3), and who says it. */
-export const greetingText = (personality: PersonalityId): string => FIRST_FRIEND.greeting[personality];
 
 /** The unnamed sprout's tile label: short, so it fits a phone's plot (Arthur's spot-check). */
 export const SPROUT_LABEL = 'Sprout';

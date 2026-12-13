@@ -3,6 +3,7 @@ import { getSpeed } from '../../clock';
 import { FIRST_FRIEND } from '../../game/content';
 import { openGame, stayInGame } from '../../game/returns';
 import type { GameState } from '../../game/state';
+import { noteOpening } from './visit';
 import { FIRST_FRIEND_SLICE } from '../../mode';
 
 /**
@@ -20,7 +21,7 @@ export function useReturns(now: number, mark: (run: (g: GameState) => GameState)
       return;
     }
     const real = Date.now();
-    if (since.current === null) mark((g) => openGame(g, now));
+    if (since.current === null) mark((g) => { noteOpening(g, now); return openGame(g, now); });
     else present.current += (real - since.current) * getSpeed();
     since.current = real;
     const step = present.current;

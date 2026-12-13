@@ -1,23 +1,24 @@
-import type { Mother } from '../../game/mothers';
-import { voiceText } from '../../game/voice';
-import { VOICE_LINES } from '../../mode';
+import { givenText, pickMeText, promiseText } from '../../game/elderVoice';
+import type { GameState } from '../../game/state';
 import { quoted, saysText } from '../voice/labels';
 import { VoiceBubble } from '../voice/VoiceBubble';
 import type { ElderMoment } from './elderMoment';
-import { pickMeText, promiseText } from './labels';
+import { currentVisit } from './visit';
 
-/** What they say in that moment: "pick me", their bundle's promise, else who they are (the Meadow's intro). */
-function elderText(m: Mother, moment: ElderMoment, order: number): string {
-  if (moment === 'offered') return pickMeText(m.personality);
-  return moment === 'waiting' ? promiseText(m.personality) : voiceText('intro', m.personality, m.name, VOICE_LINES, order);
+/** What elder `index` says in that moment (D301): "pick me", their bundle's promise, else their line as an old friend. */
+function elderText(s: GameState, index: number, moment: ElderMoment, now: number): string {
+  const m = s.mothers![index];
+  const visit = currentVisit();
+  if (moment === 'offered') return pickMeText(m.name, m.personality, visit);
+  return moment === 'waiting' ? promiseText(m.name, m.personality, visit) : givenText(s, index, visit, now);
 }
 
 /** An elder's line in their details, for where they are with the gardener. */
-export function ElderLine({ m, moment, order }: { m: Mother; moment: ElderMoment; order: number }) {
-  const text = elderText(m, moment, order);
+export function ElderLine({ s, index, moment, now }: { s: GameState; index: number; moment: ElderMoment; now: number }) {
+  const text = elderText(s, index, moment, now);
   return (
     <div className="voice-lines" role="status" data-role="voice">
-      <VoiceBubble line="intro" arrive={false} text={quoted(text)} said={saysText(m.name, text)} />
+      <VoiceBubble line="intro" arrive={false} text={quoted(text)} said={saysText(s.mothers![index].name, text)} />
     </div>
   );
 }
