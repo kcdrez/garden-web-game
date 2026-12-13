@@ -33,6 +33,7 @@
 //   bite.ts        The can: the dew cost and share of a stage's wait it cuts (D268).
 //   beeFolk.ts     The bees' names and knacks, quick or steady (D288).
 //   errand.ts      The bee's treat errand: cost, times, find odds and words (D296).
+//   gardenerFlavour.ts The gardener's flavour lines: words per moment and the sometimes rules (D300).
 
 export { HOUR } from './time';
 export * from './plants';
@@ -56,3 +57,4 @@ export * from './unlocks';
 export * from './bite';
 export * from './beeFolk';
 export * from './errand';
+export * from './gardenerFlavour';

@@ -104,7 +104,7 @@ export function App() {
         </div>
       </header>
 
-      <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} />
+      <Rooms s={s} now={now} pace={pace} ui={ui} actions={actions} desktop={desktop} toastUp={!!toast && !toast.closed} />
       {!desktop && !ONE_PLACE && <TabBar s={s} now={now} ui={ui} actions={actions} />}
 
       {!DEV_TOOLS && <p className="play-timer" aria-hidden="true">Playing for {playedFor(s, now)}</p>}

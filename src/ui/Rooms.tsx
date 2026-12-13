@@ -11,8 +11,8 @@ import type { ViewProps } from './viewProps';
  * a time (D120): the Garden tab's scene, or a place's panel. The Hive's news is heard from any room. One place (D225):
  * the Meadow alone.
  */
-export function Rooms({ desktop, ...props }: ViewProps & { desktop: boolean }) {
-  if (ONE_PLACE) return <MeadowRoom {...props} />;
+export function Rooms({ desktop, toastUp, ...props }: ViewProps & { desktop: boolean; toastUp?: boolean }) {
+  if (ONE_PLACE) return <MeadowRoom {...props} toastUp={toastUp} />;
   const shown = roomParts(desktop, props.ui.place);
   return (
     <main>
