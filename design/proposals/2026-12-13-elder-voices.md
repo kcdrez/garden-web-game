@@ -27,18 +27,20 @@ Context: D204 (pick one elder), D237 (Old Rowan red/spicy, Old Linden yellow/eag
 
 ## 2. The elders as people
 
-- **Old Rowan (red, spicy).** The grumpy aunt of the Meadow. Proud of her red, claims the sunny spot, and complains in order to say she cares. Always the one who "wasn't waiting". Soft where it counts; never cruel (the 24-hour huff is her too).
-- **Old Linden (yellow, eager).** The oldest and youngest at once: decades old and still the first to ask "is it time?". Everything is news, he wants to hear all of it, and he can't keep a secret about a gift.
-- **Old Yew (blue, generous).** The quiet grandparent. Slow, never in a hurry, a place by her always kept warm. Her kindness is plain, not sugary: she says less than the others, and means all of it.
+*(Revised for KC, 2026-12-13: they/them for all three, "garden" only, and they grew up in another garden and are visiting this one.)*
 
-All three speak as long-timers of the Meadow ("this garden", "the others"), which also keeps them from sounding like friends you raised.
+- **Old Rowan (red, spicy).** The grumpy old relative, visiting from the garden they grew up in. Proud of their red, claims the sunny spot, and complains in order to say they care. Always the one who "wasn't waiting". Soft where it counts; never cruel (the 24-hour huff is theirs too).
+- **Old Linden (yellow, eager).** The oldest and youngest at once: decades old and still the first to ask "is it time?". Everything is news, they want to hear all of it, and they can't keep a secret about a gift.
+- **Old Yew (blue, generous).** The quiet grandparent. Slow, never in a hurry, a place by them always kept warm. Their kindness is plain, not sugary: they say less than the others, and mean all of it.
+
+All three grew up in another garden and are visiting this one for good: they compare it with "back home" and speak of "this garden", which also keeps them from sounding like friends you raised.
 
 ## 3. Lines
 
 Order: Rowan / Linden / Yew. `|` separates variants. Variant 1 of `pickMe`, `promise`, `greeting` is today's line.
 
 **pickMe** (tapped at the first choice; 5 each)
-- Rowan: Me. Obviously me. Mine come out with opinions. | Pick me and you’ll never be bored. Annoyed, maybe. Never bored. | Go on, then. Best red in the Meadow, and I’ll say so. | Careful. Mine talk back. | Finally, someone with taste.
+- Rowan: Me. Obviously me. Mine come out with opinions. | Pick me and you’ll never be bored. Annoyed, maybe. Never bored. | Go on, then. Best red in any garden I’ve visited, and I’ll say so. | Careful. Mine talk back. | Finally, someone with taste.
 - Linden: Pick me! Pick me! Mine grow so fast! | Me! Me! I’ve been ready since breakfast! | Mine’s the sunniest, I promise! Pick me! | Oh, I’ll be so good at this! Well, mine will! | Ooh, you’re looking at me! Are you looking at me?
 - Yew: If you like, dear. I’d be glad to. | Mine’s a quiet one, but it’s good company. | Take your time. There’s no wrong seed here. | I’d be honoured. Mine will keep you company. | Whichever you choose, I’ll be glad. If it’s mine, a little gladder.
 
@@ -48,9 +50,9 @@ Order: Rowan / Linden / Yew. `|` separates variants. Variant 1 of `pickMe`, `pro
 - Yew: When one of mine flowers for you, dear, this is yours. | No hurry. I’ve kept a place warm. | I’ve something for you, once one of mine has flowered. It’ll keep. | Whenever it suits you. Raise one of mine, and it’s yours. | A seed, set aside. It’s not going anywhere. Neither am I.
 
 **given** (its own set; the elder's seed is yours, picked or earned; 5 each)
-- Rowan: Mine’s out there somewhere, being difficult. Good. | Go and see mine. I’ll be here. I’m always here. | A decent garden, this. Don’t tell the others I said so. | Mine’s got my colour. Yours will do better. Possibly. | I’ve kept the sunny spot. You’re welcome to look at it.
-- Linden: Mine’s growing! I can tell! Can you tell? | Ooh, what’s everyone up to? Tell me everything! | I’ve been here ages and it’s still the best place! Isn’t it? | Have you seen mine lately? Go on! I’ll wait! Not long! | Any news? There’s always news! Tell me!
-- Yew: Mine’s in good hands. I can tell. | Sit a while, if you like. The Meadow will keep. | I’ve watched many gardens. This is a happy one. | There’s always room by me. | Everything I had to give is out there growing now. That’s a fine feeling.
+- Rowan: Mine’s out there somewhere, being difficult. Good. | Go and see mine. I’ll be here. I’m in no hurry to go home. | A decent garden, this. Don’t tell them back home I said so. | Mine’s got my colour. Yours will do better. Possibly. | I’ve found the sunny spot. Guests get first pick, I’ve decided.
+- Linden: Mine’s growing! I can tell! Can you tell? | Ooh, what’s everyone up to? Tell me everything! | I’ve visited so many gardens, and this is the best one! Isn’t it? | Have you seen mine lately? Go on! I’ll wait! Not long! | Back home it was never this busy! I love it!
+- Yew: Mine’s in good hands. I can tell. | Sit a while, if you like. The garden will keep. | I’ve visited many gardens. This is a happy one. | There’s always room by me. | Everything I had to give is out there growing now. That’s a fine feeling.
 
 **given, old friends** (R3 only; 2 each, said once a few of their children have bloomed)
 - Rowan: Look at all that red going about. Mine’s everywhere. Insufferable. | I’ll admit it. You’re good at this. Once. Don’t ask twice.
@@ -65,7 +67,7 @@ Order: Rowan / Linden / Yew. `|` separates variants. Variant 1 of `pickMe`, `pro
 ### Beyond the brief: reactions (optional; a step further, each is a new trigger)
 All warm, none guilt, so they respect "no punishment for missing a day".
 - **A child of theirs blooms** (a quick toast, or the elder's card): Rowan: Mine flowered. Of course it did. | Don’t look at me, I’m not crying; it’s pollen. / Linden: Mine flowered! Mine flowered! Did you see?! | Petals! Look at its petals! / Yew: There it goes. Doesn’t it look lovely? | Oh, how nicely they’ve opened.
-- **You come back after a while** (the existing 4-hour return; Rowan's huff at a day stays hers): Rowan: Oh. You’re back. Good. The sun was getting wasted. | There you are. Come look at the bee. / Linden: You’re back! You’re back! Tell me everything! | I saved my best news for you! / Yew: Welcome back. The Meadow kept your place. | There you are. The kettle’s on, so to speak.
+- **You come back after a while** (the existing 4-hour return; Rowan's huff at a day stays hers): Rowan: Oh. You’re back. Good. The sun was getting wasted. | There you are. Come look at the bee. / Linden: You’re back! You’re back! Tell me everything! | I saved my best news for you! / Yew: Welcome back. Your garden kept your place. I made sure. | There you are. The kettle’s on, so to speak.
 - **One of their line's patterns shows up** (a friend of theirs wears `{pattern}`): Rowan: {pattern}? Mine started that. I’m sure of it. / Linden: Oh! Oh! {pattern}! That’s so us! / Yew: A bit of {pattern} in the family. Lovely.
 
 ## 4. Notes for Devin
@@ -83,4 +85,4 @@ Elders now vary what they say per visit (and, if R3, as your history with them g
 (Pending.)
 
 ## Decision
-Pending.
+**KC, 2026-12-13:** rotation **R3**, with **R2 as the backup** if R3 doesn't feel right in play. Lines and sketches good with small changes: no gendered words (they/them), "garden" only (the Meadow is archived), and the elders grew up in another garden and are visiting this one (sketches and lines above revised to match). The rest of the document is approved, the reactions included. Recorded as [D301](../open-questions.md).
