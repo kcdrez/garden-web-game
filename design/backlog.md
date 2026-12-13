@@ -32,6 +32,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **Stack review by Devin, and "is web still right?"** ([#131](open-questions.md), [brief](briefs/2026-12-13-stack-review.md)): **trigger: KC answers Option A questions 1 and 2**; then the review, then Paige scopes the slice. Cheapest first test: one Catch need in the current stack on KC's phone. PM call, KC can override.
 - **Gardener overlay Option 3 as polish** (KC, 2026-12-12, [D295](open-questions.md)): the gardener only points and plants and bees do the talking. KC's ideal, unsure it works; changes D12. Comes back after Option 1 has been played.
 - **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)). Both kinds built (D295, D300); Arthur's look still open.
 - **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desire is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
