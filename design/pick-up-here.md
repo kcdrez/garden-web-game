@@ -26,6 +26,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 **KC's action items: review when ready** (added 2026-12-13)
 
 - **Care and bond** ([proposal](proposals/2026-12-13-care-and-bond.md), [#129](open-questions.md)): KC picked **B1 bond moments, for now** (D302); idea on the table: each stage opens by doing, building on the last. Next: should the thin slice be built (one friend, a real day, a moment per stage opening the next, a new friend at the full set)?
+- **Bond moments** ([draft](proposals/2026-12-13-bond-moments.md)): pick one moment per stage: sprout (**S1 name them**), leaves (**L1 sun or shade**), bud (**B1 guess what I love**), bloom (**W1 stay for the opening**), plus the gift back; pests and pairing on or off for the thin slice. Work on the current breeding build is paused until the direction settles (#129, #130).
 - **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd), the gardener's flavour lines (ee7e6c2), the elders' new lines (bea6f45).
 
 **KC's open questions** (current copy, in KC's format)
