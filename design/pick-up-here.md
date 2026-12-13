@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Core direction** ([brief](briefs/2026-12-13-rethink-core-direction.md), [#129](open-questions.md), [#130](open-questions.md)): read [Desire's options](proposals/2026-12-13-rethink-core-direction.md): A both (seed bench and beds, recommended), B drop stages, C drop friends, plus real time R1/R2/R3 as a separate dial. D302 is one candidate (D303).
+- **Core direction decided for now (KC, 2026-12-13, [D304](open-questions.md)):** Option A seed bench and beds + hybrid clock. Optional: add your reasoning in more detail in [the proposal's Decision](proposals/2026-12-13-rethink-core-direction.md). Next: Paige's slice scope for your OK (2 kinds, 2 beds, 1 helper job, the clock as a setting).
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
