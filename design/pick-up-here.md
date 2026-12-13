@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Option A design answered (KC, 2026-12-13, [D305](open-questions.md)):** Catch, Route, Seek first; temper by manner and by what you did; goals: the book plus the elders' wishes. Devin's [stack review](briefs/2026-12-13-stack-review-devin.md) is done (#131): stay on web and the current stack, add a canvas layer only if needed; first run the dew-drop Catch experiment on KC's phone. Next: KC reads it, then Paige scopes the slice. KC's warning: no visit may repeat; the slice must test the sixtieth visit.
+- **Option A design answered (KC, 2026-12-13, [D305](open-questions.md)):** Catch, Route, Seek first; temper by manner and by what you did; goals: the book plus the elders' wishes. Devin's [stack review](briefs/2026-12-13-stack-review-devin.md) is done (#131). KC played the dew-drop Catch ("very easy, a chore after about 3 drops") and asks the game-wide question: **what is the replay engine, and do the micro games serve it?** Desire's answer is [the replay-engine proposal](proposals/2026-12-13-replay-engine.md) (three options, a one-tap comparison, questions for KC). Next: KC reads it, then Paige scopes the slice. KC's warning: no visit may repeat; the slice must test the sixtieth visit.
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
