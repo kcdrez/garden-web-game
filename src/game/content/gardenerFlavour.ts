@@ -14,7 +14,7 @@ export const GARDENER_FLAVOUR = {
   } as Record<FlavourTrigger, 'gardener'>,
   lines: {
     sprout: [
-      'There she is. A new one pokes through.',
+      'There they are. A new one pokes through.',
       'Well, look who’s up. Hello, {name}.',
       'A little green head. They always surprise me.',
       'Up already. Nobody ever told them to hurry.',
@@ -24,7 +24,7 @@ export const GARDENER_FLAVOUR = {
       'Oh, that’s a good one. I’ll just stand here a minute.',
       'Every time, and I still stop to look.',
       'Look at the colour on {name}.',
-      'Funny how a bloom makes the whole meadow feel bigger.',
+      'Funny how a bloom makes the whole garden feel bigger.',
     ],
     pest: [
       'Something’s nibbling in there. It happens in the best gardens.',
@@ -34,14 +34,14 @@ export const GARDENER_FLAVOUR = {
     ],
     bee: [
       'Bee’s back. Dusty to the knees.',
-      'There she goes, home again. Busy little thing.',
+      'Home again. Busy little thing.',
       'Hear that humming? That’s a happy bee.',
-      'She’s been all over the meadow, by the look of her.',
+      'They’ve been all over the garden, by the look of them.',
     ],
     errand: [
-      'Your bee’s back from her wander. I do wonder what she found.',
-      'She’s carrying something home. Go and see.',
-      'A long trip, that one. She looks pleased.',
+      'Your bee’s back from their wander. I do wonder what they found.',
+      'They’re carrying something home. Go and see.',
+      'A long trip, that one. They look pleased.',
       'Someone’s been out exploring.',
     ],
     pairing: [
@@ -57,7 +57,7 @@ export const GARDENER_FLAVOUR = {
       'You can learn a lot, just listening.',
     ],
     idle: [
-      'Quiet in the meadow. I like it.',
+      'Quiet in the garden. I like it.',
       'Nothing to do and all afternoon to do it.',
       'A breeze, a bee, a bit of sun. Not bad.',
       'I could stay here all day.',
