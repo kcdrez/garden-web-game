@@ -117,7 +117,7 @@ Two kinds (the built first friend and one more), two beds, a Meadow build with t
 8. **Is the lean "set by what you do" (no menu) fine?** a. Yes. b. Keep the sun-or-shade question.
 
 ## Discussion
-(Pending KC.)
+**KC, 2026-12-13, on the risks:** the longevity risk is real. "Game will get old fast if I'm going to the well AGAIN for the umpteenth time and if each visit is identical or nearly identical." Variety across visits is a design requirement, not a polish item: needs must vary by kind, stage, temper and over time, and a visit must not repeat.
 
 ## Decision
-Pending.
+**KC, 2026-12-13** ([D305](../open-questions.md)): 1 a, 2 a, 3 a and b ideally (richer is better; simplify for the slice), 4 a for the slice as a placeholder (the three tempers are a starting set, to be expanded later), 5 a, 6 a for now, 7 a, 8 a.

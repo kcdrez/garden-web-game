@@ -25,7 +25,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (updated 2026-12-13)
 
-- **Option A designed (Desire, 2026-12-13, [D304](open-questions.md)):** read [the design](proposals/2026-12-13-option-a-design.md): what an action is, what personalities are, how water and sun are gathered by doing; 8 short questions at its end. Next: your picks (questions 1 and 2 also trigger Devin's [stack review](briefs/2026-12-13-stack-review.md), #131, before Paige scopes the slice).
+- **Option A design answered (KC, 2026-12-13, [D305](open-questions.md)):** Catch, Route, Seek first; temper by manner and by what you did; goals: the book plus the elders' wishes. Next: Devin's one-page [stack review](briefs/2026-12-13-stack-review.md) (#131, trigger met; waiting on KC's OK), then Paige scopes the slice. KC's warning: no visit may repeat; the slice must test the sixtieth visit.
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
