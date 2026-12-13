@@ -73,7 +73,10 @@ Any option can run on any of these; the slice should make it a setting.
 If KC picks A or B, what the player does, what unlocks when, and what's hidden early all change (beds, bench, helper job, days). Paige should hold the playbook until then.
 
 ## Discussion
-(Empty.)
+**KC, 2026-12-13, thinking aloud before reading this (notes only; no redesign yet; for Desire's next pass):**
+- **Self-ended days vs Stardew.** KC likes self-ending days in principle, but it feels too close to Stardew: a garden theme *and* days as a mechanic. Is it too close? Main session's read (not a decision): days alone aren't Stardew's (Animal Crossing, Harvest Moon and most cozy sims use them); what makes it Stardew is the **energy budget** and the life-sim sprawl. Days without an energy limit, or the hybrid where only dawn takes real time and there is no "end the day" button, read differently. If there is a per-day limit, make it about beds and attention, not stamina. What sets this game apart is the genetics and friends, not the day structure.
+- **"More like a tycoon game, which I think is fine."** Main session's read: it fits (beds are capacity, the seed jar is inventory, helpers are staff, experiments are research). To weigh: (1) friends and tycoon pull against each other, since a friend who works can start to feel like staff (the helper's one job and the parent's rest are the guard); (2) KC's rules still apply (no player math or tiers, no punishment), so a cozy tycoon whose numbers go up through visible things (a fuller garden, a wider seed jar, discoveries filling in); (3) tycoons usually have pause and speed controls, so the speed-up could become a real feature, which may change #130.
+- **For Desire's next pass, after KC has read the options:** take "cozy tycoon" as a lens, and whether days need an energy limit at all.
 
 ## Decision
 Pending.
