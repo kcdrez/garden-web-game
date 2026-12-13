@@ -105,4 +105,4 @@ One need (dew), three modes (Tap, Catch with two drop kinds, Pick), one elder wi
 (Pending KC.)
 
 ## Decision
-Pending.
+**KC, 2026-12-13** ([D306](../open-questions.md)): 1 a (R1), 2 a (skill stays, some), 3 a (the helper's temper lands), 4 a (pick the drop, per the recommendation), 5 a (late axes, planned), 6 a (run the comparison), **with a stated reluctance: "I'm reluctant it'll be fun."** The comparison must therefore also be an honest test of whether any of the three modes is fun, and R3 (no skill games) stays the live fallback.
