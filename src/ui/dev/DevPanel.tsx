@@ -10,6 +10,7 @@ import { MeadowRow, type MeadowDev } from './MeadowRow';
 import type { Preset } from './presets';
 import { paceLabel } from './paceDesign';
 import { ResetDialog } from './ResetDialog';
+import { DewCatchRow } from '../prototypes/DewCatchRow';
 import { useOutsideClose } from '../common/useOutsideClose';
 
 const SPEEDS = [1, 60, 600];
@@ -62,6 +63,7 @@ export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJ
   };
   return (
     <div ref={panel} className={`dev${open ? ' open' : ''}`}>
+      <DewCatchRow shown={open} />
       {open && (
         <>
           <SpeedRow speed={speed} onSpeed={changeSpeed} />

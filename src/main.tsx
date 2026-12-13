@@ -11,6 +11,7 @@ import './styles/almanac.css';
 import './styles/overlays.css';
 import './styles/seeding.css';
 import './styles/cradle.css';
+import './styles/dewcatch.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
