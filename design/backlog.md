@@ -7,7 +7,7 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 ## Now
 **Updated 2026-12-12, after the lens and the errand were built (D298, D296, D299; KC can override the order).**
 1. **KC plays the lens lines and the treat errand** (lens 289907f, errand 7d72355; bee flies, 80de51d). Nothing is queued ahead of his feel. Two small calls default as built: no daily cap on finds (#127), a full jar loses a find's overflow (#128).
-2. **After that, by his play:** Simon sizes the errand numbers (placeholder, D266); zones part 2 ([D283](open-questions.md)); the gardener overlay's flavour kind; whether the bee mood line stays ([D291](open-questions.md)). The separate phone audit is dropped ([D299](open-questions.md)).
+2. **After that, by his play:** Simon sizes the errand numbers (placeholder, D266); zones part 2 ([D283](open-questions.md)); the gardener's flavour numbers by feel (cooldown, cap, idle; [D300](open-questions.md)); whether the bee mood line stays ([D291](open-questions.md)). The separate phone audit is dropped ([D299](open-questions.md)).
 - **If KC is away, KC-free work** (small, PM call): Arthur's unchecked items (pan-clear at column 3, long-run pest/dew copy, phone deselect); copy fix for "The gardener's" fragment and the "Nursery panel" wording. Watch in play: dock clipped at 1280 (not reproduced). Tests are stale (auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots); fixed when tests come back, before the alpha.
 - **Polish for the UI/UX pass (D215):** `.lens-quote` ribbon, "Your Pip2's flowered" copy, phone card safe-area, overlay pulse ring and arrow, dev "Force pest" button. Gardener overlay Option 3 also lives here.
 - **Punted (D279):** first friend's pace and hiding its choices (back if friends 2-3 still feel rushed).
@@ -38,7 +38,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 
 ## Next session
 - **Gardener overlay Option 3 as polish** (KC, 2026-12-12, [D295](open-questions.md)): the gardener only points and plants and bees do the talking. KC's ideal, unsure it works; changes D12. Comes back after Option 1 has been played.
-- **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)); no art or dev yet. Needs Desire's rules first.
+- **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)). Both kinds built (D295, D300); Arthur's look still open.
 - **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desire is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
 - **2B the dappled patch** (KC: possible eventual, [D268](open-questions.md)): needs a placement rule; fits at 4+ friends.
 - **B's left-outs** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)): the wish (in only if thirst

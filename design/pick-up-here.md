@@ -4,15 +4,16 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-12, branch claude/intelligent-cori-wc665h; KC merges to main)
+## Pick up here (2026-12-13, branch claude/intelligent-cori-wc665h; KC merges to main)
 
 **Built this stretch (not yet on main):**
+- **Gardener flavour lines** (ee7e6c2, [D300](open-questions.md); no save change): Option B, the gardener notices a moment now and then (sprout, bloom, pest, bee home, errand done, pairing, lens, idle), fades after 6 s, any tap clears it. Placeholders in `content/gardenerFlavour.ts`: 90 s cooldown, 4 a visit, idle 60 s, a toast holds a moment up to 10 s. Two build changes from the proposal are in D300. Arthur hasn't spot-checked the look.
 - **Lens lines** (289907f, D298; save v41): a friend says their pattern once, after the 3rd watering `[PLACEHOLDER: 3]`; plain friends speak too; the line stays as a quote on the card `[PLACEHOLDER: Arthur's look]`. Old saves: plain friends with no pattern data stay quiet.
 - **Treat errand** (7d72355, D296; save v42): placeholders in `content/errand.ts`: cost 3 nectar, 60 s, 20 s nap, odds 50/35/15, dew find 3, nectar find 2; the wild seed is a random existing seed. KC confirmed the bee flies (80de51d).
 - **Blocking fix** (b73bd2f): the gardener overlay is click-through; Dismiss sits in the Tip row; safe-area bottom (heights not measured). From [Arthur's spot-check 2](ui/2026-12-12-spot-check-2.md).
 - Earlier: zone follow-ups (c5098b2, 1086c88), quiet gardener overlay (6bae050, D295), bee batch 2, zones part 1, pests Nursery-only, D267 copy, dock + bubble, can state, bee voices, D276 sweep. Calls: [D290-D299](open-questions.md). The phone preview artifact is current.
 
-**What's first next** ([backlog Now](backlog.md)): **KC plays the lens and the errand.** Nothing is queued ahead of his feel. After that, by his play: Simon sizes the errand numbers (waits, D266 placeholders), zones part 2 (D283), the gardener overlay's flavour kind. The separate phone audit is dropped (D299): spot-check 2 covered it, the rest is UI/UX-pass polish (D215). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
+**What's first next** ([backlog Now](backlog.md)): **KC plays the lens and the errand.** Nothing is queued ahead of his feel. After that, by his play: Simon sizes the errand numbers (waits, D266 placeholders), zones part 2 (D283). The separate phone audit is dropped (D299): spot-check 2 covered it, the rest is UI/UX-pass polish (D215). Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
 - **Stale tests:** auto-bloom / bloomDue, `rowView.test.ts`, `golden.test.ts`, old wording, old bee says, bees, migrate, state snapshots. Wait until tests come back, before the alpha (KC 2026-12-11). Quinn hasn't tested.
@@ -23,10 +24,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's action items: review when ready** (added 2026-12-13)
 
-- **Gardener flavour lines** ([proposal](proposals/2026-12-13-gardener-flavour.md)): how often, A firsts only / **B sometimes (recommended)** / C only when you pause; keep the pest jokes?; OK the two gentle nudges ("go and see", "keep in your pocket")?
 - **Friend actions beyond breeding** ([proposal](proposals/2026-12-13-friend-actions.md)): **A a friend's favourite (recommended, with B's smallest piece)** / B keepsakes / C friends have each other (bold, large). Then: should Devin build A's first slice?
 - **Elder voices** ([proposal](proposals/2026-12-13-elder-voices.md)): rotation R1 per visit / R2 by history / **R3 history tier + visit (recommended)**; include the optional reactions?; do the lines and the sketches (Rowan, Linden, Yew) feel right?
-- **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd).
+- **Play:** lens lines, the treat errand, dialogue variety (9f9fcbd), the gardener's flavour lines (ee7e6c2).
 
 **KC's open questions** (current copy, in KC's format)
 
