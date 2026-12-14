@@ -5,15 +5,13 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13 (PM): KC leans "this is a different game" ([D324](open-questions.md), a lean, not final), and names breeding reveals as his best moment ([D325](open-questions.md)). Build work on the juggle slice is paused.**
-1. **Waiting on KC: the direction fork** ([#132](open-questions.md), [#140](open-questions.md); [what we learned](proposals/2026-12-13-what-we-learned.md); Desire's proposal in progress): discovery/breeding-first without a pressure clock, back to the board game, pause, or something else.
-2. **Nothing for Devin until KC decides.** Built: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
-3. **Paused by D324 (PM call, KC can override):** juggle batches 3-4 (personality rules, evening scene; [proposal](proposals/2026-12-13-juggle-revision.md)) and the D322 bee-carries-pollen rework ([D322](open-questions.md)). Return if KC picks a direction that keeps the juggle.
-- **Free movement** ([D323](open-questions.md)): KC leans b (grid kept for placement), maybe c later; not this slice.
-- **Comparison steps 2-3 and the ten visit cards** ([brief](briefs/2026-12-13-comparison-build.md), D306-D307): paused under #132; step 1 is built (5c1ba1c).
-- **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
-- **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and other polish. KC's last plays (lens lines, treat errand, elders) stay unreviewed.
-- **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
+**Updated 2026-12-13 (PM): KC chose a small discovery/breeding test ([D326](open-questions.md)); a test, not a direction change (#132, #140 open, D324 stands).**
+1. **Discovery/breeding test, Option A** ([brief](briefs/2026-12-13-discovery-test.md), [proposal](proposals/2026-12-13-discovery-first.md)): Desire writes the trait and voice spec first (shapes, mutation, mixed lines, parent reactions), then Devin builds a prototype row in the bloom dev build, own save key, no ghost, no grid, no clock.
+2. **Then KC plays it** and answers the brief's five questions; that feeds #132.
+- **Paused (PM call, KC can override):** juggle batches 3-4, the D322 rework with its ghost card, comparison steps 2-3 ([brief](briefs/2026-12-13-comparison-build.md)), free movement ([D323](open-questions.md)). Built so far: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
+- **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose, tutorial/discoverability, away-actions visibility. Return when KC answers #132.
+- **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote`.
+- **Standing rule (KC, D215):** UI/layout polish waits unless an action is blocked.
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,
 the fast-then-slower ladder and offset tracks (#91), the water rule, names, bounces.

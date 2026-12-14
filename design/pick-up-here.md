@@ -6,19 +6,19 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 ## Pick up here (2026-12-13)
 
-**#132 (is the garden game worth pursuing?) and #140 are open, and KC's lean is "a different game" ([D324](open-questions.md); not final, CLAUDE.md unchanged).** KC: a timed game like this can't carry the emotion he wants, and no version so far has felt complete. **Key finding ([D325](open-questions.md)):** his best moment was breeding his first hybrid (new colour and shape, plants talking, the bee animation) and he wanted more experiments. The peak was a reveal from experimenting, not tending under pressure. Likely the Meadow pairing / Looks slice (not certain). Summary: [what we learned](proposals/2026-12-13-what-we-learned.md). Desire's proposal is in progress.
+**KC chose a small discovery/breeding test next ([D326](open-questions.md), Option A of [the proposal](proposals/2026-12-13-discovery-first.md)).** A test, not a direction change: #132 and #140 stay open, D324 (lean: a different game) stands, CLAUDE.md unchanged. Brief: [discovery test](briefs/2026-12-13-discovery-test.md). Best-moment finding: [D325](open-questions.md); summary: [what we learned](proposals/2026-12-13-what-we-learned.md).
 
-**Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand, small fixes. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Stale tests wait until before the alpha; Quinn hasn't tested.
+**First next:** Desire writes the trait and voice spec (continuous colour, a few shapes, one mutation, mixed lines, parent reactions, three-stage reveal). Then Devin adds one prototype row to the bloom dev build (`src/ui/dev/DevPanel.tsx`, `src/ui/prototypes/`, own save key; no new mode), typecheck only. Then KC plays and answers the brief's five questions.
 
-**Paused until KC decides:** juggle batches 3-4, the D322 breeding rework, comparison steps 2-3, zones part 2, errand sizing, polish ([backlog](backlog.md)). **First next:** read Desire's proposal, then KC picks the direction (a. discovery/breeding-first with no pressure clock; b. back to the board game; c. pause; d. other).
+**Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Quinn hasn't tested; stale tests wait until before the alpha.
+
+**Paused:** juggle batches 3-4, the D322 ghost card and book grid (for this test), comparison steps 2-3, zones part 2, polish ([backlog](backlog.md)).
 
 **KC's open questions** (current copy, in KC's format)
 
-1. **#132 and #140: which direction?** KC leans "a different game" (D324).
-   - **a.** Discovery/breeding-first, no pressure clock (fits his best moment)
-   - **b.** Step back to the board game
-   - **c.** Pause the web game
-   - **d.** Something else
+1. **#132 and #140: which direction?** Still open; the discovery test (D326) feeds it. KC leans "a different game" (D324).
+   - **a.** Decide after the test is played (recommended)
+   - **b.** Decide now: board game, pause, or something else
 2. **Which build was the first hybrid in?** I think the Meadow pairing / Looks slice; confirm if it matters.
 
 Answered 2026-12-13: breeding place = c ([D322](open-questions.md): carried pollen plus a nursery/dedicated area, about two steps); free movement = b as a lean, later ([D323](open-questions.md)).

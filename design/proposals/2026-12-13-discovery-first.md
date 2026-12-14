@@ -66,4 +66,4 @@ KC leans away from timed juggling: "a timed game like this can't have the emotio
 (none yet)
 
 ## Decision
-Pending. Options: **A** thin test, no clock; **B** experiments with wishes; **C** neighbour cross-pollination (bold); **D** keep the juggle, bolt on the reveal. Recommended: A.
+**KC decision, 2026-12-13 ([D326](../open-questions.md)): Option A**, a small discovery/breeding test: "i want to do discovery and breeding as a small test next." A test, not a direction change: #132 and #140 stay open, D324 stands, CLAUDE.md unchanged. Supersedes the paused juggle batches and D322's ghost card and book grid for this test only. Brief: [discovery test](../briefs/2026-12-13-discovery-test.md). B, C and D not chosen now.
