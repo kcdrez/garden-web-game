@@ -15,6 +15,8 @@ Part of [what game do I want](2026-12-14-what-game-do-i-want.md) (round 1 answer
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R1 b-d; open to e but maybe as a second project.**
+
 ### R2. Is your wife a target player?
 - **a.** Yes; if she wouldn't play it, it's the wrong game
 - **b.** Nice splash: it should work for two but I'm the target
@@ -23,6 +25,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R2 b.**
+
 ### R3. How often could you start a game?
 - **a.** Daily, 5-15 minutes
 - **b.** 2-3 times a week, 30-60 minutes
@@ -30,6 +34,8 @@ Your answer:
 - **d.** Less often, but a long session (3+ hours) when I do
 
 Your answer:
+
+**Answer (KC, 2026-12-14): R3 b.**
 
 ### R4. Who is the game FOR?
 - **a.** Me first, anyone else second
@@ -41,6 +47,8 @@ Your answer:
 
 ## Medium splits (one letter per medium)
 
+**Answer (KC, 2026-12-14): R4 b plus a close friend; meet once a week, usually co-op board games listed; played Harry Potter co-op card game, fun; now a Spirit Island campaign; plan campaign-style for other games like Dominion and Sentinels.**
+
 ### R5. What opposing system do you want in each medium?
 - **a.** Gentle: weather, seasons, small setbacks
 - **b.** Firm: it will cost you something every run
@@ -50,6 +58,8 @@ Your answer:
 Board:
 Phone check-in:
 PC with wife:
+
+**Answer (KC, 2026-12-14): R5 board c; phone a; pc b.**
 
 ### R6. How should time work in each medium?
 - **a.** Turn-based: nothing moves without me
@@ -61,6 +71,8 @@ Board:
 Phone check-in:
 PC with wife:
 
+**Answer (KC, 2026-12-14): R6 board a, open to c; phone a or b; pc c.**
+
 ### R7. What is a plant in each medium?
 - **a.** Named, talking, never swapped
 - **b.** Many characters, some just used
@@ -70,6 +82,8 @@ PC with wife:
 Board:
 Phone check-in:
 PC with wife:
+
+**Answer (KC, 2026-12-14): R7 board b; phone a; pc a or b.**
 
 ## Rankings (force the order)
 
@@ -84,6 +98,8 @@ PC with wife:
 One:
 Splash:
 
+**Answer (KC, 2026-12-14): R8 a, must have high replay value; splash c (Dominion).**
+
 ### R9. Rank these delight moments by how much each should BE the game (1 = most)
 - Plant voices
 - Surprise from something you did
@@ -93,6 +109,8 @@ Splash:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R9 surprise, plant voices/personality, visiting animals; rest nice to haves.**
+
 ### R10. Which gap is the biggest in your past slices?
 - **a.** Early game: nothing yet, the hook is weak
 - **b.** Mid game: the engine has no pressure
@@ -100,6 +118,8 @@ Your answer:
 - **d.** All the same: a fresh scenario each time fixes it
 
 Your answer:
+
+**Answer (KC, 2026-12-14): R10 a.**
 
 ## OGame lesson vs legacy campaign
 
@@ -111,6 +131,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R11 a and c, occasionally b.**
+
 ### R12. "We win, but barely; next game will be rough." What is the rough part?
 - **a.** A starting handicap you can see (one plant hurt, one fewer tool)
 - **b.** A scar on a named plant that changes how it plays
@@ -118,6 +140,8 @@ Your answer:
 - **d.** Rather not; I want a win to be a win
 
 Your answer:
+
+**Answer (KC, 2026-12-14): R12 a.**
 
 ### R13. "We win amazingly; we get something useful next game." What is useful?
 - **a.** A new plant or friend arrives
@@ -127,6 +151,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R13 b and c, doesn't care at all about d.**
+
 ### R14. If the system punishes the bold, is it fine that you'd play small and slow (defensive, like your small OGame fleet)?
 - **a.** Yes; defensive play is a valid way to win
 - **b.** No; the system should make timid play lose slowly
@@ -134,6 +160,8 @@ Your answer:
 - **d.** Don't care
 
 Your answer:
+
+**Answer (KC, 2026-12-14): R14 d.**
 
 ## One medium or a pairing
 
@@ -145,6 +173,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R15 a.**
+
 ### R16. What would you actually test first?
 - **a.** A print-and-play prototype (a weekend of paper)
 - **b.** A thin digital slice of one scenario
@@ -153,6 +183,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R16 b or c.**
+
 ### R17. If the first version could only be built by you alone, which is realistic?
 - **a.** Print-and-play / physical (paper, cards)
 - **b.** Browser (we have it)
@@ -160,6 +192,8 @@ Your answer:
 - **d.** None; it needs a team or funding
 
 Your answer:
+
+**Answer (KC, 2026-12-14): R17 b.**
 
 ## Cozy test again (where answers conflict)
 
@@ -171,6 +205,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): R18 a.**
+
 ### R19. Phone check-in version: you open it after a day. Which is better?
 - **a.** Something grew, nothing lost
 - **b.** Something grew, and something is slightly wrong (a small pest, a weed) that I fix
@@ -178,6 +214,8 @@ Your answer:
 - **d.** I don't want a phone version at all
 
 Your answer:
+
+**Answer (KC, 2026-12-14): R19 b.**
 
 ## Not asking, because answers were clear
 - Whether a readable opposing system is wanted (Q3 b/c).
@@ -204,6 +242,8 @@ Open to abandoning the garden if something else is more exciting. Several questi
 
 Your answer:
 
+**Answer (KC, 2026-12-14): T1 a and b.**
+
 ### T2. Your real-gardening feeling (checking seeds daily, "what changed overnight", saving seeds so "the next generation begins anew"): which part is the heart?
 - **a.** Daily small change and anticipation
 - **b.** Care becoming results (one seed, three pumpkins, a pie)
@@ -213,6 +253,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): T2 a and b; c just a byproduct.**
+
 ### T3. What do you remember from your favourite games? (pick one per game)
 Battlestar Galactica, Sentinels, Spirit Island, Dominion, Eclipse: for each, was it the **theme/story** (a), the **mechanics** (b), or **the people at the table** (c)?
 BSG:
@@ -220,6 +262,8 @@ Sentinels:
 Spirit Island:
 Dominion:
 Eclipse:
+
+**Answer (KC, 2026-12-14): T3 BSG: social engineering strategy, a team until we aren't. Sentinels: fighting a single big bad together. Spirit Island: adaptation, unique tools each player uses to answer the same issue very differently. Dominion: building an engine that works or doesn't. Eclipse: the long game strategy.**
 
 ## Theme-by-theme
 
@@ -230,6 +274,8 @@ Eclipse:
 - **Kingdoms (Dominion):**
 - **Empires (Eclipse):**
 - None, I like them for the mechanics:
+
+**Answer (KC, 2026-12-14): T4 space: open-ended, design space large, fantasy runs wild. Superheroes: single bad guy, work together, fantasy of powers, childhood dream. Spirit Island: theme less important, loves unique spirits and the planning/execution relationship. Kingdoms: theme not important, mechanics and engine. Empires: theme less important, ties into space reasoning.**
 
 ### T5. Could the plants-as-friends feeling live in something else? (pick all you'd be curious about, or "no, it's plants")
 - **a.** Animals (a family of visitors)
@@ -243,6 +289,8 @@ Eclipse:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): T5 a c d f. Plants as friends came from enjoying gardening (watching them grow over time); not a hard requirement, was just a fun idea, unsure now.**
+
 ### T6. What is the thing you'd least want to lose?
 - **a.** Things that grow
 - **b.** Things that talk and have personalities
@@ -251,6 +299,8 @@ Your answer:
 - **e.** None; I'd swap the theme if the game is better
 
 Your answer:
+
+**Answer (KC, 2026-12-14): T6 e mostly, a bit of a.**
 
 ## Tone and taste
 
@@ -264,11 +314,15 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): T7 b or c, but mostly interested in mechanics.**
+
 ### T8. Hobbies, games, books or shows that excite you right now (open; as much or little as you like)
 - Games:
 - Books:
 - Shows/films:
 - Hobbies and real-world things you know well:
+
+**Answer (KC, 2026-12-14): T8 hobbies: board games, software engineer, dad; unsure.**
 
 ### T9. Real or invented?
 - **a.** Tied to a real-world thing I know well (real plants, real seasons)
@@ -278,6 +332,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): T9 d.**
+
 ### T10. If a new theme is as good as the garden, how would you feel dropping it?
 - **a.** Fine; the game is the point
 - **b.** Sad; I'd rather keep some of the plants
@@ -285,6 +341,8 @@ Your answer:
 - **d.** I'd want a test first
 
 Your answer:
+
+**Answer (KC, 2026-12-14): T10 a with a splash of b but okay.**
 
 ## Not asking, because answers were clear
 - Whether a theme should carry stakes (round 1: yes, from choices).
@@ -306,3 +364,43 @@ Your answer:
 8. **Something else you write:**
 
 Your reaction (keep / curious / no, per line):
+
+# ROUND 4: five last questions (only what the answers left open)
+
+### S1. Who is at the weekly table?
+- **a.** You and your wife
+- **b.** You and your close friend
+- **c.** All three, sometimes two
+- **d.** Different mix by week
+
+Your answer:
+
+### S2. Is this a game for your own table only, or might others play it one day?
+- **a.** Our table only; I'm making the game I want to play
+- **b.** Our table first; publishable someday if it's good
+- **c.** A product from the start
+
+Your answer:
+
+### S3. How long should one scenario run?
+- **a.** About 1 hour
+- **b.** 1.5-2 hours (a Spirit Island evening)
+- **c.** 2.5+ hours
+- **d.** Short scenarios you can chain in an evening
+
+Your answer:
+
+### S4. Players per game: what should it support?
+- **a.** 2
+- **b.** 3
+- **c.** Solo too (for evenings alone, R1 b)
+- **d.** All of 1-3
+
+Your answer:
+
+### S5. Should I propose a theme only after the mechanics test works (theme last), or pitch a theme now?
+- **a.** Theme last: placeholder names and art until the test is fun
+- **b.** Pitch themes now so I can react (garden-flavoured, spirits of a land, other)
+- **c.** Keep the garden flavour as the default
+
+Your answer:

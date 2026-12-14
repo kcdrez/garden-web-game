@@ -192,9 +192,69 @@ Brief: none written; KC's ask via the PM (stuck after every slice felt broken; r
 - Q19 a *or* b: machine-run opposition vs deck-run is a medium choice, not a taste.
 
 # ROUNDS 2 and 3
-Split out so they read cleanly: [Rounds 2 and 3 (questionnaires)](2026-12-14-what-game-do-i-want-rounds-2-3.md). Round 2 resolves the ambiguities above; Round 3 asks whether a garden is the right theme. Answers go there, then a short reading goes back here.
+Questionnaires and KC's answers (verbatim) are in [rounds 2-3](2026-12-14-what-game-do-i-want-rounds-2-3.md), plus a five-question Round 4.
 
-# PART 2: Candidate directions (provisional; each names the answers it needs)
+## What rounds 1-3 say (Desmond's reading; KC corrects)
+**The consistent picture**
+- **Who/when:** KC, his wife (R4 b) and a close friend meet weekly for co-op board games; they are in a Spirit Island campaign now and plan campaign-style runs of Dominion and Sentinels. Life stage (young kids) makes a table feasible weekly, not a long solo habit. Solo evenings are possible (R1 b-d).
+- **The must:** high replay value (R8 a); a Dominion-style engine as the splash (c). Variable pool is the answer to "solved" (Dominion).
+- **Shape:** co-op against a system, board turn-based (R6 board a, open to c), the system may be brutal on the board (R5 board c). Adapt with unique tools to the same problem (Spirit Island, T3/T4).
+- **Persistence:** legacy-style. Lose a plant but its seed/lineage survive; a rough game gives something back (R11 a, c, sometimes b); a visible handicap is the rough part (R12 a); wins give tools or a story (R13 b, c), never cosmetics (R13 d: "don't care at all"). Defensive vs bold: doesn't care (R14 d). A death is "gutted but fine" (R18 a).
+- **Medium:** board first, one medium done well (R15 a); test hand-played or thin digital (R16 b/c); browser is what he can build himself (R17 b). Phone is a quiet companion (R5 phone a, R19 b: a small thing to fix).
+- **Theme matters little** ("mostly interested in mechanics", T4, T7, T9 d, T10 a with a splash of b). Plants-as-friends came from real gardening (watching things grow), is not a hard requirement. T1 a/b and T6 e say the pull was **growing, and characters with voices**. Delight data (R9): surprise, voices, visiting animals.
+- **Honesty:** the evidence now points at a **co-op campaign board/card game, variable pool, system opposition, legacy persistence, for KC's weekly table**, not a real-time web game. The tone adventurous/warm (T7 b/c).
+
+**Remaining ambiguity (small)**
+- **Is it just their table or a product?** R4 says "me and my wife (and a friend)"; nothing about publishing. Changes cost, polish and monetization (paused anyway).
+- **Who is at the table** (wife, friend, both) and **how long a scenario runs** (R3 says 30-60 min a few times a week, yet weekly table sessions are likely 1.5-2 h).
+- **Players supported (1/2/3)** and **theme timing**: S1-S5 in the rounds file. Everything else is clear enough to start a test.
+
+## Rounds 1-3 summary for Part 2
+Goals now: replay value above all; variety in setup (Dominion); adapting with asymmetric tools; legacy that never deletes hard-won work; a system opposition; surprise and characters; 2-3 players weekly; theme secondary.
+
+# PART 2 (revised after round 3): direction + medium + theme
+Provisional; round 4 and KC's reaction decide. The older round-1 Part 2 (A/B/C, medium tables) is kept below as history.
+
+## Directions (each is a triple)
+### D1. "Campaign co-op, garden-flavoured" (recommended, provisional)
+- **Direction:** a legacy co-op campaign for 2-3 players against a readable opposing system. A variable pool each scenario (characters/tools x opposition x land) gives replay (R8 a). A Dominion-style splash: you build a small engine from a deck/pool. Persistence is **bred lineage**: the named things you grow carry scars and boons into the next scenario (R11 a/c, R12 a, R13 b/c).
+- **Medium:** board/card game, print-and-play first, one medium done well (R15 a). Phone/browser as a quiet companion later (R19 b), not the product.
+- **Theme:** garden as flavour: characters are growing things and visiting animals with voices; the opposition is weather/blight. The theme isn't required (T10 a); it carries the delight (R9) and gives a lineage that already means something.
+- **Pros:** matches every favourite and the weekly table; keeps the three delight moments; theme is cheap to swap later.
+- **Cons:** big content and balance work; heavy overlap with Spirit Island (campaign, asymmetric), Sentinels (campaign, versus a single villain), Dominion (kingdom pool), Pandemic Legacy (carry-over). Difference to name: carry-over is *bred* (crosses, traits, lineages), not unlocked, and characters talk. If a playtest can't show that difference, it is a clone and I'd say so.
+- **Lost:** real-time return-to-see, daily check-ins, solo-phone habit, neighbours.
+- **Thinnest test:** see below. **Size:** big for the full game; the test is small.
+
+### D2. Bold: "Pick the theme last, from the mechanics" (swap the garden)
+- **Direction:** same mechanics as D1; theme chosen after the paper test for what best explains it (space crew, spirits of a land, village). KC's own theme answers: space is open-ended, Spirit Island's theme matters less than its unique spirits.
+- **Pros:** honest to T4/T7/T9/T10; avoids garden constraints (plants can't be traded or fight); "identity first, names last".
+- **Cons:** loses plants-as-friends and the delight data; invented theme may feel generic; risk of a Spirit Island reskin is higher.
+- **Lost:** the heart of the repo's design; the link to real gardening.
+- **Thinnest test:** the same paper test with abstract tokens; pitch themes after.
+
+### D3. Digital-first co-op (hedge)
+- **Direction:** same game, built first as a browser/PC hot-seat/co-op game (R17 b, R6 PC c); the table version follows.
+- **Pros:** no printing; automation of opposition; fits R5 PC b.
+- **Cons:** KC picks board first and says "the digital game kept breaking"; building before the paper test repeats the old error; loses the weekly table feel.
+- **Lost:** physical pieces (R18 a).
+- **Thinnest test:** a browser hot-seat of one scenario (Devin; days).
+
+## Recommendation (provisional until round 4 and KC's reaction): triple
+**Direction: legacy co-op campaign with variable pool and bred lineage. Medium: board/card game, paper prototype first (D1/D2 test). Theme: garden flavour as the default, swapped only if the test says it is fighting the mechanics.** The evidence points here; D3 is a hedge if the table proves unrealistic.
+- **What would change it:** S1/S2 answers that say a product from the start (then polish and cost matter), or a bad paper test (then reconsider D3 or the real-time idea).
+
+## What this does to the repo and CLAUDE.md (options for KC; I don't edit them)
+- **Browser prototypes:** (a) **Park** as a garden-flavoured solo/phone companion (R19 b); (b) **Repurpose** as a digital playtest/solo aid (card sheet generator, hot-seat scenario runner, simulator for Simon); (c) **Archive** the slices, keep the content/voices (plants, personalities) as the card text library. I'd do (b)+(c): keep content, stop building slices.
+- **CLAUDE.md pillars (options):** cozy/no-punishment -> "stakes from the situation allowed; no real-life punishment or exploitation"; real-time/OGame timers -> parked; neighborhoods/solitary -> co-op at a table (2-3); monetization -> paused (own table first, S2).
+- **Agents:** Simon: a scenario sim (win rates, escalation tuning) once cards exist; Devin: only for card-sheet export or hot-seat tooling; Quinn: nothing until a digital build; Arthur: card layout for print; Paige: a brief and a changed backlog.
+
+## Thinnest first test (paper)
+- One scenario, 2 players, ~20 opposition cards in 3 phases, 9 land tiles, ~12 character/plant cards with voice lines, tokens. Hand-play solo first (R16 c), then at the weekly table.
+- Success: they ask for another run with a different pool; the carried-over named thing changes the next game; not solved in one pass.
+- Kill: bored by the third turn, or the same line wins every time.
+- A second game with the persisted lineage is the real test.
+
+# PART 2 (round-1 version, kept as history): A/B/C, medium tables
 
 ### A. "The Long Season": plants-as-friends with a real opposing system (keeps the heart)
 - **Needs:** Q1 a/b/c, Q2 a/c, Q3 b, Q7 c, Q8 a/b, Q11 c, Q13 c.
