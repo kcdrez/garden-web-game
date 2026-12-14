@@ -5,12 +5,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13 (PM): F batch 1 and the D320 fixes are built (d1475d8, 94a8d82); KC's feedback is D321.**
-1. **Devin, in progress: retune the juggle slice** to about 24 needs demanded vs about 16 reachable ([D316](open-questions.md), [D321](open-questions.md)); it got too easy once trips to the sources dropped.
-2. **Option F batch 2** (meeting book, child history, small want; [brief](briefs/2026-12-13-why-breed-f.md), D318): answers KC's "why do I want more tasks next day?". Unbuilt; Desire's spec exists (0cd8a43).
-3. **Breeding place, KC chose c ([D322](open-questions.md)):** a bee/ladybug carries pollen, a nursery or dedicated area grows the seedling, about two steps. Desire specs it; the dedicated area also stops accidental plantings.
-3b. **[#140](open-questions.md) (KC: "Overcooked garden edition", plants lost personality) waits on KC** before batches 2-4 are ordered: a. personality rules forward, b. friends-first goal, c. drop plants-as-friends.
-4. **Batches 3-4 wait** (personality rules, evening scene; [proposal](proposals/2026-12-13-juggle-revision.md)); return after F is played.
+**Updated 2026-12-13 (PM): KC leans "this is a different game" ([D324](open-questions.md), a lean, not final), and names breeding reveals as his best moment ([D325](open-questions.md)). Build work on the juggle slice is paused.**
+1. **Waiting on KC: the direction fork** ([#132](open-questions.md), [#140](open-questions.md); [what we learned](proposals/2026-12-13-what-we-learned.md); Desire's proposal in progress): discovery/breeding-first without a pressure clock, back to the board game, pause, or something else.
+2. **Nothing for Devin until KC decides.** Built: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
+3. **Paused by D324 (PM call, KC can override):** juggle batches 3-4 (personality rules, evening scene; [proposal](proposals/2026-12-13-juggle-revision.md)) and the D322 bee-carries-pollen rework ([D322](open-questions.md)). Return if KC picks a direction that keeps the juggle.
 - **Free movement** ([D323](open-questions.md)): KC leans b (grid kept for placement), maybe c later; not this slice.
 - **Comparison steps 2-3 and the ten visit cards** ([brief](briefs/2026-12-13-comparison-build.md), D306-D307): paused under #132; step 1 is built (5c1ba1c).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
