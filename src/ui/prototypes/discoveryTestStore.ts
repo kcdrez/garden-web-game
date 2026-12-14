@@ -1,5 +1,6 @@
 /** Discovery test (D326): its own save and the event log. Never the game's save. Browser-only edge; the rules stay in discoveryTestRules. */
 import type { Rng } from '../../game/colour';
+import { FRIENDS } from '../../game/content';
 import { STAGES, breedChild, startingElders, stagesReached, stageTimes, isGrowing, type Plant, type Seed, type Stage } from './discoveryTestRules';
 
 const KEY = 'gardenDiscoveryTest.v1';
@@ -17,6 +18,8 @@ export function loadStore(now: number): Store {
   } catch { /* fall through to a fresh store */ }
   return { v: 1, plants: startingElders(now), seeds: [], log: [] };
 }
+/** Start over: the starting plants, no seeds, an empty log. Only this prototype's key. */
+export const freshStore = (now: number): Store => ({ v: 1, plants: startingElders(now), seeds: [], log: [] });
 export function saveStore(store: Store): void {
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* storage off: lives on screen */ }
 }
@@ -28,11 +31,15 @@ export const logEvent = (store: Store, type: EventType, data: Record<string, unk
 export const plantById = (store: Store, id: string) => store.plants.find((p) => p.id === id);
 export const growingCount = (store: Store, now: number) => store.seeds.filter((s) => isGrowing(s, now)).length;
 
-/** A name nobody has yet: "Little Rowan", then "Little Rowan 2". */
-function uniqueName(name: string, plants: Plant[]): string {
-  let n = 1;
-  while (plants.some((p) => p.name === (n === 1 ? name : `${name} ${n}`))) n += 1;
-  return n === 1 ? name : `${name} ${n}`;
+/** A random name from the friends' name list that nobody has yet; once all are taken, a random one with a number ("Moss 2"). */
+function randomName(plants: Plant[], rng: Rng): string {
+  const taken = new Set(plants.map((p) => p.name));
+  const free = FRIENDS.names.filter((n) => !taken.has(n));
+  if (free.length) return free[Math.floor(rng() * free.length)];
+  const base = FRIENDS.names[Math.floor(rng() * FRIENDS.names.length)];
+  let n = 2;
+  while (taken.has(`${base} ${n}`)) n += 1;
+  return `${base} ${n}`;
 }
 
 /** Pair two plants: the child is made now and held hidden until its voice stage. Returns the store unchanged if not allowed. */
@@ -42,7 +49,7 @@ export function pairUp(store: Store, aId: string, bId: string, now: number, rng:
   const growing = growingCount(store, now);
   if (!a || !b || aId === bId || growing >= MAX_SEEDS_GROWING) return store;
   const child = breedChild(a, b, rng, now);
-  child.name = uniqueName(child.name, store.plants);
+  child.name = randomName(store.plants, rng);
   const seed: Seed = { id: `s-${child.id.slice(2)}`, parents: [aId, bId], startedAt: now, stageAt: stageTimes(now), childId: child.id };
   const next = { ...store, plants: [...store.plants, child], seeds: [...store.seeds, seed] };
   return logEvent(next, 'pair', { parents: [aId, bId], parentIsChild: [a.kind === 'child', b.kind === 'child'], seedsAlreadyGrowing: growing }, now);

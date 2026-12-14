@@ -66,7 +66,7 @@ function rollVoice(a: Plant, b: Plant, rng: Rng): Voice {
 /** A glowing parent passes it on a coin flip each; otherwise 1 in 12. */
 const rollGlow = (a: Plant, b: Plant, rng: Rng) => (a.glow || b.glow ? rng() < 0.5 : rng() < 1 / GLOW_ONE_IN);
 
-/** The child of `a` and `b`. Its name is "Little {A}"; the caller makes it unique. [PLACEHOLDER: names last] */
+/** The child of `a` and `b`. Its name is a stand-in; the store gives it a random one. */
 export function breedChild(a: Plant, b: Plant, rng: Rng, now: number): Plant {
   return {
     id: idFrom(rng), kind: 'child', name: `Little ${a.name.replace(/^(Old|Little) /, '')}`, parents: [a.id, b.id], parentNames: [a.name, b.name],

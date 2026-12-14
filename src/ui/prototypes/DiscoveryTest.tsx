@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { isHidden, shelfLine } from './discoveryTestRules';
 import { plantById } from './discoveryTestStore';
 import { DiscoveryTestSeed } from './DiscoveryTestSeed';
-import { toCss } from './DiscoveryTestArt';
+import { DiscoveryTestPlant } from './DiscoveryTestPlant';
 import { useDiscoveryTest } from './useDiscoveryTest';
 
 /**
@@ -13,6 +13,7 @@ import { useDiscoveryTest } from './useDiscoveryTest';
 export function DiscoveryTest({ onClose }: { onClose(): void }) {
   const t = useDiscoveryTest();
   const [shelf, setShelf] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [text, setText] = useState('');
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -24,6 +25,7 @@ export function DiscoveryTest({ onClose }: { onClose(): void }) {
   const visible = store.plants.filter((p) => !isHidden(p, store.seeds, now));
   const children = visible.filter((p) => p.kind === 'child');
   const openShelf = () => { if (!shelf) t.shelfOpened(); setShelf(!shelf); };
+  const doReset = () => { t.reset(); setConfirming(false); };
   const addNote = () => { if (text.trim()) { t.note(text.trim()); setText(''); } };
   return createPortal(
     <div className="dc-overlay" role="dialog" aria-modal="true" aria-label="Discovery test">
@@ -33,15 +35,12 @@ export function DiscoveryTest({ onClose }: { onClose(): void }) {
         <button data-action="dc-close" onClick={onClose} autoFocus>✕ Close</button>
       </header>
       <div className="dc-body">
-        <h3>Pick two</h3>
+        <h3>Pick two ({t.picked.length}/2)</h3>
         <div className="dc-picker">
-          {visible.map((p) => (
-            <button key={p.id} data-plant={p.id} className={t.picked.includes(p.id) ? 'selected' : ''} onClick={() => t.pick(p.id)}>
-              <span className="dc-dot" style={{ background: toCss(p.colour) }} />{p.name}
-            </button>
-          ))}
+          {visible.map((p) => <DiscoveryTestPlant key={p.id} plant={p} picked={t.picked.includes(p.id)} onPick={() => t.pick(p.id)} />)}
         </div>
         <button data-action="dc-pair" disabled={!t.canPair} onClick={t.pair}>🐝 Send the bee</button>
+        {t.picked.length > 0 && <button data-action="dc-clear" onClick={t.clearPicks}>Clear picks</button>}
         {store.seeds.filter((s) => !s.dismissed).map((s) => {
           const [a, b, child] = [plantById(store, s.parents[0]), plantById(store, s.parents[1]), plantById(store, s.childId)];
           return a && b && child && <DiscoveryTestSeed key={s.id} seed={s} child={child} a={a} b={b} now={now} onSkip={() => t.skip(s.id)} onDismiss={() => t.dismiss(s.id)} />;
@@ -57,6 +56,13 @@ export function DiscoveryTest({ onClose }: { onClose(): void }) {
         <input value={text} placeholder="Note" aria-label="Note" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addNote()} />
         <button data-action="dc-note" onClick={addNote}>Add</button>
         <button data-action="dc-copy" onClick={t.copyLog}>Copy log</button>
+        {confirming ? (
+          <>
+            <span>Start over?</span>
+            <button data-action="dc-reset-yes" onClick={doReset}>Yes</button>
+            <button data-action="dc-reset-no" onClick={() => setConfirming(false)}>No</button>
+          </>
+        ) : <button data-action="dc-reset" onClick={() => setConfirming(true)}>Start over</button>}
       </footer>
     </div>,
     document.body,
