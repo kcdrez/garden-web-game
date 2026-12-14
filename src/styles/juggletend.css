@@ -1,0 +1,44 @@
+/* Juggle-and-tend (a throwaway test, opened from the Dev panel). Shares the wt- shell; colours and sizes from theme.css. */
+.jt-grid {
+  position: relative; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr);
+  width: min(100%, 520px); aspect-ratio: 5 / 4; background: var(--color-grass); border-radius: var(--radius-bed);
+  box-shadow: var(--shadow-plot);
+}
+.jt-cell {
+  position: relative; display: grid; place-items: center; border: 1px solid var(--color-grass-dark); border-radius: 0;
+  background: transparent; font-size: var(--text-lg); padding: 0; min-height: 0;
+}
+.jt-cell.plant { background: var(--color-soil); }
+.jt-cell.well { background: var(--color-water-soft); }
+.jt-cell.shed { background: var(--color-path); }
+.jt-cell.nursery { background: var(--color-accent-soft); }
+.jt-cell.plot { background: var(--color-soil-empty); }
+.jt-icon { font-size: 28px; line-height: 1; }
+.jt-icon.hardy { filter: saturate(0.5) sepia(0.4); }
+.jt-icon.lush { filter: saturate(1.4); }
+.jt-call {
+  position: absolute; bottom: var(--space-1); right: var(--space-1); background: var(--color-surface); border-radius: var(--radius-pill);
+  padding: 0 var(--space-2); font-size: var(--text-sm); box-shadow: var(--shadow-toast);
+}
+/* The bubble fades after a few seconds; the call icon stays. */
+.jt-bubble {
+  position: absolute; bottom: 85%; left: 50%; transform: translateX(-50%); z-index: 3; width: max-content; max-width: 150px;
+  background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-voice); padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm); font-weight: 700; box-shadow: var(--shadow-toast); pointer-events: none;
+  animation: jt-fade 3s linear both;
+}
+.jt-panicker .jt-bubble { font-size: var(--text-lg); font-weight: 800; max-width: 180px; }
+.jt-panicker .jt-icon { animation: jt-shake 400ms linear infinite; }
+.jt-panicker .jt-call { font-size: var(--text-lg); }
+.jt-stoic .jt-bubble { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); }
+.jt-stoic .jt-call { font-size: var(--text-xs); }
+.jt-patient .jt-bubble { font-weight: 600; font-style: italic; }
+.jt-sulker.cool .jt-icon { filter: grayscale(1) brightness(0.8); }
+.jt-gardener {
+  position: absolute; width: 20%; height: 25%; display: grid; place-items: center; font-size: 30px; pointer-events: none; z-index: 2;
+  transition-property: left, top; transition-timing-function: linear;
+}
+.jt-gardener.walking { animation: wt-bob 320ms ease-in-out infinite alternate; }
+@keyframes jt-fade { from { opacity: 0; } 5%, 80% { opacity: 1; } to { opacity: 0; } }
+@keyframes jt-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .jt-gardener.walking, .jt-panicker .jt-icon { animation: none; } }

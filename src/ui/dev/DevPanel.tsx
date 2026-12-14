@@ -11,6 +11,7 @@ import type { Preset } from './presets';
 import { paceLabel } from './paceDesign';
 import { ResetDialog } from './ResetDialog';
 import { DewCatchRow } from '../prototypes/DewCatchRow';
+import { JuggleTendRow } from '../prototypes/JuggleTendRow';
 import { WalkTendRow } from '../prototypes/WalkTendRow';
 import { useOutsideClose } from '../common/useOutsideClose';
 
@@ -66,6 +67,7 @@ export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJ
     <div ref={panel} className={`dev${open ? ' open' : ''}`}>
       <DewCatchRow shown={open} />
       <WalkTendRow shown={open} />
+      <JuggleTendRow shown={open} />
       {open && (
         <>
           <SpeedRow speed={speed} onSpeed={changeSpeed} />
