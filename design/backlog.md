@@ -6,7 +6,7 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-14 (PM): KC's direction rethink. All browser slices paused pending his answers to the four "Decisions for KC" in [what-game-do-i-want](proposals/2026-12-14-what-game-do-i-want.md) (triple, fate of this repo, CLAUDE.md pillars, first test).**
-1. **KC reads the [theme pitch](proposals/2026-12-14-theme-pitch.md) and answers the four decisions.** #132 and #140 are folded into them (open, not decided).
+1. **Desmond develops the chosen theme, Star Gardeners ([D332](open-questions.md)), into a fuller concept** (world, crew roles/powers, opposition, chapter arc, avoiding Hail Mary/Sentinels sameness), options + recommendation. Then KC answers the remaining decisions (medium, repo fate, pillars, first test); #132 and #140 fold into them.
 2. **If KC picks the paper test (Desmond's lean):** one paper chapter, hand-played; no Devin or Quinn work until then, Simon after cards exist.
 - **Paused (PM call, KC can override):** every browser slice: #145 motive proposal, juggle batches 3-4, the D322 ghost card, comparison steps 2-3, free movement ([D323](open-questions.md)), zones part 2, errand sizing, stale tests, polish (D215). Back only if KC keeps the web game (decision 2 = c).
 - **Standing rule (KC, D215):** UI/layout polish waits unless an action is blocked.

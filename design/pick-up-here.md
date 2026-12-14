@@ -16,10 +16,14 @@ KC's taste: heavy co-op strategy, variable pools, legacy campaigns, weekly play 
 **Desmond's provisional lean:** a legacy co-op campaign with a variable pool, paper-first board/card game, theme TBD.
 KC: mechanics matter more than theme, but he wants an intriguing theme; chained 2-3 session chapters; 3+ players
 (a "d" answer); played at his own table.
-**Theme pitch:** [theme-pitch](proposals/2026-12-14-theme-pitch.md): Garden, Spirits of the Land, Star Gardeners,
-Lighthouse Keepers, Workshop of Small Wonders, Last Orchard.
+**Theme chosen ([D332](open-questions.md), KC, 2026-12-14): pitch 3, "The Star Gardeners"** ([theme-pitch](proposals/2026-12-14-theme-pitch.md)).
+KC likes space plus garden; close to Hail Mary, so keep a crew (not a lone survivor) and a distinct tone/world. No traitor
+mechanic (dropped). Plant-friends with voices stay via befriended alien species. Parked: Lighthouse, Workshop; fallback: Garden.
+Rejected: Spirits, Last Orchard.
 
-**First next:** KC reads the theme pitch and answers the four "Decisions for KC" at the end of what-game-do-i-want.md.
+**First next:** Desmond develops pitch 3 into a fuller concept (world, crew roles/powers, the opposition, chapter arc, how it
+avoids Hail Mary/Sentinels sameness), options with a recommendation. Then KC answers the rest of the "Decisions for KC"
+(medium, repo fate, pillars, first test) at the end of what-game-do-i-want.md.
 
 **State of the repo:** nothing in code changed this round except the company-garden slice and the shelf test rows.
 **Paused (PM call, KC can override):** every browser slice (juggle batches 3-4, D322 ghost card, comparison steps 2-3,
@@ -28,7 +32,7 @@ zones part 2, polish) until KC decides the direction. Quinn untested; stale test
 **KC's open questions** (current copy, in KC's format)
 
 1. **Direction + medium + theme triple**
-   - **a.** Legacy co-op campaign, variable pool, bred lineage; board/card, paper first, chapters chained in an evening; theme from the pitch, garden as default (recommended)
+   - **a.** Legacy co-op campaign, variable pool, bred lineage; board/card, paper first, chapters chained in an evening; theme is Star Gardeners (D332)
    - **b.** Same, theme picked after the paper test
    - **c.** Digital-first co-op (D3)
    - **d.** Something else
