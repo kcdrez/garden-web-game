@@ -37,12 +37,30 @@ D309 (walking is a gate on purpose). Earlier proposal: [walk-and-tend](2026-12-1
 - **Friends:** strongest of all: identity is *discovered*, and the discovery is the replay (every friend is a small puzzle; no solved best pick, two friends may like different things each time).
 - **Pros:** no to-do list is possible (no wants exist); curiosity is the loop; fits "choices over passive effects" and D309 (basket, reach). **Cons:** with no signal at all it is guessing; needs reaction hints (a plant that leans toward shade) or it frustrates; the least ambient life while you wait; **resembles** Animal Crossing gifts and Stardew's gift-giving (the difference is that gifts are garden acts and the reaction is behaviour). **Size:** medium, high animation cost per reaction.
 
+### E (KC's picture, added 2026-12-13). Friends who call out: a few needs at once, you choose the order, time is what you spend
+- **Identity:** each plant has a voice. A bubble pops ("ahh! aphids! help!"), fades in a few seconds, the icon stays (aphids buzzing, a droopy drop). Several plants call at once; you pick who first. Meanwhile you run a slow errand: carry plants 3 and 4 to the nursery, bring a bee (~15 s of real work to fill with tending), carry the seed to a new plot before it dries.
+- **Goals check (E-specific):** (1) *a real choice, not a list*; (2) cap and calm: never more than 3 calls showing; (3) consequences shape, never remove; (4) timers become time you fill.
+- **Is it the to-do list KC feared? Honest answer: it is one unless three things hold.** (a) The needs *differ in what waiting does*, so "nearest first" or "loudest first" is not the answer. (b) Ignoring is safe (nothing dies, ever). (c) A cap. A list is a set of equal chores with one answer; E is a decision only if urgency is *personal*. Overcooked works because deadlines are hard and shared; we have no fail state, so the tension has to come from *who* is waiting, not *that* someone is.
+- **Personalities make the order differ (the core of E):** *loudness is not importance.* **Panicker** (corn): huge bubble, shakes, but forgives instantly and waiting does little. **Stoic** (radish): tiny quiet icon, never complains, but waiting changes it most. **Sulker** (sunflower): fine for a while, then turns away and greets you coolly next visit until you stand with it. **Patient** (herb): needs slow, shrugs ("take your time"). So the loud one is rarely the one to rush to; reading friends is the game. The mix changes every time (which friends, which call), so no fixed best order. Honest limit: once KC knows the four, the order is learnable; replay comes from new personalities and combinations, and from walking distance (the stoic is far, the panicker is next to you).
+- **The consequence (b, soft trait-shaping, nothing lost):** waiting stamps a trait on the *next seed*: a plant tended quickly gives a lush, trusting seedling; one that waited long gives a hardy, stoic one (different tint and behaviour, neither better). A carried seed that sits too long becomes a dry-leaning kind, not a dead one. So time *is* a resource (your order decides what grows) without any loss. **c would add** memory: the friend remembers (the sulker's cool greeting, a warm one for the one you rescued), which turns order into relationship. Add c only if b reads as bookkeeping.
+- **Cozy rules:** cap 3 visible calls (the rest queue unseen, one new about every 10-20 s); windows are minutes, not KC's 2 s/10 s (slice-test numbers); no timer bars, no counts; consequences **only accrue while you are in the garden**, so being away never costs (banned: punishment for a missed day); when the nursery chain and calls are done the garden settles (A's bench). A visit ends by itself.
+- **Does it fix the playtest gaps?** Waiting: yes, the strongest answer so far (15 s becomes a carry-and-tend window). Friends: yes, voice plus A's behaviours (animations become the personality voice). Not a picture: they speak to you.
+- **vs other games:** *Overcooked/Diner Dash*: timed patience bars, score, fail. Ours: no bar, no score, personality decides urgency, consequence is character. *Stardew*: needs are one-off and done at leisure; ours are live. *Cozy Grove/Spiritfarer*: closest (friends who ask); our difference is simultaneity plus a moving errand. Honest: in the first minute it will read as Diner Dash. If the personalities do not show, it is exactly that.
+- **KC's worries, honestly:** *Stress ("manage the icons")* is real; the dials are the cap, the call rate and the window length, all numbers (KISS: tune before adding a rule). *Tycoon*: it tips there if we add counts, scores or efficiency numbers; keep none. Without any consequence time is not a resource and it is a pleasant chore loop; b is the lightest thing that keeps it a resource.
+- **Phase:** early = 3-4 friends and the nursery errand; mid = more personalities, bees with moods; end = a garden of traits you raised. **Replay:** which personalities call together, which traits you raised. 💰 (extra personalities, cosmetic bubbles; not in the loop). **Size:** medium-big (bubbles, 4 behaviours, nursery chain, trait tint).
+- **Pros:** answers the waiting and friends complaints at once; real choices. **Cons:** stress risk; "who first" needs friends legible in seconds; the consequence reads as an invisible rule unless the tint is clear.
+
+## Is A's criticism fair, and is C a reskin?
+- **A:** partly fair. "Nothing happens unless you walk" is my reveal rule, and the garden should *call* to you; I drop the radius. The behaviours are worth keeping (they become E's voice).
+- **C:** yes, a basket is tools with a guess, and that is fine: as a *layer inside E* (how you answer a call, learned by trying) it adds discovery without being the game.
+
 ## Scoring
 | | Friends | Not a list | No idle waiting | Calm rest | Size |
 |---|---|---|---|---|---|
 | A they notice you | good | good (reveal, no queue) | good | good (bench) | medium |
 | B daylight meter | weak | weak (spend before dark) | good | OK | medium-big |
 | C basket | best | best | weak | good | medium |
+| E calls and choices | best | good only if personalities differ | best | good (settle) | medium-big |
 
 ## Pushback
 - **The budget as a meter (#136):** a gardener-side meter makes every tap cost something; D313 says "pacing only", but pacing can come from the *friends* instead (who is awake, when the garden settles). Try A's numbers first; a meter is the fallback (KISS), and B stands ready if KC wants a visible one.
@@ -55,11 +73,17 @@ D309 (walking is a gate on purpose). Earlier proposal: [walk-and-tend](2026-12-1
 3. **Explicitly not in it:** keys, pathing, aphid neglect nudge, a meter, neighbors.
 4. **KC's test:** after ~10 visits note (a) could I name three friends by behaviour? (b) did I ever feel I *had* to answer? (c) did the bench feel like a break or a stop? (d) did a new sprout feel like mine?
 
-## Recommendation
-**A**, with C's "offer, don't demand" feeling kept as a later test (the answer to a want can be a gift; a plant can *decline* with a lean). Skip B's meter. If the settle feels like a timeout, fall back to B's dusk visuals without a meter.
+## Throwaway slice for E (own save key, one Devin batch plus a half)
+- 4 plants, 4 personalities (panicker, stoic, sulker, patient), 2 needs (thirst, aphids), bubble that fades with a lingering icon; cap 3 calls, a new random call every ~10-20 s.
+- One breed chain: pick up plants 3 and 4, carry to the nursery, tap a bee (~15 s), carry the seed to a plot; if it sits past ~60 s it becomes the dry-leaning kind.
+- One soft consequence (b): wait length tints the next seedling lush or hardy. No c, no scale-up, no scores, no bars, consequences only while in the garden.
+- **Playtest judges:** (a) did I pick an order by *who they are*, or by nearest/loudest? (b) did it feel like a list or whack-a-mole at any point? (c) were the 15 s filled? (d) did I notice or care about the tint? (e) can I name the four by voice? (f) did it end calmly? **Kill signal:** if (a) is "nearest" and (b) is yes, personalities are not carrying it: retune the numbers (windows, cap) first, then drop E.
+
+## Recommendation (revised)
+**E**, with A's behaviours as its voice and A's reveal radius dropped; C only as a later answer layer; B's meter skipped. I changed my mind because E answers the waiting complaint, which A did not, and because personality-driven urgency is a real decision. It stays safe only through the cap, the no-fail rule and consequences that shape, so run the slice before any scale-up. Pushback: KC's own examples (2 s, 10 s) are test numbers; at real scale make windows minutes.
 
 ## Discussion
-(none yet)
+2026-12-13: KC found A passive and C tools-in-disguise; E added from his sketch and audited above.
 
 ## Decision
-Pending. Lettered options for KC: **a.** A "they notice you" (reveal, behaviours, settle). **b.** B daylight meter. **c.** C basket of gifts. **d.** Mix (name which). Paige: please add a pointer under #135/#136 or a new question (I don't edit open-questions).
+Pending. Lettered options for KC: **a.** A "they notice you". **b.** B daylight meter. **c.** C basket of gifts. **d.** E friends who call out (recommended, with A's behaviours as voice). **e.** Mix (name which). Paige: please add a pointer under #135/#136 or a new question (I don't edit open-questions).
