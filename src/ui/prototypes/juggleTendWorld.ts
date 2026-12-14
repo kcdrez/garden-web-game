@@ -41,7 +41,8 @@ export const START_FRIENDS: Friend[] = [
   { id: 'tomato', name: 'Tomato', emoji: '🍅', personality: 'panicker', at: { col: 0, row: 3 } },
   { id: 'lavender', name: 'Lavender', emoji: '🪻', personality: 'stoic', at: { col: 4, row: 3 } },
 ];
-export const COOL_LINE = '...';
+/** [PLACEHOLDER: art] The sulker says why they went cool: the unanswered need. */
+export const COOL_SAYS: Record<Need, string> = { thirst: 'Still dry. I did ask.', aphids: 'Still buggy. I did say.' };
 
 export const NEED_EMOJI: Record<Need, string> = { thirst: '💧', aphids: '🐛' };
 export const NEED_WORD: Record<Need, string> = { thirst: 'is thirsty', aphids: 'has aphids' };

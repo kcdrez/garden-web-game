@@ -2,7 +2,7 @@ import type { Call, Garden } from './juggleTendGarden';
 import { givePollen, takePollen } from './juggleTendBreed';
 import { endDay } from './juggleTendDay';
 import {
-  ANSWERS, CALL_MIN_MS, CALL_SPREAD_MS, CAP, COOL_LINE, DAY_MS, NEED_WORD, PERSONALITIES, SULK_MS,
+  ANSWERS, CALL_MIN_MS, CALL_SPREAD_MS, CAP, COOL_SAYS, DAY_MS, NEED_WORD, PERSONALITIES, SULK_MS,
   cellKind, friendAt, friendById, type Friend, type Need,
 } from './juggleTendWorld';
 import type { Spot } from './walkTendWorld';
@@ -12,7 +12,7 @@ export const isCool = (g: Garden, c: Call) => friendById(g.friends, c.plant).per
 /** The words in the bubble right now, or null once it has faded (the icon stays). */
 export function bubbleLine(g: Garden, c: Call): string | null {
   const { bubbleMs, says } = voice(g, c);
-  if (isCool(g, c)) return c.waitedMs < SULK_MS + bubbleMs ? COOL_LINE : null;
+  if (isCool(g, c)) return c.waitedMs < SULK_MS + bubbleMs ? COOL_SAYS[c.need] : null;
   return c.waitedMs < bubbleMs ? says[c.need] : null;
 }
 
@@ -50,7 +50,7 @@ const say = (g: Garden, note: string): Arrival => done({ ...g, note });
 function answer(g: Garden, f: Friend, call: Call): Garden {
   const glowing = g.glowing.includes(f.id) || g.pollen === f.id ? g.glowing : [...g.glowing, f.id];
   const thanks = `${PERSONALITIES[f.personality].thanks} ${f.name} glows.`;
-  return { ...g, held: null, calls: g.calls.filter((c) => c !== call), answered: g.answered + 1, glowing, note: thanks };
+  return { ...g, held: null, calls: g.calls.filter((c) => c !== call), helped: [...g.helped, { plant: f.id, need: call.need }], glowing, note: thanks };
 }
 
 function atCall(g: Garden, f: Friend, call: Call): Arrival {

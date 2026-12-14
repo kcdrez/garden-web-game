@@ -13,13 +13,13 @@ export function heldLabel(g: Garden): string {
   return [tool, pollen].filter(Boolean).join(' · ') || 'Hands empty';
 }
 
-/** [PLACEHOLDER: art] A quiet sun cue for the day clock: no numbers. */
-export function skyView(g: Garden): { icon: string; label: string; dusk: boolean } {
-  const f = g.elapsedMs / DAY_MS;
-  if (g.phase === 'end') return { icon: '🌙', label: 'Night', dusk: true };
-  if (f < 0.5) return { icon: '☀️', label: 'Daytime', dusk: false };
-  return f < 0.8 ? { icon: '🌤️', label: 'Afternoon', dusk: false } : { icon: '🌇', label: 'Dusk', dusk: true };
+/** [PLACEHOLDER: art] Where the sun sits on its arc (0 = morning, left; 1 = evening, right), in percent. No numbers shown. */
+export function sunPosition(g: Garden): { left: string; top: string } {
+  const f = g.phase === 'end' ? 1 : Math.min(1, g.elapsedMs / DAY_MS);
+  return { left: `${f * 100}%`, top: `${(1 - Math.sin(Math.PI * f)) * 70}%` };
 }
+
+export const isDusk = (g: Garden) => g.phase === 'end' || g.elapsedMs / DAY_MS >= 0.8;
 
 function glowClass(g: Garden, f: Friend): string {
   if (!g.glowing.includes(f.id)) return '';

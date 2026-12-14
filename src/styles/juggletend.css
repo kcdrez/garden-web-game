@@ -40,7 +40,8 @@
 @media (prefers-reduced-motion: reduce) { .jt-gardener.walking, .jt-panicker .jt-icon { animation: none; } }
 
 .jt-grid.dusk { filter: sepia(0.35) brightness(0.9); transition: filter 4s; }
-.jt-sky { font-size: var(--text-lg); }
+.jt-sky { position: relative; height: var(--space-8); margin: 0 var(--space-6); border-bottom: 2px dashed var(--color-accent-soft); }
+.jt-sun { position: absolute; font-size: var(--text-lg); transform: translateX(-50%); transition: left 1s linear, top 1s linear; }
 /* Pollen: a glowing friend holds a gift; when you carry pollen, the other glowing friends pulse as the place to bring it. */
 .jt-cell.glow { box-shadow: inset 0 0 12px 2px var(--color-accent-soft); }
 .jt-cell.glow.target { animation: jt-pulse 900ms ease-in-out infinite alternate; outline: 2px solid var(--color-accent); outline-offset: -2px; }

@@ -10,10 +10,10 @@ export type Garden = {
   friends: Friend[]; held: Held;
   /** The friend whose pollen the gardener carries, and the friends who glow (helped today and still holding pollen). */
   pollen: string | null; glowing: string[];
-  calls: Call[]; sprouts: Sprout[]; answered: number; nextCallMs: number; note: string; result: string;
+  calls: Call[]; sprouts: Sprout[]; helped: { plant: string; need: Need }[]; nextCallMs: number; note: string; result: string;
 };
 
 export const START_GARDEN: Garden = {
   day: 1, elapsedMs: 0, phase: 'day', friends: START_FRIENDS, held: null, pollen: null, glowing: [],
-  calls: [], sprouts: [], answered: 0, nextCallMs: 2000, note: 'Tap a spot, or use the arrow keys, to walk.', result: '',
+  calls: [], sprouts: [], helped: [], nextCallMs: 2000, note: 'Tap a spot, or use the arrow keys, to walk.', result: '',
 };

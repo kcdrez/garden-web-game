@@ -10,8 +10,7 @@ function stepToward(from: Spot, to: Spot): Spot {
 const inside = (s: Spot) => s.col >= 0 && s.col < COLS && s.row >= 0 && s.row < ROWS;
 
 /**
- * The gardener's walk, one cell per STEP_MS. `at` is the cell being walked into. A new target (a tap or an arrow key) takes
- * effect from the next cell, so there is no instant travel. `onArrive` fires once, on the final cell.
+ * The gardener's walk, one cell per STEP_MS. `at` is the cell being walked into. Taps and keys are ignored while walking (no queueing), so there is no instant travel. `onArrive` fires once, on the final cell.
  */
 export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => void) {
   const [at, setAt] = useState<Spot>(START);
@@ -36,12 +35,13 @@ export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => voi
   }, [onArrive, onLeave]);
 
   const walkTo = useCallback((spot: Spot) => {
+    if (moveRef.current) return;
     target.current = spot;
-    if (!moveRef.current) step();
+    step();
   }, [step]);
 
   const nudge = useCallback((dc: number, dr: number) => {
-    const to = { col: (moveRef.current ? target.current : atRef.current).col + dc, row: (moveRef.current ? target.current : atRef.current).row + dr };
+    const to = { col: atRef.current.col + dc, row: atRef.current.row + dr };
     if (inside(to)) walkTo(to);
   }, [walkTo]);
 

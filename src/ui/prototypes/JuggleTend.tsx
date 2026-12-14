@@ -1,10 +1,12 @@
 import { createPortal } from 'react-dom';
+import { DEV_TOOLS } from '../../mode';
 import { JuggleTendCell } from './JuggleTendCell';
 import { JuggleTendEnd } from './JuggleTendEnd';
-import { COLS, ROWS } from './juggleTendWorld';
+import { COLS, DAY_MS, ROWS } from './juggleTendWorld';
 import { STEP_MS } from './walkTendWorld';
 import { useJuggleVisit } from './juggleTendStore';
-import { cellView, heldLabel, skyView } from './juggleTendView';
+import { JuggleTendSky } from './JuggleTendSky';
+import { cellView, heldLabel, isDusk } from './juggleTendView';
 import { useJuggleKeys } from './useJuggleKeys';
 import { useJuggleTend } from './useJuggleTend';
 
@@ -18,19 +20,20 @@ export function JuggleTend({ onClose }: { onClose(): void }) {
   const visit = useJuggleVisit();
   const { at, moving, garden, walkTo, nudge, startNextDay } = useJuggleTend();
   useJuggleKeys(nudge, onClose);
-  const sky = skyView(garden);
+  const secondsLeft = Math.max(0, Math.ceil((DAY_MS - garden.elapsedMs) / 1000));
 
   const gardener = { left: `${(at.col / COLS) * 100}%`, top: `${(at.row / ROWS) * 100}%`, transitionDuration: `${STEP_MS}ms` };
   return createPortal(
     <div className="wt-overlay" role="dialog" aria-modal="true" aria-label="Juggle and tend (test)">
       <header className="wt-head">
         <span className="wt-tag">Day {garden.day} · visit {visit}</span>
-        <span className="jt-sky" role="img" aria-label={sky.label}>{sky.icon}</span>
+        {DEV_TOOLS && <span className="wt-tag" data-dev-seconds>{secondsLeft}s left</span>}
         <span className="wt-tool" data-tool>{heldLabel(garden)}</span>
         <button className="wt-close" data-action="juggle-close" onClick={onClose} autoFocus>✕ Close</button>
       </header>
+      <JuggleTendSky garden={garden} />
       <div className="wt-field">
-        <div className={`jt-grid${sky.dusk ? ' dusk' : ''}`}>
+        <div className={`jt-grid${isDusk(garden) ? ' dusk' : ''}`}>
           {SPOTS.map((s) => <JuggleTendCell key={`${s.col}${s.row}`} spot={s} view={cellView(s, garden)} onTap={walkTo} />)}
           <span className={`jt-gardener${moving ? ' walking' : ''}`} style={gardener} aria-hidden="true">🧑‍🌾</span>
         </div>
