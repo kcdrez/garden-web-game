@@ -16,6 +16,8 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's desktop playtest (2026-12-13, triaged under [#132](open-questions.md)):** **Devin first fixes four small things** (scroll with a selected plant, tip/Undo overlap, seed-tile overflow, tips auto-dismiss; [backlog Now](backlog.md)). Everything else (timers feel like a pointless gate, plants not feeling like friends, lost interest before spots, bees' purpose/personality, tutorial, show-don't-tell) waits on KC's #132 answer; it widens #132 to cover timers and the friends heart.
 
+**Walk-and-tend (KC, 2026-12-13, [D308-D310](open-questions.md)):** KC chose Option A "for now" (tap-to-walk on the grid, throwaway); walking is a gate on purpose (D309); platform is a lean away from phone (D310, nothing changes yet). Brief: [walk-and-tend-test](briefs/2026-12-13-walk-and-tend-test.md); Devin builds it after the four small fixes. Neglect shaping personality is KC's open call ([#134](open-questions.md)).
+
 **What's first next** ([backlog Now](backlog.md)): **Devin builds the comparison, step 1 (the three dew modes + the bucket-landing fix), [brief](briefs/2026-12-13-comparison-build.md)**; it tests whether skill earns its place. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
@@ -31,6 +33,11 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 - **Play, if you want:** lens lines, the treat errand, the gardener's flavour lines, the elders' new lines. They may change with the direction.
 
 **KC's open questions** (current copy, in KC's format)
+
+0. **Should neglect shape a plant's personality, and re-evaluate no-punishment? ([#134](open-questions.md))**
+   - **a.** Keep the rule strict
+   - **b.** Soft consequences that shape traits, never remove anything (recommended to test)
+   - **c.** Full consequence system
 
 Decided for you, override if you want
 
