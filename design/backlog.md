@@ -6,8 +6,8 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-14 (PM): KC's direction rethink. All browser slices paused pending his answers to the four "Decisions for KC" in [what-game-do-i-want](proposals/2026-12-14-what-game-do-i-want.md) (triple, fate of this repo, CLAUDE.md pillars, first test).**
-1. **Desmond writes a single-session concept for Star Gardeners ([D333](open-questions.md), narrows [D332](open-questions.md))**: crew, powers, opposition, the small engine, how one planet is won or lost; campaign hooks listed as future seams only. Then KC answers the remaining decisions (medium, repo fate, pillars, first test); #132 and #140 fold into them.
-2. **If KC picks the paper test (Desmond's lean):** one paper single session, hand-played; no Devin or Quinn work until then, Simon after cards exist.
+1. **KC answers medium, repo fate, pillars, first test** (questions 1-4 in [pick-up-here](pick-up-here.md)); concept is written and answered ([D334](open-questions.md)). #132 and #140 fold into them.
+2. **If KC picks the paper test (Desmond's lean):** Desmond and Paige scope the first card set (~20 opposition cards, 9 tiles, role cards); one paper single session, hand-played; no Devin or Quinn work until then, Simon after cards exist.
 - **Paused (PM call, KC can override):** every browser slice: #145 motive proposal, juggle batches 3-4, the D322 ghost card, comparison steps 2-3, free movement ([D323](open-questions.md)), zones part 2, errand sizing, stale tests, polish (D215). Back only if KC keeps the web game (decision 2 = c).
 - **Standing rule (KC, D215):** UI/layout polish waits unless an action is blocked.
 
