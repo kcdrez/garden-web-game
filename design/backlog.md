@@ -6,10 +6,8 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-13 (PM): KC chose a small discovery/breeding test ([D326](open-questions.md)); a test, not a direction change (#132, #140 open, D324 stands).**
-1. **Discovery test played ([D329](open-questions.md)):** KC clicked at random after about 10 plants, bored in about 3 minutes, "Little Alchemy"; the mutation was the one cool moment. Supports D324's lean; #132/#140 stay KC's call.
-1a. **Shelf as one line per plant (swatch, shape, name), detail on tap** (D329, fast path, Devin); the D327 fixes are otherwise done.
-1b. **Desmond: goals, targets and non-goals first** (what makes a pick matter, mutation inheritance and legibility, [#142-#143](open-questions.md)); no more breeding content before. Parent-voice expansion ([#141, D328](open-questions.md)) folds into it.
-2. **Then KC answers #132 / #140** (a retest is optional, #144).
+1. **Company-garden slice, crossing option A (moods choose), test row only** ([spec](proposals/2026-12-14-company-garden-slice.md), [D330](open-questions.md)): Devin builds; then KC plays it.
+2. **Then KC answers #132 / #140** after that play; no retest of the old slice ([#144](open-questions.md)).
 - **Paused (PM call, KC can override):** juggle batches 3-4, the D322 rework with its ghost card, comparison steps 2-3 ([brief](briefs/2026-12-13-comparison-build.md)), free movement ([D323](open-questions.md)). Built so far: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose, tutorial/discoverability, away-actions visibility. Return when KC answers #132.
 - **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote`.
@@ -114,6 +112,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - #39 Pot price cap: one sim run with #38's prices. **Parked while herbs are hidden** (D167). [#39](open-questions.md)
 
 ## Stretch
+- **Parked: cultivar workshop, a possible different-game direction** (KC, 2026-12-14, [D330](open-questions.md), [Option C](proposals/2026-12-13-rethink-core-direction.md)): plants as specimens, graft/prune/pollinate, a catalogue that grants permanent abilities; drops plants-as-friends. KC wants to come back to it soon; not for the board game (plants-as-friends fits a virtual game, which is why this repo exists).
 - **Free movement: arrows and clicks go anywhere, not just square centres** (KC, 2026-12-13, [#139](open-questions.md)): grid kept / grid for placement only / free everywhere. Changes acting at the destination cell (D319); relates to pathing and keys (D310); walking stays a gate (D309). Not decided.
 - **Tutorial overlays that highlight the action item and move between targets** (KC, [D278](open-questions.md)): later, with the gardener overlay.
 - **C: friends raise friends** (a grown friend watches each sprout): the next layer after B (KC, [D257](open-questions.md)); comes back once B's slice is played. [proposal](proposals/2026-12-11-first-session-and-care.md)

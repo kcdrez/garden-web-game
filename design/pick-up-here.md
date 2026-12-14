@@ -6,9 +6,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 ## Pick up here (2026-12-14)
 
-**KC played the discovery test ([D329](open-questions.md)):** random clicking after about 10 plants, bored in about 3 minutes, "Little Alchemy" (deterministic, one playthrough). The glowing mutation was the one cool moment; breeding it did nothing special. He skipped the breeding every time but the first; the bred list was a wall of text. Brief's five questions answered in D329 (mostly no). This supports D324's lean (a different game) but #132/#140 stay KC's call; CLAUDE.md unchanged.
+**KC chose the next test ([D330](open-questions.md)):** the company-garden slice ([spec](proposals/2026-12-14-company-garden-slice.md)) with crossing option A (moods choose), test row only; Devin builds. why-a-pick-matters A is shelved, B maybe later. The cultivar workshop is parked in the [backlog](backlog.md) Stretch as a possible different-game direction (KC: plants-as-friends fits a virtual game better than a board game, which is why this repo exists). The discovery test ([D329](open-questions.md)) is played; the shelf fix is built (7e6e61e).
 
-**First next:** Devin: shelf as one line per plant, detail on tap (fast path). Desmond: goals, targets and non-goals first (why a pick matters, mutation inheritance and legibility, parent voice, D328), no new content. Then KC answers #132/#140. Brief: [discovery test](briefs/2026-12-13-discovery-test.md).
+**First next:** Devin builds the company-garden test row. Then KC plays it; #132/#140 stay open and are decided after that play. No retest of the old slice.
 
 **Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Quinn hasn't tested; stale tests wait until before the alpha.
 
@@ -16,9 +16,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's open questions** (current copy, in KC's format)
 
-0. **New (D329):** #142 what a glowing plant passes on and how it is explained (a. goals first, recommended; b. small patch; c. leave); #143 why a pick should matter (a. goals first, recommended); #144 retest the same slice (a. no, recommended; b. once after the voice work). #141 answered (D328).
+0. **Answered (D330):** #142, #143, #144 (no retest of the old slice); #141 earlier (D328).
 1. **#132 and #140: which direction?** Still open; the test is played and leans toward D324.
-   - **a.** Decide after Desmond's goals note (recommended)
+   - **a.** Decide after KC plays the company-garden slice (recommended)
    - **b.** Decide now: board game, pause, or something else
 2. **Which build was the first hybrid in?** I think the Meadow pairing / Looks slice; confirm if it matters.
 
