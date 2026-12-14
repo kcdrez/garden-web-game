@@ -21,9 +21,13 @@ KC likes space plus garden; close to Hail Mary, so keep a crew (not a lone survi
 mechanic (dropped). Plant-friends with voices stay via befriended alien species. Parked: Lighthouse, Workshop; fallback: Garden.
 Rejected: Spirits, Last Orchard.
 
-**First next:** Desmond develops pitch 3 into a fuller concept (world, crew roles/powers, the opposition, chapter arc, how it
-avoids Hail Mary/Sentinels sameness), options with a recommendation. Then KC answers the rest of the "Decisions for KC"
-(medium, repo fate, pillars, first test) at the end of what-game-do-i-want.md.
+**Scope narrowed ([D333](open-questions.md), KC, 2026-12-14):** build and prove ONE standalone session first (a single planet you
+save, ~30-60 min), then expand to a campaign. Campaign/legacy is a later layer; carry-over, chained chapters, scars/boons
+deferred. Seams kept: plants as named individuals with voices, crew powers as discrete swappable things. The variable pool
+(roles x opposition x world) and unique roles/powers stay in scope.
+
+**First next:** Desmond writes a single-session concept for Star Gardeners (crew, powers, opposition, the small engine, how one
+planet is won or lost; campaign hooks as future seams only). Not started. Then KC answers medium, repo fate, pillars, first test.
 
 **State of the repo:** nothing in code changed this round except the company-garden slice and the shelf test rows.
 **Paused (PM call, KC can override):** every browser slice (juggle batches 3-4, D322 ghost card, comparison steps 2-3,
@@ -32,7 +36,7 @@ zones part 2, polish) until KC decides the direction. Quinn untested; stale test
 **KC's open questions** (current copy, in KC's format)
 
 1. **Direction + medium + theme triple**
-   - **a.** Legacy co-op campaign, variable pool, bred lineage; board/card, paper first, chapters chained in an evening; theme is Star Gardeners (D332)
+   - **a.** Legacy co-op campaign, variable pool, bred lineage; board/card, paper first, single session first, campaign later (D333); theme is Star Gardeners (D332)
    - **b.** Same, theme picked after the paper test
    - **c.** Digital-first co-op (D3)
    - **d.** Something else
@@ -48,7 +52,7 @@ zones part 2, polish) until KC decides the direction. Quinn untested; stale test
    - **c.** Rewrite fully for a new theme
 
 4. **First test**
-   - **a.** One paper chapter (about 20 opposition cards, 9 tiles, 12 character cards), solo, then at the weekly table; second chapter with a carried-over named character (recommended)
+   - **a.** One paper single session (about 20 opposition cards, 9 tiles, 12 character cards), solo, then at the weekly table (recommended; D333)
    - **b.** Thin digital hot-seat first
    - **c.** Talk through more theme first
 
