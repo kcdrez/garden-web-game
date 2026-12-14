@@ -138,6 +138,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - **The full art pass, with sprites** (KC, 2026-12-11, [D184](open-questions.md)): colours and patterns are
   placeholders until then; a11y misses and looks on light bodies are accepted for now. Picks up Arthur's parked
   [pale-pattern options](ui/2026-12-11-pale-pattern-options.md) and his direction bug (3:1 picks by body, not the short way).
+- **Visitor animations (butterfly etc. arriving when you leave something out): an art-led opportunity** (KC, 2026-12-13, dew build: "cute, but visually flat"; [#132](open-questions.md)). Arthur's. Timing is Paige's; polish waits per D215 unless it blocks the test. Relates to discovery-first option C.
 - **Faces and animations on plants** (KC: "plants v zombies art sequence with our own take. Mostly just how they have
   faces and animations"; direction only, nothing to do yet). Expressive faces and idle motion, our own look; borrow the
   idea, not PvZ's characters or style. Shared layers, not per-friend sprites (D182). Arthur, with the sprite pass. [D184](open-questions.md) item 4
