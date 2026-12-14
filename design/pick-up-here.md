@@ -12,7 +12,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Walk-and-tend ([D308-D311](open-questions.md)) is built (30ecd04) and played.** KC's findings are logged under D311: walking had no toll and was quaint; fun enough for a slice, unsure it scales; friends still "just a picture on a grid"; wants felt like invitations then a possible to-do list; waiting was boring once learned; keys not worth doing now (pathing worry); no bugs. For #132: walking eased "something to do", not "friends". KC's new idea, an energy/time budget, is [#136](open-questions.md) (touches timers and the no-punishment rule; not decided). Brief: [walk-and-tend-test](briefs/2026-12-13-walk-and-tend-test.md).
 
-**What's first next:** KC chose the Option E slice, "juggle the needs" ([D314](open-questions.md), a throwaway; KC wants to keep discussing; supersedes D312's A-led scale-up; D313 stays provisional). **Devin builds it** from the [brief](briefs/2026-12-13-walk-and-tend-juggle.md), then KC plays and answers its judging questions. Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
+**Option E slice played and closed (c51ac6c; findings under [D314](open-questions.md)).** No triage (every need solved in time), boring after 4-5 needs, personalities read as flavour, consequences never showed, breeding undiscoverable (six steps; KC needs about two), cannot redirect while walking. KC likes the speech bubbles; wants to keep plants-as-friends with breeding and personalities combined; his idea: judge consequences at day end (~2 min) with a grace rule.
+
+**What's first next ([D315](open-questions.md), PM call, KC can override):** Desire designs a revised version addressing those three things plus the day-end idea and the friend evening scene; Arthur advises on visual cues. Optional Devin fast-path fixes if the slice stays in use: redirect while walking, empty-nursery hint. Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
@@ -25,7 +27,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 Decided for you, override if you want
 
 2. **Walk slice next step and budget ([D312-D314](open-questions.md))**
-   - **a.** KC's calls: build E "juggle the needs" as a throwaway, pacing-only budget "for now"
+   - **a.** KC's calls: E built and played as a throwaway; pacing-only budget "for now"; next is a revised design (D315, PM call)
    - **b.** Other options: A, B, C, aphid nudge, keys, a budget that costs progress: not now
 
 3. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**

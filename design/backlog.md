@@ -5,7 +5,8 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13: KC chose the Option E slice, "juggle the needs" ([D314](open-questions.md); supersedes D312's A-led scale-up; D313 provisional): **Devin builds it first** ([brief](briefs/2026-12-13-walk-and-tend-juggle.md)), a throwaway KC may reshape. Punted: keys, pathing, the aphid nudge, the c memory layer (back after KC plays E).**
+**Updated 2026-12-13: KC played the Option E slice (built c51ac6c); closed as a throwaway ([findings](open-questions.md), D314). Next: Desire designs a revised version ([D315](open-questions.md), PM call, KC can override): demand above what you can finish, personalities that change what happens, breeding in about two steps, KC's day-end consequence idea, the friend evening scene; Arthur advises on visual cues.**
+- **Devin fast-path, only if the slice stays in use:** redirect while walking; a hint at the empty nursery ("A quiet nursery" is a dead end).
 **Four small fixes from KC's desktop playtest are built (238a299).**
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
 **Updated 2026-12-13: direction is Option A with R1 ([D304-D306](open-questions.md)); the breeding build stays paused (PM call, KC can override).**
