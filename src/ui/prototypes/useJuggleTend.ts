@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { nextDay } from './juggleTendDay';
 import { START_GARDEN, type Garden } from './juggleTendGarden';
 import { arrive, tick, warm } from './juggleTendRules';
+import { loadBook, saveBook } from './juggleTendStore';
 import { ghostFor } from './juggleTendView';
 import { COMPANY_MS } from './juggleTendWorld';
 import type { Spot } from './walkTendWorld';
@@ -19,9 +20,10 @@ function useGardenClock(set: (fn: (g: Garden) => Garden) => void, paused: boolea
 
 /** The garden, the day clock and the gardener's walk. */
 export function useJuggleTend() {
-  const [garden, setGarden] = useState<Garden>(START_GARDEN);
+  const [garden, setGarden] = useState<Garden>(() => ({ ...START_GARDEN, book: loadBook() }));
   const latest = useRef(garden);
   latest.current = garden;
+  useEffect(() => saveBook(garden.book), [garden.book]);
   const companyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(companyTimer.current), []);
 

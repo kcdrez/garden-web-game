@@ -1,5 +1,6 @@
 import type { Garden } from './juggleTendGarden';
-import { previewChild } from './juggleTendBreed';
+import { isNewToBook, previewChild } from './juggleTendBreed';
+import { wantsHello } from './juggleTendLife';
 import { bubbleLine, friendAction, isCool } from './juggleTendRules';
 import { DAY_MS, NEED_EMOJI, NEED_WORD, PERSONALITIES, PERSONALITY_WORD, USE_ICON, cellKind, friendAt, friendById, same, type Friend } from './juggleTendWorld';
 import type { Spot } from './walkTendWorld';
@@ -7,7 +8,7 @@ import type { Spot } from './walkTendWorld';
 /** What a cell shows: its icon, accessible name, the call icon and bubble on top, and the classes that carry a personality or a glow. */
 export type CellView = { icon: string; label: string; classes: string; call: string; bubble: string | null; bubbleMs: number; badge: string; ghost: GhostCard | null };
 /** The preview of the child a press would make: faded face, one-word tag, name, and where it came from. */
-export type GhostCard = { face: string; tag: string; name: string; line: string };
+export type GhostCard = { face: string; tag: string; name: string; line: string; fresh: boolean };
 /** The ghost card for the friend under the gardener, and where the faded seedling would grow. */
 export type Ghost = { friendId: string; card: GhostCard; seedlingAt: Spot | null };
 
@@ -16,7 +17,8 @@ export function heldLabel(g: Garden): string {
   const uses = g.held ? USE_ICON[g.held].repeat(g.uses) : '';
   const tool = g.held === 'can' ? `🪣 water can ${uses}` : g.held === 'box' ? `📦 ladybugs ${uses}` : '';
   const pollen = g.pollen ? `🌼 ${friendById(g.friends, g.pollen).name}'s pollen` : '';
-  return [tool, pollen].filter(Boolean).join(' · ') || 'Hands empty';
+  const hello = g.hello ? `💬 ${friendById(g.friends, g.hello).name}'s hello` : '';
+  return [tool, pollen, hello].filter(Boolean).join(' · ') || 'Hands empty';
 }
 
 /** [PLACEHOLDER: art] Where the sun sits on its arc (0 = morning, left; 1 = evening, right), in percent. No numbers shown. */
@@ -36,9 +38,10 @@ function friendView(g: Garden, f: Friend): CellView {
   const call = g.calls.find((c) => c.plant === f.id);
   const cool = !!call && isCool(g, call);
   const glow = g.glowing.includes(f.id) ? ', glowing with pollen' : '';
-  const label = (call ? `${f.name} ${NEED_WORD[call.need]}${cool ? ', turned cool' : ''}` : f.name) + glow;
+  const wish = wantsHello(f) && !g.glowing.includes(f.id) ? ', wants to meet someone' : '';
+  const label = (call ? `${f.name} ${NEED_WORD[call.need]}${cool ? ', turned cool' : ''}` : f.name) + glow + wish;
   return {
-    icon: f.emoji, label, ghost: null, badge: g.glowing.includes(f.id) ? '🌼' : '', call: call ? (cool ? '🥶' : NEED_EMOJI[call.need]) : '',
+    icon: f.emoji, label, ghost: null, badge: g.glowing.includes(f.id) ? '🌼' : wantsHello(f) ? '💬' : '', call: call ? (cool ? '🥶' : NEED_EMOJI[call.need]) : '',
     bubble: call ? bubbleLine(g, call) : null, bubbleMs: PERSONALITIES[f.personality].bubbleMs,
     classes: `friend ${f.personality}${cool ? ' cool' : ''}${glowClass(g, f)}`,
   };
@@ -65,7 +68,7 @@ export function ghostFor(g: Garden, at: Spot, moving: boolean): Ghost | null {
   const f = friendAt(g.friends, at);
   if (moving || g.phase !== 'day' || !f || friendAction(g, f) !== 'give') return null;
   const { child, at: seedlingAt } = previewChild(g, f.id);
-  return { friendId: f.id, seedlingAt, card: { face: child.emoji, tag: PERSONALITY_WORD[child.personality], name: child.name, line: child.history ?? '' } };
+  return { friendId: f.id, seedlingAt, card: { face: child.emoji, tag: PERSONALITY_WORD[child.personality], name: child.name, line: child.history ?? '', fresh: isNewToBook(g, child) } };
 }
 
 const friendHint = (g: Garden, f: Friend): string => {
@@ -75,6 +78,8 @@ const friendHint = (g: Garden, f: Friend): string => {
     case 'wait': return `Stay with ${f.name} a moment`;
     case 'give': return `Space or E: make Little ${friendById(g.friends, g.pollen!).name}`;
     case 'drop': return 'Space or E: set the pollen down';
+    case 'hello': return `Space or E: carry ${f.name}'s hello`;
+    case 'deliver': return `Space or E: say hello to ${f.name}`;
     case 'take': return `Space or E: carry ${f.name}'s pollen`;
     default: return call ? `${f.name} ${NEED_WORD[call.need]}` : '';
   }

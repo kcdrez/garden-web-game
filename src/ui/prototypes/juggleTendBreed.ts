@@ -1,4 +1,6 @@
 import type { Garden } from './juggleTendGarden';
+import { friendKey } from './juggleTendCells';
+import { wantFor } from './juggleTendLife';
 import { COLS, ROWS, SHED, PERSONALITY_WORD, SPROUT_MS, WELL, friendAt, friendById, same, type Friend } from './juggleTendWorld';
 import type { Spot } from './walkTendWorld';
 
@@ -11,22 +13,28 @@ export function freeCell(g: Garden): Spot | null {
 }
 
 /** One parent gives the look, the other the personality; `history` says so in words. */
-const makeChild = (a: Friend, b: Friend, at: Spot, n: number): Friend => ({
-  id: `child${n}`, name: `Little ${a.name}`, emoji: a.emoji, personality: b.personality, at,
-  history: `${a.name}'s face, ${b.name}'s ${PERSONALITY_WORD[b.personality]}.`,
-});
+const makeChild = (a: Friend, b: Friend, at: Spot, n: number, friends: Friend[]): Friend => {
+  const child: Friend = {
+    id: `child${n}`, name: `Little ${a.name}`, emoji: a.emoji, personality: b.personality, at, parent: a.name,
+    history: `${a.name}'s face, ${b.name}'s ${PERSONALITY_WORD[b.personality]}.`,
+  };
+  return { ...child, want: wantFor(friends, child, a, b) };
+};
+
+/** True when this child would fill a cell the book has not got yet. */
+export const isNewToBook = (g: Garden, child: Friend) => !g.book[friendKey(child)];
 
 /** What carrying the pollen to friend `id` would make, and where it would grow (null: the garden is full). Shared with `givePollen`. */
 export function previewChild(g: Garden, id: string): { child: Friend; at: Spot | null } {
   const at = freeCell(g);
-  const child = makeChild(friendById(g.friends, g.pollen!), friendById(g.friends, id), at ?? { col: 0, row: 0 }, g.friends.length + g.sprouts.length);
+  const child = makeChild(friendById(g.friends, g.pollen!), friendById(g.friends, id), at ?? { col: 0, row: 0 }, g.friends.length + g.sprouts.length, g.friends);
   return { child, at };
 }
 
 /** A glowing friend hands over their pollen. */
 export function takePollen(g: Garden, id: string): Garden {
   const name = friendById(g.friends, id).name;
-  return { ...g, pollen: id, glowing: g.glowing.filter((x) => x !== id), note: `Pollen from ${name}. Carry it to another glowing friend.` };
+  return { ...g, pollen: id, hello: null, glowing: g.glowing.filter((x) => x !== id), note: `Pollen from ${name}. Carry it to another glowing friend.` };
 }
 
 /** Put the pollen down: its friend glows again. Nothing is lost. */

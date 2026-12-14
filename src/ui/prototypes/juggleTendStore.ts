@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react';
+import { START_BOOK, type Book } from './juggleTendCells';
 
-/** Its own key: never the game's save, never the walk-and-tend tally. Only how many times KC has opened it. */
+/** Its own key: never the game's save, never the walk-and-tend tally. How many times KC has opened it, and the meeting book. */
 const KEY = 'gardenJuggleTend.v1';
+type Saved = { visits?: number; book?: Book };
 
-function load(): number {
-  try { return Number(JSON.parse(localStorage.getItem(KEY) ?? '{}').visits) || 0; } catch { return 0; }
+function read(): Saved {
+  try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; }
 }
+function write(patch: Saved) {
+  try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...patch })); } catch { /* storage off: lives on screen */ }
+}
+
+/** The saved meeting book (the six starting friends if none). */
+export const loadBook = (): Book => ({ ...START_BOOK, ...read().book });
+export const saveBook = (book: Book) => write({ book });
 
 /** Counts this open as a visit once and returns the number. */
 export function useJuggleVisit(): number {
-  const [visit] = useState(() => load() + 1);
-  useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify({ visits: visit })); } catch { /* storage off: lives on screen */ }
-  }, [visit]);
+  const [visit] = useState(() => (Number(read().visits) || 0) + 1);
+  useEffect(() => write({ visits: visit }), [visit]);
   return visit;
 }

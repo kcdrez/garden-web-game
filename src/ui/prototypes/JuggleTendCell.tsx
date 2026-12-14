@@ -10,7 +10,7 @@ export function JuggleTendCell({ spot, view, onTap }: { spot: Spot; view: CellVi
       {view.ghost && (
         <span className="jt-ghost" role="status">
           <span className="jt-ghost-face" aria-hidden="true">{view.ghost.face}</span>
-          <span className="jt-ghost-name">{view.ghost.name} <em>{view.ghost.tag}</em></span>
+          <span className="jt-ghost-name">{view.ghost.name} <em>{view.ghost.tag}</em>{view.ghost.fresh && <span title="New to the book"> 📖</span>}</span>
           <span className="jt-ghost-line">{view.ghost.line}</span>
         </span>
       )}

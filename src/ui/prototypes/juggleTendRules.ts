@@ -1,6 +1,7 @@
 import type { Call, Garden } from './juggleTendGarden';
 import { dropPollen, givePollen, takePollen } from './juggleTendBreed';
 import { endDay } from './juggleTendDay';
+import { deliverHello, takeHello, wantsHello } from './juggleTendLife';
 import {
   ANSWERS, CALL_MIN_MS, CALL_SPREAD_MS, CAP, COOL_SAYS, DAY_MS, NEED_WORD, PERSONALITIES, SULK_MS, TOOL_USES,
   cellKind, friendAt, friendById, type Friend, type Need,
@@ -56,14 +57,16 @@ function answer(g: Garden, f: Friend, call: Call): Garden {
 }
 
 /** What a press at friend `f` does right now: one place for the rules and the hint. */
-export type FriendAction = 'wait' | 'help' | 'give' | 'drop' | 'take' | 'none';
+export type FriendAction = 'wait' | 'help' | 'give' | 'drop' | 'take' | 'hello' | 'deliver' | 'none';
 export function friendAction(g: Garden, f: Friend): FriendAction {
   const call = g.calls.find((c) => c.plant === f.id);
   if (call && isCool(g, call)) return 'wait';
   if (call && g.held && ANSWERS[g.held] === call.need) return 'help';
   const glowing = g.glowing.includes(f.id);
   if (g.pollen) return g.pollen !== f.id && glowing ? 'give' : 'drop';
-  return glowing ? 'take' : 'none';
+  if (g.hello && friendById(g.friends, g.hello).want === f.id) return 'deliver';
+  if (glowing) return 'take';
+  return !g.hello && wantsHello(f) ? 'hello' : 'none';
 }
 
 function atCall(g: Garden, f: Friend, call: Call, action: FriendAction): Arrival {
@@ -77,6 +80,8 @@ function atCall(g: Garden, f: Friend, call: Call, action: FriendAction): Arrival
 /** Giving and putting down pollen (here, or on any non-friend cell) happen only on a press (`confirm`), never by walking up. */
 function atFriend(g: Garden, f: Friend, confirm: boolean): Arrival {
   const action = friendAction(g, f);
+  if (action === 'hello') return done(confirm ? takeHello(g, f.id, dropPollen) : g);
+  if (action === 'deliver') return done(confirm ? deliverHello(g, f) : g);
   if (action === 'give') return done(confirm ? givePollen(g, f.id) : g);
   if (action === 'drop' && confirm) return done(dropPollen(g));
   const call = g.calls.find((c) => c.plant === f.id);

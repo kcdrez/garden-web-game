@@ -4,7 +4,7 @@ import type { Spot } from './walkTendWorld';
 export type Need = 'thirst' | 'aphids';
 export type Personality = 'panicker' | 'stoic' | 'sulker' | 'patient';
 export type CellKind = 'grass' | 'well' | 'shed' | 'friend';
-export type Friend = { id: string; name: string; emoji: string; personality: Personality; at: Spot; /** A child's "Corn's face, Radish's calm" line. */ history?: string };
+export type Friend = { id: string; name: string; emoji: string; personality: Personality; at: Spot; /** A child's "Corn's face, Radish's calm" line, the friend they want to meet, whether they have, and the look parent's name. */ history?: string; want?: string; met?: boolean; told?: boolean; parent?: string };
 
 export const COLS = 5;
 export const ROWS = 4;
@@ -12,11 +12,16 @@ export const START: Spot = { col: 2, row: 1 };
 export const WELL: Spot = { col: 0, row: 0 };
 export const SHED: Spot = { col: 4, row: 0 };
 
-/** [PLACEHOLDER: pace] A day is about 2 minutes; a call about every 3.5-6.5 s (~24 per day), at most CAP showing. About 16 are reachable. */
+/**
+ * [PLACEHOLDER: pace] A day is about 2 minutes; a call every 3-5 s (avg 4 s = ~30 spawn attempts), at most CAP showing,
+ * so about 24 are really demanded (the cap skips a spawn when 4 are up). Reach: ~1.2 s between friends plus a ~7 s
+ * well/shed round trip per refill. With 2 pours and 1 ladybug use that is ~6 s per answer (~19 a day, ~16 with
+ * misjudged trips); with 3 and 2 it was ~3.5 s (~30+), so nothing was ever missed. Target: ~24 asked, ~16 reached.
+ */
 export const DAY_MS = 120000;
 export const CAP = 4;
-export const CALL_MIN_MS = 3500;
-export const CALL_SPREAD_MS = 3000;
+export const CALL_MIN_MS = 3000;
+export const CALL_SPREAD_MS = 2000;
 /** [PLACEHOLDER: pace] A call only counts as "left waiting" at day end if it has been showing this long. */
 export const LEFT_MS = 15000;
 /** [PLACEHOLDER: pace] The sulker turns cool after this long unanswered; standing with them this long warms them. */
@@ -50,7 +55,7 @@ export const NEED_WORD: Record<Need, string> = { thirst: 'is thirsty', aphids: '
 export const ANSWERS: Record<'can' | 'box', Need> = { can: 'thirst', box: 'aphids' };
 
 /** [PLACEHOLDER: pace] How many uses a carried tool holds before it is used up. */
-export const TOOL_USES: Record<'can' | 'box', number> = { can: 3, box: 2 };
+export const TOOL_USES: Record<'can' | 'box', number> = { can: 2, box: 1 };
 /** [PLACEHOLDER: art] One small icon per remaining use, shown beside the carried tool. */
 export const USE_ICON: Record<'can' | 'box', string> = { can: '💧', box: '🐞' };
 /** [PLACEHOLDER: art] One-word personality tags for the ghost card. */

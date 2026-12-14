@@ -64,3 +64,13 @@
 .jt-ghost-name { font-weight: 800; font-size: var(--text-sm); }
 .jt-ghost-name em { font-weight: 600; color: var(--color-text-muted); }
 .jt-cell.seedling-ghost .jt-icon { opacity: 0.4; }
+/* Meeting book: a panel over the field, 6 looks x 4 personalities. Silhouettes until that friend has joined. */
+.jt-book {
+  position: absolute; inset: 20% 0 auto 0; margin-inline: auto; width: max-content; max-width: 94%; z-index: 6;
+  background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-voice); padding: var(--space-4); box-shadow: var(--shadow-toast);
+}
+.jt-book-grid { display: grid; gap: var(--space-2); }
+.jt-book-cell { display: grid; justify-items: center; min-width: 48px; font-size: var(--text-xs); }
+.jt-book-cell:not(.filled) .jt-icon { filter: grayscale(1) brightness(0); opacity: 0.2; }
+.jt-book-cell.fresh { animation: jt-pulse 900ms ease-in-out 3 alternate; }
+.jt-book-name { font-weight: 700; }
