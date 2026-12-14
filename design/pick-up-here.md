@@ -14,6 +14,8 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 - **Blocking fix** (b73bd2f): the gardener overlay is click-through; Dismiss sits in the Tip row; safe-area bottom (heights not measured). From [Arthur's spot-check 2](ui/2026-12-12-spot-check-2.md).
 - Earlier: zone follow-ups (c5098b2, 1086c88), quiet gardener overlay (6bae050, D295), bee batch 2, zones part 1, pests Nursery-only, D267 copy, dock + bubble, can state, bee voices, D276 sweep. Calls: [D290-D299](open-questions.md). The phone preview artifact is current.
 
+**KC's desktop playtest (2026-12-13, triaged under [#132](open-questions.md)):** **Devin first fixes four small things** (scroll with a selected plant, tip/Undo overlap, seed-tile overflow, tips auto-dismiss; [backlog Now](backlog.md)). Everything else (timers feel like a pointless gate, plants not feeling like friends, lost interest before spots, bees' purpose/personality, tutorial, show-don't-tell) waits on KC's #132 answer; it widens #132 to cover timers and the friends heart.
+
 **What's first next** ([backlog Now](backlog.md)): **Devin builds the comparison, step 1 (the three dew modes + the bucket-landing fix), [brief](briefs/2026-12-13-comparison-build.md)**; it tests whether skill earns its place. **Paused (D303, PM call):** zones part 2, errand sizing, stale tests, polish. Dev servers: `npm run meadow:dev` (4176), `meadow:bloom:dev` (4178).
 
 **Known loose ends:**
