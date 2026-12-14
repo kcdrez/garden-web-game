@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { isHidden, shelfLine } from './discoveryTestRules';
+import { isHidden } from './discoveryTestRules';
 import { plantById } from './discoveryTestStore';
 import { DiscoveryTestSeed } from './DiscoveryTestSeed';
+import { DiscoveryTestShelfRow } from './DiscoveryTestShelfRow';
 import { DiscoveryTestPlant } from './DiscoveryTestPlant';
 import { useDiscoveryTest } from './useDiscoveryTest';
 
@@ -48,7 +49,7 @@ export function DiscoveryTest({ onClose }: { onClose(): void }) {
         <button data-action="dc-shelf" onClick={openShelf}>Bred shelf {shelf ? '▾' : '▸'}</button>
         {shelf && (
           <ul className="dc-shelf">
-            {children.map((c) => <li key={c.id}>{shelfLine(c, plantById(store, c.parents![0]), plantById(store, c.parents![1]))}</li>)}
+            {children.map((c) => <DiscoveryTestShelfRow key={c.id} plant={c} a={plantById(store, c.parents![0])} b={plantById(store, c.parents![1])} />)}
           </ul>
         )}
       </div>

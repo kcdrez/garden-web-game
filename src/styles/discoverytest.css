@@ -32,5 +32,10 @@
 .dc-petal { transform: scale(.6); transform-origin: center; }
 .dc-art.glow { filter: drop-shadow(0 0 8px var(--color-accent)); animation: dc-shimmer 1.6s ease-in-out infinite alternate; }
 @keyframes dc-shimmer { from { opacity: .8; } to { opacity: 1; } }
-.dc-shelf { margin: 0; padding-left: var(--space-7); }
+.dc-shelf { margin: 0; padding: 0; list-style: none; }
+.dc-shelf-row > button { display: flex; align-items: center; gap: var(--space-3); width: 100%; text-align: left; }
+.dc-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--color-border); flex: none; }
+.dc-shelf-shape { font-size: var(--text-sm); }
+.dc-shelf-name { font-weight: bold; margin-left: auto; }
+.dc-shelf-detail { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-sm); }
 @media (prefers-reduced-motion: reduce) { .dc-bee, .dc-art.glow { animation: none; } }
