@@ -345,6 +345,32 @@ Provisional; round 4 and KC's reaction decide. The older round-1 Part 2 (A/B/C, 
 - The log's failures are "solved" and "no meaningful pick", not "too easy" or "too soft". Adding stakes alone won't fix them; **variety and persistent consequences** will. So drop-cozy isn't automatically the cure; Q1/Q13 test that.
 - Each slice built a loop around a *mechanic* and asked KC to find the feeling. Going forward, state the feeling first, then test only that on paper.
 
+## Decisions for KC (round 4 answers: S1 c, S2 b, S3 b/d chained chapters, S4 d, S5 b pitch now)
+Themes: [theme pitch](2026-12-14-theme-pitch.md).
+
+1. **Direction + medium + theme triple**
+   - **a.** Legacy co-op campaign, variable pool, bred lineage; board/card, paper first, 1-3 players, chapters chained in an evening; theme from the pitch, garden as the default (recommended)
+   - **b.** Same, theme picked after the paper test (bold, "names last")
+   - **c.** Digital-first co-op (D3)
+   - **d.** Something else
+   - *Recommendation:* **a**, theme chosen from the pitch in your next reaction; start with 1, 3 or 2.
+2. **The web-game repo and browser prototypes**
+   - **a.** Park the slices, keep the content (plants, voices) as card text; browser becomes a playtest/solo aid (recommended)
+   - **b.** Archive everything, start a fresh folder for the board game
+   - **c.** Keep building the web game in parallel
+3. **CLAUDE.md pillars (I don't edit it)**
+   - **a.** Rewrite: situational stakes allowed, no real-life punishment; co-op at a table; real-time/OGame parked; monetization paused (recommended)
+   - **b.** Leave as is until the paper test proves the direction
+   - **c.** Rewrite fully for a new theme
+   - *Recommendation:* **b** until the test, then **a**; a rewrite before a test is premature.
+4. **First test**
+   - **a.** One paper chapter (about 20 opposition cards, 9 tiles, 12 character cards), hand-played solo, then at the weekly table; second chapter with a carried-over named character (recommended)
+   - **b.** Thin digital hot-seat first
+   - **c.** Talk through more theme first
+
+Decided for you, override if you want
+5. **Plants keep voices in any theme.** 6. **No Devin or Quinn work until the paper test; Simon after cards exist.** 7. **Monetization paused (S2 b: own table first).**
+
 ## Discussion
 (Empty. KC's answers and replies go here.)
 

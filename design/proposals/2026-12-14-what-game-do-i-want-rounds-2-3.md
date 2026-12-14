@@ -375,12 +375,16 @@ Your reaction (keep / curious / no, per line):
 
 Your answer:
 
+**Answer (KC, 2026-12-14): S1 c.**
+
 ### S2. Is this a game for your own table only, or might others play it one day?
 - **a.** Our table only; I'm making the game I want to play
 - **b.** Our table first; publishable someday if it's good
 - **c.** A product from the start
 
 Your answer:
+
+**Answer (KC, 2026-12-14): S2 b.**
 
 ### S3. How long should one scenario run?
 - **a.** About 1 hour
@@ -390,6 +394,8 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): S3 b or d (KC and wife play My City sometimes, 2-3 sessions in a night, works well; so legacy chapters that chain in one evening).**
+
 ### S4. Players per game: what should it support?
 - **a.** 2
 - **b.** 3
@@ -398,9 +404,11 @@ Your answer:
 
 Your answer:
 
+**Answer (KC, 2026-12-14): S4 d.**
+
 ### S5. Should I propose a theme only after the mechanics test works (theme last), or pitch a theme now?
 - **a.** Theme last: placeholder names and art until the test is fun
 - **b.** Pitch themes now so I can react (garden-flavoured, spirits of a land, other)
 - **c.** Keep the garden flavour as the default
 
-Your answer:
+**Answer (KC, 2026-12-14): S5 b: pitch a theme NOW, because KC is more likely to work on it if the theme is intriguing.**
