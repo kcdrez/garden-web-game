@@ -1,0 +1,19 @@
+/* Company garden test (opened from the Dev panel; reuses the discovery test's overlay). Colours and sizes from theme.css. */
+.cg-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); width: 100%; align-items: start; }
+.cg-seat-wrap { display: flex; flex-direction: column; gap: var(--space-3); }
+button.cg-seat { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-height: 132px; padding: var(--space-3); border: 2px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+button.cg-seat.content { border-color: var(--color-success); }
+button.cg-seat.fretting { border-color: var(--color-warning); background: var(--color-warning-soft); }
+button.cg-seat.empty { border-style: dashed; justify-content: center; color: var(--color-text-muted); }
+button.cg-seat.selected { box-shadow: 0 0 0 2px var(--color-primary); }
+.cg-art { display: block; width: 56px; height: 56px; }
+.cg-art .dc-art { width: 56px; height: 56px; }
+.cg-name { font-size: var(--text-sm); text-align: center; overflow-wrap: anywhere; }
+.cg-face { font-size: var(--text-md); }
+.cg-rule, .cg-hint { margin: 0; font-size: var(--text-sm); }
+.cg-hint { color: var(--color-text-muted); }
+.cg-seat-wrap > button:not(.cg-seat), .cg-actions button, .dc-body > button { min-height: 44px; }
+.cg-arrival { width: min(100%, 480px); background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-toast); display: flex; flex-direction: column; gap: var(--space-3); }
+.cg-arrival h3 { margin: 0; }
+.cg-arrival p { margin: 0; }
+.cg-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }

@@ -12,6 +12,7 @@ import { paceLabel } from './paceDesign';
 import { ResetDialog } from './ResetDialog';
 import { DewCatchRow } from '../prototypes/DewCatchRow';
 import { JuggleTendRow } from '../prototypes/JuggleTendRow';
+import { CompanyGardenRow } from '../company/CompanyGardenRow';
 import { DiscoveryTestRow } from '../prototypes/DiscoveryTestRow';
 import { WalkTendRow } from '../prototypes/WalkTendRow';
 import { useOutsideClose } from '../common/useOutsideClose';
@@ -70,6 +71,7 @@ export function DevPanel({ pace, research, onPace, onGive, onLearn, onReset, onJ
       <WalkTendRow shown={open} />
       <JuggleTendRow shown={open} />
       <DiscoveryTestRow shown={open} />
+      <CompanyGardenRow shown={open} />
       {open && (
         <>
           <SpeedRow speed={speed} onSpeed={changeSpeed} />
