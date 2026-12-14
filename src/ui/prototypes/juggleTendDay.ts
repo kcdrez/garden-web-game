@@ -3,12 +3,13 @@ import { LEFT_MS, friendById, type Need } from './juggleTendWorld';
 
 const GOT: Record<Need, string> = { thirst: 'got a drink', aphids: 'got the aphids off' };
 
-/** The quiet day-end line, in words only: who was helped and who missed out. No counts. */
+/** The quiet day-end: at most three short lines (one good, one missed, one friend), in words only. No counts. */
 export function endDay(g: Garden): Garden {
   const name = (id: string) => friendById(g.friends, id).name;
-  const got = g.helped.map((h) => `${name(h.plant)} ${GOT[h.need]}.`);
-  const missed = g.calls.filter((c) => c.waitedMs >= LEFT_MS).map((c) => `${name(c.plant)} missed out.`);
-  const lines = [...got, ...missed];
+  const good = g.helped[0] && `${name(g.helped[0].plant)} ${GOT[g.helped[0].need]}.`;
+  const miss = g.calls.find((c) => c.waitedMs >= LEFT_MS);
+  const friend = g.sprouts.length ? 'Something small is growing.' : g.glowing[0] && `${name(g.glowing[0])} is still glowing.`;
+  const lines = [good, miss && `${name(miss.plant)} missed out.`, friend].filter(Boolean);
   return { ...g, phase: 'end', result: lines.length ? lines.join(' ') : 'A quiet evening.', note: '' };
 }
 

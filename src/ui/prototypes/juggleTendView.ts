@@ -48,3 +48,8 @@ export function cellView(spot: Spot, g: Garden): CellView {
   if (sprout) return { ...base, icon: sprout.inMs > 0 ? '🐝' : '🌱', label: sprout.inMs > 0 ? 'A bee is at work' : 'A seedling' };
   return { ...base, icon: '', label: 'Grass: walk here' };
 }
+
+/** True when the gardener's cell has something to pick up or give (shows the action-key hint). */
+export function canAct(spot: Spot, g: Garden): boolean {
+  return g.phase === 'day' && (cellKind(spot, g.friends) !== 'grass');
+}

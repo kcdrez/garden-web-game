@@ -10,7 +10,7 @@ function stepToward(from: Spot, to: Spot): Spot {
 const inside = (s: Spot) => s.col >= 0 && s.col < COLS && s.row >= 0 && s.row < ROWS;
 
 /**
- * The gardener's walk, one cell per STEP_MS. `at` is the cell being walked into. Taps and keys are ignored while walking (no queueing), so there is no instant travel. `onArrive` fires once, on the final cell.
+ * The gardener's walk, one cell per STEP_MS. `at` is the cell being walked into. Taps are ignored while walking; a held key buffers at most one next step, so there is no instant travel. `onArrive` fires once, on the final cell of a tap-walk only; key steps do nothing by themselves (`act` does).
  */
 export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => void) {
   const [at, setAt] = useState<Spot>(START);
@@ -18,12 +18,20 @@ export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => voi
   const atRef = useRef(START);
   const target = useRef(START);
   const moveRef = useRef(false);
+  const actOnArrival = useRef(true);
+  const pending = useRef<[number, number] | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const step = useCallback(() => {
+    if (same(atRef.current, target.current) && pending.current) {
+      const [dc, dr] = pending.current;
+      pending.current = null;
+      const to = { col: atRef.current.col + dc, row: atRef.current.row + dr };
+      if (inside(to)) { target.current = to; actOnArrival.current = false; }
+    }
     if (same(atRef.current, target.current)) {
-      const arrived = moveRef.current;
+      const arrived = moveRef.current && actOnArrival.current;
       moveRef.current = false; setMoving(false);
       if (arrived) onArrive(atRef.current);
       return;
@@ -36,14 +44,20 @@ export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => voi
 
   const walkTo = useCallback((spot: Spot) => {
     if (moveRef.current) return;
-    target.current = spot;
+    target.current = spot; actOnArrival.current = true;
     step();
   }, [step]);
 
   const nudge = useCallback((dc: number, dr: number) => {
+    if (moveRef.current) { pending.current = [dc, dr]; return; }
     const to = { col: atRef.current.col + dc, row: atRef.current.row + dr };
-    if (inside(to)) walkTo(to);
+    if (!inside(to)) return;
+    walkTo(to);
+    actOnArrival.current = false;
   }, [walkTo]);
 
-  return { at, moving, walkTo, nudge };
+  /** The action key: pick up or give at the current cell. */
+  const act = useCallback(() => { if (!moveRef.current) onArrive(atRef.current); }, [onArrive]);
+
+  return { at, moving, walkTo, nudge, act };
 }

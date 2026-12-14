@@ -6,7 +6,7 @@ import { COLS, DAY_MS, ROWS } from './juggleTendWorld';
 import { STEP_MS } from './walkTendWorld';
 import { useJuggleVisit } from './juggleTendStore';
 import { JuggleTendSky } from './JuggleTendSky';
-import { cellView, heldLabel, isDusk } from './juggleTendView';
+import { canAct, cellView, heldLabel, isDusk } from './juggleTendView';
 import { useJuggleKeys } from './useJuggleKeys';
 import { useJuggleTend } from './useJuggleTend';
 
@@ -18,8 +18,8 @@ const SPOTS = Array.from({ length: COLS * ROWS }, (_, i) => ({ col: i % COLS, ro
  */
 export function JuggleTend({ onClose }: { onClose(): void }) {
   const visit = useJuggleVisit();
-  const { at, moving, garden, walkTo, nudge, startNextDay } = useJuggleTend();
-  useJuggleKeys(nudge, onClose);
+  const { at, moving, garden, walkTo, nudge, act, startNextDay } = useJuggleTend();
+  useJuggleKeys(nudge, act, onClose);
   const secondsLeft = Math.max(0, Math.ceil((DAY_MS - garden.elapsedMs) / 1000));
 
   const gardener = { left: `${(at.col / COLS) * 100}%`, top: `${(at.row / ROWS) * 100}%`, transitionDuration: `${STEP_MS}ms` };
@@ -39,6 +39,7 @@ export function JuggleTend({ onClose }: { onClose(): void }) {
         </div>
       </div>
       {garden.phase === 'end' && <JuggleTendEnd result={garden.result} onNext={startNextDay} />}
+      {!moving && canAct(at, garden) && <p className="wt-note" data-act-hint>Space or E to act here</p>}
       <p className="wt-note" role="status">{garden.note}</p>
     </div>,
     document.body,
