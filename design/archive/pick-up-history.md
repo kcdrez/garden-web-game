@@ -1057,3 +1057,6 @@ batch (Next session); pots stay instant until #37 is decided.
 - D16 cancel for builds and research.
 - Herbs weak early (#26).
 - The built-game sim doesn't model fruits, herbs or notes (#25).
+
+## Trimmed from pick-up-here.md 2026-12-13 (Paige)
+Built-stretch detail (not yet on main then): elder voices bea6f45 (D301); gardener flavour lines ee7e6c2 (D300; placeholders in content/gardenerFlavour.ts: 90 s cooldown, 4 a visit, idle 60 s, toast up to 10 s); lens lines 289907f (D298, save v41; line after 3rd watering, plain friends with no pattern data stay quiet); treat errand 7d72355 (D296, save v42; cost 3 nectar, 60 s, 20 s nap, odds 50/35/15, dew find 3, nectar find 2; bee flies, 80de51d); blocking fix b73bd2f (overlay click-through, Dismiss in Tip row). Earlier: zone follow-ups c5098b2, 1086c88; quiet overlay 6bae050 (D295); bee batch 2; zones part 1; pests Nursery-only; D267 copy; dock + bubble; can state; bee voices; D276 sweep. Loose ends: stale tests (auto-bloom/bloomDue, rowView, golden, old wording/bee says, migrate, snapshots) wait until before alpha; Arthur didn't check pan-clear at column 3, long-run pest/dew copy, phone deselect, old "The gardener's" and "Nursery panel" copy; watch dock clipped at 1280, pest before friend named, clunky phone layout. Dev servers: meadow:dev 4176, meadow:bloom:dev 4178.

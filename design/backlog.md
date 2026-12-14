@@ -5,12 +5,8 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13 (PM call, KC can override): KC chose Option A for walk-and-tend ([D308](open-questions.md)). After the four small fixes, Devin builds the throwaway [walk-and-tend slice](briefs/2026-12-13-walk-and-tend-test.md) (own localStorage key; walking is a gate, [D309](open-questions.md); no instant travel). It outranks comparison steps 2-3, which stay on hold under #132.**
-**Small fixes from KC's desktop playtest, 2026-12-13 (PM call, KC can override; [#132](open-questions.md); small-task fast path for Devin, do these first, they don't depend on the direction):**
-- Garden not horizontally scrollable while the right panel has a selected plant (blocked action).
-- Gardener tip and Undo bar sit in the same space and cover each other (blocked action).
-- Seed-tile status text overflows the tile.
-- Tips should auto-dismiss; a tip must not need a Dismiss tap.
+**Updated 2026-12-13 (PM call, KC can override): KC chose Option A for walk-and-tend ([D308](open-questions.md)). Devin builds the throwaway [walk-and-tend slice](briefs/2026-12-13-walk-and-tend-test.md) (own localStorage key; walking is a gate, [D309](open-questions.md); no instant travel). **Second step ([D311](open-questions.md)): one thin neglect nudge, aphids left too long lean the offspring, nothing lost; c stays open.** It outranks comparison steps 2-3, which stay on hold under #132.**
+**Four small fixes from KC's desktop playtest are built (238a299).**
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
 **Updated 2026-12-13: direction is Option A with R1 ([D304-D306](open-questions.md)); the breeding build stays paused (PM call, KC can override).**
 1. **Devin builds the one-tap comparison, in 3 steps KC plays after each** ([brief](briefs/2026-12-13-comparison-build.md), [D306](open-questions.md), [D307](open-questions.md)): (1) Tap, Catch and Pick on the dew need, plus the bucket-landing fix; (2) the dawn clock and a friend card with the mark row; (3) the bee handoff, one wish and the tally. KC plays ~10 dawns; R3 (no skill games) is the fallback.
