@@ -6,7 +6,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 ## Pick up here (2026-12-13)
 
-**KC chose a small discovery/breeding test next ([D326](open-questions.md), Option A of [the proposal](proposals/2026-12-13-discovery-first.md)).** A test, not a direction change: #132 and #140 stay open, D324 (lean: a different game) stands, CLAUDE.md unchanged. Brief: [discovery test](briefs/2026-12-13-discovery-test.md). Best-moment finding: [D325](open-questions.md); summary: [what we learned](proposals/2026-12-13-what-we-learned.md).
+**Playtested 2026-12-14: fixes first (selection/deselect, persistent shelf, random names; [D327](open-questions.md)), then retest.** KC chose a small discovery/breeding test next ([D326](open-questions.md), Option A of [the proposal](proposals/2026-12-13-discovery-first.md)).** A test, not a direction change: #132 and #140 stay open, D324 (lean: a different game) stands, CLAUDE.md unchanged. Brief: [discovery test](briefs/2026-12-13-discovery-test.md). Best-moment finding: [D325](open-questions.md); summary: [what we learned](proposals/2026-12-13-what-we-learned.md).
 
 **First next:** Desmond writes the trait and voice spec (continuous colour, a few shapes, one mutation, mixed lines, parent reactions, three-stage reveal). Then Devin adds one prototype row to the bloom dev build (`src/ui/dev/DevPanel.tsx`, `src/ui/prototypes/`, own save key; no new mode), typecheck only. Then KC plays and answers the brief's five questions.
 
@@ -16,6 +16,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's open questions** (current copy, in KC's format)
 
+0. **#141 answered (D328, KC corrected to a):** Desmond proposes an expanded parent-voice system next (Now, 1b); walkable "child of X and Y" line in the slice; full tree later (only if the retest shows players walking the chain by hand). Random child-names fix stays with Devin.
 1. **#132 and #140: which direction?** Still open; the discovery test (D326) feeds it. KC leans "a different game" (D324).
    - **a.** Decide after the test is played (recommended)
    - **b.** Decide now: board game, pause, or something else
