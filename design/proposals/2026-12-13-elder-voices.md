@@ -1,6 +1,6 @@
 # Elder voices: three old friends who stay all game (2026-12-13)
 
-Direction (KC, 2026-12-13): the elders "always felt flat". Small, KC asked directly, so there is no brief. Draft by Desireé.
+Direction (KC, 2026-12-13): the elders "always felt flat". Small, KC asked directly, so there is no brief. Draft by Desmond.
 Context: D204 (pick one elder), D237 (Old Rowan red/spicy, Old Linden yellow/eager, Old Yew blue/generous), D243 (a child's bloom earns the gift), S3 (parents greet), dialogue variety A2 ([proposal](2026-12-12-dialogue-variety.md)). All lines `[PLACEHOLDER: lines; names last]`. No Coins or Honey, no numbers, in any line (checked).
 
 ## Why they're flat

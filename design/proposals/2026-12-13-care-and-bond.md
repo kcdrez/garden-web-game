@@ -1,6 +1,6 @@
 # Direction: caring for plant friends, and a new friend when a bond is made (2026-12-13)
 
-> **Note (PM, 2026-12-13):** drafted by the main session while the team was unavailable. It is an input to Desireé's work from [the core-direction brief](../briefs/2026-12-13-rethink-core-direction.md), not her proposal and not a decision.
+> **Note (PM, 2026-12-13):** drafted by the main session while the team was unavailable. It is an input to Desmond's work from [the core-direction brief](../briefs/2026-12-13-rethink-core-direction.md), not her proposal and not a decision.
 
 By the main session, from KC's direction in chat (2026-12-13). Proposes only; KC decides. Replaces
 [friend actions beyond breeding](2026-12-13-friend-actions.md), whose premise (D217, "breeding is the game") KC calls

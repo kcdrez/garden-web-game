@@ -1,4 +1,4 @@
-# The opening: meaningful moments, not volume (#108, Desireé)
+# The opening: meaningful moments, not volume (#108, Desmond)
 
 **Date:** 2026-12-11 · **Asked by:** Paige (backlog Now 2d; [#108](../open-questions.md)) · **Brief:** none; #108's
 text stands in for one · **KC's words:** [playtest log](../playtest-2026-12-10.md), "Both cores, side by side" and
@@ -116,7 +116,7 @@ pace, but only C adds to that minute.
    - c. Not yet
 
 ## Discussion
-(KC's pushback and Desireé's replies go here.)
+(KC's pushback and Desmond's replies go here.)
 
 ## Decision
 **2026-12-11, KC** ([his words](../playtest-2026-12-10.md), "Answers to #108"): **1a → D252** (targets to play; KC

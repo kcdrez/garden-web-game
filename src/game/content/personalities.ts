@@ -36,7 +36,7 @@ export const PERSONALITIES: Record<PersonalityId, PersonalityDef> = {
   eager: { name: 'Eager', note: 'Always in a hurry · Gifts mostly Coins or Honey', odds: { coins: 50, honey: 40, notes: 10 }, bonus: { growTime: 0.85 } },
   generous: { name: 'Generous', note: 'Loves to share · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: { value: 1.15 } },
   // The first-friend slice's third voice (D208), Meadow builds only: no gifts or perk there, so its odds and bonus are
-  // plain. [PLACEHOLDER: voices; the note is the developer's stand-in for Desireé]
+  // plain. [PLACEHOLDER: voices; the note is the developer's stand-in for Desmond]
   spicy: { name: 'Spicy', note: 'Says what they think · Gifts a bit of everything', odds: { coins: 34, honey: 33, notes: 33 }, bonus: {} },
 };
 /** The personalities the normal game rolls (spicy is the Meadow builds' only, FIRST_FRIEND.voices). */
@@ -51,7 +51,7 @@ export const PERSONALITY_IDS: PersonalityId[] = ['eager', 'generous'];
 export type VoiceLineId =
   | 'named' | 'intro' | 'firstGift' | 'watered' | 'grown' | 'ready' | 'roots' | 'napping' | 'paired' | 'hatched'
   | 'sprouted';
-// Spicy's lines, and `sprouted` (the first-friend slice's S2), are Desireé's draft
+// Spicy's lines, and `sprouted` (the first-friend slice's S2), are Desmond's draft
 // (first-friend proposal, "Draft lines") where she wrote one, else the developer's stand-in. [PLACEHOLDER: lines; names last]
 export const VOICE: Record<VoiceLineId, Record<PersonalityId, string[]>> = {
   named: {
@@ -104,7 +104,7 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string[]>> = {
     eager: ['It opened! Look, look!', 'It popped! Come see!', 'Hatched! There’s a new one! Look!'],
     spicy: ['Obviously they take after me.', 'Yes. That’s mine. Ours. Ahem.', 'Not bad. Family resemblance, naturally.'],
   },
-  // S2: their first words, at sprout, before they have a name (Desireé's example for spicy).
+  // S2: their first words, at sprout, before they have a name (Desmond's example for spicy).
   sprouted: {
     generous: ['Oh, hello. Is there room in the sun for me too?', 'Oh, hello. I think I’m going to like it here.', 'Hello, little world. Be gentle with me?', 'Oh! Sun. Thank you for that.', 'Hello. I’ll try to be worth the wait.'],
     eager: ['Hi! Hi! Am I big yet?', 'I’m up! I’m up! What’s next?', 'Hello! Is that the sky? It’s huge!', 'First! I’m first! Right?', 'Hi! Can I grow now? Now?'],
@@ -114,7 +114,7 @@ export const VOICE: Record<VoiceLineId, Record<PersonalityId, string[]>> = {
 
 /**
  * Lens lines (D298, the lens lines proposal): a plain-looking friend tells what they carry, once. `{pattern}` is a
- * CARRIES_WORD. [PLACEHOLDER: 3 waterings, Desireé; a feel number] [PLACEHOLDER: lines and words, Desireé; names last]
+ * CARRIES_WORD. [PLACEHOLDER: 3 waterings, Desmond; a feel number] [PLACEHOLDER: lines and words, Desmond; names last]
  */
 export const LENS_LINES = { afterWaterings: 3 };
 export const CARRIES_VOICE: Record<PersonalityId, string[]> = {
@@ -143,7 +143,7 @@ export const ALL_OF_ME_VOICE: Record<PersonalityId, string[]> = {
 
 /**
  * The Meadow builds' lines over VOICE (mode.ts): no Coins or Honey in any Meadow line (the first-friend brief), so the
- * intro is Desireé's Meadow row; a friend moves to the Meadow when they flower (R2), so `roots` is her Flower row.
+ * intro is Desmond's Meadow row; a friend moves to the Meadow when they flower (R2), so `roots` is her Flower row.
  * [PLACEHOLDER: lines; names last]
  */
 export const MEADOW_VOICE: Partial<Record<VoiceLineId, Record<PersonalityId, string[]>>> = {

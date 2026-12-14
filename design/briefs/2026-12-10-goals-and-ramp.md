@@ -21,7 +21,7 @@ KC got stuck (made a pumpkin expecting the Meadow; nothing said Let it stay need
 I leave when I decide to, knowing what I'm coming back for."
 
 ## Constraints and out of scope
-- **Goals before solutions** (KC's rule from #89). Desireé writes the targets first: the wait ladder per player type,
+- **Goals before solutions** (KC's rule from #89). Desmond writes the targets first: the wait ladder per player type,
   how often a new goal appears, which goals the gardener states and which are left to discover. Simon measures the
   ladder as built (and with D174's E): the gap between meaningful actions over the first two hours, per profile.
 - Then options, one of which is #88's story B; an objective list is one option, not a given.

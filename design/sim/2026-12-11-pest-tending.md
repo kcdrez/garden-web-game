@@ -1,6 +1,6 @@
 # Does T3 tending (with T1's helper) avoid chores and keep away even with here? (#110)
 
-**Date:** 2026-12-11 · **By:** Simon · **For:** Desireé, Paige, KC · **Follows:** [first-session report](2026-12-11-first-session.md)
+**Date:** 2026-12-11 · **By:** Simon · **For:** Desmond, Paige, KC · **Follows:** [first-session report](2026-12-11-first-session.md)
 **Source:** a model of "Tending that isn't a chore" in the [proposal](../proposals/2026-12-11-first-session-and-care.md)
 (T3 + T1's helper, on option B's timeline). It's not the built game.
 **Run:** `npm install`, then `npx tsx tools/progression/firstSession.ts` (~25 s; the T3 tables come last).
@@ -16,7 +16,7 @@
   friend raised while they're away (regular 6 of 6, casual 3 of 3). Marks end up meaning "you were away", not "you let
   it be". Two small rule changes fix that (see the options).
 
-## First session (10 min; Desireé's default: every stage, tend 15 s, 1 helper, 10 / 22 / 36%)
+## First session (10 min; Desmond's default: every stage, tend 15 s, 1 helper, 10 / 22 / 36%)
 | Case | Player | Pests (gap while here) | Most waiting | Slower than no pests | Grown 5 / 10 min | Marked at 10 min |
 |---|---|---|---|---|---|---|
 | Every stage | eager / typical | 14 (35 s, shortest 20 s) | 1 | +3 to 9% | 3 / 4 · 2 / 4 | 0 of 3 |
@@ -34,9 +34,9 @@
 ## Day 1 (16 h awake; first session, then check-ins: hourly for 5 min, 5 a day for 10 min, or 2 a day for 10 min)
 | Case (tends everything) | Player | Grown by night (no pests) | Pests landed / tended | Marked (raised after 10 min) | Waiting per return |
 |---|---|---|---|---|---|
-| Desireé's default | hourly | 12 (12) | 38 / 26 | 6 of 9 | 2 (max 3) |
-| Desireé's default | 5 a day | 9 (9) | 27 / 13 | **6 of 6** | 3 |
-| Desireé's default | 2 a day | 6 (6) | 21 / 13 | **3 of 3** | 3 |
+| Desmond's default | hourly | 12 (12) | 38 / 26 | 6 of 9 | 2 (max 3) |
+| Desmond's default | 5 a day | 9 (9) | 27 / 13 | **6 of 6** | 3 |
+| Desmond's default | 2 a day | 6 (6) | 21 / 13 | **3 of 3** | 3 |
 | One stage in two | hourly / 5 a day / 2 a day | 12 / 9 / 6 | 19 / 13 / 10 | 4 of 9 / 5 of 6 / 2 of 3 | 1–2 |
 | **Stage-bound + mark if seen, one in two** | hourly / 5 a day / 2 a day | 12 / 9 / 6 | 19 / 13 / 10 | **1 of 9 / 1 of 6 / 0 of 3** | 1 |
 | … same, but **lets them be** | hourly / 5 a day / 2 a day | 12 / 9 / 6 | 19 / 13 / 10 | 7 of 9 / 3 of 6 / 2 of 3 | 1 |
@@ -56,7 +56,7 @@
   is working on at the bloom counts as tended. "Seen" means the game was open at some point while the pest was there.
 - I couldn't model whether triage feels like a choice or a to-do list, or whether players want the weathered look.
 
-## Options for Desireé (proposals; Desireé and KC decide)
+## Options for Desmond (proposals; Desmond and KC decide)
 1. **One stage in two** (one pest every ~70 s in the first session, 10–20 a day). One in three (~2 min) is calmer
    still but leaves little care in the first 5 min.
 2. **Tend time 10–15 s early, then a tenth of the stage.** Not 30 s.

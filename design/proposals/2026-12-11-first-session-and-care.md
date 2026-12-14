@@ -1,4 +1,4 @@
-# The first session, step by step, and why you care about each friend (#109, #110; Desireé)
+# The first session, step by step, and why you care about each friend (#109, #110; Desmond)
 
 **Date:** 2026-12-11 · **Brief:** [first session and care](../briefs/2026-12-11-first-session-and-care.md) (Paige, D256) ·
 **KC's words:** [playtest log](../playtest-2026-12-10.md), "Opening framework and 'why do I care'" ·
@@ -249,7 +249,7 @@ the sprout); "join the Meadow" folded into the bloom; leaves return only as the 
 first session; tools not in the first session; care never gives speed.
 
 ## Discussion
-(KC's pushback and Desireé's replies go here.)
+(KC's pushback and Desmond's replies go here.)
 
 ### Pests that slow, not pause (KC, 2026-12-11, after picking B)
 KC: "not pauses but slows down. for each pest itll slow down more and more (slightly more than linear?). weeds, grubs,

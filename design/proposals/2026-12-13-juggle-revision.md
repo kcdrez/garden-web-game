@@ -1,4 +1,4 @@
-# Juggle slice, revision after KC's playtest (Desireé)
+# Juggle slice, revision after KC's playtest (Desmond)
 
 Brief: [walk-and-tend-juggle](../briefs/2026-12-13-walk-and-tend-juggle.md). Earlier: [scale-up proposal](2026-12-13-walk-and-tend-scale-up.md), D314. Throwaway, nothing locked.
 

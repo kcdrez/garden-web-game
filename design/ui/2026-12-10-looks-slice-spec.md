@@ -61,7 +61,7 @@ Shown as text (it's the screen-reader text too; the SVG stays `aria-hidden`):
 - **Seedling card and tray seed** (SeedlingCard, SeedInfo, the packet's accessible name): the look words are the
   sub line, before the parents (`Plum pumpkin, butter spots · Bramble × Moss`).
 - **Lineage line**, if built: under the look line, `--text-sm`, weight 600, `--color-text-muted` (6.15:1 on
-  `--color-surface`). Words are Desireé's.
+  `--color-surface`). Words are Desmond's.
 
 ## 3. Pattern colour: the 3:1 rule
 
@@ -89,7 +89,7 @@ patternInk(body, p):
 - The name uses the stored hue (unchanged by the rule), so "butter spots" are always butter-named.
 - **Starters' patterns** (the brief's, with one change): Biscuit's spots deep plum `{296, 55, 45}`; Moss's stripes
   pale butter `{54, 35, 98}` (5.02:1 on Moss). "Cream" isn't one of the 16 names; at hue 42 it would read
-  "marigold stripes", so I moved it to butter. Desireé may change both.
+  "marigold stripes", so I moved it to butter. Desmond may change both.
 
 ## 4. The six pattern masks
 

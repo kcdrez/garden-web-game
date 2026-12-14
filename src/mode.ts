@@ -104,7 +104,7 @@ export const HOME_PLACE: Place | null = MEADOW ? 'mothers' : null;
 
 /**
  * The systems this build shows. The Meadow start hides them, paused but not removed (KC, 2026-12-11; D178, D211): the
- * Awake/Resting switch (Desireé's option A: everyone is awake), gifts, 🍯 Honey and the Hive, research (📖 Notes and
+ * Awake/Resting switch (Desmond's option A: everyone is awake), gifts, 🍯 Honey and the Hive, research (📖 Notes and
  * the Almanac), the seed shop (its packets, kind tabs and sign: only seedlings show in the tray), 🪙 Coins with what
  * they build (the builder, the rocks and the fenced land), and 💧 Water with the Well. A seedling is planted free there.
  */

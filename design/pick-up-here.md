@@ -8,7 +8,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC chose a small discovery/breeding test next ([D326](open-questions.md), Option A of [the proposal](proposals/2026-12-13-discovery-first.md)).** A test, not a direction change: #132 and #140 stay open, D324 (lean: a different game) stands, CLAUDE.md unchanged. Brief: [discovery test](briefs/2026-12-13-discovery-test.md). Best-moment finding: [D325](open-questions.md); summary: [what we learned](proposals/2026-12-13-what-we-learned.md).
 
-**First next:** Desireé writes the trait and voice spec (continuous colour, a few shapes, one mutation, mixed lines, parent reactions, three-stage reveal). Then Devin adds one prototype row to the bloom dev build (`src/ui/dev/DevPanel.tsx`, `src/ui/prototypes/`, own save key; no new mode), typecheck only. Then KC plays and answers the brief's five questions.
+**First next:** Desmond writes the trait and voice spec (continuous colour, a few shapes, one mutation, mixed lines, parent reactions, three-stage reveal). Then Devin adds one prototype row to the bloom dev build (`src/ui/dev/DevPanel.tsx`, `src/ui/prototypes/`, own save key; no new mode), typecheck only. Then KC plays and answers the brief's five questions.
 
 **Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Quinn hasn't tested; stale tests wait until before the alpha.
 

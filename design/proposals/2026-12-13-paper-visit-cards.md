@@ -1,6 +1,6 @@
 # The paper check: ten visit cards (2026-12-13)
 
-By Desireé. Proposes only; KC decides. Brief: [the comparison build](../briefs/2026-12-13-comparison-build.md) (its "paper check"). Tests [R1](2026-12-13-replay-engine.md) ([D306](../open-questions.md); KC: "I'm reluctant it'll be fun") with Tap, Catch, Pick and Ask the bee.
+By Desmond. Proposes only; KC decides. Brief: [the comparison build](../briefs/2026-12-13-comparison-build.md) (its "paper check"). Tests [R1](2026-12-13-replay-engine.md) ([D306](../open-questions.md); KC: "I'm reluctant it'll be fun") with Tap, Catch, Pick and Ask the bee.
 Every word, name and number below is `[PLACEHOLDER]`, including the dialogue, the friends' names, "4 visits to a bloom", the wishes and which elder has which temper (Old Rowan Spicy, Old Linden Generous, Old Yew Eager).
 
 ## How to read the cards

@@ -1,4 +1,4 @@
-# Early activities: the old crops' flow, without the crops (Desireé)
+# Early activities: the old crops' flow, without the crops (Desmond)
 
 **Date:** 2026-12-11 · **Asked by:** KC via the main session, after #108 ([opening moments](2026-12-11-opening-moments.md),
 Decision) · **Brief:** none; KC's note stands in · **KC's words:** "i feel like less, like 2-3 at minute 5, but we need
@@ -100,7 +100,7 @@ when the ladybug's read matters. 💰 nothing new: wild-seed packs would overlap
    - b. Stay until you use them (the edge fills, puffs stop until a spot frees)
 
 ## Discussion
-(KC's pushback and Desireé's replies go here.)
+(KC's pushback and Desmond's replies go here.)
 
 ## Decision
 Pending.

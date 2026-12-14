@@ -258,7 +258,7 @@ describe('the spots moment (T2, D207; the stowaway, D216)', () => {
   it('lands at a known minute on a straight play-through at R2\'s numbers (reported to Paige)', () => {
     const { minutes } = playToFourth();
     expect(minutes).toBeGreaterThan(0.5); // D250's faster opening: under a minute
-    expect(minutes).toBeLessThan(10); // PM call 1's flag: well under Desireé's 15–20
+    expect(minutes).toBeLessThan(10); // PM call 1's flag: well under Desmond's 15–20
   });
 
   it('can\'t be missed: while nothing in the family has a pattern, a later seed carries the spots', () => {

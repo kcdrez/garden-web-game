@@ -36,7 +36,7 @@ const fixedRng = () => 0.5;
 // A10: patience applies from the gardener's gift on (the tutorial's rails are exempt). STRICT=1 applies it from 0:00.
 const STRICT = !!process.env.STRICT;
 
-// ---------------------------------------------------------------- profiles (Desireé §1.2: x is the patience while present)
+// ---------------------------------------------------------------- profiles (Desmond §1.2: x is the patience while present)
 interface Profile { id: string; x: number; perDay: number[]; name: string }
 const PROFILES: Profile[] = [
   { id: 'casual', x: 1, perDay: [0, 13], name: 'casual, x 1 m, 2/day (07, 20)' },

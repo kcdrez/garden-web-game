@@ -3,7 +3,7 @@
 Moved from `backlog.md` on 2026-12-12. Superseded "Now" notes and orders (newest first), then the Done list.
 
 ## Superseded Now notes
-**Checked 2026-12-11 (PM, at c52b851; history, superseded above).** Nothing built since 80de51d. Designed since 7b319ff: Desireé's
+**Checked 2026-12-11 (PM, at c52b851; history, superseded above).** Nothing built since 80de51d. Designed since 7b319ff: Desmond's
 pests that slow (d46327c), Simon's first-session run (c52b851). **Correction:** items 1 and 2 of the order below are
 done; item 3's scoping is done (D263, [slice brief](../briefs/2026-12-11-first-session-slice.md)).
 
@@ -25,10 +25,10 @@ touch the raise and the cradle card, so no second developer). Overall medium; ba
 
 **Checked 2026-12-11 (PM, at 7b319ff; history, superseded above).** Nothing built since 80de51d. Designed: the first session and
 care (7b319ff). KC picked **B with C next** (D257–D262; #109, #110 closed). **Correction:** item 2 of the order below
-is done (Desireé's proposal); item 3 now waits on B's slice being played, not on #110.
+is done (Desmond's proposal); item 3 now waits on B's slice being played, not on #110.
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
-1. **Desireé: revise B's pests for D259** ([proposal](../proposals/2026-12-11-first-session-and-care.md)): kinds (weeds,
+1. **Desmond: revise B's pests for D259** ([proposal](../proposals/2026-12-11-first-session-and-care.md)): kinds (weeds,
    grubs, aphids, one or two non-bug), the slowdown curve (slightly more than linear, with a floor), a cap per raise,
    when they arrive; the ladybug keepsake stays. Small.
 2. **Simon: run B with the pest numbers** (`tools/progression/firstSession.ts`, a slowdown variant already started):
@@ -49,9 +49,9 @@ picks withdrawn into the new brief, D256). **Correction:** items 0, 2a, 2b, 2c a
 by item 2 here; item 3 ("after KC feels A") now waits on #110 (D256 item 6).
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
-1. ~~**Devin: #209**~~ → fixed (80de51d). KC's steps 0–5 are a rough framework for Desireé (#109), not a build;
+1. ~~**Devin: #209**~~ → fixed (80de51d). KC's steps 0–5 are a rough framework for Desmond (#109), not a build;
    option A's numbers stay until #109 is picked. **First next is item 2 (design); no build queued until it lands.**
-2. **Desireé: the first session and care** ([brief](../briefs/2026-12-11-first-session-and-care.md); #109 + #110, one
+2. **Desmond: the first session and care** ([brief](../briefs/2026-12-11-first-session-and-care.md); #109 + #110, one
    design): goals F1–F6 to KC with 2–4 options, each a whole timeline from step 0 to ~5 min (step, timing, lesson;
    KC's steps 0–5 weighed) with the
    growth-stage moments and care landing in it. Folds in shape the sprout, visitors, wildflowers (re-scored), Introduce
@@ -103,7 +103,7 @@ below replaces the previous one; its items 1 and the "next small build" are buil
 2d. **Now, Devin: option A's opening numbers + the tap changes** ([D252–D254](../open-questions.md),
    [proposal](../proposals/2026-12-11-opening-moments.md)): the open tap only where a pod reveals or holds a choice; the
    bloom on its own, then the gardener's "Who should they visit?" (D253). Then KC plays it.
-2e. **Now, Desireé: transient early activities** (D252, D255): ideas with the early crops' shape (they came and went,
+2e. **Now, Desmond: transient early activities** (D252, D255): ideas with the early crops' shape (they came and went,
    never piled up), plus Introduce, for after KC feels A.
 3. **KC plays one real day at 1× on each core** (after KC feels A, 2d), the same day, two tabs (phone preview: two artifacts only if he plays
    on the phone). Paige merges his notes and brings D239 back for a final pick.
@@ -124,7 +124,7 @@ the pod and D1 (D221, D222); Paige's pod calls D223 (#105 settled). **Correction
 picked; Simon's timing pass (item 3) is running.
 
 **Correction (PM, 2026-12-11, at c0c8ec2):** the two-copy model and the pod (parts 1–2) are built (7867e07); Simon's
-first timing run (e145e2c), Desireé's one-place sketch (a4762ef), batch C goals draft (866f801) and the timing/flow
+first timing run (e145e2c), Desmond's one-place sketch (a4762ef), batch C goals draft (866f801) and the timing/flow
 proposal (c0c8ec2) are in. D225–D228 decided. Items 1–3 below are done; the order is now:
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
@@ -133,40 +133,40 @@ proposal (c0c8ec2) are in. D225–D228 decided. Items 1–3 below are done; the 
    usable (D229)** and **#206** (the pick plants the stowaway too). In build. Small to medium; stop and tell Paige if
    it grows.
    - **Next small build after it:** the "looks like" mark (D231) + the elder names Old Rowan, Old Linden, Old Yew (D237).
-   - **Then:** the earned gift (D238, after Desireé's short revision and Simon's check; D230's timer dropped) + a trimmed
+   - **Then:** the earned gift (D238, after Desmond's short revision and Simon's check; D230's timer dropped) + a trimmed
      Meadow dev panel (P6).
    - **In parallel: Simon's run 0** (D226, with D229) models D225 in `tools/`, then run 1 (A-flat vs A-early, plus
      pollination time by generation as a variant, P8).
 2. **KC confirms batch C's goals** (rhythm D233, personality D234 and the send-off D235 are decided) ([draft](../proposals/2026-12-11-batch-c-goals.md), 866f801): his rhythm answer (Q1) sets A-rhythm and the pairing
    ladder's top (D226, D227).
-3. **New plant kinds as breeding stock** (D217 amendment): Desireé scopes unlock routes after the timing pass; KC picks.
-4. **Desireé, after KC's goals:** batch C options (#97 with K21), #101, #102 (near-twins and P5's redundant combos: run 0's numbers feed it), #103.
+3. **New plant kinds as breeding stock** (D217 amendment): Desmond scopes unlock routes after the timing pass; KC picks.
+4. **Desmond, after KC's goals:** batch C options (#97 with K21), #101, #102 (near-twins and P5's redundant combos: run 0's numbers feed it), #103.
 - **Later, with the UI/UX pass (D215):** the drawn 2×2 grid, carrier marks on bodies, the pod (or ear) art, pollinate
   mode (option 2).
 - Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9;
   K10 (into one place).
 
-**Checked 2026-12-11 (PM, at 04c543d; history, superseded above).** Since 7565ebd: #204 + B2-1's words (e6420ef), Desireé's
+**Checked 2026-12-11 (PM, at 04c543d; history, superseded above).** Since 7565ebd: #204 + B2-1's words (e6420ef), Desmond's
 [two-copy patterns](../proposals/2026-12-11-two-copy-patterns.md) (fd65f77, KC picks pending) and the stowaway (04c543d)
 are in; Devin is building bees. KC amended D217 (new plant kinds as breeding stock, high priority).
-**Correction:** Order items 1–2 below are built; item 3 is in build; Desireé's B1-3 scope is done.
+**Correction:** Order items 1–2 below are built; item 3 is in build; Desmond's B1-3 scope is done.
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below). Small builds, 1–2 items each:**
 1. **Devin: B4-1, bees** (D220), in build.
 2. **KC picks two-copy patterns** (C the pod vs B true odds; D1 vs D2), then **Devin builds it** in two parts: the
    two-copy model, then what shows (carrier mark, picker outcome; the grid art waits for D215).
-3. **Desireé + Simon: timing and flow pass**, starting when bees are built.
-4. **One place** (D219): Desireé + Arthur sketch, brief, build.
+3. **Desmond + Simon: timing and flow pass**, starting when bees are built.
+4. **One place** (D219): Desmond + Arthur sketch, brief, build.
 5. **New plant kinds as breeding stock** ([D217 amendment](../open-questions.md); #94, #93, D199, D201; B2-3 as a
-   possible route): Desireé scopes the unlock routes and the second-kind rules after the timing pass; **KC picks the
+   possible route): Desmond scopes the unlock routes and the second-kind rules after the timing pass; **KC picks the
    routes** (they shape progression). High on the list, after the timing pass (numbers first, then a second kind).
-6. **Desireé, later round:** batch C (#97 with K21), #101, #102 (pressing: stowaways and pods add friends), #103.
+6. **Desmond, later round:** batch C (#97 with K21), #101, #102 (pressing: stowaways and pods add friends), #103.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
 - **Old systems (D217):** set aside as they were; crops return only as breeding stock (item 5), not the harvest loop.
 - Punted (PM, KC can override): #99 spelling; corn readability; Arthur's polish 4–5; #202 with #196; N1 Chat; K9;
   K10 (into one place).
 
-**Checked 2026-12-11 (PM, at 7565ebd; history, superseded above).** Since 0a604ee: Desireé's batch B revision (a2fb07c), the
+**Checked 2026-12-11 (PM, at 7565ebd; history, superseded above).** Since 0a604ee: Desmond's batch B revision (a2fb07c), the
 round-2 notes (6a8409d) and Devin's #204 check (7565ebd) are in. KC answered batch B and the direction check
 ([verbatim](../playtest-2026-12-10.md), "Answers to batch B (revised)"): **breeding is the game, harvests set aside as
 they were (D217)**; T2-a (D216); B1-3 explored, no B1-2 stepping stone (D218); one place (D219); PM calls D220.
@@ -179,15 +179,15 @@ they were (D217)**; T2-a (D216); B1-3 explored, no B1-2 stepping stone (D218); o
    (sport / nursery). One item.
 3. **Devin: B4-1, bees** (D220): spots become bees, each its own ladder; a wrapped seed waits without holding a bee.
    Same files as 2, so after it. One item.
-   - **In parallel, design (no code):** **Desireé scopes B1-3** (D218) with #105 (two seeds per pairing); **Desireé +
+   - **In parallel, design (no code):** **Desmond scopes B1-3** (D218) with #105 (two seeds per pairing); **Desmond +
      Arthur sketch one place** (D219). Their outputs pick the next builds.
-4. **Desireé + Simon: timing and flow pass** (K22), **starts when 2–3 are built** (the stowaway and bees change the
+4. **Desmond + Simon: timing and flow pass** (K22), **starts when 2–3 are built** (the stowaway and bees change the
    pace); metrics: the first spotted friend can pair, the next pattern opens, a first day's returns. KC plays the
    `meadow` build in real time meanwhile.
-5. **KC picks B1-3's form** (after Desireé's scope), then Devin builds it (likely medium: split into the model, then
+5. **KC picks B1-3's form** (after Desmond's scope), then Devin builds it (likely medium: split into the model, then
    what shows).
 6. **One place** (D219): brief after the sketch, then build.
-7. **Desireé, later round:** batch C (#97 with K21), #101, #102 (now pressing: D216 and #105 add friends), #103.
+7. **Desmond, later round:** batch C (#97 with K21), #101, #102 (now pressing: D216 and #105 add friends), #103.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked. Pollinate mode
   (Arthur's option 2, D220) is built with that pass.
 - **Old systems (D217):** crops, coins, water, the Well, shop, honey and research are set aside as they were; their
@@ -197,26 +197,26 @@ they were (D217)**; T2-a (D216); B1-3 explored, no B1-2 stepping stone (D218); o
 
 **Checked 2026-12-11 (PM, at 0a604ee; history, superseded above).** Since 5bbfac8, built: **D211 + #201 + More info + Sprout
 label (0429a45)** and **pollination batch A, D212–D214 (95f36ce)**. Designed: Arthur's
-[pollinate-mode note](../ui/2026-12-11-pollinate-mode.md) (88c4a32, decision pending) and Desireé's
+[pollinate-mode note](../ui/2026-12-11-pollinate-mode.md) (88c4a32, decision pending) and Desmond's
 [batch B](../proposals/2026-12-11-patterns-and-bees-batch-b.md) (0a604ee, pending). KC played again
 ([verbatim](../playtest-2026-12-10.md), "round 2"; triage K21–K34 in the
 [quick check](../playtests/2026-12-11-first-friend-quick-check.md)). **Correction:** Order items 1–5 below are done;
-batch B goes back to Desireé for a revision before KC picks.
+batch B goes back to Desmond for a revision before KC picks.
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
 1. **Devin, one-item build: #204** (the "New" tag stays after taking a seedling); while in there, check the stripe
    colour against the rule (K32: the parents' spot colours mixed).
-2. **Desireé: revise batch B with KC's round-2 notes** (K27, K29–K31): control without player math (dominant /
+2. **Desmond: revise batch B with KC's round-2 notes** (K27, K29–K31): control without player math (dominant /
    recessive as an option, scored against "no math"; B1-2 kept), honest expectations when a new pattern appears
    (K31), and T2's surprise in a form that never overrides a planned solid colour (K27). Fold in Arthur's pollinate
    mode where it meets B1-2 (which plant carries the seed).
 3. **KC, one round of refined questions** (Paige sends it, max three forks): the revised B1 and B2 (and T2's form);
    and the direction check: **is the breeding game now the game, and do harvests come back?** (#95, #104, K34).
    Paige calls B3 (count), B4 (bees, #100) and the pollinate-mode pick after KC's B1, since they hang on it.
-4. **Desireé + Simon: timing and flow pass** (K22), after KC's batch B picks: real-timer pacing for the first hour
+4. **Desmond + Simon: timing and flow pass** (K22), after KC's batch B picks: real-timer pacing for the first hour
    and the first day; Simon's metric is the first combo and the next pattern, not the spots minute. Meanwhile,
    **KC plays the `meadow` build (no dev skips) for a real day** if he can: the best timing data we can get.
-5. **Desireé, round after (goals first):** batch C direction (#97, now with K21: what personalities mean), elders
+5. **Desmond, round after (goals first):** batch C direction (#97, now with K21: what personalities mean), elders
    leaving and the other primaries (#101, KC fork), near-identical plants (#102, KC fork), the lineage line and a
    family tree (#103, PM call; a tree view waits for D215). Sent to KC together, after item 3's answers.
 6. **Phone preview** only when KC tests on his phone.
@@ -251,10 +251,10 @@ count is held at 4 (D210 held).
 4. **Arthur: pollinate-mode UX** (K13), cursory, no mocks: KC's "pick on the Meadow" against alternatives, with
    visible bees (K18, #100). Uses D212; UI waits for the UI/UX pass (D215). The busy and ready looks: Devin's plain
    placeholders until that pass.
-5. **Desireé, batch B (fork for KC): patterns.** How patterns pass on (hybrids lose spots, K11; "can't get more
+5. **Desmond, batch B (fork for KC): patterns.** How patterns pass on (hybrids lose spots, K11; "can't get more
    spots", K15), how more patterns arrive (K8), and T2's count with it; **a bee count instead of nursery spots** (K18,
    [#100](../open-questions.md)). Folds in [#94](../open-questions.md).
-6. **Desireé, batch C (goals first, fork for KC): direction** ([#97](../open-questions.md)): idle-like or active
+6. **Desmond, batch C (goals first, fork for KC): direction** ([#97](../open-questions.md)): idle-like or active
    (K16), rewarding personality-lovers and min-maxers (K17), the future of coins and water (K6), the Leaves step (K5),
    and the voice and gardener dialogue design (K1, K3, K4). Goals, targets and non-goals to KC first; options only
    after he confirms them.
@@ -265,7 +265,7 @@ count is held at 4 (D210 held).
   corn), Arthur's polish 4–5, #202 with the #196 sweep, N1 Chat (cut first); K9 the Meadow's size (Stretch, the UI redo); K10 "plant it now?" (Next session).
 
 **Checked 2026-12-11 (PM, at 363e558; history, superseded above).** Since de6788d: KC's round-3 answers (b110287), D199–D203
-(811c7e3) and Desireé's round 4 (363e558) are in; nothing new is built. KC answered round 4
+(811c7e3) and Desmond's round 4 (363e558) are in; nothing new is built. KC answered round 4
 ([his words](../playtest-2026-12-10.md), "round 4"; [D204–D209](../open-questions.md)): F2, G1 (G3 tabled), T2, K4 with
 corn. **Correction:** Order items 1–3 below (round 4, KC picks, the brief) are done.
 
@@ -280,12 +280,12 @@ corn. **Correction:** Order items 1–3 below (round 4, KC picks, the brief) are
 5. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
 
 **Checked 2026-12-11 (PM, at de6788d; history, superseded above).** Since 3dfd93f: KC's round-2 answers (fd4b98c), D194–D198
-(a1c466c) and Desireé's round 3 (de6788d) are in; nothing new is built. KC answered round 3
+(a1c466c) and Desmond's round 3 (de6788d) are in; nothing new is built. KC answered round 3
 ([his words](../playtest-2026-12-10.md), "round 3"; [D199–D203](../open-questions.md)). **Correction:** Order items 1–2
 below (round 3, KC picks) are done; KC's answers need a round 4 before the brief.
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
-1. **Desireé: first-friend slice, round 4** (in progress; [proposal](../proposals/2026-12-11-first-friend-slice.md)):
+1. **Desmond: first-friend slice, round 4** (in progress; [proposal](../proposals/2026-12-11-first-friend-slice.md)):
    K4 vs K1 ([D199](../open-questions.md): K4 leaning, K1 only if the disconnect is acceptable); the first friend is a
    primary, not a blend (D200); all three primaries early without killing the first choice (D203); the spots moment
    at a set time with a foreshadowing line toward neighbours / crop unlocks (D202, PU2/PU3).
@@ -296,12 +296,12 @@ below (round 3, KC picks) are done; KC's answers need a round 4 before the brief
   now (D199, #93).
 
 **Checked 2026-12-11 (PM, at 3dfd93f; history, superseded above).** Since 696d683: KC's fork answers (4fa7f96), D189–D193
-(cf857de), and Desireé's round 2 (3dfd93f) are in; nothing new is built. KC answered round 2
+(cf857de), and Desmond's round 2 (3dfd93f) are in; nothing new is built. KC answered round 2
 ([his words](../playtest-2026-12-10.md), "round 2"; [D194–D198](../open-questions.md)). **Correction:** Order items 1–2
 below (round 2, KC confirms) are done; KC's start rethink (D198) adds a round 3 before the brief.
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
-1. **Desireé: first-friend slice, round 3** ([proposal](../proposals/2026-12-11-first-friend-slice.md)): the start per
+1. **Desmond: first-friend slice, round 3** ([proposal](../proposals/2026-12-11-first-friend-slice.md)): the start per
    [D198](../open-questions.md) (three primary colours, no patterns; patterns a later unlock; primaries early and never
    locked; can a three-kinds start, red beet / yellow squash / blue ?, work with O3 when two kinds make a hybrid and
    hybrids can't pollinate, #94); whether Pip's late bloom and the spicy elder still apply. Settled: S2 + S3's
@@ -312,13 +312,13 @@ below (round 2, KC confirms) are done; KC's start rethink (D198) adds a round 3 
 - **Breeding is the first piece of a larger game** (KC leaning, [D197](../open-questions.md)); what the larger game is
   stays open in [#95](../open-questions.md).
 
-**Checked 2026-12-11 (PM, at 696d683; history, superseded above).** Since 30f59b5: the hide build (3bda3c0), Desireé's first-friend
+**Checked 2026-12-11 (PM, at 696d683; history, superseded above).** Since 30f59b5: the hide build (3bda3c0), Desmond's first-friend
 slice proposal (86465b5) and KC's hybrid note (696d683, #94) are in. KC answered the proposal's forks
 ([his words](../playtest-2026-12-10.md); [D189–D193](../open-questions.md), new open question [#95](../open-questions.md)).
-**Correction:** Order item 1 below (the hide build) is built; item 3's "Desireé designs it" is now round 2.
+**Correction:** Order item 1 below (the hide build) is built; item 3's "Desmond designs it" is now round 2.
 
 **Order (PM calls, KC can override; 2026-12-11, replaces the order below):**
-1. **Desireé: first-friend slice, round 2** (in progress; [proposal](../proposals/2026-12-11-first-friend-slice.md)):
+1. **Desmond: first-friend slice, round 2** (in progress; [proposal](../proposals/2026-12-11-first-friend-slice.md)):
    O3 with the hybrid fix (first pairing offers only the three pumpkin pairs) and a "feel special" moment, O1 as
    fallback ([D189](../open-questions.md)); R2 raise, numbers a placeholder (D190); P2 (D191); "one at a time" (D192);
    a smaller slice that closes no door (D193).
@@ -326,14 +326,14 @@ slice proposal (86465b5) and KC's hybrid note (696d683, #94) are in. KC answered
 3. **Paige writes the slice brief** (`design/briefs/`), then **Devin builds**, Arthur spot-checks, KC plays.
 4. **Arthur: a quick spot-check of the hide build** (3bda3c0), not blocking.
 - **Hybrids as parents and pattern carriers** ([#94](../open-questions.md)) stay noted: not in this slice beyond the
-  first-pairing fix; for Desireé when KC asks.
+  first-pairing fix; for Desmond when KC asks.
 - **Is breeding the game or the first piece of a larger one** ([#95](../open-questions.md)): open; actions with friends
   outside breeding are wanted, full design delayed (D193).
 
 **Checked 2026-12-11 (PM, branch claude/intelligent-albattani-362ut8, at 30f59b5): pick up here.** KC played the
 Meadow + Looks slice on the meadow-dev build and answered the [feel-test sheet](../briefs/2026-12-11-feel-test-and-waiting-picks.md)
-([his words](../playtest-2026-12-10.md); D184–D188). Since 467859c: the sheet (41c1527), Desireé's Awake / Resting options
-(03f36a8) and Arthur's pale-pattern options (30f59b5) are in; KC picked Desireé's A (hide the switch, D185) and parked
+([his words](../playtest-2026-12-10.md); D184–D188). Since 467859c: the sheet (41c1527), Desmond's Awake / Resting options
+(03f36a8) and Arthur's pale-pattern options (30f59b5) are in; KC picked Desmond's A (hide the switch, D185) and parked
 Arthur's (D184: art waits for sprites). **Correction:** "Nothing is queued for Devin until the notes and the two
 proposals land" (below, at 467859c) is over; the order below replaces it. KC's play-through is done and leaves
 Waiting on KC.
@@ -342,7 +342,7 @@ Waiting on KC.
 the Looks slice on his phone with the new **meadow-dev build** (467859c: `npm run meadow:dev`, port 4176, the Meadow
 start with the dev panel; the "Garden (preview)" artifact is republished from it). What's waiting on KC, with
 recommendations, and what the feel test should watch: [feel test and waiting picks](../briefs/2026-12-11-feel-test-and-waiting-picks.md).
-**In flight:** Arthur's pale pattern colours ([options](../ui/2026-12-11-pale-pattern-options.md)) and Desireé's Awake /
+**In flight:** Arthur's pale pattern colours ([options](../ui/2026-12-11-pale-pattern-options.md)) and Desmond's Awake /
 Resting without water ([proposal](../proposals/2026-12-11-awake-resting-meadow.md)). The three unmerged remote branches
 (focused-wright, gracious-cray, inspiring-keller) are already fully on main; nothing to bring in. **Correction:** Order
 items 1–3 below at 7ee5ae2 are built (cc3ed83, eb02506, 24634a6, 6bfc30a) except KC's play and the PM's triage,
@@ -352,31 +352,31 @@ which is this feel test. Nothing is queued for Devin until the notes and the two
 (eb02506), with Arthur's spot-check (24634a6) and its polish fixes (6bfc30a). It runs on `npm run meadow`, port
 4175, from a fresh save. Next: KC plays the slice, the PM triages the notes, and Arthur brings options for pale
 pattern colours that turn olive on light bodies (the 3:1 ink rule). Awake vs Resting stops being a real choice with
-no water (for the PM and Desireé). The huff, the currency and the first pollination still wait on KC.
+no water (for the PM and Desmond). The huff, the currency and the first pollination still wait on KC.
 
-**Checked 2026-12-10 (PM, main a4b61fa):** the Meadow start proof of concept (70f3293) and Desireé's cute-first
+**Checked 2026-12-10 (PM, main a4b61fa):** the Meadow start proof of concept (70f3293) and Desmond's cute-first
 proposal (fa55c3c) are in and moved to **Done**. KC's new vision is open question [#92](../open-questions.md), a
 plant-friend game ([brief](../briefs/2026-12-10-plant-friends.md)). **#92 pauses #91's build and story B
-([D178](../open-questions.md); PM call, KC can override).** Correction (PM, 2026-12-10): the order at 5e42de7 ("Desireé's
+([D178](../open-questions.md); PM call, KC can override).** Correction (PM, 2026-12-10): the order at 5e42de7 ("Desmond's
 core-loop proposal, then KC decides #91, then B-1") is paused, not next.
 
-**Checked 2026-12-10 (PM, main 7675616):** Desireé's #92 proposal (ce23654) is in; KC picked first-week shape A
+**Checked 2026-12-10 (PM, main 7675616):** Desmond's #92 proposal (ce23654) is in; KC picked first-week shape A
 ([D179](../open-questions.md)) and endgame E1 with a visible lineage ([D180](../open-questions.md)). KC's POC notes are
-triaged in [D181](../open-questions.md). Correction: the order below at a4b61fa ("Desireé: #92 goals and activities",
+triaged in [D181](../open-questions.md). Correction: the order below at a4b61fa ("Desmond: #92 goals and activities",
 "KC decides #92") is done for round 1; round 2 replaces it.
 
 **Checked 2026-12-10 (PM, main 7ee5ae2):** the shorter POC waits (85d10b7, 259ca95), the red/yellow/blue start
-(bd42eed), Desireé's round 2 (c2f752d) and Arthur's art read (1179c51) are in and moved to **Done**. KC set the Looks
+(bd42eed), Desmond's round 2 (c2f752d) and Arthur's art read (1179c51) are in and moved to **Done**. KC set the Looks
 direction ([D182](../open-questions.md)); pace and nursery spots are [D183](../open-questions.md). Correction: the order at
 7675616 ("shorter waits, round 2, KC decides round 2, then the PM cuts shape A's opening") is done through round 2;
 the first slice is now the Looks slice, and shape A's opening moves to the first-friend slice (Next session).
 
 **Order (PM calls, KC can override; 2026-12-11; history at 30f59b5, item 1 built 3bda3c0, item 3 now round 2 above):**
-1. **Devin: the hide build** (built, 3bda3c0): hide the Awake / Resting switch (Desireé's option A), gifts, honey and
+1. **Devin: the hide build** (built, 3bda3c0): hide the Awake / Resting switch (Desmond's option A), gifts, honey and
    research in the Meadow builds. Hidden, not deleted (paused with the economy, D178). [D185](../open-questions.md)
 2. **Arthur: a quick spot-check** of the hide build (nothing orphaned or broken where the controls were). No art pass:
    colours and patterns are placeholders ([D184](../open-questions.md)).
-3. **The first-friend slice:** Desireé designs it (shape A's opening, D179), with the first pollination R2.5 and the
+3. **The first-friend slice:** Desmond designs it (shape A's opening, D179), with the first pollination R2.5 and the
    huff H1 ([D186](../open-questions.md)); no currency (C3). Then Devin builds, Arthur spot-checks, KC plays.
 
 **Order at 7ee5ae2 (history; built, see Done):**
@@ -390,35 +390,35 @@ the first slice is now the Looks slice, and shape A's opening moves to the first
 
 
 ## Done
-- ~~Desireé: pests that slow, not pause~~ (d46327c) · ~~Simon: first-session run~~ (c52b851) · ~~Paige: B's slice scoped~~ (D263; uncommitted at writing)
-- ~~First session and care proposal~~ (7b319ff; Desireé; KC picked B with C next, D257–D262)
+- ~~Desmond: pests that slow, not pause~~ (d46327c) · ~~Simon: first-session run~~ (c52b851) · ~~Paige: B's slice scoped~~ (D263; uncommitted at writing)
+- ~~First session and care proposal~~ (7b319ff; Desmond; KC picked B with C next, D257–D262)
 Struck from the lists above on 2026-12-10, each checked against git. Newest first.
 - ~~Option A opening: numbers + bloom on its own, "Who should they visit?"~~ (9e8d53a, 3c90115; D253, D254) · ~~early activities proposal~~ (a7edc69; withdrawn into the [first-session brief](../briefs/2026-12-11-first-session-and-care.md), D256) · ~~opening moments proposal~~ (2348c76; D252–D255) · ~~#208, D251~~ (c8258e7, 55cfb9b) · ~~#207~~ (8337677) · ~~two cores + meadow-bloom modes~~ (fa9ecb9, d42c212; D247–D250) · ~~fast opening + leaves cut~~ (3d0e2dc; D245, D246)
 - ~~Trimmed Meadow dev panel (P6)~~ (bf33757) · ~~KC's gift trigger and goals~~ (D243, D244)
 - ~~One place: rules + UI~~ (245e675, e7ce968; D225, D227–D229, D232, #206) · ~~"looks like" mark + elder names~~ (cea4e83; D231, D237) · ~~earned gift revision + Simon's E1/E2~~ (4912d92, 91da950) · ~~rethink from play~~ (8f43cfd; D239–D242)
 - ~~Two-copy patterns and the pod, parts 1–2~~ (7867e07; D221–D224) · ~~Simon's timing run~~ (e145e2c) · ~~one-place sketch~~ (a4762ef; D225) · ~~timing/flow proposal~~ (c0c8ec2; D226–D228)
 - ~~Bees replace nursery spots, B4-1~~ (9061f91) · ~~KC's two-copy picks~~ (D221, D222; Paige D223)
-- ~~#204 + B2-1's words~~ (e6420ef) · ~~two-copy patterns proposal (Desireé)~~ (fd65f77; KC picks in Now) · ~~the stowaway, D216~~ (04c543d)
-- ~~Batch B revised (Desireé)~~ (a2fb07c); KC's picks D216–D220 · ~~#204 cause found~~ (7565ebd)
-- ~~Pollination batch A: one at a time, call the bee back, wrapped seeds (D212–D214; fixes #203)~~ (95f36ce) · ~~Meadow builds hide shop, coins and water (D211); #201; elder More info; Sprout label~~ (0429a45) · ~~Arthur's pollinate-mode note~~ (88c4a32; pick pending) · ~~Desireé's batch B~~ (0a604ee; revision in Now)
-- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11) · ~~Desireé's pollination batch A~~ (2026-12-11; D212–D214)
-- ~~First-friend slice rounds 2–4 (Desireé)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)
-- ~~First-friend slice proposal, round 1 (Desireé)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
+- ~~#204 + B2-1's words~~ (e6420ef) · ~~two-copy patterns proposal (Desmond)~~ (fd65f77; KC picks in Now) · ~~the stowaway, D216~~ (04c543d)
+- ~~Batch B revised (Desmond)~~ (a2fb07c); KC's picks D216–D220 · ~~#204 cause found~~ (7565ebd)
+- ~~Pollination batch A: one at a time, call the bee back, wrapped seeds (D212–D214; fixes #203)~~ (95f36ce) · ~~Meadow builds hide shop, coins and water (D211); #201; elder More info; Sprout label~~ (0429a45) · ~~Arthur's pollinate-mode note~~ (88c4a32; pick pending) · ~~Desmond's batch B~~ (0a604ee; revision in Now)
+- ~~The first-friend slice build (Devin)~~ (5bbfac8; D189–D209; items 8 and 10 not built) · ~~Arthur's spot-check of the corn and the hide build~~ (2026-12-11) · ~~Simon: the spots minute~~ (2026-12-11) · ~~Paige's quick check, merged with KC's play notes~~ (2026-12-11) · ~~Desmond's pollination batch A~~ (2026-12-11; D212–D214)
+- ~~First-friend slice rounds 2–4 (Desmond)~~ (3dfd93f, de6788d, 363e558); KC's picks D194–D209 · ~~slice brief (Paige)~~ (2026-12-11)
+- ~~First-friend slice proposal, round 1 (Desmond)~~ (86465b5); KC's forks D189–D193, round 2 in Now · ~~KC's hybrid note~~ (696d683; #94)
 - ~~Hide the Awake switch, gifts, honey and research in the Meadow builds~~ (3bda3c0; D185)
 - ~~KC plays the Meadow + Looks slice; notes recorded~~ (2026-12-11); decided D184–D188
-- ~~Awake / Resting without water, options (Desireé)~~ (03f36a8; KC picked A, D185) · ~~pale pattern options (Arthur)~~ (30f59b5; parked, D184)
+- ~~Awake / Resting without water, options (Desmond)~~ (03f36a8; KC picked A, D185) · ~~pale pattern options (Arthur)~~ (30f59b5; parked, D184)
 - ~~Feel-test sheet, waiting picks and branch triage~~ (41c1527)
 - ~~meadow-dev build: the Meadow start with the dev panel, port 4176~~ (467859c)
 - ~~The Looks slice: art spec (cc3ed83), build (eb02506), Arthur's spot-check (24634a6), polish (6bfc30a)~~ (D182, D183)
 - ~~KC's red/yellow/blue POC notes recorded~~ (7ee5ae2); decided D182, triaged D183
 - ~~Meadow POC starts with red, yellow and blue pumpkins plus Pip~~ (bd42eed)
-- ~~#92 round 2 (Desireé)~~ (c2f752d) · ~~looks dials art read (Arthur)~~ (1179c51); KC's direction D182
+- ~~#92 round 2 (Desmond)~~ (c2f752d) · ~~looks dials art read (Arthur)~~ (1179c51); KC's direction D182
 - ~~Shorter Meadow POC waits: ladder 10 s → 15 m (85d10b7), a planted child grown in ≤ 2 min (259ca95)~~ (D181 item 1)
 - ~~KC's #92 picks and Meadow POC notes recorded~~ (7675616); decided D179, D180, triaged D181
 - ~~#92 plant-friends proposal, round 1~~ (ce23654); KC picked shape A and E1 (D179, D180); round 2 in Now
 - ~~#92 brief: life with your plant friends~~ (cb70682; [brief](../briefs/2026-12-10-plant-friends.md)); in design
 - ~~Meadow start proof of concept (4 rooted friends, pairing ladder 20s/2m/10m/1h/4h, port 4175)~~ (70f3293)
-- ~~Cute-first proposal, Desireé's take on the hook~~ (fa55c3c); KC picked the Meadow start POC (bce01c0)
+- ~~Cute-first proposal, Desmond's take on the hook~~ (fa55c3c); KC picked the Meadow start POC (bce01c0)
 - ~~#88 story progression~~: proposal (c234798); KC chose story B, decided D176
 - ~~**j. D175 second-batch fixes:** j1 keep-a-plant lock lines, j2 seed and Busy wings lines, j3 Undo on planting, Hive button words, bee flies off~~ (276d6b3); spot-check (a221ac0) and fixes J1–J4 (5e42de7)
 - ~~#90 goals and ramp: targets and options (9ed812e, 23204ce), ramp sim (3a75d0c)~~; carried into #91

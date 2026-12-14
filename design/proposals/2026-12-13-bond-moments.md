@@ -1,6 +1,6 @@
 # Bond moments: one per stage, each opening the next (draft for KC to curate, 2026-12-13)
 
-> **Note (PM, 2026-12-13):** drafted by the main session while the team was unavailable. It is an input to Desireé's work from [the core-direction brief](../briefs/2026-12-13-rethink-core-direction.md), not her proposal and not a decision.
+> **Note (PM, 2026-12-13):** drafted by the main session while the team was unavailable. It is an input to Desmond's work from [the core-direction brief](../briefs/2026-12-13-rethink-core-direction.md), not her proposal and not a decision.
 
 By the main session. Follows [care and bond](2026-12-13-care-and-bond.md) (#129; D302: B1 bond moments) and KC's idea
 that each stage opens by doing, building on the last. For the thin slice: one corn friend. KC picks per stage; names last.

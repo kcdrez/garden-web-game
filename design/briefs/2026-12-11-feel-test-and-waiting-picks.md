@@ -13,7 +13,7 @@ him on one sheet, with a recommendation each, and say what the feel test should 
 (preview)" artifact is republished from it. KC's plain Meadow build is still `npm run meadow` (port 4175).
 
 **In flight, not on this sheet's picks (their owners bring options):** Arthur on pale pattern colours that turn olive on
-light bodies ([design/ui/2026-12-11-pale-pattern-options.md](../ui/2026-12-11-pale-pattern-options.md)); Desireé on
+light bodies ([design/ui/2026-12-11-pale-pattern-options.md](../ui/2026-12-11-pale-pattern-options.md)); Desmond on
 Awake / Resting with no water in the Meadow
 ([design/proposals/2026-12-11-awake-resting-meadow.md](../proposals/2026-12-11-awake-resting-meadow.md)).
 
@@ -26,7 +26,7 @@ Awake / Resting with no water in the Meadow
    promise. Not in the Looks slice either way; it lands with the first-friend slice.
 2. **The currency** ([R2.3](../proposals/2026-12-10-plant-friends.md)): C1 water spent on friends' care · C2 blossoms
    that refill while you're away, one per pairing, never for care · C3 none, the pairing ladder alone → **C2 as the
-   direction, but keep C3 in the POC now** (Desireé's own KISS note). Add blossoms only if the feel test shows a flood of
+   direction, but keep C3 in the POC now** (Desmond's own KISS note). Add blossoms only if the feel test shows a flood of
    seedlings in active play, or the return after a day feels flat. C1: no (it rations affection).
 3. **The first pollination** ([R2.5](../proposals/2026-12-10-plant-friends.md)): yes, the gardener's bee brings pollen
    from an elder in session 1, so the first "what will this be?" seed comes inside ~15 min · no, the first pairing
@@ -48,10 +48,10 @@ Awake / Resting with no water in the Meadow
   muddy middle (D182 item 4)?
 - **Is a spot opening a moment?** The 3rd spot after the 3rd pairing: did you notice it, and want the next?
 - **Pale patterns** (spots on a light body going olive): note where; Arthur's options are coming.
-- **Awake / Resting:** with no water, is the Resting toggle confusing or pointless? Desireé's options are coming.
+- **Awake / Resting:** with no water, is the Resting toggle confusing or pointless? Desmond's options are coming.
 - **Phone friction:** anything you had to hunt for, mis-tap, or scroll to find. The dev panel is there for speed-ups;
   ignore its own looks.
-- **Do you still name the seedlings?** If looks swallow the friendship, that's the warning sign Desireé named (R2.6).
+- **Do you still name the seedlings?** If looks swallow the friendship, that's the warning sign Desmond named (R2.6).
 
 Placeholders in play are listed in [#93](../open-questions.md) (spot counts, the ring's order, starters' patterns, hue
 and pattern names); names last, so no notes needed on names yet.

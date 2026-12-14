@@ -1,6 +1,6 @@
 # Brief: the first-friend slice (one friend of your own, in the gardener's Meadow)
 
-**Date:** 2026-12-11 · **For:** Devin (build), Desireé (the few new lines), Arthur (a glance at the corn body only; no art
+**Date:** 2026-12-11 · **For:** Devin (build), Desmond (the few new lines), Arthur (a glance at the corn body only; no art
 pass, D184); tester on call only
 **Status:** Approved (KC's picks D189–D209; the build order and the PM calls below are PM calls, KC can override) ·
 Built (5bbfac8, without items 8 and 10) · KC played it: [quick check + KC's notes](../playtests/2026-12-11-first-friend-quick-check.md) ·
@@ -51,7 +51,7 @@ larger game stays open).
   pairing timer is the only limit).
 - "One at a time" (D192) is a reading, not a cap. The 15 m hold and the ladder stay (D187 item 3).
 
-## Build scope, in cut order (Desireé's round 4; cut from the bottom)
+## Build scope, in cut order (Desmond's round 4; cut from the bottom)
 **Meadow builds only:** `meadow` and `meadow-dev` (the `MEADOW` flag in `src/mode.ts`). The normal `dev` and `play`
 builds are unchanged, and their tests stay green.
 1. **A fresh save:** three elders, corn, red / yellow / blue, all plain, all in flower; voices spicy (red), eager
@@ -78,7 +78,7 @@ before touching them. If it grows past that, Devin stops and tells Paige.
 1. **What counts as "the 4th pairing":** the existing pairings counter (the one that opens nursery spots). Every bee
    visit counts, the gardener's selfed seeds included, so the first friend's seed is pairing 1 and the first cross is
    pairing 2. **Flag:** by my reading of the ladder (10 s, 30 s, …) and one pairing friend, the 4th may land nearer
-   ~5 min than Desireé's ~15–20. Devin reports the minute it lands on a straight play-through; if it's well under 10
+   ~5 min than Desmond's ~15–20. Devin reports the minute it lands on a straight play-through; if it's well under 10
    min, Paige raises the count (one constant, still a set pairing, D207) before the phone preview and tells KC.
 2. **Spots can't be missed:** the trigger is "the first seed from the 4th pairing on, while no friend of yours has a
    pattern". If that seed is never kept, the next one carries the spots instead.
@@ -105,11 +105,11 @@ before touching them. If it grows past that, Devin stops and tells Paige.
    plant with itself or elder × elder.
 
 ## The writing Devin needs
-All lines are Desireé's drafts (proposal, "Draft lines", and round 4) and stay `[PLACEHOLDER: lines; names last]`:
+All lines are Desmond's drafts (proposal, "Draft lines", and round 4) and stay `[PLACEHOLDER: lines; names last]`:
 the gardener (first choice, first flower, shop opens, G1's offer, the spots line, which is KC's own), each elder's
 voice when tapped at the start, growth steps × 3 voices, the parents' greetings, elders about your sprout, H1 return
 lines, and Chat lines if 10 is built. **New for F2 and not yet drafted:** the first-choice prompt in its F2 wording
-(round 4 §2 has one) and one "pick me" line per elder. Desireé writes those few alongside the build; Devin doesn't wait
+(round 4 §2 has one) and one "pick me" line per elder. Desmond writes those few alongside the build; Devin doesn't wait
 and stubs any gap with a marked placeholder. No coins or honey in any Meadow line.
 
 ## Acceptance checks
@@ -136,7 +136,7 @@ and stubs any gap with a marked placeholder. No coins or honey in any Meadow lin
 - A currency (C2 waits on its trigger), the hidden systems (D185), the final tutorial, an art pass, changing the
   ladder or the 15 m hold.
 
-## What would tell us it's wrong (from Desireé)
+## What would tell us it's wrong (from Desmond)
 The first pick feels like a Pokémon starter after all; the first cross at minute 3 doesn't feel like a plan; the spots
 line goes unnoticed or feels random; the other elders' seeds feel like chores; KC skips the growing taps or stops
 naming.

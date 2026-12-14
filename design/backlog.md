@@ -6,7 +6,7 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-13 (PM): KC chose a small discovery/breeding test ([D326](open-questions.md)); a test, not a direction change (#132, #140 open, D324 stands).**
-1. **Discovery/breeding test, Option A** ([brief](briefs/2026-12-13-discovery-test.md), [proposal](proposals/2026-12-13-discovery-first.md)): Desireé writes the trait and voice spec first (shapes, mutation, mixed lines, parent reactions), then Devin builds a prototype row in the bloom dev build, own save key, no ghost, no grid, no clock.
+1. **Discovery/breeding test, Option A** ([brief](briefs/2026-12-13-discovery-test.md), [proposal](proposals/2026-12-13-discovery-first.md)): Desmond writes the trait and voice spec first (shapes, mutation, mixed lines, parent reactions), then Devin builds a prototype row in the bloom dev build, own save key, no ghost, no grid, no clock.
 2. **Then KC plays it** and answers the brief's five questions; that feeds #132.
 - **Paused (PM call, KC can override):** juggle batches 3-4, the D322 rework with its ghost card, comparison steps 2-3 ([brief](briefs/2026-12-13-comparison-build.md)), free movement ([D323](open-questions.md)). Built so far: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose, tutorial/discoverability, away-actions visibility. Return when KC answers #132.
@@ -36,7 +36,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - **Stack review by Devin, and "is web still right?"** ([#131](open-questions.md), [brief](briefs/2026-12-13-stack-review.md)): **trigger: KC answers Option A questions 1 and 2**; then the review, then Paige scopes the slice. Cheapest first test: one Catch need in the current stack on KC's phone. PM call, KC can override.
 - **Gardener overlay Option 3 as polish** (KC, 2026-12-12, [D295](open-questions.md)): the gardener only points and plants and bees do the talking. KC's ideal, unsure it works; changes D12. Comes back after Option 1 has been played.
 - **Gardener overlay build** (D277, medium): flavour and tutorial kinds, replaces the layout row. Placement A, bottom-centre ([D278](open-questions.md)). Both kinds built (D295, D300); Arthur's look still open.
-- **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desireé is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
+- **Bees as friends with personalities and dialogue** (KC idea, 2026-12-11, [#118](open-questions.md)): Desmond is exploring; touches 1C and the bee flights. KC's first answers are D269 (B with dialogue for the slice, C long-term, they/them, ~5 tasks per bee); the spec model is D270 (strength/weakness per task now, learned knacks as the goal); it sits in Now item 5.
 - **2B the dappled patch** (KC: possible eventual, [D268](open-questions.md)): needs a placement rule; fits at 4+ friends.
 - **B's left-outs** (D263, [slice brief](briefs/2026-12-11-first-session-slice.md)): the wish (in only if thirst
   doesn't fill the bud), the Meadow butterfly, the ladybug's read of hidden copies, the other pests (grubs, weeds,
@@ -47,7 +47,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - **Simon: soon, not yet** (KC, 2026-12-11, [D192](open-questions.md)). Likely question: the pace of one-at-a-time
   raising against the pairing ladder. Comes in when KC says.
 - **Actions with your friends outside breeding** (KC wants them; full design delayed, [D193](open-questions.md),
-  [#95](open-questions.md)). Desireé, after the first-friend slice.
+  [#95](open-questions.md)). Desmond, after the first-friend slice.
 - **The first-friend slice** moved to Now (2026-12-11: KC played the Looks slice; R2.5 and H1 picked, D186).
 - **Final tutorial: too many choices at the start** (KC, 2026-12-11: "overwhelmed with too many choices at the start.
   Fine for demo, note for final tutorial."). Punted (PM call, KC can override): the first-friend slice reshapes the
@@ -55,7 +55,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
 - **Blossoms (C2)** only if a trigger fires in play: a flood of seedlings in active play, or a flat return after a day.
   [D186](open-questions.md) item 2
 - **The lineage line's full form and a family tree** (D180). The bare line is in the Looks slice if cheap; the
-  family book and final wording ("Pip's g-g-grandchild") are Desireé's and Arthur's. Comes back after KC plays it.
+  family book and final wording ("Pip's g-g-grandchild") are Desmond's and Arthur's. Comes back after KC plays it.
 - **The leaves dial** (Arthur: medium, ~12 shared tufts; D182). After KC has felt colour and patterns. Artist, then
   developer.
 
@@ -131,7 +131,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   is designed.
 - **Brainstorm, not a decision: inbreeding vigour** (main session to KC, 2026-12-11, after he allowed parent pairing,
   [D196](open-questions.md)): long inbreeding weakens outcrossers like squash and corn; a possible later mechanic
-  (e.g. a reason to bring in new blood). Must stay gentle (no punishment). Desireé, when breeding depth is designed
+  (e.g. a reason to bring in new blood). Must stay gentle (no punishment). Desmond, when breeding depth is designed
   ([#94](open-questions.md)).
 - **The full art pass, with sprites** (KC, 2026-12-11, [D184](open-questions.md)): colours and patterns are
   placeholders until then; a11y misses and looks on light bodies are accepted for now. Picks up Arthur's parked

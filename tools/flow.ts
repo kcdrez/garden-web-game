@@ -1,10 +1,10 @@
-// Timing and flow pass (K22; Desireé + Simon, backlog Now item 3). Plays the BUILT Meadow rules on main (bees, B4-1;
+// Timing and flow pass (K22; Desmond + Simon, backlog Now item 3). Plays the BUILT Meadow rules on main (bees, B4-1;
 // the stowaway, D216) in real time, the calls the Meadow UI makes (rules from src/mode.ts's NURSERY and
 // SEEDLING_PLANTING, copied: mode.ts reads import.meta.env). Questions, per profile and policy:
 //   1. when the first spotted friend can pair (stowaway taken, raised, flowered);
 //   2. when the next pattern (stripes) opens;
 //   3. what day 1 of returns looks like: sessions, what waits at each open, idle minutes, the long dead waits.
-// POD=1 swaps in a sketch of Desireé's option C + D1 (the pod is the Punnett square, plain hides patterns; KC pick
+// POD=1 swaps in a sketch of Desmond's option C + D1 (the pod is the Punnett square, plain hides patterns; KC pick
 // pending), sim-side only: each friend's two copies ride on its pattern object.
 // Since 7867e07 the pod is built: on main, run with POD=1 (the chase policy's scoring reads two copies only then); the
 // default mode's numbers in the report are from 9061f91. The one-place model (D225) is tools/oneplace.ts.
@@ -49,7 +49,7 @@ const rank = (k: PatternId) => PATTERN_RING.indexOf(k);
 const copiesOf = (p?: Pattern): Copies => (p as Pattern & { copies?: Copies })?.copies ?? [p?.kind ?? 'plain', p?.kind ?? 'plain'];
 /** D1: plain hides patterns; between two patterns the newer on the ring shows. */
 const shown = ([a, b]: Copies): PatternId => (a === 'plain' || b === 'plain' ? 'plain' : rank(a) >= rank(b) ? a : b);
-/** Desireé's pod: the square's four cells; four alike and not plain → one is the next pattern, two copies of it. */
+/** Desmond's pod: the square's four cells; four alike and not plain → one is the next pattern, two copies of it. */
 function pod(a: Copies, b: Copies): Copies[] {
   const cells: Copies[] = [[a[0], b[0]], [a[0], b[1]], [a[1], b[0]], [a[1], b[1]]];
   const s = shown(cells[0]);

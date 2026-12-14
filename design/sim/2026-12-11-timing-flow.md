@@ -1,6 +1,6 @@
-# Timing and flow on the built Meadow (K22; first pass for Desireé)
+# Timing and flow on the built Meadow (K22; first pass for Desmond)
 
-**Date:** 2026-12-11 · **By:** Simon · **For:** Desireé (timing pass, backlog Now 3), Paige, KC
+**Date:** 2026-12-11 · **By:** Simon · **For:** Desmond (timing pass, backlog Now 3), Paige, KC
 **Source:** the built Meadow rules on main (9061f91: bees B4-1, the stowaway D216), `src/game/` played directly, real
 timers. Numbers from `MEADOW_START` and `FIRST_FRIEND` (#96 placeholders). The pod case is a sim-side sketch, not built.
 **Run:** `npm install`, then `npx tsx tools/flow.ts` (~8 s). `POD=1` the pod case; `LEVERS=1` the timer table (~20 s);
@@ -29,9 +29,9 @@ timers. Numbers from `MEADOW_START` and `FIRST_FRIEND` (#96 placeholders). The p
 | Returner | 5.3 h, d1 13:19 | 23.4 h, d2 07:25 | 48 h (47–72 h), d3 08:00 | 12 |
 **Wander** never gets stripes for most runs (24–28 of 30 miss by day 4): random partners spread the spots too thin.
 
-## Pod sensitivity (Desireé's C + D1; spotted × spotted → 3 spotted + 1 stripes; plain hides)
+## Pod sensitivity (Desmond's C + D1; spotted × spotted → 3 spotted + 1 stripes; plain hides)
 Chase: eager 74 m (+10), typical 5.1 h (+1 h on the clock, +3 play-min), returner d3 19:23 (+11 h, one more return).
-That's two pairings after the stowaway (via a carrier), not Desireé's estimated ~+20 min busy. A *wander* player who picks pod seeds at random never reaches stripes.
+That's two pairings after the stowaway (via a carrier), not Desmond's estimated ~+20 min busy. A *wander* player who picks pod seeds at random never reaches stripes.
 
 ## Day 1 (08:00–23:00, medians)
 | | Opens | Play min | Present, nothing to do | Longest wait | Friends raised | Waiting on return |
@@ -58,7 +58,7 @@ Eager idle by cause: flower 110 m, seed opening 93 m, leaves 37 m. Returner: bed
 
 ## Asked mid-run: near-twins (#102) and the nursery row (Arthur), today's rule (`TWINS=1`)
 Near-twin = shares colour name and shown pattern with another friend. Kept = rooted + on beds (2 beds raise what they can).
-"All seeds" = as if every pairing's seed were raised (Desireé's assumption). Medians at 23:00:
+"All seeds" = as if every pairing's seed were raised (Desmond's assumption). Medians at 23:00:
 | | d1 kept (twins) / all seeds (twins) | d3 | d7 | Row, d2–7: median / peak |
 |---|---|---|---|---|
 | Eager wander | 67 (65) / 107 (105) | 175 (171) / 251 (248) | 391 (386) / 539 (534) | 98 / 156 |
@@ -84,20 +84,20 @@ Near-twin = shares colour name and shown pattern with another friend. Kept = roo
   15-min step (eager waits 15 min for stripes).
 - **Playing more delays G1:** offers need a 4 h gap; eager and typical players get fewer offers than the returner.
 
-## Assumptions (for Desireé)
+## Assumptions (for Desmond)
 Reaction, tap, naming times and visit patterns are guesses. Chase is smarter than a new player but dumber than KC (it
 doesn't save a bed for a seed it can't predict). Day-1 stats stop at 23:00. Pod = C + D1 only. Under D2, "four alike"
-would also fire on spotted × plain (all four *show* spots). **Desireé: is that intended?**
+would also fire on spotted × plain (all four *show* spots). **Desmond: is that intended?**
 
 ## What the model can't tell you
 Whether a 10-min flower feels like anticipation or like a dead wait; whether a returner minds a 2-day path to stripes;
 whether wanderers notice the patternsMeet hint and start chasing (here they never change policy).
 
-## Options for Desireé (proposals; Desireé shapes, Paige/KC decide)
+## Options for Desmond (proposals; Desmond shapes, Paige/KC decide)
 - **A. Beds 2 → 3** (one constant). Biggest returner win (spotted friend same day, stripes 16 h sooner), small for others.
 - **B. Later flower 10 → 5 min.** Eager/typical get spotted at ~15 min, stripes ~15 min sooner; idle shifts to more,
   shorter sits. No help to returners.
 - **C. A raise that fits a visit (flower ~3 min) for the first few friends only**, then longer: halves the returner's
-  path. This is a raise ladder like the pairing ladder (a small mechanic, not just a number), so it's for Desireé to weigh.
+  path. This is a raise ladder like the pairing ladder (a small mechanic, not just a number), so it's for Desmond to weigh.
 - **D. Keep the pairing ladder**; ×2 or a 60-min top step only trims eager idle at the cost of the pattern path.
 - **Simon's lean: A + B** as numbers first; C if KC's returner days still feel slow.

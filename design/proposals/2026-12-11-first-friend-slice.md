@@ -1,6 +1,6 @@
 # The first-friend slice: one friend of your own, in the gardener's Meadow
 
-**Date:** 2026-12-11 · **By:** Desireé · **For:** KC (decides the forks), Paige (scope, brief, records), Devin (builds),
+**Date:** 2026-12-11 · **By:** Desmond · **For:** KC (decides the forks), Paige (scope, brief, records), Devin (builds),
 Arthur (a spot-check only; art is placeholder until sprites, D184)
 **Status:** proposal, round 4 (after KC's round-3 answers, 2026-12-11). Settled: R2, P2, S2 + S3's greeting lines,
 N1 Chat as the optional cut-first item, pairing with a parent allowed; K4 leaning (one kind, three primaries; not
@@ -857,7 +857,7 @@ item 3 isn't cheap: it's the heart of the slice, so cut 7 and 8 before it.
 
 ---
 
-## Draft lines `[PLACEHOLDER: all; names last; Desireé's first pass]`
+## Draft lines `[PLACEHOLDER: all; names last; Desmond's first pass]`
 Lines are written without quote marks; `{name}` is the friend's name and `{elder}` is an elder's name.
 
 **The gardener**
@@ -900,7 +900,7 @@ Lines are written without quote marks; `{name}` is the friend's name and `{elder
 > 4. Unsure right now. Go with desire recommendation. We'll pull Simon in soon but not yet
 > 5. I'd like to keep some of it but can delay full design work somewhat. Ideally there are actions to do with your friends in some way outside of breeding. Undecided if the breeding is the game or just a piece of a larger game and it just starts with breeding. We can shrink the slice but not close the door on anything yet
 
-**Desireé (2026-12-11):** answered in [Round 2](#round-2-2026-12-11-after-kcs-answers): O3 fixed with Pip as a late
+**Desmond (2026-12-11):** answered in [Round 2](#round-2-2026-12-11-after-kcs-answers): O3 fixed with Pip as a late
 bloomer (three pumpkin pairs, no hybrid first friend, #94 left open); S1–S3 for "special" (S2 recommended); the Meadow
 at 0:00; R2 as a placeholder; P2 met by the first pairing and again at your friend's first pollination; three tiny
 non-breeding actions (N1 recommended, optional) and a list of what the build must not close.
@@ -914,7 +914,7 @@ non-breeding actions (N1 recommended, optional) and a list of what the build mus
 > 2. Sure. Is this just theme or mechanics too? Maybe later we build a social bar or happiness for the plants. A slimmed down version of The Sims for each plant having a few needs/bars. Table that for now just brainstorming
 > 3. Yesallow pair with parent. That happens in real life right? Is it weird in nature for plants to do that like it is for animals?
 
-**Desireé (2026-12-11):** answered in [Round 3](#round-3-2026-12-11-after-kcs-round-2-answers): K1 (the seed-carrier's
+**Desmond (2026-12-11):** answered in [Round 3](#round-3-2026-12-11-after-kcs-round-2-answers): K1 (the seed-carrier's
 kind) for three kinds with O3; PU3 (your family's first sport) for patterns, after finding that today's ring makes
 plain × plain spotted; PC2 (each elder's own selfed seed) on top of PC1 for primaries; blue corn suggested; #95 noted.
 
@@ -924,7 +924,7 @@ plain × plain spotted; PC2 (each elder's own selfed seed) on top of PC1 for pri
 > 3. Leaning pu2 or 3. Could be a set time and something like "there's a mutation you got spots!" Or "you got spots! There must be something else pollinating nearby..." as a foreshadowing to neighbors and/or next cropnunlocks or something.
 > 4. Pc2 removes the choice from your first one. If you get all 3 quickly, then why give a choice at all? Maybe that's okay. Tutorial is more linear. But I liked the choice as it sparks the emotional investment. Maybe pc4. Unsure on this one tbh
 
-**Desireé (2026-12-11):** answered in [Round 4](#round-4-2026-12-11-after-kcs-round-3-answers): K4 (KC's disconnect
+**Desmond (2026-12-11):** answered in [Round 4](#round-4-2026-12-11-after-kcs-round-3-answers): K4 (KC's disconnect
 worry wins), corn as the placeholder kind; the primary concern is shared, so O3 bends to F2 (an elder's own seed first,
 the first cross at minute 3); G1 (the other primaries one per return); patterns at a set beat (T2, the 4th pairing)
 with KC's line, and plain × plain stays plain always.

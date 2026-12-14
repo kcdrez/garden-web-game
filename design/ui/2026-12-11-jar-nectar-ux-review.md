@@ -35,7 +35,7 @@ Notes: gather's **refill wait moves to the reason line** so the verb stays. The 
 **Option B (medium): a toggle** "Gives: ( ) Dew (•) Nectar" then one Gather button. Tidier card but gather takes 2 taps when switching, and the toggle state hides what you're about to get. Rejected for check-in speed.
 **Option C (small): one button with a popover** "Gather…" asking dew or nectar. 2 taps every visit. Rejected.
 
-Settled words (placeholder; Desireé to confirm): "From now on, Pip shares dew." / "From now on, Pip shares nectar." Reason for a smaller bite is told once in the muted line, not in every label. Accessibility: both buttons carry the emoji and the word, never color alone.
+Settled words (placeholder; Desmond to confirm): "From now on, Pip shares dew." / "From now on, Pip shares nectar." Reason for a smaller bite is told once in the muted line, not in every label. Accessibility: both buttons carry the emoji and the word, never color alone.
 
 ## (4) Meadow grouping
 **Option A (recommended, small): one "Pantry" strip above the field.** A single `details-box` with three rows: jars on one row ("🫙 Dew 6 / 30 · 🍯 Nectar 12 / 30"), the dish status line ("🍯 Dish out beside Pip · guest in 1:42", or "No dish out"), and the guest book line. Then the field. Each friend's card shows only actions for that friend: gather, then dish, grouped in a "Share" row, then gift. The pantry is always shown once any jar has a giver, so numbers sit where the eye lands first.

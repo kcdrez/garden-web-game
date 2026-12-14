@@ -1,6 +1,6 @@
 # Goals and the gradual ramp (#90, D175 item 1)
 
-**Date:** 2026-12-10 · **By:** Desireé (game designer) · **For:** Paige (turns this into the one #88 / #90 question),
+**Date:** 2026-12-10 · **By:** Desmond (game designer) · **For:** Paige (turns this into the one #88 / #90 question),
 then KC with the rebuild
 **Status:** Part 1 (goals) with three targets restated after [Simon's ramp run](../sim/2026-12-10-ramp.md) (§1.7).
 Part 2 is now a full option set scored against Part 1, plus how each sits with #88. Nothing decided.

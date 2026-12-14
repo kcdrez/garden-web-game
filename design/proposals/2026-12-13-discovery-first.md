@@ -1,4 +1,4 @@
-# Discovery-first: build the game around the first-hybrid moment (Desireé)
+# Discovery-first: build the game around the first-hybrid moment (Desmond)
 
 No brief yet (Paige is writing a synthesis; link it here when it exists). Context: [juggle friends audit](2026-12-13-juggle-friends-audit.md), [bee slice 1](2026-12-12-bee-slice-1-pollinate.md), [replay engine](2026-12-13-replay-engine.md), Meadow start in `src/game/content/meadow.ts`. Direction, not a build.
 

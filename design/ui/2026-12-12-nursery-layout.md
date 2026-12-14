@@ -46,7 +46,7 @@ friend's journey (grow, then settle). If the Garden gets crowded later, the band
 
 ## Discussion
 - Today's cradle is a row, so A is the smallest build step from what exists.
-- Open for Desireé/Paige: does Move to Garden pick the spot, or does the friend go to the first free one? Drawn as first free.
+- Open for Desmond/Paige: does Move to Garden pick the spot, or does the friend go to the first free one? Drawn as first free.
 - Pests on a Garden friend (drawn) are only valid if the pest rule (D264) applies to bloomed friends; the playbook says "per
   stage, cap 3", which is unclear for Garden friends.
 

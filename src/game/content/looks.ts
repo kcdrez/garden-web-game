@@ -59,7 +59,7 @@ export const COLOUR_NAMES: { name: string; hue: number; ref: { hue: number; satu
 
 /**
  * The patterns, in the order two parents with the same one step to the next (the last steps back to the first, D182
- * item 5). [PLACEHOLDER: the ring's order, Desireé; names last]
+ * item 5). [PLACEHOLDER: the ring's order, Desmond; names last]
  */
 export const PATTERN_RING = ['plain', 'spots', 'stripes', 'rings', 'patches', 'dipped'] as const;
 export type PatternId = (typeof PATTERN_RING)[number];

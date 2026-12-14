@@ -16,7 +16,7 @@ The board game and the brainstorm agree: **plants that feel like friends, and th
 | **Juggle slice** | Breeding finally clear (ghost card) | "Overcooked garden edition"; plants lost their personality; the book "an unlock path, not a friends path"; planting for no reason | Pressure to keep up, a day clock |
 
 ## The pattern
-- **Second charm moment (KC, 2026-12-13, dew build):** "i liked the animals visiting. leaving dew out or whatever the currency was so that a butterfly came to visit. that was cute, but visually flat. if art was developed that could be really cool." Visitors arriving in response to something you leave out: optional, invitation-shaped, no obligation. Visually flat, so art could carry a lot. Relates to Desireé's [discovery-first](2026-12-13-discovery-first.md) option C (neighbours/visitors, optional waiting as anticipation) and to the earlier visitors-not-bees feedback under #132.
+- **Second charm moment (KC, 2026-12-13, dew build):** "i liked the animals visiting. leaving dew out or whatever the currency was so that a butterfly came to visit. that was cute, but visually flat. if art was developed that could be really cool." Visitors arriving in response to something you leave out: optional, invitation-shaped, no obligation. Visually flat, so art could carry a lot. Relates to Desmond's [discovery-first](2026-12-13-discovery-first.md) option C (neighbours/visitors, optional waiting as anticipation) and to the earlier visitors-not-bees feedback under #132.
 - **Likes:** presence, discovery, surprise, charm, plants that speak, wanting to try one more experiment.
 - **Dislikes:** obligation, timers as gates, to-do lists, anything that feels like a score or a shift.
 - **What stayed constant across every build:** something the player must answer on a clock. KC has not loved any version ("everything is missing something"), and says a timed game like this may not carry the emotion he wants (D324).
@@ -32,4 +32,4 @@ Plants have been flavour-only since D316; personality rules and the evening scen
 - **c. Pause the web game.** No loss; revisit when there is a clearer picture.
 - **d. Something else.** KC's own direction, informed by D325.
 
-Status: KC leans "a different game" (D324), not final; CLAUDE.md is unchanged. Desireé's parallel proposal in `design/proposals/` will give options for a.
+Status: KC leans "a different game" (D324), not final; CLAUDE.md is unchanged. Desmond's parallel proposal in `design/proposals/` will give options for a.

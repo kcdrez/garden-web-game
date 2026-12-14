@@ -1,4 +1,4 @@
-// Do Desireé's first-session timelines hit their pacing targets? (#109, #110; brief design/briefs/2026-12-11-first-session-and-care.md)
+// Do Desmond's first-session timelines hit their pacing targets? (#109, #110; brief design/briefs/2026-12-11-first-session-and-care.md)
 // A MODEL of the design, not the built game: nothing from src/ (those rules are about to change).
 // Source of every number: design/proposals/2026-12-11-first-session-and-care.md (§3 skeleton; options A, B, C).
 // Assumptions are marked [ASSUMPTION Sx] and listed in the report.
@@ -28,23 +28,23 @@ const dayLadder = (n: number): [number, number, number, number] => {
 };
 const DAY_FLIGHTS = [10, 150, 180, 300, 600, 900, 1800, 3600, 7200, 14400];
 const FIRST_SPROUT = 3; // friend 1: the elder's seed opens at once, sprouts in 3 s
-const FIRST_BLOOM_AFTER_NAME = 6; // Desireé; KC's was 4 s after the sprout
+const FIRST_BLOOM_AFTER_NAME = 6; // Desmond; KC's was 4 s after the sprout
 /** Flights of the one bee: 10 s, 2:30, 3 min, then [ASSUMPTION S2] the slow core's next rungs (5, 10 min). */
 const FLIGHTS = [10, 150, 180, 300, 600];
 const PEST_AFTER = 10; // B, C: s into the leaves stage
-/** [ASSUMPTION S8] each pest lands 10 s into its stage (Desireé gives the leaves' 10 s only); 'late' = tapped 30 s after it lands. */
+/** [ASSUMPTION S8] each pest lands 10 s into its stage (Desmond gives the leaves' 10 s only); 'late' = tapped 30 s after it lands. */
 const PEST2_AFTER = Number(process.env.THIRST_AT ?? 10), LATE = 30;
-/** Desireé's slowdown by pests on at once (cap 3) [PLACEHOLDER: Simon]; the coordinator's first placeholder for comparison. */
+/** Desmond's slowdown by pests on at once (cap 3) [PLACEHOLDER: Simon]; the coordinator's first placeholder for comparison. */
 const DESIRE_SLOW = [0, 0.10, 0.22, 0.36], STEEP_SLOW = [0, 0.10, 0.25, 0.45];
 const WISH_AFTER = 15; // B: s into the bud stage
-/** [ASSUMPTION S3] the Meadow butterfly "now and then": first 30 s after the 2nd bloom (Desireé's 2:40), then every 2 min, stays 15 s. */
+/** [ASSUMPTION S3] the Meadow butterfly "now and then": first 30 s after the 2nd bloom (Desmond's 2:40), then every 2 min, stays 15 s. */
 const BUTTERFLY_FIRST = 30, BUTTERFLY_EVERY = 120, BUTTERFLY_STAYS = 15;
 /** [ASSUMPTION S4] the elders' greeting plays during the naming (no time of its own); a watcher's two lines add 2 s to
  *  the stage moment they come with, or (variant talkMid) arrive mid-stage and stay readable 10 s. */
 const TALK = 2, LINE_STAYS = 10;
 const ELDERS = ['Old Rowan', 'Old Linden', 'Old Yew'];
-const PICKED = 'Old Yew'; // Desireé's table: the player picks Old Yew; Rowan and Linden keep bundles (D243)
-const VISIT_ORDER = ['Old Rowan', 'Old Linden', 'Old Yew']; // Desireé's table order, then repeating
+const PICKED = 'Old Yew'; // Desmond's table: the player picks Old Yew; Rowan and Linden keep bundles (D243)
+const VISIT_ORDER = ['Old Rowan', 'Old Linden', 'Old Yew']; // Desmond's table order, then repeating
 const NAMES = ['Fern', 'Plum', 'Bramble', 'Moss', 'Sorrel', 'Wren', 'Clover', 'Tansy'];
 
 // ------------------------------------------------------------------ variants
@@ -58,12 +58,12 @@ interface Variant {
   talkMid: boolean; // C: the watcher's lines halfway through leaves and bud (a proposal), not at the stage change
   ladder: Record<number, [number, number, number, number]>; // per-friend overrides of LADDER (proposals)
   wishAfter: number;
-  /** KC 2026-12-11: an untended pest SLOWS growth (no pause). Desireé's "Pests that slow, not pause": at most one pest per
+  /** KC 2026-12-11: an untended pest SLOWS growth (no pause). Desmond's "Pests that slow, not pause": at most one pest per
    *  stage from friend 2 on (1 = leaves; 2 = leaves + bud, the slice; 3 = sprout + leaves + bud); the slowdown by how
-   *  many are on at once, read as speed (10% slower = grows at 90%) or time (+10%); when the player taps; and Desireé's
+   *  many are on at once, read as speed (10% slower = grows at 90%) or time (+10%); when the player taps; and Desmond's
    *  guard: pests land only while the game is open (one due while away doesn't land). */
   pests: number; slow: number[]; slowAs: 'speed' | 'time'; tend: 'now' | 'late' | 'never'; openOnly: boolean;
-  /** Desireé's "Tending that isn't a chore" (T3 with T1's helper): pests by stage on friend 2+ (every stage, or every
+  /** Desmond's "Tending that isn't a chore" (T3 with T1's helper): pests by stage on friend 2+ (every stage, or every
    *  second stage the garden reaches), early in it, any time (open or closed), cap 3 per friend; tapping sends a helper,
    *  busy max(tendBase, tendFrac × the stage) per pest; untended at the bloom → a mark; all pests leave at the bloom.
    *  helpers: 1, or a 2nd at the first spots (the 4th pairing's seed, FIRST_FRIEND.spotsAtPairing). */
@@ -155,7 +155,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
     if (stageCount % v.t3.every !== 0) return;
     f.pestDue.push(t + Math.min(T(10), Math.round(len / 4)));
   };
-  /** At the bloom (Desireé), or at the end of the pest's stage (proposal): untended → a mark; being tended → counts as tended. */
+  /** At the bloom (Desmond), or at the end of the pest's stage (proposal): untended → a mark; being tended → counts as tended. */
   function pestsLeave(f: Friend) {
     for (const x of pests) if (x.friend === f && x.on) {
       if (!x.tending && (!(v.t3 && v.t3.markIfSeen) || x.seen)) f.marks++;
@@ -193,7 +193,7 @@ function run(v: Variant, p: Profile, seed: number, end = T(600)): RunResult {
   };
   const beeFree = (t: number) => bee.landAt < 0 || t >= bee.landAt;
 
-  // first friend: the pick is at t = 0 (the clock starts at the pick, as in Desireé's tables)
+  // first friend: the pick is at t = 0 (the clock starts at the pick, as in Desmond's tables)
   const fern = newFriend(0, PICKED);
 
   const apply = (t: number, k: Task) => {
@@ -551,7 +551,7 @@ for (const o of PROPOSALS) {
   console.log(`- ${o.id}: ${brief(o)}, 3rd bloom ${third(TYPICAL)}  [eager ${brief(o, PROFILES[0])}] [returner 3rd bloom ${third(PROFILES[2])}]`);
 }
 
-// ------------------------------------------------------------------ pests that slow (KC picked B, 2026-12-11; Desireé's numbers)
+// ------------------------------------------------------------------ pests that slow (KC picked B, 2026-12-11; Desmond's numbers)
 console.log('\n## Pests that slow (B slice: aphids at leaves, thirst at bud; 10/22/36%). Growing up = sprout → bloom, median');
 console.log('| Case | Player | Plum / Bramble / Moss growing up | vs tending at once | Grown at 5 / 10 min | 3rd bloom | Longest bare 0–5 | Pests landed |');
 console.log('|---|---|---|---|---|---|---|---|');
@@ -586,7 +586,7 @@ pestRow('3 pests, 15/33/54%', 'typical, never tends', V('', { ...SLICE, pests: 3
 pestRow('±20%: 8/18/29%', 'typical, never tends', V('', { ...SLICE, tend: 'never', slow: DESIRE_SLOW.map((x) => x * 0.8) }), TYPICAL);
 pestRow('±20%: 12/26/43%', 'typical, never tends', V('', { ...SLICE, tend: 'never', slow: DESIRE_SLOW.map((x) => x * 1.2) }), TYPICAL);
 
-// ------------------------------------------------------------------ tending that isn't a chore (Desireé's T3 + T1's helper)
+// ------------------------------------------------------------------ tending that isn't a chore (Desmond's T3 + T1's helper)
 type T3Rules = Exclude<Variant['t3'], false>;
 const T3: T3Rules = { every: 1, tendBase: 15, tendFrac: 0.1, secondHelperAtSpots: false, tendAll: true };
 const T3V = (id: string, o: Partial<T3Rules> = {}, extra: Partial<Variant> = {}) =>

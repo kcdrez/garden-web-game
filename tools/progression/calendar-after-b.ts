@@ -3,7 +3,7 @@
 // Report: design/sim/2026-12-10-calendar-after-b.md
 // Run: npx tsx tools/progression/calendar-after-b.ts     (~2 min) · CB_SEEDS=5 · CB_PART=1|2 (default both)
 //
-// Part 2 (Desireé's Bees / Boxes timing, design/proposals/2026-12-10-bees-boxes-timing.md), herbs off throughout:
+// Part 2 (Desmond's Bees / Boxes timing, design/proposals/2026-12-10-bees-boxes-timing.md), herbs off throughout:
 // gates set through BEES_OPENS_AFTER.boxes (read at run time by boxes.ts) and, for the knobs, the first level's
 // RESEARCH[...].after (content/ copies BEES_OPENS_AFTER into it at load, so changing the record alone isn't enough).
 // Each gate × Boxes not bought / bought (the bot's SC_BOXES=1 behaviour: Boxes as one more cheapest-first builder buy).

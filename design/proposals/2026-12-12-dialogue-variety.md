@@ -1,7 +1,7 @@
 # Dialogue variety: more than one way to say it (2026-12-12)
 
 Direction (KC, 2026-12-12): the dialogue gets old fast; today one string per line id per personality. Text first; KC is playing the build.
-No brief exists for this (small, KC asked directly). Draft by Desireé. All lines are `[PLACEHOLDER: lines; names last]`. Variant 1 of each is today's line, so nothing existing is lost. No Coins or Honey anywhere (checked: every line below is Meadow-safe, so it can also go in `VOICE`). Lines use at most one `{name}` / `{pattern}` (the code replaces only the first).
+No brief exists for this (small, KC asked directly). Draft by Desmond. All lines are `[PLACEHOLDER: lines; names last]`. Variant 1 of each is today's line, so nothing existing is lost. No Coins or Honey anywhere (checked: every line below is Meadow-safe, so it can also go in `VOICE`). Lines use at most one `{name}` / `{pattern}` (the code replaces only the first).
 
 ## 1. Inventory
 

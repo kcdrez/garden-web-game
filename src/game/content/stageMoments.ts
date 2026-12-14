@@ -1,5 +1,5 @@
 // The stage moments of a raised friend (B's slice, batch 2): the lean at the leaves, what they love at the bud. Part of
-// the content tables; see ./index.ts. [PLACEHOLDER: all words; Desireé drafts them]
+// the content tables; see ./index.ts. [PLACEHOLDER: all words; Desmond drafts them]
 
 /** Which way a friend leans, chosen at the leaves stage. */
 export type Lean = 'sun' | 'shade';

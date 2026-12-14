@@ -1,6 +1,6 @@
 # Awake vs Resting in the Meadow POC, now that awake costs nothing
 
-**Date:** 2026-12-11 · **By:** Desireé (game designer) · **For:** Paige (scope), KC (decides)
+**Date:** 2026-12-11 · **By:** Desmond (game designer) · **For:** Paige (scope), KC (decides)
 **Status:** proposal; nothing decided.
 **Brief:** [the Looks slice](../briefs/2026-12-10-looks-slice.md) (build item 2: "Everyone in the Meadow stays awake …
 Resting by choice still works"). There's no separate brief for this question; it's a follow-up the slice created.

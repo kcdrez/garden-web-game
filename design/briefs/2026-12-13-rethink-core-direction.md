@@ -1,6 +1,6 @@
 # Brief: rethink the game's core direction (friends, growth, breeding, real time)
 
-**Date:** 2026-12-13 · **For:** Desireé (proposes options) · **Status:** Draft, goes to KC (core direction: Desireé proposes, KC decides)
+**Date:** 2026-12-13 · **For:** Desmond (proposes options) · **Status:** Draft, goes to KC (core direction: Desmond proposes, KC decides)
 **Links:** [#129](../open-questions.md), [#130](../open-questions.md), D217 (obsolete), D302 (reopen, see below) · inputs, not proposals: [care and bond](../proposals/2026-12-13-care-and-bond.md), [bond moments](../proposals/2026-12-13-bond-moments.md), [friend actions](../proposals/2026-12-13-friend-actions.md) (superseded)
 
 ## Intent
@@ -16,7 +16,7 @@ KC: "I'm feeling more like the game is taking care of your plant friends and slo
 ## Who and why now
 KC, as the designer, and later players who came for cozy plant friends. The breeding build is hitting its ceiling (overwhelm), and the bond draft showed the replacement is not yet a game.
 
-## The bar Desireé's options must clear
+## The bar Desmond's options must clear
 - A real game: decisions with tradeoffs and consequences, not dialogue choices.
 - The bond is felt by the player, never a game-measured meter or "the game says so". A new friend's arrival must not feel arbitrary.
 - A grown friend keeps mattering (the final stage is not the end of its mechanics).
@@ -24,7 +24,7 @@ KC, as the designer, and later players who came for cozy plant friends. The bree
 - No overwhelm from too many plants.
 - KC's standing rules: no player math or lookup tables, choices over passive effects, no solved best picks, no punishment, find the fun first with a thin slice, small scope.
 
-## What Desireé should deliver
+## What Desmond should deliver
 2-4 options (one bold), with a recommendation and pushback where she disagrees. **At least one option takes KC's either/or seriously** (drop friends, or drop staged growth) next to any "both" option. Cover real time too (#130): light real time, self-ended days, or a hybrid where "tomorrow" is the only wait.
 Ideas floated by the main session, inputs only: "keepers and experiments" (pairing makes seeds, you choose which stay as friends raised slowly; the rest go somewhere kind and every discovery is recorded; grown friends are the parents; raising choices shape what a friend passes on); the player decides when a new friend comes, not a gate.
 
@@ -39,4 +39,4 @@ KC reads the options and can say "that one is a game I want to play". The playab
 No building until KC picks. No numbers or content beyond placeholders. No monetization, neighbours, or art look.
 
 ## Added 2026-12-13 (after the dew-drop test): the replay question
-KC played the dew-drop prototype: "Very easy. Anyone over the age of 6 will catch 100%. Chore after about 3 drops." and is unsure optional gathers are the fix: "If every micro game has a poor replay value, the whole game will have poor replay value." **Desireé's next pass must answer: what is the replay engine, and do the micro games serve it?** Include the one-tap comparison and the difficulty question. See the Option A design's "Dew-drop test result and the replay question". Nothing is decided.
+KC played the dew-drop prototype: "Very easy. Anyone over the age of 6 will catch 100%. Chore after about 3 drops." and is unsure optional gathers are the fix: "If every micro game has a poor replay value, the whole game will have poor replay value." **Desmond's next pass must answer: what is the replay engine, and do the micro games serve it?** Include the one-tap comparison and the difficulty question. See the Option A design's "Dew-drop test result and the replay question". Nothing is decided.

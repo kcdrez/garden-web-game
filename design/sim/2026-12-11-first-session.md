@@ -1,8 +1,8 @@
-# Do Desireé's first-session timelines hit their pacing targets? (#109, #110)
+# Do Desmond's first-session timelines hit their pacing targets? (#109, #110)
 
-**Date:** 2026-12-11 · **By:** Simon · **For:** Desireé, Paige, KC. KC has since picked **B** and **count bloomed**, and
+**Date:** 2026-12-11 · **By:** Simon · **For:** Desmond, Paige, KC. KC has since picked **B** and **count bloomed**, and
 changed pests to **slow, not pause**, so this report focuses on B.
-**Source:** a model of the [proposal](../proposals/2026-12-11-first-session-and-care.md)'s timelines, including Desireé's
+**Source:** a model of the [proposal](../proposals/2026-12-11-first-session-and-care.md)'s timelines, including Desmond's
 "Pests that slow, not pause" (10 / 22 / 36%). Not the built game. Targets from the [brief](../briefs/2026-12-11-first-session-and-care.md).
 **Run:** `npm install`, then `npx tsx tools/progression/firstSession.ts` (~4 s; 30 seeded runs per row).
 One run's log: `TRACE=B:typical npx tsx tools/progression/firstSession.ts`. `THIRST_AT=20` moves the bud pest.
@@ -12,26 +12,26 @@ One run's log: `TRACE=B:typical npx tsx tools/progression/firstSession.ts`. `THI
   really "2 or 3". A 20% slower ladder, or a player who never tends, makes it 2. Still inside the 2–3 target.
 - **B is the only option near ~20 s of bare time,** and only if a mid-bud moment stays in (the wish, or the thirst pest).
 - **Pests slow without punishing:** a player who never tends grows each friend 11–15% slower (2 pests per raise) and
-  has the same 4 grown at 10 min. With Desireé's guard, the player who steps away loses nothing.
+  has the same 4 grown at 10 min. With Desmond's guard, the player who steps away loses nothing.
 
 | Option (typical player) | Grown / named at 5:00 | Longest bare 0–5 min (eager) | Verdict |
 |---|---|---|---|
 | A | 3 / 4 | **35 s** (37) | misses the idle target |
 | **B as written** (1 pest, wish at 15 s, butterfly) | 3 / 4 | 20 s (23) | borderline |
-| **B slice + Desireé's 2 pests** (aphids, thirst; no wish) | 3 / 4 | 26 s (28) | misses; 21 s with thirst at 15–20 s |
+| **B slice + Desmond's 2 pests** (aphids, thirst; no wish) | 3 / 4 | 26 s (28) | misses; 21 s with thirst at 15–20 s |
 | B, wish at 20 s into the bud | 3 / 4 | **16 s (18)** | hits |
 | C, elder / friend watchers | 3 / 4 · 3 / 3 | **33 s / 53 s** | misses (the bud is bare) |
 Seeds: never more than 1 unopened at once in 0–5 min (briefly 2 around 6:50, when the Linden gift and a pod coincide).
 
 ## Profiles
-Eager: always there, names in 3–5 s, choices in 1–2 s. Typical (Desireé's reader): names in 6–10 s, choices in 2–4 s,
+Eager: always there, names in 3–5 s, choices in 1–2 s. Typical (Desmond's reader): names in 6–10 s, choices in 2–4 s,
 looks at each reveal for ~3 s. Returner: like typical, but after 4–8 s with nothing to do they step away for 1–2 min.
 "Bare" means present with nothing to choose and nothing new to see. A sprout growing quietly counts as bare.
 
-## Desireé's five checks
+## Desmond's five checks
 1. **KC's 4 s bloom vs 6 s after the name:** at 4 s the bloom is due before anyone finishes naming, so the friend
    blooms the moment the name is given: **0 s felt, all profiles.** With 6 s after the name: 6 s felt, twice the
-   sprout's 3 s. Desireé's 6 s works.
+   sprout's 3 s. Desmond's 6 s works.
 2. **Flight 2 at 2:00 / 2:30 / 4:00:** 4 / 4 / 3 named at 5:00. 2:30 is a sweet spot: anywhere from 2:00 to 4:00
    besides it, B's longest bare stretch grows to 25–40 s, because Moss's arrival is what fills Bramble's long stages.
 3. **A, Plum's leaves and bud:** both over 20 s: ~25 s after the shape choice and ~35 s after "what they love".
@@ -48,7 +48,7 @@ looks at each reveal for ~3 s. Returner: like typical, but after 4–8 s with no
 - Waits rise within each friend and from friend to friend (grown up in 0:15, 1:40, 2:30, 3:35). Flight 2's 2:30 shows
   as the bee not being back for ~60 s after Plum blooms. That's where "things get longer" comes through.
 
-## Pests that slow (B slice; Desireé's 10 / 22 / 36%; growing up = sprout to bloom, median)
+## Pests that slow (B slice; Desmond's 10 / 22 / 36%; growing up = sprout to bloom, median)
 | Player | Plum / Bramble / Moss | vs tending at once | Grown 5 / 10 min | 3rd bloom |
 |---|---|---|---|---|
 | Typical, tends at once | 1:31 / 2:16 / 3:16 | – | 3 / 4 | 4:51 |
@@ -67,21 +67,21 @@ looks at each reveal for ~3 s. Returner: like typical, but after 4–8 s with no
   26 s). Slowing stretches exactly the stages that were already bare.
 - The thirst pest helps pacing: landing ~15–20 s into the bud, it brings the slice to 20–21 s (full B: 16 s).
 
-## Assumptions (for Desireé)
+## Assumptions (for Desmond)
 S1: friends 5 and up use friend 4's ladder ×1.5. S2: flights after 3 min are 5, then 10 min. Both only touch the 5–10 min counts.
 S3: the butterfly comes 30 s after the 2nd bloom, then every 2 min. S4: greetings play during the naming; the
-watcher's lines add 2 s. S5: a missed shape choice is open until the bloom. S6: the gift seed uses Desireé's 15 s.
+watcher's lines add 2 s. S5: a missed shape choice is open until the bloom. S6: the gift seed uses Desmond's 15 s.
 S7: visits go Rowan, Linden, then Yew. **S8: each pest lands 10 s into its stage; "late" means tapped 30 s after it
 lands; under "open only", a pest due while you're away doesn't land.** "10% slower" is read as growing at 90% speed.
 Read as "+10% time", it's gentler: +21–23% at 3 pests. Not modelled: fun, or how long anyone lingers over a ladybug.
 
-## Options for Desireé (proposals; Desireé and KC decide)
+## Options for Desmond (proposals; Desmond and KC decide)
 1. **Keep the bloom at 6 s after the name.** Keep flight 2 at 2:30.
 2. **Mid-bud moments at ~15–20 s into the bud, not 10–15 s:** the wish at 20 s (B: 16 s), and the thirst pest at
    15–20 s (slice: 21 s). The slice needs the thirst pest or the wish; without one, Plum's bud is a 35 s gap.
 3. **Second sprout 10 → 15 s** so it's felt (typical 5 s, eager 10 s). It moves the 3rd bloom to 4:54. Or keep 10 s and let Plum's stages teach it.
-4. **Pest numbers: keep Desireé's 10 / 22 / 36%.** It matters (one bloom later at 5:00) without punishing. 10 / 25 / 45%
+4. **Pest numbers: keep Desmond's 10 / 22 / 36%.** It matters (one bloom later at 5:00) without punishing. 10 / 25 / 45%
    costs a never-tender over 40% at 3 pests. ±20% on the rates gives +9 to 11% or +16 to 19%: same conclusion.
 5. **Take the guard (pests only while open):** it's the only setting where stepping away costs nothing.
 
-**Follow-up (same day):** Desireé's revised tending (T3 + helper) is checked in [2026-12-11-pest-tending.md](2026-12-11-pest-tending.md).
+**Follow-up (same day):** Desmond's revised tending (T3 + helper) is checked in [2026-12-11-pest-tending.md](2026-12-11-pest-tending.md).

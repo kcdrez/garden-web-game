@@ -1,4 +1,4 @@
-# Pollination rules, batch A: one partner, cancelling, opening the seed (Desireé)
+# Pollination rules, batch A: one partner, cancelling, opening the seed (Desmond)
 
 **Date:** 2026-12-11 · **Asked by:** Paige (batch A, small; PM calls unless I disagree) · **Brief:**
 [first-friend slice](../briefs/2026-12-11-first-friend-slice.md) · **Triage:**

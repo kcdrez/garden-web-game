@@ -1,6 +1,6 @@
 # Bees as friends: personalities, knacks, and bee-to-plant talk
 
-Desireé, 2026-12-11 (round 2). No separate brief (KC's direction is below). Related: [mechanics goals](2026-12-11-mechanics-goals.md)
+Desmond, 2026-12-11 (round 2). No separate brief (KC's direction is below). Related: [mechanics goals](2026-12-11-mechanics-goals.md)
 (1C foraging bee, dew and nectar, the lens and the can), D217 (+ amendment), #108 (bee ladder), D259/D261/D265 (colour
 untouchable). **KC's direction:** bees are friends with personalities and mechanics; bees and plants talk ("he pollinated me,
 he's like a godfather to me"); the garden becomes a family, not only plants. **KC's round-1 answers:** shape = B (knacks) with A

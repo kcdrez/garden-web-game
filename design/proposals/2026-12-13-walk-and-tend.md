@@ -1,6 +1,6 @@
 # A gardener you walk: tending in the world, not in menus (2026-12-13)
 
-By Desireé. Proposes only; KC decides. KC's brainstorm (word vomit, not a decision): a player character walks the garden
+By Desmond. Proposes only; KC decides. KC's brainstorm (word vomit, not a decision): a player character walks the garden
 (keys or point-and-click), walks up to a plant and tends it with a tool, sees it is thirsty or has aphids, carries plants to
 the nursery, brings a bee box with a bee friend to pollinate. Question: [#133](../open-questions.md). No brief yet; Paige
 should write one if KC wants this. Context: [#132](../open-questions.md) (KC's desktop playtest: timers are a gate for a

@@ -1,6 +1,6 @@
 # When do spots land? (T2, the 4th pairing; first-friend slice)
 
-**Date:** 2026-12-11 · **By:** Simon · **For:** Paige (PM call 1), Desireé, KC
+**Date:** 2026-12-11 · **By:** Simon · **For:** Paige (PM call 1), Desmond, KC
 **Source:** the built Meadow rules on main (5bbfac8), `src/game/` played directly (not the model). Numbers from
 `MEADOW_START` and `FIRST_FRIEND` in `src/game/content.ts` (#96 placeholders).
 **Run:** `npm install`, then `npx tsx tools/spots.ts` (under a second; `SPOTS_AT=5`, `LADDER=1.2`, `RAISE=0.8`, `TRACE=1`).
@@ -59,7 +59,7 @@ after ~4.5 open minutes. **Count 5 puts busy players at ~8–12 min** (option A 
 Ladder ±20%: count 4 busy stays at 6.2–8.9 min; count 5 eager 10.3–13.7. First-friend raise ±20%: count 4 stays at 6.3–8.7.
 At count 4, no ±20% change brings busy players near 10 min. Count 5 lands at about 10 within that range.
 
-## Assumptions (for Desireé / Paige)
+## Assumptions (for Desmond / Paige)
 - "Lands" = the spotted seed opens in the nursery and the player sees it (the spots line shows there).
 - Partners are picked at random among the free ones. Partner choice doesn't change timing. Red is the first pick.
 - The reaction, tap and naming times above are guesses, not measured. KC's own play-through is the real check.
@@ -68,9 +68,9 @@ At count 4, no ±20% change brings busy players near 10 min. Count 5 lands at ab
 Whether 8 vs 12 minutes *feels* different, whether the moment lands better after the first cross is raised (one at a
 time) than mid-flurry, and which policy KC actually plays. Scripted players don't get curious or bored.
 
-## Options for Desireé and Paige (proposals; Paige and KC decide)
+## Options for Desmond and Paige (proposals; Paige and KC decide)
 - **A. Count 5** (one constant). Busy players get it at ~8–12 min, a typical player ~21 min by the clock with
-  step-aways. That's near the 10-min line and Desireé's ~15–20. Cost: one-at-a-time players wait ~40–70 min.
+  step-aways. That's near the 10-min line and Desmond's ~15–20. Cost: one-at-a-time players wait ~40–70 min.
 - **B. Keep 4.** It lands at ~7–8 min busy and 27–38 min one at a time. That's under the PM's line, but it's already the
   only count where careful players get it in the first session hour.
 - **C. Count 7 or 8.** 10–15 min busy, but 1.5–3 h one at a time, plus a 💧 squeeze. Not recommended.

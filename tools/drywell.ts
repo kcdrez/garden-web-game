@@ -3,7 +3,7 @@
 // growing and the builder idle, in the first session and on day 1? What do they plant in hour 1? How long does the
 // first sunflower bloom wait for the 10-minute Hive? Then: do four water levers remove that state or only move it?
 // Plays the BUILT game (src/game/, content/ as on main). Levers patch content numbers in this process only.
-// Then scores Desireé's options A–C against her targets T1–T8 (design/proposals/2026-12-10-dry-well.md, Part 1 §1.5).
+// Then scores Desmond's options A–C against her targets T1–T8 (design/proposals/2026-12-10-dry-well.md, Part 1 §1.5).
 // Run: npx tsx tools/drywell.ts            (options × targets table, ~1 min)
 //      npx tsx tools/drywell.ts base       (one option by id: per profile and policy pair, 30- and 60-min sessions)
 //      npx tsx tools/drywell.ts E          (option E, the gift water, on §1.7's restated targets and T9; WHY=1 prints each T9 miss)
@@ -74,7 +74,7 @@ interface Lever {
   hiveMin?: number;
   /** Option E: the gardener's gift water at the tutorial's end (TUTORIAL.gift.water, today 1). */
   giftWater?: number;
-  /** Desireé's sunflower pick: once the Hive is being built, the waiting bloom goes to it (honey when it's done). */
+  /** Desmond's sunflower pick: once the Hive is being built, the waiting bloom goes to it (honey when it's done). */
   bloomToHive?: boolean;
   builds?: BuildPolicy[];
 }
@@ -94,19 +94,19 @@ const LEVERS: Lever[] = [
   { id: 'B-8', name: 'B: Well 2 (60 🪙, 20 m) → +8 every 15 m (all rows × 1.6)', well2: { ...B2, amountScale: 1.6 }, builds: WELL_BUILDS },
   { id: 'B-8+36', name: 'B-8 + start 36', startWater: 36, well2: { ...B2, amountScale: 1.6 }, builds: WELL_BUILDS },
   { id: 'B-8+48', name: 'B-8 + start 48', startWater: 48, well2: { ...B2, amountScale: 1.6 }, builds: WELL_BUILDS },
-  // Simon's variant (not Desireé's draft): Well 2 priced so it's affordable when the Hive finishes (~48 🪙 in hand at 18 min).
+  // Simon's variant (not Desmond's draft): Well 2 priced so it's affordable when the Hive finishes (~48 🪙 in hand at 18 min).
   { id: 'B-8@40', name: 'B-8 with Well 2 at 40 🪙', well2: { cost: 40, buildMs: 20 * MIN, amountScale: 1.6 }, builds: WELL_BUILDS },
   { id: 'B-8@40+36', name: 'B-8 with Well 2 at 40 🪙 + start 36', startWater: 36, well2: { cost: 40, buildMs: 20 * MIN, amountScale: 1.6 }, builds: WELL_BUILDS },
   { id: 'B-8@40+48', name: 'B-8 with Well 2 at 40 🪙 + start 48', startWater: 48, well2: { cost: 40, buildMs: 20 * MIN, amountScale: 1.6 }, builds: WELL_BUILDS },
   { id: 'A-48+pick', name: 'A-48 + the bloom goes to the Hive at its start', startWater: 48, bloomToHive: true },
   { id: 'B-8+48+pick', name: 'B-8+48 + the bloom goes to the Hive at its start', startWater: 48, well2: { ...B2, amountScale: 1.6 }, bloomToHive: true, builds: WELL_BUILDS },
-  // Option E (Desireé, proposal §Option E): the gift waters something slow. Run: `npx tsx tools/drywell.ts E`.
+  // Option E (Desmond, proposal §Option E): the gift waters something slow. Run: `npx tsx tools/drywell.ts E`.
   { id: 'E-16/24', name: 'E: gift water 16, start 24', giftWater: 16 },
   { id: 'E-16/30', name: 'E: gift water 16, start 30', giftWater: 16, startWater: 30 },
   { id: 'E-20/24', name: 'E: gift water 20, start 24', giftWater: 20 },
   { id: 'E-20/30', name: 'E: gift water 20, start 30', giftWater: 20, startWater: 30 },
   { id: 'E-16/24+pick', name: 'E-16/24 + the bloom goes to the Hive at its start', giftWater: 16, bloomToHive: true },
-  // The sunflower section (T8): today's game with the Hive at 2 m, or with Desireé's pick.
+  // The sunflower section (T8): today's game with the Hive at 2 m, or with Desmond's pick.
   { id: 'hive2', name: 'today + Hive build 2 m', hiveMin: 2 },
   { id: 'pick', name: 'today + the bloom goes to the Hive at its start', bloomToHive: true },
 ];
@@ -367,7 +367,7 @@ function runOne(prof: Profile, pol: CropPolicy, bpol: BuildPolicy, lever: Lever,
   };
   while (t < DAY) {
     if (here) {
-      // Desireé's pick: once the Hive is being built, the waiting bloom leaves its plot for the Hive's first slot.
+      // Desmond's pick: once the Hive is being built, the waiting bloom leaves its plot for the Hive's first slot.
       // Through the game's own harvest (D174 is built: a Hive being built takes flowers), so its `unlessStuck` guard
       // applies: a broke player's bloom is refused and stays to be sold (Devin's catch, 2026-12-10).
       if (lever.bloomToHive && s.hive.buildStartedAt !== null && !s.hive.built && bloomOnPlot(s, t) >= 0) {

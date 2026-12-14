@@ -1,6 +1,6 @@
 # Cute first? What the fun is, what's chore, and what survives (#91 on hold)
 
-**Date:** 2026-12-10 · **By:** Desireé (game designer) · **For:** KC (core direction, decides), Paige (scope, brief,
+**Date:** 2026-12-10 · **By:** Desmond (game designer) · **For:** KC (core direction, decides), Paige (scope, brief,
 records), Simon and Devin (the test slice in §5)
 **Status:** proposal, nothing decided.
 **Brief:** none written for this question. The nearest is [the core loop](../briefs/2026-12-10-core-loop.md) (#91).

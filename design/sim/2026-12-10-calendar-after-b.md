@@ -1,5 +1,5 @@
-# Sim: D138's calendar after option B part 1 (herbs off), plus Desireé's Bees / Boxes gates
-**Date:** 2026-12-10 · **By:** Simon · **For:** Paige, Desireé, KC · **Asked by:** D167 item 7, D169 item 3b; four checks from the [Bees / Boxes timing proposal](../proposals/2026-12-10-bees-boxes-timing.md)
+# Sim: D138's calendar after option B part 1 (herbs off), plus Desmond's Bees / Boxes gates
+**Date:** 2026-12-10 · **By:** Simon · **For:** Paige, Desmond, KC · **Asked by:** D167 item 7, D169 item 3b; four checks from the [Bees / Boxes timing proposal](../proposals/2026-12-10-bees-boxes-timing.md)
 **Model:** the **built** game at 8f3b01e through `src/game/` (midgame-coins `play` bot, as [spread C levers](2026-12-10-spread-c-levers.md)). Soil 2 at 5 🍯 + 4 📖 (D146). 45 days, medians; kinds table 10 seeds, gates 5 seeds.
 **Flags are set explicitly per run** (not read from `content.ts`): before = `HERBS.enabled = true`, `SEEDING_GIVES = [lavender, clover]`; after = `false`, `[lavender]`. The bot never goes to seed, so `SEEDING_GIVES` changes nothing it does. Gates go through `BEES_OPENS_AFTER.boxes` and the first knob level's `after` (content.ts copies the hook at load).
 **Reproduce:** `npm install`, then `npx tsx tools/progression/calendar-after-b.ts` (~2 min; `CB_PART=1` herbs only, `CB_PART=2` gates only, `CB_SEEDS=10`).
@@ -36,7 +36,7 @@ Bold = off D138's tolerance (±1 day in week 1, ±20% after). Pass count on the 
 - **Bee levels come sooner** for kinds-first players (regular's 4th bee level d19 → d13), since the honey Herbs took goes to them.
 - **Coins:** active (cheapest) holds 11k 🪙 (was 5k): no pots to buy. Regular and casual unchanged (~17–22k).
 
-## Desireé's four checks (herbs off; gate A = `boxes: ['soil3']`, `richComb: ['soil4']`)
+## Desmond's four checks (herbs off; gate A = `boxes: ['soil3']`, `richComb: ['soil4']`)
 1. **Soil 3 on day 1: yes, for actives playing kinds first** (study starts d1 in the median). Under A, **3 of 10 active seeds see Boxes open on day 1**, at 22:06–23:17 (the last visit). **A' (`boxes: ['soil3', 'water2']`) fixes it: 0 of 10** (racers and actives, both orders). A' costs regular ~0–1 visit, casual and once a day 1–2 days later Boxes (kinds first: casual d4 → d5, once a day d7 → d9).
 2. **Rich comb at Soil 4:** kinds-first players don't change at all (they studied Rich comb late anyway, d12 for regular). Cheapest-order players get the **early kinds sooner** (one fewer cheap bee row soaking honey: casual Soil 3 d16 → d11, Water 2 d7 → d5) but **regular Water 4 slips d18 → d27** (off target, 14–16 +20%). With Boxes bought it's d11 → d15 (on target). **Option B (both at Soil 3) is worse, not better:** Soil 4 regular d17 → d22, casual d28 → d38; Water 4 regular d23. Passes, cheapest: today 14, A 13, B 12 of 24.
 3. **Casual hive with Boxes bought:** the hive is at its 5 flowers during a visit from **day 2** (cheapest) / **day 3** (kinds first). Under A, Boxes opens **d12** (cheapest) / **d4** (kinds first); before that, **64% / 25%** of casual visits hit capacity. Today (no gate) a casual has box 1 by d3. **So in the cheapest order, the gate holds back the away player's tool for ~10 days.**

@@ -1,6 +1,6 @@
 // The nectar table (D271, Meadow builds only): nectar spent on a dish beside one friend; later a guest visits and is welcomed into
 // the guest book. Part of the content tables; see ./index.ts. Three guests to start; no paid rerolls, ever.
-// [PLACEHOLDER: all numbers, names and words; Simon sizes, Desireé drafts the words, Arthur the art]
+// [PLACEHOLDER: all numbers, names and words; Simon sizes, Desmond drafts the words, Arthur the art]
 
 import { MINUTE } from './time';
 import type { Lean } from './stageMoments';

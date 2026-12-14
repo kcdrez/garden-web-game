@@ -1,6 +1,6 @@
 // The bee's treat errand (bee task 2, D296; Meadow builds only): pay a little nectar and the bee forages, then brings back a
 // find. Part of the content tables; see ./index.ts. The flight and nap are the knack's (beeFolk.ts) times of these bases.
-// [PLACEHOLDER: all numbers and words, D266; Simon sizes them, Desireé drafts the words. The find is always worth less than the treat.]
+// [PLACEHOLDER: all numbers and words, D266; Simon sizes them, Desmond drafts the words. The find is always worth less than the treat.]
 
 import { SECOND } from './time';
 

@@ -1,4 +1,4 @@
-# Juggle slice: do the plants still feel like friends? (Desireé)
+# Juggle slice: do the plants still feel like friends? (Desmond)
 
 Brief: [walk-and-tend-juggle](../briefs/2026-12-13-walk-and-tend-juggle.md). Context: [juggle revision](2026-12-13-juggle-revision.md), [F spec](2026-12-13-why-breed-f-spec.md). D234 (personality = who they are plus a small visible inherited effect), D311 b (soft consequences). Throwaway slice.
 
