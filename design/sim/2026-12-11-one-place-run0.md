@@ -1,6 +1,6 @@
 # One place, run 0 and run 1 (D226; D225 modelled before it lands)
 
-**Date:** 2026-12-11 · **By:** Simon · **For:** Desire, Paige (D225 row check), KC (P8, rhythm)
+**Date:** 2026-12-11 · **By:** Simon · **For:** Desireé, Paige (D225 row check), KC (P8, rhythm)
 **Source:** built rules on main (c1f2db9: bees, stowaway, the pod + D222) up to each pod's open; **D225's cradle row is
 modelled in `tools/oneplace.ts`** (src/ untouched): the pick plants at once, no beds, leaves on their own, bloom tap.
 Recheck against Devin's build when it lands. 30 seeded runs per cell; first open d1 08:00; asleep 23:00–07:00.
@@ -25,7 +25,7 @@ Recheck against Devin's build when it lands. 30 seeded runs per cell; first open
 | Returner choosy | 12 h | d6 (12/30) | rarely | none |
 | Wander (any) | 17 m / 21 m / 12 h | ~never (0–1 of 30) | none | none |
 - Rings come 25 min (eager) to 12 h (returner) after stripes: one striped × one pure spotted, a generation sooner, as
-  Desire said. Patches come one step later again.
+  Desireé said. Patches come one step later again.
 - **Returner stripes is still day 3.** No beds fixes the spotted friend (same day), but each generation still costs a visit.
 
 ## Run 0: row, friends, near-twins
@@ -55,7 +55,7 @@ A-flat delays the typical player's stowaway (17 m vs 8 m: the first friend takes
 | P8-base | 70 / 182 / 399 (395) | 34% / 17% | 11 | 62 m / 4.6 h / d3 07:30 | 8 / 8 |
 | **P8-gen** | **205 / 492 / 890 (886)** | 32% / 13% | 11 | 33 m / 43 m / d2 20:00 | 9–12 / 16–23 |
 | P8-max | 66 / 178 / 402 (399) | 34% / 17% | 10 | 62 m / 4.7 h / d3 07:30 | 8 / 8 |
-- **P8-gen fails Desire's line:** near-twins +124% (typical) to +178% (eager, 1,418 friends by d7). Choosy pays 2,083 drift
+- **P8-gen fails Desireé's line:** near-twins +124% (typical) to +178% (eager, 1,418 friends by d7). Choosy pays 2,083 drift
   taps by d7. Shallow pairs stay 5–30 s forever, so bees never slow.
 - **P8-max ≈ P8-base:** bees reach the 10–15 min rungs within the first hour, so the generation rarely wins.
   KC's "depth costs more" barely shows.
@@ -64,10 +64,10 @@ A-flat delays the typical player's stowaway (17 m vs 8 m: the first friend takes
 ## Surprises
 - **Wander never reaches stripes:** the default pick (D224, newest pattern) plus random partners keeps patterns as carriers.
 - **The colour space is the near-twin problem:** 3 primaries blend into ~8–12 colour-name × pattern looks.
-  Timers can't add variety (Desire's point stands; new kinds can).
+  Timers can't add variety (Desireé's point stands; new kinds can).
 - Shallow pairings (an elder or a gen-1 parent) are 1/3 of a wanderer's pairings and ~70–80% of a returner's.
 
-## Assumptions (for Desire)
+## Assumptions (for Desireé)
 Raise ladder indexed by friends *planted* so far (not bloomed). Bee ghost cells count as row cells. Choosy compares against
 your friends in the Meadow and the row (elders excluded, or the first pick would drift); it pairs like wander. Wander takes
 the pod's default seed. G1 offers still fire on a 4 h return (P7 not modelled). The build can't see the sim's row, so a
@@ -117,9 +117,9 @@ An earned gift opens straight into the row (D232): no bee, and it isn't a pairin
   by day 3: a pattern-focused player stops pairing with the remaining elder. Under E2 most chase runs miss it (3–9 of 30).
   One-at-a-time returners rarely get E2's second gift by day 3 (1 of 30).
 - **G1 as built (a 4 h return)** gives eager and typical players nothing until the d2 and d3 mornings (their breaks are
-  under 4 h). That confirms Desire's finding.
+  under 4 h). That confirms Desireé's finding.
 - **Spots and stripes barely move:** gift seeds take early raise-ladder rungs. Under E1 that pushes the eager stowaway's
   bloom from 12 to 17 min. Stripes (chase) shift ≤ 0.7 h; returner stripes stay on d3.
-- **Option for Desire / KC:** E2 spreads the gifts only for slow players. If the goal is "not all three in the first
-  sitting" for typical players too, a count-based trigger may be needed, or accept D233's dense first hour (Desire's
+- **Option for Desireé / KC:** E2 spreads the gifts only for slow players. If the goal is "not all three in the first
+  sitting" for typical players too, a count-based trigger may be needed, or accept D233's dense first hour (Desireé's
   pushback) and take E1 for simplicity. Either way, a chase player needs the picker's "counts for Linden's gift" hint.

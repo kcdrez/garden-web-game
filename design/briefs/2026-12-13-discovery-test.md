@@ -1,6 +1,6 @@
 # Brief: discovery and breeding test (Option A)
 
-**Date:** 2026-12-13 · **For:** Desire (traits and lines), Devin (build), KC (plays) · **Status:** Approved by KC ([D326](../open-questions.md)); scope = PM call, KC can override
+**Date:** 2026-12-13 · **For:** Desireé (traits and lines), Devin (build), KC (plays) · **Status:** Approved by KC ([D326](../open-questions.md)); scope = PM call, KC can override
 **Links:** [proposal](../proposals/2026-12-13-discovery-first.md) · [D325 best moment](../open-questions.md) · [D324 lean](../open-questions.md)
 
 ## Intent

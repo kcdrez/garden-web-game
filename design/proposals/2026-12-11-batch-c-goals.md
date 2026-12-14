@@ -1,4 +1,4 @@
-# Batch C, goals first: what kind of game, what personalities do, friends leaving, near-twins (Desire)
+# Batch C, goals first: what kind of game, what personalities do, friends leaving, near-twins (Desireé)
 
 **Date:** 2026-12-11 · **Asked by:** Paige (backlog Now, item 5: batch C, #97, #101, #102; goals first, options only
 after KC confirms) · **Brief:** none yet. This goals draft is the input; Paige writes the brief from what KC confirms
@@ -122,7 +122,7 @@ friends can go)?
 - 💰: nothing at the goals stage.
 
 ## Discussion
-(KC's pushback and Desire's replies go here.)
+(KC's pushback and Desireé's replies go here.)
 
 ## Decision
 Pending.

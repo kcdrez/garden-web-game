@@ -1,6 +1,6 @@
 // The jars (mechanics round, D268; Meadow builds only): what friends give and the player keeps. Part of the content tables;
 // see ./index.ts. Dew comes from shade friends, nectar from sun friends.
-// [PLACEHOLDER: all numbers and words; Simon sizes them, Desire drafts the words]
+// [PLACEHOLDER: all numbers and words; Simon sizes them, Desireé drafts the words]
 
 import { SECOND } from './time';
 import type { Lean } from './stageMoments';

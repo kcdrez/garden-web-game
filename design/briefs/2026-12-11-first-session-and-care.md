@@ -1,9 +1,9 @@
 # Brief: the first session, step by step, and why you care about each friend
 
-**Date:** 2026-12-11 · **By:** Paige (PM) · **For:** Desire (design), then Simon (checks the timeline), Arthur (a
+**Date:** 2026-12-11 · **By:** Paige (PM) · **For:** Desireé (design), then Simon (checks the timeline), Arthur (a
 glance at stage art only; placeholder art, D215)
 **Status:** Approved (PM, KC can override; D256) · In design: KC picked B with C next (D257–D261, 2026-12-11);
-Desire revised B's pests (d46327c), Simon simmed (c52b851); **in build:** the slice is scoped in
+Desireé revised B's pests (d46327c), Simon simmed (c52b851); **in build:** the slice is scoped in
 [the slice brief](2026-12-11-first-session-slice.md) (D263).
 **Links:** [KC's words, verbatim](../playtest-2026-12-10.md) ("Opening framework and 'why do I care'") ·
 [D256 (triage)](../open-questions.md) · [#109, #110](../open-questions.md) ·
@@ -47,7 +47,7 @@ reshape: a longer growth phase moves where the wait sits.
 - At minute 5: two or three friends, and KC can say who each one is.
 - The waits get longer and that feels right, because each one has something in it.
 
-## Goals (draft for KC; Desire may sharpen them)
+## Goals (draft for KC; Desireé may sharpen them)
 - **F1. Every step teaches one thing.** In KC's format: step, timing, intended lesson. No step without a lesson.
 - **F2. Longer waits, more in them.** Waits grow, not linearly ("growth times aren't linear"); each longer wait holds
   more to do or see.
@@ -89,7 +89,7 @@ reshape: a longer growth phase moves where the wait sits.
   A longer growth phase with stages (#110) likely means growth gets its own per-stage timings anyway, which may
   absorb 1 and 2.
 
-## What Desire delivers
+## What Desireé delivers
 1. Goals, targets and non-goals above, sharpened or pushed back on (short).
 2. 2–4 options (one bold), each a full timeline from step 0 to ~5:00 in KC's format (KC's steps 0–5 weighed: keep,
    adjust or reorder, with the reason), saying where each stage's moment
@@ -101,8 +101,8 @@ reshape: a longer growth phase moves where the wait sits.
 4. A recommendation, and what's the thinnest playable slice of it.
 
 ## Flow (KC, 2026-12-11)
-**Desire proposes → Simon sims the timeline → KC decides → Paige scopes a thin slice → Devin builds.** Nothing is
-built before Simon has weighed the timing numbers. Desire writes each option's timeline in a form Simon can model
+**Desireé proposes → Simon sims the timeline → KC decides → Paige scopes a thin slice → Devin builds.** Nothing is
+built before Simon has weighed the timing numbers. Desireé writes each option's timeline in a form Simon can model
 (every step's timing and what the player does).
 
 **What Simon checks, per option, across his player profiles (eager, typical, returner):**
@@ -114,7 +114,7 @@ built before Simon has weighed the timing numbers. Desire writes each option's t
   wobble. Flag any step where its lesson gets lost, such as a wait hidden under another wait.
 - **Pile-up:** seeds or friends waiting unattended (≤ 1 seed waiting, D252), and whether stages or care actions stack
   into chores.
-Simon proposes number changes; he doesn't decide. KC picks with Desire's options and Simon's report side by side.
+Simon proposes number changes; he doesn't decide. KC picks with Desireé's options and Simon's report side by side.
 
 **Size:** design is small to medium. The build that follows is likely medium (new stage states, care actions, art);
 Paige scopes it into a thin slice before Devin starts.

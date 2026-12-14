@@ -2,7 +2,7 @@
 
 > **Superseded (KC, 2026-12-13):** its premise, D217 "breeding is the game", is obsolete. See [care and bond](2026-12-13-care-and-bond.md) and [#129](../open-questions.md). Not decided; kept for the record.
 
-Date: 2026-12-13. By Desire. Proposes only; KC decides. **No brief exists** for this question (the role file asks for
+Date: 2026-12-13. By Desireé. Proposes only; KC decides. **No brief exists** for this question (the role file asks for
 one); Paige may want to write one before KC picks. Sources: D193, D217 (and its amendment), D233, D234, #95, #97.
 
 ## The question and KC's direction
@@ -12,7 +12,7 @@ one); Paige may want to write one before KC picks. Sources: D193, D217 (and its 
 
 ## What happened to round 1's slice 2
 D193 item 1 cut per-kind verbs, treats, errands, chat memory and 4 personalities x 25 lines from the first-friend
-slice, and item 2 left "how much to keep" for Desire's round 2. Since then, by piece:
+slice, and item 2 left "how much to keep" for Desireé's round 2. Since then, by piece:
 - **Errands and treats:** built, as the bee's treat errand (D296, 7d72355). Friends are not involved; the bee is.
 - **Personality voice:** built (3 voices, bee voices, lens lines D298).
 - **Per-kind verbs:** dead with the harvest loop (D217). One kind in play; revisit when the second kind lands (#94).

@@ -5,7 +5,7 @@
 **Note (PM, 2026-12-11):** batch 1 is committed (1dcce27). Batches 3-4 rewritten after KC's D265 (#114-#116) on top
 of D264 (pests by stage, away or here). Batch 1 and 2 stand.
 **Links:** [parent brief](2026-12-11-first-session-and-care.md) ·
-[Desire's proposal](../proposals/2026-12-11-first-session-and-care.md) (option B, its slice, and "Pests that slow, not
+[Desireé's proposal](../proposals/2026-12-11-first-session-and-care.md) (option B, its slice, and "Pests that slow, not
 pause") · [Simon's run](../sim/2026-12-11-first-session.md) (c52b851) · KC's picks [D257–D262](../open-questions.md) ·
 open: [#112, #113](../open-questions.md)
 
@@ -105,6 +105,6 @@ seen vs unseen marks, the pest gone at stage end, nothing ever faster than untou
 Checks: as batch 3. **Then KC plays the slice** (fresh save, either core); Arthur glances at the cell states. Simon's
 model covers this slice (D264 numbers); no rerun unless KC changes #113.
 
-## The writing Devin needs (placeholders; Desire's lines where she has them, names last)
+## The writing Devin needs (placeholders; Desireé's lines where she has them, names last)
 Stage words; the shape question and the two lean words; ~6 "loves" lines; the aphid and thirst lines by voice (one
-each is fine); "They wandered off"; two thirst facts. Devin uses Desire's proposal lines and stand-ins for the rest.
+each is fine); "They wandered off"; two thirst facts. Devin uses Desireé's proposal lines and stand-ins for the rest.

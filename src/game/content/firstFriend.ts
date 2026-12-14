@@ -22,7 +22,7 @@ export const FIRST_FRIEND = {
   huffMs: 24 * HOUR,
   /** How often an open game notes that it's being seen (a return is measured from the last note). */
   seenEveryMs: 1 * MINUTE,
-  /** The gardener's lines in the Meadow (Desire's drafts, round 4; the spots line is KC's own). */
+  /** The gardener's lines in the Meadow (Desireé's drafts, round 4; the spots line is KC's own). */
   gardener: {
     pick: 'Each of my old things can set a seed on their own. Pick one, and it’s yours.',
     firstFlower: 'Your {name}’s flowered, and the bee’s buzzing about. Who should it visit?',

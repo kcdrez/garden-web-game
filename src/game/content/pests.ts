@@ -1,5 +1,5 @@
 // Pests and the helper (B's slice, batch 3; D264, D265; Meadow builds only). Part of the content tables; see ./index.ts.
-// [PLACEHOLDER: all numbers from Simon's tending run (885d85d) and all words; Desire drafts them]
+// [PLACEHOLDER: all numbers from Simon's tending run (885d85d) and all words; Desireé drafts them]
 
 import { SECOND } from './time';
 

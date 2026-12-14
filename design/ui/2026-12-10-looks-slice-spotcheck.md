@@ -16,7 +16,7 @@ Spots, stripes and the hybrid's pale bottom read at Meadow size and at packet si
 | 1 | "A new nursery spot" appended to the pairing toast, no "!" | **Accept.** Keeping Undo matters more; the `New` mark on the spot carries the moment. The toast runs to 3 lines on phone, which is fine. |
 | 2 | Desktop keeps 2 columns (Meadow is a 400px panel) | **Accept, my spec was wrong.** 4 columns in ~360px would crush the labels. I'll fix spec §5 and the style guide: 2 columns at every width, 176px spots from 1200px. |
 | 3 | Seedling card's look words on their own line | **Accept.** The title is already `Biscuit × Moss`, so its own line reads better than the sub line I specced. |
-| 4 | Awake/Resting still says `0 💧/hr` | **Change the words (polish).** `0 💧/hr` reads like a bug next to Resting's `No Water`. Show `No Water · Gift grows` when upkeep is 0. **For Paige/Desire:** with no upkeep, Awake vs Resting is no longer a choice in the POC, so hiding the switch there may be better. Not my call. |
+| 4 | Awake/Resting still says `0 💧/hr` | **Change the words (polish).** `0 💧/hr` reads like a bug next to Resting's `No Water`. Show `No Water · Gift grows` when upkeep is 0. **For Paige/Desireé:** with no upkeep, Awake vs Resting is no longer a choice in the POC, so hiding the switch there may be better. Not my call. |
 
 ## Polish (none of these block KC's play)
 

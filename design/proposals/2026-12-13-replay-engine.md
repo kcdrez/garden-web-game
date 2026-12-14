@@ -1,6 +1,6 @@
 # The replay engine: what makes the 60th visit worth it (2026-12-13)
 
-By Desire. Proposes only; KC decides. Brief: [rethink the core direction](../briefs/2026-12-13-rethink-core-direction.md), last section ("the replay question").
+By Desireé. Proposes only; KC decides. Brief: [rethink the core direction](../briefs/2026-12-13-rethink-core-direction.md), last section ("the replay question").
 Builds on [Option A, designed](2026-12-13-option-a-design.md) ([D304, D305](../open-questions.md)). Every number and word below is `[PLACEHOLDER]`.
 
 ## Summary

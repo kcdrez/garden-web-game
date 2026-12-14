@@ -1,6 +1,6 @@
 # Proposal: which Bees knob opens first, and when the second knob and Boxes open (B item 5)
 
-**Date:** 2026-12-10 · **By:** Desire (game designer) · **For:** Paige (records), KC (can override)
+**Date:** 2026-12-10 · **By:** Desireé (game designer) · **For:** Paige (records), KC (can override)
 **Brief:** [density trim B](../briefs/2026-12-10-density-trim-b.md), part 2 item 4 · **Decisions:** D166, D167, D169 item 1
 **Inputs:** [mechanic density review](../reviews/2026-12-10-mechanic-density.md) §1–3 ·
 [spread C levers sim](../sim/2026-12-10-spread-c-levers.md) (kind days per profile) · [D29 run 1](../sim/2026-12-10-d29-run1.md)

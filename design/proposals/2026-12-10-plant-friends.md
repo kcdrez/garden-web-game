@@ -1,6 +1,6 @@
 # Plant friends: what you do with them, from the first seed to the endgame (#92)
 
-**Date:** 2026-12-10 · **By:** Desire (game designer) · **For:** KC (core direction, decides), Paige (scope, records),
+**Date:** 2026-12-10 · **By:** Desireé (game designer) · **For:** KC (core direction, decides), Paige (scope, records),
 Arthur (feel), Devin and Simon (the slice in Part 3)
 **Status:** round 1 picks are in from KC (shape A, E1, lineage you can see). **Round 2 below** (looks and breeding
 depth, a spend currency, reveal pacing) is a proposal; nothing in it is decided.
@@ -738,7 +738,7 @@ surprise.
 ## Discussion
 - **2026-12-10, KC (round 1 response, verbatim in [playtest-2026-12-10.md](../playtest-2026-12-10.md)):** shape A, E1,
   a visible lineage; a currency like water and "how rude you left us"; shorter playtest times; weird colours, textures
-  and deep hybrids as a hook. **Desire:** answered in Round 2 above. Pushback on a lasting "mad" (H2) and on water spent
+  and deep hybrids as a hook. **Desireé:** answered in Round 2 above. Pushback on a lasting "mad" (H2) and on water spent
   on friends' care (C1); both have kinder versions (H1, C2).
 
 ## Decision

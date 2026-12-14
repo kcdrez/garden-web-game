@@ -1,6 +1,6 @@
-# Timing and flow under one place (Desire's half of the timing pass)
+# Timing and flow under one place (Desireé's half of the timing pass)
 
-Desire, 2026-12-11. **Balance question:** numbers first (KISS); rule changes only as tested fallbacks.
+Desireé, 2026-12-11. **Balance question:** numbers first (KISS); rule changes only as tested fallbacks.
 
 **Inputs:** Simon's [timing and flow report](../sim/2026-12-11-timing-flow.md) (`tools/flow.ts`), the
 [one-place brief](../briefs/2026-12-11-one-place.md) (D225: the cradle row, leaves on their own, no beds),

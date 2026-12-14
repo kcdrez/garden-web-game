@@ -1523,12 +1523,12 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   1. **The dry well ("I have money but no water and nothing building/growing … Id probably quit"): design now, KC
      decides.** The strongest note. Not a blocker: it's the real first hour, which is what the test is for, and a
      mid-save change would spoil the read. **No quick number change now:** start water and the batches are KC's (D18,
-     D27), a bigger start may only move the wall later, and it shifts the calendar Simon just measured. Desire draws
+     D27), a bigger start may only move the wall later, and it shifts the calendar Simon just measured. Desireé draws
      options (one bold) and Simon measures dry-and-idle minutes per profile, then KC picks (#89).
      [Brief](briefs/2026-12-10-dry-well.md). Survives #88.
   2. **The sunflower and the 10-minute Hive ("feels bad harvesting it, feels bad keeping it"): next play build;
-     Desire picks the fix.** It's the first bee moment and it stacks on item 1 (builder busy, well dry, the one plot
-     held). Small: numbers (the Hive's build time) or letting the bloom go to the Hive while it's built; Desire says
+     Desireé picks the fix.** It's the first bee moment and it stacks on item 1 (builder busy, well dry, the one plot
+     held). Small: numbers (the Hive's build time) or letting the bloom go to the Hive while it's built; Desireé says
      which, Simon checks D64's first session if a time changes. Survives #88 (beat 2 is unchanged).
   3. **"Just doing peas for a while" after the Hive: punt, no change.** KC: "unsure if good or bad". Simon reports the
      first-hour planting mix inside item 1's runs (peas may simply be the best use of scarce water, which item 1
@@ -1554,7 +1554,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   - **Who and when:** Manny's first pass is running on the current build, so items 4–9 start after it (the developer
     doesn't change the working tree under the pass). Arthur can spec 4, 6, 7 and 9 now. Items 5 and 8 go to
     `bugs.md` with Manny's list (the PM doesn't edit it while Manny writes it).
-- **D171: the Bees knob and 📦 Boxes gates: Desire's option A with Simon's refinement (A′) (PM call, KC can override,
+- **D171: the Bees knob and 📦 Boxes gates: Desireé's option A with Simon's refinement (A′) (PM call, KC can override,
   2026-12-10; B item 5, D169 item 1).** Busy wings is the first knob (with the Hive and Almanac, as built). 📦 Boxes
   opens when both 🫐 Soil 3 and 💧 Water 2 are learned; Rich comb opens with 🍇 Soil 4:
   `BEES_OPENS_AFTER = { busyWings: [], boxes: ['soil3', 'water2'], richComb: ['soil4'] }`. Why: Simon's rerun found
@@ -1602,7 +1602,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
 - **D174: the dry well is option E, the gardener's gift waters something slow, plus the sunflower goes to the Hive
   once it's started (team pick under KC's delegation; KC reviews at the next playtest; 2026-12-10; #89, D170
   items 1–2).** KC, handing it over: "do whatever the group thinks best. so much iteration ill just review at the end or
-  when its ready to test". Desire, Simon and Paige agree on:
+  when its ready to test". Desireé, Simon and Paige agree on:
   1. **The gardener's tutorial gift water 1 → 16 💧.** It lands after the tutorial, so the first free choice has an
      onion's worth (14 💧) of water: 120/120 runs, whatever the player planted first.
   2. **Start water 24 → 30 💧. This changes KC's D18 (24); flagged for KC's review.** D18's shape stays (one big first
@@ -1610,7 +1610,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      the 90 🪙 Hive; the Hive slips from 8:10 to 17:02 and a third of Hive-first players don't start it in session 1.
      At 30 the tutorial buys one more pumpkin, and the onion and the Hive both go in by ~8:10 (Water 1 stays on the
      same visit).
-  3. **The sunflower bloom can go to the Hive once its build has started** (D170 item 2, Desire's pick). The bee
+  3. **The sunflower bloom can go to the Hive once its build has started** (D170 item 2, Desireé's pick). The bee
      carries it home: it leaves the plot, waits in the Hive's first slot shown on the build, and its honey starts when
      the Hive is done. Before the build starts, nothing changes (D65). Passes T8 (the bloom waits 0:04). The 10-minute
      Hive build stays: it's the builder's promise over minutes 8–18.
@@ -1633,7 +1633,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   [Playtest](playtest-2026-12-10.md) phase 4. KC's play build stays frozen; "Now" items join the D174 rebuild as
   batch j, after h / i and Arthur's spot-check fixes, before Manny's second pass (so he checks them).
   1. **No new goals, the flat ramp, the objective list, gardener vs discovery: goals first, then #88 goes to KC as
-     one decision.** The biggest note, and core direction: it is the problem story B (#88) claims to solve. Desire
+     one decision.** The biggest note, and core direction: it is the problem story B (#88) claims to solve. Desireé
      writes the targets first (KC's #89 rule): the wait ladder per player type, how often a new goal appears, which
      goals the gardener states and which are discovered. Simon measures today's ladder and E's (gaps between
      meaningful actions over two hours). Then #88 goes to KC with the rebuild, framed by this evidence, with the
@@ -1645,12 +1645,12 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      stay until it opens, and the Soil 1 / Water 1 rows name it as what they open. Arthur words it (D140's lock
      pattern), Devin builds. If story B changes the condition, only the line's words change.
   3. **Batches as a Well upgrade, Bees knobs as a Hive upgrade, an early faster Well: punt into #82 and #88.** Fits
-     D21 (buildings make numbers go up), but it moves Almanac chapters and the Well's ladder, both open. Desire takes
+     D21 (buildings make numbers go up), but it moves Almanac chapters and the Well's ladder, both open. Desireé takes
      "the batch size lives on the Well" as an option in #82's pass, and "the Bees knobs live on the Hive" into #88's
      pass. Comes back with #82 (after KC plays E).
   4. **Unclear unlock and effect words: Now (j2).** Corn's unlock shows what corn is (time, water, coins, as its seed
      card does), and the knob's `🌻 Sunflower in the Hive: 1m → 48s` says what it means in words (Arthur's rule #54;
-     Desire confirms the meaning). Stable under #88: rows keep their format.
+     Desireé confirms the meaning). Stable under #88: rows keep their format.
   5. **The 🍯 icon on the flower's harvest button: Now, folded into h** (Devin is changing that button for D174 item
      3). The button says where the flower goes (the Hive), not a payout; Arthur picks the label.
   6. **Bee boxes pointless early: no change.** D171's gate (Boxes after Soil 3 and Water 2, 743cd89) is built after
@@ -1674,7 +1674,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
 - **D177: what waits on #91, and this session's order (PM call, KC can override, 2026-12-10, at 5e42de7).**
   Checked against git: D174's h and i (edf37f2) and D175's j1–j3 with the spot-check fixes (276d6b3, 5e42de7) are built.
   1. **Simon's water-rhythm run finishes, as an input to #91 only.** It measures one candidate for the core loop's water
-     pace; it isn't built or tuned on its own. Its report goes to Desire's core-loop proposal and gets scored against
+     pace; it isn't built or tuned on its own. Its report goes to Desireé's core-loop proposal and gets scored against
      #91's goals once they're written. D174's confirm run (the tapper's 0/16) folds into it: E itself may change.
      Rejected: building the rhythm now (it sets the loop's pace before the loop is defined); stopping the run (it is
      the evidence the proposal needs).
@@ -1699,14 +1699,14 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      carries into #92, the acts wait.
   2. **Carries over:** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee, #91's
      fast-then-slower ladder and offset tracks, the water rule (water may set the pace, never stops the garden).
-  3. **Order:** KC plays the Meadow start POC at real pace (2–3 days); Desire writes #92's goals and activities
+  3. **Order:** KC plays the Meadow start POC at real pace (2–3 days); Desireé writes #92's goals and activities
      ([brief](briefs/2026-12-10-plant-friends.md)) in parallel; KC decides #92; the PM cuts a thin slice on the POC.
      Nothing else is queued for Devin.
   4. **Risks the brief carries:** (a) not Pokémon or Tamagotchi: the starter pick and breeding are genre conventions,
      but no borrowed names, creatures, looks or catchphrases, and **no neglect** (a friend never gets sad, sick or dies
      when ignored; that would break the no-punishment promise); (b) scope creep: terrain, weather, neighbours and
      colour-breeding depth are later layers, named only; (c) too many friends: a big collection makes each one cheap
-     and the endgame a list ("lost after you get 2-3 graduated", KC). Desire answers how many friends a player should
+     and the endgame a list ("lost after you get 2-3 graduated", KC). Desireé answers how many friends a player should
      have, and what friend #20 is for, as part of #92.
   Rejected: building #91 or B-1 now (both rebuild the crop-to-coin path #92 may replace: "speeding up
   disappointment"); designing #92's activities after the POC test only (the two answer different questions and can
@@ -1714,14 +1714,14 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
 - **D179: the first week is shape A, one friend at a time (KC decision, 2026-12-10; part of #92).** KC: "first week
   you have one, maybe two friends. agree with A". You raise one friend from the master gardener's seed, then the
   second (one of the two starters you didn't pick); each joins the Meadow in turn. "Maybe two" leaves room for the
-  second friend arriving while the first is still growing; Desire sets the exact timing. Not picked: shape B (the
+  second friend arriving while the first is still growing; Desireé sets the exact timing. Not picked: shape B (the
   gardener's Meadow from minute 1) and shape C (bold: the plant leads). Neither was rejected outright; KC named only
   A. [Proposal](proposals/2026-12-10-plant-friends.md) §2.3
 - **D180: the endgame is E1, family and mentoring, with a visible lineage (KC decision, 2026-12-10; part of #92).**
   KC: "end game: e1 is fun. i also like the thought of being able to see the lineage \"Pip's g-g-grandchild\"".
   Graduates raise the next generation (pairing, mentoring, wishes, the family book), and KC adds that a friend's
   ancestry shows by name, e.g. "Pip's g-g-grandchild". How it shows (a line on the friend, the family book, both) is
-  Desire's and Arthur's to propose. Not picked: E2 (the Meadow as a living place) and E3 (bold: pass it on). Neither
+  Desireé's and Arthur's to propose. Not picked: E2 (the Meadow as a living place) and E3 (bold: pass it on). Neither
   was rejected; E2's group verbs and E3 (needs neighbours, Stretch) stay available as later layers.
   [Proposal](proposals/2026-12-10-plant-friends.md) §2.4
 - **D181: triage of KC's Meadow start POC notes and the rest of the #92 response (PM call, KC can override,
@@ -1731,7 +1731,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      becomes 10 s, 30 s, 1 m, 2 m, 5 m, 10 m, then 15 m repeating, and the child's look shows quickly. These are
      playtest numbers, not the game's: the real ladder is set in #92's slice. Rejected: waiting for round 2 (KC can't
      test the hook at the current pace, and it's a cheap number change).
-  2. **In design, round 2 (Desire): breeding depth.** Colour, texture ("a blue pumpkin with spots") and dials, mostly
+  2. **In design, round 2 (Desireé): breeding depth.** Colour, texture ("a blue pumpkin with spots") and dials, mostly
      generative with some named, prescriptive hybrids ("you got a dog-pumpkin"), how deep lines go (KC: "5,6,7 levels
      deep"). **Candidate core hook:** KC was "already thinking 'oo I want to make a blue pumpkin!'" three minutes in.
      This changes the brief's scope: colour-breeding depth was out of scope as a later layer; it's now in round 2's
@@ -1739,19 +1739,19 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      after round 2. Build punted until then. Size warning: 5 dials × 20 options that all show visually is a big art
      and rendering job; the first slice should prove the reveal with two or three dials. Our own creatures only: the
      named hybrids can't borrow Steven Universe's watermelon creatures (brief, "our own, not borrowed").
-  3. **In design, round 2 (Desire): the reveal pacing.** How fast "see what you got" lands, as the main loop if
+  3. **In design, round 2 (Desireé): the reveal pacing.** How fast "see what you got" lands, as the main loop if
      breeding is the hook. Item 1 is the stopgap for the POC.
-  4. **In design, round 2 (Desire): a spend currency** ("some currency like water to spend on them"). Was out of
+  4. **In design, round 2 (Desireé): a spend currency** ("some currency like water to spend on them"). Was out of
      scope in the brief; now in round 2 at KC's request. Build punted. Guard: spending is a gift, never upkeep, and
      never a meter that drains while away.
-  5. **In design, round 2 (Desire), then KC: the "how rude, you left us!" greeting.** Checked against the no-neglect
+  5. **In design, round 2 (Desireé), then KC: the "how rude, you left us!" greeting.** Checked against the no-neglect
      non-goal (D178 item 4a). PM lean: fine as playful words that warm up within the visit, with no effect on what the
      friend does, gives or grows; not fine if being away changes anything mechanical or the sulk lasts. Since it
      touches the no-punishment promise, KC confirms the final form in round 2.
   6. **Stretch: showing off to neighbours** ("Could give a reason to visit/show off to neighbors"). Neighbours stay
      Stretch until KC says otherwise; textures are a good reason when they come.
   7. **Next (the #92 slice): the lineage line** (D180). Punted from the POC: the POC is a test bed, and the family book
-     and wording are Desire's and Arthur's. Comes back in the first #92 slice the PM cuts.
+     and wording are Desireé's and Arthur's. Comes back in the first #92 slice the PM cuts.
   Rejected: building any breeding depth in the POC now (round 2 is still choosing the dials, and it may change; "speeding
   up disappointment"). *(Correction, PM 2026-12-10 at 7ee5ae2: round 2 is in (c2f752d, 1179c51) and KC's direction is
   D182; the Looks slice now builds a first part of breeding depth on the POC.)*
@@ -1760,20 +1760,20 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   also textures that can be influence that would be super fun. i really want to lean towards generative configurations
   like the color is right now, not unique sprits". [Proposal](proposals/2026-12-10-plant-friends.md) R2.1–R2.6 ·
   [art read](ui/2026-12-10-looks-dials.md) · [brief](briefs/2026-12-10-looks-slice.md)
-  1. **KC decision: build the Looks slice on the Meadow POC** (Desire's R2.6 slice 1), cut to one build by the PM.
+  1. **KC decision: build the Looks slice on the Meadow POC** (Desireé's R2.6 slice 1), cut to one build by the PM.
      Whether breeding looks is *the* core hook stays open in #92 until KC has played it.
   2. **KC decision: patterns (KC's "textures") are a dial the player can influence**, generated from rules and masks,
      not hand-made per friend.
-  3. **KC decision: unique-sprite folk forms move to later (not rejected).** This overrides Desire's "two folk forms"
-     in the slice (R2.6 item 5) and Arthur's "affordable for the POC". The generative space is the main joy (Desire's
+  3. **KC decision: unique-sprite folk forms move to later (not rejected).** This overrides Desireé's "two folk forms"
+     in the slice (R2.6 item 5) and Arthur's "affordable for the POC". The generative space is the main joy (Desireé's
      own pushback 2); folk forms may come back as a rare layer once the generative dials are felt.
   4. **PM call, KC can override: colour keeps today's paint-mix blend, not L1's "take after one parent, matching
      parents step one neighbour".** Why: KC likes colour "like the color is right now", and the red/yellow/blue start
      was built for exactly this (KC planned a blue pumpkin by mixing). Mixing paint is a rule every player already
      knows (red and blue make purple), so it passes L2 (plan without maths) with no new rule to learn, and it's the
-     most generative of the options. Desire's drift worry (L5, families converging) is real but mild here: hues average
+     most generative of the options. Desireé's drift worry (L5, families converging) is real but mild here: hues average
      round the wheel, not to grey, and the starters stay in the Meadow forever, so any line can be pulled back toward a
-     pure colour. We watch it in play; Simon checks only if families start to look samey. Desire's step rule moves to
+     pure colour. We watch it in play; Simon checks only if families start to look samey. Desireé's step rule moves to
      **patterns**, where values are separate and can't be mixed. Arthur's accessibility point is kept differently:
      every colour shows the **name** of the nearest of 16 named hues in words; the colour itself isn't snapped.
      Rejected: L1 for colour (KC likes the blend, and "take one parent's colour" loses the paint-mixing KC is chasing);
@@ -1784,9 +1784,9 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      plain parent counts its body colour). Pattern and its colour travel together, so nothing is hidden: everything a
      child can get is on a parent. Arthur's three tweaks are in: named hues, pattern colour set to at least 3:1
      lightness against the body by the art, dipped instead of speckles. `[PLACEHOLDER: the ring's order and the
-     starters' patterns, Desire]` Rejected: pattern colour as its own dial (a plain friend would carry an invisible
+     starters' patterns, Desireé]` Rejected: pattern colour as its own dial (a plain friend would carry an invisible
      one, a hidden gene); a random next pattern for matching parents (luck where a plan is possible).
-  6. **Out of this slice:** the huff (H1), a spend currency (C2), folk forms, leaves and shape. Desire's R2.7 picks for
+  6. **Out of this slice:** the huff (H1), a spend currency (C2), folk forms, leaves and shape. Desireé's R2.7 picks for
      those stay open in #92 for KC.
 - **D183: nursery spots and pace for the Looks slice, from KC's "more slots" and "faster upgrades" (PM call, KC can
   override, 2026-12-10, at 7ee5ae2).** KC: "the timelines rn are too long to make it interesting but maybe thats
@@ -1831,9 +1831,9 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      layers, not per-friend sprites (Arthur's to propose when the sprite pass starts).
 - **D185: hide what the Meadow builds don't use (KC decision, 2026-12-11).** KC: "Hide the awake switch for now. I
   think we can hide the gifts, honey, research for now too."
-  1. **Hide the Awake / Resting switch** in the Meadow builds: Desire's option A
+  1. **Hide the Awake / Resting switch** in the Meadow builds: Desireé's option A
      ([proposal](proposals/2026-12-11-awake-resting-meadow.md)). Options B–D not picked; C and D stay as later
-     fallbacks per Desire (D, mentoring, inside the first-friend slice or E1 if rest comes back).
+     fallbacks per Desireé (D, mentoring, inside the first-friend slice or E1 if rest comes back).
   2. **Hide gifts, honey and research** in the Meadow builds. Devin is building it now. Hidden, not deleted: they're
      paused with the economy (D178), not rejected.
   3. With those gone, **pairing is the whole loop** of the Meadow builds, which fits D186 item 2 (no currency in the
@@ -1868,15 +1868,15 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   (triage in the [feel-test sheet](briefs/2026-12-11-feel-test-and-waiting-picks.md)). The cloud session can't delete
   them (its GitHub access covers only its own branch), so KC deletes them on GitHub.
 - **D189: the first-friend slice's opening leans O3, O1 acceptable; it must feel special (KC decision, 2026-12-11, a
-  leaning; final shape waits on Desire's round 2).** KC: "O3. O1 feels too much like Pokémon. Is that a bad thing?
+  leaning; final shape waits on Desireé's round 2).** KC: "O3. O1 feels too much like Pokémon. Is that a bad thing?
   Problem with o3 is you're starting with a hybrid so that might not work. Honestly o1 or 3 can work I just want it to
   feel special." ([proposal](proposals/2026-12-11-first-friend-slice.md) fork 1;
   [his words](playtest-2026-12-10.md), "first-friend slice's forks")
   1. **Leaning O3** ("make your first friend"); **O1 is an acceptable fallback.** The bar for either: the opening
      must **feel special**.
   2. **O3's hybrid problem:** the main session told KC it has a cheap fix (only radish × pumpkin makes a hybrid, so
-     the first pairing offers only the three pumpkin pairs). Desire's round 2 leads with O3 plus that fix and a
-     "feel special" moment, with O1 as fallback. **Waits on Desire's round 2, then KC confirms.**
+     the first pairing offers only the three pumpkin pairs). Desireé's round 2 leads with O3 plus that fix and a
+     "feel special" moment, with O1 as fallback. **Waits on Desireé's round 2, then KC confirms.**
   3. **Rejected: O2** (literal shape A, no Meadow until the first friend graduates): "too slow".
   4. **The Meadow opens in session 1, session 2 at the latest**: "right away or after 5-10 of active play but
      negotiable" (read as 5–10 minutes).
@@ -1884,14 +1884,14 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      open question (is breeding the core hook) and #95.
 - **D190: a new friend's raise time is R2, a placeholder to feel (KC decision, 2026-12-11, a leaning).** KC: "Might
   need to experiment and feel it out. But leaning r2. R3 too long." R2 (a short visible raise; the friend pairs once
-  they flower) goes in the slice with its numbers `[PLACEHOLDER: raise time, to feel in play]` (Desire's ~10 m
+  they flower) goes in the slice with its numbers `[PLACEHOLDER: raise time, to feel in play]` (Desireé's ~10 m
   flower for the second friend is a starting point). **Rejected: R3** (days, literal D179): too long. R1 (pairs at once,
-  as the POC) not picked; stays the comparison if R2 drags. Numbers wait on Desire's round 2.
+  as the POC) not picked; stays the comparison if R2 drags. Numbers wait on Desireé's round 2.
 - **D191: the first pollination's partner is P2, the player picks an elder (KC decision, 2026-12-11).** KC: "Probably
   not p1. Need choice here to jump start the emotional investment." **Rejected: P1** (the gardener picks): the choice
   is what starts the emotional investment. Settles D186 item 3's who-picks.
-- **D192: D179 is read as "one at a time" (KC decision, 2026-12-11, going with Desire's recommendation).** KC: "Unsure
-  right now. Go with desire recommendation. We'll pull Simon in soon but not yet." Desire's pushback 1 adopted: each
+- **D192: D179 is read as "one at a time" (KC decision, 2026-12-11, going with Desireé's recommendation).** KC: "Unsure
+  right now. Go with desire recommendation. We'll pull Simon in soon but not yet." Desireé's pushback 1 adopted: each
   new friend gets your attention while they grow up; D179's "one, maybe two friends the first week" is **not** a cap
   on the week. KC is unsure, so this is a working reading, open to change after play. **Simon: soon, not yet**
   (backlog, Next session; likely the pacing of one-at-a-time raising against the pairing ladder).
@@ -1899,18 +1899,18 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   of it but can delay full design work somewhat. Ideally there are actions to do with your friends in some way outside
   of breeding. Undecided if the breeding is the game or just a piece of a larger game and it just starts with
   breeding. We can shrink the slice but not close the door on anything yet"
-  1. **Desire's pushback 2 adopted for this slice:** round 1's slice 2 (per-kind verbs, treats, errands, chat memory,
+  1. **Desireé's pushback 2 adopted for this slice:** round 1's slice 2 (per-kind verbs, treats, errands, chat memory,
      four personalities × 25 lines) is out of the first-friend slice; the slice adds only the raising.
   2. **Delayed, not rejected:** KC wants **actions with your friends outside breeding**. Full design work on them waits;
-     how much of slice 2 to keep in the slice ("keep some of it") is for Desire's round 2 to propose.
+     how much of slice 2 to keep in the slice ("keep some of it") is for Desireé's round 2 to propose.
   3. **New open question #95:** is breeding the game, or the first piece of a larger game that starts with breeding?
      Nothing in the slice should close either door.
 
-  **Waits on Desire's round 2 (then KC confirms):** D189 items 1–2 (O3 with the hybrid fix and its special moment, or
+  **Waits on Desireé's round 2 (then KC confirms):** D189 items 1–2 (O3 with the hybrid fix and its special moment, or
   O1), D190's numbers, D193 item 2 (what of slice 2 stays). Settled now: O2 and R3 rejected, P2, the "one at a time"
   reading, Meadow in session 1–2.
 - **D194: the first friend's "special" moment is S2 plus S3's parents' greeting lines (KC decision, 2026-12-11).**
-  KC: "1. Recommendation". Desire's round 2 recommendation adopted
+  KC: "1. Recommendation". Desireé's round 2 recommendation adopted
   ([proposal](proposals/2026-12-11-first-friend-slice.md) §2; [his words](playtest-2026-12-10.md), "round 2"): the
   seed shows the look you planned, the seed card holds back the personality, the friend's first line at sprout reveals
   their voice, *then* the name prompt; after naming, both parents greet their child (two lines, by voice, writing
@@ -1923,7 +1923,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   build; Devin cuts it first if the slice grows. The first concrete "action with your friends outside breeding"
   (D193 item 2). KC's needs/happiness bars idea is a tabled brainstorm, not part of Chat (backlog, Stretch).
 - **D196: a friend may pair with their own parent (KC decision, 2026-12-11).** KC: "3. Yesallow pair with parent. That
-  happens in real life right?" Desire's ★ adopted; the code already allows it. It's a real **backcross** in plants
+  happens in real life right?" Desireé's ★ adopted; the code already allows it. It's a real **backcross** in plants
   (and self-pollination is common), so it's not weird the way it is for animals. Pairing back with a parent deepens a
   look. **Inbreeding vigour** (long inbreeding weakens outcrossers like squash and corn) is a possible later mechanic,
   noted in the backlog's Stretch as a brainstorm, not decided; the no-punishment promise would shape any version of it.
@@ -1932,7 +1932,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   breeding as the opening and keep the door open to what comes after (D193 still holds: no slice closes a door). What
   the larger game is stays open in #95.
 - **D198: the start leans primaries without patterns; patterns are a later unlock; a three-kinds start is under
-  consideration (KC, 2026-12-11; a leaning, waits on Desire's round 3).** KC: "the initial choice with all pumpkins
+  consideration (KC, 2026-12-11; a leaning, waits on Desireé's round 3).** KC: "the initial choice with all pumpkins
   are just three colors and no patterns yet. Can be a fun unlock moment to learn about patterns later. Seems like we
   need to give the player primary colors somewhat early so they can then iterate as they choose and aren't locked. I
   want to find a fun way to do that. Also, I'm thinking the initial choice is a red beet, yellow squash, blue...
@@ -1941,35 +1941,35 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      unlock moment** ("learn about patterns later"). This changes the Looks slice's starters (Biscuit's plum spots,
      Moss's stripes; #93 placeholders) for this start.
   2. **Primaries early, never locked:** the player gets red, yellow and blue early enough to iterate freely. KC
-     wants "a fun way to do that"; Desire proposes how.
+     wants "a fun way to do that"; Desireé proposes how.
   3. **Under consideration: three kinds** (a red beet, a yellow squash, a blue "something"). **Conflict:** today two
      different kinds always make a hybrid, and hybrids can't pollinate yet (#94), so a three-kinds O3 start would
-     make every first friend a hybrid. Desire's round 3 works this out (and whether Pip's late bloom and the spicy
+     make every first friend a hybrid. Desireé's round 3 works this out (and whether Pip's late bloom and the spicy
      elder, round 2's other ★ calls, still apply).
   4. **O3 still preferred.** O1 stays the fallback.
 
-  **Waits on Desire's round 3, then KC picks:** D198 items 1–3 (the start's kinds, colours and pattern unlock),
+  **Waits on Desireé's round 3, then KC picks:** D198 items 1–3 (the start's kinds, colours and pattern unlock),
   round 2's open ★ calls (Pip as the late bloomer, one spicy elder). Then Paige writes the slice brief and Devin builds.
   - **2026-12-11, KC on round 3:** D199–D203. Item 1 leans K4 (one kind); item 3 leans PU2/PU3; item 2 (primaries
-    early) still open. Waits on Desire's round 4.
+    early) still open. Waits on Desireé's round 4.
   - **2026-12-11, KC on round 4:** D204–D209. Nothing waits now: the start is F2 with corn in three primaries (K4),
     patterns arrive at the 4th pairing. Next: the [slice brief](briefs/2026-12-11-first-friend-slice.md).
-- **D199: the start leans K4, one kind in three primaries; K1 only if Desire judges the confusion acceptable (KC
+- **D199: the start leans K4, one kind in three primaries; K1 only if Desireé judges the confusion acceptable (KC
   decision, 2026-12-11, a leaning; waits on round 4).** KC: "I think we just go for k4. I'm concerned that if we
   cross the elders initially but not a hybrid and then later when the player does it it'll be a disconnect. If desire
   thinks that's acceptable confusion then k1. ... If we go k4, I think we save pumpkins for later exciting unlock.
   Fine for placeholder." ([round 3](proposals/2026-12-11-first-friend-slice.md))
   1. **Leaning K4:** the three elders are one kind, red, yellow and blue, no patterns (D198 item 1). Kinds and the
      cross-kind rule are decided later, when a second kind arrives.
-  2. **K1 only if Desire judges the disconnect acceptable:** KC's worry is that crossing two kinds at the start makes a
-     normal friend, while a later cross of two kinds makes a hybrid, and that inconsistency would confuse. Desire
+  2. **K1 only if Desireé judges the disconnect acceptable:** KC's worry is that crossing two kinds at the start makes a
+     normal friend, while a later cross of two kinds makes a hybrid, and that inconsistency would confuse. Desireé
      answers in round 4.
   3. **Pumpkins saved for a later, exciting unlock:** under K4 the starting kind needn't be pumpkins; pumpkins stay
-     as the build's kind for now. `[PLACEHOLDER: the starting kind under K4; pumpkins until KC or Desire names
+     as the build's kind for now. `[PLACEHOLDER: the starting kind under K4; pumpkins until KC or Desireé names
      another]` (listed in #93).
   - Rejected for now: **K2** (a 50/50 kind roll: chance where KC wants choice); **K3** (hybrids as full friends: big,
     and needs a kinds chart; #94 stays open separately).
-  - **2026-12-11, round 4: settled → K4, see D208.** Desire judged K1's disconnect not acceptable; the kind is corn.
+  - **2026-12-11, round 4: settled → K4, see D208.** Desireé judged K1's disconnect not acceptable; the kind is corn.
 - **D200: the first friend should be a primary, not a blend (KC decision, 2026-12-11; how waits on round 4).** KC:
   "But I don't think we should blend the colors here. The point is to give a primary color initially. Is my concern
   about primary colors not shared?" The main session shares it: under O3 the first pairing blends two elders, so the
@@ -1986,7 +1986,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   and/or next cropnunlocks or something."
   1. Patterns arrive at a **set time** (PU1's timing) as a spots moment that reads as PU3's sport or PU2's outside
      origin, with a line that **foreshadows neighbours and/or the next crop unlocks** (e.g. "something else
-     pollinating nearby"). Desire blends these in round 4; KC's lines are examples, wording last.
+     pollinating nearby"). Desireé blends these in round 4; KC's lines are examples, wording last.
   2. Still holds from round 3: plain × plain stays plain until patterns unlock (one small rule change to
      `inheritPattern`, whichever option).
   - Not picked: **PU1** alone (passive, nothing you did; KC keeps its set timing only).
@@ -2006,7 +2006,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   2. **The first cross comes when your friend flowers** (~3 min, R2): you pick which elder the bee brings to *your*
      friend (P2, D191). That's where the planning hook lands, and your first blend starts from your friend's colour.
   3. Settles D200 (the first friend is a primary) and replaces O3's "pick two parents" at second 1 (D189 item 1, D198
-     item 4): O3 bends to "pick one parent, cross at minute 3". Desire's honest con stands: it's closer to O1; what
+     item 4): O3 bends to "pick one parent, cross at minute 3". Desireé's honest con stands: it's closer to O1; what
      keeps it ours is picking a *parent*, not a creature, and the elders stay.
   - Rejected: **F1** ("takes after": the first pairing would teach a rule that minute 3 contradicts, the same
     disconnect KC rejected K1 for); **F3** (a blended first friend: KC's primary concern stands).
@@ -2031,21 +2031,21 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   1. **A set pairing, not a clock:** the seed from the player's 4th pairing `[PLACEHOLDER: 4th]` opens with spots,
      whoever its parents are, in a spot colour none of the family or the elders has `[PLACEHOLDER: colour]`, with
      KC's line: "You got spots! There must be something else pollinating nearby…" (wording last).
-  2. **The timing is a placeholder:** Desire's ~15–20 min at R2's numbers `[PLACEHOLDER: ~15–20 min]`; KC is unsure
+  2. **The timing is a placeholder:** Desireé's ~15–20 min at R2's numbers `[PLACEHOLDER: ~15–20 min]`; KC is unsure
      about 20 minutes. The count is one number to tune after play.
   3. Settles D202: PU2's outside origin (the line points past the garden, toward neighbours or the next crop unlock)
      at PU1's set beat. The pay-off is later and open.
   - Rejected: **T1** (a set time: play time must be counted, and an idle player hits it with nothing to see); **T3**
     (the first own pair: a player who only pairs with elders never sees it, and "something nearby" says outside).
 - **D208: K4 is confirmed, one kind in three primaries; corn is the placeholder kind (KC decision, 2026-12-11,
-  settled by Desire's round-4 answer).** D199 asked Desire whether K1's disconnect was acceptable; Desire: no ("the
+  settled by Desireé's round-4 answer).** D199 asked Desireé whether K1's disconnect was acceptable; Desireé: no ("the
   first rule a player learns should never be the one you later take back"), so K4 stands. The three elders are
   **corn** `[PLACEHOLDER: kind; names last]` in red, yellow and blue, all plain, voices spicy (red), eager (yellow) and
-  generous (blue) `[PLACEHOLDER: voices]`. Corn was KC's pick for blue (D201) and Desire's suggestion for all three,
+  generous (blue) `[PLACEHOLDER: voices]`. Corn was KC's pick for blue (D201) and Desireé's suggestion for all three,
   overridable without a decision. **Pumpkins are saved for a later, exciting unlock** (D199 item 3); kinds and the
   cross-kind rule are decided when a second kind arrives (#94). Pip (the radish) and the hybrid leave the slice's
   start. K1, K2 and K3 not picked (D199).
-- **D209: plain × plain stays plain, always (rule fix, 2026-12-11; follows from KC's T2 pick, D207).** Desire's round
+- **D209: plain × plain stays plain, always (rule fix, 2026-12-11; follows from KC's T2 pick, D207).** Desireé's round
   4 §4: today `inheritPattern` steps two same-pattern parents along the ring and counts plain, so plain × plain makes
   spots, and F2's selfed elder would come out spotted. Change: plain × plain never steps; the same non-plain pattern
   still steps (spots × spots → stripes); mixed pairs still take one parent's, 50/50. Patterns enter the world only at
@@ -2061,7 +2061,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   raise (doesn't reach 10 alone and delays the ~3:00 pride beat). [Quick check](playtests/2026-12-11-first-friend-quick-check.md) ·
   [Simon](sim/2026-12-11-spots-minute.md).
   - **2026-12-11, held (PM, after KC's play):** not built; the count stays 4. KC's notes raised inheritance ("can't
-    get more spots", "hybrids lose spots"), not the minute, and Desire's patterns batch may change how spots enter
+    get more spots", "hybrids lose spots"), not the minute, and Desireé's patterns batch may change how spots enter
     (#98). The count is set with that batch.
 - **D211: the Meadow builds hide the seed shop, coins and water; paused, not removed (PM decision, KC can override,
   2026-12-11, from KC's play notes).** KC: "Probably should remove the whole planting system. Not the garden but the
@@ -2075,14 +2075,14 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   only for friends (keeps a shop KC doesn't want and still crowds the start). Open for Devin: how many bed plots open,
   and the rocks, builder and fenced land (`[PLACEHOLDER: the open plots as today; rocks, builder and land hidden]`).
   [Quick check, KC's notes merged](playtests/2026-12-11-first-friend-quick-check.md).
-- **D212: a plant is in one pollination at a time (PM decision, KC can override, 2026-12-11; Desire's batch A, A1-1).**
+- **D212: a plant is in one pollination at a time (PM decision, KC can override, 2026-12-11; Desireé's batch A, A1-1).**
   KC (#203): "can a plant pollinate with more than one at the same time? Answer will define bug fix." No. While a bee is
   with a plant, nobody can pick them, as starter or partner, from any sheet, list or later pollinate mode; an elder
   with a bee can't give a G1 seed until it leaves. An elder's own seed (first choice, G1) counts as their one
   pollination. Busy plants **show as busy with the time left, not hidden** (the look is Arthur's call; a plain "with a
   bee, 0:40" until then). The #203 fix is one partner check. Rejected: A1-2 any number at once (pairing your favourite
   with everyone becomes the solved play; spots land even sooner); A1-3 pollen giver vs seed bearer (a new mechanic for
-  a bug fix; Desire weighs it in batch B for K17). [proposal](proposals/2026-12-11-pollination-batch-a.md)
+  a bug fix; Desireé weighs it in batch B for K17). [proposal](proposals/2026-12-11-pollination-batch-a.md)
 - **D213: a cancelled pollination never happened (PM decision, KC can override, 2026-12-11; batch A, A2-1).** KC (K7):
   "Can't cancel a pollination once started. Intentional or oversight?" An oversight. Any time before the seed is ready,
   from the seed's spot or either parent's sheet, one tap calls the bee back `[PLACEHOLDER: words]`, with Undo and no
@@ -2097,7 +2097,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   ready `[PLACEHOLDER: a wiggle and the parents' two colours; Arthur's look later, art is temporary]`. One tap opens it
   in place (look, "Takes after…", the parents' greetings for a cross, then Take), **replacing today's first tap, so no
   extra tap**. T2's spots line plays on the open. Seeds never spoil and never nag (no growing badge, no push). **PM
-  call on Desire's open point:** no hatch reveal toast; a short "🌱 A seed is ready to open" note instead, so a player
+  call on Desireé's open point:** no hatch reveal toast; a short "🌱 A seed is ready to open" note instead, so a player
   on another tab knows, without spoiling the look. Return order: the huff, then the gardener's G1 offer, then the
   seeds wait in their spots. This also fixes the quick check's friction 3 (the spots line no longer holds the
   gardener's bubble while a seed waits). Guard rail (the "no gambling" line): keep the open soft and short; no rarity
@@ -2115,7 +2115,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   longevity". The T2 pairing's present opens with the planned child exactly as the picker showed, plus a second
   seedling beside it: the same parents' colour, wearing spots in the outside colour, with KC's spots line. Nothing a
   player planned is overridden. "Can't be missed" stays: an untaken stowaway means the next present carries one.
-  Whether a pairing can make more than one seed elsewhere goes to Desire (#105). Rejected: T2-b (a found seed: the
+  Whether a pairing can make more than one seed elsewhere goes to Desireé (#105). Rejected: T2-b (a found seed: the
   spots belong to a stranger, not your family); T2-c (a "might" on every pair: a chance shown as a warning). [proposal](proposals/2026-12-11-patterns-and-bees-batch-b.md) ·
   [KC's words](playtest-2026-12-10.md), "Answers to batch B (revised)".
 - **D217: breeding is the game; the harvest loop is set aside as it was (KC decision, 2026-12-11; settles #95, answers
@@ -2132,7 +2132,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
     is unlocked through one of several routes and opens new breeding paths. Ties: #94 (hybrids pollinating, the
     second kind and the cross-kind rule), #93 and D199 item 3 (pumpkins saved for an exciting unlock), D201 (blue corn),
     D199 (K4: three kinds was set aside for one kind first), and B2-3 (dusted bees bringing what the family lacks) as a
-    possible unlock route. **Next:** Desire scopes the unlock routes and the second-kind rules (#94) after the timing
+    possible unlock route. **Next:** Desireé scopes the unlock routes and the second-kind rules (#94) after the timing
     pass; the routes and the cross-kind rule are KC's pick (they shape progression); the order on the list is a PM call. [KC's words](playtest-2026-12-10.md), "Answers to batch B (revised)".
 - **D218: B1, pattern passing: go to a genetics-101 model, skip B1-2 as a stepping stone (PM decision on KC's
   direction, KC can override, 2026-12-11).** KC: "b1-2 is meh ... id like to explore pundent square b1-3 though. good
@@ -2145,22 +2145,22 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   3. **KC's override, scoped:** this explicitly overrides the standing "no player math or lookup tables" **for this
      one system**, because learning Mendel is now a goal. The guard stays: nobody has to do arithmetic to play; the
      game shows outcomes before the bee flies.
-  4. **The real fork inside B1-3 (for KC, after Desire scopes it):** Desire's B1-3 is deterministic (two carriers →
+  4. **The real fork inside B1-3 (for KC, after Desireé scopes it):** Desireé's B1-3 is deterministic (two carriers →
      spotted, always), which isn't true genetics 101; true Mendel has odds (carrier × carrier → 1 in 4), which brings
-     back the dice KC disliked ("roll 10x and still never get what you intended"). One way to have both, for Desire
+     back the dice KC disliked ("roll 10x and still never get what you intended"). One way to have both, for Desireé
      to weigh: **the pod is the Punnett square:** a pairing's present opens as a pod whose seeds are the square's
      outcomes, so you see the ratio *as seeds*, you always get the result you wanted, and nothing is a roll. It uses
      D216's "a pairing can make more than one seed" and needs an answer for crowding (#102).
   5. **Art and dev cost:** a drawn 2×2 grid explainer is the expensive part; it waits for the UI/UX pass (D215). Short
      term: the carrier state as a plain text mark and the picker's outcome line.
-  **Next:** Desire scopes B1-3 (two-copy model; deterministic carriers vs true odds vs the pod; size and art for each);
+  **Next:** Desireé scopes B1-3 (two-copy model; deterministic carriers vs true odds vs the pod; size and art for each);
   one KC pick; then the build. Rejected: B1-2 as a start (throwaway, per KC); B1-1 (passive); B1-4 as written (odds
   you roll against). [proposal](proposals/2026-12-11-patterns-and-bees-batch-b.md).
 - **D219: one place, the Meadow (PM decision, KC can override, 2026-12-11; settles #104's direction).** KC's own rule
   (#104): "Are harvests still planned to come back ...? If yes maybe still separate, if no maybe we just have one
   location." D217 says no, so: one place. Friends are planted, raised and paired in the Meadow; the Garden stops being
   a separate place in the Meadow builds. It also answers K10 (KC wants to stay and watch them grow). How (where a seed
-  is planted, how the Meadow scrolls with more friends, #102) is a small Desire + Arthur sketch before a brief; the
+  is planted, how the Meadow scrolls with more friends, #102) is a small Desireé + Arthur sketch before a brief; the
   look waits for the UI/UX pass (D215), but the flow change doesn't, since it changes what the player does. Not a KC
   fork: it follows his stated condition.
 - **D220: batch B's PM calls (PM decision, KC can override, 2026-12-11).** **B2-1:** the ring stays, made honest: the
@@ -2179,26 +2179,26 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   Take); a pod whose four seeds match opens straight to it. Seeds all share the pair's blended colour, rolled once.
   The elders and G1's seeds carry two plain copies; the stowaway two spots copies; old saves convert (spotted → two
   spots, plain → two plain). Genetics 101 with no dice. Rejected: A deterministic carriers (the wrong ratio for
-  genetics 101; Desire drops it); B true odds (dice KC disliked). The drawn grid, carrier marks on bodies and the pod
+  genetics 101; Desireé drops it); B true odds (dice KC disliked). The drawn grid, carrier marks on bodies and the pod
   (or ear) art wait for the UI/UX pass (D215). [proposal](proposals/2026-12-11-two-copy-patterns.md).
 - **D222: plain hides patterns; patterns are recessive (KC decision, 2026-12-11).** KC: "d1". Spotted × true plain →
   four carriers, all plain-looking; carrier × spotted → two spotted, two carriers; carrier × carrier → 1:2:1. A friend
   reads "shows X" and, if the copies differ, "carries Y". Cost: the next spotted friend of a new colour is two
   pairings away (Simon checks in the timing pass; the later flower time is the lever). Rejected: D2 patterns dominant
   (less puzzle). [proposal](proposals/2026-12-11-two-copy-patterns.md).
-- **D223: the pod's PM calls (PM decision, KC can override, 2026-12-11; as Desire recommended).**
+- **D223: the pod's PM calls (PM decision, KC can override, 2026-12-11; as Desireé recommended).**
   1. **"Something new":** a pod whose four seeds would all wear the same pattern (not plain) has one seed that's the
      next pattern on the ring instead, two copies, in the parents' pattern colours mixed. Spotted × spotted → three
      spotted, one new. Plain × plain never steps (D209). **The last pattern on the ring stops** (four of it), rather
-     than wrapping to plain: "something new" must never be plain. (Desire left it open.)
+     than wrapping to plain: "something new" must never be plain. (Desireé left it open.)
   2. **Between patterns, the newer on the ring shows** over the older `[PLACEHOLDER: order]`.
   3. **Seeds not raised drift off on the wind** `[PLACEHOLDER: line]`; they were never anyone (no voice, no name).
      The line stays light: never a loss.
   4. **#105, settled:** a pairing can make more than one seed, **only by a visible rule known before the bee flies**
      (the pod's square, the stowaway); never a chance of a bonus seed. By default a pairing gives one friend to raise;
      extra friends only from a named rule (D216 today), so crowding (#102) doesn't grow.
-  5. **Words:** Desire's drafts, placeholders (names last).
-  Build split as Desire's: part 1 the model (unit tests), part 2 the text the player sees, part 3 the art with the
+  5. **Words:** Desireé's drafts, placeholders (names last).
+  Build split as Desireé's: part 1 the model (unit tests), part 2 the text the player sees, part 3 the art with the
   UI/UX pass. [proposal](proposals/2026-12-11-two-copy-patterns.md).
 - **D224: two-copy model details for the build (PM decision, KC can override, 2026-12-11; Devin's part 1).**
   1. **A carrier counts as the family having that pattern.** Any non-plain copy, shown or hidden, means the family has
@@ -2207,7 +2207,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   2. **Until the pod card exists (part 2), the stand-in pick is the seed wearing the newest pattern.** Temporary; the
      player's own pick (D221) replaces it in part 2.
 - **D225: one place is A, the cradle row, with the leaves coming on their own, and no tab bar (PM decision, KC can
-  override, 2026-12-11; settles D219's how).** Desire's recommendation with Arthur's layout note:
+  override, 2026-12-11; settles D219's how).** Desireé's recommendation with Arthur's layout note:
   1. **The cradle row:** the nursery and the bed become one row at the top of the Meadow. A pod waits wrapped in it;
      the seed you pick is planted in that place in the row (the pick is the planting, no "plant it now?"); sprout,
      name, leaves, bloom tap, then they step into the Meadow. A stowaway takes the next place. No fixed size (bees are
@@ -2219,7 +2219,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      (R2: each step waits for a tap) for the leaves only, on KC's own note (K5: "Leaves action feels pointless"). The
      bloom keeps its tap (a moment, and it ends the raise). L3 (a leaves choice) stays in batch C (#97).
   4. **No tab bar** in the Meadow builds until a second place earns one (#103, neighbours).
-  5. **The look waits (D215):** a uniform row reads as a production queue (Arthur, Desire); the UI/UX pass must make
+  5. **The look waits (D215):** a uniform row reads as a production queue (Arthur, Desireé); the UI/UX pass must make
      it cradles, not slots. **Simon's timing pass reports how long the row gets mid game** (past ~10 cells it stops
      working as a glance); if it's long, that comes back to Paige. If B (planted among the family) returns with a
      drawn Meadow in the UI pass, decide then whether the summary strip stays.
@@ -2228,7 +2228,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   now?" tap). Old saves: friends on beds move into the row keeping their times; a due Leaves tap counts as done.
   [proposal](proposals/2026-12-11-one-place.md) · [brief](briefs/2026-12-11-one-place.md).
 - **D226: the timing pass's run order (PM decision, KC can override, 2026-12-11).** **Run 0 first:** D225 as briefed
-  (no beds, leaves on their own, today's timers, the pod + D222), with Desire's **choosy** policy added to price D228.
+  (no beds, leaves on their own, today's timers, the pod + D222), with Desireé's **choosy** policy added to price D228.
   Report row median and peak (days 2–7), friends and near-twins (days 1, 3, 7), days to spotted and to stripes per
   profile, and the "something new" pacing effect (one striped × one spotted reaches rings). Simon models D225 in
   `tools/` now, in parallel with Devin's build, and rechecks against the build when it lands. **Run 1:** A-flat vs
@@ -2246,7 +2246,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   seeds were never anyone (no name, no voice), so nothing is lost; the words stay light so it never reads as throwing
   a friend away. It is a choice-shaped brake on crowding and doesn't pre-decide #102 (no friend leaves). Built with
   D225. Also recorded: **the pod's "something new" fires on what all four seeds wear**, not their copies (as built in
-  7867e07; Desire confirms it's D223 item 1's intent: a visible-state rule). [proposal](proposals/2026-12-11-timing-flow.md) · [Simon](sim/2026-12-11-timing-flow.md).
+  7867e07; Desireé confirms it's D223 item 1's intent: a visible-state rule). [proposal](proposals/2026-12-11-timing-flow.md) · [Simon](sim/2026-12-11-timing-flow.md).
 - **D229: a bee comes only when you can use them (PM decision, KC can override, 2026-12-11; KC's pod-build note
   P1).** KC: "I have multiple slots in the nursery but early game only one plant can be pollinated. Feels weird. New
   nursery slots should only open when I can actually use a second one". Every pairing needs at least one friend of
@@ -2271,7 +2271,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   "carries spots". D228's "let them all drift" is the brake. No currency (D211, D217), no "you already have that".
   #102 and batch C Q3 stay open. Built with D230. Rejected: B, a wider colour wiggle (numbers hide the cause); C,
   giving unraised seeds away (needs neighbours; later, with Q3). [proposal](proposals/2026-12-11-pod-build-notes.md).
-  - **Also (P8):** Simon's run 1 adds Desire's three pairing-time variants (per bee, by generation, the longer of the
+  - **Also (P8):** Simon's run 1 adds Desireé's three pairing-time variants (per bee, by generation, the longer of the
     two) beside D226's runs; KC picks after the run (rhythm, batch C Q1). D227 is unaffected.
 - **D232: one place, Part 1 rulings (PM decision, KC can override, 2026-12-11; Devin's questions on 3ecebe8).**
   1. **Row order is when each bee left,** not when it landed: a slow bee's ghost cell can sit ahead of a seed that
@@ -2286,16 +2286,16 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   4. **#206: the stowaway takes the end of the row,** not the place beside its sibling, so no cell shifts. OK.
 - **D233: the rhythm is plan, leave, look forward (KC decision, 2026-12-11; batch C Q1, #97).** KC: "a". After the first
   session the game is a few real decisions, then leave and look forward to coming back; the first hour stays dense
-  (D227). This opens the raise ladder's top (A-rhythm) and the pairing ladder's top for Simon and Desire to tune.
+  (D227). This opens the raise ladder's top (A-rhythm) and the pairing ladder's top for Simon and Desireé to tune.
   Rejected: an active game of many short timers and 30-minute-plus sessions. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
   - **2026-12-11, reworded and provisional (D239):** under the bloom clock it reads "leave when you like; blooms are
     why you return"; it falls if no clock wins (D240).
 - **D234: personality is a breedable trait with a visible effect (KC decision, 2026-12-11; batch C Q2, #97, K17,
-  K21).** KC: "a". Who they are, plus a small visible, inherited effect that both carers and planners see. Desire's
+  K21).** KC: "a". Who they are, plus a small visible, inherited effect that both carers and planners see. Desireé's
   batch C options design the effects. Rejected: a full bred trait to plan around; voice and story only. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
 - **D235: a friend leaves only by the player's choice, as a happy send-off; elders never leave on their own (KC
   decision, 2026-12-11; batch C Q3, #101, #102).** KC: "a". Never taken from you, never sold. How a send-off works,
-  and whether "let them all drift" (D228) and the "looks like" mark (D231) are enough for crowding, goes to Desire's
+  and whether "let them all drift" (D228) and the "looks like" mark (D231) are enough for crowding, goes to Desireé's
   batch C options. Rejected: no one ever leaves. [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
 - **D236: KC confirms the one-place and pod-notes calls (KC decision, 2026-12-11).** Leaves on their own (D225 L1):
   "agreed, open to new mechanic in the future" (a leaves choice can come later, batch C). Bees only when usable (D229),
@@ -2308,9 +2308,9 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   overrides D230).** KC: "b. i dont like the waiting and its non obvious to players when or if they get it. so we
   either need to communicate that 'you'll get more later' or make it happen after player actions like b says.
   negotiable if we can solve my concerns". KC's concerns: the waiting, and that it's not obvious when or if the gift
-  comes. Direction: Desire's option C (an elder gives their seed when you raise one of theirs), with the gift's
-  condition shown from the start (a bundle by each unpicked elder saying what earns it). **Open for Desire (short
-  revision):** C as written lands all three primaries in the first sitting (Desire, Simon); a trigger one step further
+  comes. Direction: Desireé's option C (an elder gives their seed when you raise one of theirs), with the gift's
+  condition shown from the start (a bundle by each unpicked elder saying what earns it). **Open for Desireé (short
+  revision):** C as written lands all three primaries in the first sitting (Desireé, Simon); a trigger one step further
   (e.g. a grandchild of that elder blooms) may keep a reason to come back. D230's timer is not built.
   [Proposal](proposals/2026-12-11-pod-build-notes.md) · [KC's words](playtest-2026-12-10.md), "Answers to KC's open questions".
 - **D239: the core is the bloom clock, provisionally; no clock stays open (KC decision, 2026-12-11; rethink Q1).** KC:
@@ -2407,14 +2407,14 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   2026-12-11; amends D232 item 2).** KC: "Once a seed is done, you need to click to start the seedling. A pointless
   click as there's no choice ... While drift off technically a choice, its not really for early game". Back to D221's
   rule: four alike → straight to the sprout. Drift stays on mixed pods (a real pick). Rejected for now: drift on every
-  pod (D232; KC: not a real choice early). The open tap itself (D214) and the bloom tap (D225) go to Desire with #108.
+  pod (D232; KC: not a real choice early). The open tap itself (D214) and the bloom tap (D225) go to Desireé with #108.
 - **D252: the opening's goals and targets, provisionally (KC decision, 2026-12-11; #108 Q1).** KC: "1a. gotta play it
   to know if its good or not though. tbh i feel like less, like 2-3 at minute 5, but we need other things to do so go
   with a but draft ideas to expand mechanics. previously we had lots of crops early which was a good flow but crops
-  disappeared so you dont get overwhelmed. need to find something here." Desire's O1–O4 stand to play: 3–4 friends at
+  disappeared so you dont get overwhelmed. need to find something here." Desireé's O1–O4 stand to play: 3–4 friends at
   5 min, ~6 at 10, ≤ 1 seed waiting, ≤ 3 taps per friend `[PLACEHOLDER]`. KC leans fewer (2–3 at 5 min) once there's
-  something else to do. **KC's insight for Desire:** early crops gave flow because they were transient: they came and
-  went and never piled up. Desire drafts early activities with that shape. [proposal](proposals/2026-12-11-opening-moments.md) · [KC's words](playtest-2026-12-10.md), "Answers to #108".
+  something else to do. **KC's insight for Desireé:** early crops gave flow because they were transient: they came and
+  went and never piled up. Desireé drafts early activities with that shape. [proposal](proposals/2026-12-11-opening-moments.md) · [KC's words](playtest-2026-12-10.md), "Answers to #108".
 - **D253: the open tap stays only where it reveals; the bloom happens on its own (KC decision, 2026-12-11; #108 Q2).**
   KC: "a". A pod opens on a tap only when it holds a choice or something unseen; the bloom comes by itself and becomes
   the gardener's "Who should they visit?" (amends D214 and D225's bloom tap). Rejected: both automatic; both as they
@@ -2422,20 +2422,20 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
 - **D254: no cap on friends early; the pace comes from numbers (KC decision, 2026-12-11; #108 Q3, option A).** KC:
   "a". Rejected: room for a few that grows at milestones (B). [proposal](proposals/2026-12-11-opening-moments.md).
 - **D255: Introduce comes after KC feels option A (KC decision, 2026-12-11; #108 Q4).** KC: "a, ties into answer on 1".
-  Something to do with a friend while you wait waits until A is played; with it, Desire drafts other early activities
+  Something to do with a friend while you wait waits until A is played; with it, Desireé drafts other early activities
   in the crops' transient shape (D252). [proposal](proposals/2026-12-11-opening-moments.md).
 - **D256: triage of KC's opening-framework notes (PM decision, KC can override, 2026-12-11).**
   1. **Bug #209 (the bee sits in the top-left corner): Now**, Devin (fixed, 80de51d). **KC's steps 0–5 are not decided** (KC,
-     2026-12-11: the numbers were rough; Desire weighs them), so they aren't built.
+     2026-12-11: the numbers were rough; Desireé weighs them), so they aren't built.
   2. **The whole first session (step 0 to ~5 min) and "who are these plants and why do I care": Now, design only**,
-     one brief for Desire (#109, #110), with KC's steps 0–5 as a rough framework to weigh and adjust; the later steps
+     one brief for Desireé (#109, #110), with KC's steps 0–5 as a rough framework to weigh and adjust; the later steps
      are where growth stages and care land. Goals first, to KC with the options.
   3. **Care (pests or similar), a longer growth phase with a moment per stage: in that design**, not built yet.
   4. **Tools that upgrade to make things faster: one option inside the design, not built.** Reason: it adds a speed
      lever while the timeline is being set~~, and paying for speed is a monetization question (stays Stretch)~~.
      **Correction (PM, 2026-12-11, from KC):** KC meant tools paid with **game currency**, not real money ("i didnt mean
      paying money i meant paying game currency"). Not a monetization question; see D262.
-  5. **Desire's four early-activities picks are withdrawn, not asked**, and folded into the brief. Reason: KC's notes
+  5. **Desireé's four early-activities picks are withdrawn, not asked**, and folded into the brief. Reason: KC's notes
      reorder them: shape the sprout is the closest to "each stage something special happens"; visitors are the base
      for care or pests; wildflowers as a bee's partner add pairings right where KC says "too many too fast".
      Rejected: asking the four as written (wildflowers would lead against KC's newest note).
@@ -2443,7 +2443,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      moves where the wait sits, which is what the comparison tests. Rejected: playing it now (tests a pacing likely to
      change).
 - **D257: the first session's direction is B, tend them while they grow; C, friends raise friends, is the next layer
-  (KC decision, 2026-12-11; #109, #110, Q1).** KC: "1a". Desire's option B: the stage ladder (sprout, leaves, bud,
+  (KC decision, 2026-12-11; #109, #110, Q1).** KC: "1a". Desireé's option B: the stage ladder (sprout, leaves, bud,
   bloom) with a moment per stage (name, shape, "what they love") and care through visitors (a pest; the ladybug that
   stays as a keepsake). C (a grown friend watches each sprout) comes once a player has grown friends who aren't elders.
   Rejected: C now (the most to build before KC has felt care at all); A alone (no care, bare 25–35 s waits).
@@ -2455,11 +2455,11 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   Q3, a variant of b; settles #110's fork).** KC: "not pauses but slows down. for each pest itll slow down more and
   more (slightly more than linear?). weeds, grubs, aphids, anything else we can think of not bug related?"
   - Pests stay until tended and slow the friend's growth; each extra pest slows it more, slightly more than linear
-    `[PLACEHOLDER: curve and numbers; Desire proposes, Simon checks]`. Growth never stops.
-  - Kinds: weeds, grubs, aphids, plus non-bug ones Desire finds.
+    `[PLACEHOLDER: curve and numbers; Desireé proposes, Simon checks]`. Growth never stops.
+  - Kinds: weeds, grubs, aphids, plus non-bug ones Desireé finds.
   - **This bends F4 ("care, never punishment") softly: KC's call.** Neglect now costs time, never what you had. Still
     out: death, wilting, harm, looking worse, lost progress, and paying (any currency) to clear a pest.
-  - **PM guardrails for Desire's revision (KC can override):** a floor on the slowdown so no stack of pests comes
+  - **PM guardrails for Desireé's revision (KC can override):** a floor on the slowdown so no stack of pests comes
     close to a pause; a cap on pests per raise, so a player who steps away for hours returns to a slower friend, not a
     stalled one (Simon's steps-away profile checks it); tending brings back the normal pace, never faster (care still
     never gives speed, D261); friend 1 stays pest-free.
@@ -2467,25 +2467,25 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
     the start to get back to health" or "parent was infected at pollination by aphids. youre now slightly green than
     expected"; "each pest nudges it somewhere". **KC's own concern:** a colour nudge "becomes an intended min maxer to
     get the right color which is not desired". In the backlog's Stretch; comes back with the long game.
-  - Rejected: (a) never slows, the pest wanders off (Desire's lean; KC wants stakes); (b) as written, a pause (a wait
+  - Rejected: (a) never slows, the pest wanders off (Desireé's lean; KC wants stakes); (b) as written, a pause (a wait
     the game made, a stalled friend). [proposal](proposals/2026-12-11-first-session-and-care.md).
-- **D260: goals F1–F6 stand, with Desire's sharpenings (KC decision, 2026-12-11; Q4).** KC: "4a". F1 lessons may be
+- **D260: goals F1–F6 stand, with Desireé's sharpenings (KC decision, 2026-12-11; Q4).** KC: "4a". F1 lessons may be
   about friends, not only time; F2 the wait sits under a friend; F3 each stage gives a choice, a reveal or a line; F4
   care gives something that stays, is seen and is theirs (bent by D259: neglect may cost time); F5 counts bloomed
   friends (D258); F6 stages and care never make a resource or change odds. Rejected: changing some.
   [brief](briefs/2026-12-11-first-session-and-care.md) · [proposal](proposals/2026-12-11-first-session-and-care.md).
-- **D261: Desire's "decided for you" items stand (Desire's calls; KC saw them and didn't override, 2026-12-11).** KC's
+- **D261: Desireé's "decided for you" items stand (Desireé's calls; KC saw them and didn't override, 2026-12-11).** KC's
   steps 0, 1, 4, 5 kept; bloom 6 s counted from the name (was 4 s from the sprout); "join the Meadow" folded into the
   bloom; leaves return only as the shape choice; wildflowers wait past the first session; tools not in the first
   session; care never gives speed. [proposal](proposals/2026-12-11-first-session-and-care.md).
 - **D262: tools are paid with game currency, not real money (KC decision, 2026-12-11; corrects D256 item 4).** KC:
   "note: i didnt mean paying money i meant paying game currency". Tools that upgrade to make things faster stay an
-  option **after** the first session (D261), as a game-currency sink, not a monetization item. The row Desire logged
+  option **after** the first session (D261), as a game-currency sink, not a monetization item. The row Desireé logged
   in [monetization-ideas.md](monetization-ideas.md) ("Tool upgrades that shorten a friend's growth stages") is removed:
   it came from the misreading, and paid speed-ups already have their own row. **Open tension:** no game currency
   exists in the Meadow builds (D211 hid coins; D217 set the harvest loop aside), so tools need one to come back as a
-  successor serving breeding; see #111. Desire's other concern stands: speed shortens the growing-up D257 adds.
-- **D263: B's thin slice, in four Devin batches (PM decision, KC can override, 2026-12-11).** From Desire's slice and
+  successor serving breeding; see #111. Desireé's other concern stands: speed shortens the growing-up D257 adds.
+- **D263: B's thin slice, in four Devin batches (PM decision, KC can override, 2026-12-11).** From Desireé's slice and
   her pests revision, with Simon's run (c52b851). Meadow builds only, the shared opening, so both cores get it.
   1. **Batch 1:** the stage ladder (sprout → leaves → bud → bloom; friends 2, 3, 4 at 15/20/30/40 s, 15/30/45/60 s,
      20/45/60/90 s; 5 on at friend 4's ×1.5), counted from the sprout, nothing before the name, friend 1 blooms 6 s after
@@ -2498,7 +2498,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   3. **Stages count from the sprout, not the name** (as Simon modelled); a moment, pest or bloom due before the name
      waits for it. Rejected: counting from the name (adds a typical player's ~8 s naming to every friend, pushes the
      3rd bloom past 5:00).
-  4. **Thirst in, the wish out:** Simon's run needs one mid-bud moment; thirst is in Desire's pest list anyway, so it
+  4. **Thirst in, the wish out:** Simon's run needs one mid-bud moment; thirst is in Desireé's pest list anyway, so it
      costs one pest kind on batch 3's engine, not a new mechanic. Rejected: both (more writing before KC has felt
      either); neither (Plum's bud is a 35 s gap).
   5. **Left out (Next session):** the wish, the butterfly, the ladybug's read, C, the other pests, stage art. Old Meadow
@@ -2508,7 +2508,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
 - **D264: pests land by stage, the same away or here; Simon's tending numbers (PM decision on KC's lean, KC can
   override, 2026-12-11; closes #112).** KC on #112: "ideally b [pests can land while away] ... issue with a: why keep it
   open? incentivizes players to leave. built as is is fine for now" ([KC's words](playtest-2026-12-10.md), "Pests and
-  tending"). Desire withdrew "only while open" and found the way to b: pests come by stage, not by the clock
+  tending"). Desireé withdrew "only while open" and found the way to b: pests come by stage, not by the clock
   ([proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a chore", f2cd162). Simon's run
   ([pest tending](sim/2026-12-11-pest-tending.md), 885d85d) set the numbers. For batches 3–4, whichever way KC answers
   #114–#116:
@@ -2525,7 +2525,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
      same way as the others at bloom right?": yes, nothing lasts today; whether a mark does is #115.
   6. **Tools paid with game currency wait for the long game** (they bring a currency back, D217; #111).
   Simon's rule b (only a pest you saw and left leaves a mark) rides with #115's option a.
-- **D265: tending, marks and the cascade (KC decision, 2026-12-11; closes #114, #115, #116).** KC took Desire's
+- **D265: tending, marks and the cascade (KC decision, 2026-12-11; closes #114, #115, #116).** KC took Desireé's
   recommended option on all three ([proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a
   chore"). Items 4-8 of the "Decided for you" list (D264, #113 as 15 s) stand, not overridden.
   1. **#114 = a:** a pest can be let be or tended; tending sends the one helper, busy for a while (D264 item 3);
@@ -2541,7 +2541,7 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   durations and bee flight times stay exactly as built `[PLACEHOLDER: KC decides after the mechanics]`. Reason: mechanics are
   missing or flat (nothing to do in the waits; the sun/shade lean does nothing; pests are flat), and changing them changes
   the numbers, so any timings KC wrote now would feel wrong again. KC tests new mechanics with the dev speed-up meanwhile.
-  **Order: mechanics first** (Desire: wait-filling things, a sun/shade consequence, pest interaction), **numbers after.**
+  **Order: mechanics first** (Desireé: wait-filling things, a sun/shade consequence, pest interaction), **numbers after.**
   Replaces PM's earlier ask that KC write a timings table (dropped). Rejected: KC writing timings now (they'd churn).
 - **D267: growth stages are a noun plus an action (KC decision, 2026-12-11; closes #117).** Pod → pollinating → Seed →
   cracking open → Sprout → stretching → Leafling → growing → Bud → opening → Bloom (Bloom has no action; Rooted stays, D127).
@@ -2565,8 +2565,8 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   (1) **Option B with A's dialogue inside** for the slice/POC; **C (a bond-shaped family member) is the long-term goal.**
   (2) **They/them for all bees in the slice;** KC chooses per bee as the goal. (4) **Open-ended:** bee knacks grow as the
   mechanics grow, aiming for about 5 garden tasks per bee over time. **Knacks MAY change odds in theory** (reopens "knacks
-  never touch odds"); colour and parentage stay untouchable unless Desire raises a reason. (3) The bee spec model is
-  undefined; Desire is defining options, so it stays open.
+  never touch odds"); colour and parentage stay untouchable unless Desireé raises a reason. (3) The bee spec model is
+  undefined; Desireé is defining options, so it stays open.
 - **D270: the bee spec model (KC decision, 2026-12-11; closes the open part of #118 for the slice).** (1a) **Option 1 now:**
   a strength and a weakness per task, shown as bright and dim icons; **Option 3 (knacks learned from pollinated friends) is the
   goal.** (2a) Task roadmap OK: pollinate, forage, gather, watch, nurse; carry and hum later. (3a and 3b) **Odds are allowed on
@@ -2574,64 +2574,64 @@ only those lines. New decisions go after the last `D#` in the Decided sections; 
   strength and one weakness). **Pod outcome and colour may be touchable in theory but NOT in the slice;** only with a good
   reason, and never as a "nudge a colour" min-max (D259, D265). Sizes (PM, KC can override): **big** = the bee spec
   (per-bee tasks, icons, several bees); build in small batches, one task per batch. Order in [backlog.md](backlog.md).
-- **D271: nectar's sink is the nectar table (KC decision, 2026-12-11).** **C now:** the nectar table (one dish, one friend, a guest visits) is where nectar is spent. **B (the bee's treat; the foraging bee as a guest) folded in when bees get tasks. D (neighbors-only gifts) eventual late game.** The lens stays on dew (separate). Desire's risks stand: ship about 3 guests first to feel it before more; never paid rerolls. Rejected: A (cheapest in rules, but leaves nectar waiting on the lens). [proposal](proposals/2026-12-11-nectar-sink.md)
-- **D272: triage of KC's nectar/dew playtest round (PM decision, KC can override, 2026-12-11).** Now: (1) a dev panel with dew/nectar/stage buttons, (2) button states (enabled / disabled with a reason / hidden) across jar, can and dish, (3) reword "draws" in the dish button, then Arthur reviews the nectar UI. Punt: elder "looks like child" line (looks pass), "Carries spots" repeats beside "plain" (placeholder content; back if it reads wrong after the looks pass). Gather with no sun/shade chosen: Desire is answering separately; the button must not error meanwhile (disable with a reason). Backlog: Now items 1-3.
+- **D271: nectar's sink is the nectar table (KC decision, 2026-12-11).** **C now:** the nectar table (one dish, one friend, a guest visits) is where nectar is spent. **B (the bee's treat; the foraging bee as a guest) folded in when bees get tasks. D (neighbors-only gifts) eventual late game.** The lens stays on dew (separate). Desireé's risks stand: ship about 3 guests first to feel it before more; never paid rerolls. Rejected: A (cheapest in rules, but leaves nectar waiting on the lens). [proposal](proposals/2026-12-11-nectar-sink.md)
+- **D272: triage of KC's nectar/dew playtest round (PM decision, KC can override, 2026-12-11).** Now: (1) a dev panel with dew/nectar/stage buttons, (2) button states (enabled / disabled with a reason / hidden) across jar, can and dish, (3) reword "draws" in the dish button, then Arthur reviews the nectar UI. Punt: elder "looks like child" line (looks pass), "Carries spots" repeats beside "plain" (placeholder content; back if it reads wrong after the looks pass). Gather with no sun/shade chosen: Desireé is answering separately; the button must not error meanwhile (disable with a reason). Backlog: Now items 1-3.
 - **D273: a friend whose lean was never answered: 1E + F (KC decision, 2026-12-11).** **E Open-handed:** an unasked-lean friend lets the player pick dew or nectar per gather, at a smaller bite. **F Settle later:** a once-only, forward-looking invitation, "From now on, X shares dew" (or nectar). Bite gap between asked and unasked is a [PLACEHOLDER: size of the smaller bite]; Simon runs numbers after Devin builds, and they may sway the call. Rejected: A random lean (G2, nothing random decides what a friend is), C bloom asks about the past ("rewrites history", KC), D self-answer. [proposal](proposals/2026-12-11-unanswered-lean.md)
 - **D274: the right-hand panel layout is B2 (KC decision, 2026-12-12).** A docked right column; the scene stays visible while the player acts. Resources (dew, nectar, guest book) are chips in the top bar next to the garden name; no separate title row. Rejected: A pantry strip, C card-only (both hide or crowd the scene), B1 (B2 keeps the scene visible while acting). [wireframes](ui/2026-12-11-meadow-layout-wireframes.md), [mockup](ui/mockups/meadow-layout-B2-desktop.png)
-- **D275: drop "Meadow", back to "Garden" (KC decision, 2026-12-12).** The place where plants grow is the **Nursery**; grown plants are moved to the **Garden**. KC: "We'll pull Meadow back in the future if we want another new zone/place." Supersedes the Meadow strings in D56, D67, D68, D81, D104, D107. Desire's option A in [meadow-title](proposals/2026-12-12-meadow-title.md) is overtaken.
-- **D276: rename timing (PM decision, KC can override, 2026-12-12).** Player-facing strings change **only on screens Devin touches in the B2 build** (tab, top bar, headings, toasts there); the rest of the strings follow in one sweep later (small-task path, any time). **Code names stay** (`mothers`, `Mothers*` files, `meadow` content file, `meadow:dev` scripts, save keys, CSS classes): renaming them risks the save and buys the player nothing; revisit with the next save migration. Also: "Nursery" vs "Garden" copy on each screen is Desire's call when a string is unclear.
-- **D277: the gardener overlay (KC idea, 2026-12-12; PM scoped, not decided).** The master gardener's comments become an absolute overlay dialog in front of everything instead of a layout row (it is empty about 90% of the time). Possibly two kinds: **flavour** ("oh, a butterfly"; dismissable or auto-fading) and **tutorial** ("don't miss this"; can't be dismissed until the player does the action or presses dismiss). Owner: Desire (two-kind rules, what blocks), Arthur (the look, wireframe). Size: medium (touches every gardener line and the tutorial flow). PM call: Arthur wireframes the overlay look first; Devin builds B2 after that so the row is not built twice. Risk to raise: a blocking tutorial dialog can feel like punishment; Desire should keep "press dismiss" always available unless the step is truly required.
+- **D275: drop "Meadow", back to "Garden" (KC decision, 2026-12-12).** The place where plants grow is the **Nursery**; grown plants are moved to the **Garden**. KC: "We'll pull Meadow back in the future if we want another new zone/place." Supersedes the Meadow strings in D56, D67, D68, D81, D104, D107. Desireé's option A in [meadow-title](proposals/2026-12-12-meadow-title.md) is overtaken.
+- **D276: rename timing (PM decision, KC can override, 2026-12-12).** Player-facing strings change **only on screens Devin touches in the B2 build** (tab, top bar, headings, toasts there); the rest of the strings follow in one sweep later (small-task path, any time). **Code names stay** (`mothers`, `Mothers*` files, `meadow` content file, `meadow:dev` scripts, save keys, CSS classes): renaming them risks the save and buys the player nothing; revisit with the next save migration. Also: "Nursery" vs "Garden" copy on each screen is Desireé's call when a string is unclear.
+- **D277: the gardener overlay (KC idea, 2026-12-12; PM scoped, not decided).** The master gardener's comments become an absolute overlay dialog in front of everything instead of a layout row (it is empty about 90% of the time). Possibly two kinds: **flavour** ("oh, a butterfly"; dismissable or auto-fading) and **tutorial** ("don't miss this"; can't be dismissed until the player does the action or presses dismiss). Owner: Desireé (two-kind rules, what blocks), Arthur (the look, wireframe). Size: medium (touches every gardener line and the tutorial flow). PM call: Arthur wireframes the overlay look first; Devin builds B2 after that so the row is not built twice. Risk to raise: a blocking tutorial dialog can feel like punishment; Desireé should keep "press dismiss" always available unless the step is truly required.
 - **D278: gardener overlay placement and scope (KC decision, 2026-12-12; follows D277).** Placement **A: bottom-centre of the scene** ([mockup](ui/mockups/gardener-overlay-desktop.png)). Rejected B (top-left): far from the dock target and the thumb. Stretch goal (KC): tutorial overlays later sit close to and highlight the action item, moving between targets as in many tutorials. KC: no art and no development for the overlay yet; it stays Next session / Stretch. Devin's B2 build simply drops the gardener bubble row from the layout. Supersedes D277's PM call that Arthur wireframes first and that B2 waits on it.
-- **D279: triage of KC's second play-test round (PM decision, KC can override, 2026-12-12).** (1) **Elders gathering, leaning, dishes: waiting on Desire** (#119); no call here. (2) **First friend's speed: intended, so punt; do not hide the choices.** The elder's pick is built to be instant (sprout 3 s, blooms 6 s after the name, `RAISE_STAGES` in `src/game/content/meadow.ts`; D210's "~3:00 pride beat"), and friend 2 and 3 already slow (15 s sprout; stages 20-40 s, then 30-60 s). Missing the lean costs nothing: D273 (Open-handed, Settle later) covers it. Hiding choices on friend 1 would be new onboarding design the gardener overlay (D277/D278, tutorial highlights) should own. Back if KC's next play still feels rushed on friends 2-3: then teach there (slower sprout, one line each), not on friend 1. Rejected: hiding friend 1's choices now (builds a one-off screen that the overlay replaces); slowing friend 1 (loses the first pride beat). (3) **"Ignore it" on the pest card: now, small, UX only** (fast path, Devin, after the B2 layout lands since the card lives in the right column). Same outcome as waiting (D264 item 5: the pest leaves when its stage ends); the button just records the choice and the card says it's let be, with Tend still available until the stage ends. No new rules; it may later serve as #115's "saw and left" signal, not decided here. Rejected: making Ignore end the pest early (changes D264 numbers, needs Simon).
+- **D279: triage of KC's second play-test round (PM decision, KC can override, 2026-12-12).** (1) **Elders gathering, leaning, dishes: waiting on Desireé** (#119); no call here. (2) **First friend's speed: intended, so punt; do not hide the choices.** The elder's pick is built to be instant (sprout 3 s, blooms 6 s after the name, `RAISE_STAGES` in `src/game/content/meadow.ts`; D210's "~3:00 pride beat"), and friend 2 and 3 already slow (15 s sprout; stages 20-40 s, then 30-60 s). Missing the lean costs nothing: D273 (Open-handed, Settle later) covers it. Hiding choices on friend 1 would be new onboarding design the gardener overlay (D277/D278, tutorial highlights) should own. Back if KC's next play still feels rushed on friends 2-3: then teach there (slower sprout, one line each), not on friend 1. Rejected: hiding friend 1's choices now (builds a one-off screen that the overlay replaces); slowing friend 1 (loses the first pride beat). (3) **"Ignore it" on the pest card: now, small, UX only** (fast path, Devin, after the B2 layout lands since the card lives in the right column). Same outcome as waiting (D264 item 5: the pest leaves when its stage ends); the button just records the choice and the card says it's let be, with Tend still available until the stage ends. No new rules; it may later serve as #115's "saw and left" signal, not decided here. Rejected: making Ignore end the pest early (changes D264 numbers, needs Simon).
 - **D280: the Nursery and the Garden are one scene with two zones (KC decision, 2026-12-12).** One scene, two zones: a **Nursery area** where plants grow and a **Garden area** for bloomed friends. No separate screens and no navigation between them; the dock card works as now. Rejected: (a) separate Nursery and Garden screens (brings back the navigation KC just removed; biggest build); (c) names only, no spatial split (the two words would mean nothing on screen). Today's build has one scene with a cradle and bloomed friends together; the zone split is designed, not built. Open dependency: the dew/nectar unlock pick ([jar-unlock](proposals/2026-12-12-jar-unlock.md)) is still pending KC. Next: Arthur re-does the Nursery zone wireframes, then Devin.
-- **D281: unlocks: friend 2 opens dew and nectar, friend 3 opens leaning (KC decision, 2026-12-12; the trigger is a PM call, KC can override).** KC: "makes logical sense". At **friend 2** the dew and nectar chips, jar buttons, dish and guest book appear; until then they are hidden; once opened never re-hidden. At **friend 3** the lean (sun/shade ask) opens when they reach the **Leaves stage** (the ask is open from the leaves to the bloom, so a flower trigger would be too late for friend 3 itself). Friend 1, once dew/nectar are open, gives them **Open-handed** ([D273](open-questions.md)); **Settle later** only once leaning is unlocked. **PM call, KC can override:** "friend 2" means **their first flower** (not naming): the moment there is a bloom to gather from and something to spend on. Friend 3's lean opens at their **Leaves stage**, not their first flower. The reveal is plain and quiet for now (chips appear plus a toast); Desire's option 3 (friend 2 holds out the first dew as a gift) can come later with the gardener overlay. Proposal closed: [jar-unlock](proposals/2026-12-12-jar-unlock.md). Rejected: the other unlock timings in that proposal (later or earlier triggers).
-- **D282: elders give a seed only (KC decision, 2026-12-12; closes #119).** No jars, dishes or lean on elders. They can gain dew/nectar later only if Simon's analysis (D273's sim) shows income too slow. Supersedes Desire's option 2 in the elders-and-jars proposal.
+- **D281: unlocks: friend 2 opens dew and nectar, friend 3 opens leaning (KC decision, 2026-12-12; the trigger is a PM call, KC can override).** KC: "makes logical sense". At **friend 2** the dew and nectar chips, jar buttons, dish and guest book appear; until then they are hidden; once opened never re-hidden. At **friend 3** the lean (sun/shade ask) opens when they reach the **Leaves stage** (the ask is open from the leaves to the bloom, so a flower trigger would be too late for friend 3 itself). Friend 1, once dew/nectar are open, gives them **Open-handed** ([D273](open-questions.md)); **Settle later** only once leaning is unlocked. **PM call, KC can override:** "friend 2" means **their first flower** (not naming): the moment there is a bloom to gather from and something to spend on. Friend 3's lean opens at their **Leaves stage**, not their first flower. The reveal is plain and quiet for now (chips appear plus a toast); Desireé's option 3 (friend 2 holds out the first dew as a gift) can come later with the gardener overlay. Proposal closed: [jar-unlock](proposals/2026-12-12-jar-unlock.md). Rejected: the other unlock timings in that proposal (later or earlier triggers).
+- **D282: elders give a seed only (KC decision, 2026-12-12; closes #119).** No jars, dishes or lean on elders. They can gain dew/nectar later only if Simon's analysis (D273's sim) shows income too slow. Supersedes Desireé's option 2 in the elders-and-jars proposal.
 - **D283: Nursery over Garden, stacked band (KC decision, 2026-12-12).** Option A: the Nursery band on top, the Garden bed below ([nursery-layout](ui/2026-12-12-nursery-layout.md)). Possibly C (a shelf) later if problems appear. **B (side by side) is definitely rejected** (KC). Refines [D280](open-questions.md).
 - **D284: three Nursery/Garden details (PM call, KC can override).** (1) **Move** picks the first free Garden spot. (2) **Pests apply to growing friends in the Nursery only**, not bloomed ones. (3) The number of Garden spots is a placeholder, **12** `[PLACEHOLDER: D284 Garden spot count]`. Rejected: choosing the spot on Move (an extra tap for no gain now).
 - **D285: triage of KC's B2 playtest feedback (PM call, KC can override, 2026-12-12).** (1) Dialogue feels far from the plant: **Now, but Arthur proposes first** (where the line shows: a bubble by the plant in the scene vs the card; it serves the heart, no core change). (2) Hide the docked friend card when nothing is selected: **Now, bundled with (1)** since both decide how the dock and scene share space; Arthur's proposal must say whether the scene reflows or the card overlays. Not built before the zones (D283) so the band is laid out once. Rejected: building (2) now by itself (the scene would jump width when a friend is picked; Arthur should say how to avoid that).
 - **D286: tonight's order (PM call, KC can override, 2026-12-12).** Zones (D283/D284) first, then the dock and dialogue batch (after Arthur), then the first bee batch (pollinate, D270). The bee spec moves ahead of the lens because it is KC's own priority and lives in the Garden zone; the lens stays Next. Simon's bite-gap sim runs in parallel (tools/ only, no file clash). Batches of 1-2 items each.
-- **D287: bee slice-1 question sent to Desire (PM call, KC can override, 2026-12-12).** Exactly: for the first bee batch (pollinate only, D270), what does the player do and see: how a bee is obtained (the first bee after which friend?), what pollinate does between two flowering friends, the bright/dim strength and weakness icon on that one task, and what the weakness costs, with no punishment and nothing paid. Desire proposes 2-3 options with a recommendation; no spec for forage, gather, watch or nurse yet.
-- **D288: bee slice 1 = Desire's option A, quick or steady (PM call, KC can override, 2026-12-12; KC: "do the bees tonight").** Per [the proposal](proposals/2026-12-12-bee-slice-1-pollinate.md). Bee 1 gets its name and icons at the first pairing; bee 2 arrives after friend 3's first flower. A bee's weakness is only time, never a failure or a cost (no-punishment promise holds). Pollinate only: no forage, gather, watch or nurse yet (D270, one task per batch). Rejected: shipping several tasks at once (big, and the slice should be felt first).
-- **D289: bee batch 2 = meet and see (KC's ask; PM call on the hows, KC can override, 2026-12-12).** KC, after playing bee slice 1: meet the bee at the first pollinate, all bees on the main screen, tap a bee like a plant for a pop-over with its name and details. PM hows, Desire's recommended option on each of four questions, per [the proposal](proposals/2026-12-12-bee-batch-2-meet-and-see.md): (1) the bee is introduced by a voice line at its first lift-off; (2) bees are drawn in the scene, with a hive-row fallback; (3) the pop-over is the plant-card style, no buttons; (4) "Which bee?" stays in the pairing picker and is skipped when only one bee is home. Devin is building it. Rejected: the alternatives in the proposal (see there); no new tasks, pollinate only (D270, D288).
+- **D287: bee slice-1 question sent to Desireé (PM call, KC can override, 2026-12-12).** Exactly: for the first bee batch (pollinate only, D270), what does the player do and see: how a bee is obtained (the first bee after which friend?), what pollinate does between two flowering friends, the bright/dim strength and weakness icon on that one task, and what the weakness costs, with no punishment and nothing paid. Desireé proposes 2-3 options with a recommendation; no spec for forage, gather, watch or nurse yet.
+- **D288: bee slice 1 = Desireé's option A, quick or steady (PM call, KC can override, 2026-12-12; KC: "do the bees tonight").** Per [the proposal](proposals/2026-12-12-bee-slice-1-pollinate.md). Bee 1 gets its name and icons at the first pairing; bee 2 arrives after friend 3's first flower. A bee's weakness is only time, never a failure or a cost (no-punishment promise holds). Pollinate only: no forage, gather, watch or nurse yet (D270, one task per batch). Rejected: shipping several tasks at once (big, and the slice should be felt first).
+- **D289: bee batch 2 = meet and see (KC's ask; PM call on the hows, KC can override, 2026-12-12).** KC, after playing bee slice 1: meet the bee at the first pollinate, all bees on the main screen, tap a bee like a plant for a pop-over with its name and details. PM hows, Desireé's recommended option on each of four questions, per [the proposal](proposals/2026-12-12-bee-batch-2-meet-and-see.md): (1) the bee is introduced by a voice line at its first lift-off; (2) bees are drawn in the scene, with a hive-row fallback; (3) the pop-over is the plant-card style, no buttons; (4) "Which bee?" stays in the pairing picker and is skipped when only one bee is home. Devin is building it. Rejected: the alternatives in the proposal (see there); no new tasks, pollinate only (D270, D288).
 - **D290: the can's "used" / "nothing left" states stay disabled-with-reason (PM call, KC can override, 2026-12-12; closes the open point in D272 item 2 for the can).** The can's button now carries its state and ties its reason line to it, like the jar and the dish (0e6594d). D272 was silent on whether a spent can is **disabled with a reason** or **hidden**. Call: **disabled with the reason shown** ("used this stage", "nothing left"), because the player can see the tool exists and why it's waiting (visible state, no guessing), and it matches the jar and the dish. Rejected: hidden once used (the button pops in and out; a player can't tell a bug from a rule). Also in [#122](open-questions.md) for KC.
-- **D291: bee voices built as Desire's recommended "Same garden, different pace" (PM call, KC can override, 2026-12-12; #118, D269).** Per [the proposal](proposals/2026-12-12-bee-voices.md): Pip, Mimsy and Bram each get a meet line (the first-lift-off toast), plus home, flying and resting lines and a pop-over line (1d3fb44). **Beyond the proposal:** the bee card also shows a **mood line** for the bee's current state (home / flying / resting), which the proposal didn't spell out; KC can drop it. Names and lines stay placeholders (names last). Rejected for now: the bolder set where bees name the plant they just visited (needs a last-plant lookup; revisit with bee task 2).
+- **D291: bee voices built as Desireé's recommended "Same garden, different pace" (PM call, KC can override, 2026-12-12; #118, D269).** Per [the proposal](proposals/2026-12-12-bee-voices.md): Pip, Mimsy and Bram each get a meet line (the first-lift-off toast), plus home, flying and resting lines and a pop-over line (1d3fb44). **Beyond the proposal:** the bee card also shows a **mood line** for the bee's current state (home / flying / resting), which the proposal didn't spell out; KC can drop it. Names and lines stay placeholders (names last). Rejected for now: the bolder set where bees name the plant they just visited (needs a last-plant lookup; revisit with bee task 2).
 - **D292: Arthur's spot-check fixes and the D276 rename sweep accepted (PM call, KC can override, 2026-12-12).** [Arthur's spot-check](ui/2026-12-12-spot-check.md) found the bubble had two tails and drifted on desktop; Devin's fix (208452c; titles eb0e77c): one tail, centred on desktop, and from row 2 the bubble opens **below** the plant; zone titles now match and take their own size. **Known assumption:** the row-2 rule assumes the Garden's **3 columns**; if the column count changes, re-check it. The D276 sweep (66cd3d8) changed 11 strings in 8 files to Nursery or Garden; the dev preset "Meadow (mixed)" and the tab titles were kept on purpose. A side effect: the old non-Meadow build now has two places called "Garden", harmless because Meadow builds hide seeds. **Not checked by Arthur (back if play shows it):** pan-clear at column 3, long-run pest/dew copy, deselect on a phone. **Copy that still says the old thing:** The gardener's fragment and a "Nursery panel". **Tests** asserting the old wording, auto-bloom and the old bee says are stale; per the no-tests rule (KC, 2026-12-11) they wait until tests come back, before the alpha.
 - **D293: bloomed friends count for unlocks at bloom (KC, 2026-12-12; closes #120).** A friend waiting in the Nursery with "Ready: move" counts as a friend for the jars, the lean and bee 2 from the moment they bloom; Move is not a gate. Rejected: count only once moved (a missed Move tap would hold back unlocks).
 - **D294: a bloomed friend nobody moves is auto-moved after a while (KC, 2026-12-12; closes #121).** KC picked the auto-move over "they simply wait". The friend goes to the first free Garden spot, the same spot Move picks (D284). The wait before the auto-move is `[PLACEHOLDER: #126, how long before the auto-move]`. If the Garden's 12 spots are full, the friend keeps waiting in the Nursery until a spot frees `[PLACEHOLDER: #126, full Garden]`. Rejected: no auto-move (main session's recommendation).
 - **D295: the gardener overlay starts as Option 1, the quiet gardener (KC, 2026-12-12; closes #123 for now).** Per [the proposal](proposals/2026-12-12-gardener-overlay.md): flavour fades after ~6 s, tutorial lines stay until done or dismissed, always dismissable, never blocks. **KC's ideal is Option 3** (the gardener only points; plants and bees do the talking), but KC isn't sure it will work, so it comes back later as **polish** (Next session list). Option 3 would change D12. Rejected for now: Option 2, ask-first (weak for onboarding).
 - **D296: bee task 2 is A, the treat errand (KC, 2026-12-12; closes #124).** Per [the proposal](proposals/2026-12-12-bee-task-2-forage.md): pay a little nectar, the bee forages and brings back a find (dew, nectar, now and then a wild seed). Numbers stay placeholder (D266). The build still waits on KC's glance that the bee flies (80de51d). Rejected: B wander free (no nectar sink); C postcard and wild seed (bigger; may return later).
 - **D297: the lens is C, no tool: friends tell you in their own voice (KC, 2026-12-12; closes #125).** KC prefers C; A (one look, one dew price) is acceptable as a fallback if C doesn't land in play. Per [the proposal](proposals/2026-12-12-the-lens.md), C is cheap to build, and dew keeps one sink (the can). The ladybug's read and the lens as a tool (#111) are dropped unless A comes back. Rejected for now: B pod preview (removes the surprise).
-- **D298: lens lines, trigger A; plain friends speak too; the line stays on the card (KC, 2026-12-12; follows D297).** Per [the lens lines proposal](proposals/2026-12-12-lens-lines.md): a plain-looking friend says their line once, after their 3rd watering `[PLACEHOLDER: 3]`, in their own voice. A carrier names its hidden pattern. A plain friend with nothing hidden says the "what you see is all of me" line, because KC counts plain as a visual design of the plant, like any other pattern. Desire's pushback is agreed: a line said once is easy to miss on a phone, so the friend's card keeps it as a quote `[PLACEHOLDER: Arthur's look]`. Rejected: B at the bee visit (close to the rejected pod preview); C at bloom (too late for breeding).
+- **D298: lens lines, trigger A; plain friends speak too; the line stays on the card (KC, 2026-12-12; follows D297).** Per [the lens lines proposal](proposals/2026-12-12-lens-lines.md): a plain-looking friend says their line once, after their 3rd watering `[PLACEHOLDER: 3]`, in their own voice. A carrier names its hidden pattern. A plain friend with nothing hidden says the "what you see is all of me" line, because KC counts plain as a visual design of the plant, like any other pattern. Desireé's pushback is agreed: a line said once is easy to miss on a phone, so the friend's card keeps it as a quote `[PLACEHOLDER: Arthur's look]`. Rejected: B at the bee visit (close to the rejected pod preview); C at bloom (too late for breeding).
 - **D299: order after the lens and errand (PM decision, KC can override; 2026-12-12).** Next is KC playing the lens (D298) and the errand (D296). Simon sizing the errand numbers waits for that play (numbers are placeholder, D266, and KC's feel may move them). Zones part 2 (D283) and the gardener flavour kind wait on KC's play too. The separate phone audit is dropped: spot-check 2 covered the blocking part and the blocking fix is built (b73bd2f); the rest is polish for the UI/UX pass (D215): `.lens-quote` ribbon, "Your Pip2's flowered" copy, phone card safe-area, overlay pulse ring and arrow, a dev "Force pest" button. Arthur's dock-clipped-at-1280 item did not reproduce; watch in play.
 - **D300: the gardener's flavour kind is Option B, "sometimes" (KC, 2026-12-13; follows D295).** KC approved [the gardener flavour proposal](proposals/2026-12-13-gardener-flavour.md) with its recommendations: B over A (firsts only) and C (only when you pause); the pest lines stay; the two gentle nudges ("Go and see", "keep in your pocket") stay. Built as written (8 moments, priority, 90 s cooldown, 4 a visit, no same kind twice in a row, idle once a visit after 60 s, fades after 6 s, any tap clears it and passes through; all `[PLACEHOLDER]`), with two changes the main session made, KC can override: (1) the proposal's "a kind's first time ever skips the cooldown" is left out, because knowing "ever" needs saved state and B was meant to need none; (2) a moment that lands while a toast is up waits for the toast to go (up to 10 s `[PLACEHOLDER]`) instead of being dropped, because most actions say something and the pairing line would otherwise never be heard (cards and the guest book still drop it, as proposed). Cooldown, idle and fade use real time, not the dev clock. Words in `content/gardenerFlavour.ts`, rules in `gardenerFlavour.ts`, the visit state in `ui/firstFriend/useGardenerFlavour.ts` (not saved, no save change).
 - **D301: elder voices are R3, R2 the backup; KC's edits to the lines; reactions in (KC, 2026-12-13).** Per [the elder voices proposal](proposals/2026-12-13-elder-voices.md): your history with an elder picks the tier (old friends once `[PLACEHOLDER: 2]` of their children have bloomed; derived from the family tree, no save change), the visit picks the line inside it. If R3 doesn't feel right, fall back to R2 (history only). KC's edits: they/them for all three elders, "garden" only (never the Meadow, which is archived), and the elders grew up in another garden and are visiting this one; the sketches and lines are revised to match. The rest of the proposal is approved, the three optional reactions included. Built choices (main session, KC can override): the old-friends tier adds its 2 lines to the 5 `given` lines rather than replacing them; the reactions show in the elder's card in place of a `given` line (a child of theirs bloomed in the last `[PLACEHOLDER: 10 min]`, or you came back after `returnMs` in the last 10 min), and the pattern line joins the rotation while a child of theirs wears a pattern; a visit is the page load or the latest return, so a phone tab left open still gets fresh lines; a parent's greeting is picked per child (the same each time that child's card opens) rather than per visit. Same pass: the gardener's flavour lines (D300) drop "she/her" and "meadow" to match.
 - **D302: a bond is B1, bond moments, for now (KC, 2026-12-13; part of #129).** Per [the care and bond proposal](proposals/2026-12-13-care-and-bond.md): each friend has a short set of shared moments shown on their card (no numbers); a full set brings a new friend's seed. "For now": the direction itself (#129) is still open. KC's idea alongside it, not decided: each stage opens by something you do, not only by time, with mechanics per stage that build on the last (notes in the proposal's Discussion).
-- **D303: pause the breeding build while the core direction is rethought (PM decision, KC can override, 2026-12-13).** KC's later words on the bond draft (the bond is not a mechanic; breeding and staged friends conflict) reopen #129 and #130. Paused: zones part 2, errand sizing, stale tests, polish. Desire proposes options from [the brief](briefs/2026-12-13-rethink-core-direction.md). Recommend D302 is treated as one candidate for Desire's options, not as the direction: as drafted it fills game-measured leaves, which is what KC rejected. Rejected: keep building the breeding build meanwhile (it may be reshaped).
-- **D304: the core direction is Option A, seed bench and beds, with the hybrid clock (KC, 2026-12-13; answers #129 and #130 for now; supersedes D302).** Per [Desire's proposal](proposals/2026-12-13-rethink-core-direction.md): experiments end at a nameless seed you open (shelve it in an uncapped seed jar, or plant it); a friend is born only when you name a seed you chose to raise; about 2 beds, each stage opened by a doing that stays; a grown friend is the helper or the parent (one job per visit). Clock: R3, hybrid, where only dawn takes real time and there is no "end the day" button, with the clock a setting in the slice. KC's reasoning: it's the recommendation; he rejects B and C because they lose what he found fun in testing (the dialogue of young plants and elders; hybrid experiments and unexpected "spots"; the bee flying around; growing attached to seeds as they grow into adults), so those four are a protect list; a cozy tycoon is fine; days as a mechanic felt too close to Stardew, which the hybrid avoids. "For now": the slice (2 kinds, 2 beds, 1 helper job) tests it, and if per-stage doing is a chore, test B next. KC's Kitchen Rush lens (a plant has an order, you carry it out by doing; calm; "something to DO for a plant, not a menu that affects personality") is in the proposal's Discussion for Desire. D302 (B1 bond moments) is superseded: the bond is felt by the player, never a game-measured gate. D303's pause on the breeding build stands until the slice is scoped; Paige scopes the slice next.
-- **D305: Option A's design answers (KC, 2026-12-13; follows D304).** Per [Desire's Option A design](proposals/2026-12-13-option-a-design.md): (1) the six need shapes are right, more later; (2) first three to test: one Catch, one Route, one Seek; (3) a temper is set by marks by manner **and** by what you did (P-A and P-B together; richer is better, the slice may use P-A alone; Desire defines how they combine); (4) waiting a dawn leaves a Spicy mark, as written, for the slice, `[PLACEHOLDER: the mapping]`; Eager, Generous and Spicy are a starting set and the list should grow later; (5) no cap, hands and beds are the limit; (6) goals first: the book plus the elders' wishes; neighbours later; (7) a raised friend can take over a chore you've done a lot (earned automation); (8) the lean is set by doing, with no menu. **KC's longevity warning is a design requirement:** a visit must not repeat; "going to the well again for the umpteenth time" ends the game. Needs must vary by kind, stage, temper and over time, and the slice must test the sixtieth visit, not only the first. Answers to questions 1 and 2 fire the stack review trigger (#131): Paige asks Devin for the one-page review next.
-- **D306: the replay engine is R1, wishes pull, hands shape, history remembers (KC, 2026-12-13; follows D305).** Per [Desire's replay engine proposal](proposals/2026-12-13-replay-engine.md): (1) R1 is the engine we test; (2) skill stays, some, elective and tiny, with results that differ in kind; (3) when a helper does a need, the helper's temper lands as the mark; (4) Catch becomes "pick the drop" (drops are visibly different kinds, always catchable, plus one optional fast bright drop); (5) plan a few late-opening axes with slow reveals; (6) run the one-tap comparison (Tap, Catch, Pick) first. **KC's caveat: "reluctant it'll be fun."** R3 (no skill games) is the live fallback if the comparison shows tapping from about visit 3; the comparison should also say whether any mode is fun at all, not only which one wins. Next: scope the comparison build (Paige, then Devin).
+- **D303: pause the breeding build while the core direction is rethought (PM decision, KC can override, 2026-12-13).** KC's later words on the bond draft (the bond is not a mechanic; breeding and staged friends conflict) reopen #129 and #130. Paused: zones part 2, errand sizing, stale tests, polish. Desireé proposes options from [the brief](briefs/2026-12-13-rethink-core-direction.md). Recommend D302 is treated as one candidate for Desireé's options, not as the direction: as drafted it fills game-measured leaves, which is what KC rejected. Rejected: keep building the breeding build meanwhile (it may be reshaped).
+- **D304: the core direction is Option A, seed bench and beds, with the hybrid clock (KC, 2026-12-13; answers #129 and #130 for now; supersedes D302).** Per [Desireé's proposal](proposals/2026-12-13-rethink-core-direction.md): experiments end at a nameless seed you open (shelve it in an uncapped seed jar, or plant it); a friend is born only when you name a seed you chose to raise; about 2 beds, each stage opened by a doing that stays; a grown friend is the helper or the parent (one job per visit). Clock: R3, hybrid, where only dawn takes real time and there is no "end the day" button, with the clock a setting in the slice. KC's reasoning: it's the recommendation; he rejects B and C because they lose what he found fun in testing (the dialogue of young plants and elders; hybrid experiments and unexpected "spots"; the bee flying around; growing attached to seeds as they grow into adults), so those four are a protect list; a cozy tycoon is fine; days as a mechanic felt too close to Stardew, which the hybrid avoids. "For now": the slice (2 kinds, 2 beds, 1 helper job) tests it, and if per-stage doing is a chore, test B next. KC's Kitchen Rush lens (a plant has an order, you carry it out by doing; calm; "something to DO for a plant, not a menu that affects personality") is in the proposal's Discussion for Desireé. D302 (B1 bond moments) is superseded: the bond is felt by the player, never a game-measured gate. D303's pause on the breeding build stands until the slice is scoped; Paige scopes the slice next.
+- **D305: Option A's design answers (KC, 2026-12-13; follows D304).** Per [Desireé's Option A design](proposals/2026-12-13-option-a-design.md): (1) the six need shapes are right, more later; (2) first three to test: one Catch, one Route, one Seek; (3) a temper is set by marks by manner **and** by what you did (P-A and P-B together; richer is better, the slice may use P-A alone; Desireé defines how they combine); (4) waiting a dawn leaves a Spicy mark, as written, for the slice, `[PLACEHOLDER: the mapping]`; Eager, Generous and Spicy are a starting set and the list should grow later; (5) no cap, hands and beds are the limit; (6) goals first: the book plus the elders' wishes; neighbours later; (7) a raised friend can take over a chore you've done a lot (earned automation); (8) the lean is set by doing, with no menu. **KC's longevity warning is a design requirement:** a visit must not repeat; "going to the well again for the umpteenth time" ends the game. Needs must vary by kind, stage, temper and over time, and the slice must test the sixtieth visit, not only the first. Answers to questions 1 and 2 fire the stack review trigger (#131): Paige asks Devin for the one-page review next.
+- **D306: the replay engine is R1, wishes pull, hands shape, history remembers (KC, 2026-12-13; follows D305).** Per [Desireé's replay engine proposal](proposals/2026-12-13-replay-engine.md): (1) R1 is the engine we test; (2) skill stays, some, elective and tiny, with results that differ in kind; (3) when a helper does a need, the helper's temper lands as the mark; (4) Catch becomes "pick the drop" (drops are visibly different kinds, always catchable, plus one optional fast bright drop); (5) plan a few late-opening axes with slow reveals; (6) run the one-tap comparison (Tap, Catch, Pick) first. **KC's caveat: "reluctant it'll be fun."** R3 (no skill games) is the live fallback if the comparison shows tapping from about visit 3; the comparison should also say whether any mode is fun at all, not only which one wins. Next: scope the comparison build (Paige, then Devin).
 - **D307: the comparison build is an isolated test with one friend, three modes plus the bee (PM decision, KC can override, 2026-12-13; follows D306).** Per [the brief](briefs/2026-12-13-comparison-build.md): dew need only; Tap, Catch (two drop kinds, can be missed gently) and Pick chosen on the order card each visit; the bee's temper mark lands on a handoff; one built friend that blooms and restarts so ~10 dawns loop; one elder wish; dawn clock as a setting (30 s `[PLACEHOLDER]`); a local tally of modes chosen. **Isolated from the real save** (own localStorage key, throwaway). Rejected: wiring it into the garden (slower, and a save change for a test). Three steps, each playable. All numbers and words in the brief are `[PLACEHOLDER]`.
-- **D308: walk-and-tend test = Option A, "for now" (KC decision, 2026-12-13; answers #133).** KC picked Option A (tap-to-walk gardener on the existing grid) as the test. Per [the proposal](proposals/2026-12-13-walk-and-tend.md) and [the brief](briefs/2026-12-13-walk-and-tend-test.md). **Timing (PM call, KC can override):** Desire recommended testing only after #132 is answered; KC did not say to wait, so the throwaway starts now, isolated (own localStorage key, like D307), and doubles as KC's way to answer #132 by feel. Rejected: B free-walk (controls, rebuild; see D310), C scenes (later, the friends half), d wait.
-- **D309: walking is a gate on purpose (KC decision, 2026-12-13).** KC disagrees with Desire's framing that walking is a bad gate: finite speed and reach is the point, the garden's physical layout becomes part of the game (no poorly accessible areas), as in Stardew; "if you could teleport everywhere it isn't a game, at least early on." So walking, reach and tools carried are a feature to design well, not a cost to minimise. Effect on the proposal (PM call, KC can override): the "go instantly" long-press is dropped from the test slice, so the gate can be felt; layout and reach are things the test must tune, and a later unlock (a faster walk, a cart) stays open. Rejected: treating walking as a toll to shave.
+- **D308: walk-and-tend test = Option A, "for now" (KC decision, 2026-12-13; answers #133).** KC picked Option A (tap-to-walk gardener on the existing grid) as the test. Per [the proposal](proposals/2026-12-13-walk-and-tend.md) and [the brief](briefs/2026-12-13-walk-and-tend-test.md). **Timing (PM call, KC can override):** Desireé recommended testing only after #132 is answered; KC did not say to wait, so the throwaway starts now, isolated (own localStorage key, like D307), and doubles as KC's way to answer #132 by feel. Rejected: B free-walk (controls, rebuild; see D310), C scenes (later, the friends half), d wait.
+- **D309: walking is a gate on purpose (KC decision, 2026-12-13).** KC disagrees with Desireé's framing that walking is a bad gate: finite speed and reach is the point, the garden's physical layout becomes part of the game (no poorly accessible areas), as in Stardew; "if you could teleport everywhere it isn't a game, at least early on." So walking, reach and tools carried are a feature to design well, not a cost to minimise. Effect on the proposal (PM call, KC can override): the "go instantly" long-press is dropped from the test slice, so the gate can be felt; layout and reach are things the test must tune, and a later unlock (a faster walk, a cart) stays open. Rejected: treating walking as a toll to shave.
 - **D310: platform lean, not a decision (KC, 2026-12-13).** KC is "learning more and more that this won't be a phone game; we'll see as time goes on." A lean only. **It would loosen:** keys/WASD, free-walk (Option B), hover, denser screens. **Stays as is until KC decides:** CLAUDE.md's phone-preview workflow and the D2 browser stack (the stack review, #131, already says stay on web). The test slice stays tap-first so it works either way.
 - **D311: neglect may nudge a trait, option b of #134 (KC decision, 2026-12-13; answers #134).** KC chose b: soft consequences that shape traits but never remove anything, "open for c if b is too boring." **Direction:** b is the direction for the walk-and-tend test. c (a full consequence system) stays open, to revisit if b feels too boring in play. **The no-punishment rule is relaxed only as far as b:** nothing is lost, shrunk, locked or removed; a trait leans (e.g. aphids left past x seconds make the offspring more aphid-vulnerable), and the next generation can lean back. **Test slice (PM call, KC can override):** a thin version is a second step of [the brief](briefs/2026-12-13-walk-and-tend-test.md), after the first visits, one pest and one trait only, so the first slice stays small. Rejected: a strict rule (KC chose b), c now (too big before b is felt). Placeholders: the "x seconds" and the size of the lean.
 - **Walk-and-tend slice findings (KC playtest of 30ecd04, 2026-12-13; findings, not decisions).** (1) Walking had no toll: "quaint, I liked it"; KC walked to explore what everything did (supports D309). (2) Diagonals felt slower (Manhattan geometry, known; call-out only). One carried tool was interesting for the slice; unsure it carries to more complex mechanics. (3) Friends are still "just a picture on a grid"; the water and aphid wants felt like invitations at first, but KC worries they become a to-do list after a couple of minutes. (4) "Fun enough for a slice"; unsure it scales. (5) Once the layout and icons were learned, waiting was boring; KC thinks more plants and things to do, and a finite energy/time budget or other restriction (#136), could solve it. (6) Kinda wanted keys, not worth doing now; he wants to scale other things first; worry is pathing once there are obstacles. (7) No bugs. **What it says for #132:** walking answered "something to do" for a few minutes but not "friends": the waiting problem is eased, the friends problem is untouched. **PM calls, KC can override:** keys, pathing and the diagonal feel are punted (a different input or obstacles would reshape them); no bug fixes needed; the slice stays throwaway. Next-step forks: #135; budget idea: #136.
-- **D312: scale the walk slice up, option a of #135 (KC decision, 2026-12-13; answers #135).** More plants, more to do, a pacing budget. **Desire goes first** (design options for the scale-up, including how plants feel like friends and how wants avoid becoming a to-do list), then Devin builds; see [the brief](briefs/2026-12-13-walk-and-tend-scale-up.md). Rejected for now: step two (aphid nudge, D311) and keys/pathing (KC: not now); friends-inside-the-slice is folded into Desire's options rather than built alone.
-- **D313: a pacing budget, "for now" (KC decision, provisional, 2026-12-13; answers #136 a).** Pacing only: you rest, nothing is lost (fits D311 b). **Provisional:** KC "just threw ideas out, not committed to any" and wants Desire pulled in soon, before going too far; Desire's options may reshape it. Rejected: a budget that costs progress (D311 c, a core-direction rewrite, not needed yet).
+- **D312: scale the walk slice up, option a of #135 (KC decision, 2026-12-13; answers #135).** More plants, more to do, a pacing budget. **Desireé goes first** (design options for the scale-up, including how plants feel like friends and how wants avoid becoming a to-do list), then Devin builds; see [the brief](briefs/2026-12-13-walk-and-tend-scale-up.md). Rejected for now: step two (aphid nudge, D311) and keys/pathing (KC: not now); friends-inside-the-slice is folded into Desireé's options rather than built alone.
+- **D313: a pacing budget, "for now" (KC decision, provisional, 2026-12-13; answers #136 a).** Pacing only: you rest, nothing is lost (fits D311 b). **Provisional:** KC "just threw ideas out, not committed to any" and wants Desireé pulled in soon, before going too far; Desireé's options may reshape it. Rejected: a budget that costs progress (D311 c, a core-direction rewrite, not needed yet).
 - **D314: build the Option E slice, "juggle the needs", as a throwaway test (KC decision, 2026-12-13; supersedes the A-led scale-up in D312).** KC chose E from [the scale-up proposal](proposals/2026-12-13-walk-and-tend-scale-up.md) "but I want to keep discussing": nothing is locked in, he may reshape it after playing. Slice: 4 plants, 4 personalities, 2 needs, one breed chain, one soft consequence (own save key, no scores or bars). D313 (pacing budget) stays provisional. Brief: [walk-and-tend-juggle](briefs/2026-12-13-walk-and-tend-juggle.md). Rejected for now: A (replaced, its behaviours become E's voice), B (meter), C (later answer layer at most).
 - **D314 findings: KC played the Option E slice (2026-12-13; KC's words, PM's reading).** (1) No triage: KC picked plants nearly at random (saw a water icon, went to the well, next icon); every need could be solved before anything bad happened. After the first needs, one popped up now and then: fix, then wait. Boring after 4-5 things ("more of the same"; a comment on the slice, not the direction). Idle once all were solved; saw the cold emoji eventually, fine. (2) Speech bubbles were cute and closer to friends than the walk slice, but still not friends; personalities all read the same (flavour, not mechanics); KC assumed the speech was random. (3) Consequences never showed (he always solved in time). (4) Breeding: he wanted to try it but could not discover it, and could not work out the nursery even when told; he did it only when hand-held ("so complicated"). The chain is six steps (sprig from a plant with no call, carry to nursery, repeat, fetch the bee box from the shed, wait ~15 s, carry the seed to the plot); walking to the nursery empty-handed says only "A quiet nursery", a dead end. (5) Controls: cannot redirect while walking (mis-clicks); tried arrow keys first (supports the keys lean, D310). KC: some breeding problems are art (visual cues), some need design. **What it proves:** demand must exceed what the player can finish, or triage never exists; personalities must change what happens, not just the words; breeding must be doable by a first-timer in about two steps (KC's constraint); cues for valid targets and carried items are Arthur's, the rest is design. **KC's idea, not decided:** judge consequences at the end of a ~2-minute day (is the issue still present?) with a grace rule so late-spawning needs do not count. KC wants to keep "plants as friends" and keep breeding, personalities and friends combined (not "Overcooked but garden"). Slice closed; it stays a throwaway.
-- **D315: next step after the juggle slice (PM decision, KC can override, 2026-12-13).** Desire designs a revised version that fixes the three proofs above (demand above capacity, personalities that change what happens, breeding in about two steps) and tries KC's day-end consequence idea (with a grace rule) and the friend evening scene; Arthur advises on cues (valid targets, carried items, nursery). Small fixes only if the slice stays in use (Devin, fast path): redirect while walking, a hint at the empty nursery. Rejected: tuning numbers on E as it is (the findings are design, not balance); building keys/pathing now (punted). The day-end idea touches the no-punishment rule only softly (nothing lost is not yet decided); if Desire's version loses progress, it goes to KC.
-- **D316: build Option A, "a day with a price", batches 1-2 first (KC decision, 2026-12-13).** Supersedes D315's open design step (Desire's revision is done). Batch 1: a ~2-minute day, 6 plants, cap 4 calls, 2-pour can, 15 s rule, plain end card listing who still waits, plus tap-to-redirect while walking and arrow keys. Batch 2: gift breeding (a helped friend glows and holds a gift; carry it to a second glowing friend; seedling in a free cell after ~15 s; no nursery, box or sprigs). KC plays, then decides batches 3 (personality rules) and 4 (evening scene and morning line). Still a throwaway slice; D313 (pacing budget) stays provisional. Rejected: B numbers only (does not answer the findings), C neighbours (multiplayer is Stretch). Brief: [juggle-day-and-gift-breeding](briefs/2026-12-13-juggle-day-and-gift-breeding.md); proposal: [juggle-revision](proposals/2026-12-13-juggle-revision.md).
+- **D315: next step after the juggle slice (PM decision, KC can override, 2026-12-13).** Desireé designs a revised version that fixes the three proofs above (demand above capacity, personalities that change what happens, breeding in about two steps) and tries KC's day-end consequence idea (with a grace rule) and the friend evening scene; Arthur advises on cues (valid targets, carried items, nursery). Small fixes only if the slice stays in use (Devin, fast path): redirect while walking, a hint at the empty nursery. Rejected: tuning numbers on E as it is (the findings are design, not balance); building keys/pathing now (punted). The day-end idea touches the no-punishment rule only softly (nothing lost is not yet decided); if Desireé's version loses progress, it goes to KC.
+- **D316: build Option A, "a day with a price", batches 1-2 first (KC decision, 2026-12-13).** Supersedes D315's open design step (Desireé's revision is done). Batch 1: a ~2-minute day, 6 plants, cap 4 calls, 2-pour can, 15 s rule, plain end card listing who still waits, plus tap-to-redirect while walking and arrow keys. Batch 2: gift breeding (a helped friend glows and holds a gift; carry it to a second glowing friend; seedling in a free cell after ~15 s; no nursery, box or sprigs). KC plays, then decides batches 3 (personality rules) and 4 (evening scene and morning line). Still a throwaway slice; D313 (pacing budget) stays provisional. Rejected: B numbers only (does not answer the findings), C neighbours (multiplayer is Stretch). Brief: [juggle-day-and-gift-breeding](briefs/2026-12-13-juggle-day-and-gift-breeding.md); proposal: [juggle-revision](proposals/2026-12-13-juggle-revision.md).
 - **D317: day clock and day-end wording (KC decision, 2026-12-13).** From the D316 play: KC missed the small sun icon, so no visible timer. (1) The day clock is a sun-arc across the top (morning left, evening right, progress shown, not a countdown); a plain seconds number shows in the Dev panel only, for testing. (2) The day-end is words only, no counts: with numbers it felt like a score. Rejected: a countdown number (a score-like pressure), keeping the icon alone (missed).
 - **D318: why breed? Option F (KC decision, 2026-12-13; closes #137).** KC chose Option F from [the why-breed proposal](proposals/2026-12-13-why-breed.md): a ghost preview of the child plant, plus B (a meeting book) plus C (history and a small want). Batches 3-4 of the juggle slice stay waiting; F is the next build. Requirement (PM, KC can override): breeding needs an explicit gesture so it can never happen by accident (e.g. an action to carry pollen), and the preview makes it a choice. Brief: [why-breed-f](briefs/2026-12-13-why-breed-f.md). Other options: see the proposal (not chosen).
 - **D319: KC's feedback after the D317 fixes (b27630f), PM calls, KC can override.** KC: day-end text is "a giant wall of 'x did y.' that means almost nothing"; walking past the beehive on the way to water picked it up (wrong thing); breeding felt accidental (one on purpose, rest by walking at the right things) and "just another task"; arrow keys now walk, pause, walk, pause. Calls, now (Devin): (1) day-end text at most 3 short lines, only notable moments, no per-friend list (amends D317's wording, not its no-counts rule); (2) interact only at the destination cell for tap-to-walk, and with keys a separate action key (Space/E) to pick up or give, so passing a cell never picks anything up (KC's own "action button" idea); (3) arrow keys: hold to keep walking smoothly, buffer at most one next step, still finite speed (D309; replaces D316's ignore-keys default). "Breeding is a chore" goes to F (D318). Rejected: an inverse fix by auto-pickup priority (the opposite accident).
 - **D320: KC's feedback after the D319 fixes (ab98460), PM calls, KC can override.** (1) "Space to act" hint made the layout jump: Devin reserves its space (now, bug). (2) KC is annoyed at going back to the source for each item; picking up water, he expects all the water actions at once: tools hold several uses, shown as small icons (now; PM default, KC can override; Devin sizes the uses, no player math). Rejected: carrying one item per trip as the juggle point (KC reads it as a chore, not a choice). (3) Breeding mismatch, logged as a finding: "i picked up the pollen and walked to a bee and it did nothing." KC expects the bee to be involved; the build's pollen goes friend to friend. F's ghost card may or may not fix this; F batch 1 was started anyway. Not a fix now. (4) A nursery idea, not committed: #138.
 - **D321: KC's feedback after F batch 1 (d1475d8) and fixes (94a8d82), PM calls, KC can override.** Positive: breeding is easier, "figured it out finally" (ghost card and explicit confirm helped). Done: ladybugs replace the bee box (they kill aphids); the clock pauses on the ghost card (text was unreadable under the day timer, tasks lost); Space/E drops pollen on a non-friend cell. Now: Devin retunes to about 24 needs demanded vs about 16 reachable (D316), because with fewer trips to the sources "the game is too easy, kept up with every issue". Not now: "why do I want more tasks next day?" (planting new plants unclear) is what F batch 2 answers (meeting book, history, small want); no change before it is built. He planted 4 sunflowers unintended, "walking through the bee with the pollen i had was just what happened, not something i chose"; Devin found no bug (likely the faded seedling ghost reads as a planted sunflower, or several confirmed gives); the dedicated-area idea is folded into #138. Free movement is #139.
-- **D322: Where breeding happens (#138), KC's answer, 2026-12-13. KC decision: c.** A bee or ladybug carries pollen between friends, and a nursery or dedicated area is where the seedling grows. It must stay at about two steps (D314: E's six were too many). His dedicated-area idea fits: it prevents accidental plantings (D321's four sunflowers). Rejected: a (pollen only, bee stays flavour), b (carried cuttings only). Next: Desire specs the two-step flow; not yet built.
+- **D322: Where breeding happens (#138), KC's answer, 2026-12-13. KC decision: c.** A bee or ladybug carries pollen between friends, and a nursery or dedicated area is where the seedling grows. It must stay at about two steps (D314: E's six were too many). His dedicated-area idea fits: it prevents accidental plantings (D321's four sunflowers). Rejected: a (pollen only, bee stays flavour), b (carried cuttings only). Next: Desireé specs the two-step flow; not yet built.
 - **D323: Free movement (#139), KC's answer, 2026-12-13. KC decision: a lean, not for this slice.** KC chose **b** (free movement, grid kept for placement) as the likely direction, "probably c (free movement everywhere) when slices are more stable and more decisions have been confirmed". Nothing built now; grid stays (D319). Revisit when the slices settle. Rejected for now: a (keep grid forever), c now (too early).
-- **D324: KC's lean on #140 is option D, "this is a different game" (KC, 2026-12-13; a lean, not a final decision on the heart).** KC: "i dont think a timed game like this can have the emotional impact i want. i dont love this timed game. but i havent loved any version we've made to date. everything is missing something." **Treated as a lean:** CLAUDE.md's heart stays untouched until KC confirms. **Paused until KC decides:** the juggle slice's batches 3-4 (personality rules, evening scene), F batch 2 and the D322 bee-carries-pollen rework (PM call, KC can override: no point building on a loop KC doesn't want). Desire is writing a proposal in parallel. Options as listed in [the friends audit](proposals/2026-12-13-juggle-friends-audit.md) (a-c as in #140, D = a different game). Core direction, KC's call.
+- **D324: KC's lean on #140 is option D, "this is a different game" (KC, 2026-12-13; a lean, not a final decision on the heart).** KC: "i dont think a timed game like this can have the emotional impact i want. i dont love this timed game. but i havent loved any version we've made to date. everything is missing something." **Treated as a lean:** CLAUDE.md's heart stays untouched until KC confirms. **Paused until KC decides:** the juggle slice's batches 3-4 (personality rules, evening scene), F batch 2 and the D322 bee-carries-pollen rework (PM call, KC can override: no point building on a loop KC doesn't want). Desireé is writing a proposal in parallel. Options as listed in [the friends audit](proposals/2026-12-13-juggle-friends-audit.md) (a-c as in #140, D = a different game). Core direction, KC's call.
 - **D325: Key finding, the closest moment to the feeling KC wants (KC, 2026-12-13, answering "what was the closest moment?").** KC: "the best moment was when i bred a plant hybrid for the first time. seeing the dialogue of the plants, seeing a new color appear with a new shape of something i didnt see before. it was surprising in a good way, it was cute, the bees pollinating it animation was charming. it made me want to try other experiments and i was bummed that we only had one." **PM reading:** the peak was a reveal from experimentation (surprise, charm, plants talking, wanting a second try), not tending under pressure. **Which build:** most likely the Meadow pairing with the Looks slice (patterns, colour names; eb02506, 2026-12-10) and the bee's pollination route (#186); KC's play notes are ec4238e (2026-12-11). Unsure if it was that build or the first Meadow POC; KC can say. **The tension:** that same build had the timers KC calls "a gate for a gate's sake" and pointless gates (pairing ladder, 12 h design length), so the peak came despite the clock, not from it. Synthesis: [what we learned](proposals/2026-12-13-what-we-learned.md).
-- **Finding (KC, 2026-12-13, not a decision): a second charm moment, animals visiting in the dew build (D307).** KC: "i liked the animals visiting. leaving dew out or whatever the currency was so that a butterfly came to visit. that was cute, but visually flat. if art was developed that could be really cool." **PM reading:** visitors drawn by something you leave out is optional, invitation-shaped, with no obligation; art could carry much of it. Fits Desire's [discovery-first](proposals/2026-12-13-discovery-first.md) option C (neighbours/visitors, optional waiting as anticipation) and the earlier visitors-not-bees feedback under #132. Synthesis: [what we learned](proposals/2026-12-13-what-we-learned.md).
+- **Finding (KC, 2026-12-13, not a decision): a second charm moment, animals visiting in the dew build (D307).** KC: "i liked the animals visiting. leaving dew out or whatever the currency was so that a butterfly came to visit. that was cute, but visually flat. if art was developed that could be really cool." **PM reading:** visitors drawn by something you leave out is optional, invitation-shaped, with no obligation; art could carry much of it. Fits Desireé's [discovery-first](proposals/2026-12-13-discovery-first.md) option C (neighbours/visitors, optional waiting as anticipation) and the earlier visitors-not-bees feedback under #132. Synthesis: [what we learned](proposals/2026-12-13-what-we-learned.md).
 - **D326: Next build is a small discovery/breeding test, Option A (KC decision, 2026-12-13).** KC: "i want to do discovery and breeding as a small test next." This is Option A (thin test, no clock) of [the discovery-first proposal](proposals/2026-12-13-discovery-first.md). **It is a test, not a direction change:** #132 and #140 stay open, CLAUDE.md is unchanged, D324 (the lean) stands, and the test is judged by KC's playtest questions in [the brief](briefs/2026-12-13-discovery-test.md). **Supersedes, for this test only:** the paused juggle batches and D322's ghost card and the book grid (the test has no ghost preview and no grid; the juggle slice stays in the repo, untouched). **Rejected:** B (wishes) until the playtest shows a want for direction; C (neighbours) needs a server and is the long game; D (bolt the reveal onto the juggle) squeezes the reveal between chores, the original problem. Built as a separate throwaway prototype with its own save key, like the dew, walk and juggle tests.
 - **D316 findings (KC played one day, 2026-12-13; PM calls, KC can override).** Fix now: arrow keys queued during the walk ("up up up left left") and skipped the gate (D309): PM default, ignore keys while walking. Retest after that fix: triage (18 answered, 1 unattended, 1 crop went "frozen" with no visible cause: the cause must show). Breeding: two things planted without knowing how, a fun surprise but felt random; discoverability unsolved. Biggest: a second day would be the same, and breeding is only a cost: see #137 (tied to #132). Punt: batches 3-4 until #137 is answered.
 - **D27: how play slows down over time (KC + Claude, 2026-12-08; direction, nothing built).**
@@ -3244,12 +3244,12 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - **2026-12-10: no longer parked (PM call, KC can override).** KC let #89 reopen it, and D174 hands it a job: later
       day-1 visits fit a long crop only ~70% of the time and T2 fails, because a 5 💧 batch is far from the onion's
       14. The question is now "the Well's ladder and the batch size", for the mid game, not the first hour. Options on
-      the table: C′ (Desire's earlier pick), B from the [dry-well proposal](proposals/2026-12-10-dry-well.md) (Well
+      the table: C′ (Desireé's earlier pick), B from the [dry-well proposal](proposals/2026-12-10-dry-well.md) (Well
       levels raise the flow; it failed D171 check 1 and may be a solved pick, so it needs its own fix), and the batch
-      size itself (D27's Water lore lever). Next session: Desire proposes, Simon scores T2 / T9 and D171, after KC's
+      size itself (D27's Water lore lever). Next session: Desireé proposes, Simon scores T2 / T9 and D171, after KC's
       next playtest of E. Core loop numbers (D18, D27), so KC sees the pick at review.
     - **2026-12-10, KC's input (D175 item 3):** "Water bigger batches feels like it should be a well upgrade no
-      research" and "maybe well needs an early upgrade to speed up water rate". Desire includes "the batch size lives
+      research" and "maybe well needs an early upgrade to speed up water rate". Desireé includes "the batch size lives
       on the Well (a building upgrade, not Water lore)" as an option.
     - **2026-12-10 (D177 item 2): folded into #91.** The Well's flow and batch size are answered inside the core-loop
       proposal, not a separate pass.
@@ -3304,29 +3304,29 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     on this (D169).
     **2026-12-10 (D175 item 1):** KC's second-batch note ("no new goals", the flat ramp) is the evidence for this call.
     It goes to KC as one decision with the D174 rebuild, once #90's targets are in; the objective list is an option
-    inside it. Desire's pass also takes "the Bees knobs live on the Hive" (KC's note).
+    inside it. Desireé's pass also takes "the Bees knobs live on the Hive" (KC's note).
 89. ~~**The dry well: what does a player do when the water's gone and they still want to play? (KC, 2026-12-10;
     playtest phase 4, D170 item 1), game designer and simulator, then KC.**~~ → decided, see D174 (team pick under
     KC's delegation; KC reviews at the next playtest). KC: "I have money but no water and nothing
     building/growing. Feels bad cuz I want to play the game but the game is literally stopping me from doing it. Id
     probably quit if this was real." The well starts at 24 💧 (D18) and adds 5 every 15 minutes; coins can't become
-    water. Desire draws options (one bold) for ending a session on a promise, not a wall; Simon measures dry-and-idle
+    water. Desireé draws options (one bold) for ending a session on a promise, not a wall; Simon measures dry-and-idle
     minutes per profile and the first-hour planting mix (KC's peas note). Core loop (D18, D19, D27 are KC's), so KC
     decides. **For KC now, one question:** may the options reopen the Well's ladder (#82, parked)? PM recommends yes:
     the Well is the water, and #82's sim already found its early levels are coin sinks that don't help the players
     they're bought by (a bigger well doesn't refill faster, so it can't fix a dry first hour as built).
     [Brief](briefs/2026-12-10-dry-well.md)
-    - **2026-12-10, KC:** yes, the options may reopen #82. KC asked that goals be defined before solutions; Desire's
+    - **2026-12-10, KC:** yes, the options may reopen #82. KC asked that goals be defined before solutions; Desireé's
       [proposal](proposals/2026-12-10-dry-well.md) Part 1 holds them. **KC confirmed the restated goals (§1.7):** a
       player who keeps tapping short crops and runs dry is the game pacing them (D19), not a failure, as long as a long
-      crop really fit; T1/T2 target players who plant long when it fits, plus the new T9 "fit" target. Desire now
+      crop really fit; T1/T2 target players who plant long when it fits, plus the new T9 "fit" target. Desireé now
       recommends option E (the gardener's tutorial gift water, ~16 💧); Simon is running it. The fix is still KC's pick.
 90. **Goals and the gradual ramp: what is the player's next goal, who tells them, and how do the waits grow? (KC,
     2026-12-10; playtest phase 4 second batch, D175 item 1), game designer and simulator, then KC with #88.** KC: "stuck
     just doing the same thing over and over waiting for more water and no new goals have been set up or described to
     me"; the waits should ramp "1s, 5s, 30s, 1m, 2m, 5m" until the player chooses to leave, where today it's "do a
     bunch of stuff, then you're done for a while"; maybe an objective list; a line between the master gardener
-    explaining and discovery. Desire writes the targets first, Simon measures today's ladder and E's, then #88 goes to
+    explaining and discovery. Desireé writes the targets first, Simon measures today's ladder and E's, then #88 goes to
     KC as one decision with this as its test. [Brief](briefs/2026-12-10-goals-and-ramp.md)
     **The question for KC (with the rebuild, once the targets are in):** "Your 'no new goals' note is what story B is
     for. Do we build story B act 1 next (each new system arrives through a friend, the gardener names the goal and
@@ -3341,7 +3341,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     by moving things over to this that you dont get a fast loop that progressively gets slower. is that in the design
     cuz i missed it if so. right now the tutorial loop is poor. 10s, 45s, 5min is huge and waiting for water sucks.
     those need to be decided early what the core loop is and how it expands outwards both in breadth and depth. i
-    think theres potential". Goals first: Desire defines the core loop, its breadth (new things to do) and depth (the
+    think theres potential". Goals first: Desireé defines the core loop, its breadth (new things to do) and depth (the
     same things growing), and a wait ladder that starts in seconds, tutorial included (overturns #90's restated R2);
     then options. Simon's water-rhythm run (D177 item 1) and #82 (D177 item 2) feed it. Core direction (the core loop),
     so KC decides. Story B's build (D176) waits on it. [Proposal](proposals/2026-12-10-core-loop.md) (in progress) ·
@@ -3351,7 +3351,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       but on a different point, building same thing but at a different stage." **The water rule is confirmed:** "good in
       principle. go for it" (water may set the pace, never stop the garden; narrows D15). New idea for the tutorial:
       "i wonder if plot 1 is something you unlock as the first initial action. so they all start with rocks and plot 1
-      is like 3s just to show how it works?" Desire folds both into the proposal; Simon checks.
+      is like 3s just to show how it works?" Desireé folds both into the proposal; Simon checks.
     - **2026-12-10, KC on the #91 package (verbatim):**
       - Hive: "Is the beehive actually doing anything? It just seems like another delayed currency. Why not just have
         it cash out like coins? Thematically I love it but mechanically feels annoying. 'Just give me the thing
@@ -3367,7 +3367,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
         few seconds...pop harvest...plant plant...wait...pop pop harvest harvest...plant plant build...pop...plant...pop
         pop...harvest harvest...plant plant build...new thing! (arbitrary). we need to hook the players. make it
         rewarding fast. ogame does well too for s1"
-      Not decided yet: Desire revises the package.
+      Not decided yet: Desireé revises the package.
     - **2026-12-10, KC on research and how a track joins (verbatim):** "another feeling is the current game research. i
       finally get enough honey and yay gunna get a cool new thing!!....oh...in an hour...ugh. ogame has each new thing
       start fast and rewarding. thats the pop pop dopamine theme i want to keep for s1-2 ogame: fast mines in s1...run
@@ -3382,8 +3382,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       the game has been the meadow, the rest has been fine. the bee flying around, the pairing, the little bounces of the
       plants are already cute and only place holder. growing plants is fine. im wondering if we switch gears a bit and
       double down on the fun cute rather than the chore. id like to get desire's take on it to see whats salvagable or if
-      we go with this new plan or switch or what." #91's build is on hold; Desire gives a take first.
-    - **2026-12-10, KC on Desire's cute-first take (verbatim):** "1. kind of all of it. i find myself just being like
+      we go with this new plan or switch or what." #91's build is on hold; Desireé gives a take first.
+    - **2026-12-10, KC on Desireé's cute-first take (verbatim):** "1. kind of all of it. i find myself just being like
       'how do i get to the meadow as fast as possible. their little sayings are adorable 'i found a thing yay me!'
       'thanks for helping me grow roots!' or whatever they say; thats so simple and one of my favorite parts / 2. it
       feels like in phase 1 plants are just a means to a currency in phase 1 and then get promoted to the real game /
@@ -3404,11 +3404,11 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     a thing, etc. feels kinda like a tamogotchi, kinda like pokemon breeding. the things to do with your plant friends
     are what will make or break it so we need to think hard on what those can be. and a late game collection game might
     be lost after you get 2-3 graduated so need engame activities interesting too"
-    Next: Paige briefs it; Desire works out goals and the activities with plant friends, and the endgame. The Meadow start
+    Next: Paige briefs it; Desireé works out goals and the activities with plant friends, and the endgame. The Meadow start
     POC keeps running as KC's test of the feel. Core direction, so KC decides.
     - **2026-12-10, PM:** [brief](briefs/2026-12-10-plant-friends.md) written. What it pauses and what carries over:
-      D178 (PM call, KC can override). Desire's goals and activities next.
-    - **2026-12-10, KC on Desire's proposal (ce23654):** first week shape A (D179); endgame E1 with a visible lineage
+      D178 (PM call, KC can override). Desireé's goals and activities next.
+    - **2026-12-10, KC on Desireé's proposal (ce23654):** first week shape A (D179); endgame E1 with a visible lineage
       (D180). Still open: round 2 (breeding depth, reveal pacing, a spend currency, the "how rude" greeting; triage
       D181), then KC on whether breeding depth is the core hook, then the PM cuts the slice.
     - **2026-12-10, KC on the red/yellow/blue POC (7ee5ae2):** the Looks slice goes ahead, generative first; patterns
@@ -3427,9 +3427,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     to keep the build moving, each `[PLACEHOLDER]` until KC plays: nursery spots 2, then a 3rd after the 3rd pairing
     and a 4th after the 10th; a kept child ready for the Meadow at once (POC only); the pattern ring's order (plain →
     spots → stripes → rings → patches → dipped); the starters' patterns (Bramble plain, Biscuit plum spots, Moss cream
-    stripes, Pip plain); the 16 hue names and pattern names (Arthur; names last); the lineage line's wording. Desire
+    stripes, Pip plain); the 16 hue names and pattern names (Arthur; names last); the lineage line's wording. Desireé
     may change the ring and the starters before Devin starts.
-    - **2026-12-11, PM:** added: the starting kind under K4 (D199 item 3); pumpkins until KC or Desire names another,
+    - **2026-12-11, PM:** added: the starting kind under K4 (D199 item 3); pumpkins until KC or Desireé names another,
       since KC would save pumpkins for a later unlock.
     - **2026-12-11, PM:** the starting kind is now corn (D208), listed in #96. The starters' patterns are gone from
       the first-friend start (all three elders plain), and the ring no longer steps plain × plain (D209).
@@ -3438,7 +3438,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     already interested to try it"), and that hybrids don't keep any patterns: "Something we need to figure out as
     that's going to be a lot of the discovery and repeat play is to experiment." Open: can hybrids pair (and with whom),
     and how do patterns pass through a hybrid? Strong signal that breeding experiments are the repeat-play hook. Nothing
-    to build yet; for Desire when KC asks, likely alongside or after the first-friend slice
+    to build yet; for Desireé when KC asks, likely alongside or after the first-friend slice
     ([proposal](proposals/2026-12-11-first-friend-slice.md)). Verbatim in [the playtest log](playtest-2026-12-10.md).
     - **2026-12-11, PM:** touches the first-friend slice now: if the opening is O3, the first pairing avoids hybrids
       (only radish × pumpkin makes one, so it offers only the three pumpkin pairs; D189 item 2). The rules for
@@ -3458,16 +3458,16 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
       (do harvests come back?), before it's recorded as a direction decision: it retires the harvest loop as the core.
 
 96. **First-friend slice placeholders (PM, 2026-12-11; D204–D209; [brief](briefs/2026-12-11-first-friend-slice.md)).**
-    Filled in to keep the build moving, each `[PLACEHOLDER]` until KC plays. From Desire's round-4 build scope:
+    Filled in to keep the build moving, each `[PLACEHOLDER]` until KC plays. From Desireé's round-4 build scope:
     - the kind: **corn** for all three elders (D208; names last);
     - the elders' voices: red spicy, yellow eager, blue generous; their names stay Bramble, Biscuit and Moss (names
       last);
     - the raise numbers (R2, D190): first friend sprout 10 s, leaves 1 m, flower 3 m; later friends sprout 10 s, leaves
       2 m, flower 10 m;
     - G1's return: the first open after ≥ 4 h away (D205);
-    - T2's count: the **4th** pairing, and its timing, Desire's ~15–20 min (KC unsure about 20 min; D207);
+    - T2's count: the **4th** pairing, and its timing, Desireé's ~15–20 min (KC unsure about 20 min; D207);
     - the outside spot colour (D207);
-    - all of Desire's draft lines, including KC's spots line as worded (names last).
+    - all of Desireé's draft lines, including KC's spots line as worded (names last).
     PM calls in the brief (KC can override), also placeholders: what counts as a pairing (every bee visit, the
     gardener's selfed seeds included); the spot colour as the named hue farthest from the family and elders; spots
     carried by the next seed if the first spotted one isn't kept; G1's order (red → yellow → blue, skipping your pick),
@@ -3480,7 +3480,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     "consider: is this turning from an idle game like game to an active tycoon game? What is better design for the
     direction we're going?" and "Personality types are cute for dialogue, but shallow mechanically right now… we need
     to reward both types of players: ones that care about personality and ones that care about mechanical min
-    maxing". Core direction, so KC decides. Desire's batch C, **goals first** (goals, targets, non-goals for KC to
+    maxing". Core direction, so KC decides. Desireé's batch C, **goals first** (goals, targets, non-goals for KC to
     confirm), options only after that. It also holds: the future of coins and water (D211 pauses them), the Leaves
     step ("pointless… no choice", D190), the voices ("more refined, not the excited type"; lines that repeat), and
     what the gardener dialogue system must do (built right after the goals; Paige: wait one round). Related: #95.
@@ -3488,17 +3488,17 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     more patterns? Probably not defined yet", "Hybrids lose spots? Sad, I was looking forward to the combo. Maybe
     something worth investing in sooner than later", "I can't get anything else to get spots… once spots appear, most
     users will want to do that nearly exclusively". As built (D209), a spotted × plain seed takes one parent's pattern
-    50/50, and a later friend flowers in 10 minutes before it can pair. Desire's batch B, options for KC; T2's count is
+    50/50, and a later friend flowers in 10 minutes before it can pair. Desireé's batch B, options for KC; T2's count is
     set with it (D210 held). Folds in #94.
     - **2026-12-11:** more patterns and T2 settled (D220 B2-1, D216 T2-a, D220 keep 4); **how patterns pass on stays
-      open** until Desire scopes B1-3 and KC picks (D218).
+      open** until Desireé scopes B1-3 and KC picks (D218).
     - **2026-12-11: settled → the pod and plain hides patterns, see D221–D223.**
 99. **US or British spelling for players? (KC, 2026-12-11.)** KC: "some language is british (colour, centre). im
     american. doesnt bother me really just a footnote. will this matter for actual play? no need to change it right
     now, not worth the time". PM lean: US English on screen for players (KC and the likely first players are
     American); docs and code names can stay as they are. Decided with the text pass before alpha; no change now.
 100. ~~**A bee count instead of nursery spots? (KC, 2026-12-11.)**~~ → decided, see D220 (B4-1). KC: "what if instead of limited to polinating slots
-    in the nursery you have a bee count. its mechanically the same but more thematic?" Desire's batch B, with T2's
+    in the nursery you have a bee count. its mechanically the same but more thematic?" Desireé's batch B, with T2's
     count (which shares the pairings counter that opens spots). To answer: does each bee climb its own ladder (as each
     spot does now), how new bees arrive, and where a wrapped seed waits (D214) when bees, not spots, are the limit.
     D212 holds either way (one bee per plant). PM calls it if it stays mechanically the same; KC picks if the pace or
@@ -3506,17 +3506,17 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 101. **Elders leaving, and the other primaries (KC, 2026-12-11, round 2).** *(2026-12-11: elders never leave on their own, D235; the other primaries are earned, D238.)* KC: "Once a primary color is made, the
     elder of that color isn't needed (I believe) anymore so I think it can leave the meadow?" and "How to get other
     primaries after the first?" As built, G1 answers the second: each unpicked elder offers their own seed on a return
-    after 4 h+ (D205). Open: should elders leave, how, and does it feel like loss (the heart, no punishment)? Desire,
+    after 4 h+ (D205). Open: should elders leave, how, and does it feel like loss (the heart, no punishment)? Desireé,
     goals first; KC fork. [playtest log](playtest-2026-12-10.md), "round 2".
 102. **Identical or near-identical plants (KC, 2026-12-11, round 2).** *(2026-12-11: a friend leaves only by your choice, as a send-off, D235; Simon's run 0: 99% near-twins for busy players, so the send-off and more looks (#106, new kinds) matter.)* KC: "How to handle identical or near identical
     plants? If I have two red, or close to red, it's just making my meadow scrolling for little to no gain. Acceptable
     or problem?" Open: grouping, letting friends go somewhere (gifting, a gardener's home), or accepting it. Any answer
-    touches letting a friend go, so KC fork; Desire, goals first. [playtest log](playtest-2026-12-10.md), "round 2".
+    touches letting a friend go, so KC fork; Desireé, goals first. [playtest log](playtest-2026-12-10.md), "round 2".
 103. **The lineage line and a family tree (KC, 2026-12-11, round 2).** KC: "<plant>'s great grandchild text is cute, but
     what defines it? Is it always just the oldest one? Is it planned to visually have that open a whole tree? ... And
     can go infinite. I like the idea and prefer to keep some form of it". As built: it names the nearest of your
     first-generation friends up the line (elders skipped), with "great-" per generation. Open: what it should name,
-    a cap on "great-", and whether a tree view comes (its UI waits for D215). Desire; PM call unless it grows. [playtest log](playtest-2026-12-10.md), "round 2".
+    a cap on "great-", and whether a tree view comes (its UI waits for D215). Desireé; PM call unless it grows. [playtest log](playtest-2026-12-10.md), "round 2".
 104. ~~**One place or two: do harvests come back? (KC, 2026-12-11, round 2.)**~~ → decided, see D217 (harvests) and D219 (one place). KC: "Not sure if theming of garden +
     meadow makes sense anymore. Maybe we just combine it into one since you aren't really picking harvests anymore?
     Are harvests still planned to come back in some fashion? If yes maybe still separate, if no maybe we just have one
@@ -3524,7 +3524,7 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     coins and water in the Meadow builds. [playtest log](playtest-2026-12-10.md), "round 2".
 105. ~~**Can a pairing make more than one seed, across the game? (KC, 2026-12-11, with D216.)**~~ → decided, see D223 item 4. KC: "this opens the door
     of a pairing can make two seeds. is that a rule we're applying across the game? i think im okay with that. can have
-    a lot of design space longevity". Desire. Paige's view: yes as a door, but only by visible rule, never by chance
+    a lot of design space longevity". Desireé. Paige's view: yes as a door, but only by visible rule, never by chance
     (no "bonus seed" rolls; that is the gambling line); count it against crowding (#102); D218's "pod is the Punnett
     square" is the strongest use of it.
 106. **Is pixel art the late game, and what does "looks like" compare? (KC, 2026-12-11.)** KC: "if we come back to the
@@ -3533,14 +3533,14 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     was agreed in principle on 2026-12-09 (plant-friends B+, round 10: "late game, exact colour limited only by time ·
     pixel art in the mother garden"). Open: is it the late game; and does D231's mark compare colour names (as built)
     or exact colours. PM note: pixel art could give near-twins a purpose (a palette of close shades; #102). Later, for
-    Desire with batch C; not blocking.
+    Desireé with batch C; not blocking.
 107. ~~**Pollination time by generation (P8; KC, 2026-12-11).**~~ → folded into the core comparison, see D240. KC's answer wasn't clear; the main session is asking.
     Simon's run (one-place run 0–2): P8-gen alone raises near-twins by 124–178%, and P8-max barely differs from today.
     Paige recommends keeping today's per-bee ladder.
 108. ~~**The opening is dense with meaningful moments, not volume (KC, 2026-12-11, both cores).**~~ → decided provisionally, see D252–D255 (to play). KC: "After playing for
     3-5 minutes, I had 5+ in the meadow and 8+ in the nursery waiting to bud. I was just click managing everything, not
     caring about any of the plants. Plants as friends was lost completely. Too many too fast" and "Most of the clicks
-    felt pointless". D245 fixed "too slow" and D250 overshot into volume. **Desire, goals first** (goals, targets,
+    felt pointless". D245 fixed "too slow" and D250 overshot into volume. **Desireé, goals first** (goals, targets,
     non-goals to KC, then options): few friends early, each one noticed (N1); every tap a choice or a reveal (G6);
     active, OGame-like first minutes (D250's intent) without burying anyone. Levers to weigh, not decided: fewer arrivals
     early (one bee for longer, gifts and stowaway spaced out), auto-advancing non-choice steps (the open tap, the bloom
@@ -3552,54 +3552,54 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     some actions are longer than others; 3. join the Meadow, 0 s; 4. pollinate 10 s, things get longer as the game
     goes on; 5. the second sprout 10 s, quite a bit longer, growth times aren't linear; 6. "not sure from here but
     should gradually get longer but have more actions. should spell out like this the timing and intended goal for the
-    first ~5 mins/first session". **Not decided** (KC: the numbers were rough): Desire weighs and may adjust steps 0–5
+    first ~5 mins/first session". **Not decided** (KC: the numbers were rough): Desireé weighs and may adjust steps 0–5
     and proposes the whole timeline, with #110 (one design); [brief](briefs/2026-12-11-first-session-and-care.md).
     Until then, option A's numbers stay. KC: "second pairing too long" (today 20 s).
 110. ~~**Who are these plants, and why do I care? (KC, 2026-12-11.)**~~ → decided, see D257, D259, D262. KC: "i lost interest in you ... now i dont care
     about gen 2 ... oh i have a lot of guys now, meh im done. who are these plants and why do i care and why do i have
     so many?" His leads: a longer growth phase "where each stage something special happens"; something to take care
     of your plants (pests or similar; "not sure what taking care of them does though since theres no gifts anymore");
-    tools that upgrade to make things faster. Desire, goals first, then 2–4 options that fill #109's later steps.
+    tools that upgrade to make things faster. Desireé, goals first, then 2–4 options that fill #109's later steps.
     **KC fork inside it:** can a pest or neglect ever slow or pause a friend (bends the no-punishment promise)?
     [brief](briefs/2026-12-11-first-session-and-care.md).
 111. **Which game currency pays for tools? (KC, 2026-12-11, D262.)** KC meant tools paid with game currency, but the
     Meadow builds have none (D211, D217). Open: what a successor currency is, what earns it without a harvest economy
     coming back by the side door, and whether tools are verbs (how care is done) or speed. After the first session;
-    Desire, with the long game. Not blocking.
-112. ~~**Can pests land while you're away? (Desire, 2026-12-11; D259, D263.)**~~ → decided, see D264 (yes, by stage; KC's "ideally b"). Desire and Simon recommend only while the
+    Desireé, with the long game. Not blocking.
+112. ~~**Can pests land while you're away? (Desireé, 2026-12-11; D259, D263.)**~~ → decided, see D264 (yes, by stage; KC's "ideally b"). Desireé and Simon recommend only while the
     game is open: with it, a returner loses nothing (Simon: 0% vs +4–12% on the friend they come back to) and the
     slowdown never becomes a reason to check in. Built as `pestsWhileAway: false` `[PLACEHOLDER: KC decides]`.
 113. **Is the second sprout 10 s or 15 s? (Simon, 2026-12-11; D263.)** KC's rough 10 s is felt for 0 s by a typical
     player (the pod's reveal and "who visits next?" fill it), so "growth isn't linear" doesn't come through. 15 s is
     felt ~5 s (eager 10 s) and moves the 3rd bloom to ~4:54. Built as 15 s `[PLACEHOLDER: KC decides]`.
-114. ~~**How is a pest tended? (Desire, 2026-12-11; KC's "a timer ... a tool thats busy".)**~~ → decided, see D265 (a). a: let it be or tend it;
-    tending sends the one helper, busy for a while; untended leaves a mark (T3 with T1's helper; Desire recommends);
-    b: the helper only, pests are just a problem (T1); c: one walk-round per visit (T2, Desire's fallback).
+114. ~~**How is a pest tended? (Desireé, 2026-12-11; KC's "a timer ... a tool thats busy".)**~~ → decided, see D265 (a). a: let it be or tend it;
+    tending sends the one helper, busy for a while; untended leaves a mark (T3 with T1's helper; Desireé recommends);
+    b: the helper only, pests are just a problem (T1); c: one walk-round per visit (T2, Desireé's fallback).
     [proposal](proposals/2026-12-11-first-session-and-care.md), "Tending that isn't a chore". Blocks batches 3–4.
-115. ~~**Does an untended pest leave anything after its stage? (Desire, 2026-12-11.)**~~ → decided, see D265 (a). a: a mark of what they lived
+115. ~~**Does an untended pest leave anything after its stage? (Desireé, 2026-12-11.)**~~ → decided, see D265 (a). a: a mark of what they lived
     through, seen and told, never inherited, never colour or odds; only for a pest you saw and left (Simon's rule b,
-    so marks show a choice, not absence; Desire recommends); b: nothing. Blocks batches 3–4.
+    so marks show a choice, not absence; Desireé recommends); b: nothing. Blocks batches 3–4.
 116. ~~**The cascade: a parent's untended pest gives the child one extra care moment at the start?~~ → decided, see D265 (a, later as story; mechanical cascade kept as a Stretch idea). (KC's idea, D259;
-    Desire, 2026-12-11.)** a: later, as story, no slowdown (Desire recommends); b: with the pest batches; c: no.
-117. ~~**Stage-name ladder and timer display**~~ → decided, see D267. (Desire, 2026-12-11.) **Stage-name ladder and timer display** Which names the growth stages get, and how the timer shows. [proposal](proposals/2026-12-11-growth-stage-names.md).
+    Desireé, 2026-12-11.)** a: later, as story, no slowdown (Desireé recommends); b: with the pest batches; c: no.
+117. ~~**Stage-name ladder and timer display**~~ → decided, see D267. (Desireé, 2026-12-11.) **Stage-name ladder and timer display** Which names the growth stages get, and how the timer shows. [proposal](proposals/2026-12-11-growth-stage-names.md).
 118. **Bees as friends with their own personalities and mechanics (KC idea, 2026-12-11; open, NOT decided).** KC: "GeorgeBee is
     good at pollinating but bad at collecting; SarahBee is slow at pollinating but great at some other mechanic"; bees talk
     with plants ("GeorgeBee is coming back for a visit, he pollinated me, he's like a godfather"); opens the door to the whole
-    garden being friends, not only plants. KC: dialogue is what will bring the game to life. Desire is exploring it. PM triage:
-    **Next session, not Now** (core-direction-adjacent: extends "plants that feel like friends"; needs KC's call after Desire's
+    garden being friends, not only plants. KC: dialogue is what will bring the game to life. Desireé is exploring it. PM triage:
+    **Next session, not Now** (core-direction-adjacent: extends "plants that feel like friends"; needs KC's call after Desireé's
     proposal). Touches: 1C (the foraging bee becomes per-bee: each bee's skill shapes what a trip brings) and the bee flights
     (D266 timings stay placeholder; per-bee speeds would be a new lever). Build nothing in the slice for it; keep the one bee's
-    code from assuming "the only bee". Questions to settle after Desire: how many bees, are they bred/earned, voice lines.
-    **KC answers (2026-12-11, D269):** B with A's dialogue for the slice, C long-term; they/them; knacks grow to ~5 tasks per bee and may touch odds. **Still open: the bee spec model** (Desire defining options).
+    code from assuming "the only bee". Questions to settle after Desireé: how many bees, are they bred/earned, voice lines.
+    **KC answers (2026-12-11, D269):** B with A's dialogue for the slice, C long-term; they/them; knacks grow to ~5 tasks per bee and may touch odds. **Still open: the bee spec model** (Desireé defining options).
     **Spec model answered (2026-12-11, D270); the open part is closed for the slice.**
-119. ~~**Can elders gather dew/nectar, pick a lean, put out dishes? (KC, 2026-12-12; waiting on Desire.)**~~ → decided, see D282. KC isn't sure if intended; Desire is answering. Not decided.
+119. ~~**Can elders gather dew/nectar, pick a lean, put out dishes? (KC, 2026-12-12; waiting on Desireé.)**~~ → decided, see D282. KC isn't sure if intended; Desireé is answering. Not decided.
 120. **Do bloomed friends waiting in the Nursery count as friends for unlocks (jars, lean, bee 2)? (KC, open; 2026-12-12, from zones part 1, eb1ac00.)** Since zones part 1, a bloomed friend waits in the Nursery with "Ready: move" until moved to the Garden. Main session recommends **yes, count at bloom** (waiting on a Move tap shouldn't hold back the jar, the lean or bee 2). Other option: count only once moved (the Move becomes a gate). **Decided (KC, 2026-12-12): yes, count at bloom, see D293.**
 121. **A bloomed friend nobody moves? (KC, open; 2026-12-12, from zones part 1, eb1ac00.)** Main session recommends they **simply wait** in the Nursery, no auto-move (no punishment, no surprise; a full Garden of 12 is the player's to manage). Other option: auto-move to the first free spot after a while. **Decided (KC, 2026-12-12): auto-move after a while, see D294; the wait and the full-Garden case are #126.**
 122. **Should a spent or empty can be shown disabled-with-reason, or hidden? (PM, 2026-12-12; D272 left it open, D290.)** PM call: **disabled with the reason** ("used this stage", "nothing left"), like the jar and dish. Other option: hide it once used. KC can override.
-123. **The gardener overlay: which option? (Desire, 2026-12-12; D277, D278.)** [Proposal](proposals/2026-12-12-gardener-overlay.md). Desire and PM recommend **Option 1, the quiet gardener**: flavour fades after ~6 s, tutorial stays until done or dismissed, always dismissable, never blocks. Others: 2 ask-first (tap a face to listen; weak for onboarding); 3 the gardener only points, plants and bees do the talking (bold; changes D12). Nothing built. **Decided (KC, 2026-12-12): start with Option 1; Option 3 is KC's ideal and comes back as polish, see D295.**
-124. **The bee's second task: which option? (Desire, 2026-12-12; D270, D271 B.)** [Proposal](proposals/2026-12-12-bee-task-2-forage.md). Recommended **A, the treat errand**: pay a little nectar, the bee forages and brings back a find (dew, nectar, now and then a wild seed). Others: B wander free (no nectar sink); C the bee brings back a postcard and a wild seed (bold, medium-big). Build also waits on KC's glance that the bee flies. **Decided (KC, 2026-12-12): A, see D296.**
-125. **The lens: which option, and two details? (Desire, 2026-12-12; #111, D271.)** [Proposal](proposals/2026-12-12-the-lens.md). Recommended **A, one look, one price** in dew: the ladybug reads one friend's hidden copy for good. Others: B a pod preview (strong planning, removes the surprise); C no tool, friends tell you (cheap, dew keeps one sink). Details: is the first look free (recommended yes), and does a read last forever (recommended yes). Medium to build. **Decided (KC, 2026-12-12): C preferred, A acceptable as a fallback, see D297.**
-126. **The auto-move (D294): how long before a bloomed friend is auto-moved, and what happens with a full Garden? (Main session, 2026-12-12.)** Placeholders: a wait to be set by Desire (timings stay placeholder, D266), and with all 12 spots full the friend keeps waiting until one frees. Not decided.
+123. **The gardener overlay: which option? (Desireé, 2026-12-12; D277, D278.)** [Proposal](proposals/2026-12-12-gardener-overlay.md). Desireé and PM recommend **Option 1, the quiet gardener**: flavour fades after ~6 s, tutorial stays until done or dismissed, always dismissable, never blocks. Others: 2 ask-first (tap a face to listen; weak for onboarding); 3 the gardener only points, plants and bees do the talking (bold; changes D12). Nothing built. **Decided (KC, 2026-12-12): start with Option 1; Option 3 is KC's ideal and comes back as polish, see D295.**
+124. **The bee's second task: which option? (Desireé, 2026-12-12; D270, D271 B.)** [Proposal](proposals/2026-12-12-bee-task-2-forage.md). Recommended **A, the treat errand**: pay a little nectar, the bee forages and brings back a find (dew, nectar, now and then a wild seed). Others: B wander free (no nectar sink); C the bee brings back a postcard and a wild seed (bold, medium-big). Build also waits on KC's glance that the bee flies. **Decided (KC, 2026-12-12): A, see D296.**
+125. **The lens: which option, and two details? (Desireé, 2026-12-12; #111, D271.)** [Proposal](proposals/2026-12-12-the-lens.md). Recommended **A, one look, one price** in dew: the ladybug reads one friend's hidden copy for good. Others: B a pod preview (strong planning, removes the surprise); C no tool, friends tell you (cheap, dew keeps one sink). Details: is the first look free (recommended yes), and does a read last forever (recommended yes). Medium to build. **Decided (KC, 2026-12-12): C preferred, A acceptable as a fallback, see D297.**
+126. **The auto-move (D294): how long before a bloomed friend is auto-moved, and what happens with a full Garden? (Main session, 2026-12-12.)** Placeholders: a wait to be set by Desireé (timings stay placeholder, D266), and with all 12 spots full the friend keeps waiting until one frees. Not decided.
 127. **Errand finds: a daily cap? (2026-12-12; D296.)** The proposal had one; as built there is none. Default as built, KC can override. Not decided.
 128. **Errand finds: when the jar is full, is the overflow lost or kept? (2026-12-12; D296.)** As built the overflow of a find is lost. Not decided.
 129. **The game's direction: caring for friends, and a new friend when a bond is made? (KC, 2026-12-13; reopens D217.)** KC: "breeding is the game" is obsolete, because you get overwhelmed with plants; the game is "taking care of your plant friends and slowly add more instead of aging them really fast", with "rich mechanics" per plant. KC's leanings, not decisions: the long goal is a friend story or bond, and "a new friend comes when an adequate bond is made with the previous one"; friends stay for good (open to ideas); how many at once, unsure; pixel art keeps its spirit, petals maybe. Options and a first slice in [the care and bond proposal](proposals/2026-12-13-care-and-bond.md) (B1 bond moments recommended). Supersedes [friend actions](proposals/2026-12-13-friend-actions.md), not decided.
@@ -3607,9 +3607,9 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
 131. **When do we ask Devin to review the tech stack, and is a web game still right? (KC, 2026-12-13.)** KC: "if we're going heavier on mechanics, pure JS/react/css might not be the right stack anymore. Paige should consider when to ask Devin for a review on tech stack and even if web game is even right anymore." [Brief](briefs/2026-12-13-stack-review.md) with Devin's questions. PM call, KC can override: ask Devin **after KC answers Option A questions 1 and 2** (need shapes, which three to test first), **before Paige scopes the slice**; the cheapest experiment (one Catch need in the current stack, felt on KC's phone) comes before any migration. "Is a web game still right?" is asked separately. Not decided; nothing is asked of Devin yet.
 132. **Is the garden game worth pursuing, and where should we backtrack to? (KC, 2026-12-13.)** After the dew tests, KC: the three modes are "a fancy menu", "making a menu into a game, not making a game"; Kitchen Rush "was a random thought, not a desired inspiration", not to be forced; "I want to backtrack a bit. Do we even have a game that's working? Is this worth pursuing? We've gone through many ideas and iterations, I'm not sure if this whole garden game idea is worth pursuing at all as we keep getting stuck." Not decided. Main session's options in chat: (a) pause, no loss; (b) play the existing build before more design, to see what is fun; (c) shrink to a small toy or short cozy arc. **2026-12-13: KC names the closest moment, a first breeding reveal (D325).** D304-D307 (the direction, answers and comparison) are on hold; nothing built after the dew test is wanted until KC decides.
     **KC's phone playtest notes, 2026-12-14 (a couple of minutes; notes only, no decisions):** (1) menus are busy; (2) dialogue is missed because of menus; (3) personality is missed because some dialogue needs a click, and then other dialogue is missed behind the menu; (4) **correction, 2026-12-14: this was about the collection of visitors (the nectar-table guests and the guest book: butterfly, moth, hummingbird), not the bees.** A cute concept, but the execution is abstract and hard to get to; KC doesn't think it should be made easier per se, just clearer in some way; (5) not sure this can work on a phone: previous versions were more interesting and fun on desktop because the menu clutter didn't exist. (6) **The bees have no visual personality like the plants do** (KC, 2026-12-14): "It's just a button with a number and menu."
-    **KC's desktop playtest of the Meadow build, 2026-12-13 (PM triage, KC can override; notes, no core decisions).** *Changes what #132 asks:* the question is no longer only "is it worth pursuing", it now includes (i) **timers**: KC calls them "a gate for a gate's sake" that hold him back, wants something else to do while waiting or for it to move along (this tests the core loop and the real-time promise, with #130); (ii) **plants as friends not landing**: "crunching out as many plants", static image in a grid, bubbles don't make friends (the heart); (iii) **lost interest before getting spots**; (iv) **bees' purpose and personality** are not visible (joins 2026-12-14 note 6). Also: tutorial explains nothing (bees, nectar, dew, guests, how to get guests); "Nothing is lost or punished" helper text should be shown not told, and an unanswered need still feels like a problem to solve (ignoring it is not neutral; touches the no-punishment promise, KC's call); a plant's actions are missed if you navigate away and are not known to be retakeable. *Now, small-task fast path (Devin):* (1) garden not horizontally scrollable while the right panel has a selected plant; (2) gardener tip and Undo bar overlap; (3) seed-tile status text overflows the tile; (4) tips should auto-dismiss, not require Dismiss (a tip is not a required action; reverses the Dismiss-in-tip-row part of b73bd2f). *Needs design (Desire/Arthur, after #132):* show-don't-tell for "nothing is lost"; away-actions visibility; tutorial and discoverability (bees, nectar, dew, guests). *Under #132, KC's call:* timers, friends, interest before spots, bees' purpose and personality. Related: D187 item 2 (tutorial), D267 (timer display), D215 (polish waits, except blocked actions: scroll and overlap qualify).
-133. ~~Should you walk a gardener around the garden and tend plants in the world, instead of menu actions?~~ → decided, see D308-D309. Original: **Should you walk a gardener around the garden and tend plants in the world, instead of menu actions? (KC brainstorm, 2026-12-13, not a decision.)** Raised from KC's idea: a player character you move (keys, WASD or point-and-click), walk up to a plant and tend it with a tool, see "thirsty / aphids" on the plant, carry plants to the nursery, bring a bee box to pollinate. Audit and options in [the proposal](proposals/2026-12-13-walk-and-tend.md); relates to #132 (waiting, friends, show-don't-tell) and #130. Desire's lean is to test only after #132 is answered. Not decided.
-    - **a.** Test a small throwaway slice of Option A: tap-to-walk gardener on the existing grid, visible wants (max 2), carry one plant and one bee box. Not wired to the real save. (Desire's lean, after #132.)
+    **KC's desktop playtest of the Meadow build, 2026-12-13 (PM triage, KC can override; notes, no core decisions).** *Changes what #132 asks:* the question is no longer only "is it worth pursuing", it now includes (i) **timers**: KC calls them "a gate for a gate's sake" that hold him back, wants something else to do while waiting or for it to move along (this tests the core loop and the real-time promise, with #130); (ii) **plants as friends not landing**: "crunching out as many plants", static image in a grid, bubbles don't make friends (the heart); (iii) **lost interest before getting spots**; (iv) **bees' purpose and personality** are not visible (joins 2026-12-14 note 6). Also: tutorial explains nothing (bees, nectar, dew, guests, how to get guests); "Nothing is lost or punished" helper text should be shown not told, and an unanswered need still feels like a problem to solve (ignoring it is not neutral; touches the no-punishment promise, KC's call); a plant's actions are missed if you navigate away and are not known to be retakeable. *Now, small-task fast path (Devin):* (1) garden not horizontally scrollable while the right panel has a selected plant; (2) gardener tip and Undo bar overlap; (3) seed-tile status text overflows the tile; (4) tips should auto-dismiss, not require Dismiss (a tip is not a required action; reverses the Dismiss-in-tip-row part of b73bd2f). *Needs design (Desireé/Arthur, after #132):* show-don't-tell for "nothing is lost"; away-actions visibility; tutorial and discoverability (bees, nectar, dew, guests). *Under #132, KC's call:* timers, friends, interest before spots, bees' purpose and personality. Related: D187 item 2 (tutorial), D267 (timer display), D215 (polish waits, except blocked actions: scroll and overlap qualify).
+133. ~~Should you walk a gardener around the garden and tend plants in the world, instead of menu actions?~~ → decided, see D308-D309. Original: **Should you walk a gardener around the garden and tend plants in the world, instead of menu actions? (KC brainstorm, 2026-12-13, not a decision.)** Raised from KC's idea: a player character you move (keys, WASD or point-and-click), walk up to a plant and tend it with a tool, see "thirsty / aphids" on the plant, carry plants to the nursery, bring a bee box to pollinate. Audit and options in [the proposal](proposals/2026-12-13-walk-and-tend.md); relates to #132 (waiting, friends, show-don't-tell) and #130. Desireé's lean is to test only after #132 is answered. Not decided.
+    - **a.** Test a small throwaway slice of Option A: tap-to-walk gardener on the existing grid, visible wants (max 2), carry one plant and one bee box. Not wired to the real save. (Desireé's lean, after #132.)
     - **b.** Free-walk garden with keys or a stick (Option B): the most "game", poor on phone, big rebuild.
     - **c.** Friend-visit scenes (Option C, bold): walking replaces the menu, with no chores; friends have arrival scenes.
     - **d.** Don't walk; keep the menus and answer #132 first. Other options considered: none yet.
@@ -3620,8 +3620,8 @@ Numbers and art Claude filled in so the skeleton runs. All live in `src/game/con
     - Playtest idea: Option A's walk-and-tend slice (D308) could show one neglect-shaped trait, so KC can feel (b) before deciding.
 135. ~~Next step after the walk-and-tend slice?~~ → decided, see D312 (KC chose a). Original: **Next step after the walk-and-tend slice? (KC, 2026-12-13; not decided.)** Forks in the chat list: (a) scale the slice up (more plants, more to do, a budget), (b) step two, the aphid neglect nudge (D311), (c) make plants feel like friends inside the slice, (d) keys and pathing later. Findings: see the walk-and-tend findings under D311. Relates to #132.
 136. ~~Energy or time budget in the walk-and-tend slice?~~ → decided for now, provisional, see D313 (KC chose a). Original: **Energy or time budget in the walk-and-tend slice? (KC idea, 2026-12-13; core direction, not decided.)** KC: waiting got boring after the layout was learned; more plants and things to do could fix it, plus "a finite energy/time budget or other restriction/consequence". A new direction that touches the timers (the OGame-style waits) and the no-punishment rule (#134, D311: nothing lost). A budget that only paces (nothing lost, you just stop for now) may fit D311 b; one that costs progress would be c. Not decided; KC's idea, not the PM's.
-137. ~~Why would a player breed?~~ → decided, see D318. Original: **Why would a player breed? (open design question for the juggle slice; KC, 2026-12-13; Desire is auditing, not decided.)** KC played one day of D316: the two grown crops were interesting, but "i have no reason to try to do that. why add more to my list of actions? that just seems like im making the game harder on myself." Breeding is only a cost today; it needs a reason. Tied to #132 (friends as the heart, losing interest: a second day would be the same again, so KC stopped). Not decided.
-138. ~~Where does breeding happen?~~ → decided, see D322. Original: **Where does breeding happen: gift/pollen, a nursery, or a hybrid? (KC idea, 2026-12-13, "not committed"; core-loop adjacent, not decided; Desire to option it, KC decides.)** KC: "i still dont get breeding" (bee did nothing when he brought pollen). Idea: breeding like the earlier version, a nursery section where you pick plants up and carry them there; he notes it may be thematically weird, uprooting someone and replanting them. Options: **a.** gift/pollen friend to friend, as in F (D318; the ghost card may fix the confusion; the bee stays flavour). **b.** a nursery with carried cuttings or sprigs, so nothing is uprooted (like the earlier E build). **c.** hybrid: a bee carries pollen between friends, and the nursery is where the seedling grows (answers "the bee should matter"). Constraint: E's six-step nursery chain was found too complicated (D314; KC needs about two steps), so b and c must be shorter. PM lean: c only if it stays at about two steps; check F batch 1 in play first. Relates to #132, D318.
+137. ~~Why would a player breed?~~ → decided, see D318. Original: **Why would a player breed? (open design question for the juggle slice; KC, 2026-12-13; Desireé is auditing, not decided.)** KC played one day of D316: the two grown crops were interesting, but "i have no reason to try to do that. why add more to my list of actions? that just seems like im making the game harder on myself." Breeding is only a cost today; it needs a reason. Tied to #132 (friends as the heart, losing interest: a second day would be the same again, so KC stopped). Not decided.
+138. ~~Where does breeding happen?~~ → decided, see D322. Original: **Where does breeding happen: gift/pollen, a nursery, or a hybrid? (KC idea, 2026-12-13, "not committed"; core-loop adjacent, not decided; Desireé to option it, KC decides.)** KC: "i still dont get breeding" (bee did nothing when he brought pollen). Idea: breeding like the earlier version, a nursery section where you pick plants up and carry them there; he notes it may be thematically weird, uprooting someone and replanting them. Options: **a.** gift/pollen friend to friend, as in F (D318; the ghost card may fix the confusion; the bee stays flavour). **b.** a nursery with carried cuttings or sprigs, so nothing is uprooted (like the earlier E build). **c.** hybrid: a bee carries pollen between friends, and the nursery is where the seedling grows (answers "the bee should matter"). Constraint: E's six-step nursery chain was found too complicated (D314; KC needs about two steps), so b and c must be shorter. PM lean: c only if it stays at about two steps; check F batch 1 in play first. Relates to #132, D318.
 139. ~~Free movement?~~ → answered as a lean, see D323. Original: **Free movement: arrows and mouse click take you anywhere, not just square centres? (KC idea, 2026-12-13, "maybe outside the slice"; not decided, not in this slice.)** Changes the interaction model: acting by proximity instead of at the destination cell (D319); relates to the pathing-with-obstacles worry and the keys lean (D310); walking is a gate on purpose (D309), so free movement must keep finite speed and reach. Options: **a.** keep grid cells (as built). **b.** free movement, grid kept for placement (plant spots still cells). **c.** free movement everywhere. PM lean: a for now; revisit with b if keys become the main input.
 140. **Is this "Overcooked garden edition", and did we abandon plants as friends? (KC, 2026-12-13; core direction, KC's call, not decided; tied to #132, D311, D318.)** KC: "i'm still feeling like this is Overcooked garden edition. plants have lost nearly all their personality or reason for being there. the new book sounds like an unlock path, not a friends path. did we abandon that as it doesn't fit in this direction anymore?" **Honest record:** personality-as-mechanics (batch 3) and the evening scene (batch 4) were deferred behind breeding in D316, so plants are flavor-only today; the meeting book (B in F, D318) is a collection mechanic; the heart ("plants that feel like friends", CLAUDE.md) was never explicitly dropped but has not been a build goal since D314. **KC's lean, 2026-12-13: option D, a different game (D324).** Options: **a.** pull personality rules (batch 3) forward next, so each friend plays differently (PM lean: cheapest, keeps the juggling). **b.** make "friends first" the slice's goal (what makes a plant a friend over days: memory, preferences, a relationship that grows), juggling as support. **c.** accept a tycoon/Overcooked-like game and drop plants-as-friends as the core promise (KC's call; changes CLAUDE.md's stated heart). Not decided.
 

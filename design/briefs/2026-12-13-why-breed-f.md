@@ -1,6 +1,6 @@
 # Brief: why breed, Option F (ghost preview + meeting book + history and small want)
 
-**Date:** 2026-12-13 · **For:** Desire (spec), Devin (build) · **Status:** Approved by KC ([D318](../open-questions.md))
+**Date:** 2026-12-13 · **For:** Desireé (spec), Devin (build) · **Status:** Approved by KC ([D318](../open-questions.md))
 **Links:** [proposal](../proposals/2026-12-13-why-breed.md) · [#137](../open-questions.md)
 
 ## Intent
@@ -21,4 +21,4 @@ I see what the child would look like before I choose, so breeding is a decision 
 
 ## Constraints and out of scope
 - Batches 3-4 (personality rules, evening scene) stay waiting. No punishment, no paid rolls.
-- Desire specs the how and keeps it thin; a slice, not a system.
+- Desireé specs the how and keeps it thin; a slice, not a system.

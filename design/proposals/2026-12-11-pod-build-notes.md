@@ -1,6 +1,6 @@
 # Pod-build notes: the elders' gift, elder names, repeat pairings, time by generation
 
-Desire, 2026-12-11. A small round from KC's pod-build play (7867e07).
+Desireé, 2026-12-11. A small round from KC's pod-build play (7867e07).
 
 **Inputs:** KC's words in the [playtest log](../playtest-2026-12-10.md) ("Pod build play"). Paige's triage P1–P9 and her
 views are in the [quick check](../playtests/2026-12-11-first-friend-quick-check.md) ("KC's pod-build play"). The
@@ -336,7 +336,7 @@ It overlaps P5's repeat mark, and a time you can't predict from looking breaks "
 ## Decision
 **2026-12-11, Paige (PM decisions, KC can override):** **P7 B → D230** (the gift ripens in view; amends G1's trigger);
 **P5 A → D231** (the "looks like" mark, never refused); P8's three variants go into Simon's run 1. Both D230 and D231
-go in the next small build after one place. **To KC:** P2's name set (Desire recommends A), P7 C if he wants the gift
+go in the next small build after one place. **To KC:** P2's name set (Desireé recommends A), P7 C if he wants the gift
 earned, P8 after the sim. See [open-questions.md](../open-questions.md).
 
 **Update, 2026-12-11:** KC overrode D230 (D238: earned, not waited for), then picked **E1, a child blooms → D243**

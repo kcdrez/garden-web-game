@@ -58,23 +58,23 @@ call (now vs punt), KC can override. Art and cosmetic polish wait until the stag
 
 | # | KC's note (short) | Call | Why |
 |---|---|---|---|
-| K1 | Elder dialogue: refined, not excited; each a bit different | **Punt** → Desire, the voice pass (batch C) | Placeholder lines, "names last"; the voices get rewritten with the dialogue design, not line by line now |
+| K1 | Elder dialogue: refined, not excited; each a bit different | **Punt** → Desireé, the voice pass (batch C) | Placeholder lines, "names last"; the voices get rewritten with the dialogue design, not line by line now |
 | K2 | Remove the seeds / planting system (not the garden) | **Now (Meadow builds only):** hide the seed shop, coins and water, paused not removed (D211) | Subtraction, cheap, reversible (as D178/D185 did for honey and research); it is the "too many choices" problem |
 | K3 | Gardener dialogue system: now or wait? | **Wait one round** → after batch C's goals | Paige's answer below |
-| K4 | Dialogue repeats ("that's mine, that is" 3–4 times) | **Punt** → Desire, batch C | KC: fine for the POC; variety rules belong with the dialogue design |
-| K5 | The Leaves step feels pointless (a tap with no choice) | **Punt build** → Desire, batch C (give it a choice or cut it) | R2 is KC's call (D190); the fix depends on idle vs active |
+| K4 | Dialogue repeats ("that's mine, that is" 3–4 times) | **Punt** → Desireé, batch C | KC: fine for the POC; variety rules belong with the dialogue design |
+| K5 | The Leaves step feels pointless (a tap with no choice) | **Punt build** → Desireé, batch C (give it a choice or cut it) | R2 is KC's call (D190); the fix depends on idle vs active |
 | K6 | Coins and water feel needless; water blocks planting a hybrid | **Now:** gone from the Meadow builds with K2 (D211) | Real friction KC felt; their future goes to batch C |
-| K7 | Can't cancel a pollination | **Answer below**; rule → Desire batch A | Not decided anywhere: an oversight |
-| K8 | How to get more patterns? | **Next (design now)** → Desire batch B | Not designed yet; the hook KC wants next |
+| K7 | Can't cancel a pollination | **Answer below**; rule → Desireé batch A | Not decided anywhere: an oversight |
+| K8 | How to get more patterns? | **Next (design now)** → Desireé batch B | Not designed yet; the hook KC wants next |
 | K9 | The Meadow is smaller than the garden | **Stretch** (UI redo once the design settles) | KC's own timing; hiding the shop (K2) shrinks the garden meanwhile |
 | K10 | Taking a seedling jumps to the garden; "plant it now?" | **Punt** (Next session, QOL) | KC: not needed now; K2 changes the garden anyway |
-| K11 | Hybrids lose spots | **Next (design now)** → Desire batch B | As built, a spotted × plain seed takes one parent's pattern 50/50 (D209), after a 10-minute raise; that is a design question, not a bug |
-| K12 | Bug: a busy plant can be picked from another plant's sheet and pairs twice | **Now**, bug #203, rule from Desire batch A | The Looks brief's rule is one pairing at a time (as built), so the fix is likely small |
+| K11 | Hybrids lose spots | **Next (design now)** → Desireé batch B | As built, a spotted × plain seed takes one parent's pattern 50/50 (D209), after a 10-minute raise; that is a design question, not a bug |
+| K12 | Bug: a busy plant can be picked from another plant's sheet and pairs twice | **Now**, bug #203, rule from Desireé batch A | The Looks brief's rule is one pairing at a time (as built), so the fix is likely small |
 | K13 | "Pollinate mode": pick partners on the Meadow, not in a list | **UX only, now** → Arthur, cursory, no mocks | KC: UX can be explored now, UI waits for the redesign |
-| K14 | Tap a finished seed to open it (a present) | **Design now** → Desire batch A (+ Arthur's UX note) | Small, feel-first, sits in the same pollination flow |
-| K15 | Can't get more spots; players will chase spots | **Next (design now)** → Desire batch B | Same as K8 and K11 |
-| K16 | Idle-like or active tycoon? | **Fork for KC** → Desire batch C, goals first | Core direction (#97) |
-| K17 | Personalities shallow mechanically; reward both personality-lovers and min-maxers | **Fork for KC** → Desire batch C | Same question as K16, seen from the player types |
+| K14 | Tap a finished seed to open it (a present) | **Design now** → Desireé batch A (+ Arthur's UX note) | Small, feel-first, sits in the same pollination flow |
+| K15 | Can't get more spots; players will chase spots | **Next (design now)** → Desireé batch B | Same as K8 and K11 |
+| K16 | Idle-like or active tycoon? | **Fork for KC** → Desireé batch C, goals first | Core direction (#97) |
+| K17 | Personalities shallow mechanically; reward both personality-lovers and min-maxers | **Fork for KC** → Desireé batch C | Same question as K16, seen from the player types |
 
 **Changes to the plan this morning:**
 - **The staged opening (brief item 8) is dropped:** with the shop, coins and water hidden there is nothing to stage
@@ -92,13 +92,13 @@ Today's one bubble covers the POC.
 
 **Paige on K7 (cancelling a pollination): an oversight.** Nothing in the briefs or decisions covers it. The only way
 back is the few-second Undo toast after you start ("Undo instead of confirms"). With rungs up to 15 minutes and the
-no-punishment promise, PM lean: a pollination can be cancelled while the bee is out, nothing lost. Desire sets what
+no-punishment promise, PM lean: a pollination can be cancelled while the bee is out, nothing lost. Desireé sets what
 happens to the spot's rung (batch A), then it goes in Devin's batch.
 
 ## KC's further notes (2026-12-11), triaged
 | # | KC's note (short) | Call | Why |
 |---|---|---|---|
-| K18 | A bee count instead of nursery slots ("mechanically the same but more thematic") | **Design now** → Desire, batch B ([#100](../open-questions.md)); Arthur considers bees in his pollinate-mode note | It touches what batch B already reopens: the spot unlock count (shared with T2's pairings count), the per-spot ladder, and where D214's wrapped seeds wait once spots aren't the limit. D212 is unaffected: one bee per plant either way |
+| K18 | A bee count instead of nursery slots ("mechanically the same but more thematic") | **Design now** → Desireé, batch B ([#100](../open-questions.md)); Arthur considers bees in his pollinate-mode note | It touches what batch B already reopens: the spot unlock count (shared with T2's pairings count), the per-spot ladder, and where D214's wrapped seeds wait once spots aren't the limit. D212 is unaffected: one bee per plant either way |
 | K19 | British spelling (colour, centre); KC is American | **Punt** to the text pass before players ([#99](../open-questions.md)); no change now | KC: "not worth the time" |
 | K20 | Phone and desktop layout changes wait for a full UI/UX pass, unless an action is blocked | **KC decision, D215**; applied to the backlog | Arthur's polish list stays punted; #201 is not blocking (you can scroll), so it's kept only because it's already in Devin's build; pollinate-mode stays a UX note for the redesign |
 
@@ -108,23 +108,23 @@ D215 applies (UI polish waits unless an action is blocked).
 
 | # | KC's note (short) | Call | Why |
 |---|---|---|---|
-| K21 | "Spicy corn / Poppy corn" is redundant, also next to "Says what they think"; what do these mean? | **Next:** the meaning goes to Desire (#97, personalities); the labels wait for the UI/UX pass | Fixing the words before personalities mean something would be redone |
-| K22 | Mechanics feel good; timing and flow need updating; ready for Desire + Simon | **Next, after KC's batch B picks:** a timing and flow pass (Desire + Simon) | Batch B changes the pace (later flower time, count); tune once |
-| K23 | An elder could leave once their primary is made | **Design → Desire, KC fork** (#101) | Friends leaving touches the heart and the no-punishment promise |
+| K21 | "Spicy corn / Poppy corn" is redundant, also next to "Says what they think"; what do these mean? | **Next:** the meaning goes to Desireé (#97, personalities); the labels wait for the UI/UX pass | Fixing the words before personalities mean something would be redone |
+| K22 | Mechanics feel good; timing and flow need updating; ready for Desireé + Simon | **Next, after KC's batch B picks:** a timing and flow pass (Desireé + Simon) | Batch B changes the pace (later flower time, count); tune once |
+| K23 | An elder could leave once their primary is made | **Design → Desireé, KC fork** (#101) | Friends leaving touches the heart and the no-punishment promise |
 | K24 | How to get the other primaries? | **Answer:** G1 is built (each unpicked elder offers their seed on a return after 4 h+); folds into #101 if elders leave | The dev skip counts as time away, so +1h ×4 shows it |
 | K25 | Garden + Meadow as one place? Do harvests come back? | **KC fork** (#104), asked with K34 | The answer to "do harvests come back" settles it |
 | K26 | Bug: the "New" tag stays after taking a seedling | **Now**, #204, a one-item build | Real bug, cheap, misleads ("something's here") |
-| K27 | Surprise spots on the 5th pairing can wreck a planned solid colour | **Desire revises T2 in batch B; KC fork** | The moment must surprise without overriding a plan |
-| K28 | Two near-identical plants clutter the Meadow | **Design → Desire, KC fork** (#102) | Any answer involves letting a friend go or grouping them: heart |
-| K29 | Keeping spots feels random ("roll 10× and never get it") | **Desire revises B1; KC fork** | Batch B's B1-2 already removes the coin; KC's Punnett / dominant-recessive idea is a new option |
+| K27 | Surprise spots on the 5th pairing can wreck a planned solid colour | **Desireé revises T2 in batch B; KC fork** | The moment must surprise without overriding a plan |
+| K28 | Two near-identical plants clutter the Meadow | **Design → Desireé, KC fork** (#102) | Any answer involves letting a friend go or grouping them: heart |
+| K29 | Keeping spots feels random ("roll 10× and never get it") | **Desireé revises B1; KC fork** | Batch B's B1-2 already removes the coin; KC's Punnett / dominant-recessive idea is a new option |
 | K30 | Dominant / recessive, Punnett squares: controllable but a puzzle | **Into B1's revision** | Pushback below |
 | K31 | Spots × spots → stripes was fun, but unmet expectations could disappoint | **Into B2's revision** | The hint must set honest expectations |
 | K32 | Stripe colours look random | **Answer + check** | By rule, stripes take the two parents' spot colours mixed, with a few degrees of jitter. If they looked random, the rule isn't visible, or it's a bug: Devin checks with #204 |
-| K33 | "X's great-grandchild": what defines it; a family tree? | **Design → Desire, PM call** (#103); a tree view waits for the UI/UX pass | As built, it names your nearest first-generation friend up the line (the elders are skipped), not the oldest |
+| K33 | "X's great-grandchild": what defines it; a family tree? | **Design → Desireé, PM call** (#103); a tree view waits for the UI/UX pass | As built, it names your nearest first-generation friend up the line (the elders are skipped), not the oldest |
 | K34 | "worth more as a working game than the previous harvesting kind" | **Confirm with KC** (#95, with #104) | Core direction: record as KC's leaning until he confirms |
 
 **Pushback on K30 (Paige):** KC's standing preference is "no player math or lookup tables where avoidable", and a
-Punnett square is exactly that. The goal under it is right: a puzzle you control. So Desire's revision should judge
+Punnett square is exactly that. The goal under it is right: a puzzle you control. So Desireé's revision should judge
 options on that goal: control without arithmetic, the outcome shown before the bee flies (as B1-2's picker does), and
 a hidden-trait twist only if it stays visible (e.g. "carries spots"). Dominant/recessive belongs in there as an option,
 scored against "no math", not adopted as Punnett squares.
@@ -135,16 +135,16 @@ KC's words: [playtest log](../playtest-2026-12-10.md), "Pod build play". PM call
 | # | KC's note (short) | Call | Why |
 |---|---|---|---|
 | P1 | Several nursery slots early, but only one plant can pollinate | **Now, into the D225 build** (D229) | Early on your one friend is the only one who can pair (never elder × elder), so a second bee is a promise the game can't keep |
-| P2 | Elder names: formal, lasting, unlike the stock names | **Next small build**, Desire drafts three names | "Names last" is fine; KC asked, it's three constants, and the elders are the gardener's (the guide's) |
+| P2 | Elder names: formal, lasting, unlike the stock names | **Next small build**, Desireé drafts three names | "Names last" is fine; KC asked, it's three constants, and the elders are the gardener's (the guide's) |
 | P3 | Bug: opening a menu in the Meadow pauses the bees' flight | **Stretch** (UI/UX pass), #205 | Low; an animation, no action blocked (D215) |
 | P4 | "Take the seedling" takes only the plain one; expected both | **Now, into the D225 build**, #206 | D225's brief already says the stowaway takes the next place in the row: the pick plants both |
-| P5 | Redundant combos (10 plain reds): a currency, or disallow? | **Design → Desire, with #102** (KC fork via batch C Q3) | Paige's view below |
+| P5 | Redundant combos (10 plain reds): a currency, or disallow? | **Design → Desireé, with #102** (KC fork via batch C Q3) | Paige's view below |
 | P6 | Many dev tools are irrelevant | **Next session**, Devin, small | Dev-only; trim the Meadow builds' panel to skip, speed, reset and the Meadow presets |
-| P7 | The 4-hour G1 seed is underwhelming and unannounced | **Design → Desire** (small) | Paige's view below; goes with #101 (elders) |
-| P8 | Pollination time by generation, not by count | **Design → Desire + Simon** (a variant in run 1–2); KC fork on rhythm | Paige's view below |
+| P7 | The 4-hour G1 seed is underwhelming and unannounced | **Design → Desireé** (small) | Paige's view below; goes with #101 (elders) |
+| P8 | Pollination time by generation, not by count | **Design → Desireé + Simon** (a variant in run 1–2); KC fork on rhythm | Paige's view below |
 | P9 | Stowaway works for now | **No action** | Good enough (KC) |
 
-**Paige's views for Desire:**
+**Paige's views for Desireé:**
 - **P5 (redundant combos):** no currency (D211/D217: no currency until a successor earns one) and no hard "no" in
   the picker (a refusal is a punishment for curiosity). Instead, visible state: the pod line or the seed shows
   "already in your Meadow" so the player chooses knowingly, and D228's "let them all drift" is the brake. Whether a
@@ -167,7 +167,7 @@ outranks the core comparison: neither core can be judged while the opening burie
 | # | KC's note (short) | Call | Why |
 |---|---|---|---|
 | Q1 | The drift button is big; almost tapped it by accident | **Punt** to the UI/UX pass (KC: "Probably wait for ui redo") | Undo covers a mis-tap; no action blocked |
-| Q2 | Opening a one-choice seed, starting the seedling and blooming are pointless taps | **Now (part):** an all-alike pod opens straight to its sprout again (D251). **The rest → Desire** (open and bloom taps) | G6: every tap a choice or a reveal; D214's present and D225's bloom tap now read as empty to KC |
+| Q2 | Opening a one-choice seed, starting the seedling and blooming are pointless taps | **Now (part):** an all-alike pod opens straight to its sprout again (D251). **The rest → Desireé** (open and bloom taps) | G6: every tap a choice or a reveal; D214's present and D225's bloom tap now read as empty to KC |
 | Q3 | Drift isn't a real choice early | **Now (with Q2):** no drift card for an all-alike pod (D251); drift stays on mixed pods | Early pods are mostly all-alike |
 | Q4 | The Undo toast covers the Meadow and blocks actions | **Now, bug #208** | Blocks actions: D215's exception |
-| Q5 | Too many, too fast; most clicks pointless; friends lost | **Design → Desire, goals first; KC forks inside** (#108) | The core value; numbers alone swung it both ways |
+| Q5 | Too many, too fast; most clicks pointless; friends lost | **Design → Desireé, goals first; KC forks inside** (#108) | The core value; numbers alone swung it both ways |

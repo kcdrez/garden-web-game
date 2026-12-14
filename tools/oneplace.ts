@@ -1,4 +1,4 @@
-// One place (D225), modelled before it's built: the timing pass's run 0 and run 1 (D226; Desire's
+// One place (D225), modelled before it's built: the timing pass's run 0 and run 1 (D226; Desireé's
 // design/proposals/2026-12-11-timing-flow.md, "Numbers for Simon"). Plays the built rules on main for everything up to
 // the pod's open (bees B4-1, the stowaway D216, the pod and two copies D221–D224, G1 offers), then models D225's cradle
 // row in the sim (src/ isn't changed; recheck against Devin's build when it lands):
@@ -13,7 +13,7 @@
 //      GIFTS=1 GIFT=e1|e2|g1 RAISE=early DAYS=3 POLICIES=wander,one,chase,loyal npx tsx tools/oneplace.ts   (P7 gifts)
 //      CORES=1 CORE=A|C|Cgen GIFT=e1 POLICIES=wander,chase,choosy,one npx tsx tools/oneplace.ts   (the rethink's cores)
 //      D229=0 (bees as B4-1, not capped by bloomed friends)
-//      P8=gen|max RAISE=early npx tsx tools/oneplace.ts   (Desire's P8: pollination time by generation; base = as built)   RUNS=10 (default 30)   TRACE=returner:chase (one run's log)
+//      P8=gen|max RAISE=early npx tsx tools/oneplace.ts   (Desireé's P8: pollination time by generation; base = as built)   RUNS=10 (default 30)   TRACE=returner:chase (one run's log)
 // Report: design/sim/2026-12-11-one-place-run0.md
 
 import { FIRST_FRIEND, MEADOW_START, PATTERN_RING, PLAY_PACE, type PatternId } from '../src/game/content';
@@ -43,7 +43,7 @@ const rules: PairingRules = { ladder: CORES.slow.pairingLadderMs, bees: BEES, vo
 const RAISES: Record<string, number[]> = { today: [3, 10], flat5: [5], early: [3, 3, 3, 3, 5, 10], one: [1] };
 
 /**
- * The rethink's cores (Desire, design/proposals/2026-12-11-rethink-from-play.md; no numbers given, so these are Simon's
+ * The rethink's cores (Desireé, design/proposals/2026-12-11-rethink-from-play.md; no numbers given, so these are Simon's
  * [PLACEHOLDER] proposals): CORE=A, the slow clock: the bee ladder goes on into hours (10 s, 30 s, 1, 2, 5, 10, 30 min,
  * 1, 2, 4 h), raise A-early. CORE=C, the bloom clock: every pairing 10 s, raise 1 min, and after each pairing both
  * parents rest (elders too) by how many pairings they've had: 5 min, 30 min, 1 h, then 4 h. CORE=Cgen: the same, but the
@@ -96,7 +96,7 @@ function rest(s: GameState, i: number, t: number) {
 }
 const RAISE = process.env.RAISE ?? (CORE === 'A' ? 'early' : RESTS ? 'one' : 'today');
 if (FAST) for (const l of Object.values(RAISES)) l[0] = Math.min(l[0], 1);
-/** P8 (Desire's pod-build notes): pollination time by the seed's generation. base = the bee's rung (as built); gen = the
+/** P8 (Desireé's pod-build notes): pollination time by the seed's generation. base = the bee's rung (as built); gen = the
  * generation's rung; max = the longer of the two. A seed's generation is its deeper parent's + 1 (elders 0). */
 const P8 = process.env.P8 ?? 'base';
 const GEN_LADDER = [5 * SEC, 10 * SEC, 30 * SEC, 1 * MIN, 2 * MIN, 5 * MIN, 10 * MIN, 15 * MIN];
@@ -154,7 +154,7 @@ const PROFILES: Profile[] = [
  * wander: every bee busy, random partners, takes the pod's default seed (D224: the newest pattern).
  * chase: climbs the pattern ring: a pairing whose pod holds a new pattern always goes; otherwise one plan in flight at a
  *   time, the free pair whose best seed is most wanted; picks the most wanted seed. Spare bees stay home.
- * choosy (Desire): pairs like wander, but raises only a seed whose look (colour name + pattern worn) no friend of yours
+ * choosy (Desireé): pairs like wander, but raises only a seed whose look (colour name + pattern worn) no friend of yours
  *   has yet (Meadow or row; the elders don't count, or the first pick would drift), the newest pattern first; else lets the whole pod drift (D228).
  */
 type Policy = 'wander' | 'chase' | 'choosy' | 'one' | 'loyal';

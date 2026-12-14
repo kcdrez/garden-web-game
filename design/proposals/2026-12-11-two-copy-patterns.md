@@ -1,4 +1,4 @@
-# Two copies of every pattern: carriers, odds or the pod (Desire)
+# Two copies of every pattern: carriers, odds or the pod (Desireé)
 
 **Date:** 2026-12-11 · **Asked by:** Paige (scope B1-3 after KC's pick, D218; #105 with it) · **Brief:** none of its
 own; the [first-friend slice brief](../briefs/2026-12-11-first-friend-slice.md) and Paige's weighing in **D218** stand in

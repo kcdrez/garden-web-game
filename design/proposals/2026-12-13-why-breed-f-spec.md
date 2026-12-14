@@ -1,4 +1,4 @@
-# Why breed, Option F: spec for Devin (Desire)
+# Why breed, Option F: spec for Devin (Desireé)
 
 Brief: [why-breed-f](../briefs/2026-12-13-why-breed-f.md) · Proposal: [why-breed](2026-12-13-why-breed.md) (F = ghost + B + C, D318). Throwaway slice, all `[PLACEHOLDER]`.
 Not a new mechanic: it makes the existing pollen path deliberate and readable, then gives the child a place to land.

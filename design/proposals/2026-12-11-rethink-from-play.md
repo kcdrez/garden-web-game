@@ -1,4 +1,4 @@
-# Rethink from play: what the game is now, not what the brainstorm said (Desire)
+# Rethink from play: what the game is now, not what the brainstorm said (Desireé)
 
 **Date:** 2026-12-11 · **Asked by:** KC, pushing back on [batch C](2026-12-11-batch-c-goals.md): "the game has evolved
 and i found whats fun and whats not. im wondering if we rethink the game from the start and from what we learned, not
@@ -122,7 +122,7 @@ under A, stands reworded under C (leave when you like; blooms are why you return
 - Q3's options can combine; I'd still pick one to lead, so the mid game has one clear feel.
 
 ## Discussion
-(KC's pushback and Desire's replies go here.)
+(KC's pushback and Desireé's replies go here.)
 
 ## Decision
 **2026-12-11, KC** ([his words](../playtest-2026-12-10.md), "Answers to the rethink"): **Q1 b, the bloom clock,

@@ -3,7 +3,7 @@
 **Date:** 2026-12-10 · **For:** game designer (goals and activities first, then options), artist (feel), simulator
 later; KC decides (core direction)
 **Status:** Approved by KC (the intent is KC's, #92) · In design. Open question [#92](../open-questions.md).
-Also serves as the brief Desire asked for on [cute-first](../proposals/2026-12-10-cute-first.md) ("double down on
+Also serves as the brief Desireé asked for on [cute-first](../proposals/2026-12-10-cute-first.md) ("double down on
 the fun cute rather than the chore").
 **Links:** [cute-first](../proposals/2026-12-10-cute-first.md) · Meadow start POC (70f3293, `npm run meadow`, port
 4175) · [core loop #91, on hold](2026-12-10-core-loop.md) · [brainstorm](../brainstorm.md)

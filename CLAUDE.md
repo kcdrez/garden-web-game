@@ -40,7 +40,7 @@ Project subagents live in `.claude/agents/`. KC directs; the main session coordi
 KC calls them by name (2026-12-10); the agent types keep their role names. KC may use names or
 roles; both mean the same agent. Every agent runs on Sonnet (`model:` in each file, 2026-12-12, to
 cut token use). If one agent's quality drops, change just that file's line to `model: opus`.
-- `game-designer` (**Desire**): 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
+- `game-designer` (**Desireé**): 2–4 options (one bold) with pros, cons and a recommendation; pushes back;
   records each question in `design/proposals/` (proposes, never decides)
 - `artist` (**Arthur**; renamed from ui-designer, 2026-12-11): owns the visual feel: style guide (`design/ui/style-guide.md`, explicit hex
   codes), theme variables (`src/theme.css`), mockups and proposals in `design/ui/`; spot-checks
@@ -123,7 +123,7 @@ only that process by its PID, never with `pkill` patterns.
 - **Identity first, numbers second, names last.**
 - **Communication:** keep tasks small, report results as they come, don't stack long runs or side
   investigations without saying so, don't repeat known caveats in every message.
-  Refer to the agents by name only (Paige, Desire, Arthur, Devin, Simon, Quinn), without their roles (KC, 2026-12-11).
+  Refer to the agents by name only (Paige, Desireé, Arthur, Devin, Simon, Quinn), without their roles (KC, 2026-12-11).
 
 ## Workflow
 - Record decisions and open questions in Markdown with dates. **Placeholders** Claude fills in are

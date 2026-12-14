@@ -38,7 +38,7 @@ const fixedRng = () => 0.5;
 // A10: patience applies from the gardener's gift on (the tutorial's rails are exempt). STRICT=1 applies it from 0:00.
 let STRICT = !!process.env.STRICT;
 
-// ---------------------------------------------------------------- profiles (Desire §1.2: x is the patience while present)
+// ---------------------------------------------------------------- profiles (Desireé §1.2: x is the patience while present)
 interface Profile { id: string; x: number; perDay: number[]; name: string }
 const PROFILES: Profile[] = [
   { id: 'casual', x: 1, perDay: [0, 13], name: 'casual, x 1 m, 2/day (07, 20)' },
@@ -75,7 +75,7 @@ interface Lever {
   /** #91 follow-up: the friend's first gift (it carries the Almanac's page) lands this many hours after keeping;
    * later gifts every 12 h. Unset: the Almanac opens on day 2 (story B as written). */
   firstGiftH?: number;
-  /** Story B's friend, but the Almanac stays on day 1 (Desire's way out 2). */
+  /** Story B's friend, but the Almanac stays on day 1 (Desireé's way out 2). */
   almanacDay1?: boolean;
   /** #82 sketch: water's batch steps come with these Well levels (0-based: 1 = Well 2) instead of 💧 Water 1 / 3 / 5. */
   wellSteps?: number[];
@@ -90,7 +90,7 @@ interface Lever {
   h1?: boolean;
   /** #91 round 6: plot 4 (45 🪙, 1 m) clearable once a pumpkin is in; the pumpkin shows after 6 carrot harvests; the
    * page at the first visit after friend + first gift (with a jar = the first three studies' honey); the book's
-   * studies in a fixed order on Desire's ladder at these honey prices (notes 0); Well levels gated on the friend's
+   * studies in a fixed order on Desireé's ladder at these honey prices (notes 0); Well levels gated on the friend's
    * third gift; the friend's second gift at this many hours after keeping (third = second + 12 h). */
   plot4Wait?: boolean; reveal2?: number; pageNextVisit?: boolean; bookPrices?: number[]; gateWell?: boolean; gift2H?: number;
   /** 💧 Water 1's batch row (A: ablate it to test whether Water 1 still matters). */
@@ -288,7 +288,7 @@ const harvestsSoFar = (s: GameState) => Object.values(s.harvested).reduce((n, k)
 const REVEAL: Partial<Record<PlantId, number>> = { carrot: 6, pumpkin: 20 };
 const revealed = (s: GameState, id: PlantId) => !LEVER.abund || tutorialDone(s) ||
   (LEVER.reveal2 && id === 'pumpkin' ? s.harvested.carrot >= LEVER.reveal2 : harvestsSoFar(s) >= (REVEAL[id] ?? 0));
-/** Round 6: the book's shelf in a fixed order, on Desire's ladder (×5 past 15 h, A26), priced in honey (×3 past the list). */
+/** Round 6: the book's shelf in a fixed order, on Desireé's ladder (×5 past 15 h, A26), priced in honey (×3 past the list). */
 const BOOK_ORDER: ResearchId[] = ['soil1', 'water1', 'soil2', 'water2', 'soil3', 'water3', 'soil4', 'water4', 'soil5', 'water5'];
 const BOOK_LEN = [10 * SEC, MIN, 5 * MIN, 30 * MIN, 3 * HOUR, 15 * HOUR];
 const bookLen = (k: number) => (k < BOOK_LEN.length ? BOOK_LEN[k] : BOOK_LEN[BOOK_LEN.length - 1] * 5 ** (k - BOOK_LEN.length + 1));
@@ -889,7 +889,7 @@ function core(lever: Lever) {
   profiles(lever);
 }
 const CORE_TUT = { tut: true, storyB: true };
-// #91 follow-up: Desire's updated B (water from minute 0, Hive 75, 15 🪙 in the gift, any ready plant keepable).
+// #91 follow-up: Desireé's updated B (water from minute 0, Hive 75, 15 🪙 in the gift, any ready plant keepable).
 const B0_OFFS = [1, 2, 3, 5, 7, 9, 11, 14, 18, 24, 32, 44, 60, 80];
 const B0 = { ...CORE_TUT, anchor0: true, hiveCost: 75, giftCoins: 15, sched: sched(B0_OFFS, { amount: 4 }) };
 /** +5 instead of +4 for the drops in minutes 20–60. */
@@ -916,7 +916,7 @@ const CORE: Lever[] = [
 ];
 
 
-// Round 4 (Desire's abundant tutorial on F-g1 + rocks): base water (start 30, +4 at 1, 2, 3, 5 m…) and the three levers.
+// Round 4 (Desireé's abundant tutorial on F-g1 + rocks): base water (start 30, +4 at 1, 2, 3, 5 m…) and the three levers.
 const R4B = { ...B0, firstGiftH: 1, rocks: true, abund: true };
 const B0_D5E = sched(B0_OFFS, { amount: 4, amounts: B0_OFFS.map((m) => (m <= 5 ? 5 : 4)) });
 const R4: (Lever & { full?: boolean; r5?: boolean })[] = [
@@ -929,7 +929,7 @@ const R4: (Lever & { full?: boolean; r5?: boolean })[] = [
 ];
 
 const TRACK_LEVERS: Lever[] = [
-  { id: 'T-g1', name: 'Desire\'s B (F-g1: minute-0 water, Hive 75, 15 🪙 gift, first gift with the page at 1 h), plots start as rocks', ...B0, firstGiftH: 1, rocks: true },
+  { id: 'T-g1', name: 'Desireé\'s B (F-g1: minute-0 water, Hive 75, 15 🪙 gift, first gift with the page at 1 h), plots start as rocks', ...B0, firstGiftH: 1, rocks: true },
   { id: 'T-g1-hs', name: 'T-g1 + the friend offered once the Hive build starts', ...B0, firstGiftH: 1, rocks: true, friendAtHiveStart: true },
 ];
 function offsets(lever: Lever) {
@@ -1033,11 +1033,11 @@ function round4(lever: Lever, full: boolean) {
 }
 
 // ---------------------------------------------------------------- #91 round 5: each new track starts fast
-/** Desire's research ladder (round 5): ×5–6 a step; extended ×5 past 15 h (A26). */
+/** Desireé's research ladder (round 5): ×5–6 a step; extended ×5 past 15 h (A26). */
 const BOOK_LADDER = [10 * SEC, MIN, 5 * MIN, 30 * MIN, 3 * HOUR, 15 * HOUR, 75 * HOUR];
 function round5(lever: Lever) {
   applyLever(lever);
-  console.log(`\n### ${lever.id}: round 5 (track joins by session; book on Desire's ladder, honey assumed enough after the bank, A25)`);
+  console.log(`\n### ${lever.id}: round 5 (track joins by session; book on Desireé's ladder, honey assumed enough after the bank, A25)`);
   for (const p of PROFILES.filter((z) => z.id !== 'daily')) {
     const ses = { book: [] as number[], build: [] as number[], rel: [] as number[] };
     let clash = 0, n = 0, order = 0, b40 = 0, b64 = 0, b3 = 0, withCrops = 0; const s1c: number[] = [], st3h: number[] = [], st15h: number[] = [];
@@ -1085,7 +1085,7 @@ function round5(lever: Lever) {
 }
 
 
-// ---------------------------------------------------------------- #91 round 6: Desire's picked fixes, the confirm run
+// ---------------------------------------------------------------- #91 round 6: Desireé's picked fixes, the confirm run
 const R6W = { ...R4B, anchor0: false, sched: rec(), startWater: 40, h1: true };
 const R6_PLANTS = { carrot: { water: 1, sells: 9 }, radish: { sells: 3 }, pumpkin: { sells: 35 }, peas: { water: 4, sells: 32, seed: 8 } };
 const r6 = (prices: number[], o: Partial<Lever> = {}): Lever => ({ id: `R6-${prices.join('/')}`, name: `round 6, book prices ${prices.join(', ')} 🍯`, ...R6W,

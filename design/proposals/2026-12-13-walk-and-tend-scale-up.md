@@ -1,6 +1,6 @@
 # Scaling up the walk-and-tend slice: friends, wants, a pacing budget (2026-12-13)
 
-By Desire. Proposes only; KC decides. Brief: [walk-and-tend scale-up](../briefs/2026-12-13-walk-and-tend-scale-up.md).
+By Desireé. Proposes only; KC decides. Brief: [walk-and-tend scale-up](../briefs/2026-12-13-walk-and-tend-scale-up.md).
 Decisions: D311 findings, [D312](../open-questions.md) (scale up), [D313](../open-questions.md) (pacing budget, provisional), #135/#136 (answered),
 D309 (walking is a gate on purpose). Earlier proposal: [walk-and-tend](2026-12-13-walk-and-tend.md). Built slice: `src/ui/prototypes/walkTend*`
 (4x3 grid, 3 plants, 2 wants: dew and aphids, 2 tools). All numbers `[PLACEHOLDER]`. KC's ideas are thrown out, not committed; I push back where I think so.

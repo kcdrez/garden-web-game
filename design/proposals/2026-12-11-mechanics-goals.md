@@ -1,6 +1,6 @@
 # Mechanics before numbers: waits, the lean, pests (goals first)
 
-Desire, 2026-12-11 (revised after KC's round-1 feedback). Brief: [first-session slice](../briefs/2026-12-11-first-session-slice.md)
+Desireé, 2026-12-11 (revised after KC's round-1 feedback). Brief: [first-session slice](../briefs/2026-12-11-first-session-slice.md)
 (KC's order is D266). Related: D217 (and its amendment: new kinds return as breeding stock), D259, D261, D264, D265,
 D266, D267, #111 (tools); [first session and care](2026-12-11-first-session-and-care.md). Stage and bee timings stay as built
 placeholders; **no option here edits a stage or flight number** (a "bite" is sized by Simon, not me).

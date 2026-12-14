@@ -6,7 +6,7 @@ changes: the build waits for the Meadow/garden visual redesign (art polish is pa
 pollinating, all options show up in the dialogue. I keep wanting to go into 'pollinate mode' expecting the dialog to
 disappear and I can pick from the meadow directly. Run the idea with Arthur, no mocks needed just a cursory visual
 design for ux to decide if my idea is better or if there are better alternatives not considered yet."
-**Constraints** (Desire's [batch A](../proposals/2026-12-11-pollination-batch-a.md), pending Paige): a plant is in one
+**Constraints** (Desireé's [batch A](../proposals/2026-12-11-pollination-batch-a.md), pending Paige): a plant is in one
 pollination at a time (A1-1); busy plants stay **visible, marked busy with time left**, in any picker or mode (never
 hidden); a cancelled pollination never happened (A2-1); finished seeds stay wrapped until tapped (A3-2).
 
@@ -135,7 +135,7 @@ taps, never the only way.
 - **The tap:** the whole spot is the target (well over 44×44). Label: "Pip and Moss's seed, ready to open". Opening
   plays the existing hatch moment in place, then the card with Take.
 - **Not:** no glow pulse, sparkle burst, rarity colours or a 🎁 present emoji, to keep it a gift from your plants and
-  not a loot box (Desire's caution). No count badge on the Meadow tab that grows while they wait; at most the tab's
+  not a loot box (Desireé's caution). No count badge on the Meadow tab that grows while they wait; at most the tab's
   existing quiet dot.
 
 ## Recommendation

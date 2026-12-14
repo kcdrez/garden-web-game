@@ -48,17 +48,17 @@ generation for weeks. That wall, more than the ladder, is why "timelines are too
    takes no pattern (it can't pair, so it's never a parent).
    - **How patterns pass on (the whole rule):** a child takes **one parent's pattern, with that pattern's colour**,
      50/50. **If both parents have the same pattern, the child gets the next one along**: plain → spots → stripes →
-     rings → patches → dipped → plain `[PLACEHOLDER: order, Desire]`. A new pattern's colour is the paint-mix of the
+     rings → patches → dipped → plain `[PLACEHOLDER: order, Desireé]`. A new pattern's colour is the paint-mix of the
      parents' pattern colours (a plain parent counts its body colour).
    - **Pattern colour reads on every body:** the rules store its hue; the art sets its lightness to at least 3:1
      against the body (pale spots on a deep body, deep on a pale one). Its name is the hue's name ("butter spots").
-   - **The starters** `[PLACEHOLDER: Desire may change]`: Bramble (red) plain, Biscuit (yellow) spots in a deep
+   - **The starters** `[PLACEHOLDER: Desireé may change]`: Bramble (red) plain, Biscuit (yellow) spots in a deep
      plum, Moss (blue) stripes in cream, Pip (radish) plain.
 6. **The look shows before planting** (R2.6 item 3): the nursery's opened seed and the tray's seed show the child's
    colour and pattern, with the words.
 7. **The lineage line, if cheap (D180, D181 item 7).** Each friend's card says whom they came from: "Child of Bramble
    and Moss". If it stays cheap, a second line names the nearest starter ancestor: "Moss's great-grandchild" (shortest
-   path; a tie goes to the first-listed parent) `[PLACEHOLDER: wording, Desire and Arthur]`. Store the parents on the
+   path; a tie goes to the first-listed parent) `[PLACEHOLDER: wording, Desireé and Arthur]`. Store the parents on the
    friend when they move to the Meadow. No family tree screen. If it isn't cheap, ship 1–6 and say so.
 
 **Order:** Arthur first (small): the 16 hue names with reference colours spread across light and deep values, the 6
@@ -85,7 +85,7 @@ mask shapes and the lightness rule's numbers, the "new spot" and faded-spot look
 - **Folk forms** and any unique sprites (moved to later, D182 item 3), and their clue silhouettes.
 - **Leaves and shape dials** (Arthur: leaves next, shape last).
 - **The huff** (H1) and any greeting work; **a spend currency** (blossoms, C2); costs on nursery spots.
-- Desire's "matching parents step one neighbour" rule **for colour** (D182 item 4); a 16-hue snapped palette.
+- Desireé's "matching parents step one neighbour" rule **for colour** (D182 item 4); a 16-hue snapped palette.
 - Changing the ladder's numbers, the tray or the beds; the first pollination and the first-friend slice (R2.5, slice 2).
 - A family tree screen, pods (L3), chimeras (L2), neighbours.
 - Simon's drift check (L5): only if play shows families going samey.

@@ -42,7 +42,7 @@ There are **no drawn faces** yet: the sprite is the face. So the "faces must fit
   bottom. A hop on harvest instead of the usual pop. Real-plant root: radishes do grow round with paired leaves.
 
 ## Recommendation
-Go with **Desire's slice: colour, pattern, pattern colour**. All three are cheap in our art (one is already built;
+Go with **Desireé's slice: colour, pattern, pattern colour**. All three are cheap in our art (one is already built;
 patterns reuse the Dipped clip). With three changes: (1) 16 hues as named tokens spread in lightness, always named in
 words; (2) pattern colour is auto-contrasted to 3:1; (3) speckles swapped for dipped. **Leaves next** (medium, shared).
 **Shape last**, and only after faces exist, since it multiplies every later art job. Two folk forms are affordable for

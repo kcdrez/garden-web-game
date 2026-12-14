@@ -1,13 +1,13 @@
-# Slow clock (A) vs bloom clock (C): one place, modelled (KC Q1, Desire's rethink)
+# Slow clock (A) vs bloom clock (C): one place, modelled (KC Q1, Desireé's rethink)
 
-**Date:** 2026-12-11 · **By:** Simon · **For:** KC, Desire, Paige
+**Date:** 2026-12-11 · **By:** Simon · **For:** KC, Desireé, Paige
 **Source:** built rules on main (8f43cfd: one place, pod, D229, D231). The cores' timings are sim-side in
 `tools/oneplace.ts`. E1 gifts (a child of that elder blooms), 30 runs per cell (10 for C as written), to day 7.
 **Run:** `npm install`, then `CORES=1 CORE=A|C|Cgen|Cbee GIFT=e1 POLICIES=wander,chase,choosy,one npx tsx tools/oneplace.ts`
 (omit `CORE` and add `RAISE=early` for the build). `FAST=1` for the fast opening, `BEE_REST=0,0,0,5,30,60,240`
 for a free hive start.
 
-## The cores as modelled (Desire gave no numbers; these are my placeholders)
+## The cores as modelled (Desireé gave no numbers; these are my placeholders)
 - **Built:** A-early raise (3,3,3,3,5,10 min), bee ladder 10 s → 15 min, bees 2→4 (D229).
 - **A, the slow clock:** the same, but the bee ladder goes on: …10, 30 min, 1, 2, 4 h.
 - **C as written:** every pairing 10 s, raise 1 min; after a pairing **both parents rest** (elders too) by their own
@@ -18,7 +18,7 @@ for a free hive start.
 - **C as written can't hold:** a friend's rest doesn't cap breadth, because each new friend arrives rested and friends
   multiply. Eager busy, chasing and one-at-a-time players and typical busy players all pass 400 friends by day 1–3
   (the other C rows were too slow to finish; 10 runs). Cgen is the same. Only choosy stays small. **C needs a global brake; a resting hive (Cbee) is the one I tested.**
-- **Cbee fits the evidence in Desire's proposal better than A:** every reveal lands in the visit that caused it (95–100%
+- **Cbee fits the evidence in Desireé's proposal better than A:** every reveal lands in the visit that caused it (95–100%
   vs 13–31%), the returner gets stripes on **day 1** (vs day 3), and friend growth matches A's.
 - **Neither core fixes near-twins** (95%+ for busy players under every core). That's the look-space (N4), not the clock.
 
@@ -77,7 +77,7 @@ pick: under E1, one-at-a-time players get gift 2 by day 3 in only 22–24 of 30 
 player still never gets it in the first sitting (0 of 30). The conclusions in the gift section stand.
 
 ## What the model can't tell you
-Whether a resting bee or friend *reads* as an energy system (Desire's weak spot), whether 6 visits a day with 4 reveals
+Whether a resting bee or friend *reads* as an energy system (Desireé's weak spot), whether 6 visits a day with 4 reveals
 each feels better than 20 visits with fewer, and whether instant reveals use up the wonder faster. KC's real-time day
 on each core is the test.
 

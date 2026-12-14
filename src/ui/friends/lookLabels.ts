@@ -1,5 +1,5 @@
 // The Looks slice's words (Arthur's spec §2; D180–D182): a plant's look in words, so nobody has to read colour, and the
-// lineage line. Pure: looks and names in, words out. `[PLACEHOLDER: names last; the lineage wording is Desire's]`
+// lineage line. Pure: looks and names in, words out. `[PLACEHOLDER: names last; the lineage wording is Desireé's]`
 
 import type { PlantColour } from '../../game/colour';
 import { colourName } from '../../game/colourNames';
