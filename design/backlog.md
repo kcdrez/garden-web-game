@@ -5,12 +5,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13 (PM): KC chose a small discovery/breeding test ([D326](open-questions.md)); a test, not a direction change (#132, #140 open, D324 stands).**
-1. **Motive/goal proposal for the company-garden slice** ([#145](open-questions.md), [D331](open-questions.md)): Desmond, goals first; mood as flavour not a score; no build until KC picks. (The slice itself is built, 42a2f2e, and played.)
-2. **Then KC answers #132 / #140**; no retest of the old slice ([#144](open-questions.md)).
-- **Paused (PM call, KC can override):** juggle batches 3-4, the D322 rework with its ghost card, comparison steps 2-3 ([brief](briefs/2026-12-13-comparison-build.md)), free movement ([D323](open-questions.md)). Built so far: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
-- **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose, tutorial/discoverability, away-actions visibility. Return when KC answers #132.
-- **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote`.
+**Updated 2026-12-14 (PM): KC's direction rethink. All browser slices paused pending his answers to the four "Decisions for KC" in [what-game-do-i-want](proposals/2026-12-14-what-game-do-i-want.md) (triple, fate of this repo, CLAUDE.md pillars, first test).**
+1. **KC reads the [theme pitch](proposals/2026-12-14-theme-pitch.md) and answers the four decisions.** #132 and #140 are folded into them (open, not decided).
+2. **If KC picks the paper test (Desmond's lean):** one paper chapter, hand-played; no Devin or Quinn work until then, Simon after cards exist.
+- **Paused (PM call, KC can override):** every browser slice: #145 motive proposal, juggle batches 3-4, the D322 ghost card, comparison steps 2-3, free movement ([D323](open-questions.md)), zones part 2, errand sizing, stale tests, polish (D215). Back only if KC keeps the web game (decision 2 = c).
 - **Standing rule (KC, D215):** UI/layout polish waits unless an action is blocked.
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,

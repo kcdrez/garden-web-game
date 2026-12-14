@@ -1,63 +1,59 @@
 # ▶ Pick up here
 
-The one current handoff note: what's built, what's next, and KC's open questions. **Read this, not the whole
-decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
-885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
+The one current handoff note. **Read this, not the whole decision log.** Kept by Paige. **Replace it each run; never
+stack old notes below** (git keeps history; older notes in [archive/pick-up-history.md](archive/pick-up-history.md)).
 
-## Pick up here (2026-12-14)
+## Pick up here (2026-12-14): KC's direction rethink
 
-**KC played the company-garden slice (42a2f2e, [D330](open-questions.md)):** couldn't make every plant happy, it felt bad, and he saw no motive: "is that the goal?" PM triage ([D331](open-questions.md)): a spec gap plus a direction finding (feeds #132/#140), hits cozy/no-punishment and no-solved-pick; no build patch now. The cultivar workshop stays parked in the [backlog](backlog.md) Stretch.
+**How we got here.** The discovery test ([D329](open-questions.md)) and the company-garden slice
+([D330](open-questions.md), [D331](open-questions.md), [#145](open-questions.md)) felt solved, stakeless and
+motive-less; KC was stuck. Paige's inventory of what did delight him: [what-delighted-kc.md](what-delighted-kc.md).
+KC's taste: heavy co-op strategy, variable pools, legacy campaigns, weekly play with his wife and a close friend.
 
-**First next:** Desmond writes a motive/goal proposal ([#145](open-questions.md)), goals first; mood as flavour, not a score. Smallest test after: no fretting face, dawn always crosses, one reason to care about a child.
+**Questionnaires:** rounds 1-4 answered, recorded in
+[what-game-do-i-want](proposals/2026-12-14-what-game-do-i-want.md) and its
+[rounds 2-3](proposals/2026-12-14-what-game-do-i-want-rounds-2-3.md).
+**Desmond's provisional lean:** a legacy co-op campaign with a variable pool, paper-first board/card game, theme TBD.
+KC: mechanics matter more than theme, but he wants an intriguing theme; chained 2-3 session chapters; 3+ players
+(a "d" answer); played at his own table.
+**Theme pitch:** [theme-pitch](proposals/2026-12-14-theme-pitch.md): Garden, Spirits of the Land, Star Gardeners,
+Lighthouse Keepers, Workshop of Small Wonders, Last Orchard.
 
-**Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Quinn hasn't tested; stale tests wait until before the alpha.
+**First next:** KC reads the theme pitch and answers the four "Decisions for KC" at the end of what-game-do-i-want.md.
 
-**Paused:** juggle batches 3-4, the D322 ghost card and book grid (for this test), comparison steps 2-3, zones part 2, polish ([backlog](backlog.md)).
+**State of the repo:** nothing in code changed this round except the company-garden slice and the shelf test rows.
+**Paused (PM call, KC can override):** every browser slice (juggle batches 3-4, D322 ghost card, comparison steps 2-3,
+zones part 2, polish) until KC decides the direction. Quinn untested; stale tests wait. See [backlog](backlog.md).
 
 **KC's open questions** (current copy, in KC's format)
 
-0. **Answered (D330):** #142, #143, #144 (no retest of the old slice); #141 earlier (D328).
-1. **#145: what is the player's motive in the company garden?**
-   - **a.** Desmond writes goals first, then 2-3 motive options (recommended)
-   - **b.** Patch the slice now (drop fretting faces): treats the symptom
-   - **c.** Fold into #132/#140, design nothing
-1b. **#132 and #140: which direction?** Still open; two plays now lean toward D324.
-   - **a.** Decide after the #145 proposal is played (recommended)
-   - **b.** Decide now: board game, pause, or something else
-2. **Which build was the first hybrid in?** I think the Meadow pairing / Looks slice; confirm if it matters.
+1. **Direction + medium + theme triple**
+   - **a.** Legacy co-op campaign, variable pool, bred lineage; board/card, paper first, chapters chained in an evening; theme from the pitch, garden as default (recommended)
+   - **b.** Same, theme picked after the paper test
+   - **c.** Digital-first co-op (D3)
+   - **d.** Something else
 
-Answered 2026-12-13: breeding place = c ([D322](open-questions.md): carried pollen plus a nursery/dedicated area, about two steps); free movement = b as a lean, later ([D323](open-questions.md)).
+2. **Fate of this web-game repo and browser prototypes**
+   - **a.** Park the slices, keep content (plants, voices) as card text; browser becomes a playtest/solo aid (recommended)
+   - **b.** Archive everything, fresh folder for the board game
+   - **c.** Keep building the web game in parallel
+
+3. **CLAUDE.md pillars (Paige and Desmond don't edit it)**
+   - **a.** Rewrite: situational stakes allowed, no real-life punishment; co-op at a table; real-time parked; monetization paused
+   - **b.** Leave as is until the paper test proves the direction (Desmond's recommendation: b, then a)
+   - **c.** Rewrite fully for a new theme
+
+4. **First test**
+   - **a.** One paper chapter (about 20 opposition cards, 9 tiles, 12 character cards), solo, then at the weekly table; second chapter with a carried-over named character (recommended)
+   - **b.** Thin digital hot-seat first
+   - **c.** Talk through more theme first
+
+**#132 and #140 (is the garden worth pursuing; "Overcooked garden edition")** are folded into questions 1-2 above.
+Not decided; they close when KC answers those. #145 (company-garden motive) is moot unless the web game continues.
 
 Decided for you, override if you want
 
-3. **Walk slice next step and budget ([D312-D314](open-questions.md))**
-   - **a.** KC's calls: E built and played as a throwaway; pacing-only budget "for now"; D315's revision is done and KC chose Option A (D316)
-   - **b.** Other options: A, B, C, aphid nudge, keys, a budget that costs progress: not now
-
-4. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**
-   - **a.** No cap, as built
-   - **b.** Other options considered: a daily cap, as the proposal had: protects pacing, but adds a limit to explain
-
-5. **Errand finds: when the jar is full, is the overflow lost or kept? ([#128](open-questions.md))**
-   - **a.** Lost, as built: simple, no extra state
-   - **b.** Other options considered: kept for later: needs storage and a reason to return
-
-6. **How long before an unmoved bloomed friend is auto-moved? ([#126](open-questions.md), D294)**
-   - **a.** 30 s, `[PLACEHOLDER: #126]`; with all 12 spots full they keep waiting
-   - **b.** Other options considered: none yet
-
-7. **A spent or empty can: disabled or hidden? ([#122](open-questions.md), D290)**
-   - **a.** Disabled with the reason shown, like the jar and dish
-   - **b.** Other options considered: hidden once used: it pops in and out, and looks like a bug
-
-8. **Bee mood line on the bee card (D291)**
-   - **a.** Keep it
-   - **b.** Other options considered: drop it, as the proposal never asked for it
-
-9. **Can pests land while you're away? (#112, D264)**
-   - **a.** Yes, by stage, the same away or here
-   - **b.** Other options considered: only while open (rewards closing the game)
-
-10. **Is the second sprout 10 s or 15 s? (#113)**
-   - **a.** 15 s, as built `[PLACEHOLDER: #113]`
-   - **b.** Other options considered: 10 s (felt for 0 s)
+5. **Plants keep voices in any theme.** Desmond's call, carried into the pitch.
+6. **No Devin or Quinn work until the paper test; Simon after cards exist.**
+7. **Monetization paused** (own table first).
+8. **Older web-game defaults stand, moot unless question 2 = c:** no errand-find cap (#127), overflow lost (#128), 30 s auto-move `[PLACEHOLDER: #126]`, disabled empty can (#122), bee mood line kept (D291), pests land away by stage (D264), second sprout 15 s `[PLACEHOLDER: #113]`, walk slice per D312-D316.
