@@ -1,0 +1,44 @@
+/* Walk-and-tend (a throwaway test, opened from the Dev panel). Colours and sizes from theme.css. */
+.wt-overlay {
+  position: fixed; inset: 0; z-index: 70; background: var(--color-sky); color: var(--color-text);
+  display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
+}
+.wt-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-5) var(--space-4);
+}
+.wt-tag, .wt-tool {
+  background: var(--color-surface); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-5);
+  font-weight: 800; font-size: var(--text-sm); white-space: nowrap;
+}
+.wt-close { min-height: 44px; white-space: nowrap; }
+.wt-field { flex: 1; display: grid; place-items: center; padding: var(--space-5); min-height: 0; }
+.wt-grid {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
+  width: min(100%, 480px); aspect-ratio: 4 / 3; background: var(--color-grass); border-radius: var(--radius-bed);
+  overflow: hidden; box-shadow: var(--shadow-plot);
+}
+.wt-cell {
+  position: relative; display: grid; place-items: center; border: 1px solid var(--color-grass-dark); border-radius: 0;
+  background: transparent; font-size: var(--text-lg); padding: 0; min-height: 0;
+}
+.wt-cell.plant { background: var(--color-soil); }
+.wt-cell.well { background: var(--color-water-soft); }
+.wt-cell.shed { background: var(--color-path); }
+.wt-icon { font-size: 28px; line-height: 1; }
+.wt-want {
+  position: absolute; top: var(--space-2); right: var(--space-2); background: var(--color-surface); border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-3); font-size: var(--text-sm); box-shadow: var(--shadow-toast);
+}
+.wt-gardener {
+  position: absolute; width: 25%; height: 33.3333%; display: grid; place-items: center; font-size: 30px; pointer-events: none;
+  transition-property: left, top; transition-timing-function: linear;
+}
+.wt-gardener.walking { animation: wt-bob 320ms ease-in-out infinite alternate; }
+@keyframes wt-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.wt-note { min-height: 3em; margin: 0; padding: 0 var(--space-5); text-align: center; font-weight: 700; }
+.wt-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom)); font-size: var(--text-sm);
+}
+@media (prefers-reduced-motion: reduce) { .wt-gardener.walking { animation: none; } }
