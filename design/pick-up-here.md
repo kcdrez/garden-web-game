@@ -14,14 +14,17 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Option E slice played and closed (c51ac6c; findings under [D314](open-questions.md)).** No triage (every need solved in time), boring after 4-5 needs, personalities read as flavour, consequences never showed, breeding undiscoverable (six steps; KC needs about two), cannot redirect while walking. KC likes the speech bubbles; wants to keep plants-as-friends with breeding and personalities combined; his idea: judge consequences at day end (~2 min) with a grace rule.
 
-**Juggle batches 1-2 built (e5f5f80), fixed (b27630f), played twice ([D316](open-questions.md), D317).** KC chose Option F for why-breed ([D318](open-questions.md)): ghost preview + meeting book + history and small want. His feedback after the fixes is [D319](open-questions.md): day-end text a wall of nothing, picks up things when walking past, breeding felt accidental and like a chore, arrow keys stutter. **First next:** Devin's D319 fixes (3-line day end, action key Space/E, smooth held arrows); then Desire specs F ([brief](briefs/2026-12-13-why-breed-f.md)); batches 3-4 wait.
+**Juggle batches 1-2 built (e5f5f80), fixed (b27630f), played twice ([D316](open-questions.md), D317).** KC chose Option F for why-breed ([D318](open-questions.md)): ghost preview + meeting book + history and small want. His feedback after the fixes is [D319](open-questions.md): day-end text a wall of nothing, picks up things when walking past, breeding felt accidental and like a chore, arrow keys stutter. D319's fixes are built (ab98460); Desire's F spec is done (0cd8a43). **Now:** Devin builds F batch 1 plus two [D320](open-questions.md) fixes (reserve the "Space to act" hint's space; tools hold several uses as small icons). KC's finding: he took pollen to a bee and nothing happened; he expects the bee involved, the build goes friend to friend. He floated a nursery of carried cuttings, [#138](open-questions.md) (Desire to option it; KC decides; E's six steps were too many). **First next:** play F batch 1; Desire does #138; batches 3-4 wait.
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
 **KC's open questions** (current copy, in KC's format)
 
 1. **#132: is the garden game worth pursuing?** Still open; pauses the items listed above.
-2. (#137 decided: F, D318.)
+2. **#138: where does breeding happen?** Not committed by KC; Desire options it.
+   - **a.** gift/pollen as in F (ghost card may fix the confusion)
+   - **b.** nursery with carried cuttings (nothing uprooted)
+   - **c.** hybrid: a bee carries pollen, the nursery grows the seedling (lean, only if about two steps)
 
 (Also waiting on KC's feel: lens lines, the treat errand.)
 

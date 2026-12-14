@@ -6,9 +6,10 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-13: KC chose F for #137 (D318) and gave feedback on the D317 fixes (D319).**
-1. **Devin, fixes (D319):** day-end text at most 3 short lines, notable moments only; interact only at the destination (tap) or on an action key Space/E (keys), never when passing; arrow keys hold to keep walking with one buffered step.
-2. **Option F build** ([brief](briefs/2026-12-13-why-breed-f.md), D318): ghost preview, meeting book, history and small want; breeding needs an explicit gesture. Desire specs, then Devin builds.
-3. **Batches 3-4 wait** (personality rules, evening scene) ([proposal](proposals/2026-12-13-juggle-revision.md)); return after F is played.
+1. **Devin, in progress ([D320](open-questions.md)):** reserve the "Space to act" hint's space so the layout stops jumping; tools hold several uses, shown as small icons (water pickup gives all the water actions).
+2. **Option F batch 1** (spec done, 0cd8a43; [brief](briefs/2026-12-13-why-breed-f.md), D318): ghost card, explicit gesture, meeting book, child history. Devin building. KC says the bee did nothing when he brought pollen: watch whether the ghost card fixes it.
+3. **[#138](open-questions.md) breeding place (gift/pollen, nursery with cuttings, hybrid): Desire options, KC decides.** No build until then; must be shorter than E's six steps (D314).
+4. **Batches 3-4 wait** (personality rules, evening scene) ([proposal](proposals/2026-12-13-juggle-revision.md)); return after F is played.
 - **Comparison steps 2-3 and the ten visit cards** ([brief](briefs/2026-12-13-comparison-build.md), D306-D307): paused under #132; step 1 is built (5c1ba1c).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
 - **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and other polish. KC's last plays (lens lines, treat errand, elders) stay unreviewed.
