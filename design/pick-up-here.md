@@ -14,7 +14,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Option E slice played and closed (c51ac6c; findings under [D314](open-questions.md)).** No triage (every need solved in time), boring after 4-5 needs, personalities read as flavour, consequences never showed, breeding undiscoverable (six steps; KC needs about two), cannot redirect while walking. KC likes the speech bubbles; wants to keep plants-as-friends with breeding and personalities combined; his idea: judge consequences at day end (~2 min) with a grace rule.
 
-**What's first next ([D315](open-questions.md), PM call, KC can override):** Desire designs a revised version addressing those three things plus the day-end idea and the friend evening scene; Arthur advises on visual cues. Optional Devin fast-path fixes if the slice stays in use: redirect while walking, empty-nursery hint. Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
+**What's first next ([D316](open-questions.md), KC decision):** Option A, "a day with a price", of [juggle-revision](proposals/2026-12-13-juggle-revision.md). Devin builds batch 1 (day, triage, tap-to-redirect plus arrow keys), then batch 2 (gift breeding); KC plays, then decides batch 3 (personality rules) and 4 (evening scene). Brief: [juggle-day-and-gift-breeding](briefs/2026-12-13-juggle-day-and-gift-breeding.md). Judge: does the day create real triage; can a first-timer breed in about two steps. Comparison steps 2-3 wait on #132.
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
@@ -27,7 +27,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 Decided for you, override if you want
 
 2. **Walk slice next step and budget ([D312-D314](open-questions.md))**
-   - **a.** KC's calls: E built and played as a throwaway; pacing-only budget "for now"; next is a revised design (D315, PM call)
+   - **a.** KC's calls: E built and played as a throwaway; pacing-only budget "for now"; D315's revision is done and KC chose Option A (D316)
    - **b.** Other options: A, B, C, aphid nudge, keys, a budget that costs progress: not now
 
 3. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**

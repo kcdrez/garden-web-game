@@ -31,6 +31,7 @@ placeholder timings ([D266](../open-questions.md)).
    again, close. A return after 4 h notes a return; after 24 h a huff (no penalty).
 
 - **Walk-and-tend test (throwaway, [D314](../open-questions.md)):** you carry plants and seeds; several friends call at once (cap 3 showing); not part of the main game.
+  - **Juggle revision ([D316](../open-questions.md)):** a ~2-minute day with 6 plants; the end card lists who still waited. Breeding is a gift: a helped friend glows, tap it, carry the gift (shown in hand) to a second glowing friend, a bee comes, a seedling sprouts in a free cell. No nursery, box or sprigs there. Art cues needed: glow on valid targets, gift in hand, bee, sprout hint, a clear droop for quiet friends (batch 3).
 
 ## Stage ladder and what you do at each
 Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bud, opening, Bloom

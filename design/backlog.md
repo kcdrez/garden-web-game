@@ -5,15 +5,13 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13: KC played the Option E slice (built c51ac6c); closed as a throwaway ([findings](open-questions.md), D314). Next: Desire designs a revised version ([D315](open-questions.md), PM call, KC can override): demand above what you can finish, personalities that change what happens, breeding in about two steps, KC's day-end consequence idea, the friend evening scene; Arthur advises on visual cues.**
-- **Devin fast-path, only if the slice stays in use:** redirect while walking; a hint at the empty nursery ("A quiet nursery" is a dead end).
-**Four small fixes from KC's desktop playtest are built (238a299).**
+**Updated 2026-12-13: KC chose Option A of the juggle revision ([D316](open-questions.md)); build batches 1-2, then KC plays.**
+1. **Devin batch 1 (juggle slice):** ~2-minute day, 6 plants, cap 4, 2-pour can, 15 s rule, end card listing who waits, tap-to-redirect while walking plus arrow keys ([brief](briefs/2026-12-13-juggle-day-and-gift-breeding.md)).
+2. **Devin batch 2:** gift breeding, two steps, no nursery/box/sprigs (same brief).
+3. **KC plays, then decides batch 3** (personality rules) **and batch 4** (evening scene, morning line) ([proposal](proposals/2026-12-13-juggle-revision.md)).
+- **Comparison steps 2-3 and the ten visit cards** ([brief](briefs/2026-12-13-comparison-build.md), D306-D307): paused under #132; step 1 is built (5c1ba1c).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
-**Updated 2026-12-13: direction is Option A with R1 ([D304-D306](open-questions.md)); the breeding build stays paused (PM call, KC can override).**
-1. **Devin builds the one-tap comparison, in 3 steps KC plays after each** ([brief](briefs/2026-12-13-comparison-build.md), [D306](open-questions.md), [D307](open-questions.md)): (1) Tap, Catch and Pick on the dew need, plus the bucket-landing fix; (2) the dawn clock and a friend card with the mark row; (3) the bee handoff, one wish and the tally. KC plays ~10 dawns; R3 (no skill games) is the fallback.
-2. **Desire writes the ten visit cards** (paper check, no build; can run now).
-- **Paused until the direction is picked:** zones part 2 ([D283](open-questions.md)), Simon's errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and the other polish items. Each returns only if the new direction reuses it.
-- **Still true, still small:** KC's last plays (lens lines, treat errand, elders) stay unreviewed; Arthur's unchecked items and the "The gardener's" copy wait too.
+- **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and other polish. KC's last plays (lens lines, treat errand, elders) stay unreviewed.
 - **Standing rule (KC, D215):** UI/layout polish waits for the UI/UX pass unless an action is blocked.
 
 **Carries over into #92 (D178):** the Meadow, pairing, personalities and sayings, colour and "takes after", the bee,
