@@ -5,9 +5,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-14 (PM): KC's direction rethink. All browser slices paused pending his answers to the four "Decisions for KC" in [what-game-do-i-want](proposals/2026-12-14-what-game-do-i-want.md) (triple, fate of this repo, CLAUDE.md pillars, first test).**
-1. **KC answers medium, repo fate, pillars, first test** (questions 1-4 in [pick-up-here](pick-up-here.md)); concept is written and answered ([D334](open-questions.md)). #132 and #140 fold into them.
-2. **If KC picks the paper test (Desmond's lean):** Desmond and Paige scope the first card set (~20 opposition cards, 9 tiles, role cards); one paper single session, hand-played; no Devin or Quinn work until then, Simon after cards exist.
+**Updated 2026-12-14 (PM): KC answered the direction questions ([D335](open-questions.md)): paper-first co-op, Star Gardeners, thin digital hot-seat as the first test. Browser slices stay paused.**
+1. **KC decides the repo question** ([#146](open-questions.md); recommended: stay here, add a prototype folder).
+2. **Paige writes the brief for the digital hot-seat prototype** (thin, one session, throwaway; distinct from the web-game slices).
+3. **Desmond and Paige scope the card set the prototype needs** (~20 opposition cards, 9 tiles, role cards); the paper cards come from the same set.
 - **Paused (PM call, KC can override):** every browser slice: #145 motive proposal, juggle batches 3-4, the D322 ghost card, comparison steps 2-3, free movement ([D323](open-questions.md)), zones part 2, errand sizing, stale tests, polish (D215). Back only if KC keeps the web game (decision 2 = c).
 - **Standing rule (KC, D215):** UI/layout polish waits unless an action is blocked.
 
@@ -31,6 +32,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **Thin digital hot-seat prototype of the Star Gardeners single session** (D335, PM call, KC can override): Devin builds in small batches once the brief and card set exist; throwaway tool for testing before printing; not a game variant; Simon after cards exist.
 - **Punted by D329:** the breeding skip button and bee ceremony, more shapes/traits, polish. Back if breeding stays after #132.
 - **Family tree (#141, D328):** only if the retest shows players walking the "child of X and Y" chain by hand.
 - **Stack review by Devin, and "is web still right?"** ([#131](open-questions.md), [brief](briefs/2026-12-13-stack-review.md)): **trigger: KC answers Option A questions 1 and 2**; then the review, then Paige scopes the slice. Cheapest first test: one Catch need in the current stack on KC's phone. PM call, KC can override.
