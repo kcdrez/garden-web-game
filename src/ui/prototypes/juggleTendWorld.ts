@@ -4,7 +4,7 @@ import type { Spot } from './walkTendWorld';
 export type Need = 'thirst' | 'aphids';
 export type Personality = 'panicker' | 'stoic' | 'sulker' | 'patient';
 export type CellKind = 'grass' | 'well' | 'shed' | 'friend';
-export type Friend = { id: string; name: string; emoji: string; personality: Personality; at: Spot };
+export type Friend = { id: string; name: string; emoji: string; personality: Personality; at: Spot; /** A child's "Corn's face, Radish's calm" line. */ history?: string };
 
 export const COLS = 5;
 export const ROWS = 4;
@@ -48,6 +48,13 @@ export const NEED_EMOJI: Record<Need, string> = { thirst: '💧', aphids: '🐛'
 export const NEED_WORD: Record<Need, string> = { thirst: 'is thirsty', aphids: 'has aphids' };
 /** Which carried tool answers which need. */
 export const ANSWERS: Record<'can' | 'box', Need> = { can: 'thirst', box: 'aphids' };
+
+/** [PLACEHOLDER: pace] How many uses a carried tool holds before it is used up. */
+export const TOOL_USES: Record<'can' | 'box', number> = { can: 3, box: 2 };
+/** [PLACEHOLDER: art] One small icon per remaining use, shown beside the carried tool. */
+export const USE_ICON: Record<'can' | 'box', string> = { can: '💧', box: '🐝' };
+/** [PLACEHOLDER: art] One-word personality tags for the ghost card. */
+export const PERSONALITY_WORD: Record<Personality, string> = { stoic: 'calm', panicker: 'loud', sulker: 'cool', patient: 'easy' };
 
 export const same = (a: Spot, b: Spot) => a.col === b.col && a.row === b.row;
 export const friendAt = (friends: Friend[], s: Spot) => friends.find((f) => same(f.at, s));

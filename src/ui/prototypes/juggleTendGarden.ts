@@ -8,12 +8,14 @@ export type Sprout = { at: Spot; inMs: number; child: Friend };
 export type Garden = {
   day: number; elapsedMs: number; phase: 'day' | 'end';
   friends: Friend[]; held: Held;
+  /** Pours or bee-box uses left on the carried tool. */
+  uses: number;
   /** The friend whose pollen the gardener carries, and the friends who glow (helped today and still holding pollen). */
   pollen: string | null; glowing: string[];
   calls: Call[]; sprouts: Sprout[]; helped: { plant: string; need: Need }[]; nextCallMs: number; note: string; result: string;
 };
 
 export const START_GARDEN: Garden = {
-  day: 1, elapsedMs: 0, phase: 'day', friends: START_FRIENDS, held: null, pollen: null, glowing: [],
+  day: 1, elapsedMs: 0, phase: 'day', friends: START_FRIENDS, held: null, uses: 0, pollen: null, glowing: [],
   calls: [], sprouts: [], helped: [], nextCallMs: 2000, note: 'Tap a spot, or use the arrow keys, to walk.', result: '',
 };

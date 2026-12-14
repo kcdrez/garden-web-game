@@ -6,7 +6,7 @@ import { COLS, DAY_MS, ROWS } from './juggleTendWorld';
 import { STEP_MS } from './walkTendWorld';
 import { useJuggleVisit } from './juggleTendStore';
 import { JuggleTendSky } from './JuggleTendSky';
-import { canAct, cellView, heldLabel, isDusk } from './juggleTendView';
+import { cellView, ghostFor, heldLabel, hintText, isDusk } from './juggleTendView';
 import { useJuggleKeys } from './useJuggleKeys';
 import { useJuggleTend } from './useJuggleTend';
 
@@ -22,6 +22,7 @@ export function JuggleTend({ onClose }: { onClose(): void }) {
   useJuggleKeys(nudge, act, onClose);
   const secondsLeft = Math.max(0, Math.ceil((DAY_MS - garden.elapsedMs) / 1000));
 
+  const ghost = ghostFor(garden, at, moving);
   const gardener = { left: `${(at.col / COLS) * 100}%`, top: `${(at.row / ROWS) * 100}%`, transitionDuration: `${STEP_MS}ms` };
   return createPortal(
     <div className="wt-overlay" role="dialog" aria-modal="true" aria-label="Juggle and tend (test)">
@@ -34,12 +35,12 @@ export function JuggleTend({ onClose }: { onClose(): void }) {
       <JuggleTendSky garden={garden} />
       <div className="wt-field">
         <div className={`jt-grid${isDusk(garden) ? ' dusk' : ''}`}>
-          {SPOTS.map((s) => <JuggleTendCell key={`${s.col}${s.row}`} spot={s} view={cellView(s, garden)} onTap={walkTo} />)}
+          {SPOTS.map((s) => <JuggleTendCell key={`${s.col}${s.row}`} spot={s} view={cellView(s, garden, ghost)} onTap={walkTo} />)}
           <span className={`jt-gardener${moving ? ' walking' : ''}`} style={gardener} aria-hidden="true">🧑‍🌾</span>
         </div>
       </div>
       {garden.phase === 'end' && <JuggleTendEnd result={garden.result} onNext={startNextDay} />}
-      {!moving && canAct(at, garden) && <p className="wt-note" data-act-hint>Space or E to act here</p>}
+      <p className="wt-note jt-hint" data-act-hint>{hintText(garden, at, moving)}</p>
       <p className="wt-note" role="status">{garden.note}</p>
     </div>,
     document.body,

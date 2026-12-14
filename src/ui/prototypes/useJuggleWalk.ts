@@ -10,9 +10,9 @@ function stepToward(from: Spot, to: Spot): Spot {
 const inside = (s: Spot) => s.col >= 0 && s.col < COLS && s.row >= 0 && s.row < ROWS;
 
 /**
- * The gardener's walk, one cell per STEP_MS. `at` is the cell being walked into. Taps are ignored while walking; a held key buffers at most one next step, so there is no instant travel. `onArrive` fires once, on the final cell of a tap-walk only; key steps do nothing by themselves (`act` does).
+ * The gardener's walk, one cell per STEP_MS. `at` is the cell being walked into. Taps are ignored while walking; a held key buffers at most one next step, so there is no instant travel. `onArrive(spot, false)` fires once, on the final cell of a tap-walk only; key steps do nothing by themselves. A tap on the cell you stand on, or the action key, confirms (`onArrive(spot, true)`).
  */
-export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => void) {
+export function useJuggleWalk(onArrive: (spot: Spot, confirm: boolean) => void, onLeave: () => void) {
   const [at, setAt] = useState<Spot>(START);
   const [moving, setMoving] = useState(false);
   const atRef = useRef(START);
@@ -33,7 +33,7 @@ export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => voi
     if (same(atRef.current, target.current)) {
       const arrived = moveRef.current && actOnArrival.current;
       moveRef.current = false; setMoving(false);
-      if (arrived) onArrive(atRef.current);
+      if (arrived) onArrive(atRef.current, false);
       return;
     }
     const next = stepToward(atRef.current, target.current);
@@ -44,6 +44,7 @@ export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => voi
 
   const walkTo = useCallback((spot: Spot) => {
     if (moveRef.current) return;
+    if (same(atRef.current, spot)) return onArrive(spot, true);
     target.current = spot; actOnArrival.current = true;
     step();
   }, [step]);
@@ -57,7 +58,7 @@ export function useJuggleWalk(onArrive: (spot: Spot) => void, onLeave: () => voi
   }, [walkTo]);
 
   /** The action key: pick up or give at the current cell. */
-  const act = useCallback(() => { if (!moveRef.current) onArrive(atRef.current); }, [onArrive]);
+  const act = useCallback(() => { if (!moveRef.current) onArrive(atRef.current, true); }, [onArrive]);
 
   return { at, moving, walkTo, nudge, act };
 }

@@ -1,8 +1,8 @@
 import type { Call, Garden } from './juggleTendGarden';
-import { givePollen, takePollen } from './juggleTendBreed';
+import { dropPollen, givePollen, takePollen } from './juggleTendBreed';
 import { endDay } from './juggleTendDay';
 import {
-  ANSWERS, CALL_MIN_MS, CALL_SPREAD_MS, CAP, COOL_SAYS, DAY_MS, NEED_WORD, PERSONALITIES, SULK_MS,
+  ANSWERS, CALL_MIN_MS, CALL_SPREAD_MS, CAP, COOL_SAYS, DAY_MS, NEED_WORD, PERSONALITIES, SULK_MS, TOOL_USES,
   cellKind, friendAt, friendById, type Friend, type Need,
 } from './juggleTendWorld';
 import type { Spot } from './walkTendWorld';
@@ -50,35 +50,51 @@ const say = (g: Garden, note: string): Arrival => done({ ...g, note });
 function answer(g: Garden, f: Friend, call: Call): Garden {
   const glowing = g.glowing.includes(f.id) || g.pollen === f.id ? g.glowing : [...g.glowing, f.id];
   const thanks = `${PERSONALITIES[f.personality].thanks} ${f.name} glows.`;
-  return { ...g, held: null, calls: g.calls.filter((c) => c !== call), helped: [...g.helped, { plant: f.id, need: call.need }], glowing, note: thanks };
+  const uses = g.uses - 1;
+  const used = { held: uses > 0 ? g.held : null, uses: Math.max(0, uses) };
+  return { ...g, ...used, calls: g.calls.filter((c) => c !== call), helped: [...g.helped, { plant: f.id, need: call.need }], glowing, note: thanks };
 }
 
-function atCall(g: Garden, f: Friend, call: Call): Arrival {
-  if (isCool(g, call)) return { garden: { ...g, note: `${f.name} turns away. Stay with them a moment.` }, stand: f.id };
-  if (g.held && ANSWERS[g.held] === call.need) return done(answer(g, f, call));
-  if (g.glowing.includes(f.id) && !g.pollen) return done(takePollen(g, f.id));
+/** What a press at friend `f` does right now: one place for the rules and the hint. */
+export type FriendAction = 'wait' | 'help' | 'give' | 'drop' | 'take' | 'none';
+export function friendAction(g: Garden, f: Friend): FriendAction {
+  const call = g.calls.find((c) => c.plant === f.id);
+  if (call && isCool(g, call)) return 'wait';
+  if (call && g.held && ANSWERS[g.held] === call.need) return 'help';
+  const glowing = g.glowing.includes(f.id);
+  if (g.pollen) return g.pollen !== f.id && glowing ? 'give' : 'drop';
+  return glowing ? 'take' : 'none';
+}
+
+function atCall(g: Garden, f: Friend, call: Call, action: FriendAction): Arrival {
+  if (action === 'wait') return { garden: { ...g, note: `${f.name} turns away. Stay with them a moment.` }, stand: f.id };
+  if (action === 'help') return done(answer(g, f, call));
+  if (action === 'take') return done(takePollen(g, f.id));
   const wrong = g.held ? ' That is the wrong tool.' : '';
   return say(g, `${f.name} ${NEED_WORD[call.need]}.${wrong}`);
 }
 
-function atFriend(g: Garden, f: Friend): Arrival {
-  if (g.pollen && g.pollen !== f.id && g.glowing.includes(f.id)) return done(givePollen(g, f.id));
+/** Giving and putting down pollen happen only on a press (`confirm`), never by walking up. */
+function atFriend(g: Garden, f: Friend, confirm: boolean): Arrival {
+  const action = friendAction(g, f);
+  if (action === 'give') return done(confirm ? givePollen(g, f.id) : g);
+  if (action === 'drop' && confirm) return done(dropPollen(g));
   const call = g.calls.find((c) => c.plant === f.id);
-  if (call) return atCall(g, f, call);
-  if (g.glowing.includes(f.id) && !g.pollen) return done(takePollen(g, f.id));
+  if (call) return atCall(g, f, call, action);
+  if (action === 'take') return done(takePollen(g, f.id));
   return say(g, `${f.name} is fine for now.`);
 }
 
 function atStore(g: Garden, tool: 'can' | 'box'): Arrival {
-  return say({ ...g, held: tool }, tool === 'can' ? 'Filled the water can.' : 'Took a bee box.');
+  return say({ ...g, held: tool, uses: TOOL_USES[tool] }, tool === 'can' ? 'Filled the water can.' : 'Took a bee box.');
 }
 
-/** What happens when the gardener arrives at `spot`. Pure; the hook owns the clock. */
-export function arrive(g: Garden, spot: Spot): Arrival {
+/** What happens at `spot`: on arrival, or (`confirm`) when the action key or a second tap is pressed there. Pure; the hook owns the clock. */
+export function arrive(g: Garden, spot: Spot, confirm = true): Arrival {
   if (g.phase !== 'day') return done(g);
   const kind = cellKind(spot, g.friends);
   if (kind === 'well') return atStore(g, 'can');
   if (kind === 'shed') return atStore(g, 'box');
   const friend = friendAt(g.friends, spot);
-  return friend ? atFriend(g, friend) : done({ ...g, note: '' });
+  return friend ? atFriend(g, friend, confirm) : done({ ...g, note: '' });
 }

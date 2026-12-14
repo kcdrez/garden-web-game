@@ -18,7 +18,7 @@ export function nextDay(g: Garden): Garden {
   const born = g.sprouts.map((s) => s.child);
   return {
     ...g, day: g.day + 1, elapsedMs: 0, phase: 'day', friends: [...g.friends, ...born], sprouts: [], calls: [], glowing: [],
-    pollen: null, held: null, helped: [], nextCallMs: 2000, result: '',
+    pollen: null, held: null, uses: 0, helped: [], nextCallMs: 2000, result: '',
     note: born.length ? `Morning. ${born.map((b) => b.name).join(' and ')} joined the garden.` : 'Morning.',
   };
 }

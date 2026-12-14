@@ -23,8 +23,8 @@ export function useJuggleTend() {
   useEffect(() => () => clearTimeout(companyTimer.current), []);
   useGardenClock(setGarden);
 
-  const land = useCallback((spot: Spot) => {
-    const { garden: next, stand } = arrive(latest.current, spot);
+  const land = useCallback((spot: Spot, confirm: boolean) => {
+    const { garden: next, stand } = arrive(latest.current, spot, confirm);
     setGarden(next);
     if (stand) companyTimer.current = setTimeout(() => setGarden((g) => warm(g, stand)), COMPANY_MS);
   }, []);
