@@ -1,22 +1,21 @@
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, type RefObject } from 'react';
 
 const CLEAR_GAP = 12;
 
 /**
- * How far (px) the scene shifts left so the selected friend isn't under the overlay card (D285). Zero when they're
- * already clear or nothing is selected. Applied as a transform only: no layout change.
+ * Scrolls the scene left so the selected friend isn't under the overlay card (D285). The panel gets `--pan` px of extra
+ * scrollable room on its right (see `.place-panel::after`), so the garden stays scrollable sideways while the card is
+ * open. Zero when they're already clear or nothing is selected.
  */
-export function usePanClear(index: number | null, enabled: boolean): number {
-  const [pan, setPan] = useState(0);
+export function usePanClear(index: number | null, enabled: boolean, panel: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
+    const box = panel.current;
+    if (!box) return;
     const spot = index === null ? null : document.querySelector<HTMLElement>(`[data-role="mother"][data-mother="${index}"]`);
     const card = document.querySelector<HTMLElement>('aside.meadow-dock');
-    if (!enabled || !spot || !card) {
-      setPan(0);
-      return;
-    }
-    const edge = window.innerWidth - card.offsetWidth - CLEAR_GAP;
-    setPan((now) => Math.max(0, Math.ceil(spot.getBoundingClientRect().right + now - edge)));
+    const edge = card ? window.innerWidth - card.offsetWidth - CLEAR_GAP : 0;
+    const pan = enabled && spot && card ? Math.max(0, Math.ceil(spot.getBoundingClientRect().right + box.scrollLeft - edge)) : 0;
+    box.style.setProperty('--pan', `${pan}px`);
+    box.scrollTo({ left: pan, behavior: 'smooth' });
   }, [index, enabled]);
-  return pan;
 }

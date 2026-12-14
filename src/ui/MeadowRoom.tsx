@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { GardenerNote } from './firstFriend/GardenerNote';
 import { GuestBookCard } from './mothers/GuestBookCard';
 import { MeadowDock } from './mothers/MeadowDock';
@@ -17,10 +18,11 @@ export function MeadowRoom(props: ViewProps & { toastUp?: boolean }) {
   const { ui, actions } = props;
   const picked = ui.selected?.at === 'mother' ? ui.selected.index : null;
   useDeselect(picked, () => picked !== null && actions.showDetails('mother', picked, false));
-  const pan = usePanClear(picked, desktop);
+  const panel = useRef<HTMLElement>(null);
+  usePanClear(picked, desktop, panel);
   return (
     <main className="one-place">
-      <section className="place-panel" aria-label="Garden" style={pan ? { transform: `translateX(${-pan}px)` } : undefined}>
+      <section className="place-panel" aria-label="Garden" ref={panel}>
         {!desktop && props.ui.guestBook && <GuestBookCard s={props.s} actions={props.actions} />}
         <MothersTab {...props} />
       </section>

@@ -194,7 +194,7 @@ button.plot.friend { color: var(--color-text-on-soil); }
   font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 800;
   background: var(--color-surface); color: var(--color-text); border: 1.5px dashed var(--color-outline);
 }
-.gift-chip-text { overflow: hidden; text-overflow: ellipsis; }
+.gift-chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .gift-chip.ripe { background: var(--color-accent); border-style: solid; }
 .gift-chip.paused {
   color: var(--color-text-muted);

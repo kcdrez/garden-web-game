@@ -123,6 +123,8 @@ button.sign[aria-pressed="true"] .sign-next { opacity: .8; }
    the scene behind stays tappable (only the card takes taps). [PLACEHOLDER: Arthur's look] */
 .gardener-overlay { position: absolute; z-index: 4; left: 0; right: 0; bottom: max(var(--space-6), env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; padding: 0 var(--space-4); }
 @media (min-width: 1200px) { .gardener-overlay { right: var(--dock-w); } }
+/* A toast (Undo) sits at the bottom too: the card stacks above it instead of covering it. */
+.gardener-overlay.above-toast { bottom: calc(max(var(--space-6), env(safe-area-inset-bottom)) + 84px); }
 .gardener-card {
   display: flex; align-items: flex-start; gap: var(--space-5); max-width: min(440px, 100%); padding: var(--space-5) var(--space-6); pointer-events: none;
   border: 3px solid var(--color-guide); border-radius: var(--radius-xl); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-pop);
@@ -130,7 +132,6 @@ button.sign[aria-pressed="true"] .sign-next { opacity: .8; }
 .gardener-card .voice-toast-face { background: var(--color-guide-soft); border-color: var(--color-guide); }
 .gardener-body { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-5); row-gap: var(--space-2); width: 100%; min-width: 0; }
 .gardener-tip { grid-column: 1; grid-row: 1; font-size: var(--text-sm); font-weight: 800; color: var(--color-guide); }
-.gardener-dismiss { grid-column: 2; grid-row: 1; pointer-events: auto; min-height: 44px; min-width: 44px; }
 .gardener-card .voice-toast-text { grid-column: 1 / -1; grid-row: 2; margin: 0; }
 /* The gardener's flavour line (D300): the same card, thinner edge, no Tip or Dismiss; it eases in and fades by itself
    (6 s, GARDENER_FLAVOUR.rules.fadeMs); any tap clears it and passes through. [PLACEHOLDER: Arthur's look] */

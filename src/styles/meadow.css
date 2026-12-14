@@ -156,7 +156,8 @@ button.meadow-clearing::before, button.meadow-clearing::after { display: none; }
 .clearing-middle .gift-chip { height: 26px; padding: 0 8px; font-size: var(--text-xs); }
 .clearing-middle .spot-name { max-width: 150px; }
 /* Closed: under the seed, one row: the `Pip × Moss` pill, then `Opens in 40s`. */
-.clearing-under { display: flex; align-items: center; gap: var(--space-3); }
+.clearing-under { display: flex; align-items: center; gap: var(--space-3); max-width: 100%; min-width: 0; }
+.clearing-middle { max-width: 100%; min-width: 0; }
 .meadow-clearing .new-mark { position: absolute; z-index: 3; top: -8px; left: 50%; transform: translateX(-50%); }
 
 /* ---------- 3b. The nursery with 2–4 spots (D183; Looks slice spec §5) ---------- */
@@ -171,7 +172,7 @@ button.meadow-clearing::before, button.meadow-clearing::after { display: none; }
 }
 .nursery .meadow-clearing::before, .nursery .meadow-clearing::after { display: none; }
 .nursery .meadow-clearing > .nursery-sign { display: none; } /* said once, over the row */
-.nursery .clearing-under { flex-direction: column; gap: var(--space-2); }
+.nursery .clearing-under { flex-direction: column; gap: var(--space-2); width: 100%; }
 .nursery .meadow-clearing .new-mark { top: 2px; }
 /* A free spot: the sunny oval, an empty dimple, the `Free` pill. */
 .spot-dimple {
@@ -444,7 +445,9 @@ button.meadow-chip[aria-pressed='true'] { background: var(--color-surface-sunken
 /* The card overlays the scene's right edge (D285), sliding in and out; the scene pans clear by a transform when it would cover the friend. */
 @media (min-width: 1200px) {
   main.one-place { position: relative; grid-template-columns: minmax(0, 1fr); }
-  .one-place .place-panel { transition: transform var(--dur-base) var(--ease-out); }
+  /* Room to scroll sideways: the scene pans by scrolling, so it stays scrollable with the card open. */
+  .one-place .place-panel { position: relative; overflow-x: auto; }
+  .one-place .place-panel::after { content: ''; position: absolute; top: 0; left: 100%; width: var(--pan, 0); height: 1px; }
   aside.meadow-dock {
     position: absolute; z-index: 5; top: 0; right: 0; bottom: 0; width: var(--dock-w); overflow-y: auto;
     border-left: var(--outline); background: var(--color-bg); scrollbar-gutter: stable; animation: dock-in var(--dur-base) var(--ease-out) both;
@@ -454,7 +457,6 @@ button.meadow-chip[aria-pressed='true'] { background: var(--color-surface-sunken
 @keyframes dock-in { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes dock-out { from { transform: none; } to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) {
-  .one-place .place-panel { transition: none; }
   aside.meadow-dock, aside.meadow-dock.leaving { animation: none; }
 }
 /* ---------- Bee slice 1 (D288): the pick-your-bee row and a knack's bright and dim icons ---------- */

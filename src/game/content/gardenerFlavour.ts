@@ -65,6 +65,8 @@ export const GARDENER_FLAVOUR = {
     ],
   } as Record<FlavourTrigger, readonly string[]>,
   rules: {
+    /** How long a tutorial tip stays before it goes by itself (a tip is never a required action). [PLACEHOLDER: 15 s] */
+    tipMs: 15 * SECOND,
     /** Real time between any two flavour lines. [PLACEHOLDER: 90 s, felt in play (D300)] */
     cooldownMs: 90 * SECOND,
     /** Flavour lines per visit (a visit = the page open; not saved). [PLACEHOLDER: 4, felt in play (D300)] */
