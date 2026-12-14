@@ -1,0 +1,30 @@
+/* Discovery test (a throwaway test, opened from the Dev panel). Colours and sizes from theme.css. */
+.dc-overlay {
+  position: fixed; inset: 0; z-index: 70; background: var(--color-sky); color: var(--color-text);
+  display: flex; flex-direction: column; overscroll-behavior: none;
+}
+.dc-head, .dc-foot { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); }
+.dc-head { padding-top: calc(var(--space-4) + env(safe-area-inset-top)); }
+.dc-foot { padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); }
+.dc-tag { flex: 1; font-weight: 800; }
+.dc-foot input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-sm); border: 1px solid var(--color-border-strong); }
+.dc-body { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.dc-body h3 { margin: 0; font-size: var(--text-md); }
+.dc-picker { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.dc-picker button, .dc-body > button, .dc-foot button, .dc-head button { min-height: 44px; }
+.dc-dot { display: inline-block; width: 14px; height: 14px; border-radius: var(--radius-pill); margin-right: var(--space-3); border: 1px solid var(--color-outline); vertical-align: middle; }
+.dc-seed { flex-shrink: 0; width: min(100%, 480px); background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-toast); position: relative; overflow: hidden; }
+.dc-from { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.dc-wait, .dc-line { margin: var(--space-3) 0; }
+.dc-seed-actions { display: flex; justify-content: flex-end; }
+.dc-seed-actions button { min-height: 44px; }
+.dc-bee { display: inline-block; animation: dc-slide 3s ease-in-out infinite; }
+@keyframes dc-slide { from { transform: translateX(-24px); } to { transform: translateX(120px); } }
+.dc-art { position: relative; width: 80px; height: 80px; display: grid; place-items: center; }
+.dc-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dc-leaf { fill: var(--color-primary); }
+.dc-petal { transform: scale(.6); transform-origin: center; }
+.dc-art.glow { filter: drop-shadow(0 0 8px var(--color-accent)); animation: dc-shimmer 1.6s ease-in-out infinite alternate; }
+@keyframes dc-shimmer { from { opacity: .8; } to { opacity: 1; } }
+.dc-shelf { margin: 0; padding-left: var(--space-7); }
+@media (prefers-reduced-motion: reduce) { .dc-bee, .dc-art.glow { animation: none; } }

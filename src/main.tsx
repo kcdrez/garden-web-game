@@ -14,6 +14,7 @@ import './styles/cradle.css';
 import './styles/dewcatch.css';
 import './styles/walktend.css';
 import './styles/juggletend.css';
+import './styles/discoverytest.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
