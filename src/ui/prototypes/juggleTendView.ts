@@ -14,7 +14,7 @@ export type Ghost = { friendId: string; card: GhostCard; seedlingAt: Spot | null
 /** [PLACEHOLDER: art] What the gardener carries: a tool and/or a friend's pollen. */
 export function heldLabel(g: Garden): string {
   const uses = g.held ? USE_ICON[g.held].repeat(g.uses) : '';
-  const tool = g.held === 'can' ? `🪣 water can ${uses}` : g.held === 'box' ? `📦 bee box ${uses}` : '';
+  const tool = g.held === 'can' ? `🪣 water can ${uses}` : g.held === 'box' ? `📦 ladybugs ${uses}` : '';
   const pollen = g.pollen ? `🌼 ${friendById(g.friends, g.pollen).name}'s pollen` : '';
   return [tool, pollen].filter(Boolean).join(' · ') || 'Hands empty';
 }
@@ -48,7 +48,7 @@ export function cellView(spot: Spot, g: Garden, ghost: Ghost | null = null): Cel
   const kind = cellKind(spot, g.friends);
   const base = { call: '', bubble: null, bubbleMs: 0, badge: '', classes: kind, ghost: null };
   if (kind === 'well') return { ...base, icon: '⛲', label: 'Well: fill the water can' };
-  if (kind === 'shed') return { ...base, icon: '🛖', label: 'Shed: take a bee box' };
+  if (kind === 'shed') return { ...base, icon: '🛖', label: 'Shed: take ladybugs' };
   if (kind === 'friend') {
     const f = friendAt(g.friends, spot)!;
     const view = friendView(g, f);
@@ -85,7 +85,7 @@ export function hintText(g: Garden, at: Spot, moving: boolean): string {
   if (moving || g.phase !== 'day') return '';
   const kind = cellKind(at, g.friends);
   if (kind === 'well') return 'Space or E: fill the water can';
-  if (kind === 'shed') return 'Space or E: take a bee box';
+  if (kind === 'shed') return 'Space or E: take ladybugs';
   const f = friendAt(g.friends, at);
-  return f ? friendHint(g, f) : g.pollen ? 'Walk to a glowing friend to share the pollen' : '';
+  return f ? friendHint(g, f) : g.pollen ? 'Space or E to put the pollen down' : '';
 }

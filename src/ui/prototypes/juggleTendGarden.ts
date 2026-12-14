@@ -8,7 +8,7 @@ export type Sprout = { at: Spot; inMs: number; child: Friend };
 export type Garden = {
   day: number; elapsedMs: number; phase: 'day' | 'end';
   friends: Friend[]; held: Held;
-  /** Pours or bee-box uses left on the carried tool. */
+  /** Pours or ladybug-box uses left on the carried tool. */
   uses: number;
   /** The friend whose pollen the gardener carries, and the friends who glow (helped today and still holding pollen). */
   pollen: string | null; glowing: string[];

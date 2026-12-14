@@ -74,7 +74,7 @@ function atCall(g: Garden, f: Friend, call: Call, action: FriendAction): Arrival
   return say(g, `${f.name} ${NEED_WORD[call.need]}.${wrong}`);
 }
 
-/** Giving and putting down pollen happen only on a press (`confirm`), never by walking up. */
+/** Giving and putting down pollen (here, or on any non-friend cell) happen only on a press (`confirm`), never by walking up. */
 function atFriend(g: Garden, f: Friend, confirm: boolean): Arrival {
   const action = friendAction(g, f);
   if (action === 'give') return done(confirm ? givePollen(g, f.id) : g);
@@ -86,7 +86,7 @@ function atFriend(g: Garden, f: Friend, confirm: boolean): Arrival {
 }
 
 function atStore(g: Garden, tool: 'can' | 'box'): Arrival {
-  return say({ ...g, held: tool, uses: TOOL_USES[tool] }, tool === 'can' ? 'Filled the water can.' : 'Took a bee box.');
+  return say({ ...g, held: tool, uses: TOOL_USES[tool] }, tool === 'can' ? 'Filled the water can.' : 'Took a ladybug box.');
 }
 
 /** What happens at `spot`: on arrival, or (`confirm`) when the action key or a second tap is pressed there. Pure; the hook owns the clock. */
@@ -96,5 +96,6 @@ export function arrive(g: Garden, spot: Spot, confirm = true): Arrival {
   if (kind === 'well') return atStore(g, 'can');
   if (kind === 'shed') return atStore(g, 'box');
   const friend = friendAt(g.friends, spot);
-  return friend ? atFriend(g, friend, confirm) : done({ ...g, note: '' });
+  if (friend) return atFriend(g, friend, confirm);
+  return confirm && g.pollen ? done(dropPollen(g)) : done({ ...g, note: '' });
 }

@@ -52,7 +52,7 @@ export const ANSWERS: Record<'can' | 'box', Need> = { can: 'thirst', box: 'aphid
 /** [PLACEHOLDER: pace] How many uses a carried tool holds before it is used up. */
 export const TOOL_USES: Record<'can' | 'box', number> = { can: 3, box: 2 };
 /** [PLACEHOLDER: art] One small icon per remaining use, shown beside the carried tool. */
-export const USE_ICON: Record<'can' | 'box', string> = { can: '💧', box: '🐝' };
+export const USE_ICON: Record<'can' | 'box', string> = { can: '💧', box: '🐞' };
 /** [PLACEHOLDER: art] One-word personality tags for the ghost card. */
 export const PERSONALITY_WORD: Record<Personality, string> = { stoic: 'calm', panicker: 'loud', sulker: 'cool', patient: 'easy' };
 

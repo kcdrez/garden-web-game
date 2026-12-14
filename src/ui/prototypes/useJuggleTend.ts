@@ -2,14 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { nextDay } from './juggleTendDay';
 import { START_GARDEN, type Garden } from './juggleTendGarden';
 import { arrive, tick, warm } from './juggleTendRules';
+import { ghostFor } from './juggleTendView';
 import { COMPANY_MS } from './juggleTendWorld';
 import type { Spot } from './walkTendWorld';
 import { useJuggleWalk } from './useJuggleWalk';
 
 /** Time moves only while the garden is open and visible (consequences accrue only while you are here). */
-function useGardenClock(set: (fn: (g: Garden) => Garden) => void) {
+function useGardenClock(set: (fn: (g: Garden) => Garden) => void, paused: boolean) {
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
   useEffect(() => {
-    const id = setInterval(() => { if (!document.hidden) set((g) => tick(g, 1000, Math.random)); }, 1000);
+    const id = setInterval(() => { if (!document.hidden && !pausedRef.current) set((g) => tick(g, 1000, Math.random)); }, 1000);
     return () => clearInterval(id);
   }, [set]);
 }
@@ -21,10 +24,10 @@ export function useJuggleTend() {
   latest.current = garden;
   const companyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(companyTimer.current), []);
-  useGardenClock(setGarden);
 
   const land = useCallback((spot: Spot, confirm: boolean) => {
     const { garden: next, stand } = arrive(latest.current, spot, confirm);
+    latest.current = next;
     setGarden(next);
     if (stand) companyTimer.current = setTimeout(() => setGarden((g) => warm(g, stand)), COMPANY_MS);
   }, []);
@@ -32,5 +35,7 @@ export function useJuggleTend() {
   const walk = useJuggleWalk(land, leave);
   const startNextDay = useCallback(() => setGarden(nextDay), []);
 
-  return { ...walk, garden, startNextDay };
+  const ghost = ghostFor(garden, walk.at, walk.moving);
+  useGardenClock(setGarden, !!ghost); // the day waits while the ghost card is being read
+  return { ...walk, garden, ghost, startNextDay };
 }

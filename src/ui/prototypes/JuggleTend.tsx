@@ -6,7 +6,7 @@ import { COLS, DAY_MS, ROWS } from './juggleTendWorld';
 import { STEP_MS } from './walkTendWorld';
 import { useJuggleVisit } from './juggleTendStore';
 import { JuggleTendSky } from './JuggleTendSky';
-import { cellView, ghostFor, heldLabel, hintText, isDusk } from './juggleTendView';
+import { cellView, heldLabel, hintText, isDusk } from './juggleTendView';
 import { useJuggleKeys } from './useJuggleKeys';
 import { useJuggleTend } from './useJuggleTend';
 
@@ -18,11 +18,10 @@ const SPOTS = Array.from({ length: COLS * ROWS }, (_, i) => ({ col: i % COLS, ro
  */
 export function JuggleTend({ onClose }: { onClose(): void }) {
   const visit = useJuggleVisit();
-  const { at, moving, garden, walkTo, nudge, act, startNextDay } = useJuggleTend();
+  const { at, moving, garden, ghost, walkTo, nudge, act, startNextDay } = useJuggleTend();
   useJuggleKeys(nudge, act, onClose);
   const secondsLeft = Math.max(0, Math.ceil((DAY_MS - garden.elapsedMs) / 1000));
 
-  const ghost = ghostFor(garden, at, moving);
   const gardener = { left: `${(at.col / COLS) * 100}%`, top: `${(at.row / ROWS) * 100}%`, transitionDuration: `${STEP_MS}ms` };
   return createPortal(
     <div className="wt-overlay" role="dialog" aria-modal="true" aria-label="Juggle and tend (test)">
