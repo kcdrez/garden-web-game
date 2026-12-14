@@ -6,8 +6,8 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-13 (PM): KC chose a small discovery/breeding test ([D326](open-questions.md)); a test, not a direction change (#132, #140 open, D324 stands).**
-1. **Company-garden slice, crossing option A (moods choose), test row only** ([spec](proposals/2026-12-14-company-garden-slice.md), [D330](open-questions.md)): Devin builds; then KC plays it.
-2. **Then KC answers #132 / #140** after that play; no retest of the old slice ([#144](open-questions.md)).
+1. **Motive/goal proposal for the company-garden slice** ([#145](open-questions.md), [D331](open-questions.md)): Desmond, goals first; mood as flavour not a score; no build until KC picks. (The slice itself is built, 42a2f2e, and played.)
+2. **Then KC answers #132 / #140**; no retest of the old slice ([#144](open-questions.md)).
 - **Paused (PM call, KC can override):** juggle batches 3-4, the D322 rework with its ghost card, comparison steps 2-3 ([brief](briefs/2026-12-13-comparison-build.md)), free movement ([D323](open-questions.md)). Built so far: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose, tutorial/discoverability, away-actions visibility. Return when KC answers #132.
 - **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote`.

@@ -6,9 +6,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 ## Pick up here (2026-12-14)
 
-**KC chose the next test ([D330](open-questions.md)):** the company-garden slice ([spec](proposals/2026-12-14-company-garden-slice.md)) with crossing option A (moods choose), test row only; Devin builds. why-a-pick-matters A is shelved, B maybe later. The cultivar workshop is parked in the [backlog](backlog.md) Stretch as a possible different-game direction (KC: plants-as-friends fits a virtual game better than a board game, which is why this repo exists). The discovery test ([D329](open-questions.md)) is played; the shelf fix is built (7e6e61e).
+**KC played the company-garden slice (42a2f2e, [D330](open-questions.md)):** couldn't make every plant happy, it felt bad, and he saw no motive: "is that the goal?" PM triage ([D331](open-questions.md)): a spec gap plus a direction finding (feeds #132/#140), hits cozy/no-punishment and no-solved-pick; no build patch now. The cultivar workshop stays parked in the [backlog](backlog.md) Stretch.
 
-**First next:** Devin builds the company-garden test row. Then KC plays it; #132/#140 stay open and are decided after that play. No retest of the old slice.
+**First next:** Desmond writes a motive/goal proposal ([#145](open-questions.md)), goals first; mood as flavour, not a score. Smallest test after: no fretting face, dawn always crosses, one reason to care about a child.
 
 **Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Quinn hasn't tested; stale tests wait until before the alpha.
 
@@ -17,8 +17,12 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 **KC's open questions** (current copy, in KC's format)
 
 0. **Answered (D330):** #142, #143, #144 (no retest of the old slice); #141 earlier (D328).
-1. **#132 and #140: which direction?** Still open; the test is played and leans toward D324.
-   - **a.** Decide after KC plays the company-garden slice (recommended)
+1. **#145: what is the player's motive in the company garden?**
+   - **a.** Desmond writes goals first, then 2-3 motive options (recommended)
+   - **b.** Patch the slice now (drop fretting faces): treats the symptom
+   - **c.** Fold into #132/#140, design nothing
+1b. **#132 and #140: which direction?** Still open; two plays now lean toward D324.
+   - **a.** Decide after the #145 proposal is played (recommended)
    - **b.** Decide now: board game, pause, or something else
 2. **Which build was the first hybrid in?** I think the Meadow pairing / Looks slice; confirm if it matters.
 
