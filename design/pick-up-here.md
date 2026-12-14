@@ -12,7 +12,7 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Walk-and-tend ([D308-D311](open-questions.md)) is built (30ecd04) and played.** KC's findings are logged under D311: walking had no toll and was quaint; fun enough for a slice, unsure it scales; friends still "just a picture on a grid"; wants felt like invitations then a possible to-do list; waiting was boring once learned; keys not worth doing now (pathing worry); no bugs. For #132: walking eased "something to do", not "friends". KC's new idea, an energy/time budget, is [#136](open-questions.md) (touches timers and the no-punishment rule; not decided). Brief: [walk-and-tend-test](briefs/2026-12-13-walk-and-tend-test.md).
 
-**What's first next:** KC chose to scale the walk slice up ([D312](open-questions.md)) with a provisional pacing-only budget ([D313](open-questions.md)). **Desire designs first**, then Paige scopes, then Devin builds: [brief](briefs/2026-12-13-walk-and-tend-scale-up.md). Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
+**What's first next:** KC chose the Option E slice, "juggle the needs" ([D314](open-questions.md), a throwaway; KC wants to keep discussing; supersedes D312's A-led scale-up; D313 stays provisional). **Devin builds it** from the [brief](briefs/2026-12-13-walk-and-tend-juggle.md), then KC plays and answers its judging questions. Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
@@ -24,9 +24,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 Decided for you, override if you want
 
-2. **Walk slice next step and budget ([D312, D313](open-questions.md))**
-   - **a.** KC's calls: scale up, pacing-only budget "for now"; Desire designs first
-   - **b.** Other options: aphid nudge, keys, a budget that costs progress: not now
+2. **Walk slice next step and budget ([D312-D314](open-questions.md))**
+   - **a.** KC's calls: build E "juggle the needs" as a throwaway, pacing-only budget "for now"
+   - **b.** Other options: A, B, C, aphid nudge, keys, a budget that costs progress: not now
 
 3. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**
    - **a.** No cap, as built

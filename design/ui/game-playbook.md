@@ -30,6 +30,8 @@ placeholder timings ([D266](../open-questions.md)).
 4. **A typical check-in:** open, see who is ready, tend a pest, gather dew/nectar, name or move a bloom, pair the bee
    again, close. A return after 4 h notes a return; after 24 h a huff (no penalty).
 
+- **Walk-and-tend test (throwaway, [D314](../open-questions.md)):** you carry plants and seeds; several friends call at once (cap 3 showing); not part of the main game.
+
 ## Stage ladder and what you do at each
 Pod, pollinating, Seed, cracking open, Sprout, stretching, Leafling, growing, Bud, opening, Bloom
 ([D267](../open-questions.md); words placeholder). The pill shows noun + time; the card shows `action -> next noun`.
