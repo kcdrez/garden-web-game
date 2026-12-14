@@ -12,19 +12,17 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Earlier slices, played:** walk-and-tend ([D308-D311](open-questions.md); walking eased "something to do", not "friends"; energy budget idea is [#136](open-questions.md)) and Option E (closed, [D314](open-questions.md); no triage, breeding undiscoverable).
 
-**Juggle: F batch 1 built (d1475d8), fixes (94a8d82); KC played it ([D321](open-questions.md)).** Breeding is finally clear (ghost card, explicit confirm). Done: ladybugs replace the bee box, the clock pauses on the ghost card, Space/E drops pollen. Now too easy (kept up with every issue), so **Devin retunes to about 24 needs vs about 16 reachable ([D316](open-questions.md))**. Still unclear: why plant new plants ("why more tasks next day?"); F batch 2 (meeting book, history, small want) answers it and is unbuilt. He planted 4 unintended sunflowers (no bug found; maybe the faded seedling ghost, or several gives); his dedicated-area idea is folded into [#138](open-questions.md). New idea, not in this slice: free movement ([#139](open-questions.md)). **First next:** the retune, then Desire's #138 options, then F batch 2; batches 3-4 wait.
+**Juggle: F batch 1 built (d1475d8), fixes (94a8d82); KC played it ([D321](open-questions.md)).** Breeding is finally clear (ghost card, explicit confirm). Done: ladybugs replace the bee box, the clock pauses on the ghost card, Space/E drops pollen. Now too easy (kept up with every issue), so **Devin retunes to about 24 needs vs about 16 reachable ([D316](open-questions.md))**. Still unclear: why plant new plants ("why more tasks next day?"); F batch 2 (meeting book, history, small want) answers it and is unbuilt. He planted 4 unintended sunflowers (no bug found; maybe the faded seedling ghost, or several gives); his dedicated-area idea is part of D322. **First next:** the retune, then Desire specs D322's two-step breeding; KC's #140 answer orders F batch 2 and batches 3-4.
 
 **KC's open questions** (current copy, in KC's format)
 
 1. **#132: is the garden game worth pursuing?** Still open; pauses the items listed above.
-2. **#138: where does breeding happen?** Not committed by KC; Desire options it.
-   - **a.** gift/pollen as in F (ghost card may fix the confusion)
-   - **b.** nursery with carried cuttings (nothing uprooted)
-   - **c.** hybrid: a bee carries pollen, the nursery grows the seedling (lean, only if about two steps)
-3. **#139: free movement (arrows and clicks go anywhere)?** Not in this slice; no decision needed yet.
-   - **a.** keep grid cells (PM lean for now)
-   - **b.** free movement, grid kept for placement
-   - **c.** free movement everywhere (acting by proximity; changes D319)
+2. **#140: "Overcooked garden edition": did we abandon plants as friends?** New, core direction. Plants are flavor-only since D316; the book is a collection mechanic.
+   - **a.** pull personality rules (batch 3) forward next, so each friend plays differently (lean)
+   - **b.** make "friends first" the slice's goal (memory, preferences, a relationship that grows); juggling supports it
+   - **c.** accept a tycoon/Overcooked-like game and drop plants-as-friends (changes CLAUDE.md's heart)
+
+Answered 2026-12-13: breeding place = c ([D322](open-questions.md): carried pollen plus a nursery/dedicated area, about two steps); free movement = b as a lean, later ([D323](open-questions.md)).
 
 Decided for you, override if you want
 

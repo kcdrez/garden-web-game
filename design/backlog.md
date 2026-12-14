@@ -8,9 +8,10 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 **Updated 2026-12-13 (PM): F batch 1 and the D320 fixes are built (d1475d8, 94a8d82); KC's feedback is D321.**
 1. **Devin, in progress: retune the juggle slice** to about 24 needs demanded vs about 16 reachable ([D316](open-questions.md), [D321](open-questions.md)); it got too easy once trips to the sources dropped.
 2. **Option F batch 2** (meeting book, child history, small want; [brief](briefs/2026-12-13-why-breed-f.md), D318): answers KC's "why do I want more tasks next day?". Unbuilt; Desire's spec exists (0cd8a43).
-3. **[#138](open-questions.md) breeding place** (gift/pollen, nursery with cuttings, hybrid; now also KC's dedicated-area idea after the unintended sunflowers): Desire options, KC decides. Shorter than E's six steps (D314). Watch whether the faded seedling ghost reads as a planted sunflower.
+3. **Breeding place, KC chose c ([D322](open-questions.md)):** a bee/ladybug carries pollen, a nursery or dedicated area grows the seedling, about two steps. Desire specs it; the dedicated area also stops accidental plantings.
+3b. **[#140](open-questions.md) (KC: "Overcooked garden edition", plants lost personality) waits on KC** before batches 2-4 are ordered: a. personality rules forward, b. friends-first goal, c. drop plants-as-friends.
 4. **Batches 3-4 wait** (personality rules, evening scene; [proposal](proposals/2026-12-13-juggle-revision.md)); return after F is played.
-- **Free movement** ([#139](open-questions.md), KC idea): Stretch-bound, not this slice; see Stretch.
+- **Free movement** ([D323](open-questions.md)): KC leans b (grid kept for placement), maybe c later; not this slice.
 - **Comparison steps 2-3 and the ten visit cards** ([brief](briefs/2026-12-13-comparison-build.md), D306-D307): paused under #132; step 1 is built (5c1ba1c).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
 - **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and other polish. KC's last plays (lens lines, treat errand, elders) stay unreviewed.
