@@ -12,25 +12,21 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Walk-and-tend ([D308-D311](open-questions.md)) is built (30ecd04) and played.** KC's findings are logged under D311: walking had no toll and was quaint; fun enough for a slice, unsure it scales; friends still "just a picture on a grid"; wants felt like invitations then a possible to-do list; waiting was boring once learned; keys not worth doing now (pathing worry); no bugs. For #132: walking eased "something to do", not "friends". KC's new idea, an energy/time budget, is [#136](open-questions.md) (touches timers and the no-punishment rule; not decided). Brief: [walk-and-tend-test](briefs/2026-12-13-walk-and-tend-test.md).
 
-**What's first next:** nothing builds until KC picks the next step ([#135](open-questions.md)). Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
+**What's first next:** KC chose to scale the walk slice up ([D312](open-questions.md)) with a provisional pacing-only budget ([D313](open-questions.md)). **Desire designs first**, then Paige scopes, then Devin builds: [brief](briefs/2026-12-13-walk-and-tend-scale-up.md). Comparison step 1 is built (5c1ba1c); steps 2-3 wait on #132.
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
 **KC's open questions** (current copy, in KC's format)
 
-1. **What next after the walk slice? ([#135](open-questions.md))**
-   - **a.** Scale the slice up: more plants and things to do, a pacing budget (waiting boring, fun unsure to scale; recommended)
-   - **b.** Step two now, the aphid neglect nudge (D311)
-   - **c.** Make plants feel like friends inside the slice (the unanswered half)
-   - **d.** Keys and pathing (later; KC said not now)
-
-2. **Energy/time budget: pacing only, or may it cost? ([#136](open-questions.md))**
-   - **a.** Pacing only: you rest, nothing lost (fits D311 b; recommended)
-   - **b.** May cost progress: that is D311 c, a core-direction rewrite
+1. **#132: is the garden game worth pursuing?** Still open; pauses the items listed above.
 
 (Also waiting on KC's feel: lens lines, the treat errand.)
 
 Decided for you, override if you want
+
+2. **Walk slice next step and budget ([D312, D313](open-questions.md))**
+   - **a.** KC's calls: scale up, pacing-only budget "for now"; Desire designs first
+   - **b.** Other options: aphid nudge, keys, a budget that costs progress: not now
 
 3. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**
    - **a.** No cap, as built
