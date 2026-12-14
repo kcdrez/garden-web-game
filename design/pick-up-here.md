@@ -4,11 +4,11 @@ The one current handoff note: what's built, what's next, and KC's open questions
 decision log.** Kept by Paige. **Replace it each run; never stack old notes below** (git history keeps them; notes up to
 885d85d are in [archive/pick-up-history.md](archive/pick-up-history.md)). Keep it under about 60 lines.
 
-## Pick up here (2026-12-13)
+## Pick up here (2026-12-14)
 
-**Playtested 2026-12-14: fixes first (selection/deselect, persistent shelf, random names; [D327](open-questions.md)), then retest.** KC chose a small discovery/breeding test next ([D326](open-questions.md), Option A of [the proposal](proposals/2026-12-13-discovery-first.md)).** A test, not a direction change: #132 and #140 stay open, D324 (lean: a different game) stands, CLAUDE.md unchanged. Brief: [discovery test](briefs/2026-12-13-discovery-test.md). Best-moment finding: [D325](open-questions.md); summary: [what we learned](proposals/2026-12-13-what-we-learned.md).
+**KC played the discovery test ([D329](open-questions.md)):** random clicking after about 10 plants, bored in about 3 minutes, "Little Alchemy" (deterministic, one playthrough). The glowing mutation was the one cool moment; breeding it did nothing special. He skipped the breeding every time but the first; the bred list was a wall of text. Brief's five questions answered in D329 (mostly no). This supports D324's lean (a different game) but #132/#140 stay KC's call; CLAUDE.md unchanged.
 
-**First next:** Desmond writes the trait and voice spec (continuous colour, a few shapes, one mutation, mixed lines, parent reactions, three-stage reveal). Then Devin adds one prototype row to the bloom dev build (`src/ui/dev/DevPanel.tsx`, `src/ui/prototypes/`, own save key; no new mode), typecheck only. Then KC plays and answers the brief's five questions.
+**First next:** Devin: shelf as one line per plant, detail on tap (fast path). Desmond: goals, targets and non-goals first (why a pick matters, mutation inheritance and legibility, parent voice, D328), no new content. Then KC answers #132/#140. Brief: [discovery test](briefs/2026-12-13-discovery-test.md).
 
 **Built, on the branch:** the juggle slice with its retune and F batch 2 (f2c78ec), fixes (94a8d82), elder voices, lens lines, treat errand. Detail: [archive/pick-up-history.md](archive/pick-up-history.md). Quinn hasn't tested; stale tests wait until before the alpha.
 
@@ -16,9 +16,9 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **KC's open questions** (current copy, in KC's format)
 
-0. **#141 answered (D328, KC corrected to a):** Desmond proposes an expanded parent-voice system next (Now, 1b); walkable "child of X and Y" line in the slice; full tree later (only if the retest shows players walking the chain by hand). Random child-names fix stays with Devin.
-1. **#132 and #140: which direction?** Still open; the discovery test (D326) feeds it. KC leans "a different game" (D324).
-   - **a.** Decide after the test is played (recommended)
+0. **New (D329):** #142 what a glowing plant passes on and how it is explained (a. goals first, recommended; b. small patch; c. leave); #143 why a pick should matter (a. goals first, recommended); #144 retest the same slice (a. no, recommended; b. once after the voice work). #141 answered (D328).
+1. **#132 and #140: which direction?** Still open; the test is played and leans toward D324.
+   - **a.** Decide after Desmond's goals note (recommended)
    - **b.** Decide now: board game, pause, or something else
 2. **Which build was the first hybrid in?** I think the Meadow pairing / Looks slice; confirm if it matters.
 

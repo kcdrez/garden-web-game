@@ -6,10 +6,10 @@ Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen
 
 ## Now
 **Updated 2026-12-13 (PM): KC chose a small discovery/breeding test ([D326](open-questions.md)); a test, not a direction change (#132, #140 open, D324 stands).**
-1. **Discovery/breeding test, Option A** ([brief](briefs/2026-12-13-discovery-test.md), [proposal](proposals/2026-12-13-discovery-first.md)): Desmond writes the trait and voice spec first (shapes, mutation, mixed lines, parent reactions), then Devin builds a prototype row in the bloom dev build, own save key, no ghost, no grid, no clock.
-1a. **Discovery test fixes, before the retest (D327, fast path):** selection highlight plus cancel/deselect; a persistent shelf showing every plant's shape and name (no dots); random child names. Devin.
-1b. **Parent-voice expansion proposal (#141, D328, KC corrected to a):** Desmond proposes an expanded parent-voice system, plus the walkable "child of X and Y" line. No retest wait.
-2. **Then KC retakes it** and answers the brief's five questions; that feeds #132.
+1. **Discovery test played ([D329](open-questions.md)):** KC clicked at random after about 10 plants, bored in about 3 minutes, "Little Alchemy"; the mutation was the one cool moment. Supports D324's lean; #132/#140 stay KC's call.
+1a. **Shelf as one line per plant (swatch, shape, name), detail on tap** (D329, fast path, Devin); the D327 fixes are otherwise done.
+1b. **Desmond: goals, targets and non-goals first** (what makes a pick matter, mutation inheritance and legibility, [#142-#143](open-questions.md)); no more breeding content before. Parent-voice expansion ([#141, D328](open-questions.md)) folds into it.
+2. **Then KC answers #132 / #140** (a retest is optional, #144).
 - **Paused (PM call, KC can override):** juggle batches 3-4, the D322 rework with its ghost card, comparison steps 2-3 ([brief](briefs/2026-12-13-comparison-build.md)), free movement ([D323](open-questions.md)). Built so far: the retune and F batch 2 (f2c78ec), fixes (94a8d82).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose, tutorial/discoverability, away-actions visibility. Return when KC answers #132.
 - **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote`.
@@ -35,6 +35,7 @@ the fast-then-slower ladder and offset tracks (#91), the water rule, names, boun
   main (#174, #181, #185).
 
 ## Next session
+- **Punted by D329:** the breeding skip button and bee ceremony, more shapes/traits, polish. Back if breeding stays after #132.
 - **Family tree (#141, D328):** only if the retest shows players walking the "child of X and Y" chain by hand.
 - **Stack review by Devin, and "is web still right?"** ([#131](open-questions.md), [brief](briefs/2026-12-13-stack-review.md)): **trigger: KC answers Option A questions 1 and 2**; then the review, then Paige scopes the slice. Cheapest first test: one Catch need in the current stack on KC's phone. PM call, KC can override.
 - **Gardener overlay Option 3 as polish** (KC, 2026-12-12, [D295](open-questions.md)): the gardener only points and plants and bees do the talking. KC's ideal, unsure it works; changes D12. Comes back after Option 1 has been played.
