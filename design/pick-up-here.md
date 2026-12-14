@@ -14,46 +14,47 @@ decision log.** Kept by Paige. **Replace it each run; never stack old notes belo
 
 **Option E slice played and closed (c51ac6c; findings under [D314](open-questions.md)).** No triage (every need solved in time), boring after 4-5 needs, personalities read as flavour, consequences never showed, breeding undiscoverable (six steps; KC needs about two), cannot redirect while walking. KC likes the speech bubbles; wants to keep plants-as-friends with breeding and personalities combined; his idea: judge consequences at day end (~2 min) with a grace rule.
 
-**What's first next ([D316](open-questions.md), KC decision):** Option A, "a day with a price", of [juggle-revision](proposals/2026-12-13-juggle-revision.md). Devin builds batch 1 (day, triage, tap-to-redirect plus arrow keys), then batch 2 (gift breeding); KC plays, then decides batch 3 (personality rules) and 4 (evening scene). Brief: [juggle-day-and-gift-breeding](briefs/2026-12-13-juggle-day-and-gift-breeding.md). Judge: does the day create real triage; can a first-timer breed in about two steps. Comparison steps 2-3 wait on #132.
+**Juggle batches 1-2 built (e5f5f80) and played ([D316 findings](open-questions.md), D317).** KC: no visible timer (he missed the sun icon); a second day would be the same, so he stopped; breeding is only a cost, "why add more to my list of actions?". Decided: sun-arc day clock plus Dev-panel seconds, words-only day end (KC, D317); ignore keys while walking (PM). **First next:** Devin's fixes; Desire's "why breed" audit ([#137](open-questions.md), tied to #132); batches 3-4 wait on it. Brief: [juggle-day-and-gift-breeding](briefs/2026-12-13-juggle-day-and-gift-breeding.md).
 
 **Reminders:** push with KC's personal token (`GH_TOKEN=$(gh auth token --user kcdrez)`; never `gh auth switch`).
 
 **KC's open questions** (current copy, in KC's format)
 
 1. **#132: is the garden game worth pursuing?** Still open; pauses the items listed above.
+2. **#137: why would a player breed?** Desire is auditing; KC decides after.
 
 (Also waiting on KC's feel: lens lines, the treat errand.)
 
 Decided for you, override if you want
 
-2. **Walk slice next step and budget ([D312-D314](open-questions.md))**
+3. **Walk slice next step and budget ([D312-D314](open-questions.md))**
    - **a.** KC's calls: E built and played as a throwaway; pacing-only budget "for now"; D315's revision is done and KC chose Option A (D316)
    - **b.** Other options: A, B, C, aphid nudge, keys, a budget that costs progress: not now
 
-3. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**
+4. **Errand finds: a daily cap? ([#127](open-questions.md), D296)**
    - **a.** No cap, as built
    - **b.** Other options considered: a daily cap, as the proposal had: protects pacing, but adds a limit to explain
 
-4. **Errand finds: when the jar is full, is the overflow lost or kept? ([#128](open-questions.md))**
+5. **Errand finds: when the jar is full, is the overflow lost or kept? ([#128](open-questions.md))**
    - **a.** Lost, as built: simple, no extra state
    - **b.** Other options considered: kept for later: needs storage and a reason to return
 
-5. **How long before an unmoved bloomed friend is auto-moved? ([#126](open-questions.md), D294)**
+6. **How long before an unmoved bloomed friend is auto-moved? ([#126](open-questions.md), D294)**
    - **a.** 30 s, `[PLACEHOLDER: #126]`; with all 12 spots full they keep waiting
    - **b.** Other options considered: none yet
 
-6. **A spent or empty can: disabled or hidden? ([#122](open-questions.md), D290)**
+7. **A spent or empty can: disabled or hidden? ([#122](open-questions.md), D290)**
    - **a.** Disabled with the reason shown, like the jar and dish
    - **b.** Other options considered: hidden once used: it pops in and out, and looks like a bug
 
-7. **Bee mood line on the bee card (D291)**
+8. **Bee mood line on the bee card (D291)**
    - **a.** Keep it
    - **b.** Other options considered: drop it, as the proposal never asked for it
 
-8. **Can pests land while you're away? (#112, D264)**
+9. **Can pests land while you're away? (#112, D264)**
    - **a.** Yes, by stage, the same away or here
    - **b.** Other options considered: only while open (rewards closing the game)
 
-9. **Is the second sprout 10 s or 15 s? (#113)**
+10. **Is the second sprout 10 s or 15 s? (#113)**
    - **a.** 15 s, as built `[PLACEHOLDER: #113]`
    - **b.** Other options considered: 10 s (felt for 0 s)

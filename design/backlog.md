@@ -5,10 +5,10 @@ Kept by the PM. One line per item, with a link. Buckets: **Now** (this session, 
 Audited against git again on 2026-12-10 (PM, main d88284f): the lists had fallen behind the build a second time. D29 slice 1, the tutorial follow-ups, #29, #67, #186, the phase-1 batch, bugs #187–#190 and D157 are on main; they moved to **Done** with their commits. Everything above Done is open. (The first audit, at 3ad5aba, moved the glossary batch, #181, the phone tab bar and batches 16–19.)
 
 ## Now
-**Updated 2026-12-13: KC chose Option A of the juggle revision ([D316](open-questions.md)); build batches 1-2, then KC plays.**
-1. **Devin batch 1 (juggle slice):** ~2-minute day, 6 plants, cap 4, 2-pour can, 15 s rule, end card listing who waits, tap-to-redirect while walking plus arrow keys ([brief](briefs/2026-12-13-juggle-day-and-gift-breeding.md)).
-2. **Devin batch 2:** gift breeding, two steps, no nursery/box/sprigs (same brief).
-3. **KC plays, then decides batch 3** (personality rules) **and batch 4** (evening scene, morning line) ([proposal](proposals/2026-12-13-juggle-revision.md)).
+**Updated 2026-12-13: KC played juggle batches 1-2 ([D316](open-questions.md), D317); fixes and the "why breed" question come first.**
+1. **Devin fixes from KC's play (batches 1-2 built, e5f5f80):** sun-arc day clock plus Dev-panel seconds, words-only day end (D317); ignore arrow keys while walking; show why a crop froze ([D316 findings](open-questions.md)).
+2. **Desire's "why breed" audit** ([#137](open-questions.md), tied to #132): breeding needs a reason; decide before batches 3-4.
+3. **Batches 3-4 wait on #137** (personality rules, evening scene) ([proposal](proposals/2026-12-13-juggle-revision.md)).
 - **Comparison steps 2-3 and the ten visit cards** ([brief](briefs/2026-12-13-comparison-build.md), D306-D307): paused under #132; step 1 is built (5c1ba1c).
 - **Punted under #132:** timers, plants-as-friends, interest before spots, bees' purpose and personality, tutorial/discoverability, "nothing is lost" show-don't-tell, away-actions visibility. Return when KC answers #132.
 - **Paused:** zones part 2 ([D283](open-questions.md)), errand sizing (D266), stale tests, UI/UX polish (D215), gardener flavour numbers (D300), bee mood line (D291), `.lens-quote` and other polish. KC's last plays (lens lines, treat errand, elders) stay unreviewed.
